@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T16:25:51.713Z",
-  "total_records": 3164,
+  "last_updated": "2026-12-02T16:35:41.330Z",
+  "total_records": 3166,
   "domains": {
     "A": {
       "total": 30,
@@ -84,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1159,
+      "total": 1161,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1244,7 +1244,9 @@
         "DOM-D-6AE40BA9",
         "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants",
         "DOM-D-C2595308",
-        "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria"
       ]
     },
     "E": {
@@ -18814,8 +18816,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "a758aa144c1787f9c9cc4d3ca1002eb06f1926028c5bf61854736c9d954a73b7",
-      "created_at": "2026-12-02T16:14:45.984Z"
+      "content_hash": "b455b78ff8565fe182075fd3cd9c9520fe70baa6aac5f0f1c1a17298f434c1f1",
+      "created_at": "2026-12-02T16:35:41.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -38687,8 +38689,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "2d4228b4e6b4c8f87863a6b9714512e3c18a9770c9e9eeaee95489729351246d",
-      "created_at": "2026-11-21T13:53:31.868Z"
+      "content_hash": "d556f57e7d90d45c370937e1d337324d65982e6084917163c7a4de774b87577c",
+      "created_at": "2026-12-02T16:35:21.630Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -38696,8 +38698,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "a9987cef35ff8a884945680d798fe95d625112608ffb46b381f044bc3f106d98",
-      "created_at": "2026-11-21T13:53:49.318Z"
+      "content_hash": "a63a8aced5f048af810753dba96a00c778219ef0b8761d25f856a5291194baf2",
+      "created_at": "2026-12-02T16:35:38.376Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -54415,6 +54417,24 @@
       "repository": "vinceglb-filekit-learnings",
       "content_hash": "70a497e47d5786b2c54803c048afe264f2662cdf9e8e4b3a0c32f0a9fcc91d90",
       "created_at": "2026-12-02T15:08:37.501Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: risingwavelabs/risingwave Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-risingwavelabs-risingwave-research-knowledge-intelligence-risingwavelabs-risingw.md",
+      "repository": "risingwavelabs/risingwave",
+      "content_hash": "80ca3c6b0aa739d2a17f90ed4dd3733e90dfa1d6d05d4766f1c9405f82301ff2",
+      "created_at": "2026-12-02T16:35:34.653Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-risingwavelabs-risingwave-learnings-research-knowledge-intelligence-risingwavela.md",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "content_hash": "aaa4d6c1320a435e76ab296d5223662a7008fa58b4b508ec334092d874fa9715",
+      "created_at": "2026-12-02T16:35:39.581Z"
     }
   }
 }

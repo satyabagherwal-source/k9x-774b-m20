@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T16:25:42.592Z",
+  "last_updated": "2026-12-02T16:35:34.165Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4371,14 +4371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "ab79c0af4b8083275d9a9b35d971f85cc9fe3429af433995706485a8f3b32eb7",
-      "verified_at": "2026-11-21T13:53:31.508Z",
+      "content_hash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
+      "verified_at": "2026-12-02T16:35:21.149Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T13:53:31.508Z"
+      "last_updated": "2026-12-02T16:35:21.149Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "b80653b68e1fc58787d78265ff292016ba3d32f3c9e7c7d3f62e726cf3ebfb7a",
-      "verified_at": "2026-12-01T20:09:51.887Z",
+      "content_hash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
+      "verified_at": "2026-12-02T16:35:34.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:09:51.887Z"
+      "last_updated": "2026-12-02T16:35:34.164Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",

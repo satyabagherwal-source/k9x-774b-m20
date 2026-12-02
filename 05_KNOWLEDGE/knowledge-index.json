@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T16:25:52.027Z",
+  "last_updated": "2026-12-02T16:35:41.330Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29149,
+  "total_items": 29156,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228894,8 +228894,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "412e625e",
-      "content_hash": "b80653b68e1fc58787d78265ff292016ba3d32f3c9e7c7d3f62e726cf3ebfb7a",
+      "source_version": "d4ef4ca7",
+      "content_hash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -228958,6 +228958,11 @@
           "number": 11636,
           "title": "enforce cross-system ordering for CDC keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11808,
+          "title": "stop reporting successful NATS JetStream acks as failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228965,7 +228970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:09:51.595Z",
+      "verified_at": "2026-12-02T16:35:33.896Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229019,10 +229024,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "412e625e",
-      "content_hash": "8219819764c8a8bc54ed65e013831d20aed751a31621802ab84aeea2dae7f634",
+      "source_version": "d4ef4ca7",
+      "content_hash": "5e06a14e2862a5fbd93f16006a818b8ec142918e535cad482708725a5d3fa506",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:09:52.608Z"
+      "persisted_at": "2026-12-02T16:35:34.856Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -229080,9 +229085,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc3af681edab6235f2d49d91a58e55bb30048af85c79e46c82255d63b147cf20",
+      "content_hash": "f2899d0651b15a9a94a347d41d4f5f0aac68d827e3af79e6a203c23b875e64ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:09:59.407Z"
+      "persisted_at": "2026-12-02T16:35:39.810Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -242166,9 +242171,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "a758aa144c1787f9c9cc4d3ca1002eb06f1926028c5bf61854736c9d954a73b7",
+      "content_hash": "b455b78ff8565fe182075fd3cd9c9520fe70baa6aac5f0f1c1a17298f434c1f1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:14:45.984Z"
+      "persisted_at": "2026-12-02T16:35:41.330Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -323474,14 +323479,19 @@
       "slug": "watchexec-watchexec",
       "platform": "github",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "3e5e4d4a",
-      "content_hash": "ab79c0af4b8083275d9a9b35d971f85cc9fe3429af433995706485a8f3b32eb7",
+      "source_version": "29a833d4",
+      "content_hash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
       "dossier_path": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "promoted_rules": [
         {
           "number": 9788,
           "title": "trim the extensions given to --exts",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11807,
+          "title": "test(cli): use a controlling terminal for the initial events fixture",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -323490,7 +323500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T13:53:31.296Z",
+      "verified_at": "2026-12-02T16:35:20.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323532,10 +323542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "repository": "watchexec/watchexec",
-      "source_version": "3e5e4d4a",
-      "content_hash": "2d4228b4e6b4c8f87863a6b9714512e3c18a9770c9e9eeaee95489729351246d",
+      "source_version": "29a833d4",
+      "content_hash": "d556f57e7d90d45c370937e1d337324d65982e6084917163c7a4de774b87577c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T13:53:31.868Z"
+      "persisted_at": "2026-12-02T16:35:21.630Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec",
@@ -323544,10 +323554,10 @@
       "relative_path": "08_VERIFICATION/watchexec-watchexec-verification-protocol-empirical-defect-shield-for-watchexec-.md",
       "title": "Verification Protocol: Empirical Defect Shield for watchexec/watchexec",
       "repository": "watchexec/watchexec",
-      "source_version": "3e5e4d4a",
-      "content_hash": "4eed3baa3cb48c464b02fba7f1a6c1b8b529d76d54fcace29f25aa398ecb4665",
+      "source_version": "29a833d4",
+      "content_hash": "422d5ffe921e00025373f0fd1a37d2dc316f92b3a0169ad77578de0da374f50b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T13:53:32.045Z"
+      "persisted_at": "2026-12-02T16:35:21.844Z"
     },
     "rule-9789": {
       "learning_id": "rule-9789",
@@ -323647,9 +323657,9 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9987cef35ff8a884945680d798fe95d625112608ffb46b381f044bc3f106d98",
+      "content_hash": "a63a8aced5f048af810753dba96a00c778219ef0b8761d25f856a5291194baf2",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T13:53:49.318Z"
+      "persisted_at": "2026-12-02T16:35:38.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings",
@@ -323659,9 +323669,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for watchexec-watchexec-learnings",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6550d116f15b711f1d9e61994ba7470f01cd3cdd05e3514351220d36cfa74a5",
+      "content_hash": "b7afaa8a68c093c29822e0f28f21d0bb0191234551e3ee6aee1f0cb3fca0ed7e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T13:53:49.474Z"
+      "persisted_at": "2026-12-02T16:35:38.602Z"
     },
     "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app": {
       "item_id": "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app",
@@ -402788,6 +402798,94 @@
       "content_hash": "acd2a83a38deda125910e7bd80707cd0851230878f9862aa9ea646182c7a64bc",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T16:25:47.818Z"
+    },
+    "rule-11807": {
+      "learning_id": "rule-11807",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11807,
+      "title": "test(cli): use a controlling terminal for the initial events fixture",
+      "source_url": "https://github.com/watchexec/watchexec",
+      "source_version": "29a833d4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:35:20.872Z"
+    },
+    "candidate_directive-test-cli-use-a-controlling-terminal-for-the-initial-events-fixture": {
+      "item_id": "candidate_directive-test-cli-use-a-controlling-terminal-for-the-initial-events-fixture",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJLA-test-cli-use-a-controlling-terminal-for-the-initial-events-fixture.md",
+      "title": "test(cli): use a controlling terminal for the initial events fixture",
+      "repository": "watchexec-watchexec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12f6d6f85ae969ba9cd2b289c9d0163659abf375f65443049bb7f3b16db9877a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T16:35:38.159Z"
+    },
+    "rule-11808": {
+      "learning_id": "rule-11808",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11808,
+      "title": "stop reporting successful NATS JetStream acks as failures",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "d4ef4ca7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:35:33.896Z"
+    },
+    "candidate_directive-stop-reporting-successful-nats-jetstream-acks-as-failures": {
+      "item_id": "candidate_directive-stop-reporting-successful-nats-jetstream-acks-as-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KGPW-stop-reporting-successful-nats-jetstream-acks-as-failures.md",
+      "title": "stop reporting successful NATS JetStream acks as failures",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "d4ef4ca7",
+      "content_hash": "fb5146cb20a4fcac7e180ae3bb14add01c8a3035082e94fe511c7a429f59dd67",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T16:35:34.437Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-risingwavelabs-risingwave-research-knowledge-intelligence-risingwavelabs-risingw.md",
+      "title": "Research & Knowledge Intelligence: risingwavelabs/risingwave Core Invariants",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "d4ef4ca7",
+      "content_hash": "80ca3c6b0aa739d2a17f90ed4dd3733e90dfa1d6d05d4766f1c9405f82301ff2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T16:35:34.653Z"
+    },
+    "candidate_directive-source-stop-reporting-successful-nats-jetstream-acks-as-failures": {
+      "item_id": "candidate_directive-source-stop-reporting-successful-nats-jetstream-acks-as-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKIS-source-stop-reporting-successful-nats-jetstream-acks-as-failures.md",
+      "title": "source): stop reporting successful NATS JetStream acks as failures",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6bb3ca050a1a9012c867422972f8968d03e57f7943090b284b864e4476f24c18",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T16:35:39.367Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-risingwavelabs-risingwave-learnings-research-knowledge-intelligence-risingwavela.md",
+      "title": "Research & Knowledge Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aaa4d6c1320a435e76ab296d5223662a7008fa58b4b508ec334092d874fa9715",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T16:35:39.581Z"
     }
   },
   "ai-builder-brain": {

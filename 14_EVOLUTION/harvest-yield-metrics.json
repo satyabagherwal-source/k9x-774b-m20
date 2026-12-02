@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T16:25:42.587Z",
-  "total_cycles_completed": 14602,
-  "total_learnings_persisted": 14602,
-  "total_rules_promoted": 12790,
+  "last_updated": "2026-12-02T16:35:34.161Z",
+  "total_cycles_completed": 14604,
+  "total_learnings_persisted": 14604,
+  "total_rules_promoted": 12792,
   "history": [
-    {
-      "timestamp": "2026-12-02T02:28:36.230Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T02:28:43.668Z",
-      "repository": "argoproj/argo-workflows",
-      "learningId": "learn-github-argoproj-argo-workflows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T02:38:06.919Z",
       "repository": "Qwen/Qwen3-8B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T16:25:42.587Z",
       "repository": "pixeltable/pixeltable",
       "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:35:21.146Z",
+      "repository": "watchexec/watchexec",
+      "learningId": "learn-github-watchexec-watchexec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:35:34.161Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

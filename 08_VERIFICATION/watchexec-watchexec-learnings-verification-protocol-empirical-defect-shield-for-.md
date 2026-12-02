@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T13:53:49.036Z",
+  "timestamp": "2026-12-02T16:35:38.016Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-watchexec-watchexec-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [watchexec-watchexec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T13:53:49.036Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T16:35:38.016Z`  
 > **Learning ID**: `LEARN-EVO-watchexec-watchexec-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source**: github ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
-> **Source Version**: `3e5e4d4a`  
+> **Source Version**: `29a833d4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T13:53:30.442Z  
+> **Timestamp**: 2026-12-02T16:35:19.819Z  
 > **Learning ID**: `learn-github-watchexec-watchexec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T13:53:30.435Z  
+> **Harvest Timestamp**: 2026-12-02T16:35:19.677Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7309 stars
+- **Stars / Engagement**: 7394 stars
 
 ---
 
@@ -73,6 +73,10 @@ use std::{
 };
 
 use watchexec::Watchexec;
+use watchexec_events::{
+	filekind::{CreateKind, FileEventKind},
+	Event, Source, Tag,
+};
 
 use miette::{IntoDiagnostic, Result};
 use tempfile::NamedTempFile;
@@ -98,6 +102,7 @@ pub async fn new(args: &Args) -> Result<State> {
 		socket_set,
 		exit_code: Mutex::new(ExitCode::SUCCESS),
 		watchexec: OnceLock::new(),
+		initial_paths: Mutex::new(None),
 	}))
 }
 
@@ -109,6 +114,78 @@ pub struct InnerState {
 	/// Reference to the Watchexec instance, set after creation.
 	/// Used to send synthetic events (e.g., to trigger immediate quit on error).
 	pub watchexec: OnceLock<Arc<Watchexec>>,
+	pub initial_paths: Mutex<Option<Vec<PathBuf>>>,
+}
+
+impl InnerState {
+	pub fn events_for_emit(&self, events: Arc<[Event]>) -> (Arc<[Event]>, usize) {
+		let Some(paths) = self.initial_paths.lock().unwrap().take() else {
+			return (events, 0);
+		};
+		if paths.is_empty() {
+			return (events, 0);
+		}
+
+		let initial_count = paths.len();
+		let mut emitted = Vec::with_capacity(initial_count + events.len());
+		emitted.extend(paths.into_iter().map(|path| Event {
+			tags: vec![
+				Tag::Source(Source::Filesystem),
+				Tag::FileEventKind(FileEventKind::Create(CreateKind::Any)),
+				Tag::Path {
+					path,
+					file_type: None,
+				},
+			],
+			metadata: Default::default(),
+		}));
+		emitted.extend(events.iter().cloned());
+		(emitted.into(), initial_count)
+	}
+}
+
+#[cfg(test)]
+mod initial_event_tests {
+	use super::*;
+
+	fn state(paths: Option<Vec<PathBuf>>) -> InnerState {
+		InnerState {
+			emit_file: RotatingTempFile::default(),
+			socket_set: None,
+			exit_code: Mutex::new(ExitCode::SUCCESS),
+			watchexec: OnceLock::new(),
+			initial_paths: Mutex::new(paths),
+		}
+	}
+
+	#[test]
+	fn initial_events_leave_action_events_unchanged_and_emit_once() {
+		let path = PathBuf::from("/watched/existing");
+		let state = state(Some(vec![path.clone()]));
+		let action_events: Arc<[Event]> = vec![Event::default()].into();
+		let (emitted, initial_count) = state.events_for_emit(action_events.clone());
+		assert_eq!(initial_count, 1);
+		assert_eq!(action_events.as_ref(), &[Event::default()]);
+		assert_eq!(emitted.len(), 2);
+		assert_eq!(emitted[0].paths().next().unwrap().0, path.as_path());
+		assert!(emitted[0]
+			.tags
+			.contains(&Tag::FileEventKind(FileEventKind::Create(CreateKind::Any))));
+		let (again, initial_count) = state.events_for_emit(action_events.clone());
+		assert_eq!(initial_count, 0);
+		assert!(Arc::ptr_eq(&again, &action_events));
+	}
+
+	#[test]
+	fn disabled_and_empty_initial_events_reuse_the_action_batch() {
+		for paths in [None, Some(Vec::new())] {
+			let state = state(paths);
+			let action_events: Arc<[Event]> = vec![Event::default()].into();
+			let (emitted, initial_count) = state.events_for_emit(action_events.clone());
+			assert_eq!(initial_count, 0);
+			assert!(Arc::ptr_eq(&emitted, &action_events));
+		}
+	}
 }
 
 #[derive(Debug, Default)]
@@ -1088,11 +1165,11 @@ impl GitInfo {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1185** (2026-12-01): **macOS: changing `Config::pathset` can miss an event on a root that stays watched**
+  *Symptoms*: ### Watchexec version  watchexec library 8.4.4 at 3e5e4d4, using notify 8.2.0 from Cargo.lock.  ### OS and version (if applicable)  macOS 27.2.1, arm64.  ### Problem you're having  On macOS, watchexec's action handler can miss a file event if the application changes its watch list immediately after the file operation. One observed sequence was:  1. Watchexec and an independent reference watcher were both watching directory A. 2. The test deleted `A/file-14`. 3. Immediately after the deletion, the test called `Config::pathset` to change watchexec's watch list from `[A]` to `[A, B]`. 4. The reference watcher received the deletion. Watchexec's action handler did not receive it during the test.  A remained in the watch list throughout. An application maintaining a file index from these events could therefore keep an entry for a file that has already been deleted.  ### Expected behavior  I would expect adding or removing B to preserve pending events for A. If continuity cannot be guaranteed, I would expect a way for the application to determine when A needs to be rescanned.  ### Steps to reproduce  At commit `3e5e4d4`, extract the attached `reconfigure_probe.rs` into `crates/lib/examples/`. From the repository root, I ran:  ```sh cargo run --locked -p watchexec --example reconfigure_probe -- wx "$PWD" "$PWD" ```  The probe creates two temporary directories under the supplied parents and waits until both watchers have received a marker event in A. It then creates and deletes 80 fil
+
 - **Issue #1131** (2026-10-05): **Watching "jj log" with "less" as pager shows no output without "--wrap-process=none"**
   *Symptoms*: ### Watchexec version  watchexec 2.7.3 (2026-09-30) +pid1  ### OS and version (if applicable)  Debian 13.7 (aka. Trixie, slim)  ### Problem you're having  ## Setup  Start with a git repo and JJ (the Jujutsu VCS tool) installed. To set up something minimal and repeatable, I did this in a Debian/Rust container with:  ```console $ podman run --rmi --rm -it docker.io/rust:1.98.1-slim-trixie ```  Then I ran the following setup commands:  ```bash export DEBIAN_FRONTEND=noninteractive apt-get update -y -q apt-get -y -q --no-install-recommends install git less  cargo install --locked jj-cli watchexec-cli  mkdir ~/watchexec-test cd ~/watchexec-test jj git clone https://github.com/watchexec/watchexec.git . ```  ## Repro  (The attached log file starts from here and is just console output, not via `--log-file`, because there were multiple commands. I'd usually use `--clear --quiet` but have omitted those to keep the output.)  In the repository directory, if I do:  ```console $ watchexec -vvv --restart --wrap-process=none --shell=none --watch=.jj/repo --watch=. jj log ```  ...I see the `jj log` output as expected.  If I do:  ```console $ watchexec -vvv --restart --shell=none --watch=.jj/repo --watch=. jj log ```  There is no log output, and using <kbd>CTRL</kbd>-<kbd>C</kbd> to stop watching uses the 10s delay.  If I disable the pager in JJ, I see the output again:  ```console $ watchexec -vvv --restart --shell=none --watch=.jj/repo --watch=. jj log --no-pager ```  It might just be that c
-
-- **Issue #1113** (2026-09-15): **v2.6.1+ Windows Issue: No such file or directory (os error 2)**
-  *Symptoms*: **What used to happen** ` watchexec -w [folder] ...` worked without any issue.  **What happens now** ` watchexec -w [folder] ...` no longer works when called out of ~. (calling from ~/Downloads, ~/Documents, and their children don't work, but it seems they can be pointed at from ~)  **Details** - Latest version that worked: 2.5.1 - Earliest version that doesn't: 2.6.1 (corporate proxy doesn't let me install 2.6.0 through Scoop, but if needed, I could try to bypass it by a normal download here) - OS: Windows 11 Professional 25H2 - A debug log with `-vvv --log-file`:  There is no debug output. ``` ❯ eza -D Microsoft.WindowsTerminal_1.23.13503.0_x64 [...]  Javadam  RapidEEx64 [...]  Zotero-bib  ❯ watchexec.exe -w .\Javadam\ echo "boop" -vvv --log-file stuff.log Error:   × Le fichier spécifié est introuvable. (os error 2)  ❌1 ❯ cat stuff.log Get-Content: Cannot find path 'C:\Users\user\Downloads\stuff.log' because it does not exist. ```  Seems to be a sister issue to #765, but it seems like it was fixed in v2.7, not v2.6...
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1109,429 +1186,132 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e2c9ce7` (2026-11-13)
-**Commit Message**: fix(cli): trim the extensions given to --exts
+### Incident Patch 1: `7371c48b` (2026-12-02)
+**Commit Message**: test(cli): use a controlling terminal for the initial events fixture
 
-`--exts` is split on commas only, so `-e "rs, txt"` filtered on "rs"
-and " txt", and changes to .txt files were silently ignored. A trailing
-comma also added an empty extension that no file has.
+A wrapped command can cause EOF on macOS if the test's PTY has no
+controlling process. Give watchexec a controlling terminal, read shutdown
+output, and close interactive input after cooked mode is restored.
 
-Trim each extension and drop the empty ones before stripping the
-leading dot.
+AI assistance: OpenAI Codex.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/cli/src/filterer.rs` (modified, +59/-5)
+**File**: `crates/cli/integration/initial-events-clear-unix.sh` (modified, +48/-14)
 ```diff
-@@ -129,11 +129,7 @@ impl WatchexecFilterer {
- 				.map(|f| (f.to_owned(), Some(workdir.clone()))),
- 		);
+@@ -5,6 +5,7 @@ set -euo pipefail
+ export WATCHEXEC_BIN=${WATCHEXEC_BIN:-watchexec}
+ python3 - <<'PY'
+ import errno
++import fcntl
+ import os
+ import pty
+ import re
+@@ -19,6 +20,10 @@ from pathlib import Path
+ clear_sequence = re.compile(rb"\x1b\[(?:2|3)J|\x1bc")
  
--		let exts = args
--			.filtering
--			.filter_extensions
--			.iter()
--			.map(|e| OsString::from(e.strip_prefix('.').unwrap_or(e)));
-+		let exts = extensions_to_filter(&args.filtering.filter_extensions);
  
- 		info!("initialising Globset filterer");
- 		Ok(Arc::new(Self {
-@@ -157,6 +153,19 @@ impl WatchexecFilterer {
- 	}
- }
++def set_controlling_terminal():
++    fcntl.ioctl(0, termios.TIOCSCTTY, 0)
++
++
+ def check(clear_mode, startup_signal=False, interactive_start=False):
+     with tempfile.TemporaryDirectory() as fixture:
+         watched = Path(fixture)
+@@ -50,6 +55,8 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
+                  "--color=never", *extra, "-n", "--", "sh", "-c", "sleep 2"],
+                 stdin=slave, stdout=slave, stderr=slave,
+                 env=environment,
++                # macOS can report EOF after the wrapped command exits if the PTY has no controlling process.
++                start_new_session=True, preexec_fn=set_controlling_terminal,
+             )
+         except BaseException:
+             os.close(master)
+@@ -60,6 +67,16 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
+         selector = selectors.DefaultSelector()
+         selector.register(master, selectors.EVENT_READ)
  
-+/// The extensions given to `--exts`, without their leading dot. The option is split on commas
-+/// only, so `-e "rs, txt"` gives " txt": trim it, and drop the empty entries that a trailing comma
-+/// leaves, as no file has an empty extension.
-+fn extensions_to_filter(extensions: &[String]) -> Vec<OsString> {
-+	extensions
-+		.iter()
-+		.map(|e| e.trim())
-+		.map(|e| e.strip_prefix('.').unwrap_or(e))
-+		.filter(|e| !e.is_empty())
-+		.map(OsString::from)
-+		.collect()
-+}
++        def read_output():
++            try:
++                chunk = os.read(master, 65536)
++            except OSError as error:
++                if error.errno != errno.EIO:
++                    raise
++                return False
++            output.extend(chunk)
++            return bool(chunk)
 +
- async fn read_filter_file(path: &Path) -> Result<Vec<(String, Option<PathBuf>)>> {
- 	let _span = trace_span!("loading filter file", ?path).entered();
+         def read_until(condition, stage, probe_marker=False):
+             deadline = time.monotonic() + 10
+             while not condition():
+@@ -69,14 +86,8 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
+                     ready_marker.write_text("ready")
+                 if not selector.select(min(remaining, .05) if probe_marker else remaining):
+                     continue
+-                try:
+-                    chunk = os.read(master, 65536)
+-                except OSError as error:
+-                    if error.errno != errno.EIO:
+-                        raise
+-                    chunk = b""
+-                assert chunk, f"PTY closed at {stage}: {output!r}"
+-                output.extend(chunk)
++                readable = read_output()
++                assert readable, f"PTY closed at {stage}: {output!r}"
  
-@@ -194,6 +203,51 @@ mod tests {
- 	use super::*;
- 	use watchexec_events::FileType;
- 
-+	#[test]
-+	fn extensions_are_trimmed_and_empty_ones_dropped() {
-+		let extensions = ["rs", " txt", ".md ", "", " ", "tar.gz"]
-+			.map(String::from)
-+			.to_vec();
-+		assert_eq!(
-+			extensions_to_filter(&extensions),
-+			["rs", "txt", "md", "tar.gz"].map(OsString::from)
-+		);
-+	}
-+
-+	#[tokio::test]
-+	async fn an_extension_after_a_comma_and_a_space_still_matches() {
-+		let origin = dunce::canonicalize(".").unwrap();
-+		// `-e "rs, txt"` is split on the comma only
-+		let extensions = ["rs", " txt"].map(String::from).to_vec();
-+		let filterer = GlobsetFilterer::new(
-+			&origin,
-+			Vec::<(String, Option<PathBuf>)>::new(),
-+			Vec::<(String, Option<PathBuf>)>::new(),
-+			Vec::<PathBuf>::new(),
-+			Vec::<ignore_files::IgnoreFile>::new(),
-+			extensions_to_filter(&extensions),
-+		)
-+		.await
-+		.unwrap();
-+		let event = |name: &str| Event {
-+			tags: vec![Tag::Path {
-+				path: origin.join(name),
-+				file_type: Some(FileType::File),
-+			}],
-+			metadata: Default::default(),
-+		};
-+
-+		assert!(filterer
-+			.check_event(&event("notes.txt"), Priority::Normal)
-+			.unwrap());
-+		assert!(filterer
-+			.check_event(&event("main.rs"), Priority::Normal)
-+			.unwrap());
-+		assert!(!filterer
-+			.check_event(&event("image.png"), Priority::Normal)
-+			.unwrap());
-+	}
-+
- 	#[tokio::test]
- 	async fn normalised_watch_root_whitelist_overrides_event_ignore() {
- 		let origin = dunce::canonicalize(".").unwrap();
-```
-
----
-
-### Incident Patch 2: `c3fbfe64` (2026-11-21)
-**Commit Message**: fix: make events on watched directory roots still match filters (#1182)
-
-Regression introduced in 2.7.0
-
-**File**: `crates/filterer/globset/src/lib.rs` (modified, +78/-60)
-```diff
-@@ -64,6 +64,8 @@ impl GlobsetFilterer {
- 	/// empty, only the ignore list will be used. If both lists are empty, the filter always passes.
- 	/// Whitelist is used to automatically accept files even if they would be filtered out
- 	/// otherwise. It is passed as an absolute path to the file that should not be filtered.
-+	/// Events for a whitelisted directory bypass ignores, but must still match the filters and
-+	/// extensions.
- 	///
- 	/// Ignores and filters are passed as a tuple of the glob pattern as a string and an optional
- 	/// path of the folder the pattern should apply in (e.g. the folder a gitignore file is in).
-@@ -177,6 +179,66 @@ impl GlobsetFilterer {
- 
- 		self.ignores.matched(path, is_dir).is_ignore()
- 	}
-+
-+	/// Return whether a path matches the positive filters and extensions.
-+	///
-+	/// Passes when neither are configured.
-+	fn matches_filters(&self, path: &Path, is_dir: bool) -> bool {
-+		let mut filtered = false;
-+		if self.filters.num_ignores() > 0 {
-+			trace!("running through glob filters");
-+			filtered = true;
-+
-+			if self.filters.matched(path, is_dir).is_ignore() {
-+				trace!("allowed by globset filters");
-+				return true;
-+			}
-+
-+			// Watchexec 1.x bug, TODO remove at 2.0
-+			#[cfg(unix)]
-+			if let Ok(based) = path.strip_prefix(&self.origin) {
-+				let rebased = {
-+					use std::path::MAIN_SEPARATOR;
-+					let mut b = self.origin.clone().into_os_string();
-+					b.push(PathBuf::from(String::from(MAIN_SEPARATOR)));
-+					b.push(PathBuf::from(String::from(MAIN_SEPARATOR)));
-+					b.push(based.as_os_str());
-+					b
-+				};
-+
-+				trace!(?rebased, "testing on rebased path, 1.x bug compat (#258)");
-+				if self.filters.matched(rebased, is_dir).is_ignore() {
-+					trace!("allowed by globset filters, 1.x bug compat (#258)");
-+					return true;
-+				}
-+			}
-+		}
-+
-+		if !self.extensions.is_empty() {
-+			trace!("running through extension filters");
-+			filtered = true;
-+
-+			if is_dir {
-+				trace!("failed on extension check due to being a dir");
-+				return false;
-+			}
-+
-+			if let Some(ext) = path.extension() {
-+				if self.extensions.iter().any(|e| e == ext) {
-+					trace!("allowed by extension filter");
-+					return true;
-+				}
-+			} else {
-+				trace!(
-+					?path,
-+					"failed on extension check due to having no extension"
-+				);
-+				return false;
-+			}
-+		}
-+
-+		!filtered
-+	}
- }
- 
- impl Filterer for GlobsetFilterer {
-@@ -221,13 +283,22 @@ impl Filterer for GlobsetFilterer {
- 
- 		{
- 			trace!("checking internal whitelist");
--			// Ideally check path equality backwards for better perf
--			// There could be long matching prefixes so we will exit late
--			if !self.whitelist.is_empty()
--				&& event.paths().any(|(path, _)| self.whitelist.contains(path))
-+			for (path, file_type) in event
-+				.paths()
-+				.filter(|(path, _)| self.whitelist.contains(*path))
- 			{
--				trace!("internal whitelist filterer matched (success)");
--				return Ok(true);
-+				if !matches!(file_type, Some(FileType::Dir)) {
-+					trace!("internal whitelist filterer matched (success)");
-+					return Ok(true);
-+				}
-+
-+				// A whitelisted directory (an exact watch root) bypasses ignores only. It must
-+				// still match the positive filters and extensions, or every event reported on
-+				// the root itself (such as an FSEvents rescan) would pass a filter like `dir/**`.
-+				if self.matches_filters(path, true) {
-+					trace!("internal whitelist matched directory allowed by filters (success)");
-+					return Ok(true);
-+				}
- 			}
- 		}
- 
-@@ -257,60 +328,7 @@ impl Filterer for GlobsetFilterer {
- 					return false;
- 				}
- 
--				let mut filtered = false;
--				if self.filters.num_ignores() > 0 {
--					trace!("running through glob filters");
--					filtered = true;
--
--					if self.filters.matched(path, is_dir).is_ignore() {
--						trace!("allowed by globset filters");
--						return true;
--					}
--
--					// Watchexec 1.x bug, TODO remove at 2.0
--					#[cfg(unix)]
--					if let Ok(based) = path.strip_prefix(&self.origin) {
--						let rebased = {
--							use std::path::MAIN_SEPARATOR;
--							let mut b = self.origin.clone().into_os_string();
--							b.push(PathBuf::from(String::from(MAIN_SEPARATOR)));
--							b.push(PathBuf::from(String::from(MAIN_SEPARATOR)));
--							b.push(based.as_os_str());
--							b
--						};
--
--						trace!(?rebased, "testing on rebased path, 1.x bug compat (#258)");
--						if self.filters.matched(rebased, is_dir).is_ignore() {
--							trace!("allowed by globset filters, 1.x bug compat (#258)");
--							return true;
--						}
--					}
--				}
--
--				if !self.extensions.is_empty() {
--					trace!("running through extension filters");
--					filtered = true;
--
--					if is_dir {
--						trace!("failed on extension check due to being a dir");
--						return false;
--					}
--
--					if let Some(ext) = path.extension() {
--						if self.extensions.iter().any(|e| e == ext) {
--							trace!("allowed by extension filter");
--							return true;
--						}
--					} else {
--						trace!(
--							?path,
--							"failed 
-```
-
-**File**: `crates/filterer/globset/tests/filtering.rs` (modified, +42/-0)
-```diff
-@@ -922,6 +922,48 @@ async fn whitelist_overrides_ignore() {
- 	filterer.dir_doesnt_pass("raw/prunes");
- }
- 
-+#[tokio::test]
-+async fn whitelisted_dir_still_obeys_filters() {
-+	let origin = std::fs::canonicalize(".").unwrap();
-+	let root = origin.join("crates").display().to_string();
-+	let filterer = filt(&["crates/**"], &[], &[&root], &[], &[]).await;
-+
-+	// Events on the watched root itself, e.g. an FSEvents rescan or an mtime change, don't
-+	// match `crates/**`.
-+	filterer.dir_doesnt_pass("crates");
-+	filterer.file_does_pass("crates/a/lib.rs");
-+}
-+
-+#[tokio::test]
-+async fn whitelisted_dir_still_obeys_extensions() {
-+	let origin = std::fs::canonicalize(".").unwrap();
-+	let root = origin.join("crates").display().to_string();
-+	let filterer = filt(&[], &[], &[&root], &["rs"], &[]).await;
-+
-+	filterer.dir_doesnt_pass("crates");
-+	filterer.file_does_pass("crates/a/lib.rs");
-+}
-+
-+#[tokio::test]
-+async fn whitelisted_dir_matching_filters_overrides_ignore() {
-+	let origin = std::fs::canonicalize(".").unwrap();
-+	let root = origin.join("prunes").display().to_string();
-+	let filterer = filt(&["prunes"], &["**/prunes"], &[&root], &[], &[]).await;
-+
-+	filterer.dir_does_pass("prunes");
-+	filterer.dir_doesnt_pass("apples/prunes");
-+}
-+
-+#[tokio::test]
-+async fn whitelisted_file_bypasses_filters() {
-+	let origin = std::fs::canonicalize(".").unwrap();
-+	let file = origin.join("Cargo.toml").display().to_string();
-+	let filterer = filt(&["crates/**"], &[], &[&file], &["rs"], &[]).await;
-+
-+	filterer.file_does_pass("Cargo.toml");
-+	filterer.file_doesnt_pass("Cargo.lock");
-+}
-+
- #[tokio::test]
- async fn whitelist_overrides_ignore_files() {
- 	let mut ignore_file = tempfile::NamedTempFile::new().unwrap();
-```
-
----
-
-### Incident Patch 3: `3e5e4d4a` (2026-11-21)
-**Commit Message**: fix(cli): trim the extensions given to --exts (#1180)
-
-**File**: `crates/cli/src/filterer.rs` (modified, +59/-5)
-```diff
-@@ -129,11 +129,7 @@ impl WatchexecFilterer {
- 				.map(|f| (f.to_owned(), Some(workdir.clone()))),
- 		);
- 
--		let exts = args
--			.filtering
--			.filter_extensions
--			.iter()
--			.map(|e| OsString::from(e.strip_prefix('.').unwrap_or(e)));
-+		let exts = extensions_to_filter(&args.filtering.filter_extensions);
- 
- 		info!("initialising Globset filterer");
- 		Ok(Arc::new(Self {
-@@ -157,6 +153,19 @@ impl WatchexecFilterer {
- 	}
- }
- 
-+/// The extensions given to `--exts`, without their leading dot. The option is split on commas
-+/// only, so `-e "rs, txt"` gives " txt": trim it. Empty entries, such as the one a trailing comma
-+/// leaves, are dropped: matching files whose name ends with a dot (`file.`) is not supported.
-+fn extensions_to_filter(extensions: &[String]) -> Vec<OsString> {
-+	extensions
-+		.iter()
-+		.map(|e| e.trim())
-+		.map(|e| e.strip_prefix('.').unwrap_or(e))
-+		.filter(|e| !e.is_empty())
-+		.map(OsString::from)
-+		.collect()
-+}
-+
- async fn read_filter_file(path: &Path) -> Result<Vec<(String, Option<PathBuf>)>> {
- 	let _span = trace_span!("loading filter file", ?path).entered();
- 
-@@ -194,6 +203,51 @@ mod tests {
- 	use super::*;
- 	use watchexec_events::FileType;
- 
-+	#[test]
-+	fn extensions_are_trimmed_and_empty_ones_dropped() {
-+		let extensions = ["rs", " txt", ".md ", "", " ", "tar.gz"]
-+			.map(String::from)
-+			.to_vec();
-+		assert_eq!(
-+			extensions_to_filter(&extensions),
-+			["rs", "txt", "md", "tar.gz"].map(OsString::from)
-+		);
-+	}
-+
-+	#[tokio::test]
-+	async fn an_extension_after_a_comma_and_a_space_still_matches() {
-+		let origin = dunce::canonicalize(".").unwrap();
-+		// `-e "rs, txt"` is split on the comma only
-+		let extensions = ["rs", " txt"].map(String::from).to_vec();
-+		let filterer = GlobsetFilterer::new(
-+			&origin,
-+			Vec::<(String, Option<PathBuf>)>::new(),
-+			Vec::<(String, Option<PathBuf>)>::new(),
-+			Vec::<PathBuf>::new(),
-+			Vec::<ignore_files::IgnoreFile>::new(),
-+			extensions_to_filter(&extensions),
-+		)
-+		.await
-+		.unwrap();
-+		let event = |name: &str| Event {
-+			tags: vec![Tag::Path {
-+				path: origin.join(name),
-+				file_type: Some(FileType::File),
-+			}],
-+			metadata: Default::default(),
-+		};
-+
-+		assert!(filterer
-+			.check_event(&event("notes.txt"), Priority::Normal)
-+			.unwrap());
-+		assert!(filterer
-+			.check_event(&event("main.rs"), Priority::Normal)
-+			.unwrap());
-+		assert!(!filterer
-+			.check_event(&event("image.png"), Priority::Normal)
-+			.unwrap());
-+	}
-+
- 	#[tokio::test]
- 	async fn normalised_watch_root_whitelist_overrides_event_ignore() {
- 		let origin = dunce::canonicalize(".").unwrap();
+         def wait_for_run(count):
+             read_until(lambda: output.count(b"[Command was successful]") >= count,
+@@ -119,14 +130,37 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
+             assert str(existing).encode() not in second, "Initial path was replayed"
+         finally:
+             process.terminate()
++            deadline = time.monotonic() + 5
++            send_terminal_eof = interactive_start
+             try:
+-                process.wait(timeout=5)
++                # Keep draining shutdown logs while watchexec exits.
++                while process.poll() is None:
++                    remaining = deadline - time.monotonic()
++                    if remaining <= 0:
++                        break
++                    if selector.select(min(remaining, .05)) and not read_output():
++                        break
++                    if send_terminal_eof:
++                        # Once cooked mode is restored, release any pending stdin read.
++                        try:
++                            settings = termios.tcgetattr(master)
++                            if settings[3] & termios.ICANON:
++                                os.write(master, settings[6][termios.VEOF])
++                                send_terminal_eof = False
++                        except (OSError, termios.error) as error:
++                            if error.args[0] != errno.EIO:
++                                raise
++                            break
++                process.wait(timeout=max(0, deadline - time.monotonic()))
+             except subprocess.TimeoutExpired:
+-                process.kill()
+-                process.wait(timeout=5)
+-            selector.close()
+-            os.close(master)
+-        assert process.returncode == 0, process.returncode
++                pass
++            finally:
++                if process.poll() is None:
++                    process.kill()
++                    process.wait(timeout=5)
++                selector.close()
++                os.close(master)
++        assert process.returncode == 0, f"watchexec exited with {process.returncode}: {output!r}"
+         case = f"{clear_mode} with delayed startup and signal" if startup_signal else clear_mode
+         if interactive_start:
+             case = f"{clear_mode} with postponed interactive first start"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1187** (2026-12-01): docs(lib): describe event delivery during watch changes (@Boulea7)
+- **PR #1184** (closed): chore(deps): bump taiki-e/install-action from 2.87.22 to 2.90.5 (@dependabot[bot])
 - **PR #1183** (2026-11-21): Fix allowlist gitignores at any level (@noc7c9)
 - **PR #1182** (2026-11-21): fix: make events on watched directory roots still match filters (@akesson)
 - **PR #1180** (2026-11-21): fix(cli): trim the extensions given to --exts (@HarpeLm)
 - **PR #1178** (closed): chore(deps): bump taiki-e/install-action from 2.87.22 to 2.90.3 (@dependabot[bot])
-- **PR #1177** (closed): chore(deps): bump taiki-e/install-action from 2.87.22 to 2.90.0 (@dependabot[bot])
-- **PR #1169** (closed): chore(deps): bump taiki-e/install-action from 2.87.22 to 2.88.1 (@dependabot[bot])
 
 ---
 
@@ -1551,69 +1331,73 @@ Regression introduced in 2.7.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): trim the extensions given to --exts
+## X. test(cli): use a controlling terminal for the initial events fixture
 
 **RULE**:
-When implementing operations in `crates/cli/src/filterer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/integration/initial-events-clear-unix.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e2c9ce7`: cli): trim the extensions given to --exts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7371c48b`: test(cli): use a controlling terminal for the initial events fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/filterer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/integration/initial-events-clear-unix.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-		let exts = extensions_to_filter(&args.filtering.filter_extensions);
-/// The extensions given to `--exts`, without their leading dot. The option is split on commas
-/// only, so `-e "rs, txt"` gives " txt": trim it, and drop the empty entries that a trailing comma
-/// leaves, as no file has an empty extension.
-fn extensions_to_filter(extensions: &[String]) -> Vec<OsString> {
-	extensions
-		.iter()
-		.map(|e| e.trim())
-		.map(|e| e.strip_prefix('.').unwrap_or(e))
-		.filter(|e| !e.is_empty())
-		.map(OsString::from)
-		.collect()
-}
+import fcntl
+def set_controlling_terminal():
+    fcntl.ioctl(0, termios.TIOCSCTTY, 0)
 
-	#[test]
-	fn extensions_are_trimmed_and_empty_ones_dropped() {
-		let extensions = ["rs", " txt", ".md ", "", " ", "tar.gz"]
-			.map(String::from)
-			.to_vec();
-		assert_eq!(
-			extensions_to_filter(&extensions),
-			["rs", "txt", "md", "tar.gz"].map(OsString::from)
-		);
-	}
 
-	#[tokio::test]
-	async fn an_extension_after_a_comma_and_a_space_still_matches() {
-		let origin = dunce::canonicalize(".").unwrap();
-		// `-e "rs, txt"` is split on the comma only
-		let extensions = ["rs", " txt"].map(String::from).to_vec();
-		let filterer = GlobsetFilterer::new(
-			&origin,
-			Vec::<(String, Option<PathBuf>)>::new(),
-			Vec::<(String, Option<PathBuf>)>::new(),
-			Vec::<Pa
+                # macOS can report EOF after the wrapped command exits if the PTY has no controlling process.
+                start_new_session=True, preexec_fn=set_controlling_terminal,
+        def read_output():
+            try:
+                chunk = os.read(master, 65536)
+            except OSError as error:
+                if error.errno != errno.EIO:
+                    raise
+                return False
+            output.extend(chunk)
+            return bool(chunk)
+
+                readable = read_output()
+                assert readable, f"PTY closed at {stage}: {output!r}"
+            deadline = time.monotonic() + 5
+            send_terminal_eof = interactive_start
+                # Keep draining shutdown logs while watchexec exits.
+                while process.poll() is None:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        break
+                    if selector.select(min(remaining, .05)) and not read_output():
+                        break
+                    if send_terminal_eof:
+                        # On
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-		let exts = args
-			.filtering
-			.filter_extensions
-			.iter()
-			.map(|e| OsString::from(e.strip_prefix('.').unwrap_or(e)));
+                try:
+                    chunk = os.read(master, 65536)
+                except OSError as error:
+                    if error.errno != errno.EIO:
+                        raise
+                    chunk = b""
+                assert chunk, f"PTY closed at {stage}: {output!r}"
+                output.extend(chunk)
+                process.wait(timeout=5)
+                process.kill()
+                process.wait(timeout=5)
+            selector.close()
+            os.close(master)
+        assert process.returncode == 0, process.returncode
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e2c9ce7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7371c48b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

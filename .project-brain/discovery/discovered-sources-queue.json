@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T16:05:09.252Z",
+  "updated_at": "2026-12-02T16:35:39.077Z",
   "stats": {
-    "total_discovered": 13041,
+    "total_discovered": 13042,
     "approved_pending_harvest": 12383,
     "harvested_count": 0,
-    "rejected_count": 658,
+    "rejected_count": 659,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12425,
+      "COMMUNITY_AND_EXPERT": 12426,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -282326,6 +282326,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
         "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-AFA1FD6ACD18": {
+      "id": "SRC-AFA1FD6ACD18",
+      "url": "http://127.0.0.1:1222/metrics",
+      "title": "http://127.0.0.1:1222/metrics",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T16:35:39.077Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
+        "fileName": "risingwavelabs-risingwave-learnings.md"
       }
     }
   }

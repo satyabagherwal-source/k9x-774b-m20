@@ -15406,3 +15406,5 @@
 | `CYCLE-20261202-H7EJ` | `2026-12-02T16:05:02.779Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11804` | Yes (`a5e51a69...`) |
 | `CYCLE-20261202-7QBY` | `2026-12-02T16:25:40.366Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11805` | Yes (`f455db34...`) |
 | `CYCLE-20261202-7S19` | `2026-12-02T16:25:42.573Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11806` | Yes (`7e5a32d3...`) |
+| `CYCLE-20261202-K6GG` | `2026-12-02T16:35:21.136Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11807` | Yes (`362875d2...`) |
+| `CYCLE-20261202-KGHZ` | `2026-12-02T16:35:34.151Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11808` | Yes (`bcc1d1b3...`) |

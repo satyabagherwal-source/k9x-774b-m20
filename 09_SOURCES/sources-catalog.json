@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "3e5e4d4a",
+    "sourceVersion": "29a833d4",
     "license": "Apache-2.0",
-    "contentHash": "ab79c0af4b8083275d9a9b35d971f85cc9fe3429af433995706485a8f3b32eb7",
-    "lastHarvestedAt": "2026-11-21T13:53:31.500Z",
+    "contentHash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
+    "lastHarvestedAt": "2026-12-02T16:35:21.141Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "412e625e",
+    "sourceVersion": "d4ef4ca7",
     "license": "Apache-2.0",
-    "contentHash": "b80653b68e1fc58787d78265ff292016ba3d32f3c9e7c7d3f62e726cf3ebfb7a",
-    "lastHarvestedAt": "2026-12-01T20:09:51.879Z",
+    "contentHash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
+    "lastHarvestedAt": "2026-12-02T16:35:34.156Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {

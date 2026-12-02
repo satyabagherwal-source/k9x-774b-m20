@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T16:25:46.799Z",
-    "lastVerified": "2026-12-02T16:25:46.799Z",
+    "lastChecked": "2026-12-02T16:35:37.564Z",
+    "lastVerified": "2026-12-02T16:35:37.564Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T15:55:31.808Z",
-    "lastVerified": "2026-12-02T15:55:31.808Z",
+    "lastChecked": "2026-12-02T16:35:28.511Z",
+    "lastVerified": "2026-12-02T16:35:28.511Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -595,9 +595,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-02T11:45:41.362Z",
+    "lastChecked": "2026-12-02T16:35:23.501Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-02T11:45:41.362Z"
+    "lastVerified": "2026-12-02T16:35:23.501Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1518,11 +1518,21 @@
     "lastVerified": "2026-12-02T09:53:35.098Z"
   },
   "watchexec-watchexec": {
-    "name": "watchexec",
+    "name": "watchexec/watchexec",
     "officialUrl": "https://github.com/watchexec/watchexec",
-    "lastChecked": "2026-12-01T14:06:03.025Z",
-    "revisionIdentifier": "3e5e4d4a",
-    "lastVerified": "2026-12-01T14:06:03.025Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T16:35:19.677Z",
+    "lastVerified": "2026-12-02T16:35:19.677Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-watchexec-watchexec",
+    "contentHash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -3781,12 +3791,12 @@
     "officialUrl": "https://github.com/risingwavelabs/risingwave",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T20:09:50.531Z",
-    "lastVerified": "2026-12-01T20:09:50.531Z",
+    "lastChecked": "2026-12-02T16:35:32.868Z",
+    "lastVerified": "2026-12-02T16:35:32.868Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "b80653b68e1fc58787d78265ff292016ba3d32f3c9e7c7d3f62e726cf3ebfb7a",
+    "contentHash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -4202,9 +4212,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-01T21:34:09.185Z",
+    "lastChecked": "2026-12-02T16:35:20.848Z",
     "revisionIdentifier": "8b1be250",
-    "lastVerified": "2026-12-01T21:34:09.185Z"
+    "lastVerified": "2026-12-02T16:35:20.848Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -8909,5 +8919,19 @@
     "lastChecked": "2026-12-02T16:25:28.304Z",
     "revisionIdentifier": "2209b0fd",
     "lastVerified": "2026-12-02T16:25:28.304Z"
+  },
+  "lokoe-mehdi-scouter": {
+    "name": "scouter",
+    "officialUrl": "https://github.com/lokoe-mehdi/scouter",
+    "lastChecked": "2026-12-02T16:35:15.879Z",
+    "revisionIdentifier": "e8edc3c5",
+    "lastVerified": "2026-12-02T16:35:15.879Z"
+  },
+  "buresdv-cork": {
+    "name": "Cork",
+    "officialUrl": "https://github.com/buresdv/Cork",
+    "lastChecked": "2026-12-02T16:35:18.381Z",
+    "revisionIdentifier": "e20ffaec",
+    "lastVerified": "2026-12-02T16:35:18.381Z"
   }
 }

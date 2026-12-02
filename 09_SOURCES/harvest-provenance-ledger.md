@@ -15439,3 +15439,5 @@ Every entry in this ledger must capture:
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `c1c707c6` | Multi-dimensional audit evidence | 2026-12-02T16:05:02.785Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `e2fa405d` | Multi-dimensional audit evidence | 2026-12-02T16:25:40.372Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `385726c1` | Multi-dimensional audit evidence | 2026-12-02T16:25:42.579Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `29a833d4` | Multi-dimensional audit evidence | 2026-12-02T16:35:21.141Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `d4ef4ca7` | Multi-dimensional audit evidence | 2026-12-02T16:35:34.156Z |

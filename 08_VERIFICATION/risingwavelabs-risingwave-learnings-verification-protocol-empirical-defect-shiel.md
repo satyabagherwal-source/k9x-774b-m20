@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T20:09:58.768Z",
+  "timestamp": "2026-12-02T16:35:39.225Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T20:09:58.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T16:35:39.225Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `412e625e`  
+> **Source Version**: `d4ef4ca7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T20:09:50.536Z  
+> **Timestamp**: 2026-12-02T16:35:32.873Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:09:50.531Z  
+> **Harvest Timestamp**: 2026-12-02T16:35:32.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9436 stars
+- **Stars / Engagement**: 9437 stars
 
 ---
 
@@ -1102,746 +1102,686 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `412e625e` (2026-12-01)
-**Commit Message**: fix(cdc): enforce cross-system ordering for CDC keys (#26444)
+### Incident Patch 1: `55d9ead3` (2026-12-02)
+**Commit Message**: fix(source): stop reporting successful NATS JetStream acks as failures (#27740)
 
-**File**: `Cargo.lock` (modified, +1/-0)
+Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/source_inline/nats/operation.py` (modified, +52/-1)
 ```diff
-@@ -13589,6 +13589,7 @@ dependencies = [
-  "moka",
-  "mongodb",
-  "mysql_async",
-+ "mysql_common",
-  "nexmark",
-  "num-bigint 0.4.6",
-  "opendal",
+@@ -2,11 +2,14 @@
+ import time
+ import json
+ import os
++import re
++import urllib.request
+ from nats.aio.client import Client as NATS
+ from nats.js.api import StreamConfig
+ import psycopg2
+ 
+ NATS_SERVER = os.environ.get("NATS_SERVER_URL", os.environ.get("RISEDEV_NATS_SERVER_URL", "nats://nats-server:4222"))
++COMPUTE_METRICS_URL = os.environ.get("RW_COMPUTE_METRICS_URL", "http://127.0.0.1:1222/metrics")
+ 
+ async def create_stream(stream_name: str, subjects: str):
+     # Create a NATS client
+@@ -114,6 +117,49 @@ async def ensure_all_ack(stream_name: str, consumer_name: str):
+         raise Exception(f"Consumer {consumer_name} on stream {stream_name} has {consumer.num_pending} pending messages")
+     await nc.close()
+ 
++
++METRIC_LINE = re.compile(r'^(\w+)\{(.*)\}\s+(\S+)$')
++METRIC_LABEL = re.compile(r'(\w+)="((?:[^"\\]|\\.)*)"')
++
++
++def read_ack_metrics(metrics: str, source_name: str):
++    """Return the NATS JetStream ack success count and failure counts by error type of one source."""
++    success = 0.0
++    failures = {}
++    for line in metrics.splitlines():
++        match = METRIC_LINE.match(line)
++        if not match:
++            continue
++        name, labels, value = match.groups()
++        labels = dict(METRIC_LABEL.findall(labels))
++        if labels.get("source_name") != source_name or labels.get("connector_type") != "nats_jetstream":
++            continue
++        if name == "source_connector_ack_success_count":
++            success += float(value)
++        elif name == "source_connector_ack_failure_count":
++            error_type = labels.get("error_type")
++            failures[error_type] = failures.get(error_type, 0.0) + float(value)
++    return success, failures
++
++
++def validate_ack_metrics(source_name: str, timeout_secs: int = 60):
++    """Check that acks of a source are reported as successes and never as failures."""
++    deadline = time.time() + timeout_secs
++    while True:
++        with urllib.request.urlopen(COMPUTE_METRICS_URL, timeout=5) as response:
++            metrics = response.read().decode()
++        success, failures = read_ack_metrics(metrics, source_name)
++        failures = {error_type: count for error_type, count in failures.items() if count > 0}
++        print(f"Acks of {source_name}: success={success}, failures={failures}")
++        if failures:
++            raise Exception(f"NATS JetStream acks of {source_name} were counted as failures: {failures}")
++        if success > 0:
++            return
++        if time.time() >= deadline:
++            raise Exception(f"No successful NATS JetStream ack of {source_name} within {timeout_secs}s")
++        time.sleep(1)
++
++
+ if __name__ == "__main__":
+     import sys
+     if len(sys.argv) < 2:
+@@ -148,7 +194,12 @@ async def ensure_all_ack(stream_name: str, consumer_name: str):
+         stream_name = sys.argv[2]
+         consumer_name = sys.argv[3]
+         asyncio.run(ensure_all_ack(stream_name, consumer_name))
++    elif command == "validate_ack_metrics":
++        if len(sys.argv) != 3:
++            print("Error: Source name is required")
++            sys.exit(1)
++        validate_ack_metrics(sys.argv[2])
+     else:
+         print(f"Unknown command: {command}")
+-        print("Supported commands: create_stream, produce_stream, produce_stream_with_headers, validate_state, ensure_all_ack")
++        print("Supported commands: create_stream, produce_stream, produce_stream_with_headers, validate_state, ensure_all_ack, validate_ack_metrics")
+         sys.exit(1)
 ```
 
-**File**: `docs/dev/src/connector/intro.md` (modified, +34/-1)
+**File**: `e2e_test/source_inline/nats/test.slt.serial` (modified, +32/-0)
 ```diff
-@@ -279,4 +279,37 @@ and [#16514](https://github.com/risingwavelabs/risingwave/pull/16514) (Docker ba
- 3. Add environment variables you want to use in the `slt` tests in `src/risedevtool/src/risedev_env.rs`.
- 4. Write tests according to the style explained in the previous section.
+@@ -67,6 +67,38 @@ python3 e2e_test/source_inline/nats/operation.py validate_state "t_nats" 4
+ system ok
+ python3 e2e_test/source_inline/nats/operation.py ensure_all_ack "teststream" "demo1"
  
--<!-- That's all?? -->
-+### CDC primary-key ordering validation
++# test begin: explicit ack policy
++# Each message is acked on its own. Successful acks must be counted as successes,
++# not as failures (#27724).
 +
-+CDC snapshot/stream merging compares primary keys in RisingWave, so upstream snapshot
-+ordering must agree with RisingWave ordering. PostgreSQL, MySQL, and SQL Server readers
-+reject known incompatible key types or text collations. Unknown types are not rejected
-+solely because ordering equivalence has not been established; existing schema and type
-+decoding restrictions still apply.
++statement ok
++create table t_nats_explicit ( i int ) with (
++  connector = 'nats',
++  server_url='${RISEDEV_NATS_SERVER_URL}',
++  subject='testsubject',
++  connect_mode='plain',
++  consumer.durable_name = 'demo_explicit',
++  consumer.ack_policy = 'explicit',
++  stream='teststream',
++  consumer.max_ack_pending = '100000')
++format plain encode json;
 +
-+SQL Server alias types are checked using their underlying system type and the column's
-+collation. Column names are resolved by SQL Server's catalog collation, so identifier
-+case/accent handling agrees with the snapshot query. PostgreSQL matching B-tree indexes
-+must provide `ASC NULLS LAST` for every leading primary-key column, either by a forward
-+scan of `ASC NULLS LAST` keys or a backward scan of `DESC NULLS FIRST` keys.
++query T retry 3 backoff 5s
++select count(*) >= 100 from t_nats_explicit;
++----
++t
 +
-+For PostgreSQL TEXT/VARCHAR keys, collation identity must match between the query and
-+the index, even when different collations have identical sorting behavior. Native libc
-+C/POSIX columns keep their collation, so an ordinary primary-key index in a default-C
-+database is sufficient. Columns with other locale rules still require explicit C
-+ordering and a matching index. Selection is per column, including composite keys;
-+existing explicit-C secondary indexes remain usable. The database provider is checked
-+before treating its default locale as bytewise (an ICU database's libc locale is not
-+its actual ordering).
++system ok
++python3 e2e_test/source_inline/nats/operation.py validate_ack_metrics "t_nats_explicit"
 +
-+A CDC table can opt out with `WITH (bypass_pk_order_validation = 'true')` (default:
-+`false`). This bypasses primary-key ordering checks, including PostgreSQL's encoding
-+and matching-index checks, and logs a warning. PostgreSQL TEXT/VARCHAR snapshot
-+expressions still use bytewise ordering: native libc C/POSIX column collations (including
-+a database default with those semantics), or explicit `COLLATE pg_catalog."C"` otherwise.
-+Connection, schema, and value decoding errors remain errors. The option applies to both serial snapshot readers and
-+parallel snapshot split generation/readers.
++system ok
++python3 e2e_test/source_inline/nats/operation.py ensure_all_ack "teststream" "demo_explicit"
 +
-+Bypassing validation does not make incompatible orders equivalent: snapshot/CDC merging
-+can produce incorrect results if the upstream key order differs. It also does not make
-+previously persisted snapshot positions compatible with a changed ordering contract.
++statement ok
++drop table t_nats_explicit;
++
++# test end
++
+ statement ok
+ alter table t_nats set PARALLELISM to 6;
+ 
 ```
 
-**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_cdc.slt.serial` (modified, +5/-1)
+**File**: `src/connector/src/source/mod.rs` (modified, +18/-8)
 ```diff
-@@ -244,12 +244,16 @@ sleep 5s
- statement ok
- DROP table shared_sqlserver_all_data_types;
+@@ -62,7 +62,6 @@ pub mod utils;
  
-+# SQL Server uniqueidentifier ordering differs from RisingWave's string ordering.
-+# This static UUID fixture tests decoding and snapshot ingestion without concurrent writes;
-+# explicitly bypass ordering validation to retain this compatibility coverage.
- statement ok
- CREATE TABLE test_pk_uuid (
-     "id" CHARACTER VARYING,
-     "NAME" CHARACTER VARYING,
-     PRIMARY KEY ("id")
--) from mssql_source table 'mydb.dbo.test_pk_uuid';
-+) with (bypass_pk_order_validation = 'true')
-+from mssql_source table 'mydb.dbo.test_pk_uuid';
+ mod util;
+ use std::collections::HashMap;
+-use std::future::IntoFuture;
+ use std::time::Duration;
  
- 
- statement ok
+ pub use base::{UPSTREAM_SOURCE_KEY, WEBHOOK_CONNECTOR, *};
+@@ -321,20 +320,31 @@ impl WaitCheckpointTask {
+                 reply_subjects_arrs,
+                 ref ack_policy,
+             ) => {
+-                const ACK_RPC_TIMEOUT: Duration = Duration::from_secs(30);
++                // Same as the JetStream context timeout that the old `context.publish` path used.
++                const ACK_RPC_TIMEOUT: Duration = Duration::from_secs(5);
+                 async fn ack(
+                     context: &JetStreamContext,
+                     reply_subject: String,
+                     source_id_label: &str,
+                     source_name: &str,
+                 ) {
+                     let fut = async {
+-                        let ack_future = context
+-                            .publish(reply_subject.clone(), "+ACK".into())
+-                            .await
+-                            .map_err(|e| e.to_report_string())?;
+-                        ack_future
+-                            .into_future()
++                        // Send the ack as a core NATS request, not `jetstream::Context::publish`.
++                        // The server confirms an ack with an empty reply, not a `PubAck`, so
++                        // waiting on a `PublishAckFuture` fails to parse it (see #20447). Any
++                        // reply means the ack was received.
++                        //
++                        // `timeout(None)` turns off the client's own request timeout (10 s by
++                        // default), so `ACK_RPC_TIMEOUT` is the only limit and a stuck ack is
++                        // counted as `Timeout`, not `Error`.
++                        context
++                            .client()
++                            .send_request(
++                                reply_subject.clone(),
++                                async_nats::Request::new()
++                                    .payload("+ACK".into())
++                                    .timeout(None),
++                            )
+                             .await
+                             .map_err(|e| e.to_report_string())?;
+                         Ok::<(), String>(())
 ```
 
-**File**: `e2e_test/source_legacy/cdc/cdc.share_stream.slt` (modified, +61/-0)
+---
+
+### Incident Patch 2: `d4ef4ca7` (2026-12-02)
+**Commit Message**: fix(connector): fill CDC additional columns from source metadata on delete events (#27705)
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Co-authored-by: xiaochong <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.1 <[REDACTED_EMAIL]>
+Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/source_inline/cdc/mysql/mysql_cdc_table_source_changelog.slt.serial` (modified, +19/-2)
 ```diff
-@@ -389,6 +389,20 @@ psql -c "
- CREATE SCHEMA parallelized_cdc;
- CREATE TABLE parallelized_cdc.parallelized_cdc_backfill_test (id INT PRIMARY KEY, name VARCHAR);
- insert into parallelized_cdc.parallelized_cdc_backfill_test values (1,11),(2,22),(3,33),(4,44),(5,55),(6,66),(7,77),(8,88),(9,99),(10,1010),(11,1111),(15,1515);
-+CREATE TABLE parallelized_cdc.text_pk_binary_ordering_test (
-+    id TEXT COLLATE \"en-x-icu\",
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+);
-+CREATE INDEX ON parallelized_cdc.text_pk_binary_ordering_test
-+    (id COLLATE \"C\", seq);
-+INSERT INTO parallelized_cdc.text_pk_binary_ordering_test VALUES
-+    ('B', 1, 'uppercase'),
-+    ('a', 2, 'lowercase'),
-+    ('z', 3, 'ascii'),
-+    ('é', 4, 'precomposed'),
-+    ('中', 5, 'cjk');
- "
+@@ -42,6 +42,9 @@ sleep 2s
  
  statement ok
-@@ -442,6 +456,53 @@ SELECT COUNT(*) FROM pg_parallelized_cdc_backfill_test_table_2
+ CREATE SOURCE ts_cl (*)
++INCLUDE timestamp AS commit_ts
++INCLUDE database_name AS db_name
++INCLUDE table_name AS tbl_name
+ WITH (snapshot = 'false')
+ FROM s_cl TABLE 'risedev.t_cl';
+ 
+@@ -74,11 +77,16 @@ statement ok
+ CREATE MATERIALIZED VIEW cl_on_cl AS
+ SELECT changelog_op, count(*) AS n FROM cl_full GROUP BY changelog_op;
+ 
++# Keeps the additional columns.
++statement ok
++CREATE MATERIALIZED VIEW cl_include AS
++WITH sub AS CHANGELOG FROM ts_cl SELECT id, commit_ts, db_name, tbl_name, changelog_op FROM sub;
++
+ # Every changelog job carries its own singleton CDC scan and CdcFilter.
+ query I
+ SELECT count(*)
+ FROM rw_fragments f JOIN rw_materialized_views m ON f.table_id = m.id
+-WHERE m.name IN ('cl_full', 'cl_nopk', 'cl_oponly', 'cl_filtered', 'cl_agg')
++WHERE m.name IN ('cl_full', 'cl_nopk', 'cl_oponly', 'cl_filtered', 'cl_agg', 'cl_include')
+   AND ('STREAM_CDC_SCAN' = ANY(f.flags) OR 'CDC_FILTER' = ANY(f.flags))
+   AND (f.parallelism <> 1 OR f.distribution_type <> 'SINGLE');
  ----
- 23
+@@ -133,6 +141,12 @@ SELECT changelog_op, n FROM cl_on_cl;
+ 1 5
+ 2 1
  
-+# A locale-aware PostgreSQL PK order differs from RisingWave's UTF-8 byte order.
-+# Serial pagination and parallel split generation/scans must nevertheless use the
-+# explicit C/binary contract.
-+statement ok
-+CREATE TABLE pg_text_pk_binary_ordering_serial (
-+    id TEXT,
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+)
-+WITH (
-+    snapshot.batch_size='2'
-+)
-+FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
-+
-+statement ok
-+CREATE TABLE pg_text_pk_binary_ordering_parallel (
-+    id TEXT,
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+)
-+WITH (
-+    backfill.num_rows_per_split='2',
-+    backfill.parallelism='3',
-+    backfill.as_even_splits='false'
-+)
-+FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
-+
-+query TIT retry 15 backoff 1s
-+SELECT id, seq, payload FROM pg_text_pk_binary_ordering_serial ORDER BY id, seq;
++# A DELETE still carries the additional columns.
++query ITTT retry 20 backoff 1s
++SELECT id, commit_ts IS NOT NULL, db_name, tbl_name FROM cl_include WHERE changelog_op = 2;
 +----
-+B 1 uppercase
-+a 2 lowercase
-+z 3 ascii
-+é 4 precomposed
-+中 5 cjk
++1 t risedev t_cl
 +
-+query TIT retry 15 backoff 1s
-+SELECT id, seq, payload FROM pg_text_pk_binary_ordering_parallel ORDER BY id, seq;
-+----
-+B 1 uppercase
-+a 2 lowercase
-+z 3 ascii
-+é 4 precomposed
-+中 5 cjk
-+
- # test postgres backfill data types
+ # Rescale every changelog consumer, including down to a single actor.
  statement ok
- CREATE TABLE IF NOT EXISTS postgres_all_types(
-```
-
-**File**: `src/common/src/util/sort_util.rs` (modified, +30/-1)
-```diff
-@@ -625,7 +625,36 @@ mod tests {
-     use super::*;
-     use crate::array::{ListValue, StructValue};
-     use crate::row::OwnedRow;
--    use crate::types::{DataType, Datum, ScalarImpl, StructType};
-+    use crate::types::{DataType, Datum, ScalarImpl, ScalarRefImpl, StructType};
+ ALTER MATERIALIZED VIEW cl_full SET PARALLELISM = 1;
+@@ -152,7 +166,7 @@ ALTER MATERIALIZED VIEW cl_agg SET PARALLELISM = ADAPTIVE;
+ query I
+ SELECT count(*)
+ FROM rw_fragments f JOIN rw_materialized_views m ON f.table_id = m.id
+-WHERE m.name IN ('cl_full', 'cl_nopk', 'cl_oponly', 'cl_filtered', 'cl_agg')
++WHERE m.name IN ('cl_full', 'cl_nopk', 'cl_oponly', 'cl_filtered', 'cl_agg', 'cl_include')
+   AND ('STREAM_CDC_SCAN' = ANY(f.flags) OR 'CDC_FILTER' = ANY(f.flags))
+   AND (f.parallelism <> 1 OR f.distribution_type <> 'SINGLE');
+ ----
+@@ -288,6 +302,9 @@ DROP MATERIALIZED VIEW cl_nopk;
+ statement ok
+ DROP MATERIALIZED VIEW cl_full;
+ 
++statement ok
++DROP MATERIALIZED VIEW cl_include;
 +
-+    #[test]
-+    fn test_varchar_comparison_is_utf8_binary() {
-+        let values = ["", "A", "a", "aa", "z", "é", "中", "😀"];
-+        for pair in values.windows(2) {
-+            let lhs = Some(ScalarRefImpl::Utf8(pair[0]));
-+            let rhs = Some(ScalarRefImpl::Utf8(pair[1]));
-+            assert_eq!(
-+                cmp_datum(lhs, rhs, OrderType::ascending()),
-+                pair[0].as_bytes().cmp(pair[1].as_bytes())
-+            );
-+            assert_eq!(
-+                cmp_datum(lhs, rhs, OrderType::descending()),
-+                pair[0].as_bytes().cmp(pair[1].as_bytes()).reverse()
-+            );
-+        }
-+
-+        // Canonically equivalent Unicode strings remain distinct under the C/binary contract.
-+        let decomposed = "e\u{301}";
-+        let precomposed = "é";
-+        assert_eq!(
-+            cmp_datum(
-+                Some(ScalarRefImpl::Utf8(decomposed)),
-+                Some(ScalarRefImpl::Utf8(precomposed)),
-+                OrderType::ascending(),
-+            ),
-+            decomposed.as_bytes().cmp(precomposed.as_bytes())
-+        );
-+    }
- 
-     #[test]
-     fn test_order_type() {
-```
-
-**File**: `src/connector/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -231,6 +231,7 @@ lance = { workspace = true }
- lance-table = { workspace = true }
- lancedb = { workspace = true }
- mysql_async = { workspace = true, features = ["binlog"] }
-+mysql_common = { version = "0.37", default-features = false }
- paste = "1"
- pretty_assertions = "1"
- proc-macro2 = "1.0"
-```
-
-**File**: `src/connector/src/source/cdc/external/mod.rs` (modified, +34/-0)
-```diff
-@@ -310,6 +310,11 @@ pub enum ExternalTableReaderImpl {
- pub struct ExternalTableConfig {
-     pub connector: String,
- 
-+    /// Skip CDC primary-key ordering validation, accepting possible snapshot/CDC inconsistencies.
-+    /// This does not change snapshot ordering expressions or relax type decoding.
-+    #[serde(default, deserialize_with = "crate::deserialize_bool_from_string")]
-+    pub bypass_pk_order_validation: bool,
-+
-     #[serde(rename = "hostname")]
-     pub host: String,
-     pub port: String,
-@@ -360,6 +365,10 @@ impl ExternalTableConfig {
-             LocalSecretManager::global().fill_secrets(connect_properties, secret_refs)?;
-         let json_value = serde_json::to_value(options_with_secret)?;
-         let config = serde_json::from_value::<ExternalTableConfig>(json_value)?;
-+        if config.bypass_pk_order_validation {
-+            tracing::warn!(connector = %config.connector, table = %config.table,
-+                "CDC primary-key ordering validation is bypassed; snapshot/CDC ordering may be inconsistent");
-+        }
-         Ok(config)
-     }
- 
-@@ -655,4 +664,29 @@ mod tests {
-         assert_eq!(serde_json::to_string(&offset).unwrap(), json);
-         assert_eq!(serde_json::from_str::<CdcOffset>(json).unwrap(), offset);
-     }
-+
-+    #[test]
-+    fn test_bypass_pk_order_validation_config() {
-+        // Connection properties arrive from persisted CDC table descriptors as strings.
-+        let mut properties = serde_json::json!({
-+            "connector": "postgres-cdc", "hostname": "localhost", "port": "5432",
-+            "username": "user", "password": "", "database.name": "db", "table.name": "t"
-+        });
-+        assert!(
-+            !serde_json::from_value::<ExternalTableConfig>(properties.clone())
-+                .unwrap()
-+                .bypass_pk_order_validation
-+        );
-+        for (value, expected) in [("true", true), ("false", false), ("TRUE", true)] {
-+            properties["bypass_pk_order_validation"] = value.into();
-+            assert_eq!(
-+                serde_json::from_value::<ExternalTableConfig>(properties.clone())
-+                    .unwrap()
-+                    .bypass_pk_order_validation,
-+                expected
-+            );
-+        }
-+        properties["bypass_pk_order_validation"] = "typo".into();
-+        assert!(serde_json::from_value::<ExternalTableConfig>(properties).is_err());
-+    }
- }
-```
-
-**File**: `src/connector/src/source/cdc/external/mysql.rs` (modified, +301/-23)
-```diff
-@@ -498,17 +498,17 @@ fn mysql_type_is_unsigned_bigint(col_type: &ColumnType) -> bool {
- }
- 
- fn pk_column_comparisons_from_infos(
--    pk_infos: &[(String, ColumnType)],
-+    pk_infos: &[MySqlPkInfo],
-     pk_names: &[String],
- ) -> ConnectorResult<Vec<CdcKeyComparison>> {
-     pk_names
-         .iter()
-         .map(|pk_name| {
-             pk_infos
-                 .iter()
--                .find(|(name, _)| name.eq_ignore_ascii_case(pk_name))
--                .map(|(_, col_type)| {
--                    if mysql_type_is_unsigned_bigint(col_type) {
-+                .find(|info| info.column_name.eq_ignore_ascii_case(pk_name))
-+                .map(|info| {
-+                    if mysql_type_is_unsigned_bigint(&info.column_type) {
-                         CdcKeyComparison::UnsignedInt64
-                     } else {
-                         CdcKeyComparison::Native
-@@ -624,11 +624,24 @@ pub struct MysqlExternalTableReader {
-     pk_indices: Vec<usize>,
-     field_names: String,
-     pool: mysql_async::Pool,
--    upstream_mysql_pk_infos: Vec<(String, ColumnType)>, // (column_name, column_type)
-+    upstream_mysql_pk_infos: Vec<MySqlPkInfo>,
-     mysql_version: (u8, u8),
-     is_mariadb: bool,
- }
- 
-+#[derive(Debug)]
-+struct MySqlPkInfo {
-+    column_name: String,
-+    column_type: ColumnType,
-+    text_ordering: Option<MySqlTextOrdering>,
-+}
-+
-+#[derive(Debug)]
-+struct MySqlTextOrdering {
-+    character_set_name: String,
-+    collation_name: String,
-+}
-+
- impl ExternalTableReader for MysqlExternalTableReader {
-     async fn current_cdc_offset(&self) -> ConnectorResult<CdcOffset> {
-         let mut conn = self.pool.get_conn().await?;
-@@ -741,6 +754,9 @@ impl MysqlExternalTableReader {
-         Self::validate_upstream_pk_columns(&upstream_mysql_pk_infos, &rw_schema, &pk_indices)?;
-         // Get MySQL version
-         let (major_version, minor_version, is_mariadb) = Self::get_mysql_version(&pool).await?;
-+        if !config.bypass_pk_order_validation {
-+            Self::validate_pk_ordering(&upstream_mysql_pk_infos, is_mariadb)?;
-+        }
-         let mysql_version = (major_version, minor_version);
-         tracing::info!(
-             "MySQL version detected: {}.{} (is_mariadb={})",
-@@ -782,11 +798,11 @@ impl MysqlExternalTableReader {
-         pool: &mysql_async::Pool,
-         database: &str,
-         table: &str,
--    ) -> ConnectorResult<Vec<(String, ColumnType)>> {
-+    ) -> ConnectorResult<Vec<MySqlPkInfo>> {
-         let mut conn = pool.get_conn().await?;
- 
-         // Query primary key columns and their data types.
--        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE
-+        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE, c.CHARACTER_SET_NAME, c.COLLATION_NAME
-             FROM INFORMATION_SCHEMA.STATISTICS AS s
-             JOIN INFORMATION_SCHEMA.COLUMNS AS c
-               ON c.TABLE_SCHEMA = s.TABLE_SCHEMA
-@@ -799,22 +815,18 @@ impl MysqlExternalTableReader {
- 
-         let rs: Vec<mysql_async::Row> = conn.exec(sql, (database, table)).await?;
- 
--        let mut column_infos = Vec::new();
--        for row in &rs {
--            let column_name: String = row.get(0).unwrap();
--            let column_type: String = row.get(1).unwrap();
--            let column_type =
--                type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
--            column_infos.push((column_name, column_type));
--        }
-+        let column_infos = rs
-+            .into_iter()
-+            .map(Self::decode_pk_info)
-+            .collect::<ConnectorResult<Vec<_>>>()?;
- 
-         drop(conn);
- 
-         Ok(column_infos)
-     }
- 
-     fn validate_upstream_pk_columns(
--        upstream_pk_infos: &[(String, ColumnType)],
-+        upstream_pk_infos: &[MySqlPkInfo],
-         rw_schema: &Schema,
-         pk_indices: &[usize],
-     ) -> ConnectorResult<()> {
-@@ -824,7 +836,7 @@ impl MysqlExternalTableReader {
-             .collect_vec();
-         let upstream_pk_names = upstream_pk_infos
-             .iter()
--            .map(|(name, _)| name.as_str())
-+            .map(|info| info.column_name.as_str())
-             .collect_vec();
- 
-         if upstream_pk_names.is_empty() {
-@@ -852,6 +864,119 @@ impl MysqlExternalTableReader {
-         Ok(())
-     }
- 
-+    fn decode_pk_info(row: mysql_async::Row) -> ConnectorResult<MySqlPkInfo> {
-+        // The catalog returns SQL NULL for charset/collation on non-character keys.
-+        // Row::get::<String> panics on SQL NULL; its outer Option only means a missing cell.
-+        let (column_name, column_type, character_set_name, collation_name): (
-+            String,
-+            String,
-+            Option<String>,
-+            Option<String>,
-+        ) = mysql_async::from_row_opt(row)
-+            .context("failed to decode MySQL primary-key catalog metadata")?;
-+        let column_type =
-+            type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
-+        let text_ordering = match (character_set_name, collation_n
-```
-
----
-
-### Incident Patch 2: `a5e11642` (2026-12-01)
-**Commit Message**: fix(dev-tools): make cargo dylint and cargo hakari work again (#28205)
-
-**File**: `.config/hakari.toml` (modified, +3/-3)
-```diff
-@@ -35,11 +35,11 @@ workspace-members = [
- third-party = [
-     { name = "opendal" },
-     # For some reasons, tikv-jemalloc-sys would be compiled twice if being added into `workspace-hack`
--    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
--    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
-+    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
-+    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
-     # These are solely dev-dependencies. Unifying them may slow down build.
-     { name = "criterion" },
-     { name = "console" },
-     { name = "similar" },
--    { name = "deltalake", git = "https://github.com/risingwavelabs/delta-rs", rev = "5c2dccd4640490202ffe98adbd13b09cef8e007b" },
-+    { name = "deltalake" },
- ]
-```
-
-**File**: `lints/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -4,6 +4,9 @@ version = "0.1.0"
- edition = "2024"
- publish = false
- 
-+# Keep the lint crate independent, including in worktrees nested in another checkout.
-+[workspace]
-+
- [package.metadata.rust-analyzer]
- rustc_private = true
+ statement ok
+ DROP SOURCE ts_cl;
  
 ```
 
----
-
-### Incident Patch 3: `8573cb8c` (2026-12-01)
-**Commit Message**: fix(meta): register heartbeats before publishing compaction assignments (#27745)
-
-**File**: `src/meta/Cargo.toml` (modified, +1/-0)
+**File**: `src/connector/src/parser/debezium/debezium_parser.rs` (modified, +12/-0)
 ```diff
-@@ -10,6 +10,7 @@ repository = { workspace = true }
- [features]
- test = ["risingwave_hummock_sdk/test"]
- failpoints = ["fail/failpoints"]
-+sync_point = ["sync-point/sync_point"]
- 
- [dependencies]
- anyhow = "1"
-```
-
-**File**: `src/meta/src/hummock/manager/compaction/mod.rs` (modified, +7/-4)
-```diff
-@@ -618,8 +618,15 @@ impl HummockManager {
-                 compact_task_assignment
-             )?;
+@@ -456,6 +456,18 @@ mod tests {
+             }
+             _ => panic!("unexpected parse result: {:?}", res),
          }
-+        // Publish heartbeat tracking before cancellation can observe the committed assignments.
-+        // Register only after commit succeeds, using the same lock order as task reporting.
-+        for compact_task in &pick_tasks {
-+            self.compactor_manager
-+                .initiate_task_heartbeat(compact_task.clone());
-+        }
-         drop(compaction_guard);
-         if !pick_tasks.is_empty() {
-+            sync_point::sync_point!("COMPACTION_ASSIGNMENT_PUBLISHED");
-             self.metrics
-                 .compact_task_batch_count
-                 .with_label_values(&["batch_get_compact_task"])
-@@ -629,10 +636,6 @@ impl HummockManager {
-         for compact_task in &mut pick_tasks {
-             let compaction_group_id = compact_task.compaction_group_id;
- 
--            // Initiate heartbeat for the task to track its progress.
--            self.compactor_manager
--                .initiate_task_heartbeat(compact_task.clone());
--
-             // this task has been finished.
-             compact_task.task_status = TaskStatus::Pending;
-             let compact_task_statistics = statistics_compact_task(compact_task);
-```
-
-**File**: `src/meta/src/hummock/manager/tests.rs` (modified, +69/-0)
-```diff
-@@ -1461,6 +1461,75 @@ async fn test_manual_l0_compaction_rejects_pending_middle_sublevel() {
++
++        // A key-only delete has no `source` to read from, so additional columns are NULL.
++        let key = r#"{ "payload": { "O_ORDERKEY": 5 } }"#;
++        let res = parser
++            .parse_one_with_txn(Some(key.as_bytes().to_vec()), None, builder.row_writer())
++            .await;
++        assert!(matches!(res, Ok(ParseResult::Rows)));
++        builder.finish_current_chunk();
++        let chunk = builder.consume_ready_chunks().next().unwrap();
++        let (op, row) = chunk.rows().next().unwrap();
++        assert_eq!(op, Op::Delete);
++        assert!(row.datum_at(5).is_none());
      }
- }
  
-+#[cfg(feature = "sync_point")]
-+#[tokio::test]
-+async fn test_cancel_compaction_between_assignment_and_heartbeat() {
-+    let (_, manager, _, worker_id) = setup_compute_env(80).await;
-+    let client = MockHummockMetaClient::new(manager.clone(), worker_id as _);
-+    let group_id = StaticCompactionGroupId::StateDefault;
-+    register_table_ids_to_compaction_group(&manager, &[1], group_id).await;
-+
-+    let sst_id = get_sst_ids(&manager, 1).await[0];
-+    let epoch = test_epoch(1);
-+    let sst = SstableInfoInner {
-+        min_epoch: epoch,
-+        max_epoch: epoch,
-+        ..gen_sstable_info_impl(sst_id, vec![1], epoch)
-+    };
-+    client
-+        .commit_epoch(
-+            epoch,
-+            SyncResult {
-+                uncommitted_ssts: vec![LocalSstableInfo::for_test(sst.into())],
-+                ..Default::default()
-+            },
-+        )
-+        .await
-+        .unwrap();
-+
-+    let (pause, reached, resume) = sync_point::Pause::at("COMPACTION_ASSIGNMENT_PUBLISHED");
-+    let select = pause.scope(manager.manual_get_compact_task(
-+        worker_id,
-+        group_id,
-+        ManualCompactionOption {
-+            level: 0,
-+            sst_ids: vec![sst_id.into()],
-+            ..Default::default()
-+        },
-+    ));
-+    let cancel = async {
-+        reached
-+            .await
-+            .expect("selection did not publish an assignment");
-+        let (_, assignments) = manager.list_compaction_status().await;
-+        let [assignment] = assignments.as_slice() else {
-+            panic!("expected one published assignment");
-+        };
-+        let task_id = assignment.compact_task.as_ref().unwrap().task_id;
-+        assert!(
-+            manager
-+                .cancel_compact_task(task_id, TaskStatus::ManualCanceled)
-+                .await
-+                .unwrap()
-+        );
-+        resume.send(()).unwrap();
-+        task_id
-+    };
-+
-+    let (selected, cancelled_task_id) =
-+        Box::pin(tokio::time::timeout(Duration::from_secs(10), async {
-+            tokio::join!(select, cancel)
-+        }))
-+        .await
-+        .expect("selection and cancellation did not finish");
-+    assert_eq!(selected.unwrap().unwrap().task_id, cancelled_task_id);
-+    assert_eq!(manager.get_assigned_compact_task_num().await, 0);
-+    assert!(
-+        manager.compactor_manager.get_progress().is_empty(),
-+        "cancelled task regained a heartbeat"
-+    );
-+}
-+
- #[tokio::test]
- async fn test_trigger_manual_compaction() {
-     let (_, hummock_manager, _, worker_id) = setup_compute_env(80).await;
+     #[tokio::test]
 ```
 
-**File**: `src/utils/sync-point/src/lib.rs` (modified, +10/-0)
+**File**: `src/connector/src/parser/unified/debezium.rs` (modified, +6/-3)
 ```diff
-@@ -19,6 +19,12 @@ use std::time::Duration;
+@@ -633,7 +633,10 @@ where
+ {
+     fn access_field(&self, desc: &SourceColumnDesc) -> super::AccessResult<DatumCow<'_>> {
+         match self.op()? {
+-            ChangeEventOperation::Delete => {
++            ChangeEventOperation::Delete
++                if desc.additional_column.column_type.is_none()
++                    || self.value_accessor.is_none() =>
++            {
+                 // For delete events of MongoDB, the "before" and "after" field both are null in the value,
+                 // we need to extract the _id field from the key.
+                 if self.is_mongodb && desc.name == "_id" {
+@@ -655,8 +658,8 @@ where
+             }
  
- use futures_util::future::{BoxFuture, FutureExt};
- 
-+#[cfg(feature = "sync_point")]
-+mod pause;
+             // value should not be None.
+-            ChangeEventOperation::Upsert => {
+-                // For upsert operation, if desc is an additional column, access field in the `SOURCE` field.
++            ChangeEventOperation::Upsert | ChangeEventOperation::Delete => {
++                // For upsert and delete operations, if desc is an additional column, access field in the `SOURCE` field.
+                 desc.additional_column.column_type.as_ref().map_or_else(
+                     || {
+                         self.value_accessor
+```
+
+---
+
+### Incident Patch 3: `063483dd` (2026-12-02)
+**Commit Message**: fix(cdc): accept `transactional` as a user option (#28223)
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/source_inline/cdc/cdc_option_guards.slt` (modified, +23/-15)
+```diff
+@@ -1,21 +1,28 @@
+-# `transactional` and `cdc.source.needs.offset.commit.on.checkpoint` are set by RisingWave itself,
+-# `auto.schema.change` is accepted only by the connectors that can apply the resulting DDL
+-# events, and `heartbeat.table.auto.initialize` only by the connectors that can create the
+-# heartbeat table. All checks run before the upstream database is contacted.
++# `cdc.source.needs.offset.commit.on.checkpoint` is set by RisingWave itself, `transactional` is
++# accepted only by the connectors that can keep the rows of one upstream transaction together,
++# `auto.schema.change` only by the connectors that can apply the resulting DDL events, and
++# `heartbeat.table.auto.initialize` only by the connectors that can create the heartbeat table.
++# All checks run before the upstream database is contacted.
 +
-+#[cfg(feature = "sync_point")]
-+pub use pause::Pause;
-+
- #[derive(thiserror::Error, Debug)]
- pub enum Error {
-     #[error("Wait for signal {0} timeout")]
-@@ -108,6 +114,10 @@ pub fn remove_action(sync_point: SyncPoint) {
++statement error transactional CDC for connector sqlserver-cdc
++create source sqlserver_transactional with (
++  connector = 'sqlserver-cdc',
++  transactional = 'true'
++) format plain encode json;
  
- /// Mark a sync point.
- pub async fn on(sync_point: SyncPoint) {
-+    #[cfg(feature = "sync_point")]
-+    if pause::on(sync_point).await {
-+        return;
-+    }
-     if let Some(sync_facility) = SYNC_FACILITY.get() {
-         sync_facility.on(sync_point).await;
+-statement error 'transactional' cannot be set
+-create source mysql_transactional with (
+-  connector = 'mysql-cdc',
++statement error transactional CDC for connector oracle-cdc
++create source oracle_transactional with (
++  connector = 'oracle-cdc',
+   transactional = 'true'
+ ) format plain encode json;
+ 
+-statement error 'transactional' cannot be set
+-create source postgres_transactional with (
+-  connector = 'postgres-cdc',
+-  transactional = 'false'
++statement error invalid value of 'transactional' option
++create source mysql_transactional_invalid with (
++  connector = 'mysql-cdc',
++  transactional = 'yes'
+ ) format plain encode json;
+ 
+-statement error 'transactional' cannot be set
++statement error transactional CDC for connector mongodb-cdc
+ create table mongodb_transactional (_id jsonb primary key, payload jsonb) with (
+   connector = 'mongodb-cdc',
+   mongodb.url = 'mongodb://mongodb:27017/?replicaSet=rs0',
+@@ -61,16 +68,17 @@ create source postgres_heartbeat_auto_initialize with (
+   heartbeat.table.auto.initialize = 'yes'
+ ) format plain encode json;
+ 
+-# As a SECRET, the keys RisingWave sets and `auto.schema.change` are rejected outright. The other
+-# checked options are checked by their resolved value, which the error does not show.
++# As a SECRET, the key RisingWave sets, `transactional` and `auto.schema.change` are rejected
++# outright. The other checked options are checked by their resolved value, which the error does
++# not show.
+ 
+ statement ok
+ create secret cdc_option_guards_secret with (backend = 'meta') as 'true';
+ 
+ statement ok
+ create secret cdc_option_guards_zero_secret with (backend = 'meta') as '0';
+ 
+-statement error 'transactional' cannot be set
++statement error 'transactional' cannot be provided as a SECRET
+ create source mysql_transactional_secret with (
+   connector = 'mysql-cdc',
+   transactional = secret cdc_option_guards_secret
+```
+
+**File**: `e2e_test/source_inline/cdc/mysql/mysql_transactional_option.slt` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++control substitution on
++
++# A shared MySQL CDC source accepts both values of `transactional` and ingests the snapshot and
++# the changes of a multi-statement upstream transaction with either of them.
++
++statement ok
++drop source if exists s_mysql_transactional_off cascade;
++
++statement ok
++drop source if exists s_mysql_transactional_on cascade;
++
++system ok
++mysql -e "
++    CREATE DATABASE IF NOT EXISTS risedev;
++    USE risedev;
++    DROP TABLE IF EXISTS mysql_transactional_option;
++    CREATE TABLE mysql_transactional_option (id INT PRIMARY KEY, v INT);
++    INSERT INTO mysql_transactional_option VALUES (1, 10), (2, 20);
++"
++
++statement ok
++create source s_mysql_transactional_off with (
++  ${RISEDEV_MYSQL_WITH_OPTIONS_COMMON},
++  username = '${RISEDEV_MYSQL_USER}',
++  password = '${MYSQL_PWD}',
++  database.name = 'risedev',
++  transactional = 'false'
++);
++
++statement ok
++create source s_mysql_transactional_on with (
++  ${RISEDEV_MYSQL_WITH_OPTIONS_COMMON},
++  username = '${RISEDEV_MYSQL_USER}',
++  password = '${MYSQL_PWD}',
++  database.name = 'risedev',
++  transactional = 'true'
++);
++
++statement ok
++create table rw_mysql_transactional_off (id int primary key, v int)
++from s_mysql_transactional_off table 'risedev.mysql_transactional_option';
++
++statement ok
++create table rw_mysql_transactional_on (id int primary key, v int)
++from s_mysql_transactional_on table 'risedev.mysql_transactional_option';
++
++query II retry 30 backoff 1s
++select * from rw_mysql_transactional_off order by id;
++----
++1 10
++2 20
++
++query II retry 30 backoff 1s
++select * from rw_mysql_transactional_on order by id;
++----
++1 10
++2 20
++
++system ok
++mysql -e "
++    USE risedev;
++    START TRANSACTION;
++    UPDATE mysql_transactional_option SET v = 11 WHERE id = 1;
++    DELETE FROM mysql_transactional_option WHERE id = 2;
++    INSERT INTO mysql_transactional_option VALUES (3, 30);
++    COMMIT;
++"
++
++query II retry 30 backoff 1s
++select * from rw_mysql_transactional_off order by id;
++----
++1 11
++3 30
++
++query II retry 30 backoff 1s
++select * from rw_mysql_transactional_on order by id;
++----
++1 11
++3 30
++
++statement ok
++drop source s_mysql_transactional_off cascade;
++
++statement ok
++drop source s_mysql_transactional_on cascade;
++
++system ok
++mysql -e "DROP TABLE risedev.mysql_transactional_option;"
+```
+
+**File**: `e2e_test/source_inline/cdc/postgres/postgres_transactional_option.slt` (added, +104/-0)
+```diff
+@@ -0,0 +1,104 @@
++control substitution on
++
++# A shared PostgreSQL CDC source accepts both values of `transactional` and ingests the snapshot
++# and the changes of a multi-statement upstream transaction with either of them.
++
++statement ok
++drop source if exists pg_transactional_off_src cascade;
++
++statement ok
++drop source if exists pg_transactional_on_src cascade;
++
++system ok
++PGDATABASE=${PGDATABASE:-postgres} psql -c "
++    SELECT pg_terminate_backend(active_pid)
++    FROM pg_replication_slots
++    WHERE slot_name IN ('pg_transactional_off_slot', 'pg_transactional_on_slot') AND active_pid IS NOT NULL;
++    SELECT pg_sleep(1);
++    SELECT pg_drop_replication_slot(slot_name)
++    FROM pg_replication_slots
++    WHERE slot_name IN ('pg_transactional_off_slot', 'pg_transactional_on_slot');
++    DROP PUBLICATION IF EXISTS pg_transactional_off_pub;
++    DROP PUBLICATION IF EXISTS pg_transactional_on_pub;
++    DROP TABLE IF EXISTS public.pg_transactional_option CASCADE;
++    CREATE TABLE public.pg_transactional_option (id int PRIMARY KEY, v int);
++    INSERT INTO public.pg_transactional_option VALUES (1, 10), (2, 20);
++    "
++
++statement ok
++create source pg_transactional_off_src with (
++    connector = 'postgres-cdc',
++    hostname = '${PGHOST:localhost}',
++    port = '${PGPORT:5432}',
++    username = '${PGUSER:$USER}',
++    password = '${PGPASSWORD:}',
++    database.name = '${PGDATABASE:postgres}',
++    schema.name = 'public',
++    publication.name = 'pg_transactional_off_pub',
++    slot.name = 'pg_transactional_off_slot',
++    transactional = 'false'
++);
++
++statement ok
++create source pg_transactional_on_src with (
++    connector = 'postgres-cdc',
++    hostname = '${PGHOST:localhost}',
++    port = '${PGPORT:5432}',
++    username = '${PGUSER:$USER}',
++    password = '${PGPASSWORD:}',
++    database.name = '${PGDATABASE:postgres}',
++    schema.name = 'public',
++    publication.name = 'pg_transactional_on_pub',
++    slot.name = 'pg_transactional_on_slot',
++    transactional = 'true'
++);
++
++statement ok
++create table pg_transactional_off_t (id int primary key, v int)
++from pg_transactional_off_src table 'public.pg_transactional_option';
++
++statement ok
++create table pg_transactional_on_t (id int primary key, v int)
++from pg_transactional_on_src table 'public.pg_transactional_option';
++
++query II retry 30 backoff 1s
++select * from pg_transactional_off_t order by id;
++----
++1 10
++2 20
++
++query II retry 30 backoff 1s
++select * from pg_transactional_on_t order by id;
++----
++1 10
++2 20
++
++system ok
++PGDATABASE=${PGDATABASE:-postgres} psql -c "
++    BEGIN;
++    UPDATE public.pg_transactional_option SET v = 11 WHERE id = 1;
++    DELETE FROM public.pg_transactional_option WHERE id = 2;
++    INSERT INTO public.pg_transactional_option VALUES (3, 30);
++    COMMIT;
++    "
++
++query II retry 30 backoff 1s
++select * from pg_transactional_off_t order by id;
++----
++1 11
++3 30
++
++query II retry 30 backoff 1s
++select * from pg_transactional_on_t order by id;
++----
++1 11
++3 30
++
++statement ok
++drop source pg_transactional_off_src cascade;
++
++statement ok
++drop source pg_transactional_on_src cascade;
++
++system ok
++PGDATABASE=${PGDATABASE:-postgres} psql -c "DROP TABLE public.pg_transactional_option CASCADE;"
+```
+
+**File**: `src/connector/src/source/cdc/mod.rs` (modified, +5/-2)
+```diff
+@@ -106,8 +106,11 @@ pub trait CdcSourceRuntimeFlags: CdcSourceTypeTrait {
+     const CAN_BACKFILL: bool = false;
+     /// When true, the planner may choose parallelized backfill.
+     const CAN_BACKFILL_IN_PARALLEL: bool = false;
+-    /// When true, a shared source sets Debezium's `provide.transaction.metadata`, so that all rows
+-    /// of one upstream transaction go into a single chunk.
++    /// When true, the connector accepts `transactional = true`, which sets Debezium's
++    /// `provide.transaction.metadata`. RisingWave then tries to keep all rows of one upstream
++    /// transaction in a single chunk. This is best effort: a transaction with too many rows, or
++    /// a rate-limited source, is still split across chunks. A shared source of such a connector
++    /// enables it unless the user sets `transactional = false`.
+     const CAN_USE_TRANSACTION_METADATA: bool = false;
+     /// When true, the connector accepts `auto.schema.change = true`, which makes Debezium emit
+     /// schema change events that RisingWave applies to the CDC tables of the source. Set it only
+```
+
+**File**: `src/connector/src/with_options.rs` (modified, +1/-1)
+```diff
+@@ -162,7 +162,7 @@ pub trait WithPropertiesExt: Get + GetKeyIter + Sized {
+         dispatch_cdc_source_type!(self.cdc_source_type(), T, T::CAN_BACKFILL, false)
      }
+ 
+-    fn enable_transaction_metadata(&self) -> bool {
++    fn can_use_transaction_metadata(&self) -> bool {
+         dispatch_cdc_source_type!(
+             self.cdc_source_type(),
+             T,
 ```
 
-**File**: `src/utils/sync-point/src/pause.rs` (added, +134/-0)
+**File**: `src/frontend/src/handler/create_source.rs` (modified, +31/-8)
 ```diff
-@@ -0,0 +1,134 @@
-+// Copyright 2026 RisingWave Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::cell::RefCell;
-+use std::future::Future;
-+
-+use tokio::sync::oneshot;
-+
-+use crate::SyncPoint;
-+
-+tokio::task_local! {
-+    static PAUSE: RefCell<Option<Pause>>;
-+}
-+
-+/// Pauses a scoped future once at the named sync point.
-+pub struct Pause {
-+    point: SyncPoint,
-+    reached: oneshot::Sender<()>,
-+    resume: oneshot::Receiver<()>,
-+}
-+
-+impl Pause {
-+    /// Returns the pause and the handles used to wait for its arrival and resume it.
-+    /// Dropping the resume sender also releases the pause.
-+    pub fn at(point: SyncPoint) -> (Self, oneshot::Receiver<()>, oneshot::Sender<()>) {
-+        let (reached, wait_reached) = oneshot::channel();
-+        let (release, resume) = oneshot::channel();
-+        (
-+            Self {
-+                point,
-+                reached,
-+                resume,
-+            },
-+            wait_reached,
-+            release,
-+        )
-+    }
-+
-+    /// Uses this pause in place of the global registry while polling the future.
-+    /// Independently spawned tasks require their own scope.
-+    pub async fn scope<F: Future>(self, future: F) -> F::Output {
-+        PAUSE.scope(RefCell::new(Some(self)), future).await
-+    }
-+}
-+
-+/// Returns whether the point was reached within a pause scope.
-+pub(super) async fn on(point: SyncPoint) -> bool {
-+    let Ok(pause) = PAUSE.try_with(|slot| {
-+        let mut slot = slot.borrow_mut();
-+        if slot.as_ref().is_some_and(|pause| pause.point == point) {
-+            slot.take()
-+        } else {
-+            None
+@@ -818,16 +818,36 @@ pub fn bind_connector_props(
+         ))));
+     }
+     if with_properties.is_cdc_connector() {
+-        if with_properties.contains_key(CDC_TRANSACTIONAL_KEY)
+-            || with_properties
+-                .secret_ref()
+-                .contains_key(CDC_TRANSACTIONAL_KEY)
++        if with_properties
++            .secret_ref()
++            .contains_key(CDC_TRANSACTIONAL_KEY)
+         {
+-            return Err(RwError::from(ErrorCode::InvalidInputSyntax(format!(
+-                "'{}' cannot be set: RisingWave enables transaction metadata itself for the connectors that support it",
++            return Err(RwError::from(ErrorCode::InvalidParameterValue(format!(
++                "'{}' cannot be provided as a SECRET; use a plaintext 'true' or 'false'",
+                 CDC_TRANSACTIONAL_KEY
+             ))));
+         }
++        if let Some(value) = with_properties.get(CDC_TRANSACTIONAL_KEY)
++            && value.parse::<bool>().map_err(|_| {
++                ErrorCode::InvalidInputSyntax(format!(
++                    "invalid value of '{}' option",
++                    CDC_TRANSACTIONAL_KEY
++                ))
++            })?
++            && !with_properties.can_use_transaction_metadata()
++        {
++            return Err(ErrorCode::NotSupported(
++                format!(
++                    "transactional CDC for connector {}",
++                    with_properties.get_connector().unwrap()
++                ),
++                format!(
++                    "Remove the '{}' option or set it to false",
++                    CDC_TRANSACTIONAL_KEY
++                ),
++            )
++            .into());
 +        }
-+    }) else {
-+        return false;
-+    };
-+
-+    if let Some(Pause {
-+        reached, resume, ..
-+    }) = pause
-+    {
-+        let _ = reached.send(());
-+        let _ = resume.await;
-+    }
-+    true
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::sync::Arc;
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    use std::time::Duration;
-+
-+    use tokio::time::timeout;
-+
-+    use super::Pause;
-+
-+    #[tokio::test]
-+    async fn scoped_pauses_are_isolated_and_release_on_drop() {
-+        const POINT: &str = "PAUSE_SCOPE_TEST";
-+        let legacy_called = Arc::new(AtomicBool::new(false));
-+        crate::reset();
-+        crate::hook(POINT, {
-+            let legacy_called = legacy_called.clone();
-+            move || {
-+                assert!(!legacy_called.swap(true, Ordering::Relaxed));
-+                async {}
-+            }
-+        });
-+
-+        let (first, first_reached, resume_first) = Pause::at(POINT);
-+        let (second, second_reached, resume_second) = Pause::at(POINT);
-+        let first_task = tokio::spawn(first.scope(async {
-+            tokio::spawn(crate::on(POINT)).await.unwrap();
-+            let mut other = std::pin::pin!(crate::on("OTHER_POINT"));
-+            assert!(
-+                futures_util::poll!(other.as_mut()).is_ready(),
-+                "paused at a different sync point"
-+            );
-+            crate::on(POINT).await;
-+            crate::on(POINT).await;
-+        }));
-+        let second_task = tokio::spawn(second.scope(crate::on(POINT)));
-+
-+        timeout(Duration::from_secs(10), async {
-+            first_reached.await.unwrap();
-+            second_reached.await.unwrap();
-+            assert!(legacy_called.load(Ordering::Relaxed));
-+
-+            resume_first.send(()).unwrap();
-+            first_task.await.unwrap();
-+            assert!(!second_task.is_finished());
-+
-+            drop(resume_second);
-+            second_task.await.unwrap();
-+        })
-+        .await
-+        .unwrap();
-+
-+        crate::remove_action(POINT);
-+    }
-+}
+         if with_properties.contains_key(CDC_NEEDS_OFFSET_COMMIT_ON_CHECKPOINT_KEY)
+             || with_properties
+                 .secret_ref()
+@@ -881,8 +901,11 @@ pub fn bind_connector_props(
+         with_properties.insert(CDC_SNAPSHOT_MODE_KEY.into(), CDC_SNAPSHOT_BACKFILL.into());
+         // enable cdc sharing mode, which will capture all tables in the given `database.name`
+         with_properties.insert(CDC_SHARING_MODE_KEY.into(), "true".into());
+-        // enable transactional cdc
+-        if with_properties.enable_transaction_metadata() {
++        // enable transactional cdc by default, only for the connectors that support transaction
++        // metadata and only if not already specified by user
++        if with_properties.can_use_transaction_metadata()
++            && !with_properties.contains_key(CDC_TRANSACTIONAL_KEY)
++        {
+             with_properties.insert(CDC_TRANSACTIONAL_KEY.into(), "true".into());
+         }
+         // Only set CDC_WAIT_FOR_STREAMING_START_TIMEOUT if not already specified by user.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28225** (2026-12-02): fix(cdc): accept `transactional` as a user option (#28223) (@risingwave-ci)
+- **PR #28223** (2026-12-02): fix(cdc): accept `transactional` as a user option (@anlowee)
 - **PR #28205** (2026-12-01): fix(dev-tools): make cargo dylint and cargo hakari work again (@silver-ymz)
 - **PR #28204** (2026-12-01): chore: bump main branch version to 3.3.0-alpha (@risingwave-ci)
 - **PR #28199** (2026-12-01): chore(deps): update jiff from 0.2.35 to 0.2.46 (@dependabot[bot])
 - **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
-- **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
 
 ---
 
@@ -1861,31 +1801,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cdc): enforce cross-system ordering for CDC keys
+## X. source): stop reporting successful NATS JetStream acks as failures
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/nats/operation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `412e625e`: cdc): enforce cross-system ordering for CDC keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55d9ead3`: source): stop reporting successful NATS JetStream acks as failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/nats/operation.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "mysql_common",
+import re
+import urllib.request
+COMPUTE_METRICS_URL = os.environ.get("RW_COMPUTE_METRICS_URL", "http://127.0.0.1:1222/metrics")
+
+METRIC_LINE = re.compile(r'^(\w+)\{(.*)\}\s+(\S+)$')
+METRIC_LABEL = re.compile(r'(\w+)="((?:[^"\\]|\\.)*)"')
+
+
+def read_ack_metrics(metrics: str, source_name: str):
+    """Return the NATS JetStream ack success count and failure counts by error type of one source."""
+    success = 0.0
+    failures = {}
+    for line in metrics.splitlines():
+        match = METRIC_LINE.match(line)
+        if not match:
+            continue
+        name, labels, value = match.groups()
+        labels = dict(METRIC_LABEL.findall(labels))
+        if labels.get("source_name") != source_name or labels.get("connector_type") != "nats_jetstream":
+            continue
+        if name == "source_connector_ack_success_count":
+            success += float(value)
+        elif name == "source_connector_ack_failure_count":
+            error_type = labels.get("error_type")
+            failures[error_type] = failures.get(error_type, 0.0) + float(value)
+    return success, failures
+
+
+def validate_ack_metrics(source_name: str, timeout_secs: int = 60):
+    """Check that acks of a source are repo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        print("Supported commands: create_stream, produce_stream, produce_stream_with_headers, validate_state, ensure_all_ack")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `412e625e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55d9ead3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
