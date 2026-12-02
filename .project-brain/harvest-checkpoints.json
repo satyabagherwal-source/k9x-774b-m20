@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T01:59:56.437Z",
+  "last_updated": "2026-12-02T02:09:23.730Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1565,14 +1565,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "content_hash": "bde9c31d22584c3c959a9e194506a5ccd0d42ac30d416ee86c62f2d1dd57a198",
-      "verified_at": "2026-11-30T17:08:45.836Z",
+      "content_hash": "e278c41bb41e01ca8e326000263808e97ed7f6c4aacde51c309dcd7ef3f279a5",
+      "verified_at": "2026-12-02T02:09:20.508Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:08:45.836Z"
+      "last_updated": "2026-12-02T02:09:20.508Z"
     },
     "intfloat/multilingual-e5-small": {
       "repository": "intfloat/multilingual-e5-small",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "711a4fbcab9b3ab4a6f199f6b0b44b90e9ce780c78209f27be10fcc843316733",
-      "verified_at": "2026-11-30T16:16:15.871Z",
+      "content_hash": "0827e9aa76f48abd083095e2b78b78ba47b8164b7cd1a456efb27a6663115a0f",
+      "verified_at": "2026-12-02T02:09:23.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:16:15.871Z"
+      "last_updated": "2026-12-02T02:09:23.729Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",

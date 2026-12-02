@@ -15195,3 +15195,5 @@
 | `CYCLE-20261202-YDF7` | `2026-12-02T01:50:35.635Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`7cc7a986...`) |
 | `CYCLE-20261202-YEYU` | `2026-12-02T01:50:37.638Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11672` | Yes (`b5fe07ec...`) |
 | `CYCLE-20261202-AE4N` | `2026-12-02T01:59:56.423Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`67c0dba8...`) |
+| `CYCLE-20261202-MHD9` | `2026-12-02T02:09:20.493Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`e278c41b...`) |
+| `CYCLE-20261202-MJUR` | `2026-12-02T02:09:23.715Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11673` | Yes (`0827e9aa...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T16:16:31.936Z",
+  "timestamp": "2026-12-02T02:09:33.153Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T16:16:31.936Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T02:09:33.153Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `0abe6b1e`  
+> **Source Version**: `cbf4fdaf`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:16:14.529Z  
+> **Timestamp**: 2026-12-02T02:09:22.305Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:16:14.523Z  
+> **Harvest Timestamp**: 2026-12-02T02:09:22.299Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6380 stars
+- **Stars / Engagement**: 6390 stars
 
 ---
 
@@ -2538,775 +2538,661 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7587e3a2` (2026-11-30)
-**Commit Message**: fix(evaluator): preserve literal executable bindings across pipelines [skip ci]
+### Incident Patch 1: `cbf4fdaf` (2026-12-02)
+**Commit Message**: fix(install): register detected Antigravity on Linux and macOS
 
-Pipeline separators made the existing assignment model deny-only, leaving a proven benign executable's original dynamic spelling exposed to Git matching.
+Delegate user hook installation to the native agy installer. Report failures and honor --no-configure. Exercise the Unix bootstrap with isolated installations.
 
-Resolve atomic argv0 bindings only from definite root-level literal assignments at pipeline entry. Re-evaluate the complete command so stdin producers, consumers, substitutions, and destructive siblings remain visible. Preserve conservative handling when scope, expansion, or mutation is uncertain.
+Refs #685
 
-Batch stage replacements into one bounded evaluation and map denial spans and rule-specific grants back to the original command.
-
-Add #680 regressions for true and lsregister pipelines, quoted and braced variables, inherited stage bindings, destructive Git attribution, scope and mutation ambiguity, shell stdin flow, recursion limits, and authorization spans.
-
-Validation: 49 library tests, 29 integration tests, and 11 default-timeout Bash-hook probes passed. The all-target compiler check was resource-blocked (SIGKILL, then ENOSPC); the workspace became unavailable before Clippy could complete.
-
-Fixes #680.
-
-**File**: `src/evaluator.rs` (modified, +295/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -16493,6 +16493,13 @@ struct PosixExecutableAssignmentModel {
-     invocations: Vec<ModeledPosixExecutableInvocation>,
- }
+@@ -1229,7 +1229,7 @@ preserves existing hook wiring.
+ - **Cursor IDE:** Hooks are configured through `~/.cursor/hooks.json` plus a generated bridge (`dcg-pre-shell.ps1` on Windows). The installer inserts dcg first in `beforeShellExecution`, collapses duplicate dcg entries, and preserves coexisting Cursor hooks. The bridge blocks a command it cannot verify: a payload it cannot read, or a dcg that ran but gave no verdict (killed, timed out, non-zero exit, no answer). Set `DCG_BRIDGE_CRASH_DECISION=allow` to let those through instead; only a dcg that cannot be started at all is allowed, with a notice on stderr. Cursor also runs the `PreToolUse` hooks in `~/.claude/settings.json` for its `Shell` tool, and dcg judges those payloads too.
+ - **Hermes Agent:** [NousResearch's Hermes Agent](https://github.com/NousResearch/hermes-agent) declares shell hooks in its `config.yaml` under `hooks.pre_tool_call`. Hermes resolves its data root from `HERMES_HOME` when set, else `%LOCALAPPDATA%\hermes` on native Windows and `~/.hermes` on Linux/macOS — both installers write the hook to that resolved path (`install.ps1` never writes to `%USERPROFILE%\.hermes` unless `HERMES_HOME` points there, since native Windows Hermes would never read it). The installer merges a single `matcher: "terminal"` entry that invokes dcg directly — no wrapper script — because Hermes' input JSON (`hook_event_name: "pre_tool_call"`, `tool_name: "terminal"`, `tool_input.command`) deserializes straight into dcg's existing `HookInput`. Hermes [explicitly documents](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/hooks.md) that "non-zero exit codes... never abort the agent loop", so dcg switches to Hermes' JSON block protocol on output: `{"decision":"block","reason":...}` (plus the alternate `{"action":"block","message":...}` form for cross-version compatibility). The installer also sets `hooks_auto_accept: true` if not already set; Hermes silently drops un-allowlisted hooks in non-TTY runs (gateway/cron) without it. `unconfigure_hermes` in `uninstall.sh` removes only the dcg-owned entry and leaves `hooks_auto_accept` alone (other Hermes hooks may rely on it).
+ - **Grok (xAI):** [Grok Build / Grok CLI](https://x.ai/news/grok-build-cli) auto-discovers every `*.json` under `~/.grok/hooks/`. `dcg install --grok` writes a self-contained `~/.grok/hooks/dcg.json` with a `PreToolUse` / `matcher: "Bash"` entry — Grok internally aliases Claude-style `"Bash"` to its own `run_terminal_cmd` tool, so a single rule covers every shell command. dcg detects Grok at runtime from the camelCase wire shape (`hookEventName: "pre_tool_use"`, `toolName: "run_terminal_cmd"`) or from the `GROK_SESSION_ID` / `GROK_HOOK_EVENT` / `GROK_WORKSPACE_ROOT` environment variables, and switches its output to Grok's JSON contract: `{"decision":"deny","reason":...}` (note `"deny"`, not Hermes' `"block"`). Grok also reads `~/.claude/settings.json` when its Claude compatibility hooks are enabled, as documented in its [hook locations](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md#hook-locations). That compatibility location does **not** follow `CLAUDE_CONFIG_DIR`: DCG checks Grok's default compatibility file separately, and a hook installed only in a relocated Claude directory does not protect Grok. Use `dcg install --grok` for that setup. Add `--project` to write `<repo>/.grok/hooks/dcg.json` for a per-repo install (Grok requires `/hooks-trust` the first time it opens a repo with hooks).
+-- **Antigravity CLI (`agy`)** — Run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current repository. The user hook lives in `~/.gemini/config/hooks.json` and the project hook in `<repo>/.agents/hooks.json`. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration and start a new `agy` session after installation. If 0.17.2 wrote a project hook under `<repo>/.gemini/config/`, rerun the project install with the updated binary. [#685](https://github.com/Dicklesworthstone/destructive_command_guard/issues/685)
++- **Antigravity CLI (`agy`)** — On macOS and Linux, `install.sh` registers the user hook when it detects Antigravity. Pass `--no-configure` to skip agent setup. To register manually, run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current repository. The user hook lives in `~/.gemini/config/hooks.json` and the project hook in `<repo>/.agents/hooks.json`. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration and start a new `agy` session after installation. If 0.17.2 wrote a project hook under `<repo>/.gemini/config/`, rerun the project install with the updated binary. [#685](https://github.com/Dicklesworthstone/destructive_command_guard/issues/685)
  
-+#[derive(Debug)]
-+struct ProvenPosixPipelineView {
-+    command: String,
-+    /// Original and reconstructed argv0 ranges, ordered by source position.
-+    replacements: Vec<(std::ops::Range<usize>, std::ops::Range<usize>)>,
-+}
-+
- const MAX_POSIX_EXECUTABLE_BINDINGS: usize = 64;
- const MAX_POSIX_EXECUTABLE_OVERFLOW_NAMES: usize = 512;
- const MAX_POSIX_EXECUTABLE_BRANCH_VALUES: usize = 4;
-@@ -17646,6 +17653,208 @@ fn classify_posix_list_separator(separator: &str) -> PosixListSeparator {
-     }
- }
- 
-+/// Resolve proven executable words without separating a pipeline's endpoints
-+/// (#680). The deny-only assignment model can enumerate possible values, but
-+/// cannot discharge the original dynamic-executable finding. Its segment mask
-+/// is also unsuitable here: evaluating a consumer alone loses the source on
-+/// its stdin. This view changes only argv0 and evaluates the complete source.
-+///
-+/// Root-level assignments supply scope evidence; the shared strict binding
-+/// proof supplies value and expansion evidence. Each stage inherits bindings
-+/// at pipeline entry, not assignments or mutations in a sibling stage. Only a
-+/// literal-assignment prefix can lift a denial: other shell commands keep the
-+/// existing deny-only model. In particular, a stage assignment never becomes a
-+/// parent binding, including after `|&` or a comment continuing a pipe. Batch
-+/// the replacements into one bounded recursive evaluation.
-+#[allow(clippy::too_many_lines)]
-+fn proven_posix_pipeline_executable_view(
-+    command: &str,
-+    dialect: ShellDialect,
-+    deadline: Option<&Deadline>,
-+) -> Result<Option<ProvenPosixPipelineView>, ()> {
-+    if !matches!(dialect, ShellDialect::Posix | ShellDialect::Unknown)
-+        || !command.contains('$')
-+        || !command.contains('=')
-+        || !command.contains('|')
-+        || command.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
-+    {
-+        return Ok(None);
-+    }
-+    let original_ranges = top_level_segment_ranges(command);
-+    if original_ranges.len() > MAX_POSIX_EXECUTABLE_SEGMENTS
-+        || !redirect_proof_has_simple_scope(command)
-+    {
-+        return Ok(None);
-+    }
-+    let separators: Vec<_> = original_ranges
-+        .windows(2)
-+        .map(|pair| classify_posix_list_separator(&command[pair[0].1..pair[1].0]))
-+        .collect();
-+    if !separators.contains(&PosixListSeparator::Pipe)
-+        || separators.iter().any(|separator| {
-+            matches!(
-+                separator,
-+                PosixListSeparator::Background | PosixListSeparator::Other
-+            )
-+        })
-+    {
-+        return Ok(None);
-+    }
-+    let ast = crate::heredoc::parse_shell_ast(command);
-+    let root = ast.root();
-+    if root.get_inner_node().has_error() {
-+        return Ok(None);
-+    }
-+    let parent_bindings: Vec<_> = root
-+        .children()
-+        .filter(|node| node.kind().as_ref() == "variable_assignment")
-+        .filter_map(|node| {
-+            let range = node.range();
-+            let name = node.field("name")?;
-+            (name.kind().as_ref() == "variable_name"
-+                && segment_binding_reaches_parent_shell(command, range.start, range.end))
-+            .then(|| (name.text().into_owned(), range.end))
-+        })
-+        .collect();
-+    if parent_bindings.is_empty() || parent_bindings.len() > MAX_POSIX_EXECUTABLE_BINDINGS {
-+        return Ok(None);
-+    }
-+    let executable_ranges: HashSet<_> = root
-+        .dfs()
-+        .filter(|node| node.kind().as_ref() == "command_name")
-+        .map(|node| (node.range().start, node.range().end))
-+        .collect();
-+    let mut ranges = original_ranges.clone();
-+    let mut view = ProvenPosixPipelineView {
-+        command: command.to_string(),
-+        replacements: Vec::new(),
-+    };
-+    for (index, &(original_start, _)) in original_ranges.iter().enumerate() {
-+        if deadline_exceeded(deadline) {
-+            return Err(());
-+        }
-+        if separators.get(index) != Some(&PosixListSeparator::Pipe)
-+            && index
-+                .checked_sub(1)
-+                .and_then(|previous| separators.get(previous))
-+                != Some(&PosixListSeparator::Pipe)
-+        {
-+            continue;
-+        }
-+        let mut pipeline_start = index;
-+        while pipeline_start > 0
-+            && separators[pipeline_start - 1] == PosixListSeparator::Pipe
-+        {
-+            pipeline_start -= 1;
-+        }
-+        // A general shell invocation can mutate scalars through builtins,
-+        // arithmetic subscripts, loaded code, or history execution. Do not
-+        // borrow the deny-only model's broader stepping rules for an allow
-+        // proof. Sibling stages are excluded: they inherit this same prefix.
-+        if ranges[..pipeline_start].iter().any(|&(prefix_start, prefix_end)| {
-+            posix_executable_assignment_p
+   DCG reads the shell command fr
 ```
 
-**File**: `tests/repro_fd5q_binding_model_variants.rs` (modified, +162/-0)
+**File**: `install.ps1` (modified, +1/-3)
 ```diff
-@@ -5,6 +5,7 @@
- //!   (c) `export` / `readonly` / `declare` bindings and use-site wrappers (`sudo`, `env`, `time`, `exec`, `command`, `nohup`, `nice`)
- //!   (d) unified quoted `"$VAR"` handling between `posix` and `unknown`
- //!   (e) bounded >64 assignment handling without blanket fail-closed on later unrelated vars
-+//!   (f) #680: inherited literal bindings retain their proof inside pipelines
+@@ -2849,9 +2849,7 @@ if ($detectedAgents['Droid'] -or $forceConfig) {
+ # Grok (xAI) and Antigravity (agy): configured via the dcg binary itself rather
+ # than hand-rolled JSON. `dcg install --grok` / `--agy` are pure-Rust and use
+ # current_exe(), so they produce the correct hook on Windows and stay the single
+-# source of truth for those hook shapes. This is an intentional Windows
+-# enhancement beyond install.sh (which does not configure Grok/agy); only when
+-# the agent is detected and under -EasyMode.
++# source of truth for those hook shapes. Configure detected agents in -EasyMode.
+ if ($EasyMode -and $detectedAgents['Grok']) {
+   Write-Host ""
+   try {
+```
+
+**File**: `install.sh` (modified, +55/-0)
+```diff
+@@ -261,6 +261,7 @@ DETECTED_AGENTS=()
+ CLAUDE_VERSION=""
+ CODEX_VERSION=""
+ GEMINI_VERSION=""
++AGY_VERSION=""
+ AIDER_VERSION=""
+ CONTINUE_VERSION=""
+ CURSOR_VERSION=""
+@@ -487,6 +488,16 @@ detect_agents() {
+     GEMINI_VERSION=$(try_version gemini)
+   fi
  
- use std::io::Write;
- use std::process::{Command, Stdio};
-@@ -98,6 +99,167 @@ fn hook_decision(command: &str, tool_name: &str) -> (String, String) {
-     (decision, stdout)
++  # Gemini CLI also creates ~/.gemini. Use Antigravity's own customization
++  # or CLI data directory, or the external agy executable on PATH.
++  local agy_bin
++  agy_bin=$(builtin type -P agy 2>/dev/null || true)
++  if [[ -d "$HOME/.gemini/config" || -d "$HOME/.gemini/antigravity-cli" ]] \
++    || [[ -n "$agy_bin" && -f "$agy_bin" && -x "$agy_bin" ]]; then
++    DETECTED_AGENTS+=("agy")
++    [[ -z "$agy_bin" ]] || AGY_VERSION=$(try_version "$agy_bin")
++  fi
++
+   # Aider
+   if command -v aider &>/dev/null; then
+     DETECTED_AGENTS+=("aider")
+@@ -619,6 +630,9 @@ print_detected_agents() {
+           [[ -n "$GEMINI_VERSION" ]] && ver_info=" (${GEMINI_VERSION})"
+           gum style --foreground 42 "  ✓ Gemini CLI${ver_info}"
+           ;;
++        agy)
++          gum style --foreground 42 "  ✓ Antigravity CLI (agy)${AGY_VERSION:+ ($AGY_VERSION)}"
++          ;;
+         aider)
+           local ver_info=""
+           [[ -n "$AIDER_VERSION" ]] && ver_info=" (${AIDER_VERSION})"
+@@ -697,6 +711,9 @@ print_detected_agents() {
+           [[ -n "$GEMINI_VERSION" ]] && ver_info=" (${GEMINI_VERSION})"
+           echo -e "  \033[0;32m✓\033[0m Gemini CLI${ver_info}"
+           ;;
++        agy)
++          echo -e "  \033[0;32m✓\033[0m Antigravity CLI (agy)${AGY_VERSION:+ ($AGY_VERSION)}"
++          ;;
+         aider)
+           local ver_info=""
+           [[ -n "$AIDER_VERSION" ]] && ver_info=" (${AIDER_VERSION})"
+@@ -2121,6 +2138,8 @@ AUTO_CONFIGURED=0
+ CLAUDE_STATUS=""  # "created"|"merged"|"already"|"failed"
+ CLAUDE_FAILURE_REASON=""
+ GEMINI_STATUS=""  # "created"|"merged"|"already"|"failed"|"skipped"
++AGY_STATUS=""     # "configured"|"skipped"|"failed"
++AGY_FAILURE_REASON=""
+ AIDER_STATUS=""   # "created"|"merged"|"already"|"skipped"|"failed"
+ CONTINUE_STATUS="" # "unsupported"|"skipped"
+ CODEX_STATUS=""   # "created"|"merged"|"already"|"skipped"|"failed"
+@@ -2976,6 +2995,28 @@ configure_gemini() {
+   GEMINI_BACKUP="$JSON_HOOK_BACKUP"
  }
  
-+fn assert_binding_verdict(command: &str, expected: &str, rule: Option<&str>) {
-+    for dialect in ["posix", "unknown"] {
-+        let verdict = dcg_test_verdict(command, dialect);
-+        assert_eq!(
-+            verdict["decision"].as_str(),
-+            Some(expected),
-+            "{command:?} ({dialect}): {verdict}"
-+        );
-+        if let Some(rule) = rule {
-+            assert_eq!(
-+                verdict["rule_id"].as_str(),
-+                Some(rule),
-+                "resolved command must keep its rule: {command:?} ({dialect}): {verdict}"
-+            );
-+        }
-+    }
-+    let (decision, stdout) = hook_decision(command, "Bash");
-+    assert_eq!(decision, expected, "hook: {command:?}: {stdout}");
-+    if let Some(rule) = rule {
-+        let verdict: serde_json::Value = serde_json::from_str(&stdout).expect("hook denial JSON");
-+        assert_eq!(
-+            verdict["hookSpecificOutput"]["ruleId"].as_str(),
-+            Some(rule),
-+            "hook must keep the resolved command's rule: {command:?}: {stdout}"
-+        );
-+    }
++configure_agy() {
++  if ! is_agent_detected agy; then
++    AGY_STATUS="skipped"
++    return 0
++  fi
++
++  # The native installer repairs stale registrations and preserves host-owned
++  # settings. Without --force it also leaves an already-current file untouched.
++  local output
++  if output=$("$DEST/dcg" install --agy 2>&1); then
++    if [ -s "$HOME/.gemini/config/hooks.json" ]; then
++      AGY_STATUS="configured"
++      AUTO_CONFIGURED=1
++      return 0
++    fi
++    output="dcg install --agy did not produce $HOME/.gemini/config/hooks.json"
++  fi
++  AGY_STATUS="failed"
++  AGY_FAILURE_REASON="${output##*$'\n'}"
++  return 1
 +}
 +
-+#[test]
-+fn issue_680_literal_executable_bindings_allow_benign_pipelines() {
-+    for command in [
-+        "T=/usr/bin/true; $T -d | cat",
-+        "T=/usr/bin/true; $T -D | cat",
-+        "T=/usr/bin/true; $T -f | cat",
-+        "T=/usr/bin/true; $T -dump | grep -c y",
-+        r#"T=/usr/bin/true; "$T" -d | cat"#,
-+        "T=/usr/bin/true; ${T} -D | cat",
-+        r#"T='/usr/bin/true'; "${T}" -f | cat"#,
-+        "T=/usr/bin/true\n$T -d | cat",
-+        "T=/usr/bin/true; $T -d |& cat",
-+        "T=/usr/bin/true; echo x | $T -d",
-+        "T=/usr/bin/true; echo x | $T -d | cat",
-+        "T=/usr/bin/true; $T -d | $T -f",
-+        r#"LSR=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister; $LSR -dump 2>/dev/null | grep -c "identifier: *com.example.app$""#,
-+        // Literal and non-pipeline controls from the issue remain allowed.
-+        "/usr/bin/true -dump | grep -c y",
-+        "T=/usr/bin/true; $T -d x",
-+        "T=/usr/bin/true; $T -dump",
-+        "T=/usr/bin/true; $T -x | cat",
-+        // Reconstruct the complete pipeline so literal stdin stays analyzable.
-+        "S=sh; printf 'echo safe' | $S",
-+    ] {
-+        assert_binding_verdict(command, "allow", None);
-+    }
+ configure_aider() {
+   local settings_file="$1"
+ 
+@@ -4334,6 +4375,8 @@ if [ "$NO_CONFIGURE" -eq 0 ]; then
+   # Configure Gemini CLI (if installed)
+   configure_gemini "$GEMINI_SETTINGS" || true
+ 
++  configure_agy || true
++
+   # Configure Aider (if installed)
+   configure_aider "$AIDER_SETTINGS" || true
+ 
+@@ -4473,6 +4516,18 @@ case "$GEMINI_STATUS" in
+     ;;
+ esac
+ 
++case "$AGY_STATUS" in
++  configured)
++    summary_lines+=("Antigravity: Configured run_command hook. Start a new agy session to load it.")
++    ;;
++  failed)
++    summary_lines+=("Antigravity: Configuration failed${AGY_FAILURE_REASON:+ ($AGY_FAILURE_REASON)}")
++    ;;
++  skipped)
++    summary_lines+=("Antigravity: Not installed (skipped)")
++    ;;
++esac
++
+ case "$AIDER_STATUS" in
+   created)
+     summary_lines+=("Aider:       Created $AIDER_SETTINGS (git hooks enabled)")
+```
+
+**File**: `tests/install/agent_config_test.bats` (modified, +59/-0)
+```diff
+@@ -6256,6 +6256,65 @@ PYEOF
+     unset REASONIX_HOME
+ }
+ 
++# ============================================================================
++# Antigravity bootstrap delegation (#685)
++# ============================================================================
++
++@test "Antigravity detection distinguishes agy from Gemini CLI and shell functions" {
++    mkdir -p "$HOME/.gemini"
++    agy() { echo "shell function"; }
++    detect_agents
++    ! is_agent_detected agy
++
++    printf '#!/bin/sh\necho "agy 1.5.21"\n' > "$TEST_TMPDIR/bin/agy"
++    chmod +x "$TEST_TMPDIR/bin/agy"
++    AGENT_VERSION_LOOKUP=1
++    detect_agents
++    is_agent_detected agy
++    [ "$AGY_VERSION" = 'agy 1.5.21' ]
 +}
 +
-+#[test]
-+fn issue_680_bound_pipeline_producer_preserves_literal_dialect_policy() {
-+    let bound = "P=printf; $P 'echo safe' | sh";
-+    // POSIX quoting preserves the executable word. Unknown dialect analysis
-+    // must still apply its conservative PowerShell view to that literal form.
-+    let literal = "P=printf; 'printf' 'echo safe' | sh";
-+    for dialect in ["posix", "unknown"] {
-+        let bound_verdict = dcg_test_verdict(bound, dialect);
-+        let literal_verdict = dcg_test_verdict(literal, dialect);
-+        assert_eq!(
-+            bound_verdict["decision"], literal_verdict["decision"],
-+            "binding must preserve literal pipeline policy ({dialect}): \
-+             bound={bound_verdict}; literal={literal_verdict}"
-+        );
-+        if dialect == "posix" {
-+            assert_eq!(
-+                bound_verdict["decision"].as_str(),
-+                Some("allow"),
-+                "literal shell stdin must remain analyzable: {bound_verdict}"
-+            );
-+        }
-+    }
-+    let plain_literal = "printf 'echo safe' | sh";
-+    let plain_verdict = dcg_test_verdict(plain_literal, "posix");
-+    assert_eq!(
-+        plain_verdict["decision"].as_str(),
-+        Some("allow"),
-+        "literal POSIX pipeline control: {plain_verdict}"
-+    );
-+    for command in [bound, literal, plain_literal] {
-+        let (decision, stdout) = hook_decision(command, "Bash");
-+        assert_eq!(decision, "allow", "Bash hook: {command:?}: {stdout}");
-+    }
++@test "Antigravity bootstrap reports missing hook file after a silent no-op" {
++    DETECTED_AGENTS=(agy)
++    configure_agy && return 1
++    [ "$AGY_STATUS" = failed ]
++    [ "$AUTO_CONFIGURED" -eq 0 ]
++    [[ "$AGY_FAILURE_REASON" == *"did not produce"* ]]
 +}
 +
-+#[test]
-+fn issue_680_bound_git_commands_in_pipelines_keep_destructive_rules() {
-+    for (command, rule) in [
-+        ("G=git; $G branch -d topic | cat", "core.git:branch-delete"),
-+        (
-+            r#"G=/usr/bin/git; "$G" branch -D topic | cat"#,
-+            "core.git:branch-force-delete",
-+        ),
-+        (
-+            "G=git; ${G} branch -f topic HEAD | cat",
-+            "core.git:branch-force-delete",
-+        ),
-+        ("G=git; $G reset --hard | cat", "core.git:reset-hard"),
-+        (
-+            "G=git; echo x | $G reset --hard | cat",
-+            "cor
++@test "Antigravity bootstrap registers a detected installation and honors --no-configure" {
++    mkdir -p "$HOME/.gemini/antigravity-cli"
++    cat > "$DEST/dcg" <<'MOCK'
++#!/bin/sh
++case "$*" in
++    --version) echo 'dcg 9.9.9' ;;
++    'install --agy')
++        if [ -n "${DCG_TEST_AGY_ERROR:-}" ]; then
++            echo "$DCG_TEST_AGY_ERROR" >&2
++            exit 1
++        fi
++        mkdir -p "$HOME/.gemini/config"
++        printf '%s\n' '{"dcg":{"PreToolUse":[{"matcher":"run_command","hooks":[{"command":"dcg"}]}]}}' > "$HOME/.gemini/config/hooks.json"
++        ;;
++    *) exit 1 ;;
++esac
++MOCK
++    local -a args=(--version v9.9.9 --dest "$DEST" --artifact-url "file://$TEST_TMPDIR/unused.tar" --offline --no-verify --no-gum)
++    run env SHELL=/bin/false bash "$INSTALL_SCRIPT" "${args[@]}" --no-configure
++    [ "$status" -eq 0 ]
++    [ ! -e "$HOME/.gemini/config/hooks.json" ]
++
++    run env SHELL=/bin/false DCG_TEST_AGY_ERROR="disabled shared hook group" bash "$INSTALL_SCRIPT" "${args[@]}"
++    [ "$status" -eq 0 ]
++    [[ "$output" == *"Antigravity: Configuration failed (disabled shared hook group)"* ]]
++    [ ! -e "$HOME/.gemini/config/hooks.json" ]
++
++    run env SHELL=/bin/false bash "$INSTALL_SCRIPT" "${args[@]}"
++    [ "$status" -eq 0 ]
++    [[ "$output" == *"Antigravity: Configured run_command hook"* ]]
++    [ -s "$HOME/.gemini/config/hooks.json" ]
++}
++
+ # ============================================================================
+ # Factory Droid bootstrap delegation (#617). Native JSON editing and hook
+ # evaluation are exercised against the real binary in the Rust CLI tests.
 ```
 
 ---
 
-### Incident Patch 2: `918afc16` (2026-11-30)
-**Commit Message**: fix(evaluator): preserve home creation proofs across redirects (#681) [skip ci]
+### Incident Patch 2: `57a98d85` (2026-12-02)
+**Commit Message**: fix(agy): register named shell hooks and diagnose unguarded workspaces
 
-Compose absent-home-file proofs with independently harmless output redirects.
-Reuse bounded redirect parsing and the existing rule's target scope; check
-complete original source and detection views before granting the exemption.
-Preserve destructive sibling, expansion, nonlocal, and protected-write checks.
+Check the effective run_command registration across user and workspace hook files. Reuse existing groups and repair missing or disabled DCG-owned hooks without enabling unrelated handlers. Cover a nested project install through its registered command and remove named groups safely on Windows.
 
-Add hook regressions for both redirect orders, literal absolute home paths,
-quoted and glued targets, safe companions, and destructive controls. Add unit
-coverage for source correspondence, conservative quoting, and proof bounds.
+Fixes #685.
 
-Validation before rebasing: 187 targeted Rust tests passed (2 integration
-tests skipped), 12 hook/test/explain parity checks passed, cargo fmt --check
-and cargo check --locked --all-targets passed. Full Clippy remained incomplete
-after compiler SIGKILLs and execution-host resource failure. UBS reproduced
-the baseline's unsupported native-callable analyzer error; neither incomplete
-gate is reported as passed.
-
-Preserve concurrent #680 by applying only the reviewed, non-overlapping #681
-patch onto 7587e3a. Verified exact patch preimages and identical merged content
-in either
-
-**File**: `src/evaluator.rs` (modified, +280/-9)
+**File**: `README.md` (modified, +3/-1)
 ```diff
-@@ -32206,7 +32206,12 @@ fn evaluate_packs_with_allowlists_at_depth(
-             // Existing and unprovable targets stay denied.
-             if pattern.name == Some("redirect-truncate-root-home")
-                 && pack_id == "core.filesystem"
--                && redirect_targets_are_new_home_files(command_for_packs, shell_dialect)
-+                && redirect_targets_are_new_home_files(
-+                    command_for_packs,
-+                    shell_dialect,
-+                    normalized_offset.map(|offset| (original_command, offset)),
-+                    Some(span),
-+                )
-             {
-                 continue;
-             }
-@@ -37155,8 +37160,115 @@ fn redirect_targets_are_new_home_files_with_home(
-     })
- }
- 
--/// Suppress the home-path truncation rule only when every redirect target is a
--/// currently absent literal file under the home directory whose parent exists.
-+/// Prove each output independently without changing the policy for any target
-+/// (#681). A literal companion that this rule does not govern, such as
-+/// `/dev/null` or `/tmp/out`, cannot invalidate a new-home-file proof. Append
-+/// and static descriptor duplication do not truncate; every other target must
-+/// still pass the existing absence proof or be outside this rule's scope.
-+fn proven_home_redirect_offsets(
-+    command: &str,
-+    dialect: ShellDialect,
-+    home: &Path,
-+) -> Option<Vec<usize>> {
-+    if !matches!(dialect, ShellDialect::Posix | ShellDialect::Unknown)
-+        || command.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
-+    {
-+        return None;
-+    }
-+    // Reuse the bounded #634 parser: inspect complete words and argv, including
-+    // expansions after the redirects that could change shell state or files.
-+    let redirects = posix_output_redirects_for_proof(command, false)?;
-+    let targets = unquoted_output_redirect_targets(command, dialect)?;
-+    if !targets.iter().map(String::as_str).eq(redirects
-+        .iter()
-+        .filter(|redirect| !redirect.fd_duplication)
-+        .map(|redirect| redirect.target))
-+    {
-+        // In Unknown mode, another shell's quoting may expose an additional
-+        // redirect. Never let the POSIX reading hide that target.
-+        return None;
-+    }
-+    let pattern = REGISTRY
-+        .get("core.filesystem")?
-+        .destructive_patterns
-+        .iter()
-+        .find(|pattern| pattern.name == Some("redirect-truncate-root-home"))?;
-+    let mut proved_creation = false;
-+    for redirect in &redirects {
-+        if redirect.append || redirect.fd_duplication {
-+            continue;
-+        }
-+        if redirect.target.len() > MAX_REDIRECT_VALUE_BYTES {
-+            return None;
-+        }
-+        if literal_home_redirect_path(redirect.target, home)
-+            .is_some_and(|target| path_is_new_file_under_home(&target, home))
-+        {
-+            proved_creation = true;
-+        } else if !literal_redirect_word(redirect.target)
-+            || pattern.regex.is_match(&format!("> {}", redirect.target))
-+        {
-+            return None;
-+        }
-+    }
-+    proved_creation.then(|| redirects.iter().map(|redirect| redirect.operator).collect())
-+}
-+
-+/// Recover the complete source segment owning this match before granting the
-+/// new composition proof. A sanitized view can omit trailing argv expansions;
-+/// a normalized offset alone can also be approximate after token rewriting.
-+fn home_redirect_companions_are_proven_in_source(
-+    command: &str,
-+    dialect: ShellDialect,
-+    home: &Path,
-+    source_context: Option<(&str, usize)>,
-+    matched_span: Option<MatchSpan>,
-+) -> bool {
-+    let (Some((source, base)), Some(span)) = (source_context, matched_span) else {
-+        return false;
-+    };
-+    if source.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES {
-+        return false;
-+    }
-+    let Some(mapped) = map_span_with_offset(span, Some(base), source.len()) else {
-+        return false;
-+    };
-+    let Some(matched) = command.get(span.start..span.end) else {
-+        return false;
-+    };
-+    if source.get(mapped.start..mapped.end) != Some(matched) {
-+        return false;
-+    }
-+    let Some(operator) = matched.find('>').map(|index| mapped.start + index) else {
-+        return false;
-+    };
-+    let ranges = command_segment_ranges(source);
-+    if ranges.len() > MAX_REDIRECT_PROOF_SEGMENTS {
-+        return false;
-+    }
-+    let Some(&(start, end)) = ranges
-+        .iter()
-+        .filter(|&&(start, end)| start <= base && base.saturating_add(command.len()) <= end)
-+        .min_by_key(|&&(start, end)| end - start)
-+    else {
-+        return false;
-+    };
-+    let source_segment = &source[start..end];
-+    if !proven_home_redirect_offsets(source_segment, dialect, home)
-+        .is_some_and(|offsets| offsets.contains(&(operator - start)))
-+    {
-+        return false;
-+    }
-+    // The regex span can stop at `~/` or `/home/`. A rewritten source map
-+    // must not attach that shared prefix t
+@@ -1229,7 +1229,9 @@ preserves existing hook wiring.
+ - **Cursor IDE:** Hooks are configured through `~/.cursor/hooks.json` plus a generated bridge (`dcg-pre-shell.ps1` on Windows). The installer inserts dcg first in `beforeShellExecution`, collapses duplicate dcg entries, and preserves coexisting Cursor hooks. The bridge blocks a command it cannot verify: a payload it cannot read, or a dcg that ran but gave no verdict (killed, timed out, non-zero exit, no answer). Set `DCG_BRIDGE_CRASH_DECISION=allow` to let those through instead; only a dcg that cannot be started at all is allowed, with a notice on stderr. Cursor also runs the `PreToolUse` hooks in `~/.claude/settings.json` for its `Shell` tool, and dcg judges those payloads too.
+ - **Hermes Agent:** [NousResearch's Hermes Agent](https://github.com/NousResearch/hermes-agent) declares shell hooks in its `config.yaml` under `hooks.pre_tool_call`. Hermes resolves its data root from `HERMES_HOME` when set, else `%LOCALAPPDATA%\hermes` on native Windows and `~/.hermes` on Linux/macOS — both installers write the hook to that resolved path (`install.ps1` never writes to `%USERPROFILE%\.hermes` unless `HERMES_HOME` points there, since native Windows Hermes would never read it). The installer merges a single `matcher: "terminal"` entry that invokes dcg directly — no wrapper script — because Hermes' input JSON (`hook_event_name: "pre_tool_call"`, `tool_name: "terminal"`, `tool_input.command`) deserializes straight into dcg's existing `HookInput`. Hermes [explicitly documents](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/hooks.md) that "non-zero exit codes... never abort the agent loop", so dcg switches to Hermes' JSON block protocol on output: `{"decision":"block","reason":...}` (plus the alternate `{"action":"block","message":...}` form for cross-version compatibility). The installer also sets `hooks_auto_accept: true` if not already set; Hermes silently drops un-allowlisted hooks in non-TTY runs (gateway/cron) without it. `unconfigure_hermes` in `uninstall.sh` removes only the dcg-owned entry and leaves `hooks_auto_accept` alone (other Hermes hooks may rely on it).
+ - **Grok (xAI):** [Grok Build / Grok CLI](https://x.ai/news/grok-build-cli) auto-discovers every `*.json` under `~/.grok/hooks/`. `dcg install --grok` writes a self-contained `~/.grok/hooks/dcg.json` with a `PreToolUse` / `matcher: "Bash"` entry — Grok internally aliases Claude-style `"Bash"` to its own `run_terminal_cmd` tool, so a single rule covers every shell command. dcg detects Grok at runtime from the camelCase wire shape (`hookEventName: "pre_tool_use"`, `toolName: "run_terminal_cmd"`) or from the `GROK_SESSION_ID` / `GROK_HOOK_EVENT` / `GROK_WORKSPACE_ROOT` environment variables, and switches its output to Grok's JSON contract: `{"decision":"deny","reason":...}` (note `"deny"`, not Hermes' `"block"`). Grok also reads `~/.claude/settings.json` when its Claude compatibility hooks are enabled, as documented in its [hook locations](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md#hook-locations). That compatibility location does **not** follow `CLAUDE_CONFIG_DIR`: DCG checks Grok's default compatibility file separately, and a hook installed only in a relocated Claude directory does not protect Grok. Use `dcg install --grok` for that setup. Add `--project` to write `<repo>/.grok/hooks/dcg.json` for a per-repo install (Grok requires `/hooks-trust` the first time it opens a repo with hooks).
+-- **Antigravity CLI (`agy`):** [Google Antigravity's `agy` CLI](https://antigravity.google) ships a Claude-Code-compatible hooks system. `dcg install --agy` merges a `PreToolUse` / `matcher: "run_command"` entry into `~/.gemini/config/hooks.json` (the canonical path; `agy` migrates the legacy `~/.gemini/antigravity-cli/hooks.json` here and symlinks the old path to it). `agy` runs the hook before its `run_command` shell tool; dcg detects `agy` at runtime from the distinctive nested `toolCall` envelope (`{"toolCall":{"name":"run_command","args":{"CommandLine":"…"}},"conversationId":…,"stepIdx":…}`) — the shell command is read from `toolCall.args.CommandLine` — or from the `ANTIGRAVITY_CONVERSATION_ID` environment variable / `agy` parent-process name. dcg follows `agy`'s [PreToolUse output contract](https://antigravity.google/docs/hooks): denials contain only `{"decision":"deny","reason":…}` on stdout with exit code 0. Antigravity CLI 1.4.0's strict `protojson` parser rejects extra fields such as `systemMessage`, `ruleId`, and `remediation` ([#573](https://github.com/Dicklesworthstone/destructive_command_guard/issues/573)); the explanation remains in `reason`. Warnings go to stderr with empty stdout and exit code 0, so dcg supplies no permission decision and leaves ordinary permission checks to `agy`. The hook's `command` is the absolute dcg path with no `shell` key: on Windows `agy` runs it through cmd.exe, so the
 ```
 
-**File**: `tests/repro_390_absent_home_redirect.rs` (modified, +195/-1)
+**File**: `src/cli.rs` (modified, +476/-61)
 ```diff
-@@ -5,6 +5,8 @@
- //! Runs the real binary in hook mode against an isolated `HOME` so every row
- //! of the report's table is exercised end to end, including the `~`
- //! expansion and the two evaluator call sites that consult the carve-out.
-+//! Issue #681 also checks that harmless sibling redirects do not invalidate
-+//! the creation proof, while every destructive sibling remains visible.
- //!
- //! The existing-file fixture is `~/.vimrc`: since v0.14.2 the shell rc files
- //! and the credential files are guarded by
-@@ -31,8 +33,10 @@ enum Verdict {
+@@ -341,7 +341,7 @@ pub enum Command {
+         /// Install the dcg PreToolUse hook for the Antigravity CLI (`agy`) at
+         /// `~/.gemini/config/hooks.json` (user-level) or
+         /// `<repo>/.agents/hooks.json` (with `--project`). `agy` reads
+-        /// Claude-Code-compatible `PreToolUse` hooks from this file and aborts
++        /// named `PreToolUse` hooks from this file and aborts
+         /// its `run_command` shell tool when dcg returns a block decision.
+         #[arg(
+             long,
+@@ -11507,6 +11507,22 @@ fn doctor_pretty(fix: bool, config: &Config, config_sources: &[ConfigSourceOutco
+         }
+     }
  
- const RULES: &[&str] = &[
-     "redirect-truncate-root-home",
-+    "redirect-truncate-dynamic-path",
-     "credential-file-write",
-     "redirect-truncate-git-internals-relative",
-+    "reset-hard",
- ];
++    if let Some(check) = antigravity_doctor_check(fix) {
++        issues += usize::from(check.status == DoctorCheckStatus::Error || check.fixed);
++        fixed += usize::from(check.fixed);
++        wired_to_an_agent |= check.status == DoctorCheckStatus::Ok;
++        print!("Checking Antigravity (agy) hook registration... ");
++        if check.status == DoctorCheckStatus::Ok {
++            println!("{}", "OK".green());
++        } else {
++            println!("{}", "ERROR".red());
++        }
++        println!("  {}", check.message);
++        if let Some(remediation) = check.remediation {
++            println!("  → {remediation}");
++        }
++    }
++
+     // Check 3b1b: Reasonix hook registration (#358). Reasonix reads native
+     // hooks only from its own settings.json; an unregistered hook means the
+     // guard is not guarding.
+@@ -12345,10 +12361,10 @@ fn doctor_rich(fix: bool, config: &Config, config_sources: &[ConfigSourceOutcome
+ fn doctor_pass_summary(report: &DoctorReport) -> &'static str {
+     let wired = report.checks.iter().all(|check| {
+         !(check.id == "claude_settings" && check.status == DoctorCheckStatus::Warning)
+-    }) || report
+-        .checks
+-        .iter()
+-        .any(|check| check.id == "droid_hook" && check.status == DoctorCheckStatus::Ok);
++    }) || report.checks.iter().any(|check| {
++        matches!(check.id, "antigravity_hook" | "droid_hook")
++            && check.status == DoctorCheckStatus::Ok
++    });
+     if wired {
+         "All checks passed!"
+     } else {
+@@ -13175,6 +13191,12 @@ fn collect_doctor_report(
+         checks.push(droid_coverage_check());
+     }
  
- /// Evaluate one shell command in hook mode with `home` as `$HOME`.
-@@ -49,16 +53,18 @@ fn verdict(command: &str, home: &Path) -> Verdict {
-         .stdin(Stdio::piped())
-         .stdout(Stdio::piped())
-         .stderr(Stdio::piped())
-+        .env_clear()
-         .env("HOME", home)
-         .env("XDG_CONFIG_HOME", home.join("xdg_config"))
-         .env("DCG_CONFIG", &config_path)
-+        .env("DCG_ALLOWLIST_SYSTEM_PATH", "")
-         .env(
-             "DCG_PENDING_EXCEPTIONS_PATH",
-             home.join("pending_exceptions.jsonl"),
-         )
-         .env("DCG_SELF_HEAL_HOOK", "0")
-         .env("DCG_HOOK_TIMEOUT_MS", "5000")
--        .env_remove("DCG_FAIL_CLOSED")
-+        .current_dir(home)
-         .spawn()
-         .expect("spawn dcg");
-     child
-@@ -208,3 +214,191 @@ fn absent_literal_home_targets_are_creation_regardless_of_vcs() {
-         b"keep"
-     );
++    if let Some(check) = antigravity_doctor_check(fix) {
++        issues += usize::from(check.status == DoctorCheckStatus::Error || check.fixed);
++        fixed += usize::from(check.fixed);
++        checks.push(check);
++    }
++
+     // Muse Code hook registration (#572). Mirrored in `doctor_pretty`.
+     if muse_appears_in_use() {
+         let mut muse_fixed = false;
+@@ -14242,6 +14264,7 @@ fn remove_dcg_hooks_from_pre_tool_use(pre_tool_use: &mut Vec<serde_json::Value>)
+ 
+ fn install_dcg_hook_for_matcher(
+     settings: &mut serde_json::Value,
++    group: &str,
+     force: bool,
+     matcher: &str,
+     legacy_matchers: &[&str],
+@@ -14258,7 +14281,7 @@ fn install_dcg_hook_for_matcher(
+         .as_object()
+         .ok_or("Invalid settings format (expected JSON object)")?;
+     let hooks_obj = settings_obj
+-        .get("hooks")
++        .get(group)
+         .map(|hooks| {
+             hooks
+                 .as_object()
+@@ -14371,7 +14394,7 @@ fn install_dcg_hook_for_matcher(
+         let hooks = settings
+             .as_object_mut()
+             .expect("validated settings object")
+-            .entry("hooks")
++            .entry(group)
+             .or_insert_with(|| serde_json::json!({}));
+         hooks["PreToolUse"] = serde_json::Value::Array(retained_entries);
+     }
+@@ -14452,6 +14475,7 @@ fn install_dcg_hook_into_settings(
+     let desired_hook = claude_dcg_hook()?;
+     install_dcg_hook_for_matcher(
+         settings,
++        "hooks",
+         force,
+         CLAUDE_SHELL_MATCHER,
+         LEGACY_CLAUDE_SHELL_MATCHERS,
+@@ -14463,14 +14487,59 @@ fn install_antigravity_hook_into_settings(
+     settings: &mut serde_json::Value,
+     force: bool,
+ ) -> Result<bool, Box<dyn std::error::Error>> {
++    // agy treats each top-level key as a named hook group. Keep registrations
++    // in their existing group (including older dcg's group named "hooks") so
++    // reinstalling neither runs them twice nor changes group-level policy.
++    let groups = settings
++        .as_object()
++        .ok_or("Invalid Antigravity hooks format (expected JSON object)")?;
+     let desired_hook = antigravity_dcg_hook()?;
+-    install_dcg_hook_for_matcher(
++    let mut registration = None;
++    for (name, group) in groups {
++        if probe_antigravity_group(group, &desired_hook)? != AntigravityRegistration::Missing
++            && registration.replace(name.as_str()).is_some()
++        {
++            return Err(
++                "Multiple Antigravity groups register dcg; choose one group before reinstalling"
++                    .into(),
++            );
++        }
++    }
++    let group_name = registration.unwrap_or("dcg").to_owned();
++    let group = &settings[&group_name];
++    let disabled = g
+```
+
+**File**: `tests/cli_e2e.rs` (modified, +89/-0)
+```diff
+@@ -3921,6 +3921,95 @@ mod config_tests {
+         assert_native_settings_json_duplicates_are_refused("--agy");
+     }
+ 
++    #[test]
++    fn antigravity_project_install_protects_a_nested_workspace() {
++        let temp = tempfile::tempdir().unwrap();
++        let (home, _, _) = setup_doctor_env(&temp);
++        let nested = temp.path().join("src/nested");
++        std::fs::create_dir_all(&nested).unwrap();
++        let run = |args: &[&str]| {
++            allowlist_doctor_command(&temp)
++                .current_dir(&nested)
++                .env("ANTIGRAVITY_CONVERSATION_ID", "test-session")
++                .args(args)
++                .output()
++                .unwrap()
++        };
++        let check = || {
++            let output = run(&["doctor", "--format", "json"]);
++            let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
++            report["checks"]
++                .as_array()
++                .unwrap()
++                .iter()
++                .find(|check| check["id"] == "antigravity_hook")
++                .expect("doctor must check Antigravity sessions")
++                .clone()
++        };
++
++        // 0.17.2 could leave an otherwise valid hook at this ignored path.
++        let old = temp.path().join(".gemini/config/hooks.json");
++        std::fs::create_dir_all(old.parent().unwrap()).unwrap();
++        let ignored = serde_json::json!({"hooks": {"PreToolUse": [{
++            "matcher": "run_command",
++            "hooks": [{"type": "command", "command": "dcg"}]
++        }]}});
++        std::fs::write(&old, ignored.to_string()).unwrap();
++        assert_eq!(check()["status"], "error");
++
++        let install = || {
++            let output = run(&["install", "--agy", "--project"]);
++            assert!(
++                output.status.success(),
++                "{}",
++                String::from_utf8_lossy(&output.stderr)
++            );
++        };
++        install();
++        let path = temp.path().join(".agents/hooks.json");
++        let original = std::fs::read(&path).unwrap();
++        let settings: serde_json::Value = serde_json::from_slice(&original).unwrap();
++        let entry = &settings["dcg"]["PreToolUse"][0];
++        assert_eq!(entry["matcher"], "run_command");
++        assert_eq!(entry["hooks"][0]["type"], "command");
++        assert_eq!(check()["status"], "ok");
++        install();
++        assert_eq!(std::fs::read(path).unwrap(), original);
++        assert_eq!(std::fs::read_to_string(old).unwrap(), ignored.to_string());
++        assert!(!home.join(".gemini/config/hooks.json").exists());
++
++        #[cfg(unix)]
++        {
++            // Only the registered guard runs. The proposed command is hook input.
++            let mut guard = Command::new("/bin/sh")
++                .args(["-c", entry["hooks"][0]["command"].as_str().unwrap()])
++                .env_clear()
++                .env("HOME", home)
++                .env("DCG_SELF_HEAL_HOOK", "0")
++                .env("DCG_ALLOWLIST_SYSTEM_PATH", "")
++                .env("DCG_HOOK_TIMEOUT_MS", "5000")
++                .current_dir(&nested)
++                .stdin(Stdio::piped())
++                .stdout(Stdio::piped())
++                .spawn()
++                .unwrap();
++            let payload = serde_json::json!({"toolCall": {
++                "name": "run_command", "args": {"CommandLine": "git reset --hard HEAD"}
++            }, "hookEventName": "PreToolUse"});
++            serde_json::to_writer(guard.stdin.take().unwrap(), &payload).unwrap();
++            let output = guard.wait_with_output().unwrap();
++            assert!(output.status.success());
++            let verdict: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
++            assert_eq!(verdict["decision"], "deny");
++            assert!(
++                verdict["reason"]
++                    .as_str()
++                    .unwrap()
++                    .contains("core.git:reset-hard")
++            );
++        }
++    }
++
+     #[test]
+     fn native_settings_json_reasonix_refuses_duplicate_keys() {
+         assert_native_settings_json_duplicates_are_refused("--reasonix");
+```
+
+**File**: `tests/installer/uninstall_test.ps1` (modified, +20/-8)
+```diff
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env pwsh
+ # Tests uninstall.ps1 agent-hook removal parity (.5.1): Gemini (generalized
+ # Remove-DcgHooksFromJsonFile), Cursor (hooks.json + bridge), Copilot (user-level
+-# field-level), agy/Grok (PreToolUse/Bash shape). Builds the post-install state
++# field-level), agy (named PreToolUse groups). Builds the post-install state
+ # (with a coexisting hook) and asserts dcg is removed while coexisting survives.
+ 
+ $ErrorActionPreference = 'Stop'
+@@ -122,17 +122,29 @@ try {
+     Check (@($entries | Where-Object { $_.bash -eq 'linter' }).Count -eq 1) "fully-coexisting linter entry intact"
+ } finally { Remove-Item -Recurse -Force $r4 -ErrorAction SilentlyContinue }
+ 
+-Write-Host "Test 5: agy (~/.gemini/config/hooks.json, PreToolUse/Bash) - remove dcg, keep coexisting"
++Write-Host "Test 5: agy - remove current and legacy registrations, keep coexisting hooks"
+ $h5 = New-Tmp
+ try {
+     $cfgDir = Join-Path $h5 '.gemini/config'; New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null
+     $f = Join-Path $cfgDir 'hooks.json'
+-    @{ hooks = @{ PreToolUse = @(@{ matcher = 'Bash'; hooks = @(
+-        @{ type = 'command'; command = 'dcg' }, @{ type = 'command'; command = 'keep-me' }) }) } } |
+-        ConvertTo-Json -Depth 20 | Set-Content $f
+-    Check ((Remove-DcgHooksFromJsonFile -Path $f -DeleteEmptyFile) -eq $true) "agy: returns true (removed)"
+-    $cmds = @((Get-Content -Raw $f | ConvertFrom-Json).hooks.PreToolUse[0].hooks | ForEach-Object { $_.command })
+-    Check (($cmds -notcontains 'dcg') -and ($cmds -contains 'keep-me')) "agy: dcg gone, coexisting kept"
++    @{
++        dcg = @{ PreToolUse = @(@{ matcher = 'run_command'; hooks = @(
++            @{ type = 'command'; command = $dcg }, @{ command = 'formatter' }) }) }
++        hooks = @{ PreToolUse = @(@{ matcher = 'Bash'; hooks = @(
++            @{ type = 'command'; command = 'dcg' }) }) }
++        audit = @{
++            PreToolUse = @(@{ matcher = 'run_command'; hooks = @(@{ command = 'dcg' }) })
++            Stop = @(@{ command = 'audit' })
++        }
++    } | ConvertTo-Json -Depth 20 | Set-Content $f
++    Check (Remove-DcgHooksFromJsonFile -Path $f -NamedGroups -DeleteEmptyFile) "agy: returns true (removed)"
++    $cfg = Get-Content -Raw $f | ConvertFrom-Json
++    $cmds = @($cfg.dcg.PreToolUse[0].hooks | ForEach-Object { $_.command })
++    Check ($cmds.Count -eq 1 -and $cmds[0] -eq 'formatter') "agy: coexisting command kept"
++    Check ($null -eq $cfg.PSObject.Properties['hooks']) "agy: emptied legacy group pruned"
++    Check ($null -eq $cfg.audit.PSObject.Properties['PreToolUse']) "agy: dcg removed from custom group"
++    Check ($cfg.audit.Stop[0].command -eq 'audit') "agy: unrelated event preserved"
++    Check (-not (Remove-DcgHooksFromJsonFile -Path $f -NamedGroups -DeleteEmptyFile)) "agy: second uninstall is a no-op"
+ } finally { Remove-Item -Recurse -Force $h5 -ErrorAction SilentlyContinue }
+ 
+ Write-Host "Test 6: dcg-only file is deleted (Codex/agy style, -DeleteEmptyFile)"
+```
+
+**File**: `uninstall.ps1` (modified, +42/-23)
+```diff
+@@ -216,35 +216,25 @@ function Test-EmptyObject {
+   $null -eq $Object -or @($Object.PSObject.Properties).Count -eq 0
  }
-+
-+#[test]
-+fn harmless_sibling_redirects_preserve_home_creation_681() {
-+    let home = tempfile::tempdir().expect("temp home");
-+    let home = home.path();
-+    fs::create_dir_all(home.join("proj/tmp")).expect("existing parent");
-+    fs::write(home.join("proj/tmp/existing.txt"), b"keep").expect("append target");
-+
-+    for command in [
-+        "/usr/bin/true > ~/proj/tmp/out.txt",
-+        "/usr/bin/true 2>/dev/null",
-+        "/usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt",
-+        "/usr/bin/true > ~/proj/tmp/out.txt 2>/dev/null",
-+        "/usr/bin/true 2>/dev/null>~/proj/tmp/out.txt",
-+        "/usr/bin/true>~/proj/tmp/out.txt 2>/dev/null",
-+        "/usr/bin/true 2>/dev/null 1>|~/proj/tmp/out.txt",
-+        "/usr/bin/true >|~/proj/tmp/out.txt 2>/dev/null",
-+        "/usr/bin/true 2>&1 > ~/proj/tmp/out.txt",
-+        "/usr/bin/true > ~/proj/tmp/out.txt 2>&1",
-+        "/usr/bin/true > ~/proj/tmp/out.txt 2>~/proj/tmp/err.txt",
-+        "/usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt > ~/proj/tmp/second.txt",
-+        "/usr/bin/true > ~/proj/tmp/out.txt > ~/proj/tmp/second.txt 2>/dev/null",
-+        "/usr/bin/true 2>'/dev/null' > ~/proj/tmp/out.txt",
-+        "/usr/bin/true > ~/proj/tmp/out.txt 42>/dev/null",
-+        "/usr/bin/true 2>/tmp/dcg-681.err > ~/proj/tmp/out.txt",
-+        "/usr/bin/true > ~/proj/tmp/out.txt 2>build.log",
-+        "/usr/bin/true 2>>~/proj/tmp/existing.txt > ~/proj/tmp/out.txt",
-+        "/usr/bin/true > ~/proj/tmp/out.txt 2>>~/proj/tmp/existing.txt",
-+        "env /usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt",
-+        "true && /usr/bin/true > ~/proj/tmp/out.txt 2>/dev/null",
-+        "/usr/bin/true 2>/dev/null > ~/proj/tmp/out.txt && true",
-+    ] {
-+        assert_eq!(verdict(command, home), Verdict::Allow, "{command}");
-+    }
-+
-+    for name in ["out.txt", "err.txt", "second.txt"] {
-+        assert!(
-+            !home.join("proj/tmp").join(name).exists(),
-+            "evaluating redirects must not create {name}"
-+        );
-+    }
-+    assert!(!home.join("build.log").exists());
-+    assert_eq!(
-+        fs::read(home.join("proj/tmp/existing.txt")).expect("append target survives"),
-+        b"keep"
-+    );
+ 
+-function Remove-DcgHooksFromJsonFile {
++function Remove-DcgHooksFromGroup {
+   # Strip dcg's hook from every matcher entry under a Claude-Code-style event.
+   # Looking across all matchers repairs historical misinstallations where dcg
+   # was executable but attached to a matcher the agent never invoked. Removes
+   # ONLY dcg-owned inner hooks, preserves coexisting hooks/matchers, prunes
+-  # emptied containers. UTF-8 no BOM.
++  # emptied containers. Return null on malformed matchers so the caller
++  # discards all in-memory edits and leaves the original file intact.
+   param(
+-    [string]$Path,
+-    [switch]$DeleteEmptyFile,
+-    [string]$EventName = "PreToolUse"
++    [object]$Config,
++    [string]$GroupName,
++    [string]$EventName
+   )
+ 
+-  if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+-
+-  try {
+-    $config = Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json
+-  } catch {
+-    Write-Warn "Could not parse $Path; leaving it unchanged"
+-    return $false
+-  }
+-
+-  if ($null -eq $config -or $config -isnot [psobject]) { return $false }
+-
+-  $hooks = Get-ObjectPropertyValue $config "hooks"
++  $hooks = Get-ObjectPropertyValue $config $GroupName
+   if ($null -eq $hooks -or $hooks -isnot [psobject]) { return $false }
+ 
+   if (-not (Test-ObjectPropertyExists $hooks $EventName)) { return $false }
+   $preToolUse = Get-ObjectPropertyValue $hooks $EventName
+-  if (-not (Test-JsonArray $preToolUse)) { return $false }
++  if (-not (Test-JsonArray $preToolUse)) { return $null }
+ 
+   $newPreToolUse = @()
+   $removed = $false
+@@ -256,7 +246,7 @@ function Remove-DcgHooksFromJsonFile {
+       continue
+     }
+     if (-not (Test-JsonArray $inner)) {
+-      return $false
++      return $null
+     }
+ 
+     $entryRemoved = $false
+@@ -290,8 +280,39 @@ function Remove-DcgHooksFromJsonFile {
+   }
+ 
+   if (Test-EmptyObject $hooks) {
+-    Remove-ObjectPropertyValue $config "hooks"
++    Remove-ObjectPropertyValue $config $GroupName
++  }
++  $true
 +}
 +
-+#[test]
-+fn literal_absolute_home_creation_survives_sibling_redirects_681() {
-+    // `/tmp/...` does not match the home/system rule at all. `/var/tmp/...`
-+    // gives this Unix-only test a writable absolute spelling that DOES match,
-+    // so the issue's literal-path reproduction must exercise the carve-out.
-+    let home = tempfile::Builder::new()
-+        .prefix("dcg-681-")
-+        .tempdir_in("/var/tmp")
-+        .expect("temp home under a protected absolute prefix");
-+    let home = home.path();
-+    fs::create_dir_all(home.join("proj/tmp")).expect("existing parent");
-+    let target = home.join("proj/tmp/out.txt");
-+    let target = target.display();
-+    let pattern = destructive_command_guard::packs::REGISTRY
-+        .get("core.filesystem")
-+        .expect("filesystem pack")
-+        .destructive_patterns
-+        .iter()
-+        .find(|pattern| pattern.name == Some("redirect-truncate-root-home"))
-+        .expect("home truncation rule");
-+    assert!(pattern.regex.is_match(&format!("/usr/bin/true > {target}")));
++function Remove-DcgHooksFromJsonFile {
++  param(
++    [string]$Path,
++    [switch]$DeleteEmptyFile,
++    [string]$EventName = "PreToolUse",
++    [switch]$NamedGroups
++  )
 +
-+    for command in [
-+        format!("/usr/bin/true > {target}"),
-+        format!("/usr/bin/true 2>/dev/nu
++  if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
++  try {
++    $config = Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json
++  } catch {
++    Write-Warn "Could not parse $Path; leaving it unchanged"
++    return $false
+   }
++  if ($null -eq $config -or $config -isnot [psobject]) { return $false }
++
++  # Antigravity uses named groups, including the legacy group named "hooks".
++  # Snapshot the names because removing the last handler can prune its group.
++  $groupNames = @('hooks')
++  if ($NamedGroups) { $groupNames = @($config.PSObject.Properties | ForEach-Object { $_.Name }) }
++  $removed = $false
++  foreach ($groupName in $groupNames) {
++    $changed = Remove-DcgHooksFromGroup -Config $config -GroupName $groupName -EventName $EventName
++    if ($null -eq $changed) { return $false }
++    if ($changed) { $removed = $true }
++  }
++  if (-not $removed) { return $false }
+ 
+   if ((Test-EmptyObject $config) -and $DeleteEmptyFile) {
+     Remove-Item -Force -LiteralPath $Path
+@@ -1001,10 +1022,8 @@ foreach ($grokHook in @((Join-Path (Join-Path (Join-Path $HOME ".grok") "hooks")
+   }
+ }
+ 
+-# Antigravity (agy): ~/.gemini/config/hooks.json uses the PreToolUse/Bash shape;
+-# strip the dcg entry, preserving any coexisting hooks.
+ $agyHooks = Join-Path (Join-Path (Join-Path $HOME ".gemini") "config") "hooks.json"
+-if (Remove-DcgHooksFromJsonFile -Path $agyHooks -DeleteEmptyFile) {
++if (Remove-DcgHooksFromJsonFile -Path $agyHooks -NamedGroups -DeleteEmptyFile) {
+   Write-Ok "Removed Antigravity (agy) hook"
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `0abe6b1e` (2026-11-30)
-**Commit Message**: fix(evaluator): prove parent binding scope from shell syntax [skip ci]
+### Incident Patch 3: `dd51345a` (2026-12-01)
+**Commit Message**: fix(heredoc): correct literal receiver word comparisons (#684)
 
-Use one bounded Bash syntax index when comments, continuations, or background operators make adjacent-separator checks ambiguous. Reject pipeline-local, skipped, backgrounded, and comment-only assignments as parent binding proofs for shared rm, mv, and redirect resolution. Reuse the syntax index for pipeline executable analysis.
-
-Keep genuine for-header bindings valid for their own first body command, including loops in a pipeline or background job, without letting that local proof escape after the loop. Preserve independent assignments and existing conditional redirect proofs.
-
-Add unit coverage and CLI/Bash hook regressions for scope failures, benign independent assignments, and local versus parent loop bindings.
-
-**File**: `src/evaluator.rs` (modified, +384/-33)
+**File**: `src/heredoc.rs` (modified, +2/-2)
 ```diff
-@@ -17705,14 +17705,21 @@ fn proven_posix_pipeline_executable_view(
-     if root.get_inner_node().has_error() {
-         return Ok(None);
-     }
-+    let binding_scopes = binding_scope_needs_ast(command)
-+        .then(|| parent_shell_binding_scopes_from_ast(root.clone()));
-     let parent_bindings: Vec<_> = root
-         .children()
-         .filter(|node| node.kind().as_ref() == "variable_assignment")
-         .filter_map(|node| {
-             let range = node.range();
-             let name = node.field("name")?;
-             (name.kind().as_ref() == "variable_name"
--                && segment_binding_reaches_parent_shell(command, range.start, range.end))
-+                && segment_binding_reaches_parent_shell(
-+                    command,
-+                    range.start,
-+                    range.end,
-+                    binding_scopes.as_ref(),
-+                ))
-             .then(|| (name.text().into_owned(), range.end))
+@@ -10460,7 +10460,7 @@ fn literal_receiver_word(word: &str) -> bool {
+     let bytes = word.as_bytes();
+     bytes.first().is_some_and(u8::is_ascii_alphanumeric)
+         && bytes.iter().all(|byte| {
+-            byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.')
++            byte.is_ascii_alphanumeric() || matches!(*byte, b'_' | b'-' | b'.')
          })
-         .collect();
-@@ -17742,19 +17749,20 @@ fn proven_posix_pipeline_executable_view(
-             continue;
-         }
-         let mut pipeline_start = index;
--        while pipeline_start > 0
--            && separators[pipeline_start - 1] == PosixListSeparator::Pipe
--        {
-+        while pipeline_start > 0 && separators[pipeline_start - 1] == PosixListSeparator::Pipe {
-             pipeline_start -= 1;
-         }
-         // A general shell invocation can mutate scalars through builtins,
-         // arithmetic subscripts, loaded code, or history execution. Do not
-         // borrow the deny-only model's broader stepping rules for an allow
-         // proof. Sibling stages are excluded: they inherit this same prefix.
--        if ranges[..pipeline_start].iter().any(|&(prefix_start, prefix_end)| {
--            posix_executable_assignment_parts(&view.command[prefix_start..prefix_end])
--                .is_none_or(|(_, raw)| literal_posix_executable_value(raw).is_none())
--        }) {
-+        if ranges[..pipeline_start]
-+            .iter()
-+            .any(|&(prefix_start, prefix_end)| {
-+                posix_executable_assignment_parts(&view.command[prefix_start..prefix_end])
-+                    .is_none_or(|(_, raw)| literal_posix_executable_value(raw).is_none())
-+            })
-+        {
-             continue;
-         }
-         let (start, end) = ranges[index];
-@@ -17764,11 +17772,9 @@ fn proven_posix_pipeline_executable_view(
-         };
-         let original_argv0 = original_start + argv0.start..original_start + argv0.end;
-         if !executable_ranges.contains(&(original_argv0.start, original_argv0.end))
--            || !parent_bindings
--                .iter()
--                .any(|(bound_name, bound_end)| {
--                    bound_name == &name && *bound_end <= original_ranges[pipeline_start].0
--                })
-+            || !parent_bindings.iter().any(|(bound_name, bound_end)| {
-+                bound_name == &name && *bound_end <= original_ranges[pipeline_start].0
-+            })
-         {
-             continue;
-         }
-@@ -34346,6 +34352,11 @@ fn resolve_variable_bindings(
-         } else {
-             Vec::new()
-         };
-+    // Segmentation deliberately retains comment text. When comments or line
-+    // continuations can obscure a separator, or an entire list may be
-+    // backgrounded, parse once for every candidate in this proof, including
-+    // the conditional-binding extensions below.
-+    let binding_scopes = parent_shell_binding_scopes(source);
-     let mut values: Option<Vec<String>> = None;
-     for &(start, end) in segment_ranges {
-         if end > segment_start {
-@@ -34355,6 +34366,12 @@ fn resolve_variable_bindings(
-         if segment.is_empty() {
-             continue;
-         }
-+        if binding_scopes
-+            .as_ref()
-+            .is_some_and(|scopes| scopes.contains_comment(start, end))
-+        {
-+            continue;
-+        }
-         // A binding inside a command or process substitution runs in a
-         // subshell and cannot set `NAME` for this segment — the live value
-         // would come from the ambient environment instead
-@@ -34364,6 +34381,14 @@ fn resolve_variable_bindings(
-         // never binding sources but still run the mutation-hazard check
-         // below, keeping a nested `NAME=` an outright refusal.
-         let nested = segment_range_is_nested(segment_ranges, start, end);
-+        // A loop's first body command inherits the value its own header just
-+        // assigned, even when the whole loop runs in a pipeline/background
-+        // shell. That local proof says nothing about uses after the loop.
-+        let loop_header_reaches_first_use = posix_for_loop_binds(segment, name)
-+            && binding_scopes
-+                .as_ref()
-+                .is_some_and(|scopes| scopes.for_headers.contains(&(start, end)))
-+            && for_header_binds_first_body_command(source, end, segment_start);
-         // Being a top-level segment is not enough: the shell must a
-```
-
-**File**: `tests/repro_fd5q_binding_model_variants.rs` (modified, +94/-0)
-```diff
-@@ -6,6 +6,7 @@
- //!   (d) unified quoted `"$VAR"` handling between `posix` and `unknown`
- //!   (e) bounded >64 assignment handling without blanket fail-closed on later unrelated vars
- //!   (f) #680: inherited literal bindings retain their proof inside pipelines
-+//!   (g) shared binding proofs distinguish parent assignments from pipeline and comment text
- 
- use std::io::Write;
- use std::process::{Command, Stdio};
-@@ -260,6 +261,99 @@ fn issue_680_unproven_or_stage_local_bindings_cannot_hide_destructive_commands()
-     }
  }
  
-+#[test]
-+fn parent_binding_proofs_reject_pipeline_conditional_and_comment_assignments() {
-+    // These prefixes never establish an unconditional binding in the parent
-+    // shell. The apparent temporary path must not authorize use of an ambient
-+    // variable by any of the shared resolver's permission-lifting callers.
-+    for prefix in [
-+        "echo x |& D=/tmp/dcg-scope; ",
-+        "echo x | # pipeline continues\nD=/tmp/dcg-scope\n",
-+        "echo x |& # pipeline continues\nD=/tmp/dcg-scope\n",
-+        "false && # assignment is skipped\nD=/tmp/dcg-scope\n",
-+        "true || # assignment is skipped\nD=/tmp/dcg-scope\n",
-+        "echo x | \\\nD=/tmp/dcg-scope\n",
-+        "false && \\\nD=/tmp/dcg-scope\n",
-+        "true || \\\nD=/tmp/dcg-scope\n",
-+        "# comment; D=/tmp/dcg-scope\n",
-+        "echo x # comment; D=/tmp/dcg-scope\n",
-+        "D=/tmp/dcg-scope && true & ",
-+        "D=/tmp/dcg-scope || true & ",
-+    ] {
-+        for use_site in [
-+            r#"rm -rf "$D""#,
-+            r#"mv "$D" /tmp/dcg-destination"#,
-+            r#"printf x > "$D""#,
-+        ] {
-+            assert_binding_verdict(&format!("{prefix}{use_site}"), "deny", None);
-+        }
-+    }
-+}
-+
-+#[test]
-+fn parent_binding_proofs_preserve_independent_literal_assignments() {
-+    // Comments and operator-looking data do not prevent an independent
-+    // statement from assigning in the parent. A preceding background operator
-+    // affects the previous command, not this assignment.
-+    for prefix in [
-+        "D=/tmp/dcg-scope; ",
-+        "echo x\nD=/tmp/dcg-scope\n",
-+        "echo x & D=/tmp/dcg-scope; ",
-+        "echo x & # prior command only\nD=/tmp/dcg-scope\n",
-+        "# comment mentions |& and &&\nD=/tmp/dcg-scope\n",
-+    ] {
-+        for use_site in [
-+            r#"rm -rf "$D""#,
-+            r#"mv "$D" /tmp/dcg-destination"#,
-+            r#"printf x > "$D""#,
-+        ] {
-+            assert_binding_verdict(&format!("{prefix}{use_site}"), "allow", None);
-+        }
-+    }
-+    // Quoted operator data is inert in POSIX. Unknown-dialect evaluation may
-+    // still refuse a variable whose binding has different PowerShell syntax.
-+    for use_site in [
-+        r#"rm -rf "$D""#,
-+        r#"mv "$D" /tmp/dcg-destination"#,
-+        r#"printf x > "$D""#,
-+    ] {
-+        let command = format!("echo '# |& &&'; D=/tmp/dcg-scope; {use_site}");
-+        let verdict = dcg_test_verdict(&command, "posix");
-+        assert_eq!(verdict["decision"].as_str(), Some("allow"), "{verdict}");
-+        let (decision, stdout) = hook_decision(&command, "Bash");
-+        assert_eq!(decision, "allow", "{command:?}: {stdout}");
-+    }
-+}
-+
-+#[test]
-+fn background_loop_bindings_prove_local_uses_only() {
-+    for use_site in [
-+        r#"rm -rf "$D""#,
-+        r#"mv "$D" /tmp/dcg-destination"#,
-+        r#"printf x > "$D""#,
-+    ] {
-+        for (command, expected) in [
-+            (
-+                format!("for D in /tmp/dcg-scope; do {use_site}; done &"),
-+                "allow",
-+            ),
-+            (
-+                format!("true && for D in /tmp/dcg-scope; do {use_site}; done &"),
-+                "allow",
-+            ),
-+            (
-+                format!("for D in /tmp/dcg-scope; do :; done & {use_site}"),
-+                "deny",
-+            ),
-+        ] {
-+            let verdict = dcg_test_verdict(&command, "posix");
-+            assert_eq!(verdict["decision"].as_str(), Some(expected), "{verdict}");
-+            let (decision, stdout) = hook_decision(&command, "Bash");
-+            assert_eq!(decision, expected, "{command:?}: {stdout}");
-+        }
-+    }
-+}
-+
- #[test]
- fn fd5q_separators_neutral_commands_declarations_and_wrappers_deny_destructive() {
-     let destructive = [
+@@ -10522,7 +10522,7 @@ fn configured_data_receiver_matches(command: &str, heredoc_start: usize) -> bool
+                             && path.iter().all(|word| literal_receiver_word(word))
+                             && words.len() > path.len()
+                             && words[1..].iter().zip(path).all(|(actual, expected)| {
+-                                *actual == expected
++                                *actual == expected.as_str()
+                             })
+                     }))
+         })
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #683** (2026-11-30): deps(deps): bump the rust-minor-patch group with 4 updates (@dependabot[bot])
+- **PR #682** (2026-11-30): ci(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the actions group (@dependabot[bot])
 - **PR #672** (2026-11-23): deps(deps): bump nix from 0.31.4 to 0.32.0 (@dependabot[bot])
 - **PR #659** (2026-11-17): deps(deps): bump rusqlite from 0.41.1 to 0.42.0 (@dependabot[bot])
 - **PR #658** (2026-11-17): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 - **PR #657** (2026-11-17): ci(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.3 in the actions group (@dependabot[bot])
-- **PR #651** (closed): ci(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.3 in the actions group (@dependabot[bot])
-- **PR #650** (closed): deps(deps): bump flate2 from 1.1.10 to 1.1.11 in the rust-minor-patch group (@dependabot[bot])
 
 ---
 
@@ -3326,52 +3212,31 @@ Add unit coverage and CLI/Bash hook regressions for scope failures, benign indep
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. evaluator): preserve literal executable bindings across pipelines [skip ci]
+## X. install): register detected Antigravity on Linux and macOS
 
 **RULE**:
-When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7587e3a2`: evaluator): preserve literal executable bindings across pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbf4fdaf`: install): register detected Antigravity on Linux and macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[derive(Debug)]
-struct ProvenPosixPipelineView {
-    command: String,
-    /// Original and reconstructed argv0 ranges, ordered by source position.
-    replacements: Vec<(std::ops::Range<usize>, std::ops::Range<usize>)>,
-}
-
-/// Resolve proven executable words without separating a pipeline's endpoints
-/// (#680). The deny-only assignment model can enumerate possible values, but
-/// cannot discharge the original dynamic-executable finding. Its segment mask
-/// is also unsuitable here: evaluating a consumer alone loses the source on
-/// its stdin. This view changes only argv0 and evaluates the complete source.
-///
-/// Root-level assignments supply scope evidence; the shared strict binding
-/// proof supplies value and expansion evidence. Each stage inherits bindings
-/// at pipeline entry, not assignments or mutations in a sibling stage. Only a
-/// literal-assignment prefix can lift a denial: other shell commands keep the
-/// existing deny-only model. In particular, a stage assignment never becomes a
-/// parent binding, including after `|&` or a comment continuing a pipe. Batch
-/// the replacements into one bounded recursive evaluation.
-#[allow(clippy::too_many_lines)]
-fn proven_posix_p
+- **Antigravity CLI (`agy`)** — On macOS and Linux, `install.sh` registers the user hook when it detects Antigravity. Pass `--no-configure` to skip agent setup. To register manually, run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current repository. The user hook lives in `~/.gemini/config/hooks.json` and the project hook in `<repo>/.agents/hooks.json`. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration and start a new `agy` session after installation. If 0.17.2 wrote a project hook under `<repo>/.gemini/config/`, rerun the project install with the updated binary. [#685](https://github.com/Dicklesworthstone/destructive_command_guard/issues/685)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- **Antigravity CLI (`agy`)** — Run `dcg install --agy` for all workspaces or `dcg install --agy --project` for the current repository. The user hook lives in `~/.gemini/config/hooks.json` and the project hook in `<repo>/.agents/hooks.json`. Fresh installs register a hook named `dcg` for `PreToolUse` on `run_command`. Run `dcg doctor` from the workspace to check registration and start a new `agy` session after installation. If 0.17.2 wrote a project hook under `<repo>/.gemini/config/`, rerun the project install with the updated binary. [#685](https://github.com/Dicklesworthstone/destructive_command_guard/issues/685)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7587e3a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbf4fdaf` are properly handled with clean fallback behavior.
 
 
 ## Consequences

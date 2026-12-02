@@ -15228,3 +15228,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T01:50:35.640Z |
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `93bf83c8` | Multi-dimensional audit evidence | 2026-12-02T01:50:37.643Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-02T01:59:56.428Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-02T02:09:20.499Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `cbf4fdaf` | Multi-dimensional audit evidence | 2026-12-02T02:09:23.720Z |

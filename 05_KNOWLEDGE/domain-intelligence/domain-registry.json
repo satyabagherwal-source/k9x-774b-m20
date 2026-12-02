@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T02:00:11.243Z",
+  "last_updated": "2026-12-02T02:09:35.130Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -8942,8 +8942,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8c226f757651d81f5a11de3fbb97b4bd5886518c7c71f0c7299b2cda0af814f4",
-      "created_at": "2026-12-01T23:03:23.967Z"
+      "content_hash": "77d5189b8ec3555fb7fa575b18be66c9563cc438a4c28c64a24d5e98b0b62643",
+      "created_at": "2026-12-02T02:09:35.130Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -16344,8 +16344,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-research-knowledge-intelligence-google-gemma-4-26b-.md",
       "repository": "google/gemma-4-26B-A4B-it",
-      "content_hash": "b79ae72acd3e52c8fbf5922ee21699866240719023ded3b7397afa0d0a6bb08b",
-      "created_at": "2026-11-30T17:08:46.195Z"
+      "content_hash": "1331d0cb11fd7faf50abca48a4c28d4636be59db0bfe7ab088ca0887113664e0",
+      "created_at": "2026-12-02T02:09:20.763Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -16431,8 +16431,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
-      "content_hash": "0572c6bf210c9af17ef8076e87193ff17f982e60e8a48931d963f135b337f487",
-      "created_at": "2026-11-30T17:08:57.995Z"
+      "content_hash": "052d0113cc584083975d186fa3e5b70a85a78172c56f1adf2e80feeb21ec0659",
+      "created_at": "2026-12-02T02:09:32.222Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -23558,8 +23558,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "57b7de5cbaff43d5694a7bde972e5d66b4c4b421e70f77f7a01fc6799d66e052",
-      "created_at": "2026-11-30T16:16:16.370Z"
+      "content_hash": "eba90684cca121013e069ea0c20f37793dbae195aa55e800c4d1336b53b3780a",
+      "created_at": "2026-12-02T02:09:24.284Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -23576,8 +23576,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "6e68d21f7da693a9e193766abd491099db3052667dfdde1d479760d2dd28e7c7",
-      "created_at": "2026-11-30T16:16:32.292Z"
+      "content_hash": "18648a81409699a46251bff3e206eca97eee06cfa7e422dc10f4cb68189b1da1",
+      "created_at": "2026-12-02T02:09:33.574Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",

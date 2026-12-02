@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T01:59:56.434Z",
-  "total_cycles_completed": 14397,
-  "total_learnings_persisted": 14397,
-  "total_rules_promoted": 12649,
+  "last_updated": "2026-12-02T02:09:23.726Z",
+  "total_cycles_completed": 14399,
+  "total_learnings_persisted": 14399,
+  "total_rules_promoted": 12650,
   "history": [
-    {
-      "timestamp": "2026-12-01T13:03:35.002Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T13:03:35.925Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T13:13:35.751Z",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -1403,6 +1389,20 @@
       "repository": "nomic-ai/nomic-embed-text-v1.5",
       "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T02:09:20.505Z",
+      "repository": "google/gemma-4-26B-A4B-it",
+      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T02:09:23.726Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
