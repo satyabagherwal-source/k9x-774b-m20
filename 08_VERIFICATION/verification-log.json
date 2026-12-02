@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-LIVB",
-    "timestamp": "2026-12-01T01:52:55.751Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-X7DG",
-    "timestamp": "2026-12-01T02:02:00.724Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-    "contentHash": "68693fe500e4f392cb33cedf1d07d4bb68daabbbbc29a40e1a063d53ba0543b1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-X9VE",
     "timestamp": "2026-12-01T02:02:03.962Z",
     "repository": "erkamyaman/rust-anything",
@@ -7490,6 +7460,36 @@
     "repository": "koderover/zadig",
     "learningId": "learn-github-koderover-zadig",
     "contentHash": "7764990268edf843a891e89a61d619ad6a17ef2599ea6e48ef9771deb7628099",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-S4SF",
+    "timestamp": "2026-12-02T13:53:34.527Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "18faa4fe67ebcf35e38fd45d81a76ed5fc5005a7dd3a3c0f535fb708574ad3ce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-S866",
+    "timestamp": "2026-12-02T13:53:38.910Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "200b192ac2ce5d8bed982074ae7b842ec67a4e4ec5bc051b7af2889a5e93407a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

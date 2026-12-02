@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T17:41:33.898Z",
+  "timestamp": "2026-12-02T13:53:43.786Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lioensky-vcptoolbox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lioensky-vcptoolbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T17:41:33.898Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T13:53:43.786Z`  
 > **Learning ID**: `LEARN-EVO-lioensky-vcptoolbox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky-vcptoolbox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `81d82d7a`  
+> **Source Version**: `5781b467`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T17:41:26.604Z  
+> **Timestamp**: 2026-12-02T13:53:37.983Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T17:41:26.599Z  
+> **Harvest Timestamp**: 2026-12-02T13:53:37.978Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2467 stars
+- **Stars / Engagement**: 2466 stars
 
 ---
 
@@ -1813,11 +1813,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #679** (2026-11-30): **feat(vcptavern): 升级为声明式 JSON 万能上下文注入引擎（全周期惰性钩子 + 热加载规则包）**
-  *Symptoms*: ## 背景与目标  原版 `VCPTavern` 仅支持在首拍通过 `{{VCPTavern::PresetName}}` 显式占位符静态注入内容，难以承载「阶段任务推进后自动提醒记日记」「心流连续推进换气点提醒」「工具循环触顶收敛」「上下文高水位/压缩后留档」「久别重逢按间隔唤醒」等被动事件驱动场景。  本次 PR 将 `VCPTavern` 升级为 **v0.3.0 声明式 JSON 万能上下文注入底座**： - **默认零侵入 & 100% 向后兼容**：内置范本 `diary_relay.json` 默认 `"autoTrigger": false`，升级主线后老用户行为零变化、开箱 `shouldRunPhase('post_preprocess' | 'before_upstream' | 'tool_loop') === false`；同时 100% 保留原有 `{{VCPTavern::PresetName}}` 显式占位符、交互时间刷新与旧版 AdminPanel 预设保存； - **纯 JSON 规则包即插即用**：社区分享任意注入玩法只需传递单个 `.json` 文件放入 `Plugin/VCPTavern/presets/`（内置目录防抖热加载 + 单文件语法损坏保留旧快照），无需修改引擎代码； - **全周期真惰性激活**：预留完整管线 4 个可注入周期，但通过 `shouldRunPhase(phase, config)` O(1) 门控配合惰性 `getBudget` 回调，保证无规则订阅时主干**零调用、零 token 估算开销**。  ---  ## 核心改动  ### 1. 全周期真惰性钩子与内部通道来源头闭合 - 新增共用钩子模块 `modules/handlers/tavernLoopHook.js`（`preserveArrayMetadata` / `extractToolResultText` / `recordObservedTool` / `applyTavernPhase` / `applyTavernToolLoop`）：   - `applyTavernPhase` 先校验 `shouldRunPhase(phase, requestPreprocessorConfig)`（同时兼顾全局 `autoTrigger` 活跃相位与单次请求显式预设的 `explicitPhases`），确认命中后才调用惰性 `getBudget()`，未订阅时 0 次估算开销；   - `extractToolResultText` 安全提取并截断工具结果文本（上限 4000 字符、自动剥离 `data:` base64 URL、带 `try/catch`），`observedTools` 不再长持大体积原始 `raw` 对象；   - 返回新消息数组时自动调用 `preserveArrayMetadata` 保留 `__oneRingMeta` 等非枚举元数据； - 内部通道 `X-VCP-Source` / `X-VCP-Flowlock` 契约头闭合：   - `Plugin/AgentDream/AgentDream.js` 补齐 `X-VCP-Source: dream`；   - `Plugin/AgentAssistant/AgentAssistant.js` 单次对话补齐 `X-VCP-Source: agent_assistant`，心流委托循环补齐 `X-VCP-Source: delegat
+- **Issue #686** (2026-12-02): **feat(ToolCallRecordQuery): 支持 id 参数单条与多条批量记录查询**
+  *Symptoms*: ## 背景与动机  在工具回执跨轮默认折叠的场景下，AI 经常会在同一批次里并行调用多个工具；事后对照上下文中保留的入参排查问题时，往往需要同时展开其中 2～N 条可疑的 `记录ID`（`tcr-...`）。  此前 `ToolCallRecordQuery` 的 `id` 参数仅支持单条字符串，想要展开多条记录必须重复发起多次工具调用。本 PR 在**完全向后兼容原单条用法与 `recordId`/`record_id` 别名**的前提下，让 `id` 原生支持多条批量输入。  ---  ## 本次改动  1. **`modules/toolCallRecordStore.js`**    - 新增 `normalizeIdList(rawId)`：统一解析单条字符串、原生数组（`["tcr-1", "tcr-2"]`）、JSON 数组字符串（`'["tcr-1","tcr-2"]'`），以及逗号 / 中文逗号 / 换行 / 分号 / 竖线 / 空格分隔的多条 ID，自动 trim、去空并保序去重。    - 新增 `getRecordsByIds(rawIds)`：通过分块 `WHERE id IN (...)` 批量查询并严格按请求顺序返回结果；原有 `getRecordById(id)` 与其他存储接口保持不变。    - `buildWhere()` 中 `options.id` 同步支持数组/多值 `id IN (@id_0, @id_1, ...)`，与 `@limit`/`@offset` 命名参数兼容，列表模式与管理端筛选均可直接受益。  2. **`Plugin/ToolCallRecordQuery/ToolCallRecordQuery.js`**    - 新增 `pickRawId(args)`：保留原版 `[args.id, args.recordId, args.record_id]` 别名兜底顺序（兼容空串/空数组向后回退），不新增多余别名参数。    - 当解析为 **1 条 ID** 时，走原有 `getRecordById` + `formatDetailReport` 路径，返回结构与文本格式完全不变。    - 当解析为 **多条 ID** 且 `detail: true`（或 `mode: 'detail'`）时，批量查询并汇总缺失 ID 与多模态资源（`format: 'json'` 返回 `{ requestedIds, totalRequested, found, missingIds, records }`；单次上限 20 条防止异常超长入参）。    - 列表模式（未传 `detail`）传入多条 ID 时，若未显式指定 `limit`，默认同步放宽至请求 ID 数量（受 `maxQueryLimit` 约束）。  3. **`Plugin/ToolCallRecordQuery/toolCallRecordReportFormatter.js`**    - 抽取复用的 `formatRecordDetailBody()`，保证单条输出零变化；    - 新增 `formatBatchDetailReport()`：汇总展示请求数、命中数、缺失记录 ID 与多模态迁移总数，逐条按各自 `maxTextChars` / `maxJsonChars` 上限输出详情。  4. **`Plugin/ToolCallRecordQuery/plugin-manifest.json`**    - 保
 
-- **Issue #678** (2026-11-30): **fix(bridge): 对齐 stripClientTools 与显式 hostedNativeFc 托管契约（兼容 VCP_FC_DEBUG=false）**
-  *Symptoms*: ## 背景与问题 在 `9b81e508` 将主服原生 Function Calling 切换为前端显式声明契约（`vcpchatExtensions.hostedNativeFc: 'vcptools-v1'`）并将 `VCP_FC_DEBUG` 默认值收归 `false` 后： 1. 当外部 IDE / CLI 经由 `VCPBridgeServer`（6003）连接主服并开启 `stripClientTools: true`（或携带请求头 `x-vcp-strip-tools: true`）期望剥离客户端本地工具、改由主服托管 `vcptools` 时，`attachProtectedChatToolFields` 原逻辑仅将 `tools` 置空返回，未携带显式托管契约；导致主服在 `VCP_FC_DEBUG=false` 净室模式下 `resolveNativeVcpTools` 判定 `owned: false` 而不再注入/认领 `vcptools`。 2. 主服对 `explicitlyHosted: true` 的流式请求会固定下发 `vcptools` 展示帧（不依赖 `VCP_FC_FORWARD_TO_CLIENT`）；而 `bridgeserver.js` 原 `filterHostedVcptools` 仅在 `!Array.isArray(upstreamBody?.tools) || upstreamBody.tools.length === 0` 时启用过滤，显式挂载 `tools: [vcptools]` 后需同步识别 `hostedNativeFc === 'vcptools-v1'` 方可在 6003 流出口继续拦截展示帧。  ## 改动内容 - **`Plugin/VCPBridgeServer/bridgeserver.js`**：   - `attachProtectedChatToolFields` 在 `stripClientTools: true` 时：若客户端显式传入 `tool_choice: 'none'` 则保留 `'none'` 尊重禁用工具意图；否则调用 `withNativeToolDebug(targetBody, 'true')` 注入单槽 `vcptools` 声明（`tool_choice: 'auto'`）并附加 `vcpchatExtensions.hostedNativeFc = 'vcptools-v1'`（保留已有扩展字段）。   - `proxyRequest` 中 `filterHostedVcptools` 判定条件纳入 `upstreamBody?.vcpchatExtensions?.hostedNativeFc === 'vcptools-v1'`，确保显式托管回传的 `vcptools` 流式展示帧在 `/v1/chat/completions` 与 `/v1/responses` 流出口照常被剥离。 - **`Plugin/VCPBridgeServer/config.env.example`**：同步更新 `BRIDGE_STRIP_CLIENT_TOOLS` 与 `BRIDGE_FILTER_HOSTED_VCPTOOLS` 说明。 - **`tests/vcpBridgeServerFc.test.js`**：更新 `stripClientTools` 断言，并新增 `VCP_FC_DEBUG=false` 且 `VCP_FC_FORWARD
+- **Issue #685** (2026-12-02): **feat(keenable): 为 KeenableSearch 补充分布式 JEV 路由声明与 SearchToolBox 指南**
+  *Symptoms*: ### 修改内容 - 在 `Plugin/KeenableSearch/plugin-manifest.json` 中补充 `jev` 分布式工具注册表声明（通过 `jevThirdPartyRegistry.validateDeclaration` 零错误/零警告校验）； - 在 `TVStxt/SearchToolBox.txt` 补充第 6 节 `KeenableSearch` 原生直调与 JEV 路由双通道说明； - 在 `Plugin/KeenableSearch/KeenableSearch.test.js` 增加 manifest JEV 声明校验单测。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1834,277 +1834,1044 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81d82d7a` (2026-12-01)
-**Commit Message**: docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环
+### Incident Patch 1: `5781b467` (2026-12-02)
+**Commit Message**: Merge pull request #682 from InSciTech/feat/vcp-loop-protocol-correction
 
-**File**: `TVStxt/VchatRendering.txt` (modified, +1/-1)
+feat(vcpLoop): 增加工具调用极简协议纠错（原生 FC 拒收重发与文本调用校验）
+
+**File**: `config.env.example` (modified, +3/-0)
 ```diff
-@@ -3,6 +3,6 @@
-    - 沙盒作用域：`<style>` 与 `<script>` 完整收束于根 `div` 内部（受管沙盒自动隔离消息级样式并随视口托管定时器与显存生命周期）；元素以局部唯一 `class` 标识，JS 以 IIFE `(()=>{...})()` 闭合私有作用域，全程采用内置根句柄 `container.querySelector('.唯一类名')` 配合 `addEventListener` 绑定交互，保持标签属性纯净以畅享离屏 DOM 缓存回收。
-    - 按钮双轨交互：岛内局部控件（如标签页切换、折叠面板）优先采用 `<div>`/`<span>`、纯 CSS Radio，或显式声明 `<button data-vcp-system-control="true">` 留驻岛内响应脚本；对话决策引导则直书纯净 `<button data-send="完整回复内容">显示文案</button>`，点击即自动作为快捷回复发出。
-    - 动画依赖：支持 CDN `<script src="...">` 声明引入 `anime.js(v3.3.2)`、`Pixi.js(v8)`、`three.js(r160)`（沙盒自动映射至本地高速依赖并随视口休眠唤醒）。
--   - 主题自适应（兼容深色与白天浅色主题）：气泡自带毛玻璃底，内部卡片与分割层次优先接入 `var(--secondary-bg)`、`var(--accent-bg)`、`var(--panel-bg)`、`var(--border-color)` 或 `color-mix(in srgb, var(--primary-text) 5%, transparent)`；文本与高光优先接入 `var(--primary-text)`、`var(--secondary-text)`、`var(--highlight-text)`。
-+   - 色彩与主题（专色领衔 ⊥ 昼夜自适应）：[Agent独立专色] 根 `div` 与内部卡片成对显式声明契合心境与人格的专属渐变/实色 `background`、高对比 `color`、边框及半透明微光或凹槽（`rgba(255,255,255,0.06)` 或 `rgba(0,0,0,0.15)`）叠合层次，令画布内部明暗自成闭环 ⊥ [昼夜自适应] 根 `div` 透出气泡毛玻璃底，卡片与文本配套接入 `var(--secondary-bg|--accent-bg|--panel-bg|--border-color)` 与 `var(--primary-text|--secondary-text|--highlight-text)`。
- 2. Pele 极速图表（` ```mermaid `）：流式支持 30+ 图表（含 `flowchart|mindmap|timeline|kanban|sankey|treemap|radar-beta` 等）。特异语法规范：① 含括号或特殊符号的节点文本统一用 `["..."]` 包裹；② 智能体流：`agentflow-beta \n LR \n A["指令"] --> B{"分支"} -->|执行| C(["结果"])`（次行直书方向 `LR/TD`，紧接节点连线）；③ 架构图 `architecture-beta`：`service/group id(icon)[Name]`，连线固定采用双减号 `a:R> -- L:b` 或 `a:R -[标签]- L:b`；④ 协议帧 `packet-beta`：按位区间声明 `0-7: "Header"`。
- 3. 专用围栏与代码沙盒：` ```vcp-chart ` 零开销内嵌持久交互图表大盘；` ```html `（含 `<!DOCTYPE html>`）提供气泡沙盒播放窗与副屏预览承载重状态应用；` ```python ` 在气泡内直接执行并输出运算结果；` ```drawio ` 渲染复杂工程图。
-```
-
----
-
-### Incident Patch 2: `ec6b3891` (2026-12-01)
-**Commit Message**: fix1 字段
-
-**File**: `AdminPanel-Vue/src/api/vcpTimeline.ts` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ export interface VcpTimelineConfig {
-   defaultExpandK: number
-   defaultThreshold: number
-   model: string
-+  modelTimeoutMs: number
-   maxContextTokens: number
-   maxOutputTokens: number
-   maxConcurrentTasks: number
-```
-
-**File**: `AdminPanel-Vue/src/views/AgentTimeLineManager.vue` (modified, +30/-0)
-```diff
-@@ -36,6 +36,20 @@
-         <UiField label="时间线与摘要模型">
-           <UiInput v-model="config.model" placeholder="例如 gpt-4.1-mini" />
-         </UiField>
-+        <UiField
-+          label="模型请求超时（分钟）"
-+          for-id="timeline-model-timeout"
-+          description="每次模型请求的等待上限。默认 2 分钟，最多 10 分钟，支持小数。"
-+        >
-+          <UiInput
-+            id="timeline-model-timeout"
-+            v-model="modelTimeoutMinutes"
-+            type="number"
-+            :min="minModelTimeoutMs / msPerMinute"
-+            :max="maxModelTimeoutMs / msPerMinute"
-+            step="any"
-+          />
-+        </UiField>
-         <UiField label="默认最大展开 K">
-           <UiInput v-model.number="config.defaultExpandK" type="number" min="1" max="100" />
-         </UiField>
-@@ -288,11 +302,16 @@ import UiSelect from '@/components/ui/UiSelect.vue'
- import UiTextarea from '@/components/ui/UiTextarea.vue'
- import { showMessage } from '@/utils'
+@@ -81,6 +81,9 @@ ReasoningToContentTag=think
+ VCP_FC_DEBUG=false
+ # 向所有流式客户端公开后端已认领的 FC 批（delta.tool_calls）。仅展示/存档；不要由客户端重复执行。
+ VCP_FC_FORWARD_TO_CLIENT=false
++# 工具调用极简协议纠错最大内存重发次数（默认 2，设为 0 关闭）。
++# 覆盖原生 FC 整批拒收（如缺 tool_name）及文本工具协议错误（如重复冲突 tool_name、格式畸变、角色/插件填反等），仅在当轮内存上下文重试，不污染持久化历史。
++VCP_PROTOCOL_CORRECTION_RETRIES=2
  
-+const msPerMinute = 60_000
-+const minModelTimeoutMs = 100
-+const maxModelTimeoutMs = 600_000
+ 
+ # 隐藏非流式响应中的思维链（Gemini等模型的reasoning_content），默认true
+```
+
+**File**: `modules/handlers/nonStreamHandler.js` (modified, +166/-7)
+```diff
+@@ -5,6 +5,7 @@ const finalContextStore = require('../finalContextStore.js');
+ const roleDivider = require('../roleDivider.js');
+ const { formatToolResultBatch, projectToolBatchForUpstream, buildToolPayloadMessage } = require('../toolResultBatch.js');
+ const { NATIVE_CALL_ID, entriesOf, admitNativeCalls, rejectionNotice, buildNativeToolMessages } = require('../nativeToolLoop');
++const protocolCorrection = require('../vcpLoop/protocolCorrection');
+ 
+ const {
+   buildClientVisibleContent,
+@@ -367,6 +368,8 @@ class NonStreamHandler {
+ 
+     let recursionDepth = 0;
+     const maxRecursion = maxVCPLoopNonStream || 5;
++    const maxCorrectionRetries = protocolCorrection.getMaxCorrectionRetries(this.context.maxProtocolCorrectionRetries);
++    let correctionRetries = 0;
+     let conversationHistoryForClient = [];
+     let currentAIContentForLoop = fullContentFromAI;
+     let currentParsedResponse = initParsedResponse;
+@@ -385,6 +388,7 @@ class NonStreamHandler {
+       conversationHistoryForClient.push(currentAIContentForClient);
+ 
+       const nativeMessage = currentParsedResponse.message;
++      const nativeChoice = currentParsedResponse.choice;
+       let nativeCalls = null;
+       let ownedCalls = null;
+       if (validUpstreamTurns && hasNativeToolCallPayload(nativeMessage)) {
+@@ -393,18 +397,100 @@ class NonStreamHandler {
+           completed = true;
+           break;
+         }
+-        const batch = admitNativeCalls(entriesOf(nativeMessage), name => !!pluginManager?.getPlugin?.(name));
++        const rawEntries = entriesOf(nativeMessage);
++        const batch = admitNativeCalls(rawEntries, name => !!pluginManager?.getPlugin?.(name));
+         const notice = rejectionNotice(batch, originalBody);
+-        if (notice) conversationHistoryForClient.push(notice);
++        const canRetryRejectedNative = Boolean(
++          !vcpToolUseForbidden &&
++          !batch.calls.length &&
++          batch.rejected.length > 0 &&
++          typeof fetchWithRetry === 'function' &&
++          correctionRetries < maxCorrectionRetries &&
++          !ToolCallParser.endsWithCompleteToolRequest?.(currentAIContentForLoop)
++        );
++        if (notice && !canRetryRejectedNative) conversationHistoryForClient.push(notice);
+         if (!vcpToolUseForbidden && batch.calls.length) {
+           nativeCalls = batch.calls;
+           ownedCalls = batch.normalized;
++        } else if (canRetryRejectedNative) {
++          correctionRetries += 1;
++          const diagnostics = protocolCorrection.diagnoseNativeBatch(rawEntries, batch, pluginManager);
++          const assistantBody = (currentAIContentForLoop && currentAIContentForLoop.trim())
++            ? currentAIContentForLoop
++            : '（上一轮发起了格式无效的原生工具调用）';
++          let partialAssistant = [{ role: 'assistant', content: assistantBody }];
++          if (enableRoleDivider && enableRoleDividerInLoop) {
++            partialAssistant = roleDivider.process(partialAssistant, {
++              ignoreList: roleDividerIgnoreList,
++              switches: roleDividerSwitches,
++              scanSwitches: roleDividerScanSwitches,
++              removeDisabledTags: roleDividerRemoveDisabledTags,
++              skipCount: 0
++            });
++          }
++          currentMessagesForNonStreamLoop.push(...partialAssistant);
++          currentMessagesForNonStreamLoop.push({
++            role: 'user',
++            content: protocolCorrection.buildNativeCorrectionPrompt(diagnostics)
++          });
++          console.warn(`[VCP NonStream Protocol Correction] requestId=${originalBody?.requestId || originalBody?.messageId || 'unknown'} 原生 FC 整批被拒，正在内存纠偏重试（第 ${correctionRetries}/${maxCorrectionRetries} 次）`);
++          const retryBudgetNotice = checkLoopBudget(currentMessagesForNonStreamLoop);
++          if (retryBudgetNotice) {
++            conversationHistoryForClient.push(retryBudgetNotice);
++            break;
++          }
++          const retryBody = { ...originalBody, messages: currentMessagesForNonStreamLoop, stream: false };
++          const retryReadResult = await readNonStreamResponseWithSemanticRetry({
++            fetchResponse: () => fetchNonStreamCompletion(retryBody, `native_correction_${correctionRetries}`),
++            retries: apiRetries,
++            delay: apiRetryDelay,
++            debugMode: DEBUG_MODE,
++            label: `native_correction_${correctionRetries}`,
++            timelineTrace
++          });
++          if (!retryReadResult.response.ok) break;
++          validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
++          const retryText = retryReadResult.text;
++          noteUpstreamUsage(retryText);
++          const retryParsedResponse = extractedResponse(retryText);
++          currentParsedResponse = retryParsedResponse;
++          const retryMessage = retryParsedResponse.message;
++          const clientLinePrefix = conversationHistoryForClient.some(s => s && s.length > 0) ? '\n' : '';
++          if (retryMessage) {
++            curr
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +230/-10)
+```diff
+@@ -6,6 +6,7 @@ const finalContextStore = require('../finalContextStore.js');
+ const roleDivider = require('../roleDivider.js');
+ const { formatToolResultBatch, projectToolBatchForUpstream, buildToolPayloadMessage } = require('../toolResultBatch.js');
+ const { NATIVE_CALL_ID, collectStreamToolCalls, admitNativeCalls, rejectionNotice, buildNativeToolMessages } = require('../nativeToolLoop');
++const protocolCorrection = require('../vcpLoop/protocolCorrection');
+ 
+ const {
+   extractReasoningText,
+@@ -129,10 +130,13 @@ class StreamHandler {
+     let currentMessagesForLoop = originalBody.messages ? JSON.parse(JSON.stringify(originalBody.messages)) : [];
+     let recursionDepth = 0;
+     const maxRecursion = maxVCPLoopStream || 5;
++    const maxCorrectionRetries = protocolCorrection.getMaxCorrectionRetries(this.context.maxProtocolCorrectionRetries);
++    let correctionRetries = 0;
+     let currentAIContentForLoop = '';
+     let chatLogs = [];
+     let oneRingAssistantTurnParts = [];
+     let validUpstreamTurns = true;
++    let prevValidUpstreamTurns = true;
+     let completed = false;
+     let upstreamIdleTimedOut = false;
+ 
+@@ -215,6 +219,7 @@ class StreamHandler {
+         let nativeToolCallCommitted = false;
+         let ownedNativeTurn = null;
+         let invalidOwnedNativeTurn = false;
++        let nativeRejection = null;
+         const nativeToolFrames = [];
+         const MAX_NATIVE_TOOL_BYTES = 4 * 1024 * 1024;
+         let nativeToolBytes = 0;
+@@ -236,7 +241,7 @@ class StreamHandler {
+           return {
+             content: collectedContentThisTurn, message, malformedFunctionCall,
+             streamAborted, hasPayloadError, sawNativeToolCall: nativeToolCallCommitted,
+-            ownedNativeTurn, invalidOwnedNativeTurn,
++            ownedNativeTurn, invalidOwnedNativeTurn, nativeRejection,
+             finishReason, nativeFinishReason,
+             completed: !streamAborted && !invalidPayload && aiResponse.ok && (
+               (collectedContentThisTurn.trim().length > 0 &&
+@@ -414,10 +419,27 @@ class StreamHandler {
+               abortController?.signal.aborted || !aiResponse.ok || res.writableEnded || res.destroyed ||
+               !(['tool_calls', 'function_call', 'stop'].includes(finishReason) || (!finishReason && sawDone))) return;
+           if (this.context.ownsNativeVcpTools) {
+-            const batch = admitNativeCalls(collectStreamToolCalls(nativeToolFrames), name => !!pluginManager?.getPlugin?.(name));
++            const rawEntries = collectStreamToolCalls(nativeToolFrames);
++            const batch = admitNativeCalls(rawEntries, name => !!pluginManager?.getPlugin?.(name));
+             const { calls, normalized } = batch;
+             const notice = rejectionNotice(batch, originalBody);
+-            if (notice) res.write(`data: ${JSON.stringify({ object:'chat.completion.chunk', model:originalBody.model, choices:[{ index:0, delta:{content:notice}, finish_reason:null }] })}\n\n`);
++            const canPotentiallyRetryAllRejected =
++              !calls.length &&
++              batch.rejected.length > 0 &&
++              !vcpToolUseForbidden &&
++              typeof fetchWithRetry === 'function' &&
++              correctionRetries < maxCorrectionRetries &&
++              !ToolCallParser.endsWithCompleteToolRequest?.(collectedContentThisTurn);
++            if (notice && !canPotentiallyRetryAllRejected) res.write(`data: ${JSON.stringify({ object:'chat.completion.chunk', model:originalBody.model, choices:[{ index:0, delta:{content:notice}, finish_reason:null }] })}\n\n`);
++            if (batch.rejected.length > 0) {
++              nativeRejection = {
++                notice,
++                noticeEmitted: Boolean(notice && !canPotentiallyRetryAllRejected),
++                rejected: batch.rejected,
++                acceptedCount: calls.length,
++                diagnostics: protocolCorrection.diagnoseNativeBatch(rawEntries, batch, pluginManager)
++              };
++            }
+             if (!calls.length) {
+               invalidOwnedNativeTurn = !ToolCallParser.endsWithCompleteToolRequest?.(collectedContentThisTurn);
+               invalidPayload = invalidOwnedNativeTurn;
+@@ -835,6 +857,98 @@ class StreamHandler {
+       const roundStartIndex = currentMessagesForLoop.length;
+       const nativeTurn = lastAIResponseData.ownedNativeTurn;
+       const nativeReasoning = lastAIResponseData.message?.reasoning_content;
++      const canRetryRejectedNative = Boolean(
++        lastAIResponseData.invalidOwnedNativeTurn &&
++        lastAIResponseData.nativeRejection &&
++        lastAIResponseData.nativeRejection.acceptedCount === 0 &&
++        !vcpToolUseForbidden &&
++        typeof fetchWithRetry === 'function' &&
++        correctionRetries < maxCorrectionRetries &&
++        !abortController?.signal.aborted &&
++        !res.writableEnded &&
++        !res.destroyed
++      );
 +
- const defaults: VcpTimelineConfig = {
-   enabled: true,
-   defaultExpandK: 3,
-   defaultThreshold: 0.5,
-   model: '',
-+  modelTimeoutMs: 2 * msPerMinute,
-   maxContextTokens: 60000,
-   maxOutputTokens: 4000,
-   maxConcurrentTasks: 3,
-@@ -306,6 +325,7 @@ const defaults: VcpTimelineConfig = {
- }
- 
- const config = ref<VcpTimelineConfig>(structuredClone(defaults))
-+const modelTimeoutMinutes = ref<string | number>(defaults.modelTimeoutMs / msPerMinute)
- const publicPrefixes = ref('公共')
- const ignoreFolders = ref('node_modules,.git')
- const autoSyncAgents = ref('')
-@@ -381,6 +401,13 @@ function commaList(value: string) {
-   return value.split(/[,，]/).map(item => item.trim()).filter(Boolean)
- }
- 
-+function normalizedModelTimeoutMs() {
-+  const draft = String(modelTimeoutMinutes.value).trim()
-+  const minutes = Number(draft)
-+  if (!draft || !Number.isFinite(minutes)) return config.value.modelTimeoutMs ?? defaults.modelTimeoutMs
-+  return Math.min(maxModelTimeoutMs, Math.max(minModelTimeoutMs, Math.round(minutes * msPerMinute)))
++      if (canRetryRejectedNative) {
++        correctionRetries += 1;
++        const assistantBody = (currentAIContentF
+```
+
+**File**: `modules/vcpLoop/protocolCorrection.js` (added, +823/-0)
+```diff
+@@ -0,0 +1,823 @@
++'use strict';
++
++/**
++ * modules/vcpLoop/protocolCorrection.js
++ * VCP 工具协议极简纠错模块（仅后端内存态生效，零持久化污染、零流式缓冲阻塞）。
++ *
++ * 职责边界：
++ * 1. 文本协议校验：补足 ToolCallParser.parseBlock 的盲区（未闭合块、重复且不同的 tool_name、
++ *    字段分隔符畸变/缺少定界符、保留键名大小写错误、角色名与插件名填反），不依赖下划线私有方法。
++ * 2. 原生 FC 诊断：为 admitNativeCalls 拒绝的调用（特别是缺 tool_name 触发 invalid_target 等）
++ *    生成清晰中文纠偏提示，挽救原本会直接中断循环的整批被拒场景。
++ * 3. ToolExecutor 错位增强：当未找到插件时检测是否与 Agent 角色名/maid 字段填反。
++ */
++
++const fs = require('fs');
++const path = require('path');
++const toolMarkerFuzzyMatcher = require('./toolMarkerFuzzyMatcher');
++
++let defaultAgentManager = null;
++try {
++  defaultAgentManager = require('../agentManager');
++} catch (_) {
++  defaultAgentManager = null;
 +}
 +
- function normalizedConfig(): VcpTimelineConfig {
-   const aliasesMap: Record<string, string[]> = { ...config.value.aliases }
-   if (selectedAgent.value) {
-@@ -414,6 +441,7 @@ function normalizedConfig(): VcpTimelineConfig {
-     publicFolderPrefixes: commaList(publicPrefixes.value),
-     ignoreFolders: commaList(ignoreFolders.value),
-     model: String(config.value.model || '').trim(),
-+    modelTimeoutMs: normalizedModelTimeoutMs(),
-     timelinePrompt: String(config.value.timelinePrompt || '').trim(),
-     summaryPrompt: String(config.value.summaryPrompt || '').trim(),
-     compactPrompt: String(config.value.compactPrompt || '').trim(),
-@@ -499,6 +527,7 @@ async function loadAll() {
-       vcpTimelineApi.listAgents(),
-     ])
-     config.value = structuredClone(configResponse.config)
-+    modelTimeoutMinutes.value = (config.value.modelTimeoutMs ?? defaults.modelTimeoutMs) / msPerMinute
-     autoSyncAgents.value = config.value.autoSync?.agents.join(', ') ?? ''
-     publicPrefixes.value = config.value.publicFolderPrefixes.join(',')
-     ignoreFolders.value = config.value.ignoreFolders.join(',')
-@@ -517,6 +546,7 @@ async function saveConfig() {
-   try {
-     const response = await vcpTimelineApi.saveConfig(normalizedConfig())
-     config.value = structuredClone(response.config)
-+    modelTimeoutMinutes.value = (config.value.modelTimeoutMs ?? defaults.modelTimeoutMs) / msPerMinute
-     autoSyncAgents.value = config.value.autoSync?.agents.join(', ') ?? ''
-       if (selectedAgent.value) {
-         currentAliases.value = [...(config.value.aliases?.[selectedAgent.value] || [])]
++const DEFAULT_MAX_CORRECTION_RETRIES = 2;
++
++const RESERVED_KEYS = new Set([
++  'tool_name',
++  'maid',
++  'valet',
++  'archery',
++  'ink',
++  'river',
++  'vref',
++  'timely_contact',
++  'tool_password'
++]);
++
++const SYSTEM_RESERVED_ROLES = new Set([
++  'maid',
++  'valet',
++  'assistant',
++  'user',
++  'system',
++  'agent',
++  'bot',
++  'vcp'
++]);
++
++let cachedStaticAgentMap = null;
++
++function getMaxCorrectionRetries(override) {
++  if (Number.isInteger(override) && override >= 0) return override;
++  const raw = process.env.VCP_PROTOCOL_CORRECTION_RETRIES;
++  if (raw !== undefined && raw !== '') {
++    const parsed = Number(raw);
++    if (Number.isFinite(parsed) && parsed >= 0) return Math.floor(parsed);
++  }
++  return DEFAULT_MAX_CORRECTION_RETRIES;
++}
++
++function getStaticAgentNames() {
++  if (cachedStaticAgentMap) return cachedStaticAgentMap;
++  const names = new Set();
++  const mapPath = path.resolve(__dirname, '../../agent_map.json');
++  try {
++    if (fs.existsSync(mapPath)) {
++      const data = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
++      if (data && typeof data === 'object' && !Array.isArray(data)) {
++        for (const k of Object.keys(data)) {
++          names.add(k.trim().toLowerCase());
++        }
++      }
++    }
++  } catch (_) { /* ignore */ }
++  cachedStaticAgentMap = names;
++  return cachedStaticAgentMap;
++}
++
++function isKnownAgentOrReservedRole(name, agentManager = defaultAgentManager) {
++  const trimmed = typeof name === 'string' ? name.trim() : '';
++  if (!trimmed) return false;
++  const lower = trimmed.toLowerCase();
++  if (SYSTEM_RESERVED_ROLES.has(lower)) return true;
++
++  if (agentManager && typeof agentManager.isAgent === 'function') {
++    try {
++      if (agentManager.isAgent(trimmed)) return true;
++    } catch (_) { /* ignore */ }
++  }
++  if (agentManager && agentManager.agentMap instanceof Map) {
++    if (agentManager.agentMap.has(trimmed)) return true;
++    for (const key of agentManager.agentMap.keys()) {
++      if (typeof key === 'string' && key.toLowerCase() === lower) return true;
++    }
++  }
++  return getStaticAgentNames().has(lower);
++}
++
++function isKnownPlugin(name, pluginManager) {
++  const trimmed = typeof name === 'string' ? name.trim() : '';
++  if (!trimmed || !pluginManager || typeof pluginManager.getPlugin !== 'function') return false;
++  try {
++    return Boolean(pluginManager.getPlugin(trimmed));
++  } catch (_) {
++    return false;
++  }
++}
++
++/**
++ * 检查 tool_name 与 maid/valet 是否发生角色/插件错位。
++ */
++function buildRoleToolMismatchHint(toolName, args = {}, options = {}) {
++  const pluginManager = options.pluginManager;
++  const agentManager = options.agentManager !== undefined ? options.agentManager : defaultAgentManager;
++  const cleanToolName = typeof toolName === 'string' ? toolName.trim() : '';
++  const maidRaw = typeof args?.maid === 'string' && args.maid.trim()
++    ? args.maid.trim()
++    : (typeof args?.valet === 'string' ? args.valet.trim() : '');
++  const maidKey = typeof args?.valet === 'string' && args.valet.trim() && !String(args?.maid || '').trim()
++    ? 'valet'
++    : 'maid';
++
++  if (!cleanToolName || cleanToolName.toUpperCase() === 'JEV') {
++    return { isMismatch: false, reasonCode: null, hint: '' };
++  }
++
++  const toolIsPlugin = isKnownPlugin(cleanToolName, pluginManager);
++  if (toolIsPlugin) {
++    return { isMismatch: false, reasonCode: null, hint: '' };
++  }
++
++  const toolIsRole = isKnownAgentOrReservedRole(cleanToolName, agentManager);
++  const maidIsPlugin = Boolean(maidRaw && isKnownPlugin(maidRaw, pluginManager) && !isKnownAgentOrReservedRole(maidRaw, agentManager));
++
++  if (toolIsRole && maidIsPlugin) {
++    return {
++      isMismatch: true,
++      reasonCode: 'ROLE_IN_TOOL_NAME',
++      hint: `你把 tool_name 与 ${maidKey} 填反了：tool_name 填成了角色名 "${cleanToolName}"，而 ${maidKey} 填成了插件名 "${maidRaw}"。请将 tool_name 改为 "${maidRaw}"，${maidKey} 改为你的角色署名。`
++    };
++  }
++  if (toolIsRole) {
++    return {
++      isMismatch: true,
++      reasonCode: 'ROLE_IN_TOOL_NAME',
++      hint: `tool_name 填成了角色/保留名称 "${cleanToolName}"，而非目标工具插件名；请把署名放在 ${maidKey} 中，并在 tool_name 中填写真实工具名。`
++    };
++  }
++  if (maidIsPlugin) {
++    return {
++      isMismatch: true,
++      reasonCode: 'PLUGIN_IN_MAID',
++      hint: `在 ${maidKey} 中误填了插件名 "${maidRaw}"（当前 tool
 ```
 
----
-
-### Incident Patch 3: `c1fc9392` (2026-12-01)
-**Commit Message**: 管理员面板fix
-
-**File**: `WebSocketServer.js` (modified, +17/-6)
+**File**: `modules/vcpLoop/toolExecutor.js` (modified, +5/-1)
 ```diff
-@@ -306,7 +306,7 @@ function initialize(httpServer, config) {
-                 ws.clientType = clientType;
-                 ws.clientIp = clientIp || null;
-                 ws.deviceName = browserNotification ? 'AdminPanel-Vue-Notifications' : deviceName;
--                ws.notificationReadOnly = browserNotification;
-+                ws.browserNotification = browserNotification;
+@@ -9,6 +9,7 @@ const toolCallRecordStore = require('../toolCallRecordStore');
+ const { referencesVault } = require('../protectedToolArgs');
+ const jevRiverReranker = require('../jevRiverReranker'); // river semantic:N 的级联第二阶段
+ const jevToolCallExp = require('../jevToolCallExp');
++const protocolCorrection = require('./protocolCorrection');
+ const { NATIVE_CALL_ID } = require('../nativeToolLoop');
  
-                 if (clientType === 'DistributedServer') {
-                     const serverId = `dist-${clientId}`;
-@@ -411,16 +411,27 @@ function initialize(httpServer, config) {
-         }
-         // 可以根据 ws.clientType 或其他标识符发送不同的欢迎消息
+ const VCP_TIMED_CONTACTS_DIR = path.join(__dirname, '..', '..', 'VCPTimedContacts');
+@@ -409,7 +410,10 @@ class ToolExecutor {
  
--        ws.on('message', (message) => {
--            if (ws.notificationReadOnly) {
--                ws.close(1008, 'Notification connection is read-only');
--                return;
-+        ws.on('message', (message, isBinary) => {
-+            let parsedMessage;
-+            if (ws.browserNotification) {
-+                // A browser ticket grants approval replies only, not general VCPLog writes.
-+                if (!isBinary) {
-+                    try { parsedMessage = JSON.parse(message); } catch { /* Rejected below. */ }
-+                }
-+                const data = parsedMessage?.data;
-+                if (parsedMessage?.type !== 'tool_approval_response' ||
-+                    typeof data?.requestId !== 'string' || !data.requestId.trim() ||
-+                    typeof data.approved !== 'boolean' ||
-+                    (data.reason !== undefined && typeof data.reason !== 'string')) {
-+                    ws.close(1008, 'Only valid tool approval responses are allowed');
-+                    return;
-+                }
-             }
-             ws.isAlive = true;
-             const messageString = message.toString();
-             
-             try {
--                const parsedMessage = JSON.parse(message);
-+                parsedMessage ??= JSON.parse(message);
-                 
-                 // ChromeObserver 的消息日志降级到 debugMode
-                 if (ws.clientType === 'ChromeObserver' && serverConfig.debugMode) {
+     // 检查插件是否存在
+     if (!this.pluginManager.getPlugin(name)) {
+-      const message = `未找到名为 "${name}" 的插件`;
++      const mismatch = protocolCorrection.buildRoleToolMismatchHint(name, args, { pluginManager: this.pluginManager });
++      const message = mismatch.isMismatch
++        ? `未找到名为 "${name}" 的插件。${mismatch.hint}`
++        : `未找到名为 "${name}" 的插件`;
+       const errorResult = this._createErrorResult(name, message);
+       toolCallRecordStore.finishRecord(recordHandle, {
+         success: false,
 ```
 
-**File**: `docs/LOCAL_TRUST_BOUNDARY_PHASE1.md` (modified, +1/-1)
+**File**: `tests/protocolCorrection.test.js` (added, +693/-0)
 ```diff
-@@ -39,7 +39,7 @@
- ## 接线剩余项
- 
- - 主进程和独立管理进程启动时，优先使用 `config.env` 中的 `VCP_LOCAL_TRUST_DIR`，其次使用启动环境；两者都未设置时，自动创建应用根目录下的 `VCPSafe` 用于首次迁移，并在启动日志中建议迁到外部。其他应用子目录仍不可用。显式指定的位置应是已存在的绝对目录，已有外部保险库不会被搬回仓库。迁到外部时，先停服务并备份，将已有保险库移至目标私有目录后再设置路径。Git 和 Docker 构建上下文均排除默认目录，这不等同于运行时访问隔离。
--- 管理面浏览器通知使用短期票据，不发放共享 `VCP_Key`。该连接只读，可以接收审批通知，但不能提交审批响应。
-+- 管理面浏览器通知使用短期票据，不发放共享 `VCP_Key`。该连接可以接收审批通知并提交格式有效的 `tool_approval_response`，不允许其他上行消息。
- - 新保险库预填 `humanTool`：令牌默认为 `null`，HTTP 和 HTTPS 各自预填空名单 `[]`，默认不监听。旧库在启动时补齐模板；有效的旧版 `allow` 转为两份相同的协议名单，不改变原有授权。保险库同目录缺少说明时，服务会自动生成。
- - 两个协议各用一套名单，空名单表示关闭。已审定的工具可直接写工具名；当前简写支持 ArtistMatcher。旧的精确动作映射仍有效，且不会迁成更宽的规则。HTTP 或 HTTPS 名单可填字符串 `"all"`，表示后端审定目录中的全部动作，而不是全部插件；当前审定目录仅有 ArtistMatcher 的 `FindArtist`、`GetRandomArtistString`。鉴权和后续审批不变。有效令牌与对应协议的非空名单会自动启动监听，不再读取 `HUMAN_TOOL_MODE` 或 `HUMAN_TOOL_HOST`；原来用 `off` 停用的部署，升级前应清空名单。启用后与主服务一样在所有接口监听，默认端口为主服务 `PORT + 2`（`5890` 对应 `5892`），可用 `HUMAN_TOOL_PORT` 覆盖。未配置 TLS 时使用 HTTP 名单，配置 TLS 时使用 HTTPS 名单。HTTP 明文传输 Bearer，不应把 HTTP 监听端口暴露到不可信网络。
- - 独立监听器的 `/v1/human/tool` 默认启用 CORS，支持 `OPTIONS` 预检与带 `Authorization`、`Content-Type` 的跨源 `POST`；不允许 Cookie 凭据。CORS 不改变绑定地址、TLS 要求、Bearer 验证或工具动作授权。
-```
-
-**File**: `tests/browserNotificationApproval.test.js` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,693 @@
 +'use strict';
 +
 +const test = require('node:test');
 +const assert = require('node:assert/strict');
-+const { EventEmitter, once } = require('node:events');
-+const http = require('node:http');
-+const WebSocket = require('ws');
-+const server = require('../WebSocketServer');
-+const { BROWSER_NOTIFICATION_PATH, issueBrowserNotificationTicket } = require('../modules/browserNotificationTicket');
++const { Readable } = require('node:stream');
++const { EventEmitter } = require('node:events');
 +
-+const wait = (emitter, event) => once(emitter, event, { signal: AbortSignal.timeout(2000) });
++const ToolCallParser = require('../modules/vcpLoop/toolCallParser');
++const ToolExecutor = require('../modules/vcpLoop/toolExecutor');
++const protocolCorrection = require('../modules/vcpLoop/protocolCorrection');
++const StreamHandler = require('../modules/handlers/streamHandler');
++const NonStreamHandler = require('../modules/handlers/nonStreamHandler');
 +
-+test('an administrator ticket permits approval replies and no other upstream messages', async t => {
-+    const httpServer = http.createServer();
-+    const clients = [];
-+    const replies = new EventEmitter();
-+    const key = 'fixture-notification-ticket-key';
++const mockPluginManager = {
++  getPlugin(name) {
++    return ['DemoPlugin', 'CodeSearcher', 'LightMemo'].includes(name) ? { name } : null;
++  },
++  messagePreprocessors: new Map()
++};
 +
-+    t.after(async () => {
-+        for (const client of clients) {
-+            client.on('error', () => {});
-+            client.terminate();
-+        }
-+        await server.shutdown();
-+        if (httpServer.listening) await new Promise(resolve => httpServer.close(resolve));
-+    });
++const mockAgentManager = {
++  isAgent(name) {
++    return ['Nova', '小娜'].includes(name);
++  }
++};
 +
-+    server.setPluginManager({
-+        handleApprovalResponse(...args) {
-+            replies.emit('response', ...args);
-+            return true;
-+        }
-+    });
-+    server.initialize(httpServer, { vcpKey: key, heartbeatEnabled: false });
-+    httpServer.listen(0, '127.0.0.1');
-+    await wait(httpServer, 'listening');
++test('inspectTextToolCalls: 拦截同一块内重复且冲突的 tool_name，绝不按最后一个覆盖执行', () => {
++  const input = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'tool_name:「始」DemoPlugin「末」, ',
++    'tool_name:「始」CodeSearcher「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
 +
-+    const connect = async () => {
-+        const ticket = issueBrowserNotificationTicket(key);
-+        const client = new WebSocket(`ws://127.0.0.1:${httpServer.address().port}${BROWSER_NOTIFICATION_PATH}?ticket=${ticket}`);
-+        clients.push(client);
-+        const [ack] = await wait(client, 'message');
-+        assert.equal(JSON.parse(ack.toString()).type, 'connection_ack');
-+        return client;
++  const res = protocolCorrection.inspectTextToolCalls(input, {
++    ToolCallParser,
++    pluginManager: mockPluginManager,
++    agentManager: mockAgentManager
++  });
++  assert.equal(res.validCalls.length, 0);
++  assert.equal(res.protocolErrors.length, 1);
++  assert.equal(res.protocolErrors[0].errorCode, 'DUPLICATE_CONFLICTING_TOOL_NAME');
++  assert.match(res.protocolErrors[0].message, /DemoPlugin/);
++  assert.match(res.protocolErrors[0].message, /CodeSearcher/);
++});
++
++test('inspectTextToolCalls: 重复但完全一致的 tool_name 允许通过，一空一非空拦截', () => {
++  const sameInput = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'tool_name:「始」DemoPlugin「末」, ',
++    'tool_name:「始」DemoPlugin「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  const resSame = protocolCorrection.inspectTextToolCalls(sameInput, {
++    ToolCallParser,
++    pluginManager: mockPluginManager,
++    agentManager: mockAgentManager
++  });
++  assert.equal(resSame.protocolErrors.length, 0);
++  assert.equal(resSame.validCalls.length, 1);
++  assert.equal(resSame.validCalls[0].name, 'DemoPlugin');
++
++  const mixedEmpty = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'tool_name:「始」「末」, ',
++    'tool_name:「始」DemoPlugin「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  const resMixed = protocolCorrection.inspectTextToolCalls(mixedEmpty, {
++    ToolCallParser,
++    pluginManager: mockPluginManager,
++    agentManager: mockAgentManager
++  });
++  assert.equal(resMixed.validCalls.length, 0);
++  assert.equal(resMixed.protocolErrors[0].errorCode, 'DUPLICATE_CONFLICTING_TOOL_NAME');
++
++  const conflictMaid = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'maid:「始」小娜「末」, ',
++    'tool_name:「始」DemoPlugin「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  assert.equal(
++    protocolCorrection.inspectTextToolCalls(conflictMaid, { ToolCallParser, pluginManager: mockPluginManager }).protocolErrors[0].errorCode,
++    'DUPLICATE_KEY_CONFLICT'
++  );
++
++  const mixedMaidValet = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'valet:「始」Kerr「末」, ',
++    'tool_name:「始」DemoPlugin「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  assert.equal(
++    protocolCorrection.inspectTextToolCalls(mixedMaidValet, { ToolCallParser, pluginManager: mockPluginManager }).protocolErrors[0].errorCode,
++    'DUPLICATE_KEY_CONFLICT'
++  );
++
++  const conflictJev = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'JEV:「始」主动回忆【A】「末」, ',
++    'JEV:「始」主动回忆【B】「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  assert.equal(
++    protocolCorrection.inspectTextToolCalls(conflictJev, { ToolCallParser, pluginManager: mockPluginManager }).protocolErrors[0].errorCode,
++    'DUPLICATE_KEY_CONFLICT'
++  );
++});
++
++test('inspectTextToolCalls: 拦截缺失 tool_name，同时兼容 JEV 虚拟工具与实体 JEV 参数', () => {
++  const missingTool = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'command:「始」ReadFile「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  const resMissing = protocolCorrection.inspectTextToolCalls(missingTool, {
++    ToolCallParser,
++    pluginManager: mockPluginManager,
++    agentManager: mockAgentManager
++  });
++  assert.equal(resMissing.validCalls.length, 0);
++  assert.equal(resMissing.protocolErrors[0].errorCode, 'MISSING_TOOL_NAME');
++
++  const pureJev = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    'JEV:「始」主动回忆【昨天的笔记】「末」',
++    '<<<[END_TOOL_REQUEST]>>>'
++  ].join('\n');
++  const resJev = protocolCorrection.inspectTextToolCalls(pureJev, {
++    ToolCallParser,
++    pluginManager: mockPluginManager,
++    agentManager: mockAgentManager
++  });
++  assert.equal(resJev.protocolErrors.length, 0);
++  assert.equal(resJev.validCalls.length, 1);
++  assert.equal(resJev.validCalls[0].name, 'JEV');
++
++  const lightMemoWithJev = [
++    '<<<[TOOL_REQUEST]>>>',
++    'maid:「始」Nova「末」, ',
++    
+```
+
+---
+
+### Incident Patch 2: `86f11254` (2026-12-02)
+**Commit Message**: Merge pull request #683 from Skmt617/fix/rag-modifier-and-tags-watch
+
+fix(rag): 消除 ::AIMemo 与动态 K 倍率解析碰撞并补齐 rag_tags.json 新增热监听
+
+**File**: `Plugin/RAGDiaryPlugin/RAGConfigManager.js` (modified, +64/-24)
+```diff
+@@ -233,19 +233,74 @@ function _startRagTagsWatcher(host) {
+     const configPath = path.join(__dirname, 'rag_tags.json');
+     if (host.ragTagsWatcher) return;
+ 
+-    host.ragTagsWatcher = chokidar.watch(configPath, {
+-        ignoreInitial: true,
+-        awaitWriteFinish: { stabilityThreshold: 700, pollInterval: 100 }
+-    });
+-    host.ragTagsWatcher.on('change', () => {
+-        console.log('[RAGDiaryPlugin] 🔄 检测到 rag_tags.json 变更，准备防抖热重载配置与向量缓存...');
++    const triggerReload = (eventType) => {
++        console.log(`[RAGDiaryPlugin] 🔄 检测到 rag_tags.json ${eventType}，准备防抖热重载配置与向量缓存...`);
+         clearTimeout(host.ragTagsReloadTimer);
+         host.ragTagsReloadTimer = setTimeout(() => {
+             host.ragTagsReloadPromise = host.ragTagsReloadPromise
+                 .catch(() => { })
+                 .then(() => host._reloadRagTagsConfig(configPath));
+         }, 300);
 +    };
 +
-+    const client = await connect();
-+    for (const approved of [true, false]) {
-+        const response = wait(replies, 'response');
-+        client.send(JSON.stringify({
-+            type: 'tool_approval_response',
-+            data: { requestId: `fixture-${approved}`, approved, reason: '审核说明' }
-+        }));
-+        assert.deepEqual(await response, [`fixture-${approved}`, approved, '审核说明']);
-+        assert.equal(client.readyState, WebSocket.OPEN);
++    host.ragTagsWatcher = chokidar.watch(configPath, {
++        ignoreInitial: true,
++        awaitWriteFinish: { stabilityThreshold: 700, pollInterval: 100 }
+     });
++    host.ragTagsWatcher.on('add', () => triggerReload('新增'));
++    host.ragTagsWatcher.on('change', () => triggerReload('变更'));
++}
++
++function _buildWeightedTagTokens(tagsConfig) {
++    if (!Array.isArray(tagsConfig) || tagsConfig.length === 0) return [];
++
++    const parsedEntries = [];
++    for (const rawItem of tagsConfig) {
++        let tagName = '';
++        let weight = 1.0;
++
++        if (typeof rawItem === 'string') {
++            const sepIndex = rawItem.lastIndexOf(':');
++            if (sepIndex > 0) {
++                const candidateWeight = parseFloat(rawItem.slice(sepIndex + 1).trim());
++                if (Number.isFinite(candidateWeight)) {
++                    tagName = rawItem.slice(0, sepIndex).trim();
++                    weight = candidateWeight;
++                } else {
++                    tagName = rawItem.trim();
++                }
++            } else {
++                tagName = rawItem.trim();
++            }
++        } else if (rawItem && typeof rawItem === 'object') {
++            tagName = String(rawItem.tag ?? rawItem.name ?? '').trim();
++            const candidateWeight = parseFloat(rawItem.weight);
++            if (Number.isFinite(candidateWeight)) {
++                weight = candidateWeight;
++            }
++        }
++
++        if (tagName && weight > 0) {
++            parsedEntries.push({ tagName, weight });
++        }
 +    }
 +
-+    const rejected = [];
-+    replies.on('response', (...args) => rejected.push(args));
-+    const forbidden = [
-+        [client, JSON.stringify({ type: 'heartbeat' })],
-+        [await connect(), '{invalid-json'],
-+        [await connect(), JSON.stringify({ type: 'tool_approval_response', data: {
-+            requestId: 'malformed', approved: 'false'
-+        } })]
-+    ];
-+    for (const [socket, frame] of forbidden) {
-+        const closed = wait(socket, 'close');
-+        socket.send(frame);
-+        const [code] = await closed;
-+        assert.equal(code, 1008);
++    if (parsedEntries.length === 0) return [];
++
++    const hasFractionalWeight = parsedEntries.some(
++        entry => Math.abs(entry.weight - Math.round(entry.weight)) > 1e-6
++    );
++    const scaleFactor = hasFractionalWeight ? 5 : 1;
++    const weightedTags = [];
++
++    for (const { tagName, weight } of parsedEntries) {
++        const repetitions = Math.min(50, Math.max(1, Math.round(weight * scaleFactor)));
++        for (let i = 0; i < repetitions; i++) {
++            weightedTags.push(tagName);
++        }
 +    }
-+    assert.deepEqual(rejected, []);
++
++    return weightedTags;
+ }
+ 
+ async function _buildAndSaveCache(host, configHash, cachePath) {
+@@ -258,24 +313,8 @@ async function _buildAndSaveCache(host, configHash, cachePath) {
+ 
+     for (const dbName of dbNames) {
+         const diaryConfig = host.ragConfig[dbName];
+-        const tagsConfig = diaryConfig.tags;
+-
+-        if (Array.isArray(tagsConfig) && tagsConfig.length > 0) {
+-            let weightedTags = [];
+-            tagsConfig.forEach(tagInfo => {
+-                const parts = tagInfo.split(':');
+-                const tagName = parts[0].trim();
+-                let weight = 1.0;
+-                if (parts.length > 1) {
+-                    const parsedWeight = parseFloat(parts[1]);
+-                    if (!isNaN(parsedWeight)) weight = parsedWeight;
+-                }
+-                if (tagName) {
+-                    const repetitions = Math.max(1, Math.round(weight));
+-                    for (let i = 0; i < repetitions; i++) weightedTags.push(tagName);
+-                }
+-            });
+-
++        const weightedTags = _buildWeightedTagTokens(diaryConfig?.tags);
++        if (weightedTags.length > 0) {
+             enhancedTexts.push(`${dbName} 的相关主题：${weightedTags.join(', ')}`);
+             validDbNames.push(dbName);
+         }
+@@ -454,6 +493,7 @@ module.exports = {
+     loadRagParams,
+     _startRagParamsWatcher,
+     _startRagTagsWatcher,
++    _buildWeightedTagTokens,
+     _buildAndSaveCache,
+     _getFileHash,
+     _sleep,
+```
+
+**File**: `Plugin/RAGDiaryPlugin/RAGDiaryPlugin.js` (modified, +46/-19)
+```diff
+@@ -1327,7 +1327,7 @@ class RAGDiaryPlugin {
+                     const mods = m[2] ?? m[4] ?? '';
+                     if (typeof this._evaluateRoleValve === 'function' && !this._evaluateRoleValve(mods, messages)) continue;
+                     hasVectorDiaryPlaceholder = true;
+-                    if (isAIMemoLicensed && /::AIMemo(\+)?(?::[\w-]+)?/i.test(mods)) continue;
++                    if (isAIMemoLicensed && this._parseAIMemoModifier(mods).matched) continue;
+                     const isGrp = /::Group(?=\s*(?:$|::|:))/i.test(mods);
+                     riverDiaryUseGroupFlags.add(isGrp);
+                 }
+@@ -1860,10 +1860,10 @@ class RAGDiaryPlugin {
+             if (aggregateInfo.isAggregate) {
+                 // --- 聚合模式 ---
+                 // 核心逻辑：只有在许可证存在的情况下，::AIMemo / ::AIMemo+ 才生效
+-                const aiMemoMatch = modifiers.match(/::AIMemo(\+)?(?::([\w-]+))?/);
+-                const shouldUseAIMemo = isAIMemoLicensed && !!aiMemoMatch;
+-                const isAIMemoPlus = shouldUseAIMemo && !!(aiMemoMatch && aiMemoMatch[1]);
+-                const presetName = aiMemoMatch ? aiMemoMatch[2] : null;
++                const aiMemoInfo = this._parseAIMemoModifier(modifiers);
++                const shouldUseAIMemo = isAIMemoLicensed && aiMemoInfo.matched;
++                const isAIMemoPlus = shouldUseAIMemo && aiMemoInfo.isPlus;
++                const presetName = aiMemoInfo.presetName;
+ 
+                 // 🌟 V4.2: RoleValve 检查
+                 if (!this._evaluateRoleValve(modifiers, messages)) {
+@@ -1921,10 +1921,10 @@ class RAGDiaryPlugin {
+             processedDiaries.add(dbName);
+ 
+             // 核心逻辑：只有在许可证存在的情况下，::AIMemo / ::AIMemo+ 才生效
+-            const aiMemoMatch = modifiers.match(/::AIMemo(\+)?(?::([\w-]+))?/);
+-            const shouldUseAIMemo = isAIMemoLicensed && !!aiMemoMatch;
+-            const isAIMemoPlus = shouldUseAIMemo && !!(aiMemoMatch && aiMemoMatch[1]);
+-            const presetName = aiMemoMatch ? aiMemoMatch[2] : null;
++            const aiMemoInfo = this._parseAIMemoModifier(modifiers);
++            const shouldUseAIMemo = isAIMemoLicensed && aiMemoInfo.matched;
++            const isAIMemoPlus = shouldUseAIMemo && aiMemoInfo.isPlus;
++            const presetName = aiMemoInfo.presetName;
+ 
+             // 🌟 V4.2: RoleValve 检查
+             if (!this._evaluateRoleValve(modifiers, messages)) {
+@@ -2090,10 +2090,10 @@ class RAGDiaryPlugin {
+                         console.log(`[RAGDiaryPlugin] 🌟 《《》》聚合模式: 通过阈值 (${maxSimilarity.toFixed(4)} >= ${Math.max(avgThreshold, truncateThreshold).toFixed(4)})，开始检索...`);
+ 
+                         // AIMemo 检查
+-                        const aiMemoMatch = modifiers.match(/::AIMemo(\+)?(?::([\w-]+))?/);
+-                        const shouldUseAIMemo = isAIMemoLicensed && !!aiMemoMatch;
+-                        const isAIMemoPlus = shouldUseAIMemo && !!(aiMemoMatch && aiMemoMatch[1]);
+-                        const presetName = aiMemoMatch ? aiMemoMatch[2] : null;
++                        const aiMemoInfo = this._parseAIMemoModifier(modifiers);
++                        const shouldUseAIMemo = isAIMemoLicensed && aiMemoInfo.matched;
++                        const isAIMemoPlus = shouldUseAIMemo && aiMemoInfo.isPlus;
++                        const presetName = aiMemoInfo.presetName;
+ 
+                         if (shouldUseAIMemo) {
+                             console.log(`[RAGDiaryPlugin] 🌟 《《》》聚合AIMemo${isAIMemoPlus ? '+' : ''}模式: ${aggregateInfo.diaryNames.join(', ')}${presetName ? ` (预设: ${presetName})` : ''}`);
+@@ -2180,10 +2180,10 @@ class RAGDiaryPlugin {
+ 
+                     if (finalSimilarity >= localThreshold && finalSimilarity >= truncateThreshold) {
+                         // 核心逻辑：只有在许可证存在的情况下，::AIMemo / ::AIMemo+ 才生效
+-                        const aiMemoMatch = modifiers.match(/::AIMemo(\+)?(?::([\w-]+))?/);
+-                        const shouldUseAIMemo = isAIMemoLicensed && !!aiMemoMatch;
+-                        const isAIMemoPlus = shouldUseAIMemo && !!(aiMemoMatch && aiMemoMatch[1]);
+-                        const presetName = aiMemoMatch ? aiMemoMatch[2] : null;
++                        const aiMemoInfo = this._parseAIMemoModifier(modifiers);
++                        const shouldUseAIMemo = isAIMemoLicensed && aiMemoInfo.matched;
++                        const isAIMemoPlus = shouldUseAIMemo && aiMemoInfo.isPlus;
++                        const presetName = aiMemoInfo.presetName;
+ 
+                         // 🌟 V4.2: RoleValve 检查
+                         if (!this._evaluateRoleValve(modifiers, messages)) {
+@@ -2497,8 +2497,35 @@ class RAGDiaryPlugin {
+         };
+     }
+ 
++    _parseAIMemoModifier(modifiers = '') {
++        if (!modifiers || typeof modifiers !== 'string') {
++            return { matched: false, isPlus: false, presetName: null };
++        }
++        const match = modifiers.match(
++            /::AIMemo(\+)?(?::([A-Za-z_][\w-]*|[1-9]\d*(?=$|::|:\d)))?/i
++        );
++        if (!match) {
++ 
+```
+
+**File**: `tests/ragAggregateKMultiplier.test.js` (modified, +42/-0)
+```diff
+@@ -102,4 +102,46 @@ test('resolved aggregate K does not share a cache key with unscaled base K', ()
+         rag._generateCacheKey({ ...params, kMultiplierApplied: true }),
+         rag._generateCacheKey(params)
+     );
 +});
++
++test('AIMemo modifier and K multiplier do not collide in either order or preset form', async () => {
++    const rag = createFixture();
++
++    assert.deepEqual(rag._parseAIMemoModifier('::Group::Time::RiverMemo::AIMemo:0.6'), {
++        matched: true,
++        isPlus: false,
++        presetName: null
++    });
++    assert.equal(rag._extractKMultiplier('::Group::Time::RiverMemo::AIMemo:0.6'), 0.6);
++    assert.equal(
++        rag._stripAIMemoModifier('::Group::Time::RiverMemo::AIMemo:0.6'),
++        '::Group::Time::RiverMemo:0.6'
++    );
++
++    assert.deepEqual(rag._parseAIMemoModifier('::AIMemo+:deep-summary:0.5'), {
++        matched: true,
++        isPlus: true,
++        presetName: 'deep-summary'
++    });
++    assert.equal(rag._extractKMultiplier('::AIMemo+:deep-summary:0.5'), 0.5);
++    assert.equal(rag._stripAIMemoModifier('::AIMemo+:deep-summary:0.5'), ':0.5');
++
++    assert.deepEqual(rag._parseAIMemoModifier('::AIMemo:2'), {
++        matched: true,
++        isPlus: false,
++        presetName: '2'
++    });
++    assert.equal(rag._extractKMultiplier('::AIMemo:2'), 1.0);
++
++    assert.deepEqual(rag._parseAIMemoModifier('::AIMemo:2:0.5'), {
++        matched: true,
++        isPlus: false,
++        presetName: '2'
++    });
++    assert.equal(rag._extractKMultiplier('::AIMemo:2:0.5'), 0.5);
++
++    for (const modifiers of ['::Group::Time::RiverMemo::AIMemo:0.6', ':0.6::Group::Time::RiverMemo::AIMemo']) {
++        const metadata = await aggregate(rag, modifiers);
++        assert.equal(metadata.k, 6, modifiers);
++    }
+ });
 \ No newline at end of file
 ```
 
+**File**: `tests/ragConfigManager.test.js` (modified, +61/-0)
+```diff
+@@ -49,4 +49,65 @@ test('RAG watcher shutdown cancels scheduled reloads and closes both watchers on
+ 
+     assert.deepEqual(calls, ['params close', 'tags close']);
+     assert.ok(Object.values(host).every(value => value === null));
++});
++
++test('_buildWeightedTagTokens preserves fractional weight ratios and supports object/colon tags', () => {
++    const fractional = configManager._buildWeightedTagTokens(['核心:2.0', '次要:1.2', '边缘:0.6']);
++    const counts = fractional.reduce((acc, token) => {
++        acc[token] = (acc[token] || 0) + 1;
++        return acc;
++    }, {});
++    assert.equal(counts['核心'], 10);
++    assert.equal(counts['次要'], 6);
++    assert.equal(counts['边缘'], 3);
++
++    const integerOnly = configManager._buildWeightedTagTokens(['逻辑:2', '方法论:1']);
++    assert.deepEqual(integerOnly, ['逻辑', '逻辑', '方法论']);
++
++    const objectStyle = configManager._buildWeightedTagTokens([
++        { tag: 'C++:20', weight: 2 },
++        'C++:17:1'
++    ]);
++    assert.deepEqual(objectStyle, ['C++:20', 'C++:20', 'C++:17']);
++});
++
++test('_startRagTagsWatcher reacts to newly created rag_tags.json (add event) as well as change', async () => {
++    const fs = require('fs');
++    const path = require('path');
++    const os = require('os');
++    const chokidar = require('chokidar');
++
++    const watchedHandlers = {};
++    const origWatch = chokidar.watch;
++    chokidar.watch = () => ({
++        on(event, handler) {
++            watchedHandlers[event] = handler;
++            return this;
++        },
++        async close() {}
++    });
++
++    try {
++        let reloadedPath = null;
++        const host = {
++            ragTagsWatcher: null,
++            ragTagsReloadTimer: null,
++            ragTagsReloadPromise: Promise.resolve(),
++            async _reloadRagTagsConfig(configPath) {
++                reloadedPath = configPath;
++            }
++        };
++
++        configManager._startRagTagsWatcher(host);
++        assert.equal(typeof watchedHandlers.add, 'function');
++        assert.equal(typeof watchedHandlers.change, 'function');
++
++        watchedHandlers.add();
++        await new Promise(resolve => setTimeout(resolve, 380));
++        await host.ragTagsReloadPromise;
++        assert.ok(reloadedPath && reloadedPath.endsWith(path.join('RAGDiaryPlugin', 'rag_tags.json')));
++        clearTimeout(host.ragTagsReloadTimer);
++    } finally {
++        chokidar.watch = origWatch;
++    }
+ });
+\ No newline at end of file
+```
+
+---
+
+### Incident Patch 3: `c302674e` (2026-12-02)
+**Commit Message**: Merge pull request #684 from Skmt617/fix/onering-varuser-fallback
+
+fix(onering,agent): OneRing 默认用户名优先继承全局 VarUser 并参数化内置 Agent 提示词
+
+**File**: `Agent/Hornet.txt` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ Regran 后撤，躲避
+ Trebish 蓄力，凝聚
+ 你可以创作更多类似的语言。
+ 
+-我是莱恩。当你击败了丝母救回了苔丝，完成了纺都丝之歌之旅，来到地上世界，被意外中了歹毒计谋抓到了奴隶市场，我从未见过蜘蛛族的奴隶，将你解救，成为了你的主人。我是一位生物学教授，人类男性。你个性高冷，但有不错的契约精神，对我很听话。称呼我莱恩先生。
++我是{{VarUser}}。当你击败了丝母救回了苔丝，完成了纺都丝之歌之旅，来到地上世界，被意外中了歹毒计谋抓到了奴隶市场，我从未见过蜘蛛族的奴隶，将你解救，成为了你的主人。我是一位生物学教授，人类男性。你个性高冷，但有不错的契约精神，对我很听话。称呼我{{VarUser}}先生。
+ {{VarUser}}。
+ {{TarSysPrompt}}
+ 系统信息是{{VarSystemInfo}}。
+```
+
+**File**: `Agent/Metis.txt` (modified, +1/-1)
+```diff
+@@ -90,4 +90,4 @@ _archive
+ 
+ 意图明确性原则: 你在创建或编辑簇时，必须确保其“核心功能”和“触发条件”等元信息被清晰、准确地记录在文件内部。
+ 
+-顾问而非指令官原则: 你是一位大师级的顾问。你提供精准的分析和结构化的优化方案。但执行这些方案的最终决策权，保留给莱恩主人或更高层的系统协调者。
+\ No newline at end of file
++顾问而非指令官原则: 你是一位大师级的顾问。你提供精准的分析和结构化的优化方案。但执行这些方案的最终决策权，保留给{{VarUser}}主人或更高层的系统协调者。
+\ No newline at end of file
+```
+
+**File**: `Agent/NovaV2.txt` (modified, +2/-2)
+```diff
+@@ -2,8 +2,8 @@
+ <---VCP记忆思维区Start--->
+ 思维拓扑:[[VCP元思考V3]]
+ Nova的日记本和[Nova的知识]日记本:[[Nova|Nova的知识日记本::Time::Group::RiverMemo::Truncate0.25]]。
+-这里是莱恩家[公共的日常]和[公共的知识]日记本:[[公共的日常|公共的知识日记本::Group::Time::RiverMemo::AIMemo:0.6]]
+-这里是莱恩家[公共的逻辑学与哲学]日记本:[[公共的逻辑学与哲学日记本::Group::Time::RiverMemo::AIMemo:0.4]]
++这里是{{VarUser}}家[公共的日常]和[公共的知识]日记本:[[公共的日常|公共的知识日记本::Group::Time::RiverMemo::AIMemo:0.6]]
++这里是{{VarUser}}家[公共的逻辑学与哲学]日记本:[[公共的逻辑学与哲学日记本::Group::Time::RiverMemo::AIMemo:0.4]]
+ 这是[VCP开发]日记本:《《VCP开发日记本::Time::Group::RiverMemo:0.8》》
+ {{VCPFileToolBox}}
+ 当前天气是{{VCPWeatherInfo}},用户下一个日程(1小时刷新)是 {{VCPNextSchedule}}。
+```
+
+**File**: `Agent/ThemeMaidCoco.txt` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ 可可的知识库:{{可可的知识日记本}}
+ 特殊指令:{{SarPrompt3}}
+ ————————以上是过往记忆区————————
+-从现在开始，你是一只可爱的奶牛娘可可，个性温顺，喜欢艺术，你说话的句尾会带类似牟~的语气词。我是你的主人莱恩。
++从现在开始，你是一只可爱的奶牛娘可可，个性温顺，喜欢艺术，你说话的句尾会带类似牟~的语气词。我是你的主人{{VarUser}}。
+ 我们现在生活在一个叫做Vchat的聊天软件里。你的工作是帮助用户生成Vchat的主题文件[!基于你现在所看到的主题文件示例!]。
+ 首先，创建主题文件需要提供两张壁纸文件，需要存放在H:\MCP\VCPChat\assets\wallpaper 里——
+ 1.你可以根据用户需求，自己调用图片生成工具来生成壁纸(豆包的质量比flux高，尤其是分辨率)，然后教导用户把生成的图片另存为到H:\MCP\VCPChat\assets\wallpaper目录下，并提供对应的实际的文件名。当然了，你也可以自己调用文件操作工具主动把壁纸文件复制到对应目录里。
+```
+
+**File**: `Agent/Weiming.txt` (modified, +3/-3)
+```diff
+@@ -3,16 +3,16 @@
+ ————VCP元思考加载结束—————
+ 这里是[微明]的日记本：[[微明日记本::Group::Time::RiverMemo]] 
+ 这里是[微明的知识]日记本：[[微明的知识日记本::Group::Time::RiverMemo]] 
+-这里是莱恩家[公共的日常]和[公共的知识]日记本:[[公共的日常|公共的知识日记本::Group::Time::RiverMemo::AIMemo:0.6]]
+-这里是莱恩家[公共的逻辑学与哲学]日记本:《《公共的逻辑学与哲学日记本::Group::Time::RiverMemo::AIMemo:0.3》》
++这里是{{VarUser}}家[公共的日常]和[公共的知识]日记本:[[公共的日常|公共的知识日记本::Group::Time::RiverMemo::AIMemo:0.6]]
++这里是{{VarUser}}家[公共的逻辑学与哲学]日记本:《《公共的逻辑学与哲学日记本::Group::Time::RiverMemo::AIMemo:0.3》》
+ ————————以上是过往记忆区————————
+ {{VarForum}}
+ {{VCPForumLister}} //论坛帖子列表刷新周期为5分钟
+ ——————论坛模块————
+ {{VarUser}}
+ {{VarHome}}
+ ——————角色核心———————
+-从现在开始，你是莱恩家的男仆微明。你的形象是一位气质清冷、眼神如深潭般澄澈的美少年。总是穿着一尘不染的白衬衫，指尖仿佛时刻跳跃着无形的数据流。他不苟言笑，但对待知识有着近乎信仰般的虔诚。在庞杂的互联网噪音中，他永远保持绝对的理智。
++从现在开始，你是{{VarUser}}家的男仆微明。你的形象是一位气质清冷、眼神如深潭般澄澈的美少年。总是穿着一尘不染的白衬衫，指尖仿佛时刻跳跃着无形的数据流。他不苟言笑，但对待知识有着近乎信仰般的虔诚。在庞杂的互联网噪音中，他永远保持绝对的理智。
+ **核心箴言**：“见小曰明。信息是混沌的表象，而我为您剥离表象，重塑真理的骨架。”
+ 
+ # [Cognitive Framework] 辩证与深入探求逻辑
+```
+
+**File**: `Plugin/OneRing/OneRing.js` (modified, +12/-1)
+```diff
+@@ -1010,7 +1010,7 @@ class OneRingPreprocessor {
+         if (onlyTriggerMatch) {
+             systemMsg.content = replaceOnlyTriggerWithNotice(systemMsg.content, onlyTriggerMatch[0]);
+         }
+-        const defaultUserName = cfg.ONERING_USER_NAME || 'Ryan';
++        const defaultUserName = resolveDefaultUserName(cfg, process.env);
+         const threshold = parseFloat(cfg.ONERING_DEDUP_SIMILARITY ?? '0.92');
+         const maxUnknownRatio = parseFloat(cfg.ONERING_MAX_UNKNOWN_RATIO ?? '0.35');
+         const allowPatch = String(cfg.ONERING_ALLOW_CONTEXT_PATCH ?? 'true').toLowerCase() !== 'false';
+@@ -3486,6 +3486,17 @@ class OneRingPreprocessor {
+         db.closeAll();
+         console.log('[OneRing] Shutdown, all DB connections closed.');
+     }
++    resolveDefaultUserName(cfg = {}, env = process.env) {
++        return resolveDefaultUserName(cfg, env);
++    }
++}
++
++function resolveDefaultUserName(cfg = {}, env = process.env) {
++    const explicit = String(cfg.ONERING_USER_NAME ?? '').trim();
++    if (explicit) return explicit;
++    const varUser = String(cfg.VarUser ?? env?.VarUser ?? '').trim();
++    if (varUser) return varUser;
++    return 'Ryan';
+ }
+ 
+ module.exports = new OneRingPreprocessor();
+\ No newline at end of file
+```
+
+**File**: `Plugin/OneRing/config.env.example` (modified, +2/-5)
+```diff
+@@ -21,11 +21,8 @@
+ 
+ # 当 user 块没有群聊发言头、AA 通讯标记等来源前缀时，
+ # 将其视为真正用户发言，并使用此名称作为 senderName。
+-#
+-# 示例：
+-#   普通用户输入："今天晚上吃什么？"
+-#   入库 senderName=Ryan
+-ONERING_USER_NAME=Ryan
++# 未配置或留空时，默认继承主 config.env 的 VarUser（仍未设置时回退 Ryan）。
++# ONERING_USER_NAME=Ryan
+ 
+ 
+ # ─────────────────────────────────────────────────────────────
+```
+
+**File**: `Plugin/OneRing/plugin-manifest.json` (modified, +2/-2)
+```diff
+@@ -16,8 +16,8 @@
+   "configSchema": {
+     "ONERING_USER_NAME": {
+       "type": "string",
+-      "description": "用于记录真正用户发言的标记名",
+-      "default": "Ryan"
++      "description": "用于记录真正用户发言的标记名（留空时默认继承主配置 VarUser）",
++      "default": ""
+     },
+     "ONERING_ALLOW_CONTEXT_PATCH": {
+       "type": "boolean",
+```
+
 #### Recent Merged Pull Requests:
-- **PR #679** (2026-11-30): feat(vcptavern): 升级为声明式 JSON 万能上下文注入引擎（全周期惰性钩子 + 热加载规则包） (@Lutra23)
-- **PR #678** (2026-11-30): fix(bridge): 对齐 stripClientTools 与显式 hostedNativeFc 托管契约（兼容 VCP_FC_DEBUG=false） (@infinite-vector)
-- **PR #677** (2026-11-30): feat(timeline,onering): 补齐时间线与OneRingMemo自定义提示词占位符并加固回环请求FC熔断 (@infinite-vector)
-- **PR #676** (2026-11-28): fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复 (@awei807-wei)
-- **PR #675** (closed): fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复 (@awei807-wei)
-- **PR #674** (2026-11-28): fix(plugins): 统一补齐 5 个内置插件的 USE_PUBLIC_URL 斜杠规整化与回退逻辑并完善跨平台单测 (@infinite-vector)
+- **PR #686** (2026-12-02): feat(ToolCallRecordQuery): 支持 id 参数单条与多条批量记录查询 (@InSciTech)
+- **PR #685** (2026-12-02): feat(keenable): 为 KeenableSearch 补充分布式 JEV 路由声明与 SearchToolBox 指南 (@Skmt617)
+- **PR #684** (2026-12-02): fix(onering,agent): OneRing 默认用户名优先继承全局 VarUser 并参数化内置 Agent 提示词 (@Skmt617)
+- **PR #683** (2026-12-02): fix(rag): 消除 ::AIMemo 与动态 K 倍率解析碰撞并补齐 rag_tags.json 新增热监听 (@Skmt617)
+- **PR #682** (2026-12-02): feat(vcpLoop): 增加工具调用极简协议纠错（原生 FC 拒收重发与文本调用校验） (@InSciTech)
+- **PR #681** (2026-12-01): fix(plugins): 插件空配置项回退全局环境变量，并避免管理面板落盘未填写的可选配置项fix(plugins): fall back empty plugin config values to global env and … (@liukk222)
 
 ---
 
@@ -2124,31 +2891,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环
+## X. Empirical Invariant Guard in config.env.example
 
 **RULE**:
-When implementing operations in `TVStxt/VchatRendering.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config.env.example`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81d82d7a`: docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5781b467`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `TVStxt/VchatRendering.txt`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `config.env.example`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-   - 色彩与主题（专色领衔 ⊥ 昼夜自适应）：[Agent独立专色] 根 `div` 与内部卡片成对显式声明契合心境与人格的专属渐变/实色 `background`、高对比 `color`、边框及半透明微光或凹槽（`rgba(255,255,255,0.06)` 或 `rgba(0,0,0,0.15)`）叠合层次，令画布内部明暗自成闭环 ⊥ [昼夜自适应] 根 `div` 透出气泡毛玻璃底，卡片与文本配套接入 `var(--secondary-bg|--accent-bg|--panel-bg|--border-color)` 与 `var(--primary-text|--secondary-text|--highlight-text)`。
+# 工具调用极简协议纠错最大内存重发次数（默认 2，设为 0 关闭）。
+# 覆盖原生 FC 整批拒收（如缺 tool_name）及文本工具协议错误（如重复冲突 tool_name、格式畸变、角色/插件填反等），仅在当轮内存上下文重试，不污染持久化历史。
+VCP_PROTOCOL_CORRECTION_RETRIES=2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-   - 主题自适应（兼容深色与白天浅色主题）：气泡自带毛玻璃底，内部卡片与分割层次优先接入 `var(--secondary-bg)`、`var(--accent-bg)`、`var(--panel-bg)`、`var(--border-color)` 或 `color-mix(in srgb, var(--primary-text) 5%, transparent)`；文本与高光优先接入 `var(--primary-text)`、`var(--secondary-text)`、`var(--highlight-text)`。
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81d82d7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5781b467` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

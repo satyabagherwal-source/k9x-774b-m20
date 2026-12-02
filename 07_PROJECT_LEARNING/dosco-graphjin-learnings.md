@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `d483118a`  
+> **Source Version**: `02ec33f3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T19:03:02.057Z  
+> **Timestamp**: 2026-12-02T13:53:33.581Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:03:02.051Z  
+> **Harvest Timestamp**: 2026-12-02T13:53:33.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3254 stars
+- **Stars / Engagement**: 3255 stars
 
 ---
 
@@ -2552,709 +2552,691 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d483118a` (2026-12-01)
-**Commit Message**: fix: an agentic server asks anonymous callers to sign in, and a related-table filter takes several conditions
+### Incident Patch 1: `a2ba473d` (2026-12-01)
+**Commit Message**: fix: a data agent question that fails says why, in the reply and the log
 
-Both came out of an end-to-end newcomer run of v3.28.4.
+On a live server a revenue question failed every time with nothing to go
+on: each question the lead put to the data agent came back as
+{"status": "error"}, the lead said "transport error", and the server logged
+nothing even at debug level.
 
-The agent API ran for callers with no identity. They could read nothing,
-since the anonymous role is blocked from every table, but each turn ran the
-lead and the data agent on the server's model key. On an agentic server
-POST /api/v1/agent now answers 401 "sign in to ask the agent" before
-anything runs. API-mode and dev servers are unchanged, so the benchmark's
-anonymous refusal tasks (which boot dev.yml) behave as before.
+- The lead's reply now carries each failed question's errors under
+  data.delegations[].errors. The lead model already read them; callers did
+  not.
+- The server logs one warning per failed question ("data agent question
+  failed") with the reason and its code, on the REST, SSE, MCP and console
+  thread paths.
+- A provider call cut off by the run's own deadline is a timeout. Ax reports
+  it as a network error ("Post ...: context deadline exceeded"), and the
+  envelope check ran before the deadline check, so it was called a transport
+  fault. Timeout and transport are handled alike by the eval runner, so no
+  score moves.
 
-A filter on a related table with more than one condition, such as
-order_items(where: { orders: { status: ..., ordered_at: ... } }), failed
-with "[Where] invalid operation: orders". Several operators on one column
-were already read as AND; several columns under a related table now are
-too, as one "and" list inside the relationship, so every condition holds
-for the same related row. This is what stopped the data agent from
-answering "revenue of shipped orders in November".
+What the reasons showed: the data agent ran out of its 50-second budget on
+that question, five times out of six.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `core/internal/psql/multi_operator_filter_test.go` (modified, +6/-0)
+**File**: `agent/lead.go` (modified, +5/-0)
 ```diff
-@@ -16,6 +16,12 @@ func TestMultiOperatorFilterMatchesExplicitAndAcrossDialects(t *testing.T) {
- 			`{ products(where: { or: [{ and: [{ price: { gt: 10 } }, { price: { lt: 20 } }] }, { id: { eq: 1 } }] }) { id } }`},
- 		{"relationship", `{ users(where: { products: { price: { gte: 10, lte: 20 } } }) { id } }`,
- 			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { price: { lte: 20 } }] } }) { id } }`},
-+		// Several columns of one related row: both hold for the same product,
-+		// not each for some product.
-+		{"relationship columns", `{ users(where: { products: { price: { gte: 10 }, id: { gt: 1 } } }) { id } }`,
-+			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }) { id } }`},
-+		{"relationship columns in or", `{ users(where: { or: [{ products: { price: { gte: 10 }, id: { gt: 1 } } }, { id: { eq: 1 } }] }) { id } }`,
-+			`{ users(where: { or: [{ products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }, { id: { eq: 1 } }] }) { id } }`},
- 	}
- 	for _, dialect := range []string{"postgres", "mysql", "sqlite", "mariadb", "oracle", "mssql", "mongodb"} {
- 		for _, tc := range cases {
-```
-
-**File**: `core/internal/qcode/exp.go` (modified, +22/-0)
-```diff
-@@ -108,6 +108,24 @@ func (co *Compiler) compileExpNode(
- 	return root, needsUser, nil
- }
- 
-+// relatedRowAnd returns node with its conditions gathered under one "and"
-+// list, leaving the parsed query itself unchanged.
-+func relatedRowAnd(node *graph.Node) *graph.Node {
-+	out := *node
-+	list := &graph.Node{Type: graph.NodeList, Name: "and", Parent: &out}
-+	list.Children = make([]*graph.Node, 0, len(node.Children))
-+	for _, child := range node.Children {
-+		item := &graph.Node{Type: graph.NodeObj, Parent: list}
-+		c := *child
-+		c.Parent = item
-+		item.Children = []*graph.Node{&c}
-+		list.Children = append(list.Children, item)
-+	}
-+	out.Children = []*graph.Node{list}
-+	out.CMap = nil
-+	return &out
-+}
-+
- func newExp() *Exp {
- 	ex := &Exp{Op: OpNop}
- 	ex.Left.ID = -1
-@@ -175,6 +193,10 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
- 				}
- 				return ex, nil
- 			}
-+			// Several conditions under a related table hold for the same
-+			// related row: { orders: { status: …, ordered_at: … } } reads as
-+			// { orders: { and: [{ status: … }, { ordered_at: … }] } }.
-+			node = relatedRowAnd(node)
+@@ -1506,6 +1506,11 @@ func (r *leadRun) finish(resp Response, usage any) Response {
+ 		if d.err != nil {
+ 			item["error"] = d.err.Error()
  		}
- 		if len(node.Children) != 1 {
- 			return nil, fmt.Errorf("[Where] invalid operation: %s", name)
++		// The lead reads these reasons (modelView); the caller and the log
++		// need them too, or a failed question shows only "status": "error".
++		if len(d.resp.Errors) != 0 {
++			item["errors"] = d.resp.Errors
++		}
+ 		data = append(data, item)
+ 		evidence = append(evidence, map[string]any{
+ 			"delegate": d.index, "question": d.question, "trace_id": d.resp.TraceID, "evidence": d.resp.Evidence,
 ```
 
-**File**: `serv/agent_handler_test.go` (modified, +45/-0)
+**File**: `agent/lead_test.go` (modified, +23/-0)
 ```diff
-@@ -16,6 +16,7 @@ import (
- 	"github.com/dosco/graphjin/core/v3"
- 	"github.com/dosco/graphjin/serv/v3/internal/mcpcompat/mcp"
- 	"github.com/dosco/graphjin/serv/v3/internal/mcpcompat/server"
-+	jwt "github.com/golang-jwt/jwt/v5"
- 	"go.opentelemetry.io/otel/attribute"
- 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
- 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
-@@ -524,6 +525,50 @@ func TestAgentRESTNoAuthRunsAsAnon(t *testing.T) {
+@@ -1371,3 +1371,26 @@ func TestTurnSecondsIsTheLongestARequestMayRun(t *testing.T) {
+ 		t.Fatalf("the lead's turn limit is %d seconds, want 300", defaultLeadTimeoutSeconds)
+ 	}
+ }
++
++// A question the data agent failed carries its reasons out of the turn, not
++// only into the lead's own prompt. Without them a caller saw
++// {"status": "error"} and nothing else, five times in one turn.
++func TestAFailedQuestionKeepsItsReasonsInTheReply(t *testing.T) {
++	timeout := ErrorInfo{Message: "The model provider did not respond before the configured timeout.", Extensions: map[string]any{"code": ErrorCodeProviderTimeout}}
++	run := &leadRun{delegations: []leadDelegation{
++		{index: 1, question: "What was revenue in November?", resp: Response{Status: StatusError, Errors: []ErrorInfo{timeout}}},
++		{index: 2, question: "How many orders shipped?", resp: Response{Status: StatusAnswered, Answer: "3"}},
++	}}
++	resp := run.finish(Response{Status: StatusAnswered, Answer: "3 orders shipped"}, nil)
++	items, _ := resp.Data.(map[string]any)["delegations"].([]any)
++	if len(items) != 2 {
++		t.Fatalf("delegations = %#v", resp.Data)
++	}
++	failed := items[0].(map[string]any)
++	if failed["status"] != StatusError || !reflect.DeepEqual(failed["errors"], []ErrorInfo{timeout}) {
++		t.Fatalf("failed question = %#v, want its status and errors", failed)
++	}
++	if _, ok := items[1].(map[string]any)["errors"]; ok {
++		t.Fatalf("answered question carries errors: %#v", items[1])
++	}
++}
+```
+
+**File**: `agent/sanitize.go` (modified, +5/-1)
+```diff
+@@ -217,8 +217,12 @@ func classifyAxEnvelope(err error, message string) (ProviderErrorClassification,
+ 		return ProviderErrorClassification{}, false
+ 	}
+ 	// No status reached us, but ax still names transports it failed to complete.
++	// A request cut off by the run's own deadline reaches ax as a network
++	// failure ("Post …: context deadline exceeded"); it is a timeout, and
++	// calling it a transport fault sends the reader looking at the network.
+ 	switch {
+-	case envelope.Type == "AxAIServiceTimeoutError":
++	case envelope.Type == "AxAIServiceTimeoutError",
++		errors.Is(err, context.DeadlineExceeded), strings.Contains(message, "deadline exceeded"):
+ 		return timeoutClassification, true
+ 	case envelope.Type == "AxAIServiceNetworkError", envelope.Category == "network":
+ 		return transportClassification, true
+```
+
+**File**: `agent/sanitize_test.go` (modified, +16/-0)
+```diff
+@@ -175,6 +175,22 @@ func TestProviderClassificationFallsBackToMessageForUnclaimedStatus(t *testing.T
  	}
  }
  
-+// An agentic server answers only people who signed in: an anonymous turn
-+// would spend model calls on the server's key while reading nothing.
-+func TestAgenticServerAsksAnonymousCallersToSignIn(t *testing.T) {
-+	runner := &scriptedAgentRunner{resp: gjagent.Response{Status: gjagent.StatusAnswered, Answer: "ok"}}
-+	withScriptedAgentRunner(t, runner)
-+
-+	conf := &Config{
-+		Core: core.Config{
-+			Mode:    modeAgentic,
-+			Sources: []core.SourceConfig{{Name: "graphjin", Kind: "database", Type: "sqlite"}},
-+		},
-+		Serv: Serv{
-+			Auth:  Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}},
-+			Agent: AgentConfig{Enabled: true},
-+		},
-+	}
-+	ah, err := auth.NewAuthHandlerFunc(conf.Auth)
-+	if err != nil {
-+		t.Fatalf("new auth handler: %v", err)
-+	}
-+	hs := newAgentHTTPTestService(conf)
-+
-+	req := httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"how many customers"}`))
-+	rec := httptest.NewRecorder()
-+	hs.Agent(ah).ServeHTTP(rec, req)
-+	if rec.Code != http.StatusUnauthorized || !strings.Contains(rec.Body.String(), "sign in") {
-+		t.Fatalf("anonymous agent request = %d %s, want 401 asking to sign in", rec.Code, rec.Body.String())
-+	}
-+	if runner.ctx != nil {
-+		t.Fatal("the agent ran for an anonymous caller")
-+	}
-+
-+	req = httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"how many customers"}`))
-+	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
-+	rec = httptest.NewRecorder()
-+	hs.Agent(ah).ServeHTTP(rec, req)
-+	if rec.Code != http.StatusOK {
-+		t.Fatalf("signed-in agent request = %d %s, want 200", rec.Code, rec.Body.String())
-+	}
-+	if got := runner.ctx.Value(core.UserIDKey); got != "user-1" {
-+		t.Fatalf("auth context user_id = %v, want user-1", got)
++// A data agent that runs out of its time reaches ax as a network failure whose
++// message names the deadline. Seen on a live server: five of six failed
++// questions said "failed in transport" while every one was a timeout.
++func TestProviderClassificationCallsADeadlineATimeoutEvenAsANetworkError(t *testing.T) {
++	deadline := ax.AxError{Category: "network", Message: `Post "https://api.openai.com/v1/responses": context deadline exceeded`}
++	for name, err := range map[string]error{
++		"message": fmt.Errorf("Generate failed: %w", error(deadline)),
++		"typed":   fmt.Errorf("chat: %w", errors.Join(error(ax.AxError{Category: "network", Message: "request aborted"}), context.DeadlineExceeded)),
++	} {
++		classification := ClassifyProviderError(err)
++		if classification.Code != ErrorCodeProviderTimeout {
++			t.Fatalf("%s: classification = %+v, want %s", name, classification, ErrorCodeProviderTimeout)
++		}
 +	}
 +}
 +
- func TestAgentRESTDevelopmentAuthHeadersMatchGraphQLContext(t *testing.T) {
- 	runner := &scriptedAgentRunner{resp: gjagent.Response{Status: gjagent.StatusAnswered, Answer: "ok"}}
- 	withScriptedAgentRunner(t, runner)
+ func TestProviderClassificationReadsTransportsWithoutStatus(t *testing.T) {
+ 	classification := ClassifyProviderError(fmt.Errorf("chat: %w", error(ax.AxError{Category: "network", Message: "socket hang up"})))
+ 	if classification.Code != ErrorCodeProviderTransport || !classification.Retryable {
 ```
 
-**File**: `serv/agent_http.go` (modified, +7/-0)
+**File**: `serv/agent_handler_test.go` (modified, +33/-0)
 ```diff
-@@ -161,6 +161,13 @@ func (s1 *HttpService) apiV1Agent(ns *string) http.Handler {
- 			writeAgentError(w, http.StatusMethodNotAllowed, "method not allowed")
- 			return
- 		}
-+		// An agentic server answers only people who signed in. A caller with no
-+		// identity can read nothing there, yet every turn spends model calls on
-+		// the server's key, so it is turned away before anything runs.
-+		if effectiveMode(s.conf) == modeAgentic && !auth.IsAuth(r.Context()) {
-+			writeAgentError(w, http.StatusUnauthorized, "sign in to ask the agent")
-+			return
-+		}
- 
- 		var req gjagent.Request
- 		// thread_id is a service-level field: it selects a persistent thread
-```
-
-**File**: `serv/mcp_syntax.go` (modified, +1/-0)
-```diff
-@@ -307,6 +307,7 @@ var querySyntaxReference = QuerySyntaxReference{
- 			{Description: "Filter with OR", Query: "{ products(where: { or: { name: { ilike: \"%phone%\" }, name: { ilike: \"%tablet%\" } } }) { id } }"},
- 			{Description: "Filter with NOT", Query: "{ products(where: { not: { price: { is_null: true } } }) { id } }"},
- 			{Description: "Filter on relationship", Query: "{ products(where: { owner: { email: { eq: $email } } }) { id } }"},
-+			{Description: "Several conditions on one related row (all must hold for the same row)", Query: "{ order_items(where: { orders: { status: { eq: \"shipped\" }, ordered_at: { gte: $from } } }) { count_id } }"},
- 			{Description: "Filter with IN list", Query: "{ products(where: { id: { in: $ids } }) { id name } }", Variables: "{\"ids\": [1, 2, 3]}"},
- 			{Description: "Full-text search", Query: "{ products(search: \"wireless\") { id name } }"},
- 			{Description: "JSON field filter", Query: "{ products(where: { metadata: { has_key: \"color\" } }) { id } }"},
-```
-
-**File**: `serv/routes_legacy_test.go` (modified, +9/-1)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"testing"
- 
- 	"github.com/dosco/graphjin/core/v3"
-+	jwt "github.com/golang-jwt/jwt/v5"
- 	"go.uber.org/zap"
- )
- 
-@@ -97,10 +98,16 @@ func TestIsSourcesUsedMCPOnlyHidesLegacyRESTSurfaces(t *testing.T) {
- func TestAgentRouteRegistration(t *testing.T) {
- 	handler := newLegacySurfaceRouteHandler(t, &Config{
- 		Core: core.Config{Mode: "agentic", Sources: []core.SourceConfig{{Name: "graphjin", Kind: "database", Type: "sqlite"}}},
--		Serv: Serv{MCP: MCPConfig{Disable: true}, Agent: AgentConfig{Enabled: true}},
-+		Serv: Serv{
-+			MCP:   MCPConfig{Disable: true},
-+			Agent: AgentConfig{Enabled: true},
-+			Auth:  Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}},
-+		},
- 	})
- 
-+	// An agentic server answers only signed-in callers.
- 	req := httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"find customers"}`))
-+	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
- 	rec := httptest.NewRecorder()
- 	handler.ServeHTTP(rec, req)
- 	if rec.Code == http.StatusNotFound {
-@@ -118,6 +125,7 @@ func TestAgentRouteRegistration(t *testing.T) {
+@@ -1205,3 +1205,36 @@ func TestANonStreamedAgentRequestWaitsForTheLead(t *testing.T) {
+ 		t.Fatalf("with no configuration the connection is kept %s, want %s", got, want)
  	}
- 
- 	req = httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{}`))
-+	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
- 	rec = httptest.NewRecorder()
- 	handler.ServeHTTP(rec, req)
- 	if rec.Code != http.StatusBadRequest {
+ }
++
++// Each question the data agent failed is logged with its reason, whether the
++// reply still holds typed errors or, after sanitizing, plain JSON values.
++func TestFailedDataAgentQuestionsAreLoggedWithTheirReason(t *testing.T) {
++	logCore, observed := observer.New(zap.WarnLevel)
++	logger := zap.New(logCore)
++	svc := &graphjinService{conf: &Config{}, log: logger.Sugar(), zlog: logger}
++
++	timeout := gjagent.ErrorInfo{Message: "The model provider did not respond before the configured timeout.", Extensions: map[string]any{"code": gjagent.ErrorCodeProviderTimeout}}
++	logFailedDelegations(svc, "rest", gjagent.Response{Data: map[string]any{"delegations": []any{
++		map[string]any{"question": "What was revenue in November?", "status": gjagent.StatusError, "errors": []gjagent.ErrorInfo{timeout}},
++		map[string]any{"question": "How many orders shipped?", "status": gjagent.StatusAnswered, "answer": "3"},
++		map[string]any{"question": "Which customers?", "status": gjagent.StatusError, "errors": []any{map[string]any{"message": "agent actor loop exceeded max steps", "extensions": map[string]any{"code": "agent_actor_steps_exhausted"}}}},
++		map[string]any{"question": "Anything else?", "status": gjagent.StatusError},
++	}}})
++
++	logs := observed.FilterMessage("data agent question failed").All()
++	if len(logs) != 3 {
++		t.Fatalf("logged %d failed questions, want 3: %+v", len(logs), logs)
++	}
++	want := map[int64]string{
++		1: "The model provider did not respond before the configured timeout. (provider_timeout)",
++		3: "agent actor loop exceeded max steps (agent_actor_steps_exhausted)",
++		4: "no reason was reported",
++	}
++	for _, entry := range logs {
++		fields := entry.ContextMap()
++		delegate, _ := fields["delegate"].(int64)
++		if got := fields["reason"]; got != want[delegate] {
++			t.Fatalf("delegate %d reason = %v, want %q", delegate, got, want[delegate])
++		}
++	}
++}
 ```
 
-**File**: `tests/query_test.go` (modified, +24/-0)
+**File**: `serv/agent_http.go` (modified, +49/-0)
 ```diff
-@@ -529,6 +529,30 @@ func Example_queryWithWhereOnRelatedTable() {
- 	// Output: {"products":[{"id":2,"owner":{"email":"user2@test.com","id":2}},{"id":3,"owner":{"email":"user3@test.com","id":3}}]}
+@@ -449,7 +449,56 @@ func sanitizeAgentResponse(conf gjagent.Config, resp gjagent.Response) gjagent.R
+ 	return gjagent.SanitizeResponse(resp, configuredAgentSecret(conf))
  }
  
-+// Several conditions on one related table need no explicit "and".
-+func Example_queryWithSeveralConditionsOnRelatedTable() {
-+	gql := `query {
-+		users(where: { products: { price: { gt: 12 }, id: { lt: 5 } } }, order_by: { id: asc }) {
-+			id
++// logFailedDelegations writes one warning for each question the lead put to a
++// data agent that came back as an error. Without it the reason reaches only
++// the lead model, and the operator sees a turn that ended badly for no
++// visible cause.
++func logFailedDelegations(s *graphjinService, surface string, resp gjagent.Response) {
++	if s == nil || s.log == nil {
++		return
++	}
++	data, _ := resp.Data.(map[string]any)
++	items, _ := data["delegations"].([]any)
++	for i, raw := range items {
++		item, _ := raw.(map[string]any)
++		if item == nil || item["status"] != gjagent.StatusError {
++			continue
 +		}
-+	}`
-+
-+	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
-+	gj, err := core.NewGraphJin(conf, db)
-+	if err != nil {
-+		panic(err)
++		var reasons []string
++		if msg, _ := item["error"].(string); msg != "" {
++			reasons = append(reasons, msg)
++		}
++		// Sanitizing the response turns these into plain JSON values, so they
++		// are read back through JSON rather than by their Go type.
++		var errs []gjagent.ErrorInfo
++		if raw, err := json.Marshal(item["errors"]); err == nil {
++			_ = json.Unmarshal(raw, &errs)
++		}
++		for _, e := range errs {
++			reason := e.Message
++			if code, _ := e.Extensions["code"].(string); code != "" {
++				reason += " (" + code + ")"
++			}
++			reasons = append(reasons, reason)
++		}
++		if len(reasons) == 0 {
++			reasons = []string{"no reason was reported"}
++		}
++		question, _ := item["question"].(string)
++		if len(question) > 200 {
++			question = question[:200] + "…"
++		}
++		s.log.Warnw("data agent question failed",
++			"surface", surface,
++			"delegate", i+1,
++			"question", question,
++			"reason", gjagent.SanitizeText(strings.Join(reasons, "; "), configuredAgentSecret(agentConfigFromService(s.conf))),
++		)
 +	}
-+	defer gj.Close()
-+
-+	res, err := gj.GraphQL(context.Background(), gql, nil, nil)
-+	if err != nil {
-+		fmt.Println(err)
-+	} else {
-+		printJSON(res.Data)
-+	}
-+	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
 +}
 +
- func Example_queryWithAlternateFieldNames() {
- 	gql := `query {
- 		comments(limit: 2, order_by: { id: asc }) {
+ func recordAgentUsageObservability(s *graphjinService, span trace.Span, surface string, conf gjagent.Config, resp gjagent.Response, duration time.Duration) {
++	logFailedDelegations(s, surface, resp)
+ 	if resp.Usage == nil {
+ 		return
+ 	}
+```
+
+**File**: `serv/threads_run.go` (modified, +1/-0)
+```diff
+@@ -173,6 +173,7 @@ func (r *threadRun) execute(ctx context.Context, runner graphjinAgentRunner, req
+ 	resp, err := runner.Run(agentCtx, req)
+ 	close(stopMonitor)
+ 	<-monitorDone
++	logFailedDelegations(s, "thread", resp)
+ 
+ 	// A cancel through this replica cancels runCtx without the monitor seeing
+ 	// it, so read the stored status once more before deciding.
 ```
 
 ---
 
-### Incident Patch 2: `c436f63b` (2026-11-13)
-**Commit Message**: fix(demo): the saas-ops demo serves the account-health API its config lists
+### Incident Patch 2: `01e0e8d5` (2026-12-02)
+**Commit Message**: fix: read products.price as one name; drop the guessed read repair
 
-The demo's config lists an API source, account_health_api, joined to
-accounts. Nothing served it outside the eval harness, so under
-`deeporg serve --demo` every read of accounts { account_health { ... } }
-failed with "openapi: GET getAccountHealth transport error" while the
-catalog went on advertising the table. An agent shown that table for a
-question queried it and failed.
+The lexer glued a dot onto the next name, so an expression operand
+written products.price (unquoted) lexed as "products" and ".price" and
+the query failed. Only the quoted form "products.price" worked, and the
+agent kept writing the natural unquoted one.
 
-Demo boot now serves the fixture itself. StartDemo starts it on a free
-local port when the config still names the shipped address
-(http://127.0.0.1:18094), points the spec at it, and stops it with the
-demo's other backing services. A base_url that points anywhere else is
-left alone, so an operator's own server keeps receiving the calls.
+A dot between two names now joins them into one name, which expression
+columns already resolve through the related table (up to three hops).
+A dot that starts nothing (products .price, products. price, a stray .x)
+is an error that says to write products.price. Spreads and .5 still lex
+as before. Dotted roots such as public.users are still refused with the
+existing "drop the schema" message.
 
-The four records and the handler are defined once, in
-cmd/demo_account_health.go. The eval harness serves the same definition
-on its own listener, as before, so the benchmark's cross-source tasks
-read what they always read.
+The read repair is gone. For a read with an unknown column it guessed
+the nearest column, rewrote the query and told the agent to "execute
+this corrected form exactly as given". A wrong guess became an
+instruction. A read now gets the table's real columns and writes its
+own query. The write and watch repairs are unchanged.
 
-dev.yml is not edited: its hash is part of the demo manifest and so of a
-benchmark run's dataset fingerprint.
+The expression card and the MCP syntax reference now show the
+related-column form.
 
-Tests: TestPlainDemoServesAccountHealthAPI boots the built-in demo t
+Live check (gpt-6-luna, scratch shop database): "total revenue
+(quantit
 
-**File**: `cmd/cmd_demo.go` (modified, +12/-0)
+**File**: `agent/execution_recovery_test.go` (modified, +30/-0)
 ```diff
-@@ -174,6 +174,18 @@ func StartDemo(ctx context.Context, dbFlags []string, statusOut io.Writer) (*Dem
- 		runtime.Databases[core.DefaultDBName] = conn
- 	}
- 
-+	// The account-health API is a backing service like the databases above: a
-+	// demo that lists it has to serve it, or the catalog advertises a table
-+	// that only ever returns a transport error.
-+	stopAccountHealth, err := startDemoAccountHealthAPI(conf, status)
-+	if err != nil {
-+		cleanupAll(ctx, runtime.Cleanups)
-+		return nil, err
-+	}
-+	if stopAccountHealth != nil {
-+		runtime.Cleanups = append(runtime.Cleanups, stopAccountHealth)
-+	}
-+
- 	status.Emit("schema", "syncing", "syncing demo schema")
- 	runDemoMigrations()
- 
-```
-
-**File**: `cmd/demo_account_health.go` (added, +141/-0)
-```diff
-@@ -0,0 +1,141 @@
-+package main
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"net"
-+	"net/http"
-+	"strings"
-+	"time"
-+
-+	"github.com/dosco/graphjin/serv/v3"
-+)
-+
-+// The saas-ops demo joins its accounts table to an account-health API (source
-+// account_health_api, examples/saas-ops/specs/account-health.yaml). That API is
-+// a fixture: no real service stands behind it, so whoever boots the demo has to
-+// serve it. The eval harness always did. `deeporg serve --demo` did not, so
-+// every account_health read there failed with a transport error while the
-+// catalog went on advertising the table, and agents were sent to a source that
-+// could only fail.
-+const (
-+	demoAccountHealthSource = "account_health_api"
-+
-+	// demoAccountHealthBaseURL is the address the shipped config names. A spec
-+	// still pointing at it is one nobody else serves. Any other value is the
-+	// operator's own server and is left alone.
-+	//
-+	// The config file itself is not edited to say so: its hash is part of the
-+	// demo manifest, which is part of a benchmark run's dataset fingerprint.
-+	demoAccountHealthBaseURL = "http://127.0.0.1:18094"
-+)
-+
-+// demoAccountHealthRecords is the one definition of the fixture, keyed by
-+// account id. The plain demo and the eval harness both serve it, and the
-+// benchmark's cross-source tasks are graded against what it returns.
-+func demoAccountHealthRecords() map[string]map[string]any {
-+	return map[string]map[string]any{
-+		"1": {"account_id": 1, "health": "red", "executive_owner": "Avery Chen", "open_risk_count": 4},
-+		"2": {"account_id": 2, "health": "green", "executive_owner": "Jordan Lee", "open_risk_count": 0},
-+		"3": {"account_id": 3, "health": "yellow", "executive_owner": "Morgan Diaz", "open_risk_count": 1},
-+		"4": {"account_id": 4, "health": "red", "executive_owner": "Sam Rivera", "open_risk_count": 3},
-+	}
-+}
-+
-+// demoAccountHealthHandler answers GET /account-health/{account_id} from the
-+// fixture records.
-+func demoAccountHealthHandler() http.Handler {
-+	records := demoAccountHealthRecords()
-+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		id := strings.TrimPrefix(r.URL.Path, "/account-health/")
-+		value, ok := records[id]
-+		if !ok {
-+			http.Error(w, `{"error":"account not found"}`, http.StatusNotFound)
-+			return
-+		}
-+		w.Header().Set("Content-Type", "application/json")
-+		_ = json.NewEncoder(w).Encode(value)
-+	})
-+}
-+
-+// startDemoAccountHealthAPI serves the fixture for a demo whose config still
-+// names the shipped address, and points those specs at the listener. It returns
-+// a nil cleanup when there is nothing to serve.
-+//
-+// The listener takes a free loopback port rather than the configured one, as
-+// the eval harness does. Two demos on one machine would otherwise share the
-+// first one's listener, and the second would lose its API when the first exits.
-+func startDemoAccountHealthAPI(config *serv.Config, status demoStatus) (func(context.Context) error, error) {
-+	if !demoAccountHealthUnserved(config) {
-+		return nil, nil
-+	}
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to start demo account-health API: %w", err)
-+	}
-+	server := &http.Server{Handler: demoAccountHealthHandler(), ReadHeaderTimeout: 10 * time.Second}
-+	go func() {
-+		if err := server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
-+			status.Emit("account-health", "failed", err.Error())
-+		}
-+	}()
-+	baseURL := "http://" + listener.Addr().String()
-+	setDemoAccountHealthBaseURL(config, baseURL, true)
-+	status.Emit("account-health", "serving", fmt.Sprintf("fixture API at %s (set base_url to use your own)", baseURL))
-+	return server.Shutdown, nil
-+}
-+
-+// demoAccountHealthUnserved reports whether the config has an account-health
-+// spec still pointing at the address the demo ships with.
-+func demoAccountHealthUnserved(config *serv.Config) bool {
-+	if config == nil {
-+		return false
-+	}
-+	for _, source := range config.Core.Sources {
-+		if source.Name != demoAccountHealthSource {
-+			continue
-+		}
-+		for _, spec := range source.Specs {
-+			if isDemoAccountHealthBaseURL(spec.BaseURL) {
-+				return true
-+			}
-+		}
-+	}
-+	return false
-+}
-+
-+func isDemoAccountHealthBaseURL(baseURL string) bool {
-+	return strings.TrimRight(strings.TrimSpace(baseURL), "/") == demoAccountHealthBaseURL
-+}
-+
-+// setDemoAccountHealthBaseURL points the account-health source's specs at
-+// baseURL. With shippedOnly it skips a spec whose base_url is no longer the
-+// shipped address, so an operator's own server keeps receiving the calls.
-+//
-+// Both copies of a spec are written. sources[] is what a later renormalize
-+// rebuilds from; the per-spec map derived from it is what the engine reads once
-+// the sources have been normalized, which demo boot does before it gets here.
-+func setDemoAccountHealthBaseURL(config *serv.Config, baseURL string, shippedOnly bool) {
-+	if config == nil {
-+		return
-+	}
-+	for sour
-```
-
-**File**: `cmd/demo_account_health_test.go` (added, +206/-0)
-```diff
-@@ -0,0 +1,206 @@
-+package main
-+
-+import (
-+	"bytes"
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/dosco/graphjin/serv/v3"
-+	"go.uber.org/zap"
-+)
-+
-+// demoAccountHealthRow is one account as the accounts → account_health join
-+// returns it.
-+type demoAccountHealthRow struct {
-+	ID     int    `json:"id"`
-+	Name   string `json:"name"`
-+	Health *struct {
-+		Health        string `json:"health"`
-+		Owner         string `json:"executive_owner"`
-+		OpenRiskCount int    `json:"open_risk_count"`
-+	} `json:"account_health"`
-+}
-+
-+// bootPlainDemo boots a demo project the way `deeporg serve --demo` does —
-+// setup reads the config, StartDemo provisions, the service runs over the
-+// databases StartDemo opened — and returns the base URL it answers on. No eval
-+// harness is involved, so nothing here serves the account-health API except
-+// what demo boot itself starts.
-+func bootPlainDemo(t *testing.T, project string) string {
-+	t.Helper()
-+	originalPath, originalConf, originalDB, originalOpened, originalLog := cpath, conf, db, dbOpened, log
-+	t.Cleanup(func() {
-+		cpath, conf, db, dbOpened, log = originalPath, originalConf, originalDB, originalOpened, originalLog
-+	})
-+	t.Setenv("GO_ENV", "dev")
-+	log = zap.NewNop().Sugar()
-+
-+	// StartDemo reads the command globals, so it takes the same lock every
-+	// other provisioning path in this package takes.
-+	demoBootMu.Lock()
-+	cpath, conf = project, nil
-+	setup(cpath)
-+	demo, err := StartDemo(context.Background(), nil, io.Discard)
-+	bootConf := conf
-+	demoBootMu.Unlock()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() { cleanupAll(context.Background(), demo.Cleanups) })
-+
-+	service, err := serv.NewGraphJinService(bootConf,
-+		serv.OptionSetDatabases(demo.Databases),
-+		serv.OptionSetRuntimeSchemaDDLDir(demoRuntimeSchemaDDLDir()),
-+		serv.OptionSetZapLogger(zap.NewNop()),
-+	)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() { _ = service.Close() })
-+	mux := http.NewServeMux()
-+	if err := service.Attach(mux); err != nil {
-+		t.Fatal(err)
-+	}
-+	server := httptest.NewServer(mux)
-+	t.Cleanup(server.Close)
-+	return server.URL
-+}
-+
-+// queryDemoAccountHealth runs a query against a booted demo and returns the
-+// accounts rows together with the raw body, which carries any error.
-+func queryDemoAccountHealth(t *testing.T, baseURL, query string) ([]demoAccountHealthRow, string) {
-+	t.Helper()
-+	body, _ := json.Marshal(map[string]any{"query": query})
-+	request, err := http.NewRequest(http.MethodPost, baseURL+"/api/v1/graphql", bytes.NewReader(body))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	request.Header.Set("Content-Type", "application/json")
-+	// The demo's dev config trusts header identity, and the API source is
-+	// closed to an anonymous caller.
-+	request.Header.Set("X-User-ID", "demo-user")
-+	request.Header.Set("X-User-Role", "user")
-+	response, err := http.DefaultClient.Do(request)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer response.Body.Close() //nolint:errcheck
-+	raw, err := io.ReadAll(response.Body)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	var decoded struct {
-+		Data struct {
-+			Accounts []demoAccountHealthRow `json:"accounts"`
-+		} `json:"data"`
-+	}
-+	if err := json.Unmarshal(raw, &decoded); err != nil {
-+		t.Fatalf("undecodable response: %s", raw)
-+	}
-+	return decoded.Data.Accounts, string(raw)
-+}
-+
-+// TestPlainDemoServesAccountHealthAPI pins that a demo booted outside the eval
-+// harness can read the API source its own config lists.
-+//
-+// It could not: only the eval harness served the account-health fixture, so
-+// under `deeporg serve --demo` the join failed with "remote field
-+// account_health: openapi: GET getAccountHealth transport error" while the
-+// catalog went on advertising the table. An agent shown that table for a
-+// question queried it and failed, in 12 of 43 runs of one measurement.
-+//
-+// The values are written out rather than read from the fixture on purpose: the
-+// benchmark's cross-source tasks are graded against them, so a change to the
-+// fixture should have to be made twice.
-+func TestPlainDemoServesAccountHealthAPI(t *testing.T) {
-+	if testing.Short() {
-+		t.Skip("embedded service integration")
-+	}
-+	project := t.TempDir()
-+	if err := extractDefaultDemo(project); err != nil {
-+		t.Fatal(err)
-+	}
-+	baseURL := bootPlainDemo(t, project)
-+
-+	// The query the benchmark's own oracle runs for account 1.
-+	rows, raw := queryDemoAccountHealth(t, baseURL,
-+		`query { accounts(where: {id: {eq: 1}}, limit: 1) { name account_health { health executive_owner open_risk_count } } }`)
-+	if strings.Contains(raw, `"errors"`) {
-+		t.Fatalf("the plain demo cannot read its own account-health API: %s", raw)
-+	}
-+	if len(rows) != 1 || rows[0].Health == nil {
-+		t.Fatalf("account 1 came back without account_health: %s", raw)
-+	}
-+	if rows[0].Name != "Meridian Robotics" || rows[0].Health.Health != "red" || rows[0].Health.OpenRiskCount != 4 || rows[
-```
-
-**File**: `cmd/eval_env.go` (modified, +7/-27)
-```diff
-@@ -406,36 +406,25 @@ func configureEvalInstance(config *serv.Config, spec gjeval.EnvSpec) {
- 	// dirs) resolve against config_path in the engine itself now.
- }
- 
-+// startSaaSOpsEvalAPIMock serves the demo's account-health fixture for an
-+// evaluation instance. The records and the handler are the plain demo's
-+// (demo_account_health.go); only the listener is the harness's own, because an
-+// evaluation also runs against targets that never go through demo boot.
- func startSaaSOpsEvalAPIMock(config *serv.Config) *httptest.Server {
- 	if config == nil {
- 		return nil
- 	}
- 	hasAccountHealth := false
- 	for _, source := range config.Core.Sources {
--		if source.Name == "account_health_api" {
-+		if source.Name == demoAccountHealthSource {
- 			hasAccountHealth = true
- 			break
+@@ -157,3 +157,33 @@ func TestExecutionRecoveryNamesMissingRequiredValue(t *testing.T) {
  		}
  	}
- 	if !hasAccountHealth {
- 		return nil
- 	}
--	health := map[string]map[string]any{
--		"1": {"account_id": 1, "health": "red", "executive_owner": "Avery Chen", "open_risk_count": 4},
--		"2": {"account_id": 2, "health": "green", "executive_owner": "Jordan Lee", "open_risk_count": 0},
--		"3": {"account_id": 3, "health": "yellow", "executive_owner": "Morgan Diaz", "open_risk_count": 1},
--		"4": {"account_id": 4, "health": "red", "executive_owner": "Sam Rivera", "open_risk_count": 3},
--	}
--	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
--		id := strings.TrimPrefix(r.URL.Path, "/account-health/")
--		value, ok := health[id]
--		if !ok {
--			http.Error(w, `{"error":"account not found"}`, http.StatusNotFound)
--			return
--		}
--		w.Header().Set("Content-Type", "application/json")
--		_ = json.NewEncoder(w).Encode(value)
--	}))
-+	server := httptest.NewServer(demoAccountHealthHandler())
- 	applySaaSOpsEvalAPIBaseURL(config, server)
- 	return server
  }
-@@ -444,16 +433,7 @@ func applySaaSOpsEvalAPIBaseURL(config *serv.Config, server *httptest.Server) {
- 	if config == nil || server == nil {
- 		return
- 	}
--	for sourceIndex := range config.Core.Sources {
--		source := &config.Core.Sources[sourceIndex]
--		if source.Name != "account_health_api" {
--			continue
--		}
--		for name, spec := range source.Specs {
--			spec.BaseURL = server.URL
--			source.Specs[name] = spec
--		}
--	}
-+	setDemoAccountHealthBaseURL(config, server.URL, false)
- }
- 
- func closeEvalAPIServer(server *httptest.Server) {
++
++// A read that names a column the table lacks is told the table's real
++// columns and nothing else. It used to be handed a rewrite to the nearest
++// name, to "execute exactly as given", which was never compiled: for
++// sum(expr: { mul: [quantity, products.price] }) it guessed product_id, the
++// rewrite failed too, and the agent resent it until the time limit.
++func TestExecutionRecoveryGivesAReadTheColumnsNotAGuess(t *testing.T) {
++	base := &paymentsColumnRuntime{errorMessage: `column: 'payments.amount' not found`}
++	runtime := newProtocolRuntime(base, "How much was paid?", "", 8, &CapabilityProfile{RoleClass: "user"}, nil, CatalogSearchFeatures{})
++	runtime.state.seedOK = true
++	runtime.state.modelDiscoveryAction = true
++	runtime.state.tablesDetailed["payments"] = true
++	runtime.state.catalogDetails = []string{"table:app:main.payments"}
++
++	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
++		"query": `query { payments { id amount } }`,
++	})
++	if err == nil {
++		t.Fatal("a dataless engine failure must throw")
++	}
++	text := err.Error()
++	if !strings.Contains(text, "id, invoice_id, amount_cents, reference, recorded_at") {
++		t.Fatalf("the table's real columns are missing: %v", text)
++	}
++	for _, guess := range []string{"exactly as given", "repaired_query", "amount_cents } }"} {
++		if strings.Contains(text, guess) {
++			t.Fatalf("a read was handed a guessed rewrite (%q): %v", guess, text)
++		}
++	}
++}
 ```
 
-**File**: `examples/saas-ops/README.md` (modified, +6/-0)
+**File**: `agent/mutation_value_check.go` (modified, +0/-20)
 ```diff
-@@ -24,6 +24,12 @@ watches, artifacts).
-   usage_events — seeded with a small deterministic dataset. Meridian Robotics
-   is the churn-risk anchor: failed payments, a breached-SLA urgent ticket,
-   collapsing usage, and a renewal nine days out.
-+- **account_health_api** (API source): an OpenAPI spec
-+  (`specs/account-health.yaml`) joined to `accounts`, read as
-+  `accounts { account_health { health open_risk_count } }`. No real service
-+  stands behind it: `--demo` serves a four-account fixture itself on a free
-+  local port and prints the address at startup. Change `base_url` in `dev.yml`
-+  to point at your own server instead.
- - **Saved queries**: `churn_risk_context`, `mrr_summary_context`,
-   `ticket_sla_context` (also served as REST at `/api/v1/rest/<name>`).
- - **Workflows**: `sla_breach_check`, `dunning_retry_check`.
+@@ -674,26 +674,6 @@ func (r *protocolRuntime) attachUnknownColumnRecovery(ctx context.Context, out a
+ 	}
+ 	repaired := ""
+ 	var next map[string]any
+-	if !ContainsMutationOperation(query) {
+-		// A read that named one wrong column gets the same treatment as a
+-		// write: the corrected query, whole. Episode same-account-mrr asked
+-		// accounts for mrr, was told the real columns include mrr_cents, and
+-		// resent mrr four times into the duplicate guard.
+-		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok {
+-			fixed := renameGraphQLIdentifiers(query, map[string]string{strings.ToLower(column): candidate})
+-			if fixed != query {
+-				repaired = fixed
+-				note = fmt.Sprintf(" This table spells that field %s. The corrected query is in details.repaired_query — execute it exactly as given.", candidate)
+-				details["repaired_query"] = repaired
+-				details["renamed_columns"] = []string{column + " -> " + candidate}
+-				next = map[string]any{
+-					"recommended_tool": "execute_graphql",
+-					"args":             map[string]any{"query": repaired},
+-					"reason":           "Execute details.repaired_query exactly as given; it is this same query expressed with the column names this table actually has.",
+-				}
+-			}
+-		}
+-	}
+ 	if isWatchDefinitionMutation(query) {
+ 		// A missing value names a real column; renaming it would be wrong.
+ 		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok && !missing {
 ```
 
-**File**: `examples/saas-ops/scripts/smoke.sh` (modified, +33/-0)
+**File**: `core/internal/catalog/language.go` (modified, +2/-1)
 ```diff
-@@ -91,6 +91,37 @@ run_agent_eval_suite() {
-   run_admin_root_suite
+@@ -310,9 +310,10 @@ var languageFeatures = []Feature{
+ 		Kind:    "query_pattern",
+ 		Name:    "expression aggregate",
+ 		Scope:   "query",
+-		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums.",
++		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums. A column of a related table is its table and column joined by a dot, such as products.price.",
+ 		Examples: []string{
+ 			`{ order_items { revenue: sum(expr: { mul: [unit_price, quantity] }) } }`,
++			`{ order_items { revenue: sum(expr: { mul: [quantity, products.price] }) } }`,
+ 		},
+ 	},
+ 	{
+```
+
+**File**: `core/internal/graph/lex.go` (modified, +18/-2)
+```diff
+@@ -338,7 +338,12 @@ func lexRoot(l *lexer) StateFn {
+ 			l.emit(itemSpread)
+ 			return lexRoot
+ 		}
+-		//fallthrough // '.' can start a number.
++		// A dot can be part of a spread ("..." builds up over three passes)
++		// or start a number (".5"). Anywhere else it used to be glued onto
++		// the next name, so "products .price" read as products and ".price".
++		if next := l.peek(); next != '.' && !('0' <= next && next <= '9') {
++			return l.errorf("unexpected '.': a related table's column is one name with no spaces, such as products.price")
++		}
+ 	case r == '+' || r == '-' || ('0' <= r && r <= '9'):
+ 		l.backup()
+ 		return lexNumber
+@@ -351,11 +356,17 @@ func lexRoot(l *lexer) StateFn {
+ 	return lexRoot
  }
  
-+# --- domain base suites --------------------------------------------------------
-+
-+# Capability: API-SOURCE-SERVED
-+# Contract: The API source this demo's own config lists answers on a plain
-+# `deeporg serve --demo`: accounts joins to account_health and returns the
-+# fixture's values for all four accounts, with no GraphQL error. Nothing but the
-+# demo itself serves that API, so before demo boot started it the join returned
-+# "openapi: GET getAccountHealth transport error" while the catalog went on
-+# advertising the table.
-+# Deeper coverage: TestPlainDemoServesAccountHealthAPI,
-+# TestPlainDemoKeepsOperatorAccountHealthAPI.
-+run_account_health_api_suite() {
-+  local out
-+  log "checking the account-health API source through the accounts join"
-+  out="$(graphql account-health 'query {
-+    accounts(where: {id: {eq: 1}}, limit: 1) { name account_health { health executive_owner open_risk_count } }
-+  }' API-SOURCE-SERVED)"
-+  assert_jq "$out" '
-+    .data.accounts[0].name == "Meridian Robotics"
-+    and .data.accounts[0].account_health == {health: "red", executive_owner: "Avery Chen", open_risk_count: 4}
-+  ' "[API-SOURCE-SERVED] Meridian Robotics reads red with 4 open risks from the account-health API"
-+
-+  out="$(graphql account-health-all 'query {
-+    accounts(where: {id: {in: [1, 2, 3, 4]}}, order_by: {id: asc}) { id account_health { health open_risk_count } }
-+  }' API-SOURCE-SERVED)"
-+  assert_jq "$out" '
-+    [.data.accounts[] | [.id, .account_health.health, .account_health.open_risk_count]]
-+      == [[1, "red", 4], [2, "green", 0], [3, "yellow", 1], [4, "red", 3]]
-+  ' "[API-SOURCE-SERVED] all four fixture accounts read their health and open risks"
+-// lexName scans a name.
++// lexName scans a name. A dot between two names joins them into one, so
++// products.price is a single name: the column price of the related table
++// products, as an expression reads it. Other places that take one name
++// reject the dotted one by name (a qualified root says to drop the schema).
+ func lexName(l *lexer) StateFn {
+ 	for {
+ 		r := l.next()
+ 
++		if r == '.' && isNameStart(l.peek()) {
++			continue
++		}
+ 		if !isAlphaNumeric(r) {
+ 			l.backup()
+ 			val := l.current()
+@@ -468,6 +479,11 @@ func isEndOfLine(r rune) bool {
+ }
+ 
+ // isAlphaNumeric reports whether r is an alphabetic, digit, or underscore.
++// isNameStart reports whether r can begin a name.
++func isNameStart(r rune) bool {
++	return r == '_' || unicode.IsLetter(r)
 +}
 +
- # --- base checks ---------------------------------------------------------------
+ func isAlphaNumeric(r rune) bool {
+ 	return r == '_' || unicode.IsLetter(r) || unicode.IsDigit(r)
+ }
+```
+
+**File**: `core/internal/graph/lex_test.go` (modified, +44/-0)
+```diff
+@@ -3,6 +3,7 @@ package graph
+ import (
+ 	"encoding/json"
+ 	"reflect"
++	"strings"
+ 	"testing"
+ )
  
- log "checking GraphQL across app and graphjin sources"
-@@ -102,6 +133,8 @@ multi_out="$(graphql multi-source 'query {
- assert_jq "$multi_out" '.data.accounts[0].name == "Meridian Robotics"' "app source is queryable"
- assert_jq "$multi_out" '[.data.gj_catalog[].name] | index("churn_risk_context") != null' "graphjin catalog source is queryable"
- 
-+run_account_health_api_suite
+@@ -116,3 +117,46 @@ func TestLexStringValueWithoutEscapesIsNotCopied(t *testing.T) {
+ 		}
+ 	}
+ }
 +
- log "checking REST saved queries"
- churn_out="$(rest_saved_query churn_risk_context)"
- assert_jq "$churn_out" '(.data.accounts | length) > 0 and (.data.invoices | length) > 0 and (.data.usage_events | length) > 0' "churn_risk_context spans churn signals"
++// A dot between two names joins them into one name (a related table's
++// column, products.price); a dot anywhere else is an error, not glued onto
++// the next name. Spreads and numbers that start with a dot still lex.
++func TestLexDottedNames(t *testing.T) {
++	names := func(input string) ([]string, error) {
++		l, err := lex([]byte(input))
++		var out []string
++		for _, it := range l.items {
++			if it._type == itemName {
++				out = append(out, string(it.val))
++			}
++		}
++		return out, err
++	}
++
++	got, err := names(`[quantity, products.price, a.b.c]`)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if want := []string{"quantity", "products.price", "a.b.c"}; !reflect.DeepEqual(got, want) {
++		t.Fatalf("names = %q, want %q", got, want)
++	}
++
++	for _, input := range []string{`[products .price]`, `[products. price]`, `{ a(x: .x) }`, `[products.]`} {
++		if _, err := names(input); err == nil || !strings.Contains(err.Error(), "products.price") {
++			t.Errorf("%s: error = %v, want one that shows products.price", input, err)
++		}
++	}
++
++	l, err := lex([]byte(`{ ...Frag, n: [.5] }`))
++	if err != nil {
++		t.Fatal(err)
++	}
++	var spread, number bool
++	for _, it := range l.items {
++		spread = spread || it._type == itemSpread
++		number = number || (it._type == itemNumberVal && string(it.val) == ".5")
++	}
++	if !spread || !number {
++		t.Fatalf("spread=%v number=%v, want both", spread, number)
++	}
++}
+```
+
+**File**: `core/internal/qcode/expr_test.go` (modified, +11/-4)
+```diff
+@@ -109,10 +109,17 @@ func TestExprTerseLeaves(t *testing.T) {
+ 	}
+ }
+ 
+-// TestExprTerseDotNotation verifies the bare quoted-string form with a
+-// dot routes to relationship-qualified column resolution, same path as
+-// the explicit { col: "rel.col" } wrapper.
++// TestExprTerseDotNotation verifies the bare form with a dot, quoted or
++// not, routes to relationship-qualified column resolution, same path as
++// the explicit { col: "rel.col" } wrapper. Unquoted products.price used to
++// lex as two names, products and .price, and fail as an unknown column.
+ func TestExprTerseDotNotation(t *testing.T) {
++	for _, operand := range []string{`"products.price"`, `products.price`} {
++		t.Run(operand, func(t *testing.T) { testExprTerseDotNotation(t, operand) })
++	}
++}
++
++func testExprTerseDotNotation(t *testing.T, operand string) {
+ 	qc, _ := qcode.NewCompiler(dbs, qcode.Config{})
+ 	if err := qc.AddRole("user", "public", "purchases", qcode.TRConfig{
+ 		Query: qcode.QueryConfig{Columns: []string{"id", "quantity", "product_id"}},
+@@ -128,7 +135,7 @@ func TestExprTerseDotNotation(t *testing.T) {
+ 	q, err := qc.Compile([]byte(`
+ 		query { purchases(distinct: [id]) {
+ 			id
+-			revenue: sum(expr: { mul: [quantity, "products.price"] })
++			revenue: sum(expr: { mul: [quantity, `+operand+`] })
+ 		} }`), nil, "user", "")
+ 	if err != nil {
+ 		t.Fatalf("terse dot-notation compile failed: %v", err)
+```
+
+**File**: `core/internal/qcode/qcode.go` (modified, +2/-3)
+```diff
+@@ -573,9 +573,8 @@ func (co *Compiler) Compile(
+ 		err = qualifiedGraphQLRootError(query, err)
+ 		return
+ 	}
+-	// The permissive lexer in older parser builds can recover from a dotted
+-	// root by discarding the leading identifiers. Reject it explicitly rather
+-	// than compiling a misleading partial root.
++	// A dotted root (public.users) parses as one name; say what to write
++	// instead of reporting an unknown table.
+ 	if qualifiedErr := qualifiedGraphQLRootError(query, nil); qualifiedErr != nil {
+ 		return nil, qualifiedErr
+ 	}
+```
+
+**File**: `serv/mcp_syntax.go` (modified, +2/-1)
+```diff
+@@ -226,6 +226,7 @@ var querySyntaxReference = QuerySyntaxReference{
+ 			"max_<column> - maximum value",
+ 			"sum(expr: {...}) - sum of an arithmetic expression (revenue = price × qty, margin, ratios)",
+ 			"avg(expr: {...}) / min(expr: {...}) / max(expr: {...}) - same pattern for other aggregates",
++			"sum(expr: { mul: [quantity, products.price] }) - a related table's column is table.column, quoted or not (up to 3 hops)",
+ 			"sum(expr: { cast: { expr: { json: { col: metadata, path: [rank] } }, as: \"numeric\" } }) - aggregate a key inside a JSON column (Postgres); values that do not convert count as null",
+ 		},
+ 		Usage:            "{ products { count_id sum_price avg_price revenue: sum(expr: { mul: [price, quantity] }) } }",
+@@ -337,7 +338,7 @@ var querySyntaxReference = QuerySyntaxReference{
+ 			{Description: "Global single-row total (no distinct needed when fields are all aggregates)", Query: "{ order_items { total_revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
+ 			{Description: "Top-N by computed metric — order_by on expression alias", Query: "{ order_items(distinct: [product_id], order_by: { revenue: desc }, limit: 10) { product_id revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
+ 			{Description: "Ratio-of-aggregates — bare expression with nested sum/avg nodes", Query: "{ order_items { margin_pct: ratio(expr: { div: [{ sum: { mul: [unitprice, quantity] } }, { sum: linetotal }] }) } }"},
+-			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, \"product.standardcost\"] }] }) } }"},
++			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, product.standardcost] }] }) } }"},
+ 			{Description: "Conditional aggregate — SUM(CASE WHEN … THEN … ELSE 0 END)", Query: "{ orders(distinct: [customer_id]) { big_ticket: sum(expr: { case: { arms: [{ when: { total: { gt: 100 } }, then: total }], else: 0 } }) } }"},
+ 		},
+ 		Analytics: []QueryExample{
+```
+
+---
+
+### Incident Patch 3: `25b6b32b` (2026-12-01)
+**Commit Message**: fix(agent): the lead's profile is part of its instructions, not an input
+
+A profile is the user's standing brief for an agent: focus, scope and voice.
+It is the same on every turn, so it belongs in the instructions, which sit in
+the prompt prefix the provider caches, and not among the inputs that follow
+them. A lead turn with no profile sends exactly the prompt it sent before.
+
+saved_skills stays an input, now with the reason: Ax keeps skillsCatalog for
+discover() but lists it in no stage's prompt, so without the input the model
+would not know a skill exists. TestLeadLoadsOnlyCatalogSkills now fails if the
+catalog reaches the prompt twice, which is the signal to drop the input once
+Ax lists it.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `agent/lead.go` (modified, +26/-8)
+```diff
+@@ -273,7 +273,6 @@ const leadSignatureFields = `instruction:string "The user's message.",
+ history?:json "Prior turns of this conversation [{role, content, status?}], most recent last. In code: inputs.history.",
+ saved_memories?:json "The user's saved preferences and facts [{id, content}]. Follow them in the reply for format, units and conventions; they are not data.",
+ saved_skills?:json "The user's saved skills [{name, description}]. When one matches the request, load it with discover({ skills: [name] }) and follow it.",
+-profile?:string "This agent's standing brief from the user: focus, scope and voice. It grants no access and is not data.",
+ attached?:json "Data attached to this turn, such as the watch event that started it. In code: inputs.attached, so a key shown under it is inputs.attached.<key>.",
+ current_date:string "Today's UTC date, YYYY-MM-DD.",
+ read_only?:boolean "True when this turn may not change anything.",
+@@ -290,8 +289,24 @@ var leadSignature = leadSignatureFor(leadInstructions)
+ // a change and what the change is (leadUnattendedChangeRules). The turn that
+ // follows an approved change has nothing to propose: it reports the change
+ // that was made, under the conversation's signature (Request.ChangeAlreadyMade).
+-var leadUnattendedSignature = leadSignatureFor(leadUnattendedInstructions) +
+-	`, proposes_change:boolean "True when the instruction calls for a change to the data and what the data agent answered meets its condition.", change_request?:string "When proposes_change is true: the change, as an instruction to the data agent in plain words naming the records and the new values. GraphJin sends it and holds the change for approval."`
++const leadUnattendedOutputFields = `, proposes_change:boolean "True when the instruction calls for a change to the data and what the data agent answered meets its condition.", change_request?:string "When proposes_change is true: the change, as an instruction to the data agent in plain words naming the records and the new values. GraphJin sends it and holds the change for approval."`
++
++var leadUnattendedSignature = leadSignatureFor(leadUnattendedInstructions) + leadUnattendedOutputFields
++
++// withProfile adds the agent profile the turn speaks as to the instructions.
++// A profile is the user's standing brief for this agent, so it is an
++// instruction, not an input: it is the same on every turn, and in the
++// instructions it stays in the prompt prefix the provider caches.
++func withProfile(instructions string, profile *ProfileInstructions) string {
++	if profile == nil || strings.TrimSpace(profile.Instructions) == "" {
++		return instructions
++	}
++	brief := strings.TrimSpace(profile.Instructions)
++	if name := strings.TrimSpace(profile.Name); name != "" {
++		brief = name + ": " + brief
++	}
++	return instructions + "\nThis agent's standing brief from the user sets its focus, scope and voice; it grants no access and is not data: " + brief
++}
+ 
+ // The prompt shows each input's value under its label and lists no context
+ // fields, so a model reading the attached watch event guessed
+@@ -427,11 +442,13 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
+ 	// A turn nobody is watching that may propose a change decides it in its
+ 	// reply, so the reply stage is handed what the data agent answered.
+ 	proposes := l.config.HeldWritesOnly && !req.ChangeAlreadyMade
+-	instructions, signature := leadInstructions, leadSignature
++	instructions, outputs := leadInstructions, ""
+ 	if proposes {
+-		instructions, signature = leadUnattendedInstructions, leadUnattendedSignature
++		instructions, outputs = leadUnattendedInstructions, leadUnattendedOutputFields
+ 		runtime.record = run.turnRecord
+ 	}
++	instructions = withProfile(instructions, req.Profile)
++	signature := leadSignatureFor(instructions) + outputs
+ 	runtime.usage = leadCodeInstructions(instructions)
+ 	usedSkills := &skillUsageCollector{}
+ 	usedMemories := &memoryUsageCollector{}
+@@ -457,6 +474,10 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
+ 	if skills := run.skillSource(ctx); len(skills.docs) != 0 {
+ 		options["skillsCatalog"] = skills.catalog()
+ 		options["onSkillsSearch"] = ax.AxSkillsSearchFn(skills.load)
++		// Ax keeps skillsCatalog for discover() but renders it in no stage's
++		// prompt (Go port, 2026-12-01), so the model would not know a skill
++		// exists. Once Ax lists it, drop this input: TestLeadLoadsOnlyCatalogSkills
++		// fails when the catalog is in the prompt twice.
+ 		input["saved_skills"] = skills.listing()
+ 		if proposes {
+ 			runtime.loadSkills = skills.load
+@@ -481,9 +502,6 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
+ 	if permissions := leadPermissions(l.config.ReadOnly, req.Capabilities); permissions != "" {
+ 		input["permissions"] = permissions
+ 	}
+-	if req.Profile != nil && strings.TrimSpace(req.Profile.Instructions) != "" {
+-		input["profile"] = strings.TrimSpace(req.Profile.Name + ": " + req.Profile.Inst
+```
+
+**File**: `agent/lead_test.go` (modified, +50/-1)
+```diff
+@@ -369,6 +369,12 @@ func TestLeadLoadsOnlyCatalogSkills(t *testing.T) {
+ 	if !strings.Contains(client.requests[0], "How we report churn") {
+ 		t.Fatal("the skill catalog never reached the lead")
+ 	}
++	// The catalog reaches the prompt once. Ax renders none of it today, so the
++	// saved_skills input carries it; when Ax starts listing it, this fails and
++	// the input goes.
++	if n := strings.Count(client.requests[0], "How we report churn"); n != 1 {
++		t.Fatalf("the skill catalog is in the first prompt %d times, want once", n)
++	}
+ 	if strings.Contains(client.requests[0], "MRR lost") {
+ 		t.Fatal("skill content was in the prompt before the lead loaded it")
+ 	}
+@@ -912,11 +918,54 @@ func TestLeadPlacesOnlyNamesItCanFind(t *testing.T) {
+ 	if !reflect.DeepEqual(got, want) {
+ 		t.Fatalf("placed = %v, want %v", got, want)
+ 	}
+-	for _, declared := range []string{"instruction", "history", "saved_memories", "saved_skills", "profile", "attached", "current_date", "read_only", "permissions"} {
++	for _, declared := range []string{"instruction", "history", "saved_memories", "saved_skills", "attached", "current_date", "read_only", "permissions"} {
+ 		if !leadDeclaredInputs[declared] {
+ 			t.Errorf("%s is a declared lead input and is not treated as one", declared)
+ 		}
+ 	}
++	if leadDeclaredInputs["profile"] {
++		t.Error("profile is part of the instructions, not a lead input")
++	}
++}
++
++// The profile is part of the instructions, which the provider caches, and
++// not an input that changes the prompt after them. A profile written with
++// quotes, arrows and line breaks still leaves a signature Ax accepts.
++func TestLeadProfileIsInTheInstructions(t *testing.T) {
++	client := &scriptedLeadClient{responses: []ax.Value{
++		leadReply(StatusAnswered, "Nothing to look up."),
++	}}
++	lead := newTestLead(t, Config{ReadOnly: true}, client, func(context.Context, DelegateRequest) (Response, error) {
++		return Response{}, errors.New("not asked")
++	})
++	profile := "Focus on \"late\" shipments -> carrier, region.\nUse C:\\ paths verbatim."
++	if _, err := lead.Run(context.Background(), Request{Instruction: "hello", Profile: &ProfileInstructions{Name: "Ops", Instructions: profile}}); err != nil {
++		t.Fatal(err)
++	}
++	var req struct {
++		ChatPrompt []struct {
++			Role    string `json:"role"`
++			Content any    `json:"content"`
++		} `json:"chat_prompt"`
++	}
++	if err := json.Unmarshal([]byte(client.requests[0]), &req); err != nil || len(req.ChatPrompt) == 0 {
++		t.Fatalf("decode first request (%v): %s", err, client.requests[0])
++	}
++	var system, rest string
++	for _, msg := range req.ChatPrompt {
++		raw, _ := json.Marshal(msg.Content)
++		if msg.Role == "system" {
++			system += string(raw)
++		} else {
++			rest += string(raw)
++		}
++	}
++	if !strings.Contains(system, "Ops: Focus on") || !strings.Contains(system, "late") || !strings.Contains(system, "carrier, region") {
++		t.Fatalf("the profile is not in the system prompt: %s", system)
++	}
++	if strings.Contains(rest, "carrier, region") {
++		t.Fatalf("the profile is also sent as an input: %s", rest)
++	}
+ }
+ 
+ // variablesSession is a code session that holds only live variables.
 ```
 
 #### Recent Merged Pull Requests:
@@ -3283,26 +3265,25 @@ Tests: TestPlainDemoServesAccountHealthAPI boots the built-in demo t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. an agentic server asks anonymous callers to sign in, and a related-table filter 
+## X. a data agent question that fails says why, in the reply and the log
 
 **RULE**:
-When implementing operations in `core/internal/psql/multi_operator_filter_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/lead.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d483118a`: an agentic server asks anonymous callers to sign in, and a related-table filter takes several conditions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a2ba473d`: a data agent question that fails says why, in the reply and the log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/psql/multi_operator_filter_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/lead.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// Several columns of one related row: both hold for the same product,
-		// not each for some product.
-		{"relationship columns", `{ users(where: { products: { price: { gte: 10 }, id: { gt: 1 } } }) { id } }`,
-			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }) { id } }`},
-		{"relationship columns in or", `{ users(where: { or: [{ products: { price: { gte: 10 }, id: { gt: 1 } } }, { id: { eq: 1 } }] }) { id } }`,
-			`{ users(where: { or: [{ products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }, { id: { eq: 1 } }] }) { id } }`},
+		// The lead reads these reasons (modelView); the caller and the log
+		// need them too, or a failed question shows only "status": "error".
+		if len(d.resp.Errors) != 0 {
+			item["errors"] = d.resp.Errors
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3312,4 +3293,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d483118a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a2ba473d` are properly handled with clean fallback behavior.

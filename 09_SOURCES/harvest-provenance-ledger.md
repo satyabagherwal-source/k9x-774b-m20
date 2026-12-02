@@ -15414,3 +15414,5 @@ Every entry in this ledger must capture:
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `e576a024` | Multi-dimensional audit evidence | 2026-12-02T13:34:21.556Z |
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `70245274` | Multi-dimensional audit evidence | 2026-12-02T13:43:48.915Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `e110eab5` | Multi-dimensional audit evidence | 2026-12-02T13:43:56.419Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `02ec33f3` | Multi-dimensional audit evidence | 2026-12-02T13:53:34.532Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `5781b467` | Multi-dimensional audit evidence | 2026-12-02T13:53:38.915Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T13:44:03.632Z",
+  "last_updated": "2026-12-02T13:53:45.411Z",
   "total_verified_learnings": 9189,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "65b84fded4707f890a8b048f5bc7c3c508814de9739282a8b7a915869aa17a83",
+      "content_hash": "37d82f5c5a0cd40811b24966ae6d7b3df85d1fcf9af2469e9c661b8110dabc5d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:11:03.634Z"
+      "persisted_at": "2026-12-02T13:53:45.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "19c7bfee65236e7e6f1fdee319ae2ddad3af50062c39f535cc9deb638a1bc9b6",
+      "content_hash": "739023758e89c1fda87dc7620f3a1d07b2922a9f0fd7cf388f52c6869133c975",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:11:03.965Z"
+      "persisted_at": "2026-12-02T13:53:45.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -223779,8 +223779,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "81d82d7a",
-      "content_hash": "36c4af399f31557b0e508125fe22b8749a76daea626645844fe6ad82040b833b",
+      "source_version": "5781b467",
+      "content_hash": "200b192ac2ce5d8bed982074ae7b842ec67a4e4ec5bc051b7af2889a5e93407a",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -223875,7 +223875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T17:41:27.675Z",
+      "verified_at": "2026-12-02T13:53:38.643Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223929,10 +223929,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "81d82d7a",
-      "content_hash": "4eb67498bda9aba304b4b4dfa91236cb80a5b0fbc6f874f82074f2e3e5bc3ab9",
+      "source_version": "5781b467",
+      "content_hash": "f054a591e5861c649edc10966583e9acf303b9035a4d06f84709d0e8ccd5b2f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:41:28.725Z"
+      "persisted_at": "2026-12-02T13:53:39.633Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -234857,9 +234857,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "15af5dab48f433d3b7ce559cc17521b16e25b04e3fe5e29627403d293acf9821",
+      "content_hash": "b520952b499b8f5eadb5c0ff1cc36afcc8ff35649f12f6f53dcd84d56c373b36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:03:08.935Z"
+      "persisted_at": "2026-12-02T13:53:43.192Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -234869,9 +234869,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecbea75547a5080df8f36ee36465669f10242f7e0471083ad68579b84d47903f",
+      "content_hash": "4236be028437b7e0f863e105afb13c242747d06f37c842c8beb542153281b3ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:03:09.205Z"
+      "persisted_at": "2026-12-02T13:53:43.422Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -254836,9 +254836,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "5337550f15300c88b7099a40b745ca396c35aa2238219fe04469ceb68dcbe3a0",
+      "content_hash": "72e6eb3e54cf645eedbb232b413e044b6268f8168ea7dd9b75fefa99f4735713",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:41:34.522Z"
+      "persisted_at": "2026-12-02T13:53:44.375Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -271963,25 +271963,25 @@
       "rule_number": 8822,
       "title": "Empirical Invariant Guard in config.env.example",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "d824df3c",
+      "source_version": "5781b467",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-23T06:45:53.995Z"
+      "verified_at": "2026-12-02T13:53:38.643Z"
     },
     "candidate_directive-empirical-invariant-guard-in-config-env-example": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-config-env-example",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JKBQ-empirical-invariant-guard-in-config-env-example.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SC1H-empirical-invariant-guard-in-config-env-example.md",
       "title": "Empirical Invariant Guard in config.env.example",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "d794d56f86612e5b8b49816f8a9e5aa9ef5dda6dfa74217ca081f714fc183dff",
+      "content_hash": "ce085559f147e9ba4ddcd9228565e30ee1075ac841e9798345327257ce301b11",
       "domain_letter": "D",
-      "persisted_at": "2026-11-23T06:45:58.313Z"
+      "persisted_at": "2026-12-02T13:53:43.928Z"
     },
     "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic": {
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
@@ -308367,10 +308367,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "81d82d7a",
-      "content_hash": "656cb857835b48772c4973c894301476f9ec61420a7db77f3a789932a23565fa",
+      "source_version": "5781b467",
+      "content_hash": "40f725f4889ba92f466d7206aaa27697bebc2fdd8558873c96aab7172bb6b711",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T17:41:28.498Z"
+      "persisted_at": "2026-12-02T13:53:39.418Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -308416,9 +308416,9 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a36abbd005f783bacb9d7552f64f40929028d3da7c8f31052c654e7b77c82a0",
+      "content_hash": "2a804c80f1c2e85c4138aed82bd89583836c5af5f6a5f3d0b58340c92785b60b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T17:41:34.295Z"
+      "persisted_at": "2026-12-02T13:53:44.147Z"
     },
     "rule-9449": {
       "learning_id": "rule-9449",
@@ -319412,13 +319412,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "5cfc5e56",
-      "content_hash": "8d9458ee15db081c78b101df59985885f26a9d8b21f482881e32eb2fd3f1d92f",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "02ec33f3",
+      "content_hash": "18faa4fe67ebcf35e38fd45d81a76ed5fc5005a7dd3a3c0f535fb708574ad3ce",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -319493,7 +319493,7 @@
         {
           "number": 11703,
           "title": "a data agent question that fails says why, in the reply and the log",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -319501,7 +319501,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:43:34.233Z",
+      "verified_at": "2026-12-02T13:53:34.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319514,25 +319514,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "91c1df80",
-      "content_hash": "5cbd82338819c5f4e71c04c729bf48b1452b48dfd819e9135763e50560b3c3b6",
+      "source_version": "02ec33f3",
+      "content_hash": "a2ba227380cc37acd7c4ac13adcebf028a0b1bb6828ee07639bda64b18e71b2f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T10:34:24.344Z"
+      "persisted_at": "2026-12-02T13:53:35.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "5cfc5e56",
-      "content_hash": "d985a5599ea3411a94f4b03468a5acad57ede68b1225c6fa71b44d87e9ec2ae1",
+      "source_version": "02ec33f3",
+      "content_hash": "660407534007e278daa13f69e77b0dfdb806b1f8f77ca981bc509db753563b58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:43:35.523Z"
+      "persisted_at": "2026-12-02T13:53:35.265Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -365498,13 +365498,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4AJ2-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SCU8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5be30e379b76b1d9323e56ad307c358c4b0977888c8703ac613d6d20d98828fd",
+      "content_hash": "766767f5d3bde5ef81f839646a20c2af76db7fdba8ebf03f60b7395e3a30efdb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:11:03.380Z"
+      "persisted_at": "2026-12-02T13:53:44.964Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -398764,26 +398764,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11703,
       "title": "a data agent question that fails says why, in the reply and the log",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "5cfc5e56",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "02ec33f3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T04:43:34.233Z"
+      "verified_at": "2026-12-02T13:53:34.255Z"
     },
     "candidate_directive-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log": {
       "item_id": "candidate_directive-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4YYP-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SBAR-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log.md",
       "title": "a data agent question that fails says why, in the reply and the log",
-      "repository": "dosco-deeporg-learnings",
+      "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "8df549d1526f2352116d454b95a2815fc1bfb4fd2945e32b6333817a344d8aab",
+      "content_hash": "6a61c609dc14b92df019ab97720f51b2d139ef560e3134faa6966a3a348e1b5b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:43:41.191Z"
+      "persisted_at": "2026-12-02T13:53:42.967Z"
     },
     "domain_intelligence-research-knowledge-intelligence-medialab-xan-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-medialab-xan-learnings-core-invariants",

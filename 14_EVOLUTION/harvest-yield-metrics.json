@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T13:43:56.424Z",
-  "total_cycles_completed": 14577,
-  "total_learnings_persisted": 14577,
-  "total_rules_promoted": 12768,
+  "last_updated": "2026-12-02T13:53:38.920Z",
+  "total_cycles_completed": 14579,
+  "total_learnings_persisted": 14579,
+  "total_rules_promoted": 12770,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:47:03.387Z",
-      "repository": "callstack/agent-device",
-      "learningId": "learn-github-callstack-agent-device",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T00:47:04.922Z",
-      "repository": "openai/clip-vit-base-patch32",
-      "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T00:47:05.957Z",
       "repository": "DNSControl/dnscontrol",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T13:43:56.424Z",
       "repository": "koderover/zadig",
       "learningId": "learn-github-koderover-zadig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:53:34.538Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:53:38.920Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

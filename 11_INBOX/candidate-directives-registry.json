@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T13:44:03.154Z",
+  "last_updated": "2026-12-02T13:53:44.964Z",
   "directives": [
     {
       "id": "CD-001",
@@ -20905,14 +20905,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-JKBQ",
+      "id": "CD-SC1H",
       "directive_title": "Empirical Invariant Guard in config.env.example",
       "source_repo": "lioensky-vcptoolbox-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JKBQ-empirical-invariant-guard-in-config-env-example.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SC1H-empirical-invariant-guard-in-config-env-example.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-23",
+      "date_staged": "2026-12-02",
       "domain_letter": "D"
     },
     {
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-4AJ2",
+      "id": "CD-SCU8",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4AJ2-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SCU8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -92621,11 +92621,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-4YYP",
+      "id": "CD-SBAR",
       "directive_title": "a data agent question that fails says why, in the reply and the log",
-      "source_repo": "dosco-deeporg-learnings",
+      "source_repo": "dosco-graphjin-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4YYP-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SBAR-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -94580,6 +94580,33 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-31122C-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-1B01FD",
+      "directive_title": "a data agent question that fails says why, in the reply and the log",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1B01FD-a-data-agent-question-that-fails-says-wh.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-EA6476",
+      "directive_title": "Empirical Invariant Guard in config.env.example",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EA6476-empirical-invariant-guard-in-config-env-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-473AAE",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-473AAE-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-02"
     }
   ]

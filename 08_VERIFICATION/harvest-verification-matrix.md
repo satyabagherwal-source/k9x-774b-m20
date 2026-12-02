@@ -15381,3 +15381,5 @@
 | `CYCLE-20261202-3F5B` | `2026-12-02T13:34:21.551Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11785` | Yes (`505649a3...`) |
 | `CYCLE-20261202-FKXB` | `2026-12-02T13:43:48.911Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11786` | Yes (`ceb300d9...`) |
 | `CYCLE-20261202-FQPP` | `2026-12-02T13:43:56.413Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11787` | Yes (`77649902...`) |
+| `CYCLE-20261202-S4SF` | `2026-12-02T13:53:34.527Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11703` | Yes (`18faa4fe...`) |
+| `CYCLE-20261202-S866` | `2026-12-02T13:53:38.910Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8822` | Yes (`200b192a...`) |

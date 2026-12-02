@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T13:44:03.401Z",
+  "last_updated": "2026-12-02T13:53:45.197Z",
   "total_records": 3158,
   "domains": {
     "A": {
@@ -9891,8 +9891,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65b84fded4707f890a8b048f5bc7c3c508814de9739282a8b7a915869aa17a83",
-      "created_at": "2026-12-02T12:11:03.634Z"
+      "content_hash": "37d82f5c5a0cd40811b24966ae6d7b3df85d1fcf9af2469e9c661b8110dabc5d",
+      "created_at": "2026-12-02T13:53:45.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16765,8 +16765,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "15af5dab48f433d3b7ce559cc17521b16e25b04e3fe5e29627403d293acf9821",
-      "created_at": "2026-12-01T19:03:08.935Z"
+      "content_hash": "b520952b499b8f5eadb5c0ff1cc36afcc8ff35649f12f6f53dcd84d56c373b36",
+      "created_at": "2026-12-02T13:53:43.192Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -35141,8 +35141,8 @@
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "656cb857835b48772c4973c894301476f9ec61420a7db77f3a789932a23565fa",
-      "created_at": "2026-12-01T17:41:28.498Z"
+      "content_hash": "40f725f4889ba92f466d7206aaa27697bebc2fdd8558873c96aab7172bb6b711",
+      "created_at": "2026-12-02T13:53:39.418Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -35159,8 +35159,8 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-learnings-architecture-intelligence-lioensky-vcptoolbox-lear.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "1a36abbd005f783bacb9d7552f64f40929028d3da7c8f31052c654e7b77c82a0",
-      "created_at": "2026-12-01T17:41:34.295Z"
+      "content_hash": "2a804c80f1c2e85c4138aed82bd89583836c5af5f6a5f3d0b58340c92785b60b",
+      "created_at": "2026-12-02T13:53:44.147Z"
     },
     "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants",
@@ -37998,10 +37998,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "5cbd82338819c5f4e71c04c729bf48b1452b48dfd819e9135763e50560b3c3b6",
-      "created_at": "2026-11-27T10:34:24.344Z"
+      "content_hash": "a2ba227380cc37acd7c4ac13adcebf028a0b1bb6828ee07639bda64b18e71b2f",
+      "created_at": "2026-12-02T13:53:35.044Z"
     },
     "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants",
