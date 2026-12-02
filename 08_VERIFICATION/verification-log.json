@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-HTVW",
-    "timestamp": "2026-12-01T03:14:02.252Z",
-    "repository": "jacklandrin/OnlySwitch",
-    "learningId": "learn-github-jacklandrin-onlyswitch",
-    "contentHash": "4216c0ae49236a8111191284d934976d2fbb8b1ef3b73588afd33bf1081d695f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-HVYU",
     "timestamp": "2026-12-01T03:14:04.950Z",
     "repository": "skyhook-io/radar",
@@ -7490,6 +7475,21 @@
     "repository": "sharkdp/bat",
     "learningId": "learn-github-sharkdp-bat",
     "contentHash": "77d428e6cfb63b24f73c10a68a9ee6050e9273861ea6f13ec8d1aa0255a12d89",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-QUYH",
+    "timestamp": "2026-12-02T15:44:33.593Z",
+    "repository": "sharkdp/fd",
+    "learningId": "learn-github-sharkdp-fd",
+    "contentHash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

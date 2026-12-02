@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "c74413f5",
+    "sourceVersion": "c7b1b2ea",
     "license": "Apache-2.0",
-    "contentHash": "cbcf0a16e0e80b8db348d211ef1a49f2a82566b9d34aeb08be672a1284ea6710",
-    "lastHarvestedAt": "2026-11-28T18:27:31.468Z",
+    "contentHash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
+    "lastHarvestedAt": "2026-12-02T15:44:33.599Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {

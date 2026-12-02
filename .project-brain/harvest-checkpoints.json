@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T15:28:22.866Z",
+  "last_updated": "2026-12-02T15:44:33.611Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "cbcf0a16e0e80b8db348d211ef1a49f2a82566b9d34aeb08be672a1284ea6710",
-      "verified_at": "2026-11-28T18:27:31.475Z",
+      "content_hash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
+      "verified_at": "2026-12-02T15:44:33.610Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:27:31.475Z"
+      "last_updated": "2026-12-02T15:44:33.610Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",

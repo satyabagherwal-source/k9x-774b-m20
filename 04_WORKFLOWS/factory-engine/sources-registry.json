@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T14:58:33.852Z",
+    "lastChecked": "2026-12-02T15:44:32.808Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T14:58:33.852Z"
+    "lastVerified": "2026-12-02T15:44:32.808Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T15:28:29.428Z",
-    "lastVerified": "2026-12-02T15:28:29.428Z",
+    "lastChecked": "2026-12-02T15:44:37.492Z",
+    "lastVerified": "2026-12-02T15:44:37.492Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -176,9 +176,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-02T10:39:39.808Z",
+    "lastChecked": "2026-12-02T15:44:27.765Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-02T10:39:39.808Z"
+    "lastVerified": "2026-12-02T15:44:27.765Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -1154,11 +1154,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-fd": {
-    "name": "fd",
+    "name": "sharkdp/fd",
     "officialUrl": "https://github.com/sharkdp/fd",
-    "lastChecked": "2026-12-01T13:13:32.202Z",
-    "revisionIdentifier": "c74413f5",
-    "lastVerified": "2026-12-01T13:13:32.202Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T15:44:23.720Z",
+    "lastVerified": "2026-12-02T15:44:23.720Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sharkdp-fd",
+    "contentHash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
     "name": "Contrastive-LM/CLM-v0.1-8B",
@@ -3481,9 +3491,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-01T19:20:51.431Z",
+    "lastChecked": "2026-12-02T15:44:30.257Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-01T19:20:51.431Z"
+    "lastVerified": "2026-12-02T15:44:30.257Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -3906,9 +3916,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-01T20:44:16.388Z",
+    "lastChecked": "2026-12-02T15:44:25.281Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-01T20:44:16.388Z"
+    "lastVerified": "2026-12-02T15:44:25.281Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -8808,5 +8818,19 @@
     "lastChecked": "2026-12-02T15:28:19.629Z",
     "revisionIdentifier": "8a70f583",
     "lastVerified": "2026-12-02T15:28:19.629Z"
+  },
+  "turbopress-x-seo-auditing-software": {
+    "name": "seo-auditing-software",
+    "officialUrl": "https://github.com/TurboPress-X/seo-auditing-software",
+    "lastChecked": "2026-12-02T15:44:20.156Z",
+    "revisionIdentifier": "68d4a606db",
+    "lastVerified": "2026-12-02T15:44:20.156Z"
+  },
+  "ivanvorobei-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/ivanvorobei/SwiftUI",
+    "lastChecked": "2026-12-02T15:44:22.833Z",
+    "revisionIdentifier": "b6cfb6d0",
+    "lastVerified": "2026-12-02T15:44:22.833Z"
   }
 }

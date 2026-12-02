@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T15:18:34.418Z",
+  "updated_at": "2026-12-02T15:44:38.537Z",
   "stats": {
-    "total_discovered": 13037,
-    "approved_pending_harvest": 12379,
+    "total_discovered": 13038,
+    "approved_pending_harvest": 12380,
     "harvested_count": 0,
     "rejected_count": 658,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12421,
+      "COMMUNITY_AND_EXPERT": 12422,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -282238,6 +282238,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
         "fileName": "agent-field-agentfield-learnings.md"
+      }
+    },
+    "SRC-8D4B8F318D6B": {
+      "id": "SRC-8D4B8F318D6B",
+      "url": "https://github.com/BurntSushi/jiff/compare/1.0.1...1.0.3",
+      "title": "https://github.com/BurntSushi/jiff/compare/1.0.1...1.0.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T15:44:38.537Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
       }
     }
   }
