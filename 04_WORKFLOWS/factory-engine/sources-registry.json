@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T00:26:10.243Z",
-    "lastVerified": "2026-12-02T00:26:10.243Z",
+    "lastChecked": "2026-12-02T00:36:23.728Z",
+    "lastVerified": "2026-12-02T00:36:23.728Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T23:55:20.688Z",
-    "lastVerified": "2026-12-01T23:55:20.688Z",
+    "lastChecked": "2026-12-02T00:36:19.821Z",
+    "lastVerified": "2026-12-02T00:36:19.821Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2040,12 +2040,12 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T20:00:17.967Z",
-    "lastVerified": "2026-12-01T20:00:17.967Z",
+    "lastChecked": "2026-12-02T00:36:19.238Z",
+    "lastVerified": "2026-12-02T00:36:19.238Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "e65a456a735cf98bdd2aa034bbe4e901d5caa95efea615ad6421b97617faa143",
+    "contentHash": "c9619a74cb7a195a7a10c7ea0651e086470a9bf7c824e574ea7f0a3ea3a3b11b",
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
@@ -5053,5 +5053,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mlua-rs-mlua": {
+    "name": "mlua",
+    "officialUrl": "https://github.com/mlua-rs/mlua",
+    "lastChecked": "2026-12-02T00:36:04.707Z",
+    "revisionIdentifier": "cbd45a79",
+    "lastVerified": "2026-12-02T00:36:04.707Z"
+  },
+  "hf-naiveai-naive-n0.5-flash": {
+    "name": "NaiveAI/Naive-N0.5-Flash",
+    "officialUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T00:36:07.499Z",
+    "lastVerified": "2026-12-02T00:36:07.499Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+    "contentHash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shoutem-ui": {
+    "name": "ui",
+    "officialUrl": "https://github.com/shoutem/ui",
+    "lastChecked": "2026-12-02T00:36:09.878Z",
+    "revisionIdentifier": "101f9805",
+    "lastVerified": "2026-12-02T00:36:09.878Z"
+  },
+  "decodingai-magazine-llm-twin-course": {
+    "name": "llm-twin-course",
+    "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
+    "lastChecked": "2026-12-02T00:36:12.164Z",
+    "revisionIdentifier": "04e12f37",
+    "lastVerified": "2026-12-02T00:36:12.164Z"
+  },
+  "apache-zookeeper": {
+    "name": "zookeeper",
+    "officialUrl": "https://github.com/apache/zookeeper",
+    "lastChecked": "2026-12-02T00:36:17.172Z",
+    "revisionIdentifier": "2b86687b",
+    "lastVerified": "2026-12-02T00:36:17.172Z"
   }
 }

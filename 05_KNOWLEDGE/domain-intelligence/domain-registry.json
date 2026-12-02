@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T00:26:47.328Z",
+  "last_updated": "2026-12-02T00:36:27.211Z",
   "total_records": 3121,
   "domains": {
     "A": {
@@ -9225,10 +9225,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "8129f9360b79cee27c3d7c072aa1b30252057edee0e07ea23d50cf6ddc8fbdf6",
-      "created_at": "2026-12-01T22:12:24.518Z"
+      "content_hash": "6bfa845a2d068d2298c304cd869253a8bb570e34f4448b86a166827030df2576",
+      "created_at": "2026-12-02T00:36:20.754Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -18771,8 +18771,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e0addfb533918da49aaf50c4900d26dd822f082e6ec2b6ecaefd55ae70567c75",
-      "created_at": "2026-12-01T21:43:04.284Z"
+      "content_hash": "a0ce6d99609811e8350f148bcc496da66738af3d8e2e75c44dc3a2c6738f6a84",
+      "created_at": "2026-12-02T00:36:27.211Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24643,8 +24643,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "34a3b7d96ceba5fa46ddc1a4a1bc1d44f15e8409a0c8faf4a44d965967fb26e2",
-      "created_at": "2026-12-01T20:00:26.718Z"
+      "content_hash": "f69d6c2d252f718d5cc974025d1f33424f6162d5363f4c57d54bb9449a459b15",
+      "created_at": "2026-12-02T00:36:25.316Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -33348,8 +33348,8 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-research-knowledge-intelligence-naiveai-naive-n0-5-f.md",
       "repository": "NaiveAI/Naive-N0.5-Flash",
-      "content_hash": "acc1d5c15641bf728a766adc0cce6bdaddb946fbd0fec339b15b5c6fd3b2d9f1",
-      "created_at": "2026-11-30T15:28:28.527Z"
+      "content_hash": "bee5817132f0ddf2099779b7451ae00197f3c6998f6e4ad8dd7b5fe17780bdce",
+      "created_at": "2026-12-02T00:36:08.618Z"
     },
     "DOM-D-0BC48FAB": {
       "record_id": "DOM-D-0BC48FAB",
@@ -33399,8 +33399,8 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-learnings-research-knowledge-intelligence-hf-naiveai.md",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
-      "content_hash": "86726220a3baf2de6cae38815a4f120254d6428e26f7006b3b4f6111c83e7957",
-      "created_at": "2026-11-30T15:28:47.554Z"
+      "content_hash": "1e385b2ac68e6ad35bb984edf2f4dcbc0d1a6328653d471fc400ec477e98d961",
+      "created_at": "2026-12-02T00:36:24.205Z"
     },
     "DOM-H-6F9CB66B": {
       "record_id": "DOM-H-6F9CB66B",

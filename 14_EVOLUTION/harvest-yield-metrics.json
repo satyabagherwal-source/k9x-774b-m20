@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T00:26:06.645Z",
-  "total_cycles_completed": 14375,
-  "total_learnings_persisted": 14375,
-  "total_rules_promoted": 12638,
+  "last_updated": "2026-12-02T00:36:20.247Z",
+  "total_cycles_completed": 14377,
+  "total_learnings_persisted": 14377,
+  "total_rules_promoted": 12639,
   "history": [
-    {
-      "timestamp": "2026-12-01T11:43:32.358Z",
-      "repository": "BAAI/bge-small-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T11:54:04.817Z",
-      "repository": "Qwen/Qwen3.8-27B",
-      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T11:54:13.240Z",
       "repository": "expo/expo",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T00:26:06.645Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:36:08.354Z",
+      "repository": "NaiveAI/Naive-N0.5-Flash",
+      "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:36:20.247Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

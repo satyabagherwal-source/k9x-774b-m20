@@ -15171,3 +15171,5 @@
 | `CYCLE-20261202-XDDQ` | `2026-12-02T00:25:50.078Z` | `Ekam/Libra-TTS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | Yes (`a3f7bdd7...`) |
 | `CYCLE-20261202-XQ5M` | `2026-12-02T00:26:06.634Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11663` | Yes (`8028c038...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T00:26:45.345Z` | `hf-ekam-libra-tts` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C90033D3` [Domain D] | Yes (`1d6b4907...`) |
+| `CYCLE-20261202-AMFR` | `2026-12-02T00:36:08.343Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`d0e7237b...`) |
+| `CYCLE-20261202-AVM5` | `2026-12-02T00:36:20.237Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11645` | Yes (`c9619a74...`) |

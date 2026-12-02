@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T00:26:06.649Z",
+  "last_updated": "2026-12-02T00:36:20.250Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "e468a00e740f5d3be62c5977493924323ac165922166ea07c5e2497164c7d244",
-      "verified_at": "2026-11-30T15:28:28.242Z",
+      "content_hash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
+      "verified_at": "2026-12-02T00:36:08.357Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:28:28.242Z"
+      "last_updated": "2026-12-02T00:36:08.357Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
-      "verified_at": "2026-12-01T22:12:23.923Z",
+      "content_hash": "c9619a74cb7a195a7a10c7ea0651e086470a9bf7c824e574ea7f0a3ea3a3b11b",
+      "verified_at": "2026-12-02T00:36:20.250Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:12:23.923Z"
+      "last_updated": "2026-12-02T00:36:20.250Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",

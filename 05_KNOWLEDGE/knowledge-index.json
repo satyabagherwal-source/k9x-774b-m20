@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T00:26:47.603Z",
+  "last_updated": "2026-12-02T00:36:27.211Z",
   "total_verified_learnings": 9183,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "16aba5e9",
-      "content_hash": "8129f9360b79cee27c3d7c072aa1b30252057edee0e07ea23d50cf6ddc8fbdf6",
+      "source_version": "f3b8e4eb",
+      "content_hash": "6bfa845a2d068d2298c304cd869253a8bb570e34f4448b86a166827030df2576",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T22:12:24.518Z"
+      "persisted_at": "2026-12-02T00:36:20.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "16aba5e9",
-      "content_hash": "a39aa105007a78de69c2ff7cabab5fa817df8dcec3849f03f661a88811ebf62c",
+      "source_version": "f3b8e4eb",
+      "content_hash": "00b46963b84c4700ffeeb021eb1338d6da4c3ef359ec7d7edc026d398a0b406b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:12:24.761Z"
+      "persisted_at": "2026-12-02T00:36:20.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216613,13 +216613,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "16aba5e9",
-      "content_hash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "f3b8e4eb",
+      "content_hash": "c9619a74cb7a195a7a10c7ea0651e086470a9bf7c824e574ea7f0a3ea3a3b11b",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216774,7 +216774,7 @@
         {
           "number": 11645,
           "title": "Test the insertion races that the critical section closes",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216782,7 +216782,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:12:23.564Z",
+      "verified_at": "2026-12-02T00:36:19.945Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230292,7 +230292,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "e468a00e740f5d3be62c5977493924323ac165922166ea07c5e2497164c7d244",
+      "content_hash": "d0e7237b77d0eb31b86b11151c3c565f0722062b8df2edb0f9491a6da8696ec7",
       "dossier_path": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "promoted_rules": [
@@ -230317,7 +230317,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:28:27.916Z",
+      "verified_at": "2026-12-02T00:36:08.022Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241776,9 +241776,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0addfb533918da49aaf50c4900d26dd822f082e6ec2b6ecaefd55ae70567c75",
+      "content_hash": "a0ce6d99609811e8350f148bcc496da66738af3d8e2e75c44dc3a2c6738f6a84",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T21:43:04.284Z"
+      "persisted_at": "2026-12-02T00:36:27.211Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -262749,9 +262749,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "34a3b7d96ceba5fa46ddc1a4a1bc1d44f15e8409a0c8faf4a44d965967fb26e2",
+      "content_hash": "f69d6c2d252f718d5cc974025d1f33424f6162d5363f4c57d54bb9449a459b15",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:00:26.718Z"
+      "persisted_at": "2026-12-02T00:36:25.316Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -262761,9 +262761,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a706b6010bd3040a18efd9e8518d65e3a3c67aa1e342feec95162f526e48c66",
+      "content_hash": "fe659545349964b06fade496b0f85b196bae691ee8f85ce61da9220575f58941",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:00:26.915Z"
+      "persisted_at": "2026-12-02T00:36:25.567Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -301519,9 +301519,9 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "repository": "NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "acc1d5c15641bf728a766adc0cce6bdaddb946fbd0fec339b15b5c6fd3b2d9f1",
+      "content_hash": "bee5817132f0ddf2099779b7451ae00197f3c6998f6e4ad8dd7b5fe17780bdce",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T15:28:28.527Z"
+      "persisted_at": "2026-12-02T00:36:08.618Z"
     },
     "rule-9306": {
       "learning_id": "rule-9306",
@@ -301595,9 +301595,9 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "86726220a3baf2de6cae38815a4f120254d6428e26f7006b3b4f6111c83e7957",
+      "content_hash": "1e385b2ac68e6ad35bb984edf2f4dcbc0d1a6328653d471fc400ec477e98d961",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T15:28:47.554Z"
+      "persisted_at": "2026-12-02T00:36:24.205Z"
     },
     "candidate_directive-bump-the-web-ui-dependencies-group": {
       "item_id": "candidate_directive-bump-the-web-ui-dependencies-group",
@@ -395961,26 +395961,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11645,
       "title": "Test the insertion races that the critical section closes",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "16aba5e9",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "f3b8e4eb",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T22:12:23.564Z"
+      "verified_at": "2026-12-02T00:36:19.945Z"
     },
     "candidate_directive-test-the-insertion-races-that-the-critical-section-closes": {
       "item_id": "candidate_directive-test-the-insertion-races-that-the-critical-section-closes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5S13-test-the-insertion-races-that-the-critical-section-closes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AZBM-test-the-insertion-races-that-the-critical-section-closes.md",
       "title": "Test the insertion races that the critical section closes",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "16aba5e9",
-      "content_hash": "e142482398c99eab75a9615245d56cc212adac95f53a41fef84cedff7d8e4f18",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55a0565c07e5fa4801302386ea6bcfb038278eb7a3b396c34adff15c344b85d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:12:24.238Z"
+      "persisted_at": "2026-12-02T00:36:25.046Z"
     },
     "rule-11646": {
       "learning_id": "rule-11646",
