@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T02:38:26.553Z",
+  "updated_at": "2026-12-02T02:56:43.948Z",
   "stats": {
-    "total_discovered": 12640,
-    "approved_pending_harvest": 12001,
+    "total_discovered": 12642,
+    "approved_pending_harvest": 12003,
     "harvested_count": 0,
     "rejected_count": 639,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12033,
+      "COMMUNITY_AND_EXPERT": 12035,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -273637,6 +273637,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
         "fileName": "juicedata-juicefs-learnings.md"
+      }
+    },
+    "SRC-5EB391E1F9F9": {
+      "id": "SRC-5EB391E1F9F9",
+      "url": "https://github.com/freenet/freenet-core.git",
+      "title": "https://github.com/freenet/freenet-core.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T02:56:43.846Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-DB1DD03FB74F": {
+      "id": "SRC-DB1DD03FB74F",
+      "url": "https://github.com/freenet/freenet-core/releases",
+      "title": "https://github.com/freenet/freenet-core/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T02:56:43.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

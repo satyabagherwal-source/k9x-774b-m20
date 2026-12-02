@@ -4,22 +4,22 @@
 {
   "source_repository": "MariaDB/server",
   "source_url": "https://github.com/MariaDB/server",
-  "source_version": "a452de5f",
+  "source_version": "ada1fb50",
   "license": "GPL-2.0",
-  "timestamp": "2026-11-28T02:13:28.506Z",
+  "timestamp": "2026-12-02T02:56:39.889Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mariadb-server",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MariaDB/server](https://github.com/MariaDB/server) (Revision: `a452de5f`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-11-28T02:13:28.506Z`  
+> **Provenance**: Harvested from [MariaDB/server](https://github.com/MariaDB/server) (Revision: `ada1fb50`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-12-02T02:56:39.889Z`  
 > **Learning ID**: `learn-github-mariadb-server`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `MariaDB/server` (Commit: `a452de5f`)
+- **Target Repository**: `MariaDB/server` (Commit: `ada1fb50`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:13:26.606Z  
+> **Harvest Timestamp**: 2026-12-02T02:56:38.563Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8663 stars
+- **Stars / Engagement**: 8688 stars
 
 ---
 
@@ -1625,11 +1625,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6252** (2026-11-27): **Fix 11.8 build with system PCRE2 on FreeBSD**
-  *Symptoms*: import_util linked the bare pcre2-posix/pcre2-8 libraries and got no include directory, so pcre2posix.h was not found.
+- **Issue #6294** (2026-12-01): **MDEV-23818 follow-up: main.client fails on Windows with vardir on another drive**
+  *Symptoms*: Test 5 uses `cd $MYSQLTEST_VARDIR`, which in `cmd` does not change drive. On CI the workspace is on D: and vardir on C:, so the client could not find `file2.sql`. Use `cd /d` on Windows.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #6251** (2026-11-27): **MDEV-42493 : Galera test failure on galera_toi_definer_check**
-  *Symptoms*: Since MDEV-29668 (11.0) only SET USER, not SUPER, satisfies the DEFINER check, so the error message lists only SET USER. The test was recorded on 10.11. Update the result file.
+- **Issue #6282** (2026-11-30): **MDEV-29527 Crash in ha_s3::discover_check_version on partitioned table**
+  *Symptoms*: ha_partition opens its partitions lazily: a statement with an explicit PARTITION clause, such as SELECT ... PARTITION (p1), only opens the handlers of the listed partitions and records them in m_opened_partitions. The TABLE is then returned to the table cache with the other partition handlers created but never opened.  When a later statement takes that TABLE from the cache, open_table() calls handler::discover_check_version(). ha_partition forwarded this unconditionally to m_file[0]. Most engines use the default implementation that just returns 0, but ha_s3 dereferences its MARIA_HA (file->s->s3_path), which is NULL for a handler that was never opened, and the server crashes.  Forward the check to the first partition that is actually open, according to m_opened_partitions, instead. All partitions share the table's .frm in S3, so any opened partition gives the same answer. m_file_sample is not used for this as it is reset per statement by open_read_partitions().  This commit was prepared with Claude Code (Opus 5.5), which reproduced the crash on a local S3 server, captured it in an rr recording, identified the unopened first partition from the recording, wrote the fix and the test, and ran the s3, parts and main partition tests in normal and --ps-protocol mode.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1646,104 +1646,232 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `783713b1` (2026-11-27)
-**Commit Message**: Fix 11.8 build with system PCRE2 on FreeBSD
+### Incident Patch 1: `ada1fb50` (2026-12-01)
+**Commit Message**: Merge 13.2 into main
 
-import_util linked the bare pcre2-posix/pcre2-8 libraries and got no
-include directory, so pcre2posix.h was not found.
-
-**File**: `client/CMakeLists.txt` (modified, +1/-1)
+**File**: `mysql-test/include/rpl_heartbeat.inc` (modified, +3/-0)
 ```diff
-@@ -56,7 +56,7 @@ ADD_LIBRARY(import_util STATIC import_util.cc import_util.h)
- IF (PCRE2_DEBIAN_HACK)
-   SET_SOURCE_FILES_PROPERTIES(import_util.cc PROPERTIES COMPILE_FLAGS "${PCRE2_DEBIAN_HACK}")
- ENDIF()
--TARGET_LINK_LIBRARIES(import_util PRIVATE pcre2-posix pcre2-8)
-+TARGET_LINK_LIBRARIES(import_util PRIVATE MariaDB::pcre2-posix MariaDB::pcre2-8)
- TARGET_INCLUDE_DIRECTORIES(import_util PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+@@ -119,6 +119,9 @@ connection master;
+ --source include/save_master_gtid.inc
+ connection slave;
+ --source include/sync_with_master_gtid.inc
++--source include/stop_slave.inc
++CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
++--source include/start_slave.inc
+ set @@global.slave_net_timeout= @restore_slave_net_timeout;
  
- MYSQL_ADD_EXECUTABLE(mariadb-import mysqlimport.cc)
+ --disable_prepare_warnings
+```
+
+**File**: `mysql-test/main/client.test` (modified, +6/-1)
+```diff
+@@ -92,7 +92,12 @@ EOF
+ source file2.sql;
+ EOF
+ --exec echo "select 'hello from file2.sql'" > $MYSQLTEST_VARDIR/file2.sql
+---exec cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
++let $cd= cd;
++if (`select @@version_compile_os like 'Win%'`)
++{
++  let $cd= cd /d;
++}
++--exec $cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
+ --remove_file $MYSQLTEST_VARDIR/dir1/file1.sql
+ --remove_file $MYSQLTEST_VARDIR/file2.sql
+ --rmdir $MYSQLTEST_VARDIR/dir1
+```
+
+**File**: `mysql-test/suite/binlog_in_engine/rpl_heartbeat.result` (modified, +3/-0)
+```diff
+@@ -43,5 +43,8 @@ connection master;
+ include/save_master_gtid.inc
+ connection slave;
+ include/sync_with_master_gtid.inc
++include/stop_slave.inc
++CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
++include/start_slave.inc
+ set @@global.slave_net_timeout= @restore_slave_net_timeout;
+ include/rpl_end.inc
+```
+
+**File**: `mysql-test/suite/multi_source/mix_semisync_async.result` (modified, +2/-2)
+```diff
+@@ -3,12 +3,12 @@ connect  master1, 127.0.0.1, root, , , $SERVER_MYPORT_1;
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 1;
+-RESET MASTER;
++include/reset_master.inc
+ connect  master2, 127.0.0.1, root, , , $SERVER_MYPORT_2;
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 2;
+-RESET MASTER;
++include/reset_master.inc
+ connect  slave, 127.0.0.1, root, , , $SERVER_MYPORT_3;
+ SET @@GLOBAL.gtid_slave_pos= '';
+ CHANGE MASTER 'master1' TO
+```
+
+**File**: `mysql-test/suite/multi_source/mix_semisync_async.test` (modified, +2/-2)
+```diff
+@@ -14,13 +14,13 @@
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 1;
+-RESET MASTER;
++--source include/reset_master.inc
+ 
+ --connect (master2, 127.0.0.1, root, , , $SERVER_MYPORT_2)
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 2;
+-RESET MASTER;
++--source include/reset_master.inc
+ 
+ --connect (slave, 127.0.0.1, root, , , $SERVER_MYPORT_3)
+ --disable_warnings
+```
+
+**File**: `mysql-test/suite/rpl/r/rpl_heartbeat.result` (modified, +3/-0)
+```diff
+@@ -43,6 +43,9 @@ connection master;
+ include/save_master_gtid.inc
+ connection slave;
+ include/sync_with_master_gtid.inc
++include/stop_slave.inc
++CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
++include/start_slave.inc
+ set @@global.slave_net_timeout= @restore_slave_net_timeout;
+ include/rpl_end.inc
+ End of tests
+```
+
+**File**: `mysql-test/suite/rpl/r/rpl_stm_loaddata_concurrent.result` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-RESET MASTER;
++include/reset_master.inc
+ CREATE TABLE t1 (c1 char(50)) ENGINE=MyISAM;
+ LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+ LOAD DATA CONCURRENT INFILE '../../std_data/words.dat' INTO TABLE t1;
+```
+
+**File**: `mysql-test/suite/rpl/t/rpl_binlog_directory.test` (modified, +1/-0)
+```diff
+@@ -41,6 +41,7 @@ INSERT INTO t1 VALUES (3, 12);
+ --source include/save_master_gtid.inc
+ --source include/show_binary_logs.inc
+ --echo *** Contents of master-bin.index (including directory path):
++--replace_regex |[\\]|/|
+ --cat_file $master_datadir/master-bin.index
+ SELECT * FROM t1 ORDER BY a;
+ 
 ```
 
 ---
 
-### Incident Patch 2: `cde01b19` (2026-11-26)
-**Commit Message**: MDEV-42338 follow-up: fix build with OpenSSL 4.1.0 and clang
+### Incident Patch 2: `0ded9282` (2026-12-01)
+**Commit Message**: Merge 12.3 into 13.2
 
-Update libmariadb to a version that treats OpenSSL headers as system
-headers and keeps OPENSSL_API_COMPAT at 1.1.0 in openssl.c.
-
-The mysql and mysqltest clients don't use anything from violite.h, which
-was their only source of OpenSSL headers. Remove the include and the
-OpenSSL include directory from client/CMakeLists.txt, so no OpenSSL
-header is compiled in these clients as a regular include.
-
-mysql.cc got <sys/ioctl.h> from violite.h (through my_net.h) for
-window_resize(); include it directly.
-
-Assisted-by: Claude:claude-sonnet-5-5
-
-**File**: `client/CMakeLists.txt` (modified, +0/-1)
+**File**: `mysql-test/main/client.test` (modified, +6/-1)
 ```diff
-@@ -17,7 +17,6 @@
- INCLUDE_DIRECTORIES(
-   ${CMAKE_SOURCE_DIR}/include
-   ${CMAKE_SOURCE_DIR}/mysys_ssl
--  $<TARGET_PROPERTY:mariadb_ssl,INTERFACE_INCLUDE_DIRECTORIES>
-   ${CMAKE_SOURCE_DIR}/sql
-   ${CMAKE_SOURCE_DIR}/strings
-   ${CMAKE_CURRENT_BINARY_DIR}
+@@ -92,7 +92,12 @@ EOF
+ source file2.sql;
+ EOF
+ --exec echo "select 'hello from file2.sql'" > $MYSQLTEST_VARDIR/file2.sql
+---exec cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
++let $cd= cd;
++if (`select @@version_compile_os like 'Win%'`)
++{
++  let $cd= cd /d;
++}
++--exec $cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
+ --remove_file $MYSQLTEST_VARDIR/dir1/file1.sql
+ --remove_file $MYSQLTEST_VARDIR/file2.sql
+ --rmdir $MYSQLTEST_VARDIR/dir1
 ```
 
-**File**: `client/mysql.cc` (modified, +4/-1)
+**File**: `mysql-test/suite/multi_source/mix_semisync_async.result` (modified, +2/-2)
 ```diff
-@@ -39,7 +39,6 @@
- #endif
- #include "my_readline.h"
- #include <signal.h>
--#include <violite.h>
- #include <my_sys.h>
- #include <source_revision.h>
- #if defined(HAVE_LOCALE_H)
-@@ -60,6 +59,10 @@ static char *server_version= NULL;
- #include "sql_string.h"
- #include "client_metadata.h"
+@@ -3,12 +3,12 @@ connect  master1, 127.0.0.1, root, , , $SERVER_MYPORT_1;
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 1;
+-RESET MASTER;
++include/reset_master.inc
+ connect  master2, 127.0.0.1, root, , , $SERVER_MYPORT_2;
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 2;
+-RESET MASTER;
++include/reset_master.inc
+ connect  slave, 127.0.0.1, root, , , $SERVER_MYPORT_3;
+ SET @@GLOBAL.gtid_slave_pos= '';
+ CHANGE MASTER 'master1' TO
+```
+
+**File**: `mysql-test/suite/multi_source/mix_semisync_async.test` (modified, +2/-2)
+```diff
+@@ -14,13 +14,13 @@
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 1;
+-RESET MASTER;
++--source include/reset_master.inc
  
-+#ifdef GWINSZ_IN_SYS_IOCTL
-+#include <sys/ioctl.h>
-+#endif
-+
- extern "C" {
- #if defined(HAVE_CURSES_H) && defined(HAVE_TERM_H)
- #include <curses.h>
+ --connect (master2, 127.0.0.1, root, , , $SERVER_MYPORT_2)
+ SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
+ SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
+ SET @@SESSION.gtid_domain_id= 2;
+-RESET MASTER;
++--source include/reset_master.inc
+ 
+ --connect (slave, 127.0.0.1, root, , , $SERVER_MYPORT_3)
+ --disable_warnings
 ```
 
-**File**: `client/mysqltest.cc` (modified, +0/-1)
+**File**: `mysql-test/suite/rpl/r/rpl_stm_loaddata_concurrent.result` (modified, +1/-1)
 ```diff
-@@ -44,7 +44,6 @@
- #include <my_dir.h>
- #include <hash.h>
- #include <stdarg.h>
--#include <violite.h>
- #define PCRE2_STATIC 1  /* Important on Windows */
- #include "pcre2posix.h" /* pcreposix regex library */
- #ifdef HAVE_SYS_WAIT_H
+@@ -1,4 +1,4 @@
+-RESET MASTER;
++include/reset_master.inc
+ CREATE TABLE t1 (c1 char(50)) ENGINE=MyISAM;
+ LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
+ LOAD DATA CONCURRENT INFILE '../../std_data/words.dat' INTO TABLE t1;
 ```
 
-**File**: `libmariadb` (modified, +1/-1)
+**File**: `mysql-test/suite/rpl/t/rpl_binlog_directory.test` (modified, +1/-0)
 ```diff
-@@ -1 +1 @@
--Subproject commit dfe23ed2e1f2c1e2e8544683af45616e1ff60dab
-+Subproject commit 1bb383f99b4102ef938a9df1fe6b4a854a1411bb
+@@ -41,6 +41,7 @@ INSERT INTO t1 VALUES (3, 12);
+ --source include/save_master_gtid.inc
+ --source include/show_binary_logs.inc
+ --echo *** Contents of master-bin.index (including directory path):
++--replace_regex |[\\]|/|
+ --cat_file $master_datadir/master-bin.index
+ SELECT * FROM t1 ORDER BY a;
+ 
+```
+
+**File**: `mysql-test/suite/rpl/t/rpl_stm_loaddata_concurrent.test` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ -- source include/have_log_bin.inc
+ -- source include/have_binlog_format_statement.inc
+-RESET MASTER;
++--source include/reset_master.inc
+ 
+ let $binlog_start= query_get_value(SHOW MASTER STATUS, Position, 1);
+ CREATE TABLE t1 (c1 char(50)) ENGINE=MyISAM;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6252** (2026-11-27): Fix 11.8 build with system PCRE2 on FreeBSD (@vaintroub)
-- **PR #6251** (2026-11-27): MDEV-42493 : Galera test failure on galera_toi_definer_check (@janlindstrom)
-- **PR #6247** (2026-11-26): MDEV-42338 follow-up: fix build with OpenSSL 4.1.0 and clang (@vaintroub)
-- **PR #6244** (2026-11-27): MDEV-41651 mariadb_dyncol_list_named() leaks the result array when a column name cannot be read (@xnervwang)
-- **PR #6236** (closed): MDEV-42493 : Galera test failure on galera_toi_definer_check (@janlindstrom)
-- **PR #6233** (closed): MDEV-40794: Dynamic Column Aggregate Name Pool Overflow (@immortal-jelly)
+- **PR #6294** (2026-12-01): MDEV-23818 follow-up: main.client fails on Windows with vardir on another drive (@vaintroub)
+- **PR #6282** (closed): MDEV-29527 Crash in ha_s3::discover_check_version on partitioned table (@mariadb-RexJohnston)
+- **PR #6279** (closed): MDEV-42338 macOS: treat the Homebrew include directory as system (@vaintroub)
+- **PR #6278** (2026-12-01): MDEV-42565 Galera test failure on galera_3nodes.galera_duplicate_prim… (@janlindstrom)
+- **PR #6274** (2026-12-01): MDEV-42396 Setting wsrep_slave_threads while an applier thread exits … (@janlindstrom)
+- **PR #6273** (2026-12-01): MDEV-41902 Dynamic SET GLOBAL wsrep_cluster_address='gcomm://' leaves wsrep_new_cluster stuck, so a later real address bootstraps instead of joining (@ayurchen)
 
 ---
 
@@ -1763,31 +1891,33 @@ Assisted-by: Claude:claude-sonnet-5-5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 11.8 build with system PCRE2 on FreeBSD
+## X. Merge 13.2 into main
 
 **RULE**:
-When implementing operations in `client/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/include/rpl_heartbeat.inc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `783713b1`: 11.8 build with system PCRE2 on FreeBSD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ada1fb50`: Merge 13.2 into main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/CMakeLists.txt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/include/rpl_heartbeat.inc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-TARGET_LINK_LIBRARIES(import_util PRIVATE MariaDB::pcre2-posix MariaDB::pcre2-8)
+--source include/stop_slave.inc
+CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
+--source include/start_slave.inc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-TARGET_LINK_LIBRARIES(import_util PRIVATE pcre2-posix pcre2-8)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `783713b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ada1fb50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

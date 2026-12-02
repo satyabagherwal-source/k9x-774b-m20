@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T02:48:01.656Z",
+  "last_updated": "2026-12-02T02:56:45.283Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -10493,8 +10493,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "9f89d0a8e6ad2cc7edc52adb032d9ca4233b557a33490d2d5b07ee95a20a156e",
-      "created_at": "2026-12-01T22:22:17.905Z"
+      "content_hash": "9ab2715b477da8e59bd5de466c1dec418443fa882be062d7e134008060b3d180",
+      "created_at": "2026-12-02T02:56:37.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10571,8 +10571,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "afc243b0d8785b628524194005f013b0bc2aa68e6e0fb3d8dc4d2aec89f39495",
-      "created_at": "2026-12-01T17:51:20.715Z"
+      "content_hash": "601a4ce9257ec995af9a424d1b10ae56144721dc45bb9a769d244d8c68477958",
+      "created_at": "2026-12-02T02:56:44.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -16821,8 +16821,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "740cbc9f74511e44bea05adfc39ee196fbe63d4cf46dc79d54d83b82cca549f5",
-      "created_at": "2026-11-30T17:56:02.788Z"
+      "content_hash": "be2ac9838df96a840bdf316814d27ffa5cc558631bab6b71fdf22f5fdd3df257",
+      "created_at": "2026-12-02T02:56:23.527Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -16872,8 +16872,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "266ccd3e46d3fe16086ad8b96713256e17d563e892394561d29568f90a88e942",
-      "created_at": "2026-11-30T17:56:19.973Z"
+      "content_hash": "640c562197fc8ac071ffea5a25b1dc239133cf3e3485736dd0364adfa188c82f",
+      "created_at": "2026-12-02T02:56:43.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
@@ -24604,8 +24604,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "023a53822a5077a12bb8b99b69d8a17a7f22ec1d44567f86e6a9dcc3d5029a30",
-      "created_at": "2026-11-28T02:13:28.776Z"
+      "content_hash": "dfbcda6ddca9af55fce823aababb496437068a31762ee21f4108c1a1fb813dd4",
+      "created_at": "2026-12-02T02:56:40.167Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -24622,8 +24622,8 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-learnings-architecture-intelligence-mariadb-server-learnings-core.md",
       "repository": "mariadb-server-learnings",
-      "content_hash": "24fb7de1b1e7c96329597e15a83f242cf8b8ce86b5ab672d663b9c27d1b01941",
-      "created_at": "2026-11-27T06:55:10.979Z"
+      "content_hash": "822147d9e63a2edf95bbad79f62377ac762d11ec4d788c85740a14e96346caa2",
+      "created_at": "2026-12-02T02:56:45.283Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i",

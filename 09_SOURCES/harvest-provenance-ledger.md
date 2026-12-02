@@ -15241,3 +15241,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-02T02:47:41.481Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `0d853506` | Multi-dimensional audit evidence | 2026-12-02T02:47:51.252Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `f3b8e4eb` | Multi-dimensional audit evidence | 2026-12-02T02:47:55.355Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-02T02:56:23.298Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `279d102e` | Multi-dimensional audit evidence | 2026-12-02T02:56:37.105Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `ada1fb50` | Multi-dimensional audit evidence | 2026-12-02T02:56:39.658Z |

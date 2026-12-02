@@ -15208,3 +15208,6 @@
 | `CYCLE-20261202-ZSTG` | `2026-12-02T02:47:41.476Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`79063d05...`) |
 | `CYCLE-20261202-00CW` | `2026-12-02T02:47:51.248Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11678` | Yes (`55bfb550...`) |
 | `CYCLE-20261202-03IU` | `2026-12-02T02:47:55.350Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11679` | Yes (`223ec8d9...`) |
+| `CYCLE-20261202-AZGF` | `2026-12-02T02:56:23.295Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`4f0fd967...`) |
+| `CYCLE-20261202-BA3X` | `2026-12-02T02:56:37.102Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11680` | Yes (`6eab716e...`) |
+| `CYCLE-20261202-BC2U` | `2026-12-02T02:56:39.654Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11681` | Yes (`fb149ec8...`) |

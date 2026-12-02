@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "cff37854",
+  "source_version": "279d102e",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T22:22:17.621Z",
+  "timestamp": "2026-12-02T02:56:37.359Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `cff37854`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T22:22:17.621Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `279d102e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T02:56:37.359Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `cff37854`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `279d102e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:22:15.762Z  
+> **Harvest Timestamp**: 2026-12-02T02:56:35.935Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,11 +1749,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6489** (2026-12-01): **fix(transport): enforce QUIC permits on native setups, avoid listener stall, retry piped streams**
-  *Symptoms*: ## Summary  This PR fixes three transport reliability issues:  1. **Enforce `QuicPolicy` and `QuicPathPermits` on QUIC-native setups (`quic-max-paths`)**:    - Added `QuicPolicyConfig::allows_native()` (`prefer` mode, `quic-max-paths > 0`, and unsuppressed crash-loop breaker) and `QuicPolicy::admit_native()` (refusing non-`prefer` modes as `Disabled(Mode)` before delegating to `QuicPolicy::admit()`).    - Added `NativeSetupOutcome::Disabled` (`"disabled"`) and `NativeSetupOutcome::PathsFull` (`"paths_full"`), both returning `false` from `says_native_failed_on_path()`.    - Added a separate `_path_permit: Option<QuicPathPermit>` field and `with_path_permit()` builder on `NativePeerConnection` (kept strictly separate from `joiner`, with `debug_assert!` mutual exclusion, so `native_joiner_key()` stays `None` for regular P2P and outbound native connections).    - Updated `QuicUpgrades::run_native_setup` to acquire a `QuicPathPermit` via `admit_native()` before touching `native_setups`, `punch_budget`, or the endpoint, holding it across setup (releasing on any failure or cancellation) and attaching it to `NativePeerConnection` on success.    - Updated native-connect readiness (`p2p_protoc.rs`) and gateway native admission (`connection_handler.rs`, including endpoint rebuilds) to gate on `QuicPolicyConfig::allows_native()`.  2. **Prevent `UdpPacketsListener::listen` stall on `new_connection_notifier`**:    - Replaced the untimed `.send(...).await` on `new_connection_notifier` in `U
+- **Issue #6506** (2026-12-02): **feat(telemetry): attribute operation stream bytes and retransmit bytes (#6171)**
+  *Symptoms*: Closes the two largest egress telemetry attribution gaps identified in #6171 without adding any new telemetry events or cardinality keys:  1. **Operations-level stream byte attribution on `outbound_message_mix`**:    - Adds `OutboundStreamKind` (`Update`, `GetServe`, `GetRelay`, `Put`, `PutRelay`) threaded through `NetworkBridge`, `P2pBridgeEvent`, `ConnEvent`, and `PeerConnectionApi::{send_stream_data_with_delivery, pipe_stream_data_with_delivery}`.    - Records `TransferStats::bytes_transferred` upon actual transport delivery (post-zstd wire bytes on QUIC, actual forwarded bytes on UDP, excluding failed/dropped/stalled streams) into dedicated `stream_total_{streams,bytes}` and `stream_<stem>_{streams,bytes,max_bytes}` fields, leaving existing non-stream `NetMessage` `total_msgs`/`total_bytes` unchanged.    - Separates local GET serves (`GetServe`) from relayed GET forwards (`GetRelay`, including code-hash-first GET relays) and originated PUTs (`Put`) from relayed PUT forwards (`PutRelay`).  2. **UDP retransmission byte counter (`bytes_retransmitted`) on `transport_snapshot`**:    - Adds `bytes_retransmitted: AtomicU64` alongside `packets_retransmitted` in `TransportMetrics::LossCounters`, populated at the legacy UDP retransmit call site (`peer_connection.rs`) with `packet.len() as u64`.    - Wired through `SnapshotExtras` (including `has_activity()`), `TransportSnapshot`, `upload_json()`, and `event_kind_to_json()`.  Addresses #6171 (instrumentation gaps 1 and 3).  [AI-assi
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> I've read the full diff and the five rule files, and checked the base tree for places the changes could break. Here is the review.  ### Rule Review: stream-byte attribution and retransmit bytes (#6171)  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, transport.md **Files reviewed:** 22  I found no blocking issues.  - **Production code:** the diff adds no `.unwrap()`, spawns, retry loops or `biased;` selects. The new delivery callbacks are plain `FnOnce` closures that run inside the existing stream tasks. - **Channel safety:** the new `pipe_stream` send in `p2p_protoc.rs` has a `channel-safety: ok` comment. It is called from spawned op tasks, not the event loop. - **Push-before-send:** nothing in the diff touches `op_manager.push()` ordering. - **Edge-case tests:** coverage goes beyond the happy path.   - Successful and failed `StreamSend` and `PipeStream` are both covered, with `metadata` both `Some` and `None`.   - A zero-byte 
+  > ## ⚠️ Performance Benchmark Regressions Detected  Found 2 benchmark(s) with performance regressions:  - **`level0/crypto/nonce/counter_with_connid`**: +3.4853% - **`level0/crypto/nonce/counter`**: +3.3970%  ### ⚠️ Important: This may be a false positive!  **Common causes of false positives:** 1. **Stale baseline**: If recent PRs improved performance on `main`, this PR (which doesn't include those changes) will show as "regressed" when compared to the new baseline 2. **GitHub runner variance**: Benchmarks run on shared `ubuntu-latest` runners with variable CPU contention 3. **Old baseline**: The baseline might be from an older `main` commit if the cache restore used `restore-keys` fallback  **To verify if this is a real regression:** 1. Check if recent commits on `main` touched transport or benchmark code 2. Merge `main` into your branch and re-run benchmarks 3. Review the baseline age in the "Download main branch baseline" step  > This is informational only and does not block the PR.  
 
-- **Issue #6486** (2026-12-01): **fix(transport): admit native gateway rejoins over existing sources and gate cooldown on UDP fallback**
-  *Symptoms*: ## Summary  Fixes two issues affecting QUIC native gateway joins and UDP-removal readiness:  1. **Admit native gateway joins when the remote address is already on the demux allow-set without an active expected-client permit (`EndpointCore::accept_attempt`, `Session::build_path`, `accept_native`, `DemuxSocket`):**    - `EndpointCore::accept_attempt` now checks `expected_clients.hold(normalized)` before `sources.allow_existing(normalized)` and falls through to `EndpointCore::admit` whenever gateway admission is enabled and no active `QuicPeerPermit` exists for the address (such as native rejoins while a prior connection is still closing, `join_native` overlapping second attempts, outbound connections, or established server connections whose `QuicPeerPermit` has dropped). Active `allow_peer` / `allow_native_peer` permits still route to `EndpointAttempt::Allowed`.    - `Session::build_path` now clears `Attempt::allow` (`QuicPeerPermit`) once the upgraded `QuicPath` is installed (and `accept_native` drops its `QuicPeerPermit` alongside its waiter before `Hello` exchange), while the established `QuicConnection` retains its own `QuicSourcePermit` and `KeyHold` (`KeyConflict` stays enforced).    - `DemuxSocket` (`QuicIngress::queue_from`) classifies a source into the shared 64-slot joiner ingress pool only while it holds no non-joiner (established) permits (`marks > 0 && permits <= marks`), so concurrent rejoins or overlapping join attempts do not throttle an existing established con
+- **Issue #6504** (2026-12-02): **fix(util): remove unsound dead CachingSystemTimeSrc**
+  *Symptoms*: ## Problem  `CachingSystemTimeSrc` in `crates/core/src/util/time_source.rs` contained undefined behavior:  - `update_instant` overwrote its stack-local `Instant` in place every `UPDATE_CACHED_TIME_EVERY` (10ms) while `CachingSystemTimeSrc::now()` performed unsynchronized non-atomic dereferences (`unsafe { *GLOBAL_TIME_STATE.load(Acquire) }`), causing a data race on a 16-byte `Instant`. - Concurrent calls to `CachingSystemTimeSrc::new()` could observe a non-null `GLOBAL_TIME_STATE` pointing to the first caller's stack local `&mut current_unix_epoch_ts` before the updater thread published its own value. - Calling `CachingSystemTimeSrc::new()` spawned a perpetual detached OS thread that lived for the remainder of the process.  `CachingSystemTimeSrc` was `pub(crate)` inside `pub(crate) mod time_source`, carried `#![allow(unused)]`, and had no callers anywhere in the workspace outside its own unit test (`test_instant_is_updated`).  ## Solution  Following the recommendation in #5883:  - Removed `CachingSystemTimeSrc`, `GLOBAL_TIME_STATE`, `UPDATE_CACHED_TIME_EVERY`, `test_instant_is_updated`, and the now-unused `std::sync::atomic::{AtomicBool, AtomicPtr}` and `std::thread` imports from `crates/core/src/util/time_source.rs`. - Added `#![forbid(unsafe_code)]` at the top of `crates/core/src/util/time_source.rs` so the compiler rejects any future reintroduction of `unsafe` code in this module. - Added two regression tests in `crates/core/src/util/time_source.rs`:   - `time_source_forbi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,419 +1773,1029 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cff37854` (2026-12-01)
-**Commit Message**: fix(transport): apply the gateway restart join ramp to native joins (#6460)
+### Incident Patch 1: `02bde31d` (2026-12-02)
+**Commit Message**: fix(util): remove unsound dead CachingSystemTimeSrc (#6504)
 
-**File**: `.claude/rules/transport.md` (modified, +3/-2)
+**File**: `crates/core/src/util/time_source.rs` (modified, +237/-88)
 ```diff
-@@ -216,7 +216,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
- 
- ### WHEN establishing connections
- 
--- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after.
-+- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
- - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
- - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
- - Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
-@@ -306,7 +306,8 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN using t
- - A joiner is charged against the QUIC path cap from admission (`JoinerCharge`), and outbound/peer-to-peer native setups acquire a `QuicPathPermit` via `QuicPolicy::admit_native`. Do not add a parallel counter: upgraded paths, native setups, and gateway joiners share ONE unit total in `QuicPathPermits`.
- - Joiners together hold at most 1/`JOINER_SHARE_DIVISOR` of the units; the join window counts from the hub queueing the join.
- - Until the hub attaches the cap (`attach_joiner_cap`) every attempt is ignored: fails closed.
--- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
-+- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global bucket, native restart ramp, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
-+- Gateway restart join ramp (`transport::ramp`, 5/s for 30 s, 20/s to 2 min, then none): in `admit` the native ramp is checked after the global bucket and the bucket is charged only once it accepts (`the_ramp_is_checked_after_the_bucket`); the UDP path and native admission each have their OWN `RestartRamp`, not a shared budget, because UDP intros are not validated when they take a slot and would starve validated native joins. UDP's starts when its listener is built; native's starts at bind and is reused by every rebuilt endpoint (never build a new one per endpoint). A gateway admitting on both paths can admit up to 2x the ramp (10/s, then 40/s). A native ramp refusal is `Refusal::ThrottledRamp` (`quic_gateway_admission_throttled_ramp`) and starts the joiner's 600 s native cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`), so native adoption can be delayed by up to 10 min after a restart; the fallback UDP join spends UDP's ramp.
- - Unpromoted joiners share one slice of the ingress queue (`QUIC_INGRESS_JOINER_DATAGRAMS`), not per-source or per-IP; record the slot per datagram (`joiner_slot`). When an address holds both a joiner mark and an established (non-joiner) source permit (`permits > marks`), it keeps its established share so established traffic is not throttled to the joiner pool or charged to `joiner_queued`.
- - Never `std::mem::forget` a charge or a mark: a leaked charge shrinks the cap for the process life.
- 
-```
-
-**File**: `crates/core/src/operations/connect/native.rs` (modified, +4/-0)
-```diff
-@@ -71,6 +71,10 @@ pub(crate) const GATEWAY_NATIVE_JOIN_PERCENT: u8 = 100;
- /// before the fallback. Cleared immediately if a UDP dial during cooldown
- /// fails, and disabled when `breaker::udp_fallback()` is false. Only lowers:
- /// it never makes a join try native.
-+///
-+/// A gateway's native restart-ramp refusal (`transport::ramp`) is a native
-+/// failure like any other and starts this cooldown, so after a gateway restart
-+/// native adoption can be delayed by up to this long.
- pub(crate) const GATEWAY_NATIVE_FAILURE_COOLDOWN: Duration = Duration::from_secs(600);
- 
- /// Whether a join to a gateway tries a native connection first: this node
-```
-
-**File**: `crates/core/src/transport.rs` (modified, +1/-0)
-```diff
-@@ -212,6 +212,7 @@ pub(crate) mod join_versions;
- /// A NAT for the in-memory network (filtering only), used by NAT simulations.
- pub mod nat_model;
- pub(crate) mod quic;
-+pub(crate) mod ramp;
- #[cfg(test)]
- pub(crate) mod test_net;
- 
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +22/-25)
-```diff
-@@ -182,6 +182,7 @@ use super::{
- use crate::simulation::{RealTime, TimeSource, VirtualTime};
- use crate::transport::in_memory_socket::get_socket_virtual_time;
- use crate::transport::metrics::NatAttemptOrigin;
-+use crate::transport::ramp::{RestartRamp, gw_ramp_rate};
- use stray_intro::RecentTraversalFailures;
- 
- // Constants for interval increase
-@@ -206,21 +207,8 @@ const RATE_LIMIT_CLEANUP_INTERVAL: Duration = Duration::from_secs(60);
- /// Allows in-flight packets to drain without triggering asymmetric decryption.
- const RECENTLY_CLOSED_DURATION: Duration = Duration::from_secs(2);
- 
--/// Gateway connection acceptance rate limiting after restart.
--///
--/// When a gateway restarts, all connected peers detect their connections are dead
--/// and attempt to reconnect simultaneously ("thundering herd"). This overwhelms
--/// the inbound channel buffers for inter-gateway links, triggering packet drops
--/// that can cascade into a non-recovering overflow loop.
--///
--/// The rate limiter gradually increases the connection acceptance rate:
--/// - Phase 1 (0-30s):   max 5 new connections/second
--/// - Phase 2 (30s-2m):  max 20 new connections/second
--/// - Phase 3 (>2m):     unlimited
--const GW_RAMP_PHASE1_DURATION: Duration = Duration::from_secs(30);
--const GW_RAMP_PHASE2_DURATION: Duration = Duration::from_secs(120);
--const GW_RAMP_PHASE1_RATE: u64 = 5;
--const GW_RAMP_PHASE2_RATE: u64 = 20;
-+// Gateway restart join ramp: the constants, `gw_ramp_rate` and the native
-+// path's own ramp are in `super::ramp`.
- 
- /// Duration to keep outdated peer entries before cleanup.
- /// Peers with incompatible protocol versions are ignored for this duration.
-@@ -492,12 +480,19 @@ pub(super) async fn bind_udp_listener<S: Socket>(
-     // listener). On a non-gateway, or with admission off, the only additions
-     // are an idle queue and its poll, one atomic load per datagram from a
-     // source not on the allow-set, and counters that stay 0.
-+    // The native path's restart join ramp starts here, at bind, and is the
-+    // one every rebuilt endpoint uses (`ramp::RestartRamp`).
-+    let native_ramp = match quic_virtual_time.clone() {
-+        Some(clock) => RestartRamp::on(clock),
-+        None => RestartRamp::on(RealTime::new()),
-+    };
-     admit_native_joins_if_on(
-         quic_endpoint.as_ref(),
-         is_gateway,
-         admits_native,
-         bind_addr,
-         quic_virtual_time.clone(),
-+        &native_ramp,
-     );
-     // What a node that rebuilds its endpoint when it dies (`quic::rebuild`)
-     // builds in place of the dead one: the same build, on this socket.
-@@ -513,6 +508,7 @@ pub(super) async fn bind_udp_listener<S: Socket>(
-                 admits_native,
-                 settings,
-                 quic_virtual_time.clone(),
-+                native_ramp.clone(),
-             )
-         });
- 
-@@ -561,12 +557,13 @@ fn admit_native_joins_if_on(
-     allows_native: bool,
-     bind_addr: SocketAddr,
-     quic_virtual_time: Option<VirtualTime>,
-+    ramp: &Arc<RestartRamp>,
- ) {
-     if let Some(endpoint) = endpoint.filter(|_| allows_native) {
-         if super::quic::admission::enabled_at(is_gateway, bind_addr) {
-             let enabled = match quic_virtual_time {
--                Some(time) => endpoint.enable_gateway_admission(time),
--                None => endpoint.enable_gateway_admission(RealTime::new()),
-+                Some(time) => endpoint.enable_gateway_admission(time, ramp.clone()),
-+                None => endpoint.enable_gateway_admission(RealTime::new(), ramp.clone()),
-             };
-             tracing::info!(enabled, "QUIC gateway admission of native joins");
-         }
-@@ -579,6 +576,8 @@ fn admit_native_joins_if_on(
- /// key, with the same admission, replacing the socket's QUIC ingress
- /// (`QuicEndpoint::rebuild`). The test-only faults of the first build (the
- /// endpoint-down variable, the trace's `fail_endpoint_at`) are not set again.
-+// Each argument is something a rebuilt endpoint needs from the first build.
-+#[allow(clippy::too_many_arguments)]
- fn endpoint_rebuilder<S: Socket>(
-     socket: Arc<DemuxSocket<S>>,
-     bind_addr: SocketAddr,
-@@ -587,6 +586,7 @@ fn endpoint_rebuilder<S: Socket>(
-     allows_native: bool,
-     settings: super::quic::QuicSettings,
-     quic_virtual_time: Option<VirtualTime>,
-+    native_ramp: Arc<RestartRamp>,
- ) -> super::quic::rebuild::EndpointFactory {
-     use super::quic::QuicEndpoint;
-     Box::new(move || {
-@@ -615,6 +615,7 @@ fn endpoint_rebuilder<S: Socket>(
-             allows_native,
-             bind_addr,
-             quic_virtual_time.clone(),
-+            &native_ramp,
-         );
-         Some(endpoint)
-     })
-@@ -2591,6 +2592,9 @@ impl<S, T: TimeSource> ConnectionStateManager<S, T> {
- 
- /// Rate limiter for gateway connection acceptance after restart.
- ///
-+/// Removed in phase D with the UDP path; native admission has its own ramp
-+/// (`super::ramp`).
-+///
- /// Prevents thundering herd when a gateway restarts and all peers reconne
-```
-
-**File**: `crates/core/src/transport/connection_handler/version_cmp.rs` (modified, +5/-4)
-```diff
-@@ -1525,11 +1525,11 @@ async fn test_try_send_nat_traversal_never_blocks_when_full() {
- 
- #[test]
- fn test_gateway_connection_rate_limiter() {
--    use super::{
-+    use super::GatewayConnectionRateLimiter;
-+    use crate::simulation::VirtualTime;
-+    use crate::transport::ramp::{
-         GW_RAMP_PHASE1_DURATION, GW_RAMP_PHASE1_RATE, GW_RAMP_PHASE2_DURATION, GW_RAMP_PHASE2_RATE,
--        GatewayConnectionRateLimiter,
-     };
--    use crate::simulation::VirtualTime;
-     use std::time::Duration;
- 
-     let time = VirtualTime::new();
-@@ -1606,8 +1606,9 @@ fn test_gateway_connection_rate_limiter() {
- /// real-driven half, pure-real fails the virtual-driven half.
- #[test]
- fn test_gateway_rate_limiter_admission_clock_is_max_of_real_and_virtual() {
--    use super::{GW_RAMP_PHASE1_RATE, GW_RAMP_PHASE2_RATE, GatewayConnectionRateLimiter};
-+    use super::GatewayConnectionRateLimiter;
-     use crate::simulation::VirtualTime;
-+    use crate::transport::ramp::{GW_RAMP_PHASE1_RATE, GW_RAMP_PHASE2_RATE};
-     use std::time::Duration;
- 
-     // Drives the ramp through phase 1 -> reset -> phase 2 by advancing only the
-```
-
-**File**: `crates/core/src/transport/metrics.rs` (modified, +15/-0)
-```diff
-@@ -796,6 +796,9 @@ labelled_counters! {
-         ThrottledAddress => "throttled_address",
-         /// An attempt was ignored: the node's rate was spent.
-         ThrottledGlobal => "throttled_global",
-+        /// An attempt was ignored: the gateway restart join ramp
-+        /// (`transport::ramp`) had no slot left this second.
-+        ThrottledRamp => "throttled_ramp",
-         /// An attempt was ignored: the allow-set was full.
-         AllowSetFull => "allow_set_full",
-         /// An attempt was admitted: recorded against both limits.
-@@ -1666,6 +1669,12 @@ thread_local! {
-     pub(crate) static CONNECT_ARM_ON_THIS_THREAD: std::cell::Cell<[u64; ConnectArmCounter::COUNT]> =
-         const { std::cell::Cell::new([0; ConnectArmCounter::COUNT]) };
- 
-+    /// Test-only: gateway admission outcomes counted per [`GatewayAdmission`]
-+    /// on this thread, so a test reads its own run's outcomes, not other
-+    /// tests' in the process-wide counters.
-+    pub(crate) static GATEWAY_ADMISSION_ON_THIS_THREAD: std::cell::Cell<[u64; GatewayAdmission::COUNT]> =
-+        const { std::cell::Cell::new([0; GatewayAdmission::COUNT]) };
+@@ -1,12 +1,9 @@
++#![forbid(unsafe_code)]
 +
-     /// Test-only: control pairs dropped for lack of setup room on this thread.
-     pub(crate) static NATIVE_CONTROL_DROPPED_ON_THIS_THREAD: std::cell::Cell<u64> =
-         const { std::cell::Cell::new(0) };
-@@ -2634,6 +2643,12 @@ impl TransportMetrics {
-     /// A gateway's admission of a native join did `outcome`.
-     pub(crate) fn record_gateway_admission(&self, outcome: GatewayAdmission) {
-         self.quic_gateway_admission[outcome as usize].fetch_add(1, Ordering::Relaxed);
-+        #[cfg(test)]
-+        GATEWAY_ADMISSION_ON_THIS_THREAD.with(|count| {
-+            let mut counts = count.get();
-+            counts[outcome as usize] += 1;
-+            count.set(counts);
-+        });
-     }
+ use std::sync::Arc;
+-use std::sync::atomic::{AtomicBool, AtomicPtr};
+-use std::thread;
+-use std::thread::sleep;
+ use std::time::{Duration, SystemTime};
+ use tokio::time::Instant;
  
-     /// The connection evaluator did `event`.
+-const UPDATE_CACHED_TIME_EVERY: Duration = Duration::from_millis(10);
+-
+ pub trait TimeSource: std::fmt::Debug {
+     fn now(&self) -> Instant;
+ 
+@@ -108,80 +105,6 @@ impl crate::simulation::TimeSource for InstantTimeSrc {
+ }
+ */
+ 
+-/// A time source that caches the current time in a global state to reduce
+-/// overhead in performance-critical sections.
+-///
+-/// **Warning**: This time source will only be accurate to within about 20ms,
+-/// any usage should be tested carefully to verify that this inaccuracy is acceptable.
+-/// In the absence of such testing use [`InstantTimeSrc`] instead.
+-#[derive(Clone, Copy, Debug)]
+-pub(crate) struct CachingSystemTimeSrc(());
+-
+-// Global atomic pointer to the cached time. Initialized as a null pointer.
+-static GLOBAL_TIME_STATE: AtomicPtr<Instant> = AtomicPtr::new(std::ptr::null_mut());
+-
+-impl CachingSystemTimeSrc {
+-    #![allow(unused)]
+-    // Creates a new instance and ensures only one updater task is spawned.
+-    pub(crate) fn new() -> Self {
+-        let mut current_unix_epoch_ts = Instant::now();
+-
+-        // Attempt to set the global time state if it's currently null.
+-        // This ensures only the first thread to execute this will spawn the updater task.
+-        if GLOBAL_TIME_STATE
+-            .compare_exchange(
+-                std::ptr::null_mut(),
+-                (&mut current_unix_epoch_ts) as *mut _,
+-                std::sync::atomic::Ordering::Acquire,
+-                std::sync::atomic::Ordering::Relaxed,
+-            )
+-            .is_ok()
+-        {
+-            // Use a flag to synchronize the updater task's initialization.
+-            let drop_guard = Arc::new(AtomicBool::new(false));
+-
+-            // Spawn the updater task asynchronously.
+-            let drop_guard_clone = drop_guard.clone();
+-            thread::spawn(move || Self::update_instant(drop_guard_clone));
+-
+-            // Wait until the updater task signals it's safe to proceed.
+-            while !drop_guard.load(std::sync::atomic::Ordering::Acquire) {
+-                std::hint::spin_loop();
+-            }
+-        }
+-
+-        CachingSystemTimeSrc(())
+-    }
+-
+-    // Asynchronously updates the global time state every UPDATE_CACHED_TIME_EVERY (10ms).
+-    fn update_instant(drop_guard: Arc<AtomicBool>) {
+-        let mut now = Instant::now();
+-
+-        // Initially set the global time state and notify the constructor to proceed.
+-        GLOBAL_TIME_STATE.store(&mut now, std::sync::atomic::Ordering::Release);
+-        drop_guard.store(true, std::sync::atomic::Ordering::Release);
+-
+-        loop {
+-            // Update the time and store it in the global state.
+-            now = Instant::now();
+-            GLOBAL_TIME_STATE.store(&mut now, std::sync::atomic::Ordering::Release);
+-
+-            // Wait for 20ms before the next update.
+-            sleep(UPDATE_CACHED_TIME_EVERY);
+-        }
+-    }
+-}
+-
+-impl TimeSource for CachingSystemTimeSrc {
+-    // Returns the current time from the global state.
+-    fn now(&self) -> Instant {
+-        // SAFETY: The pointer stored in `GLOBAL_TIME_STATE` is always valid
+-        // because `update_instant` writes a valid `Instant` before signalling
+-        // readiness, and the updater thread runs for the lifetime of the process.
+-        unsafe { *GLOBAL_TIME_STATE.load(std::sync::atomic::Ordering::Acquire) }
+-    }
+-}
+-
+ /// Fixed, deterministic base wall-clock time for all mock time sources.
+ fn mock_system_epoch() -> SystemTime {
+     SystemTime::UNIX_EPOCH + Duration::from_secs(1_000_000)
+@@ -354,18 +277,244 @@ impl crate::simulation::TimeSource for SharedMockTimeSource {
+ pub mod tests {
+     use super::*;
+ 
+-    #[test]
+-    fn test_instant_is_updated() {
+-        let time_source = CachingSystemTimeSrc::new();
+-        let first_instant = time_source.now();
++    /// Strips `//` line comments and nested `/* ... */` block comments while
++    /// preserving string literals, raw string literals, char literals, and newlines.
++    fn strip_rust_comments(src: &str) -> String {
++        let bytes = src.as_bytes();
++        let len = bytes.len();
++        let mut out = String::with_capacity(len);
++        let mut i = 0;
++
++        while i < len {
++            if bytes[i] == b'/' && i + 1 < len && bytes[i + 1] == b'/' {
++                i += 2;
++                while i < len && bytes[i] != b'\n' {
++                    i += 1;
++                }
++                continue;
++            }
++            if bytes[i] == b'/' && i + 1 < len && bytes[i + 1] == b'*' {
++                out.push(' ');
++                i += 2;
++                let mut depth = 1usize;
++                while i < len && depth > 0 {
++                    if bytes[i] == b'/' && i + 1 < len && bytes[i + 1] == b'*' {
++                        dept
 ```
 
-**File**: `crates/core/src/transport/quic.rs` (modified, +9/-4)
+---
+
+### Incident Patch 2: `558788ab` (2026-12-02)
+**Commit Message**: test(sim): pin native-connect defaults to the release and fix the harness costs they exposed (#6491)
+
+**File**: `.claude/rules/transport.md` (modified, +1/-1)
 ```diff
-@@ -769,7 +769,11 @@ impl QuicEndpoint {
-     /// joiners' server configuration once ([`QuicIdentity::server_tls_proven`],
-     /// stateless, so one serves every join). Whether it took effect (once per
-     /// endpoint; not if that configuration cannot be built).
--    pub(crate) fn enable_gateway_admission<T: TimeSource>(&self, time: T) -> bool {
-+    pub(crate) fn enable_gateway_admission<T: TimeSource>(
-+        &self,
-+        time: T,
-+        ramp: Arc<super::ramp::RestartRamp>,
-+    ) -> bool {
-         let tls = match self.identity.server_tls_proven() {
-             Ok(tls) => tls,
-             Err(error) => {
-@@ -780,7 +784,7 @@ impl QuicEndpoint {
-         let mut config = (*self.server).clone();
-         config.crypto = Arc::new(tls);
-         let gate = GatewayAdmission {
--            decisions: admission::Admission::new(move || time.now_nanos()),
-+            decisions: admission::Admission::new(move || time.now_nanos(), ramp),
-             config: Arc::new(config),
-         };
-         self.admission.set(gate).is_ok() && self.sources.enable_unknown_source_lane()
-@@ -1219,7 +1223,7 @@ impl EndpointCore {
+@@ -476,7 +476,7 @@ QUIC memory (`quic/config.rs`, `quic::memory_tests`)
+ - quinn assumptions (PANICS-class) to re-check before bumping the quinn pin: `QUIC_ACK_TAIL_BYTES` assumes quinn-proto's cap of 1000 ack-only packets (M2); loss telemetry assumes quinn-proto 0.11.19 `PathStats` semantics (sent includes ack-only, lost never taken back, lost PLPMTUD probes left out of `lost` while sent ones are in `sent`, MTU discovery off).
  
-     /// Decide a gateway native-join attempt (from a source without an active
-     /// expected-client permit), in order: Retry, the per-address and global
--    /// limits, the joiner cap charge, and the allow-set. Every outcome is
-+    /// limits, the native restart ramp, the joiner cap charge, and the allow-set. Every outcome is
-     /// counted; `Some` only for an admitted joiner.
-     fn admit(&self, gate: &GatewayAdmission, incoming: quinn::Incoming) -> Option<JoinerIncoming> {
-         use crate::transport::metrics::GatewayAdmission as Outcome;
-@@ -1240,7 +1244,8 @@ impl EndpointCore {
-             }
-             Err(
-                 refusal @ (admission::Refusal::ThrottledAddress
--                | admission::Refusal::ThrottledGlobal),
-+                | admission::Refusal::ThrottledGlobal
-+                | admission::Refusal::ThrottledRamp),
-             ) => {
-                 super::TRANSPORT_METRICS.record_gateway_admission(refusal.outcome());
-                 incoming.ignore();
+ Simulation (`SimNetwork`)
+-- Harness writes `prefer` at a 100% data share and pins native connect / native gateway join at 0%, unless `with_transport_quic` / `with_node_transport_quic` (`"off"` is the legacy-UDP opt-out), `with_release_quic_data_share` (the release's own share) or `with_native_connect` set otherwise. The endpoint runs on VirtualTime only in simulation (`the_transport_endpoint_runs_on_virtual_time_only_in_simulation`); the bind-time draw uses `GlobalRng::with_side_stream`; every runner must move VirtualTime (`run_turmoil_on_virtual_time`) or no QUIC timer fires.
++- Harness writes `prefer` at a 100% data share and pins native connect / native gateway join to the release constants with no gateway marked native (today's production percents and index; pinned by `default_simulation_runs_the_release_native_connect_config`). Default simulations still connect over UDP because SimNetwork pins the version ack (#5161) off; call `enable_gateway_ack_version()` for native connects (pinned by `test_simulation_with_the_version_ack_connects_natively`). Those defaults hold unless `with_transport_quic` / `with_node_transport_quic` (`"off"` is the legacy-UDP opt-out), `with_release_quic_data_share` (the release's own share), `with_native_connect`, `with_marked_gateways` (native gateway joins, the index once a gateway is marked) or `with_udp_connect` (UDP-connect tests only, with the reason at the call site) set otherwise. In a test build a loopback punch destination is counted per socket address (every sim node is `::1`). The endpoint runs on VirtualTime only in simulation (`the_transport_endpoint_runs_on_virtual_time_only_in_simulation`); the bind-time draw uses `GlobalRng::with_side_stream`; every runner must move VirtualTime (`run_turmoil_on_virtual_time`) or no QUIC timer fires.
+ 
+ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC endpoint (`transport/quic.rs`, #5940 step c2)
+ 
 ```
 
-**File**: `crates/core/src/transport/quic/admission.rs` (modified, +263/-11)
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +187/-13)
 ```diff
-@@ -34,8 +34,13 @@
- //!    (`connection_handler::ASYM_DECRYPTION_RATE_LIMIT`).
- //! 4. At most [`GLOBAL_RATE_PER_SEC`] validated attempts per second for the
- //!    node, a token bucket of one second's worth.
-+//! 5. In the first two minutes after bind, at most
-+//!    the gateway restart join ramp's rate (5 a second for 30 s, then 20;
-+//!    [`crate::transport::ramp`], which also says how it relates to the UDP
-+//!    path's own ramp). Checked last, and the bucket is charged only once it
-+//!    accepts ([`Refusal::ThrottledRamp`]).
- //!
--//! 5. A joiner takes a handshake-phase charge against the node's connection
-+//! 6. A joiner takes a handshake-phase charge against the node's connection
- //!    cap ([`super::upgrade::policy::QuicPathPermits`]) from its admission,
- //!    released when its join ends or re-charged at the full rate at
- //!    promotion; with no room, or no cap attached yet, the attempt is
-@@ -62,6 +67,7 @@ use std::time::Duration;
- 
- use crate::transport::metrics::GatewayAdmission;
- use crate::transport::normalize_mapped_addr;
-+use crate::transport::ramp::{RampSlot, RestartRamp};
- 
- /// Whether a gateway admits native joins from sources it was not told
- /// about. True since the floor release. Turning it on waited for:
-@@ -245,6 +251,9 @@ pub(crate) enum Refusal {
-     ThrottledAddress,
-     /// Ignore: the node's rate is spent.
-     ThrottledGlobal,
-+    /// Ignore: the native restart join ramp has no slot left this second
-+    /// (only in the first two minutes after bind).
-+    ThrottledRamp,
+@@ -1510,6 +1510,29 @@ fn derive_peer_seed(master_seed: u64, peer_index: usize) -> u64 {
+     seed
  }
  
- impl Refusal {
-@@ -254,6 +263,7 @@ impl Refusal {
-             Self::Retry => GatewayAdmission::Retried,
-             Self::ThrottledAddress => GatewayAdmission::ThrottledAddress,
-             Self::ThrottledGlobal => GatewayAdmission::ThrottledGlobal,
-+            Self::ThrottledRamp => GatewayAdmission::ThrottledRamp,
-         }
-     }
- }
-@@ -262,6 +272,10 @@ impl Refusal {
- pub(crate) struct Admission {
-     /// Nanoseconds on the endpoint's clock.
-     now: Box<dyn Fn() -> u64 + Send + Sync>,
-+    /// The native path's gateway restart join ramp ([`crate::transport::ramp`]),
-+    /// owned by the code that enables admission so that an endpoint rebuild
-+    /// keeps it. Its clock is its own, not `now`.
-+    ramp: Arc<RestartRamp>,
-     state: parking_lot::Mutex<State>,
- }
- 
-@@ -293,6 +307,7 @@ pub(crate) struct AdmissionTicket {
-     from: SocketAddr,
-     at: u64,
-     previous: Option<u64>,
-+    slot: RampSlot,
-     kept: bool,
- }
- 
-@@ -316,18 +331,23 @@ impl Drop for AdmissionTicket {
-         if self.kept {
-             return;
-         }
--        self.admission.give_back(self.from, self.at, self.previous);
-+        self.admission
-+            .give_back(self.from, self.at, self.previous, self.slot);
-         crate::transport::TRANSPORT_METRICS.record_gateway_admission(GatewayAdmission::Refunded);
-     }
- }
- 
- impl Admission {
-     /// Admission on the clock `now` (nanoseconds), starting with a full
--    /// bucket.
--    pub(crate) fn new(now: impl Fn() -> u64 + Send + Sync + 'static) -> Arc<Self> {
-+    /// bucket, inside the native path's restart join `ramp`.
-+    pub(crate) fn new(
-+        now: impl Fn() -> u64 + Send + Sync + 'static,
-+        ramp: Arc<RestartRamp>,
-+    ) -> Arc<Self> {
-         let at = now();
-         Arc::new(Self {
-             now: Box::new(now),
-+            ramp,
-             state: parking_lot::Mutex::new(State {
-                 last_admitted: HashMap::new(),
-                 credit: CREDIT_CAP,
-@@ -338,9 +358,11 @@ impl Admission {
- 
-     /// Decide an attempt from `from` (an address not on the allow-set).
-     /// `validated` is whether it returned a Retry token. The checks run in
--    /// order, Retry, address, global. A refusal records nothing; an
--    /// admission is recorded against both limits and returned as a ticket,
--    /// which gives it back unless kept.
-+    /// order: Retry, address, the node's bucket, then the restart ramp. The
-+    /// ramp runs last so that a refusal by an earlier check never uses up a
-+    /// ramp slot, and a ramp refusal charges nothing to the bucket. A refusal
-+    /// records nothing; an admission is recorded against all the limits and
-+    /// returned as a ticket, which gives it back unless kept.
-     pub(crate) fn decide(
-         self: &Arc<Self>,
-         from: SocketAddr,
-@@ -369,6 +391,7 @@ impl Admission {
-         if state.credit < NANOS_PER_TOKEN {
-             return Err(Refusal::ThrottledGlobal);
-         }
-+        let slot = self.ramp.try_admit().map_err(|()| Refusal::ThrottledRamp)?;
-         state.credit -= NANOS_PER_TOKEN;
-         if state.last_admitted.len() >= PER_ADDRESS_PRUNE_AT {
-             state
-@@ -381,16 +404,22 @@ impl Admission {
-             from,
-             at: now,
-             previous,
-+            slot,
-             kept: false,
-         })
++/// The share of joins a default simulation decides native: this release's
++/// [`QUIC_NATIVE_PERCENT`](crate::operations::connect::native::QUIC_NATIVE_PERCENT),
++/// what production runs. A configuration value only: a default simulation
++/// makes no native connect until it turns on the version ack
++/// (`enable_gateway_ack_version`, #5161), which `SimNetwork` pins off;
++/// `test_simulation_with_the_version_ack_connects_natively` pins the
++/// behaviour.
++pub(crate) const SIM_NATIVE_CONNECT_PERCENT: u8 =
++    crate::operations::connect::native::QUIC_NATIVE_PERCENT;
++/// The share of joiner-gateway pairs a default simulation dials native first:
++/// this release's
++/// [`GATEWAY_NATIVE_JOIN_PERCENT`](crate::operations::connect::native::GATEWAY_NATIVE_JOIN_PERCENT).
++pub(crate) const SIM_NATIVE_GATEWAY_JOIN_PERCENT: u8 =
++    crate::operations::connect::native::GATEWAY_NATIVE_JOIN_PERCENT;
++/// Whether a default simulation marks every gateway native in its nodes'
++/// gateway lists, as the published index marks a gateway that admits native
++/// joins. Without the mark no joiner dials a gateway natively, whatever
++/// [`SIM_NATIVE_GATEWAY_JOIN_PERCENT`] is. Off, as in the published index
++/// today, which marks no gateway: the field joins every gateway over UDP and
++/// connects natively only between peers. `SimNetwork::with_marked_gateways`
++/// runs the marked shape.
++pub(crate) const SIM_GATEWAYS_MARKED_NATIVE: bool = false;
++
+ /// Band of loopback ports [`SimNetwork`] derives peer ports from.
+ const SIM_PORT_BASE: u16 = 50000;
+ const SIM_PORT_RANGE: u16 = 10000;
+@@ -2465,6 +2488,56 @@ impl SimNetwork {
+         self
      }
  
-     /// Undo an admission at `at` for `from`: the token goes back, and the
-     /// address's record goes back to `previous` 
++    /// Leaves every gateway unmarked in each node's gateway list, as the
++    /// published index is today: it marks no gateway native, so production
++    /// joins every gateway over UDP and goes native only between peers. The
++    /// simulation default today ([`SIM_GATEWAYS_MARKED_NATIVE`]); a test that
++    /// depends on that join path says so with this, so it keeps its shape if
++    /// the default ever marks gateways. Call before the simulation starts.
++    #[cfg(any(test, feature = "testing"))]
++    pub fn with_unmarked_gateways(&mut self) -> &mut Self {
++        self.mark_gateways(false)
++    }
++
++    /// Marks every gateway native in each node's gateway list, as the
++    /// published index marks a gateway that admits native joins, so joiners
++    /// try a native join first at this release's `GATEWAY_NATIVE_JOIN_PERCENT`.
++    /// The shape of a network once gateways are marked again (the native
++    /// gateway join trial, then UDP removal). Call before the simulation
++    /// starts.
++    #[cfg(any(test, feature = "testing"))]
++    pub fn with_marked_gateways(&mut self) -> &mut Self {
++        self.mark_gateways(true)
++    }
++
++    #[cfg(any(test, feature = "testing"))]
++    fn mark_gateways(&mut self, native: bool) -> &mut Self {
++        for label in self.pending_labels() {
++            for gateway in &mut self.node_config_mut(&label).gateways {
++                gateway.native = native;
++            }
++        }
++        self
++    }
++
++    /// Turns QUIC-native connects off on every node (both shares 0, every
++    /// gateway unmarked), so every connect and gateway join takes the legacy
++    /// UDP path: what a simulation ran by default before it matched the
++    /// release. Only for a test of UDP-connect behaviour; say why at the call
++    /// site. Call before the simulation starts.
++    #[cfg(any(test, feature = "testing"))]
++    pub fn with_udp_connect(&mut self) -> &mut Self {
++        for label in self.pending_labels() {
++            let config = self.node_config_mut(&label);
++            config.native_connect_override = Some(0);
++            config.native_gateway_join_override = Some(0);
++            for gateway in &mut config.gateways {
++                gateway.native = false;
++            }
++        }
++        self
++    }
++
+     /// As [`Self::with_native_connect`], for the node `label` only.
+     #[cfg(any(test, feature = "testing"))]
+     pub fn with_node_native_connect(&mut self, label: &NodeLabel, percent: u8) -> &mut Self {
+@@ -2581,9 +2654,11 @@ impl SimNetwork {
+     }
+ 
+     /// Clears the native connect and native gateway join shares on every
+-    /// node, so each runs this release's own (`QUIC_NATIVE_PERCENT`,
+-    /// `GATEWAY_NATIVE_JOIN_PERCENT`) instead of the simulation default of 0%.
+-    /// For a test of the shipped defaults. Call before the simulation starts.
++    /// node, so each resolves this release's own as production does
++    /// (`NATIVE_DIAL_READY` with `QUIC_NATIVE_PERCENT` and
++    /// `GATEWAY_NATIVE_JOIN_PERCENT`) instead of the simulation default, which
++    /// pins the two percents. For a test of the shipped resolution. Call
++    /// before the simulation starts.
+     #[cfg(any(test, feature = "testing"))]
+     pub fn
+```
+
+**File**: `crates/core/src/simulation/time.rs` (modified, +262/-90)
+```diff
+@@ -17,7 +17,7 @@ use std::{future::Future, pin::Pin, time::Duration};
+ 
+ use std::{
+     cmp::Ordering,
+-    collections::BinaryHeap,
++    collections::{BinaryHeap, HashMap},
+     sync::{
+         Arc, Mutex,
+         atomic::{AtomicU64, Ordering as AtomicOrdering},
+@@ -252,10 +252,107 @@ struct VirtualTimeState {
+     current_nanos: AtomicU64,
+     /// Counter for generating unique wakeup IDs
+     next_wakeup_id: AtomicU64,
+-    /// Priority queue of pending wakeups (min-heap by deadline, then by ID)
+-    pending_wakeups: Mutex<BinaryHeap<Wakeup>>,
+-    /// Wakers waiting to be notified
+-    pending_wakers: Mutex<Vec<(WakeupId, Waker)>>,
++    /// Pending wakeups and the wakers waiting on them.
++    pending_wakeups: Mutex<WakeupQueue>,
++}
++
++/// Pending wakeups: a min-heap by deadline (then by ID) for the order they
++/// fire in, and a map of the IDs still pending to the waker waiting on each,
++/// so checking, polling and cancelling one wakeup is O(1) whatever the number
++/// pending. A cancelled wakeup leaves its heap entry behind until it reaches
++/// the top or the heap is compacted, so cancelling never rebuilds the heap.
++///
++/// Every lookup used to scan the heap or a waker list, and a cancelled sleep
++/// rebuilt the heap: with thousands of QUIC timers pending in a simulation,
++/// that made each step quadratic and native-connect simulations several times
++/// slower than legacy-UDP ones.
++#[derive(Debug, Default)]
++struct WakeupQueue {
++    /// Every pending wakeup, plus cancelled ones not yet removed.
++    heap: BinaryHeap<Wakeup>,
++    /// The wakeups still pending, each with the waker of its last poll.
++    live: HashMap<WakeupId, Option<Waker>>,
++}
++
++impl WakeupQueue {
++    fn push(&mut self, wakeup: Wakeup) {
++        self.live.insert(wakeup.id, None);
++        self.heap.push(wakeup);
++    }
++
++    fn len(&self) -> usize {
++        self.live.len()
++    }
++
++    fn is_pending(&self, id: WakeupId) -> bool {
++        self.live.contains_key(&id)
++    }
++
++    /// Drops cancelled entries from the top of the heap.
++    fn skip_cancelled(&mut self) {
++        while let Some(top) = self.heap.peek() {
++            if self.live.contains_key(&top.id) {
++                return;
++            }
++            self.heap.pop();
++        }
++    }
++
++    fn next_deadline(&mut self) -> Option<u64> {
++        self.skip_cancelled();
++        self.heap.peek().map(|w| w.deadline)
++    }
++
++    /// Removes every wakeup due at `target`, in firing order, recording its
++    /// ID and taking its waker.
++    fn pop_due(&mut self, target: u64, triggered: &mut Vec<WakeupId>, wakers: &mut Vec<Waker>) {
++        loop {
++            self.skip_cancelled();
++            match self.heap.peek() {
++                Some(wakeup) if wakeup.deadline <= target => {}
++                Some(_) | None => return,
++            }
++            let Some(wakeup) = self.heap.pop() else {
++                return;
++            };
++            triggered.push(wakeup.id);
++            if let Some(Some(waker)) = self.live.remove(&wakeup.id) {
++                wakers.push(waker);
++            }
++        }
++    }
++
++    /// Records `waker` for `id` if it is still pending. `None` if it is not;
++    /// otherwise the waker it replaced, if any, for the caller to drop after
++    /// releasing the lock (a waker's drop can run arbitrary code).
++    fn register_waker(&mut self, id: WakeupId, waker: &Waker) -> Option<Option<Waker>> {
++        let slot = self.live.get_mut(&id)?;
++        match slot {
++            Some(existing) if existing.will_wake(waker) => Some(None),
++            Some(_) | None => Some(slot.replace(waker.clone())),
++        }
++    }
++
++    /// Removes `id` and its waker, if pending. Its heap entry stays until it
++    /// reaches the top, or until cancelled entries outnumber pending ones,
++    /// when the heap is compacted (amortised O(1) per cancel).
++    /// Returns the removed waker, if any, for the caller to drop after
++    /// releasing the lock, as [`Self::register_waker`] does.
++    fn cancel(&mut self, id: WakeupId) -> Option<Waker> {
++        let waker = self.live.remove(&id)?;
++        let cancelled = self.heap.len() - self.live.len();
++        if cancelled > 64 && cancelled > self.live.len() {
++            let live = &self.live;
++            self.heap.retain(|w| live.contains_key(&w.id));
++        }
++        waker
++    }
++
++    /// The pending wakeups, cancelled ones left out. Tests only.
++    #[cfg(test)]
++    fn iter(&self) -> impl Iterator<Item = &Wakeup> {
++        self.heap.iter().filter(|w| self.live.contains_key(&w.id))
++    }
+ }
+ 
+ /// Virtual time implementation for deterministic simulation.
+@@ -291,8 +388,7 @@ impl VirtualTime {
+             state: Arc::new(VirtualTimeState {
+                 current_nanos: AtomicU64::new(initial_nanos),
+                 next_wakeup_id: AtomicU64::new(0),
+-                pending_wakeups: Mutex::new(BinaryHeap::new()),
+-                pending_wakers: Mutex::new(Vec::new()),
++            
+```
+
+**File**: `crates/core/src/transport/quic/native/punch.rs` (modified, +39/-0)
+```diff
+@@ -133,10 +133,24 @@ pub(crate) enum PunchRefusal {
+ enum Destination {
+     V4([u8; 4]),
+     V6([u8; 8]),
++    /// Test builds only: a loopback or unspecified address, counted per
++    /// socket address, since a simulation or local test network runs every
++    /// node on one such address and one shared budget would refuse most
++    /// native setups there. A release counts it as one host, like any other
++    /// address (the same rule as `connect::native::SetupSource`).
++    #[cfg(any(test, feature = "testing"))]
++    Exact(SocketAddr),
+ }
+ 
+ impl Destination {
+     fn of(to: SocketAddr) -> Self {
++        #[cfg(any(test, feature = "testing"))]
++        {
++            let ip = normalize_mapped_addr(to).ip().to_canonical();
++            if ip.is_loopback() || ip.is_unspecified() {
++                return Destination::Exact(normalize_mapped_addr(to));
++            }
++        }
+         match normalize_mapped_addr(to).ip() {
+             IpAddr::V4(ip) => Destination::V4(ip.octets()),
+             IpAddr::V6(ip) => {
+@@ -1146,6 +1160,31 @@ mod tests {
+         );
+     }
+ 
++    /// In a test build each loopback socket address has its own budget, as
++    /// each simulated node (all on `::1`) is its own host; one port's spent
++    /// budget does not refuse another port. A release build counts the
++    /// loopback address as one host.
++    #[test]
++    fn test_builds_count_each_loopback_socket_address_as_a_destination() {
++        let budget = PunchBudget::default();
++        let now = Duration::ZERO;
++        for ip in ["::1", "127.0.0.1"] {
++            let first = SocketAddr::new(ip.parse().unwrap(), 50001);
++            let second = SocketAddr::new(ip.parse().unwrap(), 50002);
++            assert_eq!(budget.charge(first, PUNCH_BUDGET_BYTES, now), Ok(()));
++            assert_eq!(
++                budget.charge(first, 1, now),
++                Err(PunchRefusal::Destination),
++                "{first}"
++            );
++            assert_eq!(
++                budget.charge(second, PUNCH_BUDGET_BYTES, now),
++                Ok(()),
++                "{second}"
++            );
++        }
++    }
++
+     /// Every address in one IPv6 /64 shares one budget; another /64 has its
+     /// own.
+     #[test]
+```
+
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +96/-10)
+```diff
+@@ -21852,10 +21852,12 @@ fn run_quic_shadow_sim_waiting(
+         // These tests exercise the post-connect UDP-to-QUIC upgrade offers.
+         // Since A+ step 1 production decides some connects native, which
+         // never go through an upgrade offer, so which pairs meet in an offer
+-        // would depend on the seed's native draws. Native at 0% keeps the
+-        // native wire fields but decides none, isolating the upgrade path;
+-        // native connects are covered by the `test_quic_native_*` sims.
+-        sim.with_native_connect(0);
++        // would depend on the seed's native draws, and a gateway join made
++        // natively never reaches one either. UDP connects keep the native
++        // wire fields but decide none and join every gateway over UDP,
++        // isolating the upgrade path; native connects and joins are covered
++        // by the `test_quic_native_*` sims.
++        sim.with_udp_connect();
+         // These runs exercise the negotiation itself, so every node starts with
+         // QUIC off and `set_up` turns it on where the test wants it. The harness
+         // default is `prefer` at 100%.
+@@ -22086,6 +22088,9 @@ fn test_quic_data_carries_a_stream_end_to_end() {
+     let rt = create_runtime();
+     let (sim, trace, nodes) = rt.block_on(async {
+         let mut sim = SimNetwork::new(NETWORK, 1, 1, 7, 3, 10, 2, SEED).await;
++        // Tests the post-connect UDP-to-QUIC upgrade, which a native connect
++        // or native gateway join never reaches.
++        sim.with_udp_connect();
+         sim.enable_gateway_ack_version();
+         sim.with_streaming_threshold(64 * 1024);
+         sim.with_controlled_op_interval(Duration::from_secs(40));
+@@ -22198,6 +22203,9 @@ fn run_quic_data_ramp(
+     let rt = create_runtime();
+     let (sim, trace, nodes) = rt.block_on(async {
+         let mut sim = SimNetwork::new(network, 1, 3, 7, 3, 10, 2, seed).await;
++        // Tests the post-connect UDP-to-QUIC upgrade, which a native connect
++        // or native gateway join never reaches.
++        sim.with_udp_connect();
+         sim.enable_gateway_ack_version();
+         let trace = sim.quic_upgrade_trace();
+         sim.with_transport_quic("prefer")
+@@ -22576,6 +22584,9 @@ fn test_quic_data_path_cut_mid_transfer_falls_back_to_udp() {
+     let rt = create_runtime();
+     let (sim, trace, nodes) = rt.block_on(async {
+         let mut sim = SimNetwork::new(NETWORK, 1, 1, 7, 3, 10, 2, SEED).await;
++        // Tests the post-connect UDP-to-QUIC upgrade, which a native connect
++        // or native gateway join never reaches.
++        sim.with_udp_connect();
+         sim.enable_gateway_ack_version();
+         sim.with_streaming_threshold(64 * 1024);
+         sim.with_controlled_op_interval(Duration::from_secs(40));
+@@ -22739,6 +22750,9 @@ fn test_quic_data_refused_by_the_peer_closes_the_path_and_falls_back_to_udp() {
+     let rt = create_runtime();
+     let (sim, trace, nodes) = rt.block_on(async {
+         let mut sim = SimNetwork::new(NETWORK, 1, 1, 7, 3, 10, 2, SEED).await;
++        // Tests the post-connect UDP-to-QUIC upgrade, which a native connect
++        // or native gateway join never reaches.
++        sim.with_udp_connect();
+         sim.enable_gateway_ack_version();
+         sim.with_streaming_threshold(64 * 1024);
+         sim.with_controlled_op_interval(Duration::from_secs(40));
+@@ -23580,6 +23594,9 @@ fn run_quic_restart_sim_with(
+         let mut sim = SimNetwork::new(name, 1, 1, 7, 3, 10, 2, seed).await;
+         sim.enable_gateway_ack_version();
+         sim.with_transport_quic("shadow");
++        // These runs depend on the gateway join going over UDP; say so, so the
++        // shape survives a default that marks gateways native.
++        sim.with_unmarked_gateways();
+         let trace = sim.quic_upgrade_trace();
+         run_as_first_negotiating_release(&trace);
+         let labels = sim.all_node_addresses().clone();
+@@ -24023,7 +24040,7 @@ fn test_quic_native_zero_percent_forms_the_same_mesh() {
+         sim.enable_gateway_ack_version();
+         sim.with_quic_native_floor(native_floor_above_binary());
+         // The test's subject is 0%: with QUIC on (the simulation default) the
+-        // production 25% share would decide native connects in the "on" run.
++        // production share (100%) would decide native connects in the "on" run.
+         sim.with_native_connect(0);
+     });
+     let on = run_native_wire_sim("native-wire-on", SEED, |sim| {
+@@ -24526,8 +24543,8 @@ fn test_quic_native_gateway_join_dead_before_a_frame_goes_legacy_next() {
+     let run = run_native_connect_sim("native-gateway-join-closed", SEED, 300, |sim| {
+         // Peer-to-peer native connects at 0%, so every native link in the
+         // run is a gateway join and the assertion below reads only the
+-        // closed joins. Since A+ step 1 (#6330) production decides 25% of
+-        // ordinary CONNECTs native, and the two gateways' own CONNECT to
++        // closed joins. Production decides eve
+```
+
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +11/-1)
+```diff
+@@ -1883,7 +1883,17 @@ rustls's key exchange and the XEdDSA nonce use the OS RNG.
+ In SimNetwork: `with_transport_quic` / `with_node_transport_quic` set the
+ config value per node (`prefer` at a 100% data share unless set, whatever the
+ node default: the harness writes both into every node's config and pins native
+-connect and native gateway join at 0%; `"off"` opts a test back to legacy UDP,
++connect and native gateway join to the release's own percents
++(`QUIC_NATIVE_PERCENT`, `GATEWAY_NATIVE_JOIN_PERCENT`) with no gateway marked
++native, as in today's index (gateway joins over UDP); `with_marked_gateways`
++marks them, so joiners try native gateway joins,
++`with_udp_connect` turns native connects off for a test of the UDP connect.
++Default simulations still connect over UDP because SimNetwork pins the
++version ack (#5161) off; call `enable_gateway_ack_version()` for native
++connects. In a test build a loopback punch destination is counted per socket
++address, since every simulated node is `::1` and one shared per-host budget
++would refuse most native setups;
++`"off"` opts a test back to legacy UDP,
+ `with_release_quic_data_share` reads the release's own share instead; an unknown value panics;
+ tests that start nodes outside SimNetwork, in `crates/core/tests` and through
+ freenet-test-network, get the platform default on purpose, as production does,
+```
+
+---
+
+### Incident Patch 3: `5eb7dae5` (2026-12-02)
+**Commit Message**: fix(docker): build gateway image from verified release as non-root (#6503)
+
+**File**: `.github/workflows/ci.yml` (modified, +5/-1)
+```diff
+@@ -447,7 +447,7 @@ jobs:
+       # clean when they landed but were not actually in this list, so nothing
+       # held them to it. `-x` because the two test scripts `source` the canary.
+       - name: Lint install/uninstall scripts (shellcheck)
+-        run: shellcheck -x scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/install.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh
++        run: shellcheck -x scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/install.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
+       # The PR-backlog sweep reports stalled PRs (see
+       # .github/workflows/pr-backlog-sweep.yml). Its self-test drives the ABORT
+       # paths -- failed query, empty listing the REST probe contradicts,
+@@ -477,6 +477,10 @@ jobs:
+         run: sh scripts/test-install-sh.sh
+       - name: Self-test uninstall.sh
+         run: sh scripts/test-uninstall-sh.sh
++      - name: Self-test gateway Docker scripts and Dockerfile invariants
++        run: |
++          bash docker/freenet-gateway/generate-keypair_test.sh
++          bash docker/freenet-gateway/gateway-docker_test.sh
+ 
+       - name: Check for old-style mod.rs files
+         run: |
+```
+
+**File**: `AGENTS.md` (modified, +2/-1)
+```diff
+@@ -293,7 +293,8 @@ The auto-updater (`crates/core/src/bin/commands/update.rs`, with
+ key baked into the binary (`FREENET_RELEASE_PUBKEY`) before trusting the
+ checksum manifest. Rotating the key means updating the secret AND every copy of
+ the public key: the baked-in `FREENET_RELEASE_PUBKEY`,
+-`docker/freenet-node/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
++`docker/freenet-node/release-signing-key.der`,
++`docker/freenet-gateway/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
+ `scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` in `scripts/install.sh`,
+ `$releasePubkeyHex` in `scripts/install.ps1`, and `EXPECTED_PUBKEY_HEX` in
+ `.github/workflows/cross-compile.yml` (plus syncing the mirrored copies of
+```
+
+**File**: `crates/core/build/git_watch.rs` (modified, +2/-0)
+```diff
+@@ -448,6 +448,8 @@ mod tests {
+             "docs/architecture/contracts/README.md",
+             "docker/freenet-node/Dockerfile",
+             "docker/freenet-node/release-signing-key.der",
++            "docker/freenet-gateway/Dockerfile",
++            "docker/freenet-gateway/release-signing-key.der",
+             // Shared freenet:// link-validation vectors, read only by the
+             // `commands::open_link` tests.
+             "crates/core/tests/data/share-link-vectors.json",
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +96/-72)
+```diff
+@@ -6344,102 +6344,126 @@ done
+             .expect("baked-in release public key must be a valid ed25519 point");
+     }
+ 
+-    /// The container image verifies the release manifest at BUILD time, before
+-    /// the node binary is ever in the image, so it cannot reuse
+-    /// [`FREENET_RELEASE_PUBKEY`] and carries its own DER copy of the same key.
++    /// The container images verify the release manifest at BUILD time, before
++    /// the freenet binary is ever in the image, so they cannot reuse
++    /// [`FREENET_RELEASE_PUBKEY`] and carry their own DER copies of the same
++    /// key (`docker/freenet-node/` and `docker/freenet-gateway/`).
+     ///
+-    /// Two copies of a key is exactly the shape that rots: rotating the signing
+-    /// key and updating only this file would leave every image build failing
++    /// Multiple copies of a key are exactly the shape that rots: rotating the
++    /// signing key and updating only this file would leave image builds failing
+     /// signature verification, with an error that points at the download rather
+     /// than at the stale key. Pin them together so the rotation fails here, in
+     /// CI, instead.
+     #[test]
+     fn release_pubkey_matches_docker_image_key() {
+-        let der: &[u8] =
+-            include_bytes!("../../../../../docker/freenet-node/release-signing-key.der");
++        let docker_keys: &[(&str, &[u8])] = &[
++            (
++                "docker/freenet-node/release-signing-key.der",
++                include_bytes!("../../../../../docker/freenet-node/release-signing-key.der"),
++            ),
++            (
++                "docker/freenet-gateway/release-signing-key.der",
++                include_bytes!("../../../../../docker/freenet-gateway/release-signing-key.der"),
++            ),
++        ];
+ 
+         // SubjectPublicKeyInfo for ed25519: a fixed 12-byte header (the
+         // AlgorithmIdentifier for id-Ed25519) followed by the raw 32-byte key.
+         // Stored as DER rather than PEM so this comparison is a plain byte
+         // check with no base64 dependency, and so `openssl pkeyutl -keyform
+-        // DER` in the Dockerfile can read the very same file.
++        // DER` in the Dockerfiles can read the very same file.
+         const ED25519_SPKI_PREFIX: [u8; 12] = [
+             0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00,
+         ];
+-        assert_eq!(
+-            der.len(),
+-            ED25519_SPKI_PREFIX.len() + FREENET_RELEASE_PUBKEY.len(),
+-            "docker release-signing-key.der must be an ed25519 SubjectPublicKeyInfo"
+-        );
+-        assert_eq!(
+-            &der[..ED25519_SPKI_PREFIX.len()],
+-            &ED25519_SPKI_PREFIX,
+-            "docker release-signing-key.der must carry the ed25519 SPKI header"
+-        );
+-        assert_eq!(
+-            &der[ED25519_SPKI_PREFIX.len()..],
+-            FREENET_RELEASE_PUBKEY.as_slice(),
+-            "docker/freenet-node/release-signing-key.der does not match the release \
+-             key compiled into the node; a key rotation missed one of the two copies"
+-        );
++        for (path, der) in docker_keys {
++            assert_eq!(
++                der.len(),
++                ED25519_SPKI_PREFIX.len() + FREENET_RELEASE_PUBKEY.len(),
++                "{path} must be an ed25519 SubjectPublicKeyInfo"
++            );
++            assert_eq!(
++                &der[..ED25519_SPKI_PREFIX.len()],
++                &ED25519_SPKI_PREFIX,
++                "{path} must carry the ed25519 SPKI header"
++            );
++            assert_eq!(
++                &der[ED25519_SPKI_PREFIX.len()..],
++                FREENET_RELEASE_PUBKEY.as_slice(),
++                "{path} does not match the release key compiled into the node; \
++                 a key rotation missed one of the copies"
++            );
++        }
+     }
+ 
+-    /// The container image verifies the release manifest at build time and
+-    /// mirrors this crate's signing policy (`REQUIRE_RELEASE_SIGNATURE = true`):
++    /// The container images verify the release manifest at build time and
++    /// mirror this crate's signing policy (`REQUIRE_RELEASE_SIGNATURE = true`):
+     /// every release must carry a valid `SHA256SUMS.txt.sig`, and any non-200
+     /// fetch status (including 404) must abort the image build.
+     #[test]
+     fn docker_image_signature_policy_matches_require_release_signature() {
+-        let dockerfile = include_str!("../../../../../docker/freenet-node/Dockerfile");
+-        let code_only: String = dockerfile
+-            .lines()
+-            .filter(|line| !line.trim_start().starts_with('#'))
+-            .collect::<Vec<_>>()
+-            .join("\n");
+-
+-        let case_start = code_only
+-            .find("case \"${sig_status}\" in")
+-            .expect("Dockerfile must inspect sig_status in a case block");
+-        let rest = &code_only[case_start..];
+-        let case_end = rest
+-            .find("esac;")
+-            .expect("Dockerfile sig_status case block
+```
+
+**File**: `crates/core/src/tracing/tracer.rs` (modified, +19/-8)
+```diff
+@@ -1099,18 +1099,29 @@ mod console_logging_tests {
+         );
+     }
+ 
+-    /// Pinned so the container image and the code cannot drift apart: the
+-    /// Dockerfile sets this exact name.
++    /// Pinned so the container images and the code cannot drift apart: both
++    /// Dockerfiles set this exact name.
+     #[test]
+     fn env_var_name_is_the_one_the_container_image_sets() {
+         assert_eq!(LOG_TO_CONSOLE_ENV_VAR, "FREENET_LOG_TO_CONSOLE");
+ 
+-        let dockerfile = include_str!("../../../../docker/freenet-node/Dockerfile");
+-        assert!(
+-            dockerfile.contains(LOG_TO_CONSOLE_ENV_VAR),
+-            "docker/freenet-node/Dockerfile must set {LOG_TO_CONSOLE_ENV_VAR}, or a \
+-             containerized node logs nothing to `docker logs`"
+-        );
++        let dockerfiles: &[(&str, &str)] = &[
++            (
++                "docker/freenet-node/Dockerfile",
++                include_str!("../../../../docker/freenet-node/Dockerfile"),
++            ),
++            (
++                "docker/freenet-gateway/Dockerfile",
++                include_str!("../../../../docker/freenet-gateway/Dockerfile"),
++            ),
++        ];
++        for (path, dockerfile) in dockerfiles {
++            assert!(
++                dockerfile.contains(LOG_TO_CONSOLE_ENV_VAR),
++                "{path} must set {LOG_TO_CONSOLE_ENV_VAR}, or a \
++                 containerized node logs nothing to `docker logs`"
++            );
++        }
+     }
+ }
+ 
+```
+
+**File**: `docker/freenet-gateway/Dockerfile` (modified, +141/-50)
+```diff
+@@ -1,54 +1,145 @@
+-FROM node:26-bookworm-slim
+-
+-# Install required dependencies
+-RUN DEBIAN_FRONTEND=noninteractive \
+-  && apt-get update \
+-  && apt-get upgrade -yqq \
+-  && apt-get install --no-install-recommends -y \
+-  build-essential \
+-  curl \
+-  ca-certificates \
+-  git \
+-  openssl \
+-  libssl-dev \
+-  pkg-config \
+-  && apt-get clean \
+-  && rm -rf /var/lib/apt/lists/*
+-
+-# Install Rust
+-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | bash -s -- -y
+-ENV PATH="/root/.cargo/bin:${PATH}"
+-RUN rustup target add wasm32-unknown-unknown
+-
+-# Set up environment variables
+-ENV FREENET_DIR="/root/freenet"
+-ENV BASE_DIR="/root/.cache/freenet"
+-ENV KEYS_DIR="${BASE_DIR}/keys"
+-ENV RUST_BACKTRACE=1
+-ENV RUST_LOG="info,freenet=debug,freenet-stdlib=debug,fdev=debug"
+-
+-# Clone the Freenet repository
+-WORKDIR $FREENET_DIR
+-RUN git clone https://github.com/freenet/freenet-core.git "$FREENET_DIR/freenet-core" \
+-  && cd "$FREENET_DIR/freenet-core" \
+-  && git config --global url."https://github.com/".insteadOf "git@github.com:" \
+-  && git submodule update --init --recursive
+-
+-# Build Freenet
+-WORKDIR $FREENET_DIR/freenet-core/crates/core
+-RUN cargo install --locked --path .
+-
+-# Copy the gateway startup script
+-COPY freenet-gateway-startup.sh /usr/local/bin/freenet-gateway-startup.sh
+-RUN chmod +x /usr/local/bin/freenet-gateway-startup.sh
++# syntax=docker/dockerfile:1
++
++# Freenet gateway image.
++#
++# The gateway binary is NOT rebuilt from source here. It is the exact
++# statically-linked musl artifact published on the GitHub release, verified
++# against that release's SHA256SUMS.txt manifest and the manifest's ed25519
++# signature.
++
++ARG FREENET_VERSION=latest
++
++# Runs on the BUILD platform so a cross-architecture build downloads and
++# verifies natively instead of under QEMU. TARGETARCH selects which release
++# asset to fetch.
++FROM --platform=$BUILDPLATFORM debian:bookworm-slim AS fetch
++
++ARG FREENET_VERSION
++ARG TARGETARCH
++ARG FREENET_RELEASE_BASE_URL=https://github.com/freenet/freenet-core/releases
++
++RUN apt-get update \
++    && apt-get install -y --no-install-recommends \
++        ca-certificates \
++        curl \
++        openssl \
++    && rm -rf /var/lib/apt/lists/*
++
++# Public half of the release-signing key. The private half exists only as the
++# FREENET_RELEASE_SIGNING_KEY CI secret. Pinned against the copy compiled into
++# the binary by `release_pubkey_matches_docker_image_key` in
++# crates/core/src/bin/commands/update.rs, so a key rotation that misses this
++# file fails CI rather than breaking image builds with a bad signature.
++COPY release-signing-key.der /etc/freenet/release-signing-key.der
++
++RUN set -eu; \
++    case "${TARGETARCH:-amd64}" in \
++        amd64) rust_target='x86_64-unknown-linux-musl' ;; \
++        arm64) rust_target='aarch64-unknown-linux-musl' ;; \
++        *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
++    esac; \
++    base_url="${FREENET_RELEASE_BASE_URL%/}"; \
++    if [ "${FREENET_VERSION}" = 'latest' ]; then \
++        base="${base_url}/latest/download"; \
++    else \
++        base="${base_url}/download/${FREENET_VERSION}"; \
++    fi; \
++    asset="freenet-${rust_target}.tar.gz"; \
++    cd /tmp; \
++    echo "Fetching ${asset} from ${base}"; \
++    curl -fsSL --retry 5 --retry-delay 2 -o "${asset}" "${base}/${asset}"; \
++    curl -fsSL --retry 5 --retry-delay 2 -o SHA256SUMS.txt "${base}/SHA256SUMS.txt"; \
++    # Signature handling mirrors the node's own updater, which sets
++    # REQUIRE_RELEASE_SIGNATURE = true: every release must publish a valid
++    # SHA256SUMS.txt.sig. The manifest is the trust root here, since
++    # `sha256sum -c` is only as good as the SHA256SUMS.txt it reads. Any
++    # non-200 status (including 404, 403 rate limits, proxy/TLS errors, or DNS
++    # blips) aborts the build so no unverified image can be produced.
++    sig_status="$(curl -sSL --retry 3 --retry-delay 2 \
++        -o SHA256SUMS.txt.sig -w '%{http_code}' \
++        "${base}/SHA256SUMS.txt.sig" || echo 000)"; \
++    case "${sig_status}" in \
++        200) \
++            openssl pkeyutl -verify -pubin -keyform DER \
++                -inkey /etc/freenet/release-signing-key.der \
++                -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig; \
++            echo "Release manifest signature verified"; \
++            echo verified > /tmp/signature-status ;; \
++        *) \
++            echo "ERROR: could not fetch SHA256SUMS.txt.sig (HTTP ${sig_status}); refusing to build an unverified image" >&2; \
++            exit 1 ;; \
++    esac; \
++    # Reduce the manifest to our one asset with an exact filename match on $2
++    # (stripping optional binary-mode '*'), asserting exactly one line matches
++    # before running sha256sum -c.
++    awk -v f="${asset}" 'NF == 2 { n = $2; sub(/^\*/, "", n); if (n == f) print }' \
++        SHA256SUMS.txt > asset.sha256; \
++    test "$(wc -l < asset.sha256)" -eq 1; \
++    sha256sum -c asset.sha256; \
++    mkdir -
+```
+
+**File**: `docker/freenet-gateway/docker-compose.yml` (modified, +16/-5)
+```diff
+@@ -3,6 +3,8 @@ services:
+     build:
+       context: .
+       dockerfile: Dockerfile
++      args:
++        FREENET_VERSION: ${FREENET_VERSION:-latest}
+     image: freenet-gateway:latest
+     environment:
+       # The client API binds LOOPBACK by default (GHSA-824h-7x5x-wfmf). This
+@@ -13,14 +15,23 @@ services:
+       # FREENET_WS_API_ADDRESS=:: only if you deliberately need to drive this
+       # gateway's API from another machine, and put an authenticating proxy in
+       # front of it.
+-      TRANSPORT_KEYPAIR: /root/.cache/freenet/keys/transport-keypair.pem
+-      PUBLIC_NETWORK_ADDRESS: 0.0.0.0
+-      PUBLIC_NETWORK_PORT: 31337
+-      NETWORK_PORT: 31337
++      TRANSPORT_KEYPAIR: /data/keys/transport-keypair.pem
++      # Must be an IP address (IPv4 or IPv6), not a hostname.
++      # 0.0.0.0 is a local smoke-test placeholder; set your routable public IP
++      # in production so peers can reach this gateway.
++      PUBLIC_NETWORK_ADDRESS: ${PUBLIC_NETWORK_ADDRESS:-0.0.0.0}
++      PUBLIC_NETWORK_PORT: ${PUBLIC_NETWORK_PORT:-${NETWORK_PORT:-31337}}
++      NETWORK_PORT: ${NETWORK_PORT:-31337}
+     network_mode: host
+     volumes:
+-      - freenet-gateway-data:/root/.cache/freenet
++      # Runs as non-root uid/gid 1000 (freenet). Fresh named volumes inherit
++      # 1000:1000 ownership automatically; pre-existing root-owned volumes or
++      # host bind-mounts must be chowned to 1000:1000 before starting.
++      - freenet-gateway-data:/data
+     restart: unless-stopped
++    # The gateway drains in-flight operations for up to shutdown_drain_secs
++    # (30s by default) when it receives SIGTERM.
++    stop_grace_period: 45s
+ 
+ volumes:
+   freenet-gateway-data:
+```
+
+**File**: `docker/freenet-gateway/freenet-gateway-startup.sh` (modified, +51/-11)
+```diff
+@@ -1,28 +1,68 @@
+ #!/bin/bash
+ set -euo pipefail
+-export RUST_BACKTRACE=1
+-export RUST_LOG="info,freenet=debug,freenet-stdlib=debug,fdev=debug"
++
++export RUST_BACKTRACE="${RUST_BACKTRACE:-1}"
++export RUST_LOG="${RUST_LOG:-info}"
++
++CONFIG_DIR="${FREENET_CONFIG_DIR:-/data/config}"
++DATA_DIR="${FREENET_DATA_DIR:-/data/node}"
++LOG_DIR="${LOG_DIR:-/data/logs}"
++export LOG_DIR
++HOME="${FREENET_HOME_DIR:-${HOME:-/data/home}}"
++export HOME
++
++TRANSPORT_KEYPAIR="${TRANSPORT_KEYPAIR:-}"
++PUBLIC_NETWORK_ADDRESS="${PUBLIC_NETWORK_ADDRESS:-}"
++NETWORK_PORT="${NETWORK_PORT:-31337}"
++PUBLIC_NETWORK_PORT="${PUBLIC_NETWORK_PORT:-$NETWORK_PORT}"
++FREENET_BIN="${FREENET_BIN:-freenet}"
+ 
+ # Check if required environment variables are set
+-if [ -z "${TRANSPORT_KEYPAIR:-}" ] || [ -z "${PUBLIC_NETWORK_ADDRESS:-}" ]; then
+-    echo "Error: Required environment variables are not set!"
++if [ -z "$TRANSPORT_KEYPAIR" ] || [ -z "$PUBLIC_NETWORK_ADDRESS" ]; then
++    echo "Error: TRANSPORT_KEYPAIR and PUBLIC_NETWORK_ADDRESS must be set (PUBLIC_NETWORK_ADDRESS must be an IP address)." >&2
+     exit 1
+ fi
+ 
+-# Generate a per-container X25519 transport keypair if one does not exist yet
+-KEYPAIR_FILE="$TRANSPORT_KEYPAIR" /usr/local/bin/generate-keypair.sh
++# Ensure writable state directories exist on the data volume.
++for dir in "$CONFIG_DIR" "$DATA_DIR" "$LOG_DIR" "$HOME"; do
++    if ! mkdir -p "$dir" 2>/dev/null || [ ! -w "$dir" ]; then
++        echo "Error: cannot create or write to ${dir} as uid $(id -u)." >&2
++        echo "Ensure the mounted volume is owned by or writable by uid $(id -u) (default: 1000)." >&2
++        exit 1
++    fi
++done
++
++# Generate a per-container X25519 transport keypair if one does not exist yet.
++# FREENET_GENERATE_KEYPAIR_BIN is an optional test override for unprivileged host tests.
++if [ -n "${FREENET_GENERATE_KEYPAIR_BIN:-}" ]; then
++    KEYPAIR_FILE="$TRANSPORT_KEYPAIR" "$FREENET_GENERATE_KEYPAIR_BIN"
++else
++    KEYPAIR_FILE="$TRANSPORT_KEYPAIR" /usr/local/bin/generate-keypair.sh
++fi
+ 
+ echo "Starting Freenet Gateway with the following parameters:"
++echo "  User: $(id -un 2>/dev/null || id -u) (uid=$(id -u), gid=$(id -g))"
++echo "  Config Dir: $CONFIG_DIR"
++echo "  Data Dir: $DATA_DIR"
++echo "  Log Dir: $LOG_DIR"
+ echo "  Transport Keypair: $TRANSPORT_KEYPAIR"
+ echo "  Public Network Address: $PUBLIC_NETWORK_ADDRESS"
+-echo "  Public Network Port: ${PUBLIC_NETWORK_PORT:-}"
+-echo "  Network Port: ${NETWORK_PORT:-}"
++echo "  Public Network Port: $PUBLIC_NETWORK_PORT"
++echo "  Network Port: $NETWORK_PORT"
+ 
+-exec freenet network \
+-    --id "test-gateway-${HOSTNAME}" \
++# Pass --disable-auto-update because the container binary at /usr/local/bin/freenet
++# is immutable and runs without an update supervisor; without this flag, a newer
++# GitHub release would trigger exit code 42 in a loop. Upgrade by rebuilding or
++# pulling a newer image with FREENET_VERSION.
++exec "$FREENET_BIN" network \
++    --id "test-gateway-${HOSTNAME:-gateway}" \
+     --skip-load-from-network \
+     --is-gateway \
++    --disable-auto-update \
++    --config-dir "$CONFIG_DIR" \
++    --data-dir "$DATA_DIR" \
+     --transport-keypair "$TRANSPORT_KEYPAIR" \
+     --network-port "$NETWORK_PORT" \
+     --public-network-address "$PUBLIC_NETWORK_ADDRESS" \
+-    --public-network-port "$PUBLIC_NETWORK_PORT"
++    --public-network-port "$PUBLIC_NETWORK_PORT" \
++    "$@"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6489** (2026-12-01): fix(transport): enforce QUIC permits on native setups, avoid listener stall, retry piped streams (@sanity)
-- **PR #6486** (2026-12-01): fix(transport): admit native gateway rejoins over existing sources and gate cooldown on UDP fallback (@sanity)
-- **PR #6484** (2026-12-01): fix(ops): drop leases on insert eviction and gate relay probe on mergeability (@sanity)
-- **PR #6483** (2026-12-01): fix(version): prepare cross-series 1.0.0 tests and guard format-2 build floor (@sanity)
-- **PR #6482** (2026-12-01): fix(update): require release signatures and fail closed in Docker and installers (@sanity)
-- **PR #6480** (2026-12-01): chore(release): record that 0.2.171 ships streamed large broadcast deltas (@sanity)
+- **PR #6508** (2026-12-02): fix(installer): verify signature and checksum before installing fdev (@sanity)
+- **PR #6506** (2026-12-02): feat(telemetry): attribute operation stream bytes and retransmit bytes (#6171) (@sanity)
+- **PR #6504** (2026-12-02): fix(util): remove unsound dead CachingSystemTimeSrc (@sanity)
+- **PR #6503** (2026-12-02): fix(docker): build gateway image from verified release as non-root (@sanity)
+- **PR #6499** (2026-12-01): build: sync main to 0.2.171 after release (@sanity)
+- **PR #6498** (2026-12-02): fix(update): trust OS root certificates for update and auto-update fetches (@sanity)
 
 ---
 
@@ -2202,34 +2815,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. transport): apply the gateway restart join ramp to native joins
+## X. util): remove unsound dead CachingSystemTimeSrc
 
 **RULE**:
-When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/util/time_source.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cff37854`: transport): apply the gateway restart join ramp to native joins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02bde31d`: util): remove unsound dead CachingSystemTimeSrc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/util/time_source.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
-- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global bucket, native restart ramp, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
-- Gateway restart join ramp (`transport::ramp`, 5/s for 30 s, 20/s to 2 min, then none): in `admit` the native ramp is checked after the global bucket and the bucket is charged only once it accepts (`the_ramp_is_checked_after_the_bucket`); the UDP path and native admission each have their OWN `RestartRamp`, not a shared budget, because UDP intros are not validated when they take a slot and would starve validated native joins. UD
+#![forbid(unsafe_code)]
+
+    /// Strips `//` line comments and nested `/* ... */` block comments while
+    /// preserving string literals, raw string literals, char literals, and newlines.
+    fn strip_rust_comments(src: &str) -> String {
+        let bytes = src.as_bytes();
+        let len = bytes.len();
+        let mut out = String::with_capacity(len);
+        let mut i = 0;
+
+        while i < len {
+            if bytes[i] == b'/' && i + 1 < len && bytes[i + 1] == b'/' {
+                i += 2;
+                while i < len && bytes[i] != b'\n' {
+                    i += 1;
+                }
+                continue;
+            }
+            if bytes[i] == b'/' && i + 1 < len && bytes[i + 1] == b'*' {
+                out.push(' ');
+                i += 2;
+                let mut depth = 1usize;
+                while i < len && depth > 0 {
+                    if bytes[i] == b'/' && i + 1 < len && bytes[i + 1] == b'*' {
+                        dept
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after.
-- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
+use std::sync::atomic::{AtomicBool, AtomicPtr};
+use std::thread;
+use std::thread::sleep;
+const UPDATE_CACHED_TIME_EVERY: Duration = Duration::from_millis(10);
+
+/// A time source that caches the current time in a global state to reduce
+/// overhead in performance-critical sections.
+///
+/// **Warning**: This time source will only be accurate to within about 20ms,
+/// any usage should be tested carefully to verify that this inaccuracy is acceptable.
+/// In the absence of such testing use [`InstantTimeSrc`] instead.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct CachingSystemTimeSrc(());
+
+// Global atomic pointer to the cached time. Initialized as a null pointer.
+static GLOBAL_TIME_STATE: AtomicPtr<Instant> = AtomicPtr::new(std::ptr::null_mut());
+
+impl CachingSystemTimeSrc {
+    #![allow(unused)]
+    // Creates a new instance and ensures only one updater task is spawned.
+    pub(crate) fn new() -> Self {
+        let mut current_unix_epoch_ts = Instant::now();
+
+        // Attempt to set the global time state if it's currently null.
+        // This ensures only the first thread to execute this will spawn the updater task.
+        if GLOBAL_TIME_STATE
+            .compare_exchange(
+     
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cff37854` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02bde31d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
