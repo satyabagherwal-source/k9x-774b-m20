@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T19:13:55.106Z",
+  "last_updated": "2026-12-02T19:25:31.891Z",
   "total_verified_learnings": 9192,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29218,
+  "total_items": 29223,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e7c22074daa7a41a1d00de3ef8e666c81488cda0a2a14c9168e87fd3bcbab91",
+      "content_hash": "9d205a3ea346256ff2cf57a2d54618b0eda48edeaecb6fc97a11c7afc5ebddc8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:13:54.806Z"
+      "persisted_at": "2026-12-02T19:25:31.486Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4f4520c4450b51a503a64fddd7230c0bd09a4861a084ba3571f95136ddcbebb",
+      "content_hash": "cf6c37a2ff8e84bc82260e8848e7d747f5b07ede4a9b8a29c25c24c6155727d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:13:55.106Z"
+      "persisted_at": "2026-12-02T19:25:31.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -250603,8 +250603,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "5d41a269",
-      "content_hash": "6fd9b601654955b5227b32c77e03af5cadfe8bc3cec68ed7723485048345874e",
+      "source_version": "fcfceccf",
+      "content_hash": "c568bc5f6f6d693de15daf8081ac144102fd2b3736f1fbcccddb824df46e36a5",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -250667,6 +250667,11 @@
           "number": 11612,
           "title": "Remove unused parser code.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11827,
+          "title": "Update npm tar dependencies to fix multiple CVEs.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250674,7 +250679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:59:35.917Z",
+      "verified_at": "2026-12-02T19:24:37.332Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250728,10 +250733,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "5d41a269",
-      "content_hash": "9fcbdcde9b230ba223c13492d9cba76c4605fca36771356f8d836d75c7e39a08",
+      "source_version": "fcfceccf",
+      "content_hash": "187e791cadac269a1f1a9ed38e3914d89633ba5175398c98ee23eedebff4c552",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:59:37.050Z"
+      "persisted_at": "2026-12-02T19:24:38.712Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -250753,9 +250758,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "981b401e2915fe8b96b20f315b02607105b829ead459cb741bf4037f93c8b0d7",
+      "content_hash": "e7fec5f9d88eaaef69ff7264ec15facc825e57b63fdd6ec6a1c7185d6a752222",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:00:17.324Z"
+      "persisted_at": "2026-12-02T19:24:49.856Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -260268,8 +260273,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "f9528b7c",
-      "content_hash": "28763e6dfd179bedffeae86bd174e2481c6d36e7b61f8f2b156888c28245ae3f",
+      "source_version": "69fb4d0a",
+      "content_hash": "31de0326918848219349ba10adc33f1da2fa7901434013827fca36bbb258543b",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -260287,6 +260292,11 @@
           "number": 11542,
           "title": "Show the underlying stock name for tokenized stocks in the wallet list",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11828,
+          "title": "`react-native-interaction-primitives` and `react-native-blur-view`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260294,7 +260304,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T09:17:34.095Z",
+      "verified_at": "2026-12-02T19:24:41.599Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260336,10 +260346,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "f9528b7c",
-      "content_hash": "6e547b9cfbac35082acd288fc4a3b84b9a184f25f08af1e5ad8e2c1b8a744831",
+      "source_version": "69fb4d0a",
+      "content_hash": "580cc338c1a2c05320e795e4bc6d7585ca1363b23bdb6ba2ec192609aca32d1a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T09:17:35.197Z"
+      "persisted_at": "2026-12-02T19:24:42.619Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow",
@@ -260348,10 +260358,10 @@
       "relative_path": "08_VERIFICATION/rainbow-me-rainbow-verification-protocol-empirical-defect-shield-for-rainbow-me-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me/rainbow",
       "repository": "rainbow-me/rainbow",
-      "source_version": "f9528b7c",
-      "content_hash": "28cde185d85077055e4e9b7720a897e694b837948078465cb57d1d6f6756e28e",
+      "source_version": "69fb4d0a",
+      "content_hash": "3a777f066997cf3b65cff09862c346ab5d888f2c0405bc0d62d94d0e631d8799",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:17:35.527Z"
+      "persisted_at": "2026-12-02T19:24:42.929Z"
     },
     "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store": {
       "item_id": "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store",
@@ -260373,9 +260383,9 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f30abaccdfe67e6caab90823ddc46b4dda05ad63b8d56a9da1856fdf8c88e60",
+      "content_hash": "2f4e294fc8bfdbe722f9c80974bfc2d568960ff01e906bdba89b4284daee68b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T09:17:39.524Z"
+      "persisted_at": "2026-12-02T19:25:29.563Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings",
@@ -260385,9 +260395,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "68878b93aa0f1d2ababbe2e4314a1d76a5b377f6dad8c56e840e07a64c3db5b1",
+      "content_hash": "6bd7acfaae1577e7c33f9dc3755f4849b766ed7035bef0e448a4c1601b8876a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:17:39.824Z"
+      "persisted_at": "2026-12-02T19:25:29.985Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -294813,10 +294823,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "4e271de3",
-      "content_hash": "dd2a5b7fc6ce112b7c3011560758a6e248738bdceee6eddbc553fae890cc8bc1",
+      "source_version": "fcfceccf",
+      "content_hash": "a7e30311626ee3db4ba2fdfba2bd21331a297eb162cca1612a32cdaab8e596c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:54:54.814Z"
+      "persisted_at": "2026-12-02T19:24:38.414Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -294864,9 +294874,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e8b30e9dfddde757e8ec25f6527b946c0c272ab42065f27b6a1296bc7a9392c",
+      "content_hash": "18bab9c9fd60174517765f6fb8febb07becb88092b6851f1be61781ea4ea5b91",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:55:05.627Z"
+      "persisted_at": "2026-12-02T19:24:49.531Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -365683,13 +365693,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-82ZV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N0HL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "69556ab905cf64a88356004dd7857c2019f761f6ae4b872f06570833de0f9e94",
+      "content_hash": "73749cbc0531a3745cd991aba4ab51e5a30c4b60ad88de122d942f9961bae828",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:13:54.482Z"
+      "persisted_at": "2026-12-02T19:25:31.084Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -403777,6 +403787,70 @@
       "content_hash": "75146ecc2aafc2e143e521b2f657b6f8a6effe800e0239d69affc131c561e817",
       "domain_letter": "B",
       "persisted_at": "2026-12-02T19:13:51.516Z"
+    },
+    "rule-11827": {
+      "learning_id": "rule-11827",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11827,
+      "title": "Update npm tar dependencies to fix multiple CVEs.",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "fcfceccf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:24:37.332Z"
+    },
+    "candidate_directive-update-npm-tar-dependencies-to-fix-multiple-cves": {
+      "item_id": "candidate_directive-update-npm-tar-dependencies-to-fix-multiple-cves",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M478-update-npm-tar-dependencies-to-fix-multiple-cves.md",
+      "title": "Update npm tar dependencies to fix multiple CVEs.",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "249fba2af530e630aec928079f90b1db4cdb50d32734d2b97e726d2b8f9bc5f1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T19:24:49.227Z"
+    },
+    "rule-11828": {
+      "learning_id": "rule-11828",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11828,
+      "title": "`react-native-interaction-primitives` and `react-native-blur-view`",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "69fb4d0a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:24:41.599Z"
+    },
+    "candidate_directive-react-native-interaction-primitives-and-react-native-blur-view": {
+      "item_id": "candidate_directive-react-native-interaction-primitives-and-react-native-blur-view",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LYVF-react-native-interaction-primitives-and-react-native-blur-view.md",
+      "title": "`react-native-interaction-primitives` and `react-native-blur-view`",
+      "repository": "rainbow-me/rainbow",
+      "source_version": "69fb4d0a",
+      "content_hash": "dab6552c4a2b2ffa1958c3012b61d160e06b8083909e106b7e47ce254508b139",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T19:24:42.317Z"
+    },
+    "candidate_directive-bump-react-native-interaction-primitives-and-react-native-blur-view": {
+      "item_id": "candidate_directive-bump-react-native-interaction-primitives-and-react-native-blur-view",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MYZN-bump-react-native-interaction-primitives-and-react-native-blur-view.md",
+      "title": "bump: `react-native-interaction-primitives` and `react-native-blur-view`",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "774707f33644edf261d4aeade0ac9c7b06398f40e1cfa79704c2bc7cbe57030e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T19:25:29.123Z"
     }
   },
   "ai-builder-brain": {

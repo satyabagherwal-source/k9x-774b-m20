@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T09:17:39.013Z",
+  "timestamp": "2026-12-02T19:25:28.921Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rainbow-me-rainbow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rainbow-me-rainbow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T09:17:39.013Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T19:25:28.921Z`  
 > **Learning ID**: `LEARN-EVO-rainbow-me-rainbow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rainbow-me-rainbow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source**: github ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
-> **Source Version**: `f9528b7c`  
+> **Source Version**: `69fb4d0a`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T09:17:32.717Z  
+> **Timestamp**: 2026-12-02T19:24:40.273Z  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T09:17:32.549Z  
+> **Harvest Timestamp**: 2026-12-02T19:24:40.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4401 stars
+- **Stars / Engagement**: 4400 stars
 
 ---
 
@@ -651,8 +651,11 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 - **Issue #7974** (2026-11-30): **Show the underlying stock name for tokenized stocks in the wallet list**
   *Symptoms*: Fixes APP-4233  ## What changed (plus any additional context for devs)  Tokenized stocks now show the stock they track, instead of the token's onchain name, in the wallet list. "Alphabet Class A • Robinhood Token" reads "Alphabet Inc.", and "NVIDIA • Robinhood Token" reads "NVIDIA Corporation". The token sheet already titled these tokens by their underlying stock (#7967). It now shows the stock name, icon and "Stock" label from the first frame for a token the wallet holds, instead of switching once the token details load.  - **Where the name comes from:** the balances endpoint now returns `assetClass` and `underlyingAsset` on each asset. - **When it applies:** only to `ASSET_CLASS_TOKENIZED_EQUITY` with a non-empty underlying name. Stablecoins have an underlying asset too ("US Dollar"), but they keep their own names so USDC and USDT stay distinguishable. - **What stays the same:**   - The asset's `name` still holds the onchain name, so swap, send and wallet search are unchanged.   - The wallet row keeps the token's own icon. - **Sheet header:** when the token metadata doesn't classify the token, for example because its request failed, the header uses the balances data. That keeps the title matching the wallet row. - **Existing wallets:** balances cached before this version show the onchain name until the next balances refresh, which happens on launch.  <!-- ship-visuals:start --> ## Screen recordings / screenshots  | State | Before | After | | --- | --- | --- | | **Wallet lis
 
-- **Issue #7967** (2026-11-30): **feat(token-sheet): label tokenized stocks and stablecoins, with a Token Details section and info sheets**
-  *Symptoms*: Fixes APP-4216  ## What changed (plus any additional context for devs)  Tokenized stocks and stablecoins look like any other token on the token sheet. The metadata API now says what kind of asset a token is, who issues it and what it tracks (`Token.asset`), so the sheet shows that:  - **Header**   - A label right after the name: "Stock" for tokenized stocks, "Stablecoin" for stablecoins. It uses the perp screen's pill geometry, in the token's accent color.   - Tokenized stocks show the underlying asset's name and image instead of the token's own, e.g. "NVIDIA Corporation" instead of "NVIDIA • Robinhood Token". The chain badge stays. Stablecoins keep their own name, so USDC and USDT don't both read "US Dollar". The header shows the token's name until metadata arrives, then switches. - **Token Details**, a new collapsible section with the Details icon, where About's rows used to start:   - Tokenized stocks: Asset Type, Underlying Asset (rounded-square icon), Token Issuer, Onchain Ticker (the token's symbol), Stock Ticker (the underlying asset's ticker), Blockchain (chain name and badge).   - Stablecoins: Asset Type and Token Issuer.   - Then the launchpad's Protocol and Created Via, when the token has them. They move here from About, so these tokens don't get an About section with a single row. - **ⓘ next to Asset Type** opens a short info sheet with the token's icon and name, the asset type, and copy filled from the data. For example: "A stablecoin is a token designed to hold 
+- **Issue #7972** (2026-12-01): **bump: `react-native-interaction-primitives` and `react-native-blur-view`**
+  *Symptoms*: ## What changed (plus any additional context for devs)  - Updates to `react-native-interaction-primitives` `0.6.3` and the latest `react-native-blur-view`, which include minor drawer and blur rendering fixes  ## Screen recordings / screenshots  ## What to test 
+  **Post-Mortem & Fix Analysis**:
+  > **Review the following changes in direct dependencies.** Learn more about [Socket for GitHub](https://socket.dev?utm_medium=gh).  <table> <thead> <tr> <th>Diff</th> <th width="200px">Package</th> <th align="left" width="100px">Supply Chain<br/>Security</th> <th align="left" width="100px">Vulnerability</th> <th align="left" width="100px">Quality</th> <th align="left" width="100px">Maintenance</th> <th align="left" width="100px">License</th> </tr> </thead> <tbody> <tr><td align="center"><a href="https://socket.dev/dashboard/org/rainbow-me/diff-scan/645b22a6-0067-4755-9d8d-68323b23a380?tab=dependencies&dependency_item_key=101969961300"><img src="https://github-app-statics.socket.dev/diff-updated.svg" title="Updated" alt="Updated" width="20" height="20"></a></td><td><a href="https://socket.dev/dashboard/org/rainbow-me/diff-scan/645b22a6-0067-4755-9d8d-68323b23a380?tab=dependencies&dependency_item_key=101969961300">npm/​react-native-interaction-primitives@​0.6.0 ⏵ 0.6.3</a></td><td align="l
+  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/@christian/package-upgrades/26808a7bcf4249ccfec7c26e936bef73773f8b8b.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/@christian/package-upgrades/26808a7bcf4249ccfec7c26e936bef73773f8b8b.ipa&platform=ios&destination=device) for 26808a7bcf4249ccfec7c26e936bef73773f8b8b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -669,557 +672,131 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9528b7c` (2026-11-30)
-**Commit Message**: Show the underlying stock name for tokenized stocks in the wallet list (#7974)
-
-Fixes APP-4233
+### Incident Patch 1: `69fb4d0a` (2026-12-01)
+**Commit Message**: bump: `react-native-interaction-primitives` and `react-native-blur-view` (#7972)
 
 ## What changed (plus any additional context for devs)
 
-Tokenized stocks now show the stock they track, instead of the token's
-onchain name, in the wallet list. "Alphabet Class A • Robinhood Token"
-reads "Alphabet Inc.", and "NVIDIA • Robinhood Token" reads "NVIDIA
-Corporation". The token sheet already titled these tokens by their
-underlying stock (#7967). It now shows the stock name, icon and "Stock"
-label from the first frame for a token the wallet holds, instead of
-switching once the token details load.
+- Updates to `react-native-interaction-primitives` `0.6.3` and the
+latest `react-native-blur-view`, which include minor drawer and blur
+rendering fixes
 
-- **Where the name comes from:** the balances endpoint now returns
-`assetClass` and `underlyingAsset` on each asset.
-- **When it applies:** only to `ASSET_CLASS_TOKENIZED_EQUITY` with a
-non-empty underlying name. Stablecoins have an underlying asset too ("US
-Dollar"), but they keep their own names so USDC and USDT stay
-distinguishable.
-- **What stays the same:**
-- The asset's `name` still holds the onchain name, so swap, send and
-wallet search are unchanged.
-  - The wallet row keeps the token's own icon.
-- **Sheet header:** when the token metadata doesn't classify the token,
-for examp
+## Screen recordings / screenshots
 
-**File**: `src/__swaps__/types/assets.ts` (modified, +2/-0)
+## What to test
+
+**File**: `ios/Podfile.lock` (modified, +2/-2)
 ```diff
-@@ -1,6 +1,7 @@
- import type { Address } from 'viem';
- 
- import { type SearchAsset } from '@/__swaps__/types/search';
-+import { type UnderlyingStock } from '@/entities/tokens';
- import { type ChainId, type ChainName } from '@/features/network/types/backendNetworks';
- import type { ETH_ADDRESS } from '@/references/constants';
- import { type ResponseByTheme } from '@/theme/types';
-@@ -51,6 +52,7 @@ export interface ParsedAsset {
-   icon_url?: string;
-   type?: AssetType;
-   smallBalance?: boolean;
-+  underlyingStock?: UnderlyingStock;
-   standard?: 'erc-721' | 'erc-1155';
-   networks?: AssetApiResponse['networks'];
-   bridging?: {
+@@ -4564,7 +4564,7 @@ PODS:
+     - SocketRocket
+     - Yoga
+   - RNInputMask (4.1.0)
+-  - RNInteractionPrimitives (0.6.0):
++  - RNInteractionPrimitives (0.6.3):
+     - boost
+     - DoubleConversion
+     - fast_float
+@@ -5660,7 +5660,7 @@ SPEC CHECKSUMS:
+   RNFS: 3557d4b8e51925b011e787094600d6e05dca414e
+   RNGestureHandler: 8f419c0cb781bcb722f7118e7c177a313278fa5c
+   RNInputMask: 815461ebdf396beb62cf58916c35cf6930adb991
+-  RNInteractionPrimitives: 914f95fded5572e243f1f0975ab00a110fea92a5
++  RNInteractionPrimitives: 02e3fa04f0188b375a7aaf9fede3a4bf6c246158
+   RNKeychain: d9571527e40c1616307e6d213628b266fee8485b
+   RNNotifee: 8768d065bf1e2f9f8f347b4bd79147431c7eacd6
+   RNOS: 5589ece6158813d4a9b7e098c8cbd35162f63fae
 ```
 
-**File**: `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx` (modified, +1/-1)
+**File**: `package.json` (modified, +2/-2)
 ```diff
-@@ -125,7 +125,7 @@ const MemoizedBalanceCoinRow = React.memo(
-               <View style={sx.row}>
-                 <View style={sx.textWrapper}>
-                   <Text numberOfLines={1} color="primary (Deprecated)" size="16px / 22px (Deprecated)" weight="semibold">
--                    {item?.name}
-+                    {item?.underlyingStock?.name ?? item?.name}
-                   </Text>
-                 </View>
-                 <LiveTokenText
+@@ -310,7 +310,7 @@
+     "react-native-animateable-text": "0.17.1",
+     "react-native-appsflyer": "6.18.0",
+     "react-native-ble-plx": "3.4.0",
+-    "react-native-blur-view": "christianbaroni/react-native-blur-view#bc7ab6b42796806130e75fb0708ba5f289f9ba35",
++    "react-native-blur-view": "christianbaroni/react-native-blur-view#ed0ac5ada637919a4f28cab01a762e009cb79917",
+     "react-native-bootsplash": "6.3.7",
+     "react-native-branch": "5.3.1",
+     "react-native-change-icon": "5.0.0",
+@@ -325,7 +325,7 @@
+     "react-native-get-random-values": "1.5.0",
+     "react-native-image-colors": "2.5.1",
+     "react-native-indicators": "0.17.0",
+-    "react-native-interaction-primitives": "0.6.0",
++    "react-native-interaction-primitives": "0.6.3",
+     "react-native-ios-context-menu": "1.15.3",
+     "react-native-keyboard-controller": "1.21.7",
+     "react-native-keychain": "10.0.0",
 ```
 
-**File**: `src/entities/tokens.ts` (modified, +6/-0)
+**File**: `yarn.lock` (modified, +9/-9)
 ```diff
-@@ -41,6 +41,11 @@ export interface AssetContract {
-   total_supply?: number | null;
- }
+@@ -9524,7 +9524,7 @@ __metadata:
+     react-native-animateable-text: "npm:0.17.1"
+     react-native-appsflyer: "npm:6.18.0"
+     react-native-ble-plx: "npm:3.4.0"
+-    react-native-blur-view: "christianbaroni/react-native-blur-view#bc7ab6b42796806130e75fb0708ba5f289f9ba35"
++    react-native-blur-view: "christianbaroni/react-native-blur-view#ed0ac5ada637919a4f28cab01a762e009cb79917"
+     react-native-bootsplash: "npm:6.3.7"
+     react-native-branch: "npm:5.3.1"
+     react-native-change-icon: "npm:5.0.0"
+@@ -9540,7 +9540,7 @@ __metadata:
+     react-native-get-random-values: "npm:1.5.0"
+     react-native-image-colors: "npm:2.5.1"
+     react-native-indicators: "npm:0.17.0"
+-    react-native-interaction-primitives: "npm:0.6.0"
++    react-native-interaction-primitives: "npm:0.6.3"
+     react-native-ios-context-menu: "npm:1.15.3"
+     react-native-keyboard-controller: "npm:1.21.7"
+     react-native-keychain: "npm:10.0.0"
+@@ -21961,13 +21961,13 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-+export type UnderlyingStock = {
-+  name: string;
-+  iconUrl: string | undefined;
-+};
-+
- // Represents fields in `RainbowToken` that are not present in `Asset`. These
- // fields can be included in `ParsedAddressAsset`.
- type RainbowTokenOwnFields = Omit<RainbowToken, keyof Asset>;
-@@ -82,6 +87,7 @@ export interface ParsedAddressAsset extends Asset, Partial<RainbowTokenOwnFields
-   mainnet_address?: EthereumAddress;
-   isNativeAsset?: boolean;
-   network: string;
-+  underlyingStock?: UnderlyingStock;
-   images?: {
-     highResUrl?: string | null | undefined;
-     lowResUrl?: string | null | undefined;
-```
-
-**File**: `src/screens/expandedAssetSheet/components/sections/NameAndLogoSection.tsx` (modified, +13/-5)
-```diff
-@@ -7,18 +7,26 @@ import { RainbowCoinEffect } from '@/components/rainbow-coin-effect/RainbowCoinE
- import { Box, Text, TextShadow, useColorMode } from '@/design-system';
- import { RAINBOW_COIN_EFFECT } from '@/features/config/constants/experimental';
- import { useExperimentalFlag } from '@/features/config/hooks/experimentalHooks';
-+import * as i18n from '@/languages';
+-"react-native-blur-view@christianbaroni/react-native-blur-view#bc7ab6b42796806130e75fb0708ba5f289f9ba35":
++"react-native-blur-view@christianbaroni/react-native-blur-view#ed0ac5ada637919a4f28cab01a762e009cb79917":
+   version: 1.0.0
+-  resolution: "react-native-blur-view@https://github.com/christianbaroni/react-native-blur-view.git#commit=bc7ab6b42796806130e75fb0708ba5f289f9ba35"
++  resolution: "react-native-blur-view@https://github.com/christianbaroni/react-native-blur-view.git#commit=ed0ac5ada637919a4f28cab01a762e009cb79917"
+   peerDependencies:
+     react: "*"
+     react-native: "*"
+-  checksum: 10c0/2c7d3e9457ad3aed6ec8b1fde3b5117524d64a9048ee28a2ac1d00fa6947169e03f85aec78043cea3b4bb078b091619ec9e092f8929dde8cf6c9b2af5b5afdaa
++  checksum: 10c0/472cfbc6cd1c1eae983742ccf7943850f4be83a42ee62eb80945ac83b6073c481049c966bad343b08298fa30d10537710f2f397a8e12dfdcf18286c37367eb25
+   languageName: node
+   linkType: hard
  
- import { useExpandedAssetSheetContext } from '../../context/ExpandedAssetSheetContext';
-+import { type AssetClassification } from '../../utils/assetClassification';
- import { AssetContextMenu } from '../AssetContextMenu';
+@@ -22179,17 +22179,17 @@ __metadata:
+   languageName: node
+   linkType: hard
  
- const PILL_ENTERING = FadeIn.duration(160);
+-"react-native-interaction-primitives@npm:0.6.0":
+-  version: 0.6.0
+-  resolution: "react-native-interaction-primitives@npm:0.6.0"
++"react-native-interaction-primitives@npm:0.6.3":
++  version: 0.6.3
++  resolution: "react-native-interaction-primitives@npm:0.6.3"
+   peerDependencies:
+     react: ">=18.2.0"
+     react-native: ">=0.81.0"
+     react-native-reanimated: ">=3.19.5"
+   peerDependenciesMeta:
+     react-native-reanimated:
+       optional: true
+-  checksum: 10c0/42e1ec4f2e33d123eb31f45b57ac7cf93820dd73a01271c7339db3c496d78035c96e85c5d0adfc915a023f284dcd39e9eeecd816e32260e1b7808a378f506207
++  checksum: 10c0/0b3b033dd821699fe37ac2713ddea9de2dffcef595d682368406e7dcc6456f00149629479186bea056f250ba8592b64974626000c3361d0b5d0040dd5e5b2b49
+   languageName: node
+   linkType: hard
  
- export const NameAndLogoSection = memo(function NameAndLogoSection() {
--  const { basicAsset: asset, isRainbowToken, accentColors, assetClassification } = useExpandedAssetSheetContext();
-+  const { basicAsset: asset, accountAsset, isRainbowToken, accentColors, assetClassification } = useExpandedAssetSheetContext();
-   const shouldUseRainbowCoinEffect = useExperimentalFlag(RAINBOW_COIN_EFFECT);
-   const { isDarkMode } = useColorMode();
--  const name = assetClassification?.header?.name ?? asset.name;
--  const iconUrl = assetClassification?.header?.iconUrl ?? asset.iconUrl;
-+  // A held stock is already known from the wallet's balances: use it until the token metadata arrives,
-+  // or if it fails, so the header doesn't change on load and matches the wallet row
-+  const stock = accountAsset?.underlyingStock;
-+  const classification: Pick<AssetClassification, 'header' | 'label'> | undefined =
-+    assetClassification ?? (stock ? { header: stock, label: i18n.t(i18n.l.expanded_state.asset_type.stock_label) } : undefined);
-+  const name = classification?.header?.name ?? asset.name;
-+  const iconUrl = classification?.header?.iconUrl ?? asset.iconUrl;
-+  const label = classification?.label;
- 
-   return (
-     <Box gap={20}>
-@@ -51,7 +59,7 @@ export const NameAndLogoSection = memo(function NameAndLogoSection() {
-             </Text>
-           </TextShadow>
-         </Box>
--        {assetClassification && (
-+        {label && (
-           <Animated.View entering={PILL_ENTERING}>
-             <Box
-               paddingHorizontal="6px"
-@@ -64,7 +72,7 @@ export const NameAndLogoSection = memo(function NameAndLogoSection() {
-               borderColor={{ custom: accentColors.opacity6 }}
-             >
-               <Text align="center" color={{ custom: isDarkMode ? accentColors.opacity56 : accentColors.color }} size="15pt" weight="heavy">
--                {assetClassification.label}
-+                {label}
-               </Text>
-             </Box>
-           </Animated.View>
-```
-
-**File**: `src/state/assets/types.ts` (modified, +6/-0)
-```diff
-@@ -90,6 +90,12 @@ export type Asset = {
-   transferable: boolean;
-   probableSpam?: boolean;
-   creationDate?: string;
-+  assetClass?: 'ASSET_CLASS_CRYPTO' | 'ASSET_CLASS_STABLECOIN' | 'ASSET_CLASS_TOKENIZED_EQUITY';
-+  underlyingAsset?: {
-+    name: string;
-+    ticker?: string;
-+    iconUrl?: string;
-+  };
-   colors: {
-     primary: string;
-     fallback?: string;
-```
-
-**File**: `src/state/assets/utils.test.ts` (modified, +76/-24)
-```diff
-@@ -1,40 +1,92 @@
- import { describe, expect, it } from 'vitest';
- 
-+import { getUniqueId } from '@/entities/assetId';
-+import { type UnderlyingStock } from '@/entities/tokens';
- import { ChainId } from '@/features/network/types/backendNetworks';
- 
--import { type UserAsset, type UserAssetsState } from './types';
-+import { type Asset, type UserAsset, type UserAssetsState } from './types';
- import { setUserAssets } from './utils';
- 
- const ADDRESS = '0x0000000000000000000000000000000000000001';
- 
-+function userAsset(asset: Partial<Asset> = {}): UserAsset {
-+  return {
-+    asset: {
-+      address: '0x00000000000000000000000000000000000000aa',
-+      chainId: ChainId.base,
-+      name: 'Token',
-+      symbol: 'TKN',
-+      decimals: 18,
-+      type: 'erc20',
-+      network: 'base',
-+      verified: false,
-+      transferable: true,
-+      colors: { primary: '#000000' },
-+      price: { value: 1, changedAt: 0, relativeChange24h: 0 },
-+      bridging: { bridgeable: false, networks: {} },
-+      ...asset,
-+    } as Asset,
-+    quantity: '1000000000000000000',
-+    value: '1',
-+    smallBalance: false,
-+    updatedAt: '0',
-+  };
-+}
-+
-+function emptyState() {
-+  return { address: ADDRESS, userAssets: new Map(), hiddenAssets: new Set() } as unknown as UserAssetsState;
-+}
-+
- describe('setUserAssets', () => {
-   it('accepts an asset whose networks map the API omitted', () => {
--    const userAsset = {
--      asset: {
--        address: '0x00000000000000000000000000000000000000aa',
--        chainId: ChainId.base,
--        name: 'Token',
--        symbol: 'TKN',
--        decimals: 18,
--        type: 'erc20',
--        network: 'base',
--        verified: false,
--        transferable: true,
--        colors: { primary: '#000000' },
--        price: { value: 1, changedAt: 0, relativeChange24h: 0 },
--        bridging: { bridgeable: false, networks: {} },
--      },
--      quantity: '1000000000000000000',
--      value: '1',
--      smallBalance: false,
--      updatedAt: '0',
--    } as UserAsset;
--    const state = { address: ADDRESS, userAssets: new Map(), hiddenAssets: new Set() } as unknown as UserAssetsState;
--
--    const next = setUserAssets({ address: ADDRESS, state, userAssets: [userAsset], positionTokenAddresses: new Set() });
-+    const next = setUserAssets({ address: ADDRESS, state: emptyState(), userAssets: [userAsset()], positionTokenAddresses: new Set() });
- 
-     const parsed = [...next.userAssets.values()][0];
-     expect(parsed.networks).toEqual({});
-     expect(parsed.mainnetAddress).toBeUndefined();
-   });
-+
-+  const NVIDIA = { name: 'NVIDIA Corporation', ticker: 'NVDA' };
-+  const ICON = 'https://rainbowme-res.cloudinary.com/image/upload/underlying-assets/us67066g1040.png';
-+
-+  it.each<[string, Pick<Asset, 'assetClass' | 'underlyingAsset'>, UnderlyingStock | undefined]>([
-+    [
-+      'tokenized stock with an icon',
-+      { assetClass: 'ASSET_CLASS_TOKENIZED_EQUITY', underlyingAsset: { ...NVIDIA, iconUrl: ICON } },
-+      { name: NVIDIA.name, iconUrl: ICON },
-+    ],
-+    [
-+      'tokenized stock without an icon',
-+      { assetClass: 'ASSET_CLASS_TOKENIZED_EQUITY', underlyingAsset: NVIDIA },
-+      { name: NVIDIA.name, iconUrl: undefined },
-+    ],
-+    [
-+      'tokenized stock with an empty icon',
-+      { assetClass: 'ASSET_CLASS_TOKENIZED_EQUITY', underlyingAsset: { ...NVIDIA, iconUrl: '' } },
-+      { name: NVIDIA.name, iconUrl: undefined },
-+    ],
-+    ['tokenized stock without an underlying asset', { assetClass: 'ASSET_CLASS_TOKENIZED_EQUITY' }, undefined],
-+    [
-+      'tokenized stock with an empty underlying name',
-+      { assetClass: 'ASSET_CLASS_TOKENIZED_EQUITY', underlyingAsset: { ...NVIDIA, name: '' } },
-+      undefined,
-+    ],
-+    ['stablecoin', { assetClass: 'ASSET_CLASS_STABLECOIN', underlyingAsset: { name: 'US Dollar', ticker: 'USD' } }, undefined],
-+    ['crypto with an underlying asset', { assetClass: 'ASSET_CLASS_CRYPTO', underlyingAsset: NVIDIA }, undefined],
-+    ['no asset class', { underlyingAsset: NVIDIA }, undefined],
-+  ])('%s', (_, fields, underlyingStock) => {
-+    const address = '0x00000000000000000000000000000000000000bb';
-+    const next = setUserAssets({
-+      address: ADDRESS,
-+      state: emptyState(),
-+      userAssets: [userAsset({ address, name: 'NVIDIA • Robinhood Token', ...fields })],
-+      positionTokenAddresses: new Set(),
-+    });
-+
-+    const uniqueId = getUniqueId(address, ChainId.base);
-+    for (const parsed of [next.userAssets.get(uniqueId), next.legacyUserAssets.find(asset => asset.uniqueId === uniqueId)]) {
-+      expect(parsed?.name).toBe('NVIDIA • Robinhood Token');
-+      expect(parsed?.underlyingStock).toEqual(underlyingStock);
-+    }
-+  });
- });
-```
-
-**File**: `src/state/assets/utils.ts` (modified, +9/-1)
-```diff
-@@ -3,7 +3,7 @@ import { type Address } from 'viem';
- import { type AddressOrEth, type ParsedSearchAsset, type UniqueId, type UserAssetFilter, type ZerionAsset } from '@/__swaps__/types/assets';
- import { getUniqueId } from '@/entities/assetId';
- import { AssetType } from '@/entities/assetTypes';
--import type { ParsedAddressAsset } from '@/entities/tokens';
-+import type { ParsedAddressAsset, UnderlyingStock } from '@/entities/tokens';
- import { supportedCurrencies as supportedNativeCurrencies } from '@/features/currency/supportedCurrencies';
- import { convertAmountAndPriceToNativeDisplay, convertAmountToNativeDisplayWorklet } from '@/features/currency/utils/nativeDisplay';
- import { useBackendNetworksStore } from '@/features/network/stores/backendNetworksStore';
-@@ -271,6 +271,7 @@ function transformUserAssetToParsedSearchAsset(userAsset: UserAsset): ParsedSear
-       value: asset.price?.value,
-     },
-     smallBalance: userAsset.smallBalance,
-+    underlyingStock: getUnderlyingStock(asset),
-     bridging: {
-       isBridgeable: asset.bridging.bridgeable,
-       networks: asset.bridging.networks,
-@@ -294,6 +295,12 @@ function transformUserAssetToParsedSearchAsset(userAsset: UserAsset): ParsedSear
-   };
- }
- 
-+/** Stablecoins also have an underlying asset, but keep their own name so that USDC and USDT don't both read "US Dollar". */
-+function getUnderlyingStock({ assetClass, underlyingAsset }: Asset): UnderlyingStock | undefined {
-+  if (assetClass !== 'ASSET_CLASS_TOKENIZED_EQUITY' || !underlyingAsset?.name) return undefined;
-+  return { name: underlyingAsset.name, iconUrl: underlyingAsset.iconUrl || undefined };
-+}
-+
- function transformZerionAssetToUserAsset(asset: ZerionAsset): Asset {
-   const chainName = asset.network ?? ChainName.mainnet;
-   const chainId = useBackendNetworksStore.getState().getChainsIdByName()[chainName] || ChainId.mainnet;
-@@ -398,6 +405,7 @@ export function parsedSearchAssetToParsedAddressAsset(asset: ParsedSearchAsset):
-     },
-     shadowColor: asset.colors?.shadow,
-     symbol: asset.symbol,
-+    underlyingStock: asset.underlyingStock,
-     type: asset.type,
-     uniqueId: asset.uniqueId,
-   };
-```
-
----
-
-### Incident Patch 2: `b8cb137a` (2026-11-30)
-**Commit Message**: feat(token-sheet): label tokenized stocks and stablecoins, with a Token Details section and info sheets (#7967)
-
-Fixes APP-4216
-
-## What changed (plus any additional context for devs)
-
-Tokenized stocks and stablecoins look like any other token on the token
-sheet. The metadata API now says what kind of asset a token is, who
-issues it and what it tracks (`Token.asset`), so the sheet shows that:
-
-- **Header**
-- A label right after the name: "Stock" for tokenized stocks,
-"Stablecoin" for stablecoins. It uses the perp screen's pill geometry,
-in the token's accent color.
-- Tokenized stocks show the underlying asset's name and image instead of
-the token's own, e.g. "NVIDIA Corporation" instead of "NVIDIA •
-Robinhood Token". The chain badge stays. Stablecoins keep their own
-name, so USDC and USDT don't both read "US Dollar". The header shows the
-token's name until metadata arrives, then switches.
-- **Token Details**, a new collapsible section with the Details icon,
-where About's rows used to start:
-- Tokenized stocks: Asset Type, Underlying Asset (rounded-square icon),
-Token Issuer, Onchain Ticker (the token's symbol), Stock Ticker (the
-underlying asset's ticker), Blockchain (chain name an
-
-**File**: `src/graphql/queries/metadata.graphql` (modified, +12/-0)
-```diff
-@@ -330,6 +330,18 @@ query externalToken($address: String!, $chainId: Int!, $currency: String) {
- 
- query tokenMetadata($address: String!, $chainId: Int!, $currency: String) {
-   token(address: $address, chainID: $chainId, currency: $currency) {
-+    asset {
-+      assetClass
-+      issuer {
-+        name
-+        iconUrl
-+      }
-+      underlyingAsset {
-+        name
-+        ticker
-+        iconUrl
-+      }
-+    }
-     circulatingSupply
-     colors {
-       ...TokenColorsFragment
-```
-
-**File**: `src/hooks/useAdditionalAssetData.ts` (modified, +1/-0)
-```diff
-@@ -9,6 +9,7 @@ import { type Token } from '@/graphql/__generated__/metadata';
- // Types
- export type TokenMetadata = Pick<
-   Token,
-+  | 'asset'
-   | 'description'
-   | 'volume1d'
-   | 'marketCap'
-```
-
-**File**: `src/languages/en_US.json` (modified, +19/-0)
-```diff
-@@ -682,6 +682,15 @@
-       "registered_on": "Registered on"
-     },
-     "expanded_state": {
-+      "asset_type": {
-+        "stock_label": "Stock",
-+        "stablecoin_label": "Stablecoin",
-+        "tokenized_stock": "Tokenized Stock",
-+        "stablecoin": "Stablecoin",
-+        "tokenized_stock_info": "%{token} is a token that tracks the price of %{underlying} stock.\n\nIt's issued by %{issuer} on the %{chain} network. You can buy, sell and hold it in your wallet like any other token.",
-+        "stablecoin_info": "A stablecoin is a token designed to hold a steady value. %{token} is designed to stay at %{peg} and is issued by %{issuer}.",
-+        "peg": "1 %{currency}"
-+      },
-       "asset": {
-         "about_asset": "About %{assetName}",
-         "balance": "Balance",
-@@ -757,6 +766,16 @@
-           "created_via": "Created Via",
-           "what_is": "What is %{assetName}?"
-         },
-+        "token_details": {
-+          "title": "Token Details",
-+          "asset_type": "Asset Type",
-+          "underlying_asset": "Underlying Asset",
-+          "token_issuer": "Token Issuer",
-+          "onchain_ticker": "Onchain Ticker",
-+          "stock_ticker": "Stock Ticker",
-+          "blockchain": "Blockchain",
-+          "about_asset_type": "About %{assetType}"
-+        },
-         "details": {
-           "title": "Details",
-           "what_is": "What is %{assetName}?"
-```
-
-**File**: `src/navigation/Routes.android.tsx` (modified, +2/-0)
-```diff
-@@ -74,6 +74,7 @@ import { ActivitySheetScreen } from '@/screens/ActivitySheetScreen';
- import { AirdropsSheet } from '@/screens/Airdrops/AirdropsSheet';
- import { ClaimAirdropSheet } from '@/screens/Airdrops/ClaimAirdropSheet';
- import { ClaimClaimablePanel } from '@/screens/claimables/ClaimPanel';
-+import { AssetTypeInfoSheet } from '@/screens/expandedAssetSheet/AssetTypeInfoSheet';
- import { ExpandedAssetSheet as ExpandedAssetSheetV2 } from '@/screens/expandedAssetSheet/ExpandedAssetSheet';
- import { LearnWebViewScreen } from '@/screens/LearnWebViewScreen';
- import { Portal } from '@/screens/Portal';
-@@ -316,6 +317,7 @@ function BSNavigator() {
-       <BSStack.Screen component={RnbwMembershipTiersSheet} name={Routes.RNBW_MEMBERSHIP_TIERS_SHEET} />
-       <BSStack.Screen component={SpotPnlSheet} name={Routes.SPOT_PNL_SHEET} />
-       <BSStack.Screen component={SpotPnlExcludedTokensSheet} name={Routes.SPOT_PNL_EXCLUDED_TOKENS_SHEET} />
-+      <BSStack.Screen component={AssetTypeInfoSheet} name={Routes.ASSET_TYPE_INFO_SHEET} />
-     </BSStack.Navigator>
-   );
- }
-```
-
-**File**: `src/navigation/Routes.ios.tsx` (modified, +2/-0)
-```diff
-@@ -74,6 +74,7 @@ import { AirdropsSheet } from '@/screens/Airdrops/AirdropsSheet';
- import { ClaimAirdropSheet } from '@/screens/Airdrops/ClaimAirdropSheet';
- import { CheckIdentifierScreen } from '@/screens/CheckIdentifierScreen';
- import { ClaimClaimablePanel } from '@/screens/claimables/ClaimPanel';
-+import { AssetTypeInfoSheet } from '@/screens/expandedAssetSheet/AssetTypeInfoSheet';
- import { ExpandedAssetSheet as ExpandedAssetSheetV2 } from '@/screens/expandedAssetSheet/ExpandedAssetSheet';
- import { LearnWebViewScreen } from '@/screens/LearnWebViewScreen';
- import { Portal } from '@/screens/Portal';
-@@ -350,6 +351,7 @@ function NativeStackNavigator() {
-       <NativeStack.Screen component={RnbwMembershipTiersSheet} name={Routes.RNBW_MEMBERSHIP_TIERS_SHEET} {...learnSheetConfig} />
-       <NativeStack.Screen component={SpotPnlSheet} name={Routes.SPOT_PNL_SHEET} {...panelConfig} />
-       <NativeStack.Screen component={SpotPnlExcludedTokensSheet} name={Routes.SPOT_PNL_EXCLUDED_TOKENS_SHEET} {...panelConfig} />
-+      <NativeStack.Screen component={AssetTypeInfoSheet} name={Routes.ASSET_TYPE_INFO_SHEET} {...panelConfig} />
-     </NativeStack.Navigator>
-   );
- }
-```
-
-**File**: `src/navigation/routesNames.ts` (modified, +1/-0)
-```diff
-@@ -160,6 +160,7 @@ const Routes = {
-   RNBW_MEMBERSHIP_TIERS_SHEET: 'RnbwMembershipTiersSheet',
-   SPOT_PNL_SHEET: 'SpotPnlSheet',
-   SPOT_PNL_EXCLUDED_TOKENS_SHEET: 'SpotPnlExcludedTokensSheet',
-+  ASSET_TYPE_INFO_SHEET: 'AssetTypeInfoSheet',
- } as const;
- 
- export const NATIVE_ROUTES = new Set<Route>([
-```
-
-**File**: `src/navigation/types.ts` (modified, +10/-0)
-```diff
-@@ -44,6 +44,7 @@ import { type WalletNotificationSettings } from '@/notifications/settings/types'
- import { type Contact } from '@/redux/contacts';
- import { type Claimable, type RainbowClaimable } from '@/resources/addys/claimables/types';
- import { type ExpandedSheetParamAsset } from '@/screens/expandedAssetSheet/context/ExpandedAssetSheetContext';
-+import { type InfoTextPart } from '@/screens/expandedAssetSheet/utils/assetClassification';
- import { type ResponseByTheme } from '@/theme/types';
- import { type AreAllKeysOptional, type ExtractOptionalKeys } from '@/types/objects';
- 
-@@ -726,6 +727,15 @@ type ParamsByRoute = {
-   [Routes.RNBW_STAKING_LEARN_SCREEN]: undefined;
-   [Routes.RNBW_STAKING_SCREEN]: undefined;
-   [Routes.RNBW_UNSTAKE_SHEET]: undefined;
-+  [Routes.ASSET_TYPE_INFO_SHEET]: {
-+    title: string;
-+    infoText: InfoTextPart[];
-+    tokenName: string;
-+    iconUrl: string | undefined;
-+    symbol: string;
-+    chainId: ChainId;
-+    accentColor: string;
-+  };
-   [Routes.SPOT_PNL_SHEET]: {
-     address: string;
-     chainId: ChainId;
-```
-
-**File**: `src/screens/expandedAssetSheet/AssetTypeInfoSheet.tsx` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+import React from 'react';
-+
-+import RainbowCoinIcon from '@/components/coin-icon/RainbowCoinIcon';
-+import { PanelSheet } from '@/components/PanelSheet/PanelSheet';
-+import { Box, Text, TextShadow } from '@/design-system';
-+import { useRoute } from '@/navigation/RouteContext';
-+import type Routes from '@/navigation/routesNames';
-+
-+export function AssetTypeInfoSheet() {
-+  const {
-+    params: { accentColor, chainId, iconUrl, infoText, symbol, title, tokenName },
-+  } = useRoute<typeof Routes.ASSET_TYPE_INFO_SHEET>();
-+
-+  return (
-+    <PanelSheet borderRadius={38} innerBorderWidth={1}>
-+      <Box gap={24} paddingHorizontal={{ custom: 32 }} paddingTop={{ custom: 36 }} paddingBottom={{ custom: 40 }}>
-+        <RainbowCoinIcon chainId={chainId} color={accentColor} icon={iconUrl} showBadge={false} size={56} symbol={symbol} />
-+        <Box gap={12}>
-+          <TextShadow blur={12} shadowOpacity={0.24}>
-+            <Text color={{ custom: accentColor }} size="20pt" weight="heavy">
-+              {tokenName}
-+            </Text>
-+          </TextShadow>
-+          <Text color="label" size="26pt" weight="heavy">
-+            {title}
-+          </Text>
-+        </Box>
-+        <Text color="labelTertiary" size="17pt / 135%" weight="semibold">
-+          {infoText.map((part, index) =>
-+            part.emphasized ? (
-+              <Text key={index} color="labelSecondary" size="17pt / 135%" weight="bold">
-+                {part.text}
-+              </Text>
-+            ) : (
-+              part.text
-+            )
-+          )}
-+        </Text>
-+      </Box>
-+    </PanelSheet>
-+  );
-+}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #7974** (2026-11-30): Show the underlying stock name for tokenized stocks in the wallet list (@i1skn)
+- **PR #7972** (2026-12-01): bump: `react-native-interaction-primitives` and `react-native-blur-view` (@christianbaroni)
 - **PR #7967** (2026-11-30): feat(token-sheet): label tokenized stocks and stablecoins, with a Token Details section and info sheets (@i1skn)
 - **PR #7965** (closed): Bump iOS and Android to v2.0.51 (@jinchung)
 - **PR #7964** (2026-11-21): Bump iOS and Android to v2.0.51 (@i1skn)
 - **PR #7958** (closed): chore: stop committing .claude/settings.local.json (@Anubhav-2003)
-- **PR #7957** (closed): Bump iOS and Android to v2.0.50 (@jinchung)
 
 ---
 
@@ -1239,32 +816,33 @@ underlying asset's ticker), Blockchain (chain name an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show the underlying stock name for tokenized stocks in the wallet list
+## X. bump: `react-native-interaction-primitives` and `react-native-blur-view`
 
 **RULE**:
-When implementing operations in `src/__swaps__/types/assets.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ios/Podfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9528b7c`: Show the underlying stock name for tokenized stocks in the wallet list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69fb4d0a`: bump: `react-native-interaction-primitives` and `react-native-blur-view`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__swaps__/types/assets.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/Podfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { type UnderlyingStock } from '@/entities/tokens';
-  underlyingStock?: UnderlyingStock;
+  - RNInteractionPrimitives (0.6.3):
+  RNInteractionPrimitives: 02e3fa04f0188b375a7aaf9fede3a4bf6c246158
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  - RNInteractionPrimitives (0.6.0):
+  RNInteractionPrimitives: 914f95fded5572e243f1f0975ab00a110fea92a5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9528b7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69fb4d0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15434,3 +15434,6 @@
 | `CYCLE-20261202-SX1H` | `2026-12-02T19:02:06.917Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11825` | Yes (`ed3c419a...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:02:41.375Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-9ECC0212` [Domain K] | Yes (`ff1b8edc...`) |
 | `CYCLE-20261202-7W2J` | `2026-12-02T19:13:45.499Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11826` | Yes (`96ec34e8...`) |
+| `CYCLE-20261202-LVAP` | `2026-12-02T19:24:37.681Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11827` | Yes (`c568bc5f...`) |
+| `CYCLE-20261202-LYL8` | `2026-12-02T19:24:41.948Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11828` | Yes (`31de0326...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:25:27.723Z` | `rainbow-me-rainbow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FEEF566B` [Domain H] | Yes (`ee82d5d0...`) |

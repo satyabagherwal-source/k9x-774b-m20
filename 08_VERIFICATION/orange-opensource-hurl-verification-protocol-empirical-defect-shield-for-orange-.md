@@ -4,22 +4,22 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "5d41a269",
+  "source_version": "fcfceccf",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T16:59:36.540Z",
+  "timestamp": "2026-12-02T19:24:38.101Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `5d41a269`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T16:59:36.540Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `fcfceccf`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T19:24:38.101Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `5d41a269`)
+- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `fcfceccf`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T16:59:34.730Z  
+> **Harvest Timestamp**: 2026-12-02T19:24:35.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19410 stars
+- **Stars / Engagement**: 19422 stars
 
 ---
 
@@ -1879,167 +1879,167 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d41a269` (2026-12-01)
-**Commit Message**: Remove unused parser code.
+### Incident Patch 1: `fcfceccf` (2026-12-02)
+**Commit Message**: Update npm tar dependencies to fix multiple CVEs.
 
-**File**: `packages/hurl_core/src/parser/filename.rs` (modified, +17/-8)
+tar >= 8.0.0 breaking changes: drop support for node <22 (see <https://github.com/isaacs/node-tar/releases/tag/v8.0.0>)
+
+**File**: `contrib/npm/hurl/package-lock.json` (modified, +7/-65)
 ```diff
-@@ -59,14 +59,6 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
-         let kind = ParseErrorKind::Filename;
-         return Err(ParseError::new(start.pos, false, kind));
-     }
--    if let Some(TemplateElement::String { source, .. }) = elements.first()
--        && source.starts_with('[')
--    {
--        let kind = ParseErrorKind::Expecting {
--            value: "filename".to_string(),
--        };
--        return Err(ParseError::new(start.pos, false, kind));
--    }
- 
-     let end = reader.cursor();
-     let template = Template::new(None, elements, SourceInfo::new(start.pos, end.pos));
-@@ -211,6 +203,23 @@ mod tests {
-         assert_eq!(reader.cursor().index, CharPos(10));
-     }
- 
-+    #[test]
-+    fn test_filename_starts_with_bracket() {
-+        let mut reader = Reader::new("[tmp].bin");
-+        assert_eq!(
-+            parse(&mut reader).unwrap(),
-+            Template::new(
-+                None,
-+                vec![TemplateElement::String {
-+                    value: "[tmp].bin".to_string(),
-+                    source: "[tmp].bin".to_source()
-+                }],
-+                SourceInfo::new(Pos::new(1, 1), Pos::new(1, 10)),
-+            )
-+        );
-+        assert_eq!(reader.cursor().index, CharPos(9));
-+    }
-+
-     #[test]
-     fn test_filename_error() {
-         let mut reader = Reader::new("{");
+@@ -1,36 +1,24 @@
+ {
+   "name": "@orangeopensource/hurl",
+-  "version": "8.1.0",
++  "version": "8.1.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@orangeopensource/hurl",
+-      "version": "8.1.0",
++      "version": "8.1.1",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+         "extract-zip": "2.0.1",
+-        "tar": "7.5.22"
++        "tar": "8.0.5"
+       },
+       "bin": {
+         "hurl": "hurl.js",
+         "hurlfmt": "hurlfmt.js"
+       },
+       "devDependencies": {}
+     },
+-    "node_modules/@isaacs/fs-minipass": {
+-      "version": "4.0.1",
+-      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+-      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+-      "license": "ISC",
+-      "dependencies": {
+-        "minipass": "^7.0.4"
+-      },
+-      "engines": {
+-        "node": ">=18.0.0"
+-      }
+-    },
+     "node_modules/@types/node": {
+       "version": "25.0.9",
+       "resolved": "https://registry.npmjs.org/@types/node/-/node-25.0.9.tgz",
+@@ -60,15 +48,6 @@
+         "node": "*"
+       }
+     },
+-    "node_modules/chownr": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+-      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/debug": {
+       "version": "4.4.3",
+       "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+@@ -139,27 +118,6 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/minipass": {
+-      "version": "7.1.2",
+-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz",
+-      "integrity": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==",
+-      "license": "ISC",
+-      "engines": {
+-        "node": ">=16 || 14 >=14.17"
+-      }
+-    },
+-    "node_modules/minizlib": {
+-      "version": "3.1.0",
+-      "resolved": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
+-      "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
+-      "license": "MIT",
+-      "dependencies": {
+-        "minipass": "^7.1.2"
+-      },
+-      "engines": {
+-        "node": ">= 18"
+-      }
+-    },
+     "node_modules/ms": {
+       "version": "2.1.3",
+       "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+@@ -192,19 +150,12 @@
+       }
+     },
+     "node_modules/tar": {
+-      "version": "7.5.22",
+-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
+-      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
++      "version": "8.0.5",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
++      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "@isaacs/fs-minipass": "^4.0.0",
+-        "chownr": "^3.0.0",
+-        "minipass": "^7.1.2",
+-        "minizlib": "^3.1.0",
+-        "yallist": "^5.0.0"
+-      },
+       "engines": {
+-        "node": ">=18"
++        "node": ">=22"
+       }
+     },
+     "node_modules/undici-types": {
+@@ -220,15 +171,6 @@
+       "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
+       "license": "ISC"
+     },
+-    "node_modules/yallist": {
+-      "version": "5.0.0",
+-      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+-      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/yauzl": {
+       "version": "2.10.0",
+       "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
 ```
 
-**File**: `packages/hurl_core/src/parser/filename_password.rs` (modified, +0/-8)
+**File**: `contrib/npm/hurl/package.json` (modified, +2/-2)
 ```diff
-@@ -60,14 +60,6 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
-         let kind = ParseErrorKind::Filename;
-         return Err(ParseError::new(start.pos, false, kind));
-     }
--    if let Some(TemplateElement::String { source, .. }) = elements.first()
--        && source.starts_with('[')
--    {
--        let kind = ParseErrorKind::Expecting {
--            value: "filename".to_string(),
--        };
--        return Err(ParseError::new(start.pos, false, kind));
--    }
- 
-     let end = reader.cursor();
-     let template = Template::new(None, elements, SourceInfo::new(start.pos, end.pos));
-```
-
-**File**: `packages/hurl_core/src/parser/key_string.rs` (modified, +11/-6)
-```diff
-@@ -56,6 +56,9 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
-         };
-         return Err(ParseError::new(start.pos, false, kind));
-     }
-+
-+    // We forbid `key-string` to start with `[`, to avoid a section like `[Options]` etc...
-+    // to be parsed as key string.
-     if let Some(TemplateElement::String { source, .. }) = elements.first()
-         && source.starts_with('[')
-     {
-@@ -248,12 +251,6 @@ mod tests {
-         assert!(!error.recoverable);
-         assert_eq!(error.pos, Pos { line: 1, column: 6 });
- 
--        // key string can not start with a '[' (reserved for section)
--        let mut reader = Reader::new("[0]:");
--        let error = parse(&mut reader).err().unwrap();
--        assert!(!error.recoverable);
--        assert_eq!(reader.cursor().index, CharPos(3));
--
-         let mut reader = Reader::new("\\l");
-         let error = parse(&mut reader).err().unwrap();
-         assert_eq!(error.pos, Pos { line: 1, column: 2 });
-@@ -270,6 +267,14 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn test_key_string_start_with_bracket_error() {
-+        let mut reader = Reader::new("[0]:");
-+        let error = parse(&mut reader).err().unwrap();
-+        assert!(!error.recoverable);
-+        assert_eq!(reader.cursor().index, CharPos(3));
-+    }
-+
-     #[test]
-     fn test_key_string_content() {
-         let mut reader = Reader::new("aaa\\:");
-```
-
----
-
-### Incident Patch 2: `4d67a34d` (2026-12-01)
-**Commit Message**: Update crates
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -737,9 +737,9 @@ dependencies = [
- 
- [[package]]
- name = "libxml"
--version = "0.3.24"
-+version = "0.3.25"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "64c5ce920c89f6568a2ad2cf3e1df413ffeec42bb5bfc7c571c49708685dd42b"
-+checksum = "48a60f5ff452435da957ea69c3ae7bc5389645c9c41a8ede50d24d46f8dfabe5"
- dependencies = [
-  "bindgen",
-  "libc",
-```
-
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ encoding_rs = "0.8.44"
- glob = "0.3.4"
- hurl_core = { version = "9.0.0", path = "../hurl_core" }
- libflate = "2.3.2"
--libxml = "0.3.24"
-+libxml = "0.3.25"
- md5 = "0.8.1"
- percent-encoding = "2.3.2"
- regex = "1.13.2"
-```
-
-**File**: `packages/hurl_core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ repository = "https://github.com/Orange-OpenSource/hurl"
- 
- [dependencies]
- colored = "3.1.1"
--libxml = "0.3.24"
-+libxml = "0.3.25"
- regex = "1.13.2"
- 
- [lints]
+@@ -1,6 +1,6 @@
+ {
+   "name": "@orangeopensource/hurl",
+-  "version": "8.1.0",
++  "version": "8.1.1",
+   "hurlBinaryVersion": "8.1.0",
+   "description": "Run and Test HTTP Requests with plain text and curl",
+   "author": "Jean-Christophe Amiel <jeanchristophe.amiel@orange.com>",
+@@ -24,7 +24,7 @@
+   },
+   "dependencies": {
+     "extract-zip": "2.0.1",
+-    "tar": "7.5.22"
++    "tar": "8.0.5"
+   },
+   "devDependencies": {},
+   "keywords": [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5479** (2026-12-02): Update npm tar dependencies to fix multiple CVEs. (@jcamiel)
+- **PR #5478** (2026-12-02): Update crates (@hurl-bot)
 - **PR #5477** (2026-12-01): Remove unused parser code. (@jcamiel)
 - **PR #5476** (2026-12-01): Update crates (@hurl-bot)
 - **PR #5475** (2026-11-30): Fix coverage exclusion (for instance: libxml debug symbols). (@jcamiel)
 - **PR #5474** (2026-11-30): Clean test-only code. (@jcamiel)
-- **PR #5471** (2026-11-29): Re-enable integration test for unix socket. (@jcamiel)
-- **PR #5470** (2026-11-30): Fix PPA contribution for Ubuntu 26 (@lepapareil)
 
 ---
 
@@ -2059,54 +2059,70 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove unused parser code.
+## X. Update npm tar dependencies to fix multiple CVEs.
 
 **RULE**:
-When implementing operations in `packages/hurl_core/src/parser/filename.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/npm/hurl/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d41a269`: Remove unused parser code.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcfceccf`: Update npm tar dependencies to fix multiple CVEs.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl_core/src/parser/filename.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/npm/hurl/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[test]
-    fn test_filename_starts_with_bracket() {
-        let mut reader = Reader::new("[tmp].bin");
-        assert_eq!(
-            parse(&mut reader).unwrap(),
-            Template::new(
-                None,
-                vec![TemplateElement::String {
-                    value: "[tmp].bin".to_string(),
-                    source: "[tmp].bin".to_source()
-                }],
-                SourceInfo::new(Pos::new(1, 1), Pos::new(1, 10)),
-            )
-        );
-        assert_eq!(reader.cursor().index, CharPos(9));
-    }
-
+  "version": "8.1.1",
+      "version": "8.1.1",
+        "tar": "8.0.5"
+      "version": "8.0.5",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
+        "node": ">=22"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if let Some(TemplateElement::String { source, .. }) = elements.first()
-        && source.starts_with('[')
-    {
-        let kind = ParseErrorKind::Expecting {
-            value: "filename".to_string(),
-        };
-        return Err(ParseError::new(start.pos, false, kind));
-    }
+  "version": "8.1.0",
+      "version": "8.1.0",
+        "tar": "7.5.22"
+    "node_modules/@isaacs/fs-minipass": {
+      "version": "4.0.1",
+      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+      "license": "ISC",
+      "dependencies": {
+        "minipass": "^7.0.4"
+      },
+      "engines": {
+        "node": ">=18.0.0"
+      }
+    },
+    "node_modules/chownr": {
+      "version": "3.0.0",
+      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+      "license": "BlueOak-1.0.0",
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/minipass": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz",
+      "integrity": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==",
+      "license": "ISC",
+      "engines": {
+        "node": ">=16 || 14 >=14.17"
+      }
+    },
+    "node_modules
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d41a269` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcfceccf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

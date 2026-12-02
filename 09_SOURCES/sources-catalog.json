@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "5d41a269",
+    "sourceVersion": "fcfceccf",
     "license": "Apache-2.0",
-    "contentHash": "6fd9b601654955b5227b32c77e03af5cadfe8bc3cec68ed7723485048345874e",
-    "lastHarvestedAt": "2026-12-01T16:59:36.225Z",
+    "contentHash": "c568bc5f6f6d693de15daf8081ac144102fd2b3736f1fbcccddb824df46e36a5",
+    "lastHarvestedAt": "2026-12-02T19:24:37.687Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "f9528b7c",
+    "sourceVersion": "69fb4d0a",
     "license": "GPL-3.0",
-    "contentHash": "28763e6dfd179bedffeae86bd174e2481c6d36e7b61f8f2b156888c28245ae3f",
-    "lastHarvestedAt": "2026-12-01T09:17:34.464Z",
+    "contentHash": "31de0326918848219349ba10adc33f1da2fa7901434013827fca36bbb258543b",
+    "lastHarvestedAt": "2026-12-02T19:24:41.953Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {

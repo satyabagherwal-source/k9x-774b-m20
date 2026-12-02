@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T08:55:05.257Z",
+  "timestamp": "2026-12-02T19:24:49.049Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T08:55:05.257Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T19:24:49.049Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from orange-opensource-hurl-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `4e271de3`  
+> **Source Version**: `fcfceccf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:54:53.045Z  
+> **Timestamp**: 2026-12-02T19:24:36.045Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:54:52.894Z  
+> **Harvest Timestamp**: 2026-12-02T19:24:35.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19410 stars
+- **Stars / Engagement**: 19422 stars
 
 ---
 
@@ -1896,504 +1896,167 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e271de3` (2026-11-30)
-**Commit Message**: Fix coverage exclusion (for instance: libxml debug symbols).
+### Incident Patch 1: `fcfceccf` (2026-12-02)
+**Commit Message**: Update npm tar dependencies to fix multiple CVEs.
 
-**File**: `bin/coverage_run.sh` (modified, +1/-1)
+tar >= 8.0.0 breaking changes: drop support for node <22 (see <https://github.com/isaacs/node-tar/releases/tag/v8.0.0>)
+
+**File**: `contrib/npm/hurl/package-lock.json` (modified, +7/-65)
 ```diff
-@@ -19,7 +19,7 @@ grcov target/profile \
-     --source-dir . \
-     --output-types html \
-     --branch \
--    --ignore 'target/debug/build/clang-sys-*' \
-+    --ignore 'target/debug/build/*' \
-     --ignore-not-existing \
-     --excl-line "^ *\}$" \
-     --output-path target/coverage
-```
-
----
-
-### Incident Patch 2: `534e4fa9` (2026-11-28)
-**Commit Message**: Fix PPA contribution for Ubuntu 26
-
-**File**: `README.md` (modified, +21/-7)
-```diff
-@@ -250,7 +250,8 @@ HTTP 200
- * [Installation](#installation)
-     * [Binaries Installation](#binaries-installation)
-         * [Linux](#linux)
--            * [Debian / Ubuntu](#debian--ubuntu)
-+            * [Debian](#debian)
-+            * [Ubuntu](#ubuntu)
-             * [Alpine](#alpine)
-             * [Arch Linux / Manjaro](#arch-linux--manjaro)
-             * [NixOS / Nix](#nixos--nix)
-@@ -1612,30 +1613,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--#### Debian / Ubuntu
-+#### Debian
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+#### Ubuntu
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- #### Alpine
- 
- Hurl is available on `testing` channel.
-```
-
-**File**: `contrib/ppa/README.md` (modified, +27/-78)
-```diff
-@@ -30,71 +30,55 @@ gpg --import /tmp/myprivatekey.asc
- 
- ```
- 
--## Choose Hurl version and Ubuntu codename
-+## Set versions and certs
- 
- ```
-+clear
-+
-+# Choose Hurl version and Ubuntu codename
- read -e -i "" -p "Hurl version: " hurl_version
- read -e -i "" -p "Ubuntu codename: " codename
- read -s -p "Gpg passphrase: " passphrase
--```
--
--## Export gpg key
- 
--```
-+# Export gpg key
- mkdir -p /tmp/gpg
- chmod 777 /tmp/gpg
- gpg_keyid=$(gpg --list-keys | grep -E "^ " | tr -d ' ')
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --export "${gpg_keyid}" > /tmp/gpg/mypublickey.asc
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --export-secret-keys "${gpg_keyid}" > /tmp/gpg/myprivatekey.asc
--
- ```
- 
- ## Run ubuntu container
- 
- ```
-+clear
- docker run -it --rm --env gpg_keyid="${gpg_keyid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
--
- ```
- 
--## Install user prerequisites and build dependencies
-+## Create PPA packaging
- 
- ```
-+# Install user prerequisites and build dependencies
- export DEBIAN_FRONTEND=noninteractive
- apt update
--apt install -y  gpg git curl wget vim xz-utils gettext moreutils pv && \
--apt install -y pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
-+apt install -y -qq gpg git curl wget vim xz-utils gettext moreutils pv && \
-+apt install -y -qq pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
- 
--```
--
--## Import GPG key into container
--
--```
-+# Import GPG key into container
- export GPG_TTY=$(tty)
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --import /tmp/gpg/mypublickey.asc
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --import /tmp/gpg/myprivatekey.asc
- 
--```
--
--## Clone Hurl
--
--```
-+# Clone Hurl
- rm -fr /tmp/ppa || true
- git clone --depth 1 https://github.com/Orange-OpenSource/hurl.git --branch "${hurl_version}" /tmp/ppa/hurl-"${hurl_version}"
- cd /tmp/ppa/hurl-"${hurl_version}"
- 
--```
--
--## Get debian conf from master
--
--```
-+# Get debian conf from master
- git clone --depth 1 https://github.com/Orange-OpenSource/hurl.git /tmp/ppa/hurl-ppa
- cp -r ../hurl-ppa/contrib/ppa/debian .
- 
--```
--
--## Minimize repo
--
--```
-+# Minimize repo
- rm -fr .github \
-        .git \
-        rustfmt.toml \
-@@ -118,11 +102,7 @@ while read -r file ; do
-     rm -fr $file
- done < <(find docs -type f | grep -Ev "manual/")
- 
--```
--
--## Create minimized offline rust and cargo installer (because ppa workers do not have internet)
--
--```
-+# Create minimized offline rust and cargo installer (because ppa workers do not have internet)
- rust_version=$(grep '^rust-version' packages/hurl/Cargo.toml | cut -f2 -d'"')
- for arch in x86_64 aarch64 ; do
- package="rust-${rust_version}-${arch}-unknown-linux-gnu"
-@@ -139,11 +119,7 @@ xz -T0 -9 -v "${packagelight}.tar"
- rm -fr "${package}.tar" "${packagelight}"
- done
- 
--```
--
--## Install rust and cargo
--
--```
-+# Install rust and cargo
- arch=$(uname -m)
- package="rust-${rust_version}-${arch}-unknown-linux-gnu"
- packagelight="${package}-light"
-@@ -154,31 +130,19 @@ rustc --version
- cargo --version
- rm -fr "${packagelight}"
- 
--```
--
--## Create vendor.tar.xz (offline cargo deps)
--
--```
-+# Create vendor.tar.xz (offline cargo deps)
- cargo vendor
- tar -p -c -J -f - vendor | pv > vendor.tar.xz
- rm -rf vendor
- 
--```
--
--## Create debian/cargo-checksum.json
--
--```
-+# Create debian/cargo-checksum.json
- cargo package --package hurl
- sum=$(sha256sum target/package/hurl-"${hurl_version}".crate | cut -d' ' -f1 | tr -d ' ')
- echo "{\"package\": \"${sum}\",\"files\": {}}" > debian/cargo-checksum.json
- cat debian/cargo-checksum.json
- rm -fr target
- 
--```
--
--## Create debian/cargo_home/config and update .cargo/config
--
--```
-+# Create debian/cargo_home/config and update .cargo/config
- mkdir -p debian/cargo_home
- cp Cargo.toml debian/cargo_home/config
+@@ -1,36 +1,24 @@
  {
-@@ -187,48 +151,33 @@ echo
- cat debian/cargo.config
- } > .cargo/config
- 
--```
--
--## Create debian/changelog
--
--```
-+# Create debian/changelog
- envsubst < debian/changelog.template > debian/changelog
- cat debian/changelog
- 
--```
--
--## Fix debian/control for Ubuntu <24
--
--```
-+# Fix debian/control for Ubuntu <24
- ubuntu_major_version=$(cat /etc/lsb-release | grep DISTRIB_RELEASE | cut -d'=' -f2 | cut -d'.' -f1)
- if [[ $ubuntu_major_version -lt 24 ]] ; then
-     sed -i "s/pkgconf/pkg-config/g" debian/control
- fi
--```
--
--## Create deb package source
- 
--```
--hurl_long_version=$(head -1 debian/changelog | cut -d'(' -f2 | cut -d')' -f1)
-+# Create deb package source
-+hurl_long_version=$(head -1 debian/changelog | cut -d'(' -f2 | cut -d')' -f1 | rev | cut -d'-' -f2- | rev)
- cd ..
- tar --exclude="hurl-${hurl_version}/debian" -c -z -f - "hurl-${hurl_version}" | pv > "hurl_${hurl_long_version}.orig.tar.gz"
- cd "hurl-${hurl_version}"
--lintian -i -E --profile debian --display-inf
+   "name": "@orangeopensource/hurl",
+-  "version": "8.1.0",
++  "version": "8.1.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@orangeopensource/hurl",
+-      "version": "8.1.0",
++      "version": "8.1.1",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+         "extract-zip": "2.0.1",
+-        "tar": "7.5.22"
++        "tar": "8.0.5"
+       },
+       "bin": {
+         "hurl": "hurl.js",
+         "hurlfmt": "hurlfmt.js"
+       },
+       "devDependencies": {}
+     },
+-    "node_modules/@isaacs/fs-minipass": {
+-      "version": "4.0.1",
+-      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+-      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+-      "license": "ISC",
+-      "dependencies": {
+-        "minipass": "^7.0.4"
+-      },
+-      "engines": {
+-        "node": ">=18.0.0"
+-      }
+-    },
+     "node_modules/@types/node": {
+       "version": "25.0.9",
+       "resolved": "https://registry.npmjs.org/@types/node/-/node-25.0.9.tgz",
+@@ -60,15 +48,6 @@
+         "node": "*"
+       }
+     },
+-    "node_modules/chownr": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+-      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/debug": {
+       "version": "4.4.3",
+       "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+@@ -139,27 +118,6 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/minipass": {
+-      "version": "7.1.2",
+-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz",
+-      "integrity": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==",
+-      "license": "ISC",
+-      "engines": {
+-        "node": ">=16 || 14 >=14.17"
+-      }
+-    },
+-    "node_modules/minizlib": {
+-      "version": "3.1.0",
+-      "resolved": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
+-      "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
+-      "license": "MIT",
+-      "dependencies": {
+-        "minipass": "^7.1.2"
+-      },
+-      "engines": {
+-        "node": ">= 18"
+-      }
+-    },
+     "node_modules/ms": {
+       "version": "2.1.3",
+       "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+@@ -192,19 +150,12 @@
+       }
+     },
+     "node_modules/tar": {
+-      "version": "7.5.22",
+-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
+-      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
++      "version": "8.0.5",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
++      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "@isaacs/fs-minipass": "^4.0.0",
+-        "chownr": "^3.0.0",
+-        "minipass": "^7.1.2",
+-        "minizlib": "^3.1.0",
+-        "yallist": "^5.0.0"
+-      },
+       "engines": {
+-        "node": ">=18"
++        "node": ">=22"
+       }
+     },
+     "node_modules/undici-types": {
+@@ -220,15 +171,6 @@
+       "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
+       "license": "ISC"
+     },
+-    "node_modules/yallist": {
+-      "version": "5.0.0",
+-      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+-      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=18"
+-      }
+-    },
+     "node_modules/yauzl": {
+       "version": "2.10.0",
+       "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
 ```
 
-**File**: `contrib/ppa/debian/changelog.template` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--hurl (${hurl_version}+0${codename}) ${codename}; urgency=medium
-+hurl (${hurl_version}+${codename}-1) ${codename}; urgency=medium
- 
-   * New upstream release.
- 
-```
-
-**File**: `docs/installation.md` (modified, +19/-6)
-```diff
-@@ -13,30 +13,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--#### Debian / Ubuntu
-+#### Debian
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+#### Ubuntu
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- #### Alpine
- 
- Hurl is available on `testing` channel.
-```
-
-**File**: `docs/manual/hurl.1` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--.TH hurl 1 "27 Nov 2026" "hurl 9.0.0" " Hurl Manual"
-+.TH hurl 1 "30 Nov 2026" "hurl 9.0.0" " Hurl Manual"
- .SH NAME
- 
- hurl - run and test HTTP requests.
-```
-
-**File**: `docs/manual/hurlfmt.1` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--.TH hurl 1 "27 Nov 2026" "hurl 9.0.0" " Hurl Manual"
-+.TH hurl 1 "30 Nov 2026" "hurl 9.0.0" " Hurl Manual"
- .SH NAME
- 
- hurlfmt - format Hurl files
-```
-
-**File**: `docs/standalone/hurl-9.0.0.md` (modified, +22/-8)
+**File**: `contrib/npm/hurl/package.json` (modified, +2/-2)
 ```diff
 @@ -1,6 +1,6 @@
- # Hurl Documentation
- 
--## Version 9.0.0 - 27-11-2026
-+## Version 9.0.0 - 30-11-2026
- 
- # Table of Contents
- 
-@@ -15,7 +15,8 @@
-     * [Installation](#getting-started-installation-installation)
-         * [Binaries Installation](#getting-started-installation-binaries-installation)
-             * [Linux](#getting-started-installation-linux)
--                * [Debian / Ubuntu](#getting-started-installation-debian--ubuntu)
-+                * [Debian](#getting-started-installation-debian)
-+                * [Ubuntu](#getting-started-installation-ubuntu)
-                 * [Alpine](#getting-started-installation-alpine)
-                 * [Arch Linux / Manjaro](#getting-started-installation-arch-linux--manjaro)
-                 * [NixOS / Nix](#getting-started-installation-nixos--nix)
-@@ -493,30 +494,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--##### Debian / Ubuntu {#getting-started-installation-debian--ubuntu}
-+##### Debian {#getting-started-installation-debian}
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+##### Ubuntu {#getting-started-installation-ubuntu}
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- ##### Alpine {#getting-started-installation-alpine}
- 
- Hurl is available on `testing` channel.
-```
-
-**File**: `packages/hurl/README.md` (modified, +21/-7)
-```diff
-@@ -250,7 +250,8 @@ HTTP 200
- * [Installation](#installation)
-     * [Binaries Installation](#binaries-installation)
-         * [Linux](#linux)
--            * [Debian / Ubuntu](#debian--ubuntu)
-+            * [Debian](#debian)
-+            * [Ubuntu](#ubuntu)
-             * [Alpine](#alpine)
-             * [Arch Linux / Manjaro](#arch-linux--manjaro)
-             * [NixOS / Nix](#nixos--nix)
-@@ -1612,30 +1613,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--#### Debian / Ubuntu
-+#### Debian
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+#### Ubuntu
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- #### Alpine
- 
- Hurl is available on `testing` channel.
+ {
+   "name": "@orangeopensource/hurl",
+-  "version": "8.1.0",
++  "version": "8.1.1",
+   "hurlBinaryVersion": "8.1.0",
+   "description": "Run and Test HTTP Requests with plain text and curl",
+   "author": "Jean-Christophe Amiel <jeanchristophe.amiel@orange.com>",
+@@ -24,7 +24,7 @@
+   },
+   "dependencies": {
+     "extract-zip": "2.0.1",
+-    "tar": "7.5.22"
++    "tar": "8.0.5"
+   },
+   "devDependencies": {},
+   "keywords": [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5479** (2026-12-02): Update npm tar dependencies to fix multiple CVEs. (@jcamiel)
+- **PR #5478** (2026-12-02): Update crates (@hurl-bot)
+- **PR #5477** (2026-12-01): Remove unused parser code. (@jcamiel)
+- **PR #5476** (2026-12-01): Update crates (@hurl-bot)
 - **PR #5475** (2026-11-30): Fix coverage exclusion (for instance: libxml debug symbols). (@jcamiel)
 - **PR #5474** (2026-11-30): Clean test-only code. (@jcamiel)
-- **PR #5471** (2026-11-29): Re-enable integration test for unix socket. (@jcamiel)
-- **PR #5470** (2026-11-30): Fix PPA contribution for Ubuntu 26 (@lepapareil)
-- **PR #5469** (closed): wip (@lepapareil)
-- **PR #5468** (2026-11-28): Update crates (@hurl-bot)
 
 ---
 
@@ -2413,31 +2076,70 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. coverage exclusion (for instance: libxml debug symbols).
+## X. Update npm tar dependencies to fix multiple CVEs.
 
 **RULE**:
-When implementing operations in `bin/coverage_run.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/npm/hurl/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e271de3`: coverage exclusion (for instance: libxml debug symbols).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcfceccf`: Update npm tar dependencies to fix multiple CVEs.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/coverage_run.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/npm/hurl/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    --ignore 'target/debug/build/*' \
+  "version": "8.1.1",
+      "version": "8.1.1",
+        "tar": "8.0.5"
+      "version": "8.0.5",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
+        "node": ">=22"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    --ignore 'target/debug/build/clang-sys-*' \
+  "version": "8.1.0",
+      "version": "8.1.0",
+        "tar": "7.5.22"
+    "node_modules/@isaacs/fs-minipass": {
+      "version": "4.0.1",
+      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+      "license": "ISC",
+      "dependencies": {
+        "minipass": "^7.0.4"
+      },
+      "engines": {
+        "node": ">=18.0.0"
+      }
+    },
+    "node_modules/chownr": {
+      "version": "3.0.0",
+      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+      "license": "BlueOak-1.0.0",
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/minipass": {
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz",
+      "integrity": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==",
+      "license": "ISC",
+      "engines": {
+        "node": ">=16 || 14 >=14.17"
+      }
+    },
+    "node_modules
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e271de3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcfceccf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

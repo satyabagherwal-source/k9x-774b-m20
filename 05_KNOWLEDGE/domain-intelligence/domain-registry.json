@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T19:13:54.806Z",
-  "total_records": 3174,
+  "last_updated": "2026-12-02T19:25:31.486Z",
+  "total_records": 3175,
   "domains": {
     "A": {
       "total": 30,
@@ -1932,7 +1932,7 @@
       ]
     },
     "H": {
-      "total": 772,
+      "total": 773,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2705,7 +2705,8 @@
         "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
         "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari",
         "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
+        "DOM-H-FEEF566B"
       ]
     },
     "I": {
@@ -9907,8 +9908,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0e7c22074daa7a41a1d00de3ef8e666c81488cda0a2a14c9168e87fd3bcbab91",
-      "created_at": "2026-12-02T19:13:54.806Z"
+      "content_hash": "9d205a3ea346256ff2cf57a2d54618b0eda48edeaecb6fc97a11c7afc5ebddc8",
+      "created_at": "2026-12-02T19:25:31.486Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -24078,8 +24079,8 @@
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "6e547b9cfbac35082acd288fc4a3b84b9a184f25f08af1e5ad8e2c1b8a744831",
-      "created_at": "2026-12-01T09:17:35.197Z"
+      "content_hash": "580cc338c1a2c05320e795e4bc6d7585ca1363b23bdb6ba2ec192609aca32d1a",
+      "created_at": "2026-12-02T19:24:42.619Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -24087,8 +24088,8 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-learnings-architecture-intelligence-rainbow-me-rainbow-learni.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "9f30abaccdfe67e6caab90823ddc46b4dda05ad63b8d56a9da1856fdf8c88e60",
-      "created_at": "2026-12-01T09:17:39.524Z"
+      "content_hash": "2f4e294fc8bfdbe722f9c80974bfc2d568960ff01e906bdba89b4284daee68b6",
+      "created_at": "2026-12-02T19:25:29.563Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants",
@@ -31133,8 +31134,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "dd2a5b7fc6ce112b7c3011560758a6e248738bdceee6eddbc553fae890cc8bc1",
-      "created_at": "2026-12-01T08:54:54.814Z"
+      "content_hash": "a7e30311626ee3db4ba2fdfba2bd21331a297eb162cca1612a32cdaab8e596c7",
+      "created_at": "2026-12-02T19:24:38.414Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31151,8 +31152,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "2e8b30e9dfddde757e8ec25f6527b946c0c272ab42065f27b6a1296bc7a9392c",
-      "created_at": "2026-12-01T08:55:05.627Z"
+      "content_hash": "18bab9c9fd60174517765f6fb8febb07becb88092b6851f1be61781ea4ea5b91",
+      "created_at": "2026-12-02T19:24:49.531Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -54581,6 +54582,48 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-02T19:02:41.332Z"
+    },
+    "DOM-H-FEEF566B": {
+      "record_id": "DOM-H-FEEF566B",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "bump: `react-native-interaction-primitives` and `react-native-blur-view`",
+      "content": "When implementing operations in `ios/Podfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "ee82d5d076abb19f31a8be9c654d16793a166d704871968aea671434953393a5",
+      "summary": "Prevents defects observed in production commit `69fb4d0a`: bump: `react-native-interaction-primitives` and `react-native-blur-view`. Unvalid -> When implementing operations in `ios/Podfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "provenance": {
+        "source_uri": "project://rainbow-me-rainbow/rainbow-me-rainbow-learnings.md",
+        "source_version": "69fb4d0a",
+        "observed_at": "2026-12-02T19:24:40.273Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rainbow-me-rainbow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of rainbow-me-rainbow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T19:25:27.668Z"
     }
   }
 }

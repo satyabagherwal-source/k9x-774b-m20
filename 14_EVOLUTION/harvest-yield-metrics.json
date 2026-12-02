@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T19:13:45.512Z",
-  "total_cycles_completed": 14628,
-  "total_learnings_persisted": 14628,
-  "total_rules_promoted": 12813,
+  "last_updated": "2026-12-02T19:24:41.960Z",
+  "total_cycles_completed": 14630,
+  "total_learnings_persisted": 14630,
+  "total_rules_promoted": 12815,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:52:55.451Z",
-      "repository": "zai-org/GLM-5.3",
-      "learningId": "learn-huggingface-zai-org-glm-5-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T03:53:06.167Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:53:11.272Z",
       "repository": "duckdb/duckdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T19:13:45.512Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T19:24:37.693Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T19:24:41.960Z",
+      "repository": "rainbow-me/rainbow",
+      "learningId": "learn-github-rainbow-me-rainbow",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
