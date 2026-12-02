@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-W9FD",
-    "timestamp": "2026-12-01T04:21:14.809Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "32be6baa92a9628d485d2405600892000993d0296cd7e6b5f56e6d291f265dd9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-7ZIS",
-    "timestamp": "2026-12-01T04:30:21.844Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "5bf3f2e72cc4617a928a7f838a029b7ce8a4bf06241b5bf492ff91a5aa62c656",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-85K6",
     "timestamp": "2026-12-01T04:30:29.670Z",
     "repository": "liftbridge-io/liftbridge",
@@ -7490,6 +7460,36 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-YH3E",
+    "timestamp": "2026-12-02T17:14:27.722Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "281a815e9adbce9b21db01d0a81638050e3cbf82ddaa6f5656eda7076c2f95f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-YM3Z",
+    "timestamp": "2026-12-02T17:14:34.223Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "549167c6649c26eaac92399f3113709eb6370a5937b604598dc501797a711298",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

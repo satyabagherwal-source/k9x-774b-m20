@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T17:04:52.040Z",
+  "last_updated": "2026-12-02T17:14:42.839Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T16:55:02.370Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-02T16:55:01.390Z",
+      "processed_at": "2026-12-02T17:14:41.587Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -988,7 +988,7 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-01T22:12:29.843Z",
+      "processed_at": "2026-12-02T17:14:38.086Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2473,9 +2473,9 @@
       "staged_for_review": 0
     },
     "helixdb-helix-db-learnings.md": {
-      "processed_at": "2026-12-01T20:54:53.835Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-02T17:14:39.900Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "lingyired-status-trio-learnings.md": {
       "processed_at": "2026-11-28T20:46:53.668Z",
@@ -4263,7 +4263,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6954,
+  "total_dossiers_evaluated": 6957,
   "total_canonical_promoted": 678,
-  "total_staged_for_review": 5203
+  "total_staged_for_review": 5206
 }

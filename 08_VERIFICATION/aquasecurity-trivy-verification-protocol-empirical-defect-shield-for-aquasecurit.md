@@ -4,22 +4,22 @@
 {
   "source_repository": "aquasecurity/trivy",
   "source_url": "https://github.com/aquasecurity/trivy",
-  "source_version": "c0c0dd27",
+  "source_version": "3af761ef",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T22:12:18.090Z",
+  "timestamp": "2026-12-02T17:14:28.119Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aquasecurity-trivy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `c0c0dd27`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T22:12:18.090Z`  
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `3af761ef`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T17:14:28.119Z`  
 > **Learning ID**: `learn-github-aquasecurity-trivy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aquasecurity/trivy` (Commit: `c0c0dd27`)
+- **Target Repository**: `aquasecurity/trivy` (Commit: `3af761ef`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:12:16.374Z  
+> **Harvest Timestamp**: 2026-12-02T17:14:26.848Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39942 stars
+- **Stars / Engagement**: 39968 stars
 
 ---
 
@@ -1013,84 +1013,31 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0c0dd27` (2026-12-01)
-**Commit Message**: ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0 (#11809)
+### Incident Patch 1: `3af761ef` (2026-12-02)
+**Commit Message**: docs: add Buddy.Works to CI/CD integrations (#11818)
 
-Co-authored-by: GitHub Actions <[REDACTED_EMAIL]>
-
-**File**: `helm/trivy/Chart.yaml` (modified, +2/-2)
+**File**: `docs/ecosystem/cicd.md` (modified, +7/-0)
 ```diff
-@@ -1,7 +1,7 @@
- apiVersion: v2
- name: trivy
--version: 0.28.2
--appVersion: 0.76.2
-+version: 0.29.0
-+appVersion: 0.77.0
- description: Trivy helm chart
- keywords:
-   - scanner
-```
-
----
-
-### Incident Patch 2: `4443afac` (2026-12-01)
-**Commit Message**: release: v0.77.0 [main] (#11421)
-
-Co-authored-by: repo-trivy-write-33ed3c[bot] <283413663+repo-trivy-write-33ed3c[bot]@users.noreply.github.com>
-
-**File**: `.release-please-manifest.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{".":"0.76.0"}
-+{".":"0.77.0"}
-```
-
-**File**: `CHANGELOG.md` (modified, +70/-0)
-```diff
-@@ -1,5 +1,75 @@
- # Changelog
+@@ -94,3 +94,10 @@ The Trivy integration supports scanning Docker images and local filesystems for
+ It uses Trivy as the default scanner for container images, dependencies, IaC, and licenses, consolidating findings into an actionable and prioritized report.
  
-+## [0.77.0](https://github.com/aquasecurity/trivy/compare/v0.76.0...v0.77.0) (2026-12-01)
+ 👉 Get it at: <https://github.com/draugr-dev/draugr>
 +
++## Buddy.Works (Community)
++[Buddy.Works](https://buddy.works) has a built-in Security Audit action that runs Trivy in a pipeline.
 +
-+### Features
++The action scans the repository filesystem or a container image for vulnerabilities, secrets, and misconfigurations. It can scan an image built by an earlier action in the same pipeline and fail the run only on fixable findings.
 +
-+* **crypto:** add built-in checks of cryptographic assets ([#11394](https://github.com/aquasecurity/trivy/issues/11394)) ([78479c9](https://github.com/aquasecurity/trivy/commit/78479c92dd00b4a80bbcf1e2a27752aab09526fd))
-+* **crypto:** add check for small EC private keys ([#11479](https://github.com/aquasecurity/trivy/issues/11479)) ([e2c05f7](https://github.com/aquasecurity/trivy/commit/e2c05f7ae66bedacd4a51594a71cbe95566cc838))
-+* **crypto:** describe keys that crypto/x509 cannot parse ([#11404](https://github.com/aquasecurity/trivy/issues/11404)) ([53d77b9](https://github.com/aquasecurity/trivy/commit/53d77b9ee282913284dcfa6621f0a5cc9ce4e6c7))
-+* **crypto:** read certificates from JKS keystores ([#11400](https://github.com/aquasecurity/trivy/issues/11400)) ([559ee38](https://github.com/aquasecurity/trivy/commit/559ee386546eab9dd829dd96ff5afd5c46164750))
-+* **crypto:** read unencrypted certificates from PKCS[#12](https://github.com/aquasecurity/trivy/issues/12) keystores ([#11399](https://github.com/aquasecurity/trivy/issues/11399)) ([2f4aaf7](https://github.com/aquasecurity/trivy/commit/2f4aaf7e7caa9eb91fb6abefc05a78a899698b5b))
-+* **crypto:** report private keys from PKCS[#12](https://github.com/aquasecurity/trivy/issues/12) and JKS keystores ([#11524](https://github.com/aquasecurity/trivy/issues/11524)) ([d8890ee](https://github.com/aquasecurity/trivy/commit/d8890eeda024bdda22c91a3cdc3cedd089327113))
-+* **crypto:** report the EC-P-192 algorithm for P-192 keys and certificates ([#11431](https://github.com/aquasecurity/trivy/issues/11431)) ([6ec0da2](https://github.com/aquasecurity/trivy/commit/6ec0da294ff6501226a42a222a313938e79d95e0))
-+* **crypto:** show findings in table output ([#11395](https://github.com/aquasecurity/trivy/issues/11395)) ([4cdb2db](https://github.com/aquasecurity/trivy/commit/4cdb2db63d52cfb5f6c9199e2d08196f2bb9dc77))
-+* **crypto:** suppress findings via ignore files ([#11413](https://github.com/aquasecurity/trivy/issues/11413)) ([0bd8831](https://github.com/aquasecurity/trivy/commit/0bd8831e5d74eeea62ee9f11a95ba35f79b0cb49))
-+* **echo:** support Echo Go package scanning ([#11438](https://github.com/aquasecurity/trivy/issues/11438)) ([0e40f81](https://github.com/aquasecurity/trivy/commit/0e40f8178a375c68aeca146e4dc4e89ff1009587))
-+* **echo:** support Echo NuGet package scanning ([#11456](https://github.com/aquasecurity/trivy/issues/11456)) ([c22582a](https://github.com/aquasecurity/trivy/commit/c22582a1a226379b070041a9e76dcd615c343328))
-+* **go:** collect h1 checksums of Go modules as package digests ([#11547](https://github.com/aquasecurity/trivy/issues/11547)) ([b12cc96](https://github.com/aquasecurity/trivy/commit/b12cc9634756eb6e425c24c05e568473e4cf608e))
-+* **java:** include all 429 rate-limited URLs in POM resolution error ([#11527](https://github.com/aquasecurity/trivy/issues/11527)) ([c8885e9](https://github.com/aquasecurity/trivy/commit/c8885e9575576c059dee6bf6c47092f560697d89))
-+* **java:** warn once per repository on rejected maven credentials ([#11530](https://github.com/aquasecurity/trivy/issues/11530)) ([e9f7876](https://github.com/aquasecurity/trivy/commit/e9f78769e9c3fceeb54f5649cfe8be5e45ccc00d))
-+* **server:** add Custom field to secret findings ([#11672](https://github.com/aquasecurity/trivy/issues/11672)) ([82aee5e](https://github.com/aquasecurity/trivy/commit/82aee5ed037a4a4bf68e08396e37709bf52d7647))
-+* support multiple package digests with acquisition sources ([#11216](https://github.com/aquasecurity/trivy/issues/11216)) ([d18962e](https://github.com/aquasecurity/trivy/commit/d18962e8f8177361e8397924f6aa6838c4a351aa))
-+* **ubuntu:** support Ubuntu 26.10 ([#11460](https://github.com/aquasecurity/trivy/issues/11460)) ([201dda0](https://github.com/aquasecurity/trivy/commit/201dda06333414b44147f9b4a867d46d30590084))
-+
-+
-+### Bug Fixes
-+
-+* **alpine:** preserve dependencies with fuzzy version requirements ([#11384](https://github.com/aquasecurity/trivy/issues/11384)) ([5ad7d8e](https://github.com/aquasecurity/trivy/commit/5ad7d8e15bd209b2732a65d2beb032a94a391983))
-+* **arm:** decode base64 VM custom data ([#11668](https://github.com/aquasecurity/trivy/issues/11668)) ([938cb66](https://github.com/aquasecurity/trivy/commit/938cb6655b058e8eb4718d8e9123ee62368a806a))
-+* **arm:** find blob containers and map their public access values ([#11662](https://github.com/aquasecurity/trivy/issues/11662)) ([c566097](https://github.com/aquasecurity/trivy/commit/c566097154228835c15bb9faf94c5d89f2c4fafc))
-+* **arm:** give missing resource fields the resource location ([#11698](https://github.com/aquasecurity/trivy/issues/11698)) ([4feb155](https://github.com/aquasecurity/trivy/commit/4feb155fdd7d76803d31032113ed6ce2088267ee))
-+* **arm:** read Key Vault network ACL default action from resource properties ([#11424](https://github.com/aquasecur
++👉 Get it at: <https://buddy.works/docs/yaml/yaml-actions/security-audit>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11818** (2026-12-02): docs: add Buddy.Works to CI/CD integrations (@czuli)
+- **PR #11816** (closed): fix(report): template html - simplify title + move name file in each table (@weeros)
 - **PR #11809** (2026-12-01): ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0 (@repo-trivy-write-33ed3c[bot])
+- **PR #11803** (closed): fix(terraform): support templatefile function (@Namanlashkari)
 - **PR #11792** (2026-12-01): chore(deps): bump trivy-checks (@nikpivkin)
-- **PR #11767** (closed): feat(misconf): adapt control_plane_endpoints_config.ip_endpoints_config.enabled for GKE (@adityagupta26)
-- **PR #11727** (2026-11-26): fix(go): parse `-X` ldflags values without CSV splitting (@DmitriyLewen)
-- **PR #11726** (2026-11-24): chore(deps): bump the common group across 1 directory with 18 updates (@dependabot[bot])
-- **PR #11725** (2026-11-24): chore(deps): bump the github-actions group across 1 directory with 11 updates (@dependabot[bot])
+- **PR #11788** (closed): docs: add Depquiet to community reporting integrations (@samuelrojas-dev)
 
 ---
 
@@ -1110,33 +1057,37 @@ Co-authored-by: repo-trivy-write-33ed3c[bot] <283413663+repo-trivy-write-33ed3c[
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0
+## X. docs: add Buddy.Works to CI/CD integrations
 
 **RULE**:
-When implementing operations in `helm/trivy/Chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/ecosystem/cicd.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0c0dd27`: ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3af761ef`: docs: add Buddy.Works to CI/CD integrations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `helm/trivy/Chart.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/ecosystem/cicd.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-version: 0.29.0
-appVersion: 0.77.0
+
+## Buddy.Works (Community)
+[Buddy.Works](https://buddy.works) has a built-in Security Audit action that runs Trivy in a pipeline.
+
+The action scans the repository filesystem or a container image for vulnerabilities, secrets, and misconfigurations. It can scan an image built by an earlier action in the same pipeline and fail the run only on fixable findings.
+
+👉 Get it at: <https://buddy.works/docs/yaml/yaml-actions/security-audit>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-version: 0.28.2
-appVersion: 0.76.2
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0c0dd27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3af761ef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

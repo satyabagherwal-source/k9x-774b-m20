@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T17:04:43.727Z",
+  "last_updated": "2026-12-02T17:14:34.237Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "7cd3820311ac65687ad9a3fcfcd22cad22caf305aaee516a1dbbffb1b3fcbf56",
-      "verified_at": "2026-12-01T20:54:14.331Z",
+      "content_hash": "549167c6649c26eaac92399f3113709eb6370a5937b604598dc501797a711298",
+      "verified_at": "2026-12-02T17:14:34.236Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:54:14.331Z"
+      "last_updated": "2026-12-02T17:14:34.236Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
-      "verified_at": "2026-12-01T22:12:17.782Z",
+      "content_hash": "281a815e9adbce9b21db01d0a81638050e3cbf82ddaa6f5656eda7076c2f95f2",
+      "verified_at": "2026-12-02T17:14:27.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:12:17.782Z"
+      "last_updated": "2026-12-02T17:14:27.791Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",

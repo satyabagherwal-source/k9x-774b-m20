@@ -15411,3 +15411,5 @@
 | `CYCLE-20261202-WRIM` | `2026-12-02T16:45:08.302Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11809` | Yes (`86a33bc4...`) |
 | `CYCLE-20261202-LOIZ` | `2026-12-02T17:04:30.827Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11810` | Yes (`c167db75...`) |
 | `CYCLE-20261202-LYGX` | `2026-12-02T17:04:43.713Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11811` | Yes (`8774a537...`) |
+| `CYCLE-20261202-YH3E` | `2026-12-02T17:14:27.722Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | Yes (`281a815e...`) |
+| `CYCLE-20261202-YM3Z` | `2026-12-02T17:14:34.223Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11812` | Yes (`549167c6...`) |

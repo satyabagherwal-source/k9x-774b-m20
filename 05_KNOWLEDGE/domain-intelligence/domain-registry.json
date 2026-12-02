@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T17:04:51.802Z",
-  "total_records": 3166,
+  "last_updated": "2026-12-02T17:14:42.354Z",
+  "total_records": 3168,
   "domains": {
     "A": {
       "total": 30,
@@ -1929,7 +1929,7 @@
       ]
     },
     "H": {
-      "total": 770,
+      "total": 772,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2700,7 +2700,9 @@
         "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants",
         "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
         "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari",
+        "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants"
       ]
     },
     "I": {
@@ -9899,8 +9901,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "dd37f8e18b4053485a5f10ab5270a445242f9871f1c0ebb26a39165055edf39d",
-      "created_at": "2026-12-02T16:55:01.962Z"
+      "content_hash": "557ee8c0d5437c44e7c26b1b05a2ee7b9636ee211eaec27313a76ccf5183342b",
+      "created_at": "2026-12-02T17:14:42.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18528,8 +18530,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "d04659c24968991e4a76adb4436843249c525276ec2ffe3d2a81411f0dc37724",
-      "created_at": "2026-12-01T22:12:18.347Z"
+      "content_hash": "2e3d736a86ff7acbee1a4605653ac445c3772e27c8824022757da12730717a5f",
+      "created_at": "2026-12-02T17:14:28.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -18555,8 +18557,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "aa97a799b4510950cf6d1c92217fa811467cae3bee77fbd1e62b0087cf41b546",
-      "created_at": "2026-12-01T22:12:35.178Z"
+      "content_hash": "c418799679cfd6d278a46566c9f4598dd00fe2fb9710c3328e48fed09eb53d64",
+      "created_at": "2026-12-02T17:14:39.339Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -54435,6 +54437,24 @@
       "repository": "risingwavelabs-risingwave-learnings",
       "content_hash": "aaa4d6c1320a435e76ab296d5223662a7008fa58b4b508ec334092d874fa9715",
       "created_at": "2026-12-02T16:35:39.581Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
+      "repository": "HelixDB/helix-db",
+      "content_hash": "cf8464f35903a34bf9ce2198feb78f383cc23145dac826e6ba1a94db0329b40e",
+      "created_at": "2026-12-02T17:14:34.837Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-learnings-technical-construction-intelligence-helixdb-helix-db-.md",
+      "repository": "helixdb-helix-db-learnings",
+      "content_hash": "200ca16401aac148f5799faf2a275bbe6d6318f6dfb4291ddf8347cf05084988",
+      "created_at": "2026-12-02T17:14:41.082Z"
     }
   }
 }

@@ -15444,3 +15444,5 @@ Every entry in this ledger must capture:
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `e0c55ecb` | Multi-dimensional audit evidence | 2026-12-02T16:45:08.307Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `b0087e8a` | Multi-dimensional audit evidence | 2026-12-02T17:04:30.833Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `09b9d9a4` | Multi-dimensional audit evidence | 2026-12-02T17:04:43.718Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `3af761ef` | Multi-dimensional audit evidence | 2026-12-02T17:14:27.726Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `77928381` | Multi-dimensional audit evidence | 2026-12-02T17:14:34.228Z |

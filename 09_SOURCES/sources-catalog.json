@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "fd063b15",
+    "sourceVersion": "77928381",
     "license": "Apache-2.0",
-    "contentHash": "7cd3820311ac65687ad9a3fcfcd22cad22caf305aaee516a1dbbffb1b3fcbf56",
-    "lastHarvestedAt": "2026-12-01T20:54:14.322Z",
+    "contentHash": "549167c6649c26eaac92399f3113709eb6370a5937b604598dc501797a711298",
+    "lastHarvestedAt": "2026-12-02T17:14:34.228Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "c0c0dd27",
+    "sourceVersion": "3af761ef",
     "license": "Apache-2.0",
-    "contentHash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
-    "lastHarvestedAt": "2026-12-01T22:12:17.773Z",
+    "contentHash": "281a815e9adbce9b21db01d0a81638050e3cbf82ddaa6f5656eda7076c2f95f2",
+    "lastHarvestedAt": "2026-12-02T17:14:27.726Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {
