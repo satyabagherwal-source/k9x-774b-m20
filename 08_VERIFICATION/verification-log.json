@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-ED70",
-    "timestamp": "2026-11-30T19:15:27.180Z",
-    "repository": "jialinyyzz/humanizer",
-    "learningId": "learn-huggingface-jialinyyzz-humanizer",
-    "contentHash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-EPN8",
-    "timestamp": "2026-11-30T19:15:43.316Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-QBYN",
-    "timestamp": "2026-11-30T19:24:45.455Z",
-    "repository": "ccore/Inkling-2-Mini-3D-Coder",
-    "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-    "contentHash": "2e48c776f9e4c6bfe255c3284eb8cf9c6531ac1af65f75545702969899dd09f9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-QDZN",
     "timestamp": "2026-11-30T19:24:48.083Z",
     "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -7490,6 +7445,51 @@
     "repository": "nginx/kubernetes-ingress",
     "learningId": "learn-github-nginx-kubernetes-ingress",
     "contentHash": "ee2e6ab4ce5e13af8d911fc4e65572ad7b1467dc25f2ec15aec637ac426bca78",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-XCT9",
+    "timestamp": "2026-12-02T05:33:45.117Z",
+    "repository": "Cactus-Compute/whistle",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "049535b52e64d92982b75ae1f817f4fb31621765ef2ed47f6a063696565d75f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-XEUL",
+    "timestamp": "2026-12-02T05:33:47.757Z",
+    "repository": "zvec-ai/zvec-grep",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "9bbd09e046b36b451dfdf230e1616a26d83cfc8418a08c29288aab936a217203",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-XOCD",
+    "timestamp": "2026-12-02T05:34:00.061Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "2237d88abc678a8634ba52aabe68c906d44d452be9151f50fe7a98bdcb033e7e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T05:24:33.199Z",
+  "last_updated": "2026-12-02T05:34:33.229Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92789,6 +92789,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1658B0-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-XF1T",
+      "directive_title": "stop failing a file for records that name nothing",
+      "source_repo": "zvec-ai/zvec-grep",
+      "source_commit": "92e9b797",
+      "staged_file": "11_INBOX/candidate-directives/CD-XF1T-stop-failing-a-file-for-records-that-name-nothing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-YDXD",
+      "directive_title": "Idle workers hand mimalloc's free pages back (lua,tls builds)",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YDXD-idle-workers-hand-mimalloc-s-free-pages-back-lua-tls-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-XRS1",
+      "directive_title": "index): stop failing a file for records that name nothing",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XRS1-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-F70E8C",
+      "directive_title": "Idle workers hand mimalloc's free pages back (lua,tls builds)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kividbio-kividb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F70E8C-idle-workers-hand-mimalloc-s-free-pages-.md",
       "staged_date": "2026-12-02"
     }
   ]

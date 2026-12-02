@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-02T01:41:18.165Z",
+  "updated_at": "2026-12-02T05:34:32.741Z",
   "statistics": {
-    "total_nodes": 676,
+    "total_nodes": 677,
     "total_edges": 264,
     "domain_distribution": {
       "D": 396,
       "M": 1,
-      "H": 140,
+      "H": 141,
       "J": 23,
       "K": 45,
       "L": 10,
@@ -15082,6 +15082,28 @@
       ],
       "created_at": "2026-12-02T01:41:18.165Z",
       "updated_at": "2026-12-02T01:41:18.165Z"
+    },
+    "DOM-H-918FF851": {
+      "id": "DOM-H-918FF851",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`no`: yes keeps when each key was last used and how often under every maxmemory-p",
+      "summary": "`yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTOR -> `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTOR",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--key-access-tracking <yes\\",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-02T05:34:32.741Z",
+      "updated_at": "2026-12-02T05:34:32.741Z"
     }
   },
   "edges": [

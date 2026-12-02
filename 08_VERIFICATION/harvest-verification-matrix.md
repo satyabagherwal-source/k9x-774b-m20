@@ -15255,3 +15255,7 @@
 | `CYCLE-20261202-4GBX` | `2026-12-02T05:11:16.653Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11708` | Yes (`47028e31...`) |
 | `CYCLE-20261202-L68M` | `2026-12-02T05:24:16.726Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`77015873...`) |
 | `CYCLE-20261202-LDH1` | `2026-12-02T05:24:26.101Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11709` | Yes (`ee2e6ab4...`) |
+| `CYCLE-20261202-XCT9` | `2026-12-02T05:33:45.117Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`049535b5...`) |
+| `CYCLE-20261202-XEUL` | `2026-12-02T05:33:47.757Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11710` | Yes (`9bbd09e0...`) |
+| `CYCLE-20261202-XOCD` | `2026-12-02T05:34:00.061Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11711` | Yes (`2237d88a...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T05:34:32.744Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-918FF851` [Domain H] | Yes (`2a011520...`) |

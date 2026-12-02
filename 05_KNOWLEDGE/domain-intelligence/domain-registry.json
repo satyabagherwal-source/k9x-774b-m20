@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T05:24:33.513Z",
-  "total_records": 3132,
+  "last_updated": "2026-12-02T05:34:33.473Z",
+  "total_records": 3135,
   "domains": {
     "A": {
       "total": 30,
@@ -1910,7 +1910,7 @@
       ]
     },
     "H": {
-      "total": 761,
+      "total": 762,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2672,11 +2672,12 @@
         "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria",
         "DOM-H-8DE659EC",
         "DOM-H-A21967DF",
-        "DOM-H-91A47097"
+        "DOM-H-91A47097",
+        "DOM-H-918FF851"
       ]
     },
     "I": {
-      "total": 185,
+      "total": 187,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2862,7 +2863,9 @@
         "domain_intelligence-content-information-intelligence-crate-crate-core-invariants",
         "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-core-invariants",
-        "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants",
+        "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants"
       ]
     },
     "J": {
@@ -18398,8 +18401,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-research-knowledge-intelligence-cactus-compute-whistle.md",
       "repository": "Cactus-Compute/whistle",
-      "content_hash": "743c9e68b5206098c5a1526538424050800c6164458aff0e8ff8e6a95ccabd9d",
-      "created_at": "2026-11-30T20:44:50.090Z"
+      "content_hash": "475525c1b1e5191466e30f85d056e0d3c124d1c8cee3070f089d8abb599ba668",
+      "created_at": "2026-12-02T05:33:45.374Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants",
@@ -18458,8 +18461,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-learnings-research-knowledge-intelligence-hf-cactus-co.md",
       "repository": "hf-cactus-compute-whistle-learnings",
-      "content_hash": "52680a675489d8bffee80d9d64886047e51ce5128cbf072d8aeca16dfe476530",
-      "created_at": "2026-11-30T20:45:08.603Z"
+      "content_hash": "70b37e590e89cde7d2ae55cbe1349d46ed1149fb424a616fbf17d57ea9fd7ebd",
+      "created_at": "2026-12-02T05:34:05.616Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -47679,8 +47682,8 @@
       "title": "Quality & Verification Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-quality-verification-intelligence-kividbio-kividb-core-invariant.md",
       "repository": "kividbio/kividb",
-      "content_hash": "360f16dec322b2a8bb6751991259ede2d772a50cc60796dbc3855a3784323fd3",
-      "created_at": "2026-11-29T23:30:59.546Z"
+      "content_hash": "12c017137267ef2d1e796bb93f7f18d7cde94c8231fe45674a6c42f2f334091a",
+      "created_at": "2026-12-02T05:34:00.567Z"
     },
     "DOM-D-D749CB6F": {
       "record_id": "DOM-D-D749CB6F",
@@ -47772,8 +47775,8 @@
       "title": "Quality & Verification Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-learnings-quality-verification-intelligence-kividbio-kividb-lear.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "1f3b012f215840a54bf4622eb3f53bc91ceca5c19d193ee7bb6fba02dad74f2c",
-      "created_at": "2026-11-29T23:31:03.727Z"
+      "content_hash": "34a3fb87e7048f15aeee280d6cdbd50a2692f6d56b24c5fe184d080b3d149dc8",
+      "created_at": "2026-12-02T05:34:33.473Z"
     },
     "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants",
@@ -53905,6 +53908,58 @@
       "repository": "tencent-tds-kuiklyui-learnings",
       "content_hash": "d229410a4b6c814d6e270ad529e3226f081d455a993cff045f31c3e9ac850f7d",
       "created_at": "2026-12-02T04:53:07.131Z"
+    },
+    "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: zvec-ai/zvec-grep Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-content-information-intelligence-zvec-ai-zvec-grep-core-invari.md",
+      "repository": "zvec-ai/zvec-grep",
+      "content_hash": "319a898e27e9518c271d1276f0c4a3dab9b34df83ccc9cbf2be8f05b32ca11b0",
+      "created_at": "2026-12-02T05:33:48.250Z"
+    },
+    "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "content_hash": "a2bb57a8c9bb26c78f11c20d952d121d0e8e231bc9d966d96a1fabc5d7b98eb8",
+      "created_at": "2026-12-02T05:34:04.729Z"
+    },
+    "DOM-H-918FF851": {
+      "record_id": "DOM-H-918FF851",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "`no`: yes keeps when each key was last used and how often under every maxmemory-p",
+      "content": "`yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTORE ... IDLETIME` work under `noeviction` as in Redis. It costs about 1.0 to 1.5% more instructions on a pipelined `GET` or `SET`, 0.5 to 1.5% unpipelined, and no memory. `no` records only under an LRU, LFU or LRM policy. Changeable with `CONFIG SET`",
+      "content_hash": "2a011520d5fcd37cdf47b6494e0c0af2c420154fbd17dbb4de78d6a7f3dce568",
+      "summary": "`yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTOR -> `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTOR",
+      "provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--key-access-tracking <yes\\",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kividbio-kividb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T05:34:32.702Z"
     }
   }
 }

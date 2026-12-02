@@ -15288,3 +15288,7 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `2f8fd729` | Multi-dimensional audit evidence | 2026-12-02T05:11:16.657Z |
 | `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-02T05:24:16.731Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `1a0ae63b` | Multi-dimensional audit evidence | 2026-12-02T05:24:26.106Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-02T05:33:45.122Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `92e9b797` | Multi-dimensional audit evidence | 2026-12-02T05:33:47.762Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `32ab9295` | Multi-dimensional audit evidence | 2026-12-02T05:34:00.067Z |
+| `learn-dom-h-918ff851` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-02T05:34:32.744Z |

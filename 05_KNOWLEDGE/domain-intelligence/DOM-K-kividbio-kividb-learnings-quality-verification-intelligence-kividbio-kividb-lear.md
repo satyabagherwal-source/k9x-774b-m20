@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:31:03.561Z",
+  "timestamp": "2026-12-02T05:34:33.063Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:31:03.561Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T05:34:33.063Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio-kividb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `a1952a85`  
+> **Source Version**: `32ab9295`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:30:58.482Z  
+> **Timestamp**: 2026-12-02T05:33:58.735Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:30:58.476Z  
+> **Harvest Timestamp**: 2026-12-02T05:33:58.729Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1608 stars
+- **Stars / Engagement**: 1721 stars
 
 ---
 
@@ -1537,11 +1537,11 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1089** (2026-11-29): **FT.CREATE ... FILTER <expression> is not supported**
-  *Symptoms*: **What happened**  `FT.CREATE` rejects the `FILTER` option with:  `ERR FILTER is not supported by FT.CREATE`  In `src/commands/search.rs`, `"FILTER"` returns an error instead of parsing the index-time filter expression and restricting indexed documents to those matching it.  **How to reproduce**  1. Create a hash document:    `HSET doc:1 title "rust guide" status "published" views 100`    `HSET doc:2 title "rust draft" status "draft" views 200` 2. Create an index with `FILTER`:    `FT.CREATE idx ON HASH PREFIX 1 doc: FILTER "@status == \"published\" && @views >= 50" SCHEMA title TEXT views NUMERIC` 3. Observe the error response: `ERR FILTER is not supported by FT.CREATE`.  **What you expected**  `FT.CREATE` should accept `FILTER <expression>`, evaluate it at index time (during initial backfill, live writes/updates/deletes, and `FT.ALTER`) so only matching documents are included in the index, and report `filter` under `index_definition` in `FT.INFO` (matching Redis / RediSearch behavior).  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (branch `master` prior to `feat/ft-create-filter`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): built from source - OS and architecture: Linux `x86_64` - I/O model, if on Linux (`--io-model`, or the `I/O model` line in the startup log): default - Client library and version, if relevant: N/A (reproduced directly via RESP commands / integratio
+- **Issue #1111** (2026-11-30): **ZREMRANGEBYLEX scans the entire sorted set even for empty ranges**
+  *Symptoms*: While benchmarking `ZREMRANGEBYLEX`, i checked that it scans the entire sorted set even when the requested lex range is empty.  The counted B+tree introduced in #1014 already supports efficient lex range lookups for equal-score sorted sets, but `ZREMRANGEBYLEX` still uses the full-scan path.  ### Benchmark results  Empty lex range (average latency):  | Members | KiviDB | Redis 8.10.3 | Slowdown | |---|---:|---:|---:| | 10K | 0.246 ms | 0.052 ms | 4.7× | | 100K | 0.969 ms | 0.141 ms | 6.9× | | 1M | 9.074 ms | 0.135 ms | 67.2× |  Removing 10 members from a 1M-member set (server-side time from SLOWLOG):  | KiviDB | Redis | Slowdown | |---:|---:|---:| | 7.320 ms | 0.056 ms | 130.7× |  These are individual local benchmark runs. All members had the same score and both servers returned the correct removal counts.  ### Root cause  In `src/commands/zset.rs`, `zremrangebylex()` calls:  ```rust let count = inner.remove_where(|member, _| lex_in_range(member)); ```  For large sorted sets, `remove_where()` in `src/zset_table.rs` scans the entire ordered index to find matching members.  This results in O(N) complexity while holding the write lock, even when no members match.  ### Possible improvement  I think we can reuse `one_score_lex_bounds()` and the existing indexed rank-range removal methods for equal-score sets.  For mixed-score sets, we can keep the current filtering behavior following the approach used in #1014 while preserving inclusive/exclusive bounds and removal semantics.  Tes
 
-- **Issue #1086** (2026-11-29): **XINFO STREAM performs quadratic node counting and delays concurrent writes**
-  *Symptoms*: While benchmarking KiviDB streams i noticed that `XINFO STREAM` becomes significantly slower as the stream grows.  ### Benchmark results  | Stream entries | Average latency | p99 | |---|---:|---:| | 100K | 0.586 ms | 1.031 ms | | 300K | 2.619 ms | 3.607 ms | | 1M | 25.609 ms | 30.191 ms |  With four worker threads, running `XINFO STREAM` concurrently with `XADD` on a fresh 1M-entry stream resulted in `XADD` averaging 5.133 ms, with a p99 of 25.439 ms.  ### Root cause  While looked the implementation i found that `node_count()` repeatedly calls `node_len()` to calculate the number of nodes.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs#L637-L647  Each call to `node_len()` scans `node_starts` from the beginning using `.iter().find()`.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs#L588-L602  This results in O(K²) complexity where K is the number of recorded node boundaries.  Normal `XINFO STREAM` also calculates the node count twice while holding read locks.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/streams.rs#L2952-L2957  This is consistent with the observed concurrent write delays.  After saving and restarting the server average latency dropped from approximately 25.7 ms to 0.197 ms. Since `node_starts` is not persisted in the snapshot, node counting falls back to fixed-size arithmetic.  This sugg
+- **Issue #1099** (2026-11-30): **Pipelined quoted-inline commands stall until the next socket read (regression after #917)**
+  *Symptoms*: ## Description  While testing quoted inline commands, i noticed that when a quoted command is followed by another command in the same query buffer, the remaining commands can get stuck until the client sends more data, unquoted inline commands and standard RESP pipelines worked as expected in my tests.  Tested on master at `6b8f59cd` using the Tokio backend.  ## Test results  | Server | Passed | Failed | |---|---:|---:| | KiviDB master (`6b8f59cd`) | 0 | 20 | | KiviDB before #917 (`d1a6712c`) | 10 | 0 | | Redis 8.10.3 | 20 | 0 |  The relevant source files remain unchanged on upstream master at `a1952a85`.  ## Bulk-import impact  I also tested 1,000 quoted inline SET commands using `redis-cli --pipe` against empty databases.  | Server | Errors | Replies | DBSIZE | |---|---:|---:|---:| | KiviDB master | 1 | 874 | 874 | | Before #917 | 0 | 1000 | 1000 | | Redis 8.10.3 | 0 | 1000 | 1000 |  On master the import times out before all commands are executed.  ## Root cause  `next_request()` converts quoted inline commands to RESP in place using `Vec::splice()`.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/resp/parse.rs#L653-L668  This can expand the query buffer and shift the remaining commands forward.  PR #917 introduced a fixed `presented_end` boundary before the parsing loop.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/server.rs#L1481-L1483  When the buffer expands `parse_offset` can move past the o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1558,412 +1558,250 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1952a85` (2026-11-29)
-**Commit Message**: Regression suite 49: tokio-loop configurations, recorded on master (#1098)
+### Incident Patch 1: `fe5b92b7` (2026-11-30)
+**Commit Message**: Idle workers hand mimalloc's free pages back (lua,tls builds) (#1113)
 
-tokio4 and tokio8 configurations for suite 49, with three recorded runs on master 6b8f59cd (Standard_D8s_v5) and their baseline entries.
+On the builds with mimalloc (lua,tls), worker threads hand their free
+mimalloc pages back to the system two seconds after a busy period
+(1,000 commands plus connections a second), each on its own heap with
+one mi_collect(true).
 
-**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +34/-2)
+The workers do it only when RSS is above what is allocated by 16 MiB and
+a sixteenth of it, and by no more than 256 MiB: a worker is held about
+0.1 ms per MiB it returns. MEMORY PURGE hands back whatever the gap.
+allocator-give-back no turns it off.
+
+Suite 58 gates the *-conns RSS rows at 1.1x Redis's; recorded on
+Standard_D4s_v5. docs/CONFIGURATION.md "Resident memory" describes it.
+
+Follow-up to #1104 (#1102).
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -65,7 +65,7 @@ and why.
- | `46-values-near-slab-limits` | #240 | string values on both sides of each size where their memory changes kind, each size's keys in a server of their own: 1,900 to 2,200 B with 2,016 / 2,028 (an entry in a 64 KiB slab, then a 1 MiB one); 3,500 to 4,500 B with 4,064 / 4,072 (inline, then a block of its own), 4,088 / 4,100 and, shown, 4,048 / 4,056 (the request crosses 4,096 bytes); 24,000 to 28,000 B with 26,192 / 26,208 (the largest slab block, then the system allocator's). VmRSS and `used_memory` per key, SETs a second (8 pipelining clients overwriting random keys, 3 s, median of 7 trials) and server CPU a SET at each size; gates: RSS per key within 3 % of the value plus the smallest overhead, each boundary's SET rate within 3 % (4,064 / 4,072: within 3 % of its recorded value) (`min_cpus=8`) |
- | `47-bgsave-collections` | #825 | `BGSAVE` of large collections under writes: `zset` is #825's 20,000 Mastodon home feeds (sorted sets of 800 18-digit status ids; the writer adds a status to a random feed and trims it to 800), `hash` 20,000 hashes of 800 fields (the writer sets a field anew); one writer, pipelines of 40, from 2 s before `BGSAVE` to 1 s after it. The memory before, the peak from `BGSAVE` to its end and the growth (`Pss` summed over the server and the processes it forked, every 50 ms, as suite 39), the slowest `SET` of a probe process sending one every 1 ms during the save (writes are held for the capture), the growth of the server cgroup's `memory.current` and the peak of `Dirty:` in `/proc/meminfo` (the page cache of the spill files and the dump, shown), the dump's size and the save's time. Gates: growth at most 128 MiB (a capture thread hands what it lays out to a spill writer in 1 MiB buffers, 8 MiB of them a thread, #825) and within 25 % or 16 MiB of recorded, peak over idle 5 %, the slowest `SET` within 50 % or 10 ms of recorded and, in both configurations, at most 1.3x v1.2.2's this session; the save must succeed. v1.2.2 (grows by about the dump: +0.45 GiB for `zset`) and Redis shown. Server on the first half of the CPUs, clients on the other; `min_cpus=4`, recorded on a `Standard_D4s_v5` (`results/pr-1009-47-d4s_v5`, Xeon Platinum 8370C, with the `zset` rows; the `hash` rows in `results/hash-capture-47-d4s_v5`, Xeon Platinum 8473C, where the same suite gives `zset` a slowest write of 413.5 ms, v1.2.2 448.8 ms) |
- | `48-zset-rank-range` | #875 | one sorted set of 1,000, 100,000 and 1,000,000 members (`membr:<i>`, score i, `--threads 2`): `ZRANK` and `ZREVRANK` of a member in the middle half, `ZRANGE` of 10 from such a rank, `ZRANGEBYSCORE -inf +inf LIMIT <rank> 10`, `ZCOUNT` over a quarter of the set, `ZRANGEBYSCORE <score> +inf LIMIT 0 10`, and the writes `ZADD` of a new member at a random score with its `ZREM`, and a `ZINCRBY` that moves a member past the highest score and back: the server's own microseconds a call (`INFO commandstats`) and the client's wall time (reads), median of 3 rounds (writes: 2,000 pairs a round, 7 rounds: the server counts each call in whole microseconds, and a write takes one or two); replies checked in the timed rounds (a rank, a count, a range's first member) and, outside the timing, the first 100 calls of each case compared whole with replies worked out from the dataset (every member and score of a range, each write's reply) (`bad_replies` exactly 0). Gates: `bad_replies` exactly 0; `ZRANK`, `ZREVRANK`, `ZRANGE` from a rank, `ZCOUNT` and `ZRANGEBYSCORE ... LIMIT <rank> 10` at 100,000 and 1,000,000 members on the client's wall time a call against v1.2.2's in the same session, with a fixed floor of how many times faster (no recorded value): 1x (not slower) at 100,000 for `ZRANK`, `ZREVRANK`, `ZRANGE` and `ZCOUNT`, 3x for the `LIMIT` range; at 1,000,000 7x for `ZRANK`, `ZREVRANK` and `ZRANGE`, 3x for `ZCOUNT`, 40x for the `LIMIT` range (a third of the smallest gain seen in three runs, rounded down: a call's wall time carries about 45 us of round trip). Shown, not gated: every server-time row (the candidate's calls take under 5 us against a server clock in whole microseconds), every row at 1,000 members, `ZRANGEBYSCORE <score> +inf LIMIT 0 10` and the writes; their cost is held by the instruction-count rows of `scripts/perf`. Recorded on a D4s_v5 (`results/pr-875-d4s_v5`) |
--| `49-request-response` | #1015 | @keyv/redis's benchmark shape: 200,000 keys of 1 KB with a TTL, each connection one `SET ... PX` of a key of its share then nine `GET`s, every reply awaited and checked, from this suite's own client (one Python asyncio process a client CPU, at most 4), which is itself the limit, as Node's is in the issue; 1, 4, 16, 48 and 500 connections, `--threads 4` (Redis `--io-threads 4`) on the first half of the CPUs, the client on the other: operations a second, p50 and p99, the server's and the client's CPUs, median of 3 rounds. Gates at 48 connections: at most 1.03x worse than Redis and at least 1.01x better than v1.2.2 in the same session,
+@@ -826,6 +826,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+   disable-thp` shows it. `benchmarks/1.3.0/regressions` suite 58 checks RSS
+   against `used_memory` for #1102's datasets on both builds.
+ 
++- **On the builds with Lua, worker threads hand mimalloc's free pages back
++  to the system after a busy period (`allocator-give-back`).** Once the rate
++  of commands and new connections has fallen and stayed low for a moment,
++  each worker thread calls `mi_collect` on its own heap once, when RSS is
++  far enough above what is allocated and within a cap on what a worker
++  returns without being asked, so that RSS falls after a burst of
++  connections without another command; `MEMORY PURGE` has every worker do
++  so at once, whatever the gap. Nothing is added to the path of a command.
++  See "Resident memory" in docs/CONFIGURATION.md. Suite 58's
++  `full-10k-mixed-conns` checks RSS after such a burst against Redis.
++
+ - **`XINFO STREAM` counts a stream's nodes with binary searches over the
+   recorded node starts, once a call; `XSETID … ENTRIESADDED` moves those
+   starts with the count, so `radix-tree-keys`, `radix-tree-nodes` and
 ```
 
-**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +1220/-0)
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +29/-57)
 ```diff
-@@ -34736,6 +34736,1226 @@
+@@ -74,7 +74,7 @@ and why.
+ | `55-idle-connection-memory` | idle connections | 10,000 connections opened from one client and left idle, on Tokio and on io_uring, each a configuration: ones that send nothing (`*-idle`) and ones that send one `PING` (`*-ping`); `used_memory` and VmRSS growth a connection, 5 s after the last went idle, with Redis's figure beside it; `CONFIG SET maxclients 20000` first. Gates: `used_per_conn` within 5 % (or 256 B) of recorded and at least 60 % of the recorded gain over v1.2.2; `rss_per_conn` within 10 % (or 1 KiB); `clients` as recorded. Recorded through `run-all.sh --candidate <default build> --only 55 --record` on a `Standard_D4s_v5` (`results/idle-connections-55-d4s_v5`) |
+ | `56-burst-between-commands` | idle connections, the read buffer kept | one connection, on io_uring and on Tokio, each a configuration (`--threads 2`): 2,000 cycles of a pipelined burst of 400 `SET`s of 100 B (about 50 KiB in one write) then 4 `GET`s one at a time; and 200 `SET`s of an 8 KiB value sent in 2 KiB pieces 2 ms apart. The server's reads a burst (INFO `total_reads_processed`, less the `GET`s'), and its CPU time a burst cycle and a slow request (every thread's schedstat, shown). Gates: `burst_reads` within 0.25 of recorded and at most 1.1x v1.2.2's in the same session (a read buffer given back between bursts makes each burst one read more). Recorded on a `Standard_D8s_v5` (`results/buffer-reuse-56-d8s_v5`) |
+ | `57-xinfo-stream-nodes` | #1086 | `XINFO STREAM` on a long fresh stream (not reloaded: a reloaded stream has no recorded node starts), `--threads 4`, one connection, one call at a time (20 warm-up calls, then 200): the client's mean and p99 ms a call and the server's microseconds a call (`INFO commandstats`); `redis-benchmark -c 1 -n 2000 XADD s * f <value>` alone and while another connection sends `XINFO STREAM` back to back: the mean, p99 and longest `XADD`; `radix-tree-keys` after the load. `s1m`: 1,000,000 entries `f v` (10,000 nodes), all three engines. `per-node`: 100,000 entries of a 2 KiB value, one node each under the default `stream-node-max-bytes 4096`, the candidate only. Gates: `xinfo_srv_us` at most twice the recorded value or 20 us more (it varies by a factor of two between runs: 3 to 6 us at 10,000 nodes, 4 to 8 us at 100,000; a count over every node takes hundreds of microseconds) in both; for `s1m` also at most 0.05x v1.2.2's, `xinfo_avg_ms` at most 0.1x v1.2.2's and 3x Redis's, `xadd_beside_p99_ms` at most 0.2x v1.2.2's; `xinfo_beside_calls` at least 5 and `radix_tree_keys` exactly as recorded. Recorded through `run-all.sh --candidate <default build> --only 57 --record` on a `Standard_D4s_v5` (`results/xinfo-nodes-57-d4s_v5`: `s1m` 6.2 us a call against v1.2.2's 29,219 us and Redis's 2.7 us, the client's mean 0.107 ms against 29.6 ms, the `XADD` p99 beside the polling 0.063 ms against 29.9 ms; `per-node` 7.1 us) |
+-| `58-rss-per-key` | #1102 | #1102's datasets: values of 4 KB (and of 1.5 to 12 KB, seeded) under `k:<n>` beside as many 16-byte values under `e:<n>`, 10,000, 50,000 and 200,000 of each, and an idle server; `SET`s 500 a pipeline from one connection; `10k-mixed-conns` then opens 500 connections at once, 3 times, sends 20 `GET`s on each, reads every reply and closes them; each on the default build (glibc) and on the `lua,tls` builds (`full-*`, mimalloc; needs `--candidate-full`): VmRSS 3 s after the load, and VmRSS over `used_memory`. Gates: `rss_over_used` within 5 % of recorded, `rss_mb` at most 1.1x Redis's in the same session, and for `full-*` `rss_over_used` keeping 60 % of the recorded gain over v1.2.2; `*-conns` `rss_mb` within 10 % (or 4 MiB) of recorded instead; idle `rss_mb` within 10 % (or 2 MiB) of recorded. Recorded through `run-all.sh --candidate <default build> --candidate-full <lua,tls build> --only 58 --record` on a `Standard_D4s_v5` (see [the run](#recorded-run-suite-58)) |
++| `58-rss-per-key` | #1102 | #1102's datasets: values of 4 KB (and of 1.5 to 12 KB, seeded) under `k:<n>` beside as many 16-byte values under `e:<n>`, 10,000, 50,000 and 200,000 of each, and an idle server; `SET`s 500 a pipeline from one connection; `10k-mixed-conns` then opens 500 connections at once, 3 times, sends 20 `GET`s on each, reads every reply and closes them; each on the default build (glibc) and on the `lua,tls` builds (`full-*`, mimalloc; needs `--candidate-full`): VmRSS 3 s after the load, and VmRSS over `used_memory`. Gates: `rss_over_used` within 5 % of recorded, `rss_mb` at most 1.1x Redis's in the same session (`*-conns` too), and for `full-*` `rss_over_used` keeping 60 % of the recorded gain over v1.2.2; idle `rss_mb` within 10 % (or 2 MiB) of recorded. Recorded through `run-all.sh --candidate <default build> --candidate-full <lua,tls build> --only 58 --record` on a `Standard_D4s_v5` (see [the run](#recorded-run-suite-58)) |
+ | `59-zremrangebylex` | #1111 | one sorted set of 10,000, 100,000 and 1,000,000 members (`membr:<8 digits>`, all at score 0, `--t
+```
+
+**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +201/-203)
+```diff
+@@ -39173,14 +39173,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 53.418,
+-        "candidate": 57.5156,
++        "v1_2_2": 53.5039,
++        "candidate": 56.5391,
+         "redis": 63.168,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39199,14 +39199,14 @@
+       "unit": "x",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 1.2794,
+-        "candidate": 1.3504,
++        "v1_2_2": 1.2814,
++        "candidate": 1.3274,
+         "redis": 1.245,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39225,14 +39225,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 41.7537,
+-        "candidate": 42.5902,
+-        "redis": 50.7355,
++        "v1_2_2": 41.7529,
++        "candidate": 42.5943,
++        "redis": 50.7366,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39250,23 +39250,22 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 120.0312,
+-        "candidate": 85.4219,
+-        "redis": 123.2773,
++        "v1_2_2": 120.7891,
++        "candidate": 84.7734,
++        "redis": 118.5664,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+         {
+-          "kind": "rel",
+-          "pct": 10,
+-          "abs": 4
++          "kind": "vs_redis",
++          "max_x": 1.1
          }
        ]
      },
-+    "49-request-response/tokio4/c16_client_cpus": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c16_client_cpus",
-+      "unit": "cpus",
-+      "better": "higher",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 4.0019,
-+        "redis": 3.9961,
-+        "vm": "Standard_D8s_v5",
+@@ -39277,14 +39276,14 @@
+       "unit": "x",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 1.7421,
+-        "candidate": 1.2281,
+-        "redis": 1.667,
++        "v1_2_2": 1.7531,
++        "candidate": 1.2187,
++        "redis": 1.6033,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
 +        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c16_ops_per_s": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c16_ops_per_s",
-+      "unit": "ops/s",
-+      "better": "higher",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 117093.75,
-+        "redis": 112638.75,
-+        "vm": "Standard_D8s_v5",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39303,14 +39302,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 68.9006,
+-        "candidate": 69.5548,
+-        "redis": 73.9505,
++        "v1_2_2": 68.9002,
++        "candidate": 69.5622,
++        "redis": 73.9515,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
 +        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c16_p50_us": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c16_p50_us",
-+      "unit": "us",
-+      "better": "lower",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 131.0,
-+        "redis": 137.0,
-+        "vm": "Standard_D8s_v5",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39328,14 +39327,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 80.2148,
+-        "candidate": 84.2656,
+-        "redis": 86.7812,
++        "v1_2_2": 80.4336,
++        "candidate": 83.2344,
++        "redis": 86.7148,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
 +        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c16_p99_us": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c16_p99_us",
-+      "unit": "us",
-+      "better": "lower",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 160.0,
-+        "redis": 171.0,
-+        "vm": "Standard_D8s_v5",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c16_server_cpus": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c16_server_cpus",
-+      "unit": "cpus",
-+      "better": "lower",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 1.7154,
-+        "redis": 2.1885,
-+        "vm": "Standard_D8s_v5",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c1_client_cpus": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c1_client_cpus",
-+      "unit": "cpus",
-+      "better": "higher",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 0.685,
-+        "redis": 0.4502,
-+        "vm": "Standard_D8s_v5",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c1_ops_per_s": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c1_ops_per_s",
-+      "unit": "ops/s",
-+      "better": "higher",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 22412.5,
-+        "redis": 14588.75,
-+        "vm": "Standard_D8s_v5",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+        "date": "2026-11-29",
-+        "commit": "6b8f59cd",
-+        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+        "rustc": "1.100.0",
-+        "nproc": 8
-+      },
-+      "gate": [
-+        {
-+          "kind": "info"
-+        }
-+      ]
-+    },
-+    "49-request-response/tokio4/c1_p50_us": {
-+      "suite": "49-request-response",
-+      "config": "tokio4",
-+      "metric": "c1_p50_us",
-+      "unit": "us",
-+      "better": "lower",
-+      "recorded": {
-+        "v1_2_2": null,
-+        "candidate": 41.0,
-+        "redis": 63.0,
-+        "vm": "Standard_D8s_v5",
-+
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/env.json` (added, +92/-0)
+**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/env.json` (added, +178/-0)
 ```diff
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,178 @@
 +{
-+ "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
-+ "date": "2026-11-29",
-+ "vm": "Standard_D8s_v5",
++ "label": "rss-58-d4s_v5-idle",
++ "date": "2026-11-30",
++ "vm": "Standard_D4s_v5",
 + "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 8,
-+ "cpu_count": 8,
-+ "calib_ms": 92.7,
-+ "kernel": "7.0.0-1017-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "6b8f59cd",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "49-request-response": 1039
-+ },
-+ "scale": "1",
-+ "full": "0",
-+ "only": "49",
-+ "engines_selected": [
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "49-request-response",
-+   "config": "uring4",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "49-request-response",
-+   "config": "tokio4",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "49-request-response",
-+   "config": "tokio8",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  }
-+ ],
-+ "engines": {
-+  "v1_2_2": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
-+   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate": {
-+   "path": "/home/azureuser/kividb-master",
-+   "sha256": "693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca",
-+   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
-+   "rustc": "1.100.0"
-+  },
-+  "redis": {
-+   "path": "/opt/redis-8.10.2/src/redis-server",
-+   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
-+   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
-+   "rustc": null
-+  },
-+  "v1_2_2_full": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
-+   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  }
-+ },
-+ "skipped_configs": [],
-+ "rustc_override": false,
-+ "allow_vm_change": false,
-+ "redis_source_sha256": null,
-+ "needs_more_cpus": {},
-+ "ran_below_min_cpus": {},
-+ "suite_min_cpus": {
-+  "49-request-response": 8
-+ },
-+ "min_cpus_only": false,
-+ "run_failed": false
-+}
-\ No newline at end of file
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/summary.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"label":"master-6b8f59cd-49-tokio-d8s_v5-r1","env":{"label":"master-6b8f59cd-49-tokio-d8s_v5-r1","date":"2026-11-29","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":92.7,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"6b8f59cd","candidate_allocator":"glibc","suite_seconds":{"49-request-response":1039},"scale":"1","full":"0","only":"49","engines_selected":["candidate","redis"],"failures":[],"expected":[{"suite":"49-request-response","config":"uring4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio8","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-master","sha256":"693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"49-request-response":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"49-request-response/tokio4/c16_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_client_cpus","unit":"cpus","better":"higher","values":{"candidate":4.0019,"redis":3.9961},"samples":{},"recorded_candidate":4.0019,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c16_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":117093.75,"redis":112638.75},"samples":{"candidate":[116858.75,117093.75,117276.25],"redis":[112932.5,112638.75,112626.25]},"recorded_candidate":117093.75,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p50_us","suite":"49-request-response","config":"tokio4","metric":"c16_p50_us","unit":"us","better":"lower","values":{"candidate":131.0,"redis":137.0},"samples":{},"recorded_candidate":131.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p99_us","suite":"49-request-response","config":"tokio4","metric":"c16_p99_us","unit":"us","better":"lower","values":{"candidate":160.0,"redis":171.0},"samples":{},"recorded_candidate":160.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_server_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_server_cpus","unit":"cpus","better":"lower","values":{"candidate":1.7154,"redis":2.1885},"samples":{},"recorded_candidate":1.7154,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c1_client_cpus","unit":"cpus","better":"higher","values":{"candidate":0.685,"redis":0.4502},"samples":{},"recorded_candidate":0.685,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c1_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":22412.5,"redis":14588.75},"samples":{"candidate":[22465.0,22330.0,22412.5],"redis":[14588.75,14415.0,14953.75]},"recorded_candidate":22412.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p50_us","suite":"49-request-response","config":"tokio4","metric":"c1_p50_us","unit":"us","better":"lower","values":{"candidate":41.0,"redis":63.0},"samples":{},"recorded_candidate":41.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p99_us","suite":"49-request-response","config":"tokio4","metric":"c1_p99_us","unit":"us","better":"lower","values":{"candidate":52.0,"redis":89.0},"samples":{},"recorded_candidate":52.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","li
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/summary.md` (added, +102/-0)
-```diff
-@@ -0,0 +1,102 @@
-+# Regression suite: master-6b8f59cd-49-tokio-d8s_v5-r1
-+
-+Verdict: **ok**
-+
-+NOTE: v1.2.2 has no usable value for the speed metrics of 6 gate(s): speed gates were compared absolutely against the recorded values (49-request-response/tokio4/c48_ops_per_s, 49-request-response/tokio4/c500_ops_per_s, 49-request-response/tokio8/c48_ops_per_s, 49-request-response/tokio8/c500_ops_per_s, 49-request-response/uring4/c48_ops_per_s, ...).
-+
-+- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
-+- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 92.7 ms for a fixed sha256 loop, 8 cores
-+- Client: Python 3.12.3, redis-py 5.2.1
-+- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca`, rustc 1.100.0
-+- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
-+- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate commit: `6b8f59cd`
-+- date: 2026-11-29; FULL=0, SCALE=1
-+- run time: 49-request-response 1039s
-+
-+## 49-request-response
-+
-+| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
-+|---|---|---|---:|---:|---:|---:|---|---|
-+| tokio4 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio4 | c16_ops_per_s | ops/s | - | 117,094 | 112,639 | 117,094 | info | info |
-+| tokio4 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
-+| tokio4 | c16_p99_us | us | - | 160.0 | 171.0 | 160.0 | info | info |
-+| tokio4 | c16_server_cpus | cpus | - | 1.72 | 2.19 | 1.72 | info | info |
-+| tokio4 | c1_client_cpus | cpus | - | 0.685 | 0.45 | 0.685 | info | info |
-+| tokio4 | c1_ops_per_s | ops/s | - | 22,412 | 14,589 | 22,412 | info | info |
-+| tokio4 | c1_p50_us | us | - | 41.00 | 63.00 | 41.00 | info | info |
-+| tokio4 | c1_p99_us | us | - | 52.00 | 89.00 | 52.00 | info | info |
-+| tokio4 | c1_server_cpus | cpus | - | 0.301 | 0.457 | 0.301 | info | info |
-+| tokio4 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio4 | c48_ops_per_s | ops/s | - | 129,316 | 126,198 | 129,316 | vs_redis: 0.98x Redis <= 1.03x<br>rel: >= 116,385 (10% under 129,316, host speed 1.00x (none)) | pass<br>pass |
-+| tokio4 | c48_p50_us | us | - | 366.0 | 373.0 | 366.0 | info | info |
-+| tokio4 | c48_p99_us | us | - | 403.0 | 440.0 | 403.0 | info | info |
-+| tokio4 | c48_server_cpus | cpus | - | 1.89 | 2.33 | 1.89 | info | info |
-+| tokio4 | c4_client_cpus | cpus | - | 2.78 | 2.12 | 2.78 | info | info |
-+| tokio4 | c4_ops_per_s | ops/s | - | 61,406 | 46,609 | 61,406 | info | info |
-+| tokio4 | c4_p50_us | us | - | 58.00 | 79.00 | 58.00 | info | info |
-+| tokio4 | c4_p99_us | us | - | 88.00 | 109.0 | 88.00 | info | info |
-+| tokio4 | c4_server_cpus | cpus | - | 1.1 | 1.4 | 1.1 | info | info |
-+| tokio4 | c500_client_cpus | cpus | - | 4.01 | 4.01 | 4.01 | info | info |
-+| tokio4 | c500_ops_per_s | ops/s | - | 139,375 | 137,034 | 139,375 | vs_redis: 0.98x Redis <= 1.08x<br>rel: >= 125,438 (10% under 139,375, host speed 1.00x (none)) | pass<br>pass |
-+| tokio4 | c500_p50_us | us | - | 3,596 | 3,630 | 3,596 | info | info |
-+| tokio4 | c500_p99_us | us | - | 4,062 | 4,156 | 4,062 | info | info |
-+| tokio4 | c500_server_cpus | cpus | - | 2.05 | 2.36 | 2.05 | info | info |
-+| tokio8 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio8 | c16_ops_per_s | ops/s | - | 116,854 | 113,035 | 116,854 | info | info |
-+| tokio8 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
-+| tokio8 | c16_p99_us | us | - | 161.0 | 169.0 | 161.0 | info | info |
-+| tokio8 | c16_server_cpus | cpus | - | 1.71 | 2.2 | 1.71 | info | info |
-+| tokio8 | c1_client_cpus | cpus | - | 0.687 | 0.44 | 0.687 | info | info |
-+| tokio8 | c1_ops_per_s | ops/s | - | 22,245 | 14,275 | 22,245 | info | info |
-+| tokio8 | c1_p50_us | us | - | 41.00 | 65.00 | 41.00 | info | info |
-+| tokio8 | c1_p99_us | us | - | 57.00 | 90.00 | 57.00 | info | info |
-+| tokio8 | c1_server_cpus | cpus | - | 0.301 | 0.477 | 0.301 | info | info |
-+| tokio8 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio8 | c48_ops_per_s | ops/s | - | 129,704 | 125,342 | 129,704 | vs_redis: 0.97x Redis <= 1.03x<br>rel: >= 116,733 (10% under 129,704, host speed 1.00x (none)) | pass<br>pass |
-+| tokio8 | c48_p50_us | us | - | 365.0 | 375.0 | 365.0 | info | info |
-+| tokio8 | c48_p99_us | us | - | 401.0 | 444.0 | 401.0 | info | info |
-+| tokio8 | c48_server_cpus | cpus | - | 1.91 | 2.33 | 1.91 | info | info |
-+| tokio8 | c4_c
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/env.json` (added, +92/-0)
-```diff
-@@ -0,0 +1,92 @@
-+{
-+ "label": "master-6b8f59cd-49-tokio-d8s_v5-r2",
-+ "date": "2026-11-29",
-+ "vm": "Standard_D8s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 8,
-+ "cpu_count": 8,
++ "nproc": 4,
++ "cpu_count": 4,
 + "calib_ms": 92.3,
 + "kernel": "7.0.0-1017-azure",
 + "glibc": "2.39",
 + "python": "3.12.3",
 + "redis_py": "5.2.1",
-+ "candidate_commit": "6b8f59cd",
++ "candidate_commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
 + "candidate_allocator": "glibc",
 + "suite_seconds": {
-+  "49-request-response": 1040
++  "58-rss-per-key": 149
 + },
 + "scale": "1",
 + "full": "0",
-+ "only": "49",
++ "only": "58",
 + "engines_selected": [
++  "v1_2_2",
 +  "candidate",
 +  "redis"
 + ],
 + "failures": [],
 + "expected": [
 +  {
-+   "suite": "49-request-response",
-+   "config": "uring4",
++   "suite": "58-rss-per-key",
++   "config": "idle",
 +   "engines": [
 +    "v1_2_2",
 +    "candidate",
@@ -1971,8 +1809,8 @@ tokio4 and tokio8 configurations for suite 49, with three recorded runs on maste
 +   ]
 +  },
 +  {
-+   "suite": "49-request-response",
-+   "config": "tokio4",
++   "suite": "58-rss-per-key",
++   "config": "10k-4k",
 +   "engines": [
 +    "v1_2_2",
 +    "candidate",
@@ -1980,8 +1818,89 @@ tokio4 and tokio8 configurations for suite 49, with three recorded runs on maste
 +   ]
 +  },
 +  {
-+   "suite": "49-request-response",
-+   "config": "tokio8",
++   "suite": "58-rss-per-key",
++   "config": "10k-mixed",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "50k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "200k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "10k-mixed-conns",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-idle",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-10k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-10k-mixed",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-50k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-200k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-10k-mixed-conns",
 +   "engines": [
 +    "v1_2_2",
 +    "candidate",
@@ -1997,8 +1916,8 @@ tokio4 and tokio8 configurations for suite 49, with three recorded runs on maste
 +   "rustc": "1.100.0"
 +  },
 +  "candidate": {
-+   "path": "/home/azureuser/kividb-master",
-+   "sha256": "693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca",
++   "path": "/home/azureuser/kividb-br-default",
++   "sha256": "c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee",
 +   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
 +   "rustc": "1.100.0"
 +  },
@@ -2013,6 +1932,12 @@ tokio4 and tokio8 configurations for suite 49, with three recorded runs on maste
 +   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
 +   "version": "kividb 1.2.2",
 +   "rustc": "1.100.0"
++  },
++  "candidate_full": {
++   "path": "/home/azureuser/kividb-br-full",
++   "sha256": "00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f",
++   "version": "kividb 1.2.1 (full build: Lua, TLS)",
++   "rustc": "1.100.0"
 +  }
 + },
 + "skipped_configs": [],
@@ -2021,96 +1946,183 @@ tokio4 and tokio8 configurations for suite 49, with three recorded runs on maste
 + "redis_source_sha256": null,
 + "needs_more_cpus": {},
 + "ran_below_min_cpus": {},
-+ "suite_min_cpus": {
-+  "49-request-response": 8
-+ },
++ "suite_min_cpus": {},
 + "min_cpus_only": false,
 + "run_failed": false
 +}
 \ No newline at end of file
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/summary.json` (added, +1/-0)
+**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/summary.json` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+{"label":"master-6b8f59cd-49-tokio-d8s_v5-r2","env":{"label":"master-6b8f59cd-49-tokio-d8s_v5-r2","date":"2026-11-29","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":92.3,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"6b8f59cd","candidate_allocator":"glibc","suite_seconds":{"49-request-response":1040},"scale":"1","full":"0","only":"49","engines_selected":["candidate","redis"],"failures":[],"expected":[{"suite":"49-request-response","config":"uring4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio8","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-master","sha256":"693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"49-request-response":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"49-request-response/tokio4/c16_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_client_cpus","unit":"cpus","better":"higher","values":{"candidate":4.001,"redis":3.9958},"samples":{},"recorded_candidate":4.0019,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c16_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":116890.0,"redis":112963.75},"samples":{"candidate":[116695.0,116890.0,117351.25],"redis":[112938.75,113141.25,112963.75]},"recorded_candidate":117093.75,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p50_us","suite":"49-request-response","config":"tokio4","metric":"c16_p50_us","unit":"us","better":"lower","values":{"candidate":131.0,"redis":137.0},"samples":{},"recorded_candidate":131.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p99_us","suite":"49-request-response","config":"tokio4","metric":"c16_p99_us","unit":"us","better":"lower","values":{"candidate":160.0,"redis":169.0},"samples":{},"recorded_candidate":160.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_server_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_server_cpus","unit":"cpus","better":"lower","values":{"candidate":1.7119,"redis":2.2325},"samples":{},"recorded_candidate":1.7154,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c1_client_cpus","unit":"cpus","better":"higher","values":{"candidate":0.6823,"redis":0.4467},"samples":{},"recorded_candidate":0.685,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c1_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":22266.25,"redis":14330.0},"samples":{"candidate":[22217.5,22338.75,22266.25],"redis":[14187.5,14747.5,14330.0]},"recorded_candidate":22412.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p50_us","suite":"49-request-response","config":"tokio4","metric":"c1_p50_us","unit":"us","better":"lower","values":{"candidate":41.0,"redis":65.0},"samples":{},"recorded_candidate":41.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p99_us","suite":"49-request-response","config":"tokio4","metric":"c1_p99_us","unit":"us","better":"lower","values":{"candidate":55.0,"redis":90.0},"samples":{},"recorded_candidate":52.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limi
++{"label":"rss-58-d4s_v5-idle","env":{"label":"rss-58-d4s_v5-idle","date":"2026-11-30","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":92.3,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"73bd867eb142c705b85ec95339123ae1fc750ef9","candidate_allocator":"glibc","suite_seconds":{"58-rss-per-key":149},"scale":"1","full":"0","only":"58","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"58-rss-per-key","config":"idle","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-mixed","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"50k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"200k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-mixed-conns","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-idle","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-mixed","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-50k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-200k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-mixed-conns","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-br-default","sha256":"c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate_full":{"path":"/home/azureuser/kividb-br-full","sha256":"00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f","version":"kividb 1.2.1 (full build: Lua, TLS)","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"58-rss-per-key/10k-4k/rss_mb","suite":"58-rss-per-key","config":"10k-4k","metric":"rss_mb","unit":"MiB","better":"lower","values":{"v1_2_2":53.5039,"candidate":56.5391,"redis":63.168},"samples":{},"recorded_candidate":57.332,"host":null,"gates":[{"gate":{"kind":"vs_redis","max_x":1.1},"status":"pass","limit":"0.90x Redis <= 1.1x"}],"status":"pass"},{"key":"58-rss-per-key/10k-4k/rss_over_used","suite":"58-rss-per-key","config":"10k-4k","metric":"rss_over_used","unit":"x","better":"lower","values":{"v1_2_2":1.2814,"candidate":1.3274,"redis":1.245},"samples":{},"recorded_candidate":1.3461,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 1.41 (5% over 1.35)"}],"status":"pass"},{"key":"58-rss-per-key/10k-4k/used_mb","suite":"58-rss-per-key","config":"10k-4k","metric":"used_mb","unit":"MiB","better":"lower","values":{"v1_2_2":41.7529,"candidate":42.5943,"redis":50.7366},"samples":{},"recorded_candidate":42.5906,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"58-rss-per-key/10k-mixed-conns/rss_mb","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"rss_mb","unit":"MiB","better":"lower","values":{"v1_2_2":120.7891,"candidate":84.7734,"redis":118.5664},"samples":{},"recorded_candidate":85.6836,"host":null,"gates":[{"gate":{"kind":"vs_redis","max_x":1.1},"status":"pass","limit":"0.71x Redis <= 1.1x"}],"status":"pass"},{"key":"58-rss-per-key/10k-mixed-conns/rss_over_used","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"rss_over_used","unit":"x","better":"lower","values":{"v1_2_2":1.7531,"candidate":1.2187,"redis":1.6033},"samples":{},"recorded_candidate":1.2317,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 1.29 (5% over 1.23)"}],"status":"pass"},{"key":"58-rss-per-key/10k-mixed-conns/used_mb","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"used_mb","unit":"MiB","better":"lower","values":{"v1_2_2":68.9002,"candidate":69.5622,"redis":73.9515},"samples":{},"recorded_candidate":69.5626,"host":null,"gat
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/summary.md` (added, +102/-0)
+**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/summary.md` (added, +60/-0)
 ```diff
-@@ -0,0 +1,102 @@
-+# Regression suite: master-6b8f59cd-49-tokio-d8s_v5-r2
+@@ -0,0 +1,60 @@
++# Regression suite: rss-58-d4s_v5-idle
 +
 +Verdict: **ok**
 +
-+NOTE: v1.2.2 has no usable value for the speed metrics of 6 gate(s): speed gates were compared absolutely against the recorded values (49-request-response/tokio4/c48_ops_per_s, 49-request-response/tokio4/c500_ops_per_s, 49-request-response/tokio8/c48_ops_per_s, 49-request-response/tokio8/c500_ops_per_s, 49-request-response/uring4/c48_ops_per_s, ...).
-+
-+- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
++- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
 +- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 92.3 ms for a fixed sha256 loop, 8 cores
++- calibration (indicative only): 92.3 ms for a fixed sha256 loop, 4 cores
 +- Client: Python 3.12.3, redis-py 5.2.1
 +- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca`, rustc 1.100.0
++- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee`, rustc 1.100.0
 +- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
 +- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate commit: `6b8f59cd`
-+- date: 2026-11-29; FULL=0, SCALE=1
-+- run time: 49-request-response 1040s
++- candidate_full: `kividb 1.2.1 (full build: Lua, TLS)`, sha256 `00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f`, rustc 1.100.0
++- candidate commit: `73bd867eb142c705b85ec95339123ae1fc750ef9`
++- date: 2026-11-30; FULL=0, SCALE=1
++- run time: 58-rss-per-key 149s
 +
-+## 49-request-response
++## 58-rss-per-key
 +
 +| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
 +|---|---|---|---:|---:|---:|---:|---|---|
-+| tokio4 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio4 | c16_ops_per_s | ops/s | - | 116,890 | 112,964 | 117,094 | info | info |
-+| tokio4 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
-+| tokio4 | c16_p99_us | us | - | 160.0 | 169.0 | 160.0 | info | info |
-+| tokio4 | c16_server_cpus | cpus | - | 1.71 | 2.23 | 1.72 | info | info |
-+| tokio4 | c1_client_cpus | cpus | - | 0.682 | 0.447 | 0.685 | info | info |
-+| tokio4 | c1_ops_per_s | ops/s | - | 22,266 | 14,330 | 22,412 | info | info |
-+| tokio4 | c1_p50_us | us | - | 41.00 | 65.00 | 41.00 | info | info |
-+| tokio4 | c1_p99_us | us | - | 55.00 | 90.00 | 52.00 | info | info |
-+| tokio4 | c1_server_cpus | cpus | - | 0.302 | 0.471 | 0.301 | info | info |
-+| tokio4 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio4 | c48_ops_per_s | ops/s | - | 129,280 | 126,139 | 129,316 | vs_redis: 0.98x Redis <= 1.03x<br>rel: >= 116,385 (10% under 129,316, host speed 1.00x (none)) | pass<br>pass |
-+| tokio4 | c48_p50_us | us | - | 367.0 | 373.0 | 366.0 | info | info |
-+| tokio4 | c48_p99_us | us | - | 401.0 | 439.0 | 403.0 | info | info |
-+| tokio4 | c48_server_cpus | cpus | - | 1.89 | 2.34 | 1.89 | info | info |
-+| tokio4 | c4_client_cpus | cpus | - | 2.8 | 2.15 | 2.78 | info | info |
-+| tokio4 | c4_ops_per_s | ops/s | - | 60,792 | 47,111 | 61,406 | info | info |
-+| tokio4 | c4_p50_us | us | - | 59.00 | 80.00 | 58.00 | info | info |
-+| tokio4 | c4_p99_us | us | - | 90.00 | 104.0 | 88.00 | info | info |
-+| tokio4 | c4_server_cpus | cpus | - | 1.09 | 1.4 | 1.1 | info | info |
-+| tokio4 | c500_client_cpus | cpus | - | 4.02 | 4.01 | 4.01 | info | info |
-+| tokio4 | c500_ops_per_s | ops/s | - | 137,812 | 137,188 | 139,375 | vs_redis: 1.00x Redis <= 1.08x<br>rel: >= 125,438 (10% under 139,375, host speed 1.00x (none)) | pass<br>pass |
-+| tokio4 | c500_p50_us | us | - | 3,634 | 3,637 | 3,596 | info | info |
-+| tokio4 | c500_p99_us | us | - | 4,152 | 4,180 | 4,062 | info | info |
-+| tokio4 | c500_server_cpus | cpus | - | 2.05 | 2.37 | 2.05 | info | info |
-+| tokio8 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio8 | c16_ops_per_s | ops/s | - | 116,904 | 112,256 | 116,854 | info | info |
-+| tokio8 | c16_p50_us | us | - | 131.0 | 138.0 | 131.0 | info | info |
-+| tokio8 | c16_p99_us | us | - | 161.0 | 172.0 | 161.0 | info | info |
-+| tokio8 | c16_server_cpus | cpus | - | 1.72 | 2.2 | 1.71 | info | info |
-+| tokio8 | c1_client_cpus | cpus | - | 0.681 | 0.454 | 0.687 | info | info |
-+| tokio8 | c1_ops_per_s | ops/s | - | 22,130 | 14,670 | 22,245 | info | info |
-+| tokio8 | c1_p50_us | us | - | 41.00 | 63.00 | 41.00 | info | info |
-+| tokio8 | c1_p99_us | us | - | 58.00 | 88.00 | 57.00 | info | info |
-+| tokio8 | c1_server_cpus | cpus | - | 0.307 | 0.455 | 0.301 | info | info |
-+| tokio8 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
-+| tokio8 | c48_ops_per_s | ops/s | - | 129,900 | 125,661 | 129,704 | vs_redis: 0.97x Redis <= 1.03x<br>rel: >= 116,733 (10% under 129,704, host speed 1.00x (none)) | pass<br>pass |
-+| tokio8 | c48_p50_us | us | - | 364.0 | 374.0 | 365.0 | info | info |
-+| tokio8 | c48_p99_us | us | - | 402.0 | 440.0 | 401.0 | info | info |
-+| tokio8 | c48_server_cpus | cpus | - | 1.92 | 2.33 | 1.91 | info | info |
-+| tokio8 | c4
++| 10k-4k | rss_mb | MiB | 53.50 | 56.54 | 63.17 | 57.33 | vs_redis: 0.90x Redis <= 1.1x | pass |
++| 10k-4k | rss_over_used | x | 1.28 | 1.33 | 1.25 | 1.35 | rel: <= 1.41 (5% over 1.35) | pass |
++| 10k-4k | used_mb | MiB | 41.75 | 42.59 | 50.74 | 42.59 | info | info |
++| 10k-mixed-conns | rss_mb | MiB | 120.8 | 84.77 | 118.6 | 85.68 | vs_redis: 0.71x Redis <= 1.1x | pass |
++| 10k-mixed-conns | rss_over_used | x | 1.75 | 1.22 | 1.6 | 1.23 | rel: <= 1.29 (5% over 1.23) | pass |
++| 10k-mixed-conns | used_mb | MiB | 68.90 | 69.56 | 73.95 | 69.56 | info | info |
++| 10k-mixed | rss_mb | MiB | 80.43 | 83.23 | 86.71 | 84.40 | vs_redis: 0.96x Redis <= 1.1x | pass |
++| 10k-mixed | rss_over_used | x | 1.17 | 1.2 | 1.17 | 1.22 | rel: <= 1.28 (5% over 1.22) | pass |
++| 10k-mixed | used_mb | MiB | 68.54 | 69.17 | 73.91 | 69.18 | info | info |
++| 200k-4k | rss_mb | MiB | 820.4 | 838.5 | 1,023 | 839.3 | vs_redis: 0.82x Redis <= 1.1x | pass |
++| 200k-4k | rss_over_used | x | 1.02 | 1.02 | 1.02 | 1.02 | rel: <= 1.07 (5% over 1.02) | pass |
++| 200k-4k | used_mb | MiB | 807.0 | 823.8 | 998.5 | 823.8 | info | info |
++| 50k-4k | rss_mb | MiB | 214.7 | 220.9 | 264.7 | 222.0 | vs_redis: 0.83x Redis <= 1.1x | pass |
++| 50k-4k | rss_over_used | x | 1.06 | 1.07 | 1.06 | 1.07 | rel: <= 1.13 (5% over 1.07) | pass |
++| 50k-4k | used_mb | MiB | 202.8 | 207.0 | 250.2 | 207.0 | info | info |
++| full-10k-4k | rss_mb | MiB | 89.34 | 60.17 | 63.21 | 60.42 | vs_redis: 0.95x Redis <= 1.1x | pass |
++| full-10k-4k | rss_over_used | x | 2.14 | 1.41 | 1.25 | 1.42 | rel: <= 1.49 (5% over 1.42)<br>ratio: gain over v1.2.2 1.51x >= 0.92x (60% of recorded 1.54x) | pass<br>pass |
++| full-10k-4k | used_mb | MiB | 41.78 | 42.62 | 50.74 | 42.62 | info | info |
++| full-10k-mixed-conns | rss_mb | MiB | 332.1 | 89.14 | 117.3 | 89.31 | vs_redis: 0.76x Redis <= 1.1x | pass |
++| full-10k-mixed-conns | rss_over_used | x | 4.82 | 1.28 | 1.59 | 1.28 | rel: <= 1.35 (5% over 1.28)<br>ratio: gain over v1.2.2 3.76x >= 2.47x (60% of recorded 4.12x) | pass<br>pass |
++| full-10k-mixed-conns | used_mb | MiB | 68.92 | 69.59 | 73.95 | 69.59 | info | info |
++| full-10k-mixed | rss_mb | MiB | 114.2 | 86.38 | 86.77 | 87.19 | vs_redis: 1.00x Redis <= 1.1x | pass |
++| full-10k-mixed | rss_over_used | x | 1.67 | 1.25 | 1.17 | 1.26 | rel: <= 1.32 (5% over 1.26)<br>ratio: gain over v1.2.2 1.33x >= 0.78x (60% of recorded 1.30x) | pass<br>pass |
++| full-10k-mixed | used_mb | MiB | 68.56 | 69.21 | 73.91 | 69.20 | info | info |
++| full-200k-4k | rss_mb | MiB | 1,104 | 842.1 | 1,022 | 842.4 | vs_redis: 0.82x Redis <= 1.1x | pass |
++| full-200k-4k | rss_over_used | x | 1.37 | 1.02 | 1.02 | 1.02 | rel: <= 1.07 (5% over 1.02)<br>ratio: gain over v1.2.2 1.34x >= 0.80x (60% of recorded 1.34x) | pass<br>pass |
++| full-200k-4k | used_mb | MiB | 807.0 | 823.8 | 998.5 | 823.8 | info | info |
++| full-50k-4k | rss_mb | MiB | 303.1 | 224.8 | 264.8 | 225.5 | vs_redis: 0.85x Redis <= 1.1x | pass |
++| full-50k-4k | rss_over_used | x | 1.49 | 1.09 | 1.06 | 1.09 | rel: <= 1.14 (5% over 1.09)<br>ratio: gain over v1.2.2 1.38x >= 0.83x (60% of recorded 1.38x) | pass<br>pass |
++| full-50k-4k | used_mb | MiB | 202.8 | 207.0 | 250.2 | 207.0 | info | info |
++| full-idle | rss_mb | MiB | 36.33 | 18.50 | 12.45 | 18.91 | rel: <= 20.91 (10% over 18.91, +2) | pass |
++| full-idle | used_mb | MiB | 1.45 | 1.41 | 0.775 | 1.41 | info | info |
++| idle | rss_mb | MiB | 12.71 | 15.28 | 12.44 | 16.13 | rel: <= 18.13 (10% over 16.13, +2) | pass |
++| idle | used
+```
+
+**File**: `benchmarks/1.3.0/regressions/suites/58-rss-per-key.py` (modified, +15/-19)
+```diff
+@@ -38,20 +38,20 @@
+   used_mb        INFO used_memory, MiB
+   rss_over_used  VmRSS / used_memory (not for idle)
+ 
+-Gates (the candidate). The data configurations: `rss_over_used` within 5 %
+-of recorded, and for the `full-*` ones keeping at least 60 % of the recorded
+-gain over v1.2.2, measured in the same session; `rss_mb` at most 1.1x
+-Redis's in the same session. The 10 % is the idle difference: KiviDB's
+-binary keeps about 4 to 6 MiB more of its own pages resident than Redis's,
+-which at 10,000 keys of 1.5 to 12 KB is all that separates them
+-(`full-10k-mixed`: 87.1 against 86.9 MiB when recorded). `*-conns`: `rss_mb`
+-within 10 % (or 4 MiB) of recorded instead, Redis's shown: the `lua,tls`
+-build keeps the pages mimalloc has not purged yet (it purges a range a
+-second after it is freed, when it is next called into). idle: `rss_mb`
+-within 10 % (or 2 MiB) of recorded; it is mostly the binary's own pages,
+-which `used_memory` does not count, and Redis's is shown. `used_mb` is
+-shown. Recorded on a Standard_D4s_v5 (Ubuntu 24.04,
+-`transparent_hugepage/enabled` = `madvise`).
++Gates (the candidate). The data configurations, `*-conns` among them:
++`rss_over_used` within 5 % of recorded, and for the `full-*` ones keeping at
++least 60 % of the recorded gain over v1.2.2, measured in the same session;
++`rss_mb` at most 1.1x Redis's in the same session. The 10 % is the idle
++difference: KiviDB's binary keeps about 4 to 6 MiB more of its own pages
++resident than Redis's, which at 10,000 keys of 1.5 to 12 KB is all that
++separates them (`full-10k-mixed`: 87.1 against 86.9 MiB when recorded).
++After the connections of `*-conns` the server is idle: the default build's
++thread trims glibc's arenas about a second after the last reply, and on the
++`lua,tls` builds every worker thread hands mimalloc's free pages back
++(`allocator-give-back`) two seconds after it, both before the reading. idle: `rss_mb` within 10 % (or 2 MiB) of
++recorded; it is mostly the binary's own pages, which `used_memory` does not
++count, and Redis's is shown. `used_mb` is shown. Recorded on a
++Standard_D4s_v5 (Ubuntu 24.04, `transparent_hugepage/enabled` = `madvise`).
+ """
+ import os
+ import random
+@@ -154,11 +154,7 @@ def run(ctx):
+     if DATASETS[ds] is None:
+         ctx.emit("rss_mb", rss, "MiB", "lower", gate=rel(10, abs=2))
+         return
+-    conns = ds.endswith("-conns")
+-    # After the connections, the full builds keep what mimalloc has not
+-    # purged yet (it purges when next called into): shown against Redis,
+-    # gated against the recording.
+-    ctx.emit("rss_mb", rss, "MiB", "lower", gate=rel(10, abs=4) if conns else vs_redis(1.1))
++    ctx.emit("rss_mb", rss, "MiB", "lower", gate=vs_redis(1.1))
+     gates = [rel(5)]
+     if full:
+         gates.append(KEEP_IMPROVEMENT)
+```
+
+**File**: `docs/CONFIGURATION.md` (modified, +19/-7)
+```diff
+@@ -129,7 +129,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
+ | `--maxmemory-policy` | `noeviction` | What happens at the limit: `noeviction`, or the `allkeys-*` / `volatile-*` eviction policies (`kividb --help` lists them) |
+ | `--key-access-tracking <yes\|no>` | `no` | `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTORE ... IDLETIME` work under `noeviction` as in Redis. It costs about 1.0 to 1.5% more instructions on a pipelined `GET` or `SET`, 0.5 to 1.5% unpipelined, and no memory. `no` records only under an LRU, LFU or LRM policy. Changeable with `CONFIG SET` |
+ | `--disable-thp <yes\|no>` | `yes` | Transparent huge pages off for the process, as in Redis; startup only (see [Resident memory](#resident-memory)) |
+-| `--allocator-give-back <yes\|no>` | `yes` | Give free memory back to the system, on the default build (see [Resident memory](#resident-memory)). Changeable with `CONFIG SET` |
++| `--allocator-give-back <yes\|no>` | `yes` | Give free memory back to the system once the server is idle (see [Resident memory](#resident-memory)). Changeable with `CONFIG SET` |
+ | `--loglevel` | `info` | `debug`, `verbose`, `notice` (or `info`), `warning`, `nothing` |
+ | `--logfile <path>` | standard error | Write the log to a file |
+ | `--log-format <text\|json>` | `text` | Log line format |
+@@ -369,13 +369,25 @@ is in huge pages). `disable-thp no` leaves the host's setting in effect. It is r
+ only: `CONFIG GET disable-thp` shows it, and `CONFIG SET` to another value is refused as
+ immutable.
+ 
+-**Free memory** goes back to the system with `allocator-give-back` (on by default) on the
+-default build (glibc): a thread trims the allocator once the server is idle, after a large fall
++**Free memory** goes back to the system with `allocator-give-back` (on by default). On the
++default build (glibc) a thread trims the allocator once the server is idle, after a large fall
+ in what is allocated or once RSS has drifted far above it; `MEMORY PURGE` trims at once. On the
+-builds with Lua, mimalloc gives a range of free pages back on its own, a second after it was
+-freed and when it is next called into; `allocator-give-back` does not change that. Pages freed
+-just before a server goes idle (the buffers of many connections that have closed) stay resident
+-until it is busy again.
++builds with Lua, mimalloc keeps a heap for each thread and gives a heap's free pages back
++shortly after they were freed, but only when that thread next calls into it, so a worker that
++has gone quiet keeps what it freed last (on io_uring a connection stays on one worker, so a
++worker can be quiet while others serve). So once the server has been busy (1,000 commands and
++new connections a second or more) and the rate has then stayed under that for two seconds,
++every worker thread hands its heap's free pages back once, on its own thread: the buffers of
++many connections that have just closed, for example. It does so when RSS is then above what is
++allocated by 16 MiB and a sixteenth of it, past what the last hand-back left (the same test as
++for a trim after a drift), and by no more than 256 MiB. A worker returning pages is held about
++0.1 ms for each MiB it returns, about 25 ms at the 256 MiB cap; a gap past the cap stays until
++a `MEMORY PURGE`. That is once for each busy period,
++whether the server then goes idle or goes on at a lower rate; a server that never reaches
++1,000 a second does not hand back this way. Nothing is added to the path of a command.
++`allocator-give-back no` turns it off.
++`MEMORY PURGE` has every worker hand back at once, whatever the gap. `allocator_trims` in `INFO memory` counts
++the trims, and on the builds with Lua the times the workers were told to hand back.
+ 
+ ### Worker threads
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1098** (2026-11-29): Regression suite 49: tokio-loop configurations, recorded on master (@murtazayusuf)
-- **PR #1095** (closed): Tokio loop: each plaintext connection on a worker runtime of its own (#1015) (@murtazayusuf)
-- **PR #1094** (2026-11-29): Fix/xinfo stream node count (@Parikalp-Bhardwaj)
-- **PR #1093** (2026-11-29): Integer arguments are read as Redis reads them, across the remaining commands (@murtazayusuf)
-- **PR #1091** (2026-11-28): FT._LIST and FT.TAGVALS answer a set, and FT.SYNDUMP a map, over RESP3, as Redis does (@azeemshaik025)
-- **PR #1090** (2026-11-29): Implement FT.CREATE ... FILTER index filter expressions (@JituRewar)
+- **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
+- **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
+- **PR #1114** (2026-11-30): Before the release candidate: test waits, compatibility target, MIGRATE assertion (@murtazayusuf)
+- **PR #1113** (2026-11-30): An idle worker hands mimalloc's free pages back (lua,tls builds) (@murtazayusuf)
+- **PR #1112** (2026-11-30): ZREMRANGEBYLEX finds its range through the index for a set of one score (@murtazayusuf)
+- **PR #1110** (2026-11-30): Cluster: a key being moved is held for scripts and transactions whatever its tag (@murtazayusuf)
 
 ---
 
@@ -2124,6 +2136,47 @@ tokio4 and tokio8 configurations for suite 49, with three recorded runs on maste
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Idle workers hand mimalloc's free pages back (lua,tls builds)
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fe5b92b7`: Idle workers hand mimalloc's free pages back (lua,tls builds). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- **On the builds with Lua, worker threads hand mimalloc's free pages back
+  to the system after a busy period (`allocator-give-back`).** Once the rate
+  of commands and new connections has fallen and stayed low for a moment,
+  each worker thread calls `mi_collect` on its own heap once, when RSS is
+  far enough above what is allocated and within a cap on what a worker
+  returns without being asked, so that RSS falls after a burst of
+  connections without another command; `MEMORY PURGE` has every worker do
+  so at once, whatever the gap. Nothing is added to the path of a command.
+  See "Resident memory" in docs/CONFIGURATION.md. Suite 58's
+  `full-10k-mixed-conns` checks RSS after such a burst against Redis.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fe5b92b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

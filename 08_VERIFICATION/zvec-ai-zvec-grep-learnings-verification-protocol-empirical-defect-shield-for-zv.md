@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T21:05:41.890Z",
+  "timestamp": "2026-12-02T05:34:04.367Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T21:05:41.890Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T05:34:04.367Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `08e93f17`  
+> **Source Version**: `92e9b797`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T06:37:40.925Z  
+> **Timestamp**: 2026-12-02T05:33:46.429Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:37:40.919Z  
+> **Harvest Timestamp**: 2026-12-02T05:33:46.424Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4385 stars
+- **Stars / Engagement**: 4398 stars
 
 ---
 
@@ -119,6 +119,7 @@ from zg_bench.settings import (
     OPENCODE_QWEN_ENABLE_THINKING,
     OPENCODE_QWEN_REASONING_EFFORT,
     OPENCODE_QWEN_TEMPERATURE,
+    SWE_QA_QWEN_MODELS,
 )
 
 SCORE_KEYS = ("correctness", "completeness", "relevance", "clarity", "coherence")
@@ -140,12 +141,15 @@ MODEL_REQUEST_SPECS = {
         reasoning_effort=OPENCODE_GLM_REASONING_EFFORT,
         max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
     ),
-    "qwen3.8-max": ModelRequestSpec(
-        temperature=OPENCODE_QWEN_TEMPERATURE,
-        enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
-        reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
-        max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
-    ),
+    **{
+        model: ModelRequestSpec(
+            temperature=OPENCODE_QWEN_TEMPERATURE,
+            enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
+            reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
+            max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
+        )
+        for model in SWE_QA_QWEN_MODELS
+    },
 }
 JUDGE_MODELS = tuple(MODEL_REQUEST_SPECS)
 
@@ -214,6 +218,7 @@ from zg_bench.metrics.usage import (
 )
 from zg_bench.settings import (
     BENCHMARK_SEED,
+    DEFAULT_SWE_QA_MODEL,
 )
 
 DEFAULT_JUDGE_CONCURRENCY = 3
@@ -232,14 +237,14 @@ def judge_temperature(model: str) -> float:
     return model_request_spec(model).temperature
 
 
-def judge_generation_metadata(model: str = "glm-5.2") -> dict[str, Any]:
+def judge_generation_metadata(model: str = DEFAULT_SWE_QA_MODEL) -> dict[str, Any]:
     spec = model_request_spec(model)
     return {
         "enable_thinking": spec.enable_thinking,
         "reasoning_effort": spec.reasoning_effort,
         "max_tokens": spec.max_tokens,
         # The rubric prompt requests JSON; no API-enforced format is enabled.
-        # Parsing and retries enforce valid scores for both supported models.
+        # Parsing and retries enforce valid scores for each supported model.
         "response_format": None,
     }
 
@@ -374,7 +379,7 @@ def judge_candidate(
     reference: str,
     candidate: str,
     attempts: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, Any]:
     generation = judge_generation_metadata(model)
     prompt = _judge_prompt(question=question, reference=reference, candidate=candidate)
@@ -427,7 +432,7 @@ def judge_task_trials(
     api_base: str,
     attempts: int,
     concurrency: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, list[dict[str, Any]]]:
     work_items = [
         (profile_name, trial)
@@ -478,8 +483,7 @@ def judge_task_trials(
                         key: trial[key]
                         for key in (
                             *SESSION_USAGE_METRICS,
-                            "session_usage",
-                            "usage_coll
+                          
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/engines/opencode/__init__.py`
@@ -604,9 +608,8 @@ from ..settings import (
     OPENCODE_CUSTOM_GLM_MODEL,
     OPENCODE_CUSTOM_GLM_MODEL_ID,
     OPENCODE_CUSTOM_QWEN_BASE_URL,
-    OPENCODE_CUSTOM_QWEN_MODEL,
-    OPENCODE_CUSTOM_QWEN_MODEL_ID,
     OPENCODE_DASHSCOPE_BASE_URL,
+    SWE_QA_QWEN_MODELS,
     ZVEC_GREP_API_KEY_ENV_VARS,
     ZVEC_GREP_EMBEDDING,
     ZVEC_GREP_EMBEDDING_ENDPOINT,
@@ -619,7 +622,6 @@ CLAUDE_CODE_CREDENTIAL_ENV_VARS = (
 )
 
 _GLM_REQUEST = model_request_spec("glm-5.2")
-_QWEN_REQUEST = model_request_spec("qwen3.8-max")
 
 
 @dataclass(frozen=True)
@@ -664,6 +666,27 @@ class ResolvedOpenCodeModel:
     configuration: OpenCodeModel
     credential_name: str | None
     api_key: str | None
+
+
+def _custom_qwen_model(model_id: str, display_name: str) -> AgentModelSupport:
+    request = model_request_spec(model_id)
+    return AgentModelSupport(
+        "opencode",
+        f"custom-openai/{model_id}",
+        opencode=OpenCodeModel(
+            provider="custom-openai",
+            model_id=model_id,
+            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
+            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
+            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
+            temperature=request.temperature,
+            enable_thinking=request.enable_thinking,
+            reasoning_effort=request.reasoning_effort,
+            output_limit=request.max_tokens,
+            display_name=display_name,
+            interleaved=True,
+        ),
+    )
 
 
 AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
@@ -719,22 +742,9 @@ AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
             enable_thinking=False,
         ),
     ),
-    AgentModelSupport(
-        "opencode",
-        OPENCODE_CUSTOM_QWEN_MODEL,
-        opencode=OpenCodeModel(
-            provider="custom-openai",
-            model_id=OPENCODE_CUSTOM_QWEN_MODEL_ID,
-            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
-            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
-            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
-            temperature=_QWEN_REQUEST.temperature,
-            enable_thinking=_QWEN_REQUEST.enable_thinking,
-            reasoning_effort=_QWEN_REQUEST.reasoning_effort,
-            output_limit=_QWEN_REQUEST.max_tokens,
-            display_name="Qwen 3.8 Max",
-            interleaved=True,
-        ),
+    *(
+        _custom_qwen_model(model_id, display_name)
+        for model_id, display_name in SWE_QA_QWEN_MODELS.items()
     ),
 )
 
@@ -858,9 +868,7 @@ def execution_environment(*, agent: str, model: str) -> dict[str, str]:
         environment["OPENAI_BASE_URL"] = provider.base_url
         if provider.provider == "custom-openai":
             # Harbor only needs the normalized variable, not its source alias.
-            environment.pop("GLM_API_KEY", None)
-    return environment
-
+            environment.pop("G
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/reports/render.py`
@@ -1143,142 +1151,563 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08e93f17` (2026-11-26)
-**Commit Message**: fix(ci): cache the PDFium SDK alongside Cargo build artifacts (#466)
+### Incident Patch 1: `587240d3` (2026-12-01)
+**Commit Message**: fix(index): stop failing a file for records that name nothing (#465)
 
-**File**: `.github/workflows/rust-ci.yml` (modified, +11/-7)
+* fix(graph): stop nameless references from failing a file's graph write
+
+`ID or reference name is empty` rejects the whole file rather than the one
+edge, so two spellings that produce a zero-width name cost every entity of
+the file: `--graph` marked bitcoin's `src/bitcoin-cli.cpp` failed, with 0
+entities indexed.
+
+Error recovery leaves a zero-width `type_identifier` where an initializer
+spells no type (`const std::optional<std::string>& rpcwallet = {}`), and a
+zero-width `identifier` where a declaration's declarator would be (a class
+head carrying an export macro, e.g. `class LEVELDB_EXPORT Iterator { … }`,
+keeps its body's statements in recovery). Both read as the type or the name
+and queue a reference spelled `""`.
+
+Neither spelling names anything, so neither reports one: the construction
+stays unreported and the declarator binds no name.
+
+* test(engine): pin the empty-reference-name fixtures for R1
+
+The four R1 constructions from INDEX_FAILURES_DIAGNOSIS.md get an
+end-to-end fixture: each one indexes a single-file workspace with graph
+collection enabled and asserts the file does not fail. The text-only
+contro
+
+**File**: `rust/crates/zg-engine/src/api/index.rs` (modified, +3/-0)
 ```diff
-@@ -116,11 +116,12 @@ jobs:
-       - name: Cache Rust dependencies
-         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
-         with:
--          prefix-key: rust-ci-v3-quality
-+          prefix-key: rust-ci-v4-quality
-           workspaces: rust -> target
-           cache-directories: |
-             ~/.cargo/llama-cpp-sources/
-             ~/.cargo/llama-cpp-runtimes/
-+            ~/.cache/pdfium-rs/
-           save-if: ${{ github.event_name != 'pull_request' }}
-       - name: Check formatting
-         run: cargo fmt --all --check
-@@ -210,11 +211,12 @@ jobs:
-         if: ${{ !matrix.cuda }}
-         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
-         with:
--          prefix-key: rust-ci-v3-test
-+          prefix-key: rust-ci-v4-test
-           workspaces: rust -> target
-           cache-directories: |
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/llama-cpp-sources/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/llama-cpp-runtimes/
-+            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-           save-if: ${{ github.event_name != 'pull_request' }}
-       - name: Install cargo-nextest
-         uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
-@@ -235,14 +237,15 @@ jobs:
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/registry/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/git/
-             ${{ env.LLAMA_CPP_RUNTIME_CACHE }}/
-+            ${{ runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-             rust/target/
-             !rust/target/cuda-tests.tgz
-             !rust/target/cuda-tests/
-             !rust/target/cargo-cli.tgz
-             !rust/target/cargo-cli/
--          key: rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-+          key: rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-           restore-keys: |
--            rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-+            rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-       - name: Restore real embedding and layout models
-         uses: actions/cache@v5
-         with:
-@@ -259,7 +262,7 @@ jobs:
-         run: |
-           # Keep the shared log parent runner-owned: the container writes a
-           # subdirectory, then later host-side tee writes sibling CPU logs.
--          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$ZVEC_GREP_MODEL_CACHE"
-+          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs" "$ZVEC_GREP_MODEL_CACHE"
-           docker build --platform linux/amd64 --file rust/scripts/cuda/cuda-builder.Dockerfile \
-             --build-arg CUDA_IMAGE=ubuntu:24.04 \
-             --build-arg RUST_VERSION="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust/rust-toolchain.toml)" \
-@@ -268,6 +271,7 @@ jobs:
-             --volume "${GITHUB_WORKSPACE}:/work" \
-             --volume "$HOME/.cargo/registry:/root/.cargo/registry" \
-             --volume "$HOME/.cargo/git:/root/.cargo/git" \
-+            --volume "$HOME/.cache/pdfium-rs:/root/.cache/pdfium-rs" \
-             --volume "$ZVEC_GREP_MODEL_CACHE:/model-cache" \
-             --volume "$(command -v cargo-nextest):/usr/local/bin/cargo-nextest:ro" \
-             --env CARGO_INCREMENTAL --env CARGO_PROFILE_DEV_DEBUG --env CARGO_PROFILE_TEST_DEBUG \
-@@ -630,8 +634,8 @@ jobs:
-         if: ${{ always() && matrix.cuda && runner.os == 'Linux' }}
-         shell: bash
-         run: |
--          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git"
--          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git"
-+          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-+          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-           if [ -n "${ZVEC_GREP_MODEL_CACHE:-}" ]; then
-             mkdir -p "$ZVEC_GREP_MODEL_CACHE"
-             sudo chown -R "$(id -u):$(id -g)" "$ZVEC_GREP_MODEL_CACHE"
+@@ -776,6 +776,8 @@ pub mod result {
+         pub entities_created: usize,
+         pub duration_micros: u64,
+         pub timings: Vec<TimingEntry>,
++        /// Bounded samples of paths whose content holds no indexable text,
++        /// covering both scan-time rejects and preparation-time decode failures.
+         pub skipped: Vec<SkippedFile>,
+         /// Full skip counts, independent of the bounded diagnostic samples.
+         #[serde(default)]
+@@ -796,6 +798,7 @@ pub mod result {
+         Empty,
+         TooLarge,
+         Unsupported,
++        /// The bytes hold binary content rather than text.
+         Binary,
+     }
+ 
 ```
 
-**File**: `.github/workflows/rust-package-build.yml` (modified, +6/-3)
+**File**: `rust/crates/zg-engine/src/domain/entity.rs` (modified, +3/-1)
 ```diff
-@@ -103,9 +103,10 @@ jobs:
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/registry/src/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/git/db/
-             rust/target/release/
-+            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-           # Per-commit keys would exhaust the 10 GB repository cache quota and evict Rust CI caches.
-           # Keep objects linked against newer glibc out of the release cache.
--          key: rust-release-${{ runner.os == 'Linux' && 'v6-manylinux2.28' || 'v3' }}-${{ inputs.target }}-${{ inputs.runner }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/release-builder.Dockerfile') }}
-+          key: rust-release-${{ runner.os == 'Linux' && 'v6-manylinux2.28' || 'v3' }}-${{ inputs.target }}-${{ inputs.runner }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/release-builder.Dockerfile', 'rust/scripts/prepare-pdfium.py') }}
-       - name: Cache the pinned llama native SDK
-         uses: actions/cache@v5
-         with:
-@@ -140,12 +141,13 @@ jobs:
-         if: runner.os == 'Linux'
-         working-directory: ${{ github.workspace }}
-         run: |
--          mkdir -p "$HOME/.cargo/registry" "$HOME/.cargo/git"
-+          mkdir -p "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-           docker run --rm --platform ${{ inputs.target == 'linux-arm64-gnu' && 'linux/arm64' || 'linux/amd64' }} \
-             --volume "${GITHUB_WORKSPACE}:/work:ro" \
-             --volume "${GITHUB_WORKSPACE}/rust/target:/work-target" \
-             --volume "$HOME/.cargo/registry:/root/.cargo/registry" \
-             --volume "$HOME/.cargo/git:/root/.cargo/git" \
-+            --volume "$HOME/.cache/pdfium-rs:/root/.cache/pdfium-rs" \
-             --env CARGO_TARGET_DIR=/work-target \
-             --env CARGO_BUILD_JOBS --env CMAKE_BUILD_PARALLEL_LEVEL \
-             --env LLAMA_CPP_BUILD_MODE=prebuilt --env LLAMA_CPP_RUNTIME_CACHE=/work-target/llama-runtimes \
-@@ -191,7 +193,7 @@ jobs:
-         if: ${{ always() && runner.os == 'Linux' }}
-         run: |
-           # Docker writes as root. Host packaging/cache save must retain access.
--          for directory in target "$HOME/.cargo/registry" "$HOME/.cargo/git"; do
-+          for directory in target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"; do
-             if [[ -d "$directory" ]]; then
-               sudo chown -R "$(id -u):$(id -g)" "$directory"
-             fi
-@@ -228,6 +230,7 @@ jobs:
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/registry/src/
-             ${{ runner.os == 'Windows' && env.CARGO_HOME || '~/.cargo' }}/git/db/
-             rust/target/release/
-+            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-           key: ${{ steps.cargo-cache.outputs.cache-primary-key }}
-       - name: Audit the Windows CPU/CUDA bundle
-         if: inputs.target == 'win32-x64-msvc'
+@@ -213,7 +213,9 @@ fn validate_fragment_range(content: &Content, range: Range) -> EngineResult<()>
+     }
+ }
+ 
+-fn content_has_value(content: &Content) -> bool {
++/// Whether content names something a search can return: text with no
++/// non-whitespace character and images with no bytes are not indexable.
++pub(crate) fn content_has_value(content: &Content) -> bool {
+     match content {
+         Content::Text(text) | Content::Code(text) => !text.trim().is_empty(),
+         Content::Image(image) => !image.data().is_empty(),
+```
+
+**File**: `rust/crates/zg-engine/src/domain/mod.rs` (modified, +1/-0)
+```diff
+@@ -20,6 +20,7 @@ pub(crate) use entity::Entity;
+ pub(crate) use entity::EntityFragment;
+ pub(crate) use entity::EntityId;
+ pub(crate) use entity::FragmentId;
++pub(crate) use entity::content_has_value;
+ 
+ // Glob rules.
+ pub use glob::GlobRule;
+```
+
+**File**: `rust/crates/zg-engine/src/domain/source/file.rs` (modified, +25/-5)
+```diff
+@@ -65,9 +65,12 @@ impl FileRecord {
+         snapshot: &FileSnapshot,
+         index_status: &FileIndexStatus,
+     ) -> EngineResult<()> {
+-        if index_status.is_indexed() && snapshot.content_hash.is_none() {
++        // A skip answers for the bytes it inspected just as a published file
++        // does: without a hash every later scan would see a different file.
++        let answers_for_bytes = index_status.is_indexed() || index_status.is_skipped();
++        if answers_for_bytes && snapshot.content_hash.is_none() {
+             return Err(EngineError::invalid_argument(format!(
+-                "indexed files must have a content hash: {}",
++                "indexed and skipped files must have a content hash: {}",
+                 relative_path.display()
+             )));
+         }
+@@ -108,6 +111,10 @@ pub(crate) enum FileIndexStatus {
+         indexed_epoch_ms: u64,
+         entity_count: u64,
+     },
++    /// The path was read and its bytes carry no indexable text. Keeping the
++    /// snapshot makes the decision answer for later status scans and diffs,
++    /// which otherwise count the path as new on every run.
++    Skipped,
+     Deleting,
+     Failed {
+         error: String,
+@@ -119,26 +126,39 @@ impl FileIndexStatus {
+         self.indexed_epoch_ms().is_some()
+     }
+ 
++    pub(crate) const fn is_skipped(&self) -> bool {
++        matches!(self, Self::Skipped)
++    }
++
++    /// Whether a pass still owes this path work, as opposed to a file that is
++    /// published or one that was read and left out for good.
++    pub(crate) const fn needs_indexing(&self) -> bool {
++        matches!(
++            self,
++            Self::NotIndexed | Self::Deleting | Self::Failed { .. }
++        )
++    }
++
+     pub(crate) const fn indexed_epoch_ms(&self) -> Option<u64> {
+         match self {
+             Self::Indexed {
+                 indexed_epoch_ms, ..
+             } => Some(*indexed_epoch_ms),
+-            Self::NotIndexed | Self::Deleting | Self::Failed { .. } => None,
++            Self::NotIndexed | Self::Skipped | Self::Deleting | Self::Failed { .. } => None,
+         }
+     }
+ 
+     pub(crate) const fn entity_count(&self) -> u64 {
+         match self {
+             Self::Indexed { entity_count, .. } => *entity_count,
+-            Self::NotIndexed | Self::Deleting | Self::Failed { .. } => 0,
++            Self::NotIndexed | Self::Skipped | Self::Deleting | Self::Failed { .. } => 0,
+         }
+     }
+ 
+     pub(crate) fn error(&self) -> Option<&str> {
+         match self {
+             Self::Failed { error } => Some(error),
+-            Self::NotIndexed | Self::Indexed { .. } | Self::Deleting => None,
++            Self::NotIndexed | Self::Indexed { .. } | Self::Skipped | Self::Deleting => None,
+         }
+     }
+ }
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/code.rs` (modified, +198/-0)
+```diff
+@@ -31,6 +31,16 @@ use super::{
+ const DEFAULT_CODE_CHUNK_CHARS: usize = 3_600;
+ const DEFAULT_CODE_CHUNK_OVERLAP_CHARS: usize = 540;
+ const COMPONENT_CODE_FORMATS: [FileFormat; 2] = [FileFormat::Vue, FileFormat::Svelte];
++/// Deepest nesting the walk and the graph scans follow before a file answers as
++/// plain text.
++///
++/// Every pass below recurses once per level of the syntax tree, so the bound is
++/// set for the smallest stack the pass runs on — a daemon's blocking worker
++/// (2 MiB) rather than the CLI's main thread (8 MiB) — with room to spare.
++/// Sources written by hand nest an order of magnitude less; the depth shows up
++/// in generated code, where the alternative is an abort that takes the whole
++/// index down instead of one file's graph.
++const MAX_TREE_DEPTH: usize = 256;
+ 
+ pub(super) fn extract_for_indexing(
+     source: &TextSource,
+@@ -107,6 +117,14 @@ fn extract_code(
+     let Some(tree) = parser.parse(&source.text, None) else {
+         return Ok(fallback_output(source, max_chars, overlap_chars));
+     };
++    // The scan and the walk that follow recurse once per level of this tree,
++    // and a generated file can nest deeper than the stack the pass runs on. The
++    // depth is read without recursion, before either pass starts, so a tree
++    // neither of them can bound answers as plain text in both graph settings:
++    // the file stays searchable and no abort ends the whole index.
++    if tree_depth(&tree) > MAX_TREE_DEPTH {
++        return Ok(fallback_output(source, max_chars, overlap_chars));
++    }
+     let bytes = source.text.as_bytes();
+     let mut entities = Vec::new();
+     // The walk buffers containment edges and name references; the post-walk
+@@ -159,6 +177,33 @@ fn extract_code(
+     ))
+ }
+ 
++/// Deepest nesting one parsed tree holds, read with a cursor rather than a
++/// recursive descent: the measurement decides whether the recursive passes
++/// below can run, so it must hold for any depth the parser produced.
++fn tree_depth(tree: &tree_sitter::Tree) -> usize {
++    let mut cursor = tree.walk();
++    let mut depth = 0;
++    let mut deepest = 0;
++    loop {
++        if cursor.goto_first_child() {
++            depth += 1;
++            deepest = deepest.max(depth);
++            continue;
++        }
++        // A leaf: take the next sibling, or climb until one exists. Reaching
++        // the root without one ends the traversal.
++        loop {
++            if cursor.goto_next_sibling() {
++                break;
++            }
++            if !cursor.goto_parent() {
++                return deepest;
++            }
++            depth -= 1;
++        }
++    }
++}
++
+ /// Turns the walked entities into what retrieval indexes and the resolver
+ /// stores: their fragments in walk order, the gaps between them, and the
+ /// partitioned graph. Both consume the same walk, which is why the entity set
+@@ -2195,6 +2240,82 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn empty_brace_initializer_queues_no_nameless_construction() {
++        // `const Wallet& wallet = {}` spells no type at its initializer, yet
++        // error recovery keeps a zero-width `type_identifier` there. Reading
++        // that empty text as a type name queues a reference spelled `""`, and
++        // the graph write then rejects the file as a whole with
++        // "ID or reference name is empty".
++        use crate::domain::GraphEdgeKind;
++
++        let source = test_source(
++            FileFormat::Cpp,
++            "empty_initializer.cpp",
++            concat!(
++                "struct Wallet {\n",
++                "    int id;\n",
++                "};\n",
++                "int run(const Wallet& wallet = {}, int limit = 0) { return limit; }\n",
++            ),
++        );
++        let graph = extract_for_indexing(&source, ChunkOptions::default())
++            .expect("extraction")
++            .graph
++            .expect("code sources carry a graph");
++        let nameless: Vec<&str> = graph
++            .pending
++            .iter()
++            .filter(|reference| reference.ref_kind == GraphEdgeKind::Calls)
++            .map(|reference| reference.ref_name.as_str())
++            .filter(|name| name.trim().is_empty())
++            .collect();
++        assert!(
++            nameless.is_empty(),
++            "an empty brace initializer must queue no nameless call reference"
++        );
++    }
++
++    #[test]
++    fn recovery_declarator_binds_no_nameless_name() {
++        // An export macro between `class` and the class name leaves the body's
++        // statements in error recovery, and a call through a function pointer
++        // inside a nested type then leaves a zero-width declarator behind. A
++        // `declares` reference spelled `""` fails the whole file's graph write
++        // with "ID or reference name is empty".
++        use crate::domain::GraphEdgeKind;
++
++        let source = test_source(
++            FileFormat::Cpp,
++            "recovered_declarator.cpp",
++            concat!(
++   
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/graph.rs` (modified, +22/-0)
+```diff
+@@ -806,6 +806,13 @@ impl WalkContext {
+         line: usize,
+         column: usize,
+     ) {
++        // A specifier that spells nothing (`require("")`) names no target, and
++        // a reference spelled `""` fails the whole file's graph write with
++        // "ID or reference name is empty". Every import form funnels through
++        // this wrapper, so the guard sits here rather than at each caller.
++        if module_path.trim().is_empty() {
++            return;
++        }
+         self.add_name_edge(NameEdge {
+             ref_kind: GraphEdgeKind::Imports,
+             owner_index: FILE_SCOPE_INDEX,
+@@ -943,6 +950,21 @@ mod tests {
+         assert_eq!(context.name_edges().len(), 5);
+     }
+ 
++    #[test]
++    fn an_empty_import_specifier_records_no_reference() {
++        // `require("")` spells no module, and a reference spelled `""` fails
++        // the whole file's graph write with "ID or reference name is empty".
++        // Every import form funnels through the wrapper, so it drops the
++        // reference instead of naming nothing.
++        let mut context = WalkContext::new();
++        context.add_import_edge("", Some("require(\"\")"), 1, 0);
++        context.add_import_edge("   ", Some("require(\"   \")"), 2, 0);
++        assert!(context.name_edges().is_empty());
++        // A specifier that names a module still records its reference.
++        context.add_import_edge("./utils.js", Some("require('./utils.js')"), 3, 0);
++        assert_eq!(context.name_edges().len(), 1);
++    }
++
+     #[test]
+     fn buffers_call_import_and_inheritance_references() {
+         let mut context = WalkContext::new();
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/graph/collector.rs` (modified, +20/-5)
+```diff
+@@ -438,15 +438,21 @@ fn visit_for_calls(
+ /// The plain type a brace construction builds and where it is written:
+ /// `X{}` names `X` at that spelling. A template or qualified spelling names a
+ /// type the bare-name resolution cannot place, so it stays unreported.
++///
++/// An initializer that spells no type, `const Wallet& wallet = {}`, leaves a
++/// zero-width `type_identifier` behind in error recovery. Its text names
++/// nothing, and a reference spelled `""` fails the whole file's graph write,
++/// so the spelling must read non-empty.
+ fn constructed_type_name(node: Node<'_>, source: &[u8]) -> Option<(String, tree_sitter::Point)> {
+     let spelled = node.child_by_field_name("type")?;
+     if spelled.kind() != "type_identifier" {
+         return None;
+     }
+-    Some((
+-        node_text(spelled, source).to_owned(),
+-        spelled.start_position(),
+-    ))
++    let name = node_text(spelled, source);
++    if name.trim().is_empty() {
++        return None;
++    }
++    Some((name.to_owned(), spelled.start_position()))
+ }
+ 
+ /// Where a call node stands relative to building a value: a `new X()` site, a
+@@ -2303,7 +2309,16 @@ fn peel_declarator_name(node: Node<'_>, source: &[u8]) -> Option<String> {
+             // A `typedef` spells its new name with the type grammar's own
+             // identifier (`typedef Iter<Element> iterator`).
+             "identifier" | "field_identifier" | "type_identifier" => {
+-                return Some(node_text(current, source).to_owned());
++                let name = node_text(current, source);
++                // A declaration the parser recovered (`class MACRO Name { … }`
++                // keeps its body's statements in recovery) can leave a
++                // zero-width identifier where the declarator would be: it
++                // binds no name, and a reference spelled `""` fails the whole
++                // file's graph write.
++                if name.trim().is_empty() {
++                    return None;
++                }
++                return Some(name.to_owned());
+             }
+             "pointer_declarator"
+             | "reference_declarator"
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ mod spi;
+ mod text;
+ 
+ pub(crate) use preparation::{
+-    ExtractionOperation, ExtractionPort, ExtractionRequest, ExtractionService,
++    ExtractionError, ExtractionOperation, ExtractionPort, ExtractionRequest, ExtractionService,
+ };
+ 
+ pub(crate) use code::code_outline;
+```
+
+---
+
+### Incident Patch 2: `bc9779ec` (2026-12-01)
+**Commit Message**: docs: add README review guidance and trim Rust documentation history (#464)
+
+* docs: request human approval for README changes
+
+* docs: move the README review requirement to root AGENTS.md
+
+* docs: trim implementation history from Rust READMEs
+
+* docs: clarify README scope and execution mode consistency
+
+* docs: require justification for differences between execution modes
+
+**File**: `AGENTS.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++# README guidance
++
++Write READMEs for both humans and agents. Include only what readers need to understand or use the project. Omit details that are already clear from the surrounding text or examples.
++
++If you change any README, show the human reviewer the README diff and call out any documented behavior, command, or prerequisite you removed or changed. Ask them to read the diff and explicitly confirm before merge that they read and approve the README changes.
++
++# Direct and server modes
++
++Keep direct and server modes consistent. Allow their behavior to differ only when there is a sound reason, and explain why the difference is necessary.
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/README.md` (modified, +12/-34)
+```diff
+@@ -24,28 +24,16 @@ headings in the middle of a line are supported.
+ Markdown owns ATX/Setext recognition and code-fence handling. Its `TextSourceMap`
+ converts section offsets to source `TextRange` values, retains the existing line
+ and byte-column conventions, and shares its line index with heading recognition.
+-The adapter retains `MarkdownMetadata` and uses the existing metadata budget and
+-`text_fragments` implementation. Long sections
+-remain complete entities with multiple retrieval fragments. The persisted
+-metadata shape and extraction routing do not change in this refactor.
+-
+-A future LaTeX adapter can recognize sectioning commands and feed the same
+-splitter without converting the source to Markdown. DOCX or PDF adapters can
+-supply extracted text and headings from their document structure. Such offsets
+-refer to that extracted text, **not** to bytes in the original binary file.
+-Those adapters must supply original-document location mapping when constructing
+-entities. They can opt into the shared source-map module or retain their own
+-mapping implementation; persisting page, paragraph, or slide locations requires
+-a separate domain change.
+-The splitter deliberately returns text offsets rather than claiming a source
+-`Range`. It does not infer headings, perform OCR, or impose sectioning on sheets
+-and slides that need different semantic entities.
++Long sections remain complete entities with multiple retrieval fragments.
++
++For converted documents, section offsets refer to the extracted UTF-8 text.
++The adapter maps those offsets to original document locations when constructing
++entities and defines how to store and return those locations in search results.
+ 
+ New formats should share the engine extraction path across server and direct
+ execution, and update structural-enrichment eligibility when appropriate.
+ Supporting converted documents in indexed search also requires an explicit
+-decision about direct lexical search over their extracted text. This refactor
+-adds no new file-format support and needs no index migration.
++decision about direct lexical search over their extracted text.
+ 
+ ## Optional source mapping
+ 
+@@ -79,30 +67,20 @@ provide their own `SourceMap` implementation.
+ An entity selection can be mapped again using entity-relative fragment offsets.
+ Selecting a fragment through its entity must produce the same text, original
+ document interval, and source parts as selecting it directly from the full map.
+-The segment implementation is available for future converted-format adapters;
+-ordinary Markdown uses only `TextSourceMap` and pays no per-segment cost.
+ 
+ ### Compatibility with PDF extraction
+ 
+-The PDF work in PR #386 can keep its existing sequence: assemble transient
+-Markdown and `PdfSourceMap`, call `markdown::extract`, then use the returned
+-`Range::Text` coordinates to slice its own map into `Range::Pdf`. Markdown's
+-entry point and text-range output remain unchanged, including the unstructured
+-fallback. There is no mandatory source-map field on `TextSource` or entities.
+-
+-The generic module does not replace `PdfSourceMap`, its whitespace-only coverage
+-rule, page/block validation, serialization, or search behavior. Both PRs remain
+-independent. An optional later adapter could implement the trait by delegating
+-to PDF's existing `slice`; sharing its internals or migrating stored mappings
+-would be separate changes with PDF-specific regression coverage. New converted
+-formats must separately define how locations are persisted and returned by
+-server/direct search; this extraction-only interface does not supply that path.
++The PDF adapter builds transient Markdown and a `PdfSourceMap`. Only whitespace
++separators may lack a source location. The adapter runs
++`markdown::extract` and uses each entity's text range to slice the map and
++resolve its PDF pages and blocks. See [PDF extraction](pdf/README.md) for
++coordinate conventions and failure handling.
+ 
+ ## Verification
+ 
+ The generic splitter tests use supplied heading positions, including inline
+ commands and arbitrary depths, without a Markdown parser. Markdown compatibility
+-snapshots were captured from the original extractor and cover LF/CRLF, Unicode,
++snapshots cover LF/CRLF, Unicode,
+ hierarchy, repeated headings, fences, fallback, retrieval ranges, entity IDs,
+ metadata, and embedding inputs. Transport tests compare Markdown previews in
+ direct and server modes, including full entities spanning multiple fragments.
+```
+
+**File**: `rust/micro-bench/model/README.md` (modified, +3/-4)
+```diff
+@@ -222,7 +222,7 @@ baseline profile and adequate resource sampling. Unavailable metrics stay N/A.
+ Schema 5 uses new result directories. Do not rewrite or resume historical v3/v4
+ datasets under this protocol. Execution diagnostics and batching profile fields
+ are additive to schema 5; older schema 5 records without them remain readable.
+-The new policy/source fingerprint still requires a fresh experiment directory.
++Use a fresh experiment directory when the policy or source fingerprint changes.
+ 
+ ## Single-table output
+ 
+@@ -289,9 +289,8 @@ including admission. `session_initializations` counts
+ native Session creations; `pool_fallbacks` counts successful whole-pool GPU-to-CPU
+ transitions. Neither should increase during a steady measured phase.
+ 
+-Historical main records without execution diagnostics remain readable. Intermediate
+-PR reports use their archived source snapshot or the harness at their recorded
+-commit; the current harness validates only the final execution format.
++To validate archived reports with an older execution format, use the harness
++from the recorded commit.
+ 
+ ## Optional mixed MiniLM regression
+ 
+```
+
+**File**: `rust/npm/README.md` (modified, +5/-7)
+```diff
+@@ -216,10 +216,9 @@ CPU/GPU CI validates its specific driver/runtime environments, not every older
+ driver. See NVIDIA's [minor-version compatibility caveats](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
+ and [cubin compatibility rules](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility).
+ 
+-The primary GGUF CUDA plugin remains directly under `lib/`; there is no new
+-`lib/cuda13/` directory. Explicit CPU execution uses a selective CPU-plugin
+-loader rather than scanning that directory for every backend, and ignores
+-`GGML_BACKEND_PATH`. Optional GPU registration is separate from CPU initialization.
++The primary GGUF CUDA plugin lives directly under `lib/`. Explicit CPU execution
++loads only CPU plugins and ignores `GGML_BACKEND_PATH`. Optional GPU registration
++is separate from CPU initialization.
+ Before scoring CPU variants, a device-independent ggml timer call resolves the
+ core import. This keeps `ggml-base.dll` loaded for the process lifetime on
+ Windows, including when temporary scoring handles are released; it does not
+@@ -244,9 +243,8 @@ package retains the cross-platform `bin/zg.exe` native entry point so npm's
+ Windows shim and Unix symlink both enter the executable directly.
+ 
+ Self-contained native packages (macOS, Linux ARM64 and deliberate CPU-only
+-builds) retain schema-1 checksums. The installer supports native schemas 1 and 3;
+-the unpublished schema-2 format with mandatory CUDA npm dependencies is not
+-supported. Plugin component checksums still use their own schema 1.
++builds) use schema-1 checksums. The installer supports native schemas 1 and 3.
++Plugin component checksums use their own schema 1.
+ 
+ The published meta package supports Node.js 14.14 and newer for installation
+ only, not for CLI execution. Online plugin transport requires npm 7+ and
+```
+
+**File**: `rust/npm/compliance/README.md` (modified, +3/-3)
+```diff
+@@ -15,9 +15,9 @@ either or both of the following:
+ CUDA components can carry their own inputs under
+ `<target>/<component-suffix>/LICENSES/` and `SBOM.spdx.json`, for example
+ `linux-x64-gnu/ort-cuda-part1/` or `win32-x64-msvc/ggml-cuda13/`.
+-Any supplied SBOM should describe that package's actual payload (including fragment
+-provenance and the original library where relevant), not an unchanged SBOM for
+-the former monolithic package. See `platforms.json` for all component names.
++Each SBOM should describe the payload of its own package, including fragment
++provenance and the original library where relevant. See
++[`platforms.json`](../platforms.json) for component names.
+ 
+ When preparing these documents, account for redistributed Rust dependencies,
+ native SDKs, model runtimes, dictionary data, and their transitive components.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
+- **PR #468** (2026-12-02): chore(rust): upgrade llama.cpp to released 0.1.162 SDK (@feihongxu0824)
 - **PR #466** (2026-11-26): fix(ci): cache the PDFium SDK alongside Cargo build artifacts (@egolearner)
-- **PR #459** (closed): Add Blink Code 16M as a local embedding model (@egolearner)
-- **PR #458** (closed): feat(models): add Blink Multilingual 64M and compare retrieval budgets (@egolearner)
-- **PR #457** (2026-11-24): feat(models): add qwen3.7-text-embedding-flash to the catalog (@qrmd0)
-- **PR #456** (2026-11-25): fix(daemon): drain buffered watcher changes before returning from indexing (@egolearner)
-- **PR #451** (2026-11-25): fix: serialize workspace status inspections (@iyuzhang)
+- **PR #465** (2026-12-01): fix(index): stop failing a file for records that name nothing (@lnfjpt)
+- **PR #464** (2026-12-01): docs: add README review guidance and trim Rust documentation history (@egolearner)
+- **PR #460** (2026-12-02): ci(bench): default SWE-QA E2E to Qwen4 Max (@Cuiyus)
 
 ---
 
@@ -1298,47 +1727,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): cache the PDFium SDK alongside Cargo build artifacts
+## X. index): stop failing a file for records that name nothing
 
 **RULE**:
-When implementing operations in `.github/workflows/rust-ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-engine/src/api/index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08e93f17`: ci): cache the PDFium SDK alongside Cargo build artifacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `587240d3`: index): stop failing a file for records that name nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust-ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/api/index.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          prefix-key: rust-ci-v4-quality
-            ~/.cache/pdfium-rs/
-          prefix-key: rust-ci-v4-test
-            ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-            ${{ runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
-          key: rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-            rust-ci-v4-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs" "$ZVEC_GREP_MODEL_CACHE"
-            --volume "$HOME/.cache/pdfium-rs:/root/.cache/pdfium-rs" \
-          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
-          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git
+        /// Bounded samples of paths whose content holds no indexable text,
+        /// covering both scan-time rejects and preparation-time decode failures.
+        /// The bytes hold binary content rather than text.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          prefix-key: rust-ci-v3-quality
-          prefix-key: rust-ci-v3-test
-          key: rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-${{ needs.source.outputs.sha }}
-            rust-ci-v3-test-cuda-${{ matrix.platform }}-${{ hashFiles('rust/Cargo.toml', 'rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/cuda/cuda-builder.Dockerfile', '.github/workflows/rust-ci.yml') }}-
-          mkdir -p rust/target rust/model-logs "$HOME/.cargo/registry" "$HOME/.cargo/git" "$ZVEC_GREP_MODEL_CACHE"
-          mkdir -p target "$HOME/.cargo/registry" "$HOME/.cargo/git"
-          sudo chown -R "$(id -u):$(id -g)" target "$HOME/.cargo/registry" "$HOME/.cargo/git"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08e93f17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `587240d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

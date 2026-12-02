@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T05:24:26.116Z",
+  "last_updated": "2026-12-02T05:34:00.076Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -185,14 +185,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-whistle",
-      "content_hash": "9ce33d9fb4184776d88be9b782edf2310faf4fde5f38d1cd3b0e8f1e97485907",
-      "verified_at": "2026-11-30T20:44:49.848Z",
+      "content_hash": "049535b52e64d92982b75ae1f817f4fb31621765ef2ed47f6a063696565d75f0",
+      "verified_at": "2026-12-02T05:33:45.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T20:44:49.848Z"
+      "last_updated": "2026-12-02T05:33:45.130Z"
     },
     "Open-Source-Legal/OpenContracts": {
       "repository": "Open-Source-Legal/OpenContracts",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "b25c481cbc85698a93a3784bba291d2e0de15b304fa7dfa83b87e266bc18951f",
-      "verified_at": "2026-11-27T06:37:42.235Z",
+      "content_hash": "9bbd09e046b36b451dfdf230e1616a26d83cfc8418a08c29288aab936a217203",
+      "verified_at": "2026-12-02T05:33:47.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T06:37:42.235Z"
+      "last_updated": "2026-12-02T05:33:47.770Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "985f16c3467d6abc558bd8afb571099042cef740188ff3257caa40d0415cf530",
-      "verified_at": "2026-11-30T21:06:26.080Z",
+      "content_hash": "2237d88abc678a8634ba52aabe68c906d44d452be9151f50fe7a98bdcb033e7e",
+      "verified_at": "2026-12-02T05:34:00.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:06:26.080Z"
+      "last_updated": "2026-12-02T05:34:00.076Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

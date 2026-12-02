@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `e9bfc2d6`  
+> **Source Version**: `32ab9295`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T21:06:24.810Z  
+> **Timestamp**: 2026-12-02T05:33:58.735Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:06:24.804Z  
+> **Harvest Timestamp**: 2026-12-02T05:33:58.729Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1714 stars
+- **Stars / Engagement**: 1721 stars
 
 ---
 
@@ -1530,396 +1530,571 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13eb7fa8` (2026-11-30)
-**Commit Message**: Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica-serve-stale-data no answers MASTERDOWN (#1109)
+### Incident Patch 1: `fe5b92b7` (2026-11-30)
+**Commit Message**: Idle workers hand mimalloc's free pages back (lua,tls builds) (#1113)
 
-`timeout` closes a client that has been idle for that many seconds; blocked clients, subscribers, `MONITOR`, replicas and a client that has sent `REPLCONF` are left alone. `tcp-keepalive` (default 300) is set on accepted TCP sockets. A replica with `replica-serve-stale-data no` whose link to its master is down answers `MASTERDOWN`, with the commands Redis 8.10 still allows answered; `kividb --ping` counts that reply as up.
+On the builds with mimalloc (lua,tls), worker threads hand their free
+mimalloc pages back to the system two seconds after a busy period
+(1,000 commands plus connections a second), each on its own heap with
+one mi_collect(true).
 
-Reported by @magic-peach.
+The workers do it only when RSS is above what is allocated by 16 MiB and
+a sixteenth of it, and by no more than 256 MiB: a worker is held about
+0.1 ms per MiB it returns. MEMORY PURGE hands back whatever the gap.
+allocator-give-back no turns it off.
 
-Closes #1105
-Closes #1106
+Suite 58 gates the *-conns RSS rows at 1.1x Redis's; recorded on
+Standard_D4s_v5. docs/CONFIGURATION.md "Resident memory" describes it.
 
-**File**: `CHANGELOG.md` (modified, +24/-0)
+Follow-up to #1104 (#1102).
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -187,6 +187,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -826,6 +826,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+   disable-thp` shows it. `benchmarks/1.3.0/regressions` suite 58 checks RSS
+   against `used_memory` for #1102's datasets on both builds.
  
- ### Added
- 
-+- **`timeout` closes idle clients, and `tcp-keepalive` turns on TCP
-+  keepalive on accepted connections (#1105).** `timeout <seconds>` (default
-+  0, off) closes a client that has sent nothing for longer, as `CLIENT KILL`
-+  closes it; replicas, a replica's link to its master, `MONITOR`, clients
-+  blocked in a command and subscribers are left alone, as in Redis 8.10.
-+  `tcp-keepalive <seconds>` (default 300, as in Redis 8.10; 0 off) has the
-+  kernel probe a silent client connection, so that one whose peer has gone
-+  is closed; a `CONFIG SET` applies to connections accepted after it. Both
-+  are set in the file, on the command line or with `CONFIG SET`. Thanks
-+  to @magic-peach for the report.
++- **On the builds with Lua, worker threads hand mimalloc's free pages back
++  to the system after a busy period (`allocator-give-back`).** Once the rate
++  of commands and new connections has fallen and stayed low for a moment,
++  each worker thread calls `mi_collect` on its own heap once, when RSS is
++  far enough above what is allocated and within a cap on what a worker
++  returns without being asked, so that RSS falls after a burst of
++  connections without another command; `MEMORY PURGE` has every worker do
++  so at once, whatever the gap. Nothing is added to the path of a command.
++  See "Resident memory" in docs/CONFIGURATION.md. Suite 58's
++  `full-10k-mixed-conns` checks RSS after such a burst against Redis.
 +
-+- **`replica-serve-stale-data no` answers `-MASTERDOWN` (#1106).** A replica
-+  whose link to its master is not up answers
-+  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set
-+  to 'no'.` instead of its data, except to the commands Redis answers then
-+  (`INFO`, `REPLICAOF`, `CONFIG`, `CLIENT`, pub/sub, ...), as in Redis 8.10.
-+  In `MULTI` the
-+  command is refused as it is queued, and an `EXEC` whose queue holds one
-+  is refused whole. `CONFIG SET` changes it at once. The default, `yes`,
-+  answers from the replica's data. `kividb --ping` takes a `-MASTERDOWN`
-+  for a server that is up: it exits 0, with a note on standard error, so a
-+  health check does not restart a replica while its master is away. Thanks
-+  to @magic-peach for the report.
-+
- - **`FT.CREATE … FILTER <expr>` index-time filter expressions (#1089).**
-   Restricts an index (`ON HASH` and `ON JSON`) to documents matching the
-   expression across initial backfill, live writes (`HSET`, `JSON.SET`),
+ - **`XINFO STREAM` counts a stream's nodes with binary searches over the
+   recorded node starts, once a call; `XSETID … ENTRIESADDED` moves those
+   starts with the count, so `radix-tree-keys`, `radix-tree-nodes` and
 ```
 
-**File**: `docs/COMPATIBILITY.md` (modified, +26/-0)
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +29/-57)
 ```diff
-@@ -485,6 +485,32 @@ other files:
-   ([#1001](https://github.com/kividbio/kividb/issues/1001)).
- 
- **Server and introspection**
-+- `timeout` closes an idle client as Redis 8.10 does, and leaves the same
-+  clients alone: replicas and a replica's link to its master, `MONITOR`,
-+  clients blocked in a command, and subscribers. It is checked once a
-+  second for every client. A client in the middle of a long command is not
-+  idle; Redis, which runs one command at a time, does not look while one
-+  runs. `tcp-keepalive` sets the probe interval to a third of its value and
-+  three probes where the system lets them be set (Linux, macOS, FreeBSD;
-+  on Windows the interval only), as Redis does on Linux; a `CONFIG SET`
-+  applies to connections accepted after it, as in Redis.
-+- Where `timeout` differs from Redis 8.10: a client that ran a command for
-+  longer than `timeout` is given a full `timeout` from the end of that
-+  command (Redis closes it right after its reply); a client that does not
-+  read its replies counts as busy, and is bounded by
-+  `client-output-buffer-limit` rather than by `timeout`; and a client that
-+  has sent `REPLCONF` is taken for a replica in its handshake and left
-+  alone.
-+- `replica-serve-stale-data no` answers `-MASTERDOWN` as Redis 8.10 does, with
-+  the commands the Redis command table flags `stale` still answered.
-+  Differences: a script (`EVAL`, `EVALSHA`, `FCALL` and their `_RO` forms)
-+  is refused whatever its flags, where Redis runs one with
-+  `#!lua flags=allow-stale` (or a function registered with `allow-stale`);
-+  while a replica loads the dataset of a full sync it answers
-+  `-LOADING`, where Redis answers `-MASTERDOWN`; and inside `EXEC` each
-+  queued command is checked as it runs, so if the link goes down part way
-+  through, the later commands answer `-MASTERDOWN` (Redis runs the whole
-+  queue once `EXEC` has started).
- - `HELLO` and `INFO`'s `redis_version` report the Redis release KiviDB
-   follows (`server: redis`, `version: 8.10.0`), as Dragonfly does, so that
-   clients use what that release has: redis-py's and Jedis's client-side
+@@ -74,7 +74,7 @@ and why.
+ | `55-idle-connection-memory` | idle connections | 10,000 connections opened from one client and left idle, on Tokio and on io_uring, each a configuration: ones that send nothing (`*-idle`) and ones that send one `PING` (`*-ping`); `used_memory` and VmRSS growth a connection, 5 s after the last went idle, with Redis's figure beside it; `CONFIG SET maxclients 20000` first. Gates: `used_per_conn` within 5 % (or 256 B) of recorded and at least 60 % of the recorded gain over v1.2.2; `rss_per_conn` within 10 % (or 1 KiB); `clients` as recorded. Recorded through `run-all.sh --candidate <default build> --only 55 --record` on a `Standard_D4s_v5` (`results/idle-connections-55-d4s_v5`) |
+ | `56-burst-between-commands` | idle connections, the read buffer kept | one connection, on io_uring and on Tokio, each a configuration (`--threads 2`): 2,000 cycles of a pipelined burst of 400 `SET`s of 100 B (about 50 KiB in one write) then 4 `GET`s one at a time; and 200 `SET`s of an 8 KiB value sent in 2 KiB pieces 2 ms apart. The server's reads a burst (INFO `total_reads_processed`, less the `GET`s'), and its CPU time a burst cycle and a slow request (every thread's schedstat, shown). Gates: `burst_reads` within 0.25 of recorded and at most 1.1x v1.2.2's in the same session (a read buffer given back between bursts makes each burst one read more). Recorded on a `Standard_D8s_v5` (`results/buffer-reuse-56-d8s_v5`) |
+ | `57-xinfo-stream-nodes` | #1086 | `XINFO STREAM` on a long fresh stream (not reloaded: a reloaded stream has no recorded node starts), `--threads 4`, one connection, one call at a time (20 warm-up calls, then 200): the client's mean and p99 ms a call and the server's microseconds a call (`INFO commandstats`); `redis-benchmark -c 1 -n 2000 XADD s * f <value>` alone and while another connection sends `XINFO STREAM` back to back: the mean, p99 and longest `XADD`; `radix-tree-keys` after the load. `s1m`: 1,000,000 entries `f v` (10,000 nodes), all three engines. `per-node`: 100,000 entries of a 2 KiB value, one node each under the default `stream-node-max-bytes 4096`, the candidate only. Gates: `xinfo_srv_us` at most twice the recorded value or 20 us more (it varies by a factor of two between runs: 3 to 6 us at 10,000 nodes, 4 to 8 us at 100,000; a count over every node takes hundreds of microseconds) in both; for `s1m` also at most 0.05x v1.2.2's, `xinfo_avg_ms` at most 0.1x v1.2.2's and 3x Redis's, `xadd_beside_p99_ms` at most 0.2x v1.2.2's; `xinfo_beside_calls` at least 5 and `radix_tree_keys` exactly as recorded. Recorded through `run-all.sh --candidate <default build> --only 57 --record` on a `Standard_D4s_v5` (`results/xinfo-nodes-57-d4s_v5`: `s1m` 6.2 us a call against v1.2.2's 29,219 us and Redis's 2.7 us, the client's mean 0.107 ms against 29.6 ms, the `XADD` p99 beside the polling 0.063 ms against 29.9 ms; `per-node` 7.1 us) |
+-| `58-rss-per-key` | #1102 | #1102's datasets: values of 4 KB (and of 1.5 to 12 KB, seeded) under `k:<n>` beside as many 16-byte values under `e:<n>`, 10,000, 50,000 and 200,000 of each, and an idle server; `SET`s 500 a pipeline from one connection; `10k-mixed-conns` then opens 500 connections at once, 3 times, sends 20 `GET`s on each, reads every reply and closes them; each on the default build (glibc) and on the `lua,tls` builds (`full-*`, mimalloc; needs `--candidate-full`): VmRSS 3 s after the load, and VmRSS over `used_memory`. Gates: `rss_over_used` within 5 % of recorded, `rss_mb` at most 1.1x Redis's in the same session, and for `full-*` `rss_over_used` keeping 60 % of the recorded gain over v1.2.2; `*-conns` `rss_mb` within 10 % (or 4 MiB) of recorded instead; idle `rss_mb` within 10 % (or 2 MiB) of recorded. Recorded through `run-all.sh --candidate <default build> --candidate-full <lua,tls build> --only 58 --record` on a `Standard_D4s_v5` (see [the run](#recorded-run-suite-58)) |
++| `58-rss-per-key` | #1102 | #1102's datasets: values of 4 KB (and of 1.5 to 12 KB, seeded) under `k:<n>` beside as many 16-byte values under `e:<n>`, 10,000, 50,000 and 200,000 of each, and an idle server; `SET`s 500 a pipeline from one connection; `10k-mixed-conns` then opens 500 connections at once, 3 times, sends 20 `GET`s on each, reads every reply and closes them; each on the default build (glibc) and on the `lua,tls` builds (`full-*`, mimalloc; needs `--candidate-full`): VmRSS 3 s after the load, and VmRSS over `used_memory`. Gates: `rss_over_used` within 5 % of recorded, `rss_mb` at most 1.1x Redis's in the same session (`*-conns` too), and for `full-*` `rss_over_used` keeping 60 % of the recorded gain over v1.2.2; idle `rss_mb` within 10 % (or 2 MiB) of recorded. Recorded through `run-all.sh --candidate <default build> --candidate-full <lua,tls build> --only 58 --record` on a `Standard_D4s_v5` (see [the run](#recorded-run-suite-58)) |
+ | `59-zremrangebylex` | #1111 | one sorted set of 10,000, 100,000 and 1,000,000 members (`membr:<8 digits>`, all at score 0, `--t
 ```
 
-**File**: `docs/CONFIGURATION.md` (modified, +41/-4)
+**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +201/-203)
 ```diff
-@@ -104,7 +104,7 @@ text from standard input (so `--dir -` as the last argument is an error, as in R
- not case-sensitive, and `--name=value` is taken too, with spaces in the value (`--dir=/my dir`);
- `redis-server` does not accept that form. `--bind a b` lists two addresses, as the config
- file's `bind a b` does (see [Listen addresses](#listen-addresses)). A directive that KiviDB accepts but
--does not act on (`--save 900 1`, `--tcp-keepalive`, `--io-threads`, ...) logs one warning.
-+does not act on (`--save 900 1`, `--hz`, `--io-threads`, ...) logs one warning.
- 
- The order of precedence, strongest first: a flag of the table below, a directive on the command
- line, the config file, the default. A flag wins over the directive for the same setting
-@@ -212,6 +212,40 @@ their own. `INFO memory` reports those slabs (the sets', sorted sets',
- hashes' and lists') as `value_slab_pool_bytes`, apart from `value_slab_bytes` (the keyspace's slabs, which defrag
- compacts).
- 
-+### Idle clients, keepalive and stale replicas
-+
-+These three are Redis's, and behave as in Redis 8.10, in the file, on the command line (`--timeout 300`) or with `CONFIG SET`,
-+reported by `CONFIG GET` and written by `CONFIG REWRITE`:
-+
-+- `timeout <seconds>` (default `0`, off): a client that has sent nothing for longer is closed,
-+  as `CLIENT KILL` closes it. Checked once a second, so a client is closed within about a second
-+  of going past it. Not a replica's link, nor a replica's link to its master, nor a `MONITOR`,
-+  nor a client blocked in a command (`BLPOP`, `XREAD BLOCK`, `WAIT`, ...) or subscribed to a
-+  channel or pattern (RESP2 or RESP3); nor one in the middle of a command, which has `timeout`
-+  from the end of it. A client in a transaction, or watching keys, is closed like any other, and
-+  its transaction does not run. A `CONFIG SET` applies to the clients already connected.
-+- `tcp-keepalive <seconds>` (default `300`; `0` turns it off): TCP keepalive on each client
-+  connection accepted, so that a client that has gone without closing its connection (a host
-+  that crashed, a NAT or load balancer that dropped the flow) is found by the kernel and its
-+  connection closed. The first probe follows that many seconds of silence; on Linux, macOS and
-+  FreeBSD the next ones a third of that apart, and the connection is given up after three
-+  unanswered. As in Redis, a `CONFIG SET` applies to the connections accepted after it; those
-+  already open keep what they were given.
-+- `replica-serve-stale-data <yes|no>` (default `yes`; `slave-serve-stale-data` is the same
-+  setting): with `no`, a replica whose link to its master is not up (`master_link_status:down`
-+  in `INFO replication`, also while it connects to its master) answers
-+  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set to 'no'.` instead of
-+  the data it holds. The commands Redis answers then are answered: `INFO`, `REPLICAOF`, `AUTH`,
-+  `HELLO`, `CONFIG`, `CLIENT`, `COMMAND`, `ACL`, `ECHO`, `TIME`, `ROLE`, `SELECT`, `SLOWLOG`,
-+  `LATENCY`, `SHUTDOWN`, `MULTI`, `WATCH`, the pub/sub commands, and the others the Redis
-+  command table flags `stale`. `PING`, `DBSIZE`, `WAIT` and the scripting commands are not. A
-+  write is answered `-READONLY` first, as in Redis. Inside `MULTI` a command is refused as it is
-+  queued, and `EXEC` answers `EXECABORT`; an `EXEC` whose queue holds a refused command once the
-+  link is down is refused whole, with `EXECABORT Transaction discarded because of: MASTERDOWN
-+  ...`. Once the link is up, or after `REPLICAOF NO ONE`, the replica answers as before; with
-+  `yes` it answers from what it holds. On a master, and on a replica with `yes`, it costs a
-+  command nothing.
-+
- ### ACL users in the config file
- 
- The config file takes `user <name> <rule>...` lines, as Redis's does: each
-@@ -683,9 +717,12 @@ healthcheck:
- ```
- 
- It connects to `127.0.0.1` on the server's port, sends `PING`, prints `PONG` and exits **0**
--if the server answers `PONG`. Anything else (no connection, a refused password, an error
--reply, no reply within about a second, or an argument it cannot read) exits **1**, with the
--reason on standard error. It starts no server, writes no log and does not touch the data
-+if the server answers `PONG`. A replica with `replica-serve-stale-data no` whose link to its
-+master is down answers `-MASTERDOWN`; that is a server that is up too: exit **0**, with a note
-+on standard error, so that a health or liveness check does not restart a replica while its
-+master is away (`-LOADING` still fails the check). Anything else (no connection, a refused
-+password, an error reply, no reply within about a second, or an argument it cannot read)
-+exits **1**, with the reason on standard error. It starts no server, writes no log and does not touch the data
- directory.
- 
- **It is a separate process.** It does not see the arguments the server was started with (the
+@@ -39173,14 +39173,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 53.418,
+-        "candidate": 57.5156,
++        "v1_2_2": 53.5039,
++        "candidate": 56.5391,
+         "redis": 63.168,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39199,14 +39199,14 @@
+       "unit": "x",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 1.2794,
+-        "candidate": 1.3504,
++        "v1_2_2": 1.2814,
++        "candidate": 1.3274,
+         "redis": 1.245,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39225,14 +39225,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 41.7537,
+-        "candidate": 42.5902,
+-        "redis": 50.7355,
++        "v1_2_2": 41.7529,
++        "candidate": 42.5943,
++        "redis": 50.7366,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39250,23 +39250,22 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 120.0312,
+-        "candidate": 85.4219,
+-        "redis": 123.2773,
++        "v1_2_2": 120.7891,
++        "candidate": 84.7734,
++        "redis": 118.5664,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+       },
+       "gate": [
+         {
+-          "kind": "rel",
+-          "pct": 10,
+-          "abs": 4
++          "kind": "vs_redis",
++          "max_x": 1.1
+         }
+       ]
+     },
+@@ -39277,14 +39276,14 @@
+       "unit": "x",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 1.7421,
+-        "candidate": 1.2281,
+-        "redis": 1.667,
++        "v1_2_2": 1.7531,
++        "candidate": 1.2187,
++        "redis": 1.6033,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39303,14 +39302,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 68.9006,
+-        "candidate": 69.5548,
+-        "redis": 73.9505,
++        "v1_2_2": 68.9002,
++        "candidate": 69.5622,
++        "redis": 73.9515,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+         "nproc": 4
+@@ -39328,14 +39327,14 @@
+       "unit": "MiB",
+       "better": "lower",
+       "recorded": {
+-        "v1_2_2": 80.2148,
+-        "candidate": 84.2656,
+-        "redis": 86.7812,
++        "v1_2_2": 80.4336,
++        "candidate": 83.2344,
++        "redis": 86.7148,
+         "vm": "Standard_D4s_v5",
+-        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+         "date": "2026-11-30",
+-        "commit": "2826461f",
+-        "label": "rss-58-d4s_v5",
++        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++        "label": "rss-58-d4s_v5-idle",
+         "rustc": "1.100.0",
+         "rustc_full": "1.100.0",
+
 ```
 
-**File**: `docs/INSTALL.md` (modified, +2/-1)
+**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/env.json` (added, +178/-0)
 ```diff
-@@ -394,7 +394,8 @@ volumes:
- ```
- 
- **Health check.** From 1.3.0 the binary checks itself: `kividb --ping` sends `PING` to the
--server in the container and exits 0 on `PONG`, 1 otherwise, with no shell needed. The check
-+server in the container and exits 0 on `PONG` (and on a replica's `-MASTERDOWN`, with a note),
-+1 otherwise, with no shell needed. The check
- is a separate process: it does not see `command:`, so a `--port`, `--requirepass` or `--tls-*`
- there must be repeated in `test:` or moved into a config file. It reads the password from
- `KIVIDB_PASSWORD`, so pass that to the container's environment:
-```
-
-**File**: `docs/MIGRATING_FROM_REDIS.md` (modified, +5/-2)
-```diff
-@@ -57,8 +57,11 @@ you already use carry over, under the same names.
- directive KiviDB doesn't know stops the server, with an error naming it.
- Start from KiviDB's own file and carry over the settings you changed.
- Directives for machinery KiviDB doesn't have (`io-threads`, `hz`,
--`tcp-keepalive`, `lazyfree-lazy-eviction` and similar)
--are accepted with a warning and do nothing. `lazyfree-lazy-expire` and
-+`tcp-backlog`, `lazyfree-lazy-eviction` and similar)
-+are accepted with a warning and do nothing. `timeout`, `tcp-keepalive` and
-+`replica-serve-stale-data` are in effect, as in Redis (see
-+[CONFIGURATION.md](CONFIGURATION.md#idle-clients-keepalive-and-stale-replicas)).
-+`lazyfree-lazy-expire` and
- `lazyfree-lazy-user-del` are in effect: `lazyfree-lazy-user-del yes` makes
- `DEL` free a large value in the background, as `UNLINK` does.
- `rdbcompression` is in effect too: `yes` writes `dump.kdb` compressed
-```
-
-**File**: `src/acl.rs` (modified, +31/-9)
-```diff
-@@ -9,13 +9,37 @@ use std::time::{SystemTime, UNIX_EPOCH};
- pub static RESTRICTED_KEY_CLIENTS: std::sync::atomic::AtomicUsize =
-     std::sync::atomic::AtomicUsize::new(0);
- 
--/// Count of connected clients whose authenticated user's `commands` rule
--/// string is not the trivial "+@all" (i.e. some command may be denied), or
--/// who may not use every pub/sub channel.
--/// Same free-when-zero trick as `RESTRICTED_KEY_CLIENTS`.
-+/// The gate of the per-command check in `handler::run_command`: the
-+/// clients counted in [`ACL_CMD_CLIENTS`], plus one on a replica with
-+/// `replica-serve-stale-data no`, whose check runs where the ACL's does
-+/// (`replication::stale`). Same free-when-zero trick as
-+/// `RESTRICTED_KEY_CLIENTS`. Whether the ACL itself is asked is decided by
-+/// [`ACL_CMD_CLIENTS`], never by this.
- pub static RESTRICTED_CMD_CLIENTS: std::sync::atomic::AtomicUsize =
-     std::sync::atomic::AtomicUsize::new(0);
- 
-+/// Count of connected clients whose authenticated user's `commands` rule
-+/// string is not the trivial "+@all" (i.e. some command may be denied), or
-+/// who may not use every pub/sub channel. Changed only together with
-+/// [`RESTRICTED_CMD_CLIENTS`], by [`count_cmd_restricted`].
-+pub static ACL_CMD_CLIENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-+
-+/// A connection's user starts (`true`) or stops being one whose commands
-+/// or channels the ACL may refuse: [`ACL_CMD_CLIENTS`] and the gate
-+/// [`RESTRICTED_CMD_CLIENTS`] move together. The ACL's own count goes up
-+/// first and down last, so that while the gate is open for it, it is
-+/// counted.
-+pub fn count_cmd_restricted(restricted: bool) {
-+    use std::sync::atomic::Ordering::SeqCst;
-+    if restricted {
-+        ACL_CMD_CLIENTS.fetch_add(1, SeqCst);
-+        RESTRICTED_CMD_CLIENTS.fetch_add(1, SeqCst);
-+    } else {
-+        RESTRICTED_CMD_CLIENTS.fetch_sub(1, SeqCst);
-+        ACL_CMD_CLIENTS.fetch_sub(1, SeqCst);
-+    }
+@@ -0,0 +1,178 @@
++{
++ "label": "rss-58-d4s_v5-idle",
++ "date": "2026-11-30",
++ "vm": "Standard_D4s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 4,
++ "cpu_count": 4,
++ "calib_ms": 92.3,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "58-rss-per-key": 149
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "58",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "58-rss-per-key",
++   "config": "idle",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "10k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "10k-mixed",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "50k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "200k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "10k-mixed-conns",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-idle",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-10k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-10k-mixed",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-50k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-200k-4k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "58-rss-per-key",
++   "config": "full-10k-mixed-conns",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/kividb-br-default",
++   "sha256": "c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate_full": {
++   "path": "/home/azureuser/kividb-br-full",
++   "sha256": "00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f",
++   "version": "kividb 1.2.1 (full build: Lua, TLS)",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {},
++ "min_cpus_only": false,
++ "run_failed": false
 +}
-+
- /// Bumped on every change to the ACL. A connection compares it with the value
- /// it last saw before running a command, and re-reads its user's rules when
- /// they differ; see [`resync_connection`].
-@@ -1674,10 +1698,8 @@ pub fn track_restriction_counters(
-     *key_restricted = new_key_restricted;
- 
-     let new_cmd_restricted = user.commands != "+@all" || !user.all_channels() || !user.enabled;
--    if *cmd_restricted && !new_cmd_restricted {
--        RESTRICTED_CMD_CLIENTS.fetch_sub(1, Relaxed);
--    } else if !*cmd_restricted && new_cmd_restricted {
--        RESTRICTED_CMD_CLIENTS.fetch_add(1, Relaxed);
-+    if *cmd_restricted != new_cmd_restricted {
-+        count_cmd_restricted(new_cmd_restricted);
-     }
-     *cmd_restricted = new_cmd_restricted;
- }
-@@ -1691,7 +1713,7 @@ pub fn clear_restriction_counters(key_restricted: &mut bool, cmd_restricted: &mu
-         RESTRICTED_KEY_CLIENTS.fetch_sub(1, Relaxed);
-     }
-     if std::mem::take(cmd_restricted) {
--        RESTRICTED_CMD_CLIENTS.fetch_sub(1, Relaxed);
-+        count_cmd_restricted(false);
-     }
- }
- 
+\ No newline at end of file
 ```
 
-**File**: `src/cli_directives.rs` (modified, +9/-2)
+**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/summary.json` (added, +1/-0)
 ```diff
-@@ -543,8 +543,15 @@ mod tests {
-         // `save 900 1` is warned about; `save ""` is not.
-         let ignored: Vec<_> = w.iter().filter(|m| m.contains("--save")).collect();
-         assert_eq!(ignored.len(), 2, "{w:?}");
--        for name in ["--tcp-keepalive", "--timeout", "--io-threads"] {
--            assert_eq!(w.iter().filter(|m| m.contains(name)).count(), 1, "{w:?}");
-+        // `io-threads` has no effect and says so; `tcp-keepalive` and `timeout`
-+        // are in effect and say nothing.
-+        assert_eq!(
-+            w.iter().filter(|m| m.contains("--io-threads")).count(),
-+            1,
-+            "{w:?}"
-+        );
-+        for name in ["--tcp-keepalive", "--timeout"] {
-+            assert_eq!(w.iter().filter(|m| m.contains(name)).count(), 0, "{w:?}");
-         }
-     }
- 
+@@ -0,0 +1 @@
++{"label":"rss-58-d4s_v5-idle","env":{"label":"rss-58-d4s_v5-idle","date":"2026-11-30","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":92.3,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"73bd867eb142c705b85ec95339123ae1fc750ef9","candidate_allocator":"glibc","suite_seconds":{"58-rss-per-key":149},"scale":"1","full":"0","only":"58","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"58-rss-per-key","config":"idle","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-mixed","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"50k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"200k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-mixed-conns","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-idle","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-mixed","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-50k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-200k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-mixed-conns","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-br-default","sha256":"c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate_full":{"path":"/home/azureuser/kividb-br-full","sha256":"00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f","version":"kividb 1.2.1 (full build: Lua, TLS)","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"58-rss-per-key/10k-4k/rss_mb","suite":"58-rss-per-key","config":"10k-4k","metric":"rss_mb","unit":"MiB","better":"lower","values":{"v1_2_2":53.5039,"candidate":56.5391,"redis":63.168},"samples":{},"recorded_candidate":57.332,"host":null,"gates":[{"gate":{"kind":"vs_redis","max_x":1.1},"status":"pass","limit":"0.90x Redis <= 1.1x"}],"status":"pass"},{"key":"58-rss-per-key/10k-4k/rss_over_used","suite":"58-rss-per-key","config":"10k-4k","metric":"rss_over_used","unit":"x","better":"lower","values":{"v1_2_2":1.2814,"candidate":1.3274,"redis":1.245},"samples":{},"recorded_candidate":1.3461,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 1.41 (5% over 1.35)"}],"status":"pass"},{"key":"58-rss-per-key/10k-4k/used_mb","suite":"58-rss-per-key","config":"10k-4k","metric":"used_mb","unit":"MiB","better":"lower","values":{"v1_2_2":41.7529,"candidate":42.5943,"redis":50.7366},"samples":{},"recorded_candidate":42.5906,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"58-rss-per-key/10k-mixed-conns/rss_mb","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"rss_mb","unit":"MiB","better":"lower","values":{"v1_2_2":120.7891,"candidate":84.7734,"redis":118.5664},"samples":{},"recorded_candidate":85.6836,"host":null,"gates":[{"gate":{"kind":"vs_redis","max_x":1.1},"status":"pass","limit":"0.71x Redis <= 1.1x"}],"status":"pass"},{"key":"58-rss-per-key/10k-mixed-conns/rss_over_used","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"rss_over_used","unit":"x","better":"lower","values":{"v1_2_2":1.7531,"candidate":1.2187,"redis":1.6033},"samples":{},"recorded_candidate":1.2317,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 1.29 (5% over 1.23)"}],"status":"pass"},{"key":"58-rss-per-key/10k-mixed-conns/used_mb","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"used_mb","unit":"MiB","better":"lower","values":{"v1_2_2":68.9002,"candidate":69.5622,"redis":73.9515},"samples":{},"recorded_candidate":69.5626,"host":null,"gat
 ```
 
-**File**: `src/client_registry.rs` (modified, +115/-0)
+**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/summary.md` (added, +60/-0)
 ```diff
-@@ -64,6 +64,12 @@ pub struct Activity {
-     /// Written only by the connection's own loop (or the script it is
-     /// waiting on), so each is a load and a store, no locked instruction.
-     io: [AtomicU64; 7],
-+    /// When the idle sweep ([`ClientRegistryInner::close_idle`]) last saw
-+    /// the connection in a command (blocked in one included), on the clock
-+    /// of `last_interaction`. Written only by the sweep: a command that runs
-+    /// longer than `timeout` is not idle, and its client is given the full
-+    /// `timeout` from the end of it.
-+    busy_seen: AtomicU64,
-     /// `CLIENT LIST`'s `multi` and `watch` (#158): the commands queued in the
-     /// transaction, plus one (0 outside one), in the high half; the keys
-     /// watched in the low. Written by the connection's loop as its replies go
-@@ -90,6 +96,11 @@ pub const REPLY_OUTPUT_SHOWN_FROM: usize = 64 * 1024;
- /// Clients blocked in a command with a timeout: `clients_in_timeout_table`.
- static IN_TIMEOUT_TABLE: AtomicU64 = AtomicU64::new(0);
- 
-+/// `timeout`: the seconds a normal client may stay idle before it is
-+/// closed; 0 (the default) never closes one. See
-+/// [`ClientRegistryInner::close_idle`].
-+pub static IDLE_TIMEOUT_SECS: AtomicU64 = AtomicU64::new(0);
+@@ -0,0 +1,60 @@
++# Regression suite: rss-58-d4s_v5-idle
 +
- const IO_NET_IN: usize = 0;
- const IO_NET_OUT: usize = 1;
- const IO_CMDS: usize = 2;
-@@ -461,6 +472,22 @@ impl Activity {
-         now.saturating_sub(self.last_interaction.load(Ordering::Relaxed))
-     }
- 
-+    /// Whether `timeout` closes the connection at clock reading `now`: idle
-+    /// for more than `limit` seconds, counted from its last read or from the
-+    /// last time the sweep saw it in a command, whichever is later. A
-+    /// connection in a command now is not idle, and is noted as seen so.
-+    fn idle_past(&self, now: u64, limit: u64) -> bool {
-+        if self.io(IO_RUNNING) != 0 {
-+            self.busy_seen.store(now, Ordering::Relaxed);
-+            return false;
-+        }
-+        let since = self
-+            .last_interaction
-+            .load(Ordering::Relaxed)
-+            .max(self.busy_seen.load(Ordering::Relaxed));
-+        now.saturating_sub(since) > limit
-+    }
++Verdict: **ok**
 +
-     /// The monotonic reading this activity last recorded, for tests and for
-     /// anyone reasoning about the clock directly.
-     #[cfg(test)]
-@@ -635,6 +662,10 @@ pub struct ClientInfo {
-     /// It sent `REPLCONF capa kdb-blocks`: it reads a compressed snapshot
-     /// (#879).
-     pub replica_kdb_blocks: bool,
-+    /// It has sent a `REPLCONF`: a replica in its handshake, which can be
-+    /// silent for a while before its `PSYNC` (working out its dataset's
-+    /// fingerprint after `+DIGEST`). `timeout` leaves it alone.
-+    pub replica_handshake: bool,
-     /// Channels, patterns and shard channels this client is subscribed to.
-     pub subscriptions: [usize; 3],
- }
-@@ -686,6 +717,7 @@ impl ClientInfo {
-             replica_vset_quant: None,
-             replica_slot_imports: false,
-             replica_kdb_blocks: false,
-+            replica_handshake: false,
-             subscriptions: [0; 3],
-         };
-         (info, kill_rx)
-@@ -1287,6 +1319,7 @@ impl ClientRegistryInner {
-                 replica_vset_quant: c.replica_vset_quant,
-                 replica_slot_imports: c.replica_slot_imports,
-                 replica_kdb_blocks: c.replica_kdb_blocks,
-+                replica_handshake: c.replica_handshake,
-                 subscriptions: c.subscriptions,
-             })
-             .collect()
-@@ -1333,6 +1366,7 @@ impl ClientRegistryInner {
-             replica_vset_quant: c.replica_vset_quant,
-             replica_slot_imports: c.replica_slot_imports,
-             replica_kdb_blocks: c.replica_kdb_blocks,
-+            replica_handshake: c.replica_handshake,
-             subscriptions: c.subscriptions,
-         })
-     }
-@@ -1412,6 +1446,61 @@ impl ClientRegistryInner {
-         }
-     }
++- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 92.3 ms for a fixed sha256 loop, 4 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee`, rustc 1.100.0
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate_full: `kividb 1.2.1 (full build: Lua, TLS)`, sha256 `00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f`, rustc 1.100.0
++- candidate commit: `73bd867eb142c705b85ec95339123ae1fc750ef9`
++- date: 2026-11-30; FULL=0, SCALE=1
++- run time: 58-rss-per-key 149s
++
++## 58-rss-per-key
++
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| 10k-4k | rss_mb | MiB | 53.50 | 56.54 | 63.17 | 57.33 | vs_redis: 0.90x Redis <= 1.1x | pass |
++| 10k-4k | rss_over_used | x | 1.28 | 1.33 | 1.25 | 1.35 | rel: <= 1.41 (5% over 1.35) | pass |
++| 10k-4k | used_mb | MiB | 41.75 | 42.59 | 50.74 | 42.59 | info | info |
++| 10k-mixed-conns | rss_mb | MiB | 120.8 | 84.77 | 118.6 | 85.68 | vs_redis: 0.71x Redis <= 1.1x | pass |
++| 10k-mixed-conns | rss_over_used | x | 1.75 | 1.22 | 1.6 | 1.23 | rel: <= 1.29 (5% over 1.23) | pass |
++| 10k-mixed-conns | used_mb | MiB | 68.90 | 69.56 | 73.95 | 69.56 | info | info |
++| 10k-mixed | rss_mb | MiB | 80.43 | 83.23 | 86.71 | 84.40 | vs_redis: 0.96x Redis <= 1.1x | pass |
++| 10k-mixed | rss_over_used | x | 1.17 | 1.2 | 1.17 | 1.22 | rel: <= 1.28 (5% over 1.22) | pass |
++| 10k-mixed | used_mb | MiB | 68.54 | 69.17 | 73.91 | 69.18 | info | info |
++| 200k-4k | rss_mb | MiB | 820.4 | 838.5 | 1,023 | 839.3 | vs_redis: 0.82x Redis <= 1.1x | pass |
++| 200k-4k | rss_over_used | x | 1.02 | 1.02 | 1.02 | 1.02 | rel: <= 1.07 (5% over 1.02) | pass |
++| 200k-4k | used_mb | MiB | 807.0 | 823.8 | 998.5 | 823.8 | info | info |
++| 50k-4k | rss_mb | MiB | 214.7 | 220.9 | 264.7 | 222.0 | vs_redis: 0.83x Redis <= 1.1x | pass |
++| 50k-4k | rss_over_used | x | 1.06 | 1.07 | 1.06 | 1.07 | rel: <= 1.13 (5% over 1.07) | pass |
++| 50k-4k | used_mb | MiB | 202.8 | 207.0 | 250.2 | 207.0 | info | info |
++| full-10k-4k | rss_mb | MiB | 89.34 | 60.17 | 63.21 | 60.42 | vs_redis: 0.95x Redis <= 1.1x | pass |
++| full-10k-4k | rss_over_used | x | 2.14 | 1.41 | 1.25 | 1.42 | rel: <= 1.49 (5% over 1.42)<br>ratio: gain over v1.2.2 1.51x >= 0.92x (60% of recorded 1.54x) | pass<br>pass |
++| full-10k-4k | used_mb | MiB | 41.78 | 42.62 | 50.74 | 42.62 | info | info |
++| full-10k-mixed-conns | rss_mb | MiB | 332.1 | 89.14 | 117.3 | 89.31 | vs_redis: 0.76x Redis <= 1.1x | pass |
++| full-10k-mixed-conns | rss_over_used | x | 4.82 | 1.28 | 1.59 | 1.28 | rel: <= 1.35 (5% over 1.28)<br>ratio: gain over v1.2.2 3.76x >= 2.47x (60% of recorded 4.12x) | pass<br>pass |
++| full-10k-mixed-conns | used_mb | MiB | 68.92 | 69.59 | 73.95 | 69.59 | info | info |
++| full-10k-mixed | rss_mb | MiB | 114.2 | 86.38 | 86.77 | 87.19 | vs_redis: 1.00x Redis <= 1.1x | pass |
++| full-10k-mixed | rss_over_used | x | 1.67 | 1.25 | 1.17 | 1.26 | rel: <= 1.32 (5% over 1.26)<br>ratio: gain over v1.2.2 1.33x >= 0.78x (60% of recorded 1.30x) | pass<br>pass |
++| full-10k-mixed | used_mb | MiB | 68.56 | 69.21 | 73.91 | 69.20 | info | info |
++| full-200k-4k | rss_mb | MiB | 1,104 | 842.1 | 1,022 | 842.4 | vs_redis: 0.82x Redis <= 1.1x | pass |
++| full-200k-4k | rss_over_used | x | 1.37 | 1.02 | 1.02 | 1.02 | rel: <= 1.07 (5% over 1.02)<br>ratio: gain over v1.2.2 1.34x >= 0.80x (60% of recorded 1.34x) | pass<br>pass |
++| full-200k-4k | used_mb | MiB | 807.0 | 823.8 | 998.5 | 823.8 | info | info |
++| full-50k-4k | rss_mb | MiB | 303.1 | 224.8 | 264.8 | 225.5 | vs_redis: 0.85x Redis <= 1.1x | pass |
++| full-50k-4k | rss_over_used | x | 1.49 | 1.09 | 1.06 | 1.09 | rel: <= 1.14 (5% over 1.09)<br>ratio: gain over v1.2.2 1.38x >= 0.83x (60% of recorded 1.38x) | pass<br>pass |
++| full-50k-4k | used_mb | MiB | 202.8 | 207.0 | 250.2 | 207.0 | info | info |
++| full-idle | rss_mb | MiB | 36.33 | 18.50 | 12.45 | 18.91 | rel: <= 20.91 (10% over 18.91, +2) | pass |
++| full-idle | used_mb | MiB | 1.45 | 1.41 | 0.775 | 1.41 | info | info |
++| idle | rss_mb | MiB | 12.71 | 15.28 | 12.44 | 16.13 | rel: <= 18.13 (10% over 16.13, +2) | pass |
++| idle | used
+```
+
+**File**: `benchmarks/1.3.0/regressions/suites/58-rss-per-key.py` (modified, +15/-19)
+```diff
+@@ -38,20 +38,20 @@
+   used_mb        INFO used_memory, MiB
+   rss_over_used  VmRSS / used_memory (not for idle)
  
-+    /// `timeout`: close the clients idle for more than `limit` seconds, as
-+    /// `CLIENT KILL` closes them, and say how many. As in Redis, not a
-+    /// replica (one in its handshake included), a master's link or a
-+    /// `MONITOR`, nor a client blocked in a command, subscribed to anything,
-+    /// or in the middle of a command; a client in a transaction or watching
-+    /// keys is closed like any other. The clients are looked at a chunk at a
-+    /// time under the read lock, and those found again under the write
-+    /// lock, so that one that has woken meanwhile is left alone; neither
-+    /// lock is held across every client, nor while the log is written.
-+    pub fn close_idle(&self, limit: u64) -> usize {
-+        const CHUNK: usize = 256;
-+        fn closes(client: &ClientInfo, now: u64, limit: u64) -> bool {
-+            client.flags == "N"
-+                && !client.replica_handshake
-+                && !client.blocked
-+                && client.subscriptions.iter().all(|n| *n == 0)
-+                && client.kill_tx.is_some()
-+                && client
+-Gates (the candidate). The data configurations: `rss_over_used` within 5 %
+-of recorded, and for the `full-*` ones keeping at least 60 % of the recorded
+-gain over v1.2.2, measured in the same session; `rss_mb` at most 1.1x
+-Redis's in the same session. The 10 % is the idle difference: KiviDB's
+-binary keeps about 4 to 6 MiB more of its own pages resident than Redis's,
+-which at 10,000 keys of 1.5 to 12 KB is all that separates them
+-(`full-10k-mixed`: 87.1 against 86.9 MiB when recorded). `*-conns`: `rss_mb`
+-within 10 % (or 4 MiB) of recorded instead, Redis's shown: the `lua,tls`
+-build keeps the pages mimalloc has not purged yet (it purges a range a
+-second after it is freed, when it is next called into). idle: `rss_mb`
+-within 10 % (or 2 MiB) of recorded; it is mostly the binary's own pages,
+-which `used_memory` does not count, and Redis's is shown. `used_mb` is
+-shown. Recorded on a Standard_D4s_v5 (Ubuntu 24.04,
+-`transparent_hugepage/enabled` = `madvise`).
++Gates (the candidate). The data configurations, `*-conns` among them:
++`rss_over_used` within 5 % of recorded, and for the `full-*` ones keeping at
++least 60 % of the recorded gain over v1.2.2, measured in the same session;
++`rss_mb` at most 1.1x Redis's in the same session. The 10 % is the idle
++difference: KiviDB's binary keeps about 4 to 6 MiB more of its own pages
++resident than Redis's, which at 10,000 keys of 1.5 to 12 KB is all that
++separates them (`full-10k-mixed`: 87.1 against 86.9 MiB when recorded).
++After the connections of `*-conns` the server is idle: the default build's
++thread trims glibc's arenas about a second after the last reply, and on the
++`lua,tls` builds every worker thread hands mimalloc's free pages back
++(`allocator-give-back`) two seconds after it, both before the reading. idle: `rss_mb` within 10 % (or 2 MiB) of
++recorded; it is mostly the binary's own pages, which `used_memory` does not
++count, and Redis's is shown. `used_mb` is shown. Recorded on a
++Standard_D4s_v5 (Ubuntu 24.04, `transparent_hugepage/enabled` = `madvise`).
+ """
+ import os
+ import random
+@@ -154,11 +154,7 @@ def run(ctx):
+     if DATASETS[ds] is None:
+         ctx.emit("rss_mb", rss, "MiB", "lower", gate=rel(10, abs=2))
+         return
+-    conns = ds.endswith("-conns")
+-    # After the connections, the full builds keep what mimalloc has not
+-    # purged yet (it purges when next called into): shown against Redis,
+-    # gated against the recording.
+-    ctx.emit("rss_mb", rss, "MiB", "lower", gate=rel(10, abs=4) if conns else vs_redis(1.1))
++    ctx.emit("rss_mb", rss, "MiB", "lower", gate=vs_redis(1.1))
+     gates = [rel(5)]
+     if full:
+         gates.append(KEEP_IMPROVEMENT)
+```
+
+**File**: `docs/CONFIGURATION.md` (modified, +19/-7)
+```diff
+@@ -129,7 +129,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
+ | `--maxmemory-policy` | `noeviction` | What happens at the limit: `noeviction`, or the `allkeys-*` / `volatile-*` eviction policies (`kividb --help` lists them) |
+ | `--key-access-tracking <yes\|no>` | `no` | `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTORE ... IDLETIME` work under `noeviction` as in Redis. It costs about 1.0 to 1.5% more instructions on a pipelined `GET` or `SET`, 0.5 to 1.5% unpipelined, and no memory. `no` records only under an LRU, LFU or LRM policy. Changeable with `CONFIG SET` |
+ | `--disable-thp <yes\|no>` | `yes` | Transparent huge pages off for the process, as in Redis; startup only (see [Resident memory](#resident-memory)) |
+-| `--allocator-give-back <yes\|no>` | `yes` | Give free memory back to the system, on the default build (see [Resident memory](#resident-memory)). Changeable with `CONFIG SET` |
++| `--allocator-give-back <yes\|no>` | `yes` | Give free memory back to the system once the server is idle (see [Resident memory](#resident-memory)). Changeable with `CONFIG SET` |
+ | `--loglevel` | `info` | `debug`, `verbose`, `notice` (or `info`), `warning`, `nothing` |
+ | `--logfile <path>` | standard error | Write the log to a file |
+ | `--log-format <text\|json>` | `text` | Log line format |
+@@ -369,13 +369,25 @@ is in huge pages). `disable-thp no` leaves the host's setting in effect. It is r
+ only: `CONFIG GET disable-thp` shows it, and `CONFIG SET` to another value is refused as
+ immutable.
+ 
+-**Free memory** goes back to the system with `allocator-give-back` (on by default) on the
+-default build (glibc): a thread trims the allocator once the server is idle, after a large fall
++**Free memory** goes back to the system with `allocator-give-back` (on by default). On the
++default build (glibc) a thread trims the allocator once the server is idle, after a large fall
+ in what is allocated or once RSS has drifted far above it; `MEMORY PURGE` trims at once. On the
+-builds with Lua, mimalloc gives a range of free pages back on its own, a second after it was
+-freed and when it is next called into; `allocator-give-back` does not change that. Pages freed
+-just before a server goes idle (the buffers of many connections that have closed) stay resident
+-until it is busy again.
++builds with Lua, mimalloc keeps a heap for each thread and gives a heap's free pages back
++shortly after they were freed, but only when that thread next calls into it, so a worker that
++has gone quiet keeps what it freed last (on io_uring a connection stays on one worker, so a
++worker can be quiet while others serve). So once the server has been busy (1,000 commands and
++new connections a second or more) and the rate has then stayed under that for two seconds,
++every worker thread hands its heap's free pages back once, on its own thread: the buffers of
++many connections that have just closed, for example. It does so when RSS is then above what is
++allocated by 16 MiB and a sixteenth of it, past what the last hand-back left (the same test as
++for a trim after a drift), and by no more than 256 MiB. A worker returning pages is held about
++0.1 ms for each MiB it returns, about 25 ms at the 256 MiB cap; a gap past the cap stays until
++a `MEMORY PURGE`. That is once for each busy period,
++whether the server then goes idle or goes on at a lower rate; a server that never reaches
++1,000 a second does not hand back this way. Nothing is added to the path of a command.
++`allocator-give-back no` turns it off.
++`MEMORY PURGE` has every worker hand back at once, whatever the gap. `allocator_trims` in `INFO memory` counts
++the trims, and on the builds with Lua the times the workers were told to hand back.
+ 
+ ### Worker threads
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
 - **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
 - **PR #1114** (2026-11-30): Before the release candidate: test waits, compatibility target, MIGRATE assertion (@murtazayusuf)
+- **PR #1113** (2026-11-30): An idle worker hands mimalloc's free pages back (lua,tls builds) (@murtazayusuf)
 - **PR #1112** (2026-11-30): ZREMRANGEBYLEX finds its range through the index for a set of one score (@murtazayusuf)
 - **PR #1110** (2026-11-30): Cluster: a key being moved is held for scripts and transactions whatever its tag (@murtazayusuf)
-- **PR #1109** (2026-11-30): Clients: `timeout` closes idle clients, `tcp-keepalive` on accepted sockets; `replica-serve-stale-data no` answers MASTERDOWN (@murtazayusuf)
-- **PR #1104** (2026-11-30): Transparent huge pages off for the process (#1102) (@murtazayusuf)
 
 ---
 
@@ -1939,13 +2114,13 @@ Closes #1106
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica
+## X. Idle workers hand mimalloc's free pages back (lua,tls builds)
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13eb7fa8`: Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica-serve-stale-data no answers MASTERDOWN. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe5b92b7`: Idle workers hand mimalloc's free pages back (lua,tls builds). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1953,25 +2128,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`timeout` closes idle clients, and `tcp-keepalive` turns on TCP
-  keepalive on accepted connections (#1105).** `timeout <seconds>` (default
-  0, off) closes a client that has sent nothing for longer, as `CLIENT KILL`
-  closes it; replicas, a replica's link to its master, `MONITOR`, clients
-  blocked in a command and subscribers are left alone, as in Redis 8.10.
-  `tcp-keepalive <seconds>` (default 300, as in Redis 8.10; 0 off) has the
-  kernel probe a silent client connection, so that one whose peer has gone
-  is closed; a `CONFIG SET` applies to connections accepted after it. Both
-  are set in the file, on the command line or with `CONFIG SET`. Thanks
-  to @magic-peach for the report.
+- **On the builds with Lua, worker threads hand mimalloc's free pages back
+  to the system after a busy period (`allocator-give-back`).** Once the rate
+  of commands and new connections has fallen and stayed low for a moment,
+  each worker thread calls `mi_collect` on its own heap once, when RSS is
+  far enough above what is allocated and within a cap on what a worker
+  returns without being asked, so that RSS falls after a burst of
+  connections without another command; `MEMORY PURGE` has every worker do
+  so at once, whatever the gap. Nothing is added to the path of a command.
+  See "Resident memory" in docs/CONFIGURATION.md. Suite 58's
+  `full-10k-mixed-conns` checks RSS after such a burst against Redis.
 
-- **`replica-serve-stale-data no` answers `-MASTERDOWN` (#1106).** A replica
-  whose link to its master is not up answers
-  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set
-  to 'no'.` instead of its data, except to the commands Redis answers then
-  (`INFO`, `REPLICAOF`, `CONFIG`, `CLIENT`, pub/sub, ...), as in Redis 8.10.
-  In `MULTI` the
-  command is refused as it is queued, and an `EXEC` whose queue holds one
-  is refused whole. `CONFIG SET` changes it at once. The de
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1981,4 +2148,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13eb7fa8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe5b92b7` are properly handled with clean fallback behavior.
