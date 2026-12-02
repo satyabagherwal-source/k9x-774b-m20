@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source**: github ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
-> **Source Version**: `69bdec83`  
+> **Source Version**: `cb332596`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T22:05:00.227Z  
+> **Timestamp**: 2026-12-02T06:44:43.531Z  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:05:00.221Z  
+> **Harvest Timestamp**: 2026-12-02T06:44:43.527Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2752 stars
+- **Stars / Engagement**: 2757 stars
 
 ---
 
@@ -768,505 +768,278 @@ private val MIN_CONNECTING_VISIBLE = 1.seconds
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69bdec83` (2026-11-30)
-**Commit Message**: :lock: Harden pairing and pull routes (#5355)
+### Incident Patch 1: `739d69e9` (2026-12-02)
+**Commit Message**: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur (#5358)
 
-Retire legacy server-side v2 pairing and unauthenticated remote token triggering, rate-limit QR bearer-token trust, and enforce encrypted pull requests when encrypted sync is enabled:
+- Resolve active Windows display via AWT MouseInfo.getPointerInfo() to support portrait monitors and HiDPI scaling without mixing physical and logical coordinates
+- Remove double-offsetting of the initial search window Y position and clean up the unused init parameter in getSearchWindowState()
+- Hide the search window before showing the main window in DesktopAppWindowManager to avoid Win32 foreground focus contention
+- Restrict Windows 11 search window blur/transparency to Direct3D (with -Dcrosspaste.windows.blur=false opt-out) and keep SideSearchWindowContent background opacity in sync
 
-- Remove `POST /sync/trust/v2/{exchange,confirm,cancel}`, `GET /sync/showToken`, `PendingKeyExchangeStore`, `AppTokenApi.setSASToken`, and v2 acceptor paths in `CliPairingService`; degrade `resolveDesktopPairingBackend` fallback to v1 (QR-only) when `libcrypto` is unavailable.
-- Rate-limit QR-only `POST /sync/trust` with an independent `PairingRateLimiter` (keyed by remote IP and global quota) and validate `cryptPublicKey` via `decodeCryptPublicKey` before persisting.
-- Reject unencrypted `/pull/{file,pasteBatch,pasteBatchById,paste}` requests with `DECRYPT_FAIL` when `enableEncryptSync` is enabled locally.
-- Emit self-describing `secure: 1` response headers in `ServerEncryptPluginFactory`, support response-header decryption in `ClientDecryptPlugin`, propagate encrypted bodies via `proceedWith` in `ClientEncryptPlugin`, and transparently retry + cache per-peer encryption in `PullClientApi` on `DECRYPT_FAIL`.
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/app/AppTokenApi.kt` (modified, +0/-2)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt` (modified, +21/-10)
 ```diff
-@@ -26,8 +26,6 @@ interface AppTokenApi {
-      */
-     fun sameToken(token: Int): Boolean
+@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
+ import java.awt.GraphicsConfiguration
+ import java.awt.GraphicsDevice
+ import java.awt.GraphicsEnvironment
++import java.awt.MouseInfo
+ import java.awt.Point
+ import java.awt.Toolkit
+ import kotlin.math.roundToInt
+@@ -228,20 +229,35 @@ class DesktopAppSize(
  
--    fun setSASToken(sas: Int)
--
-     fun startRefresh(showToken: Boolean)
+     private var point: Point? = null
  
-     fun stopRefresh(hideToken: Boolean)
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/app/AppTokenService.kt` (modified, +4/-19)
-```diff
-@@ -20,9 +20,9 @@ abstract class AppTokenService : AppTokenApi {
- 
-     private val scope = namedScope(ioDispatcher, "AppTokenService")
- 
--    // Every state mutation (verifier set, refresh counter, overlay visibility,
--    // SAS mode) runs on one consumer coroutine in submission order. Verifier
--    // acquire/release commands update ownership and its counter together.
-+    // Every state mutation (verifier set, refresh counter, overlay visibility)
-+    // runs on one consumer coroutine in submission order. Verifier acquire and
-+    // release commands update ownership and its counter together.
-     private val commands = Channel<() -> Unit>(Channel.UNLIMITED)
- 
-     private val _refreshProgress = MutableStateFlow(0f)
-@@ -44,10 +44,6 @@ abstract class AppTokenService : AppTokenApi {
- 
-     override val pendingVerifiers: StateFlow<Set<String>> = _pendingVerifiers.asStateFlow()
- 
--    // Written only on the command consumer coroutine; also read by the refresh
--    // loop (a stale read at worst regenerates one random token — benign).
--    private var _sasMode = false
--
-     private val _token = MutableStateFlow(randomToken())
- 
-     override val token: StateFlow<CharArray> = _token.asStateFlow()
-@@ -97,14 +93,6 @@ abstract class AppTokenService : AppTokenApi {
-                 .concatToString()
-                 .toInt()
- 
--    override fun setSASToken(sas: Int) {
--        submit {
--            val padded = sas.toString().padStart(6, '0')
--            _token.value = padded.toCharArray()
--            _sasMode = true
--        }
--    }
--
-     override fun startRefresh(showToken: Boolean) {
-         submit {
-             if (showToken) {
-@@ -186,14 +174,11 @@ abstract class AppTokenService : AppTokenApi {
-         if (refreshCounter == 0) {
-             _refresh.value = false
-             _showToken.value = false
--            _sasMode = false
-         }
-     }
- 
-     private fun refreshToken() {
--        if (!_sasMode) {
--            _token.value = randomToken()
--        }
-+        _token.value = randomToken()
-         _refreshProgress.value = 0.0f
-     }
- 
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/DefaultServerModule.kt` (modified, +4/-20)
-```diff
-@@ -22,6 +22,7 @@ import com.crosspaste.net.ws.WS_MAX_FRAME_SIZE
- import com.crosspaste.net.ws.WsMessageHandler
- import com.crosspaste.net.ws.WsSessionManager
- import com.crosspaste.pairing.v3.PairingProtocolV3Service
-+import com.crosspaste.pairing.v3.PairingRateLimiter
- import com.crosspaste.pairing.v3.PairingVersionCoordinator
- import com.crosspaste.pairing.v3.WindowOpenSource
- import com.crosspaste.paste.CacheManager
-@@ -31,7 +32,6 @@ import com.crosspaste.path.UserDataPathProvider
- import com.crosspaste.secure.SecureKeyPairSerializer
- import com.crosspaste.secure.SecureStore
- import com.crosspaste.sync.NearbyDeviceManager
--import com.crosspaste.sync.PendingKeyExchangeStore
- import com.crosspaste.sync.PushSessionManager
- import com.crosspaste.utils.failResponse
- import com.crosspaste.utils.getJsonUtils
-@@ -55,7 +55,6 @@ open class DefaultServerModule(
-     private val networkInterfaceService: NetworkInterfaceService,
-     private val pairingProtocolV3Service: PairingProtocolV3Service,
-     private val pairingVersionCoordinator: PairingVersionCoordinator,
--    private val pendingKeyExchangeStore: PendingKeyExchangeStore,
-     private val pasteboardService: PasteboardService,
-     private val pasteDao: PasteDao,
-     private val pasteReleaseService: PasteReleaseService,
-@@ -74,6 +73,8 @@ open class DefaultServerModule(
- 
-     private val logger = KotlinLogging.logger {}
- 
-+    private val qrTrustRateLimiter = PairingRateLimiter()
++    @Volatile
++    private var windowsPointerDeviceId: String? = null
 +
-     override fun installModules(): Application.() -> Unit =
-         {
-             install(ContentNegotiation) {
-@@ -116,22 +117,20 @@ open class DefaultServerModule(
-                     exceptionHandler,
-                     nearbyDeviceManager,
-                     networkInterfaceService,
--                    pendingKeyExchangeStore,
-                     secureKeyPairSerializer,
-                     secureStore,
-                     syncApi,
-                     syncInfoFactory,
-                     syncRoutingApi,
-                     ::trustSyncInfo,
--                    ::releasePendingKeyExchange,
-                     pairingVersionCoordinator,
-                     pairingProtocolV3Service::hasActiveSession,
-                     { pairingProtocolV3Service.acceptanceWindow.open(WindowOpenSource.REMOTE) },
-+                    qrTrustRateLimiter = qrTrustRateLimiter,
-                 )
-                 pairingV3Routing(
-                     pairingProtocolV3Service,
-                     pairingVersionCoordinator,
--                    ::releasePendingKeyExchange,
-                     ::trustSyncInfo,
-                 )
-                 pasteRouting(
-@@ -166,21 +165,6 @@ open class DefaultServerModule(
-             }
-         }
- 
--    /**
--     * The single release path for a peer's pending v2 key exchange. Every
--     * stored exchange owns exactly one token-refresh count and one pending
--     * verifier; whoever removes the entry must release both, so all routes
--     * (confirm success/expiry, client cancel, v3 takeover) funnel through here.
--     */
--    private fun releasePendingKeyExchange(appInstanceId: String) {
--        if (pendingKeyExchangeStore.remove(appInstanceId)) {
--            // releaseVerifier decrements only when the verifier is still
--            // pending, so a UI reap that already released this peer (device
--            // went offline) cannot be double-counted here.
--            appTokenApi.releaseVerifier(appInstanceId)
--        }
--    }
--
-     private fun trustSyncInfo(
-         appInstanceId: String,
-         host: String?,
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/clientapi/PullClientApi.kt` (modified, +119/-72)
-```diff
-@@ -11,6 +11,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.client.call.*
- import io.ktor.client.statement.*
- import io.ktor.http.*
-+import io.ktor.util.collections.ConcurrentSet
- import io.ktor.util.reflect.*
- 
- class PullClientApi(
-@@ -21,20 +22,44 @@ class PullClientApi(
- 
-     private val logger = KotlinLogging.logger {}
- 
-+    // Peers that rejected an unencrypted pull with DECRYPT_FAIL because their
-+    // local enableEncryptSync setting requires encrypted transport. Caching per
-+    // peer avoids an extra plaintext round-trip on subsequent pulls/file chunks.
-+    private val encryptedPeers: MutableSet<String> = ConcurrentSet()
-+
-+    private fun shouldEncrypt(targetAppInstanceId: String): Boolean =
-+        configManager.getCurrentConfig().enableEncryptSync || targetAppInstanceId in encryptedPeers
-+
-+    private suspend inline fun requestWithEncryptFallback(
-+        targetAppInstanceId: String,
-+        execute: (Boolean) -> ClientApiResult,
-+    ): ClientApiResult {
-+        val encrypted = shouldEncrypt(targetAppInstanceId)
-+        val first = execute(encrypted)
-+        if (!encrypted &&
-+            first is FailureResult &&
-+            first.exception.match(StandardErrorCode.DECRYPT_FAIL)
-+        ) {
-+            encryptedPeers.add(targetAppInstanceId)
-+            return execute(true)
+     override fun nativeMousePressed(nativeEvent: NativeMouseEvent) {
+-        point = nativeEvent.point
++        if (platform.isWindows()) {
++            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
++            windowsPointerDeviceId =
++                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
++        } else {
++            point = nativeEvent.point
 +        }
-+        return first
-+    }
-+
-     suspend fun pullFile(
-         pullFileRequest: PullFileRequest,
-         targetAppInstanceId: String,
-         toUrl: URLBuilder.() -> Unit,
-     ): ClientApiResult =
-         safeApiCall(logger, exceptionHandler) {
--            val response =
-+            suspend fun send(encrypted: Boolean): HttpResponse =
-                 pasteClient.post(
-                     message = pullFileRequest,
-                     messageType = typeInfo<PullFileRequest>(),
-                     timeout = 50000L,
-                     headersBuilder = {
-                         append("targetAppInstanceId", targetAppInstanceId)
--                        if (configManager.getCurrentConfig().enableEncryptSync) {
-+                        if (encrypted) {
-                             append("secure", "1")
-                         }
-                     },
-@@ -44,7 +69,18 @@ class PullClientApi(
-                         buildUrl("pull", "file")
-                     },
-                 )
--            result(response, "file", pullFileRequest)
-+
-+            val encrypted = shouldEncrypt(targetAppInstanceId)
-+            val response = send(encrypted)
-+            if (response.status.value == 200) {
-+                return@safeApiCall result(response, "file", pullFileRequest)
-+            }
-+            val failResponse = runCatching { response.body<FailResponse>() }.getOrNull()
-+            if (!encrypted && failResponse?.errorCode == StandardErrorCode.DECRYPT_FAIL.toErrorCode().code) {
-+                encryptedPeers.add(targetAppInstanceId)
-+                return@safeApiCall result(send(true), "file", pullFileRequest)
-+            }
-+            failureResult(response.status.value, failResponse, "file", pullFileRequest)
-         }
- 
-     suspend fun pullIcon(
-@@ -68,21 +104,23 @@ class PullClientApi(
-         targetAppInstanceId: String,
-         toUrl: URLBuilder.() -> Unit,
-     ): ClientApiResult =
--        request(logger, exceptionHandler, request = {
--            pasteClient.get(
--                headersBuilder = {
--                    append("targetAppInstanceId", targetAppInstanceId)
--                    if (configManager.getCurrentConfig().enableEncryptSync) {
--                        append("secure", "1")
--                    }
--                },
--                urlBuilder = {
--                    toUrl()
--                    buildUrl("pull", "paste")
--                },
--            )
--        }) { response ->
--            response.body<PasteData>().copy(remote = true)
-+        requestWithEncryptFallback(targetAppInstanceId) { encrypted ->
-+            request(logger, exceptionHandler, request = {
-+                pasteClient.get(
-+                    headersBuilder = {
-+                        append("targetAppInstanceId", targetAppInstanceId)
-+                        if (encrypted) {
-+                            append("secure", "1")
-+                        }
-+                    },
-+                    urlBuilder = {
-+                        toUrl()
-+                        buildUrl("pull", "paste")
-+                    },
-+                )
-+            }) { response ->
-+                response.body<PasteData>().copy(remote = true)
-+            }
-         }
- 
-     suspend fun pullPasteBatch(
-@@ -91,25 +129,27 @@ class PullClientApi(
-         limit: Long,
-         toUrl: URLBuilder.() -> Unit,
-     ): ClientApiResult =
--        request(logger, exceptionHandler, request = {
--            pasteClient.get(
--                headersBuilder = {
--                    append("targetAppInstanceId", targetAppInstanceId)
--                    if (configManager.g
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/plugin/ClientDecryptPlugin.kt` (modified, +45/-42)
-```diff
-@@ -27,52 +27,55 @@ class ClientDecryptPlugin(
-         scope: HttpClient,
-     ) {
-         scope.receivePipeline.intercept(HttpReceivePipeline.Before) {
--            val headers = it.call.request.headers
--            headers["targetAppInstanceId"]?.let { appInstanceId ->
--                headers["secure"]?.let { _ ->
--                    if (!it.call.response.status
--                            .isSuccess()
--                    ) {
--                        return@intercept
--                    }
--                    logger.debug { "client decrypt $appInstanceId" }
--                    val byteReadChannel: ByteReadChannel = it.bodyAsChannel()
-+            val requestHeaders = it.call.request.headers
-+            requestHeaders["targetAppInstanceId"]?.let { appInstanceId ->
-+                val isEncryptedResponse =
-+                    it.headers["secure"] == "1" || requestHeaders["secure"] != null
-+                if (!isEncryptedResponse) {
-+                    return@let
-+                }
-+                if (!it.call.response.status
-+                        .isSuccess()
-+                ) {
-+                    return@intercept
-+                }
-+                logger.debug { "client decrypt $appInstanceId" }
-+                val byteReadChannel: ByteReadChannel = it.bodyAsChannel()
- 
--                    val contentType = it.call.response.contentType()
-+                val contentType = it.call.response.contentType()
- 
--                    val processor = secureStore.getMessageProcessor(appInstanceId)
-+                val processor = secureStore.getMessageProcessor(appInstanceId)
- 
--                    if (contentType?.match(ContentType.Application.Json) == true) {
--                        val decrypt = decryptJsonResponse(byteReadChannel, decrypt = processor::decrypt)
-+                if (contentType?.match(ContentType.Application.Json) == true) {
-+                    val decrypt = decryptJsonResponse(byteReadChannel, decrypt = processor::decrypt)
- 
--                        // Create a new ByteReadChannel to contain the decrypted content
--                        val newChannel = ByteReadChannel(decrypt)
--                        val responseData =
--                            HttpResponseData(
--                                it.status,
--                                it.requestTime,
--                                updateContentLength(it.headers, decrypt.size.toString()),
--                                it.version,
--                                newChannel,
--                                it.coroutineContext,
--                            )
--                        proceedWith(DefaultHttpResponse(it.call, responseData))
--                    } else if (contentType?.match(ContentType.Application.OctetStream) == true) {
--                        val byteArray =
--                            decryptChunkedResponse(byteReadChannel, decrypt = processor::decrypt)
--                        val contentLength = byteArray.size.toString()
--                        val newChannel = ByteReadChannel(byteArray)
--                        val responseData =
--                            HttpResponseData(
--                                it.status,
--                                it.requestTime,
--                                updateContentLength(it.headers, contentLength),
--                                it.version,
--                                newChannel,
--                                it.coroutineContext,
--                            )
--                        proceedWith(DefaultHttpResponse(it.call, responseData))
--                    }
-+                    // Create a new ByteReadChannel to contain the decrypted content
-+                    val newChannel = ByteReadChannel(decrypt)
-+                    val responseData =
-+                        HttpResponseData(
-+                            it.status,
-+                            it.requestTime,
-+                            updateContentLength(it.headers, decrypt.size.toString()),
-+                            it.version,
-+                            newChannel,
-+                            it.coroutineContext,
-+                        )
-+                    proceedWith(DefaultHttpResponse(it.call, responseData))
-+                } else if (contentType?.match(ContentType.Application.OctetStream) == true) {
-+                    val byteArray =
-+                        decryptChunkedResponse(byteReadChannel, decrypt = processor::decrypt)
-+                    val contentLength = byteArray.size.toString()
-+                    val newChannel = ByteReadChannel(byteArray)
-+                    val responseData =
-+                        HttpResponseData(
-+                            it.status,
-+                            it.requestTime,
-+                            updateContentLength(it.headers, contentLength),
-+                            it.version,
-+                            newChannel,
-+                            it.coroutineContext,
-+                  
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/plugin/ClientEncryptPlugin.kt` (modified, +3/-1)
-```diff
-@@ -37,8 +37,10 @@ class ClientEncryptPlugin(
-                             val processor = secureStore.getMessageProcessor(targetAppInstanceId)
-                             val bytes = body.bytes()
-                             val ciphertextMessageBytes = processor.encrypt(bytes)
--                            context.body =
-+                            val encryptedContent =
-                                 ByteArrayContent(ciphertextMessageBytes, contentType = ContentType.Application.Json)
-+                            context.body = encryptedContent
-+                            proceedWith(encryptedContent)
-                         }
-                         is OutgoingContent.NoContent -> {
-                             // GET / DELETE etc.: the `secure` header only tells the server to
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/plugin/ServerEncryptPluginFactory.kt` (modified, +11/-4)
-```diff
-@@ -36,8 +36,12 @@ class ServerEncryptPluginFactory(
-                         }
-                         logger.debug { "server encrypt $appInstanceId" }
-                         val processor = secureStore.getMessageProcessor(appInstanceId)
--                        transformBodyTo(body) { bytes ->
--                            processor.encrypt(bytes)
-+                        val encrypted =
-+                            transformBodyTo(body) { bytes ->
-+                                processor.encrypt(bytes)
-+                            }
-+                        if (encrypted && call.response.headers["secure"] == null) {
-+                            call.response.headers.append("secure", "1")
-                         }
-                     }
-                 }
-@@ -57,7 +61,7 @@ object EncryptResponse :
-         suspend fun transformBodyTo(
-             body: OutgoingContent,
-             encrypt: suspend (ByteArray) -> ByteArray,
--        ) {
-+        ): Boolean =
-             when (body) {
-                 is OutgoingContent.ByteArrayContent -> {
-                     val bytes = body.bytes()
-@@ -67,6 +71,7 @@ object EncryptResponse :
-                             contentType = body.contentType,
-                             status = body.status,
-                         )
-+                    true
-                 }
- 
-                 is OutgoingContent.ReadChannelContent -> {
-@@ -79,6 +84,7 @@ object EncryptResponse :
-                             contentType = body.contentType,
-                             status = body.status,
-                         )
-+                    true
-                 }
- 
-                 is OutgoingContent.WriteChannelContent -> {
-@@ -123,13 +129,14 @@ object EncryptResponse :
-                             status = body.status,
-                         )
-                     context.subject = content
-+                    true
-                 }
- 
-                 else -> {
-                     context.subject = body
-+                    false
-                 }
-             }
--        }
      }
  
-     override fun install(
+     override fun getGraphicsDevice(): GraphicsDevice {
+         val ge = GraphicsEnvironment.getLocalGraphicsEnvironment()
+-        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
++        val defaultDevice = ge.defaultScreenDevice
+         val scDevices = ge.screenDevices
+ 
++        if (platform.isWindows()) {
++            val deviceId = windowsPointerDeviceId
++            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
++        }
++
++        val bounds = defaultDevice.defaultConfiguration.bounds
+         return point?.let {
+             scDevices.firstOrNull { device ->
+                 device.contains(it, bounds.x, bounds.y)
+             }
+-        } ?: ge.defaultScreenDevice
++        } ?: defaultDevice
+     }
+ 
+     override fun getMainWindowState(): WindowState =
+@@ -275,17 +291,12 @@ class DesktopAppSize(
+             )
+         }.getOrNull()
+ 
+-    override fun getSearchWindowState(init: Boolean): WindowState {
++    override fun getSearchWindowState(): WindowState {
+         val graphicsDevice = getGraphicsDevice()
+         val bounds = graphicsDevice.defaultConfiguration.bounds
+         val sideSearchWindowHeight = _appSizeValue.value.sideSearchWindowHeight.toWindowUnits()
+         val x = bounds.x.dp
+-        val y =
+-            if (init) {
+-                bounds.y.dp + bounds.height.dp
+-            } else {
+-                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+-            }
++        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+         return WindowState(
+             placement = WindowPlacement.Floating,
+             position = WindowPosition(x, y),
 ```
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/routing/PairingV3Routing.kt` (modified, +1/-7)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppWindowManager.kt` (modified, +10/-5)
 ```diff
-@@ -36,7 +36,6 @@ private suspend inline fun <reified T : Any> ApplicationCall.receivePairingV3OrN
- fun Routing.pairingV3Routing(
-     pairingProtocolV3Service: PairingProtocolV3Service,
-     pairingVersionCoordinator: PairingVersionCoordinator,
--    releasePendingKeyExchange: (String) -> Unit,
-     trustSyncInfo: (String, String?, SyncInfo?, String?) -> Unit,
- ) {
-     post("/sync/pairing/v3/intent") {
-@@ -56,12 +55,7 @@ fun Routing.pairingV3Routing(
-                 // blowing the initiator's 3s request timeout (#4874).
-                 val remoteAddress = runCatching { call.request.origin.remoteAddress }.getOrNull()
-                 when (val result = pairingProtocolV3Service.handleIntent(intent, appInstanceId, remoteAddress)) {
--                    is PairingV3ServerResult.Ok -> {
--                        // The v3 takeover consumes the peer's v2 pending exchange;
--                        // release its refresh count and verifier with it.
--                        releasePendingKeyExchange(appInstanceId)
--                        successResponse(call, result.value)
--                    }
-+                    is PairingV3ServerResult.Ok -> successResponse(call, result.value)
+@@ -162,7 +162,7 @@ abstract class DesktopAppWindowManager(
+         MutableStateFlow(
+             WindowInfo(
+                 show = false,
+-                state = appSize.getSearchWindowState(true),
++                state = appSize.getSearchWindowState(),
+                 trigger = WindowTrigger.INIT,
+             ),
+         )
+@@ -370,6 +370,11 @@ abstract class DesktopAppWindowManager(
+     }
  
-                     is PairingV3ServerResult.Refused ->
-                         failResponse(call, result.code.toStandardErrorCode().toErrorCode())
+     fun showMainWindow(windowTrigger: WindowTrigger) {
++        // Close the always-on-top search window before raising the main window so
++        // the two Compose/Direct3D windows do not fight over Win32 foreground focus.
++        if (_searchWindowInfo.value.show) {
++            hideSearchWindow()
++        }
+         // Re-clamp on every show: resolution, scale, taskbar size or the active
+         // display may have changed since the last one. Only the size is updated,
+         // so a position the user dragged the window to is preserved.
+@@ -444,14 +449,14 @@ abstract class DesktopAppWindowManager(
+             _searchWindowInfo.value =
+                 _searchWindowInfo.value.copy(
+                     show = true,
+-                    state = appSize.getSearchWindowState(false),
++                    state = appSize.getSearchWindowState(),
+                     trigger = windowTrigger,
+                 )
+         }
+     }
+ 
+     fun showSearchWindow(windowTrigger: WindowTrigger) {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current ->
+             current.copy(
+                 show = true,
+@@ -462,7 +467,7 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun showSearchWindowPreview() {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current ->
+             current.copy(
+                 show = true,
+@@ -473,7 +478,7 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun refreshSearchWindowState() {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current -> current.copy(state = state) }
+     }
+ 
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/listener/ActiveGraphicsDevice.kt` (modified, +1/-1)
+```diff
+@@ -9,5 +9,5 @@ interface ActiveGraphicsDevice {
+ 
+     fun getMainWindowState(): WindowState
+ 
+-    fun getSearchWindowState(init: Boolean): WindowState
++    fun getSearchWindowState(): WindowState
+ }
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/ui/SearchWindow.kt` (modified, +7/-2)
+```diff
+@@ -51,6 +51,8 @@ import io.github.oshai.kotlinlogging.KotlinLogging
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.withContext
++import org.jetbrains.skiko.GraphicsApi
++import org.jetbrains.skiko.SkikoProperties
+ import org.koin.compose.koinInject
+ import java.awt.Desktop
+ import java.awt.EventQueue
+@@ -86,7 +88,10 @@ fun SearchWindow(windowIcon: Painter?) {
+     val isWindows = remember { platform.isWindows() }
+     val isWindowsAndSupportBlurEffect =
+         remember {
+-            platform.isWindows() && WindowsVersionHelper.isWindows11_22H2OrGreater
++            platform.isWindows() &&
++                WindowsVersionHelper.isWindows11_22H2OrGreater &&
++                SkikoProperties.renderApi == GraphicsApi.DIRECT3D &&
++                System.getProperty("crosspaste.windows.blur", "true").toBoolean()
+         }
+ 
+     val animationProgress by animateFloatAsState(
+@@ -565,7 +570,7 @@ fun SearchWindow(windowIcon: Painter?) {
+ 
+             SearchWindowContext(searchWindowInfo) {
+                 Box {
+-                    SideSearchWindowContent()
++                    SideSearchWindowContent(isWindowsBlurEnabled = isWindowsAndSupportBlurEffect)
+                     if (bubbleWindowInfo.show) {
+                         BubbleModalBarrier(onPress = appWindowManager::requestBubbleAttention)
+                     }
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/ui/search/side/SideSearchWindowContent.kt` (modified, +2/-7)
+```diff
+@@ -10,7 +10,6 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.input.key.*
+ import com.crosspaste.platform.Platform
+-import com.crosspaste.platform.windows.WindowsVersionHelper
+ import com.crosspaste.ui.NotificationHost
+ import com.crosspaste.ui.base.ProvideSystemDoubleClickInterval
+ import com.crosspaste.ui.model.FocusedElement
+@@ -22,22 +21,18 @@ import kotlinx.coroutines.launch
+ import org.koin.compose.koinInject
+ 
+ @Composable
+-fun SideSearchWindowContent() {
++fun SideSearchWindowContent(isWindowsBlurEnabled: Boolean) {
+     val viewModel = koinInject<PasteSelectionViewModel>()
+     val platform = koinInject<Platform>()
+ 
+     val isMac = remember { platform.isMacos() }
+-    val isWindowsAndSupportBlurEffect =
+-        remember {
+-            platform.isWindows() && WindowsVersionHelper.isWindows11_22H2OrGreater
+-        }
+ 
+     val scope = rememberCoroutineScope()
+ 
+     val backgroundModifier =
+         if (isMac) {
+             Modifier
+-        } else if (isWindowsAndSupportBlurEffect) {
++        } else if (isWindowsBlurEnabled) {
+             Modifier.background(AppUIColors.generalBackground.copy(alpha = 0.3f))
+         } else {
+             Modifier.background(AppUIColors.generalBackground)
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/app/AppWindowManagerTest.kt` (modified, +3/-3)
+```diff
+@@ -38,7 +38,7 @@ class AppWindowManagerTest {
+         val platform = getPlatformUtils().platform
+         val appSize =
+             spyk(DesktopAppSize(platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+         return TestWindowManager(appSize, MockOS())
+     }
+@@ -51,7 +51,7 @@ class AppWindowManagerTest {
+ 
+         val mockDesktopAppSize =
+             spyk(DesktopAppSize(platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+ 
+         val testAppWindowManager =
+@@ -201,7 +201,7 @@ class AppWindowManagerTest {
+         val defaultState = WindowState(position = WindowPosition(1000.dp, 400.dp), size = DpSize(48.dp, 48.dp))
+         val appSize =
+             spyk(DesktopAppSize(getPlatformUtils().platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+                 every { getPastePanelButtonWindowState() } returns defaultState
+                 // Panel placement asks the real displays, which a headless CI runner lacks
+                 every { getPastePanelWindowState(any()) } returns WindowState()
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/app/LinuxPasteTargetTest.kt` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ class LinuxPasteTargetTest {
+         val appSize =
+             mockk<DesktopAppSize> {
+                 every { getMainWindowState() } returns WindowState()
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+         val shortcutKeys =
+             mockk<ShortcutKeys> {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5358** (2026-12-02): fix(windows): resolve portrait multi-monitor hit-testing, focus contention, and blank search window (@YuShenLiu06)
+- **PR #5357** (2026-12-01): :bookmark: release 2.3.2 (@guiyanakuang)
+- **PR #5356** (2026-12-01): :recycle: Convert Chrome extension to local-only clipboard manager and announce Cloud Clipboard (@guiyanakuang)
 - **PR #5355** (2026-11-30): :lock: Remove legacy v2 pairing routes and /sync/showToken, rate-limit QR trust, and enforce encrypted pull (@guiyanakuang)
 - **PR #5353** (2026-11-28): :bug: Avoid blocking outbound heartbeats when local server port is not ready (@guiyanakuang)
 - **PR #5352** (2026-11-28): :bug: recognize RustDesk clipboard owner marker and macOS pasteboard source metadata (#5351) (@guiyanakuang)
-- **PR #5350** (2026-11-28): :bug: Record observed peer source IP on authenticated sync requests (@guiyanakuang)
-- **PR #5348** (2026-11-26): ⬆️ Bump ch.qos.logback:logback-classic from 1.6.6 to 1.6.8 (@dependabot[bot])
-- **PR #5347** (2026-11-26): ⬆️ Bump com.helger:ph-css from 8.4.0 to 8.4.1 (@dependabot[bot])
 
 ---
 
@@ -1280,3 +1053,63 @@ Retire legacy server-side v2 pairing and unauthenticated remote token triggering
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. :bug: fix Windows multi-monitor display detection, focus contention, and search 
+
+**RULE**:
+When implementing operations in `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `739d69e9`: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+import java.awt.MouseInfo
+    @Volatile
+    private var windowsPointerDeviceId: String? = null
+
+        if (platform.isWindows()) {
+            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
+            windowsPointerDeviceId =
+                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
+        } else {
+            point = nativeEvent.point
+        }
+        val defaultDevice = ge.defaultScreenDevice
+        if (platform.isWindows()) {
+            val deviceId = windowsPointerDeviceId
+            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
+        }
+
+        val bounds = defaultDevice.defaultConfiguration.bounds
+        } ?: defaultDevice
+    override fun getSearchWindowState(): WindowState {
+        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        point = nativeEvent.point
+        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
+        } ?: ge.defaultScreenDevice
+    override fun getSearchWindowState(init: Boolean): WindowState {
+        val y =
+            if (init) {
+                bounds.y.dp + bounds.height.dp
+            } else {
+                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+            }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `739d69e9` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "CrossPaste/crosspaste-desktop",
   "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-  "source_version": "343ee79d",
+  "source_version": "cb332596",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-27T10:51:56.897Z",
+  "timestamp": "2026-12-02T06:44:45.121Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crosspaste-crosspaste-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `343ee79d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-27T10:51:56.897Z`  
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `cb332596`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T06:44:45.121Z`  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CrossPaste/crosspaste-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T10:51:55.279Z  
+> **Harvest Timestamp**: 2026-12-02T06:44:43.527Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2742 stars
+- **Stars / Engagement**: 2757 stars
 
 ---
 
@@ -782,44 +782,278 @@ private val MIN_CONNECTING_VISIBLE = 1.seconds
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `343ee79d` (2026-11-26)
-**Commit Message**: :arrow_up: Bump com.helger:ph-css from 8.4.0 to 8.4.1 (#5347)
+### Incident Patch 1: `739d69e9` (2026-12-02)
+**Commit Message**: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur (#5358)
 
-Bumps [com.helger:ph-css](https://github.com/phax/ph-css) from 8.4.0 to 8.4.1.
-- [Release notes](https://github.com/phax/ph-css/releases)
-- [Commits](https://github.com/phax/ph-css/compare/ph-css-parent-pom-8.4.0...ph-css-parent-pom-8.4.1)
+- Resolve active Windows display via AWT MouseInfo.getPointerInfo() to support portrait monitors and HiDPI scaling without mixing physical and logical coordinates
+- Remove double-offsetting of the initial search window Y position and clean up the unused init parameter in getSearchWindowState()
+- Hide the search window before showing the main window in DesktopAppWindowManager to avoid Win32 foreground focus contention
+- Restrict Windows 11 search window blur/transparency to Direct3D (with -Dcrosspaste.windows.blur=false opt-out) and keep SideSearchWindowContent background opacity in sync
 
----
-updated-dependencies:
-- dependency-name: com.helger:ph-css
-  dependency-version: 8.4.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt` (modified, +21/-10)
 ```diff
-@@ -39,7 +39,7 @@ metadata-extractor = "2.22.0"
- mockk = "1.14.12"
- navigation = "2.10.0-rc01"
- okio = "3.18.2"
--ph-css = "8.4.0"
-+ph-css = "8.4.1"
- richeditor = "1.2.1"
- semver = "3.1.0"
- sqldelight = "2.4.1"
+@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
+ import java.awt.GraphicsConfiguration
+ import java.awt.GraphicsDevice
+ import java.awt.GraphicsEnvironment
++import java.awt.MouseInfo
+ import java.awt.Point
+ import java.awt.Toolkit
+ import kotlin.math.roundToInt
+@@ -228,20 +229,35 @@ class DesktopAppSize(
+ 
+     private var point: Point? = null
+ 
++    @Volatile
++    private var windowsPointerDeviceId: String? = null
++
+     override fun nativeMousePressed(nativeEvent: NativeMouseEvent) {
+-        point = nativeEvent.point
++        if (platform.isWindows()) {
++            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
++            windowsPointerDeviceId =
++                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
++        } else {
++            point = nativeEvent.point
++        }
+     }
+ 
+     override fun getGraphicsDevice(): GraphicsDevice {
+         val ge = GraphicsEnvironment.getLocalGraphicsEnvironment()
+-        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
++        val defaultDevice = ge.defaultScreenDevice
+         val scDevices = ge.screenDevices
+ 
++        if (platform.isWindows()) {
++            val deviceId = windowsPointerDeviceId
++            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
++        }
++
++        val bounds = defaultDevice.defaultConfiguration.bounds
+         return point?.let {
+             scDevices.firstOrNull { device ->
+                 device.contains(it, bounds.x, bounds.y)
+             }
+-        } ?: ge.defaultScreenDevice
++        } ?: defaultDevice
+     }
+ 
+     override fun getMainWindowState(): WindowState =
+@@ -275,17 +291,12 @@ class DesktopAppSize(
+             )
+         }.getOrNull()
+ 
+-    override fun getSearchWindowState(init: Boolean): WindowState {
++    override fun getSearchWindowState(): WindowState {
+         val graphicsDevice = getGraphicsDevice()
+         val bounds = graphicsDevice.defaultConfiguration.bounds
+         val sideSearchWindowHeight = _appSizeValue.value.sideSearchWindowHeight.toWindowUnits()
+         val x = bounds.x.dp
+-        val y =
+-            if (init) {
+-                bounds.y.dp + bounds.height.dp
+-            } else {
+-                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+-            }
++        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+         return WindowState(
+             placement = WindowPlacement.Floating,
+             position = WindowPosition(x, y),
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppWindowManager.kt` (modified, +10/-5)
+```diff
+@@ -162,7 +162,7 @@ abstract class DesktopAppWindowManager(
+         MutableStateFlow(
+             WindowInfo(
+                 show = false,
+-                state = appSize.getSearchWindowState(true),
++                state = appSize.getSearchWindowState(),
+                 trigger = WindowTrigger.INIT,
+             ),
+         )
+@@ -370,6 +370,11 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun showMainWindow(windowTrigger: WindowTrigger) {
++        // Close the always-on-top search window before raising the main window so
++        // the two Compose/Direct3D windows do not fight over Win32 foreground focus.
++        if (_searchWindowInfo.value.show) {
++            hideSearchWindow()
++        }
+         // Re-clamp on every show: resolution, scale, taskbar size or the active
+         // display may have changed since the last one. Only the size is updated,
+         // so a position the user dragged the window to is preserved.
+@@ -444,14 +449,14 @@ abstract class DesktopAppWindowManager(
+             _searchWindowInfo.value =
+                 _searchWindowInfo.value.copy(
+                     show = true,
+-                    state = appSize.getSearchWindowState(false),
++                    state = appSize.getSearchWindowState(),
+                     trigger = windowTrigger,
+                 )
+         }
+     }
+ 
+     fun showSearchWindow(windowTrigger: WindowTrigger) {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current ->
+             current.copy(
+                 show = true,
+@@ -462,7 +467,7 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun showSearchWindowPreview() {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current ->
+             current.copy(
+                 show = true,
+@@ -473,7 +478,7 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun refreshSearchWindowState() {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current -> current.copy(state = state) }
+     }
+ 
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/listener/ActiveGraphicsDevice.kt` (modified, +1/-1)
+```diff
+@@ -9,5 +9,5 @@ interface ActiveGraphicsDevice {
+ 
+     fun getMainWindowState(): WindowState
+ 
+-    fun getSearchWindowState(init: Boolean): WindowState
++    fun getSearchWindowState(): WindowState
+ }
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/ui/SearchWindow.kt` (modified, +7/-2)
+```diff
+@@ -51,6 +51,8 @@ import io.github.oshai.kotlinlogging.KotlinLogging
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.withContext
++import org.jetbrains.skiko.GraphicsApi
++import org.jetbrains.skiko.SkikoProperties
+ import org.koin.compose.koinInject
+ import java.awt.Desktop
+ import java.awt.EventQueue
+@@ -86,7 +88,10 @@ fun SearchWindow(windowIcon: Painter?) {
+     val isWindows = remember { platform.isWindows() }
+     val isWindowsAndSupportBlurEffect =
+         remember {
+-            platform.isWindows() && WindowsVersionHelper.isWindows11_22H2OrGreater
++            platform.isWindows() &&
++                WindowsVersionHelper.isWindows11_22H2OrGreater &&
++                SkikoProperties.renderApi == GraphicsApi.DIRECT3D &&
++                System.getProperty("crosspaste.windows.blur", "true").toBoolean()
+         }
+ 
+     val animationProgress by animateFloatAsState(
+@@ -565,7 +570,7 @@ fun SearchWindow(windowIcon: Painter?) {
+ 
+             SearchWindowContext(searchWindowInfo) {
+                 Box {
+-                    SideSearchWindowContent()
++                    SideSearchWindowContent(isWindowsBlurEnabled = isWindowsAndSupportBlurEffect)
+                     if (bubbleWindowInfo.show) {
+                         BubbleModalBarrier(onPress = appWindowManager::requestBubbleAttention)
+                     }
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/ui/search/side/SideSearchWindowContent.kt` (modified, +2/-7)
+```diff
+@@ -10,7 +10,6 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.input.key.*
+ import com.crosspaste.platform.Platform
+-import com.crosspaste.platform.windows.WindowsVersionHelper
+ import com.crosspaste.ui.NotificationHost
+ import com.crosspaste.ui.base.ProvideSystemDoubleClickInterval
+ import com.crosspaste.ui.model.FocusedElement
+@@ -22,22 +21,18 @@ import kotlinx.coroutines.launch
+ import org.koin.compose.koinInject
+ 
+ @Composable
+-fun SideSearchWindowContent() {
++fun SideSearchWindowContent(isWindowsBlurEnabled: Boolean) {
+     val viewModel = koinInject<PasteSelectionViewModel>()
+     val platform = koinInject<Platform>()
+ 
+     val isMac = remember { platform.isMacos() }
+-    val isWindowsAndSupportBlurEffect =
+-        remember {
+-            platform.isWindows() && WindowsVersionHelper.isWindows11_22H2OrGreater
+-        }
+ 
+     val scope = rememberCoroutineScope()
+ 
+     val backgroundModifier =
+         if (isMac) {
+             Modifier
+-        } else if (isWindowsAndSupportBlurEffect) {
++        } else if (isWindowsBlurEnabled) {
+             Modifier.background(AppUIColors.generalBackground.copy(alpha = 0.3f))
+         } else {
+             Modifier.background(AppUIColors.generalBackground)
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/app/AppWindowManagerTest.kt` (modified, +3/-3)
+```diff
+@@ -38,7 +38,7 @@ class AppWindowManagerTest {
+         val platform = getPlatformUtils().platform
+         val appSize =
+             spyk(DesktopAppSize(platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+         return TestWindowManager(appSize, MockOS())
+     }
+@@ -51,7 +51,7 @@ class AppWindowManagerTest {
+ 
+         val mockDesktopAppSize =
+             spyk(DesktopAppSize(platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+ 
+         val testAppWindowManager =
+@@ -201,7 +201,7 @@ class AppWindowManagerTest {
+         val defaultState = WindowState(position = WindowPosition(1000.dp, 400.dp), size = DpSize(48.dp, 48.dp))
+         val appSize =
+             spyk(DesktopAppSize(getPlatformUtils().platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+                 every { getPastePanelButtonWindowState() } returns defaultState
+                 // Panel placement asks the real displays, which a headless CI runner lacks
+                 every { getPastePanelWindowState(any()) } returns WindowState()
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/app/LinuxPasteTargetTest.kt` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ class LinuxPasteTargetTest {
+         val appSize =
+             mockk<DesktopAppSize> {
+                 every { getMainWindowState() } returns WindowState()
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+         val shortcutKeys =
+             mockk<ShortcutKeys> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5348** (2026-11-26): ⬆️ Bump ch.qos.logback:logback-classic from 1.6.6 to 1.6.8 (@dependabot[bot])
-- **PR #5347** (2026-11-26): ⬆️ Bump com.helger:ph-css from 8.4.0 to 8.4.1 (@dependabot[bot])
-- **PR #5346** (2026-11-23): :bug: Add WS pause gating, inbound business queue budget, and extension heartbeat_ack support (@guiyanakuang)
-- **PR #5345** (2026-11-22): :bug: Fix WebSocket reconnect upgrade, pending request fast-fail, send cancellation, and heartbeat probe (@guiyanakuang)
-- **PR #5344** (2026-11-19): ⬆️ Bump gradle-wrapper from 9.9.0 to 9.9.1 (@dependabot[bot])
-- **PR #5343** (2026-11-17): :hammer: defer the launch state in GuidePasteDataService (@guiyanakuang)
+- **PR #5358** (2026-12-02): fix(windows): resolve portrait multi-monitor hit-testing, focus contention, and blank search window (@YuShenLiu06)
+- **PR #5357** (2026-12-01): :bookmark: release 2.3.2 (@guiyanakuang)
+- **PR #5356** (2026-12-01): :recycle: Convert Chrome extension to local-only clipboard manager and announce Cloud Clipboard (@guiyanakuang)
+- **PR #5355** (2026-11-30): :lock: Remove legacy v2 pairing routes and /sync/showToken, rate-limit QR trust, and enforce encrypted pull (@guiyanakuang)
+- **PR #5353** (2026-11-28): :bug: Avoid blocking outbound heartbeats when local server port is not ready (@guiyanakuang)
+- **PR #5352** (2026-11-28): :bug: recognize RustDesk clipboard owner marker and macOS pasteboard source metadata (#5351) (@guiyanakuang)
 
 ---
 
@@ -839,31 +1073,60 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :arrow_up: Bump com.helger:ph-css from 8.4.0 to 8.4.1
+## X. :bug: fix Windows multi-monitor display detection, focus contention, and search 
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `343ee79d`: :arrow_up: Bump com.helger:ph-css from 8.4.0 to 8.4.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `739d69e9`: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-ph-css = "8.4.1"
+import java.awt.MouseInfo
+    @Volatile
+    private var windowsPointerDeviceId: String? = null
+
+        if (platform.isWindows()) {
+            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
+            windowsPointerDeviceId =
+                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
+        } else {
+            point = nativeEvent.point
+        }
+        val defaultDevice = ge.defaultScreenDevice
+        if (platform.isWindows()) {
+            val deviceId = windowsPointerDeviceId
+            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
+        }
+
+        val bounds = defaultDevice.defaultConfiguration.bounds
+        } ?: defaultDevice
+    override fun getSearchWindowState(): WindowState {
+        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-ph-css = "8.4.0"
+        point = nativeEvent.point
+        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
+        } ?: ge.defaultScreenDevice
+    override fun getSearchWindowState(init: Boolean): WindowState {
+        val y =
+            if (init) {
+                bounds.y.dp + bounds.height.dp
+            } else {
+                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `343ee79d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `739d69e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

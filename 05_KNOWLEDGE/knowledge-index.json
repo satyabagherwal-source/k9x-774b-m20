@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T06:35:27.739Z",
+  "last_updated": "2026-12-02T06:44:59.890Z",
   "total_verified_learnings": 9185,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28907,
+  "total_items": 28911,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114189,10 +114189,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "c75c899c",
-      "content_hash": "a11ccc6c6ab590e545ae98809b60b43c04ce48c28be0290973eed1097a6563cf",
+      "source_version": "fa4b3a57",
+      "content_hash": "300ab712e839b68bfa3ba4f5d513dc95e9bfa6a244b4843cc03b9fbd3a82453e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:32:25.230Z"
+      "persisted_at": "2026-12-02T06:44:54.688Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114226,9 +114226,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "fff28f80542b6bddd07acaebe08a6c7d0212af79adad5e459d48d54fcd34c193",
+      "content_hash": "b7e65535fb47dc5a5615d93854d86bc53c1b0f91a048f1ccd7ad835859b63539",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:30:40.275Z"
+      "persisted_at": "2026-12-02T06:44:59.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -242896,7 +242896,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
       "source_version": "hf-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "4df8ff81c3f11f772c4db69dec672b328235d85f2453a2b74fb1c56c04a93cdd",
+      "content_hash": "3fb7844a7b85a867fb18cb056619b78997e040303fa6954f25801f56a2a344c8",
       "dossier_path": "07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
       "promoted_rules": [],
@@ -242905,7 +242905,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:54:40.596Z",
+      "verified_at": "2026-12-02T06:44:37.535Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242922,9 +242922,9 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
       "source_version": "hf-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "c57e607fae8004984d3ba98a125ffa769b6c3dd767c72cca71d4640bc24c94d6",
+      "content_hash": "25d60719862d91fab08387fe16deb576e340153237c4a62aa51a0559cd3d1c96",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T21:54:41.266Z"
+      "persisted_at": "2026-12-02T06:44:38.098Z"
     },
     "learn-github-automattic-harper": {
       "learning_id": "learn-github-automattic-harper",
@@ -243380,9 +243380,9 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fc0fd399c4e2fa3b4cf3dc8b46b9e32c3b7ca186b28217cd26a371c85be886a",
+      "content_hash": "fa43cc1f695b029667a8c54935e60259b1cf33f3b1cd81d03ac336ac40ceefff",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T21:54:53.067Z"
+      "persisted_at": "2026-12-02T06:44:57.912Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -247475,8 +247475,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "c75c899c",
-      "content_hash": "254f2b2f6fb4510466dc11cec124353d61cdf5665db35e2c0f34f01e55cf2291",
+      "source_version": "fa4b3a57",
+      "content_hash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -247569,6 +247569,11 @@
           "number": 11555,
           "title": "account for logical field sizes in task memory estimates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11724,
+          "title": "retry etcd availability failures during component startup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247576,7 +247581,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:32:24.007Z",
+      "verified_at": "2026-12-02T06:44:53.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249607,8 +249612,8 @@
       "slug": "crosspaste-crosspaste-desktop",
       "platform": "github",
       "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-      "source_version": "69bdec83",
-      "content_hash": "90ffdcf99bd327c6fda3ec7db97835ccc7c291ce0984f7034d321d90e9b721d9",
+      "source_version": "cb332596",
+      "content_hash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
       "dossier_path": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "promoted_rules": [
@@ -249646,6 +249651,11 @@
           "number": 11287,
           "title": ":bug: Avoid blocking outbound heartbeats when local server port is not ready",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11723,
+          "title": ":bug: fix Windows multi-monitor display detection, focus contention, and search",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249653,7 +249663,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:05:00.694Z",
+      "verified_at": "2026-12-02T06:44:44.588Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249719,10 +249729,10 @@
       "relative_path": "08_VERIFICATION/crosspaste-crosspaste-desktop-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrossPaste/crosspaste-desktop",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "a811d41b",
-      "content_hash": "424477a13e852ac1a388da63eb21cf3e942e6538951abbac6fc850e228163f12",
+      "source_version": "cb332596",
+      "content_hash": "fe332fff1080f88c8b47e167293269e86880461e88fed745cd9744e127533d3a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T22:27:31.138Z"
+      "persisted_at": "2026-12-02T06:44:45.564Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-",
@@ -249768,9 +249778,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crosspaste-crosspaste-desktop-learnings",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "8228a61ac1b0b9b98aeb3b0699da35b1c233b5d9be3155c8c472d0f0d48ed0fd",
+      "content_hash": "e8b2b639ddfa6834aa11b5d523d94abc03a5192d29c2b4137192a9f741ade7d2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T22:27:43.320Z"
+      "persisted_at": "2026-12-02T06:44:58.894Z"
     },
     "learn-github-1jehuang-jcode": {
       "learning_id": "learn-github-1jehuang-jcode",
@@ -295332,10 +295342,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "343ee79d",
-      "content_hash": "e24559602bff806608880568eed831abf7953ca9984ca5715d176e476d5c9e46",
+      "source_version": "cb332596",
+      "content_hash": "8d82c07c2ee8972e890ad8ad3b37c222dc24af907ea37e18b2b7250092b46946",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T10:51:57.101Z"
+      "persisted_at": "2026-12-02T06:44:45.341Z"
     },
     "rule-9168": {
       "learning_id": "rule-9168",
@@ -295547,9 +295557,9 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d1479adc1d51418aa663b5716f5b27dcd35fea9bc5bb5b054f053e1dad62afa",
+      "content_hash": "8400170eff119e13c93585c4e8def49dc2715400a75252208ae2f52be13a7f9e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T10:52:03.749Z"
+      "persisted_at": "2026-12-02T06:44:58.677Z"
     },
     "rule-9173": {
       "learning_id": "rule-9173",
@@ -304814,10 +304824,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "19ed1d67",
-      "content_hash": "df4db74e6e3f21a6e91d54ca8f197984ff82c29122aff2355db62af7b863e5ab",
+      "source_version": "fa4b3a57",
+      "content_hash": "6e7c27e7841a93509eba511689ab3680090e55454fe0832ebdc4374739004ac3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-20T16:56:44.454Z"
+      "persisted_at": "2026-12-02T06:44:54.465Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus",
@@ -304863,9 +304873,9 @@
       "title": "Architecture Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "71dd4106dee80365f04b853d725a09195c3857aca7ec031049751f1e993656ac",
+      "content_hash": "d406cbce5b0c793ba425fc8b466d8476a162dfda916a2cb2d98aabf62f7a0e15",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T11:13:05.090Z"
+      "persisted_at": "2026-12-02T06:44:59.676Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus-learnings",
@@ -399212,6 +399222,58 @@
       "content_hash": "6791e8045e0adab973a748a1f5151fec892e2d45d9fe87e61a3d0611a85c7dee",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T06:35:27.110Z"
+    },
+    "rule-11723": {
+      "learning_id": "rule-11723",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11723,
+      "title": ":bug: fix Windows multi-monitor display detection, focus contention, and search",
+      "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+      "source_version": "cb332596",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:44:44.588Z"
+    },
+    "candidate_directive-bug-fix-windows-multi-monitor-display-detection-focus-contention-and-search": {
+      "item_id": "candidate_directive-bug-fix-windows-multi-monitor-display-detection-focus-contention-and-search",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GY51-bug-fix-windows-multi-monitor-display-detection-focus-contention-and-search.md",
+      "title": ":bug: fix Windows multi-monitor display detection, focus contention, and search",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b572d754d1fc20764e8ee8c1524fc177ca929d8e0aacdd76d7507d4fd41b14b5",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-02T06:44:58.454Z"
+    },
+    "rule-11724": {
+      "learning_id": "rule-11724",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11724,
+      "title": "retry etcd availability failures during component startup",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "fa4b3a57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:44:53.699Z"
+    },
+    "candidate_directive-retry-etcd-availability-failures-during-component-startup": {
+      "item_id": "candidate_directive-retry-etcd-availability-failures-during-component-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GYWE-retry-etcd-availability-failures-during-component-startup.md",
+      "title": "retry etcd availability failures during component startup",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a265b82ec209f5c180bf59936024b83b91cecc9128d58151b342a8fd61b9ca1b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T06:44:59.442Z"
     }
   },
   "ai-builder-brain": {

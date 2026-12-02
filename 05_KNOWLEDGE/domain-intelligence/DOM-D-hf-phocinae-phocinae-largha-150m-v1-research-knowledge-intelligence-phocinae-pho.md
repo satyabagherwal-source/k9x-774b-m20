@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
   "source_version": "hf-phocinae-phocinae-largha-150m-v1",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T21:54:41.265Z",
+  "timestamp": "2026-12-02T06:44:38.097Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Phocinae/Phocinae-Largha-150M-v1](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1) (Revision: `hf-phocina`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T21:54:41.265Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:44:38.097Z`  
 > **Learning ID**: `learn-huggingface-phocinae-phocinae-largha-150m-v1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:54:40.053Z  
+> **Harvest Timestamp**: 2026-12-02T06:44:37.065Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 316 downloads | 27 likes
+- **Stars / Engagement**: 315 downloads | 27 likes
 
 ---
 

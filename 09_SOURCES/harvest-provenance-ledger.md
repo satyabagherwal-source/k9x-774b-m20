@@ -15310,3 +15310,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T06:35:03.545Z |
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `cb9a0cbe` | Multi-dimensional audit evidence | 2026-12-02T06:35:10.494Z |
 | `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `6c0bca0a` | Multi-dimensional audit evidence | 2026-12-02T06:35:17.958Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-02T06:44:37.836Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `cb332596` | Multi-dimensional audit evidence | 2026-12-02T06:44:44.857Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `fa4b3a57` | Multi-dimensional audit evidence | 2026-12-02T06:44:53.980Z |

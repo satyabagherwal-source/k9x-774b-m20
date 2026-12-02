@@ -465,8 +465,8 @@
     "sourceUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceVersion": "hf-phocinae-phocinae-largha-150m-v1",
     "license": "Open-Source",
-    "contentHash": "4df8ff81c3f11f772c4db69dec672b328235d85f2453a2b74fb1c56c04a93cdd",
-    "lastHarvestedAt": "2026-11-30T21:54:40.975Z",
+    "contentHash": "3fb7844a7b85a867fb18cb056619b78997e040303fa6954f25801f56a2a344c8",
+    "lastHarvestedAt": "2026-12-02T06:44:37.836Z",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1"
   },
   "hf-comfy-org-qwen-image-2.1": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "c75c899c",
+    "sourceVersion": "fa4b3a57",
     "license": "Apache-2.0",
-    "contentHash": "254f2b2f6fb4510466dc11cec124353d61cdf5665db35e2c0f34f01e55cf2291",
-    "lastHarvestedAt": "2026-12-01T11:32:24.348Z",
+    "contentHash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
+    "lastHarvestedAt": "2026-12-02T06:44:53.980Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "69bdec83",
+    "sourceVersion": "cb332596",
     "license": "AGPL-3.0",
-    "contentHash": "90ffdcf99bd327c6fda3ec7db97835ccc7c291ce0984f7034d321d90e9b721d9",
-    "lastHarvestedAt": "2026-11-30T22:05:01.028Z",
+    "contentHash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
+    "lastHarvestedAt": "2026-12-02T06:44:44.857Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {

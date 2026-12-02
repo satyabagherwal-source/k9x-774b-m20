@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-8KJW",
-    "timestamp": "2026-11-30T20:34:55.628Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "7a96beeeecc17a37b53aebc7388815c4866c243cdb15b859b9303142f7792d1d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-8MYQ",
-    "timestamp": "2026-11-30T20:34:58.754Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a36977c0b7c83fd38e223aadb9726ae3b09cb92650e0167df7e3165fccab96e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-LB1N",
-    "timestamp": "2026-11-30T20:44:49.836Z",
-    "repository": "Cactus-Compute/whistle",
-    "learningId": "learn-huggingface-cactus-compute-whistle",
-    "contentHash": "9ce33d9fb4184776d88be9b782edf2310faf4fde5f38d1cd3b0e8f1e97485907",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-LIF7",
     "timestamp": "2026-11-30T20:44:59.395Z",
     "repository": "nginx/kubernetes-ingress",
@@ -7490,6 +7445,51 @@
     "repository": "run-llama/llama_index",
     "learningId": "learn-github-run-llama-llama_index",
     "contentHash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GI87",
+    "timestamp": "2026-12-02T06:44:37.831Z",
+    "repository": "Phocinae/Phocinae-Largha-150M-v1",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "3fb7844a7b85a867fb18cb056619b78997e040303fa6954f25801f56a2a344c8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GNN8",
+    "timestamp": "2026-12-02T06:44:44.852Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GUON",
+    "timestamp": "2026-12-02T06:44:53.975Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

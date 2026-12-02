@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T06:35:27.442Z",
+  "last_updated": "2026-12-02T06:44:59.676Z",
   "total_records": 3139,
   "domains": {
     "A": {
@@ -18982,8 +18982,8 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-research-knowledge-intelligence-phocinae-pho.md",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "content_hash": "c57e607fae8004984d3ba98a125ffa769b6c3dd767c72cca71d4640bc24c94d6",
-      "created_at": "2026-11-30T21:54:41.266Z"
+      "content_hash": "25d60719862d91fab08387fe16deb576e340153237c4a62aa51a0559cd3d1c96",
+      "created_at": "2026-12-02T06:44:38.098Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants",
@@ -19069,8 +19069,8 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
-      "content_hash": "4fc0fd399c4e2fa3b4cf3dc8b46b9e32c3b7ca186b28217cd26a371c85be886a",
-      "created_at": "2026-11-30T21:54:53.067Z"
+      "content_hash": "fa43cc1f695b029667a8c54935e60259b1cf33f3b1cd81d03ac336ac40ceefff",
+      "created_at": "2026-12-02T06:44:57.912Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -31383,8 +31383,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "e24559602bff806608880568eed831abf7953ca9984ca5715d176e476d5c9e46",
-      "created_at": "2026-11-27T10:51:57.101Z"
+      "content_hash": "8d82c07c2ee8972e890ad8ad3b37c222dc24af907ea37e18b2b7250092b46946",
+      "created_at": "2026-12-02T06:44:45.341Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -31546,8 +31546,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "2d1479adc1d51418aa663b5716f5b27dcd35fea9bc5bb5b054f053e1dad62afa",
-      "created_at": "2026-11-27T10:52:03.749Z"
+      "content_hash": "8400170eff119e13c93585c4e8def49dc2715400a75252208ae2f52be13a7f9e",
+      "created_at": "2026-12-02T06:44:58.677Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -34278,8 +34278,8 @@
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "df4db74e6e3f21a6e91d54ca8f197984ff82c29122aff2355db62af7b863e5ab",
-      "created_at": "2026-11-20T16:56:44.454Z"
+      "content_hash": "6e7c27e7841a93509eba511689ab3680090e55454fe0832ebdc4374739004ac3",
+      "created_at": "2026-12-02T06:44:54.465Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -34287,8 +34287,8 @@
       "title": "Architecture Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-learnings-architecture-intelligence-milvus-io-milvus-learnings-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "71dd4106dee80365f04b853d725a09195c3857aca7ec031049751f1e993656ac",
-      "created_at": "2026-11-19T11:13:05.090Z"
+      "content_hash": "d406cbce5b0c793ba425fc8b466d8476a162dfda916a2cb2d98aabf62f7a0e15",
+      "created_at": "2026-12-02T06:44:59.676Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",

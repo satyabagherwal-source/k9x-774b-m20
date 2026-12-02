@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T22:27:42.738Z",
+  "timestamp": "2026-12-02T06:44:58.312Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crosspaste-crosspaste-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crosspaste-crosspaste-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T22:27:42.738Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:44:58.312Z`  
 > **Learning ID**: `LEARN-EVO-crosspaste-crosspaste-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source**: github ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
-> **Source Version**: `a811d41b`  
+> **Source Version**: `cb332596`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T22:27:29.161Z  
+> **Timestamp**: 2026-12-02T06:44:43.531Z  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:27:29.156Z  
+> **Harvest Timestamp**: 2026-12-02T06:44:43.527Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2749 stars
+- **Stars / Engagement**: 2757 stars
 
 ---
 
@@ -793,1176 +793,278 @@ private val MIN_CONNECTING_VISIBLE = 1.seconds
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a811d41b` (2026-11-28)
-**Commit Message**: :bug: Avoid blocking outbound heartbeats when local server port is not ready (#5353)
+### Incident Patch 1: `739d69e9` (2026-12-02)
+**Commit Message**: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur (#5358)
 
-Prevent outbound heartbeats from stalling while holding per-device `deviceMutex` when the local inbound server has not yet bound a listening port (`portFlow.value <= 0`), and ensure deferred address advertisements still flush once the port becomes ready even after an outbound WebSocket upgrade:
+- Resolve active Windows display via AWT MouseInfo.getPointerInfo() to support portrait monitors and HiDPI scaling without mixing physical and logical coordinates
+- Remove double-offsetting of the initial search window Y position and clean up the unused init parameter in getSearchWindowState()
+- Hide the search window before showing the main window in DesktopAppWindowManager to avoid Win32 foreground focus contention
+- Restrict Windows 11 search window blur/transparency to Direct3D (with -Dcrosspaste.windows.blur=false opt-out) and keep SideSearchWindowContent background opacity in sync
 
-- Add non-blocking `EndpointInfoFactory.createEndpointInfoIfReady()` and `SyncInfoFactory.createSyncInfoIfReady()` that read `portFlow.value` directly and return `null` when `port <= 0`, keeping suspending `createSyncInfo()` intact for pairing handshakes and other callers requiring a bound port.
-- Update `SyncResolver.heartbeat()` to fall back to plain `GET /sync/heartbeat` when the local port is not ready and track the peer in `pendingHeartbeatAdvertise`.
-- Flush pending advertisements in `SyncResolver.verifyConnection()` on the healthy WebSocket path via `flushPendingHeartbeatAdvertise()` once `port > 0` without sending redundant `GET` requests while `port == 0` or tearing down healthy WebSockets on transient `POST` failures; clear pending state on successful advertisement, `MarkExit`, or `RemoveDevice`.
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/app/EndpointInfoFactory.kt` (modified, +19/-2)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt` (modified, +21/-10)
 ```diff
-@@ -18,12 +18,29 @@ class EndpointInfoFactory(
+@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
+ import java.awt.GraphicsConfiguration
+ import java.awt.GraphicsDevice
+ import java.awt.GraphicsEnvironment
++import java.awt.MouseInfo
+ import java.awt.Point
+ import java.awt.Toolkit
+ import kotlin.math.roundToInt
+@@ -228,20 +229,35 @@ class DesktopAppSize(
  
-     suspend fun createEndpointInfo(hostInfoList: List<HostInfo>): EndpointInfo {
-         val port = pasteServer.value.portFlow.first { it > 0 }
--        return EndpointInfo(
-+        return buildEndpointInfo(hostInfoList, port)
-+    }
+     private var point: Point? = null
+ 
++    @Volatile
++    private var windowsPointerDeviceId: String? = null
 +
-+    /**
-+     * Non-blocking variant of [createEndpointInfo]. Returns null when the local
-+     * server is not yet listening (`port <= 0`), avoiding indefinite suspension
-+     * on callers that hold per-device locks (such as outbound heartbeats).
-+     */
-+    fun createEndpointInfoIfReady(hostInfoList: List<HostInfo>): EndpointInfo? {
-+        val port = pasteServer.value.portFlow.value
-+        if (port <= 0) return null
-+        return buildEndpointInfo(hostInfoList, port)
-+    }
-+
-+    private fun buildEndpointInfo(
-+        hostInfoList: List<HostInfo>,
-+        port: Int,
-+    ): EndpointInfo =
-+        EndpointInfo(
-             deviceId = deviceId,
-             deviceName = deviceName,
-             platform = platform,
-             hostInfoList = hostInfoList,
-             port = port,
-         )
--    }
- }
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/SyncInfoFactory.kt` (modified, +8/-0)
-```diff
-@@ -15,4 +15,12 @@ class SyncInfoFactory(
-             appInfo = appInfo,
-             endpointInfo = endpointInfoFactory.createEndpointInfo(hostInfoList),
-         )
-+
-+    fun createSyncInfoIfReady(hostInfoList: List<HostInfo>): SyncInfo? =
-+        endpointInfoFactory.createEndpointInfoIfReady(hostInfoList)?.let { endpointInfo ->
-+            SyncInfo(
-+                appInfo = appInfo,
-+                endpointInfo = endpointInfo,
-+            )
+     override fun nativeMousePressed(nativeEvent: NativeMouseEvent) {
+-        point = nativeEvent.point
++        if (platform.isWindows()) {
++            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
++            windowsPointerDeviceId =
++                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
++        } else {
++            point = nativeEvent.point
 +        }
- }
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/SyncResolver.kt` (modified, +56/-2)
-```diff
-@@ -33,6 +33,7 @@ import com.crosspaste.utils.StripedMutex
- import com.crosspaste.utils.buildUrl
- import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.util.collections.ConcurrentMap
-+import io.ktor.util.collections.ConcurrentSet
- import kotlin.coroutines.cancellation.CancellationException
+     }
  
- class SyncResolver(
-@@ -75,6 +76,12 @@ class SyncResolver(
-     // MarkExit/RemoveDevice clear it on departure.
-     private val lastHeartbeatAdvertised: MutableMap<String, HeartbeatAdvertiseKey> = ConcurrentMap()
+     override fun getGraphicsDevice(): GraphicsDevice {
+         val ge = GraphicsEnvironment.getLocalGraphicsEnvironment()
+-        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
++        val defaultDevice = ge.defaultScreenDevice
+         val scDevices = ge.screenDevices
  
-+    // Peers whose heartbeat SyncInfo advertisement was deferred because the local inbound
-+    // server had not bound a listening port yet (port <= 0). Tracked so verifyConnection()
-+    // still flushes one authenticated POST once a port becomes ready, even if an outbound
-+    // WebSocket upgraded after the fallback GET heartbeat and now short-circuits HTTP checks.
-+    private val pendingHeartbeatAdvertise: MutableSet<String> = ConcurrentSet()
++        if (platform.isWindows()) {
++            val deviceId = windowsPointerDeviceId
++            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
++        }
 +
-     private fun SyncEvent.appInstanceId(): String =
-         when (this) {
-             is SyncEvent.SyncRunTimeInfoEvent -> syncRuntimeInfo.appInstanceId
-@@ -163,11 +170,13 @@ class SyncResolver(
-                         // so the entry can't linger after a graceful exit (a reconnect starts
-                         // with an empty marker and re-advertises, which is what we want).
-                         lastHeartbeatAdvertised.remove(syncRuntimeInfo.appInstanceId)
-+                        pendingHeartbeatAdvertise.remove(syncRuntimeInfo.appInstanceId)
-                     }
- 
-                     is SyncEvent.RemoveDevice -> {
-                         syncDeviceManager.removeDevice(syncRuntimeInfo)
-                         lastHeartbeatAdvertised.remove(syncRuntimeInfo.appInstanceId)
-+                        pendingHeartbeatAdvertise.remove(syncRuntimeInfo.appInstanceId)
-                     }
-                 }
-             } else {
-@@ -449,6 +458,11 @@ class SyncResolver(
-             if (!wsSessionManager.supportsHeartbeatAck(appInstanceId) ||
-                 wsSessionManager.probe(appInstanceId)
-             ) {
-+                if (appInstanceId in pendingHeartbeatAdvertise) {
-+                    connectHostAddress?.let { host ->
-+                        flushPendingHeartbeatAdvertise(host, port, appInstanceId)
-+                    }
-+                }
-                 logger.debug { "WebSocket active for $appInstanceId, skipping HTTP heartbeat" }
-                 return connectState
++        val bounds = defaultDevice.defaultConfiguration.bounds
+         return point?.let {
+             scDevices.firstOrNull { device ->
+                 device.contains(it, bounds.x, bounds.y)
              }
-@@ -605,7 +619,16 @@ class SyncResolver(
-         val advertiseKey = buildHeartbeatAdvertiseKey(host, currentInterfaces, advertiseHostInfo)
-         val advertiseSyncInfo =
-             if (hasLocalInterface && lastHeartbeatAdvertised[targetAppInstanceId] != advertiseKey) {
--                syncInfoFactory.createSyncInfo(advertiseHostInfo)
-+                // Non-blocking: if the local inbound server is not yet listening (e.g.
-+                // during mobile foreground resume or after a bind failure), fall back to a
-+                // plain GET heartbeat without stalling on portFlow while holding deviceMutex.
-+                // Record the deferred target so a subsequent verifyConnection() pass flushes
-+                // it once a listening port becomes available, even if WebSocket upgrades first.
-+                syncInfoFactory.createSyncInfoIfReady(advertiseHostInfo).also { ready ->
-+                    if (ready == null) {
-+                        pendingHeartbeatAdvertise.add(targetAppInstanceId)
-+                    }
-+                }
-             } else {
-                 null
-             }
-@@ -620,7 +643,10 @@ class SyncResolver(
+-        } ?: ge.defaultScreenDevice
++        } ?: defaultDevice
+     }
  
-         if (result is SuccessResult) {
-             // Mark delivered only on success, so a failed heartbeat re-advertises next time.
--            advertiseSyncInfo?.let { lastHeartbeatAdvertised[targetAppInstanceId] = advertiseKey }
-+            advertiseSyncInfo?.let {
-+                lastHeartbeatAdvertised[targetAppInstanceId] = advertiseKey
-+                pendingHeartbeatAdvertise.remove(targetAppInstanceId)
-+            }
-         } else {
-             // Forget on any failure so the next successful heartbeat (e.g. after a reconnect)
-             // re-advertises our address to the peer.
-@@ -874,6 +900,33 @@ class SyncResolver(
-                 },
-         )
- 
-+    private suspend fun flushPendingHeartbeatAdvertise(
-+        host: String,
-+        port: Int,
-+        targetAppInstanceId: String,
-+    ) {
-+        val currentInterfaces = networkInterfaceService.getCurrentUseNetworkInterfaces()
-+        if (currentInterfaces.isEmpty()) return
-+        val advertiseHostInfo = subnetMatchedHostInfo(host, currentInterfaces)
-+        val advertiseKey = buildHeartbeatAdvertiseKey(host, currentInterfaces, advertiseHostInfo)
-+        if (lastHeartbeatAdvertised[targetAppInstanceId] == advertiseKey) {
-+            pendingHeartbeatAdvertise.remove(targetAppInstanceId)
-+            return
-+        }
-+ 
-```
-
-**File**: `app/src/desktopTest/kotlin/com/crosspaste/sync/SyncResolverTest.kt` (modified, +243/-12)
-```diff
-@@ -1,6 +1,7 @@
- package com.crosspaste.sync
- 
- import com.crosspaste.app.AppInfo
-+import com.crosspaste.app.EndpointInfoFactory
- import com.crosspaste.app.RatingPromptManager
- import com.crosspaste.db.sync.HostInfo
- import com.crosspaste.db.sync.SyncRuntimeInfo
-@@ -13,6 +14,7 @@ import com.crosspaste.exception.StandardErrorCode
- import com.crosspaste.net.NetworkInterfaceInfo
- import com.crosspaste.net.NetworkInterfaceService
- import com.crosspaste.net.PasteBonjourService
-+import com.crosspaste.net.Server
- import com.crosspaste.net.SyncInfoFactory
- import com.crosspaste.net.TelnetHelper
- import com.crosspaste.net.TelnetResult
-@@ -34,12 +36,14 @@ import com.crosspaste.sync.SyncTestFixtures.createConnectingSyncRuntimeInfo
- import com.crosspaste.sync.SyncTestFixtures.createSyncRuntimeInfo
- import com.crosspaste.sync.SyncTestFixtures.createUnverifiedSyncRuntimeInfo
- import com.crosspaste.utils.CryptographyUtils
-+import com.crosspaste.utils.DeviceUtils
- import io.mockk.coEvery
- import io.mockk.coVerify
- import io.mockk.every
- import io.mockk.mockk
- import io.mockk.slot
- import io.mockk.verify
-+import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.test.runTest
- import kotlin.coroutines.cancellation.CancellationException
- import kotlin.test.Test
-@@ -86,7 +90,7 @@ class SyncResolverTest {
-             coEvery { syncRuntimeInfoDao.getSyncRuntimeInfo(syncRuntimeInfo.appInstanceId) } returns syncRuntimeInfo
-         }
- 
--        fun createResolver(): SyncResolver =
-+        fun createResolver(syncInfoFactoryOverride: SyncInfoFactory = syncInfoFactory): SyncResolver =
-             SyncResolver(
-                 appInfo = appInfo,
-                 localPlatform = localPlatform,
-@@ -98,7 +102,7 @@ class SyncResolverTest {
-                 secureStore = secureStore,
-                 syncClientApi = syncClientApi,
-                 syncDeviceManager = syncDeviceManager,
--                syncInfoFactory = syncInfoFactory,
-+                syncInfoFactory = syncInfoFactoryOverride,
-                 syncRuntimeInfoDao = syncRuntimeInfoDao,
-                 telnetHelper = telnetHelper,
-                 tokenCache = tokenCache,
-@@ -668,7 +672,7 @@ class SyncResolverTest {
- 
-             deps.stubDbRead(syncRuntimeInfo)
-             coEvery { deps.wsSessionManager.isConnected(any()) } returns false
--            coEvery { deps.syncInfoFactory.createSyncInfo(any()) } returns mockk<SyncInfo>(relaxed = true)
-+            every { deps.syncInfoFactory.createSyncInfoIfReady(any()) } returns mockk<SyncInfo>(relaxed = true)
- 
-             val advertised = mutableListOf<SyncInfo?>()
-             coEvery {
-@@ -694,7 +698,7 @@ class SyncResolverTest {
- 
-             deps.stubDbRead(syncRuntimeInfo)
-             coEvery { deps.wsSessionManager.isConnected(any()) } returns false
--            coEvery { deps.syncInfoFactory.createSyncInfo(any()) } returns mockk<SyncInfo>(relaxed = true)
-+            every { deps.syncInfoFactory.createSyncInfoIfReady(any()) } returns mockk<SyncInfo>(relaxed = true)
- 
-             var localInterfaces = listOf(NetworkInterfaceInfo("en0", 24, "192.168.1.2"))
-             every { deps.networkInterfaceService.getCurrentUseNetworkInterfaces() } answers { localInterfaces }
-@@ -727,7 +731,7 @@ class SyncResolverTest {
- 
-             deps.stubDbRead(syncRuntimeInfo)
-             coEvery { deps.wsSessionManager.isConnected(any()) } returns false
--            coEvery { deps.syncInfoFactory.createSyncInfo(emptyList()) } returns mockk<SyncInfo>(relaxed = true)
-+            every { deps.syncInfoFactory.createSyncInfoIfReady(emptyList()) } returns mockk<SyncInfo>(relaxed = true)
-             every { deps.networkInterfaceService.getCurrentUseNetworkInterfaces() } returns
-                 listOf(NetworkInterfaceInfo("en0", 24, "192.168.1.2"))
- 
-@@ -742,7 +746,214 @@ class SyncResolverTest {
-             assertEquals(2, advertised.size)
-             assertNotNull(advertised[0], "first cross-subnet heartbeat should send authenticated SyncInfo once")
-             assertNull(advertised[1], "subsequent steady-state cross-subnet heartbeat should fall back to GET")
--            coVerify(exactly = 1) { deps.syncInfoFactory.createSyncInfo(emptyList()) }
-+            verify(exactly = 1) { deps.syncInfoFactory.createSyncInfoIfReady(emptyList()) }
-+        }
-+
-+    @Test
-+    fun verifyConnection_crossSubnetPeer_serverPortNotReady_sendsGetWithoutBlockingAndAdvertisesOnceReady() =
-+        runTest {
-+            // If the local inbound server has not bound a port yet (e.g. mobile foreground
-+            // resume before server.start() finishes, or after a bind failure), outbound
-+            // heartbeats must not suspend on portFlow while holding deviceMutex. They fall
-+            // back to plain GET and defer the authenticated SyncInfo advertisement until
-+            // a listening port is available.
-+            val deps = TestDeps()
-+            val portFlow = MutableStateFlow(0)
-+            val realSyncInfoFactor
-```
-
----
-
-### Incident Patch 2: `a0956b3f` (2026-11-28)
-**Commit Message**: :bug: recognize RustDesk clipboard marker and unify desktop clipboard conflict policy (#5352)
-
-Fixes #5351.
-
-- Simplify macOS native pasteboard API to expose raw `getPasteboardChangeCount()`, `getPasteboardTypes(expectedChangeCount)`, and `getPasteboardSourceAppInfo(expectedChangeCount)` (resolving `org.nspasteboard.source` bundle IDs), removing hardcoded conflict-software rules and magic integers from Swift.
-- Introduce `ClipboardMetadata`, `ClipboardSyncPolicy` (`SyncAll`, `SkipPlatforms`, `LocalOnly`), declarative `ClipboardConflictRule` / `FormatConflictRule` (`SELF_ORIGIN`, `RUSTDESK`, `APPLE_UNIVERSAL_CLIPBOARD`, `APPLE_XCODE_SYNC`), and a unified `ClipboardCapturePolicy` shared across macOS, Windows, Linux Wayland, and Linux X11.
-- Attribute `dyn.com.rustdesk.owner` writes to `RustDesk` so Source Exclusions apply even when RustDesk runs in the background, and keep them local-only on live outbound sync to prevent endless rewrite loops.
-- Add unit tests for `ClipboardCapturePolicy` and `PasswordManagerHints`, plus macOS native pasteboard integration tests.
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/DesktopPasteComponentModule.kt` (modified, +15/-2)
-```diff
-@@ -7,6 +7,8 @@ import com.crosspaste.headless.HeadlessPasteboardService
- import com.crosspaste.i18n.GlobalCopywriter
- import com.crosspaste.image.GenerateImageService
- import com.crosspaste.image.ImageHandler
-+import com.crosspaste.paste.ClipboardCapturePolicy
-+import com.crosspaste.paste.ClipboardConflictRules
- import com.crosspaste.paste.CurrentPaste
- import com.crosspaste.paste.DefaultPasteSyncProcessManager
- import com.crosspaste.paste.DesktopCurrentPaste
-@@ -90,6 +92,19 @@ fun desktopPasteComponentModule(headless: Boolean): Module =
-         // region Pasteboard & transfer
-         single<CurrentPaste> { DesktopCurrentPaste(lazy { get() }) }
-         single<DesktopSourceExclusionService> { DesktopSourceExclusionService(get()) }
-+        single<ClipboardCapturePolicy> {
-+            val universalClipboardHint = UniversalClipboardHint(get(), get(), get())
-+            ClipboardCapturePolicy(
-+                sourceExclusionService = get(),
-+                syncManager = get(),
-+                conflictRules = ClipboardConflictRules.defaultRules,
-+                conflictNotifiers =
-+                    mapOf(
-+                        ClipboardConflictRules.APPLE_UNIVERSAL_CLIPBOARD_ID to
-+                            universalClipboardHint::onUniversalClipboardContent,
-+                    ),
-+            )
-+        }
-         single<PasteboardService> {
-             if (headless) {
-                 HeadlessPasteboardService(get(), get())
-@@ -105,8 +120,6 @@ fun desktopPasteComponentModule(headless: Boolean): Module =
-                     get(),
-                     get(),
-                     get(),
--                    get(),
--                    UniversalClipboardHint(get(), get(), get()),
-                 )
-             }
-         }
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppWindowManager.kt` (modified, +7/-0)
-```diff
-@@ -485,6 +485,13 @@ abstract class DesktopAppWindowManager(
- 
-     abstract fun getCurrentActiveAppName(): String?
- 
-+    /**
-+     * Resolves the app name declared directly on the pasteboard (e.g. macOS
-+     * `org.nspasteboard.source`) when [expectedChangeCount] still matches the
-+     * current pasteboard, or null when no explicit source metadata is present.
-+     */
-+    open fun getPasteboardSourceAppName(expectedChangeCount: Int): String? = null
-+
-     abstract fun getRunningAppNames(): List<String>
- 
-     /** File extensions (lower case, no dot) the "add app" picker offers on this platform. */
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/MacAppWindowManager.kt` (modified, +17/-8)
-```diff
-@@ -82,19 +82,28 @@ class MacAppWindowManager(
- 
-     override fun getCurrentActiveAppName(): String? =
-         runCatching {
--            MacAppUtils.getCurrentActiveAppInfo()?.let {
--                createMacAppInfo(info = it)?.let { macAppInfo ->
--                    ioScope.launch {
--                        saveImagePathByApp(macAppInfo.bundleIdentifier, macAppInfo.localizedName)
--                    }
--                    macAppInfo.localizedName
--                }
--            }
-+            MacAppUtils.getCurrentActiveAppInfo()?.let(::recordMacAppInfo)
-         }.getOrElse { e ->
-             logger.error(e) { "Failed to get current active app name" }
-             null
-         }
- 
-+    override fun getPasteboardSourceAppName(expectedChangeCount: Int): String? =
-+        runCatching {
-+            MacAppUtils.getPasteboardSourceAppInfo(expectedChangeCount)?.let(::recordMacAppInfo)
-+        }.getOrElse { e ->
-+            logger.error(e) { "Failed to get pasteboard source app name" }
-+            null
-+        }
-+
-+    private fun recordMacAppInfo(info: String): String? =
-+        createMacAppInfo(info = info)?.let { macAppInfo ->
-+            ioScope.launch {
-+                saveImagePathByApp(macAppInfo.bundleIdentifier, macAppInfo.localizedName)
-+            }
-+            macAppInfo.localizedName
-+        }
-+
-     override fun getRunningAppNames(): List<String> =
-         runCatching {
-             MacAppUtils
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/AbstractPasteboardService.kt` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ abstract class AbstractPasteboardService :
- 
-     abstract val currentPaste: CurrentPaste
- 
--    abstract val sourceExclusionService: DesktopSourceExclusionService
-+    abstract val capturePolicy: ClipboardCapturePolicy
- 
-     override val remotePasteboardChannel: Channel<suspend () -> Result<Unit?>> = Channel(Channel.CONFLATED)
- 
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/ClipboardCapturePolicy.kt` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+package com.crosspaste.paste
-+
-+import com.crosspaste.sync.SyncManager
-+
-+/**
-+ * Result of evaluating a clipboard change against [ClipboardCapturePolicy].
-+ */
-+sealed interface ClipboardCaptureDecision {
-+    /** Do not read or persist the clipboard contents. */
-+    data class Ignore(
-+        val reason: String,
-+    ) : ClipboardCaptureDecision
-+
-+    /** Proceed to read the clipboard and consume it with [sourceContext]. */
-+    data class Capture(
-+        val sourceContext: PasteSourceContext,
-+        val matchedRuleId: String? = null,
-+    ) : ClipboardCaptureDecision
-+}
-+
-+/**
-+ * Unified pre-read decision engine shared by macOS, Windows, Linux Wayland, and
-+ * Linux X11 pasteboard services.
-+ *
-+ * Evaluation order is invariant across platforms:
-+ * 1. [conflictRules] (all lock-free format checks): immediately drop self-origin
-+ *    writes, or pick up an authoritative [ClipboardConflictAction.Capture]
-+ *    (source override + [ClipboardSyncPolicy]).
-+ * 2. Source resolution & [DesktopSourceExclusionService]: resolves
-+ *    `sourceOverride ?: resolveExplicitSource() ?: resolveFallbackSource()`.
-+ *    Running exclusion before [PasswordManagerHints] keeps excluded Windows apps
-+ *    from even having `OpenClipboard` called for DWORD probes.
-+ * 3. [PasswordManagerHints]: drop concealed/transient secrets on all platforms.
-+ * 4. Optional [conflictNotifiers] (e.g. [UniversalClipboardHint]) and
-+ *    [ClipboardSyncPolicy.toPasteSourceContext] assembly.
-+ */
-+class ClipboardCapturePolicy(
-+    private val sourceExclusionService: DesktopSourceExclusionService,
-+    private val syncManager: SyncManager,
-+    private val conflictRules: List<ClipboardConflictRule> = ClipboardConflictRules.defaultRules,
-+    private val conflictNotifiers: Map<String, suspend () -> Unit> = emptyMap(),
-+) {
-+
-+    suspend fun evaluate(
-+        metadata: ClipboardMetadata,
-+        resolveExplicitSource: suspend () -> String? = { null },
-+        resolveFallbackSource: suspend () -> String?,
-+    ): ClipboardCaptureDecision {
-+        var matchedRuleId: String? = null
-+        var captureAction = ClipboardConflictAction.Capture()
-+        for (rule in conflictRules) {
-+            val action = rule.match(metadata) ?: continue
-+            when (action) {
-+                is ClipboardConflictAction.Ignore -> return ClipboardCaptureDecision.Ignore(action.reason)
-+                is ClipboardConflictAction.Capture -> {
-+                    matchedRuleId = rule.id
-+                    captureAction = action
-+                    break
-+                }
-+            }
-+        }
-+
-+        val source =
-+            captureAction.sourceOverride
-+                ?: resolveExplicitSource()
-+                ?: resolveFallbackSource()
-+        if (sourceExclusionService.isExcluded(source)) {
-+            return ClipboardCaptureDecision.Ignore("excluded_source:$source")
-+        }
-+
-+        if (PasswordManagerHints.isConcealed(metadata)) {
-+            return ClipboardCaptureDecision.Ignore("concealed")
-+        }
-+
-+        matchedRuleId?.let { conflictNotifiers[it]?.invoke() }
-+
-+        return ClipboardCaptureDecision.Capture(
-+            sourceContext = captureAction.syncPolicy.toPasteSourceContext(source, syncManager),
-+            matchedRuleId = matchedRuleId,
-+        )
-+    }
-+}
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/ClipboardConflictRule.kt` (added, +198/-0)
-```diff
-@@ -0,0 +1,198 @@
-+package com.crosspaste.paste
-+
-+import com.crosspaste.platform.Platform
-+import com.crosspaste.sync.SyncManager
-+
-+/**
-+ * Platform-independent metadata probed from the system clipboard before
-+ * reading its payload.
-+ *
-+ *  - [types]: macOS pasteboard UTI types, or Linux Wayland MIME types / X11
-+ *    `TARGETS`.
-+ *  - [formatProbe]: Windows lock-free format probe (`IsClipboardFormatAvailable`
-+ *    plus on-demand DWORD reads for password-manager hints).
-+ */
-+data class ClipboardMetadata(
-+    val types: Set<String> = emptySet(),
-+    val formatProbe: WindowsClipboardFormatProbe? = null,
-+) {
-+    fun hasFormat(name: String): Boolean = name in types || formatProbe?.isFormatAvailable(name) == true
-+
-+    fun hasAnyFormat(names: Collection<String>): Boolean = names.any(::hasFormat)
-+}
-+
-+/**
-+ * Outbound sync policy for a clipboard item captured on this device.
-+ *
-+ * Ties together [PasteSourceContext.targetAppInstanceIds] and
-+ * [PasteSourceContext.remote] so platform pasteboard services never assemble
-+ * them ad hoc. Like [SkipPlatforms] (Universal Clipboard / Xcode sync), these
-+ * policies govern live outbound sync and do not alter core history-pull SQL.
-+ */
-+sealed interface ClipboardSyncPolicy {
-+
-+    /** Normal local copy: push live to all paired peers. */
-+    data object SyncAll : ClipboardSyncPolicy
-+
-+    /**
-+     * Content received over a platform-specific external sync channel (e.g.
-+     * Apple Universal Clipboard or Xcode device sync): skip live sync to peers
-+     * on matching platforms so we do not loop back through that channel, while
-+     * still syncing to peers on other platforms.
-+     */
-+    data class SkipPlatforms(
-+        val shouldSkip: (Platform) -> Boolean,
-+    ) : ClipboardSyncPolicy
-+
-+    /**
-+     * Content received over an OS-agnostic external sync channel (e.g. RustDesk
-+     * or other remote-desktop / KVM tools): keep in local history and suppress
-+     * live outbound sync (`remote = true`, empty sync target set) so it cannot
-+     * echo back through the external channel.
-+     */
-+    data object LocalOnly : ClipboardSyncPolicy
-+
-+    fun toPasteSourceContext(
-+        source: String?,
-+        syncManager: SyncManager,
-+    ): PasteSourceContext =
-+        when (this) {
-+            SyncAll ->
-+                PasteSourceContext(
-+                    source = source,
-+                    remote = false,
-+                    targetAppInstanceIds = null,
-+                )
-+            is SkipPlatforms ->
-+                PasteSourceContext(
-+                    source = source,
-+                    remote = false,
-+                    targetAppInstanceIds =
-+                        syncManager
-+                            .getSyncHandlers()
-+                            .filterValues { handler -> !shouldSkip(handler.currentSyncRuntimeInfo.platform) }
-+                            .keys,
-+                )
-+            LocalOnly ->
-+                PasteSourceContext(
-+                    source = source,
-+                    remote = true,
-+                    targetAppInstanceIds = emptySet(),
-+                )
-+        }
-+}
-+
-+/**
-+ * Action taken when a [ClipboardConflictRule] matches a clipboard change.
-+ */
-+sealed interface ClipboardConflictAction {
-+    /** Drop immediately before resolving source or reading clipboard contents. */
-+    data class Ignore(
-+        val reason: String,
-+    ) : ClipboardConflictAction
-+
-+    /**
-+     * Proceed to source resolution, exclusion check, and capture under
-+     * [syncPolicy]. When non-null, [sourceOverride] attributes the item
-+     * directly to the writing tool instead of relying on the foreground window,
-+     * allowing Source Exclusions to match background writers.
-+     */
-+    data class Capture(
-+        val sourceOverride: String? = null,
-+        val syncPolicy: ClipboardSyncPolicy = ClipboardSyncPolicy.SyncAll,
-+    ) : ClipboardConflictAction
-+}
-+
-+/**
-+ * Extensible rule that classifies a clipboard write from its [ClipboardMetadata]
-+ * before any payload is read.
-+ *
-+ * Adding support for another conflicting app or external clipboard-sync tool
-+ * only requires adding a rule to [ClipboardConflictRules.defaultRules] — no
-+ * platform service or native macOS Swift edits are needed.
-+ */
-+interface ClipboardConflictRule {
-+    val id: String
-+
-+    fun match(metadata: ClipboardMetadata): ClipboardConflictAction?
-+}
-+
-+/**
-+ * Declarative [ClipboardConflictRule] that triggers when any format/type in
-+ * [markerFormats] is present on the clipboard across macOS, Windows, or Linux.
-+ */
-+data class FormatConflictRule(
-+    override val id: String,
-+    val markerFormats: Set<String>,
-+    val action: ClipboardConflictAction,
-+) : ClipboardConflictRule {
-+    override fun match(metadata: ClipboardMetadata): ClipboardConflictAction? =
-+        if (metadata.hasAnyFormat(markerFormats)) action else null
-+}
-+
-+/**
-+ * Built-in clipboard conflict and external-sync rules shared acros
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/DesktopPasteboardService.kt` (modified, +4/-9)
-```diff
-@@ -5,10 +5,10 @@ import com.crosspaste.config.CommonConfigManager
- import com.crosspaste.notification.NotificationManager
- import com.crosspaste.platform.Platform
- import com.crosspaste.sound.SoundService
--import com.crosspaste.sync.SyncManager
- 
- fun getDesktopPasteboardService(
-     appWindowManager: DesktopAppWindowManager,
-+    capturePolicy: ClipboardCapturePolicy,
-     configManager: CommonConfigManager,
-     currentPaste: CurrentPaste,
-     notificationManager: NotificationManager,
-@@ -17,27 +17,23 @@ fun getDesktopPasteboardService(
-     pasteReleaseService: PasteReleaseService,
-     platform: Platform,
-     soundService: SoundService,
--    sourceExclusionService: DesktopSourceExclusionService,
--    syncManager: SyncManager,
--    universalClipboardHint: UniversalClipboardHint,
- ): AbstractPasteboardService =
-     if (platform.isMacos()) {
-         MacosPasteboardService(
-             appWindowManager,
-+            capturePolicy,
-             configManager,
-             currentPaste,
-             notificationManager,
-             pasteConsumer,
-             pasteProducer,
-             pasteReleaseService,
-             soundService,
--            sourceExclusionService,
--            syncManager,
--            universalClipboardHint,
-         )
-     } else if (platform.isWindows()) {
-         WindowsPasteboardService(
-             appWindowManager,
-+            capturePolicy,
-             configManager,
-             currentPaste,
-             notificationManager,
-@@ -46,19 +42,18 @@ fun getDesktopPasteboardService(
-             pasteReleaseService,
-             platform,
-             soundService,
--            sourceExclusionService,
-         )
-     } else if (platform.isLinux()) {
-         LinuxPasteboardService(
-             appWindowManager,
-+            capturePolicy,
-             configManager,
-             currentPaste,
-             notificationManager,
-             pasteConsumer,
-             pasteProducer,
-             pasteReleaseService,
-             soundService,
--            sourceExclusionService,
-         )
-     } else {
-         throw IllegalStateException("Unsupported platform: ${platform.name}")
-```
-
-**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/LinuxPasteboardService.kt` (modified, +40/-37)
-```diff
-@@ -56,14 +56,14 @@ import java.nio.charset.Charset
-  */
- class LinuxPasteboardService(
-     override val appWindowManager: DesktopAppWindowManager,
-+    override val capturePolicy: ClipboardCapturePolicy,
-     override val configManager: CommonConfigManager,
-     override val currentPaste: CurrentPaste,
-     override val notificationManager: NotificationManager,
-     override val pasteConsumer: TransferableConsumer,
-     override val pasteProducer: TransferableProducer,
-     override val pasteReleaseService: PasteReleaseService,
-     override val soundService: SoundService,
--    override val sourceExclusionService: DesktopSourceExclusionService,
- ) : AbstractPasteboardService() {
- 
-     companion object {
-@@ -159,28 +159,28 @@ class LinuxPasteboardService(
-             logger.info { "notify change event (wayland)" }
-             changeCount++
-         }
--        if (mimeTypes.contains(PasteDataFlavors.CROSSPASTE_ORIGIN_MIME)) {
--            logger.debug { "Ignoring the bridged echo of our own clipboard write" }
--            return
--        }
--        if (PasswordManagerHints.isConcealedOnLinux(mimeTypes)) {
--            logger.debug { "Ignoring concealed clipboard content" }
--            return
--        }
--
--        val source =
--            if (selection.initial) {
--                null
--            } else {
--                controlUtils
--                    .ensureMinExecutionTime(delayTime = 20) {
--                        appWindowManager.getCurrentActiveAppName()
--                    }.getOrNull()
-+        val decision =
-+            capturePolicy.evaluate(
-+                metadata = ClipboardMetadata(types = mimeTypes.toSet()),
-+                resolveFallbackSource = {
-+                    if (selection.initial) {
-+                        null
-+                    } else {
-+                        controlUtils
-+                            .ensureMinExecutionTime(delayTime = 20) {
-+                                appWindowManager.getCurrentActiveAppName()
-+                            }.getOrNull()
-+                    }
-+                },
-+            )
-+        val capture =
-+            when (decision) {
-+                is ClipboardCaptureDecision.Ignore -> {
-+                    logger.debug { "Ignoring Wayland selection: ${decision.reason}" }
-+                    return
-+                }
-+                is ClipboardCaptureDecision.Capture -> decision
-             }
--        if (sourceExclusionService.isExcluded(source)) {
--            logger.debug { "Ignoring excluded source: $source" }
--            return
--        }
- 
-         val contents =
-             WaylandClipboardSnapshot.create(mimeTypes) { mimeType -> monitor.read(selection, mimeType) }
-@@ -198,7 +198,7 @@ class LinuxPasteboardService(
-         scope.launch(CoroutineName("LinuxPasteboardServiceConsumer")) {
-             pasteConsumer.consume(
-                 DesktopReadTransferable(contents),
--                PasteSourceContext(source = source, remote = false),
-+                capture.sourceContext,
+     override fun getMainWindowState(): WindowState =
+@@ -275,17 +291,12 @@ class DesktopAppSize(
              )
-         }
-     }
-@@ -272,7 +272,7 @@ class LinuxPasteboardService(
-         scope: CoroutineScope,
-         firstChange: Boolean = false,
-     ) {
--        val source =
-+        val foregroundSource =
-             if (firstChange) {
-                 null
-             } else {
-@@ -282,27 +282,33 @@ class LinuxPasteboardService(
-                     }.getOrNull()
-             }
+         }.getOrNull()
  
--        if (sourceExclusionService.isExcluded(source)) {
--            logger.debug { "Ignoring excluded source: $source" }
--            return
--        }
--
-         // XFixes only says the selection owner changed, not that the owner can
-         // already serve data. Under XWayland the bridge keeps failing conversions
-         // ("Owner failed to convert data") for hundreds of ms after the notify,
-         // so probe TARGETS directly and start the AWT read only once the owner
-         // actually answers — the read below then almost always succeeds first try.
--        // The same TARGETS answer carries the password-manager hint, if any.
-+        // The same TARGETS answer carries password-manager and external-sync hints.
-         val targets = X11ClipboardReader.awaitClipboardTargets(CLIPBOARD_READY_TIMEOUT_MS)
-         if (targets == null) {
-             logger.warn {
-                 "Clipboard owner not ready within ${CLIPBOARD_READY_TIMEOUT_MS}ms, reading anyway"
-             }
--        } else if (PasswordManagerHints.isConcealedOnLinux(targets)) {
--            logger.debug { "Ignoring concealed clipboard content" }
--            return
-         }
- 
-+        val decision =
-+            capturePolicy.evaluate(
-+                metadata = ClipboardMetadata(types = targets?.toSet().orEmpty()),
-+                resolveFallbackSource = { foregroundSource },
-+            )
-+        val capture =
-+            when (decision) {
-+                is ClipboardCaptureDecision.Ignore -> {
-+                    logger.debug { "Ignoring X11 clipboard chan
+-    override fun getSearchWindowState(init: Boolean): WindowState {
++    override fun getSearchWindowState(): WindowState {
+         val graphicsDevice = getGraphicsDevice()
+         val bounds = graphicsDevice.defaultConfiguration.bounds
+         val sideSearchWindowHeight = _appSizeValue.value.sideSearchWindowHeight.toWindowUnits()
+         val x = bounds.x.dp
+-        val y =
+-            if (init) {
+-                bounds.y.dp + bounds.height.dp
+-            } else {
+-                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+-            }
++        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+         return WindowState(
+             placement = WindowPlacement.Floating,
+             position = WindowPosition(x, y),
 ```
 
----
-
-### Incident Patch 3: `3b73ec79` (2026-11-28)
-**Commit Message**: :bug: Record observed peer source IP on authenticated sync requests (#5350)
-
-Fixes #5349
-
-Record the observed TCP source IP (`call.request.origin.remoteAddress`) on authenticated pairing and encrypted heartbeat requests so peers communicating across VPNs or different subnets (e.g. Tailscale) can learn each other's reachable return address without VPN-specific interface heuristics:
-
-- Normalize non-loopback, non-unspecified IPv4 literals (unwrapping `::ffff:` IPv4-mapped IPv6) via `NetUtils.normalizeRoutableIpv4`.
-- Forward `origin.remoteAddress` from `/sync/pairing/v3/commit`, `/sync/trust`, `/sync/trust/v2/confirm`, and `/sync/heartbeat/syncInfo` into `GeneralSyncManager.trustSyncInfo`, adding it as a candidate `HostInfo` for normal reachability verification (without forcing `CONNECTED`) and triggering `fastReconnect()` when a `DISCONNECTED` peer learns a new candidate address.
-- In `SyncResolver.heartbeat`, send one authenticated `POST /sync/heartbeat/syncInfo` on first contact, `forceResolve`, or local interface changes even when `subnetMatchedHostInfo` is empty, then return to plain `GET /sync/heartbeat`.
-- Have `AddDeviceDialog` call `SyncManager.updateSyncInfoAndReconnect` so
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/DefaultServerModule.kt` (modified, +2/-1)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppWindowManager.kt` (modified, +10/-5)
 ```diff
-@@ -185,6 +185,7 @@ open class DefaultServerModule(
-         appInstanceId: String,
-         host: String?,
-         preRegisteredSyncInfo: SyncInfo?,
-+        observedRemoteAddress: String?,
-     ) {
-         // The pre-registered SyncInfo comes from a client-supplied header; the trust
-         // decision was made for the AUTHENTICATED appInstanceId, so a header carrying
-@@ -204,7 +205,7 @@ open class DefaultServerModule(
-                 }
-                 ?: verifiedPreRegistered
-         if (syncInfo != null) {
--            syncRoutingApi.trustSyncInfo(syncInfo, host)
-+            syncRoutingApi.trustSyncInfo(syncInfo, host, observedRemoteAddress)
-         } else {
-             logger.warn { "trustSyncInfo: $appInstanceId not found in nearby devices or preRegistered" }
-         }
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/routing/PairingV3Routing.kt` (modified, +2/-2)
-```diff
-@@ -37,7 +37,7 @@ fun Routing.pairingV3Routing(
-     pairingProtocolV3Service: PairingProtocolV3Service,
-     pairingVersionCoordinator: PairingVersionCoordinator,
-     releasePendingKeyExchange: (String) -> Unit,
--    trustSyncInfo: (String, String?, SyncInfo?) -> Unit,
-+    trustSyncInfo: (String, String?, SyncInfo?, String?) -> Unit,
- ) {
-     post("/sync/pairing/v3/intent") {
-         getAppInstanceId(call)?.let { appInstanceId ->
-@@ -117,7 +117,7 @@ fun Routing.pairingV3Routing(
-                                     logger.warn(e) { "Failed to parse ${SyncInfoHeaderCodec.HEADER} header" }
-                                 }.getOrNull()
-                         }
--                    trustSyncInfo(appInstanceId, host, clientSyncInfo)
-+                    trustSyncInfo(appInstanceId, host, clientSyncInfo, host)
-                     successResponse(call, result.value)
-                 }
- 
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/routing/SyncRouting.kt` (modified, +8/-4)
-```diff
-@@ -36,6 +36,7 @@ import com.crosspaste.utils.getAppInstanceId
- import com.crosspaste.utils.successResponse
- import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.server.application.*
-+import io.ktor.server.plugins.*
- import io.ktor.server.request.*
- import io.ktor.server.routing.*
- 
-@@ -52,7 +53,7 @@ fun Routing.syncRouting(
-     syncApi: SyncApi,
-     syncInfoFactory: SyncInfoFactory,
-     syncRoutingApi: SyncRoutingApi,
--    trustSyncInfo: (String, String?, SyncInfo?) -> Unit,
-+    trustSyncInfo: (String, String?, SyncInfo?, String?) -> Unit,
-     releasePendingKeyExchange: (String) -> Unit,
-     pairingVersionCoordinator: PairingVersionCoordinator,
-     // No-downgrade rule (pairing v3 design §17.2): while a v3 pairing session is
-@@ -118,7 +119,8 @@ fun Routing.syncRouting(
-                         appInfo = receivedSyncInfo.appInfo.copy(appInstanceId = appInstanceId),
-                     )
-                 val host = call.request.host()
--                syncRoutingApi.trustSyncInfo(syncInfo, host)
-+                val remoteAddress = runCatching { call.request.origin.remoteAddress }.getOrNull()
-+                syncRoutingApi.trustSyncInfo(syncInfo, host, remoteAddress)
-                 logger.info { "$appInstanceId heartbeat to ${appInfo.appInstanceId} success" }
-             }.onSuccess {
-                 successResponse(call, syncApi.VERSION)
-@@ -329,12 +331,13 @@ fun Routing.syncRouting(
-                     )
-                 }.onSuccess { trustResponse ->
-                     val host = call.request.headers["crosspaste-host"]
-+                    val remoteAddress = runCatching { call.request.origin.remoteAddress }.getOrNull()
-                     val clientSyncInfo = call.clientSyncInfo()
-                     // Atomic release: decrements the refresh count only if this
-                     // verifier was still pending (a QR token-cache trust never
-                     // requested /sync/showToken, so it has nothing to release).
-                     appTokenApi.releaseVerifier(appInstanceId)
--                    trustSyncInfo(appInstanceId, host, clientSyncInfo)
-+                    trustSyncInfo(appInstanceId, host, clientSyncInfo, remoteAddress)
-                     successResponse(call, trustResponse)
-                 }.onFailure { e ->
-                     logger.error(e) { "Trust request failed for $appInstanceId" }
-@@ -501,12 +504,13 @@ fun Routing.syncRouting(
-                     )
-                 }.onSuccess { response ->
-                     val host = call.request.headers["crosspaste-host"]
-+                    val remoteAddress = runCatching { call.request.origin.remoteAddress }.getOrNull()
-                     val clientSyncInfo = call.clientSyncInfo()
-                     // Consumes the pending exchange and unconditionally releases
-                     // its refresh count + verifier — the stored entry, not the
-                     // overlay's visibility, owns those resources.
-                     releasePendingKeyExchange(appInstanceId)
--                    trustSyncInfo(appInstanceId, host, clientSyncInfo)
-+                    trustSyncInfo(appInstanceId, host, clientSyncInfo, remoteAddress)
-                     successResponse(call, response)
-                 }.onFailure { e ->
-                     logger.error(e) { "v2 confirm failed for $appInstanceId" }
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/routing/SyncRoutingApi.kt` (modified, +1/-0)
-```diff
-@@ -62,6 +62,7 @@ interface SyncRoutingApi {
-     fun trustSyncInfo(
-         syncInfo: SyncInfo,
-         host: String?,
-+        observedRemoteAddress: String? = null,
-     )
- 
-     fun removeSyncHandler(appInstanceId: String)
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/GeneralSyncManager.kt` (modified, +67/-4)
-```diff
-@@ -1,6 +1,7 @@
- package com.crosspaste.sync
- 
- import com.crosspaste.db.sync.ConnectInfo
-+import com.crosspaste.db.sync.HostInfo
- import com.crosspaste.db.sync.SyncRuntimeInfo
- import com.crosspaste.db.sync.SyncRuntimeInfoDao
- import com.crosspaste.db.sync.SyncState
-@@ -13,6 +14,7 @@ import com.crosspaste.net.ws.WsSessionManager
- import com.crosspaste.pairing.v3.PairingCapabilityFlag
- import com.crosspaste.pairing.v3.PairingV3
- import com.crosspaste.utils.HostAndPort
-+import com.crosspaste.utils.NetUtils
- import com.crosspaste.utils.buildUrl
- import com.crosspaste.utils.ioDispatcher
- import com.crosspaste.utils.mainDispatcher
-@@ -443,9 +445,26 @@ class GeneralSyncManager(
-         }
+@@ -162,7 +162,7 @@ abstract class DesktopAppWindowManager(
+         MutableStateFlow(
+             WindowInfo(
+                 show = false,
+-                state = appSize.getSearchWindowState(true),
++                state = appSize.getSearchWindowState(),
+                 trigger = WindowTrigger.INIT,
+             ),
+         )
+@@ -370,6 +370,11 @@ abstract class DesktopAppWindowManager(
      }
  
-+    override fun updateSyncInfoAndReconnect(syncInfo: SyncInfo) {
-+        rememberPairingCredentialType(syncInfo)
-+        realTimeSyncScope.launch {
-+            val written =
-+                writeSyncInfoUnlessRemoving(syncInfo) {
-+                    syncRuntimeInfoDao.insertOrUpdateSyncInfo(syncInfo)
-+                }
-+            if (written) {
-+                val handler = internalSyncHandlers[syncInfo.appInfo.appInstanceId]
-+                if (handler != null && handler.currentSyncRuntimeInfo.connectState == SyncState.DISCONNECTED) {
-+                    handler.fastReconnect()
-+                }
-+            }
+     fun showMainWindow(windowTrigger: WindowTrigger) {
++        // Close the always-on-top search window before raising the main window so
++        // the two Compose/Direct3D windows do not fight over Win32 foreground focus.
++        if (_searchWindowInfo.value.show) {
++            hideSearchWindow()
 +        }
-+    }
-+
-     override fun trustSyncInfo(
-         syncInfo: SyncInfo,
-         host: String?,
-+        observedRemoteAddress: String?,
-     ) {
-         rememberPairingCredentialType(syncInfo)
-         realTimeSyncScope.launch {
-@@ -455,22 +474,66 @@ class GeneralSyncManager(
-                         ConnectInfo(it.networkPrefixLength, it.hostAddress)
+         // Re-clamp on every show: resolution, scale, taskbar size or the active
+         // display may have changed since the last one. Only the size is updated,
+         // so a position the user dragged the window to is preserved.
+@@ -444,14 +449,14 @@ abstract class DesktopAppWindowManager(
+             _searchWindowInfo.value =
+                 _searchWindowInfo.value.copy(
+                     show = true,
+-                    state = appSize.getSearchWindowState(false),
++                    state = appSize.getSearchWindowState(),
+                     trigger = windowTrigger,
+                 )
+         }
+     }
+ 
+     fun showSearchWindow(windowTrigger: WindowTrigger) {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current ->
+             current.copy(
+                 show = true,
+@@ -462,7 +467,7 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun showSearchWindowPreview() {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current ->
+             current.copy(
+                 show = true,
+@@ -473,7 +478,7 @@ abstract class DesktopAppWindowManager(
+     }
+ 
+     fun refreshSearchWindowState() {
+-        val state = appSize.getSearchWindowState(false)
++        val state = appSize.getSearchWindowState()
+         _searchWindowInfo.update { current -> current.copy(state = state) }
+     }
+ 
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/listener/ActiveGraphicsDevice.kt` (modified, +1/-1)
+```diff
+@@ -9,5 +9,5 @@ interface ActiveGraphicsDevice {
+ 
+     fun getMainWindowState(): WindowState
+ 
+-    fun getSearchWindowState(init: Boolean): WindowState
++    fun getSearchWindowState(): WindowState
+ }
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/ui/SearchWindow.kt` (modified, +7/-2)
+```diff
+@@ -51,6 +51,8 @@ import io.github.oshai.kotlinlogging.KotlinLogging
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.withContext
++import org.jetbrains.skiko.GraphicsApi
++import org.jetbrains.skiko.SkikoProperties
+ import org.koin.compose.koinInject
+ import java.awt.Desktop
+ import java.awt.EventQueue
+@@ -86,7 +88,10 @@ fun SearchWindow(windowIcon: Painter?) {
+     val isWindows = remember { platform.isWindows() }
+     val isWindowsAndSupportBlurEffect =
+         remember {
+-            platform.isWindows() && WindowsVersionHelper.isWindows11_22H2OrGreater
++            platform.isWindows() &&
++                WindowsVersionHelper.isWindows11_22H2OrGreater &&
++                SkikoProperties.renderApi == GraphicsApi.DIRECT3D &&
++                System.getProperty("crosspaste.windows.blur", "true").toBoolean()
+         }
+ 
+     val animationProgress by animateFloatAsState(
+@@ -565,7 +570,7 @@ fun SearchWindow(windowIcon: Painter?) {
+ 
+             SearchWindowContext(searchWindowInfo) {
+                 Box {
+-                    SideSearchWindowContent()
++                    SideSearchWindowContent(isWindowsBlurEnabled = isWindowsAndSupportBlurEffect)
+                     if (bubbleWindowInfo.show) {
+                         BubbleModalBarrier(onPress = appWindowManager::requestBubbleAttention)
                      }
-                 }
--            writeSyncInfoUnlessRemoving(syncInfo) {
--                syncRuntimeInfoDao.insertOrUpdateSyncInfo(syncInfo, connectInfo)
-+            val normalizedRemote = NetUtils.normalizeRoutableIpv4(observedRemoteAddress)
-+            // When an authenticated peer connects over a VPN/cross-subnet link (e.g. Tailscale),
-+            // its self-advertised addresses may only list its LAN interface or carry a /32 mask.
-+            // Keep the observed TCP source IP as a candidate for normal reachability verification
-+            // (never forcing CONNECTED directly, so an unroutable SNAT source simply fails probing).
-+            val effectiveSyncInfo =
-+                if (normalizedRemote != null &&
-+                    !syncInfo.endpointInfo.platform.isExtension() &&
-+                    syncInfo.endpointInfo.port > 0 &&
-+                    syncInfo.endpointInfo.hostInfoList.none { it.hostAddress == normalizedRemote }
-+                ) {
-+                    val observedHost =
-+                        HostInfo(
-+                            networkPrefixLength = 32,
-+                            hostAddress = normalizedRemote,
-+                        )
-+                    val mergedHosts =
-+                        if (connectInfo == null) {
-+                            listOf(observedHost) + syncInfo.endpointInfo.hostInfoList
-+                        } else {
-+                            syncInfo.endpointInfo.hostInfoList + observedHost
-+                        }
-+                    syncInfo.copy(
-+                        endpointInfo = syncInfo.endpointInfo.copy(hostInfoList = mergedHosts),
-+                    )
-+                } else {
-+                    syncInfo
-+                }
-+
-+            val existingHandler = internalSyncHandlers[syncInfo.appInfo.appInstanceId]
-+            val shouldFastReconnect =
-+                existingHandler != null &&
-+                    existingHandler.currentSyncRuntimeInfo.connectState == SyncState.DISCONNECTED &&
-+                    connectInfo == null &&
-+                    normalizedRemote != null &&
-+                    effectiveSyncInfo.endpointInfo.hostInfoList.any { it.hostAddress == normalizedRemote } &&
-+                    existingHandler.currentSyncRuntimeInfo.hostInfoList.none { it.hostAddress == normalizedRemote }
-+
-+            val written =
-+                writeSyncInfoUnlessRemoving(effectiveSyncInfo) {
-+                    syncRuntimeInfoDao.insertOrUpdateSyncInfo(effectiveSyncInfo, connectInfo)
-+                }
-+            if (written && shouldFastReconnect) {
-+                existingHandler.fastReconnect()
-             }
-         }
-     }
- 
-     private suspend fun writeSyncInfoUnlessRemoving(
-         syncInfo: SyncInfo,
-         write: suspend () -> Unit,
--    ) {
-+    ): Boolean {
-         val appInstanceId = syncInfo.appInfo.appInstanceId
--        syncInfoWriteMutex.withLock {
-+        return syncInfoWriteMutex.withLock {
-             if (appInstanceId in removingDevices) {
-                 logger.info { "Drop SyncInfo write for $appInstanceId: removal in progress" }
-+                false
-             } else {
-                 write()
-+                true
-             }
-         }
-     }
 ```
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/MarketingSyncManager.kt` (modified, +1/-0)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/ui/search/side/SideSearchWindowContent.kt` (modified, +2/-7)
 ```diff
-@@ -141,6 +141,7 @@ class MarketingSyncManager : SyncManager {
-     override fun trustSyncInfo(
-         syncInfo: SyncInfo,
-         host: String?,
-+        observedRemoteAddress: String?,
-     ) {
-     }
+@@ -10,7 +10,6 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.input.key.*
+ import com.crosspaste.platform.Platform
+-import com.crosspaste.platform.windows.WindowsVersionHelper
+ import com.crosspaste.ui.NotificationHost
+ import com.crosspaste.ui.base.ProvideSystemDoubleClickInterval
+ import com.crosspaste.ui.model.FocusedElement
+@@ -22,22 +21,18 @@ import kotlinx.coroutines.launch
+ import org.koin.compose.koinInject
  
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/SyncManager.kt` (modified, +4/-0)
-```diff
-@@ -66,6 +66,10 @@ interface SyncManager : SyncRoutingApi {
-     // abandons pairing before confirm. Routes to POST /sync/trust/v2/cancel.
-     fun cancelPairing(appInstanceId: String)
+ @Composable
+-fun SideSearchWindowContent() {
++fun SideSearchWindowContent(isWindowsBlurEnabled: Boolean) {
+     val viewModel = koinInject<PasteSelectionViewModel>()
+     val platform = koinInject<Platform>()
  
-+    fun updateSyncInfoAndReconnect(syncInfo: SyncInfo) {
-+        updateSyncInfo(syncInfo)
-+    }
-+
-     fun refresh(
-         ids: List<String> = listOf(),
-         callback: () -> Unit = {},
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/SyncResolver.kt` (modified, +62/-19)
-```diff
-@@ -8,6 +8,7 @@ import com.crosspaste.db.sync.SyncRuntimeInfoDao
- import com.crosspaste.db.sync.SyncState
- import com.crosspaste.dto.secure.KeyExchangeResponse
- import com.crosspaste.exception.StandardErrorCode
-+import com.crosspaste.net.NetworkInterfaceInfo
- import com.crosspaste.net.NetworkInterfaceService
- import com.crosspaste.net.PasteBonjourService
- import com.crosspaste.net.SyncInfoFactory
-@@ -57,15 +58,22 @@ class SyncResolver(
+     val isMac = remember { platform.isMacos() }
+-    val isWindowsAndSupportBlurEffect =
+-        remember {
+-            platform.isWindows() && WindowsVersionHelper.isWindows11_22H2OrGreater
+-        }
  
-     private val deviceMutex = StripedMutex()
+     val scope = rememberCoroutineScope()
  
--    // Last subnet-matched address set we advertised to each peer over the liveness heartbeat,
-+    private data class HeartbeatAdvertiseKey(
-+        val peerHost: String,
-+        val advertisedHosts: List<HostInfo>,
-+        val localAddresses: List<String>,
-+    )
-+
-+    // Last advertisement snapshot delivered to each peer over the liveness heartbeat,
-     // keyed by appInstanceId. We piggyback our address onto the heartbeat so a peer learns our
-     // (possibly changed) return address without waiting for the next mDNS round (#4509), but
-     // only when it actually changed — re-posting every cycle would re-run the peer's
--    // trustSyncInfo (a DB write) on every heartbeat. A real IP change recomputes a different
--    // list, so the next heartbeat re-advertises; any non-success drops the entry so a
--    // reconnect re-advertises too. Cleared on MarkExit/RemoveDevice so a gracefully-departed
--    // device leaves nothing behind (no heartbeat would ever come to evict it otherwise).
--    private val lastHeartbeatAdvertised: MutableMap<String, List<HostInfo>> = ConcurrentMap()
-+    // trustSyncInfo (a DB write) on every heartbeat. For cross-subnet/VPN peers where
-+    // advertisedHosts is empty, localAddresses tracks all local interface IPs (including
-+    // unselected VPN adapters) and forceResolve clears the entry so VPN route changes or
-+    // WS reconnects re-advertise once. Any non-success drops the entry too, and
-+    // MarkExit/RemoveDevice clear it on departure.
-+    private val lastHeartbeatAdvertised: MutableMap<String, HeartbeatAdvertiseKey> = ConcurrentMap()
- 
-     private fun SyncEvent.appInstanceId(): String =
-         when (this) {
-@@ -488,6 +496,11 @@ class SyncResolver(
- 
-     private suspend fun SyncRuntimeInfo.forceResolve(callback: ResolveCallback) {
-         logger.info { "Force resolve $appInstanceId" }
-+        // Invalidate the heartbeat advertisement cache so explicit refreshes, fast reconnects,
-+        // and WebSocket drop recoveries re-send one authenticated SyncInfo heartbeat (allowing
-+        // cross-subnet/VPN peers to learn a changed source IP even when the subnet-matched list
-+        // stays empty).
-+        lastHeartbeatAdvertised.remove(appInstanceId)
-         refreshSyncInfo(appInstanceId, hostInfoList)
-         resolve(callback)
-     }
-@@ -580,13 +593,18 @@ class SyncResolver(
-     ): Int {
-         val hostAndPort = HostAndPort(host, port)
- 
--        // Piggyback our current return address onto the heartbeat (#4509). Advertise only the
--        // local interface(s) on the peer's subnet — the address it can actually route to — and
--        // only when it differs from what we last delivered, so a steady connection tells each
--        // peer exactly once and then sends plain GET heartbeats.
--        val advertiseHostInfo = subnetMatchedHostInfo(host)
-+        // Piggyback our current return address onto the heartbeat (#4509). Advertise the
-+        // local interface(s) on the peer's subnet — and on first contact / reconnect with a
-+        // cross-subnet or VPN peer (where subnetMatchedHostInfo is empty), still send one
-+        // authenticated POST /sync/heartbeat/syncInfo so the peer can observe our real TCP
-+        // source address and connect back. Once delivered, steady-state heartbeats drop back
-+        // to plain GET until the advertised list changes or the connection fails.
-+        val currentInterfaces = networkInterfaceService.getCurrentUseNetworkInterfaces()
-+        val hasLocalInterface = currentInterfaces.isNotEmpty()
-+        val advertiseHostInfo = subnetMatchedHostInfo(host, currentInterfaces)
-+        val advertiseKey = buildHeartbeatAdvertiseKey(host, currentInterfaces, advertiseHostInfo)
-         val advertiseSyncInfo =
--            if (advertiseHostInfo.isNotEmpty() && lastHeartbeatAdvertised[targetAppInstanceId] != advertiseHostInfo) {
-+            if (hasLocalInterface && lastHeartbeatAdvertised[targetAppInstanceId] != advertiseKey) {
-                 syncInfoFactory.createSyncInfo(advertiseHostInfo)
-             } else {
-                 null
-@@ -602,7 +620,7 @@ class SyncResolver(
- 
-         if (result is SuccessResult) {
-             // Mark delivered only on success, so a failed heartbeat re-advertises next time.
--            advertiseSyncInfo?.let { lastHeartbeatAdvertised[targetAppInstanceId] = advertiseHostInfo }
-+            advertiseSyncInfo?.let { lastHeartbeatAdvertised[targetAppInstanceId] = advertiseKey }
+     val backgroundModifier =
+         if (isMac) {
+             Modifier
+-        } else if (isWindowsAndSupportBlurEffect) {
++        } else if (isWindowsBlurEnabled) {
+             Modifier.background(AppUIColors.generalBackground.copy(alpha = 0.3f))
          } else {
-     
+             Modifier.background(AppUIColors.generalBackground)
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/app/AppWindowManagerTest.kt` (modified, +3/-3)
+```diff
+@@ -38,7 +38,7 @@ class AppWindowManagerTest {
+         val platform = getPlatformUtils().platform
+         val appSize =
+             spyk(DesktopAppSize(platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+         return TestWindowManager(appSize, MockOS())
+     }
+@@ -51,7 +51,7 @@ class AppWindowManagerTest {
+ 
+         val mockDesktopAppSize =
+             spyk(DesktopAppSize(platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+ 
+         val testAppWindowManager =
+@@ -201,7 +201,7 @@ class AppWindowManagerTest {
+         val defaultState = WindowState(position = WindowPosition(1000.dp, 400.dp), size = DpSize(48.dp, 48.dp))
+         val appSize =
+             spyk(DesktopAppSize(getPlatformUtils().platform, createConfigManager())) {
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+                 every { getPastePanelButtonWindowState() } returns defaultState
+                 // Panel placement asks the real displays, which a headless CI runner lacks
+                 every { getPastePanelWindowState(any()) } returns WindowState()
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/app/LinuxPasteTargetTest.kt` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ class LinuxPasteTargetTest {
+         val appSize =
+             mockk<DesktopAppSize> {
+                 every { getMainWindowState() } returns WindowState()
+-                every { getSearchWindowState(any()) } returns WindowState()
++                every { getSearchWindowState() } returns WindowState()
+             }
+         val shortcutKeys =
+             mockk<ShortcutKeys> {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5358** (2026-12-02): fix(windows): resolve portrait multi-monitor hit-testing, focus contention, and blank search window (@YuShenLiu06)
+- **PR #5357** (2026-12-01): :bookmark: release 2.3.2 (@guiyanakuang)
+- **PR #5356** (2026-12-01): :recycle: Convert Chrome extension to local-only clipboard manager and announce Cloud Clipboard (@guiyanakuang)
+- **PR #5355** (2026-11-30): :lock: Remove legacy v2 pairing routes and /sync/showToken, rate-limit QR trust, and enforce encrypted pull (@guiyanakuang)
 - **PR #5353** (2026-11-28): :bug: Avoid blocking outbound heartbeats when local server port is not ready (@guiyanakuang)
 - **PR #5352** (2026-11-28): :bug: recognize RustDesk clipboard owner marker and macOS pasteboard source metadata (#5351) (@guiyanakuang)
-- **PR #5350** (2026-11-28): :bug: Record observed peer source IP on authenticated sync requests (@guiyanakuang)
-- **PR #5348** (2026-11-26): ⬆️ Bump ch.qos.logback:logback-classic from 1.6.6 to 1.6.8 (@dependabot[bot])
-- **PR #5347** (2026-11-26): ⬆️ Bump com.helger:ph-css from 8.4.0 to 8.4.1 (@dependabot[bot])
-- **PR #5346** (2026-11-23): :bug: Add WS pause gating, inbound business queue budget, and extension heartbeat_ack support (@guiyanakuang)
 
 ---
 
@@ -1982,50 +1084,60 @@ Record the observed TCP source IP (`call.request.origin.remoteAddress`) on authe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :bug: Avoid blocking outbound heartbeats when local server port is not ready
+## X. :bug: fix Windows multi-monitor display detection, focus contention, and search 
 
 **RULE**:
-When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/app/EndpointInfoFactory.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a811d41b`: :bug: Avoid blocking outbound heartbeats when local server port is not ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `739d69e9`: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/app/EndpointInfoFactory.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        return buildEndpointInfo(hostInfoList, port)
-    }
+import java.awt.MouseInfo
+    @Volatile
+    private var windowsPointerDeviceId: String? = null
 
-    /**
-     * Non-blocking variant of [createEndpointInfo]. Returns null when the local
-     * server is not yet listening (`port <= 0`), avoiding indefinite suspension
-     * on callers that hold per-device locks (such as outbound heartbeats).
-     */
-    fun createEndpointInfoIfReady(hostInfoList: List<HostInfo>): EndpointInfo? {
-        val port = pasteServer.value.portFlow.value
-        if (port <= 0) return null
-        return buildEndpointInfo(hostInfoList, port)
-    }
+        if (platform.isWindows()) {
+            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
+            windowsPointerDeviceId =
+                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
+        } else {
+            point = nativeEvent.point
+        }
+        val defaultDevice = ge.defaultScreenDevice
+        if (platform.isWindows()) {
+            val deviceId = windowsPointerDeviceId
+            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
+        }
 
-    private fun buildEndpointInfo(
-        hostInfoList: List<HostInfo>,
-        port: Int,
-    ): EndpointInfo =
-        EndpointInfo(
+        val bounds = defaultDevice.defaultConfiguration.bounds
+        } ?: defaultDevice
+    override fun getSearchWindowState(): WindowState {
+        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        return EndpointInfo(
-    }
+        point = nativeEvent.point
+        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
+        } ?: ge.defaultScreenDevice
+    override fun getSearchWindowState(init: Boolean): WindowState {
+        val y =
+            if (init) {
+                bounds.y.dp + bounds.height.dp
+            } else {
+                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a811d41b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `739d69e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

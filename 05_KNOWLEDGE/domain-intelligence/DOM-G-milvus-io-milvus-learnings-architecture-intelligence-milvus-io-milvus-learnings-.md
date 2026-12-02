@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T11:13:04.779Z",
+  "timestamp": "2026-12-02T06:44:59.294Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T11:13:04.779Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:44:59.294Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `20746425`  
+> **Source Version**: `fa4b3a57`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T11:08:10.340Z  
+> **Timestamp**: 2026-12-02T06:44:52.642Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T11:08:10.333Z  
+> **Harvest Timestamp**: 2026-12-02T06:44:52.636Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46696 stars
+- **Stars / Engagement**: 46784 stars
 
 ---
 
@@ -1266,7 +1266,7 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ```
 
-### Core Architecture Module: `internal/core/benchmark/BitmapRangeBenchmark.cpp`
+### Core Architecture Module: `internal/core/benchmark/BitSlicedIndexBenchmark.cpp`
 ```
 // Licensed to the LF AI & Data foundation under one
 // or more contributor license agreements. See the NOTICE file
@@ -1284,91 +1284,289 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Times BitmapIndexReader::Range over heap Roaring postings. Built with the
-// unit tests; run before and after a change to compare.
+// Standalone component benchmark for the Int32 bit-sliced index kernel
+// (issue #53831). Reports build time, index size and query latency, and
+// compares each query with the path Milvus uses for an unindexed int32 field,
+// ANDed with the validity bitmap:
+// - comparisons and ranges: a SIMD scan of the raw column
+//   (TargetBitmap::inplace_compare_val / inplace_within_range_val, as in
+//   UnaryExpr / BinaryRangeExpr);
+// - IN / NOT IN: the dispatch of TermExpr::ExecVisitorImplForData, which runs
+//   the SIMD batch filter (exec::simdFilterChunk, as SimdBatchElement) for
+//   lists of at most simdLaneCount<int32_t>() * 8 keys and a per-row
+//   ankerl::unordered_dense set probe (as SetElement) for longer lists. The
+//   limit depends on the CPU, so the CSV says which one ran.
+// Every query result is checked against that baseline before it is timed; a
+// mismatch aborts the run. Index and scan are timed in interleaved trials,
+// median of 7 each.
+//
+// Usage: bit_sliced_index_benchmark [--rows=N] [--quick]
+//   default rows: 1048576 and 8388608; --quick: 65536 only.
+// Output: CSV on stdout, one row per (dataset, query).
+
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <functional>
+#include <iostream>
+#include <limits>
 #include <memory>
 #include <random>
+#include <span>
+#include <string>
 #include <utility>
 #include <vector>
 
-#include <benchmark/benchmark.h>
-#include <roaring/roaring.hh>
-
+#include "ankerl/unordered_dense.h"
 #include "common/Types.h"
-#include "index/contracts/query/IScalarPredicateReader.h"
-#include "index/scalar/bitmap/BitmapIndexReader.h"
+#include "common/ValidityView.h"
+#include "exec/expression/SimdFilter.h"
+#include "index/contracts/build/ScalarBuildInput.h"
+#include "index/scalar/bsi/BitSlicedIndex.h"
 
-namespace milvus::index {
 namespace {
 
-constexpr size_t kRows = 1'000'000;
-constexpr size_t kNullEvery = 10;
+using milvus::TargetBitmap;
+using milvus::index::BitSlicedIndexInt32;
+using milvus::index::CompareOp;
+using milvus::index::ScalarBuildBatch;
+using milvus::index::ScalarBuildInput;
+using Clock = std::chrono::steady_clock;
 
-struct Fixture {
-    std::unique_ptr<BitmapIndexReader<int64_t>> reader;
-    // Values of the valid rows, sorted, for selectivity thresholds.
-    std::vector<int64_t> sorted;
+volatile size_t sink = 0;
+
+// Mean time per call over one trial of at least 30 ms.
+template <typename F>
+double
+TrialMicros(F& fn) {
+    const auto start = Clock::now();
+    size_t calls = 0;
+    double elapsed_us = 0;
+    do {
+        sink = sink + fn().size();
+        ++calls;
+        elapsed_us =
+            std::chrono::duration<double, std::micro>(Clock::now() - start)
+                .count();
+    } while (elapsed_us < 30000);
+    return elapsed_us / static_cast<double>(calls);
+}
+
+// Times the index and the scan for one query with interleaved trials
+// (index, scan, index, scan, ...), so a transient slowdown of the machine
+// lands on both sides rather than on one, and returns the median of 7 trials
+// per side. Each side is warmed up with one call first.
+template <typename A, typename B>
+std::pair<double, double>
+InterleavedMedianMicros(A index_fn, B scan_fn) {
+    sink = sink + index_fn().size() + scan_fn().size();
+    std::vector<double> index_us, scan_us;
+    for (int t = 0; t < 7; ++t) {
+        index_us.push_back(TrialMicros(index_fn));
+        scan_us.push_back(TrialMicros(scan_fn));
+    }
+    std::sort(index_us.begin(), index_us.end());
+    std::sort(scan_us.begin(), scan_us.end());
+    return {index_us[index_us.size() / 2], scan_us[scan_us.size() / 2]};
+}
+
+struct Dataset {
+    std::string name;
+    std::vector<int32_t> values;
+    std::unique_ptr<bool[]> valid;
+    size_t rows = 0;
+    double null_rate = 0;
 };
 
-// distribution 0: uniform keys. 1: rows concentrated on the high keys, so
-// `<` ranges start in sparse postings and reach the heavy ones only when broad.
-Fixture
-MakeFixture(int64_t keys, int64_t distribution) {
-    std::mt19937_64 rng(42);
-    std::uniform_real_distribution<double> unit(0.0, 1.0);
-    BitmapRoaringPostingMap<int64_t> postings;
-    TargetBitmap valid(kRows, true);
-    Fixture fixture;
-    fixture.sorted.reserve(kRows);
-    for (size_t row = 0; row < kRows; ++row) {
-        if (row % kNullEvery == 0) {
-            valid.reset(row);
-            continue;
+Dataset
+MakeDataset(const std::string& shape,
+            size_t rows,
+            double null_rate,
+            uint64_t seed) {
+    Dataset d;
+    d.name = shape;
+    d.rows = rows;
+    d.null_rate = null_rate;
+    d.values.resize(rows);
+    d.valid = std::make_unique<bool[]>(rows);
+    std::mt19937_64 rng(seed);
+    std::bernoulli_distribution is_null(null_rate);
+    for (size_t i = 0; i < rows; ++i) {
+        if (shape == "narrow") {
+            // 1000 distinct values -> 10 slices.
+            d.values[i] = static_cast<int32_t>(rng() % 1000);
+        } else {
+            // Full int32 range -> 32 slices.
+            d.values[i] = static_cast<int32_t>(static_cast<uint32_t>(rng()));
         }
-        const double u = unit(rng);
-        const auto bucket =
-            std::min(static_cast<int64_t>((distribution == 0 ? u : u * u) *
-                                          static_cast<double>(keys)),
-                     keys - 1);
-        const auto key = distribution == 0 ? bucket : keys - 1 - bucket;
-        postings[key].add(static_cast<uint32_t>(row));
-        fixture.sorted.push_back(key);
+        d.valid[i] = !is_null(rng);
     }
-    std::sort(fixture.sorted.begin(), fixture.sorted.end());
-    fixture.reader = CreateBitmapIndexReader<int64_t>(
-        std::move(postings),
-        BitmapStorageOptions{.valid_bitset = std::move(valid),
-                             .total_num_rows = kRows});
-    return fixture;
+    return d;
 }
 
-// Arguments: distinct keys, distribution, percent of valid rows matched.
+TargetBitmap
+ValidBitmap(const Dataset& d) {
+    TargetBitmap valid(d.rows, false);
+    for (size_t i = 0; i < d.rows; ++i) {
+        if (d.valid[i]) {
+            valid.set(i);
+        }
+    }
+    return valid;
+}
+
+// Baselines: the unindexed raw-column paths.
+TargetBitmap
+ScanCompare(const Dataset& d,
+            const TargetBitmap& valid,
+            int32_t c,
+            milvus::bitset::CompareOpType op) {
+    TargetBitmap res(d.rows, false);
+    res.inplace_compare_val(d.values.data(), d.rows, c, op);
+    res &= valid;
+    return res;
+}
+
+TargetBitmap
+ScanRange(const Dataset& d, const TargetBitmap& valid, int32_t lo, int32_t hi) {
+    TargetBitmap res(d.rows, false);
+    res.inplace_within_range_val(
+        lo, hi, d.values.data(), d.rows, milvus::bitset::RangeType::IncInc);
+    res &= valid;
+    return res;
+}
+
+// IN baseline. TermExpr::ExecVisitorImplForData evaluates a numeric IN list
+// with the SIMD batch filter (SimdBatchElement) when it has at most
+// simdLaneCount<T>() * 8 keys, and with a per-row hash set probe (SetElement,
+// load factor 0.5) otherwise. Milvus sorts and deduplicates the keys and
+// builds the set once per plan, so that preparation happens in the
+// constructor, outside the timed call.
+class InBaseline {
+ public:
+    explicit InBaseline(std::vector<int32_t> keys) : keys_(std::move(keys)) {
+        std::sort(keys_.begin(), keys_.end());
+        keys_.erase(std::unique(keys_.begin(), keys_.end()), keys_.end());
+        if (!UsesSimd()) {
+            set_.max_load_factor(0.5f);
+            set_.insert(keys_.begin(), keys_.end());
+        }
+    }
+
+    static size_t
+    SimdKeyLimit() {
+        return static_cast<size_t>(milvus::exec::simdLaneCount<int32_t>()) * 8;
+    }
+
+    bool
+    UsesSimd() const {
+        return keys_.size() <= SimdKeyLimit();
+    }
+
+    const char*
+    Name() const {
+        return UsesSimd() ? "simd" : "hash";
+    }
+
+    // Sorted and unique, as the Go rewriter hands them to TermExpr.
+    const std::vector<int32_t>&
+    Keys() const {
+        return keys_;
+    }
+
+    // Valid rows whose value is in the key list, or not in it when `negate`.
+    TargetBitmap
+    Run(const Dataset& d, const TargetBitmap& valid, bool negate) const {
+        TargetBitmap res(d.rows, false);
+        if (UsesSimd()) {
+            // ORs the matching rows into a byte-aligned bitmap; a fresh
+            // TargetBitmap starts on a word boundary.
+            milvus::exec::simdFilterChunk<int32_t>(
+                d.values.data(),
+                static_cast<int>(d.rows),
+                reinterpret_cast<uint8_t*>(res.data()),
+                keys_.data(),
+                static_cast<int>(keys_.size()));
+        } else {
+            for (size_t i = 0; i < d.rows; ++i) {
+                res[i] = set_.contains(d.values[i]);
+            }
+        }
+        if (negate) {
+            res.flip();
+        }
+        res &= valid;
+        return res;
+    }
+
+ private:
+    std::vector<int32_t> keys_;
+    ankerl::unordered_dense::set<int32_t> set_;
+};
+
 void
-RangeLessThan(benchmark::State& state) {
-    const auto fixture = MakeFixture(state.range(0), state.range(1));
-    const auto percent = static_cast<size_t>(state.range(2));
-    const auto threshold =
-        fixture.sorted[fixture.sorted.size() * percent / 100];
-    state.counters["matched"] = static_cast<double>(
-        fixture.reader->Range(threshold, CompareOp::LessThan).count());
-    for (auto _ : state) {
-        auto result = fixture.reader->Range(threshold, CompareOp::LessThan);
-        benchmark::DoNotOptimize(result);
+Verify(const std::string& what, TargetBitmap a, TargetBitmap b) {
+    if (a.size() != b.size() || !(a == b)) {
+        std::cerr << "MISMATCH between index and scan for " << what << '\n';
+        std::exit(1);
     }
 }
 
-}  // namespace
-}  // namespace milvus::index
+void
+RunDataset(const Dataset& d) {
+    const ScalarBuildBatch<int32_t> batch{
+        std::span<const int32_t>(d.values),
+        d.null_rate > 0 ? milvus::ValidityView::FromExpanded(d.valid.get())
+                        : milvus::ValidityView{}};
+    const ScalarBuildInput<int32_t> input{
+        std::span<const ScalarBuildBatch<int32_t>>(&batch, 1)};
 
-BENCHMARK(milvus::index::RangeLessThan)
-    ->ArgsProduct({{1000, 10000, 100000}, {0, 1}, {1, 10, 50, 90, 99}})
-    ->Unit(benchmark::kMicrosecond);
+    // Build time: median of 5 builds.
+    std::vector<double> build_ms;
+    for (int t = 0; t < 5; ++t) {
+        const auto start = Clock::now();
+        BitSlicedIndexInt32 tmp(input);
+        build_ms.push_back(
+            std::chrono::duration<double, std::milli>(Clock::now() - start)
+                .count());
+        sink = sink + tmp.Count();
+    }
+    std::sort(build_ms.begin(), build_ms.end());
+    const BitSlicedIndexInt32 index(input);
+    const auto valid = ValidBitmap(d);
 
-BENCHMARK_MAIN();
+    // Query constants from percentiles of the valid values.
+    std::vector<int32_t> sorted;
+    for (size_t i = 0; i < d.rows; ++i) {
+        if (d.valid[i]) {
+            sorted.push_back(d.values[i]);
+        }
+    }
+    std::sort(sorted.begin(), sorted.end());
+    if (sorted.empty()) {
+        std::cerr << "skipping dataset " << d.name << " with " << d.rows
+                  << " rows: no valid values\n";
+        return;
+    }
+    const auto pct = [&](double p) {
+        return sorted[std::min(sorted.size() - 1,
+                               static_cast<size_t>(p * sorted.size()))];
+    };
+    // n keys spread evenly over the value distribution (scattered runs).
+    const auto spread_keys = [&](int n) {
+        std::vector<int32_t> keys;
+        for (int i = 0; i < n; ++i) {
+            keys.push_back(pct((i + 0.5) / n));
+        }
+        return keys;
+    };
+    const InBaseline in8(spread_keys(8)), in32(spread_keys(32)),
+        in128(spread_keys(128)), in512(spread_keys(512));
 
+    struc
 ```
 
 
@@ -1377,14 +1575,11 @@ BENCHMARK_MAIN();
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55695** (2026-11-19): **fix: restore the original QuerySlot protocol**
-  *Symptoms*: Remove the segment-rooted index capability from `QuerySlot` and the associated checks before v2 index builds and snapshot restores. Keep the four original response fields and reserve protobuf field number 5. Snapshot restore retains its existing shared-index negotiation.  Deployment must ensure that workers eligible for v2 tasks support segment-rooted paths. When upgrading from a DataCoord that checks the removed field, upgrade DataCoord before workers that omit it.  Regenerated the protobuf bindings and passed focused DataCoord session, index, and copysegment tests and DataNode slot tests in the Milvus development container. The rolling-upgrade behavior was traced in source.  issue: #53047  Related PR #54412
-  **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
-  > <!-- ciloop-result-5824 --> ### :white_check_mark: CI Loop Results  `0ad34e9`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 8.4min | - | | :white_check_mark: Code-Check | SUCCESS | 5.4min | - | | :white_check_mark: UT-Integration | SUCCESS | 23.4min | - | | :white_check_mark: UT-GO | SUCCESS | 26.0min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 28.1min | 23253 total, 23253 passed, 0 failed |  **Total:** 49min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/5824/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/5824/artifact) **C++ coverage phases:** Compile 4.7min · UT 19.5min · LCOV 3.7min  **Overall Coverage:** 79.5% **Diff Coverage:** Go 100.0% (2 hit, 0 miss, 2 measurable lines, 2 unmeasured) **Diff Coverage HTML:** [view changed lines](ht
+- **Issue #56275** (2026-12-01): **fix: [3.0] reload segment version before retrying CAS in IncreaseVersion (#55253)**
+  *Symptoms*: Cherry-pick from master pr: #55253  issue: #54145  Every loaded segment on a QueryNode has a version number that only ever goes up. `IncreaseVersion` raises it with a compare-and-swap: it reads the current version, then asks the segment to replace that exact value with the new one. If the stored value is no longer the one it read, the swap is refused and the loop tries again.  The loop never re-reads the version, though. It keeps offering the same old value, so once another updater has pushed the version past the target, every attempt is refused and the loop runs forever. The caller waiting on that segment load never returns.  This change re-reads the version after each refused swap. If it is still below the target, the swap is retried as before. If it has already moved past the target, the loop stops and the action returns false, which is what it already does when the version was too high to begin with.  Added a case to `TestIncreaseVersion` where the version moves ahead between the first read and the swap. It fails on master and passes with the fix. The existing cases are unchanged.
 
-- **Issue #55694** (2026-11-19): **test: fix exact-distance controls in Struct Array range search**
-  *Symptoms*: The Struct Array element range-search tests compare returned HNSW distances with distances computed from the original vectors. On Cardinal, default HNSW refinement can quantize those vectors. In the bounded L2 case, row 2852 at offset 1 returned 0.7787581086 for an expected 0.7777038217.  Set refine_quant_type to NONE on the HNSW index for the struct embedding used by this range-search fixture. This supplies an exact-distance control while preserving the existing range boundaries, recall thresholds and ground-truth assertions.  Validation on Cardinal server a0e4aa319a1 with PyMilvus 3.1.0rc106:  - Untouched test checkout d4fdc11768 reproduced both the bounded L2 and multiple-query failures. - The same two cases passed with the change. The complete TestMilvusClientStructArrayElementRangeSearch class passed all 12 cases. - Ruff 0.15.11 lint and formatting checks passed for the changed file. The repository's license-header checker selects internal Go files. 
+- **Issue #56261** (2026-12-02): **enhance: remove duplicate validateLoadFieldsList**
+  *Symptoms*: When #54050 extracted Proxy DDL tasks into internal/proxy/ddl, the validateLoadFieldsList helper left in internal/proxy/util.go became dead code: the DDL path calls only the copy in internal/proxy/ddl/util_ddl.go, and nothing references the old one outside its own unit test.  Remove the duplicate helper and move its test cases to internal/proxy/ddl/util_ddl_test.go, where they now run against the live implementation. The "part_key_not_loaded" case is fixed to skip loading the partition key field so the partition-key rejection branch is actually exercised (it previously duplicated "pk_not_loaded"). The "no_vector_field_schema" case keeps scalar-only collections valid and "vector_not_loaded" keeps rejecting schemas where every vector field is configured to skip loading.  issue: #56240
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1401,1035 +1596,1477 @@ BENCHMARK_MAIN();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c51197b` (2026-11-18)
-**Commit Message**: enhance: release cold collections under QueryNode memory pressure (#55682)
+### Incident Patch 1: `8193ba35` (2026-12-02)
+**Commit Message**: fix: retry etcd availability failures during component startup (#55988)
 
-## Summary
+issue: #55757
 
-With automatic loading enabled, a burst of queries can leave many
-collections loaded until their idle timers expire. QueryCoord now
-releases cold collections under Worker QueryNode memory pressure in the
-existing background scan.
+### What changed
 
-- Compute pressure per resource group from the sum of worker memory
-usage divided by the sum of worker capacity. If any eligible worker is
-missing a reading, skip pressure-based selection for that group for the
-scan.
-- Scan every 10 seconds by default. Start selecting at 85% and stop at
-80%. Each scan can select up to 64 least recently accessed collections
-across pressured groups. Only collections with all expected shards ready
-are eligible for pressure-based release. Expired idle collections are
-released independently. The scan interval, watermarks and LRU batch
-limit are runtime settings.
-- Log the collection ID, database name, collection name and reason for
-each successful automatic release. Operators can use these fields with
-Proxy access logs to measure return visits.
+A component restarted during an etcd outage can hit its first dial
+timeout and exit again. Kubelet then controls when it gets another
+chance to start. This patch keeps the process waiting for etcd during
+bootstrap, before it can advertise readiness.
 
-## Scope and tradeoffs
+- Wait for a successful linearizable read of the remote configuration
+before MixCoord selects the WAL or persists immutable settings. On
+master, an unauthenticated client can be constructed while etcd is
+offline. If the earlier best-effort configuration load failed, index the
+recovered snapshot and invalidate cached local defaults.
+- Initialize the shared KV client before its first consumer. Apply the
+same retry policy to component-owned clients. Each attempt retains its
+own timeout. Availability errors back off with jitter up to three
+seconds between attempts. A bootstrap read can wake a gRPC connection in
+transient failure so its independent reconnect timer does not delay the
+next attempt. Permanent errors such as rejected credentials propagate
+immediately.
+- Cancel bootstrap reads, dials and backoff on shutdown. Once components
 
-Memory-pressure LRU is a fallback for uncommon cases in multi-tenant
-dep
 
-**File**: `configs/milvus.yaml` (modified, +7/-4)
+**File**: `cmd/roles/roles.go` (modified, +73/-51)
 ```diff
-@@ -632,10 +632,13 @@ queryCoord:
-   heartbeatAvailableInterval: 10000 # 10s, Only QueryNodes which fetched heartbeats within the duration are available
-   loadTimeoutSeconds: 600
-   autoRelease:
--    enabled: false # whether QueryCoord releases collections after an idle TTL; effective only when proxy.enableAutoLoad is true
--    idleTTLSeconds: 600
--    checkIntervalSeconds: 30
--    releaseConcurrency: 16 # maximum concurrent automatic collection releases in one scan; changes apply to the next release batch
-+    enabled: false # whether QueryCoord releases collections after the configured time to idle (TTI) or under Worker QN memory pressure; effective only when proxy.enableAutoLoad is true
-+    ttiSeconds: 3600
-+    checkIntervalSeconds: 10
-+    releaseConcurrency: 16 # maximum concurrent automatic collection releases per scan; runtime updates take effect on the next scan
-+    lruHighWatermarkPercentage: 85 # Worker QueryNode pool anonymous resident memory percentage that starts collection LRU release; takes effect on the next scan
-+    lruLowWatermarkPercentage: 80 # Worker QueryNode pool anonymous resident memory percentage that stops selecting collection LRU releases; must be below the high watermark
-+    lruMaxEvictionsPerScan: 64 # maximum collection LRU releases selected per scan, independent of releaseConcurrency
-   distRequestTimeout: 5000 # the request timeout for querycoord fetching data distribution from querynodes, in milliseconds
-   heatbeatWarningLag: 5000 # the lag value for querycoord report warning when last heatbeat is too old, in milliseconds
-   enableDataDistributionDelta: true # whether querycoord requests delta data distribution reports from querynodes
-```
-
-**File**: `internal/coordinator/mix_coord_test.go` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@ func TestMixCoordGetCollectionProperties(t *testing.T) {
- 	mockey.PatchConvey("collection properties use the in-process metadata reader", t, func() {
- 		core := &rootcoord.Core{}
- 		ctx := context.Background()
--		properties := []*commonpb.KeyValuePair{{Key: "collection.autorelease.ttl.seconds", Value: "20"}}
-+		properties := []*commonpb.KeyValuePair{{Key: "collection.autorelease.tti.seconds", Value: "20"}}
- 		mockey.Mock((*rootcoord.Core).GetCollectionProperties).To(func(receiver *rootcoord.Core, actualCtx context.Context, id int64) ([]*commonpb.KeyValuePair, error) {
- 			require.Same(t, core, receiver)
- 			require.Equal(t, ctx, actualCtx)
-```
-
-**File**: `internal/querycoordv2/collection_readiness.go` (modified, +1/-1)
-```diff
-@@ -88,7 +88,7 @@ func (s *Server) ensureCollectionReady(ctx context.Context, req *querypb.EnsureC
- 			return context.Cause(ctx)
- 		}
- 		if r.Err == nil {
--			// A long load gets a fresh idle TTL immediately before query execution.
-+			// A long load gets a fresh TTI interval immediately before query execution.
- 			s.collectionUsage.touch(collectionID)
- 		}
- 		return r.Err
-```
-
-**File**: `internal/querycoordv2/collection_readiness_test.go` (modified, +10/-2)
-```diff
-@@ -94,6 +94,13 @@ func newReadinessTestServerWithConfig(t *testing.T, info *querypb.CollectionLoad
- 	catalog.EXPECT().GetReplicas(mock.Anything).Return([]*querypb.Replica{{ID: 1000, CollectionID: 100}}, nil).Once()
- 	store, err := loadmgr.RecoverLoadConfigStore(ctx, loadmgrtest.FromLegacyCatalog(t, catalog))
- 	require.NoError(t, err)
-+	s, syncer := newReadinessTestServerWithStore(t, store, views...)
-+	return s, catalog, syncer
-+}
-+
-+func newReadinessTestServerWithStore(t *testing.T, store *loadmgr.LoadConfigStore, views ...*viewpb.QueryViewOfShard) (*Server, *readinessSyncer) {
-+	t.Helper()
-+	ctx := context.Background()
- 	// Seed Up views with the recovered configuration identity; an update below
- 	// must still wait for a new matching Up acknowledgement.
- 	for _, view := range views {
-@@ -107,10 +114,11 @@ func newReadinessTestServerWithConfig(t *testing.T, info *querypb.CollectionLoad
- 	s := &Server{ctx: ctx, qviewsRuntime: runtime}
- 	usageBroker := meta.NewMockBroker(t)
- 	usageBroker.EXPECT().GetCollectionProperties(mock.Anything, mock.Anything).Return(nil, nil).Maybe()
--	s.collectionUsage = newCollectionUsageManager(store, usageBroker, nil)
-+	s.broker = usageBroker
-+	s.collectionUsage = newCollectionUsageManager(s)
- 	t.Cleanup(s.collectionUsage.close)
- 	s.UpdateStateCode(commonpb.StateCode_Healthy)
--	return s, catalog, syncer
-+	return s, syncer
+@@ -150,7 +150,7 @@ func cleanLocalDir(path string) {
+ 	}
  }
  
- func readinessRequest(channels ...string) *querypb.EnsureCollectionReadyRequest {
+-func runComponent[T component](ctx context.Context,
++func runComponent[T component](ctx context.Context, shutdown <-chan struct{},
+ 	localMsg bool,
+ 	creator func(context.Context, dependency.Factory) (T, error),
+ 	metricRegister func(*prometheus.Registry),
+@@ -186,7 +186,12 @@ func runComponent[T component](ctx context.Context,
+ 		return role, nil
+ 	})
+ 
+-	<-sign
++	// A creator may still be waiting for etcd. Let the readiness wait cancel
++	// incomplete startup even if the synchronous preparation has not returned.
++	select {
++	case <-sign:
++	case <-shutdown:
++	}
+ 	return future
+ }
+ 
+@@ -229,11 +234,11 @@ func (mr *MilvusRoles) printLDPreLoad() {
+ }
+ 
+ func (mr *MilvusRoles) runProxy(ctx context.Context, localMsg bool) *conc.Future[component] {
+-	return runComponent(ctx, localMsg, components.NewProxy, metrics.RegisterProxy)
++	return runComponent(ctx, mr.closed, localMsg, components.NewProxy, metrics.RegisterProxy)
+ }
+ 
+ func (mr *MilvusRoles) runMixCoord(ctx context.Context, localMsg bool) *conc.Future[component] {
+-	return runComponent(ctx, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
++	return runComponent(ctx, mr.closed, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
+ }
+ 
+ func (mr *MilvusRoles) runQueryNode(ctx context.Context, localMsg bool) *conc.Future[component] {
+@@ -244,19 +249,19 @@ func (mr *MilvusRoles) runQueryNode(ctx context.Context, localMsg bool) *conc.Fu
+ 		// under posix mode, this clean task will be done by mixcoord
+ 		cleanLocalDir(queryDataLocalPath)
+ 	}
+-	return runComponent(ctx, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
++	return runComponent(ctx, mr.closed, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
+ }
+ 
+ func (mr *MilvusRoles) runStreamingNode(ctx context.Context, localMsg bool) *conc.Future[component] {
+-	return runComponent(ctx, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
++	return runComponent(ctx, mr.closed, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
+ }
+ 
+ func (mr *MilvusRoles) runDataNode(ctx context.Context, localMsg bool) *conc.Future[component] {
+-	return runComponent(ctx, localMsg, components.NewDataNode, metrics.RegisterDataNode)
++	return runComponent(ctx, mr.closed, localMsg, components.NewDataNode, metrics.RegisterDataNode)
+ }
+ 
+ func (mr *MilvusRoles) runCDC(ctx context.Context, localMsg bool) *conc.Future[component] {
+-	return runComponent(ctx, localMsg, components.NewCDC, metrics.RegisterCDC)
++	return runComponent(ctx, mr.closed, localMsg, components.NewCDC, metrics.RegisterCDC)
+ }
+ 
+ func (mr *MilvusRoles) resolveFileResourceMode() fileresource.Mode {
+@@ -297,36 +302,34 @@ func (mr *MilvusRoles) waitForAllComponentsReady(cancel context.CancelFunc, comp
+ 	}
+ 	componentMap := make(map[string]component, len(componentFutureMap))
+ 	mr.startupCanceledBySignal.Store(false)
+-	readyCount := 0
+ 	for {
+ 		index, _, _ := reflect.Select(selectCases)
+ 		if index == 0 {
++			if len(futures) > 0 && lo.EveryBy(futures, (*conc.Future[component]).Done) {
++				// All roles finished before we observed shutdown. Collect their
++				// results with the component context intact for ordered Stop.
++				selectCases[0].Chan = reflect.Value{}
++				continue
++			}
+ 			mr.startupCanceledBySignal.Store(true)
+ 			mlog.Warn(context.TODO(), "components are not ready before closing, wait for the start of components to be canceled...")
+ 			cancel()
+ 			return nil, context.Canceled
+-		} else {
+-			role := roles[index-1]
+-			component, err := futures[index-1].Await()
+-			readyCount++
+-			if err != nil {
+-				mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
+-				cancel()
+-				return nil, err
+-			} else {
+-				componentMap[role] = &stopOnceComponent{component: component}
+-				mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
+-			}
+ 		}
+-		selectCases[index] = reflect.SelectCase{
+-			Dir:  reflect.SelectRecv,
+-			Chan: reflect.ValueOf(nil),
++		role := roles[index-1]
++		component, err := futures[index-1].Await()
++		if err != nil {
++			mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
++			cancel()
++			return nil, err
+ 		}
+-		if readyCount == len(componentFutureMap) {
+-			break
++		componentMap[role] = &stopOnceComponent{component: component}
++		mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
++		if len(componentMap) == len(futures) {
++			return componentMap, nil
+ 		}
++		selectCases[index].Chan = reflect.Value{}
+ 	}
+-	return componentMap, nil
+ }
+ 
+ func (mr *MilvusRoles) setupLogger() {
+@@ -393,7 +396,7 @@ func setupPrometheusHTTPServer(r *internalmetrics.MilvusRegistry) {
+ 	})
+ }
+ 
+-func (mr *MilvusRoles) handleSignals() func() {
++func (mr *MilvusRoles) handleSignals(cancelStartup context.CancelFunc) func() {
+ 	sign := make(chan struct{})
+ 	done := make(chan struct{})
 ```
 
-**File**: `internal/querycoordv2/collection_usage.go` (modified, +242/-54)
+**File**: `cmd/roles/stop_once_test.go` (modified, +34/-0)
 ```diff
-@@ -24,65 +24,84 @@ import (
+@@ -91,3 +91,37 @@ func TestWaitForAllComponentsReadyStopsOnce(t *testing.T) {
+ 	require.NoError(t, mixCoord.Stop()) // shutdown after SIGTERM
+ 	assert.EqualValues(t, 1, inner.stops.Load())
+ }
++
++func TestShutdownAtComponentReadiness(t *testing.T) {
++	t.Run("all ready", func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		mr := NewMilvusRoles()
++		node := newCountingComponent(nil)
++		f := conc.Go(func() (component, error) { return node, nil })
++		<-f.Inner()
++		close(mr.closed)
++		for i := 0; i < 32; i++ {
++			roles, err := mr.waitForAllComponentsReady(cancel, map[string]*conc.Future[component]{"node": f})
++			require.NoError(t, err)
++			require.NoError(t, ctx.Err())
++			if i == 0 {
++				require.NoError(t, roles["node"].Stop())
++			}
++		}
++		require.EqualValues(t, 1, node.stops.Load())
++	})
++	t.Run("still starting", func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		mr := NewMilvusRoles()
++		pending := conc.Go(func() (component, error) {
++			<-ctx.Done()
++			return nil, ctx.Err()
++		})
++		close(mr.closed)
++		_, err := mr.waitForAllComponentsReady(cancel, map[string]*conc.Future[component]{"node": pending})
++		require.ErrorIs(t, err, context.Canceled)
++		require.ErrorIs(t, pending.Err(), context.Canceled)
++	})
++}
+```
+
+**File**: `internal/distributed/datanode/service.go` (modified, +1/-13)
+```diff
+@@ -40,7 +40,6 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/workerpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/tracer"
+-	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+@@ -216,18 +215,7 @@ func (s *Server) Stop() (err error) {
+ func (s *Server) init() error {
+ 	etcdConfig := &paramtable.Get().EtcdCfg
  
- 	"golang.org/x/sync/errgroup"
+-	etcdCli, err := etcd.CreateEtcdClient(
+-		etcdConfig.UseEmbedEtcd.GetAsBool(),
+-		etcdConfig.EtcdEnableAuth.GetAsBool(),
+-		etcdConfig.EtcdAuthUserName.GetValue(),
+-		etcdConfig.EtcdAuthPassword.GetValue(),
+-		etcdConfig.EtcdUseSSL.GetAsBool(),
+-		etcdConfig.Endpoints.GetAsStrings(),
+-		etcdConfig.EtcdTLSCert.GetValue(),
+-		etcdConfig.EtcdTLSKey.GetValue(),
+-		etcdConfig.EtcdTLSCACert.GetValue(),
+-		etcdConfig.EtcdTLSMinVersion.GetValue(),
+-		etcdConfig.ClientOptions()...)
++	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
+ 	if err != nil {
+ 		mlog.Error(s.ctx, "failed to connect to etcd", mlog.Err(err))
+ 		return err
+```
+
+**File**: `internal/distributed/mixcoord/service.go` (modified, +1/-13)
+```diff
+@@ -47,7 +47,6 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/rootcoordpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/tracer"
+ 	"github.com/milvus-io/milvus/pkg/v3/util"
+-	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/netutil"
+@@ -152,18 +151,7 @@ func (s *Server) init() error {
  
--	"github.com/milvus-io/milvus/internal/querycoordv2/meta"
-+	walbalance "github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
- 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/loadstatus"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/config"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	mlog.Info(s.ctx, "init params done..")
+ 
+-	etcdCli, err := etcd.CreateEtcdClient(
+-		etcdConfig.UseEmbedEtcd.GetAsBool(),
+-		etcdConfig.EtcdEnableAuth.GetAsBool(),
+-		etcdConfig.EtcdAuthUserName.GetValue(),
+-		etcdConfig.EtcdAuthPassword.GetValue(),
+-		etcdConfig.EtcdUseSSL.GetAsBool(),
+-		etcdConfig.Endpoints.GetAsStrings(),
+-		etcdConfig.EtcdTLSCert.GetValue(),
+-		etcdConfig.EtcdTLSKey.GetValue(),
+-		etcdConfig.EtcdTLSCACert.GetValue(),
+-		etcdConfig.EtcdTLSMinVersion.GetValue(),
+-		etcdConfig.ClientOptions()...)
++	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
+ 	if err != nil {
+ 		mlog.Warn(s.ctx, "MixCoord connect to etcd failed", mlog.Err(err))
+ 		return err
+```
+
+**File**: `internal/distributed/proxy/service.go` (modified, +1/-13)
+```diff
+@@ -70,7 +70,6 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/proxypb"
+ 	"github.com/milvus-io/milvus/pkg/v3/tracer"
+ 	"github.com/milvus-io/milvus/pkg/v3/util"
+-	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
+@@ -587,18 +586,7 @@ func (s *Server) init() error {
+ 	serviceName := fmt.Sprintf("Proxy ip: %s, port: %d", Params.IP, Params.Port.GetAsInt())
+ 	mlog.Info(context.TODO(), "init Proxy's tracer done", mlog.String("service name", serviceName))
+ 
+-	etcdCli, err := etcd.CreateEtcdClient(
+-		etcdConfig.UseEmbedEtcd.GetAsBool(),
+-		etcdConfig.EtcdEnableAuth.GetAsBool(),
+-		etcdConfig.EtcdAuthUserName.GetValue(),
+-		etcdConfig.EtcdAuthPassword.GetValue(),
+-		etcdConfig.EtcdUseSSL.GetAsBool(),
+-		etcdConfig.Endpoints.GetAsStrings(),
+-		etcdConfig.EtcdTLSCert.GetValue(),
+-		etcdConfig.EtcdTLSKey.GetValue(),
+-		etcdConfig.EtcdTLSCACert.GetValue(),
+-		etcdConfig.EtcdTLSMinVersion.GetValue(),
+-		etcdConfig.ClientOptions()...)
++	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
+ 	if err != nil {
+ 		mlog.Debug(context.TODO(), "Proxy connect to etcd failed", mlog.Err(err))
+ 		return err
+```
+
+**File**: `internal/distributed/querynode/service.go` (modified, +1/-13)
+```diff
+@@ -46,7 +46,6 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
  	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
+ 	"github.com/milvus-io/milvus/pkg/v3/tracer"
+-	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/netutil"
+@@ -144,18 +143,7 @@ func (s *Server) init() error {
+ 
+ 	mlog.Debug(s.ctx, "QueryNode", mlog.Int("port", s.listener.Port()))
+ 
+-	etcdCli, err := etcd.CreateEtcdClient(
+-		etcdConfig.UseEmbedEtcd.GetAsBool(),
+-		etcdConfig.EtcdEnableAuth.GetAsBool(),
+-		etcdConfig.EtcdAuthUserName.GetValue(),
+-		etcdConfig.EtcdAuthPassword.GetValue(),
+-		etcdConfig.EtcdUseSSL.GetAsBool(),
+-		etcdConfig.Endpoints.GetAsStrings(),
+-		etcdConfig.EtcdTLSCert.GetValue(),
+-		etcdConfig.EtcdTLSKey.GetValue(),
+-		etcdConfig.EtcdTLSCACert.GetValue(),
+-		etcdConfig.EtcdTLSMinVersion.GetValue(),
+-		etcdConfig.ClientOptions()...)
++	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
+ 	if err != nil {
+ 		mlog.Debug(s.ctx, "QueryNode connect to etcd failed", mlog.Err(err))
+ 		return err
+```
+
+**File**: `internal/util/dependency/kv/kv_client_handler.go` (modified, +29/-28)
+```diff
+@@ -1,12 +1,13 @@
+ package kvfactory
+ 
+ import (
+-	"fmt"
++	"context"
+ 	"sync"
+ 
++	"github.com/cockroachdb/errors"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
+ 
+-	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
 +	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
  	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/retry"
-+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
  )
  
-+type collectionReleaseReason string
+@@ -17,7 +18,7 @@ var getEtcdAndPathFunction = getEtcdAndPath
+ type etcdClientCreator struct {
+ 	mu       sync.Mutex
+ 	client   *clientv3.Client
+-	rootpath *string
++	rootpath string
+ }
+ 
+ // Returns an Etcd client and the metaRootPath, if an error is hit, will panic.
+@@ -34,45 +35,45 @@ func CloseEtcdClient() {
+ 	defer clientCreator.mu.Unlock()
+ 	if clientCreator.client != nil {
+ 		err := clientCreator.client.Close()
+-		if err != nil {
++		if err != nil && !errors.Is(err, context.Canceled) {
+ 			panic(err)
+ 		}
+ 	}
+ 	clientCreator.client = nil
+-	clientCreator.rootpath = nil
++	clientCreator.rootpath = ""
+ }
+ 
+ // Returns an Etcd client and the metaRootPath, if an error is hit, will panic
+ func getEtcdAndPath() (*clientv3.Client, string) {
+ 	clientCreator.mu.Lock()
+ 	defer clientCreator.mu.Unlock()
+-	// If client/path doesn’t exist, create a new one
+ 	if clientCreator.client == nil {
+-		var err error
+-		clientCreator.client, err = createEtcdClient()
++		client, err := paramtable.Get().EtcdCfg.NewClient(context.Background())
+ 		if err != nil {
+-			panic(fmt.Errorf("failed to create etcd client: %w", err))
++			panic(merr.Wrap(err, "failed to create etcd client"))
+ 		}
+-		path := paramtable.Get().EtcdCfg.MetaRootPath.GetValue()
+-		clientCreator.rootpath = &path
++		clientCreator.setClient(client)
++	}
++	return clientCreator.client, clientCreator.rootpath
++}
 +
-+const (
-+	releaseReasonTTI            collectionReleaseReason = "tti"
-+	releaseReasonMemoryPressure collectionReleaseReason = "memory_pressure"
++// InitEtcdClient initializes the shared client before starting any component.
++// Subsequent GetEtcdAndPath calls reuse it throughout the process lifetime.
++func InitEtcdClient(ctx context.Context) error {
++	clientCreator.mu.Lock()
++	defer clientCreator.mu.Unlock()
++	if clientCreator.client != nil {
++		return nil
++	}
++	client, err := paramtable.Get().EtcdCfg.NewClientAtStartup(ctx)
++	if err != nil {
++		return err
+ 	}
+-	return clientCreator.client, *clientCreator.rootpath
++	clientCreator.setClient(client)
++	return nil
+ }
+ 
+-// Function that calls the Etcd constructor
+-func createEtcdClient() (*clientv3.Client, error) {
+-	cfg := &paramtable.Get().ServiceParam
+-	options := cfg.EtcdCfg.ClientOptions()
+-	return etcd.CreateEtcdClient(
+-		cfg.EtcdCfg.UseEmbedEtcd.GetAsBool(),
+-		cfg.EtcdCfg.EtcdEnableAuth.GetAsBool(),
+-		cfg.EtcdCfg.EtcdAuthUserName.GetValue(),
+-		cfg.EtcdCfg.EtcdAuthPassword.GetValue(),
+-		cfg.EtcdCfg.EtcdUseSSL.GetAsBool(),
+-		cfg.EtcdCfg.Endpoints.GetAsStrings(),
+-		cfg.EtcdCfg.EtcdTLSCert.GetValue(),
+-		cfg.EtcdCfg.EtcdTLSKey.GetValue(),
+-		cfg.EtcdCfg.EtcdTLSCACert.GetValue(),
+-		cfg.EtcdCfg.EtcdTLSMinVersion.GetValue(),
+-		options...)
++func (creator *etcdClientCreator) setClient(client *clientv3.Client) {
++	creator.rootpath = paramtable.Get().EtcdCfg.MetaRootPath.GetValue()
++	creator.client = client
+ }
+```
+
+**File**: `internal/util/dependency/kv/kv_client_handler_test.go` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//	http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package kvfactory
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	clientv3 "go.etcd.io/etcd/client/v3"
 +)
 +
-+type releaseCandidate struct {
-+	collectionID int64
-+	lastActiveAt time.Time
-+	reason       collectionReleaseReason
-+}
++func TestCloseEtcdClientDuringStartupShutdown(t *testing.T) {
++	ctx, cancel := context.WithCancel(t.Context())
++	client := clientv3.NewCtxClient(ctx)
++	original := clientCreator
++	clientCreator = &etcdClientCreator{client: client, rootpath: "test/meta"}
++	t.Cleanup(func() { clientCreator = original })
 +
-+type collectionMemoryUsage struct {
-+	used, total uint64
-+}
-+
- type collectionUsageManager struct {
-+	s  *Server
- 	mu sync.Mutex
- 
- 	enabled       bool
- 	lastActiveAt  map[int64]time.Time
- 	configWatcher config.EventHandler
- 	configChanged chan struct{}
- 
--	loadConfigs *loadmgr.LoadConfigStore
--	broker      meta.Broker
--	release     func(context.Context, int64) error
-+	// Pressure is retained between the low and high watermarks, per pool.
-+	memoryPressure map[string]bool
- 
- 	stop context.CancelFunc
- 	wg   sync.WaitGroup
- }
- 
--func newCollectionUsageManager(
--	loadConfigs *loadmgr.LoadConfigStore,
--	broker meta.Broker,
--	release func(context.Context, int64) error,
--) *collectionUsageManager {
-+func newCollectionUsageManager(s *Server) *collectionUsageManager {
-+	params := paramtable.Get()
- 	m := &collectionUsageManager{
--		lastActiveAt:  make(map[int64]time.Time),
--		loadConfigs:   loadConfigs,
--		broker:        broker,
--		release:       release,
--		configChanged: make(chan struct{}, 1),
-+		s:              s,
-+		lastActiveAt:   make(map[int64]time.Time),
-+		memoryPressure: make(map[string]bool),
-+		configChanged:  make(chan struct{}, 1),
- 	}
--	loadConfigs.RegisterObserver(m.handleLoadConfigChange)
-+	s.qviewsRuntime.loadConfigStore.RegisterObserver(m.handleLoadConfigChange)
- 	m.configWatcher = config.NewHandler(fmt.Sprintf("collection-usage-config-%p", m), func(*config.Event) {
--		m.refreshEnabled()
-+		m.refreshConfig()
- 	})
--	params := paramtable.Get()
- 	params.Watch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
- 	params.Watch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
- 	// Read after subscribing so an update during construction cannot be missed.
--	m.refreshEnabled()
-+	m.refreshConfig()
- 	return m
- }
- 
--func (m *collectionUsageManager) refreshEnabled() {
-+func (m *collectionUsageManager) refreshConfig() {
- 	params := paramtable.Get()
-+	m.mu.Lock()
- 	autoReleaseEnabled := params.QueryCoordCfg.AutoReleaseEnabled.GetAsBool()
- 	autoLoadEnabled := params.ProxyCfg.EnableAutoLoad.GetAsBool()
- 	misconfigured := autoReleaseEnabled && !autoLoadEnabled
- 
--	m.mu.Lock()
- 	m.enabled = autoReleaseEnabled && autoLoadEnabled
- 	if !m.enabled {
- 		clear(m.lastActiveAt)
-+		clear(m.memoryPressure)
- 	}
- 	m.mu.Unlock()
- 	if misconfigured {
-@@ -158,6 +177,11 @@ func (m *collectionUsageManager) close() {
- 	params := paramtable.Get()
- 	params.Unwatch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
- 	params.Unwatch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
-+	m.mu.Lock()
-+	m.enabled = false
-+	clear(m.lastActiveAt)
-+	clear(m.memoryPressure)
-+	m.mu.Unlock()
- 	if m.stop != nil {
- 		m.stop()
- 	}
-@@ -166,7 +190,7 @@ func (m *collectionUsageManager) close() {
- 
- // touch records a DQL attempt once the scanner has initialized this load's
- // idle timer from its load config.
--// Requests are not tracked individually; even a running query can outlive TTL.
-+// Requests are not tracked individually; even a running query can outlive TTI.
- func (m *collectionUsageManager) touch(collectionID int64) {
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
-@@ -195,55 +219,149 @@ func (m *collectionUsageManager) scan(ctx context.Context) {
- 		return
- 	}
- 
--	snapshot := m.loadConfigs.Snapshot()
--	candidates := make([]int64, 0)
--	for collectionID := range snapshot.ConfigsMap() {
-+	roleCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
-+	b, err := walbalance.GetWithContext(roleCtx)
 +	cancel()
-+	if err != nil {
-+		mlog.RatedWarn(ctx, 1.0, "failed to get cluster replication role, skip auto release scan", mlog.Err(err))
-+		return
-+	}
-+	if b.ReplicateRole() != replicateutil.RolePrimary {
-+		return
-+	}
-+
-+	snapshot := m.s.qviewsRuntime.loadConfigStore.Snapshot()
-+	pressure := m.pressuredPools(ctx)
-+	limit := paramtable.Get().QueryCoordCfg.AutoReleaseLRUMaxEvictions.GetAsInt()
-+	lr
++	CloseEtcdClient()
++	require.Nil(t, clientCreator.client)
++	require.Empty(t, clientCreator.rootpath)
++}
 ```
 
-**File**: `internal/querycoordv2/collection_usage_test.go` (modified, +638/-81)
+---
+
+### Incident Patch 2: `29c7cd73` (2026-12-01)
+**Commit Message**: fix: propagate subprocess exit status from supervisor after cleanup (#55656)
+
+issue: #55604
+
+### What problem does this PR solve?
+
+With `--run-with-subprocess`, the supervisor currently propagates
+positive exit codes only for `run` children. A signal-terminated child
+or a failing child of another command can still leave the supervisor
+reporting success.
+
+### What is changed and how does it work?
+
+- Extract subprocess supervision into `superviseSubprocess`, preserving
+every nonzero child exit status and mapping signal termination to `128 +
+signal`.
+- Complete session cleanup, deferred server-info file removal, signal
+unregistration, and deferred leak checks before `Main` exits. Keep
+normal return on exit status `0`.
+- Return `1` on child start failure and preserve the child's status when
+session cleanup fails.
+- Skip parameter initialization when no child session information is
+available.
+- Retain master's startup-error propagation and regression tests,
+including the embedded entry point's normal-return behavior. Update the
+argument-preservation test to assert the status returned by `runMain`.
+- Use `mlog` for supervisor logs.
+
+### Validation
+
+Rebased onto master `bf5f21976d9` to re
+
+**File**: `cmd/milvus/main_entry.go` (modified, +90/-57)
 ```diff
-@@ -18,52 +18,84 @@ package querycoordv2
+@@ -17,17 +17,19 @@
+ package milvus
  
  import (
- 	"context"
-+	"fmt"
-+	"strings"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-+	"testing/synctest"
- 	"time"
++	"context"
+ 	"fmt"
+-	"log"
+ 	"os"
+ 	"os/exec"
+ 	"os/signal"
+ 	"strings"
++	"syscall"
  
-+	"github.com/bytedance/mockey"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
+ 	"golang.org/x/exp/slices"
  
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/internal/metacache"
- 	metastoremocks "github.com/milvus-io/milvus/internal/metastore/mocks"
-+	"github.com/milvus-io/milvus/internal/mocks/streamingcoord/server/mock_balancer"
-+	"github.com/milvus-io/milvus/internal/mocks/streamingcoord/server/mock_broadcaster"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/meta"
-+	"github.com/milvus-io/milvus/internal/querycoordv2/session"
-+	walbalance "github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/loadmgr/loadmgrtest"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/cmd/asan"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
 +	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
  	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
  )
  
- const usageTestVChannel = "by-dev-rootcoord-dml_100v0"
- 
--func enableAutoReleaseForTest(t *testing.T) {
-+func enableAutoReleaseForTest(t *testing.T, scanRoles ...replicateutil.Role) {
- 	t.Helper()
-+	b := mock_balancer.NewMockBalancer(t)
-+	if len(scanRoles) == 0 {
-+		b.EXPECT().ReplicateRole().Return(replicateutil.RolePrimary).Maybe()
-+	}
-+	for _, role := range scanRoles {
-+		b.EXPECT().ReplicateRole().Return(role).Once()
-+	}
-+	getBalancer := mockey.Mock(walbalance.GetWithContext).Return(b, nil).Build()
-+	t.Cleanup(func() { getBalancer.UnPatch() })
-+
- 	params := paramtable.Get()
--	require.NoError(t, params.Save(params.QueryCoordCfg.AutoReleaseIdleTTLSeconds.Key, "10"))
-+	require.NoError(t, params.Save(params.QueryCoordCfg.AutoReleaseTTISeconds.Key, "10"))
- 	require.NoError(t, params.Save(params.ProxyCfg.EnableAutoLoad.Key, "true"))
- 	require.NoError(t, params.Save(params.QueryCoordCfg.AutoReleaseEnabled.Key, "true"))
- 	t.Cleanup(func() {
--		require.NoError(t, params.Reset(params.QueryCoordCfg.AutoReleaseIdleTTLSeconds.Key))
-+		require.NoError(t, params.Reset(params.QueryCoordCfg.AutoReleaseTTISeconds.Key))
- 		require.NoError(t, params.Reset(params.QueryCoordCfg.AutoReleaseEnabled.Key))
- 		require.NoError(t, params.Reset(params.ProxyCfg.EnableAutoLoad.Key))
- 	})
- }
- 
--func newUsageTestManager(t *testing.T) (*Server, *collectionUsageManager, *metastoremocks.QueryCoordCatalog, *int) {
-+func newUsageTestManager(t *testing.T) (*Server, *collectionUsageManager, *mockey.Mocker) {
- 	t.Helper()
--	s, catalog, _ := newReadinessTestServer(t, testPersistedQueryView(100, qviews.ShardID{
-+	s, _, _ := newReadinessTestServer(t, testPersistedQueryView(100, qviews.ShardID{
- 		ReplicaID: 1000,
- 		VChannel:  usageTestVChannel,
- 	}))
--	releaseCount := 0
- 	manager := s.collectionUsage
--	manager.release = func(context.Context, int64) error {
--		releaseCount++
--		return nil
--	}
--	return s, manager, catalog, &releaseCount
-+	return s, manager, mockAutoRelease(t, manager)
-+}
-+
-+func mockAutoRelease(t *testing.T, manager *collectionUsageManager) *mockey.Mocker {
-+	t.Helper()
-+	releaseMock := mockey.Mock((*collectionUsageManager).autoReleaseCollection).Return(nil).Build()
-+	t.Cleanup(func() {
-+		manager.close()
-+		releaseMock.UnPatch()
-+	})
-+	return releaseMock
- }
- 
- func activityTime(manager *collectionUsageManager, collectionID int64) (time.Time, bool) {
-@@ -79,9 +111,107 @@ func setActivityTime(manager *collectionUsageManager, collectionID int64, at tim
- 	manager.mu.Unlock()
- }
- 
-+// startReleaseBatch returns a channel closed when all releases finish.
-+func startReleaseBatch(manager *collectionUsageManager, collectionIDs ...int64) <-chan struct{} {
-+	candidates := make([]releaseCandidate, 0, len(collectionIDs))
-+	for _, collectionID := range collectionIDs {
-+		candidates = append(candidates, releaseCandidate{collectionID: collectionID, reason: releaseReasonTTI})
-+	}
-+	completed := make(chan struct{})
-+	go func() {
-+		manager.releaseCollections(context.Background(), candidates)
-+		close(completed)
-+	}()
-+	return completed
-+}
-+
-+func waitForReleaseBatch(t *testing.T, completed <-chan struct{}) {
-+	t.Helper()
-+	select {
-+	case <-completed:
-+	case <-time.After(time.Second):
-+		t.Fatal("release batch did not finish")
-+	}
-+}
-+
-+func setUsageParameter(t *testing.T, item *paramtable.ParamItem, value string) {
-+	t.Helper()
-+	params := paramtable.Get()
-+	require.NoError(t, params.Save(item.Key, value))
-+	t.Cleanup(func() {
-```
-
-**File**: `internal/querycoordv2/ddl_callbacks_load_config_qviews_test.go` (modified, +10/-10)
-```diff
-@@ -189,16 +189,16 @@ func newLoadConfigQViewsServer(t *testing.T, configure ...func(*loadmgr.LoadConf
- 	m.HandleNodeUp(context.Background(), 1)
- 
- 	broker := meta.NewMockBroker(t)
--	usage := newCollectionUsageManager(runtime.loadConfigStore, broker, nil)
--	t.Cleanup(usage.close)
--	return &Server{
--		meta:            m,
--		metaView:        store,
--		idAllocator:     allocateID,
--		broker:          broker,
--		qviewsRuntime:   runtime,
--		collectionUsage: usage,
--	}, catalog, broker
-+	s := &Server{
-+		meta:          m,
-+		metaView:      store,
-+		idAllocator:   allocateID,
-+		broker:        broker,
-+		qviewsRuntime: runtime,
-+	}
-+	s.collectionUsage = newCollectionUsageManager(s)
-+	t.Cleanup(s.collectionUsage.close)
-+	return s, catalog, broker
- }
- 
- func registerCaptureBroadcast(t *testing.T, capture func(message.BroadcastMutableMessage)) {
-```
-
-**File**: `internal/querycoordv2/meta/coordinator_broker_test.go` (modified, +1/-1)
-```diff
-@@ -56,7 +56,7 @@ func (m *collectionPropertiesMixCoord) GetCollectionProperties(ctx context.Conte
- 
- func TestCoordinatorBrokerGetCollectionProperties(t *testing.T) {
- 	ctx := context.Background()
--	properties := []*commonpb.KeyValuePair{{Key: common.CollectionAutoReleaseIdleTTLKey, Value: "20"}}
-+	properties := []*commonpb.KeyValuePair{{Key: common.CollectionAutoReleaseTTIKey, Value: "20"}}
- 	for _, tc := range []struct {
- 		name       string
- 		properties []*commonpb.KeyValuePair
-```
-
----
-
-### Incident Patch 2: `836301ac` (2026-11-18)
-**Commit Message**: fix: apply minElapsedMs without overflow and answer a repeated request id once (#55660)
-
-issue: #55640
-
-Two fixes to the running-request list and cancel calls (#54276).
-
-### 1. `minElapsedMs` overflowed (#55640)
-
-`ListLocalRunningRequests` built the filter with
-`time.Duration(request.GetMinElapsedMs()) * time.Millisecond`. A
-`time.Duration` counts nanoseconds in an int64, so any threshold above
-about 9.22e12 ms (292 years) overflowed:
-
-| `minElapsedMs` | as nanoseconds | effect |
-|---|---|---|
-| `9223372036854775807` | -1 ms | negative, read as "no filter": every
-request returned |
-| `9223372036855` (first value past the limit) | negative | same |
-| `18446744073710` | 0.45 ms | a wrong positive threshold: requests a
-millisecond old returned |
-
-The filter now stays in milliseconds (`Filter.MinElapsedMs`) and is
-compared with `now.Sub(start).Milliseconds()`. That is a division, so no
-value of the field overflows, and a threshold larger than any request's
-age returns an empty list.
-
-For thresholds that did not overflow the result is unchanged: for an
-integer threshold `T`, `floor(elapsed in ms) < T` and `elapsed < T ms`
-are the same condition. A negative threshold is still no constrai
-
-**File**: `internal/proxy/reqregistry/registry.go` (modified, +14/-3)
-```diff
-@@ -102,7 +102,11 @@ type Filter struct {
- 	DBName         string
- 	CollectionName string
- 	User           string
--	MinElapsed     time.Duration
-+	// MinElapsedMs keeps a request only if it has been running for at least
-+	// this many milliseconds. It is compared in milliseconds, the unit of the
-+	// API field: converting it to a time.Duration would overflow for values
-+	// above about 292 years and silently drop the filter.
-+	MinElapsedMs int64
- }
- 
- func (f Filter) matches(info *Info, now time.Time) bool {
-@@ -115,7 +119,7 @@ func (f Filter) matches(info *Info, now time.Time) bool {
- 	if f.User != "" && info.User != f.User {
- 		return false
- 	}
--	if f.MinElapsed > 0 && now.Sub(info.StartTime) < f.MinElapsed {
-+	if f.MinElapsedMs > 0 && now.Sub(info.StartTime).Milliseconds() < f.MinElapsedMs {
- 		return false
- 	}
- 	return true
-@@ -421,13 +425,20 @@ func (r *Registry) List(filter Filter, now time.Time) []Info {
- // registry does not hold, including ids issued by another proxy, strings
- // that are not ids at all and requests that finished before this call (see
- // Entry.Finish). The id in canceled and repeated is the one the
--// caller gave.
-+// caller gave. An id given more than once is handled once: without that, its
-+// request would come back both in canceled and, for every repetition, in
-+// repeated.
+@@ -41,6 +43,12 @@ import (
+ // which on os.Args was invisible and on an exported API would hand the caller
+ // back a shortened vector with a cleared tail, so it deletes from a copy.
  //
- // A non-empty owner restricts the cancel to requests issued by that user: the
- // id of another user's request is reported as not held, so a caller limited
- // to their own requests learns nothing about anyone else's.
- func (r *Registry) Cancel(requestIDs []string, owner, operator, reason string, now time.Time) (canceled, repeated []Info, notFound []string) {
-+	seen := make(map[string]struct{}, len(requestIDs))
- 	for _, id := range requestIDs {
-+		if _, dup := seen[id]; dup {
-+			continue
-+		}
-+		seen[id] = struct{}{}
- 		e := r.Get(id)
- 		if e == nil || (owner != "" && e.User() != owner) {
- 			notFound = append(notFound, id)
++// On a zero exit status, Main returns normally after session cleanup and
++// deferred checks complete. On a nonzero status (including a failed or
++// signal-terminated subprocess under --run-with-subprocess, a subprocess start
++// failure, or invalid --native-profile arguments), Main finishes cleanup and
++// deferred checks first and then calls os.Exit with the resulting status code.
++//
+ // A distribution installs its compiled-in hook and coordinator engine
+ // (pkg/extension) before calling Main; nothing runs earlier than the first
+ // line here except package initialization.
+@@ -60,73 +68,98 @@ func runMain(args []string) int {
+ 
+ 	// execute command as a subprocess if the command contains "--run-with-subprocess"
+ 	if subArgs, runSubprocess := subprocessArgs(args); runSubprocess {
+-		log.Println("run subprocess with cmd:", subArgs) //nolint:gosec // args are from os.Args, not user input
++		return superviseSubprocess(subArgs, profileEnv, defaultCleanChildSession)
++	}
++
++	if err := runMilvus(args); err != nil {
++		return 1
++	}
++	return 0
++}
+ 
+-		/* #nosec G204 */
+-		cmd := exec.Command(subArgs[0], subArgs[1:]...) //nolint:gosec // args are from os.Args, not user input
+-		cmd.Env = profileEnv
++func superviseSubprocess(subArgs, profileEnv []string, cleanChild func(pid int) error) int {
++	mlog.Info(context.TODO(), "run subprocess", mlog.Strings("args", subArgs))
+ 
+-		cmd.Stdout = os.Stdout
+-		cmd.Stderr = os.Stderr
++	sc := make(chan os.Signal, 8)
++	signal.Notify(sc)
++	defer signal.Stop(sc)
+ 
+-		if err := cmd.Start(); err != nil {
+-			// Command not found on PATH, not executable, &c.
+-			log.Fatal(err)
+-		}
++	/* #nosec G204 */
++	cmd := exec.Command(subArgs[0], subArgs[1:]...) //nolint:gosec // args are from os.Args, not user input
++	cmd.Env = profileEnv
+ 
+-		// wait for the command to finish
+-		waitCh := make(chan error, 1)
+-		go func() {
+-			waitCh <- cmd.Wait()
+-			close(waitCh)
+-		}()
+-
+-		sc := make(chan os.Signal, 1)
+-		signal.Notify(sc)
+-
+-		// Need a for loop to handle multiple signals
+-		for {
+-			select {
+-			case sig := <-sc:
+-				if err := cmd.Process.Signal(sig); err != nil {
+-					log.Println("error sending signal", sig, err)
+-				}
+-			case err := <-waitCh:
+-				// clean session
+-				paramtable.Init()
+-				params := paramtable.Get()
+-				if len(subArgs) >= 3 {
+-					metaPath := params.EtcdCfg.MetaRootPath.GetValue()
+-					endpoints := params.EtcdCfg.Endpoints.GetValue()
+-					etcdEndpoints := strings.Split(endpoints, ",")
+-
+-					sessionSuffix := sessionutil.GetSessions(cmd.Process.Pid)
+-					defer sessionutil.RemoveServerInfoFile(cmd.Process.Pid)
+-
+-					if err := CleanSession(metaPath, etcdEndpoints, sessionSuffix); err != nil {
+-						log.Println("clean session failed", err.Error())
+-					}
+-				}
++	cmd.Stdout = os.Stdout
++	cmd.Stderr = os.Stderr
++
++	if err := cmd.Start(); err != nil {
++		// Command not found on PATH, not executable, &c.
++		mlog.Error(context.TODO(), "start subprocess failed", mlog.Err(err))
++		return 1
++	}
+ 
+-				if err != nil {
+-					log.Println("subprocess exit, ", err.Error())
+-					// A run child can reject startup before creating any sessions,
+-					// including when its FIPS checks fail. Report its status to the caller.
+-					if code := cmd.ProcessState.ExitCode(); code > 0 && len(subArgs) > 1 && subArgs[1] == RunCmd {
+-						return code
+-					}
+-				} else {
+-					log.Println("exit code:", cmd.ProcessState.ExitCode())
++	// wait for the command to finish
++	waitCh := make(chan error, 1)
++	go func() {
++		waitCh <- cmd.Wait()
++		close(waitCh)
++	}()
++
++	// Need a for loop to handle multiple signals
++	for {
++		select {
++		case sig := <-sc:
++			if err := cmd.Process.Signal(sig); err != nil {
++				mlog.Warn(context.TODO(), "error sending signal", mlog.Stringer("signal", sig), mlog.Err(err))
++			}
++		case waitErr := <-waitCh:
++			// clean session
++			if len(subArgs) >= 3 && cleanChild != nil {
++				if cleanErr := cleanChild(cmd.Process.Pid); cleanErr != nil {
++					mlog.Warn(context.TODO(), "clean session failed", mlog.Err(cleanErr))
+ 				}
+-				return 0
+ 			}
++
++			if waitErr != nil {
++				mlog.Warn(context.TODO(), "subprocess exit", mlog.Err(waitErr))
++			} else {
++				mlog.Info(context.TODO(), "subprocess exit", mlog.Int("exitCode", cmd.ProcessState.ExitCode()))
++			}
++			return subprocessExitCode(waitErr, cmd.ProcessState)
+ 		}
+ 	}
++}
+ 
+-	if err := runMilvus(args); err != nil {
+-		return 1
++func defaultCleanChildSession(pid in
 ```
 
-**File**: `internal/proxy/reqregistry/registry_test.go` (modified, +36/-2)
+**File**: `cmd/milvus/main_entry_test.go` (modified, +404/-2)
 ```diff
-@@ -18,6 +18,7 @@ package reqregistry
+@@ -17,19 +17,40 @@
+ package milvus
  
  import (
++	"bytes"
  	"context"
-+	"math"
- 	"strings"
- 	"sync"
++	"fmt"
+ 	"os"
++	"os/exec"
++	"os/signal"
++	"path"
+ 	"path/filepath"
+ 	"strconv"
++	"strings"
++	"syscall"
  	"testing"
-@@ -114,6 +115,30 @@ func TestCancel(t *testing.T) {
- 	assert.ErrorIs(t, CancelCause(ctx), merr.ErrRequestCanceled)
++	"time"
+ 
+ 	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
++	"github.com/milvus-io/milvus/cmd/components"
+ 	"github.com/milvus-io/milvus/cmd/roles"
++	grpcproxy "github.com/milvus-io/milvus/internal/distributed/proxy"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
++)
++
++const (
++	supervisorHelperRoleEnv   = "MILVUS_TEST_SUPERVISOR_ROLE"
++	supervisorHelperActionEnv = "MILVUS_TEST_SUPERVISOR_ACTION"
++	supervisorHelperCodeEnv   = "MILVUS_TEST_SUPERVISOR_CODE"
++	supervisorHelperSignalEnv = "MILVUS_TEST_SUPERVISOR_SIGNAL"
++	supervisorHelperDirEnv    = "MILVUS_TEST_SUPERVISOR_DIR"
++	supervisorHelperTargetEnv = "MILVUS_TEST_SUPERVISOR_TARGET_BIN"
++	supervisorHelperServerEnv = "MILVUS_TEST_SUPERVISOR_SERVER_ID"
+ )
+ 
+ // Main must return normally on too few arguments, taking the usage branch
+@@ -69,6 +90,387 @@ func TestSubprocessArgsWithoutTheMarker(t *testing.T) {
+ 	assert.Equal(t, args, subArgs, "no marker means no strip")
  }
  
-+// An id given more than once in one call is answered once, in the result it
-+// belongs to, instead of once per repetition.
-+func TestCancelHandlesARepeatedIDOnce(t *testing.T) {
-+	r := New()
-+	_, e := r.Register(context.Background(), Info{Type: TypeSearch})
-+	defer r.Unregister(e)
-+	id, missing := e.RequestID(), e.RequestID()+"0"
-+	now := time.Now()
-+
-+	canceled, repeated, notFound := r.Cancel([]string{id, missing, id, id, missing}, "", "root", "", now)
-+	require.Len(t, canceled, 1)
-+	assert.Equal(t, id, canceled[0].RequestID)
-+	assert.Equal(t, StateQueued, canceled[0].State)
-+	assert.Empty(t, repeated)
-+	assert.Equal(t, []string{missing}, notFound)
-+
-+	// a later call still reports the request as already canceled, once
-+	canceled, repeated, notFound = r.Cancel([]string{id, id}, "", "root", "", now)
-+	assert.Empty(t, canceled)
-+	assert.Empty(t, notFound)
-+	require.Len(t, repeated, 1)
-+	assert.Equal(t, StateCanceling, repeated[0].State)
++func TestRunMainInvalidNativeProfileReturnsNonZero(t *testing.T) {
++	code := runMain([]string{"milvus", "run", "standalone", "--native-profile=not-a-bool"})
++	assert.Equal(t, 1, code)
 +}
 +
- func TestCancelCauseIgnoresClientCancellation(t *testing.T) {
- 	r := New()
- 	parent, parentCancel := context.WithCancel(context.Background())
-@@ -151,11 +176,20 @@ func TestListFilters(t *testing.T) {
- 	assert.Empty(t, ids(r.List(Filter{DBName: "db2", User: "bob"}, now)))
- 
- 	// elapsed is measured against the time passed to List
--	assert.Empty(t, ids(r.List(Filter{MinElapsed: time.Hour}, now)))
--	assert.ElementsMatch(t, []string{id1, id2, id3}, ids(r.List(Filter{MinElapsed: time.Hour}, now.Add(2*time.Hour))))
-+	assert.Empty(t, ids(r.List(Filter{MinElapsedMs: time.Hour.Milliseconds()}, now)))
-+	assert.ElementsMatch(t, []string{id1, id2, id3}, ids(r.List(Filter{MinElapsedMs: time.Hour.Milliseconds()}, now.Add(2*time.Hour))))
- 	for _, info := range r.List(Filter{}, now.Add(time.Second)) {
- 		assert.GreaterOrEqual(t, info.ElapsedMS, int64(1000))
- 	}
++func TestSubprocessExitCodeFallbackOnNilState(t *testing.T) {
++	assert.Equal(t, 0, subprocessExitCode(nil, nil))
++	assert.Equal(t, 1, subprocessExitCode(errors.New("wait failed"), nil))
++}
 +
-+	// A threshold too large to be held in a time.Duration still filters. As
-+	// nanoseconds the first two wrap to a negative value and the third to
-+	// less than a millisecond, either of which would let every request through.
-+	for _, ms := range []int64{math.MaxInt64, math.MaxInt64/int64(time.Millisecond) + 1, 18446744073710} {
-+		assert.Empty(t, ids(r.List(Filter{MinElapsedMs: ms}, now.Add(2*time.Hour))), "minElapsedMs %d", ms)
++func TestSuperviseSubprocessWithStubbedCleanup(t *testing.T) {
++	t.Run("start failure returns 1 without calling session cleanup", func(t *testing.T) {
++		cleanupCalled := false
++		missingBin := filepath.Join(t.TempDir(), "does-not-exist")
++		code := superviseSubprocess([]string{missingBin, "run", "standalone"}, os.Environ(), func(pid int) error {
++			cleanupCalled = true
++			return nil
++		})
++		assert.Equal(t, 1, code)
++		assert.False(t, cleanupCalled)
++	})
++
++	t.Run("cleanup failure preserves child nonzero exit status", func(t *testing.T) {
++		var cleanedPid int
++		env := append(os.Environ(),
++			supervisorHelperRoleEnv+"=child",
++			supervisorHelperActionEnv+"=exit",
++			supervisorHelperCodeEnv+"=7",
++			supervisorHelperDirEnv+"="+t.TempDir(),
++		)
++		code := superviseSubprocess(
++			[]string{os.Args[0], "-test.run=^TestSupervisorHelperProcess$", "standalone"},
++			env,
++			func(pid int) error {
++				cleanedPid = pid
++				return errors.New("simulated etcd failure")
++			},
++		)
++		assert.Equal(t, 7, code)
++		assert.Greater(t, cleanedPid, 0)
++	})
++
++	t.Run("cleanup failure keeps successful child exit zero", func(t *testing.T) {
++		var cleanedPid int
++		env := append(os.Environ(),
++			supervisorHelperRoleEnv+"=child",
++			supervisorHelperActionEnv+"=exit",
++			supervisorHelperCodeEnv+"=0",
++			supervisorHelperDirEnv+"="+t.TempDir(),
++		)
++		code := superviseSubprocess(
++			[]string{os.Args[0], "-test.run=^TestSupervisorHelperProcess$", "standalone"},
++			env,
++			func(pid int) error {
++				cleanedPid = pid
++				return errors.New("simulated etcd failure")
++			},
++		)
++		assert.Equal(t, 0, code)
++		assert.Greater(t, cleanedPid, 0)
++	})
++}
++
++func writeSupervisorHelperMarker(dir, name, content string) {
++	if dir == "" {
++		return
 +	}
-+	// a negative threshold is no constraint, as before
-+	assert.Len(t, r.List(Filter{MinElapsedMs: -1}, now), 3)
- }
- 
- func TestExprPrefixIsBounded(t *testing.T) {
-```
-
-**File**: `internal/proxy/request_registry.go` (modified, +1/-1)
-```diff
-@@ -354,7 +354,7 @@ func (node *Proxy) ListLocalRunningRequests(ctx context.Context, request *milvus
- 		DBName:         request.GetDbName(),
- 		CollectionName: request.GetCollectionName(),
- 		User:           request.GetUser(),
--		MinElapsed:     time.Duration(request.GetMinElapsedMs()) * time.Millisecond,
-+		MinElapsedMs:   request.GetMinElapsedMs(),
- 	})
- 	return &milvuspb.ListRunningRequestsResponse{
- 		Status:   merr.Success(),
-```
-
-**File**: `internal/proxy/request_registry_test.go` (modified, +9/-1)
-```diff
-@@ -18,6 +18,7 @@ package proxy
- 
- import (
- 	"context"
-+	"math"
- 	"net"
- 	"strconv"
- 	"strings"
-@@ -305,6 +306,12 @@ func TestListLocalRunningRequests(t *testing.T) {
- 	resp, err = node.ListLocalRunningRequests(context.Background(), &milvuspb.ListRunningRequestsRequest{MinElapsedMs: 1 << 40})
- 	require.NoError(t, err)
- 	assert.Empty(t, resp.GetRequests())
++	_ = os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600) //nolint:gosec // test-only marker under t.TempDir()
++}
 +
-+	// the largest threshold the field can carry excludes every request
-+	resp, err = node.ListLocalRunningRequests(context.Background(), &milvuspb.ListRunningRequestsRequest{MinElapsedMs: math.MaxInt64})
-+	require.NoError(t, err)
-+	require.True(t, merr.Ok(resp.GetStatus()))
-+	assert.Empty(t, resp.GetRequests())
++// TestSupervisorHelperProcess serves as both the outer supervisor helper and
++// the inner child process when invoked by TestMainSubprocessExitPropagation.
++func TestSupervisorHelperProcess(t *testing.T) {
++	role := os.Getenv(supervisorHelperRoleEnv)
++	if role == "" {
++		return
++	}
++
++	dir := os.Getenv(supervisorHelperDirEnv)
++	switch role {
++	case "supervisor":
++		require.NoError(t, os.Setenv(supervisorHelperRoleEnv, "child"))
++		bin := os.Args[0]
++		if targetBin := os.Getenv(supervisorHelperTargetEnv); targetBin != "" {
++			bin = targetBin
++		}
++		Main([]string{bin, "-test.run=^TestSupervisorHelperProcess$", "standalone", "--run-with-subprocess"})
++		writeSupervisorHelperMarker(dir, "main_returned", "ok")
++		os.Exit(0)
++
++	case "child":
++		writeSupervisorHelperMarker(dir, "child_pid", strconv.Itoa(os.Getpid()))
++		if rawID := os.Getenv(supervisorHelperServerEnv); rawID != "" {
++			serverID, err := strconv.ParseInt(rawID, 10, 64)
++			if err == nil {
++				sessionutil.SaveServerInfo(typeutil.MixCoordRole, serverID)
++			}
++		}
++
++		switch os.Getenv(supervisorHelperActionEnv) {
++		case "exit":
++			code, _ := strconv.Atoi(os.Getenv(supervisorHelperCodeEnv))
++			os.Exit(code)
++		case "signal":
++			sigNum, _ := strconv.Atoi(os.Getenv(supervisorHelperSignalEnv))
++			sig := syscall.Signal(sigNum)
++			signal.Reset(sig)
++			_ = syscall.Kill(os.Getpid(), sig)
++			time.Sleep(5 * time.Second)
++			os.Exit(0)
++		case "wait-signal":
++		
+```
+
+**File**: `cmd/milvus/session_cleanup_test.go` (modified, +7/-1)
+```diff
+@@ -34,6 +34,12 @@ import (
+ )
+ 
+ func newSessionCleanupEtcd(t *testing.T) *clientv3.Client {
++	t.Helper()
++	client, _ := newSessionCleanupEtcdWithEndpoint(t)
++	return client
++}
++
++func newSessionCleanupEtcdWithEndpoint(t *testing.T) (*clientv3.Client, string) {
+ 	t.Helper()
+ 	endpoint := func() url.URL {
+ 		listener, err := net.Listen("tcp", "127.0.0.1:0")
+@@ -60,7 +66,7 @@ func newSessionCleanupEtcd(t *testing.T) *clientv3.Client {
+ 	}
+ 	client := v3client.New(server.Server)
+ 	t.Cleanup(func() { _ = client.Close() })
+-	return client
++	return client, cfg.ListenClientUrls[0].Host
  }
  
- func TestCancelLocalRequests(t *testing.T) {
-@@ -315,7 +322,8 @@ func TestCancelLocalRequests(t *testing.T) {
- 	defer node.unregisterRequest(entry)
- 
- 	resp, err := node.CancelLocalRequests(context.Background(), &milvuspb.CancelRequestsRequest{
--		RequestIds: []string{testReqID(1), testReqID(2)},
-+		// a repeated id does not repeat its row in the answer
-+		RequestIds: []string{testReqID(1), testReqID(2), testReqID(1), testReqID(2)},
- 		Reason:     "too heavy",
- 	})
- 	require.NoError(t, err)
+ func sessionCleanupJSON(serverID int64) string {
+```
+
+**File**: `internal/util/function/manager_resource_test.go` (modified, +4/-3)
+```diff
+@@ -119,6 +119,10 @@ func TestRunnerJoinsNativeBuildWithoutPreparingAgain(t *testing.T) {
+ 			if cancelBeforeJoin {
+ 				firstCancel()
+ 				require.ErrorIs(t, receiveRunnerResult(t, firstDone), context.Canceled)
++				// The caller can return before its canceled worker leaves waitInit.
++				// Drain that call before reusing mockey's Origin wrapper, whose
++				// argument adapter is shared. The native build stays blocked.
++				receiveRunnerResult(t, waitExited)
+ 			}
+ 			secondCtx := &runnerWaitContext{Context: t.Context(), waiting: make(chan struct{})}
+ 			go func() { secondDone <- entry.ensureRunner(secondCtx) }()
+@@ -135,9 +139,6 @@ func TestRunnerJoinsNativeBuildWithoutPreparingAgain(t *testing.T) {
+ 			unblock()
+ 			require.NoError(t, receiveRunnerResult(t, secondDone))
+ 			receiveRunnerResult(t, waitExited)
+-			if cancelBeforeJoin {
+-				receiveRunnerResult(t, waitExited)
+-			}
+ 			require.NoError(t, entry.ensureRunner(t.Context()))
+ 			require.Equal(t, 1, prepare.Times())
+ 			require.Equal(t, 1, build.Times())
 ```
 
 ---
 
-### Incident Patch 3: `222342c1` (2026-11-18)
-**Commit Message**: fix: stop external collection refresh from blocking the DataCoord task scheduler (#55381)
+### Incident Patch 3: `b60787f9` (2026-12-01)
+**Commit Message**: fix: Isolate backup read keys from import writer keys (#55726)
 
-issue: #55380
+issue: #55664
 
 ### Problem
 
-When a refresh task reaches a terminal state, `QueryTaskOnWorker` runs
-the job processing synchronously on `globalTaskScheduler.check()`. That
-processing publishes the refreshed schema through `AlterCollection`,
-which waits for the broadcast resource locks.
+When a live encryption zone and one or more historical backups share an
+`ez_id` on the same worker, registering a backup keyset into the
+worker's writable cipher cache can overwrite or collide with the
+destination collection's active key generation. Subsequent flushes or
+compactions can then wrap new data with a historical backup key instead
+of the destination primary key.
 
-A schema-changing ALTER holds the database read lock in its ack callback
-while it waits for a schema-bump compaction. If a database-exclusive DDL
-such as `CreateAlias` is queued at that moment, the publish blocks
-behind it. `check()` waits for all of its futures, so it stops running,
-and the compaction it should observe can never complete. The ALTER then
-never releases the lock. Every DDL on that database and all DataCoord
-task polling hang until a restart. #55380 has the full analysis.
+In addition:
+- Resolving encryption context after allocating timestamps, log IDs, or
+segments during import/compaction dispatch wastes allocations on
+key-lookup errors.
+- Retrying all import-assembly errors indiscriminately leaves jobs stuck
+in `PreImporting`/`Importing` (and repeatedly calling KMS decrypt) on
+permanent failures such as malformed EZKs, invalid target `ez_id`,
+missing resolver hooks, or revoked source keys.
+- Transient key-lookup errors during bulk-pack writing previously
+bypassed retry handling.
 
-### Fix
+### Design Premises & Compatibility Contract
 
-Move the job processing off the scheduler. `processFinishedJob` is now
-wired to `requestJobProcessing`, which records the job ID and wakes the
-refresh checker's own goroutine without blocking. The checker runs the
-same `processJob` as before, so a publish can still wait for a lock, but
-it no longer stops the scheduler.
+To keep review aligned with the deployment model, this PR relies on the
+following explicit constraints:
 
-**File**: `internal/datacoord/externalrefresh/checker.go` (modified, +62/-24)
+1. **Matched host + cipher plugin build & release (no mixed-v
+
+**File**: `internal/core/src/segcore/PackedReaderWriterTest.cpp` (modified, +320/-5)
 ```diff
-@@ -19,6 +19,7 @@ package externalrefresh
- import (
- 	"context"
- 	"fmt"
-+	"sync"
- 	"time"
+@@ -24,19 +24,29 @@
+ #include <arrow/status.h>
+ #include <arrow/type.h>
+ #include <arrow/util/key_value_metadata.h>
++#include <folly/ScopeGuard.h>
++#include <gmock/gmock.h>
+ #include <cstdint>
+ #include <memory>
+ #include <numeric>
++#include <stdexcept>
+ #include <string>
++#include <utility>
+ #include <vector>
  
- 	"github.com/samber/lo"
-@@ -68,8 +69,7 @@ type externalCollectionRefreshChecker struct {
- 	// onJobFinished is the manager-side callback that pushes the refreshed
- 	// schema (ExternalSource/ExternalSpec) into RootCoord via the WAL
- 	// broadcast. The manager holds a notifiedJobs dedup map so this callback
--	// is delivered exactly once per jobID even when called concurrently
--	// from the eager task path and the periodic checker tick.
-+	// is delivered exactly once per jobID, however many passes reach it.
- 	onJobFinished func(ctx context.Context, job *datapb.ExternalCollectionRefreshJob)
- 	// applyJobInfo is invoked exactly before a job is persisted as Finished.
- 	// It performs the collection-global segment update from all finished task
-@@ -80,8 +80,8 @@ type externalCollectionRefreshChecker struct {
- 	// transitions into Failed state (via aggregateJobState or tryTimeoutJob).
- 	// Used to reclaim per-job resources (e.g. the explore temp directory)
- 	// without waiting for the retention-gated GC path. The callback itself
--	// is idempotent — the manager dedups on its own cleanup key so concurrent
--	// eager and periodic paths only fire one cleanup per jobID. That key is
-+	// is idempotent — the manager dedups on its own cleanup key so repeated
-+	// passes only fire one cleanup per jobID. That key is
- 	// deliberately NOT the schema-publish key: a job that applied its
- 	// segments and then failed still owes the publish.
- 	onJobFailed func(jobID int64)
-@@ -98,6 +98,12 @@ type externalCollectionRefreshChecker struct {
- 	// MUST be non-blocking — the manager's implementation dedups concurrent
- 	// invocations and runs the actual work in a background goroutine.
- 	onInitJobPending func(jobID int64)
++#include "common/EasyAssert.h"
+ #include "common/common_type_c.h"
+ #include "gtest/gtest.h"
+ #include "milvus-storage/common/constants.h"
++#include "milvus-storage/reader.h"
+ #include "segcore/column_groups_c.h"
+ #include "segcore/packed_reader_c.h"
+ #include "segcore/packed_writer_c.h"
++#include "storage/KeyRetriever.h"
++#include "storage/PluginLoader.h"
++#include "storage/loon_ffi/ffi_reader_c.h"
+ #include "test_utils/Constants.h"
++#include "test_utils/PlannerCipherPlugin.h"
+ 
+ TEST(CPackedTest, PackedWriterAndReader) {
+     std::vector<int64_t> test_data(5);
+@@ -141,7 +151,8 @@ namespace {
+ void
+ WriteInt64File(const std::string& file_path,
+                int64_t num_rows,
+-               std::shared_ptr<arrow::Schema>* out_schema) {
++               std::shared_ptr<arrow::Schema>* out_schema,
++               CPluginContext* target = nullptr) {
+     std::vector<int64_t> values(num_rows);
+     std::iota(values.begin(), values.end(), 0);
+     arrow::Int64Builder builder;
+@@ -155,7 +166,6 @@ WriteInt64File(const std::string& file_path,
+                       arrow::key_value_metadata(
+                           {milvus_storage::ARROW_FIELD_ID_KEY}, {"100"}))});
+     *out_schema = schema;
+-    auto batch = arrow::RecordBatch::Make(schema, array->length(), {array});
+ 
+     struct ArrowSchema c_write_schema;
+     ASSERT_TRUE(arrow::ExportSchema(*schema, &c_write_schema).ok());
+@@ -169,12 +179,12 @@ WriteInt64File(const std::string& file_path,
+ 
+     CPackedWriter writer = nullptr;
+     auto status = NewPackedWriter(
+-        &c_write_schema, 10 * 1024 * 1024, paths, 1, 0, cgs, &writer, nullptr);
+-    ASSERT_EQ(status.error_code, 0);
++        &c_write_schema, 10 * 1024 * 1024, paths, 1, 0, cgs, &writer, target);
++    ASSERT_EQ(status.error_code, 0) << status.error_msg;
+ 
+     struct ArrowArray carray;
+     struct ArrowSchema cschema;
+-    ASSERT_TRUE(arrow::ExportRecordBatch(*batch, &carray, &cschema).ok());
++    ASSERT_TRUE(arrow::ExportArray(*array, &carray, &cschema).ok());
+     struct ArrowArray arrays[] = {carray};
+     struct ArrowSchema array_schemas[] = {cschema};
+     status = WriteRecordBatch(writer, arrays, array_schemas, &c_origin_schema);
+@@ -184,8 +194,224 @@ WriteInt64File(const std::string& file_path,
+     FreeCColumnSplits(cgs);
+ }
+ 
++class ParquetFileKey : public milvus::test::PlannerIdentityEncryptor,
++                       public milvus::test::PlannerIdentityDecryptor {
++ public:
++    explicit ParquetFileKey(std::string key = std::string(32, '\0'))
++        : key_(std::move(key)) {
++    }
++    std::string
++    GetKey() const override {
++        return key_;
++    }
 +
-+	// requestedJobs holds the jobs handed over by requestJobProcessing until
-+	// the checker goroutine picks them up. requestNotify wakes that goroutine.
-+	requestedJobsMu sync.Mutex
-+	requestedJobs   map[int64]struct{}
-+	requestNotify   chan struct{}
- }
- 
- func NewRefreshChecker(
-@@ -123,14 +129,16 @@ func NewRefreshChecker(
- 		onJobFailed:      onJobFailed,
- 		onJobGC:          onJobGC,
- 		onInitJobPending: onInitJobPending,
-+		requestedJobs:    make(map[int64]struct{}),
-+		requestNotify:    make(chan struct{}, 1),
- 	}
- }
- 
- // run starts the checker loop. The checker periodically scans every refresh
--// job and runs the same per-job processing function (processJob) that the
--// eager task path invokes via processJobByID. The periodic pass acts as a
--// safety net for any state transition the eager path missed (e.g., DataCoord
--// restart between task completion and the eager call).
-+// job and runs the same per-job processing function (processJob) for the jobs
-+// the task path hands over through requestJobProcessing. The periodic pass
-+// acts as a safety net for any state transition the task path missed (e.g.,
-+// DataCoord restart between task completion and the request).
- func (c *externalCollectionRefreshChecker) run() {
- 	checkInterval := Params.DataCoordCfg.ExternalCollectionCheckInterval.GetAsDuration(time.Second)
- 	mlog.Info(c.ctx, "start external collection checker", mlog.Duration("checkInterval", checkInterval))
-@@ -144,6 +152,8 @@ func (c *externalCollectionRefreshChecker) run() {
- 			return
- 		case <-ticker.C:
- 			c.processJobs()
-+		case <-c.requestNotify:
-+			c.processRequestedJobs()
- 		}
- 	}
- }
-@@ -164,10 +174,10 @@ func (c *externalCollectionRefreshChecker) processJobs() {
- }
- 
- // processJob runs one inspection pass for a single job: state aggregation,
--// timeout check, finished-callback firing, and GC. Both the periodic loop
--// and the eager task path call this so the same code drives every job
--// state transition. Idempotent — repeated calls short-circuit on terminal
--// state and source/spec equality.
-+// timeout check, finished-callback firing, and GC. The periodic loop and the
-+// passes requested by the task path both call this, on the checker goroutine,
-+// so the same code drives every job state transition. Idempotent — repeated
-+// calls short-circuit on terminal state and source/spec equality.
- func (c *externalCollectionRefreshChecker) processJob(job *datapb.ExternalCollectionRefreshJob) {
- 	// Retry Phase B task creation for jobs that are still in Init with no
- 	// tasks (i.e. the async submission attempt did not land tasks yet).
-@@ -214,10 +224,7 @@ func (c *externalCollectionRefreshChecker) processJob(job *datapb.ExternalCollec
- }
- 
- // processJobByID looks up a job and runs one inspection pass for it
--// synchronously. Used by the eager task path after a task transitions to
--// a terminal state, so the schemaUpdater fires before the task call returns
--// and progress polls observe a consistent state. Returns silently if the
--// job is missing (e.g., already GC'd).
-+// synchronously. Returns silently if the job is missing (e.g., already GC'd).
- func (c *externalCollectionRefreshChecker) 
-```
-
-**File**: `internal/datacoord/externalrefresh/checker_test.go` (modified, +1/-1)
-```diff
-@@ -1816,7 +1816,7 @@ func TestExternalCollectionRefreshChecker_IndexWait(t *testing.T) {
- 	})
- 
- 	t.Run("a refresh whose segments are all already indexed finishes in the entry pass", func(t *testing.T) {
--		// The eager task path calls this synchronously when the last task
-+		// The task path requests this pass when the last task
- 		// finishes, so evaluating the debt only on the next periodic tick
- 		// would put a whole externalCollectionCheckInterval on every refresh -
- 		// including a re-scan that changed nothing, which is the case a
-```
-
-**File**: `internal/datacoord/externalrefresh/inspector.go` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ type externalCollectionRefreshInspector struct {
- 	scheduler   task.GlobalScheduler
- 	closeChan   chan struct{}
- 	// wrapTask builds a scheduler-facing task wrapper with all callbacks
--	// wired (processFinishedJob → checker.processJobByID). The manager owns
-+	// wired (processFinishedJob → checker.requestJobProcessing). The manager owns
- 	// the wiring logic and injects this factory so the inspector doesn't
- 	// need a direct reference to the checker (avoids construction-order
- 	// circular dependency).
-```
-
-**File**: `internal/datacoord/externalrefresh/manager.go` (modified, +19/-19)
-```diff
-@@ -187,11 +187,11 @@ type Manager struct {
- 	wg        sync.WaitGroup
- 
- 	// notifiedJobs tracks jobs whose schema-update callback has already been
--	// delivered. It guards against concurrent invocations of handleJobFinished
--	// from the eager task path and the periodic checker tick — both paths read
--	// collection.Schema before calling schemaUpdater, so without this dedup
--	// they could both observe a stale snapshot (before the WAL broadcast
--	// propagates back into the DataCoord cache) and both broadcast.
-+	// delivered. It guards against repeated invocations of handleJobFinished:
-+	// each pass reads collection.Schema before calling schemaUpdater, so
-+	// without this dedup a later pass could observe a stale snapshot (before
-+	// the WAL broadcast propagates back into the DataCoord cache) and
-+	// broadcast again.
- 	// forgetJob on GC prevents unbounded growth.
- 	//
- 	// cleanedJobs is the same shape for the OTHER one-time side effect, the
-@@ -256,11 +256,11 @@ func NewExternalCollectionRefreshManager(
- 
- 	// Create internal components with shared refreshMeta. The checker owns
- 	// the per-job processing function that drives state aggregation, finish
--	// notification, timeout, and GC. Tasks wired by the inspector call the
--	// checker's per-job entry point synchronously when they reach a terminal
--	// state, so the schema-update callback fires before the task method
--	// returns. The checker still runs the same per-job function periodically
--	// as a safety net for missed events (e.g., after a DataCoord restart).
-+	// notification, timeout, and GC. Tasks wired by the inspector ask the
-+	// checker to process their job when they reach a terminal state, and the
-+	// schema-update callback runs on the checker goroutine. The checker still
-+	// runs the same per-job function periodically as a safety net for missed
-+	// events (e.g., after a DataCoord restart).
- 	// forgetJob releases the per-job dedup entries when the checker GC's
- 	// a job, preventing unbounded growth.
- 	m.inspector = newRefreshInspector(ctx, refreshMeta, scheduler, closeChan)
-@@ -581,13 +581,13 @@ func (m *Manager) publishRefreshJob(ctx context.Context, job *datapb.ExternalCol
- }
- 
- // wrapTask builds a scheduler-facing task wrapper around a persisted proto
--// task, wiring the processFinishedJob callback so terminal transitions drive
--// per-job processing synchronously. Single source of truth for task wiring;
-+// task, wiring the processFinishedJob callback so terminal transitions wake
-+// the checker for that job. Single source of truth for task wiring;
- // used by both createTasksForJob (initial submission) and the inspector
- // (reload/re-enqueue paths).
- func (m *Manager) wrapTask(t *datapb.ExternalCollectionRefreshTask) *refreshExternalCollectionTask {
- 	taskWrapper := newRefreshExternalCollectionTask(t, m.refreshMeta, m.mt, m.allocator)
--	taskWrapper.processFinishedJob = m.checker.processJobByID
-+	taskWrapper.processFinishedJob = m.checker.requestJobProcessing
- 	return taskWrapper
- }
- 
-@@ -619,12 +619,12 @@ func (m *Manager) Stop() {
- }
- 
- // handleJobFinished publishes the refreshed external source/spec for a job
--// whose segments are applied. It is called both eagerly (synchronously from
--// the task path via processJobByID) and from the periodic checker tick. The
-+// whose segments are applied. It runs on the checker goroutine, both for jobs
-+// the task path requested and from the periodic checker tick. The
- // notifiedJobs dedup map below admits at most ONE schemaUpdater call in
--// flight per jobID, and none at all once one has delivered: concurrent calls
--// from the two paths race on the mutex, the loser sees the jobID already
--// present and short-circuits. The source/spec equality check is a cheap
-+// flight per jobID, and none at all once one has delivered: a later call
-+// sees the jobID already present and short-circuits. The source/spec
-+// equality check is a cheap
- // secondary guard (e.g., for jobs that finished with the same schema as the
- // current collection).
- //
-@@ -643,7 +643,7 @@ func (m *Manager) handleJobFinished(ctx context.Context, job *datapb.ExternalCol
- 		return
- 	}
- 
--	// Exactly-once dedup across concurrent eager + periodic paths.
-+	// Exactly-once dedup across the requested and periodic passes.
- 	m.notifiedMu.Lock()
- 	if _, already := m.notifiedJobs[job.GetJobId()]; already {
- 		m.notifiedMu.Unlock()
-```
-
-**File**: `internal/datacoord/externalrefresh/manager_test.go` (modified, +67/-0)
-```diff
-@@ -52,6 +52,73 @@ import (
- 
- // ==================== Helper Functions for Manager Tests ====================
- 
-+// A refresh task reports its terminal state from the global task scheduler,
-+// while the job processing publishes the schema through DDL. That DDL can wait
-+// for a broadcast lock held by an ack callback which is itself waiting for a
-+// compaction that only the scheduler can finish, so the task path must return
-+// while the publish is still blocked.
-+func TestRefreshTaskTerminalStateDoesNotWaitForJobProcessing(t *testing.T) {
-+	paramtable.Init()
-+	protoTask := &datapb.ExternalCollectionRefreshTask{
-+		TaskId:         1001,
-+		JobId:          1,
-+		CollectionId:   100,
-+		NodeId:         1,
-+		State:          indexpb.JobState_JobStateInProgress,
-+		ExternalSource: "s3://bucket/path",
-+		ExternalSpec:   "iceberg",
-+	}
-+	job := &datapb.ExternalCollectionRefreshJob{
-+		JobId:          1,
-+		CollectionId:   100,
-+		State:          indexpb.JobState_JobStateInProgress,
-+		ExternalSource: "s3://bucket/path",
-+		ExternalSpec:   "iceberg",
-+	}
-+	refreshMeta := createTestRefreshMetaWithJobs(t, []*datapb.ExternalCollectionRefreshJob{job}, []*datapb.ExternalCollectionRefreshTask{protoTask})
-+	mgr := NewExternalCollectionRefreshManager(t.Context(), nil, nil, newStubScheduler(), &stubAllocator{nextID: 1000},
-+		refreshMeta, nil, nil, nil, nil, nil).(*Manager)
++ private:
++    std::string key_;
++};
 +
-+	publishing := make(chan struct{})
-+	release := make(chan struct{})
-+	var publishOnce, releaseOnce sync.Once
-+	unblock := func() { releaseOnce.Do(func() { close(release) }) }
-+	mgr.checker.applyJobInfo = nil
-+	mgr.checker.onJobFinished = func(context.Context, *datapb.ExternalCollectionRefreshJob) {
-+		publishOnce.Do(func() { close(publishing) })
-+		<-release
-+	}
++class ImportCipher : public milvus::test::PlannerCipherPlugin {
++ public:
++    using EncryptorResult =
++        std::pair<std::shared_ptr<milvus::storage::plugin::IEncryptor>,
++                  std::string>;
++    MOCK_METHOD(EncryptorResult,
++                GetEncryptorForKeyset,
++                (int64_t, int64_t, const std::string&),
++                (override));
++    MOCK_METHOD(std::shared_ptr<milvus::storage::plugin::IDecryptor>,
++                GetDecryptor,
++                (int64_t, int64_t, const std::string&),
++                (const, override));
++    MOCK_METHOD(std::shared_ptr<milvus::storage::plugin::IDecryptor>,
++                GetDecryptorForKeyset,
++                (int64_t, int64_t, const std::string&, const std::string&),
++                (const, override));
++};
 +
-+	checkerDone := make(chan struct{})
-+	go func() {
-+		defer close(checkerDone)
-+		mgr.checker.run()
-+	}()
-+	defer func() {
-+		unblock()
-+		mgr.Stop()
-+		<-checkerDone
-+	}()
-+
-+	returned := make(chan error, 1)
-+	go func() {
-+		returned <- mgr.wrapTask(protoTask).UpdateStateWithMeta(indexpb.JobState_JobStateFinished, "")
-+	}()
-+
-+	select {
-+	case err := <-returned:
-+		assert.NoError(t, err)
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("task path is blocked by the schema publish; the global task scheduler would stop")
-+	}
-+	select {
-+	case <-publishing:
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("checker did not process the job after the task reached a terminal state")
-+	}
-+	assert.Equal(t, indexpb.JobState_JobStateFinished, refreshMeta.GetJob(1).GetState())
++::testing::AssertionResult
++CheckStatus(CStatus status) {
++    if (status.error_code == 0) {
++        return ::testing::AssertionSuccess();
++    }
++    auto failure = ::testing::AssertionFailure() << status.error_msg;
++    free(const_cast<char*>(status.error_msg));
++    return failure;
 +}
 +
- func createTestRefreshMeta(t *testing.T) *ExternalCollectionRefreshMeta {
- 	catalog := &StubCatalog{}
- 	mt, err := NewExternalCollectionRefreshMeta(context.Background(), catalog)
++arrow::Result<int64_t>
++ReadImportFFIFile(const std::string& path,
++                  const std::shared_ptr<arrow::Schema>& schema,
++                  CPluginContext* source) {
++    const char* cols[] = {"int64"};
++    char fmt[] = "parquet", col[] = "int64";
++    char *paths[] = {const_cast<char*>(path.c_str())}, *needed[] = {col};
++    int64_t start = 0, end = 3;
++    LoonColumnGroups* groups = nullptr;
++    auto res = loon_column_groups_create(
++        cols, 1, fmt, paths, &start, &end, nullptr, 1, &groups);
++    auto free_res = folly::makeGuard([&] { loon_ffi_free_result(&res); });
++    if (!loon_ffi_is_success(&res)) {
++        return arrow::Status::Invalid("could not create column group");
++    }
++    auto free_groups =
++        folly::makeGuard([&] { loon_column_groups_destroy(groups); });
++    CStorageConfig config{};
++    config.storage_type = "local";
++    config.root_path = "/";
++    ArrowSchema ex
 ```
 
-**File**: `internal/datacoord/externalrefresh/task.go` (modified, +10/-15)
+**File**: `internal/core/src/segcore/packed_reader_c.cpp` (modified, +13/-20)
 ```diff
-@@ -50,13 +50,11 @@ type refreshExternalCollectionTask struct {
- 	refreshMeta *ExternalCollectionRefreshMeta
- 	mt          *meta.Meta
- 	allocator   allocator.Allocator
--	// processFinishedJob is the per-job entry point on the refresh checker.
--	// The task calls it synchronously after transitioning to a terminal state
--	// so the finished-callback (schema update + WAL broadcast) fires before
--	// the task method returns and progress polls observe a consistent state.
--	// The checker still runs the same logic on its periodic tick as a safety
--	// net for missed events. Set by the manager during task wrapping; nil in
--	// unit tests.
-+	// processFinishedJob tells the refresh checker that a task reached a
-+	// terminal state, so the job does not wait for the next periodic tick. It
-+	// must not block: the task methods run on the global task scheduler, and
-+	// the job processing publishes the schema through DDL. Set by the manager
-+	// during task wrapping; nil in unit tests.
- 	processFinishedJob func(jobID int64)
+@@ -59,17 +59,6 @@ ConvertLoonProperties(const LoonProperties* properties) {
+     return converted;
  }
  
-@@ -153,14 +151,11 @@ func (t *refreshExternalCollectionTask) UpdateStateWithMeta(state indexpb.JobSta
- 	}
- 	t.SetState(state, failReason)
+-void
+-UpdateCipherPluginIfNeeded(CPluginContext* c_plugin_context) {
+-    auto plugin_ptr =
+-        milvus::storage::PluginLoader::GetInstance().getCipherPlugin();
+-    if (plugin_ptr != nullptr && c_plugin_context != nullptr) {
+-        plugin_ptr->Update(c_plugin_context->ez_id,
+-                           c_plugin_context->collection_id,
+-                           std::string(c_plugin_context->key));
+-    }
+-}
+-
+ milvus_storage::ArrowFileSystemPtr
+ GetFsFromStorageConfig(const CStorageConfig& c_storage_config) {
+     return milvus::storage::InitArrowFileSystem(
+@@ -108,14 +97,15 @@ NewPackedReaderWithStorageConfig(char** paths,
+                 schema_result.status().ToString());
+         }
+         auto trueSchema = schema_result.ValueUnsafe();
+-        UpdateCipherPluginIfNeeded(c_plugin_context);
++        auto reader_properties =
++            milvus::storage::GetReaderProperties(c_plugin_context);
  
--	// When the task reaches a terminal state, synchronously drive per-job
--	// processing on the checker. processJob is the single aggregation point
--	// — it re-reads tasks, transitions job state, and fires the finish
--	// callback + schema update + WAL broadcast before this method returns.
--	// This guarantees that callers polling GetRefreshExternalCollectionProgress
--	// observe a consistent state: when the job appears Finished, the schema
--	// update has already been applied. The checker's periodic tick runs the
--	// same logic as a safety net for missed events (e.g., DataCoord restart).
-+	// When the task reaches a terminal state, ask the checker to process the
-+	// job. processJob is the single aggregation point — it re-reads tasks,
-+	// transitions job state, and fires the finish callback + schema update +
-+	// WAL broadcast on the checker goroutine. The checker's periodic tick runs
-+	// the same logic as a safety net for missed events (e.g., DataCoord restart).
- 	if state == indexpb.JobState_JobStateFinished || state == indexpb.JobState_JobStateFailed {
- 		if t.processFinishedJob != nil {
- 			t.processFinishedJob(t.GetJobId())
+         auto reader = std::make_unique<milvus_storage::PackedRecordBatchReader>(
+             trueFs,
+             truePaths,
+             trueSchema,
+             buffer_size,
+-            milvus::storage::GetReaderProperties(),
++            reader_properties,
+             milvus::storage::GetArrowReaderProperties(eager_prebuffer));
+         *c_packed_reader = reader.release();
+         return milvus::SuccessCStatus();
+@@ -161,14 +151,15 @@ NewPackedReaderWithProperties(char** paths,
+                 schema_result.status().ToString());
+         }
+         auto trueSchema = schema_result.ValueUnsafe();
+-        UpdateCipherPluginIfNeeded(c_plugin_context);
++        auto reader_properties =
++            milvus::storage::GetReaderProperties(c_plugin_context);
+ 
+         auto reader = std::make_unique<milvus_storage::PackedRecordBatchReader>(
+             trueFs,
+             truePaths,
+             trueSchema,
+             buffer_size,
+-            milvus::storage::GetReaderProperties(),
++            reader_properties,
+             milvus::storage::GetArrowReaderProperties(eager_prebuffer));
+         *c_packed_reader = reader.release();
+         return milvus::SuccessCStatus();
+@@ -205,14 +196,15 @@ NewPackedReader(char** paths,
+         }
+         auto trueSchema = schema_result.ValueUnsafe();
+ 
+-        UpdateCipherPluginIfNeeded(c_plugin_context);
++        auto reader_properties =
++            milvus::storage::GetReaderProperties(c_plugin_context);
+ 
+         auto reader = std::make_unique<milvus_storage::PackedRecordBatchReader>(
+             trueFs,
+             truePaths,
+             trueSchema,
+             buffer_size,
+-            milvus::storage::GetReaderProperties(),
++            reader_properties,
+             milvus::storage::GetArrowReaderProperties(eager_prebuffer));
+         *c_packed_reader = reader.release();
+         return milvus::SuccessCStatus();
+@@ -289,14 +281,15 @@ GetPackedFileFieldIDs(char** paths,
+                 milvus::ErrorCode::FileReadFailed,
+                 "[StorageV2] Failed to get filesystem");
+         }
+-        UpdateCipherPluginIfNeeded(c_plugin_context);
++        auto reader_properties =
++            milvus::storage::GetReaderProperties(c_plugin_context);
+ 
+         std::vector<int64_t> ids;
+         std::vector<int64_t> counts;
+         counts.reserve(num_paths);
+         for (int64_t i = 0; i < num_paths; ++i) {
+-            auto file_ids =
+-                milvus::storage::GetPackedFileColumnFieldIDs(fs, paths[i]);
++            auto file_ids = milvus::storage::GetPackedFileColumnFieldIDs(
++                fs, paths[i], reader_properties);
+             ids.insert(ids.end(), file_ids.begin(), file_ids.end());
+             counts.push_back(static_cast<int64_t>(file_ids.size()));
+         }
 ```
 
-**File**: `internal/datacoord/externalrefresh/task_test.go` (modified, +6/-6)
+**File**: `internal/core/src/segcore/packed_writer_c.cpp` (modified, +6/-27)
 ```diff
-@@ -314,11 +314,11 @@ func TestRefreshExternalCollectionTask_UpdateStateWithMeta(t *testing.T) {
- 		assert.Error(t, err)
- 	})
+@@ -90,21 +90,11 @@ NewPackedWriterWithStorageConfig(struct ArrowSchema* schema,
+             *static_cast<std::vector<std::vector<int>>*>(column_splits);
  
--	// Eager synchronous contract: when the task transitions to a terminal
--	// state, processFinishedJob must fire BEFORE UpdateStateWithMeta returns,
--	// with the correct jobID. This guarantees callers polling progress see a
--	// consistent state (schema update has already been applied).
--	t.Run("terminal_finished_fires_process_finished_job_synchronously", func(t *testing.T) {
-+	// When the task transitions to a terminal state, processFinishedJob must
-+	// fire with the correct jobID, so the checker processes the job without
-+	// waiting for its periodic tick. The callback itself must not block; see
-+	// TestRefreshTaskTerminalStateDoesNotWaitForJobProcessing.
-+	t.Run("terminal_finished_fires_process_finished_job", func(t *testing.T) {
- 		task, refreshMeta := createTestRefreshTaskWithStubs(t, 1001, 42, 100)
- 		err := refreshMeta.AddTask(task.ExternalCollectionRefreshTask)
- 		assert.NoError(t, err)
-@@ -333,7 +333,7 @@ func TestRefreshExternalCollectionTask_UpdateStateWithMeta(t *testing.T) {
- 		err = task.UpdateStateWithMeta(indexpb.JobState_JobStateFinished, "")
- 		assert.NoError(t, err)
+         parquet::WriterProperties::Builder builder;
+-        auto plugin_ptr =
+-            milvus::storage::PluginLoader::GetInstance().getCipherPlugin();
+         if (c_plugin_context != nullptr) {
+-            AssertInfo(plugin_ptr != nullptr, "failed to get cipher plugin");
+-            plugin_ptr->Update(c_plugin_context->ez_id,
+-                               c_plugin_context->collection_id,
+-                               std::string(c_plugin_context->key));
+-            auto got = plugin_ptr->GetEncryptor(
+-                c_plugin_context->ez_id, c_plugin_context->collection_id);
++            auto [key, metadata] =
++                milvus::storage::GetWriterEncryptionParams(c_plugin_context);
+             parquet::FileEncryptionProperties::Builder file_encryption_builder(
+-                got.first->GetKey());
+-            auto metadata = milvus::storage::EncodeKeyMetadata(
+-                c_plugin_context->ez_id,
+-                c_plugin_context->collection_id,
+-                got.second);
++                key);
  
--		// Callback fired exactly once, with correct jobID, before return.
-+		// Callback fired exactly once, with correct jobID.
- 		assert.Equal(t, 1, callbackCount, "processFinishedJob must fire exactly once")
- 		assert.Equal(t, int64(42), callbackJobID, "processFinishedJob must receive the task's jobID")
- 	})
+             builder.encryption(
+                 file_encryption_builder.footer_key_metadata(metadata)
+@@ -173,22 +163,11 @@ NewPackedWriter(struct ArrowSchema* schema,
+             *static_cast<std::vector<std::vector<int>>*>(column_splits);
+ 
+         parquet::WriterProperties::Builder builder;
+-        auto plugin_ptr =
+-            milvus::storage::PluginLoader::GetInstance().getCipherPlugin();
+         if (c_plugin_context != nullptr) {
+-            AssertInfo(plugin_ptr != nullptr, "failed to get cipher plugin");
+-            plugin_ptr->Update(c_plugin_context->ez_id,
+-                               c_plugin_context->collection_id,
+-                               std::string(c_plugin_context->key));
+-
+-            auto got = plugin_ptr->GetEncryptor(
+-                c_plugin_context->ez_id, c_plugin_context->collection_id);
++            auto [key, metadata] =
++                milvus::storage::GetWriterEncryptionParams(c_plugin_context);
+             parquet::FileEncryptionProperties::Builder file_encryption_builder(
+-                got.first->GetKey());
+-            auto metadata = milvus::storage::EncodeKeyMetadata(
+-                c_plugin_context->ez_id,
+-                c_plugin_context->collection_id,
+-                got.second);
++                key);
+             builder.encryption(
+                 file_encryption_builder.footer_key_metadata(metadata)
+                     ->algorithm(parquet::ParquetCipher::AES_GCM_V1)
+```
+
+**File**: `internal/core/src/storage/AsyncIndexEntryReaderTest.cpp` (modified, +15/-0)
+```diff
+@@ -234,6 +234,21 @@ class MockCipherPlugin : public plugin::ICipherPlugin {
+     GetDecryptor(int64_t, int64_t, const std::string&) const override {
+         return std::make_shared<MockDecryptor>();
+     }
++
++    std::pair<std::shared_ptr<plugin::IEncryptor>, std::string>
++    GetEncryptorForKeyset(int64_t ez_id,
++                          int64_t coll_id,
++                          const std::string&) override {
++        return GetEncryptor(ez_id, coll_id);
++    }
++
++    std::shared_ptr<plugin::IDecryptor>
++    GetDecryptorForKeyset(int64_t ez_id,
++                          int64_t coll_id,
++                          const std::string&,
++                          const std::string& safe_key) const override {
++        return GetDecryptor(ez_id, coll_id, safe_key);
++    }
+ };
+ 
+ class RecordingInputStream : public milvus::InputStream {
+```
+
+**File**: `internal/core/src/storage/IndexEntryWriterTest.cpp` (modified, +30/-0)
+```diff
+@@ -201,6 +201,21 @@ class MockCipherPlugin : public plugin::ICipherPlugin {
+         return std::make_shared<MockDecryptor>(static_cast<uint8_t>(edek[0]));
+     }
+ 
++    std::pair<std::shared_ptr<plugin::IEncryptor>, std::string>
++    GetEncryptorForKeyset(int64_t ez_id,
++                          int64_t coll_id,
++                          const std::string&) override {
++        return GetEncryptor(ez_id, coll_id);
++    }
++
++    std::shared_ptr<plugin::IDecryptor>
++    GetDecryptorForKeyset(int64_t ez_id,
++                          int64_t coll_id,
++                          const std::string&,
++                          const std::string& edek) const override {
++        return GetDecryptor(ez_id, coll_id, edek);
++    }
++
+  private:
+     mutable std::atomic<uint32_t> next_key_{0};
+ };
+@@ -248,6 +263,21 @@ class ExpandingMockCipherPlugin : public plugin::ICipherPlugin {
+     GetDecryptor(int64_t, int64_t, const std::string&) const override {
+         return nullptr;
+     }
++
++    std::pair<std::shared_ptr<plugin::IEncryptor>, std::string>
++    GetEncryptorForKeyset(int64_t ez_id,
++                          int64_t coll_id,
++                          const std::string&) override {
++        return GetEncryptor(ez_id, coll_id);
++    }
++
++    std::shared_ptr<plugin::IDecryptor>
++    GetDecryptorForKeyset(int64_t ez_id,
++                          int64_t coll_id,
++                          const std::string&,
++                          const std::string& safe_key) const override {
++        return GetDecryptor(ez_id, coll_id, safe_key);
++    }
+ };
+ 
+ class DelayedFailingInputStream : public milvus::InputStream {
+```
+
+**File**: `internal/core/src/storage/KeyRetriever.cpp` (modified, +80/-22)
+```diff
+@@ -5,46 +5,106 @@
+ #include <exception>
+ #include <mutex>
+ 
+-#include "PluginInterface.h"
+ #include "arrow/io/caching.h"
+ #include "common/EasyAssert.h"
+ #include "fmt/format.h"
+ #include "glog/logging.h"
+ #include "log/Log.h"
+ #include "parquet/properties.h"
+ #include "storage/PluginLoader.h"
++#include "storage/plugin/PluginInterface.h"
+ 
+ namespace milvus::storage {
+ namespace {
+ std::mutex arrow_reader_properties_mutex;
+ parquet::ArrowReaderProperties arrow_reader_properties =
+     parquet::default_arrow_reader_properties();
++
+ }  // namespace
+ 
++std::pair<std::string, std::string>
++GetWriterEncryptionParams(const CPluginContext* context) {
++    if (context == nullptr) {
++        ThrowInfo(ErrorCode::InvalidParameter, "c_plugin_context is nullptr");
++    }
++    if (!context->key || !*context->key) {
++        ThrowInfo(ErrorCode::InvalidParameter, "missing writer keyset");
++    }
++    auto plugin = PluginLoader::GetInstance().getCipherPlugin();
++    if (!plugin) {
++        ThrowInfo(ErrorCode::Unsupported, "missing cipher plugin");
++    }
++    auto result = plugin->GetEncryptorForKeyset(
++        context->ez_id, context->collection_id, context->key);
++    if (!result.first) {
++        ThrowInfo(ErrorCode::InvalidParameter,
++                  "cipher plugin returned no encryptor");
++    }
++    auto key = result.first->GetKey();
++    if ((key.size() != 16 && key.size() != 24 && key.size() != 32) ||
++        result.second.empty() ||
++        result.second.find('\0') != std::string::npos) {
++        ThrowInfo(ErrorCode::InvalidParameter,
++                  "cipher plugin returned unusable encryption parameters");
++    }
++    return {
++        std::move(key),
++        EncodeKeyMetadata(
++            context->ez_id, context->collection_id, std::move(result.second))};
++}
++
++KeyRetriever::KeyRetriever(const CPluginContext* context) {
++    if (context == nullptr) {
++        return;
++    }
++    if (!context->key || !*context->key) {
++        ThrowInfo(ErrorCode::InvalidParameter, "missing reader keyset");
++    }
++    auto cipher = PluginLoader::GetInstance().getCipherPlugin();
++    if (!cipher) {
++        ThrowInfo(ErrorCode::Unsupported, "missing cipher plugin");
++    }
++    has_keyset_ = true;
++    bound_ez_id_ = context->ez_id;
++    bound_keyset_ = context->key;
++}
++
+ std::string
+ KeyRetriever::GetKey(const std::string& key_metadata) {
++    auto context = DecodeKeyMetadata(key_metadata);
++    if (!context) {
++        ThrowInfo(ErrorCode::DataFormatBroken, "invalid encryption metadata");
++    }
+     auto plugin = PluginLoader::GetInstance().getCipherPlugin();
+     AssertInfo(plugin != nullptr, "cipher plugin not found");
+-    auto context = DecodeKeyMetadata(key_metadata);
+-    if (!(context != nullptr)) {
+-        ThrowInfo(ErrorCode::DataFormatBroken,
+-                  "invalid key metadata: {}",
+-                  key_metadata);
++    if (has_keyset_ && context->ez_id != bound_ez_id_) {
++        ThrowInfo(ErrorCode::InvalidParameter,
++                  "file encryption zone {} does not match bound keyset zone {}",
++                  context->ez_id,
++                  bound_ez_id_);
++    }
++    auto decryptor =
++        has_keyset_ ? plugin->GetDecryptorForKeyset(context->ez_id,
++                                                    context->collection_id,
++                                                    bound_keyset_,
++                                                    std::string(context->key))
++                    : plugin->GetDecryptor(context->ez_id,
++                                           context->collection_id,
++                                           std::string(context->key));
++    if (!decryptor) {
++        ThrowInfo(ErrorCode::Unsupported,
++                  "cipher plugin returned no decryptor");
+     }
+-    auto decryptor = plugin->GetDecryptor(
+-        context->ez_id, context->collection_id, std::string(context->key));
+     return decryptor->GetKey();
+ }
+ 
+ parquet::ReaderProperties
+-GetReaderProperties() {
++GetReaderProperties(const CPluginContext* context) {
+     parquet::ReaderProperties reader_properties =
+         parquet::default_reader_properties();
+-    std::shared_ptr<milvus::storage::KeyRetriever> key_retriever =
+-        std::make_shared<milvus::storage::KeyRetriever>();
+     parquet::FileDecryptionProperties::Builder builder;
+     reader_properties.file_decryption_properties(
+-        builder.key_retriever(key_retriever)
++        builder.key_retriever(std::make_shared<KeyRetriever>(context))
+             ->plaintext_files_allowed()
+             ->build());
+     return reader_properties;
+@@ -101,6 +161,11 @@ EncodeKeyMetadata(int64_t ez_id, int64_t collection_id, std::string key) {
+ 
+ std::shared_ptr<CPluginContext>
+ DecodeKeyMetadata(const std::string& key_metadata) {
++    // Keep the wrapped key alive for as long as its C context is used.
++    struct OwnedContext : CPluginContext {
++        std::string wrapped_key;
++    };
++    auto context = std::make_shared<OwnedContext>
+```
+
+**File**: `internal/core/src/storage/KeyRetriever.h` (modified, +17/-1)
+```diff
+@@ -11,6 +11,10 @@
+ 
+ #pragma once
+ 
++#include <cstdint>
++#include <string>
++#include <utility>
++
+ #include "common/type_c.h"
+ #include "parquet/encryption/encryption.h"
+ #include "parquet/properties.h"
+@@ -19,12 +23,24 @@ namespace milvus::storage {
+ 
+ class KeyRetriever : public parquet::DecryptionKeyRetriever {
+  public:
++    explicit KeyRetriever(const CPluginContext* context = nullptr);
++
+     std::string
+     GetKey(const std::string& key_metadata) override;
++
++ private:
++    bool has_keyset_{false};
++    int64_t bound_ez_id_{0};
++    std::string bound_keyset_;
+ };
+ 
++// Raw Parquet DEK and footer metadata. Import writers request a fresh DEK
++// from the supplied target keyset without changing the ordinary primary.
++std::pair<std::string, std::string>
++GetWriterEncryptionParams(const CPluginContext* context);
++
+ parquet::ReaderProperties
+-GetReaderProperties();
++GetReaderProperties(const CPluginContext* context = nullptr);
+ 
+ parquet::ArrowReaderProperties
+ GetArrowReaderProperties();
+```
+
+**File**: `internal/core/src/storage/Util.cpp` (modified, +9/-1)
+```diff
+@@ -3163,9 +3163,17 @@ GetFieldIDList(FieldId column_group_id,
+ std::vector<int64_t>
+ GetPackedFileColumnFieldIDs(const milvus_storage::ArrowFileSystemPtr& fs,
+                             const std::string& filepath) {
++    return GetPackedFileColumnFieldIDs(fs, filepath, GetReaderProperties());
++}
++
++std::vector<int64_t>
++GetPackedFileColumnFieldIDs(
++    const milvus_storage::ArrowFileSystemPtr& fs,
++    const std::string& filepath,
++    const parquet::ReaderProperties& reader_properties) {
+     // Opening the reader reads the footer only; no column data is fetched.
+     auto reader_result = milvus_storage::MakeArrowFileReader(
+-        *fs, filepath, GetReaderProperties(), GetArrowReaderProperties());
++        *fs, filepath, reader_properties, GetArrowReaderProperties());
+     if (!reader_result.ok()) {
+         // Keep the classification the filesystem attached (a transient
+         // storage failure stays retriable, a missing object stays permanent).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55695** (2026-11-19): fix: restore the original QuerySlot protocol (@somfornot)
-- **PR #55694** (2026-11-19): test: fix exact-distance controls in Struct Array range search (@zhuwenxing)
-- **PR #55682** (2026-11-18): enhance: release cold collections under QueryNode memory pressure (@sijie-ni-0214)
-- **PR #55679** (2026-11-19): test: [cp3.0] Cover nullable struct-array DISKANN searches (@yanliang567)
-- **PR #55676** (2026-11-18): test: [3.0] fix depguard violation in FMINDEX e2e test (@huanghaoyuanhhy)
-- **PR #55675** (2026-11-19): enhance: [GoSDK] add DQL cluster session routing (@congqixia)
+- **PR #56275** (2026-12-01): fix: [3.0] reload segment version before retrying CAS in IncreaseVersion (#55253) (@congqixia)
+- **PR #56261** (2026-12-02): enhance: remove duplicate validateLoadFieldsList (@congqixia)
+- **PR #56259** (2026-12-02): enhance: [3.0] include milvus-common via FetchContent (@yhmo)
+- **PR #56258** (2026-12-01): fix: avoid copying sparse rows when writing disk index raw data (@chasingegg)
+- **PR #56244** (2026-12-01): fix: resume recovery for a dropped legacy vchannel (@congqixia)
+- **PR #56243** (2026-12-01): test: Set the local time tick in the WAL switchover replay test (@sijie-ni-0214)
 
 ---
 
@@ -2449,40 +3086,79 @@ it no longer stops the scheduler.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. enhance: release cold collections under QueryNode memory pressure
+## X. retry etcd availability failures during component startup
 
 **RULE**:
-When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/roles/roles.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c51197b`: enhance: release cold collections under QueryNode memory pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8193ba35`: retry etcd availability failures during component startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/roles/roles.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    enabled: false # whether QueryCoord releases collections after the configured time to idle (TTI) or under Worker QN memory pressure; effective only when proxy.enableAutoLoad is true
-    ttiSeconds: 3600
-    checkIntervalSeconds: 10
-    releaseConcurrency: 16 # maximum concurrent automatic collection releases per scan; runtime updates take effect on the next scan
-    lruHighWatermarkPercentage: 85 # Worker QueryNode pool anonymous resident memory percentage that starts collection LRU release; takes effect on the next scan
-    lruLowWatermarkPercentage: 80 # Worker QueryNode pool anonymous resident memory percentage that stops selecting collection LRU releases; must be below the high watermark
-    lruMaxEvictionsPerScan: 64 # maximum collection LRU releases selected per scan, independent of releaseConcurrency
+func runComponent[T component](ctx context.Context, shutdown <-chan struct{},
+	// A creator may still be waiting for etcd. Let the readiness wait cancel
+	// incomplete startup even if the synchronous preparation has not returned.
+	select {
+	case <-sign:
+	case <-shutdown:
+	}
+	return runComponent(ctx, mr.closed, localMsg, components.NewProxy, metrics.RegisterProxy)
+	return runComponent(ctx, mr.closed, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
+	return runComponent(ctx, mr.closed, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
+	return runComponent(ctx, mr.closed, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
+	return runComponent(ctx, mr.closed, localMsg, components.NewDataNode, metrics.RegisterDataNode)
+	return runComponent(ctx, mr.closed, localMsg, components.NewCDC, metrics.RegisterCDC)
+			if len(futures) > 0 && lo.EveryBy(futures, (*conc.Future[component]).Done) {
+				// All roles finished before we observed shutdown. Collect their
+				// results with the component context intact for ordered Stop.
+				selectCases[0].Chan = reflect.Value{}
+				continue
+			}
+		role := roles[index-1]
+		component, err := futures[index-1].Await()
+	
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    enabled: false # whether QueryCoord releases collections after an idle TTL; effective only when proxy.enableAutoLoad is true
-    idleTTLSeconds: 600
-    checkIntervalSeconds: 30
-    releaseConcurrency: 16 # maximum concurrent automatic collection releases in one scan; changes apply to the next release batch
+func runComponent[T component](ctx context.Context,
+	<-sign
+	return runComponent(ctx, localMsg, components.NewProxy, metrics.RegisterProxy)
+	return runComponent(ctx, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
+	return runComponent(ctx, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
+	return runComponent(ctx, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
+	return runComponent(ctx, localMsg, components.NewDataNode, metrics.RegisterDataNode)
+	return runComponent(ctx, localMsg, components.NewCDC, metrics.RegisterCDC)
+	readyCount := 0
+		} else {
+			role := roles[index-1]
+			component, err := futures[index-1].Await()
+			readyCount++
+			if err != nil {
+				mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
+				cancel()
+				return nil, err
+			} else {
+				componentMap[role] = &stopOnceComponent{component: component}
+				mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
+			}
+		selectCases[index] = reflect.SelectCase{
+			Dir:  reflect.SelectRecv,
+			Chan: reflect.ValueOf(nil),
+		if readyCount == len(componentFutureMap) {
+			break
+	return componentMap, nil
+fu
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c51197b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8193ba35` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

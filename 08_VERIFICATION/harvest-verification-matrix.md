@@ -15277,3 +15277,6 @@
 | `CYCLE-20261202-473N` | `2026-12-02T06:35:03.539Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`80bc0009...`) |
 | `CYCLE-20261202-4CGP` | `2026-12-02T06:35:10.489Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11721` | Yes (`1cf5fb5a...`) |
 | `CYCLE-20261202-4I81` | `2026-12-02T06:35:17.953Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11722` | Yes (`61081b89...`) |
+| `CYCLE-20261202-GI87` | `2026-12-02T06:44:37.831Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`3fb7844a...`) |
+| `CYCLE-20261202-GNN8` | `2026-12-02T06:44:44.852Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11723` | Yes (`894781fd...`) |
+| `CYCLE-20261202-GUON` | `2026-12-02T06:44:53.975Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11724` | Yes (`27ff8ee6...`) |

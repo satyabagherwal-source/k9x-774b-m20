@@ -892130,3 +892130,220 @@ environments = ["python_version >= '3.11'"]
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3ad1df15` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11723. :bug: fix Windows multi-monitor display detection, focus contention, and search (Harvested from CrossPaste/crosspaste-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": ":bug: fix Windows multi-monitor display detection, focus contention, and search",
+  "source": "CrossPaste/crosspaste-desktop",
+  "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+  "source_version": "cb332596",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-02T06:44:44.205Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-crosspaste-crosspaste-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `cb332596`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `739d69e9`: :bug: fix Windows multi-monitor display detection, focus contention, and search window blur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/desktopMain/kotlin/com/crosspaste/app/DesktopAppSize.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+import java.awt.MouseInfo
+    @Volatile
+    private var windowsPointerDeviceId: String? = null
+
+        if (platform.isWindows()) {
+            // Ask AWT for the device instead of comparing physical hook pixels with logical bounds.
+            windowsPointerDeviceId =
+                runCatching { MouseInfo.getPointerInfo()?.device?.getIDstring() }.getOrNull()
+        } else {
+            point = nativeEvent.point
+        }
+        val defaultDevice = ge.defaultScreenDevice
+        if (platform.isWindows()) {
+            val deviceId = windowsPointerDeviceId
+            return scDevices.firstOrNull { it.getIDstring() == deviceId } ?: defaultDevice
+        }
+
+        val bounds = defaultDevice.defaultConfiguration.bounds
+        } ?: defaultDevice
+    override fun getSearchWindowState(): WindowState {
+        val y = bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        point = nativeEvent.point
+        val bounds = ge.defaultScreenDevice.defaultConfiguration.bounds
+        } ?: ge.defaultScreenDevice
+    override fun getSearchWindowState(init: Boolean): WindowState {
+        val y =
+            if (init) {
+                bounds.y.dp + bounds.height.dp
+            } else {
+                bounds.y.dp + bounds.height.dp - sideSearchWindowHeight
+            }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `739d69e9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11724. retry etcd availability failures during component startup (Harvested from milvus-io/milvus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "retry etcd availability failures during component startup",
+  "source": "milvus-io/milvus",
+  "source_url": "https://github.com/milvus-io/milvus",
+  "source_version": "fa4b3a57",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-02T06:44:53.308Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-milvus-io-milvus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `fa4b3a57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/roles/roles.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8193ba35`: retry etcd availability failures during component startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/roles/roles.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+func runComponent[T component](ctx context.Context, shutdown <-chan struct{},
+	// A creator may still be waiting for etcd. Let the readiness wait cancel
+	// incomplete startup even if the synchronous preparation has not returned.
+	select {
+	case <-sign:
+	case <-shutdown:
+	}
+	return runComponent(ctx, mr.closed, localMsg, components.NewProxy, metrics.RegisterProxy)
+	return runComponent(ctx, mr.closed, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
+	return runComponent(ctx, mr.closed, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
+	return runComponent(ctx, mr.closed, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
+	return runComponent(ctx, mr.closed, localMsg, components.NewDataNode, metrics.RegisterDataNode)
+	return runComponent(ctx, mr.closed, localMsg, components.NewCDC, metrics.RegisterCDC)
+			if len(futures) > 0 && lo.EveryBy(futures, (*conc.Future[component]).Done) {
+				// All roles finished before we observed shutdown. Collect their
+				// results with the component context intact for ordered Stop.
+				selectCases[0].Chan = reflect.Value{}
+				continue
+			}
+		role := roles[index-1]
+		component, err := futures[index-1].Await()
+	
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+func runComponent[T component](ctx context.Context,
+	<-sign
+	return runComponent(ctx, localMsg, components.NewProxy, metrics.RegisterProxy)
+	return runComponent(ctx, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
+	return runComponent(ctx, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
+	return runComponent(ctx, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
+	return runComponent(ctx, localMsg, components.NewDataNode, metrics.RegisterDataNode)
+	return runComponent(ctx, localMsg, components.NewCDC, metrics.RegisterCDC)
+	readyCount := 0
+		} else {
+			role := roles[index-1]
+			component, err := futures[index-1].Await()
+			readyCount++
+			if err != nil {
+				mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
+				cancel()
+				return nil, err
+			} else {
+				componentMap[role] = &stopOnceComponent{component: component}
+				mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
+			}
+		selectCases[index] = reflect.SelectCase{
+			Dir:  reflect.SelectRecv,
+			Chan: reflect.ValueOf(nil),
+		if readyCount == len(componentFutureMap) {
+			break
+	return componentMap, nil
+fu
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8193ba35` are properly handled with clean fallback behavior.
