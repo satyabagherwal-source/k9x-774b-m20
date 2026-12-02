@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "df109532",
+  "source_version": "c6e97077",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T16:21:39.554Z",
+  "timestamp": "2026-12-02T02:28:43.935Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `df109532`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T16:21:39.554Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `c6e97077`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T02:28:43.935Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T16:21:38.024Z  
+> **Harvest Timestamp**: 2026-12-02T02:28:42.245Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17126 stars
+- **Stars / Engagement**: 17132 stars
 
 ---
 
@@ -781,17 +781,14 @@ func githubMatch(secret string, r *http.Request) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17664** (2026-11-27): **chore(deps): update module k8s.io/kubectl to v0.37.3 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [k8s.io/kubectl](https://redirect.github.com/kubernetes/kubectl) | `v0.35.4` → `v0.37.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fkubectl/v0.37.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fkubectl/v0.37.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/k8s.io%2fkubectl/v0.35.4/v0.37.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/k8s.io%2fkubectl/v0.35.4/v0.37.3?slim=true) |  ---  ### Release Notes  <details> <summary>kubernetes/kubectl (k8s.io/kubectl)</summary>  ### [`v0.37.3`](https://redirect.github.com/kubernetes/kubectl/compare/v0.37.2...v0.37.3)  [Compare Source](https://redirect.github.com/kubernetes/kubectl/compare/v0.37.2...v0.37.3)  ### [`v0.37.2`](https://redirect.github.com/kubernetes/kubectl/compare/v0.37.1...v0.37.2)  [Compare Source](https://redirect.github.com/kubernetes/kubectl/compare/v0.37.1...v0.37.2)  ### [`v0.37.1`](https://redirect.github.com/kubernetes/kubectl/compare/v0.37.0...v0.37.1)  [Compare Source](https://redirect.github.com/kubernetes/kubectl/compare/v0.37.0...v0.37.1)  ### [`v0.37.0`](h
-  **Post-Mortem & Fix Analysis**:
-  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 13 additional dependencies were updated   Details:   | **Package**                            | **Change**                                         | | :------------------------------------- | :------------------------------------------------- | | `k8s.io/api`                           | `v0.35.4` -> `v0.37.3`                             | | `k8s.io/apimachinery`                  | `v0.35.4` -> `v0.37.3`                             | | `k8s.io/cli-runtime`                   | `v0.35.4` -> `v0.37.3`                             | | `k8s.io/client-go`                     | `v0.35.4` -> `v0.37.3`                             | | `github.com/fxamacker/cbor/v2`         | `v2.9.0` -> `v2.9.1`                               | | `github.com/sergi/go-diff`             | `v1.3.2-0.202308022
-  > ### Renovate Ignore Notification  Because you closed this PR without merging, Renovate will ignore this update (`v0.37.3`). You will get a PR once a newer version is released. To ignore this dependency forever, add it to the `ignoreDeps` array of your Renovate config.  If you accidentally closed this PR, or if you changed your mind: rename this PR to get a fresh replacement PR.
+- **Issue #17726** (2026-12-01): **fix(sqldb): keep in-use session open across reconnect (cherry-pick #17379 for 4.1)**
+  *Symptoms*: Cherry-picked fix(sqldb): keep in-use session open across reconnect (#17379)  Signed-off-by: Santhi Prakash <b.santhiprakash@gmail.com>
 
-- **Issue #17663** (2026-11-27): **chore(deps): update module k8s.io/client-go to v0.37.3 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [k8s.io/client-go](https://redirect.github.com/kubernetes/client-go) | `v0.35.4` → `v0.37.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fclient-go/v0.37.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fclient-go/v0.37.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/k8s.io%2fclient-go/v0.35.4/v0.37.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/k8s.io%2fclient-go/v0.35.4/v0.37.3?slim=true) |  ---  ### Release Notes  <details> <summary>kubernetes/client-go (k8s.io/client-go)</summary>  ### [`v0.37.3`](https://redirect.github.com/kubernetes/client-go/compare/v0.37.2...v0.37.3)  [Compare Source](https://redirect.github.com/kubernetes/client-go/compare/v0.37.2...v0.37.3)  ### [`v0.37.2`](https://redirect.github.com/kubernetes/client-go/compare/v0.37.1...v0.37.2)  [Compare Source](https://redirect.github.com/kubernetes/client-go/compare/v0.37.1...v0.37.2)  ### [`v0.37.1`](https://redirect.github.com/kubernetes/client-go/compare/v0.37.0...v0.37.1)  [Compare Source](https://redirect.github.com/kubernetes/client-go/compare/v0.37.0..
+- **Issue #17725** (2026-12-01): **chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.33.24 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/aws/aws-sdk-go-v2/config](https://redirect.github.com/aws/aws-sdk-go-v2) | `v1.33.23` → `v1.33.24` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.24?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.24?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.23/v1.33.24?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.23/v1.33.24?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [rep
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ Artifact update problem  Renovate failed to update an artifact related to this branch. You probably do not want to merge this PR as-is.  ♻ Renovate will retry this branch, including artifacts, only when one of the following happens:   - any of the package files in this branch needs updating, or   - the branch becomes conflicted, or  - you click the rebase/retry checkbox if found above, or  - you rename this PR's title to start with "rebase!" to trigger it manually  The artifact failure details are included below:  ##### File name: go.sum  ``` go: downloading github.com/stretchr/testify v1.12.1 go: downloading k8s.io/client-go v0.37.3 go: downloading github.com/argoproj/argo-events v1.9.11 go: downloading github.com/argoproj/pkg v0.13.7-0.20250123033407-65f2d4777bfd go: downloading github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c go: downloading github.com/spf13/cobra v1.10.2 go: downloading github.com/spf13/pflag v1.1.0 go: downloading github.com/spf13/viper v1.21.0 go:
-  > ### Renovate Ignore Notification  Because you closed this PR without merging, Renovate will ignore this update (`v0.37.3`). You will get a PR once a newer version is released. To ignore this dependency forever, add it to the `ignoreDeps` array of your Renovate config.  If you accidentally closed this PR, or if you changed your mind: rename this PR to get a fresh replacement PR.
+  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 11 additional dependencies were updated   Details:   | **Package**                                                   | **Change**               | | :------------------------------------------------------------ | :----------------------- | | `github.com/aws/aws-sdk-go-v2/credentials`                    | `v1.21.5` -> `v1.21.6`   | | `github.com/aws/aws-sdk-go-v2/service/sts`                    | `v1.53.2` -> `v1.53.3`   | | `github.com/aws/aws-sdk-go-v2`                                | `v1.48.2` -> `v1.49.0`   | | `github.com/aws/aws-sdk-go-v2/feature/ec2/imds`               | `v1.20.11` -> `v1.20.12` | | `github.com/aws/aws-sdk-go-v2/internal/configsources`         | `v1.5.14` -> `v1.5.15`   | | `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2`          | `v2.8.14` -> `v2.
+  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17725?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 61.79%. Comparing base ([`2f4d602`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/2f4d602aa91d2e2e5a542976d64056b5f5048f8d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`8673869`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/86738697e3a976edece33192860cdb53a47bf44f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff     
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -808,540 +805,567 @@ func githubMatch(secret string, r *http.Request) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23272afe` (2026-11-27)
-**Commit Message**: fix(controller): avoid retry backoff for normal pod cleanup events (#17552)
+### Incident Patch 1: `978fa92c` (2026-12-01)
+**Commit Message**: fix(sqldb): keep in-use session open across reconnect (#17379)
 
-Signed-off-by: hairuiyang <[REDACTED_EMAIL]>
+Signed-off-by: Santhi Prakash <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/pod/controller.go` (modified, +6/-0)
+**File**: `util/sqldb/session.go` (modified, +90/-28)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"context"
- 	"fmt"
+@@ -10,6 +10,7 @@ import (
+ 	"net"
  	"strings"
-+	"sync"
- 	"time"
- 
- 	apiv1 "k8s.io/api/core/v1"
-@@ -55,6 +56,11 @@ type Controller struct {
- 	callBack      podEventCallback
- 	log           logging.Logger
- 	restConfig    *rest.Config
-+
-+	// cleanupMu protects cleanup requests and their workqueue entries.
-+	cleanupMu       sync.Mutex
-+	cleanupRequests map[string]*podCleanupRequest
-+	cleanupSequence uint64
- }
- 
- // NewController creates a pod controller
-```
-
-**File**: `workflow/controller/pod/queue.go` (modified, +96/-12)
-```diff
-@@ -3,8 +3,10 @@ package pod
- 
- import (
- 	"context"
-+	"fmt"
- 	"os"
- 	"slices"
-+	"strings"
+ 	"sync"
++	"sync/atomic"
  	"syscall"
  	"time"
  
-@@ -98,17 +100,100 @@ func (c *Controller) patchPodForCleanup(ctx context.Context, pods typedv1.PodInt
+@@ -32,7 +33,7 @@ type SessionProxy struct {
+ 	dbType        DBType
+ 
+ 	// Current session and state
+-	sess   db.Session
++	sess   *liveSession
+ 	mu     sync.RWMutex
+ 	closed bool
+ 
+@@ -45,6 +46,47 @@ type SessionProxy struct {
+ 	insideTransaction bool
+ }
+ 
++// liveSession wraps a session with a reference count of the With callers
++// using it. A reconnect or Close retires it instead of closing it directly,
++// so it is only closed once the callers that took it have finished. Closing
++// a session that is still in use makes the next statement on it panic.
++type liveSession struct {
++	sess      db.Session
++	refs      atomic.Int32
++	retired   atomic.Bool
++	closeOnce sync.Once
++}
++
++// release drops a reference taken by acquire and closes the session if it
++// was retired and this was the last reference.
++func (l *liveSession) release() {
++	l.refs.Add(-1)
++	_ = l.tryClose()
++}
++
++// retire closes the session once every caller that took a reference has
++// released it. It must only be called after the proxy no longer hands out
++// the session, so no new references can appear. The close error is returned
++// only when the session closes here: a deferred close on the last release
++// has no caller left to report it to.
++func (l *liveSession) retire() error {
++	l.retired.Store(true)
++	return l.tryClose()
++}
++
++// tryClose closes the session if it is retired and has no references left,
++// and returns the close error when this call performs the close.
++func (l *liveSession) tryClose() error {
++	if l.retired.Load() && l.refs.Load() == 0 {
++		var err error
++		l.closeOnce.Do(func() {
++			err = l.sess.Close()
++		})
++		return err
++	}
++	return nil
++}
++
+ // SessionProxyConfig contains configuration for creating a SessionProxy
+ type SessionProxyConfig struct {
+ 	KubectlConfig kubernetes.Interface
+@@ -127,7 +169,7 @@ func NewSessionProxy(ctx context.Context, config SessionProxyConfig) (*SessionPr
+ // NewSessionProxyFromSession creates a SessionProxy from an existing session with credentials
+ func NewSessionProxyFromSession(sess db.Session, dbConfig *config.DBConfig, username, password string) *SessionProxy {
+ 	return &SessionProxy{
+-		sess:          sess,
++		sess:          &liveSession{sess: sess},
+ 		dbConfig:      dbConfig,
+ 		username:      username,
+ 		password:      password,
+@@ -155,7 +197,7 @@ func (sp *SessionProxy) TxWith(ctx context.Context, fn func(*SessionProxy) error
+ 				username:          sp.username,
+ 				password:          sp.password,
+ 				dbType:            sp.dbType,
+-				sess:              sess,
++				sess:              &liveSession{sess: sess},
+ 				closed:            sp.closed,
+ 				maxRetries:        sp.maxRetries,
+ 				baseDelay:         sp.baseDelay,
+@@ -194,7 +236,7 @@ func (sp *SessionProxy) connect(ctx context.Context) error {
+ 	}
+ 	sp.closed = false
+ 
+-	sp.sess = sess
++	sp.sess = &liveSession{sess: sess}
  	return nil
  }
  
-+// podCleanupRequest tracks one logical cleanup key across ready, running, and delayed entries.
-+type podCleanupRequest struct {
-+	entry      string
-+	readyAt    time.Time
-+	pendingAt  time.Time
-+	processing bool
-+	retrying   bool
+@@ -266,25 +308,42 @@ func (sp *SessionProxy) isNetworkError(err error) bool {
+ 	return false
+ }
+ 
+-// With executes fn with a db Session bound to ctx, so cancelling ctx cancels
+-// the running statement.
+-func (sp *SessionProxy) With(ctx context.Context, fn func(db.Session) error) error {
+-	logger := logging.RequireLoggerFromContext(ctx)
++var (
++	errProxyClosed = errors.New("session proxy is closed")
++	errNoSession   = errors.New("no active session")
++)
++
++// acquire returns the current session with a reference that keeps it open
++// until release is called, so a reconnect cannot close it mid-statement.
++func (sp *SessionProxy) acquire() (*liveSession, error) {
+ 	sp.mu.RLock()
++	defer sp.mu.RUnlock()
+ 	if sp.closed {
+-		sp.mu.RUnlock()
+-		logger.Warn(ctx, "session proxy is closed")
+-		return fmt.Errorf("session proxy is closed")
++		return nil, errProxyClosed
+ 	}
++	if sp.sess == nil {
++		return nil, errNoSession
++	}
++	sp.sess.refs.Add(1)
++	return sp.sess, nil
 +}
-+
-+func (c *Controller) addPodCleanup(key string, delay time.Duration) {
-+	c.cleanupMu.Lock()
-+	defer c.cleanupMu.Unlock()
-+
-+	readyAt := time.Now().Add(max(delay, 0))
-+	if request := c.cleanupRequests[key]; request != nil {
-+		switch {
-+		case request.retrying:
-+			return
-+		case request.processing:
-+			if request.pendingAt.IsZero() || readyAt.Before(request.pendingAt) {
-+				request.pendingAt = readyAt
-+			}
-+			return
-+		case !readyAt.Before(request.readyAt):
-+			return
-+		case delay > 0:
-+			request.readyAt = readyAt
-+			c.workqueue.AddAfter(request.entry, time.Until(readyAt))
-+			return
+ 
+-	sess := sp.sess
+-	sp.mu.RUnlock()
+-
+-	if sess == nil {
+-		return fmt.Errorf("no active session")
++// With executes fn with a db Session bound to ctx, so cancelling ctx cancels
++// the running statement.
++func (sp *SessionProxy) With(ctx context.Context, fn func(db.Session) error) error {
++	logger := logging.RequireLoggerFromContext(ctx)
++	sess, err := sp.acquire()
++	if err != nil {
++		if errors.Is(err, errProxyClosed) {
++			logger.Warn(ctx, "session proxy is closed")
 +		}
-+	}
-+	c.schedulePodCleanup(key, readyAt, false)
-+}
-+
-+// schedulePodCleanup must hold cleanupMu. A new entry lets workers ignore timers
-+// left behind when immediate work supersedes a delay or a failure starts a retry.
-+func (c *Controller) schedulePodCleanup(key string, readyAt time.Time, retry bool) {
-+	if c.cleanupRequests == nil {
-+		c.cleanupRequests = make(map[string]*podCleanupRequest)
-+	}
-+	c.cleanupSequence++
-+	entry := fmt.Sprintf("%d:%s", c.cleanupSequence, key)
-+	c.cleanupRequests[key] = &podCleanupRequest{entry: entry, readyAt: readyAt, retrying: retry}
-+	delay := time.Until(readyAt)
-+	switch {
-+	case retry:
-+		c.workqueue.AddRateLimited(entry)
-+		// Preserve the cleanup queue's existing per-attempt limiter reset.
-+		c.workqueue.Forget(entry)
-+	case delay > 0:
-+		c.workqueue.AddAfter(entry, delay)
-+	default:
-+		c.workqueue.Add(entry)
-+	}
-+}
-+
-+func (c *Controller) startPodCleanup(key, entry string) bool {
-+	c.cleanupMu.Lock()
-+	defer c.cleanupMu.Unlock()
-+
-+	request := c.cleanupRequests[key]
-+	if request == nil || request.entry != entry {
-+		return false
-+	}
-+	request.processing = true
-+	request.retrying = false
-+	return true
-+}
-+
-+func (c *Controller) finishPodCleanup(key string, retry bool) {
-+	c.cleanupMu.Lock()
-+	defer c.cleanupMu.Unlock()
-+
-+	pendingAt := c.cleanupRequests[key].pendingAt
-+	delete(c.cleanupRequests, key)
-+	if retry || !pendingAt.IsZero() {
-+		c.schedulePodCleanup(key, pendingAt, retry)
-+	}
-+}
-+
- // all pods will ultimately be cleaned up by either deleting them, or labelling them
- func (c *Controller) processNextPodCleanupItem(ctx context.Context) bool {
--	key, quit := c.workqueue.Get()
-+	entry, quit := c.workqueue.Get()
- 	if quit {
- 		return false
++		return err
  	}
-+	defer c.workqueue.Done(entry)
  
--	defer func() {
--		c.workqueue.Forget(key)
--		c.workqueue.Done(key)
--	}()
-+	_, key, _ := strings.Cut(entry, ":")
-+	if !c.startPodCleanup(key, entry) {
-+		return true
-+	}
-+	retry := false
-+	defer func() { c.finishPodCleanup(key, retry) }()
- 
- 	namespace, podName, action, uid := parsePodCleanupKey(key)
- 	ctx, log := c.log.WithFields(logging.Fields{"key": key, "action": action, "namespace": namespace, "podName": podName}).InContext(ctx)
-@@ -171,30 +256,29 @@ func (c *Controller) processNextPodCleanupItem(ctx context.Context) bool {
- 	}()
- 	if err != nil {
- 		log.WithError(err).Warn(ctx, "failed to clean-up pod")
--		if errorsutil.IsTransientErr(ctx, err) || apierr.IsConflict(err) {
--			c.workqueue.AddRateLimited(key)
--		}
-+		retry = errorsutil.IsTransientErr(ctx, err) || apierr.IsConflict(err)
+-	err := fn(sess.WithContext(ctx))
++	err = func() error {
++		defer sess.release()
++		return fn(sess.sess.WithContext(ctx))
++	}()
+ 	if err == nil {
+ 		return nil
  	}
- 	return true
- }
- 
- func (c *Controller) queuePodForCleanup(ctx context.Context, namespace string, podName string, action podCleanupAction) {
- 	c.log.WithFields(logging.Fields{"namespace": namespace, "podName": podName, "action": action}).Debug(ctx, "queueing pod for cleanup")
--	c.workqueue.AddRateLimited(newPodCleanupKey(namespace, podName, action))
-+	// AddRateLimited reserves retry tokens before the queue deduplicates pod events.
-+	c.addPodCleanup(newPodCleanupKey(namespace, podName, action), 0)
- }
- 
- func (c *Controller) queuePodForCleanupAfter(ctx context.Context, namespace string, podName string, action podCleanupAction, duration time.Duration) {
- 	logCtx := c.log.WithFields(logging.Fields{"namespace": namespace, "podName": podName, "action": action, "after": duration})
- 	if duration > 0 {
- 		logCtx.Debug(ctx, "queueing pod for cleanup after")
--		c.workqueue.AddAfter(newPodCleanupKey(namespace, podName, action), duration)
-+		c.addPodCleanup(newPodCleanupKey(namespace, podName, action), duration)
- 	} else {
- 		logCtx.Warn(ctx, "queueing pod for cleanup now, rather than delayed")
--		c.workqueue.AddRateLimited(newPodCleanupKey(namespace, podName, action))
-+		c.addPodCleanup(newPodCleanupKey(namespace, podName, action), 0)
+@@ -298,15 +357,13 @@ func (sp *SessionProxy) With(ctx context.Context, fn func(db.Session) error) err
+ 		return fmt.Errorf("operation failed and reconnection failed: %w", reconnectErr)
  	}
- }
  
- func (c *Controller) queuePodForCleanupByUID(ctx context.Context, namespace string, podName string, uid string) {
- 	
+-	sp.mu.RLock()
+-	sess = sp.sess
+-	sp.mu.RUnlock()
+-
+-	if sess == nil {
++	sess, err = sp.acquire()
++	if err != nil {
+ 		return fmt.Errorf("no active session after reconnection")
+ 	}
++	d
 ```
 
-**File**: `workflow/controller/pod/queue_test.go` (modified, +194/-0)
+**File**: `util/sqldb/session_test.go` (modified, +149/-0)
 ```diff
-@@ -1,16 +1,210 @@
- package pod
- 
- import (
-+	"strings"
- 	"testing"
-+	"testing/synctest"
-+	"time"
- 
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-+	"golang.org/x/time/rate"
- 	apiv1 "k8s.io/api/core/v1"
-+	apierr "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/client-go/kubernetes/fake"
-+	k8stesting "k8s.io/client-go/testing"
-+	"k8s.io/client-go/util/workqueue"
- 
-+	"github.com/argoproj/argo-workflows/v4/config"
-+	"github.com/argoproj/argo-workflows/v4/util/logging"
- 	"github.com/argoproj/argo-workflows/v4/workflow/common"
- )
- 
-+func TestPodCleanupQueueNormalEvents(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		ctx := logging.TestContext(t.Context())
-+		// A fresh event for each pod would fit in the burst. Repeated events for
-+		// the first pod must leave the other pods' cleanup immediately runnable.
-+		const burst = 5
-+		bucket := rate.NewLimiter(rate.Every(time.Minute), burst)
-+		queue := workqueue.NewTypedRateLimitingQueue(&workqueue.TypedBucketRateLimiter[string]{Limiter: bucket})
-+		defer queue.ShutDown()
-+		c := &Controller{workqueue: queue, log: logging.RequireLoggerFromContext(ctx)}
+@@ -181,3 +181,152 @@ func TestSessionWithCancelsStatement(t *testing.T) {
+ 		return count == 0
+ 	}, 10*time.Second, 200*time.Millisecond)
+ }
 +
-+		for range burst + 1 {
-+			c.queuePodForCleanup(ctx, "ns", "completed", labelPodCompleted)
-+		}
-+		c.queuePodForCleanup(ctx, "ns", "running", terminateContainers)
-+		c.queuePodForCleanupAfter(ctx, "ns", "zero", deletePod, 0)
-+		c.queuePodForCleanupAfter(ctx, "ns", "expired", deletePod, -time.Second)
-+		c.queuePodForCleanupByUID(ctx, "ns", "replacement", "pod-uid")
-+		c.queuePodForCleanupAfter(ctx, "ns", "delayed", deletePod, time.Minute)
-+		synctest.Wait()
-+		assert.True(t, bucket.AllowN(time.Now(), burst), "normal events must leave all retry tokens available")
++// A reconnect must not break a caller that is still using the session it
++// took before the reconnect: With hands fn a session and releases the lock,
++// so fn can still be running when another caller reconnects.
++func TestSessionProxyReconnectWhileSessionInUse(t *testing.T) {
++	if runtime.GOOS == "windows" {
++		t.Skip("This test uses the Linux container image and therefore cannot be performed on the Windows platform")
++	}
++	ctx := logging.TestContext(t.Context())
++	cfg, terminate, err := setupPostgresContainer(ctx, t)
++	require.NoError(t, err)
++	t.Cleanup(terminate)
++	proxy, err := NewSessionProxy(ctx, SessionProxyConfig{DBConfig: cfg, Username: userName, Password: password})
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = proxy.Close() })
 +
-+		ready := []string{
-+			"ns/completed/labelPodCompleted",
-+			"ns/running/terminateContainers",
-+			"ns/zero/deletePod",
-+			"ns/expired/deletePod",
-+			"ns/replacement/deletePodByUID/pod-uid",
++	query := func(s db.Session) error {
++		row, err := s.SQL().QueryRow("SELECT 1")
++		if err != nil {
++			return err
 +		}
-+		require.Equal(t, len(ready), queue.Len())
-+		for _, want := range ready {
-+			key, shutdown := queue.Get()
-+			require.False(t, shutdown)
-+			_, cleanupKey, _ := strings.Cut(key, ":")
-+			assert.Equal(t, want, cleanupKey)
-+			queue.Done(key)
-+		}
++		var one int
++		return row.Scan(&one)
++	}
 +
-+		time.Sleep(time.Minute - time.Second)
-+		synctest.Wait()
-+		require.Zero(t, queue.Len())
-+		time.Sleep(time.Second)
-+		synctest.Wait()
-+		require.Equal(t, 1, queue.Len())
-+		key, _ := queue.Get()
-+		_, cleanupKey, _ := strings.Cut(key, ":")
-+		assert.Equal(t, "ns/delayed/deletePod", cleanupKey)
-+		queue.Done(key)
-+	})
-+}
-+
-+func TestPodCleanupQueueRetriesTransientError(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		ctx := logging.TestContext(t.Context())
-+		queue := workqueue.NewTypedRateLimitingQueue(workqueue.NewTypedItemExponentialFailureRateLimiter[string](time.Minute, time.Hour))
-+		defer queue.ShutDown()
-+		client := fake.NewClientset()
-+		c := &Controller{
-+			config:        &config.Config{},
-+			kubeclientset: client,
-+			podInformer:   newInformer(client, new(""), new("ns")),
-+			workqueue:     queue,
-+			log:           logging.RequireLoggerFromContext(ctx),
-+		}
-+		attempts := 0
-+		client.PrependReactor("delete", "pods", func(action k8stesting.Action) (bool, runtime.Object, error) {
-+			opts := action.(k8stesting.DeleteAction).GetDeleteOptions()
-+			require.NotNil(t, opts.Preconditions)
-+			require.Equal(t, new(types.UID("pod-uid")), opts.Preconditions.UID)
-+			attempts++
-+			if attempts == 1 {
-+				return true, nil, apierr.NewTimeoutError("try again", 1)
++	inFn := make(chan struct{})
++	release := make(chan struct{})
++	type result struct {
++		err      error
++		panicked string
++	}
++	results := make(chan result, 1)
++	go func() {
++		var r result
++		defer func() {
++			if p := recover(); p != nil {
++				r.panicked = fmt.Sprint(p)
 +			}
-+			return false, nil, nil // the fake client returns NotFound on retry
++			results <- r
++		}()
++		r.err = proxy.With(ctx, func(s db.Session) error {
++			if err := query(s); err != nil {
++				return err
++			}
++			close(inFn)
++			<-release
++			// The next statement on the session taken before the reconnect.
++			return query(s)
 +		})
++	}()
 +
-+		c.queuePodForCleanupByUID(ctx, "ns", "pod", "pod-uid")
-+		require.True(t, c.processNextPodCleanupItem(ctx))
-+		synctest.Wait()
-+		require.Zero(t, queue.Len())
-+		time.Sleep(time.Minute)
-+		synctest.Wait()
-+		require.Equal(t, 1, queue.Len())
-+		require.True(t, c.processNextPodCleanupItem(ctx))
-+		time.Sleep(time.Minute)
-+		synctest.Wait()
-+		assert.Zero(t, queue.Len())
-+		assert.Equal(t, 2, attempts)
-+	})
++	<-inFn
++	require.NoError(t, proxy.Reconnect(ctx))
++	close(release)
++	r := <-results
++
++	assert.Empty(t, r.panicked, "a statement on the session in use panicked after a reconnect")
++	assert.NoError(t, r.err, "a statement on the session in use failed after a reconnect")
 +}
 +
-+func TestPodCleanupQueueCoalescesRetries(t *testing.T) {
-+	for _, duringRequest := range []bool{true, false} {
-+		name := "during backoff"
-+		if duringRequest {
-+			name = "during first attempt"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			synctest.Test(t, func(t *testing.T) {
-+				ctx := logging.TestContext(t.Context())
-+				const retryDelay = time.Second
-+				bucket := rate.NewLimiter(rate.Every(retryDelay), 1)
-+				require.True(t, bucket.Allow(), "deplete the shared retry bucket")
-+				queue := workqueue.NewTypedRateLimitingQueue(&workqueue.TypedBucketRateLimiter[string]{Limiter: bucket})
-+				defer queue.ShutDown()
-+				client := fake.NewClientset()
-+				informer := newInformer(client, new(""), new("ns"))
-+				for _, name := range []string{"a", "b"} {
-+					pod := &apiv1.Pod{ObjectMeta: metav1.ObjectMeta{Namespace: "ns", Name: name}}
-+					require.NoError(t, informer.GetStore().Add(po
++// releaseProbeSession satisfies only the calls SessionProxy.With makes around
++// the callback plus the pool setters ConfigureDBSession calls, so the tests
++// below need no database.
++type releaseProbeSession struct {
++	db.Session
++	closed   bool
++	closeErr error
++}
++
++func (s *releaseProbeSession) WithContext(ctx context.Context) db.Session { return s }
++func (s *releaseProbeSession) Close() error                               { s.closed = true; return s.closeErr }
++func (s *releaseProbeSession) SetMaxOpenConns(int)                        {}
++func (s *releaseProbeSession) SetMaxIdleConns(int)                        {}
++func (s *releaseProbeSession) SetConnMaxLifetime(time.Duration)           {}
++
++func TestSessionProxyWithReleasesReferenceOnPanic(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
++	probe := &releaseProbeSession{}
++	live := &liveSession{sess: probe}
++	sp := &SessionProxy{sess: live}
++
++	// The happy path still balances the reference.
++	require.NoError(t, sp.With(ctx, func(db.Session) error { return nil }))
++	require.Equal(t, int32(0), live.refs.Load())
++
++	// A panicking callback must also release the reference, so a later
++	// reconnect or Close is not blocked forever on a phantom caller.
++	assert.Panics(t, func() {
++		_ = sp.With(ctx, func(db.Session) error { panic("callback panic") })
++	})
++	require.Equal(t, int32(0), live.refs.Load(),
++		"With must release its session reference even when fn panics")
++
++	// With the reference released, retiring the session must actually close
++	// it instead of leaking the session for the life of the process.
++	require.NoError(t, live.retire())
++	assert.True(t, probe.closed, "retired session with no remaining references must be closed")
++}
++
++func TestSessionProxyCloseReturnsSessionError(t *testing.T) {
++	probe := &releaseProbeSession{closeErr: errors.New("close failed")}
++	sp := &SessionProxy{sess: &liveSession{sess: probe}}
++
++	// An unused session closes on Close, which must report the session's own
++	// close error instead of dropping it.
++	require.ErrorIs(t, sp.Close(), probe.closeErr)
++	assert.True(t, probe.closed)
++	require.NoError(t, sp.Close(), "a second Close is a no-op")
++
++	// While a With caller still holds the session, Close only retires it and
++	// returns nil; the deferred close runs on the last release.
++	probe = &releaseProbeSession{closeErr: errors.New("close failed")}
++	live := &liveSession{sess: probe}
++	live.refs.Add(1)
++	sp = &SessionProxy{sess: live}
++	require.NoError(t, sp.Close())
++	assert.False(t, probe.closed, "a session still in use must not be closed")
++	live.release()
++	assert.True(t, probe.closed)
++}
++
++// updateConfig re-applies ConfigureDBSession to Session() on every ConfigMap
++// reload. After a failed Reconnect or a Close the proxy keeps no live
++// session, but Session() must still return the retired one: a nil session
++// panics in the pool setters, while a retired session's setters are no-ops.
++func TestSessionProxySessionAfterFailedReconnectAndClose(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
++	pool := &config.ConnectionPool{MaxOp
 ```
 
 ---
 
-### Incident Patch 2: `a60926e6` (2026-11-27)
-**Commit Message**: fix: stop requeueing unchanged semaphore waiters. Fixes #17542 (#17543)
+### Incident Patch 2: `f4dfb134` (2026-12-01)
+**Commit Message**: fix: update OpenAPI generator for Go 1.27. Fixes #17680 (#17679)
 
-Signed-off-by: Lorenzo Fossati <[REDACTED_EMAIL]>
+Signed-off-by: isubasinghe <[REDACTED_EMAIL]>
+Co-authored-by: isubasinghe <[REDACTED_EMAIL]>
 
-**File**: `pkg/apis/workflow/v1alpha1/workflow_types.go` (modified, +23/-3)
+**File**: `Makefile` (modified, +6/-8)
 ```diff
-@@ -4335,13 +4335,33 @@ func (ss *SemaphoreStatus) LockWaiting(holderKey, lockKey string, currentHolders
- 	i, semaphoreWaiting := ss.GetWaiting(lockKey)
- 	if i < 0 {
- 		ss.Waiting = append(ss.Waiting, SemaphoreHolding{Semaphore: lockKey, Holders: currentHolders})
--	} else {
--		semaphoreWaiting.Holders = currentHolders
--		ss.Waiting[i] = semaphoreWaiting
-+		return true
-+	}
-+	// Holders is a set of workflow keys. Lock backends do not return holders in a
-+	// stable order; only a change in membership should be treated as a
-+	// synchronization status change, or the controller persists and requeues the
-+	// workflow while it keeps waiting.
-+	if sameHolders(semaphoreWaiting.Holders, currentHolders) {
-+		return false
- 	}
-+	semaphoreWaiting.Holders = currentHolders
-+	ss.Waiting[i] = semaphoreWaiting
- 	return true
- }
+@@ -550,7 +550,7 @@ endif
+ $(TOOL_OPENAPI_GEN): Makefile
+ # update this in Nix when upgrading it here
+ ifneq ($(USE_NIX), true)
+-	go install k8s.io/kube-openapi/cmd/openapi-gen@v0.0.0-20220124234850-424119656bbf
++	GOTOOLCHAIN=$(GOMOD_TOOLCHAIN) go install k8s.io/kube-openapi/cmd/openapi-gen@v0.0.0-20260821135717-be32def86098
+ endif
+ $(TOOL_SWAGGER): Makefile
+ # update this in Nix when upgrading it here
+@@ -949,17 +949,15 @@ ifneq ($(USE_NIX), true)
+ pkg/apis/workflow/v1alpha1/openapi_generated.go: $(TOOL_OPENAPI_GEN)
+ endif
+ pkg/apis/workflow/v1alpha1/openapi_generated.go: $(TYPES) vendor/modules.txt
+-	# These files are generated on a v4/ folder by the tool. Link them to the root folder
+-	[ -e ./v4 ] || ln -s . v4
+ 	$(TOOL_OPENAPI_GEN) \
+ 	  --go-header-file ./hack/custom-boilerplate.go.txt \
+-	  --input-dirs github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1 \
+-	  --output-package github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1 \
+-	  --report-filename pkg/apis/api-rules/violation_exceptions.list
++	  --output-dir pkg/apis/workflow/v1alpha1 \
++	  --output-pkg github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1 \
++	  --output-file openapi_generated.go \
++	  --report-filename pkg/apis/api-rules/violation_exceptions.list \
++	  github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1
+ 	# Force the timestamp to be up to date
+ 	touch $@
+-	# Delete the link
+-	[ -e ./v4 ] && rm -rf v4
  
-+// sameHolders reports whether a and b contain the same holder keys.
-+// Order does not matter. A nil slice and an empty slice are the same.
-+func sameHolders(a, b []string) bool {
-+	if len(a) != len(b) {
-+		return false
-+	}
-+	left := slices.Clone(a)
-+	right := slices.Clone(b)
-+	slices.Sort(left)
-+	slices.Sort(right)
-+	return slices.Equal(left, right)
-+}
-+
- func (ss *SemaphoreStatus) LockAcquired(holderKey, lockKey string, currentHolders []string) bool {
- 	i, semaphoreHolding := ss.GetHolding(lockKey)
- 	holdingName := holderKey
+ 
+ # generates many other files (listers, informers, client etc).
 ```
 
-**File**: `pkg/apis/workflow/v1alpha1/workflow_types_test.go` (modified, +62/-0)
+**File**: `dev/nix/flake.nix` (modified, +4/-4)
 ```diff
-@@ -1681,6 +1681,68 @@ func TestInlineStore(t *testing.T) {
- 	}
- }
+@@ -43,7 +43,7 @@
+             protocGenGoGrpc = "1.6.2";
+             # renovate: datasource=go depName=github.com/grpc-ecosystem/grpc-gateway/v2
+             grpcGateway = "2.34.0";
+-            kubeOpenapi = "0.0.0-20220124234850-424119656bbf";
++            kubeOpenapi = "0.0.0-20260821135717-be32def86098";
+             goSwagger = "0.33.1";
+             goimports = "0.35.0";
+             gotestsum = "1.12.3";
+@@ -365,11 +365,11 @@
+               src = pkgs.fetchFromGitHub {
+                 owner = "kubernetes";
+                 repo = "kube-openapi";
+-                rev = "424119656bbf";
+-                hash = "sha256-rkI7r75euOv9c0QpGpLTfatFq5S3npynmKKNlflAHug=";
++                rev = "be32def86098";
++                hash = "sha256-qOHlpI97/0PLP1qF1RwogcorySTVb2uotOOfeZjfN6w=";
+               };
+               subPackages = [ "cmd/openapi-gen" ];
+-              vendorHash = "sha256-2PETLn3oDGIsyUQS7cY0XGTdMZvr7LCCc9fcltP0L80=";
++              vendorHash = "sha256-N1jTUaAY16/cFIlyNLMrVwir4eitc3ULIH3T4cVd2hg=";
+               doCheck = false;
+             };
  
-+func TestSemaphoreStatus_LockWaiting_UnchangedHolders(t *testing.T) {
-+	const lockKey = "default/ConfigMap/semaphore-config/workflow"
-+
-+	t.Run("creates the waiting entry", func(t *testing.T) {
-+		ss := &SemaphoreStatus{}
-+		assert.True(t, ss.LockWaiting("default/waiter", lockKey, []string{"default/holder"}))
-+		_, waiting := ss.GetWaiting(lockKey)
-+		assert.Equal(t, []string{"default/holder"}, waiting.Holders)
-+	})
-+
-+	t.Run("unchanged holders are not a status change", func(t *testing.T) {
-+		ss := &SemaphoreStatus{
-+			Waiting: []SemaphoreHolding{{Semaphore: lockKey, Holders: []string{"default/holder"}}},
-+		}
-+		assert.False(t, ss.LockWaiting("default/waiter", lockKey, []string{"default/holder"}))
-+		_, waiting := ss.GetWaiting(lockKey)
-+		assert.Equal(t, []string{"default/holder"}, waiting.Holders)
-+	})
-+
-+	t.Run("holder order is not a status change", func(t *testing.T) {
-+		ss := &SemaphoreStatus{
-+			Waiting: []SemaphoreHolding{{Semaphore: lockKey, Holders: []string{"default/b", "default/a"}}},
-+		}
-+		assert.False(t, ss.LockWaiting("default/waiter", lockKey, []string{"default/a", "default/b"}))
-+		_, waiting := ss.GetWaiting(lockKey)
-+		assert.Equal(t, []string{"default/b", "default/a"}, waiting.Holders)
-+	})
-+
-+	t.Run("nil and empty holders are the same", func(t *testing.T) {
-+		ss := &SemaphoreStatus{
-+			Waiting: []SemaphoreHolding{{Semaphore: lockKey}},
-+		}
-+		assert.False(t, ss.LockWaiting("default/waiter", lockKey, []string{}))
-+	})
-+
-+	t.Run("a changed holder set is a status change", func(t *testing.T) {
-+		ss := &SemaphoreStatus{
-+			Waiting: []SemaphoreHolding{{Semaphore: lockKey, Holders: []string{"default/holder"}}},
-+		}
-+		assert.True(t, ss.LockWaiting("default/waiter", lockKey, []string{"default/other"}))
-+		_, waiting := ss.GetWaiting(lockKey)
-+		assert.Equal(t, []string{"default/other"}, waiting.Holders)
-+	})
-+
-+	t.Run("a changed multi-holder set is a status change", func(t *testing.T) {
-+		ss := &SemaphoreStatus{
-+			Waiting: []SemaphoreHolding{{Semaphore: lockKey, Holders: []string{"default/a", "default/b"}}},
-+		}
-+		assert.True(t, ss.LockWaiting("default/waiter", lockKey, []string{"default/a", "default/c"}))
-+		_, waiting := ss.GetWaiting(lockKey)
-+		assert.Equal(t, []string{"default/a", "default/c"}, waiting.Holders)
-+	})
-+
-+	t.Run("a different lock is a new waiting entry", func(t *testing.T) {
-+		ss := &SemaphoreStatus{
-+			Waiting: []SemaphoreHolding{{Semaphore: lockKey, Holders: []string{"default/holder"}}},
-+		}
-+		assert.True(t, ss.LockWaiting("default/waiter", "other-lock", []string{"default/holder"}))
-+		assert.Len(t, ss.Waiting, 2)
-+	})
-+}
-+
- func TestSemaphoreStatus_LockAcquired_RemovesFromWaiting(t *testing.T) {
- 	t.Run("Remove holder from waiting when acquiring lock", func(t *testing.T) {
- 		ss := &SemaphoreStatus{
 ```
 
-**File**: `workflow/sync/multiple_test.go` (modified, +71/-0)
+**File**: `devenv.nix` (modified, +2/-1)
 ```diff
-@@ -187,6 +187,77 @@ func TestMultipleMutexLock(t *testing.T) {
- 	})
- }
+@@ -23,6 +23,7 @@ in
+     go-swagger
+     controller-tools
+     k8sio-tools
++    openapi-gen
+     goreman
+     stern
+     buf
+@@ -90,7 +91,7 @@ in
+         "sigs.k8s.io/controller-tools@v0.18.0"
+         # renovate: datasource=go depName=k8s.io/code-generator
+         "k8s.io/code-generator@v0.35.4"
+-        "k8s.io/kube-openapi@424119656bbf"
++        "k8s.io/kube-openapi@v0.0.0-20260821135717-be32def86098"
+       )
  
-+const tripleSemaphoreConfigMap = `
-+apiVersion: v1
-+kind: ConfigMap
-+metadata:
-+ name: my-config
-+data:
-+ workflow: "3"
-+`
-+
-+func TestMultipleSemaphoreWaitingUpdate(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	kube := fake.NewClientset()
-+	var cm v1.ConfigMap
-+	wfv1.MustUnmarshal([]byte(tripleSemaphoreConfigMap), &cm)
-+
-+	_, err := kube.CoreV1().ConfigMaps("default").Create(ctx, &cm, metav1.CreateOptions{})
-+	require.NoError(t, err)
-+
-+	syncLimitFunc := GetSyncLimitFunc(kube)
-+	syncManager, err := NewLockManager(ctx, kube, "", nil, syncLimitFunc, func(key string) {},
-+		WorkflowExistenceFunc, false)
-+	require.NoError(t, err)
-+
-+	const semaphoreSync = `    semaphores:
-+      - configMapKeyRef:
-+          key: workflow
-+          name: my-config
-+`
-+
-+	wfHold1 := templatedWorkflow("hold-one", semaphoreSync)
-+	wfHold2 := templatedWorkflow("hold-two", semaphoreSync)
-+	wfHold3 := templatedWorkflow("hold-three", semaphoreSync)
-+	wfWaiter := templatedWorkflow("waiter", semaphoreSync)
-+
-+	var status bool
-+	var wfUpdate bool
-+	var msg, failedLockName string
-+
-+	for _, wf := range []*wfv1.Workflow{wfHold1, wfHold2, wfHold3} {
-+		status, wfUpdate, msg, failedLockName, err = syncManager.TryAcquire(ctx, wf, "", wf.Spec.Synchronization)
-+		require.NoError(t, err)
-+		assert.Empty(t, msg)
-+		assert.Empty(t, failedLockName)
-+		assert.True(t, status)
-+		assert.True(t, wfUpdate)
-+	}
-+
-+	status, wfUpdate, msg, failedLockName, err = syncManager.TryAcquire(ctx, wfWaiter, "", wfWaiter.Spec.Synchronization)
-+	require.NoError(t, err)
-+	assert.NotEmpty(t, msg)
-+	assert.Equal(t, "default/ConfigMap/my-config/workflow", failedLockName)
-+	assert.False(t, status)
-+	assert.True(t, wfUpdate)
-+
-+	status, wfUpdate, msg, failedLockName, err = syncManager.TryAcquire(ctx, wfWaiter, "", wfWaiter.Spec.Synchronization)
-+	require.NoError(t, err)
-+	assert.NotEmpty(t, msg)
-+	assert.Equal(t, "default/ConfigMap/my-config/workflow", failedLockName)
-+	assert.False(t, status)
-+	assert.False(t, wfUpdate)
-+
-+	syncManager.ReleaseAll(ctx, wfHold1)
-+
-+	status, wfUpdate, msg, failedLockName, err = syncManager.TryAcquire(ctx, wfWaiter, "", wfWaiter.Spec.Synchronization)
-+	require.NoError(t, err)
-+	assert.Empty(t, msg)
-+	assert.Empty(t, failedLockName)
-+	assert.True(t, status)
-+	assert.True(t, wfUpdate)
-+}
-+
- const multipleConfigMap = `
- apiVersion: v1
- kind: ConfigMap
+       export GOFLAGS="-mod=mod"
+```
+
+**File**: `pkg/apis/api-rules/violation_exceptions.list` (modified, +11/-1)
+```diff
+@@ -10,7 +10,6 @@ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/
+ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,GitArtifact,Fetch
+ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,HDFSConfig,Addresses
+ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,HTTPArtifact,Headers
+-API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,HTTPBodySource,Bytes
+ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,Histogram,Buckets
+ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,Inputs,Parameters
+ API rule violation: list_type_missing,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,LabelKeys,Items
+@@ -51,3 +50,14 @@ API rule violation: names_match,github.com/argoproj/argo-workflows/v4/pkg/apis/w
+ API rule violation: names_match,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,HTTPAuth,OAuth2
+ API rule violation: names_match,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,SubmitOpts,Entrypoint
+ API rule violation: names_match,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowStatus,StoredWorkflowSpec
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,ClusterWorkflowTemplateList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,CronWorkflowList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowArtifactGCTaskList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowEventBindingList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowTaskResultList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowTaskSetList,ListMeta
++API rule violation: streaming_list_type_json_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowTemplateList,ListMeta
++API rule violation: streaming_list_type_proto_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowArtifactGCTaskList,Items
++API rule violation: streaming_list_type_proto_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowList,Items
++API rule violation: streaming_list_type_proto_tags,github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1,WorkflowTaskSetList,Items
+```
+
+**File**: `pkg/apis/workflow/v1alpha1/openapi_generated.go` (modified, +154/-277)
+```diff
+@@ -3,8 +3,6 @@
+ 
+ // Code generated by openapi-gen. DO NOT EDIT.
+ 
+-// This file was autogenerated by openapi-gen. Do not edit it manually!
+-
+ package v1alpha1
+ 
+ import (
+@@ -236,8 +234,7 @@ func schema_pkg_apis_workflow_v1alpha1_Arguments(ref common.ReferenceCallback) c
+ 							Items: &spec.SchemaOrArray{
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.Parameter"),
++										Ref: ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.Parameter"),
+ 									},
+ 								},
+ 							},
+@@ -256,8 +253,7 @@ func schema_pkg_apis_workflow_v1alpha1_Arguments(ref common.ReferenceCallback) c
+ 							Items: &spec.SchemaOrArray{
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.Artifact"),
++										Ref: ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.Artifact"),
+ 									},
+ 								},
+ 							},
+@@ -286,9 +282,8 @@ func schema_pkg_apis_workflow_v1alpha1_ArtGCStatus(ref common.ReferenceCallback)
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: false,
+-										Type:    []string{"boolean"},
+-										Format:  "",
++										Type:   []string{"boolean"},
++										Format: "",
+ 									},
+ 								},
+ 							},
+@@ -302,9 +297,8 @@ func schema_pkg_apis_workflow_v1alpha1_ArtGCStatus(ref common.ReferenceCallback)
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: false,
+-										Type:    []string{"boolean"},
+-										Format:  "",
++										Type:   []string{"boolean"},
++										Format: "",
+ 									},
+ 								},
+ 							},
+@@ -539,8 +533,7 @@ func schema_pkg_apis_workflow_v1alpha1_ArtifactGCSpec(ref common.ReferenceCallba
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.ArtifactNodeSpec"),
++										Ref: ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.ArtifactNodeSpec"),
+ 									},
+ 								},
+ 							},
+@@ -569,8 +562,7 @@ func schema_pkg_apis_workflow_v1alpha1_ArtifactGCStatus(ref common.ReferenceCall
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.ArtifactResultNodeStatus"),
++										Ref: ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.ArtifactResultNodeStatus"),
+ 									},
+ 								},
+ 							},
+@@ -687,8 +679,7 @@ func schema_pkg_apis_workflow_v1alpha1_ArtifactNodeSpec(ref common.ReferenceCall
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.Artifact"),
++										Ref: ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.Artifact"),
+ 									},
+ 								},
+ 							},
+@@ -1059,8 +1050,7 @@ func schema_pkg_apis_workflow_v1alpha1_ArtifactResultNodeStatus(ref common.Refer
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.ArtifactResult"),
++										Ref: ref("github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1.ArtifactResult"),
+ 									},
+ 								},
+ 							},
+@@ -1087,9 +1077,8 @@ func schema_pkg_apis_workflow_v1alpha1_ArtifactSearchQuery(ref common.ReferenceC
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: false,
+-										Type:    []string{"boolean"},
+-										Format:  "",
++										Type:   []string{"boolean"},
++										Format: "",
+ 									},
+ 								},
+ 							},
+@@ -1126,9 +1115,8 @@ func schema_pkg_apis_workflow_v1alpha1_ArtifactSearchQuery(ref common.ReferenceC
+ 								Allows: true,
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: false,
+-										Type:    []string{"boolean"},
+-										Format:  "",
++										Type:   []string{"boolean"},
++										Format: "",
+ 									},
+ 								},
+ 							},
+@@ -1613,8 +1601,7 @@ func schema_pkg_apis_workflow_v1alpha1_ClusterWorkflowTemplateList(ref common.Re
+ 							Items: &spec.SchemaOrArray{
+ 								Schema: &spec.Schema{
+ 									SchemaProps: spec.SchemaProps{
+-										Default: map[string]interface{}{},
+-										Ref:     ref("github.com/argoproj/argo-workflows/
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17664** (closed): chore(deps): update module k8s.io/kubectl to v0.37.3 (main) (@renovate[bot])
-- **PR #17663** (closed): chore(deps): update module k8s.io/client-go to v0.37.3 (main) (@renovate[bot])
-- **PR #17662** (closed): chore(deps): update module k8s.io/cli-runtime to v0.37.3 (main) (@renovate[bot])
-- **PR #17661** (closed): chore(deps): update module k8s.io/apiextensions-apiserver to v0.37.3 (main) (@renovate[bot])
-- **PR #17660** (2026-11-27): chore(deps): update module github.com/go-sql-driver/mysql to v1.11.0 (main) (@renovate[bot])
-- **PR #17659** (2026-11-27): chore(deps): update module google.golang.org/grpc/cmd/protoc-gen-go-grpc to v1.6.2 (main) (@renovate[bot])
+- **PR #17726** (2026-12-01): fix(sqldb): keep in-use session open across reconnect (cherry-pick #17379 for 4.1) (@argo-cd-cherry-pick-bot[bot])
+- **PR #17725** (2026-12-01): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.33.24 (main) (@renovate[bot])
+- **PR #17724** (2026-12-01): chore(deps): update dependency minimatch to v11.0.10 (main) (@renovate[bot])
+- **PR #17723** (2026-12-01): chore(deps): update k8s.io/gengo digest to 14b0fe4 (main) (@renovate[bot])
+- **PR #17722** (2026-12-01): chore(deps): update google.golang.org/genproto/googleapis/api digest to 828f6ef (main) (@renovate[bot])
+- **PR #17716** (closed): chore(deps): update dependency @types/uuid to v11 (main) (@renovate[bot])
 
 ---
 
@@ -1361,36 +1385,83 @@ Signed-off-by: Lorenzo Fossati <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. controller): avoid retry backoff for normal pod cleanup events
+## X. sqldb): keep in-use session open across reconnect
 
 **RULE**:
-When implementing operations in `workflow/controller/pod/controller.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `util/sqldb/session.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23272afe`: controller): avoid retry backoff for normal pod cleanup events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `978fa92c`: sqldb): keep in-use session open across reconnect. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/pod/controller.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/sqldb/session.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
+	"sync/atomic"
+	sess   *liveSession
+// liveSession wraps a session with a reference count of the With callers
+// using it. A reconnect or Close retires it instead of closing it directly,
+// so it is only closed once the callers that took it have finished. Closing
+// a session that is still in use makes the next statement on it panic.
+type liveSession struct {
+	sess      db.Session
+	refs      atomic.Int32
+	retired   atomic.Bool
+	closeOnce sync.Once
+}
 
-	// cleanupMu protects cleanup requests and their workqueue entries.
-	cleanupMu       sync.Mutex
-	cleanupRequests map[string]*podCleanupRequest
-	cleanupSequence uint64
+// release drops a reference taken by acquire and closes the session if it
+// was retired and this was the last reference.
+func (l *liveSession) release() {
+	l.refs.Add(-1)
+	_ = l.tryClose()
+}
+
+// retire closes the session once every caller that took a reference has
+// released it. It must only be called after the proxy no longer hands out
+// the session, so no new references can appear. The close error is returned
+// only when the session closes here: a deferred close on the last release
+// has no caller left to report it to.
+func (l *liveSession) retire() error {
+	l.retired.Store(true)
+	return l.tryClose()
+}
+
+// tryClose closes the session if it is retired and has no references left,
+// and returns the close error when this call perf
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	sess   db.Session
+		sess:          sess,
+				sess:              sess,
+	sp.sess = sess
+// With executes fn with a db Session bound to ctx, so cancelling ctx cancels
+// the running statement.
+func (sp *SessionProxy) With(ctx context.Context, fn func(db.Session) error) error {
+	logger := logging.RequireLoggerFromContext(ctx)
+		sp.mu.RUnlock()
+		logger.Warn(ctx, "session proxy is closed")
+		return fmt.Errorf("session proxy is closed")
+	sess := sp.sess
+	sp.mu.RUnlock()
+
+	if sess == nil {
+		return fmt.Errorf("no active session")
+	err := fn(sess.WithContext(ctx))
+	sp.mu.RLock()
+	sess = sp.sess
+	sp.mu.RUnlock()
+
+	if sess == nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23272afe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `978fa92c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

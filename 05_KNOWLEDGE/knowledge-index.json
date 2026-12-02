@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T02:19:20.452Z",
+  "last_updated": "2026-12-02T02:28:50.733Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28777,
+  "total_items": 28783,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212389,8 +212389,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "3544ff12",
-      "content_hash": "6590e845d362a4bdbe0a39784e9791d36e8a30ada23038a4f0754d5f5f4824d6",
+      "source_version": "c6e97077",
+      "content_hash": "7e2e0e394a637e390543e658261aadb9261e63ae0e88f413e28b11d484237447",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212458,6 +212458,11 @@
           "number": 11403,
           "title": "update step-security/harden-runner action to v2.23.0 (main)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11676,
+          "title": "keep in-use session open across reconnect",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212465,7 +212470,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T17:36:37.726Z",
+      "verified_at": "2026-12-02T02:28:43.357Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212507,10 +212512,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-argoproj-argo-workflows-human-need-intelligence-argoproj-argo-workflows-core-inv.md",
       "title": "Human & Need Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "df109532",
-      "content_hash": "d1bd9280827d7e096a83fb4fc58f41877b3188514bf447779eaf9e5fa7008fb2",
+      "source_version": "c6e97077",
+      "content_hash": "c0b538c7c018611e071ef951af6b4c88b0dc5823218ecc25f3a041402a6a6582",
       "domain_letter": "A",
-      "persisted_at": "2026-11-27T16:21:39.777Z"
+      "persisted_at": "2026-12-02T02:28:44.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows",
@@ -212519,10 +212524,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "3544ff12",
-      "content_hash": "c1fb94a76543e24e1c9602cc4fea91f4f11b22719dbb2a490ef7db373ee64d8f",
+      "source_version": "c6e97077",
+      "content_hash": "d5c197fd357c341de4d4e43c2a96c38050eba1d02f609ce7782223f2b9d62009",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T17:36:38.964Z"
+      "persisted_at": "2026-12-02T02:28:44.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212556,9 +212561,9 @@
       "title": "Human & Need Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaedb264482ad3a8ecec84b21746e156e7ece79fdeeda47310231b0fe09567e4",
+      "content_hash": "c5079b2de03b5e5c6d5cce33fb004752a18afee2a6eb09bda93513acb88b8771",
       "domain_letter": "A",
-      "persisted_at": "2026-11-27T16:21:45.918Z"
+      "persisted_at": "2026-12-02T02:28:50.490Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows-learni",
@@ -212568,9 +212573,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "939007eb81833a48c0be70d9234af6b8f81437beca4b9ec4205dcdc0a7366a37",
+      "content_hash": "47d487869adce3b1f1afcc3f768d9d995d25a6397b9447755954ef5dc9495f42",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T17:36:50.958Z"
+      "persisted_at": "2026-12-02T02:28:50.733Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -221827,8 +221832,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "a6c8d70d",
-      "content_hash": "7920e4a2ee5c64b5ba65a308b408d1e4251e332c9b22d0a9dbdd49de30da7a82",
+      "source_version": "6bc61600",
+      "content_hash": "a8b65d72e31212ef6dd6583adbc5b83a4fe37812a5068f2d94197b76005f46af",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -221856,6 +221861,11 @@
           "number": 11396,
           "title": "3.12.9 public CI fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11675,
+          "title": "Windows ctx_graph impact keys, migration test resume, rustdoc link",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221863,7 +221873,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:39:39.214Z",
+      "verified_at": "2026-12-02T02:28:35.883Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221915,10 +221925,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "a6c8d70d",
-      "content_hash": "53945ad093e909f4c1ed4769b2618c11fc24c85dedb6de6a92c24374eea4ea26",
+      "source_version": "6bc61600",
+      "content_hash": "ce2e236cae2eb52cafb86243878944a3b5dd6c3ad621069b56660d20ad2f6eea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:39:40.184Z"
+      "persisted_at": "2026-12-02T02:28:37.002Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -222394,9 +222404,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "aace2a83b3e1ed8be7598bb64b84090fceb75c2bd61afa588005ea566776332d",
+      "content_hash": "9c47aaba5ed9373c5b7394f2c86327f16f8d61bc1b6c27952643a825bf753a9c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:39:58.274Z"
+      "persisted_at": "2026-12-02T02:28:48.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -234346,7 +234356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "d5199c68ff1a7f8cc9cbd435d5600197a6b26ca94a79f8caf3128b47516a3b07",
+      "content_hash": "ee2e326c242451cf9064680433dbe441c56e0b6f93efdca0a4729904953db52c",
       "dossier_path": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "promoted_rules": [],
@@ -234355,7 +234365,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:50:07.701Z",
+      "verified_at": "2026-12-02T02:28:33.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234372,9 +234382,9 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "repository": "argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "da448df58741881be5b1f30fda80018720d67be3b4ebb86aed40b9daa6e79e3c",
+      "content_hash": "af7bd94df81215701829a96c26ed3d66df3e703ba7b43eb4b31d8bd8325e9f2b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T17:27:03.709Z"
+      "persisted_at": "2026-12-02T02:28:34.412Z"
     },
     "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug",
@@ -234420,9 +234430,9 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fa72e13ebbab02dce4de516ac67ceea4d6635daaf87833b5b46e910cd8ca7c7",
+      "content_hash": "94b117336c7d75bad4dc794bda4bc7c922077785aa2642d050d818fd131fec9e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T17:27:14.966Z"
+      "persisted_at": "2026-12-02T02:28:48.764Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -335778,10 +335788,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "a6c8d70d",
-      "content_hash": "67780cfef873901fa6f5d3895011e8a9eaa507f71b017f6417470ee206d3cf7c",
+      "source_version": "6bc61600",
+      "content_hash": "0c78a9d68fdfb710362a0248e940beadad654de53229850290fd54af232c977a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:39:39.986Z"
+      "persisted_at": "2026-12-02T02:28:36.759Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -335841,9 +335851,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b6a00646e0de23fd4a745452b94ac319dcf9a0f5328d9de22c430ae16982920",
+      "content_hash": "cf399949aa464686f49a52c690f8d21ee59f22a2feb86299e5a9e0a4fbd18cd4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:39:58.049Z"
+      "persisted_at": "2026-12-02T02:28:47.981Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -397295,6 +397305,82 @@
       "content_hash": "feada33b30d06a9ef675d9c3722fb9a3c565a93cdcb69f5baa4ed0e16b65e674",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T02:19:18.453Z"
+    },
+    "rule-11675": {
+      "learning_id": "rule-11675",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11675,
+      "title": "Windows ctx_graph impact keys, migration test resume, rustdoc link",
+      "source_url": "https://github.com/yvgude/lean-ctx",
+      "source_version": "6bc61600",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T02:28:35.883Z"
+    },
+    "candidate_directive-windows-ctx_graph-impact-keys-migration-test-resume-rustdoc-link": {
+      "item_id": "candidate_directive-windows-ctx_graph-impact-keys-migration-test-resume-rustdoc-link",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B9CT-windows-ctx_graph-impact-keys-migration-test-resume-rustdoc-link.md",
+      "title": "Windows ctx_graph impact keys, migration test resume, rustdoc link",
+      "repository": "yvgude/lean-ctx",
+      "source_version": "6bc61600",
+      "content_hash": "482ed3c668292c30a03dcb49a736e28f4f0b05bb827debbbd478f553ad3090d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T02:28:36.513Z"
+    },
+    "rule-11676": {
+      "learning_id": "rule-11676",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11676,
+      "title": "keep in-use session open across reconnect",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "c6e97077",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T02:28:43.357Z"
+    },
+    "candidate_directive-keep-in-use-session-open-across-reconnect": {
+      "item_id": "candidate_directive-keep-in-use-session-open-across-reconnect",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BF33-keep-in-use-session-open-across-reconnect.md",
+      "title": "keep in-use session open across reconnect",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "c6e97077",
+      "content_hash": "5668a5044caf55d183066228735a88b827db9146bc520f2c1258dabc66d91e5c",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-02T02:28:43.936Z"
+    },
+    "candidate_directive-release-windows-ctx_graph-impact-keys-migration-test-resume-rustdoc-link": {
+      "item_id": "candidate_directive-release-windows-ctx_graph-impact-keys-migration-test-resume-rustdoc-link",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BI0H-release-windows-ctx_graph-impact-keys-migration-test-resume-rustdoc-link.md",
+      "title": "release): Windows ctx_graph impact keys, migration test resume, rustdoc link",
+      "repository": "yvgude-lean-ctx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "140df28503fab5ee1bc24412b712d1d24c203b546638bf09da5655fca9bbda6b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T02:28:47.734Z"
+    },
+    "candidate_directive-sqldb-keep-in-use-session-open-across-reconnect": {
+      "item_id": "candidate_directive-sqldb-keep-in-use-session-open-across-reconnect",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BJYN-sqldb-keep-in-use-session-open-across-reconnect.md",
+      "title": "sqldb): keep in-use session open across reconnect",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ddd364f7392a5245dca4b4b72b64a5116122cae9bb21f63fbe8bc9b36a6d50b8",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-02T02:28:50.255Z"
     }
   },
   "ai-builder-brain": {

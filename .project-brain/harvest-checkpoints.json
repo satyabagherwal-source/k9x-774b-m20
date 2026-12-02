@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T02:19:13.775Z",
+  "last_updated": "2026-12-02T02:28:43.672Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1595,14 +1595,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "content_hash": "b97d436d19c9dfa4b1e2f78fb7109282d2a2e18d546f0e3745c79b899a6c1d2d",
-      "verified_at": "2026-11-30T17:27:03.452Z",
+      "content_hash": "ee2e326c242451cf9064680433dbe441c56e0b6f93efdca0a4729904953db52c",
+      "verified_at": "2026-12-02T02:28:34.147Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:27:03.452Z"
+      "last_updated": "2026-12-02T02:28:34.147Z"
     },
     "Qwen/Qwen3-8B": {
       "repository": "Qwen/Qwen3-8B",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "6590e845d362a4bdbe0a39784e9791d36e8a30ada23038a4f0754d5f5f4824d6",
-      "verified_at": "2026-11-30T17:36:38.066Z",
+      "content_hash": "7e2e0e394a637e390543e658261aadb9261e63ae0e88f413e28b11d484237447",
+      "verified_at": "2026-12-02T02:28:43.671Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:36:38.066Z"
+      "last_updated": "2026-12-02T02:28:43.671Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "7920e4a2ee5c64b5ba65a308b408d1e4251e332c9b22d0a9dbdd49de30da7a82",
-      "verified_at": "2026-11-30T16:39:39.497Z",
+      "content_hash": "a8b65d72e31212ef6dd6583adbc5b83a4fe37812a5068f2d94197b76005f46af",
+      "verified_at": "2026-12-02T02:28:36.233Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:39:39.497Z"
+      "last_updated": "2026-12-02T02:28:36.233Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",

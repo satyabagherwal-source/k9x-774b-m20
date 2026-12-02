@@ -15199,3 +15199,6 @@
 | `CYCLE-20261202-MJUR` | `2026-12-02T02:09:23.715Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11673` | Yes (`0827e9aa...`) |
 | `CYCLE-20261202-YRJE` | `2026-12-02T02:18:53.546Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`a05e6582...`) |
 | `CYCLE-20261202-Z74Y` | `2026-12-02T02:19:13.762Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11674` | Yes (`9347f216...`) |
+| `CYCLE-20261202-B7IR` | `2026-12-02T02:28:34.131Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`ee2e326c...`) |
+| `CYCLE-20261202-B94Q` | `2026-12-02T02:28:36.218Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11675` | Yes (`a8b65d72...`) |
+| `CYCLE-20261202-BEVD` | `2026-12-02T02:28:43.657Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11676` | Yes (`7e2e0e39...`) |

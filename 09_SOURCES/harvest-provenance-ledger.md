@@ -15232,3 +15232,6 @@ Every entry in this ledger must capture:
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `cbf4fdaf` | Multi-dimensional audit evidence | 2026-12-02T02:09:23.720Z |
 | `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-02T02:18:53.551Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `a1ebd4e3` | Multi-dimensional audit evidence | 2026-12-02T02:19:13.766Z |
+| `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-02T02:28:34.138Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `6bc61600` | Multi-dimensional audit evidence | 2026-12-02T02:28:36.224Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `c6e97077` | Multi-dimensional audit evidence | 2026-12-02T02:28:43.662Z |
