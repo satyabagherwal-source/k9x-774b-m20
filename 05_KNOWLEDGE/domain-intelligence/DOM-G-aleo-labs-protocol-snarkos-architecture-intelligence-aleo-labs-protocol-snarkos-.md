@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "03f9d2a6",
+  "source_version": "c8366000",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T05:02:32.654Z",
+  "timestamp": "2026-12-02T20:07:04.093Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `03f9d2a6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T05:02:32.654Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `c8366000`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T20:07:04.093Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:02:31.373Z  
+> **Harvest Timestamp**: 2026-12-02T20:07:02.777Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -179,7 +179,10 @@ use crate::{
     spawn_blocking,
 };
 use snarkos_node_bft_ledger_service::{LedgerService, deserialize_transaction_strict};
-use snarkos_utilities::locks::parking_lot::{Mutex, RwLock};
+use snarkos_utilities::{
+    locks::parking_lot::{Mutex, RwLock},
+    time::timeout,
+};
 use snarkvm::{
     console::prelude::*,
     ledger::{
@@ -194,7 +197,7 @@ use indexmap::{IndexMap, IndexSet};
 use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
-use tokio::{sync::oneshot, task::JoinHandle, time::timeout};
+use tokio::{sync::oneshot, task::JoinHandle};
 
 /// A worker's main role is maintaining a queue of verified ("ready") transmissions,
 /// which will eventually be fetched by the primary when the primary generates a new batch.
@@ -403,7 +406,7 @@ impl<N: Network> Worker<N> {
         // Check if the transmission ID exists.
         if !self.contains_transmission(transmission_id) {
             // Insert the transmission into the ready queue.
-            return self.ready.write().insert(transmission_
+            return self.ready.write().insert(
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -1158,6 +1161,11 @@ pub mod locks;
 #[cfg(shuttle)]
 pub use ::shuttle;
 
+#[cfg(shuttle)]
+pub mod shuttle_test;
+
+pub mod time;
+
 mod callback_handle;
 pub use callback_handle::CallbackHandle;
 
@@ -1221,8 +1229,9 @@ pub struct DevHotswapConfig {
 //!   without one. A `#[tokio::test]` is a shuttle test there.
 //! - A `tokio` type of a crate that has the two entries is not the type of the same name in a
 //!   crate that does not. A new crate that exchanges such a type with them needs the entries too.
-//! - Time is not real. `tokio::time::sleep` ends as soon as shuttle runs the task again, and
-//!   `tokio::time::timeout` ends only when the test expires it with `tokio::time::trigger_timeouts`.
+//! - `tokio::time` has no clock: its `sleep` ends as soon as shuttle runs the task again, and its
+//!   `timeout` ends only when the test expires it. [`crate::time`] has one, for the code that
+//!   takes its timers from there.
 //! - snarkVM keeps its own locks and the real `tokio`. Shuttle does not see them: no switch
 //!   happens at them, and a test deadlocks if one thread waits for such a lock while its holder
 //!   is switched out.
@@ -1827,605 +1836,418 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03f9d2a6` (2026-12-02)
-**Commit Message**: Merge pull request #4802 from aleo-labs-protocol/fix/gc-missing-transmissions
+### Incident Patch 1: `ebfd68db` (2026-12-02)
+**Commit Message**: Merge pull request #4798 from aleo-labs-protocol/test/shuttle-timer-races
 
-Do not store a certificate after garbage collection took its transmission
+Test timer races in Primary and Sync under shuttle
 
-**File**: `node/bft/src/helpers/storage.rs` (modified, +268/-38)
+**File**: `node/bft/src/primary.rs` (modified, +246/-1)
 ```diff
-@@ -41,14 +41,16 @@ use std::{
- };
- use tokio_util::sync::CancellationToken;
- 
--/// Errors returned by [`Storage::check_certificate`] (and therefore [`Storage::insert_certificate`]).
-+/// Errors returned by [`Storage::check_certificate`] and [`Storage::insert_certificate`].
- ///
- /// The `SameCertificate` variant describes a benign race: concurrent sync paths regularly try to
- /// insert the same certificate, and the loser of that race should treat its failure as a no-op
- /// (the certificate is in storage) rather than a hard error.
- ///
- /// The `SameAuthorAndRound` variant means storage holds a different certificate by that author
- /// for that round.
-+///
-+/// The `MissingTransmission` variant comes from the insertion only.
- #[derive(Debug, thiserror::Error)]
- pub enum CheckCertificateError {
-     #[error("Certificate round {round} already exists in storage (gc_round = {gc_round})")]
-@@ -57,6 +59,16 @@ pub enum CheckCertificateError {
-     SameAuthorAndRound { round: u64, gc_round: u64 },
-     #[error("Certificate round {round} is at or below the GC round {gc_round}")]
-     RoundTooLow { round: u64, gc_round: u64 },
-+    /// Storage does not have a transmission of the certificate, and the caller did not provide
-+    /// it. The certificate can be valid: the caller leaves out a transmission that storage has,
-+    /// and garbage collection can remove it before the insertion. This error is not benign: the
-+    /// certificate is not stored. Block sync gets the transmission and inserts again. The
-+    /// primary gives up on the certificate of a peer. It fetches the transmission and inserts
-+    /// again when it gets the certificate again, or when a later certificate refers to it.
-+    #[error(
-+        "Transmission {transmission_id} of the certificate in round {round} is not in storage (gc_round = {gc_round})"
-+    )]
-+    MissingTransmission { transmission_id: String, round: u64, gc_round: u64 },
-     #[error(transparent)]
-     Other(#[from] anyhow::Error),
- }
-@@ -66,6 +78,8 @@ impl CheckCertificateError {
-     /// invalid. Callers should not log benign errors at ERROR.
-     ///
-     /// This includes `SameAuthorAndRound`, although storage then holds a different certificate.
-+    /// It does not include `MissingTransmission`, although the certificate can be valid: the
-+    /// certificate is not in storage then, and the caller has more to do.
-     pub fn is_benign(&self) -> bool {
-         matches!(self, Self::SameCertificate { .. } | Self::SameAuthorAndRound { .. } | Self::RoundTooLow { .. })
-     }
-@@ -569,6 +583,17 @@ impl<N: Network> Storage<N> {
-         batch_header: &BatchHeader<N>,
-         transmissions: HashMap<TransmissionID<N>, Transmission<N>>,
-         aborted_transmissions: HashSet<TransmissionID<N>>,
-+    ) -> Result<Option<HashMap<TransmissionID<N>, Transmission<N>>>> {
-+        self.check_batch_header_inner(batch_header, Some((transmissions, aborted_transmissions)))
-+    }
-+
-+    /// Checks the given batch header like [`Self::check_batch_header`]. If `transmissions` is
-+    /// `None`, it does not check the transmissions, and it returns no missing transmissions.
-+    #[allow(clippy::type_complexity)]
-+    fn check_batch_header_inner(
-+        &self,
-+        batch_header: &BatchHeader<N>,
-+        transmissions: Option<(HashMap<TransmissionID<N>, Transmission<N>>, HashSet<TransmissionID<N>>)>,
-     ) -> Result<Option<HashMap<TransmissionID<N>, Transmission<N>>>> {
-         // Retrieve the round.
-         let round = batch_header.round();
-@@ -596,10 +621,13 @@ impl<N: Network> Storage<N> {
-         check_timestamp_for_liveness(batch_header.timestamp())?;
- 
-         // Determine which transmissions in this batch are missing from storage.
--        let missing_transmissions = self
--            .transmissions
--            .find_missing_transmissions(batch_header, transmissions, aborted_transmissions)
--            .map_err(|e| anyhow!("{e} for round {round} {gc_log}"))?;
-+        let missing_transmissions = match transmissions {
-+            Some((transmissions, aborted_transmissions)) => self
-+                .transmissions
-+                .find_missing_transmissions(batch_header, transmissions, aborted_transmissions)
-+                .map_err(|e| anyhow!("{e} for round {round} {gc_log}"))?,
-+            None => HashMap::new(),
+@@ -4298,10 +4298,22 @@ mod tests {
+     /// Tests of the primary under the `shuttle` scheduler, which also picks the order in which
+     /// the tasks of a test run; see `snarkos_utilities::locks` for that build and its hazards.
+     /// Run them with `cargo shuttle-test -p snarkos-node-bft --lib shuttle_tests`.
++    ///
++    /// Hazard: the gateway of these tests has no connection, so nothing that the primary sends
++    /// arrives. A test puts the answers of the peers into the channels of the primary.
+     #[cfg(shuttle)]
+     mod shuttle_tests {
+         use super::*;
+-        use snarkos_utilities::{shuttle::future::block_on, shuttle_test::check};
++        use crate::helpers::init_primary_channels;
++        use snarkos_utilities::{
++            shuttle::future::block_on,
++            shuttle_test::{assert_occurred, check, check_async},
++            time::{Instant, sleep},
++        };
++        use std::{
++            sync::atomic::{AtomicUsize, Ordering},
++            time::Duration,
 +        };
  
-         // Compute the previous round.
-         let previous_round = round.saturating_sub(1);
-@@ -757,6 +785,17 @@ impl<N: Network> Storage<N> {
-         certificate: &BatchCertificate<N>,
-         transmissions: HashMap<TransmissionID<N>, Transmission<N>>,
-         aborted_transmissions: HashSet<TransmissionID<N>>,
-+    ) -> Result<HashMap<TransmissionID<N>, Transmission<N>>, CheckCertificateError> {
-+        self.check_certificate_inner(certificate, Some((transmissions, aborted_transmissions)))
-+    }
+         /// The number of task orders that each test runs with each scheduler.
+         const ITERATIONS: usize = 500;
+@@ -4366,5 +4378,238 @@ mod tests {
+                 });
+             });
+         }
 +
-+    /// Checks the given certificate like [`Self::check_certificate`]. If `transmissions` is
-+    /// `None`, it does not check the transmissions, 
-```
-
-**File**: `node/bft/src/helpers/storage/shuttle_tests.rs` (modified, +60/-1)
-```diff
-@@ -24,7 +24,10 @@
- //! Hazard: shuttle switches threads only at the types that the cfg swaps. A thread that samples
- //! or signs inside a closure makes each run slow and tests nothing more.
- 
--use super::{tests::sample_transmissions, *};
-+use super::{
-+    tests::{sample_certificate_with_transmission_ids, sample_transmissions},
-+    *,
-+};
- use snarkos_node_bft_ledger_service::MockLedgerService;
- use snarkos_node_bft_storage_service::BFTMemoryService;
- use snarkos_utilities::shuttle::{self, thread};
-@@ -85,6 +88,26 @@ impl Fixture {
-         let (transmissions, _) = sample_transmissions(&certificate, &mut self.rng);
-         (certificate, transmissions)
-     }
-+
-+    /// Samples a certificate like [`Self::certificate`], with the given transmission IDs.
-+    fn certificate_with_transmission_ids(
-+        &mut self,
-+        author: usize,
-+        round: u64,
-+        previous_certificate_ids: IndexSet<Field<CurrentNetwork>>,
-+        transmission_ids: IndexSet<TransmissionID<CurrentNetwork>>,
-+    ) -> Certificate {
-+        let author = self.private_keys[author];
-+        let signers: Vec<_> = self.private_keys.iter().copied().filter(|key| *key != author).collect();
-+        sample_certificate_with_transmission_ids(
-+            round,
-+            &author,
-+            &signers,
-+            previous_certificate_ids,
-+            transmission_ids,
-+            &mut self.rng,
-+        )
-+    }
- }
- 
- /// Runs `test` under two schedulers, each with new seeds and for `iterations` thread orders.
-@@ -270,3 +293,39 @@ fn insertion_during_garbage_collection_of_the_previous_round() {
-         assert_at_rest(&storage);
-     });
- }
-+
-+/// A task inserts a certificate while garbage collection removes the only other certificate that
-+/// has its transmissions. The task provides no transmission, because the storage has them all.
-+/// The storage keeps the certificate with its transmissions, or it does not keep the certificate.
-+#[test]
-+fn insertion_during_garbage_collection_of_its_transmissions() {
-+    let mut fixture = Fixture::new();
-+    let previous_certificates: Vec<_> =
-+        (0..NUM_MEMBERS).map(|author| fixture.certificate(author, 1, Default::default())).collect();
-+    let previous_certificate_ids = previous_certificates.iter().map(|(certificate, _)| certificate.id()).collect();
-+    let transmission_ids = previous_certificates[1].0.transmission_ids().clone();
-+    let certificate = fixture.certificate_with_transmission_ids(0, 2, previous_certificate_ids, transmission_ids);
-+    let certificate = (certificate, Transmissions::new());
-+    let committee = fixture.committee;
-+
-+    check(ITERATIONS, move || {
-+        let storage = new_storage(&committee, 1);
-+        for (previous_certificate, transmissions) in &previous_certificates {
-+            storage
-+                .insert_certificate(previous_certificate.clone(), transmissions.clone(), Default::default())
-+                .unwrap();
++        /// Returns the certificate of each peer of the primary for round 1, with no transmissions.
++        fn sample_peer_certificates(
++            accounts: &[(SocketAddr, Account<CurrentNetwork>)],
++            committee: &Committee<CurrentNetwork>,
++            rng: &mut TestRng,
++        ) -> Vec<(SocketAddr, BatchCertificate<CurrentNetwork>)> {
++            accounts
++                .iter()
++                .skip(1)
++                .map(|(peer_ip, account)| {
++                    let batch_header = BatchHeader::new(
++                        account.private_key(),
++                        1,
++                        now(),
++                        committee.id(),
++                        Default::default(),
++                        Default::default(),
++                        rng,
++                    )
++                    .unwrap();
++                    let signatures =
++                        peer_signatures_for_batch(account.address(), accounts, batch_header.batch_id(), rng);
++                    (*peer_ip, BatchCertificate::from(batch_header, signatures).unwrap())
++                })
++                .collect()
 +        }
 +
-+        let insert = spawn_insert(&storage, &certificate);
-+        let garbage_collection = spawn_garbage_collection(&storage, 2);
-+        let reader = spawn_reader(&storage);
-+        let result = insert.join().unwrap();
-+        garbage_collection.join().unwrap();
-+        reader.join().unwrap();
++        /// Runs a primary with its handlers from round 1, with one solution in its worker. Its
++        /// peers answer the batch that it proposes: their signatures for the batch arrive
++        /// `signature_delay` after the proposal, and their certificates of round 1 arrive
++        /// `certificate_delay` after it. The certificates of the peers end round 1.
++        ///
++        /// Checks the primary once it is at rest, and returns the number of executions in which it
++        /// certified its batch of round 1, and the number of those in which the batch expired.
++        fn peers_answer_the_proposal(signature_delay: Duration, certificate_delay: Duration) -> (usize, usize) {
++            /// The time that the primary has to propose its batch of round 2, after the last event.
++            /// The timers of the primary end at multiples of the batch delays, and the last
++            /// millisecond puts the checks after them.
++            const TIME_TO_REST: Duration = Duration::from_millis(2 * MAX_BATCH_DELAY.as_millis() as u64 + 1);
 +
-+        assert!(matches!(result, Ok(()) | Err(CheckCertificateError::MissingTransmission { .. })), "{result:?}");
-+        assert_eq!(storage.contains_certificate(certificate.0.id()), result.is_ok());
-+        assert_eq!(storage.gc_round(), 1);
-+        assert_at_rest(&storage);
-+    });
-+}
-```
-
-**File**: `node/bft/storage-service/src/memory.rs` (modified, +3/-3)
-```diff
-@@ -203,9 +203,9 @@ mod tests {
-     /// `insert_transmissions` must return when a declared transmission is neither provided nor
-     /// aborted, rather than deadlock on a re-entrant lock acquisition.
-     ///
--    /// That branch is reached through the gap between `find_missing_transmissions` and
--    /// `insert_transmissions`, which take separate locks: a concurrent `remove_transmissions` can
--    /// evict an entry the first call saw and therefore left out of `missing_transmissions`.
-+    /// A caller reaches that branch if it relies on `find_missing_transmissions` for what to
-+    /// provide. The two calls take separate locks: a concurrent `remove_transmissions` can evict
-+    /// an entry the first call saw and therefore left out of `missing_transmissions`.
-     ///
-     /// The call runs on its own thread so a regression fails on the timeout rather than hanging
-     /// the test binary.
-```
-
----
-
-### Incident Patch 2: `93a1b9a6` (2026-12-02)
-**Commit Message**: Merge remote-tracking branch 'origin/staging' into fix/gc-missing-transmissions
-
-**File**: `.cargo/config.toml` (modified, +5/-4)
-```diff
-@@ -27,10 +27,11 @@ locktick-build = ["build", "--config", "target.'cfg(all())'.rustflags=['--cfg','
- locktick-check = ["check", "--config", "target.'cfg(all())'.rustflags=['--cfg','locktick']"]
- locktick-clippy = ["clippy", "--config", "target.'cfg(all())'.rustflags=['--cfg','locktick']"]
- 
--# `cargo shuttle-<command>` runs a cargo command with `--cfg shuttle`, which swaps the `parking_lot`
--# locks of `snarkos_utilities::locks` and the types of `snarkos_utilities::atomic` for the ones of
--# the `shuttle` concurrency testing tool. Only the tests in a `shuttle_tests` module can run in
--# that build, for example `cargo shuttle-test -p snarkos-node-bft --lib shuttle_tests`.
-+# `cargo shuttle-<command>` runs a cargo command with `--cfg shuttle`; see `snarkos_utilities::locks`
-+# for what that build swaps. The tests in a `shuttle_tests` module are made for it:
-+# `cargo shuttle-test -p snarkos-node-bft --lib shuttle_tests`.
-+# `snarkos-cli` and `snarkos` do not compile in it, so a workspace command must exclude them:
-+# `cargo shuttle-clippy --workspace --exclude snarkos-cli --exclude snarkos`.
- # The hazards of the `locktick` aliases above apply.
- shuttle-test = ["test", "--config", "target.'cfg(all())'.rustflags=['--cfg','shuttle']"]
- shuttle-clippy = ["clippy", "--config", "target.'cfg(all())'.rustflags=['--cfg','shuttle']"]
-```
-
-**File**: `.cargo/release-version` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--v4.13.1
-\ No newline at end of file
-+v5.0.0
-\ No newline at end of file
-```
-
-**File**: `.ci/test_full_upgrade.sh` (modified, +12/-0)
-```diff
-@@ -67,6 +67,9 @@ SNARKOS_CURRENT_BIN="${SNARKOS_CURRENT_BIN:-snarkos}"
- network_name=$(get_network_name "$network_id")
- log "Using network: $network_name (ID: $network_id)"
- 
-+# When each node started on the PR binary, as a Unix epoch timestamp.
-+declare -a UPGRADED_AT=()
++            let mut rng = TestRng::default();
++            let (accounts, committee) = sample_committee(&mut rng);
++            let author = accounts[0].1.address();
++            let height = CurrentNetwork::CONSENSUS_HEIGHT(ConsensusVersion::V1).unwrap();
++            let (solution_id, solution) = sample_unconfirmed_solution(&mut rng);
++            let transmission_id =
++                TransmissionID::from((solution_id, solution.to_checksum::<CurrentNetwork>().unwrap()));
 +
- # Handler that stops all nodes on shutdown.
- # shellcheck disable=SC2329
- exit_handler() {
-@@ -560,6 +563,7 @@ for node_index in $(seq 0 $((total_validators+total_clients-1))); do
-   log "=============================="
- 
-   stop_node "$node_index"
-+  UPGRADED_AT[node_index]=$(epoch_now)
-   start_node "$SNARKOS_CURRENT_BIN" "$node_index" "$role" "$log_file"
- 
-   description="upgraded ${role} ${idx_label} (node index ${node_index})"
-@@ -631,6 +635,14 @@ done
- 
- log "Upgrade test passed: all nodes upgraded to PR snarkos, the network kept advancing, and every node's consensus version matches the configured schedule."
- 
-+# Only the release binary may log the certificate sync race error. Clients do not sync certificates.
-+for ((node_index = 0; node_index < total_validators; node_index++)); do
-+  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
-+    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
-+    exit 1
-+  fi
-+done
++            let peer_certificates = sample_peer_certificates(&accounts, &committee, &mut rng);
 +
- expected_errors="$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
- # A release validator logs this ERROR once two upgraded validators schedule the new version.
- if [ -n "$NEW_VERSION_HEIGHT" ]; then
++            let num_certified = Arc::new(AtomicUsize::new(0));
++            let num_expired = Arc::new(AtomicUsize::new(0));
++            let (num_certified_, num_expired_) = (num_certified.clone(), num_expired.clone());
++
++            check_async(ITERATIONS, move || {
++                let (accounts, committee, solution) = (accounts.clone(), committee.clone(), solution.clone());
++                let peer_certificates = peer_certificates.clone();
++                let (num_certified, num_expired) = (num_certified_.clone(), num_expired_.clone());
++                async move {
++                    let primary = primary_with_committee(0, &accounts, committee, height);
++                    map_account_addresses(&primary, &accounts);
++                    primary.workers()[0].process_unconfirmed_solution(solution_id, solution).await.unwrap();
++                    let (sender, receiver) = init_primary_channels();
++                    let start = Instant::now();
++            
 ```
 
-**File**: `.ci/test_partial_upgrade.sh` (modified, +10/-1)
+**File**: `node/bft/src/sync/mod.rs` (modified, +164/-0)
 ```diff
-@@ -83,6 +83,8 @@ function wait_for_no_sync() {
- }
+@@ -2564,4 +2564,168 @@ mod tests {
  
- declare -a PIDS
-+# When each upgraded node started on the current binary, as a Unix epoch timestamp.
-+declare -a UPGRADED_AT=()
- 
- # Handler that stops all nodes on shutdown.
- # shellcheck disable=SC2329
-@@ -263,6 +265,7 @@ log "Clearing ledger for node $last_node and starting with updated binary..."
- stop_node "$last_node"
- "$SNARKOS_RELEASE_BIN" clean "--dev=$last_node" "--network=$network_id"
- log_file="$log_dir/validator-$last_node.log"
-+UPGRADED_AT[last_node]=$(epoch_now)
- start_node "$SNARKOS_CURRENT_BIN" "$last_node" "validator" "$log_file"
- 
- # Wait and verify the node does NOT sync beyond the new consensus height.
-@@ -277,6 +280,7 @@ log "✅ Confirmed: Node #$last_node correctly did not sync beyond new consensus
- #    up to the new consensus version's activation height.
- log "Starting node #$penultimate_index with updated binary..."
- log_file="$log_dir/validator-$penultimate_index.log"
-+UPGRADED_AT[penultimate_index]=$(epoch_now)
- start_node "$SNARKOS_CURRENT_BIN" "$penultimate_index" "validator" "$log_file"
- 
- # Wait for the last node to sync up to the new consensus version's activation height.
-@@ -299,12 +303,17 @@ outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
- surplus_tasks="There are [0-9]+ surplus live tasks"
- expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
- 
--# Only the release validators may log the surplus task error.
-+# Only the release validators may log the surplus task error, and only the release binary may log
-+# the certificate sync race error.
- for ((node_index = penultimate_index; node_index < total_validators; node_index++)); do
-   if grep -E "ERROR.*$surplus_tasks" "$log_dir/validator-$node_index.log"; then
-     log "❌ Test failed! Upgraded validator #${node_index} left surplus live tasks."
-     exit 1
-   fi
-+  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
-+    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
-+    exit 1
-+  fi
- done
- 
- if check_logs "$log_dir" "$total_validators" 0 "$MAX_VALIDATOR_LOG_SIZE_BYTES" "" "" "$expected_errors"; then
+         Ok(())
+     }
++
++    /// Tests of the certificate requests under the `shuttle` scheduler; see `snarkos_utilities::locks`.
++    /// Run them with `cargo shuttle-test -p snarkos-node-bft --lib shuttle_tests`.
++    ///
++    /// The clock is the one of `snarkos_utilities::time`: it moves only when no task can run, so
++    /// tasks that wait for the same instant run in many orders.
++    ///
++    /// Hazard: the gateway of these tests has no connection, so a request that it must send fails
++    /// with "failed to send request". A test that needs a request to wait puts an earlier request
++    /// to the same peer into the pending queue first. The earlier request expires after
++    /// `CALLBACK_EXPIRATION_IN_SECS`, and the later one is then sent.
++    #[cfg(shuttle)]
++    mod shuttle_tests {
++        use super::*;
++        use snarkos_utilities::{
++            shuttle_test::{assert_occurred, check_async},
++            time::sleep,
++        };
++        use snarkvm::ledger::committee::Committee;
++        use std::sync::atomic::{AtomicUsize, Ordering};
++
++        /// The number of task orders that each test runs with each scheduler.
++        const ITERATIONS: usize = 1000;
++
++        /// The peer that the tests request the certificate from.
++        const PEER_IP: SocketAddr = SocketAddr::new(std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST), 1234);
++
++        /// Returns a committee, and a certificate of round 1 that its members signed.
++        fn sample_committee_and_certificate() -> (Committee<CurrentNetwork>, BatchCertificate<CurrentNetwork>) {
++            let rng = &mut TestRng::default();
++            let (committee, private_keys) =
++                snarkvm::ledger::committee::test_helpers::sample_committee_and_keys_for_round(0, 5, rng);
++            let batch_header =
++                BatchHeader::new(&private_keys[0], 1, now(), committee.id(), Default::default(), IndexSet::new(), rng)
++                    .unwrap();
++            let signatures =
++                private_keys.iter().skip(1).map(|key| key.sign(&[batch_header.batch_id()], rng).unwrap()).collect();
++            (committee, BatchCertificate::from(batch_header, signatures).unwrap())
++        }
++
++        /// Returns a sync module that has no peers and no certificates.
++        fn new_sync(committee: Committee<CurrentNetwork>) -> Sync<CurrentNetwork> {
++            let ledger = Arc::new(MockLedgerService::new(committee));
++            let max_gc_rounds = BatchHeader::<CurrentNetwork>::MAX_GC_ROUNDS as u64;
++            let storage = Storage::new(ledger.clone(), Arc::new(BFTMemoryService::new()), max_gc_rounds).unwrap();
++            let account = Account::new(&mut TestRng::default()).unwrap();
++            let node_data_dir = NodeDataDir::new_test(None);
++            let gateway =
++                Gateway::new(account, storage.clone(), ledger.clone(), None, &[], false, node_data_dir, None).unwrap();
++            let block_sync = Arc::new(BlockSync::new(ledger.clone(), ConnectionMode::Gateway));
++            Sync::new(gateway, storage, ledger, block_sync)
++        }
++
++        /// Puts a request for `certificate_id` that was sent to the peer into the pending queue,
++        /// and returns the receiver of its callback.
++        fn insert_sent_request(
++            sync: &Sync<CurrentNetwork>,
++            certificate_id: Field<CurrentNetwork>,
++        ) -> oneshot::Receiver<BatchCertificate<CurrentNetwork>> {
++            let (sender, receiver) = oneshot::channel();
++            sync.pending.insert(certificate_id, PEER_IP, Some((sender, true)));
++            receiver
++        }
++
++        /// The response to a certificate request arrives at the instant at which the request times
++        /// out. The request fails or succeeds, depending on which of the two tasks runs first. The
++        /// response clears the pending request in both cases, and it reaches the earlier request.
++        #[test]
++        fn response_arrives_at_the_fetch_timeout() {
++            static NUM_FETCHED: AtomicUsize = AtomicUsize::new(0);
++            static NUM_TIMED_OUT: AtomicUsize = AtomicUsize::new(0);
++
++            let (committee, certificate) = sample_committee_and_certificate();
++            check_async(ITERATIONS, move || {
++                let (sync, certificate) = (new_sync(committee.clone()), certificate.clone());
++                async move {
++                    let earlier_request = insert_sent_request(&sync, certificate.id());
++
++                    let request = {
++                        let (sync, certificate_id) = (sync.clone(), certificate.id());
++                        tokio::spawn(async move { sync.send_certificate_request(PEER_IP, certificate_id).await })
++                    };
++                    let response = {
++                        let (sync, certificate) = (sync.clone(), certificate.clone());
++                        tokio::spawn(async move {
++                            sleep(MAX_FETCH_T
 ```
 
-**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
+**File**: `node/bft/src/worker.rs` (modified, +87/-3)
 ```diff
-@@ -35,8 +35,8 @@ init_log_dir
+@@ -1215,7 +1215,10 @@ mod tests {
+     #[cfg(shuttle)]
+     mod shuttle_tests {
+         use super::*;
+-        use snarkos_utilities::{shuttle_test::check_async, time::sleep};
++        use snarkos_utilities::{
++            shuttle_test::{assert_occurred, check_async},
++            time::sleep,
++        };
+         use std::sync::atomic::{AtomicUsize, Ordering};
  
- trap stop_nodes EXIT
+         /// The number of task orders that each test runs with each scheduler.
+@@ -1281,8 +1284,89 @@ mod tests {
+             });
  
--# The heights of V1..V22 match the test defaults; only V23 differs.
--base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
-+# The heights of V1..V23 match the test defaults; only V24 differs.
-+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
- upgraded_heights="$base_heights,$activation_height"
- outdated_heights="$base_heights,4294967295"
- 
-@@ -49,8 +49,8 @@ upgraded_port=3030
- outdated_port=$((3030+outdated_validator))
- outdated_metrics_port=9000
- record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
--# The activation height and ConsensusVersion::V23, in the little-endian encoding of the record.
--expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1700"
-+# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
-+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
- 
- # Starts validator $1 with the consensus version heights $2, logging to $3.
- function start_validator() {
+             // Both orders must occur, or the test does not cover the race.
+-            assert!(NUM_FETCHED.load(Ordering::Relaxed) > 0, "the response never came first");
+-            assert!(NUM_TIMED_OUT.load(Ordering::Relaxed) > 0, "the timeout never came first");
++            assert_occurred(NUM_FETCHED.load(Ordering::Relaxed), "the response never came first");
++            assert_occurred(NUM_TIMED_OUT.load(Ordering::Relaxed), "the timeout never came first");
++        }
++
++        /// A second request for a transmission starts at the instant at which the response to the
++        /// first one arrives. The peer answers each request that it gets after one second, so no
++        /// request may time out: the second request gets the response of the first one, or it
++        /// sends a request of its own.
++        #[test]
++        #[ignore = "fails: the request decides to send nothing, and the response clears the pending queue before the request is in it"]
++        fn request_starts_as_the_response_arrives() {
++            const RESPONSE_DELAY: Duration = Duration::from_secs(1);
++            static NUM_FETCHED: AtomicUsize = AtomicUsize::new(0);
++            static NUM_SENT: AtomicUsize = AtomicUsize::new(0);
++
++            check_async(ITERATIONS, || async {
++                let rng = &mut TestRng::default();
++                let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
++                let committee_clone = committee.clone();
++                let (request_sender, mut request_receiver) = tokio::sync::mpsc::unbounded_channel();
++                let num_requests = Arc::new(AtomicUsize::new(0));
++                let num_requests_ = num_requests.clone();
++                let mut gateway = MockGateway::default();
++                gateway.expect_send().returning(move |_, _| {
++                    num_requests_.fetch_add(1, Ordering::Relaxed);
++                    request_sender.send(()).unwrap();
++                    Some(oneshot::channel().1)
++                });
++                let mut mock_ledger = MockLedger::default();
++                mock_ledger.expect_current_committee().returning(move || Ok(committee.clone()));
++                mock_ledger.expect_get_committee_lookback_for_round().returning(move |_| Ok(committee_clone.clone()));
++                mock_ledger.expect_ensure_transmission_is_well_formed().returning(|_, _| Ok(()));
++                let ledger: Arc<dyn LedgerService<CurrentNetwork>> = Arc::new(mock_ledger);
++                let storage =
++                    Storage::<CurrentNetwork>::new(ledger.clone(), Arc::new(BFTMemoryService::new()), 1).unwrap();
++                let worker = Worker::new(0, Arc::new(gateway), storage, ledger, Default::default()).unwrap();
++
++                let transmission_id = TransmissionID::Solution(
++                    rng.random::<u64>().into(),
++                    rng.random::<<CurrentNetwork as Network>::TransmissionChecksum>(),
++                );
++                let peer_ip = SocketAddr::from(([127, 0, 0, 1], 1234));
++
++                // The peer. It waits for requests for ever, so nothing joins it.
++                {
++                    let worker = worker.clone();
++                    drop(tokio::spawn(async move {
++                        while request_receiver.recv().await.is_some() {
++                            sleep(RESPONSE_DELAY).await;
++                            worker.finish_transmission_request(peer_ip, TransmissionResponse {
++                                transmission_id,
++                                transmission: Transmission::Solution(Data::Buffer(Bytes::from(vec![0; 512]))),
++                            });
++                        }
++                    }));
++                }
++
++                let first_request = {
++                    let worker = worker.clone();
++                    tokio::spawn(async move { worker.send_transmission_request(peer_ip, transmission_id).await })
++                };
++                let second_request = {
++                    let worker = worker.clone();
++                    tokio::spawn(async move {
++                        sleep(RESPONSE_DELAY).await;
++                        worker.send_transmission_request(peer_ip, transmission_id).await
++                    })
++                };
++
++                first_request.await.unwrap().unwrap();
++                if let Err(error) = second_request.await.unwrap() {
++                    panic!("the second request got no respon
 ```
 
-**File**: `.ci/utils.sh` (modified, +14/-2)
+**File**: `utilities/src/shuttle_test.rs` (modified, +77/-4)
 ```diff
-@@ -121,6 +121,16 @@ function log_lines_since() {
-   ' "$log_file"
- }
+@@ -20,7 +20,17 @@ use crate::time::virtual_clock::IdleClock;
+ use ::shuttle::{
+     Config,
+     Runner,
+-    scheduler::{DataSource, PctScheduler, RandomDataSource, RandomScheduler, Schedule, Scheduler, Task, TaskId},
++    scheduler::{
++        DataSource,
++        PctScheduler,
++        RandomDataSource,
++        RandomScheduler,
++        ReplayScheduler,
++        Schedule,
++        Scheduler,
++        Task,
++        TaskId,
++    },
+ };
+ use std::{
+     future::Future,
+@@ -35,10 +45,41 @@ const PCT_DEPTH: usize = 3;
+ /// Shuttle's default of 60 KiB is too small for the test fixtures that build a transaction.
+ const STACK_SIZE: usize = 8 * 1024 * 1024;
  
-+# Succeeds if the log file has an ERROR line that matches the extended regex, at or after the
-+# given Unix epoch timestamp. Prints the matching lines.
-+function log_has_error_since() {
-+  local log_file=$1
-+  local since_epoch=$2
-+  local pattern=$3
++/// The environment variable that names a file with the schedule of a failure. [`check`] then
++/// runs that schedule only.
++const REPLAY_FILE: &str = "SHUTTLE_REPLAY_FILE";
 +
-+  log_lines_since "$log_file" "$since_epoch" | grep -E "ERROR.*($pattern)"
-+}
++/// Prints how to replay a failure when the test that holds it panics. The message of shuttle
++/// names `shuttle::replay`, which runs neither the clock of [`crate::time`] nor [`STACK_SIZE`].
++struct ReplayHint;
 +
- # Determine network name based on network_id
- function get_network_name() {
-   local network_id=$1
-@@ -811,8 +821,10 @@ function compute_throughput {
- # Helper functions to download and build latest stable snarkOS release
- ######################################################################
- 
--# A release node that is catching up can log one of these ERRORs when block sync races with the
--# primary storing the same certificate, or with garbage collection. The node retries and recovers.
-+# A node on the release binary that is catching up can log one of these ERRORs when block sync
-+# races with the primary storing the same certificate, or with garbage collection. The node retries
-+# and recovers. The current binary skips such a certificate and must not log the ERROR.
-+# TODO Remove once the latest release contains #4788.
- # shellcheck disable=SC2034
- RELEASE_CERTIFICATE_SYNC_RACE_ERROR="Failed to insert certificate '[0-9]+\\.\\.' from block [0-9]+ — Certificate (with this author in round [0-9]+ is already in storage|round [0-9]+ already exists in storage|round [0-9]+ is at or below the GC round [0-9]+)"
- 
-```
-
-**File**: `.github/merge-fixup.sh` (modified, +55/-5)
-```diff
-@@ -9,9 +9,11 @@
- #     target as HEAD forked from it, whichever side changed it. HEAD is the open
- #     pull request's branch when there is one, and the target can move on after
- #     that branch forks. The rest of the manifest merges as usual.
--#   - Cargo.lock keeps git's merge without the source's snarkVM entries. It is
--#     left unmerged for people when the source changed both snarkVM and other
--#     packages, or when HEAD's pin differs from the target's.
-+#   - Cargo.lock keeps git's merge without the source's snarkVM entries. When
-+#     the source also changed the versions of workspace packages and nothing
-+#     else, it is HEAD's lockfile with those versions. It is left unmerged for
-+#     people when the source changed snarkVM and anything more than that, or
-+#     when HEAD's pin differs from the target's.
- # Other paths stay as git merged them.
- #
- # The hook must not run cargo: the merged tree's cargo and rustup configuration
-@@ -70,6 +72,44 @@ packages() {
-     END { flush() }'
- }
- 
-+# Prints one line per workspace package of the lockfile: its name, its version
-+# and the rest of its entry, separated by tabs.
-+members() {
-+  awk '
-+    function flush() { if (n != "" && !src) print n "\t" v "\t" rest; n = v = rest = ""; src = 0 }
-+    /^\[/ { flush(); on = $0 == "[[package]]"; next }
-+    on && /^name = / { n = $3; gsub(/"/, "", n); next }
-+    on && /^version = / { v = $3; gsub(/"/, "", v); next }
-+    on && /^source = / { src = 1 }
-+    on && NF { rest = rest " " $0 }
-+    END { flush() }'
-+}
-+
-+# Reads package names, and prints each with the source's version of it after a
-+# tab. Fails unless each is a workspace package on all three sides, the source
-+# changed nothing but its version, and HEAD has the merge base's version. The
-+# rest of the entry covers the dependency lists, so it also covers a lockfile
-+# that names a workspace package by version in one of them.
-+version_bumps() {
-+  awk -F '\t' '
-+    FILENAME == ARGV[1] { base[$1] = $2; base_rest[$1] = $3; next }
-+    FILENAME == ARGV[2] { source[$1] = $2; source_rest[$1] = $3; next }
-+    FILENAME == ARGV[3] { head[$1] = $2; next }
-+    !($1 in base && $1 in source && $1 in head) { exit 1 }
-+    base_rest[$1] != source_rest[$1] || head[$1] != base[$1] { exit 1 }
-+    { print $1 "\t" source[$1] }' "$tmp/base.members" "$tmp/source.members" "$tmp/head.members" -
-+}
-+
-+# Prints the input lockfile with the versions of the packages in the given file.
-+with_versions() {
-+  awk -v f="$1" '
-+    BEGIN { while ((getline l < f) > 0) { split(l, a, "\t"); to[a[1]] = a[2] } }
-+    /^\[/ { n = "" }
-+    /^name = / { n = $3; gsub(/"/, "", n) }
-+    /^version = / && n in to { print "version = \"" to[n] "\""; next }
-+    { print }'
-+}
-+
- has_lockfile() {
-   [ -n "$(git ls-tree "$1" -- "$lockfile")" ]
- }
-@@ -144,8 +184,18 @@ if has_lockfile HEAD; then
-     fi
-     if grep -qE '^snarkvm(-|$)' <<< "$changed"; then
-       if grep -qvE '^snarkvm(-|$)' <<< "$changed"; then
--        leave_unmerged "$lockfile"
--        echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
-+        git show "$base:$lockfile" | members > "$tmp/base.members"
-+        git show "MERGE_HEAD:$lockfile" | members > "$tmp/source.members"
-+        git show "HEAD:$lockfile" | members > "$tmp/head.members"
-+        if grep -vE '^snarkvm(-|$)' <<< "$changed" | version_bumps > "$tmp/bumps"; then
-+          git show "HEAD:$lockfile" | with_versions "$tmp/bumps" > "$tmp/lockfile"
-+          cp "$tmp/lockfile" "$lockfile"
-+          git add "$lockfile"
-+          echo "$lockfile: kept that of $TARGET, with the workspace versions of $SOURCE"
-+        else
-+          leave_unmerged "$lockfile"
-+          echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
-+        fi
-       else
-         git checkout HEAD -- "$lockfile"
-         echo "$lockfile: dropped the snarkVM entries of $SOURCE"
-```
-
-**File**: `.github/merge-fixup.test.sh` (modified, +67/-4)
-```diff
-@@ -34,7 +34,7 @@ version = "${2:-1.0}"
- EOF
- }
- 
--lockfile() { # pin, anyhow version, foo version, another dependency of a
-+lockfile() { # pin, anyhow version, foo version, another dependency of a, version of a
-   local dep=
-   if [ -n "${4:-}" ]; then
-     dep=$'\n'" \"$4\","
-@@ -44,7 +44,7 @@ version = 4
- 
- [[package]]
- name = "a"
--version = "0.1.0"
-+version = "${5:-0.1.0}"
- dependencies = [${dep}
-  "foo",
-  "snarkvm",
-@@ -53,10 +53,12 @@ dependencies = [${dep}
- [[package]]
- name = "anyhow"
- version = "${2:-1.0}"
-+source = "registry"
- 
- [[package]]
- name = "foo"
- version = "${3:-1.0.0}"
-+source = "registry"
- 
- [[package]]
- name = "snarkvm"
-@@ -90,10 +92,10 @@ setup() {
-   git -C "$repo" branch release
- }
- 
--edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a
-+edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a, version of a
-   git -C "$repo" checkout -q "$1"
-   manifest "$2" "${3:-}" "${5:-}" > "$repo/Cargo.toml"
--  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" > "$repo/Cargo.lock"
-+  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" "${7:-}" > "$repo/Cargo.lock"
-   git -C "$repo" commit -qam "$1"
- }
- 
-@@ -133,6 +135,13 @@ same_as_head() { # path
-   git -C "$repo" diff --cached --quiet HEAD -- "$1" && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
- }
- 
-+# The staged path is HEAD's but for the given number of changed lines, and the
-+# working tree has it.
-+head_but_lines() { # path, count
-+  [ "$(git -C "$repo" diff --cached --numstat HEAD -- "$1" | cut -f1,2)" = "$2"$'\t'"$2" ] \
-+    && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
++impl Drop for ReplayHint {
++    fn drop(&mut self) {
++        if std::thread::panicking() {
++            eprintln!(
++                "to replay the failure: save the schedule in a file, put the absolute path of the file in {REPLAY_FILE}, and run this test with `--exact`"
++            );
++        }
++    }
 +}
 +
- staged_has() { git -C "$repo" show ":$1" | grep -qxF "$2"; }
+ /// Runs `test` under two schedulers, each with new seeds and for `iterations` orders of the
+-/// steps of its threads and tasks. A failure prints the schedule that replays it, which
+-/// `shuttle::replay` takes. The random scheduler also prints its seed, which
+-/// `SHUTTLE_RANDOM_SEED` takes.
++/// steps of its threads and tasks.
++///
++/// A failure prints the schedule that replays it. To replay it, save it in a file, put the
++/// absolute path of the file in `SHUTTLE_REPLAY_FILE`, and run that test only. If the failure
++/// prints two schedules, the last one is the full one. The random scheduler also prints its seed,
++/// which `SHUTTLE_RANDOM_SEED` takes.
++///
++/// Hazard: cargo runs a test in the directory of its package, so a relative path does not start
++/// at the directory in which cargo ran.
++///
++/// Hazard: every test that runs takes the schedule in the file, and the filter of `cargo test`
++/// is a part of a name. Give the full path of the test, with `--exact`.
++///
++/// Hazard: a schedule fits the steps of the code that made it. After a change to those steps,
++/// such as the correction of the failure, the replay does not pass: it panics in shuttle with
++/// "schedule ended early" or "scheduled task is not runnable".
+ ///
+ /// The PCT scheduler runs one thread until a random point, and then prefers another one. It
+ /// finds the orders in which one thread stops between two particular steps while another one
+@@ -63,6 +104,20 @@ pub fn check(iterations: usize, test: impl Fn() + Send + Sync + 'static) {
+         (had_choice.load(Ordering::Relaxed), took_random_data.load(Ordering::Relaxed))
+     };
  
- after_marker() { grep -A1 '^<<<<<<<' "$repo/$1" | grep -qxF "$2"; }
-@@ -192,6 +201,50 @@ run_hook
- ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
- ck "the lockfile is left for people" unmerged_are Cargo.lock
++    if let Ok(path) = std::env::var(REPLAY_FILE) {
++        let text = std::fs::read_to_string(&path)
++            .unwrap_or_else(|error| panic!("could not read the schedule in '{path}' (give an absolute path): {error}"));
++        // Shuttle prints the schedule between two lines that hold a quotation mark.
++        let schedule: String = text.chars().filter(|c| !c.is_whitespace() && *c != '"').collect();
++        assert!(
++            !schedule.is_empty() && schedule.chars().all(|c| c.is_ascii_hexdigit()),
++            "'{path}' does not hold a schedule that shuttle printed"
++        );
++        run(IdleClock::new(Box::new(ReplayScheduler::new_from_encoded(&schedule))));
++        return;
++    }
++    let _replay_hint = ReplayHint;
++
+     let (had_choice, took_random_data) = run(IdleClock::new(Box::new(Pct::new(iterations))));
+     if had_choice || took_random_data {
+         run(IdleClock::new(Box::new(RandomScheduler::new(iterations))));
+@@ -74,6 +129,24 @@ pub fn check_async<F: Future<Output = ()>>(iterations: usize, test: impl Fn() ->
+     check(iterations, move || ::shuttle::future::block_on(test()));
+ }
  
-+echo "the source moved the pin and bumped a workspace package's version"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
-+ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
-+ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
-+ck "nothing is left for people" unmerged_are ''
++/// Panics with `message` if `num_executions` is zero. A test calls it after [`check`], with the
++/// number of executions that took one of the paths that the test must cover.
++///
++/// A replay has one execution, which takes one path, so a replay skips the check.
++///
++/// Hazard: shuttle prints a "failing schedule" at each panic of the test. At this panic, that
++/// schedule is the one of the last execution, which passed.
++#[track_caller]
++pub fn assert_occurred(num_executions: usize, message: &str) {
++    if std::env::var_os(REPLAY_FILE).is_some() {
++        return;
++    }
++    assert!(
++        num_executions > 0,
++        "{message}. No execution failed: the schedule that shuttle printed is the one of the last execution"
++    );
++}
 +
-+echo "both sides moved the pin, the source bumped a workspace package's version, and the target bumped a package"
-+setup "$release_rev"
-+edit staging "$staging_pin" 1.0 1.0.2
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+ck "the lockfile conflicts before the hook" is_unmerged Cargo.lock
-+run_hook
-+ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
-+ck "the target's bump is kept" staged_has Cargo.lock 'version = "1.0.2"'
-+ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
-+ck "nothing is left for people" unmerged_are ''
-+
-+echo "the source moved the pin, bumped a workspace package's version and added a dependency to it"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.0 '' anyhow 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
-+echo "the source moved the pin, bumped a workspace package's version and bumped another package"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.1 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
-+echo "both sides bumped a workspace package's version, and the source moved the pin"
-+setup "$staging_pin"
-+edit staging "$staging_pin" 1.0 1.0.0 '' '' 0.2.0
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
- echo "the hook cannot read the merge base's lockfile"
- setup "$staging_pin"
- edit release "$release_pin"
-@@ -309,5 +362,15 @@ else
-   echo "skipped the replays: this clone lacks mainnet f2eea52d9 or testnet b80d7794d"
- fi
- 
-+if [ -n "${top:-}" ] && git -C "$top" cat-file -e 73fd16438 2> /dev/null && git -C "$top" cat-file -e 4cf2b68ae 2> /dev/null; then
-+  echo "release/v5.0 4cf2b68ae into staging 73fd16438"
-+  replay 73fd16438 4cf2b68ae
-+  run_hook
-+  ck "the lockfile is staging's with the 22 workspace versions" head_but_lines Cargo.lock 22
-+  ck "nothing is left for people" unmerged_are ''
-+else
-+  echo "skipped the replay: this clone lacks staging 73fd16438 or release/v5.0 4cf2b68ae"
-+fi
-+
- echo "$pass passed, $fail failed"
- [ "$fail" = 0 ]
+ /// The PCT scheduler, for a test that does not give it a choice of threads in each execution.
+ ///
+ /// Hazard:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4831** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@6fd9b239f (@aleo-labs-merge-bot[bot])
+- **PR #4830** (2026-12-02): Merge release/v5.0 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4826** (2026-12-01): Bump cookie from 0.18.2 to 0.18.3 (@dependabot[bot])
 - **PR #4823** (closed): Remove the transmissions of a garbage collected round without the certificate update mutex (@cbeck88)
 - **PR #4816** (2026-12-01): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4815** (2026-12-01): Prepare snarkOS 5.0.0 for mainnet V23 (@snarkworld)
-- **PR #4813** (2026-11-30): Bump built from 0.8.1 to 0.9.0 (@dependabot[bot])
-- **PR #4812** (2026-11-30): Bump rlimit from 0.11.0 to 0.12.0 (@dependabot[bot])
 
 ---
 
@@ -2445,51 +2267,59 @@ Do not store a certificate after garbage collection took its transmission
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in storage.rs
+## X. Empirical Invariant Guard in primary.rs
 
 **RULE**:
-When implementing operations in `node/bft/src/helpers/storage.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/primary.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03f9d2a6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebfd68db`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/helpers/storage.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/primary.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Errors returned by [`Storage::check_certificate`] and [`Storage::insert_certificate`].
-///
-/// The `MissingTransmission` variant comes from the insertion only.
-    /// Storage does not have a transmission of the certificate, and the caller did not provide
-    /// it. The certificate can be valid: the caller leaves out a transmission that storage has,
-    /// and garbage collection can remove it before the insertion. This error is not benign: the
-    /// certificate is not stored. Block sync gets the transmission and inserts again. The
-    /// primary gives up on the certificate of a peer. It fetches the transmission and inserts
-    /// again when it gets the certificate again, or when a later certificate refers to it.
-    #[error(
-        "Transmission {transmission_id} of the certificate in round {round} is not in storage (gc_round = {gc_round})"
-    )]
-    MissingTransmission { transmission_id: String, round: u64, gc_round: u64 },
-    /// It does not include `MissingTransmission`, although the certificate can be valid: the
-    /// certificate is not in storage then, and the caller has more to do.
-    ) -> Result<Option<HashMap<TransmissionID<N>, Transmission<N>>>> {
-        s
+    ///
+    /// Hazard: the gateway of these tests has no connection, so nothing that the primary sends
+    /// arrives. A test puts the answers of the peers into the channels of the primary.
+        use crate::helpers::init_primary_channels;
+        use snarkos_utilities::{
+            shuttle::future::block_on,
+            shuttle_test::{assert_occurred, check, check_async},
+            time::{Instant, sleep},
+        };
+        use std::{
+            sync::atomic::{AtomicUsize, Ordering},
+            time::Duration,
+        };
+
+        /// Returns the certificate of each peer of the primary for round 1, with no transmissions.
+        fn sample_peer_certificates(
+            accounts: &[(SocketAddr, Account<CurrentNetwork>)],
+            committee: &Committee<CurrentNetwork>,
+            rng: &mut TestRng,
+        ) -> Vec<(SocketAddr, BatchCertificate<CurrentNetwork>)> {
+            accounts
+                .iter()
+                .skip(1)
+                .map(|(peer_ip, account)| {
+                    let batch_header = BatchHeader::new(
+                        account.private_key(),
+                        1,
+                        now(),
+                        committee.id(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Errors returned by [`Storage::check_certificate`] (and therefore [`Storage::insert_certificate`]).
-        let missing_transmissions = self
-            .transmissions
-            .find_missing_transmissions(batch_header, transmissions, aborted_transmissions)
-            .map_err(|e| anyhow!("{e} for round {round} {gc_log}"))?;
+        use snarkos_utilities::{shuttle::future::block_on, shuttle_test::check};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03f9d2a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebfd68db` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

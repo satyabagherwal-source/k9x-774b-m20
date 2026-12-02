@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T19:57:03.125Z",
-    "lastVerified": "2026-12-02T19:57:03.125Z",
+    "lastChecked": "2026-12-02T20:07:07.351Z",
+    "lastVerified": "2026-12-02T20:07:07.351Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T19:24:45.789Z",
-    "lastVerified": "2026-12-02T19:24:45.789Z",
+    "lastChecked": "2026-12-02T20:07:02.816Z",
+    "lastVerified": "2026-12-02T20:07:02.816Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2145,22 +2145,21 @@
     "lastVerified": "2026-12-02T09:53:30.147Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T15:18:23.618Z",
-    "lastVerified": "2026-12-02T15:18:23.618Z",
+    "lastChecked": "2026-12-02T20:07:02.777Z",
+    "lastVerified": "2026-12-02T20:07:02.777Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f61fddaeeaf9260fa06b262f14134fb047b433036541c035895bbfbd785a0d7d",
+    "contentHash": "e7d8c2f7fd21cdf68bd54ddaa74e98da1b96b6a0551f231126a5477f131e1745",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "03f9d2a6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -2848,9 +2847,9 @@
   "clementtsang-bottom": {
     "name": "bottom",
     "officialUrl": "https://github.com/ClementTsang/bottom",
-    "lastChecked": "2026-12-01T17:31:46.945Z",
+    "lastChecked": "2026-12-02T20:06:47.647Z",
     "revisionIdentifier": "7f0faeb3",
-    "lastVerified": "2026-12-01T17:31:46.945Z"
+    "lastVerified": "2026-12-02T20:06:47.647Z"
   },
   "hf-psrben-visionhope": {
     "name": "PSRben/VisionHOPE",
@@ -4959,12 +4958,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "etcd-io-etcd": {
-    "name": "etcd-io/etcd",
+    "name": "etcd",
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T23:35:14.433Z",
-    "lastVerified": "2026-12-01T23:35:14.433Z",
+    "lastChecked": "2026-12-02T20:07:00.195Z",
+    "lastVerified": "2026-12-02T20:07:00.195Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
@@ -4973,7 +4972,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "341f70b7"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -5434,9 +5434,9 @@
   "octodns-octodns": {
     "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
-    "lastChecked": "2026-12-02T00:56:31.951Z",
+    "lastChecked": "2026-12-02T20:06:55.123Z",
     "revisionIdentifier": "31bb4d3b",
-    "lastVerified": "2026-12-02T00:56:31.951Z"
+    "lastVerified": "2026-12-02T20:06:55.123Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -9288,5 +9288,19 @@
     "lastChecked": "2026-12-02T19:56:46.336Z",
     "revisionIdentifier": "9a6f238b",
     "lastVerified": "2026-12-02T19:56:46.336Z"
+  },
+  "crawlcove-crawlcove-hreflang-checker": {
+    "name": "crawlcove-hreflang-checker",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
+    "lastChecked": "2026-12-02T20:06:50.178Z",
+    "revisionIdentifier": "a836b0c9",
+    "lastVerified": "2026-12-02T20:06:50.178Z"
+  },
+  "zoontek-react-native-bootsplash": {
+    "name": "react-native-bootsplash",
+    "officialUrl": "https://github.com/zoontek/react-native-bootsplash",
+    "lastChecked": "2026-12-02T20:06:52.555Z",
+    "revisionIdentifier": "8eda4c0b",
+    "lastVerified": "2026-12-02T20:06:52.555Z"
   }
 }

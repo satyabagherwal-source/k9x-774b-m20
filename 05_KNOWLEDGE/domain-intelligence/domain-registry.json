@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T19:57:44.466Z",
+  "last_updated": "2026-12-02T20:07:10.964Z",
   "total_records": 3178,
   "domains": {
     "A": {
@@ -9282,10 +9282,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "42f27469cdf9ac0c7d6bd7cf494962fc4e4ecf3a27cae40af52187c81d2b6acd",
-      "created_at": "2026-12-02T17:36:46.097Z"
+      "content_hash": "824fdb0d658cae5313fabe62ba9e62a1a7b549952b93c3406c4b268ec0200187",
+      "created_at": "2026-12-02T20:07:04.382Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -15969,8 +15969,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "4bc47dfdd624b865fe84a3360761addab23de525385a748673a3d63902a8b039",
-      "created_at": "2026-12-02T19:02:45.718Z"
+      "content_hash": "460e69d07ec1f5505447c265ee5322fa3c4035785fac58bee997a628e6e1b3b1",
+      "created_at": "2026-12-02T20:07:10.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18828,8 +18828,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ddc19c05f99ed49362236602c55c749bae2f9fcf1bf8ed82f6c4ac117bb5f24d",
-      "created_at": "2026-12-02T19:46:18.951Z"
+      "content_hash": "71aa5e1b551ab35e859094c6b7c41f70806b1dbd9ebbd099f337e88cefecfa24",
+      "created_at": "2026-12-02T20:07:09.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24700,8 +24700,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "7617138ad82c4adef55a4db302a0e0a2d6f76949ccfa97399dcf73a0308a713b",
-      "created_at": "2026-12-02T05:02:40.507Z"
+      "content_hash": "a7789be506cbd70de54e3e28e8f7ab6d072b18b856b75525454d9be57a3a189a",
+      "created_at": "2026-12-02T20:07:08.211Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",

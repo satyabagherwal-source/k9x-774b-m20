@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "03f9d2a6",
+    "sourceVersion": "c8366000",
     "license": "Apache-2.0",
-    "contentHash": "f61fddaeeaf9260fa06b262f14134fb047b433036541c035895bbfbd785a0d7d",
-    "lastHarvestedAt": "2026-12-02T05:02:32.374Z",
+    "contentHash": "e7d8c2f7fd21cdf68bd54ddaa74e98da1b96b6a0551f231126a5477f131e1745",
+    "lastHarvestedAt": "2026-12-02T20:07:03.823Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T19:57:44.793Z",
+  "last_updated": "2026-12-02T20:07:11.227Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "ebfd68db",
-      "content_hash": "42f27469cdf9ac0c7d6bd7cf494962fc4e4ecf3a27cae40af52187c81d2b6acd",
+      "source_version": "c8366000",
+      "content_hash": "824fdb0d658cae5313fabe62ba9e62a1a7b549952b93c3406c4b268ec0200187",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T17:36:46.097Z"
+      "persisted_at": "2026-12-02T20:07:04.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "ebfd68db",
-      "content_hash": "6431c74e8bee0a1c87e4594064c5b14425dd51cadadc388dcc1b4cf727a96eb2",
+      "source_version": "c8366000",
+      "content_hash": "4b3032d4e53eb6b8cee3b9dfd6cf975177a7e1279107b2e481697a4e16aed139",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:36:46.408Z"
+      "persisted_at": "2026-12-02T20:07:04.594Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216693,13 +216693,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "ebfd68db",
-      "content_hash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "c8366000",
+      "content_hash": "e7d8c2f7fd21cdf68bd54ddaa74e98da1b96b6a0551f231126a5477f131e1745",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216864,7 +216864,7 @@
         {
           "number": 11814,
           "title": "Empirical Invariant Guard in primary.rs",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216872,7 +216872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:36:45.000Z",
+      "verified_at": "2026-12-02T20:07:03.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231821,9 +231821,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bc47dfdd624b865fe84a3360761addab23de525385a748673a3d63902a8b039",
+      "content_hash": "460e69d07ec1f5505447c265ee5322fa3c4035785fac58bee997a628e6e1b3b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:02:45.718Z"
+      "persisted_at": "2026-12-02T20:07:10.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231833,9 +231833,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "062ea260a54adad62725ec3994fffca4852f8699002537855532a20f7d01eb8e",
+      "content_hash": "d5862bce73b7e76db7f0e55972fd6bb09105a4be52a8d69ae0da85f10e07e2f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:02:45.966Z"
+      "persisted_at": "2026-12-02T20:07:11.227Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -242221,9 +242221,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddc19c05f99ed49362236602c55c749bae2f9fcf1bf8ed82f6c4ac117bb5f24d",
+      "content_hash": "71aa5e1b551ab35e859094c6b7c41f70806b1dbd9ebbd099f337e88cefecfa24",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:46:18.951Z"
+      "persisted_at": "2026-12-02T20:07:09.948Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -263429,9 +263429,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "7617138ad82c4adef55a4db302a0e0a2d6f76949ccfa97399dcf73a0308a713b",
+      "content_hash": "a7789be506cbd70de54e3e28e8f7ab6d072b18b856b75525454d9be57a3a189a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:02:40.507Z"
+      "persisted_at": "2026-12-02T20:07:08.211Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -263441,9 +263441,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "7293a5cf7893af825130a3ef0052f804279a87534d35e7d12b2e7eba770e1108",
+      "content_hash": "c83476573001f4566a5d6be3780a13c5c6881cdd5011a8e1aa5c6117e76f05ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:02:40.735Z"
+      "persisted_at": "2026-12-02T20:07:08.516Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -354770,13 +354770,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZREZ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4L7I-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b35cd537979b9dc60a94bd248eee87db8ebb44ec44a1e71777b0c43c3977637c",
+      "content_hash": "e8c98937a426a6b58ede9d0f1400f07b9d837319fa9578f121e7ec9044dbf846",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:35:25.836Z"
+      "persisted_at": "2026-12-02T20:07:10.687Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -403274,26 +403274,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11814,
       "title": "Empirical Invariant Guard in primary.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "ebfd68db",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "c8366000",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T17:36:45.000Z"
+      "verified_at": "2026-12-02T20:07:03.564Z"
     },
     "candidate_directive-empirical-invariant-guard-in-primary-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-primary-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S5Q4-empirical-invariant-guard-in-primary-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4J1S-empirical-invariant-guard-in-primary-rs.md",
       "title": "Empirical Invariant Guard in primary.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "a45cc5a6e308e6140bff3eb6e45a80840c36da64c380d165c90b58118e8ad204",
+      "content_hash": "68c829f6d3a7303a59270e125350883451ef534342b2e2bf4fceb04827e670ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T17:37:32.685Z"
+      "persisted_at": "2026-12-02T20:07:07.894Z"
     },
     "rule-11815": {
       "learning_id": "rule-11815",

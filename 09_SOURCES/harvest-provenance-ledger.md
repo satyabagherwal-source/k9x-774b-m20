@@ -15477,3 +15477,4 @@ Every entry in this ledger must capture:
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `cef607e1` | Multi-dimensional audit evidence | 2026-12-02T19:56:56.731Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `a9875975` | Multi-dimensional audit evidence | 2026-12-02T19:56:59.309Z |
 | `learn-dom-d-886e13f0` | `project://hf-lumineresearch-lumine2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md` | 2026-12-02T19:57:40.035Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `c8366000` | Multi-dimensional audit evidence | 2026-12-02T20:07:03.823Z |

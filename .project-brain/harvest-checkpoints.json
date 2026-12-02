@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T19:56:59.320Z",
+  "last_updated": "2026-12-02T20:07:03.832Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
-      "verified_at": "2026-12-02T17:36:45.384Z",
+      "content_hash": "e7d8c2f7fd21cdf68bd54ddaa74e98da1b96b6a0551f231126a5477f131e1745",
+      "verified_at": "2026-12-02T20:07:03.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:36:45.384Z"
+      "last_updated": "2026-12-02T20:07:03.831Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
