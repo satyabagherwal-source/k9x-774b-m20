@@ -5588,3 +5588,7 @@ https://huggingface.co/Ekam/Libra-TTS
 # --- Automatically Discovered by AI Scout Engine [2026-12-02T00:56:18.805Z] ---
 # [HUGGINGFACE-AI-MODELS] oracomputing/Inkling-2-Mini-Ora-GGUF (1040 score) - Verified Hugging Face Model: oracomputing/Inkling-2-Mini-Ora-GGUF (104 likes, 0 
 https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T06:54:05.516Z] ---
+# [MOBILE-CROSS-PLATFORM] erkamyaman/unslop-anything (1368 score) - Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds
+https://github.com/erkamyaman/unslop-anything

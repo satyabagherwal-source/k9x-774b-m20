@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T06:44:57.418Z",
-    "lastVerified": "2026-12-02T06:44:57.418Z",
+    "lastChecked": "2026-12-02T06:54:29.851Z",
+    "lastVerified": "2026-12-02T06:54:29.851Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -268,12 +268,12 @@
     "lastVerified": "2026-12-02T06:24:41.137Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T06:15:16.666Z",
-    "lastVerified": "2026-12-02T06:15:16.666Z",
+    "lastChecked": "2026-12-02T06:54:26.020Z",
+    "lastVerified": "2026-12-02T06:54:26.020Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -282,7 +282,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2744de5d"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -516,12 +517,12 @@
     "revisionIdentifier": "4e72d480"
   },
   "vectifyai-pageindex": {
-    "name": "VectifyAI/PageIndex",
+    "name": "PageIndex",
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-01T11:42:56.745Z",
-    "lastVerified": "2026-12-01T11:42:56.745Z",
+    "lastChecked": "2026-12-02T06:54:23.493Z",
+    "lastVerified": "2026-12-02T06:54:23.493Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
@@ -530,7 +531,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "01e1ef37"
   },
   "surrealdb-surrealdb": {
     "name": "surrealdb",
@@ -870,22 +872,21 @@
     "lastVerified": "2026-12-02T06:35:07.488Z"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T02:28:40.756Z",
-    "lastVerified": "2026-12-02T02:28:40.756Z",
+    "lastChecked": "2026-12-02T06:54:25.010Z",
+    "lastVerified": "2026-12-02T06:54:25.010Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "a78d3974f3c80a6d6da57166742056215b830f815e8ae332d6b411f2ad252236",
+    "contentHash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4925adde"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -990,9 +991,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-01T12:53:22.506Z",
+    "lastChecked": "2026-12-02T06:54:18.617Z",
     "revisionIdentifier": "549d8f57",
-    "lastVerified": "2026-12-01T12:53:22.506Z"
+    "lastVerified": "2026-12-02T06:54:18.617Z"
   },
   "provablehq-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -7207,6 +7208,47 @@
     "contentHash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-frognano-4b-2609": {
+    "name": "microsoft/FrogNano-4B-2609",
+    "officialUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T06:54:13.559Z",
+    "lastVerified": "2026-12-02T06:54:13.559Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "66f02339fe4538238c10c9392dd82053425696d931285b4c92208c108dd3d462",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "louiscad-splitties": {
+    "name": "Splitties",
+    "officialUrl": "https://github.com/LouisCAD/Splitties",
+    "lastChecked": "2026-12-02T06:54:16.295Z",
+    "revisionIdentifier": "1ed56ba2",
+    "lastVerified": "2026-12-02T06:54:16.295Z"
+  },
+  "erkamyaman-unslop-anything": {
+    "name": "erkamyaman/unslop-anything",
+    "officialUrl": "https://github.com/erkamyaman/unslop-anything",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-02T06:54:14.478Z",
+    "lastVerified": "2026-12-02T06:54:14.478Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-erkamyaman-unslop-anything",
+    "contentHash": "b332001bc76a21ffe43349ee8873cd4f9c13886838379037a33192c06f151926",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

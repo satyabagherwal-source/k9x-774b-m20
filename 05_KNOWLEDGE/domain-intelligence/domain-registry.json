@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T06:44:59.676Z",
-  "total_records": 3139,
+  "last_updated": "2026-12-02T06:54:33.237Z",
+  "total_records": 3141,
   "domains": {
     "A": {
       "total": 30,
@@ -1912,7 +1912,7 @@
       ]
     },
     "H": {
-      "total": 764,
+      "total": 766,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2677,7 +2677,9 @@
         "DOM-H-91A47097",
         "DOM-H-918FF851",
         "domain_intelligence-technical-construction-intelligence-str4d-rage-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-str4d-rage-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-str4d-rage-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in"
       ]
     },
     "I": {
@@ -19087,8 +19089,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "7701bc29426d986a153b3301da33d2c5a381e163882dfd004fec39db67455338",
-      "created_at": "2026-11-30T22:04:54.320Z"
+      "content_hash": "c02dade91069a2572d6b69ea839d10750957d66829c5f794edc5f02c8bd8ece4",
+      "created_at": "2026-12-02T06:54:14.636Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -19156,8 +19158,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "03e95abfbd1e32b7fd6215475c971976f4c6172f6026fdd57a3242fbbc41bd1f",
-      "created_at": "2026-11-30T22:05:51.383Z"
+      "content_hash": "b5048c489cc5f10bab78218cd9bdc2ce1430dff6ce1542cb89ca178f1dc237a7",
+      "created_at": "2026-12-02T06:54:31.504Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",
@@ -25397,8 +25399,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "239dc23dc6e2df5545e2b141b9f43111b2610ddd6e9175ab3c99ae810d77155e",
-      "created_at": "2026-12-01T17:22:25.111Z"
+      "content_hash": "ad204bd368ec008ee17cf2c6aceb38302c5b4753bd1d511056a2e87b998c277c",
+      "created_at": "2026-12-02T06:54:26.888Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25415,8 +25417,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "d1b12b7f9c5e53043099312dacf6d9cc4893420c302fd1dfe4839c1a06e67eb5",
-      "created_at": "2026-12-01T17:22:31.593Z"
+      "content_hash": "981c80905645d7ba47429c257126c3b50aedfc4ffe973773977a6608d47ea8f3",
+      "created_at": "2026-12-02T06:54:33.237Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -54000,6 +54002,24 @@
       "repository": "linkwarden-linkwarden-learnings",
       "content_hash": "c323a739286c0607d37e820653d6d897f6953eef9391aa796a2cda48ac380a8f",
       "created_at": "2026-12-02T06:15:22.729Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
+      "repository": "erkamyaman/unslop-anything",
+      "content_hash": "6e40235cd4c8d2a37e657eeca8d9b518a8ad205cab56fdb7854e1435ff9ba154",
+      "created_at": "2026-12-02T06:54:16.443Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-learnings-technical-construction-intelligence-erkamya.md",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "content_hash": "ee4bfdf60119f54b1e69b712e618b07207ca29ba5e9c446c25097a1dc167beb6",
+      "created_at": "2026-12-02T06:54:30.764Z"
     }
   }
 }

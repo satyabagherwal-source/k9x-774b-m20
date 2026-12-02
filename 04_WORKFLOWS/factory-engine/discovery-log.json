@@ -22885,5 +22885,20 @@
     "downloads": 0,
     "qualityScore": 1040,
     "discoveredAt": "2026-12-02T00:54:10.850Z"
+  },
+  {
+    "name": "unslop-anything",
+    "fullName": "erkamyaman/unslop-anything",
+    "url": "https://github.com/erkamyaman/unslop-anything",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
+    "stars": 2018,
+    "forks": 175,
+    "openIssues": 28,
+    "language": "JavaScript",
+    "qualityScore": 1368,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-02T06:52:10.201Z"
   }
 ]

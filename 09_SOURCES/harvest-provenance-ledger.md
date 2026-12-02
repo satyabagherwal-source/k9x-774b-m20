@@ -15313,3 +15313,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-02T06:44:37.836Z |
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `cb332596` | Multi-dimensional audit evidence | 2026-12-02T06:44:44.857Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `fa4b3a57` | Multi-dimensional audit evidence | 2026-12-02T06:44:53.980Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-02T06:54:14.358Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `45e97c36` | Multi-dimensional audit evidence | 2026-12-02T06:54:15.898Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f0a643dc` | Multi-dimensional audit evidence | 2026-12-02T06:54:26.376Z |

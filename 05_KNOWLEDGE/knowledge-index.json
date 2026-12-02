@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T06:44:59.890Z",
-  "total_verified_learnings": 9185,
+  "last_updated": "2026-12-02T06:54:33.475Z",
+  "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28911,
+  "total_items": 28921,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243417,7 +243417,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "914e6cfad199a7b8e2bab3660bf6a81885a786b8a7ae875c5346c4b76c870a09",
+      "content_hash": "66f02339fe4538238c10c9392dd82053425696d931285b4c92208c108dd3d462",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "promoted_rules": [],
@@ -243426,7 +243426,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:04:53.600Z",
+      "verified_at": "2026-12-02T06:54:14.039Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243443,9 +243443,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "repository": "microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "7701bc29426d986a153b3301da33d2c5a381e163882dfd004fec39db67455338",
+      "content_hash": "c02dade91069a2572d6b69ea839d10750957d66829c5f794edc5f02c8bd8ece4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:04:54.320Z"
+      "persisted_at": "2026-12-02T06:54:14.636Z"
     },
     "learn-github-max-sixty-worktrunk": {
       "learning_id": "learn-github-max-sixty-worktrunk",
@@ -243649,9 +243649,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
       "source_version": "HEAD",
-      "content_hash": "03e95abfbd1e32b7fd6215475c971976f4c6172f6026fdd57a3242fbbc41bd1f",
+      "content_hash": "b5048c489cc5f10bab78218cd9bdc2ce1430dff6ce1542cb89ca178f1dc237a7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:05:51.383Z"
+      "persisted_at": "2026-12-02T06:54:31.504Z"
     },
     "learn-huggingface-francisring-prism": {
       "learning_id": "learn-huggingface-francisring-prism",
@@ -267228,8 +267228,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "4925adde",
-      "content_hash": "a78d3974f3c80a6d6da57166742056215b830f815e8ae332d6b411f2ad252236",
+      "source_version": "f0a643dc",
+      "content_hash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -267302,6 +267302,11 @@
           "number": 11615,
           "title": "the comment of `SizedPayload`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11726,
+          "title": "Drop log level of SNI warnings to `debug!`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267309,7 +267314,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T17:22:23.964Z",
+      "verified_at": "2026-12-02T06:54:26.094Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267351,10 +267356,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "4925adde",
-      "content_hash": "239dc23dc6e2df5545e2b141b9f43111b2610ddd6e9175ab3c99ae810d77155e",
+      "source_version": "f0a643dc",
+      "content_hash": "ad204bd368ec008ee17cf2c6aceb38302c5b4753bd1d511056a2e87b998c277c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:22:25.111Z"
+      "persisted_at": "2026-12-02T06:54:26.888Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -267363,10 +267368,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "4925adde",
-      "content_hash": "7477cd6d7af04b66ae42a48105d00622d950e8414786bfa6fe4366d75cde5153",
+      "source_version": "f0a643dc",
+      "content_hash": "5ef7e84f9efd2eea05f1cd4cf844812b60886439a5e5c6af5124f2b8fd2789c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:22:25.431Z"
+      "persisted_at": "2026-12-02T06:54:27.113Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -267426,9 +267431,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1b12b7f9c5e53043099312dacf6d9cc4893420c302fd1dfe4839c1a06e67eb5",
+      "content_hash": "981c80905645d7ba47429c257126c3b50aedfc4ffe973773977a6608d47ea8f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:22:31.593Z"
+      "persisted_at": "2026-12-02T06:54:33.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -267438,9 +267443,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e07a4500b504d4a0e17d1c55291cc0977de09b4e00c09b84afa77321d672cce",
+      "content_hash": "cd51ae3cd04abf9b33975ef6d38438d77e679a28b364e5635f9dd4aa7f40e645",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:22:31.922Z"
+      "persisted_at": "2026-12-02T06:54:33.475Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -399274,6 +399279,151 @@
       "content_hash": "a265b82ec209f5c180bf59936024b83b91cecc9128d58151b342a8fd61b9ca1b",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T06:44:59.442Z"
+    },
+    "learn-github-erkamyaman-unslop-anything": {
+      "learning_id": "learn-github-erkamyaman-unslop-anything",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "erkamyaman/unslop-anything",
+      "repository": "erkamyaman/unslop-anything",
+      "slug": "erkamyaman-unslop-anything",
+      "platform": "github",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "45e97c36",
+      "content_hash": "b332001bc76a21ffe43349ee8873cd4f9c13886838379037a33192c06f151926",
+      "dossier_path": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11725,
+          "title": "catch Flutter SweepGradient and SwiftUI EllipticalGradient",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T06:54:15.586Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11725": {
+      "learning_id": "rule-11725",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11725,
+      "title": "catch Flutter SweepGradient and SwiftUI EllipticalGradient",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "45e97c36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:54:15.586Z"
+    },
+    "candidate_directive-catch-flutter-sweepgradient-and-swiftui-ellipticalgradient": {
+      "item_id": "candidate_directive-catch-flutter-sweepgradient-and-swiftui-ellipticalgradient",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SWI9-catch-flutter-sweepgradient-and-swiftui-ellipticalgradient.md",
+      "title": "catch Flutter SweepGradient and SwiftUI EllipticalGradient",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "45e97c36",
+      "content_hash": "64a1fdeb4b8e0e1b54d0af7fa888807723aedf67bd90a0096232c33070e34418",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T06:54:16.210Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
+      "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "45e97c36",
+      "content_hash": "6e40235cd4c8d2a37e657eeca8d9b518a8ad205cab56fdb7854e1435ff9ba154",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T06:54:16.443Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-verification-protocol-empirical-defect-shield-for-erk.md",
+      "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/unslop-anything",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "45e97c36",
+      "content_hash": "84d54698781528eba596b1c1e8ab476b3b539a776e2a44eba18f6445194042eb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T06:54:16.669Z"
+    },
+    "rule-11726": {
+      "learning_id": "rule-11726",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11726,
+      "title": "Drop log level of SNI warnings to `debug!`",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "f0a643dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:54:26.094Z"
+    },
+    "candidate_directive-drop-log-level-of-sni-warnings-to-debug": {
+      "item_id": "candidate_directive-drop-log-level-of-sni-warnings-to-debug",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9GR-drop-log-level-of-sni-warnings-to-debug.md",
+      "title": "Drop log level of SNI warnings to `debug!`",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17c0efbf8ff5d221bd3d0a995a8b0ff8fda7beed1778fed768bfb93776295fe1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T06:54:33.007Z"
+    },
+    "candidate_directive-detect-catch-flutter-sweepgradient-and-swiftui-ellipticalgradient": {
+      "item_id": "candidate_directive-detect-catch-flutter-sweepgradient-and-swiftui-ellipticalgradient",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T7K7-detect-catch-flutter-sweepgradient-and-swiftui-ellipticalgradient.md",
+      "title": "detect): catch Flutter SweepGradient and SwiftUI EllipticalGradient",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d5aa2bfc12814126af3624f710bad1a0877052e594c8fa0ff397345e7b8462c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T06:54:30.539Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-learnings-technical-construction-intelligence-erkamya.md",
+      "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ee4bfdf60119f54b1e69b712e618b07207ca29ba5e9c446c25097a1dc167beb6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T06:54:30.764Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-unslop-anything-learnings",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ae6714a1222e46e8e14376956e34ad28ae29628f7dc4898105fff1458c14a07",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T06:54:31.012Z"
     }
   },
   "ai-builder-brain": {

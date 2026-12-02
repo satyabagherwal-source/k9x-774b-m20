@@ -15280,3 +15280,6 @@
 | `CYCLE-20261202-GI87` | `2026-12-02T06:44:37.831Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`3fb7844a...`) |
 | `CYCLE-20261202-GNN8` | `2026-12-02T06:44:44.852Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11723` | Yes (`894781fd...`) |
 | `CYCLE-20261202-GUON` | `2026-12-02T06:44:53.975Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11724` | Yes (`27ff8ee6...`) |
+| `CYCLE-20261202-SV2O` | `2026-12-02T06:54:14.352Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`66f02339...`) |
+| `CYCLE-20261202-SW9H` | `2026-12-02T06:54:15.893Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11725` | Yes (`b332001b...`) |
+| `CYCLE-20261202-T4CJ` | `2026-12-02T06:54:26.371Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11726` | Yes (`a3722297...`) |

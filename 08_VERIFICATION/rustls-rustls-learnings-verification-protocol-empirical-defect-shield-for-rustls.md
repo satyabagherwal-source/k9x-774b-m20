@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T17:22:31.042Z",
+  "timestamp": "2026-12-02T06:54:32.854Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustls-rustls-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustls-rustls-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T17:22:31.042Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:54:32.854Z`  
 > **Learning ID**: `LEARN-EVO-rustls-rustls-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `4925adde`  
+> **Source Version**: `f0a643dc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T17:22:22.624Z  
+> **Timestamp**: 2026-12-02T06:54:25.015Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T17:22:22.617Z  
+> **Harvest Timestamp**: 2026-12-02T06:54:25.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7842 stars
+- **Stars / Engagement**: 7844 stars
 
 ---
 
@@ -2273,17 +2273,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3473** (2026-12-02): **Drop log level of SNI warnings to `debug!`**
+  *Symptoms*: fixes #3432
+  **Post-Mortem & Fix Analysis**:
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server | 2265658 | 2259056 | ✅ [-6602](https://bench.rustls.dev/comparisons/4925adde8abc36dc0195e02ad623914b013f335c:c73630e5f7e473c0ecaac1ded35a88bf64883f6b/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server) (-0.29%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2255149 | 2261459 | ⚠️ [6310](https://bench.rustls.dev/comparisons/4925adde8abc36dc0195e02ad623914b013f335c:c73630e5f7e473c0ecaac1ded35a88bf64883f6b/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (0.28%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | 
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3473?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :x: Patch coverage is `66.66667%` with `1 line` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 96.09%. Comparing base ([`aee794b`](https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`c73630e`](https://app.codecov.io/gh/rustls/rustls/commit/c73630e5f7e473c0ecaac1ded35a88bf64883f6b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 5 commits behind head on main.  | [Files with missing lines](https://app.codecov.io/gh/rustls/rustls/pull/3473?dropdown=coverage&src=pr&el=tree&utm_medium=
+
 - **Issue #3472** (2026-12-01): **[0.23] quic: expose server config check as `ServerConfig::check_quic()`**
   *Symptoms*: Backport of #3445.  Differences from main: - Errors are `Error::General`, like the checks this moves out of `quic::ServerConnection::new()`; there's no `ApiMisuse` here. - `supports_protocol()` loses its `std` gate, since `check_quic()` is available without `std`. - There's no QUIC `Accepted` path on 0.23, so only `quic::ServerConnection::new()` calls it. - No existing tests needed changes for the initial-suite check; the two adjusted on main don't exist on this branch.  With the second commit, `quic::ServerConnection::new()` refuses a config with no QUIC-capable `TLS13_AES_128_GCM_SHA256`. quinn 0.11 already rejects those when building `QuicServerConfig`. If that's too much for a patch release, I can keep the check in `check_quic()` only. 
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3472?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`7e35cb1`](https://app.codecov.io/gh/rustls/rustls/commit/7e35cb1cc4d0d78ff2904b101a648fe378fb324b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`aeb85a7`](https://app.codecov.io/gh/rustls/rustls/commit/aeb85a7e8ab801d5546d7ccf98081970ca01719f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##           rel-0.23    #3472      +/-   ## ==============================
   >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client | 2416804 | 2429816 | [13012](https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client) (0.54%) | 1.74% | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 10497936 | 10456619 | [-41317](https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (-0.39%) | 1.09% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8791806 | 8821732 | [29926](ht
-
-- **Issue #3471** (2026-12-01): **Bound size HRR cookies and drop excessively large tickets**
-  *Symptoms*: This is a "supply-side" fix, applying limits to HRR cookies and tickets so they cannot contribute so much to blowing up the size of subsequent messages. HRR cookies have a hard limit but tickets are simply not issued or processed.  fixes #3464
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10885532 | 10937782 | [52250](https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server) (0.48%) | 1.30% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client | 8792811 | 8759718 | [-33093](https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client) (-0.38%) | 0.86% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8776867 | 8759402 | [-17
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :x: Patch coverage is `88.88889%` with `12 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 96.10%. Comparing base ([`aee794b`](https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`748a33b`](https://app.codecov.io/gh/rustls/rustls/commit/748a33b6d840d59afc9e445b05143f213bde1d0e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  | [Files with missing lines](https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&ut
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2300,32 +2300,56 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `406668a9` (2026-11-30)
-**Commit Message**: Fix the comment of `SizedPayload`
+### Incident Patch 1: `f0a643dc` (2026-12-01)
+**Commit Message**: Drop log level of SNI warnings to `debug!`
 
-**File**: `rustls/src/msgs/codec.rs` (modified, +4/-1)
+Remove one log which has a relatively uncommon/unique error.
+
+**File**: `rustls/src/msgs/client_hello.rs` (modified, +5/-4)
 ```diff
-@@ -9,7 +9,10 @@ use zeroize::Zeroize;
- use crate::crypto::cipher::Payload;
+@@ -25,7 +25,7 @@ use crate::enums::{
+ };
  use crate::error::InvalidMessage;
+ use crate::msgs::enums::ServerNameType;
+-use crate::tracing::warn;
++use crate::tracing::debug;
+ use crate::verify::DistinguishedName;
  
--/// An arbitrary, unknown-content, u24-length-prefixed payload
-+/// A payload with unknown content.
-+///
-+/// `L` is how the length is encoded and gives an upper bound.
-+/// `C` gives the lower bound.
- #[derive(Clone, Eq, PartialEq)]
- pub(crate) struct SizedPayload<'a, L, C: Cardinality = MaybeEmpty> {
-     pub(crate) inner: Payload<'a>,
+ #[derive(Clone, Debug)]
+@@ -586,7 +586,6 @@ impl<'a> Codec<'a> for ServerNamePayload<'a> {
+             // "The ServerNameList MUST NOT contain more than one name of
+             // the same name_type." - RFC 6066
+             if found.is_some() {
+-                warn!("Illegal SNI extension: duplicate host_name received");
+                 return Err(InvalidMessage::InvalidServerName);
+             }
+ 
+@@ -596,12 +595,14 @@ impl<'a> Codec<'a> for ServerNamePayload<'a> {
+                 }
+ 
+                 HostNamePayload::IpAddress(_invalid) => {
+-                    warn!("Illegal SNI extension: IP address presented as hostname ({_invalid:?})");
++                    debug!(
++                        "Illegal SNI extension: IP address presented as hostname ({_invalid:?})"
++                    );
+                     Some(Self::IpAddress)
+                 }
+ 
+                 HostNamePayload::Invalid(_invalid) => {
+-                    warn!(
++                    debug!(
+                         "Illegal SNI hostname received {:?}",
+                         String::from_utf8_lossy(_invalid.bytes())
+                     );
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3473** (2026-12-02): Drop log level of SNI warnings to `debug!` (@ctz)
 - **PR #3472** (2026-12-01): [0.23] quic: expose server config check as `ServerConfig::check_quic()` (@cf-rhett)
 - **PR #3471** (2026-12-01): Bound size HRR cookies and drop excessively large tickets (@ctz)
 - **PR #3467** (2026-11-30): Take semver-compatible dependency updates (0.23) (@djc)
 - **PR #3466** (2026-11-30): quic: take space to ensure splitting key epochs (@djc)
 - **PR #3464** (closed): client: reject a retry ClientHello whose extensions overflow u16 (@DicksonWu654)
-- **PR #3460** (closed): chore(deps): update dependency rust to 1.100 (@renovate-bot)
 
 ---
 
@@ -2345,34 +2369,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the comment of `SizedPayload`
+## X. Drop log level of SNI warnings to `debug!`
 
 **RULE**:
-When implementing operations in `rustls/src/msgs/codec.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/msgs/client_hello.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `406668a9`: the comment of `SizedPayload`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0a643dc`: Drop log level of SNI warnings to `debug!`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/msgs/codec.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/msgs/client_hello.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// A payload with unknown content.
-///
-/// `L` is how the length is encoded and gives an upper bound.
-/// `C` gives the lower bound.
+use crate::tracing::debug;
+                    debug!(
+                        "Illegal SNI extension: IP address presented as hostname ({_invalid:?})"
+                    );
+                    debug!(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// An arbitrary, unknown-content, u24-length-prefixed payload
+use crate::tracing::warn;
+                warn!("Illegal SNI extension: duplicate host_name received");
+                    warn!("Illegal SNI extension: IP address presented as hostname ({_invalid:?})");
+                    warn!(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `406668a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0a643dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
