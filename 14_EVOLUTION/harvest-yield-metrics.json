@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T19:02:06.930Z",
-  "total_cycles_completed": 14627,
-  "total_learnings_persisted": 14627,
-  "total_rules_promoted": 12812,
+  "last_updated": "2026-12-02T19:13:45.512Z",
+  "total_cycles_completed": 14628,
+  "total_learnings_persisted": 14628,
+  "total_rules_promoted": 12813,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:43:36.425Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:52:55.451Z",
       "repository": "zai-org/GLM-5.3",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T19:02:06.930Z",
       "repository": "gocd/gocd",
       "learningId": "learn-github-gocd-gocd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T19:13:45.512Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

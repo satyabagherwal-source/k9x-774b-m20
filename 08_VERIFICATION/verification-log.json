@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-CS2Z",
-    "timestamp": "2026-12-01T06:26:03.947Z",
-    "repository": "buresdv/Cork",
-    "learningId": "learn-github-buresdv-cork",
-    "contentHash": "9ea8cd1ec3b0b00e184af4a00c20f9088e6ad43c42dbc00f6a6d081a7ace65b9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-CYW6",
     "timestamp": "2026-12-01T06:26:12.774Z",
     "repository": "risingwavelabs/risingwave",
@@ -7490,6 +7475,21 @@
     "repository": "gocd/gocd",
     "learningId": "learn-github-gocd-gocd",
     "contentHash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7W2J",
+    "timestamp": "2026-12-02T19:13:45.499Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "96ec34e840b1fd475fa28f29b9d84665f7b865049c915ab7be53734906bbacf8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

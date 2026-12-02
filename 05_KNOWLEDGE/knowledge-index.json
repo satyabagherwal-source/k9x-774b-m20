@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T19:02:45.966Z",
+  "last_updated": "2026-12-02T19:13:55.106Z",
   "total_verified_learnings": 9192,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29215,
+  "total_items": 29218,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "1b9f39d8",
-      "content_hash": "97ce5010c644e55be294674db7530b6ba169660c2bba690f003c0f9ac2681b3d",
+      "source_version": "f31c6b17",
+      "content_hash": "fc11b8274987a6bfe456f76ed73d7a3671f3c1dd62c1f01a0f9cf8c6bac81fcc",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T14:23:57.085Z"
+      "persisted_at": "2026-12-02T19:13:46.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "9224ce71",
-      "content_hash": "bc5af9f026a1ea3871aa26553be779642965b7e271272c3259c6276d6a880768",
+      "source_version": "f31c6b17",
+      "content_hash": "1adda869ef2f17209f0600950b836ed6fa2d3971049b6fd0ab704ea891f4a468",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:44:45.324Z"
+      "persisted_at": "2026-12-02T19:13:46.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a4e8f7c00dbb450cd5f39d8715c5444a26201d4f7c5fc8560250e14345990a9",
+      "content_hash": "c3d62ada47eeb5bc848d868c0465bce48b0a22f00f35ae45c28fee5302de52c1",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T14:24:03.772Z"
+      "persisted_at": "2026-12-02T19:13:51.843Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "062a477740408d44fada986efe52bf9c244c57c3b36258739ba563bc29d45ace",
+      "content_hash": "81541a1185e02e6049a9b588ca2992ca2a835d73969029f6ae10ea54aff30859",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:24:04.017Z"
+      "persisted_at": "2026-12-02T19:13:52.144Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ea398ef32fa35ea9b05bb67cd90f8fa303c5c9579c355987cd2f8f51e6d9aac",
+      "content_hash": "0e7c22074daa7a41a1d00de3ef8e666c81488cda0a2a14c9168e87fd3bcbab91",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:37:34.770Z"
+      "persisted_at": "2026-12-02T19:13:54.806Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7943480c9de6e9eb74e50614c617468da2857e984d1f0dfa04836ee1dc860dc",
+      "content_hash": "e4f4520c4450b51a503a64fddd7230c0bd09a4861a084ba3571f95136ddcbebb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:37:35.123Z"
+      "persisted_at": "2026-12-02T19:13:55.106Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214652,8 +214652,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "1b9f39d8",
-      "content_hash": "e0bfa934a1c1ad65ad58990bb5e2d8f04a65dddcbe3bcbb741406d1117e7ac2a",
+      "source_version": "f31c6b17",
+      "content_hash": "96ec34e840b1fd475fa28f29b9d84665f7b865049c915ab7be53734906bbacf8",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214851,6 +214851,11 @@
           "number": 11789,
           "title": "convert `ENCAP_IFINDEX` to load time config",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11826,
+          "title": "stop plugins-staging-gc job on shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214858,7 +214863,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T14:23:56.300Z",
+      "verified_at": "2026-12-02T19:13:45.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220372,9 +220377,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "db2a81897a2d614d29426e280a19edccf3ed224da3b2475a1c4af97bebd66c7d",
+      "content_hash": "292cd062a9cbfd71e1be090f8cd7a91add254703bc1fb8a23d879f084cdd692e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:42:53.840Z"
+      "persisted_at": "2026-12-02T19:13:53.342Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220384,9 +220389,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "36d807350180981535f72418f0580ac422e94c9c34beac2e276d45d0cf3e994c",
+      "content_hash": "0e970f93af9a86b4cccccf429406ae7481aa4e80f330e41383684ac503a39fab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:42:54.109Z"
+      "persisted_at": "2026-12-02T19:13:53.656Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -354735,13 +354740,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TQSF-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-81VR-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "479a2a32883659cf41c10e2e4fb6e6188b632ffb62759f27f6d0cbae4a67ea2c",
+      "content_hash": "dbbc48196c75e2e1f25e45376515acc5ca3e9a1bcb27d0a424ae43fa92d5f912",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:02:45.471Z"
+      "persisted_at": "2026-12-02T19:13:53.031Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -365678,13 +365683,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S72D-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-82ZV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "73c1b7ec472ccd7446691a84d656460fb8d09085367b57e1d9b8324957c45e5a",
+      "content_hash": "69556ab905cf64a88356004dd7857c2019f761f6ae4b872f06570833de0f9e94",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:37:34.422Z"
+      "persisted_at": "2026-12-02T19:13:54.482Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -403734,6 +403739,44 @@
       "content_hash": "aefa10e979f5559757f5262882aa6af34e7aaae299be98e11d8535aca64ba78c",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T19:02:44.118Z"
+    },
+    "rule-11826": {
+      "learning_id": "rule-11826",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11826,
+      "title": "stop plugins-staging-gc job on shutdown",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "f31c6b17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:13:45.149Z"
+    },
+    "candidate_directive-stop-plugins-staging-gc-job-on-shutdown": {
+      "item_id": "candidate_directive-stop-plugins-staging-gc-job-on-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7WD1-stop-plugins-staging-gc-job-on-shutdown.md",
+      "title": "stop plugins-staging-gc job on shutdown",
+      "repository": "cilium/cilium",
+      "source_version": "f31c6b17",
+      "content_hash": "dba9e246615df5d77e7fd0dc1392c16054e39d77ee7c3d4f4a32bb0d221d230f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T19:13:45.879Z"
+    },
+    "candidate_directive-plugins-stop-plugins-staging-gc-job-on-shutdown": {
+      "item_id": "candidate_directive-plugins-stop-plugins-staging-gc-job-on-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-80PM-plugins-stop-plugins-staging-gc-job-on-shutdown.md",
+      "title": "plugins): stop plugins-staging-gc job on shutdown",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75146ecc2aafc2e143e521b2f657b6f8a6effe800e0239d69affc131c561e817",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T19:13:51.516Z"
     }
   },
   "ai-builder-brain": {
