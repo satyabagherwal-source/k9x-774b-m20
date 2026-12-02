@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T13:24:28.559Z",
-  "total_cycles_completed": 14574,
-  "total_learnings_persisted": 14574,
-  "total_rules_promoted": 12765,
+  "last_updated": "2026-12-02T13:34:21.562Z",
+  "total_cycles_completed": 14575,
+  "total_learnings_persisted": 14575,
+  "total_rules_promoted": 12766,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:26:06.645Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T00:36:08.354Z",
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T13:24:28.559Z",
       "repository": "dragonflyoss/dragonfly",
       "learningId": "learn-github-dragonflyoss-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:34:21.562Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T13:24:35.208Z",
+  "last_updated": "2026-12-02T13:34:28.764Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-QUQ0",
+      "id": "CD-3KPO",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QUQ0-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3KPO-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -94491,6 +94491,44 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EAAD1C-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-3IG8",
+      "directive_title": "Move the wal_level check to flow/pkg/postgres",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3IG8-move-the-wal_level-check-to-flow-pkg-postgres.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-452BF0",
+      "directive_title": "Move the wal_level check to flow/pkg/postgres",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "peerdb-io-peerdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-452BF0-move-the-wal-level-check-to-flow-pkg-pos.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-E3F182",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E3F182-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-DBD247",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DBD247-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

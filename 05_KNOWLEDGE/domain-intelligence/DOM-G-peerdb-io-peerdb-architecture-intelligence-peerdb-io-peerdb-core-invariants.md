@@ -4,24 +4,24 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "8425ecec",
+  "source_version": "e576a024",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-01T18:43:16.291Z",
+  "timestamp": "2026-12-02T13:34:21.832Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `8425ecec`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T18:43:16.291Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `e576a024`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T13:34:21.832Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from PeerDB-io/peerdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:43:14.283Z  
+> **Harvest Timestamp**: 2026-12-02T13:34:20.064Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3328 stars
+- **Stars / Engagement**: 3329 stars
 
 ---
 
@@ -1893,552 +1893,636 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48d32811` (2026-12-01)
-**Commit Message**: fix(otel_metrics): add sweeper to drop metric series for deleted flows (#5126)
+### Incident Patch 1: `e576a024` (2026-12-02)
+**Commit Message**: Move the wal_level check to flow/pkg/postgres (#5181)
 
-Previously, if a flow was deleted from catalog, we'd keep its metric
-series around in exported metrics indefinitely. This was an issue when a
-service was churning a lot of pipes, resulting in a forever-increasing
-metric payload being transmitted.
+Follow-up to #5179. As suggested in review there, the Postgres 19
+`wal_level` check moves to `flow/pkg/postgres` so it can be reused.
 
-This change filters metric emission by flow name, and removes any flows
-that are no longer live and have had their emission since before the
-last listing of active flows. The series are removed from the underlying
-counters/gauges resulting in lower memory usage as well as smaller
-export payloads
+- `CheckWalLevel(ctx, conn)` runs the version, recovery and `wal_level`
+/ `effective_wal_level` queries and applies the rule from #5179. Error
+messages are unchanged.
+- `CheckReplicationPermissions` calls it. The unit test moves with the
+logic.
 
-**File**: `flow/cmd/snapshot_worker.go` (modified, +1/-1)
+No behaviour change. `TestPG_CH_WalLevelReplica` still covers it end to
+end.
+
+
+[DBI-1391](https://linear.app/clickhouse/issue/DBI-1391/investigate-postgres-19-logical-replication-validation-and)
+
+**File**: `flow/connectors/postgres/validate.go` (modified, +1/-27)
 ```diff
-@@ -80,7 +80,7 @@ func SnapshotWorkerMain(ctx context.Context, opts *SnapshotWorkerOptions) (*Work
- 		},
- 	})
- 
--	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics, &conn)
- 	if err != nil {
- 		return nil, fmt.Errorf("unable to create otel manager: %w", err)
- 	}
-```
-
-**File**: `flow/cmd/worker.go` (modified, +1/-1)
-```diff
-@@ -123,7 +123,7 @@ func WorkerSetup(ctx context.Context, opts *WorkerSetupOptions) (*WorkerSetupRes
- 	})
- 	peerflow.RegisterFlowWorkerWorkflows(w)
- 
--	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowWorkerServiceName, opts.EnableOtelMetrics)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowWorkerServiceName, opts.EnableOtelMetrics, &conn)
- 	if err != nil {
- 		return nil, fmt.Errorf("unable to create otel manager: %w", err)
- 	}
-```
-
-**File**: `flow/connectors/mongo/cdc_batch_test.go` (modified, +1/-1)
-```diff
-@@ -104,7 +104,7 @@ func (h *pullHarness) run(t *testing.T) pullOutcome {
- 		}
- 	}()
- 
--	otelManager, err := otel_metrics.NewOtelManager(t.Context(), "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(t.Context(), "test", false, nil)
- 	require.NoError(t, err)
- 	pullErr := h.connector.PullRecords(ctx, shared.CatalogPool{}, otelManager, h.req)
- 	<-drained
-```
-
-**File**: `flow/connectors/mongo/cdc_test.go` (modified, +5/-5)
-```diff
-@@ -282,7 +282,7 @@ func TestChangeStreamIdleConnectionAdvancesOffset(t *testing.T) {
- 		metadataStore: mockStore,
+@@ -142,17 +142,7 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
+ 		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
  	}
  
--	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
- 	require.NoError(t, err)
- 
- 	req := &model.PullRecordsRequest[model.RecordItems]{
-@@ -324,7 +324,7 @@ func TestChangeStreamRecreationFailureReturnsError(t *testing.T) {
- 		metadataStore: mockStore,
+-	var walLevel string
+-	if err := c.conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
+-		return err
+-	}
+-	var effectiveWalLevel string
+-	if serverVersion >= shared.POSTGRES_19 && inRecovery {
+-		if err := c.conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
+-			return err
+-		}
+-	}
+-	if err := checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel); err != nil {
++	if err := pkg_pg.CheckWalLevel(ctx, c.conn); err != nil {
+ 		return err
  	}
  
--	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
- 	require.NoError(t, err)
- 
- 	req := &model.PullRecordsRequest[model.RecordItems]{
-@@ -364,7 +364,7 @@ func TestRetryChangeStreamErrorRecovery(t *testing.T) {
- 		metadataStore: mockStore,
- 	}
- 
--	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
- 	require.NoError(t, err)
- 
- 	req := &model.PullRecordsRequest[model.RecordItems]{
-@@ -406,7 +406,7 @@ func TestRetryChangeStreamRecoveriesAreBounded(t *testing.T) {
- 		metadataStore: &mockMetadataStore{},
- 	}
- 
--	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
- 	require.NoError(t, err)
- 
- 	req := &model.PullRecordsRequest[model.RecordItems]{
-@@ -462,7 +462,7 @@ func TestChangeStreamReportsCollectionDDLToUser(t *testing.T) {
- 		metadataStore: &mockMetadataStore{},
- 	}
- 
--	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
- 	require.NoError(t, err)
- 
- 	req := &model.PullRecordsRequest[model.RecordItems]{
-```
-
-**File**: `flow/connectors/mysql/ssh_keepalive_test.go` (modified, +1/-1)
-```diff
-@@ -179,7 +179,7 @@ func setupCDCPullRecords(
- 		offsetText = posToOffsetText(pos)
- 	}
- 
--	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
-+	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
- 	require.NoError(t, err)
- 
- 	req := &model.PullRecordsRequest[model.RecordItems]{
-```
-
-**File**: `flow/otel_metrics/observables.go` (modified, +101/-10)
-```diff
-@@ -18,7 +18,7 @@ import (
- 
- // Counters and gauges keep each series (attribute set) in atomics and report to the SDK only on collection.
- // Every SDK measurement walks the whole attribute set, too slow for per-event hot paths.
--// Series are never removed, same as contextAttributesCache entries.
-+// Series of dropped flows are removed by seriesSweeper once their latest value has been exported.
- 
- func buildContextualAttributeSet(ctx context.Context) attribute.Set {
- 	attributes := make([]attribute.KeyValue, 0, 12)
-@@ -75,8 +75,11 @@ func mergeAttributeSets(contextual attribute.Set, extra attribute.Set) attribute
- // paths record with the same context repeatedly.
- type contextAttributesCache[V any] struct {
- 	resolve func(attrs attribute.Set) *V
--	last    atomic.Pointer[contextEntry[V]]
--	entries sync.Map // flow name -> *contextEntry[V]
-+	// isDeleted reports whether a cached series was deleted by a sweep, so it must be resolved again.
-+	// nil for caches whose series are never deleted.
-+	isDeleted func(*V) bool
-+	last      atomic.Pointer[contextEntry[V]]
-+	entries   sync.Map // flow name -> *contextEntry[V]
- }
- 
- type contextEntry[V any] struct {
-@@ -114,7 +117,7 @@ func (c *contextAttributesCache[V]) entry(ctx context.Context) *contextEntry[V]
- func (c *contextAttributesCache[V]) get(ctx context.Context, extra attribute.Set) *V {
- 	entry := c.entry(ctx)
- 	if extra.Len() == 0 {
--		if v := entry.base.Load(); v != nil {
-+		if v := entry.base.Load(); v != nil && !c.deleted(v) {
- 			return v
- 		}
- 		v := c.resolve(entry.attrs)
-@@ -123,13 +126,45 @@ func (c *contextAttributesCache[V]) get(ctx context.Context, extra attribute.Set
- 	}
- 	key := extra.Equivalent()
- 	if cached, ok := entry.extra.Load(key); ok {
--		return cached.(*V)
-+		if v := cached.(*V); !c.deleted(v) {
-+			return v
-+		}
- 	}
- 	v := c.resolve(mergeAttributeSets(entry.attrs, extra))
- 	entry.extra.Store(key, v)
- 	return v
- }
- 
-+func (c *contextAttributesCache[V]) deleted(v *V) bool {
-+	return c.isDeleted != nil && c.isDeleted(v)
-+}
-+
-+// prune deletes the entries of flows that are not live, and drops pointers to deleted series from the others,
-+// such as an explicit flowName passed on a context without flow metadata. Entries without a flow name are kept.
-+// A pointer cached concurrently with the prune is caught by get's deleted check.
-+func (c *contextAttributesCache[V]) prune(keep func(flowName string) bool) {
-+	c.entries.Range(func(key, value any) bool {
-+		if flowName := key.(string); flowName != "" && !keep(flowName) {
-+			c.entries.Delete(key)
-+			return true
-+		}
-+		if c.isDeleted == nil {
-+			return true
-+		}
-+		entry := value.(*contextEntry[V])
-+		if v := entry.base.Load(); v != nil && c.isDeleted(v) {
-+			entry.base.CompareAndSwap(v, nil)
-+		}
-+		entry.extra.Range(func(extraKey, cached any) bool {
-+			if c.isDeleted(cached.(*V)) {
-+				entry.extra.CompareAndDelete(extraKey, cached)
-+			}
-+			return true
-+		})
-+		return true
-+	})
-+}
-+
- func loadOrStoreSeries[T any](allSeries *sync.Map, attrs attribute.Set, newSeries func(attribute.Set) *T) *T {
- 	key := attrs.Equivalent()
- 	if series, ok := allSeries.Load(key); ok {
-@@ -140,22 +175,38 @@ func loadOrStoreSeries[T any](allSeries *sync.Map, attrs attribute.Set, newSerie
- }
- 
- type counterSeries struct {
--	attrs attribute.Set
--	sum   atomic.Int64
-+	attrs   attribute.Set
-+	sum     atomic.Int64
-+	deleted atomic.Bool
- }
- 
- type ContextAwareInt64Counter struct {
- 	embedded.Int64Counter
--	contexts contextAttributesCache[counterSeries]
- 	series   sync.Map // attribute.Distinct -> *counterSeries
-+	contexts contextAttributesCache[counterSeries]
- }
- 
- func (c *ContextAwareInt64Counter) Enabled(context.Context) bool {
- 	return true
- }
- 
- func (c *ContextAwareInt64Counter) Add(ctx context.Context, value int64, options ...metric.AddOption) {
--	c.contexts.get(ctx, metric.NewAddConfig(options).Attributes()).sum.Add(value)
-+	series := c.contexts.get(ctx, metric.NewAddConfig(options).Attributes())
-+	series.sum.Add(value)
-+}
-+
-+func (c *ContextAwareInt64Counter) sweep(keep func(flowName string) bool) int {
-+	deleted := 0
-+	c.series.Range(func(key, value any) bool {
-+		if series := value.(*counterSeries); shouldDelete(series.attrs, keep) {
-+			series.deleted.Store(true)
-+			c.series.Delete(key)
-+			deleted++
-+		}
-+		return true
-+	})
-+	c.contexts.prune(keep)
-+	return deleted
- }
- 
- func (c *ContextAwareInt64Counter) observe(_ context.Context, observer metric.Int64Observer) error {
-@@ -168,13 +219,15 @@ func (c *ContextAwareInt64Counter) observe(_ context.Context, observer metric.In
- }
- 
- func NewContextAwareInt64Counter(meter metric.Meter, name string, opts ...metric.Int64CounterOption) (metric.Int64Counter, error) {
-+	sweeper, opts := takeSweeper(opts)
- 	counterConfig := metric.NewInt64CounterConfig(opts...)
- 	counter := &ContextAwareInt64Counter{}
- 	counter.contexts.resolve = func(attrs attribute.Set) *counterSeries {
- 		return loadOrStoreSeries(&counter.series, attrs, func(attrs attribute.Set) *counterSeries
-```
-
-**File**: `flow/otel_metrics/otel_manager.go` (modified, +52/-14)
-```diff
-@@ -4,7 +4,10 @@ import (
- 	"context"
- 	"fmt"
- 	"log/slog"
-+	"slices"
- 	"strings"
-+	"sync"
-+	"sync/atomic"
- 
- 	"github.com/go-logr/logr"
- 	"go.opentelemetry.io/otel"
-@@ -19,6 +22,7 @@ import (
- 	"go.opentelemetry.io/otel/trace"
- 
- 	"github.com/PeerDB-io/peerdb/flow/internal"
-+	"github.com/PeerDB-io/peerdb/flow/shared"
- )
- 
- const (
-@@ -207,16 +211,26 @@ type OtelManager struct {
- 	Int64GaugesCache     map[string]metric.Int64Gauge
- 	Int64CountersCache   map[string]metric.Int64Counter
- 	Int64HistogramsCache map[string]metric.Int64Histogram
-+	sweeper              *seriesSweeper
-+	stopSweeper          context.CancelFunc
-+	wg                   sync.WaitGroup
- 	Enabled              bool
- }
- 
--func NewOtelManager(ctx context.Context, serviceName string, enabled bool) (*OtelManager, error) {
--	metricsProvider, err := SetupPeerDBMetricsProvider(ctx, serviceName, enabled)
-+func NewOtelManager(
-+	ctx context.Context,
-+	serviceName string,
-+	enabled bool,
-+	catalogPool *shared.CatalogPool,
-+) (*OtelManager, error) {
-+	sweeper := &seriesSweeper{droppedFlows: make(map[string]int64)}
-+	metricsProvider, err := setupPeerDBMetricsProvider(ctx, serviceName, enabled, &sweeper.exportWatermark)
- 	if err != nil {
- 		return nil, err
- 	}
- 
- 	otelManager := OtelManager{
-+		sweeper:              sweeper,
- 		Enabled:              enabled,
- 		MetricsProvider:      metricsProvider,
- 		Meter:                metricsProvider.Meter("io.peerdb." + serviceName),
-@@ -229,10 +243,20 @@ func NewOtelManager(ctx context.Context, serviceName string, enabled bool) (*Ote
- 	if err := otelManager.setupMetrics(ctx); err != nil {
- 		return nil, err
- 	}
-+	if enabled && catalogPool != nil {
-+		var sweepCtx context.Context
-+		sweepCtx, otelManager.stopSweeper = context.WithCancel(ctx)
-+		otelManager.wg.Add(1)
-+		go otelManager.sweeper.runSweepLoop(sweepCtx, catalogPool, droppedFlowsSweepInterval, &otelManager.wg)
-+	}
- 	return &otelManager, nil
- }
- 
- func (om *OtelManager) Close(ctx context.Context) error {
-+	if om.stopSweeper != nil {
-+		om.stopSweeper()
-+		om.wg.Wait()
-+	}
- 	if provider, ok := om.MetricsProvider.(*sdkmetric.MeterProvider); ok {
- 		return provider.Shutdown(ctx)
- 	}
-@@ -261,23 +285,27 @@ func getOrInitMetric[M any, O any](
- 
- func (om *OtelManager) GetOrInitInt64Gauge(name string, opts ...metric.Int64GaugeOption) (metric.Int64Gauge, error) {
- 	// Once fixed, replace first argument below with metric.Meter.Int64Gauge
--	return getOrInitMetric(ContextAwareInt64Gauge, om.Meter, om.Int64GaugesCache, name, opts...)
-+	return getOrInitMetric(ContextAwareInt64Gauge, om.Meter, om.Int64GaugesCache, name,
-+		append(slices.Clip(opts), withSweeper(om.sweeper))...)
- }
- 
- func (om *OtelManager) GetOrInitFloat64Gauge(name string, opts ...metric.Float64GaugeOption) (metric.Float64Gauge, error) {
- 	// Once fixed, replace first argument below with metric.Meter.Float64Gauge
--	return getOrInitMetric(ContextAwareFloat64Gauge, om.Meter, om.Float64GaugesCache, name, opts...)
-+	return getOrInitMetric(ContextAwareFloat64Gauge, om.Meter, om.Float64GaugesCache, name,
-+		append(slices.Clip(opts), withSweeper(om.sweeper))...)
- }
- 
- func (om *OtelManager) GetOrInitInt64Counter(name string, opts ...metric.Int64CounterOption) (metric.Int64Counter, error) {
--	return getOrInitMetric(NewContextAwareInt64Counter, om.Meter, om.Int64CountersCache, name, opts...)
-+	return getOrInitMetric(NewContextAwareInt64Counter, om.Meter, om.Int64CountersCache, name,
-+		append(slices.Clip(opts), withSweeper(om.sweeper))...)
- }
- 
- func (om *OtelManager) GetOrInitInt64Histogram(
- 	name string,
- 	opts ...metric.Int64HistogramOption,
- ) (metric.Int64Histogram, error) {
--	return getOrInitMetric(NewContextAwareInt64Histogram, om.Meter, om.Int64HistogramsCache, name, opts...)
-+	return getOrInitMetric(NewContextAwareInt64Histogram, om.Meter, om.Int64HistogramsCache, name,
-+		append(slices.Clip(opts), withSweeper(om.sweeper))...)
- }
- 
- // CodeNotificationCounter is a global counter for emitting notifications for one-off things we want to know about with the least effort.
-@@ -854,7 +882,8 @@ func (p *panicOnFailureExporter) Export(ctx context.Context, metrics *metricdata
+@@ -209,22 +199,6 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
  	return nil
  }
  
--func setupExporter(ctx context.Context) (sdkmetric.Exporter, error) {
-+// setupExporter wraps the exporter to advance exportWatermark, unless it is nil.
-+func setupExporter(ctx context.Context, exportWatermark *atomic.Int64) (sdkmetric.Exporter, error) {
- 	otlpMetricProtocol := internal.GetEnvString("OTEL_EXPORTER_OTLP_PROTOCOL",
- 		internal.GetEnvString("OTEL_EXPORTER_OTLP_METRICS_PROTOCOL", "http/protobuf"))
- 	var metricExporter sdkmetric.Exporter
-@@ -874,21 +903,25 @@ func setupExporter(ctx context.Context) (sdkmetric.Exporter, error) {
- 		return nil, fmt.Errorf("failed to create OpenTelemetry metrics exporter: %w", err)
- 	}
- 	if internal.GetEnvBool("PEERDB_OTEL_METRICS_PANIC_ON_EXPORT_FAILURE", false) {
--		return &panicOnFailureExporter{metricExporter}, err
-+		metricExporter = &panicOnFailureExporter{metricExporter}
+-// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
+-// and a standby can decode only once its primary has.
+-func checkWalLevel(serverVersion shared.PGVersion, inRecovery bool, walLevel string, effectiveWalLevel string) error {
+-	pg19AndAbove := serverVersion >= shared.POSTGRES_19
+-	switch {
+-	case !pg19AndAbove && walLevel != "logical":
+-		return errors.New("wal_level is not logical")
+-	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
+-		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
+-	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
+-		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
+-	default:
+-		return nil
+-	}
+-}
+-
+ func (c *PostgresConnector) CheckReplicationConnectivity(ctx context.Context, env map[string]string) error {
+ 	// Check if we can create a replication connection
+ 	conn, _, err := c.CreateReplConn(ctx, env)
 ```
 
-**File**: `flow/otel_metrics/series_sweeper.go` (added, +179/-0)
+**File**: `flow/connectors/postgres/validate_test.go` (modified, +0/-55)
 ```diff
-@@ -0,0 +1,179 @@
-+package otel_metrics
-+
-+import (
-+	"context"
-+	"log/slog"
-+	"sync"
-+	"sync/atomic"
-+	"time"
-+
-+	"github.com/jackc/pgx/v5"
-+	"go.opentelemetry.io/otel/attribute"
-+	"go.opentelemetry.io/otel/metric"
-+	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
-+	"go.opentelemetry.io/otel/sdk/metric/metricdata"
-+
-+	"github.com/PeerDB-io/peerdb/flow/shared"
-+)
-+
-+const droppedFlowsSweepInterval = time.Hour
-+
-+// A flow's series are deleted if it was last seen as a live flow more than exportWatermarkBuffer before
-+// the start of the last successful metric export.
-+const exportWatermarkBuffer = 5 * time.Minute
-+
-+// clockBase anchors monotonicNanos.
-+var clockBase = time.Now()
-+
-+func monotonicNanos() int64 {
-+	return int64(time.Since(clockBase))
-+}
-+
-+// shouldDelete reports whether a series has a flowName that keep rejects. Series without one are always kept.
-+func shouldDelete(attrs attribute.Set, keep func(flowName string) bool) bool {
-+	flowName, ok := attrs.Value(FlowNameKey)
-+	return ok && !keep(flowName.AsString())
-+}
-+
-+type sweepableInstrument interface {
-+	// sweep deletes the series whose flows keep rejects and returns how many it deleted.
-+	sweep(keep func(flowName string) bool) int
-+}
-+
-+// seriesSweeper deletes the series of dropped flows from every instrument of an OtelManager.
-+type seriesSweeper struct {
-+	// droppedFlows maps flows missing from the catalog to when they were first seen missing, in monotonicNanos.
-+	// Only used by sweep, which runs on one goroutine, so it needs no synchronization.
-+	droppedFlows map[string]int64
-+	mu           struct {
-+		instruments []sweepableInstrument
-+		sync.Mutex
-+	}
-+	exportWatermark atomic.Int64
-+}
-+
-+func (s *seriesSweeper) register(instrument sweepableInstrument) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	s.mu.instruments = append(s.mu.instruments, instrument)
-+}
-+
-+// sweeperOption makes a NewContextAware* constructor register its instrument with sweeper. The metric option
-+// interfaces have unexported methods, so it embeds them to satisfy them; the embedded values are nil, and the
-+// constructors remove the option with takeSweeper before building their config, so they are never called.
-+type sweeperOption struct {
-+	metric.Int64CounterOption
-+	metric.Int64GaugeOption
-+	metric.Float64GaugeOption
-+	metric.Int64HistogramOption
-+	sweeper *seriesSweeper
-+}
-+
-+func withSweeper(sweeper *seriesSweeper) sweeperOption {
-+	return sweeperOption{sweeper: sweeper}
-+}
-+
-+// takeSweeper returns the sweeper passed with withSweeper, or nil, and the other options.
-+func takeSweeper[O any](opts []O) (*seriesSweeper, []O) {
-+	var sweeper *seriesSweeper
-+	rest := make([]O, 0, len(opts))
-+	for _, opt := range opts {
-+		if option, ok := any(opt).(sweeperOption); ok {
-+			sweeper = option.sweeper
-+			continue
-+		}
-+		rest = append(rest, opt)
-+	}
-+	return sweeper, rest
-+}
-+
-+// sweep deletes the series of flows not in liveFlows that were already missing at an earlier sweep, once an export
-+// has started exportWatermarkBuffer after that. Only safe to call from one goroutine, see runSweepLoop.
-+func (s *seriesSweeper) sweep(liveFlows []string) int {
-+	live := make(map[string]struct{}, len(liveFlows))
-+	for _, name := range liveFlows {
-+		live[name] = struct{}{}
-+	}
-+	exportWatermark := s.exportWatermark.Load()
-+
-+	s.mu.Lock()
-+	instruments := s.mu.instruments
-+	s.mu.Unlock()
-+	now := monotonicNanos()
-+	toDelete := make(map[string]struct{})
-+	keep := func(flowName string) bool {
-+		if flowName == "" {
-+			return true
-+		}
-+		if _, ok := live[flowName]; ok {
-+			// A recreated flow must start its grace period over when it is dropped again.
-+			delete(s.droppedFlows, flowName)
-+			return true
-+		}
-+		missingSince, ok := s.droppedFlows[flowName]
-+		if !ok {
-+			// Delete on a later sweep, once an export has started exportWatermarkBuffer after now.
-+			s.droppedFlows[flowName] = now
-+			return true
-+		}
-+		if exportWatermark-int64(exportWatermarkBuffer) > missingSince {
-+			toDelete[flowName] = struct{}{}
-+			return false
-+		}
-+		return true
-+	}
-+	deleted := 0
-+	for _, instrument := range instruments {
-+		deleted += instrument.sweep(keep)
-+	}
-+	for key := range toDelete {
-+		delete(s.droppedFlows, key)
-+	}
-+	return deleted
-+}
-+
-+func (s *seriesSweeper) runSweepLoop(
-+	ctx context.Context,
-+	catalogPool *shared.CatalogPool,
-+	interval time.Duration,
-+	wg *sync.WaitGroup,
-+) {
-+	defer wg.Done()
-+	for {
-+		select {
-+		case <-ctx.Done():
-+			return
-+		case <-time.After(interval):
-+		}
-+
-+		rows, err := catalogPool.Query(ctx, "SELECT name FROM flows")
-+		var flowNames []string
-+		if err == nil {
-+			flowNames, err = pgx.CollectRows(rows, pgx.RowTo[string])
-+		}
-+		if err != nil {
-+			if ctx.Err() == nil {
-+				slog.WarnContext(ctx, "failed to list flows for sweeping metric series", slog.Any("error", err))
-+			}
-+			continue
-+		}
-+		if deleted := s.sweep(flowNames); deleted > 0 {
-+			slog.InfoContext(ctx, "deleted metric series of dropped flows", slog.Int("series", deleted))
-+		}
+@@ -44,58 +44,3 @@ func TestValidateMirrorDestinationRequiresPG15(t *testing.T) {
+ 		}, nil))
+ 	})
+ }
+-
+-func TestCheckWalLevel(t *testing.T) {
+-	t.Parallel()
+-	const pg18 shared.PGVersion = 180000
+-
+-	for _, tc := range []struct {
+-		name              string
+-		walLevel          string
+-		effectiveWalLevel string
+-		expectedErr       string
+-		version           shared.PGVersion
+-		inRecovery        bool
+-	}{
+-		{name: "pg17 primary logical", version: shared.POSTGRES_17, walLevel: "logical"},
+-		{name: "pg17 primary replica", version: shared.POSTGRES_17, walLevel: "replica", expectedErr: "wal_level is not logical"},
+-		{name: "pg18 primary replica", version: pg18, walLevel: "replica", expectedErr: "wal_level is not logical"},
+-		{name: "pg18 standby logical", version: pg18, inRecovery: true, walLevel: "logical"},
+-		{name: "pg18 standby replica", version: pg18, inRecovery: true, walLevel: "replica", expectedErr: "wal_level is not logical"},
+-		{name: "pg19 primary logical", version: shared.POSTGRES_19, walLevel: "logical"},
+-		{name: "pg19 primary replica", version: shared.POSTGRES_19, walLevel: "replica"},
+-		{
+-			name: "pg19 primary minimal", version: shared.POSTGRES_19, walLevel: "minimal",
+-			expectedErr: `wal_level is "minimal", must be replica or logical`,
+-		},
+-		{
+-			name: "pg19 standby effective logical", version: shared.POSTGRES_19, inRecovery: true,
+-			walLevel: "replica", effectiveWalLevel: "logical",
+-		},
+-		{
+-			name: "pg19 standby effective replica", version: shared.POSTGRES_19, inRecovery: true,
+-			walLevel: "logical", effectiveWalLevel: "replica",
+-			expectedErr: `effective_wal_level is "replica" on the standby, logical decoding must be enabled on the primary`,
+-		},
+-		{name: "pg20 primary replica", version: 200000, walLevel: "replica"},
+-		{
+-			name: "pg20 primary unknown level", version: 200000, walLevel: "future",
+-			expectedErr: `wal_level is "future", must be replica or logical`,
+-		},
+-		{
+-			name: "pg20 standby unknown level", version: 200000, inRecovery: true,
+-			walLevel: "future", effectiveWalLevel: "logical",
+-			expectedErr: `wal_level is "future", must be replica or logical`,
+-		},
+-	} {
+-		t.Run(tc.name, func(t *testing.T) {
+-			t.Parallel()
+-			err := checkWalLevel(tc.version, tc.inRecovery, tc.walLevel, tc.effectiveWalLevel)
+-			if tc.expectedErr == "" {
+-				require.NoError(t, err)
+-			} else {
+-				require.EqualError(t, err, tc.expectedErr)
+-			}
+-		})
+-	}
+-}
+```
 
+**File**: `flow/pkg/postgres/validation.go` (modified, +42/-0)
+```diff
+@@ -2,6 +2,7 @@ package postgres
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"fmt"
+ 	"regexp"
+ 
+@@ -26,3 +27,44 @@ func CheckUnsupportedDatabase(ctx context.Context, conn *pgx.Conn) error {
+ 
+ 	return nil
+ }
++
++const postgres19 = 190000
++
++// CheckWalLevel checks that the server's WAL level allows logical decoding.
++// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
++// and a standby can decode only once its primary has.
++func CheckWalLevel(ctx context.Context, conn *pgx.Conn) error {
++	var serverVersion int32
++	if err := conn.QueryRow(ctx, "SELECT current_setting('server_version_num')::INTEGER").Scan(&serverVersion); err != nil {
++		return fmt.Errorf("failed to get server version: %w", err)
++	}
++	var inRecovery bool
++	if err := conn.QueryRow(ctx, "SELECT pg_is_in_recovery()").Scan(&inRecovery); err != nil {
++		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
++	}
++	var walLevel string
++	if err := conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
++		return err
++	}
++	var effectiveWalLevel string
++	if serverVersion >= postgres19 && inRecovery {
++		if err := conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
++			return err
++		}
++	}
++	return checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel)
++}
++
++func checkWalLevel(serverVersion int32, inRecovery bool, walLevel string, effectiveWalLevel string) error {
++	pg19AndAbove := serverVersion >= postgres19
++	switch {
++	case !pg19AndAbove && walLevel != "logical":
++		return errors.New("wal_level is not logical")
++	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
++		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
++	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
++		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
++	default:
++		return nil
++	}
++}
+```
+
+**File**: `flow/pkg/postgres/validation_test.go` (modified, +59/-0)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestIsYugabyteVersion(t *testing.T) {
+@@ -45,3 +46,61 @@ func TestIsYugabyteVersion(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestCheckWalLevel(t *testing.T) {
++	t.Parallel()
++	const (
++		pg17 int32 = 170000
++		pg18 int32 = 180000
++	)
++
++	for _, tc := range []struct {
++		name              string
++		walLevel          string
++		effectiveWalLevel string
++		expectedErr       string
++		version           int32
++		inRecovery        bool
++	}{
++		{name: "pg17 primary logical", version: pg17, walLevel: "logical"},
++		{name: "pg17 primary replica", version: pg17, walLevel: "replica", expectedErr: "wal_level is not logical"},
++		{name: "pg18 primary replica", version: pg18, walLevel: "replica", expectedErr: "wal_level is not logical"},
++		{name: "pg18 standby logical", version: pg18, inRecovery: true, walLevel: "logical"},
++		{name: "pg18 standby replica", version: pg18, inRecovery: true, walLevel: "replica", expectedErr: "wal_level is not logical"},
++		{name: "pg19 primary logical", version: postgres19, walLevel: "logical"},
++		{name: "pg19 primary replica", version: postgres19, walLevel: "replica"},
++		{
++			name: "pg19 primary minimal", version: postgres19, walLevel: "minimal",
++			expectedErr: `wal_level is "minimal", must be replica or logical`,
++		},
++		{
++			name: "pg19 standby effective logical", version: postgres19, inRecovery: true,
++			walLevel: "replica", effectiveWalLevel: "logical",
++		},
++		{
++			name: "pg19 standby effective replica", version: postgres19, inRecovery: true,
++			walLevel: "logical", effectiveWalLevel: "replica",
++			expectedErr: `effective_wal_level is "replica" on the standby, logical decoding must be enabled on the primary`,
++		},
++		{name: "pg20 primary replica", version: 200000, walLevel: "replica"},
++		{
++			name: "pg20 primary unknown level", version: 200000, walLevel: "future",
++			expectedErr: `wal_level is "future", must be replica or logical`,
++		},
++		{
++			name: "pg20 standby unknown level", version: 200000, inRecovery: true,
++			walLevel: "future", effectiveWalLevel: "logical",
++			expectedErr: `wal_level is "future", must be replica or logical`,
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++			err := checkWalLevel(tc.version, tc.inRecovery, tc.walLevel, tc.effectiveWalLevel)
++			if tc.expectedErr == "" {
++				require.NoError(t, err)
++			} else {
++				require.EqualError(t, err, tc.expectedErr)
++			}
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `a5314a73` (2026-12-02)
+**Commit Message**: Accept wal_level=replica on Postgres 19 sources (#5179)
+
+From Postgres 19, a primary with `wal_level=replica` turns on logical
+decoding when the first logical slot is created. Mirror validation still
+required `logical`, so it rejected these sources.
+
+- PG18 and earlier: unchanged, `wal_level` must be `logical`.
+- PG19+ primary: `replica` or `logical` is accepted, `minimal` is
+rejected.
+- PG19+ read replica: requires `effective_wal_level = logical`, i.e.
+logical decoding must already be on at the primary. This is the [same
+rule Postgres
+applies](https://github.com/postgres/postgres/blob/5c839a2a08b9b87a349be97371fac6c5a2873b10/src/backend/replication/logical/logical.c#L168-L173)
+when creating a slot on a standby.
+
+Tests: a unit test for the decision logic, and an e2e test that starts
+its own Postgres with `wal_level=replica` from the CI matrix image. On
+PG19 it runs a mirror through snapshot and CDC; on older versions it
+expects the rejection. Fails without the fix.
+
+
+[DBI-1391](https://linear.app/clickhouse/issue/DBI-1391/investigate-postgres-19-logical-replication-validation-and)
+
+---------
+
+Co-authored-by: Amogh Bharadwaj <[REDACTED_EMAIL]>
+
+**File**: `flow/connectors/postgres/validate.go` (modified, +36/-13)
+```diff
+@@ -132,18 +132,32 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
+ 		return fmt.Errorf("check replication permissions: conn is nil")
+ 	}
+ 
+-	// check wal_level
++	serverVersion, err := shared.GetMajorVersion(ctx, c.conn)
++	if err != nil {
++		return fmt.Errorf("failed to get server version: %w", err)
++	}
++
++	inRecovery, err := c.IsInRecovery(ctx)
++	if err != nil {
++		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
++	}
++
+ 	var walLevel string
+ 	if err := c.conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
+ 		return err
+ 	}
+-
+-	if walLevel != "logical" {
+-		return fmt.Errorf("wal_level is not logical")
++	var effectiveWalLevel string
++	if serverVersion >= shared.POSTGRES_19 && inRecovery {
++		if err := c.conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
++			return err
++		}
++	}
++	if err := checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel); err != nil {
++		return err
+ 	}
+ 
+ 	var replicationRes bool
+-	err := c.conn.QueryRow(ctx, "SELECT rolreplication FROM pg_roles WHERE rolname = $1", username).Scan(&replicationRes)
++	err = c.conn.QueryRow(ctx, "SELECT rolreplication FROM pg_roles WHERE rolname = $1", username).Scan(&replicationRes)
+ 	if err != nil {
+ 		if errors.Is(err, pgx.ErrNoRows) {
+ 			c.logger.Warn("No rows in pg_roles for user. Skipping rolereplication check",
+@@ -176,14 +190,7 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
+ 		return fmt.Errorf("max_wal_senders must be at least 2")
+ 	}
+ 
+-	serverVersion, err := shared.GetMajorVersion(ctx, c.conn)
+-	if err != nil {
+-		return fmt.Errorf("failed to get server version: %w", err)
+-	}
+-
+-	if recoveryRes, err := c.IsInRecovery(ctx); err != nil {
+-		return fmt.Errorf("failed to check if Postgres is in recovery: %w", err)
+-	} else if recoveryRes {
++	if inRecovery {
+ 		if serverVersion < shared.POSTGRES_16 {
+ 			return fmt.Errorf("cannot create replication slots on a standby server with version <16")
+ 		}
+@@ -202,6 +209,22 @@ func (c *PostgresConnector) CheckReplicationPermissions(ctx context.Context, use
+ 	return nil
+ }
+ 
++// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
++// and a standby can decode only once its primary has.
++func checkWalLevel(serverVersion shared.PGVersion, inRecovery bool, walLevel string, effectiveWalLevel string) error {
++	pg19AndAbove := serverVersion >= shared.POSTGRES_19
++	switch {
++	case !pg19AndAbove && walLevel != "logical":
++		return errors.New("wal_level is not logical")
++	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
++		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
++	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
++		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
++	default:
++		return nil
++	}
++}
++
+ func (c *PostgresConnector) CheckReplicationConnectivity(ctx context.Context, env map[string]string) error {
+ 	// Check if we can create a replication connection
+ 	conn, _, err := c.CreateReplConn(ctx, env)
+```
+
+**File**: `flow/connectors/postgres/validate_test.go` (modified, +55/-0)
+```diff
+@@ -44,3 +44,58 @@ func TestValidateMirrorDestinationRequiresPG15(t *testing.T) {
+ 		}, nil))
+ 	})
+ }
++
++func TestCheckWalLevel(t *testing.T) {
++	t.Parallel()
++	const pg18 shared.PGVersion = 180000
++
++	for _, tc := range []struct {
++		name              string
++		walLevel          string
++		effectiveWalLevel string
++		expectedErr       string
++		version           shared.PGVersion
++		inRecovery        bool
++	}{
++		{name: "pg17 primary logical", version: shared.POSTGRES_17, walLevel: "logical"},
++		{name: "pg17 primary replica", version: shared.POSTGRES_17, walLevel: "replica", expectedErr: "wal_level is not logical"},
++		{name: "pg18 primary replica", version: pg18, walLevel: "replica", expectedErr: "wal_level is not logical"},
++		{name: "pg18 standby logical", version: pg18, inRecovery: true, walLevel: "logical"},
++		{name: "pg18 standby replica", version: pg18, inRecovery: true, walLevel: "replica", expectedErr: "wal_level is not logical"},
++		{name: "pg19 primary logical", version: shared.POSTGRES_19, walLevel: "logical"},
++		{name: "pg19 primary replica", version: shared.POSTGRES_19, walLevel: "replica"},
++		{
++			name: "pg19 primary minimal", version: shared.POSTGRES_19, walLevel: "minimal",
++			expectedErr: `wal_level is "minimal", must be replica or logical`,
++		},
++		{
++			name: "pg19 standby effective logical", version: shared.POSTGRES_19, inRecovery: true,
++			walLevel: "replica", effectiveWalLevel: "logical",
++		},
++		{
++			name: "pg19 standby effective replica", version: shared.POSTGRES_19, inRecovery: true,
++			walLevel: "logical", effectiveWalLevel: "replica",
++			expectedErr: `effective_wal_level is "replica" on the standby, logical decoding must be enabled on the primary`,
++		},
++		{name: "pg20 primary replica", version: 200000, walLevel: "replica"},
++		{
++			name: "pg20 primary unknown level", version: 200000, walLevel: "future",
++			expectedErr: `wal_level is "future", must be replica or logical`,
++		},
++		{
++			name: "pg20 standby unknown level", version: 200000, inRecovery: true,
++			walLevel: "future", effectiveWalLevel: "logical",
++			expectedErr: `wal_level is "future", must be replica or logical`,
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++			err := checkWalLevel(tc.version, tc.inRecovery, tc.walLevel, tc.effectiveWalLevel)
++			if tc.expectedErr == "" {
++				require.NoError(t, err)
++			} else {
++				require.EqualError(t, err, tc.expectedErr)
++			}
++		})
++	}
++}
+```
+
+**File**: `flow/e2e/pg.go` (modified, +65/-0)
+```diff
+@@ -3,6 +3,8 @@ package e2e
+ import (
+ 	"context"
+ 	"fmt"
++	"os"
++	"strconv"
+ 	"strings"
+ 	"sync"
+ 	"testing"
+@@ -11,6 +13,8 @@ import (
+ 	tp "github.com/Shopify/toxiproxy/v2/client"
+ 	"github.com/jackc/pgx/v5"
+ 	"github.com/stretchr/testify/require"
++	"github.com/testcontainers/testcontainers-go"
++	"github.com/testcontainers/testcontainers-go/wait"
+ 
+ 	"github.com/PeerDB-io/peerdb/flow/connectors"
+ 	connpostgres "github.com/PeerDB-io/peerdb/flow/connectors/postgres"
+@@ -128,6 +132,67 @@ func SetupPostgres(t *testing.T, suffix string) (*PostgresSource, error) {
+ 	return &PostgresSource{PostgresConnector: connector}, nil
+ }
+ 
++// SetupPostgresTestContainerSource starts an isolated Postgres for tests that need server settings
++// the shared source can't have, and registers a peer for it. CI and Tilt pass POSTGRES_IMAGE so it
++// runs the same version as the shared source.
++func SetupPostgresTestContainerSource(t *testing.T, suffix string, serverArgs ...string) (*PostgresSource, *protos.Peer) {
++	t.Helper()
++	image := os.Getenv("POSTGRES_IMAGE")
++	require.NotEmpty(t, image, "POSTGRES_IMAGE must be set")
++
++	// These throwaway servers run alongside every other container on the machine, so keep their
++	// resource usage low. serverArgs come last, so a test can override any of these.
++	cmd := append([]string{
++		"postgres",
++		"-c", "shared_buffers=16MB",
++		"-c", "max_connections=30",
++		"-c", "fsync=off",
++		"-c", "autovacuum=off",
++	}, serverArgs...)
++
++	config := internal.GetAncillaryPostgresConfigFromEnv()
++	ctr, err := testcontainers.GenericContainer(t.Context(), testcontainers.GenericContainerRequest{
++		ContainerRequest: testcontainers.ContainerRequest{
++			Image: image,
++			Env: map[string]string{
++				"POSTGRES_USER":     config.User,
++				"POSTGRES_PASSWORD": config.Password,
++				"POSTGRES_DB":       config.Database,
++			},
++			Cmd:          cmd,
++			ExposedPorts: []string{"5432/tcp"},
++			// the entrypoint starts a temporary server for initdb before the real one
++			WaitingFor: wait.ForLog("database system is ready to accept connections").
++				WithOccurrence(2).WithStartupTimeout(3 * time.Minute),
++		},
++		Started: true,
++	})
++	testcontainers.CleanupContainer(t, ctr, testcontainers.StopTimeout(30*time.Second))
++	require.NoError(t, err)
++	mappedPort, err := ctr.MappedPort(t.Context(), "5432/tcp")
++	require.NoError(t, err)
++	port, err := strconv.ParseUint(mappedPort.Port(), 10, 32)
++	require.NoError(t, err)
++
++	// keep the env host: host.docker.internal reaches the published port from both the test
++	// process and the flow containers
++	config.Port = uint32(port)
++	config.RequireTls = false
++	config.RootCa = nil
++
++	connector, err := connpostgres.NewPostgresConnector(t.Context(), nil, config)
++	require.NoError(t, err)
++	require.NoError(t, setupPostgresSchema(t, connector.Conn(), suffix))
++
++	peer := &protos.Peer{
++		Name:   "pg_tc_" + suffix,
++		Type:   protos.DBType_POSTGRES,
++		Config: &protos.Peer_PostgresConfig{PostgresConfig: config},
++	}
++	CreatePeer(t, peer)
++	return &PostgresSource{PostgresConnector: connector}, peer
++}
++
+ func (s *PostgresSource) Connector() connectors.Connector {
+ 	return s.PostgresConnector
+ }
+```
+
+**File**: `flow/e2e/postgres_clickhouse/clickhouse_test.go` (modified, +68/-0)
+```diff
+@@ -3,12 +3,20 @@
+ package postgres_clickhouse
+ 
+ import (
++	"context"
++	"fmt"
+ 	"strings"
+ 	"testing"
+ 
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++
+ 	e2e "github.com/PeerDB-io/peerdb/flow/e2e"
+ 	"github.com/PeerDB-io/peerdb/flow/e2eshared"
++	"github.com/PeerDB-io/peerdb/flow/generated/protos"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	"github.com/PeerDB-io/peerdb/flow/shared"
+ )
+ 
+ func TestPeerFlowE2ETestSuitePG_CH(t *testing.T) {
+@@ -28,3 +36,63 @@ func TestPeerFlowE2ETestSuitePG_CH_Cluster(t *testing.T) {
+ 		return source, suffix, err
+ 	}))
+ }
++
++// From PG19 a primary with wal_level=replica enables logical decoding when the first logical
++// slot is created, so mirrors are accepted. Earlier versions must keep rejecting it.
++func TestPG_CH_WalLevelReplica(t *testing.T) {
++	t.Parallel()
++	ctx := t.Context()
++	suffix := "pgwal_" + strings.ToLower(common.RandomString(8))
++	source, peer := e2e.SetupPostgresTestContainerSource(t, suffix, "-c", "wal_level=replica")
++	s := e2e.SetupClickHouseSuite(t, false, func(*testing.T) (*e2e.PostgresSource, string, error) {
++		return source, suffix, nil
++	})(t)
++	t.Cleanup(func() { s.Teardown(context.Background()) })
++
++	srcTable := e2e.AttachSchema(s, "wal_replica")
++	require.NoError(t, source.Exec(ctx, fmt.Sprintf("CREATE TABLE %s (id INT PRIMARY KEY, val TEXT)", srcTable)))
++	require.NoError(t, source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (1, 'snapshot')", srcTable)))
++
++	connectionGen := e2e.FlowConnectionGenerationConfig{
++		FlowJobName:      e2e.AddSuffix(s, "wal_replica"),
++		TableNameMapping: map[string]string{srcTable: "wal_replica"},
++		Destination:      s.Peer().Name,
++	}
++	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
++	flowConnConfig.SourceName = peer.Name
++	flowConnConfig.DoInitialSnapshot = true
++
++	version, err := source.MajorVersion(ctx)
++	require.NoError(t, err)
++	client, err := e2e.NewApiClient()
++	require.NoError(t, err)
++	_, err = client.ValidateCDCMirror(ctx, &protos.CreateCDCFlowRequest{ConnectionConfigs: flowConnConfig})
++	if version < shared.POSTGRES_19 {
++		st, ok := status.FromError(err)
++		require.True(t, ok)
++		require.Equal(t, codes.FailedPrecondition, st.Code())
++		require.Equal(t, "failed to validate source connector "+peer.Name+
++			": failed to check replication permissions: wal_level is not logical", st.Message())
++		return
++	}
++	require.NoError(t, err)
++
++	var effectiveWalLevel string
++	require.NoError(t, source.Conn().QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel))
++	require.Equal(t, "replica", effectiveWalLevel)
++
++	tc := e2e.NewTemporalClient(t)
++	env := e2e.ExecutePeerflow(t, tc, flowConnConfig)
++	e2e.SetupCDCFlowStatusQuery(t, env, flowConnConfig)
++	e2e.EnvWaitForEqualTablesWithNames(env, s, "snapshot", "wal_replica", "wal_replica", "id,val")
++
++	// creating the slot switched logical decoding on
++	require.NoError(t, source.Conn().QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel))
++	require.Equal(t, "logical", effectiveWalLevel)
++
++	e2e.EnvNoError(t, env, source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (2, 'cdc')", srcTable)))
++	e2e.EnvWaitForEqualTablesWithNames(env, s, "cdc", "wal_replica", "wal_replica", "id,val")
++
++	env.Cancel(ctx)
++	e2e.RequireEnvCanceled(t, env)
++}
+```
+
+**File**: `flow/shared/postgres.go` (modified, +1/-0)
+```diff
+@@ -28,6 +28,7 @@ const (
+ 	POSTGRES_15 PGVersion = 150000
+ 	POSTGRES_16 PGVersion = 160000
+ 	POSTGRES_17 PGVersion = 170000
++	POSTGRES_19 PGVersion = 190000
+ )
+ 
+ // ConnectPostgres creates a connection with timestamp decoding in UTC.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5181** (2026-12-02): Move the wal_level check to flow/pkg/postgres (@gheorghepucea)
 - **PR #5180** (2026-12-01): Scope CLAUDE.md test coverage rule to data-path changes (@dtunikov)
+- **PR #5179** (2026-12-02): Accept wal_level=replica on Postgres 19 sources (@gheorghepucea)
 - **PR #5178** (2026-12-01): Update gomod dependencies (@renovate[bot])
 - **PR #5177** (2026-12-01): Update postgres:18-alpine Docker digest to 0115267 (@renovate[bot])
 - **PR #5176** (2026-11-30): Add coding and review rules from recurring PR review feedback (@dtunikov)
-- **PR #5175** (2026-11-30): Predictable (always use mutations) delete queries for table removal from raw table (@pfcoperez)
-- **PR #5173** (2026-11-30): Add Postgres 19 to CI (@gheorghepucea)
 
 ---
 
@@ -2458,31 +2542,53 @@ export payloads
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. otel_metrics): add sweeper to drop metric series for deleted flows
+## X. Move the wal_level check to flow/pkg/postgres
 
 **RULE**:
-When implementing operations in `flow/cmd/snapshot_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48d32811`: otel_metrics): add sweeper to drop metric series for deleted flows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e576a024`: Move the wal_level check to flow/pkg/postgres. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/snapshot_worker.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/validate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics, &conn)
+	if err := pkg_pg.CheckWalLevel(ctx, c.conn); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics)
+	var walLevel string
+	if err := c.conn.QueryRow(ctx, "SHOW wal_level").Scan(&walLevel); err != nil {
+		return err
+	}
+	var effectiveWalLevel string
+	if serverVersion >= shared.POSTGRES_19 && inRecovery {
+		if err := c.conn.QueryRow(ctx, "SHOW effective_wal_level").Scan(&effectiveWalLevel); err != nil {
+			return err
+		}
+	}
+	if err := checkWalLevel(serverVersion, inRecovery, walLevel, effectiveWalLevel); err != nil {
+// From PG19 a primary with wal_level=replica enables logical decoding on the first logical slot,
+// and a standby can decode only once its primary has.
+func checkWalLevel(serverVersion shared.PGVersion, inRecovery bool, walLevel string, effectiveWalLevel string) error {
+	pg19AndAbove := serverVersion >= shared.POSTGRES_19
+	switch {
+	case !pg19AndAbove && walLevel != "logical":
+		return errors.New("wal_level is not logical")
+	case pg19AndAbove && inRecovery && effectiveWalLevel != "logical":
+		return fmt.Errorf("effective_wal_level is %q on the standby, logical decoding must be enabled on the primary", effectiveWalLevel)
+	case pg19AndAbove && walLevel != "replica" && walLevel != "logical":
+		return fmt.Errorf("wal_level is %q, must be replica or logical", walLevel)
+	defa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48d32811` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e576a024` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

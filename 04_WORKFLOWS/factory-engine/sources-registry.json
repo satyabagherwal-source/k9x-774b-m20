@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T12:51:43.380Z",
+    "lastChecked": "2026-12-02T13:34:23.279Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T12:51:43.380Z"
+    "lastVerified": "2026-12-02T13:34:23.279Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T13:24:31.928Z",
-    "lastVerified": "2026-12-02T13:24:31.928Z",
+    "lastChecked": "2026-12-02T13:34:25.035Z",
+    "lastVerified": "2026-12-02T13:34:25.035Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -126,12 +126,12 @@
     "revisionIdentifier": "bac7b498"
   },
   "rtk-ai-rtk": {
-    "name": "rtk-ai/rtk",
+    "name": "rtk",
     "officialUrl": "https://github.com/rtk-ai/rtk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T10:56:19.511Z",
-    "lastVerified": "2026-12-01T10:56:19.511Z",
+    "lastChecked": "2026-12-02T13:34:08.129Z",
+    "lastVerified": "2026-12-02T13:34:08.129Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rtk-ai-rtk",
@@ -140,7 +140,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c089965b"
   },
   "hf-edge0-audio8-asr-infinite": {
     "name": "Edge0/Audio8-ASR-Infinite",
@@ -1320,9 +1321,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-02T07:55:10.144Z",
+    "lastChecked": "2026-12-02T13:34:18.123Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-02T07:55:10.144Z"
+    "lastVerified": "2026-12-02T13:34:18.123Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2761,9 +2762,9 @@
   "xerj-org-xerj": {
     "name": "xerj",
     "officialUrl": "https://github.com/xerj-org/xerj",
-    "lastChecked": "2026-12-01T17:22:17.154Z",
+    "lastChecked": "2026-12-02T13:34:20.642Z",
     "revisionIdentifier": "95751de9",
-    "lastVerified": "2026-12-01T17:22:17.154Z"
+    "lastVerified": "2026-12-02T13:34:20.642Z"
   },
   "clementtsang-bottom": {
     "name": "bottom",
@@ -3197,14 +3198,14 @@
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T18:43:14.283Z",
-    "lastVerified": "2026-12-01T18:43:14.283Z",
+    "lastChecked": "2026-12-02T13:34:20.064Z",
+    "lastVerified": "2026-12-02T13:34:20.064Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "bd575aaa1a591d781d4eaa90d2ad2d16b1a6064d2b152c8e590c31c514326e0c",
+    "contentHash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8552,5 +8553,19 @@
     "lastChecked": "2026-12-02T13:24:20.467Z",
     "revisionIdentifier": "abc1d4ce",
     "lastVerified": "2026-12-02T13:24:20.467Z"
+  },
+  "davo20019-seo-analysis": {
+    "name": "seo-analysis",
+    "officialUrl": "https://github.com/davo20019/seo-analysis",
+    "lastChecked": "2026-12-02T13:34:10.643Z",
+    "revisionIdentifier": "902c09fd",
+    "lastVerified": "2026-12-02T13:34:10.643Z"
+  },
+  "apppear-chartview": {
+    "name": "ChartView",
+    "officialUrl": "https://github.com/AppPear/ChartView",
+    "lastChecked": "2026-12-02T13:34:13.139Z",
+    "revisionIdentifier": "df0b2641",
+    "lastVerified": "2026-12-02T13:34:13.139Z"
   }
 }

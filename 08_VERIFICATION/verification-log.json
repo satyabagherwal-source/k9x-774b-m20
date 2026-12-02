@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-8SY6",
-    "timestamp": "2026-12-01T01:43:02.286Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "3e2b78601f7a97c894c6429539a8d9fba690ee695d1ab613e7e7bc2a05511851",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-L7GG",
     "timestamp": "2026-12-01T01:52:40.960Z",
     "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -7490,6 +7475,21 @@
     "repository": "dragonflyoss/dragonfly",
     "learningId": "learn-github-dragonflyoss-dragonfly",
     "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3F5B",
+    "timestamp": "2026-12-02T13:34:21.551Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

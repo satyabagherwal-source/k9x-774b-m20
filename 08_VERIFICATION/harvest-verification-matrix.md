@@ -15378,3 +15378,4 @@
 | `CYCLE-20261202-EA8I` | `2026-12-02T13:14:48.786Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11783` | Yes (`2f6c5708...`) |
 | `CYCLE-20261202-QKS0` | `2026-12-02T13:24:22.320Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11784` | Yes (`7bf409de...`) |
 | `CYCLE-20261202-QPL1` | `2026-12-02T13:24:28.549Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`fb4cff69...`) |
+| `CYCLE-20261202-3F5B` | `2026-12-02T13:34:21.551Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11785` | Yes (`505649a3...`) |

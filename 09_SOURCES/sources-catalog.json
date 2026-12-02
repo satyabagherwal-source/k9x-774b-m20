@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "8425ecec",
+    "sourceVersion": "e576a024",
     "license": "AGPL-3.0",
-    "contentHash": "bd575aaa1a591d781d4eaa90d2ad2d16b1a6064d2b152c8e590c31c514326e0c",
-    "lastHarvestedAt": "2026-12-01T18:43:15.923Z",
+    "contentHash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
+    "lastHarvestedAt": "2026-12-02T13:34:21.556Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {

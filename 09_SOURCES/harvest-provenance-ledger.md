@@ -15411,3 +15411,4 @@ Every entry in this ledger must capture:
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `c0b520ef` | Multi-dimensional audit evidence | 2026-12-02T13:14:48.791Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `6e984161` | Multi-dimensional audit evidence | 2026-12-02T13:24:22.325Z |
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `5073afec` | Multi-dimensional audit evidence | 2026-12-02T13:24:28.554Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `e576a024` | Multi-dimensional audit evidence | 2026-12-02T13:34:21.556Z |

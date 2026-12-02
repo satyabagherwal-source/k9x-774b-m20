@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T13:24:28.562Z",
+  "last_updated": "2026-12-02T13:34:21.565Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "bd575aaa1a591d781d4eaa90d2ad2d16b1a6064d2b152c8e590c31c514326e0c",
-      "verified_at": "2026-12-01T18:43:15.934Z",
+      "content_hash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
+      "verified_at": "2026-12-02T13:34:21.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:43:15.934Z"
+      "last_updated": "2026-12-02T13:34:21.565Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
