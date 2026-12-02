@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T12:42:02.041Z",
+  "last_updated": "2026-12-02T12:51:37.193Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
-      "verified_at": "2026-12-01T02:21:24.041Z",
+      "content_hash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
+      "verified_at": "2026-12-02T12:51:37.192Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T02:21:24.041Z"
+      "last_updated": "2026-12-02T12:51:37.192Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

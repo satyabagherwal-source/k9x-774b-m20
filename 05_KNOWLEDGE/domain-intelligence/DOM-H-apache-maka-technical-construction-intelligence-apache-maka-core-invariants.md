@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/maka",
   "source_url": "https://github.com/apache/maka",
-  "source_version": "974a11d8",
+  "source_version": "f04a4f90",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T02:21:24.341Z",
+  "timestamp": "2026-12-02T12:51:37.457Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-maka",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `974a11d8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:21:24.341Z`  
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `f04a4f90`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T12:51:37.457Z`  
 > **Learning ID**: `learn-github-apache-maka`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/maka:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:21:22.600Z  
+> **Harvest Timestamp**: 2026-12-02T12:51:35.706Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2903,1140 +2903,1254 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8c3b65b` (2026-11-30)
-**Commit Message**: fix(agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-protocol wire prefix, and clean up hard limits (#7456)
+### Incident Patch 1: `bf9acf3b` (2026-12-02)
+**Commit Message**: fix(workbench): keep settings navigation unlocked during external agent binding refresh (#7513)
 
-Remove SQLITE_STMTJRNL_SPILL=4194304 from .cargo/config.toml to fix SQLite 3.54.1 4 MiB statement-journal spills hitting Unix 17-bit write masking (SQLITE_FULL), and preserve original driver errors when driver.finish() cleanup is unconfirmed.
+* fix(workbench): decouple external agent binding refresh from write lock
 
-Enable Responses WebSocket previous_response_id delta continuations (with live confirmation guard, mixed provider/local tool handling, and reverse tail pagination), generalize incremental ChatWirePrefix to Responses and Anthropic (rejecting programmatic callers, detaching TextSource handles, and providing Cursor work budgets), and coalesce immediately-ready small WebSocket text chunks up to 16 KiB.
+Enabling an external agent previously called invalidate() and awaited
+host.refresh() + load() inside foreground operations.run(). While
+host.refresh() waited for Host instance rebinding, operations.navigationBusy()
+stayed true (disabling Back, Back to app, sidebar navigation, Escape, and
+Connection method tabs) while ExternalAgentSection hit its bare Retry branch
+whose handler returned early under busy().
 
-Move replay caches into evictable ResidentCache entries with exact heap accounting and delta-charged updates (retain_idle_with_permit, try_reserve_idle, close-safe commit), offload >32 KiB CaptureArena prefix snapshot/append copies off async executor threads, replace Responses cache semaphores and cross-conversation cooldowns with canonical properties digests, bound HTTP error-body streaming with FIFO without_us
+Keep verify + configureBatch inside foreground operations.run() to preserve
+the original mid-write navigation lock, and move only post-commit
+host.refresh() + CLI probing into refreshDeployment():
+- Clear consent before dispatching configureBatch so unknown receipts never
+  leave a second retryable enable action.
+- Keep writable basis() null until host.refresh() + observeBasis() adopt the
+  new DeploymentRef, while keeping runtimeOptions() available for read-only
+  Connection method tab rendering.
+- Surface host.refresh() failures with a Retry action that retries only
+  host.refresh() + load() without replaying
 
-**File**: `.cargo/config.toml` (modified, +1/-1)
+**File**: `plugins/settings/settings/ui.tsx` (modified, +23/-6)
 ```diff
-@@ -38,7 +38,7 @@ rustc-wrapper = ""
- # concurrent WAL readers and the writer do not serialize on sqlite3Malloc
- # without relying on a racy runtime sqlite3_config() call.
- [env]
--LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_STMTJRNL_SPILL=4194304 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
-+LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
- 
- # MXC's release build otherwise enables Required ETW diagnostics independently
- # of the per-request telemetry preference. Use the SDK's unrouted build.
-```
-
-**File**: `platform/capabilities/src/model_preparation.rs` (modified, +200/-13)
-```diff
-@@ -147,22 +147,71 @@ impl ModelPreparationResources {
-         value: T,
-         heap_bytes: usize,
-     ) -> Option<ResidentCache<T>> {
--        // An idle entry may occupy a sparse BTreeMap node on its own.
--        const IDLE_NODE_BYTES: usize = 12
--            * (size_of::<u64>() + size_of::<IdleEntry>() + size_of::<usize>())
--            + 4 * size_of::<usize>();
--        let bytes = heap_bytes
--            .checked_add(size_of::<T>() + IDLE_NODE_BYTES + size_of::<ResidentCache<T>>())?;
-+        self.retain_idle_with_permit(value, heap_bytes, None)
-+    }
-+
-+    /// Republish an updated idle owner while keeping its prior charge live until
-+    /// either the merged charge is published or `value` has been dropped.
-+    pub fn retain_idle_with_permit<T: Send + 'static>(
-+        &self,
-+        value: T,
-+        heap_bytes: usize,
-+        existing: Option<OwnedSemaphorePermit>,
-+    ) -> Option<ResidentCache<T>> {
-+        if let Some(permit) = &existing {
-+            assert!(
-+                Arc::ptr_eq(permit.semaphore(), &self.resident.permits),
-+                "idle cache permit belongs to a different resident pool"
-+            );
-+        }
-+        let Some(needed) = idle_charge_bytes::<T>(heap_bytes) else {
-+            drop(value);
-+            drop(existing);
-+            return None;
-+        };
-         let mut idle = self.resident.idle.lock().unwrap();
--        if self.resident.waiting.load(Ordering::Acquire) != 0 {
-+        if self.resident.permits.is_closed() || self.resident.waiting.load(Ordering::Acquire) != 0 {
-+            drop(idle);
-+            drop(value);
-+            drop(existing);
-             return None;
-         }
--        let permit = self
--            .resident
--            .permits
--            .clone()
--            .try_acquire_many_owned(u32::try_from(bytes).ok()?)
--            .ok()?;
-+        let have = existing
-+            .as_ref()
-+            .map_or(0, OwnedSemaphorePermit::num_permits);
-+        let permit = if needed <= have {
-+            let mut permit = existing.expect("non-zero existing permit");
-+            if let Some(surplus) = have.checked_sub(needed).filter(|&extra| extra > 0) {
-+                drop(permit.split(surplus));
-+            }
-+            permit
-+        } else {
-+            let delta = needed - have;
-+            let Ok(delta_u32) = u32::try_from(delta) else {
-+                drop(idle);
-+                drop(value);
-+                drop(existing);
-+                return None;
-+            };
-+            let Ok(extra) = self
-+                .resident
-+                .permits
-+                .clone()
-+                .try_acquire_many_owned(delta_u32)
-+            else {
-+                drop(idle);
-+                drop(value);
-+                drop(existing);
-+                return None;
-+            };
-+            match existing {
-+                Some(mut permit) => {
-+                    permit.merge(extra);
-+                    permit
-+                }
-+                None => extra,
-+            }
-+        };
-         let key = idle.next;
-         idle.next = key.checked_add(1).expect("resident cache key exhausted");
-         idle.entries.insert(
-@@ -172,13 +221,37 @@ impl ModelPreparationResources {
-                 permit,
-             },
-         );
-+        drop(idle);
-         Some(ResidentCache {
-             resident: self.resident.clone(),
-             key,
-             kind: PhantomData,
-         })
-     }
- 
-+    /// Reserve resident budget before allocating or copying a large idle cache payload.
-+    pub fn try_reserve_idle<T: Send + 'static>(
-+        &self,
-+        heap_bytes: usize,
-+    ) -> Option<IdleReservation<T>> {
-+        let bytes = idle_charge_bytes::<T>(heap_bytes)?;
-+        let _idle = self.resident.idle.lock().unwrap();
-+        if self.resident.permits.is_closed() || self.resident.waiting.load(Ordering::Acquire) != 0 {
-+            return None;
-+        }
-+        let permit = self
-+            .resident
-+            .permits
-+            .clone()
-+            .try_acquire_many_owned(u32::try_from(bytes).ok()?)
-+            .ok()?;
-+        Some(IdleReservation {
-+            resident: self.resident.clone(),
-+            permit,
-+            kind: PhantomData,
-+        })
-+    }
-+
-     pub fn try_acquire_work(&self) -> io::Result<Option<WorkLease>> {
-         let capacity = self.policy.work_bytes;
-         match self
-@@ -261,6 +334,49 @@ pub struct ResidentCache<T> {
-     kind: PhantomData<T>,
- }
- 
-+#[derive(Debug)]
-+pub struct IdleReservation<T> {
-+    resident: Arc<Resident>,
-+    permit: OwnedSemaphorePermit,
-+    kind: PhantomData<T>,
-+}
-+
-+fn idle_charge_bytes<T>(heap_bytes: usize) -> Option<usize> {
-+    // An idle entry may occupy a sparse BTreeMap node on its own.
-+    const IDLE_NODE_BYTES: usize = 12
-+        * (size_of::<u64>() + size_of::<IdleEntry>() + size_of::<usize>())
-+        + 4 * size_of::<usize>();
-+    heap_bytes.checked_add(size_of::<T>() + IDLE_NODE_BYTES + siz
-```
-
-**File**: `platform/event-log/src/schema.rs` (modified, +41/-0)
-```diff
-@@ -130,3 +130,44 @@ pub(crate) fn initialize_connection(
-     )?;
-     Ok(())
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use rusqlite::Connection;
-+
-+    /// Regression test for SQLITE_STMTJRNL_SPILL=4194304 causing SQLITE_FULL (13)
-+    /// when a SAVEPOINT statement journal spills past 4 MiB on Unix (4194304 & 0x1ffff == 0).
-+    #[test]
-+    fn savepoint_subjournal_exceeding_4mib_commits_without_sqlite_full() {
-+        let dir = tempfile::tempdir().expect("tempdir");
-+        let path = dir.path().join("subjournal.db");
-+        let conn = Connection::open(&path).expect("open sqlite db");
-+        conn.execute_batch(
-+            "PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA temp_store = FILE;",
-+        )
-+        .expect("pragmas");
-+        conn.execute_batch("CREATE TABLE bulk(id INTEGER PRIMARY KEY, payload BLOB NOT NULL);")
-+            .expect("create table");
-+        let payload = vec![b'a'; 3072];
-+        conn.execute_batch("BEGIN IMMEDIATE;").expect("begin seed");
-+        {
-+            let mut stmt = conn
-+                .prepare("INSERT INTO bulk(id, payload) VALUES (?1, ?2)")
-+                .expect("prepare seed");
-+            for i in 1..=1600i64 {
-+                stmt.execute(rusqlite::params![i, &payload])
-+                    .expect("insert seed row");
-+            }
-+        }
-+        conn.execute_batch("COMMIT;").expect("commit seed");
-+
-+        // Update 1,600 ~3 KiB rows (~1,600 4 KiB pages > 4 MiB subjournal) inside a SAVEPOINT.
-+        let updated = vec![b'b'; 3072];
-+        conn.execute_batch("BEGIN IMMEDIATE; SAVEPOINT durable_request;")
-+            .expect("begin savepoint");
-+        conn.execute("UPDATE bulk SET payload = ?1", rusqlite::params![&updated])
-+            .expect("bulk update inside savepoint must spill subjournal without SQLITE_FULL");
-+        conn.execute_batch("RELEASE SAVEPOINT durable_request; COMMIT;")
-+            .expect("release and commit");
-+    }
-+}
-```
-
-**File**: `plugins/agent/engine/src/history/canonical_prompt.rs` (modified, +10/-0)
-```diff
-@@ -606,6 +606,16 @@ impl Builder {
-     pub fn has_media(&self) -> bool {
-         self.breakdown.counts.media != 0
-     }
-+    pub async fn prefix_snapshot_bytes(&self) -> Option<usize> {
-+        if self.has_media() || !matches!(self.store.media, MediaBacking::None) || self.count == 0 {
-+            return None;
-+        }
-+        self.store
-+            .arena
-+            .resident_len()
-+            .await?
-+            .checked_add(std::mem::size_of::<PromptPrefixState>())
-+    }
-     pub async fn snapshot_prefix(&self) -> io::Result<Option<PromptPrefixState>> {
-         if self.has_media() || !matches!(self.store.media, MediaBacking::None) || self.count == 0 {
-             return Ok(None);
-```
-
-**File**: `plugins/agent/engine/src/history/capture_arena.rs` (modified, +44/-23)
-```diff
-@@ -33,9 +33,9 @@ use tokio_util::sync::CancellationToken;
- 
- #[derive(Clone)]
- pub(crate) struct CaptureArena(Arc<Inner>);
--// The optional prefix follows the request's own staging and active envelopes.
-+// Initial resident prefix target; larger prefixes scale against the request's
-+// own staging and resident budgets rather than a separate hard byte wall.
- const RESIDENT_PREFIX_BYTES: usize = 1024 * 1024;
--const EXTENDED_RESIDENT_PREFIX_BYTES: usize = 4 * 1024 * 1024;
- const INLINE_COPY_BYTES: usize = 32 * 1024;
- 
- pub(crate) struct ArenaAppend {
-@@ -108,10 +108,8 @@ impl CaptureArena {
-         if min_bytes <= RESIDENT_PREFIX_BYTES {
-             Self::reserve_prefix(preparation, resources)
-         } else {
--            let target = min_bytes
--                .next_power_of_two()
--                .min(EXTENDED_RESIDENT_PREFIX_BYTES);
--            Self::reserve_prefix_for(preparation, resources, target, 8)
-+            let target = min_bytes.checked_next_power_of_two().unwrap_or(min_bytes);
-+            Self::reserve_prefix_for(preparation, resources, target, 4)
-         }
-     }
- 
-@@ -124,27 +122,49 @@ impl CaptureArena {
-         let policy = resources.policy();
-         let capacity = target
-             .min(policy.staging_bytes / staging_divisor)
--            .min(policy.resident_bytes / 32);
-+            .min(policy.resident_bytes / 4);
-         if capacity == 0 {
-             return Ok(None);
-         }
-         preparation.try_plan_optional_directory(capacity, policy.staging_bytes / 4)
-     }
- 
--    pub(crate) async fn snapshot_resident(&self) -> io::Result<Option<Arc<Vec<u8>>>> {
-+    pub(crate) async fn resident_len(&self) -> Option<usize> {
-         let _serial = self.0.serial.lock().await;
-         let _access = self.0.access.lock().await;
-         let guard = self.0.builder.lock().expect("capture arena lock poisoned");
--        let Some(builder) = guard.as_ref() else {
--            return Ok(None);
--        };
--        let Some(slice) = builder.resident_slice() else {
--            return Ok(None);
--        };
--        if slice.len() > EXTENDED_RESIDENT_PREFIX_BYTES {
--            return Ok(None);
-+        guard
-+            .as_ref()
-+            .and_then(|builder| builder.resident_slice().map(<[u8]>::len))
-+    }
-+
-+    pub(crate) async fn snapshot_resident(&self) -> io::Result<Option<Arc<Vec<u8>>>> {
-+        let _serial = self.0.serial.lock().await;
-+        let access = self.0.access.clone().lock_owned().await;
-+        {
-+            let guard = self.0.builder.lock().expect("capture arena lock poisoned");
-+            let Some(builder) = guard.as_ref() else {
-+                return Ok(None);
-+            };
-+            let Some(slice) = builder.resident_slice() else {
-+                return Ok(None);
-+            };
-+            if slice.len() <= INLINE_COPY_BYTES {
-+                return Ok(Some(Arc::new(slice.to_vec())));
-+            }
-         }
--        Ok(Some(Arc::new(slice.to_vec())))
-+        let arena = self.clone();
-+        self.0
-+            .io
-+            .with_local_io(move || {
-+                let _access = access;
-+                arena.with_writer_sync(|builder| {
-+                    Ok(builder
-+                        .resident_slice()
-+                        .map(|slice| Arc::new(slice.to_vec())))
-+                })
-+            })
-+            .await
-     }
- 
-     pub(crate) async fn append_prefix_bytes(&self, bytes: Arc<Vec<u8>>) -> io::Result<()> {
-@@ -154,12 +174,13 @@ impl CaptureArena {
-         }
-         let _serial = self.0.serial.lock().await;
-         let access = self.0.access.clone().lock_owned().await;
--        if let Some(builder) = self
--            .0
--            .builder
--            .lock()
--            .expect("capture arena lock poisoned")
--            .as_mut()
-+        if len <= INLINE_COPY_BYTES
-+            && let Some(builder) = self
-+                .0
-+                .builder
-+                .lock()
-+                .expect("capture arena lock poisoned")
-+                .as_mut()
-             && builder.fits_resident(len)
-         {
-             builder.append_bytes(&bytes)?;
-```
-
-**File**: `plugins/agent/engine/src/preparation.rs` (modified, +3/-0)
-```diff
-@@ -159,6 +159,9 @@ impl PromptBuilder {
-             preparation,
-         }))
-     }
-+    pub async fn prefix_snapshot_bytes(&self) -> Option<usize> {
-+        self.builder.prefix_snapshot_bytes().await
-+    }
-     pub async fn snapshot_prefix(&self) -> Result<Option<PromptPrefixState>, RunError> {
-         Ok(self.builder.snapshot_prefix().await?)
-     }
-```
-
-**File**: `plugins/agent/model/src/adapters/http.rs` (modified, +64/-20)
-```diff
-@@ -27,7 +27,7 @@ use maka_provider_protocol::{
-     anthropic as protocol_anthropic, chat_completions as chat, output::Event,
- };
- use std::{
--    collections::HashSet,
-+    collections::{HashSet, VecDeque},
-     sync::{Arc, Mutex},
- };
- use tokio::sync::Semaphore;
-@@ -38,9 +38,36 @@ use tokio_util::sync::CancellationToken;
- // deltas share it by bytes. Active streams retain no artificial admission lease.
- const OUTPUT_WINDOW: u32 = 32 * 1024 * 1024;
- const RESPONSE_LIMIT: usize = 8 * 1024 * 1024;
-+const WITHOUT_USAGE_CAPACITY: usize = 1024;
-+
-+#[derive(Default)]
-+struct BoundedRouteSet {
-+    entries: HashSet<(u64, String)>,
-+    order: VecDeque<(u64, String)>,
-+}
-+
-+impl BoundedRouteSet {
-+    fn contains(&self, route: &(u64, String)) -> bool {
-+        self.entries.contains(route)
-+    }
-+
-+    fn insert(&mut self, route: (u64, String)) {
-+        if self.entries.contains(&route) {
-+            return;
-+        }
-+        if self.entries.len() >= WITHOUT_USAGE_CAPACITY
-+            && let Some(oldest) = self.order.pop_front()
-+        {
-+            self.entries.remove(&oldest);
-+        }
-+        self.entries.insert(route.clone());
-+        self.order.push_back(route);
-+    }
-+}
-+
- struct Shared {
-     output: Arc<Semaphore>,
--    without_usage: Mutex<HashSet<(u64, String)>>,
-+    without_usage: Mutex<BoundedRouteSet>,
- }
- impl Default for Shared {
-     fn default() -> Self {
-@@ -375,9 +402,9 @@ async fn run_inner(
-         let retry_after = super::retry::at(&response.head);
-         events.evidence.retry_at_unix_ms = retry_after;
-         if !(200..300).contains(&status) || !sse {
--            let read = read_body(&body.0, &response.head, context).await;
--            let bytes = match read {
--                Ok(bytes) => bytes,
-+            let read = read_body(&body.0, context).await;
-+            let (mut bytes, truncated) = match read {
-+                Ok(result) => result,
-                 Err(error)
-                     if !(200..300).contains(&status)
-                         && (matches!(error, ModelError::TimedOut)
-@@ -395,9 +422,6 @@ async fn run_inner(
-                 if text.contains("stream_options") || text.contains("include_usage") {
-                     {
-                         let mut cache = shared.without_usage.lock().expect("usage cache");
--                        if cache.len() >= 1024 {
--                            cache.clear();
--                        }
-                         cache.insert(route.clone());
-                     }
-                     encoded_header = tokio::select! {
-@@ -410,6 +434,9 @@ async fn run_inner(
-                     continue;
-                 }
-             }
-+            if truncated {
-+                bytes.extend_from_slice(b" [response body truncated]");
-+            }
-             return Err(events
-                 .evidence
-                 .provider(error::http_error(status, &bytes), retry_after));
-@@ -573,17 +600,10 @@ fn header<'a>(head: &'a http::Head, name: &str) -> Option<&'a str> {
- }
- async fn read_body(
-     body: &Arc<dyn http::Body>,
--    head: &http::Head,
-     context: &Context,
--) -> Result<Vec<u8>, ModelError> {
--    let limit = || ModelError::Adapter("provider response body exceeds 8 MiB".into());
--    if header(head, "content-length")
--        .and_then(|n| n.parse::<usize>().ok())
--        .is_some_and(|n| n > RESPONSE_LIMIT)
--    {
--        return Err(limit());
--    }
-+) -> Result<(Vec<u8>, bool), ModelError> {
-     let mut bytes = Vec::new();
-+    let mut truncated = false;
-     while let Some(chunk) = tokio::time::timeout(context.idle_timeout, body.next())
-         .await
-         .map_err(|_| ModelError::TimedOut)?
-@@ -600,10 +620,34 @@ async fn read_body(
-         })?
-     {
-         context.events.progress();
--        if chunk.len() > RESPONSE_LIMIT - bytes.len() {
--            return Err(limit());
-+        let remaining = RESPONSE_LIMIT.saturating_sub(bytes.len());
-+        if chunk.len() > remaining {
-+            bytes.extend_from_slice(&chunk[..remaining]);
-+            truncated = true;
-+            break;
-         }
-         bytes.extend_from_slice(&chunk);
-     }
--    Ok(bytes)
-+    Ok((bytes, truncated))
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn without_usage_route_cache_evicts_oldest_without_full_clear() {
-+        let mut cache = BoundedRouteSet::default();
-+        for i in 0..WITHOUT_USAGE_CAPACITY {
-+            cache.insert((i as u64, format!("model-{i}")));
-+        }
-+        assert!(cache.contains(&(0, "model-0".into())));
-+        assert!(cache.contains(&(1, "model-1".into())));
-+
-+        cache.insert((9999, "model-new".into()));
-+        assert!(!cache.contains(&(0, "model-0".into())));
-+        assert!(cache.contains(&(1, "model-1".into())));
-+        assert!(cache.contains(&(9999, "model-new".into())));
-+        assert_eq!(cache.entries.len(), WITHOUT_USAGE_CAPACITY);
-+    }
- }
-```
-
-**File**: `plugins/agent/model/src/adapters/responses.rs` (modified, +0/-1)
-```diff
-@@ -20,7 +20,6 @@
- //! Responses execution, canonical projection, and disposable connection state.
- mod adapter;
- pub(super) mod body;
--mod budget;
- mod decode;
- mod lane;
- pub(super) mod request;
-```
-
----
-
-### Incident Patch 2: `2b87d584` (2026-11-30)
-**Commit Message**: perf(agent): preserve prompt and wire prefix reuse across proactive summaries and compaction (#7479)
-
-* perf(agent): keep prompt and wire prefix reuse across proactive summaries and compaction
-
-Do not permanently disable incremental prompt prefix and frozen wire prefix reuse once a run triggers a background proactive summary or adopts a compaction checkpoint.
-
-Bind StepPromptPrefix and wire_prefix::Scope to the active compaction baseline and covered revision, isolate background Preparation::Summary from main-line replay caches, allow settled sparse-frontier/interrupted attempts when re-seeding prompt prefixes, and account for ProactiveSummaryPrepared/ContextCompacted/ModelInterrupted in HistoryPrefix caching.
-
-* perf(agent): seed prefixes on AdoptCompaction, isolate Summary launch, and remove over-broad risk gate
-
-Address review findings on prefix reuse across compaction and proactive summaries:
-
-- Seed detached prompt and wire prefixes directly from prepare_compacted_main (Preparation::AdoptCompaction / AfterCompaction) bound to the adopted baseline, checkpoint fact, and published step so the very first ToolContinuation hits both prefixes without a cold project_history pass.
-- Res
-
-**File**: `plugins/agent/engine/src/preparation.rs` (modified, +29/-0)
-```diff
-@@ -96,6 +96,35 @@ impl PromptBuilder {
-     ) -> Result<Self, RunError> {
-         let metadata = Self::initial_staging_bytes();
-         let staged = tokio::select! {biased;_=cancellation.cancelled()=>return Err(RunError::Cancelled),staged=resources.reserve_staging(metadata)=>staged?};
-+        Self::from_staged(io, resources, cancellation, staged).await
-+    }
-+
-+    /// Try to allocate a prompt builder without blocking on staging admission.
-+    /// Optional prefix-seeding paths use this so tight staging budgets never block
-+    /// or self-deadlock primary request preparation.
-+    pub async fn try_new(
-+        io: PreparationIo,
-+        resources: maka_model::ModelPreparationResources,
-+        cancellation: &CancellationToken,
-+    ) -> Result<Option<Self>, RunError> {
-+        if cancellation.is_cancelled() {
-+            return Err(RunError::Cancelled);
-+        }
-+        let metadata = Self::initial_staging_bytes();
-+        let Some(staged) = resources.try_reserve_staging(metadata)? else {
-+            return Ok(None);
-+        };
-+        Ok(Some(
-+            Self::from_staged(io, resources, cancellation, staged).await?,
-+        ))
-+    }
-+
-+    async fn from_staged(
-+        io: PreparationIo,
-+        resources: maka_model::ModelPreparationResources,
-+        cancellation: &CancellationToken,
-+        staged: maka_model::StagedPreparation,
-+    ) -> Result<Self, RunError> {
-         let preparation = crate::history::preparation::RequestPreparation::new(staged);
-         use crate::history::capture_arena::CaptureArena;
-         let resident = CaptureArena::reserve_prefix(&preparation, &resources)?;
-```
-
-**File**: `plugins/agent/native/src/owner/driver_model.rs` (modified, +855/-486)
-```diff
-@@ -111,14 +111,54 @@ struct ReplayedTail {
-     compaction_request: Option<ToolKey>,
-     last_emitted_attempt: Option<ModelAttemptId>,
- }
-+struct RestoredPromptPrefix {
-+    builder: preparation::PromptBuilder,
-+    system: Option<SystemPrompt>,
-+    previous_checkpoint_id: Option<String>,
-+    covered_through: u64,
-+    prev_revision: u64,
-+    recorded: recovered::RecordedInputs,
-+    last_emitted_attempt: Option<ModelAttemptId>,
-+    allowed_attempts: std::collections::BTreeSet<ModelAttemptId>,
-+}
-+
-+struct CompactedTailState {
-+    baseline: ContentRef,
-+    covered_through: u64,
-+    revision: u64,
-+    recorded: recovered::RecordedInputs,
-+    allowed_attempts: std::collections::BTreeSet<ModelAttemptId>,
-+}
- type LastMcpTools = Option<std::collections::BTreeSet<String>>;
--type ProjectedHistory = (Option<String>, ReplayedTail, LastMcpTools);
-+type ProjectedHistory = (
-+    Option<String>,
-+    ReplayedTail,
-+    LastMcpTools,
-+    Option<CompactedTailState>,
-+);
- type TailReplayOutcome = (
-     ReplayedTail,
-     recovered::RecordedInputs,
-     std::collections::BTreeSet<ModelAttemptId>,
- );
- 
-+fn dynamic_context_section(view: &RunView) -> String {
-+    format!(
-+        "{}\n{}",
-+        maka_agent_facts::i18n::session::context_data_heading(view.spec.language),
-+        json!({"cwd": view.spec.workspace, "sessionId": view.spec.session_id})
-+    )
-+}
-+
-+fn render_system_text(system: Option<&str>, view: &RunView) -> String {
-+    let mut rendered = system.unwrap_or_default().to_owned();
-+    if !rendered.is_empty() {
-+        rendered.push_str("\n\n");
-+    }
-+    rendered.push_str(&dynamic_context_section(view));
-+    rendered
-+}
-+
- fn native_compaction(
-     options: &CompactionOptions,
-     model: &maka_agent_engine::PreparedModel,
-@@ -607,6 +647,32 @@ impl DriverModel {
-             .is_some_and(maka_capabilities::model_preparation::ResidentCache::is_retained)
-     }
- 
-+    #[cfg(test)]
-+    pub(super) fn has_prompt_prefix(&self) -> bool {
-+        self.replay_cache
-+            .prompt_prefix
-+            .lock()
-+            .unwrap()
-+            .as_ref()
-+            .is_some_and(maka_capabilities::model_preparation::ResidentCache::is_retained)
-+    }
-+
-+    #[cfg(test)]
-+    pub(super) fn has_launch_cache(&self) -> bool {
-+        self.replay_cache.launch.lock().unwrap().is_some()
-+    }
-+
-+    #[cfg(test)]
-+    pub(super) fn prefix_reuse_stats(&self) -> replay_cache::PrefixReuseStats {
-+        self.replay_cache.prefix_stats.lock().unwrap().clone()
-+    }
-+
-+    #[cfg(test)]
-+    pub(super) fn clear_prefix_caches(&self) {
-+        *self.replay_cache.prompt_prefix.lock().unwrap() = None;
-+        *self.replay_cache.wire.lock().unwrap() = None;
-+    }
-+
-     async fn cached_run_input(&self, view: &RunView) -> Result<Arc<RunInput>, RunError> {
-         if view.run == self.execution.run_id
-             && let Some((reference, input)) = self.replay_cache.spec_input.lock().unwrap().as_ref()
-@@ -645,19 +711,6 @@ impl DriverModel {
-         driver: &super::driver::NativeDriver,
-         target: PrepareStepFor,
-     ) -> Result<PreparedStep, RunError> {
--        if view.run == self.execution.run_id
--            && let Some((prev_step, digests)) =
--                self.replay_cache.pending_chunks.lock().unwrap().take()
--            && view.steps.contains_key(&prev_step)
--        {
--            let mut committed = self.replay_cache.committed_chunks.lock().unwrap();
--            for key in digests {
--                if committed.len() >= 2048 {
--                    break;
--                }
--                committed.insert(key);
--            }
--        }
-         let input = self.cached_run_input(view).await?;
-         if matches!(input.as_ref(), RunInput::HistorySource { .. }) {
-             return Err(unsupported("history-source-is-not-a-model-request"));
-@@ -674,6 +727,20 @@ impl DriverModel {
-         };
-         let switch = self.switch_plan(view, &mode, &model).await?;
-         summary |= switch.is_some();
-+        if !summary
-+            && view.run == self.execution.run_id
-+            && let Some((prev_step, digests)) =
-+                self.replay_cache.pending_chunks.lock().unwrap().take()
-+            && view.steps.contains_key(&prev_step)
-+        {
-+            let mut committed = self.replay_cache.committed_chunks.lock().unwrap();
-+            for key in digests {
-+                if committed.len() >= 2048 {
-+                    break;
-+                }
-+                committed.insert(key);
-+            }
-+        }
-         let previous = switch.as_ref().and_then(|plan| plan.previous.as_ref());
-         let source = previous.map_or(self.source.as_ref(), |(source, _)| source);
-         let model = previous.map_or(&model, |(_, model)| model);
-@@ -690,15 +757,13 @@ impl DriverModel {
-             if !summary
-                 && view.run == self.execution.run_id
-                 && !matches!(input.as_ref(), RunInput::Continuation { .. })
--                && view.baseline.is_none()
-  
-```
-
-**File**: `plugins/agent/native/src/owner/driver_model/compacted.rs` (modified, +346/-11)
-```diff
-@@ -244,9 +244,10 @@ impl DriverModel {
-             .current_step
-             .ok_or_else(|| RunError::InvalidInput("adoption lost its pending request".into()))?;
-         let current_request = reader.request(view.run, current).await?;
-+        let current_purpose = current_request.accounting.purpose;
-         // An adopted background candidate leaves the overflowed Main current;
-         // the overflow's own Summary names it in its recovery link.
--        let overflowed = if current_request.accounting.purpose == ModelPurpose::Main {
-+        let overflowed = if current_purpose == ModelPurpose::Main {
-             view.current_attempt
-         } else {
-             summary_request
-@@ -373,31 +374,100 @@ impl DriverModel {
-             let directory=original.recipes().ok_or_else(||unsupported("pending-main-directory"))?;
-             let mut provenance:Value=reader.decode(view.run,&request.provenance).await?;
-             let context = current_context(&mut provenance, &model, frozen.operation)?;
--            let settings=PromptSettings{operation:frozen.operation,codex:context.as_ref().and_then(|context|context.codex.as_ref()),language:frozen.language,provider:&model.provider,options:request.composition.provider_options.as_ref().ok_or_else(||unsupported("frozen-main-options"))?,context_window:context.as_ref().and_then(|context|context.model_context_window),tool_choice:frozen.tool_choice};
-+            let provider_options = request
-+                .composition
-+                .provider_options
-+                .clone()
-+                .ok_or_else(|| unsupported("frozen-main-options"))?;
-+            let settings=PromptSettings{operation:frozen.operation,codex:context.as_ref().and_then(|context|context.codex.as_ref()),language:frozen.language,provider:&model.provider,options:&provider_options,context_window:context.as_ref().and_then(|context|context.model_context_window),tool_choice:frozen.tool_choice};
-             let definitions:Vec<_>=bound.definitions.into_iter().map(Arc::new).collect();
-+            let no_notifications = frozen.notifications.is_empty();
-+            let no_compaction_request = provenance
-+                .get("compactionRequest")
-+                .is_none_or(Value::is_null);
-+            let rendered_dispatch = if let Some(instructions) = &frozen.instructions {
-+                Some(Arc::new(instructions.clone()))
-+            } else {
-+                extract_single_system_text(&directory, &self.resources).await?
-+            };
-+            let use_dispatch = rendered_dispatch.is_some()
-+                && frozen.operation == ModelOperation::Inference
-+                && matches!(
-+                    model.provider.kind,
-+                    maka_model::ProviderKind::OpenaiChatCompletions
-+                        | maka_model::ProviderKind::OpenaiCompatible { .. }
-+                        | maka_model::ProviderKind::OpenaiResponses
-+                        | maka_model::ProviderKind::OpenResponses(_)
-+                        | maka_model::ProviderKind::Anthropic
-+                );
-+            let target = ReplayTarget::new(&model, frozen.operation);
-             let mut builder=preparation::PromptBuilder::new(self.preparation_io()?,self.resources.clone(),&self.cancellation).await?;
-             let built=async{
--                if frozen.instructions.is_none(){
-+                if !use_dispatch && frozen.instructions.is_none(){
-                     let mut system=directory.open(0);
-                     while let Some(recipe)=system.next().await?{if matches!(recipe,MessageRecipe::System{..}){builder.append_recipe(&recipe).await?;}}
-                 }
-                 self.append_pinned(&mut builder).await?;
--                self.append_compacted_material(&reader,view.run,compacted,ReplayTarget::new(&model, frozen.operation),frozen.language,&mut builder).await?;
-+                let summary_capture = self.append_compacted_material(&reader,view.run,compacted,target,frozen.language,&mut builder).await?;
-                 let mut tail=directory.open(start);
-                 while let Some(recipe) = tail.next().await? {
-                     if recipe.is_pinned_memory() || matches!(recipe, MessageRecipe::System { .. }) {
-                         continue;
-                     }
--                    if let Some(recipe) = ReplayTarget::new(&model, frozen.operation).recipe(recipe).await? {
-+                    if let Some(recipe) = target.recipe(recipe).await? {
-                         builder.append_recipe(&recipe).await?;
-                     }
-                 }
-                 if cut_off{builder.append(maka_model::prompt::Message::user(cut_off_note(frozen.language))).await?;}
--                Ok::<(),RunError>(())
-+                Ok::<RequestSource,RunError>(summary_capture)
-             }.await;
--            if let Err(error)=built{return Err(match builder.close().await{Ok(())=>error,Err(close)=>preparation::preparation_cleanup_error(error,close)});}
--            let mut prompt=
-```
-
-**File**: `plugins/agent/native/src/owner/driver_model/replay_cache.rs` (modified, +21/-0)
-```diff
-@@ -38,6 +38,8 @@ pub(super) struct StepPromptPrefix {
-     pub control_version: u64,
-     pub source: maka_agent_engine::preparation::RequestSource,
-     pub input_ref: ContentRef,
-+    pub baseline: Option<ContentRef>,
-+    pub covered_through: u64,
-     pub target_digest: String,
-     pub supports_vision: bool,
-     pub language: maka_agent_facts::language::Language,
-@@ -55,6 +57,7 @@ impl StepPromptPrefix {
-         prompt_bytes: usize,
-         source: &maka_agent_engine::preparation::RequestSource,
-         input_ref: &ContentRef,
-+        baseline: Option<&ContentRef>,
-         target_digest: &str,
-         system: Option<&maka_agent_facts::execution::SystemPrompt>,
-         previous_checkpoint_id: Option<&str>,
-@@ -76,6 +79,7 @@ impl StepPromptPrefix {
-             .saturating_add(cut_bytes(&source.cut))
-             .saturating_add(cut_bytes(&source.current))
-             .saturating_add(input_ref.digest.capacity())
-+            .saturating_add(baseline.map_or(0, |b| b.digest.capacity()))
-             .saturating_add(target_digest.len())
-             .saturating_add(system_bytes)
-             .saturating_add(previous_checkpoint_id.map_or(0, str::len))
-@@ -133,6 +137,20 @@ pub(in crate::owner) struct ReplayCache {
-     pub(super) committed_chunks: Mutex<std::collections::HashSet<ChunkKey>>,
-     pub(super) launch: Mutex<Option<Box<super::PreparedStepLaunch>>>,
-     pub(super) responses_confirm: Mutex<Option<(StepId, String, Vec<String>)>>,
-+    #[cfg(test)]
-+    pub(super) prefix_stats: Mutex<PrefixReuseStats>,
-+}
-+
-+#[cfg(test)]
-+#[derive(Clone, Debug, Default, PartialEq, Eq)]
-+pub(in crate::owner) struct PrefixReuseStats {
-+    pub prompt_hits: usize,
-+    pub prompt_misses: usize,
-+    pub wire_hits: usize,
-+    pub wire_misses: usize,
-+    pub last_prompt_start_after: Option<u64>,
-+    pub last_prompt_covered_through: Option<u64>,
-+    pub fast_launch_hits: usize,
- }
- 
- #[derive(Default)]
-@@ -201,6 +219,9 @@ fn fact_cache_bytes(fact: &RecordedFact) -> Option<usize> {
-             request.digest.capacity()
-                 + adjudications.capacity() * size_of::<maka_agent_facts::durable::BlockerId>()
-         }
-+        Fact::ProactiveSummaryPrepared { request, .. } => request.digest.capacity(),
-+        Fact::ContextCompacted { baseline } => baseline.digest.capacity(),
-+        Fact::ModelInterrupted { diagnostic, .. } => diagnostic.capacity(),
-         Fact::ModelAttemptAdmitted { upstream, .. } => json_heap_bytes(upstream)?,
-         Fact::ModelClosed {
-             diagnostic,
-```
-
-**File**: `plugins/agent/native/src/owner/driver_model/wire_prefix.rs` (modified, +8/-0)
-```diff
-@@ -36,6 +36,7 @@ pub(super) struct Scope {
-     surface: ContentRef,
-     tools: Option<ContentRef>,
-     provider: String,
-+    baseline: Option<ContentRef>,
-     checkpoint: Option<String>,
- }
- 
-@@ -45,6 +46,7 @@ impl Scope {
-         source: &RequestSource,
-         surface: &ContentRef,
-         tools: Option<&ContentRef>,
-+        baseline: Option<&ContentRef>,
-         checkpoint: Option<&str>,
-         model: &maka_agent_engine::PreparedModel,
-     ) -> Result<Self, RunError> {
-@@ -61,6 +63,7 @@ impl Scope {
-                 model.main_output_limit,
-                 view.spec.language,
-             ))?,
-+            baseline: baseline.cloned(),
-             checkpoint: checkpoint.map(str::to_owned),
-         })
-     }
-@@ -103,6 +106,11 @@ impl StepWirePrefix {
-             + cut_bytes(&self.source.cut)
-             + cut_bytes(&self.source.current)
-             + self.scope.provider.capacity()
-+            + self
-+                .scope
-+                .baseline
-+                .as_ref()
-+                .map_or(0, |baseline| baseline.digest.capacity())
-             + self.scope.checkpoint.as_ref().map_or(0, String::capacity)
-             + self.scope.surface.digest.capacity()
-             + self
-```
-
----
-
-### Incident Patch 3: `b0f21fa9` (2026-12-01)
-**Commit Message**: refactor(agent): remove memory read-wall masking, taint tracking, and replay revocation (#7484)
-
-Drop the derived memory read-wall schema (14 tables, 28 views, 19 triggers + simplified agent_memory_run_insert, 1 index) via forward migration 0071_remove_memory_read_walls.sql and remove the corresponding history span masking, archive/attachment restriction gates, cross-run memory taint/replay revocation, and external executor read blocks across maka-agent-facts, maka-agent-state, maka-agent-engine, maka-agent-native, and maka-files-native.
-
-Preserve core memory CRUD, versioning, evidence, scopes, FTS recall, suppressed/corrected exclusion from SearchFacts and pinned MemoryProjection, legitimate session visibility (archived/incognito/retired), and forward upgrade compatibility for historical time capsules.
-
-**File**: `plugins/agent/engine/src/driver/compaction.rs` (modified, +0/-1)
-```diff
-@@ -723,7 +723,6 @@ impl Engine {
-             }
-         };
-         let compacted = CompactedContext {
--            memory_replay: request.memory_replay,
-             summary_origin: (origin.run != view.run).then_some(origin),
-             source_capture: request.source_capture,
-             checkpoint: ContextCheckpoint {
-```
-
-**File**: `plugins/agent/engine/src/reconcile/tests.rs` (modified, +0/-2)
-```diff
-@@ -289,7 +289,6 @@ pub(crate) fn model_closure(
-         _ => unreachable!(),
-     };
-     let request = RequestSpec {
--        memory_replay: maka_agent_facts::memory::MemoryReplay::Shared,
-         schema_version: SCHEMA_VERSION,
-         step,
-         composition: maka_agent_facts::composition::RequestComposition {
-@@ -1545,7 +1544,6 @@ fn fallback_model_level(step: StepId, request: &ContentRef) -> ModelLevel {
-             source: request.clone(),
-         },
-         request: Some(RequestSpec {
--            memory_replay: maka_agent_facts::memory::MemoryReplay::Shared,
-             schema_version: SCHEMA_VERSION,
-             step,
-             composition: RequestComposition {
-```
-
-**File**: `plugins/agent/facts/src/context.rs` (modified, +2/-6)
-```diff
-@@ -209,14 +209,10 @@ pub struct ContextCheckpoint {
- 
- /// Complete semantic compaction material. The capture reference addresses the
- /// original immutable source descriptor, not today's mutable history projection.
-+// Unknown fields are ignored so persisted blobs with retired memoryReplay still deserialize.
- #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
--#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[serde(rename_all = "camelCase")]
- pub struct CompactedContext {
--    #[serde(
--        default,
--        skip_serializing_if = "crate::memory::MemoryReplay::is_unrecorded"
--    )]
--    pub memory_replay: crate::memory::MemoryReplay,
-     pub source_capture: crate::durable::ContentRef,
-     pub checkpoint: ContextCheckpoint,
-     pub native: Option<NativeCheckpoint>,
-```
-
-**File**: `plugins/agent/facts/src/durable.rs` (modified, +2/-7)
-```diff
-@@ -201,15 +201,10 @@ pub struct AdjudicationBasis {
-     pub evidence: ContentRef,
- }
- 
-+// Unknown fields are ignored so persisted blobs with retired memoryReplay still deserialize.
- #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
--#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[serde(rename_all = "camelCase")]
- pub struct RequestSpec {
--    /// Frozen tool data in this request is authorized only by its original Run.
--    #[serde(
--        default,
--        skip_serializing_if = "crate::memory::MemoryReplay::is_unrecorded"
--    )]
--    pub memory_replay: crate::memory::MemoryReplay,
-     pub schema_version: u32,
-     pub step: StepId,
-     pub composition: RequestComposition,
-```
-
-**File**: `plugins/agent/facts/src/memory.rs` (modified, +0/-24)
-```diff
-@@ -310,14 +310,6 @@ pub enum RecallFactSource {
+@@ -174,8 +174,9 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
+     host,
+     operations,
+     active('connections'),
+-    () => {
+-      if (connections.page() !== 'connections') connections.reset();
++    (runtime) => {
++      if (connections.page() === 'connection' && connections.selectedExternal() === runtime)
++        connections.reset();
      },
+   );
+   const modelsOwner: PageOwner = {
+@@ -194,7 +195,7 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
+     },
+     refresh() {
+       connections.refresh();
+-      if (connections.page() === 'connections') externalAgents.refresh();
++      externalAgents.refresh();
+     },
+   };
+   const presets = createPresetSettings(host, operations, restored?.presets);
+@@ -230,6 +231,20 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
+     });
+     return <HostProvider value={host}>{render()}</HostProvider>;
+   };
++  let recoveredRefresh: Promise<boolean> | null = null;
++  const refreshRecoveredDeployment = () => {
++    const next = externalAgents.refreshDeployment();
++    if (recoveredRefresh === next) return;
++    recoveredRefresh = next;
++    void next.then((ok) => {
++      if (recoveredRefresh === next) recoveredRefresh = null;
++      if (ok) plugins.reset();
++      else if (active('plugins')() || active('marketplace')()) {
++        const detail = externalAgents.failure();
++        if (detail) operations.report(new Error(detail));
++      }
++    });
++  };
+   const recover = () =>
+     operations.recover(async (original, value) => {
+       if (original.endpoint === 'agent' && original.method === 'updateGlobalInstructions')
+@@ -249,9 +264,11 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
+       else if (original.endpoint === 'agent' && original.method === 'selectWorkspace')
+         configurationWorkspace.recovered(value);
+       else if (original.endpoint === 'management') {
+-        if (original.method === 'configureBatch') await host.refresh();
+-        plugins.reset();
+-        externalAgents.reset();
++        if (original.method === 'configureBatch') refreshRecoveredDeployment();
++        else {
++          plugins.reset();
++          externalAgents.reset();
++        }
+       } else if (original.method === 'updateAssistantPreferences') general.reset();
+       else if (original.method === 'updateNetwork') network.reset();
+       else {
+```
+
+**File**: `products/maka/workbench/app/ConnectionForm.tsx` (modified, +2/-11)
+```diff
+@@ -190,19 +190,10 @@ export function ConnectionForm(props: {
+   const variants = computed(() =>
+     form().baseline ? [] : providerVendorVariants(form().provider.identity, o.providers()),
+   );
+-  let cached: { id: string; name: string } | null = null;
+   const ext = () => {
+     const id = !form().baseline ? providerExternalRuntimeId(form().provider.identity) : null;
+-    if (!id) return (cached = null);
+-    const hit = extOwner?.runtimes().find((r) => r.id === id);
+-    if (hit) return (cached = { id: hit.id, name: hit.name });
+-    const keep =
+-      extOwner?.loading() ||
+-      blocked(o) ||
+-      o.selectedExternal() === id ||
+-      !!extOwner?.failure() ||
+-      !extOwner?.basis();
+-    return cached?.id === id && keep ? cached : null;
++    if (!id) return null;
++    return extOwner?.runtimeOptions().find((r) => r.id === id) ?? null;
+   };
+   const activeExt = () => (ext() && o.selectedExternal() === ext()!.id ? ext() : null);
+   const mode = () => providerVendorMode(form().provider.identity);
+```
+
+**File**: `products/maka/workbench/app/ConnectionSettings.tsx` (modified, +5/-1)
+```diff
+@@ -129,7 +129,11 @@ function ConnectionList(props: {
+     !props.externalAgents?.loading() &&
+     !props.externalAgents?.runtimes().some((r) => r.enabled);
+   const popular = computed(() =>
+-    popularCatalogEntries(owner.providers(), currentLocale(), props.externalAgents?.runtimes()),
++    popularCatalogEntries(
++      owner.providers(),
++      currentLocale(),
++      props.externalAgents?.runtimeOptions(),
++    ),
+   );
+   return (
+     <SettingsBody>
+```
+
+**File**: `products/maka/workbench/app/ExternalAgentSettings.tsx` (modified, +5/-4)
+```diff
+@@ -169,12 +169,13 @@ export function ExternalAgentSection(props: {
+       <If when={unavailable()}>
+         <SettingsProblem
+           message={unavailable()!}
+-          retry={inputAction(owner.reload, owner.action())}
++          retry={
++            owner.loading() || owner.writeBlocked()
++              ? undefined
++              : inputAction(owner.reload, owner.action())
++          }
+         />
+       </If>
+-      <If when={!owner.loading() && !owner.basis() && !unavailable()}>
+-        <SettingsProblem retry={inputAction(owner.reloadConflict, owner.action())} />
+-      </If>
+     </>
+   );
+ }
+```
+
+**File**: `products/maka/workbench/app/ProviderPicker.tsx` (modified, +1/-1)
+```diff
+@@ -90,7 +90,7 @@ export function ProviderPicker(props: {
+     () => new Set(o.connections().map((c) => providerIdentityKeyFromIdentity(c.provider))),
+   );
+   const q = () => o.providerQuery().trim();
+-  const ext = () => props.externalAgents?.runtimes() ?? [];
++  const ext = () => props.externalAgents?.runtimeOptions() ?? [];
+   const secs = computed(() => groupCatalogSections(o.providers(), currentLocale(), ext()));
+   const hits = computed(() =>
+     q() ? searchCatalogEntries(o.providers(), o.providerQuery(), currentLocale(), ext()) : [],
+```
+
+**File**: `products/maka/workbench/app/externalAgentSettingsState.ts` (modified, +142/-56)
+```diff
+@@ -26,7 +26,11 @@ import type {
+   ManagementResultForDeploymentRef,
+ } from '../../../../packages/plugin-sdk/src/generated/runtime';
+ import type { Host } from './host';
+-import { invalidateUsageLimits, isExternalUsageRuntime } from './usageLimitsReading';
++import {
++  invalidateExternalUsageLimits,
++  invalidateUsageLimits,
++  isExternalUsageRuntime,
++} from './usageLimitsReading';
+ import type { SettingsOperations } from './settingsOperations';
+ import { errorMessage, UiError } from './text';
+ import { tr } from './locale';
+@@ -38,24 +42,35 @@ type Target = {
+   runtimes: AgentExternalAgents['runtimes'];
+ };
+ type Basis = { source: DeploymentRef; target: Target };
++type Binding = { kind: 'current' | 'refreshing' } | { kind: 'failed'; message: string };
+ class BasisMismatchError extends UiError {}
+ export type ExternalAgentAction = { view: number };
+ export function createExternalAgentSettings(
+   host: Host,
+   operations: SettingsOperations,
+   active: () => boolean,
+-  onEnabled?: () => void,
++  onEnabled?: (runtime: string) => void,
+ ) {
+-  const basis = signal<Basis | null>(null);
++  const configuration = signal<{ basis: Basis; current: boolean } | null>(null);
++  const basis = () => {
++    const observed = configuration();
++    return observed?.current ? observed.basis : null;
++  };
+   const catalog = signal<AgentExternalAgents | null>(null);
+   const confirmation = signal<{
+     basis: Basis;
+     runtime: string;
+     name: string;
+     acknowledged: boolean;
+   } | null>(null);
+-  const failure = signal<string | null>(null);
+-  const loading = signal(false);
++  const binding = signal<Binding>({ kind: 'current' });
++  const readFailure = signal<string | null>(null);
++  const reading = signal(false);
++  const failure = () => {
++    const state = binding();
++    return state.kind === 'failed' ? state.message : readFailure();
++  };
++  const loading = () => reading() || binding().kind === 'refreshing';
+   const checking = signal(false);
+   let alive = true;
+   const view = signal(0);
+@@ -68,7 +83,7 @@ export function createExternalAgentSettings(
+   const current = (request: ExternalAgentAction) => alive && active() && request.view === view();
+   const busy = () =>
+     operations.busy() || !operations.pendingKnown() || operations.pending().length > 0;
+-  const disabled = () => (loading() && !basis()) || busy();
++  const disabled = () => !basis() || busy();
+   const source = async () => (await host.query('management', 'read', {})).source.reference;
+   const observeBasis = async (): Promise<Basis> => {
+     const before = await source();
+@@ -98,94 +113,162 @@ export function createExternalAgentSettings(
+   };
+   const clearView = () => {
+     view.set(view() + 1);
+-    basis.set(null);
++    const observed = configuration();
++    if (observed?.current) configuration.set({ basis: observed.basis, current: false });
+     confirmation.set(null);
+     catalog.set(null);
+   };
+   const invalidate = () => {
+     read += 1;
+-    loading.set(false);
++    reading.set(false);
+     checking.set(false);
+     clearView();
+   };
+-  const load = async (forceRefresh = false, retried = false): Promise<void> => {
+-    if (!alive || !active()) return;
+-    if (!forceRefresh && !retried && (loading() || checking())) return;
++  const load = async (forceRefresh = false, retried = false): Promise<boolean> => {
++    if (!alive || !active() || binding().kind !== 'current') return false;
++    if (!forceRefresh && !retried && (loading() || checking())) return false;
+     const generation = ++read;
+     const hasBasis = basis() !== null;
+     if (!hasBasis) {
+-      loading.set(true);
++      reading.set(true);
+       view.set(view() + 1);
+     }
+-    failure.set(null);
++    readFailure.set(null);
+     confirmation.set(null);
+     try {
+       const next = await observeBasis();
+-      if (!alive || !active() || generation !== read) return;
++      if (!alive || !active() || generation !== read) return false;
+       const hasEnabled = next.target.runtimes.some((runtime) => runtime.enabled);
+       batch(() => {
+-        basis.set(next);
+-        loading.set(false);
++        const previous = basis();
++        configuration.set({ basis: next, current: true });
++        if (!previous || !sameValue(previous.source, next.source)) catalog.set(null);
++        reading.set(false);
+         if (!hasEnabled) {
+           catalog.set(null);
+           checking.set(false);
+         } else {
+           checking.set(true);
+         }
+       });
+-      if (!hasEnabled) return;
++      if (!hasEnabled) return true;
+       const status = await host.query(
+         'agent',
+         'externalAgents',
+         forceRefresh ? { refresh: true } : {},
+       );
+-      if (!alive || !active() || generation !== read) return;
++      if (!alive || !active() || generation !== read) return false;
+       const latest = await source();
+-      if (!alive || !active() || generation !== read) return;
++      if (!alive || !active() || generation !== read) return false;
+
+```
+
+**File**: `products/maka/workbench/app/usageLimitsReading.ts` (modified, +8/-0)
+```diff
+@@ -280,6 +280,14 @@ export function invalidateUsageLimits(host: object, target: UsageTarget) {
+   void fetchEntry(entry);
  }
  
--/// Archived output from these tools requires a fresh, authorized read.
--pub fn is_recall_output(tool_name: &str) -> bool {
--    matches!(
--        tool_name,
--        "Recall" | "RecallMore" | "RecallMaterial" | "SessionRead"
--    )
--}
--
- /// The exact assertion and management revision admitted to a Run, in projection order.
- #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
- #[serde(rename_all = "camelCase", deny_unknown_fields)]
-@@ -412,19 +404,3 @@ impl MemoryAdmission {
-         matches!(self, Self::Unknown)
-     }
- }
--
--/// Authority carried by frozen requests and by the checkpoints derived from them.
--#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
--#[serde(rename_all = "snake_case")]
--pub enum MemoryReplay {
--    #[default]
--    Unrecorded,
--    Shared,
--    Run(crate::durable::RunId),
--}
--
--impl MemoryReplay {
--    pub fn is_unrecorded(&self) -> bool {
--        matches!(self, Self::Unrecorded)
--    }
--}
++export function invalidateExternalUsageLimits(host: object) {
++  const entries = hostEntries(host, false);
++  if (!entries) return;
++  for (const entry of [...entries.values()]) {
++    if (entry.target.kind === 'external') invalidateUsageLimits(host, entry.target);
++  }
++}
++
+ export function watchUsageLimits(
+   host: UsageLimitsHost,
+   target: UsageTarget,
 ```
 
-**File**: `plugins/agent/native/Cargo.toml` (modified, +1/-1)
+**File**: `products/maka/workbench/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -41,7 +41,6 @@ maka-agent-ports.workspace = true
- maka-external-agent.workspace = true
- maka-tool-catalog.workspace = true
- maka-capabilities.workspace = true
--maka-files-native.workspace = true
- maka-workspace-api.workspace = true
- maka-workspace-support.workspace = true
- maka-skills-api.workspace = true
-@@ -98,6 +97,7 @@ maka-mock-ai.workspace = true
- image = { version = "0.25.10", default-features = false, features = ["png"] }
- tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt"] }
- maka-packages.workspace = true
-+maka-files-native.workspace = true
- maka-processes-native.workspace = true
- rusqlite = { workspace = true, features = ["functions"] }
- maka-settings-native.workspace = true
+@@ -2807,7 +2807,7 @@ mod tests {
+             0
+         );
+ 
+-        // Host configureBatch conflict clears basis; header owns message, section offers Retry to reload.
++        // Host configureBatch conflict clears basis; section owns message and Retry to reload.
+         app.press_key("f11").unwrap();
+         app.press("role:switch[Codex]").unwrap();
+         app.wait_for("text:/These settings changed elsewhere/")
 ```
 
-**File**: `plugins/agent/native/src/owner/access.rs` (modified, +2/-5)
+---
+
+### Incident Patch 2: `e86daf1e` (2026-12-02)
+**Commit Message**: fix(workbench): expose Copy selection in Room and Bot reply context menus (#7535)
+
+- RoomMessageRow: track selection with createMessageSelection(), bind onSelectionChange/bindArea on the selectable View, hold selection snapshot across menu open/click via holdForMenu, and expose "Copy selection" alongside "Copy message".
+- BotReply: replace ad-hoc selection state with createMessageSelection(), wrap TextView inside a selectable View acting as ContextMenu trigger so desktop NSH routes right-clicks to the app menu, and expose both "Copy selection" and "Copy message".
+- messageSelection / MessageCopy / CompactReplyFooter: preserve pure-whitespace selections for copy while keeping quote/comment/ask/floating toolbar trimmed; unify clipboard write failure handling via writeClipboardText / reportClipboardError.
+- Tests: add headless UI coverage across Chat, Room, and Bot replies (exercising holdForMenu via pointer click) plus unit tests for whitespace selection and menu hold.
+
+Generated-by: Maka
+
+**File**: `products/maka/workbench/app/BotReply.tsx` (modified, +142/-94)
 ```diff
-@@ -406,7 +406,6 @@ impl RunAccess {
-         &self,
-         allow_stopped: bool,
-         provider_tool: Option<maka_agent_state::ProviderToolLookup>,
--        check_memory_reads: bool,
-         verify_owned: Option<ContentRef>,
-     ) -> Result<
-         (
-@@ -443,7 +442,6 @@ impl RunAccess {
-                 self.spec_ref.get().cloned(),
-                 self.execution.session_id.clone(),
-                 provider_tool,
--                check_memory_reads,
-                 verify_owned,
-             )
-             .await
-@@ -501,7 +499,7 @@ impl RunAccess {
-     pub(super) async fn observation_configuration(
-         &self,
-     ) -> Result<ResolvedConfiguration, ToolError> {
--        self.live_authority_fast(true, None, false, None)
-+        self.live_authority_fast(true, None, None)
-             .await
-             .map(|(current, _)| current)
-     }
-@@ -617,7 +615,6 @@ impl RunAccess {
-                         attempt: link.attempt,
-                         call_id: context.call.tool_call_id.clone(),
-                     }),
--                    false,
-                     None,
-                 )
-                 .await?;
-@@ -1226,7 +1223,7 @@ impl Access for RunAccess {
-     }
-     fn live_configuration(&self) -> BoxFuture<'_, Result<ResolvedConfiguration, ToolError>> {
-         Box::pin(async move {
--            self.live_authority_fast(false, None, false, None)
-+            self.live_authority_fast(false, None, None)
-                 .await
-                 .map(|(current, _)| current)
-         })
+@@ -17,7 +17,7 @@
+  * under the License.
+  */
+ 
+-import { cleanup, Clipboard, computed, platform, signal, Text, View } from 'nsh';
++import { cleanup, computed, platform, signal, Text, View } from 'nsh';
+ import { Button, ContextMenu, MenuItem, TextView } from 'nsh/base';
+ import { CodeBlockAction, codeBlockActions, codeBlockStyles } from './codeBlockLook';
+ import { MarkdownImageView } from './MarkdownImage';
+@@ -35,7 +35,16 @@ import { Icon } from './Icon';
+ export { BotWorking } from './BotWorking';
+ import { splitSpecMarkdown } from './spec/session.ts';
+ import type { BindTextViewToc } from './turnToc';
+-import { C, chatBodyTextStyle, captionTextStyle } from './ui';
++import { reportClipboardError, writeClipboardText } from './MessageCopy';
++import { createMessageSelection } from './messageSelection';
++import {
++  C,
++  captionTextStyle,
++  chatBodyTextStyle,
++  floatingStyle,
++  menuRowHoverStyle,
++  menuRowStyle,
++} from './ui';
+ 
+ /** Messages the Bot sent with `SendUser`, shown as its reply in the Chat view. */
+ export function BotReply(props: {
+@@ -77,9 +86,13 @@ export function BotReply(props: {
+                 </If>
+                 <Each of={segments()} key={(seg) => seg.key}>
+                   {(seg) => {
+-                    const selected = signal('');
+-                    const menuText = signal('');
+-                    let menuOpen = false;
++                    const selection = createMessageSelection();
++                    const copyText = (text: string) =>
++                      void writeClipboardText(text).catch(reportClipboardError);
++                    const copySelection = () => {
++                      const passage = selection.current();
++                      return passage ? () => copyText(passage) : null;
++                    };
+                     const initialSeg = seg();
+                     const toc =
+                       initialSeg.kind === 'markdown'
+@@ -94,103 +107,138 @@ export function BotReply(props: {
+                         when={seg().kind === 'spec'}
+                         else={
+                           <ContextMenu
+-                            onOpenChange={({ open }) => {
+-                              menuOpen = open;
+-                              if (open) menuText.set(selected());
+-                            }}
++                            offset={4}
++                            margin={8}
++                            popupStyle={floatingStyle()}
++                            onOpenChange={({ open }) => selection.holdForMenu(open)}
+                             trigger={
+-                              <TextView
+-                                ref={toc ? (node) => toc.onRef(node) : undefined}
+-                                onHeadingsChange={
+-                                  toc ? (event) => toc.onHeadingsChange(event) : undefined
+-                                }
+-                                onVisibleBlocksChange={
+-                                  toc ? (event) => toc.onVisibleBlocksChange(event) : undefined
+-                                }
+-                                markdown={(() => {
+-                                  const s = seg();
+-                                  return s.kind === 'markdown' ? s.text : '';
+-                                })()}
+-                                extensions={markdownExtensions}
+-                                renderCustom={(node) =>
+-                                  node.name === 'maka-theme' ? (
+-                                    <ThemeCard source={() => node.text ?? ''} />
+-                                  ) : node.name === 'spec' ? (
+-                                    <SpecView
+-                                      source={() => node.text ?? ''}
+-                                      sessionId={props.sessionId}
+-                                      openLink={props.openLink}
+-                                    />
+-                                  ) : (
+-                                    <MermaidView source={() => node.text ?? ''} />
+-                                  )
+-                                }
+-                                sourceId={(() => {
+-                                  const s = seg();
+-                                  return s.kind === 'markdown' && s.start === 0
+-                                    ? `bot/${message().sequence}`
+-                                    : undefined;
+-                                })()}
++                              <View
++                                ref={(node) => selection.bindArea('markdown', node)}
+                                 selectable
+-                                onSelectionChange={({ text }) => {
+-                                  if (!menuOpen) selected.set(text);
+-                                }}
+-                                contentStyle={{ rowGap: 16 }}
+-                                options={{ preserveLineBreaks: true }}
+-                                labels={{ table: tr('Markdown table'), 
 ```
 
-**File**: `plugins/agent/native/src/owner/access/model.rs` (modified, +3/-9)
+**File**: `products/maka/workbench/app/CompactReplyFooter.tsx` (modified, +4/-9)
 ```diff
-@@ -143,13 +143,12 @@ impl RunAccess {
+@@ -17,11 +17,10 @@
+  * under the License.
+  */
+ 
+-import { Clipboard, cleanup, signal, computed, Text, View, type JSX } from 'nsh';
++import { cleanup, signal, computed, Text, View, type JSX } from 'nsh';
+ import { formatDuration } from './duration';
+ import { tr, messageDateTime, messageTime } from './locale';
+-import { errorText, renderText } from './text';
+-import { toast } from './toastStore';
++import { reportClipboardError, writeClipboardText } from './MessageCopy';
+ import type { replyMetrics } from './replyDetails';
+ import { C, IconButton, captionTextStyle, textTooltip } from './ui';
+ 
+@@ -79,7 +78,7 @@ export function LocalMessageCopy(props: { text(): string; user?: boolean }) {
+   });
+   const copy = async () => {
+     try {
+-      await Clipboard.writeText(props.text());
++      await writeClipboardText(props.text());
+       if (alive) {
+         copied.set(true);
+         if (resetTimer !== null) clearTimeout(resetTimer);
+@@ -91,11 +90,7 @@ export function LocalMessageCopy(props: { text(): string; user?: boolean }) {
+     } catch (reason) {
+       if (alive) {
+         copied.set(false);
+-        toast.show({
+-          id: 'message.copy',
+-          tone: 'danger',
+-          message: renderText(errorText(reason, 'Could not copy to the clipboard.')),
+-        });
++        reportClipboardError(reason);
+       }
+     }
+   };
+```
+
+**File**: `products/maka/workbench/app/FinalActions.tsx` (modified, +2/-2)
+```diff
+@@ -147,10 +147,10 @@ export function FinalActions(props: {
+     }
+   };
+   const askLabel = () =>
+-    props.selection?.current() ? tr('Ask about the selection beside') : tr('Ask beside');
++    props.selection?.current()?.trim() ? tr('Ask about the selection beside') : tr('Ask beside');
+   const askBeside = (passage: string | null) => {
+     if (target() === null) return;
+-    props.side?.ask(props.row(), passage);
++    props.side?.ask(props.row(), passage?.trim() ? passage : null);
+     props.selection?.clear();
+   };
+   if (props.side)
+```
+
+**File**: `products/maka/workbench/app/MessageCopy.tsx` (modified, +16/-6)
+```diff
+@@ -28,6 +28,20 @@ import { messageBytes, sameHistoryRow, type Row } from './history';
+ import type { MessageMenu } from './messageMenu';
+ import { IconButton } from './ui';
+ 
++export async function writeClipboardText(text: string): Promise<void> {
++  if ((await Clipboard.writeText(text)) === 'failed') {
++    throw new UiError('Could not copy to the clipboard.');
++  }
++}
++
++export function reportClipboardError(reason: unknown): void {
++  toast.show({
++    id: 'message.copy',
++    tone: 'danger',
++    message: renderText(errorText(reason, 'Could not copy to the clipboard.')),
++  });
++}
++
+ export type OriginalMessage = {
+   sessionId: string;
+   key: string;
+@@ -135,7 +149,7 @@ export function MessageCopy(props: {
+     try {
+       const content = await readOriginal(host, original, () => owns(original));
+       if (content === null) return;
+-      await Clipboard.writeText(content);
++      await writeClipboardText(content);
+       if (owns(original)) {
+         copied.set(true);
+         if (resetTimer !== null) clearTimeout(resetTimer);
+@@ -147,11 +161,7 @@ export function MessageCopy(props: {
+     } catch (reason) {
+       if (owns(original)) {
+         copied.set(false);
+-        toast.show({
+-          id: 'message.copy',
+-          tone: 'danger',
+-          message: renderText(errorText(reason, 'Could not copy to the clipboard.')),
+-        });
++        reportClipboardError(reason);
+       }
+     } finally {
+       if (owns(original)) busy.set(false);
+```
+
+**File**: `products/maka/workbench/app/MessageQuote.tsx` (modified, +1/-1)
+```diff
+@@ -128,7 +128,7 @@ export function MessageQuote(props: {
+     }
+   };
+   const label = () =>
+-    props.selection?.current()
++    props.selection?.current()?.trim()
+       ? tr('Quote selection')
+       : props.row().role === 'user'
+         ? tr('Quote user message')
+```
+
+**File**: `products/maka/workbench/app/MessageRow.tsx` (modified, +11/-3)
+```diff
+@@ -19,7 +19,7 @@
+ 
+ import { messageDateTime, messageTime, tr } from './locale';
+ import { CompactionDivider, NoteDivider } from './CompactionDivider';
+-import { cleanup, Clipboard, computed, effect, inputAction, signal, Text, View } from 'nsh';
++import { cleanup, computed, effect, inputAction, signal, Text, View } from 'nsh';
+ import type { JSX, Signal } from 'nsh';
+ import { platform, reduceMotion } from 'nsh';
+ import { ContextMenu, MenuItem, TextView } from 'nsh/base';
+@@ -70,7 +70,13 @@ import { HistoryAttachments } from './Attachments';
+ import type { ToolActivity } from './toolActivity';
+ import { ToolCard } from './ToolCard';
+ import { MessageQuotes } from './MessageQuotes';
+-import { MessageCopy, readOriginal, type OriginalMessage } from './MessageCopy';
++import {
++  MessageCopy,
++  readOriginal,
++  reportClipboardError,
++  writeClipboardText,
++  type OriginalMessage,
++} from './MessageCopy';
+ import { MessageQuote } from './MessageQuote';
+ import { SelectionToolbar } from './SelectionToolbar';
+ import type { ImagePreview } from './ImageThumbnail';
+@@ -589,7 +595,9 @@ export function MessageRow({
+         // The passage selected as the menu opened; the selection may go as it opens.
+         const copySelection = () => {
+           const passage = selection.current();
+-          return passage ? () => void Clipboard.writeText(passage) : null;
++          return passage
++            ? () => void writeClipboardText(passage).catch(reportClipboardError)
++            : null;
+         };
+         const marks = () => (sideMarks && !user() ? sideMarks(row()) : []);
+         // The side questions whose passage TextView underlined in the reply.
+```
+
+**File**: `products/maka/workbench/app/RoomMessageRow.tsx` (modified, +37/-7)
+```diff
+@@ -17,13 +17,15 @@
+  * under the License.
+  */
+ 
+-import { cleanup, Clipboard, effect, platform, signal, Text, View } from 'nsh';
++import { cleanup, effect, platform, signal, Text, View } from 'nsh';
+ import { Button, ContextMenu, Input, MenuItem } from 'nsh/base';
+ import type { AgentRoomMessage } from '../../../../packages/plugin-sdk/src/index.js';
+ import { HistoryAttachments } from './Attachments';
+ import { Icon } from './Icon';
+ import type { ImagePreview } from './ImageThumbnail';
+ import { MarkdownBody } from './MarkdownBody';
++import { reportClipboardError, writeClipboardText } from './MessageCopy';
++import { createMessageSelection } from './messageSelection';
+ import { RoomDeliveryStrip } from './RoomPanels';
+ import {
+   defaultDoubleClickReaction,
+@@ -103,6 +105,7 @@ export function RoomMessageRow(props: {
+ }) {
+   const pickerOpen = signal(false);
+   const editComposing = signal(false);
++  const selection = createMessageSelection();
+   const highlight = createJumpHighlightValue();
+   const enterStyle = useLiveMessageStyle(props.isLive());
+   let lastHighlightTick = 0;
+@@ -126,6 +129,10 @@ export function RoomMessageRow(props: {
+   const isHuman = () => props.message().author.kind === 'human';
+   const isDeleted = () => Boolean(props.message().deletedAt);
+   const authorId = () => roomAuthorSession(props.message());
++
++  effect(() => {
++    if (isDeleted() || props.isEditing()) selection.clear();
++  });
+   const isInspected = () => Boolean(authorId() && props.inspecting() === authorId());
+ 
+   const handleDoubleClick = (event: { clickCount?: number }) => {
+@@ -214,8 +221,13 @@ export function RoomMessageRow(props: {
+           offset={4}
+           margin={8}
+           popupStyle={floatingStyle()}
++          onOpenChange={({ open }) => selection.holdForMenu(open)}
+           trigger={
+-            <View selectable>
++            <View
++              ref={(node) => selection.bindArea('body', node)}
++              selectable
++              onSelectionChange={(event) => selection.set(event.text, 'body')}
++            >
+               <If
+                 when={isHuman() && !roomTextNeedsMarkdown(props.message().content.text)}
+                 else={
+@@ -260,6 +272,16 @@ export function RoomMessageRow(props: {
+     </>
+   );
+ 
++  const copyText = (text: string) =>
++    void writeClipboardText(text).catch((reason) =>
++      props.onError ? props.onError(reason) : reportClipboardError(reason),
++    );
++
++  const copySelection = () => {
++    const passage = selection.current();
++    return passage ? () => copyText(passage) : null;
++  };
++
+   const contextMenuContent = () => (
+     <>
+       <If when={!isDeleted()}>
+@@ -299,6 +321,17 @@ export function RoomMessageRow(props: {
+           </Each>
+         </View>
+       </If>
++      <If when={!isDeleted() && copySelection() !== null}>
++        <MenuItem
++          accessibilityLabel={tr('Copy selection')}
++          onSelect={() => copySelection()?.()}
++          style={{ ...menuRowStyle(), minWidth: 168 }}
++          hoverStyle={menuRowHoverStyle()}
++          focusStyle={menuRowHoverStyle()}
++        >
++          <Text style={{ ...captionTextStyle, color: C.text }}>{tr('Copy selection')}</Text>
++        </MenuItem>
++      </If>
+       <MenuItem
+         accessibilityLabel={tr('Reply to message')}
+         onSelect={() => props.onReply(props.message())}
+@@ -323,11 +356,7 @@ export function RoomMessageRow(props: {
+         <If when={Boolean(props.message().content.text)}>
+           <MenuItem
+             accessibilityLabel={tr('Copy message')}
+-            onSelect={() =>
+-              void Clipboard.writeText(props.message().content.text).catch((reason) =>
+-                props.onError?.(reason),
+-              )
+-            }
++            onSelect={() => copyText(props.message().content.text)}
+             style={{ ...menuRowStyle(), minWidth: 168 }}
+             hoverStyle={menuRowHoverStyle()}
+             focusStyle={menuRowHoverStyle()}
+@@ -384,6 +413,7 @@ export function RoomMessageRow(props: {
+         offset={4}
+         margin={8}
+         popupStyle={floatingStyle()}
++        onOpenChange={({ open }) => selection.holdForMenu(open)}
+         trigger={
+           <View
+             class="group"
+```
+
+**File**: `products/maka/workbench/app/messageSelection.ts` (modified, +3/-2)
+```diff
+@@ -32,7 +32,7 @@ export type SelectionMeta = {
+ 
+ /** Explicit selection state owned by a single rendered message row. */
+ export type MessageSelection = {
+-  /** Live non-blank selection in this message, preserving original whitespace. */
++  /** Live non-empty selection in this message, preserving original whitespace. */
+   current(): string | null;
+   /** Settled desktop selection with page bounds for anchoring a floating action bar. */
+   floating(): { text: string; pageBounds: Bounds } | null;
+@@ -99,6 +99,7 @@ export function createMessageSelection(
+       menuOpenCount === 0 &&
+       !floatingDismissed &&
+       current &&
++      current.text.trim() &&
+       !current.dragging &&
+       current.pageBounds
+     ) {
+@@ -130,7 +131,7 @@ export function createMessageSelection(
+     current: () => menuPassage() ?? live()?.text ?? null,
+     floating: () => floatingTarget(),
+     set(text: string, source: string, meta?: SelectionMeta) {
+-      if (text.trim()) {
++      if (text.length > 0) {
+         justCleared = null;
+         cancelClearTimer();
+         pressOwner = null;
+```
+
+---
+
+### Incident Patch 3: `2f540201` (2026-12-02)
+**Commit Message**: fix(computer-use): prevent macOS cursor arrival timeouts and isolate metadata reads (#7536)
+
+* fix(computer-use): prevent macOS cursor arrival timeouts and isolate metadata reads
+
+* fix(computer-use): address review findings on arrival reporting, remove cleanup, and frame z-order
+
+* chore(computer-use): bump cua to 5fbb6e5 for arrival binding and presentation gating
+
+* fix(computer-use): require presented arrival on macOS and bump cua to 7849385
+
+* chore(computer-use): bump cua to c793915 for terminal non-presentation and FIFO pin eligibility
+
+* chore(computer-use): bump cua to 327298e for ArrivalOutcome and FIFO enablement
+
+**File**: `Cargo.lock` (modified, +12/-12)
+```diff
+@@ -1842,7 +1842,7 @@ dependencies = [
+ [[package]]
+ name = "clipboard-rs"
+ version = "0.3.5"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "clipboard-win",
+  "image",
+@@ -2474,15 +2474,15 @@ dependencies = [
+ [[package]]
+ name = "cua-cursor-motion"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "serde",
+ ]
+ 
+ [[package]]
+ name = "cua-driver-contract"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "schemars 1.2.3",
+  "serde",
+@@ -2493,7 +2493,7 @@ dependencies = [
+ [[package]]
+ name = "cua-driver-core"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -2536,7 +2536,7 @@ dependencies = [
+ [[package]]
+ name = "cua-driver-sdk"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "async-trait",
+  "core-foundation 0.10.1",
+@@ -2565,7 +2565,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
+ [[package]]
+ name = "cursor-overlay"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "anyhow",
+  "cua-cursor-motion",
+@@ -11437,7 +11437,7 @@ checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
+ [[package]]
+ name = "nom"
+ version = "1.2.4"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ 
+ [[package]]
+ name = "nom"
+@@ -14279,7 +14279,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+ [[package]]
+ name = "platform-linux"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "anyhow",
+  "ashpd",
+@@ -14288,7 +14288,7 @@ dependencies = [
+  "atspi-connection",
+  "base64 0.22.1",
+  "bitflags 2.13.2",
+- "clipboard-rs 0.3.5 (git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35)",
++ "clipboard-rs 0.3.5 (git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f)",
+  "crossbeam-channel",
+  "cua-driver-contract",
+  "cua-driver-core",
+@@ -14325,7 +14325,7 @@ dependencies = [
+ [[package]]
+ name = "platform-macos"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -14364,7 +14364,7 @@ dependencies = [
+ [[package]]
+ name = "platform-windows"
+ version = "0.54.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -21658,7 +21658,7 @@ dependencies = [
+ [[package]]
+ name = "zbus"
+ version = "5.19.0"
+-source = "git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35"
++source = "git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301
+```
+
+**File**: `Cargo.toml` (modified, +4/-4)
+```diff
+@@ -143,8 +143,8 @@ maka-agent-authority = { path = "plugins/agent/authority" }
+ maka-web-api = { path = "plugins/workspace/workspace-web/api" }
+ maka-agent-api = { path = "plugins/agent/api" }
+ maka-transport = { path = "platform/transport" }
+-cua-driver-sdk = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35" }
+-cua-driver-contract = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35" }
++cua-driver-sdk = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f" }
++cua-driver-contract = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f" }
+ agent-client-protocol = { version = "5.6.1", default-features = false, features = ["unstable_protocol_v2"] }
+ apply-patch = { path = "plugins/workspace/workspace-files/patch" }
+ cap-fs-ext = "4.0.3"
+@@ -335,8 +335,8 @@ opt-level = 3
+ nsh-core = { path = "third-party/nsh/crates/nsh-core" }
+ nsh-platform-ios = { path = "third-party/nsh/crates/nsh-platform-ios" }
+ nsh-platform-android = { path = "third-party/nsh/crates/nsh-platform-android" }
+-zbus = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35" }
+-nom = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35" }
++zbus = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f" }
++nom = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f" }
+ reqwest = { path = "third-party/reqwest" }
+ gix-index = { path = "third-party/gix-index" }
+ gix-discover = { path = "third-party/gix-discover" }
+```
+
+**File**: `platform/computer-use/Cargo.toml` (modified, +5/-5)
+```diff
+@@ -65,13 +65,13 @@ zstd = { workspace = true, optional = true }
+ futures-util.workspace = true
+ cua-driver-contract = { workspace = true, optional = true }
+ cua-driver-sdk = { workspace = true, optional = true }
+-cua-driver-core = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35", optional = true }
++cua-driver-core = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f", optional = true }
+ serde.workspace = true
+ uuid.workspace = true
+ libc = { workspace = true, optional = true }
+ reqwest.workspace = true
+ base64 = "0.23.1"
+-cursor-overlay = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35", features = ["theme-authoring"], optional = true }
++cursor-overlay = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f", features = ["theme-authoring"], optional = true }
+ sha2 = { workspace = true, optional = true }
+ tempfile = { workspace = true, optional = true }
+ serde_json.workspace = true
+@@ -95,21 +95,21 @@ tracing-subscriber.workspace = true
+ tiny-skia = { version = "0.11.4", features = ["png-format"] }
+ 
+ [target.'cfg(windows)'.dependencies]
+-platform-windows = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35", optional = true }
++platform-windows = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f", optional = true }
+ windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_Storage_FileSystem"], optional = true }
+ 
+ [target.'cfg(windows)'.dev-dependencies]
+ windows-sys = { version = "0.61.2", features = ["Win32_UI_WindowsAndMessaging"] }
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]
+-platform-linux = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35", optional = true }
++platform-linux = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f", optional = true }
+ 
+ [target.'cfg(target_os = "macos")'.dev-dependencies]
+ imagesize.workspace = true
+ 
+ [target.'cfg(target_os = "macos")'.dependencies]
+ unicode-segmentation = { workspace = true, optional = true }
+-platform-macos = { git = "https://github.com/maka-agent/cua", rev = "65fb74db36c482cdebc0b93b1f1acca8f26abb35", optional = true }
++platform-macos = { git = "https://github.com/maka-agent/cua", rev = "327298ead8b5895d8f1e4d2c2e0e7d2301651f1f", optional = true }
+ core-foundation = { version = "0.10.1", optional = true }
+ objc2 = { version = "0.6.5" }
+ objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSBundle", "NSData", "NSString", "NSURL"] }
+```
+
+**File**: `platform/computer-use/src/cursor/native.rs` (modified, +203/-5)
+```diff
+@@ -184,6 +184,11 @@ enum Response {
+     Render {
+         state: RenderState,
+     },
++    /// Per-update failure that leaves the helper process healthy and does not
++    /// latch a fatal transport error for subsequent operations.
++    UpdateFailed {
++        error: String,
++    },
+     #[cfg(target_os = "macos")]
+     Geometry {
+         #[serde(deserialize_with = "crate::protocol::deserialize_numbers")]
+@@ -337,6 +342,7 @@ impl Host {
+     async fn render(&mut self, command: Control) -> Result<RenderState, ToolError> {
+         match self.call(command).await? {
+             Response::Render { state } => Ok(state),
++            Response::UpdateFailed { error } => Err(failed(error)),
+             #[cfg(target_os = "macos")]
+             Response::Geometry { .. } | Response::MacMetadata { .. } => {
+                 Err(failed("display host returned an unexpected reply"))
+@@ -359,7 +365,9 @@ impl Host {
+         async move {
+             match response.await? {
+                 Response::Geometry { result } => result.map_err(failed),
+-                Response::Render { .. } | Response::MacMetadata { .. } => {
++                Response::Render { .. }
++                | Response::UpdateFailed { .. }
++                | Response::MacMetadata { .. } => {
+                     Err(failed("display host returned an unexpected reply"))
+                 }
+             }
+@@ -377,7 +385,9 @@ impl Host {
+         async move {
+             match response.await? {
+                 Response::MacMetadata { result } => result.map_err(failed),
+-                Response::Render { .. } | Response::Geometry { .. } => {
++                Response::Render { .. }
++                | Response::UpdateFailed { .. }
++                | Response::Geometry { .. } => {
+                     Err(failed("display host returned an unexpected reply"))
+                 }
+             }
+@@ -399,6 +409,7 @@ impl Host {
+         async move {
+             match response.await? {
+                 Response::Render { state } => Ok(state),
++                Response::UpdateFailed { error } => Err(failed(error)),
+                 #[cfg(target_os = "macos")]
+                 Response::Geometry { .. } | Response::MacMetadata { .. } => {
+                     Err(failed("display host returned an unexpected reply"))
+@@ -485,6 +496,9 @@ impl Host {
+                 self.sender = None;
+                 Ok(())
+             }
++            Response::UpdateFailed { .. } => Err(cleanup_unconfirmed(
++                "cursor renderer returned an unexpected stop acknowledgement",
++            )),
+             #[cfg(target_os = "macos")]
+             Response::Geometry { .. } | Response::MacMetadata { .. } => Err(cleanup_unconfirmed(
+                 "cursor renderer returned an unexpected stop acknowledgement",
+@@ -599,12 +613,27 @@ impl Transport {
          Ok(())
      }
- 
--    pub(in crate::owner) async fn authorize_request_memory_with_reads(
-+    pub(in crate::owner) async fn authorize_request_memory(
-         &self,
-         request: &RequestSpec,
-         model: &PreparedModel,
-         budget: &maka_agent_facts::context::PreparedContextBreakdown,
-         memory: Option<&MemoryProjection>,
--        reads: Result<maka_agent_state::memory::reads::ReadAuthority, String>,
-     ) -> Result<(), RunError> {
-         use maka_agent_state::memory::pinned::Authorize;
- 
-@@ -162,12 +161,10 @@ impl RunAccess {
-             }
+     async fn request(&mut self, request: Request) -> Result<Response, ToolError> {
+-        if let Some(error) = &self.last_error {
++        #[cfg(target_os = "macos")]
++        let metadata_only = matches!(
++            request,
++            Request::Geometry { .. } | Request::MacMetadata { .. }
++        );
++        #[cfg(not(target_os = "macos"))]
++        let metadata_only = false;
++        // Allow read-only metadata queries and cursor retirement on a fresh
++        // helper past an ordinary visual latch, while always honoring a genuine
++        // CleanupUnconfirmed custody block.
++        let bypass_visual_latch = metadata_only || matches!(request, Request::Remove { .. });
++        if let Some(error) = &self.last_error
++            && (!bypass_visual_latch || matches!(error, ToolError::CleanupUnconfirmed(_)))
++        {
+             return Err(error.clone());
          }
- 
--        let reads = reads.map_err(RunError::FrozenMemoryDenied)?;
-         let spec = self.spec();
--        if spec.memory_projection.is_none() && !reads.facts {
-+        if spec.memory_projection.is_none() {
-             return Ok(());
+         let starting = self.process.is_none();
+         if let Err(error) = self.start().await {
+-            self.last_error = Some(error.clone());
++            if !metadata_only || matches!(error, ToolError::CleanupUnconfirmed(_)) {
++                self.last_error = Some(error.clone());
++            }
+             return Err(error);
          }
--        let run = self.execution.run_id;
-         let data = self.data_writer().map_err(source_authority_changed)?;
- 
-         let owner = self.owner().map_err(RunError::InvalidInput)?;
-@@ -211,9 +208,7 @@ impl RunAccess {
-                     .collect();
+         let process = self
+@@ -674,6 +703,11 @@ impl Transport {
+                             return Err(failed(error));
+                         }
+                     }
++                    Response::UpdateFailed { .. } => {
++                        if !matches!(&request, Request::Update { .. }) {
++                            return Err(failed("display host returned an unexpected reply"));
++                        }
++                    }
+                     #[cfg(target_os = "macos")]
+                     Response::Geometry { .. } | Response::MacMetadata { .. } => {}
+                 }
+@@ -682,6 +716,7 @@ impl Transport {
+                     (&request, &value),
+                     (Request::Geometry { .. }, Response::Geometry { .. })
+                         | (Request::MacMetadata { .. }, Response::MacMetadata { .. })
++                        | (Request::Update { .. }, Response::U
+```
+
+**File**: `platform/computer-use/src/cursor/native/helper.rs` (modified, +52/-21)
+```diff
+@@ -227,7 +227,7 @@ fn serve() -> Result<(), String> {
+                     id.clone(),
+                     Entry {
+                         spec: cursor,
+-                        point: point.or(previous),
++                        point: previous,
+                     },
+                 );
+                 let desired_theme = entries[&id].spec.theme_id();
+@@ -256,31 +256,62 @@ fn serve() -> Result<(), String> {
+                         std::thread::sleep(Duration::from_millis(8));
+                     }
+                 }
+-                if let Some([x, y]) = point
++                let arrival_failed = if let Some([x, y]) = point
+                     && entries[&id].spec.enabled
+                 {
+                     // The renderer owns arrival. A queued MoveTo or a visible
+-                    // cursor does not acknowledge completion of its glide.
++                    // cursor does not acknowledge completion of its glide. On a
++                    // transient timeout or non-presentation (suppressed, dropped,
++                    // or cancelled move), report a per-update failure without
++                    // crashing the shared helper or poisoning later calls.
+                     runtime.block_on(async {
++                        #[cfg(target_os = "macos")]
++                        let presented = tokio::time::timeout(
++                            Duration::from_secs(2),
++                            platform::animate_cursor_to_presented(id.clone(), x, y),
++                        )
++                        .await
++                        .unwrap_or(false);
+                         #[cfg(target_os = "linux")]
+-                        let movement = platform::animate_cursor_to_for(id.clone(), x, y);
+-                        #[cfg(not(target_os = "linux"))]
+-                        let movement = platform::animate_cursor_to(id.clone(), x, y);
+-                        tokio::time::timeout(Duration::from_secs(2), movement)
+-                            .await
+-                            .map_err(|_| "cursor renderer did not acknowledge arrival".to_owned())
+-                    })?;
+-                }
+-                send(
+-                    &id,
+-                    OverlayCommand::BeginAction {
+-                        action,
+-                        delivery: None,
+-                        target: None,
+-                    },
+-                );
+-                Response::Render {
+-                    state: status(&id, &entries),
++                        let presented = tokio::time::timeout(
++                            Duration::from_secs(2),
++                            platform::animate_cursor_to_for(id.clone(), x, y),
++                        )
++                        .await
++                        .is_ok();
++                        #[cfg(not(any(target_os = "macos", target_os = "linux")))]
++                        let presented = tokio::time::timeout(
++                            Duration::from_secs(2),
++                            platform::animate_cursor_to(id.clone(), x, y),
++                        )
++                        .await
++                        .is_ok();
++                        !presented
++                    })
++                } else {
++                    false
++                };
++                if arrival_failed {
++                    Response::UpdateFailed {
++                        error: "cursor renderer did not acknowledge arrival".into(),
++                    }
++                } else {
++                    if let Some(p) = point
++                        && let Some(entry) = entries.get_mut(&id)
++                    {
++                        entry.point = Some(p);
++                    }
++                    send(
++                        &id,
++                        OverlayCommand::BeginAction {
++                            action,
++                            delivery: None,
++                            target: None,
++                        },
++                    );
++                    Response::Render {
++                        state: status(&id, &entries),
++                    }
+                 }
              }
+         };
+```
+
+**File**: `products/maka/cli/THIRD_PARTY_NOTICES.txt` (modified, +7/-7)
+```diff
+@@ -11799,7 +11799,7 @@ DEALINGS IN THE SOFTWARE.
  
--            let scope = if reads.project.is_some()
--                || dependencies.iter().any(|entry| entry.scope != "personal")
--            {
-+            let scope = if dependencies.iter().any(|entry| entry.scope != "personal") {
-                 owner
-                     .project_memory_scope(&self.execution.session_id, &current)
-                     .await
-@@ -230,7 +225,6 @@ impl RunAccess {
-                 scope
-             };
-             data.query(Authorize {
--                run,
-                 scope,
-                 dependencies,
-             })
+ clipboard-rs@0.3.5 (MIT); authors declared by package: ChurchTao <swkzymlyy@gmail.com>
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35 :: LICENSE
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f :: LICENSE
+ https://crates.io/api/v1/crates/clipboard-rs/0.3.5/download :: LICENSE
+ 
+ MIT License
+@@ -11838,7 +11838,7 @@ platform-macos@0.54.0 (MIT)
+ platform-windows@0.54.0 (MIT)
+ zbus@5.19.0 (MIT); authors declared by package: Zeeshan Ali Khan <zeeshanak@gnome.org>
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f
+ 
+ Cua Driver Rust SDK and its workspace crates
+ Source: https://github.com/trycua/cua
+@@ -15064,7 +15064,7 @@ DEALINGS IN THE SOFTWARE.
+ 
+ cua-cursor-motion@0.54.0 (MIT); authors declared by package: trycua
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35 :: LICENSE
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f :: LICENSE
+ 
+ MIT License
+ 
+@@ -15092,7 +15092,7 @@ SOFTWARE.
+ 
+ cua-driver-core@0.54.0 (MIT AND Apache-2.0)
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35 :: src/browser/extension_assets/maka-ui/LICENSE
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f :: src/browser/extension_assets/maka-ui/LICENSE
+ 
+ Apache License
+                            Version 2.0, January 2004
+@@ -15466,7 +15466,7 @@ third-party/gix-discover/{LICENSE-APACHE,LICENSE-MIT,upstream.json,SOURCE.md}.
+ 
+ cua-driver-core@0.54.0 (MIT AND Apache-2.0)
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35 :: src/browser/extension_assets/maka-ui/NOTICE
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f :: src/browser/extension_assets/maka-ui/NOTICE
+ 
+ Apache Maka (incubating)
+ Copyright 2026 The Apache Software Foundation
+@@ -30279,7 +30279,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ 
+ nom@1.2.4 (MIT); authors declared by package: contact@geoffroycouprie.com
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35 :: LICENSE
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f :: LICENSE
+ 
+ Copyright (c) 2015 Geoffroy Couprie
+ 
+@@ -55307,7 +55307,7 @@ zbus_xml@5.2.1 (MIT); authors declared by package: Zeeshan Ali Khan <zeeshanak@g
+ zvariant@5.15.1 (MIT); authors declared by package: Zeeshan Ali Khan <zeeshanak@gnome.org>
+ zvariant_derive@5.15.1 (MIT); authors declared by package: Zeeshan Ali Khan <zeeshanak@gnome.org>
+ 
+-git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35 :: LICENSE
++git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f :: LICENSE
+ https://crates.io/api/v1/crates/zbus_macros/5.19.0/download :: LICENSE
+ https://crates.io/api/v1/crates/zbus_names/4.3.5/download :: LICENSE
+ https://crates.io/api/v1/crates/zbus_xml/5.2.1/download :: LICENSE
+```
+
+**File**: `products/maka/cli/notices.json` (modified, +12/-12)
+```diff
+@@ -171,7 +171,7 @@
+     "cargo:clap_derive@4.6.9 registry+https://github.com/rust-lang/crates.io-index": "3f9f10fb31daedffcc40660a312e45dd1ade7e8a97da2aa24a26c9fe5223b258",
+     "cargo:clap_lex@1.1.1 registry+https://github.com/rust-lang/crates.io-index": "663bce254470eb5563d5b41d8a8b2eceb366748b2784728fe4135b7c0cd4a3dd",
+     "cargo:clap@4.6.10 registry+https://github.com/rust-lang/crates.io-index": "f21f9b0e68a2f51f17b81a53eb17f1455d54f305f05bb7ea61290a3ac3b0ec97",
+-    "cargo:clipboard-rs@0.3.5 git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35": "f901dc440966e3b41979c4c12090db95980851d656c7c4ba6c4d4cf04c796e31",
++    "cargo:clipboard-rs@0.3.5 git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f": "e64bff62b26f021d3284ea5adbf92afdab7c0fc27a8bea9cc60b006819f142ec",
+     "cargo:clipboard-rs@0.3.5 registry+https://github.com/rust-lang/crates.io-index": "98c2e0d060061cafbb39572bd6c34478ff6fb4c1551b1ac0e894af320ae15ba0",
+     "cargo:clipboard-win@5.4.3 registry+https://github.com/rust-lang/crates.io-index": "47b2bab5712640068cfcbc6166657ecea1a372a43ba2babc660df276011f100d",
+     "cargo:clru@0.6.3 registry+https://github.com/rust-lang/crates.io-index": "e4aa5a19a56dc2922d7bc263a313358f421d2bc5f6943c1cd71cf6cac27b828d",
+@@ -238,12 +238,12 @@
+     "cargo:ctr@0.10.1 registry+https://github.com/rust-lang/crates.io-index": "868d4fbb66e312d0e963f53c6a41cae4a1a9c86592a5a8248875801fee021827",
+     "cargo:ctr@0.9.2 registry+https://github.com/rust-lang/crates.io-index": "8cdd1379a308185785c96ecca3cb921b9490defd9437a47e343b0746e6c3845a",
+     "cargo:ctutils@0.4.5 registry+https://github.com/rust-lang/crates.io-index": "c1fcb338b2eb8b06eb9ae94b40dfc6193cf1faad308c27684aa606e710ece89d",
+-    "cargo:cua-cursor-motion@0.54.0 git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35": "f4e3605c972295f38bca2e2da46fd3cac0f0470545db0adad8d0aec58cf4565f",
+-    "cargo:cua-driver-contract@0.54.0 git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35": "4015a64c0e87a3186662ad4ce31c98f4f40b2ad94679577a45092c543e047381",
+-    "cargo:cua-driver-core@0.54.0 git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35": "7475266fe2db88541bedf0286f4f69492d968476611e0d67957e94ff258133e1",
+-    "cargo:cua-driver-sdk@0.54.0 git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35": "31a3b7c062d342b3867c8cdb78acc8f940334b119dd12f0e2fe2ada08f1b317d",
++    "cargo:cua-cursor-motion@0.54.0 git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f": "635760012f02db5f1e8b9a5b25e4f61c1a7bb2c1ff83d6a5cd44c75c334315c8",
++    "cargo:cua-driver-contract@0.54.0 git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f": "39200bec480f01b9129a64b3eb549d5ebdd87912f66a1775966bd4cf282b244e",
++    "cargo:cua-driver-core@0.54.0 git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f": "61899046e1beb3f407c8a279e36404bb906e0eb0e0abea3fe5fa2a9e0e0d52e7",
++    "cargo:cua-driver-sdk@0.54.0 git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f": "67d9623a7b63fbd318990640d2560618adb54afcd698ef0d7717a32b80a0a11e",
+     "cargo:cursor-icon@1.2.0 registry+https://github.com/rust-lang/crates.io-index": "3ef9b5fb0958ea9a4e1a2d5e9a9d2cb0b16453099e548cbe72ce61bcfd57d347",
+-    "cargo:cursor-overlay@0.54.0 git+https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35#65fb74db36c482cdebc0b93b1f1acca8f26abb35": "7ef47e294f0ba9458689404fb6a9e2bcd577c36a863b637f3dfc862161a61d28",
++    "cargo:cursor-overlay@0.54.0 git+https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f#327298ead8b5895d8f1e4d2c2e0e7d2301651f1f": "0c7f6477751685af73fd7f5d3a3f351835b7e189744d5495c226ff31504b4e2a",
+     "cargo:curve25519-dalek-derive@0.1.1 registry+https://github.com/rust-lang/crates.io-index": "774e4011c51c5d15fe2618dab4d757e8aa085a8e494565187ad3906ea1f13dbc",
+     "cargo:curve25519-dalek@4.1.3 registry+https://github.com/rust-lang/crates.io-index": "b5988ec3ba7c3f3880c9f67772043cc4eacd9481933ac85ee5bfa59c6db53b4d",
+     "cargo:curve25519-dalek@5.0.0 registry+https://github.com/rust-lang/crates.io-index": "587766614d5a2d7a3d8eeb449f8fe31f58f466817f058edfdf88395c973bba6e",
+@@ -770,7 +770,7 @@
+     "cargo:node_shim@0.35.0 registry+https://github.com/rust-lang/crates.io-index": "678b3f5c53aa4de798836275f1bae423ce5401fb5130ef79bcad7712fb0218b5",
+     "cargo:nodejs-built-in-modules@1.0.0 reg
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7487** (2026-12-01): perf(event-log): optimistic no-SAVEPOINT group commit via borrowed Statement::execute (@M4n5ter)
-- **PR #7484** (2026-12-01): refactor(agent): remove memory read-wall masking, taint tracking, and replay revocation (@M4n5ter)
-- **PR #7480** (2026-12-01): perf(agent,event-log): reuse multi-run prompt prefix and cache single-frame content decode (@M4n5ter)
-- **PR #7479** (2026-11-30): perf(agent): preserve prompt and wire prefix reuse across proactive summaries and compaction (@M4n5ter)
-- **PR #7468** (2026-11-30): fix(ios): dispatch local chat commands on Command-Return (@M4n5ter)
-- **PR #7467** (2026-11-30): perf(agent): defer failing proactive compaction, remove Cell admission CAS contention, and batch Direct Mode tool admission (@M4n5ter)
+- **PR #7541** (2026-12-02): fix(remote, cli): settle not_executed journal receipts and reject live join under --relay (@M4n5ter)
+- **PR #7537** (2026-12-02): fix(agent): wrap discovery tool inputs in an object request (@UncertaintyDeterminesYou4ndMe)
+- **PR #7536** (2026-12-02): fix(computer-use): prevent macOS cursor arrival timeouts and isolate metadata reads (@M4n5ter)
+- **PR #7535** (2026-12-02): fix(workbench): expose Copy selection in Room and Bot reply context menus (@M4n5ter)
+- **PR #7534** (closed): perf(provider-protocol,model,agent-facts): eliminate per-frame SSE/JSON DOM allocations and coalesce decoded stream deltas (@sunrioa)
+- **PR #7532** (2026-12-02): fix(desktop): dispose window content on close (@MicroGery)
 
 ---
 
@@ -4056,31 +4170,58 @@ Preserve core memory CRUD, versioning, evidence, scopes, FTS recall, suppressed/
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-pr
+## X. workbench): keep settings navigation unlocked during external agent binding refr
 
 **RULE**:
-When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/settings/settings/ui.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8c3b65b`: agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-protocol wire prefix, and clean up hard limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf9acf3b`: workbench): keep settings navigation unlocked during external agent binding refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/settings/settings/ui.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
+    (runtime) => {
+      if (connections.page() === 'connection' && connections.selectedExternal() === runtime)
+        connections.reset();
+      externalAgents.refresh();
+  let recoveredRefresh: Promise<boolean> | null = null;
+  const refreshRecoveredDeployment = () => {
+    const next = externalAgents.refreshDeployment();
+    if (recoveredRefresh === next) return;
+    recoveredRefresh = next;
+    void next.then((ok) => {
+      if (recoveredRefresh === next) recoveredRefresh = null;
+      if (ok) plugins.reset();
+      else if (active('plugins')() || active('marketplace')()) {
+        const detail = externalAgents.failure();
+        if (detail) operations.report(new Error(detail));
+      }
+    });
+  };
+        if (original.method === 'configureBatch') refreshRecoveredDeployment();
+        else {
+          plugins.reset();
+          externalAgents.reset();
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_STMTJRNL_SPILL=4194304 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
+    () => {
+      if (connections.page() !== 'connections') connections.reset();
+      if (connections.page() === 'connections') externalAgents.refresh();
+        if (original.method === 'configureBatch') await host.refresh();
+        plugins.reset();
+        externalAgents.reset();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8c3b65b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf9acf3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "974a11d8",
+    "sourceVersion": "f04a4f90",
     "license": "Apache-2.0",
-    "contentHash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
-    "lastHarvestedAt": "2026-12-01T02:21:24.031Z",
+    "contentHash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
+    "lastHarvestedAt": "2026-12-02T12:51:37.183Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

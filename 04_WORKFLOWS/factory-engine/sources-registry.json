@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T12:10:59.933Z",
+    "lastChecked": "2026-12-02T12:51:43.380Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T12:10:59.933Z"
+    "lastVerified": "2026-12-02T12:51:43.380Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T12:42:05.431Z",
-    "lastVerified": "2026-12-02T12:42:05.431Z",
+    "lastChecked": "2026-12-02T12:51:43.387Z",
+    "lastVerified": "2026-12-02T12:51:43.387Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -996,12 +996,12 @@
     "lastVerified": "2026-12-02T06:54:18.617Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T07:13:05.650Z",
-    "lastVerified": "2026-12-02T07:13:05.650Z",
+    "lastChecked": "2026-12-02T12:51:38.564Z",
+    "lastVerified": "2026-12-02T12:51:38.564Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1010,7 +1010,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "03f9d2a6"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -2539,9 +2540,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-01T16:39:17.208Z",
+    "lastChecked": "2026-12-02T12:51:40.978Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-01T16:39:17.208Z"
+    "lastVerified": "2026-12-02T12:51:40.978Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -2942,9 +2943,9 @@
   "kumahq-kuma": {
     "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-01T18:01:47.034Z",
+    "lastChecked": "2026-12-02T12:51:35.981Z",
     "revisionIdentifier": "ccd3434b",
-    "lastVerified": "2026-12-01T18:01:47.034Z"
+    "lastVerified": "2026-12-02T12:51:35.981Z"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -8415,5 +8416,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-maka": {
+    "name": "apache/maka",
+    "officialUrl": "https://github.com/apache/maka",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T12:51:35.706Z",
+    "lastVerified": "2026-12-02T12:51:35.706Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "istifano-seo-auditor": {
+    "name": "seo-auditor",
+    "officialUrl": "https://github.com/ISTIFANO/seo-auditor",
+    "lastChecked": "2026-12-02T12:51:30.841Z",
+    "revisionIdentifier": "87ba51e6",
+    "lastVerified": "2026-12-02T12:51:30.841Z"
+  },
+  "twostraws-controlroom": {
+    "name": "ControlRoom",
+    "officialUrl": "https://github.com/twostraws/ControlRoom",
+    "lastChecked": "2026-12-02T12:51:33.335Z",
+    "revisionIdentifier": "9f063621",
+    "lastVerified": "2026-12-02T12:51:33.335Z"
   }
 }

@@ -15403,3 +15403,4 @@ Every entry in this ledger must capture:
 | `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `25fd1633` | Multi-dimensional audit evidence | 2026-12-02T12:41:48.777Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `962bbbca` | Multi-dimensional audit evidence | 2026-12-02T12:41:52.250Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4fe41338` | Multi-dimensional audit evidence | 2026-12-02T12:42:02.033Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `f04a4f90` | Multi-dimensional audit evidence | 2026-12-02T12:51:37.183Z |

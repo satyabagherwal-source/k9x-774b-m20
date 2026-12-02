@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T12:42:06.798Z",
+  "updated_at": "2026-12-02T12:51:44.487Z",
   "stats": {
-    "total_discovered": 12946,
-    "approved_pending_harvest": 12290,
+    "total_discovered": 12955,
+    "approved_pending_harvest": 12299,
     "harvested_count": 0,
     "rejected_count": 656,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12334,
+      "COMMUNITY_AND_EXPERT": 12343,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -280250,6 +280250,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
         "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-5CCA4744F195": {
+      "id": "SRC-5CCA4744F195",
+      "url": "https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35",
+      "title": "https://github.com/maka-agent/cua?rev=65fb74db36c482cdebc0b93b1f1acca8f26abb35",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:43.697Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-78D56EAEFD0F": {
+      "id": "SRC-78D56EAEFD0F",
+      "url": "https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f",
+      "title": "https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301651f1f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:43.796Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-85FA9584897D": {
+      "id": "SRC-85FA9584897D",
+      "url": "https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301",
+      "title": "https://github.com/maka-agent/cua?rev=327298ead8b5895d8f1e4d2c2e0e7d2301",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:43.897Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-81E34A6EE267": {
+      "id": "SRC-81E34A6EE267",
+      "url": "https://github.com/maka-agent/cua",
+      "title": "https://github.com/maka-agent/cua",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:43.994Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-9600C2DFEBF1": {
+      "id": "SRC-9600C2DFEBF1",
+      "url": "https://crates.io/api/v1/crates/clipboard-rs/0.3.5/download",
+      "title": "https://crates.io/api/v1/crates/clipboard-rs/0.3.5/download",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:44.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-FEACB1C4FF8C": {
+      "id": "SRC-FEACB1C4FF8C",
+      "url": "https://github.com/trycua/cua",
+      "title": "https://github.com/trycua/cua",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:44.192Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-747C11CB184D": {
+      "id": "SRC-747C11CB184D",
+      "url": "https://crates.io/api/v1/crates/zbus_macros/5.19.0/download",
+      "title": "https://crates.io/api/v1/crates/zbus_macros/5.19.0/download",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:44.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-A979AB4ECCDC": {
+      "id": "SRC-A979AB4ECCDC",
+      "url": "https://crates.io/api/v1/crates/zbus_names/4.3.5/download",
+      "title": "https://crates.io/api/v1/crates/zbus_names/4.3.5/download",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:44.389Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-58FBA3A43764": {
+      "id": "SRC-58FBA3A43764",
+      "url": "https://crates.io/api/v1/crates/zbus_xml/5.2.1/download",
+      "title": "https://crates.io/api/v1/crates/zbus_xml/5.2.1/download",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:51:44.487Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
       }
     }
   }

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:42:02.038Z",
-  "total_cycles_completed": 14567,
-  "total_learnings_persisted": 14567,
-  "total_rules_promoted": 12759,
+  "last_updated": "2026-12-02T12:51:37.189Z",
+  "total_cycles_completed": 14568,
+  "total_learnings_persisted": 14568,
+  "total_rules_promoted": 12760,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:05:53.683Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T00:16:10.486Z",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T12:42:02.038Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T12:51:37.189Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
