@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T19:24:45.803Z",
-    "lastVerified": "2026-12-02T19:24:45.803Z",
+    "lastChecked": "2026-12-02T19:35:23.663Z",
+    "lastVerified": "2026-12-02T19:35:23.663Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T18:52:26.438Z",
+    "lastChecked": "2026-12-02T19:35:19.270Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T18:52:26.438Z"
+    "lastVerified": "2026-12-02T19:35:19.270Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1917,22 +1917,21 @@
     "lastVerified": "2026-12-02T09:16:26.812Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflehog",
+    "name": "trufflesecurity/trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T14:47:35.286Z",
-    "lastVerified": "2026-12-02T14:47:35.286Z",
+    "lastChecked": "2026-12-02T19:35:18.698Z",
+    "lastVerified": "2026-12-02T19:35:18.698Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "b46b29118a08c8743df9e6b5aec187bfa8f7bf88aa316f339a25044468fa685f",
+    "contentHash": "cad5abc6299669f8e0bb440f54b52db993e78910a820dd0c04b6bb5e664909bf",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e32e7455"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -2749,9 +2748,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-01T17:10:33.419Z",
+    "lastChecked": "2026-12-02T19:35:04.298Z",
     "revisionIdentifier": "fcf5de00",
-    "lastVerified": "2026-12-01T17:10:33.419Z"
+    "lastVerified": "2026-12-02T19:35:04.298Z"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
     "name": "Alissonerdx/BFS-Best-Face-Swap",
@@ -4767,9 +4766,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-01T23:03:17.710Z",
+    "lastChecked": "2026-12-02T19:35:16.747Z",
     "revisionIdentifier": "146d8664",
-    "lastVerified": "2026-12-01T23:03:17.710Z"
+    "lastVerified": "2026-12-02T19:35:16.747Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -5250,9 +5249,9 @@
   "diggerhq-digger": {
     "name": "digger",
     "officialUrl": "https://github.com/diggerhq/digger",
-    "lastChecked": "2026-12-02T00:25:54.057Z",
+    "lastChecked": "2026-12-02T19:35:11.873Z",
     "revisionIdentifier": "3dc1c51e",
-    "lastVerified": "2026-12-02T00:25:54.057Z"
+    "lastVerified": "2026-12-02T19:35:11.873Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -9237,5 +9236,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "matthews-wong-structured-data-validator": {
+    "name": "structured-data-validator",
+    "officialUrl": "https://github.com/matthews-wong/structured-data-validator",
+    "lastChecked": "2026-12-02T19:35:06.733Z",
+    "revisionIdentifier": "e85df7a4",
+    "lastVerified": "2026-12-02T19:35:06.733Z"
+  },
+  "zoontek-react-native-permissions": {
+    "name": "react-native-permissions",
+    "officialUrl": "https://github.com/zoontek/react-native-permissions",
+    "lastChecked": "2026-12-02T19:35:09.249Z",
+    "revisionIdentifier": "2dad426e",
+    "lastVerified": "2026-12-02T19:35:09.249Z"
   }
 }

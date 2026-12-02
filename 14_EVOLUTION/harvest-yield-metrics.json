@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T19:24:41.960Z",
-  "total_cycles_completed": 14630,
-  "total_learnings_persisted": 14630,
-  "total_rules_promoted": 12815,
+  "last_updated": "2026-12-02T19:35:20.222Z",
+  "total_cycles_completed": 14631,
+  "total_learnings_persisted": 14631,
+  "total_rules_promoted": 12816,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:53:11.272Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T04:02:30.667Z",
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T19:24:41.960Z",
       "repository": "rainbow-me/rainbow",
       "learningId": "learn-github-rainbow-me-rainbow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T19:35:20.222Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "e32e7455",
+    "sourceVersion": "122c692c",
     "license": "AGPL-3.0",
-    "contentHash": "b46b29118a08c8743df9e6b5aec187bfa8f7bf88aa316f339a25044468fa685f",
-    "lastHarvestedAt": "2026-12-01T19:29:56.887Z",
+    "contentHash": "cad5abc6299669f8e0bb440f54b52db993e78910a820dd0c04b6bb5e664909bf",
+    "lastHarvestedAt": "2026-12-02T19:35:20.217Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {

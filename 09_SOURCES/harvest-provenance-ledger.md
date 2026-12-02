@@ -15470,3 +15470,4 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `fcfceccf` | Multi-dimensional audit evidence | 2026-12-02T19:24:37.687Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `69fb4d0a` | Multi-dimensional audit evidence | 2026-12-02T19:24:41.953Z |
 | `learn-dom-h-feef566b` | `project://rainbow-me-rainbow` | `69fb4d0a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md` | 2026-12-02T19:25:27.723Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `122c692c` | Multi-dimensional audit evidence | 2026-12-02T19:35:20.217Z |

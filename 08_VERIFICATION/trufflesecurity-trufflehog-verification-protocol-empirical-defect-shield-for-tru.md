@@ -4,22 +4,22 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "e32e7455",
+  "source_version": "122c692c",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-01T19:29:57.146Z",
+  "timestamp": "2026-12-02T19:35:20.491Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `e32e7455`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T19:29:57.146Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `122c692c`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T19:35:20.491Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `e32e7455`)
+- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `122c692c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:29:55.697Z  
+> **Harvest Timestamp**: 2026-12-02T19:35:18.698Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29826 stars
+- **Stars / Engagement**: 29851 stars
 
 ---
 
@@ -1151,556 +1151,233 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e32e7455` (2026-12-01)
-**Commit Message**: Add okta[._-]password to keywords (#5600)
+### Incident Patch 1: `122c692c` (2026-12-02)
+**Commit Message**: Make file handlers close the reader they read (#5627)
 
-**File**: `pkg/detectors/okta/okta.go` (modified, +1/-1)
+**File**: `pkg/handlers/apk.go` (modified, +1/-0)
 ```diff
-@@ -39,7 +39,7 @@ var (
- 	oauthClientIDPat = regexp.MustCompile(`\b0oa[a-zA-Z0-9]{17}\b`)
- 	// Delimiters consume a char instead of using \b, since \b breaks on secrets
- 	// starting/ending in '-' (a non-word char that's also part of the charset).
--	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
-+	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret", "okta[._-]password"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
+@@ -157,6 +157,7 @@ func (h *apkHandler) HandleFile(ctx logContext.Context, input fileReader) chan D
+ 
+ 	go func() {
+ 		defer close(apkChan)
++		defer func() { _ = input.Close() }()
+ 
+ 		// Defer a panic recovery to handle any panics that occur during the APK processing.
+ 		defer func() {
+```
+
+**File**: `pkg/handlers/apk_test.go` (modified, +0/-1)
+```diff
+@@ -43,7 +43,6 @@ func TestAPKHandler(t *testing.T) {
+ 			if err != nil {
+ 				t.Errorf("error creating reusable reader: %s", err)
+ 			}
+-			defer func() { _ = newReader.Close() }()
+ 
+ 			archiveChan := handler.HandleFile(context.Background(), newReader)
+ 
+```
+
+**File**: `pkg/handlers/ar.go` (modified, +15/-8)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 
+ 	"pault.ag/go/debian/deb"
+ 
++	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
+ 	logContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/feature"
  )
+@@ -34,29 +35,31 @@ func (h *arHandler) HandleFile(ctx logContext.Context, input fileReader) chan Da
+ 	dataOrErrChan := make(chan DataOrErr, defaultBufferSize)
  
- // Keywords are used for efficiently pre-filtering chunks.
-```
-
-**File**: `pkg/detectors/okta/okta_test.go` (modified, +30/-0)
-```diff
-@@ -118,6 +118,36 @@ func TestOkta_Pattern(t *testing.T) {
- 			input: fmt.Sprintf("%s domain - '%s'\n%s client_id - '%s'\nclient_secret: '%s'\n", keyword, milDomain, keyword, validClientID, validClientSecret),
- 			want:  []string{milDomain + ":" + validClientID + ":" + validClientSecret},
- 		},
-+		{
-+			name:  "valid pattern - oauth client credentials under username/password keys",
-+			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\nokta.password=%s\n", validDomain, validClientID, validClientSecret),
-+			want:  []string{validDomain + ":" + validClientID + ":" + validClientSecret},
-+		},
-+		{
-+			name:  "valid pattern - oauth client credentials under OKTA_USERNAME/OKTA_PASSWORD env vars",
-+			input: fmt.Sprintf("OKTA_ISSUER=https://%s/oauth2/default\nOKTA_USERNAME=%s\nOKTA_PASSWORD=%s\n", validDomain, validClientID, validClientSecret),
-+			want:  []string{validDomain + ":" + validClientID + ":" + validClientSecret},
-+		},
-+		{
-+			name:  "valid pattern - oauth client credentials under okta-username/okta-password keys",
-+			input: fmt.Sprintf("okta-issuer: https://%s/oauth2/default\nokta-username: %s\nokta-password: %s\n", validDomain, validClientID, validClientSecret),
-+			want:  []string{validDomain + ":" + validClientID + ":" + validClientSecret},
-+		},
-+		{
-+			name:  "invalid pattern - bare password key is not a client secret label",
-+			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\npassword=%s\n", validDomain, validClientID, validClientSecret),
-+			want:  []string{},
-+		},
-+		{
-+			name:  "invalid pattern - okta/password separator must be '.', '_', or '-'",
-+			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\noktaXpassword=%s\n", validDomain, validClientID, validClientSecret),
-+			want:  []string{},
-+		},
-+		{
-+			name:  "invalid pattern - short password value is not a client secret",
-+			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\nokta.password=hunter2\n", validDomain, validClientID),
-+			want:  []string{},
-+		},
- 		{
- 			name:  "invalid pattern - okta-dnssec.com is not a tenant domain",
- 			input: fmt.Sprintf("%s token - '%s'\n%s token - '%s'\n", keyword, dnssecDomain, keyword, validToken),
-```
-
----
-
-### Incident Patch 2: `20054d63` (2026-12-01)
-**Commit Message**: feat(detectors): add GitBook token detector (#5555)
-
-* feat(detectors): add GitBook token detector
-
-GitBook issues four prefixed token kinds:
-
-- gb_api_ followed by 40 alphanumeric characters (personal API tokens)
-- gb_oauth_atok_ followed by 43 base64url characters (OAuth access tokens)
-- gb_oauth_rtok_ followed by 43 base64url characters (OAuth refresh tokens)
-- gb_scim_ followed by 43 base64url characters (SCIM tokens)
-
-Personal API tokens are verified with GET https://api.gitbook.com/v1/user:
-200 is verified, 401 is invalid, and any other status is indeterminate.
-
-The other kinds are reported unverified. OAuth access tokens expire after
-an hour, and the endpoints they can call depend on their granted scopes.
-Refresh tokens can only be checked by redeeming them, which rotates them.
-SCIM tokens are only accepted by organization-specific endpoints.
-
-The English word check is skipped because the random part of a token
-often contains a short word by chance.
-
-* feat(detectors): limit GitBook detector to personal API tokens
-
-**File**: `main.go` (modified, +1/-0)
-```diff
-@@ -610,6 +610,7 @@ func run(state overseer.State, logSync func() error) {
- 	feature.InfisicalDetectorEnabled.Store(true)
- 	feature.ServalDetectorEnabled.Store(true)
- 	feature.BasetenDetectorEnabled.Store(true)
-+	feature.GitBookDetectorEnabled.Store(true)
+ 	if feature.ForceSkipArchives.Load() {
++		_ = input.Close()
+ 		close(dataOrErrChan)
+ 		return dataOrErrChan
+ 	}
  
- 	conf := &config.Config{}
- 	if *configFilename != "" {
-```
-
-**File**: `pkg/detectors/gitbook/gitbook.go` (added, +115/-0)
-```diff
-@@ -0,0 +1,115 @@
-+package gitbook
-+
-+import (
-+	"cmp"
-+	"context"
-+	"fmt"
-+	"io"
-+	"net/http"
-+
-+	regexp "github.com/wasilibs/go-re2"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detector_typepb"
-+)
-+
-+type Scanner struct {
-+	client *http.Client
-+	// endpoint overrides defaultEndpoint in tests.
-+	endpoint string
-+}
-+
-+// Ensure the Scanner satisfies the interface at compile time.
-+var _ detectors.Detector = (*Scanner)(nil)
-+
-+const defaultEndpoint = "https://api.gitbook.com"
-+
-+var (
-+	defaultClient = common.SaneHttpClient()
-+
-+	// Personal API tokens are gb_api_ followed by 40 alphanumeric characters.
-+	apiTokenPat = regexp.MustCompile(`\b(gb_api_[A-Za-z0-9]{40})\b`)
-+)
-+
-+// Keywords are used for efficiently pre-filtering chunks.
-+// Use identifiers in the secret preferably, or the provider name.
-+func (s Scanner) Keywords() []string {
-+	return []string{"gb_api_"}
-+}
-+
-+// FromData will find and optionally verify GitBook personal API tokens in a given set of bytes.
-+func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (results []detectors.Result, err error) {
-+	dataStr := string(data)
-+
-+	tokens := make(map[string]struct{})
-+	for _, match := range apiTokenPat.FindAllStringSubmatch(dataStr, -1) {
-+		tokens[match[1]] = struct{}{}
-+	}
-+
-+	for token := range tokens {
-+		r := detectors.Result{
-+			DetectorType: detector_typepb.DetectorType_GitBook,
-+			Raw:          []byte(token),
-+			SecretParts:  map[string]string{"key": token},
-+		}
-+
-+		if verify {
-+			client := cmp.Or(s.client, defaultClient)
-+			endpoint := cmp.Or(s.endpoint, defaultEndpoint)
-+			isVerified, vErr := verifyToken(ctx, client, endpoint, token)
-+			r.Verified = isVerified
-+			r.SetVerificationError(vErr, token)
-+		}
-+
-+		results = append(results, r)
-+	}
-+
-+	return results, nil
-+}
-+
-+// verifyToken reads the profile of the token's owner.
-+//
-+// The error is non-nil only when verification is indeterminate. GitBook
-+// answers 401 for any unknown, expired or revoked token.
-+func verifyToken(ctx context.Context, client *http.Client, baseURL, token string) (bool, error) {
-+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/v1/user", nil)
-+	if err != nil {
-+		return false, err
-+	}
-+	req.Header.Set("Authorization", "Bearer "+token)
-+	req.Header.Set("Accept", "application/json")
-+
-+	res, err := client.Do(req)
-+	if err != nil {
-+		return false, err
-+	}
-+	defer func() {
-+		_, _ = io.Copy(io.Discard, res.Body)
-+		_ = res.Body.Close()
-+	}()
-+
-+	switch res.StatusCode {
-+	case http.StatusOK:
-+		return true, nil
-+	case http.StatusUnauthorized:
-+		return false, nil
-+	default:
-+		return false, fmt.Errorf("unexpected HTTP response status %d", res.StatusCode)
-+	}
-+}
-+
-+// IsFalsePositive keeps the default placeholder checks but skips the English
-+// word check: GitBook tokens have a fixed prefix and length, and their 40
-+// random characters often contain a short word by chance.
-+func (s Scanner) IsFalsePositive(result detectors.Result) (bool, string) {
-+	return detectors.IsKnownFalsePositive(string(result.Raw), detectors.DefaultFalsePositives, false)
-+}
-+
-+func (s Scanner) Type() detector_typepb.DetectorType {
-+	return detector_typepb.DetectorType_GitBook
-+}
-+
-+func (s Scanner) Description() string {
-+	return "GitBook is a documentation platform. Personal API tokens give access to a user's GitBook content and organizations."
-+}
-```
-
-**File**: `pkg/detectors/gitbook/gitbook_integration_test.go` (added, +108/-0)
-```diff
-@@ -0,0 +1,108 @@
-+//go:build detectors
-+// +build detectors
-+
-+package gitbook
-+
-+import (
-+	"context"
-+	"fmt"
-+	"testing"
-+	"time"
-+
-+	"github.com/google/go-cmp/cmp"
-+	"github.com/google/go-cmp/cmp/cmpopts"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detector_typepb"
-+)
-+
-+func TestGitBook_FromChunk(t *testing.T) {
-+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
-+	defer cancel()
-+	testSecrets, err := common.GetSecret(ctx, "trufflehog-testing", "detectors5")
-+	if err != nil {
-+		t.Fatalf("could not get test secrets from GCP: %s", err)
-+	}
-+	secret := testSecrets.MustGetField("GITBOOK")
-+	inactiveSecret := testSecrets.MustGetField("GITBOOK_INACTIVE")
-+
-+	type args struct {
-+		ctx    context.Context
-+		data   []byte
-+		verify bool
-+	}
-+	tests := []struct {
-+		name                string
-+		s                   Scanner
-+		args                args
-+		want                []detectors.Result
-+		wantErr             bool
-+		wantVerificationErr bool
-+	}{
-+		{
-+			name: "found, verified",
-+			s:    Scanner{},
-+			args: args{
-+				ctx:    context.Background(),
-+				data:   []byte(fmt.Sprintf("You can find a gitbook secret %s within", secret)),
-+				verify: true,
-+			},
-+			want: []detectors.Result{
-+				{
-+					DetectorType: detector_typepb.DetectorType_GitBook,
-+					Verified:     true,
-+				},
-+			},
-+			wantErr:             false,
-+			wantVerificationErr: false,
-+		},
-+		{
-+			name: "found, unverified",
-+			s:    Scanner{},
-+			args: args{
-+				ctx:    context.Background(),
-+				data:   []byte(fmt.Sprintf("You can find a gitbook secret %s within", inactiveSecret)),
-+				verify: true,
-+			},
-+			want: []detectors.Result{
-+				{
-+					DetectorType: detector_typepb.DetectorType_GitBook,
-+					Verified:     false,
-+				},
-+			},
-+			wantErr:             false,
-+			wantVerificationErr: false,
-+		},
-+		{
-+			name: "not found",
-+			s:    Scanner{},
-+			args: args{
-+				ctx:    context.Background(),
-+				data:   []byte("You cannot find the secret within"),
-+				verify: true,
-+			},
-+			want:                nil,
-+			wantErr:             false,
-+			wantVerificationErr: false,
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			got, err := tt.s.FromData(tt.args.ctx, tt.args.verify, tt.args.data)
-+			if (err != nil) != tt.wantErr {
-+				t.Errorf("Scanner.FromData() error = %v, wantErr %v", err, tt.wantErr)
-+				return
-+			}
-+			for i := range got {
-+				if (got[i].VerificationError() != nil) != tt.wantVerificationErr {
-+					t.Errorf("Scanner.FromData() verification error = %v, wantVerificationErr %v", got[i].VerificationError(), tt.wantVerificationErr)
-+				}
-+			}
-+			opts := cmpopts.IgnoreFields(detectors.Result{}, "Raw", "RawV2", "ExtraData", "SecretParts", "verificationError")
-+			if diff := cmp.Diff(got, tt.want, opts, cmpopts.IgnoreUnexported(detectors.Result{})); diff != "" {
-+				t.Errorf("Scanner.FromData() %s diff: (-got +want)\n%s", tt.name, diff)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/detectors/gitbook/gitbook_test.go` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+package gitbook
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/google/go-cmp/cmp"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/engine/ahocorasick"
-+)
-+
-+// Synthetic tokens in the exact shape GitBook issues. Not real credentials.
-+var (
-+	apiToken  = "gb_api_0123456789ABCDEFGHIJabcdefghijKLMNOPQRST"
-+	apiToken2 = "gb_api_9876543210ZYXWVUTSRQzyxwvutsrqPONMLKJIHG"
-+)
-+
-+func TestGitBook_Pattern(t *testing.T) {
-+	d := Scanner{}
-+	ahoCorasickCore := ahocorasick.NewAhoCorasickCore([]detectors.Detector{d})
-+
-+	tests := []struct {
-+		name  string
-+		input string
-+		want  map[string]struct{}
-+	}{
-+		{
-+			name:  "personal API token",
-+			input: `GITBOOK_API_TOKEN=` + apiToken,
-+			want:  map[string]struct{}{apiToken: {}},
-+		},
-+		{
-+			name:  "tokens separated by a single character",
-+			input: apiToken + "," + apiToken2,
-+			want: map[string]struct{}{
-+				apiToken:  {},
-+				apiToken2: {},
-+			},
-+		},
-+		{
-+			name:  "API token too long",
-+			input: `GITBOOK_API_TOKEN=` + apiToken + `X`,
-+		},
-+		{
-+			name:  "API token too short",
-+			input: `GITBOOK_API_TOKEN=` + apiToken[:len(apiToken)-1],
-+		},
-+	}
-+
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			matchedDetectors := ahoCorasickCore.FindDetectorMatches([]byte(test.input))
-+			if len(matchedDetectors) == 0 {
-+				t.Fatalf("keywords '%v' not matched by: %s", d.Keywords(), test.input)
-+			}
-+
-+			results, err := d.FromData(context.Background(), false, []byte(test.input))
-+			if err != nil {
-+				t.Fatalf("FromData: %v", err)
-+			}
-+
-+			got := make(map[string]struct{}, len(results))
-+			for _, r := range results {
-+				if r.SecretParts["key"] != string(r.Raw) {
-+					t.Errorf("SecretParts[key] = %q, want %q", r.SecretParts["key"], r.Raw)
-+				}
-+				got[string(r.Raw)] = struct{}{}
-+			}
-+			want := test.want
-+			if want == nil {
-+				want = map[string]struct{}{}
-+			}
-+			if diff := cmp.Diff(want, got); diff != "" {
-+				t.Errorf("(-want +got)\n%s", diff)
-+			}
-+		})
-+	}
-+}
-+
-+func TestGitBook_IsFalsePositive(t *testing.T) {
-+	tests := []struct {
-+		name  string
-+		token string
-+		want  bool
-+	}{
-+		{name: "random token containing a word", token: "gb_api_q7Vh2HelloWz9Kp4Rm8Tn3Jx6Ld1Fy5Bc0Gs2Nq7P", want: false},
-+		{name: "placeholder token", token: "gb_api_exampleExampleExampleExampleExample0", want: true},
-+	}
-+
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			got, _ := Scanner{}.IsFalsePositive(detectors.Result{Raw: []byte(test.token)})
-+			if got != test.want {
-+				t.Errorf("IsFalsePositive = %v, want %v", got, test.want)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/engine/defaults/defaults.go` (modified, +4/-0)
-```diff
-@@ -341,6 +341,7 @@ import (
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/getgist"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/getresponse"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/getsandbox"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/gitbook"
- 	githubv1 "github.com/trufflesecurity/trufflehog/v3/pkg/detectors/github/v1"
- 	githubv2 "github.com/trufflesecurity/trufflehog/v3/pkg/detectors/github/v2"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/github_oauth2"
-@@ -1263,6 +1264,7 @@ func buildDetectorList() []detectors.Detector {
- 		&getgist.Scanner{},
- 		&getresponse.Scanner{},
- 		&getsandbox.Scanner{},
-+		&gitbook.Scanner{},
- 		&github_oauth2.Scanner{},
- 		&githubapp.Scanner{},
- 		&githubv1.Scanner{},
-@@ -1934,6 +1936,8 @@ func buildDetectorList() []detectors.Detector {
- 			return !feature.ServalDetectorEnabled.Load()
- 		case *basetenv1.Scanner, *basetenv2.Scanner:
- 			return !feature.BasetenDetectorEnabled.Load()
-+		case *gitbook.Scanner:
-+			return !feature.GitBookDetectorEnabled.Load()
- 		default:
- 			return false
+ 	go func() {
+ 		defer close(dataOrErrChan)
++		defer func() { _ = input.Close() }()
+ 
+ 		// Defer a panic recovery to handle any panics that occur during the AR processing.
+ 		defer func() {
+ 			if r := recover(); r != nil {
+ 				panicErr := recoveredPanicError(ctx, r, "Panic occurred when handling ar archive")
+-				dataOrErrChan <- DataOrErr{
++				_ = common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
+ 					Err: fmt.Errorf("%w: panic error: %v", ErrProcessingFatal, panicErr),
+-				}
++				})
+ 			}
+ 		}()
+ 
+ 		start := time.Now()
+ 		arReader, err := deb.LoadAr(input)
+ 		if err != nil {
+-			dataOrErrChan <- DataOrErr{
++			_ = common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
+ 				Err: fmt.Errorf("%w: loading AR error: %v", ErrProcessingFatal, err),
+-			}
++			})
+ 			return
  		}
+ 
+@@ -92,18 +95,22 @@ func (h *arHandler) processARFiles(ctx logContext.Context, reader *deb.Ar, dataO
+ 
+ 			rdr, err := newMimeTypeReader(arEntry.Data)
+ 			if err != nil {
+-				dataOrErrChan <- DataOrErr{
++				h.metrics.incErrors()
++				if writeErr := common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
+ 					Err: fmt.Errorf("%w: error creating AR mime-type reader: %v", ErrProcessingWarning, err),
++				}); writeErr != nil {
++					return writeErr
+ 				}
+-				h.metrics.incErrors()
+ 				continue
+ 			}
+ 
+ 			if err := h.handleNonArchiveContent(fileCtx, rdr, dataOrErrChan); err != nil {
+-				dataOrErrChan <- DataOrErr{
++				h.metrics.incErrors()
++				if writeErr := common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
+ 					Err: fmt.Errorf("%w: error handling archive content in AR: %v", ErrProcessingWarning, err),
++				}); writeErr != nil {
++					return writeErr
+ 				}
+-				h.metrics.incErrors()
+ 				continue
+ 			}
+ 
 ```
 
-**File**: `pkg/engine/defaults/defaults_test.go` (modified, +1/-0)
+**File**: `pkg/handlers/ar_test.go` (modified, +0/-1)
 ```diff
-@@ -158,6 +158,7 @@ var excludedFromDefaultList = map[detector_typepb.DetectorType]struct{}{
- 	detector_typepb.DetectorType_Infisical:                 {},
- 	detector_typepb.DetectorType_Serval:                    {},
- 	detector_typepb.DetectorType_Baseten:                   {},
-+	detector_typepb.DetectorType_GitBook:                   {},
- 	detector_typepb.DetectorType_Composio:                  {},
+@@ -20,7 +20,6 @@ func TestHandleARFile(t *testing.T) {
  
- 	// Reserved / special types.
+ 	rdr, err := newFileReader(ctx, file)
+ 	assert.NoError(t, err)
+-	defer func() { _ = rdr.Close() }()
+ 
+ 	handler := newARHandler()
+ 	dataOrErrChan := handler.HandleFile(context.AddLogger(ctx), rdr)
 ```
 
-**File**: `pkg/feature/feature.go` (modified, +1/-0)
+**File**: `pkg/handlers/archive.go` (modified, +4/-2)
 ```diff
-@@ -61,6 +61,7 @@ var (
- 	InfisicalDetectorEnabled                 atomic.Bool
- 	ServalDetectorEnabled                    atomic.Bool
- 	BasetenDetectorEnabled                   atomic.Bool
-+	GitBookDetectorEnabled                   atomic.Bool
- )
+@@ -65,21 +65,23 @@ func (h *archiveHandler) HandleFile(ctx logContext.Context, input fileReader) ch
+ 	dataOrErrChan := make(chan DataOrErr, defaultBufferSize)
  
- type AtomicString struct {
-```
-
-**File**: `pkg/pb/detector_typepb/detector_type.pb.go` (modified, +11/-7)
-```diff
-@@ -1135,6 +1135,7 @@ const (
- 	DetectorType_Composio                       DetectorType = 1077
- 	DetectorType_Serval                         DetectorType = 1078
- 	DetectorType_Baseten                        DetectorType = 1079
-+	DetectorType_GitBook                        DetectorType = 1080
- )
- 
- // Enum value maps for DetectorType.
-@@ -2216,6 +2217,7 @@ var (
- 		1077: "Composio",
- 		1078: "Serval",
- 		1079: "Baseten",
-+		1080: "GitBook",
+ 	if feature.ForceSkipArchives.Load() {
++		_ = input.Close()
+ 		close(dataOrErrChan)
+ 		return dataOrErrChan
  	}
- 	DetectorType_value = map[string]int32{
- 		"Alibaba":                               0,
-@@ -3294,6 +3296,7 @@ var (
- 		"Composio":                          1077,
- 		"Serval":                            1078,
- 		"Baseten":                           1079,
-+		"GitBook":                           1080,
- 	}
- )
  
-@@ -3329,7 +3332,7 @@ var File_detector_type_proto protoreflect.FileDescriptor
- var file_detector_type_proto_rawDesc = []byte{
- 	0x0a, 0x13, 0x64, 0x65, 0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x2e,
- 	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x12, 0x0d, 0x64, 0x65, 0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x5f,
--	0x74, 0x79, 0x70, 0x65, 0x2a, 0x92, 0x8d, 0x01, 0x0a, 0x0c, 0x44, 0x65, 0x74, 0x65, 0x63, 0x74,
-+	0x74, 0x79, 0x70, 0x65, 0x2a, 0xa0, 0x8d, 0x01, 0x0a, 0x0c, 0x44, 0x65, 0x74, 0x65, 0x63, 0x74,
- 	0x6f, 0x72, 0x54, 0x79, 0x70, 0x65, 0x12, 0x0b, 0x0a, 0x07, 0x41, 0x6c, 0x69, 0x62, 0x61, 0x62,
- 	0x61, 0x10, 0x00, 0x12, 0x08, 0x0a, 0x04, 0x41, 0x4d, 0x51, 0x50, 0x10, 0x01, 0x12, 0x07, 0x0a,
- 	0x03, 0x41, 0x57, 0x53, 0x10, 0x02, 0x12, 0x09, 0x0a, 0x05, 0x41, 0x7a, 0x75, 0x72, 0x65, 0x10,
-@@ -4458,12 +4461,13 @@ var file_detector_type_proto_rawDesc = []byte{
- 	0x12, 0x0e, 0x0a, 0x09, 0x46, 0x69, 0x72, 0x65, 0x77, 0x6f, 0x72, 0x6b, 0x73, 0x10, 0xb4, 0x08,
- 	0x12, 0x0d, 0x0a, 0x08, 0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x73, 0x69, 0x6f, 0x10, 0xb5, 0x08, 0x12,
- 	0x0b, 0x0a, 0x06, 0x53, 0x65, 0x72, 0x76, 0x61, 0x6c, 0x10, 0xb6, 0x08, 0x12, 0x0c, 0x0a, 0x07,
--	0x42, 0x61, 0x73, 0x65, 0x74, 0x65, 0x6e, 0x10, 0xb7, 0x08, 0x42, 0x41, 0x5a, 0x3f, 0x67, 0x69,
--	0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65,
--	0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65,
--	0x68, 0x6f, 0x67, 0x2f, 0x76, 0x33, 0x2f, 0x70, 0x6b, 0x67, 0x2f, 0x70, 0x62, 0x2f, 0x64, 0x65,
--	0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70,
--	0x72, 0x6f, 0x74, 0x6f, 0x33,
-+	0x42, 0x61, 0x73, 0x65, 0x74, 0x65, 0x6e, 0x10, 0xb7, 0x08, 0x12, 0x0c, 0x0a, 0x07, 0x47, 0x69,
-+	0x74, 0x42, 0x6f, 0x6f, 0x6b, 0x10, 0xb8, 0x08, 0x42, 0x41, 0x5a, 0x3f, 0x67, 0x69, 0x74, 0x68,
-+	0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65, 0x73, 0x65,
-+	0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65, 0x68, 0x6f,
-+	0x67, 0x2f, 0x76, 0x33, 0x2f, 0x70, 0x6b, 0x67, 0x2f, 0x70, 0x62, 0x2f, 0x64, 0x65, 0x74, 0x65,
-+	0x63, 0x74, 0x6f, 0x72, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f,
-+	0x74, 0x6f, 0x33,
- }
+ 	go func() {
+ 		defer close(dataOrErrChan)
++		defer func() { _ = input.Close() }()
  
- var (
+ 		// Archive libraries can panic on malformed input. Recover so that only
+ 		// this file is skipped, and log the stack so the failing frame is known.
+ 		defer func() {
+ 			if r := recover(); r != nil {
+ 				panicErr := recoveredPanicError(ctx, r, "Panic occurred when handling archive")
+-				dataOrErrChan <- DataOrErr{
++				_ = common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
+ 					Err: fmt.Errorf("%w: panic error: %v", ErrProcessingFatal, panicErr),
+-				}
++				})
+ 			}
+ 		}()
+ 
+```
+
+**File**: `pkg/handlers/archive_test.go` (modified, +0/-4)
+```diff
+@@ -97,7 +97,6 @@ func TestArchiveHandler(t *testing.T) {
+ 			if err != nil {
+ 				t.Errorf("error creating reusable reader: %s", err)
+ 			}
+-			defer func() { _ = newReader.Close() }()
+ 
+ 			dataOrErrChan := handler.HandleFile(logContext.Background(), newReader)
+ 			if testCase.expectErr {
+@@ -297,7 +296,6 @@ func handleArchive(t *testing.T, data []byte) (chunks [][]byte, errs []error) {
+ 	ctx := logContext.Background()
+ 	rdr, err := newFileReader(ctx, io.NopCloser(bytes.NewReader(data)))
+ 	require.NoError(t, err)
+-	defer func() { _ = rdr.Close() }()
+ 
+ 	for dataOrErr := range newArchiveHandler().HandleFile(ctx, rdr) {
+ 		if dataOrErr.Err != nil {
+@@ -399,7 +397,6 @@ func TestArchiveHandler7zEmptyFolder(t *testing.T) {
+ 	ctx := logContext.Background()
+ 	rdr, err := newFileReader(ctx, io.NopCloser(bytes.NewReader(sevenZipWithEmptyFolder(files))))
+ 	assert.NoError(t, err)
+-	defer func() { _ = rdr.Close() }()
+ 
+ 	var got []string
+ 	for dataOrErr := range newArchiveHandler().HandleFile(ctx, rdr) {
+@@ -417,7 +414,6 @@ func TestArchiveHandlerRar5ZeroHeaderSize(t *testing.T) {
+ 	ctx := logContext.Background()
+ 	rdr, err := newFileReader(ctx, io.NopCloser(bytes.NewReader(data)))
+ 	assert.NoError(t, err)
+-	defer func() { _ = rdr.Close() }()
+ 
+ 	for dataOrErr := range newArchiveHandler().HandleFile(ctx, rdr) {
+ 		if dataOrErr.Err != nil {
+```
+
+**File**: `pkg/handlers/default.go` (modified, +9/-1)
+```diff
+@@ -62,6 +62,7 @@ func (h *defaultHandler) HandleFile(ctx logContext.Context, input fileReader) ch
+ 
+ 	go func() {
+ 		defer close(dataOrErrChan)
++		defer func() { _ = input.Close() }()
+ 
+ 		start := time.Now()
+ 		err := h.handleNonArchiveContent(ctx, newMimeTypeReaderFromFileReader(input), dataOrErrChan)
+@@ -130,7 +131,14 @@ func (h *defaultHandler) handleNonArchiveContent(
+ 	// Track the current line number (1-indexed) across chunks.
+ 	// This allows accurate line number reporting for secrets found in later chunks.
+ 	currentLine := int64(1)
+-	for chunkResult := range h.chunkReader(ctx, reader) {
++	chunks := h.chunkReader(ctx, reader)
++	// The chunk reader reads on its own goroutine. On an early return, wait for
++	// it to stop, so the caller can close the reader once this returns.
++	defer func() {
++		for range chunks {
++		}
++	}()
++	for chunkResult := range chunks {
+ 		dataOrErr := DataOrErr{}
+ 		if err := chunkResult.Error(); err != nil {
+ 			h.metrics.incErrors()
+```
+
+**File**: `pkg/handlers/default_test.go` (modified, +0/-1)
+```diff
+@@ -23,7 +23,6 @@ func TestHandleNonArchiveFile(t *testing.T) {
+ 
+ 	rdr, err := newFileReader(ctx, file)
+ 	assert.NoError(t, err)
+-	defer func() { _ = rdr.Close() }()
+ 
+ 	handler := newDefaultHandler(defaultHandlerType)
+ 	dataOrErrChan := handler.HandleFile(context.AddLogger(ctx), rdr)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
+- **PR #5621** (closed): CircleCI Commit (@kashifkhan0771)
 - **PR #5617** (2026-12-01): Report S3 bucket region and list failures (@Ahmer-Zuberi)
 - **PR #5600** (2026-12-01): Add okta[._-]password to keywords (@jordanTunstill)
 - **PR #5599** (2026-11-24): Stop detector integration tests from panicking (@kashifkhan0771)
 - **PR #5593** (2026-11-23): Update github-actions (@renovate[bot])
-- **PR #5586** (2026-11-24): Duo: only treat 200 as verified and 40103 as invalid; everything else is indeterminate (@jordanTunstill)
-- **PR #5582** (2026-11-19): only treat HubSpot MISSING_SCOPES 403s as live tokens (@jordanTunstill)
 
 ---
 
@@ -1720,31 +1397,31 @@ often contains a short word by chance.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add okta[._-]password to keywords
+## X. Make file handlers close the reader they read
 
 **RULE**:
-When implementing operations in `pkg/detectors/okta/okta.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/handlers/apk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e32e7455`: Add okta[._-]password to keywords. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `122c692c`: Make file handlers close the reader they read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/okta/okta.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/handlers/apk.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret", "okta[._-]password"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
+		defer func() { _ = input.Close() }()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e32e7455` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `122c692c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
