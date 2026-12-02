@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T04:24:15.768Z",
-  "total_cycles_completed": 14441,
-  "total_learnings_persisted": 14441,
-  "total_rules_promoted": 12677,
+  "last_updated": "2026-12-02T04:33:35.308Z",
+  "total_cycles_completed": 14443,
+  "total_learnings_persisted": 14443,
+  "total_rules_promoted": 12678,
   "history": [
-    {
-      "timestamp": "2026-12-01T15:22:25.541Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T15:22:27.339Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T15:36:26.134Z",
       "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T04:24:15.768Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T04:33:32.145Z",
+      "repository": "autotrust/GEV-26B-Decide",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T04:33:35.308Z",
+      "repository": "topgrade-rs/topgrade",
+      "learningId": "learn-github-topgrade-rs-topgrade",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

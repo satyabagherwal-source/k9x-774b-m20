@@ -15239,3 +15239,5 @@
 | `CYCLE-20261202-FT6I` | `2026-12-02T04:24:07.290Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11698` | Yes (`9c70af15...`) |
 | `CYCLE-20261202-FV26` | `2026-12-02T04:24:09.726Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11699` | Yes (`d1b46c85...`) |
 | `CYCLE-20261202-FZPQ` | `2026-12-02T04:24:15.758Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11700` | Yes (`01b5cc8b...`) |
+| `CYCLE-20261202-RX0M` | `2026-12-02T04:33:32.134Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`ecfad6eb...`) |
+| `CYCLE-20261202-RZGI` | `2026-12-02T04:33:35.298Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11701` | Yes (`3fe47d7a...`) |
