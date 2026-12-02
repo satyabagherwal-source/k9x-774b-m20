@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T05:34:00.076Z",
+  "last_updated": "2026-12-02T05:44:17.485Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -245,14 +245,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "content_hash": "a6c11d443b2f8efdf71d582e0eee1bcf8b7b91f52ccfd1d867afd3a582707b24",
-      "verified_at": "2026-11-30T20:56:05.253Z",
+      "content_hash": "b777f6841709978a25cce694112aee0f282bfeb58e571672e9af2c9e0a44a079",
+      "verified_at": "2026-12-02T05:44:02.783Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T20:56:05.253Z"
+      "last_updated": "2026-12-02T05:44:02.783Z"
     },
     "autotrust/GEV-26B-Decide-NVFP4": {
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "fec6135dd28c14145c82ea3cc2329b0365108fd6a32774741fc3bc7f179785ba",
-      "verified_at": "2026-11-21T17:28:16.867Z",
+      "content_hash": "9b56e5aeab9555ef35a1c41cfa721eb41e0450e574f0ee33914507f18a7cac1b",
+      "verified_at": "2026-12-02T05:44:12.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T17:28:16.867Z"
+      "last_updated": "2026-12-02T05:44:12.447Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "c181c3da3e85b54844d9a539c9d5360974b2fe55f956692fa1ab411a7df6edce",
-      "verified_at": "2026-11-30T21:06:19.011Z",
+      "content_hash": "c3f0dcce53850a3eb9c77211222f2a1f5c351f939b8e87a26396884432b75b66",
+      "verified_at": "2026-12-02T05:44:09.548Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:06:19.011Z"
+      "last_updated": "2026-12-02T05:44:09.548Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",
@@ -20556,14 +20556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "5418bc7617a5958fc0acd3a7572ff84748626bc130892c61a7e4d1da5b00c0f0",
-      "verified_at": "2026-11-30T00:39:01.695Z",
+      "content_hash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
+      "verified_at": "2026-12-02T05:44:17.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:39:01.695Z"
+      "last_updated": "2026-12-02T05:44:17.484Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T05:34:04.202Z",
+  "updated_at": "2026-12-02T05:44:25.794Z",
   "stats": {
-    "total_discovered": 12776,
-    "approved_pending_harvest": 12124,
+    "total_discovered": 12792,
+    "approved_pending_harvest": 12140,
     "harvested_count": 0,
     "rejected_count": 652,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12167,
+      "COMMUNITY_AND_EXPERT": 12183,
       "OFFICIAL_DOCUMENTATION": 344,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -276538,6 +276538,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
         "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-C2EB9F8ECA60": {
+      "id": "SRC-C2EB9F8ECA60",
+      "url": "https://github.com/user-attachments/assets/ff456d78-0cf6-47c9-a774-851793869221",
+      "title": "https://github.com/user-attachments/assets/ff456d78-0cf6-47c9-a774-851793869221",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:22.587Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-5540A36FF706": {
+      "id": "SRC-5540A36FF706",
+      "url": "https://github.com/charmbracelet/x",
+      "title": "https://github.com/charmbracelet/x",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:22.696Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-2D9BF2F5053B": {
+      "id": "SRC-2D9BF2F5053B",
+      "url": "https://github.com/charmbracelet/x/compare/ansi/v0.11.10...ansi/v0.12.0",
+      "title": "https://github.com/charmbracelet/x/compare/ansi/v0.11.10...ansi/v0.12.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:22.804Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-58B7A346547B": {
+      "id": "SRC-58B7A346547B",
+      "url": "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.3.tgz",
+      "title": "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:24.493Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-5D51744B1C90": {
+      "id": "SRC-5D51744B1C90",
+      "url": "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.4.tgz",
+      "title": "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:24.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-D7A28423DF06": {
+      "id": "SRC-D7A28423DF06",
+      "url": "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.2.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:24.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-64C39EEA1015": {
+      "id": "SRC-64C39EEA1015",
+      "url": "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:24.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-F2FCE0A05E80": {
+      "id": "SRC-F2FCE0A05E80",
+      "url": "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.5.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:24.932Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-D1433F086B3C": {
+      "id": "SRC-D1433F086B3C",
+      "url": "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.2.1.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.2.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.036Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-EDE1B0C5C4F9": {
+      "id": "SRC-EDE1B0C5C4F9",
+      "url": "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.2.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.143Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-F777CAE9A253": {
+      "id": "SRC-F777CAE9A253",
+      "url": "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.6.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.6.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-2D766A42833F": {
+      "id": "SRC-2D766A42833F",
+      "url": "https://registry.yarnpkg.com/acorn-walk/-/acorn-walk-8.2.0.tgz",
+      "title": "https://registry.yarnpkg.com/acorn-walk/-/acorn-walk-8.2.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-FC09DB1052C1": {
+      "id": "SRC-FC09DB1052C1",
+      "url": "https://registry.yarnpkg.com/acorn/-/acorn-8.7.1.tgz",
+      "title": "https://registry.yarnpkg.com/acorn/-/acorn-8.7.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.476Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-10A3ABEDD6E7": {
+      "id": "SRC-10A3ABEDD6E7",
+      "url": "https://registry.yarnpkg.com/terser/-/terser-5.14.2.tgz",
+      "title": "https://registry.yarnpkg.com/terser/-/terser-5.14.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-A2020DCE88C0": {
+      "id": "SRC-A2020DCE88C0",
+      "url": "https://registry.yarnpkg.com/terser/-/terser-5.46.0.tgz",
+      "title": "https://registry.yarnpkg.com/terser/-/terser-5.46.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.690Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-49A29AE81BC7": {
+      "id": "SRC-49A29AE81BC7",
+      "url": "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz",
+      "title": "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:44:25.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
+        "fileName": "open-policy-agent-gatekeeper-learnings.md"
       }
     }
   }

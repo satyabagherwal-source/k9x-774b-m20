@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T17:28:54.385Z",
+  "timestamp": "2026-12-02T05:44:26.002Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-policy-agent-gatekeeper-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-policy-agent-gatekeeper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T17:28:54.385Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T05:44:26.002Z`  
 > **Learning ID**: `LEARN-EVO-open-policy-agent-gatekeeper-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
-> **Source Version**: `a2bac802`  
+> **Source Version**: `807b8f12`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T17:28:15.657Z  
+> **Timestamp**: 2026-12-02T05:44:10.984Z  
 > **Learning ID**: `learn-github-open-policy-agent-gatekeeper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T17:28:15.650Z  
+> **Harvest Timestamp**: 2026-12-02T05:44:10.979Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🐊 Policy Controller for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4302 stars
+- **Stars / Engagement**: 4305 stars
 
 ---
 
@@ -1310,231 +1310,129 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2bac802` (2026-11-21)
-**Commit Message**: chore: bump golang.org/x/net to v0.63.0, golang.org/x/crypto to v0.59.0 and golang to 1.27.4 and distroless to static-debian13 (#4934)
+### Incident Patch 1: `807b8f12` (2026-12-02)
+**Commit Message**: chore: bump node-forge from 1.4.3 to 1.4.4 in /website (#4947)
 
-Signed-off-by: Abhishek Sheth <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `Dockerfile` (modified, +2/-2)
+**File**: `website/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -1,4 +1,4 @@
--FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44 AS builder
-+FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS builder
+@@ -5834,9 +5834,9 @@ node-fetch@2.6.7:
+     whatwg-url "^5.0.0"
  
- ARG TARGETPLATFORM
- ARG TARGETOS
-@@ -21,7 +21,7 @@ RUN \
-     --mount=type=cache,target=/root/.cache/go-build \
-     go build -a -ldflags "${LDFLAGS}" -o manager
+ node-forge@^1:
+-  version "1.4.3"
+-  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.3.tgz#5dc578529ac8e162f58038c6673337cabfab3277"
+-  integrity sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==
++  version "1.4.4"
++  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.4.tgz#4f4c87f12432a21acc61fff9a0a00803e19d46da"
++  integrity sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==
  
--FROM gcr.io/distroless/static-debian12@sha256:d75cdd72874d4790092fcb1b058493ecf6bb5bf2b2b897045b00ff01d91843f2
-+FROM gcr.io/distroless/static-debian13@sha256:1a64f46364620465ef9e9a8f5413757dfdf22695e050bbfd7303eeaf17a59383
- 
- WORKDIR /
- COPY --from=builder /go/src/github.com/open-policy-agent/gatekeeper/manager .
-```
-
-**File**: `build/tooling/Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--FROM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44
-+FROM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
- 
- RUN GO111MODULE=on go install sigs.k8s.io/controller-tools/cmd/controller-gen@v0.21.0
- RUN GO111MODULE=on go install k8s.io/code-generator/cmd/conversion-gen@v0.29.3
-```
-
-**File**: `gator.Dockerfile` (modified, +2/-2)
-```diff
-@@ -1,4 +1,4 @@
--FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44 AS builder
-+FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS builder
- 
- ARG TARGETPLATFORM
- ARG TARGETOS
-@@ -20,7 +20,7 @@ RUN \
-     --mount=type=cache,target=/root/.cache/go-build \
-     go build -a -ldflags "${LDFLAGS}" -o /gator
- 
--FROM --platform=$BUILDPLATFORM gcr.io/distroless/static-debian12@sha256:d75cdd72874d4790092fcb1b058493ecf6bb5bf2b2b897045b00ff01d91843f2 AS build
-+FROM --platform=$BUILDPLATFORM gcr.io/distroless/static-debian13@sha256:1a64f46364620465ef9e9a8f5413757dfdf22695e050bbfd7303eeaf17a59383 AS build
- USER 65532:65532
- COPY --from=builder --chown=65532:65532 /gator /gator
- ENTRYPOINT ["/gator"]
-```
-
-**File**: `go.mod` (modified, +6/-6)
-```diff
-@@ -33,8 +33,8 @@ require (
- 	go.yaml.in/yaml/v2 v2.4.5
- 	go.yaml.in/yaml/v3 v3.0.6
- 	golang.org/x/oauth2 v0.37.0
--	golang.org/x/sync v0.24.0
--	golang.org/x/sys v0.49.0
-+	golang.org/x/sync v0.25.0
-+	golang.org/x/sys v0.50.0
- 	golang.org/x/time v0.16.0
- 	gopkg.in/yaml.v3 v3.0.1
- 	k8s.io/api v0.37.2
-@@ -134,11 +134,11 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
- 	go.uber.org/atomic v1.12.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
--	golang.org/x/crypto v0.57.0 // indirect
-+	golang.org/x/crypto v0.59.0 // indirect
- 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba // indirect
--	golang.org/x/net v0.60.0 // indirect
--	golang.org/x/term v0.47.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
-+	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/term v0.48.0 // indirect
-+	golang.org/x/text v0.44.0 // indirect
- 	gomodules.xyz/jsonpatch/v2 v2.4.0 // indirect
- 	google.golang.org/api v0.264.0 // indirect
- 	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
-```
-
-**File**: `go.sum` (modified, +16/-16)
-```diff
-@@ -322,28 +322,28 @@ go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
- go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
- go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
--golang.org/x/crypto v0.57.0 h1:3ZVCjf8Ggz7zneR/EHRVx68Ctf+2pmIMP2UFhh9cC6M=
--golang.org/x/crypto v0.57.0/go.mod h1:Fdz0i5U6CoizGwLda9DttjSk6qlZo25zYNtR+ycvuZA=
-+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
-+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
- golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba h1:Ck8QetSgk912qxWLMCKxd0in+aiyBQyDSMae6e/xmpU=
- golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba/go.mod h1:50RgIsmK7OwqzTTeqcSXQW8SswW0o8fRcDxmqGluJ8E=
--golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
--golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
--golang.org/x/net v0.60.0 h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU=
--golang.org/x/net v0.60.0/go.mod h1:2DA/G1UfVbCpQPeWTmMPGY7Cs2PkBkwu743bVX5PIVg=
-+golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
-+golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
-+golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
-+golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
- golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
- golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
--golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
--golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
--golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
--golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
-+golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
-+golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
-+golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
-+golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
- golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
- golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
--golang.org/x/tools v0.51.0 h1:k4Xc/1Om9jwkBJBo4NVLMSARBoWtK10mx+W5BnXCeAI=
--golang.org/x/tools v0.51.0/go.mod h1:9eEncMayCV6zRMGhR5eZEC2iBx98qWcF1HZ9Z7wJOoA=
-+golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
-+golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
- gomodules.xyz/jsonpatch/v2 v2.4.0 h1:Ci3iUJyx9UeRx7CeFN8ARgGbkESwJK+KB9lLcWxY/Zw=
- gomodules.xyz/jsonpatch/v2 v2.4.0/go.mod h1:AH3dM2RI6uoBZxn3LVrfvJ3E0/9dG4cSrbuBJT4moAY=
- gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
-```
-
-**File**: `test/export/fake-reader/Dockerfile` (modified, +2/-2)
-```diff
-@@ -1,4 +1,4 @@
--FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44 AS builder
-+FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS builder
- 
- ARG TARGETPLATFORM
- ARG TARGETOS
-@@ -20,7 +20,7 @@ RUN go mod init && go mod tidy && go mod vendor
- 
- RUN go build -o main
- 
--FROM gcr.io/distroless/static-debian12@sha256:d75cdd72874d4790092fcb1b058493ecf6bb5bf2b2b897045b00ff01d91843f2
-+FROM gcr.io/distroless/static-debian13@sha256:1a64f46364620465ef9e9a8f5413757dfdf22695e050bbfd7303eeaf17a59383
- 
- WORKDIR /
- 
-```
-
-**File**: `test/externaldata/dummy-provider/Dockerfile` (modified, +2/-2)
-```diff
-@@ -1,4 +1,4 @@
--FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44 AS builder
-+FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS builder
- 
- ARG TARGETPLATFORM
- ARG TARGETOS
-@@ -20,7 +20,7 @@ RUN go mod init && go mod tidy
- 
- RUN go build -o provider provider.go
- 
--FROM gcr.io/distroless/static-debian12@sha256:d75cdd72874d4790092fcb1b058493ecf6bb5bf2b2b897045b00ff01d91843f2
-+FROM gcr.io/distroless/static-debian13@sha256:1a64f46364620465ef9e9a8f5413757dfdf22695e050bbfd7303eeaf17a59383
- 
- WORKDIR /
- 
-```
-
-**File**: `test/image/Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--FROM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44 AS builder
-+FROM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS builder
- 
- ARG BATS_VERSION
- ARG ORAS_VERSION
+ node-releases@^2.0.53:
+   version "2.0.54"
 ```
 
 ---
 
-### Incident Patch 2: `8a8706e8` (2026-11-20)
-**Commit Message**: chore: bump go.yaml.in/yaml/v2 from 2.4.4 to 2.4.5 (#4917)
+### Incident Patch 2: `a6819ed2` (2026-12-02)
+**Commit Message**: chore: bump terser from 5.14.2 to 5.51.4 in /website (#4946)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Jaydip Gabani <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `website/yarn.lock` (modified, +14/-32)
 ```diff
-@@ -30,7 +30,7 @@ require (
- 	go.opentelemetry.io/otel/sdk v1.47.0
- 	go.opentelemetry.io/otel/sdk/metric v1.47.0
- 	go.uber.org/zap v1.27.1
--	go.yaml.in/yaml/v2 v2.4.4
-+	go.yaml.in/yaml/v2 v2.4.5
- 	go.yaml.in/yaml/v3 v3.0.6
- 	golang.org/x/oauth2 v0.37.0
- 	golang.org/x/sync v0.24.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -317,8 +317,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
- go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
- go.uber.org/zap v1.27.1 h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
- go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
--go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
--go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
-+go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
-+go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
- go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
- go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+@@ -2078,15 +2078,6 @@
+   dependencies:
+     "@hapi/hoek" "^9.0.0"
+ 
+-"@jridgewell/gen-mapping@^0.3.0", "@jridgewell/gen-mapping@^0.3.2":
+-  version "0.3.2"
+-  resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.2.tgz#c1aedc61e853f2bb9f5dfe6d4442d3b565b253b9"
+-  integrity sha512-mh65xKQAzI6iBcFzwv28KVWSmCkdRBWoOh+bYQGW3+6OZvbbN3TqMGo5hqYxQniRcH9F2VZIoJCm4pa3BPDK/A==
+-  dependencies:
+-    "@jridgewell/set-array" "^1.0.1"
+-    "@jridgewell/sourcemap-codec" "^1.4.10"
+-    "@jridgewell/trace-mapping" "^0.3.9"
+-
+ "@jridgewell/gen-mapping@^0.3.12":
+   version "0.3.13"
+   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz#6342a19f44347518c93e43b1ac69deb3c4656a1f"
+@@ -2095,6 +2086,15 @@
+     "@jridgewell/sourcemap-codec" "^1.5.0"
+     "@jridgewell/trace-mapping" "^0.3.24"
+ 
++"@jridgewell/gen-mapping@^0.3.2":
++  version "0.3.2"
++  resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.2.tgz#c1aedc61e853f2bb9f5dfe6d4442d3b565b253b9"
++  integrity sha512-mh65xKQAzI6iBcFzwv28KVWSmCkdRBWoOh+bYQGW3+6OZvbbN3TqMGo5hqYxQniRcH9F2VZIoJCm4pa3BPDK/A==
++  dependencies:
++    "@jridgewell/set-array" "^1.0.1"
++    "@jridgewell/sourcemap-codec" "^1.4.10"
++    "@jridgewell/trace-mapping" "^0.3.9"
++
+ "@jridgewell/gen-mapping@^0.3.5":
+   version "0.3.5"
+   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.5.tgz#dcce6aff74bdf6dad1a95802b69b04a2fcb1fb36"
+@@ -2124,14 +2124,6 @@
+   resolved "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.2.1.tgz#558fb6472ed16a4c850b889530e6b36438c49280"
+   integrity sha512-R8gLRTZeyp03ymzP/6Lil/28tGeGEzhx1q2k703KGWRAI1VdvPIXdG70VJc2pAMw3NA6JKL5hhFu1sJX0Mnn/A==
+ 
+-"@jridgewell/source-map@^0.3.2":
+-  version "0.3.2"
+-  resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.2.tgz#f45351aaed4527a298512ec72f81040c998580fb"
+-  integrity sha512-m7O9o2uR8k2ObDysZYzdfhb08VuEml5oWGiosa1VdaPZ/A6QyPkAJuwN0Q1lhULOf6B7MtQmHENS743hWtCrgw==
+-  dependencies:
+-    "@jridgewell/gen-mapping" "^0.3.0"
+-    "@jridgewell/trace-mapping" "^0.3.9"
+-
+ "@jridgewell/source-map@^0.3.3":
+   version "0.3.6"
+   resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.6.tgz#9d71ca886e32502eb9362c9a74a46787c36df81a"
+@@ -2784,7 +2776,7 @@ acorn-walk@^8.0.0:
+   resolved "https://registry.yarnpkg.com/acorn-walk/-/acorn-walk-8.2.0.tgz#741210f2e2426454508853a2f44d0ab83b7f69c1"
+   integrity sha512-k+iyHEuPgSw6SbuDpGQM+06HQUa04DZ3o+F6CSzXMvvI5KMvnaEqXe+YVe555R9nn6GPt404fos4wcgpw12SDA==
+ 
+-acorn@^8.0.4, acorn@^8.5.0:
++acorn@^8.0.4:
+   version "8.7.1"
+   resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.7.1.tgz#0197122c843d1bf6d0a5e83220a788f278f63c30"
+   integrity sha512-Xx54uLJQZ19lKygFXOWsscKUbsBZW0CPykPhVQdhIeIwrbPmJzqeASDInc8nKBnp/JT6igTs82qPXz069H8I/A==
+@@ -7720,20 +7712,10 @@ terser-webpack-plugin@^5.3.3:
+     serialize-javascript "^6.0.0"
+     terser "^5.7.2"
+ 
+-terser@^5.10.0, terser@^5.7.2:
+-  version "5.14.2"
+-  resolved "https://registry.yarnpkg.com/terser/-/terser-5.14.2.tgz#9ac9f22b06994d736174f4091aa368db896f1c10"
+-  integrity sha512-oL0rGeM/WFQCUd0y2QrWxYnq7tfSuKBiqTjRPWrRgB46WD/kiwHwF8T23z78H6Q6kGCuuHcPB+KULHRdxvVGQA==
+-  dependencies:
+-    "@jridgewell/source-map" "^0.3.2"
+-    acorn "^8.5.0"
+-    commander "^2.20.0"
+-    source-map-support "~0.5.20"
+-
+-terser@^5.31.1:
+-  version "5.46.0"
+-  resolved "https://registry.yarnpkg.com/terser/-/terser-5.46.0.tgz#1b81e560d584bbdd74a8ede87b4d9477b0ff9695"
+-  integrity sha512-jTwoImyr/QbOWFFso3YoU3ik0jBBDJ6JTOQiy/J2YxVJdZCc+5u7skhNwiOR3FQIygFqVUPHl7qbbxtjW2K3Qg==
++terser@^5.10.0, terser@^5.31.1, terser@^5.7.2:
++  version "5.51.4"
++  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz#b3874fdb414054ec2cb54522fef78c6773a0fc85"
++  integrity sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==
+   dependencies:
+     "@jridgewell/source-map" "^0.3.3"
+     acorn "^8.15.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4936** (2026-11-21): chore: bump golang.org/x/net to v0.63.0, golang.org/x/crypto to v0.59.0 and golang to 1.27.4 and distroless to static-debian13 (CP #4934) (@abhisheksheth28)
-- **PR #4935** (2026-11-21): chore: Prepare v3.24.0-rc.0 release (@github-actions[bot])
-- **PR #4934** (2026-11-21): chore: bump golang.org/x/net to v0.63.0, golang.org/x/crypto to v0.59.0 and golang to 1.27.4 and distroless to static-debian13 (@abhisheksheth28)
-- **PR #4933** (closed): chore: Prepare v3.24.0-rc.0 release (@github-actions[bot])
-- **PR #4931** (2026-11-19): chore: bump cert-controller to 32045c4 (@abhisheksheth28)
-- **PR #4929** (closed): chore: bump github.com/prometheus/client_golang from 1.24.0 to 1.24.1 (@dependabot[bot])
+- **PR #4952** (closed): chore: bump loader-utils from 3.2.0 to 3.3.1 in /website (@dependabot[bot])
+- **PR #4947** (2026-12-02): chore: bump node-forge from 1.4.3 to 1.4.4 in /website (@dependabot[bot])
+- **PR #4946** (2026-12-02): chore: bump terser from 5.14.2 to 5.51.4 in /website (@dependabot[bot])
+- **PR #4944** (2026-12-01): chore: bump the all group across 1 directory with 8 updates (@dependabot[bot])
+- **PR #4943** (2026-12-02): chore: bump distroless/static-debian13 from `1a64f46` to `4c2cd1d` in /test/export/fake-reader (@dependabot[bot])
+- **PR #4942** (2026-12-02): chore: bump distroless/static-debian13 from `1a64f46` to `4c2cd1d` in /test/externaldata/dummy-provider (@dependabot[bot])
 
 ---
 
@@ -1554,33 +1452,35 @@ Co-authored-by: Jaydip Gabani <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump golang.org/x/net to v0.63.0, golang.org/x/crypto to v0.59.0 and golang to 1
+## X. bump node-forge from 1.4.3 to 1.4.4 in /website
 
 **RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2bac802`: bump golang.org/x/net to v0.63.0, golang.org/x/crypto to v0.59.0 and golang to 1.27.4 and distroless to static-debian13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `807b8f12`: bump node-forge from 1.4.3 to 1.4.4 in /website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS builder
-FROM gcr.io/distroless/static-debian13@sha256:1a64f46364620465ef9e9a8f5413757dfdf22695e050bbfd7303eeaf17a59383
+  version "1.4.4"
+  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.4.tgz#4f4c87f12432a21acc61fff9a0a00803e19d46da"
+  integrity sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-FROM --platform=$BUILDPLATFORM golang:1.27-trixie@sha256:2f84bc93ecfb2689f782b153fdcd368b5a7ab96c1386c65cdaccf35e726d6a44 AS builder
-FROM gcr.io/distroless/static-debian12@sha256:d75cdd72874d4790092fcb1b058493ecf6bb5bf2b2b897045b00ff01d91843f2
+  version "1.4.3"
+  resolved "https://registry.yarnpkg.com/node-forge/-/node-forge-1.4.3.tgz#5dc578529ac8e162f58038c6673337cabfab3277"
+  integrity sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2bac802` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `807b8f12` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

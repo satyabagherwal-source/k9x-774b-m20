@@ -15259,3 +15259,7 @@
 | `CYCLE-20261202-XEUL` | `2026-12-02T05:33:47.757Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11710` | Yes (`9bbd09e0...`) |
 | `CYCLE-20261202-XOCD` | `2026-12-02T05:34:00.061Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11711` | Yes (`2237d88a...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T05:34:32.744Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-918FF851` [Domain H] | Yes (`2a011520...`) |
+| `CYCLE-20261202-ALE8` | `2026-12-02T05:44:02.768Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`b777f684...`) |
+| `CYCLE-20261202-AQM6` | `2026-12-02T05:44:09.534Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11712` | Yes (`c3f0dcce...`) |
+| `CYCLE-20261202-ASUO` | `2026-12-02T05:44:12.432Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11713` | Yes (`9b56e5ae...`) |
+| `CYCLE-20261202-AWQM` | `2026-12-02T05:44:17.470Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11714` | Yes (`06379e5d...`) |

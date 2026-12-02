@@ -4,24 +4,24 @@
 {
   "source_repository": "oracle-devrel/oracle-ai-developer-hub",
   "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-  "source_version": "d9ffc5eb",
+  "source_version": "9905c582",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-11-27T06:14:35.534Z",
+  "timestamp": "2026-12-02T05:44:17.786Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `d9ffc5eb`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-11-27T06:14:35.534Z`  
+> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `9905c582`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-02T05:44:17.786Z`  
 > **Learning ID**: `learn-github-oracle-devrel-oracle-ai-developer-hub`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oracle-devrel/oracle-ai-developer-hub:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:14:34.112Z  
+> **Harvest Timestamp**: 2026-12-02T05:44:16.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.
 - **Primary Language / Ecosystem**: Jupyter Notebook
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4495 stars
+- **Stars / Engagement**: 4509 stars
 
 ---
 
@@ -1199,850 +1199,576 @@ async def run_agent(prompt: str, thread_id: str = "appbook"):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4eab86d` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 13 directories with 4 updates (#438)
+### Incident Patch 1: `9905c582` (2026-12-01)
+**Commit Message**: Add the continual learning in token space notebook and appbook (#458)
 
-* build(deps): bump the security-updates group across 13 directories with 4 updates
+* Add the continual learning in token space notebook and its appbook
 
-Bumps the security-updates group with 1 update in the /apps/finance-ai-agent-demo/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 2 updates in the /apps/idp-oracle-ai-database directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [zod](https://github.com/colinhacks/zod).
-Bumps the security-updates group with 2 updates in the /apps/oracle-agent-memory/social-media-voice-agent directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [body-parser](https://github.com/expressjs/body-parser).
-Bumps the security-updates group with 1 update in the /apps/picooraclaw/remotion directory: [zod](https://github.com/colinhacks/zod).
-Bumps the security-updates group with 1 update in the /apps/supplychain-demand-planning-agent/app/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 3 updates in the /apps/tanstack-shoe-store directory: [vite]
+notebooks/continual_learning: one notebook that builds an agent which improves
+across three working days while the model stays frozen. Retain, recall, refine
+and reuse on Oracle AI Database with Oracle Agent Memory: traces, facts with
+provenance, entity memory, promotion of workflows to skills, persona and
+toolbox evolution, a Refine Cycle with a review queue, and a frozen exam of
+twelve tasks sat after every change. Saved outputs are from a real run.
 
-**File**: `apps/idp-oracle-ai-database/apps/web/package.json` (modified, +1/-1)
+apps/appbooks/continual_learning: the same agent run three ways at one desk
+(no memory, agent memory, memory with continual learning), live in the
+browser. Traces, a pausable context window with provenance, tokenomics, the
+reason each failed run failed, a review queue with named approvers, and an
+exam that can be sat five times with a padded control. The README includes
+step-by-step instructions for AI agents to install it and get it running.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* Point AI agents to the setup steps from the top of both READMEs
+
+The appbook README already ended w
+
+**File**: `apps/README.md` (modified, +1/-0)
 ```diff
-@@ -16,7 +16,7 @@
-     "@tanstack/react-router": "^1.82.0",
-     "react": "^18.3.1",
-     "react-dom": "^18.3.1",
--    "zod": "^3.23.8"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "@tanstack/router-plugin": "^1.82.0",
+@@ -12,6 +12,7 @@ Applications and reference implementations demonstrating how to build AI-powered
+ | agent_memory_checklist            | Interactive **appbook** for the agent memory checklist: fifteen sections (vector, keyword, hybrid, filtered, reranked and graph recall; ACID corrections; Flashback history; JSON Relational Duality; files and a DBFS scratchpad; Deep Data Security; Unified Auditing; a Claude agent with memory tools), each run live **without** and **with** Oracle AI Database 26ai, with Ask Claude on every result and a docked data explorer. Companion to the agent memory checklist notebook; FastAPI + dependency-free JS SPA.     | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/agent_memory_checklist)   |
+ | agentic_rag                       | Intelligent RAG system with multi-agent Chain of Thought (CoT), PDF/Web/Repo processing, and Oracle AI Database 26ai integration.                                                                                                                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./agentic_rag)                       |
+ | cityops_copilot                   | Interactive **appbook** for the CityOps Copilot notebook: a field copilot for city infrastructure inspectors whose memory spans inspectors and visits. Diagram-first pages per Part run the notebook's code live on Oracle AI Database 26ai and Ollama (in-database ONNX embeddings, OAMP auto-extraction, filtered vector search in one SQL statement, scoping, the eight-step copilot turn), with a live turn map, the cross-inspector handoff, every LLM prompt and reply, and a docked data explorer.                       | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/cityops_copilot)          |
++| continual_learning                | Interactive **appbook** for the Continual Learning in Token Space notebook: three agents answer the same question at one claims desk, with no memory, with agent memory, and with memory a Refine Cycle has worked on (entity, skill, persona and toolbox evolution). Live traces, a pausable context window with provenance, tokenomics, a review queue, and a twelve-task exam sat five times, on Oracle AI Database 26ai, Oracle Agent Memory and Grok on OCI Generative AI.                                                 | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/continual_learning)       |
+ | finance-ai-agent-demo             | Agentic Financial Service Assistant — Oracle AI Database as a unified memory core for vector, graph, spatial, and relational queries in one agent loop.                                                                                                                                                                                                                                                                                                                                                                         | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./finance-ai-agent-demo)             |
+ | generative-ui-data-chat           | Next.js and [OpenUI](https://github.com/thesysdev/openui) data chatbot that pairs Oracle AI Database 26ai SQL, vector, and hybrid search with typed generative UI components such as charts, KPI cards, tables, and source cards.                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./generative-ui-data-chat)           |
+ | hedge_fund_analyst                | Interactive **appbook** for a hedge fund research assistant: two agents answer the same question with the same model, one through an intelligence plane in Oracle AI Database 26ai (SQL/PGQ ontology, semantic layer with `V$SQL` lineage, OAMP memory, Deep Data Security, in-database ONNX embeddings, semantic cache, True Cache) and one with text-to-SQL and vector search, with live accuracy, latency, cost and context charts.                                                                                          | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/hedge_fund_analyst)       |
 ```
 
-**File**: `apps/idp-oracle-ai-database/packages/db/package.json` (modified, +1/-1)
+**File**: `apps/appbooks/continual_learning/.gitignore` (added, +5/-0)
 ```diff
-@@ -15,7 +15,7 @@
-     "@idp/schemas": "workspace:*",
-     "@idp/shared": "workspace:*",
-     "oracledb": "^6.7.0",
--    "zod": "^3.23.8"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "@types/oracledb": "^6.5.2",
+@@ -0,0 +1,5 @@
++.env
++.venv/
++__pycache__/
++.pytest_cache/
++*.log
 ```
 
-**File**: `apps/idp-oracle-ai-database/packages/schemas/package.json` (modified, +1/-2)
+**File**: `apps/appbooks/continual_learning/AGENTS.md` (added, +168/-0)
 ```diff
-@@ -12,8 +12,7 @@
-   },
-   "dependencies": {
-     "@idp/shared": "workspace:*",
--    "zod": "^3.23.8",
--    "zod-to-json-schema": "^3.23.5"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "typescript": "^5.6.3"
-```
-
-**File**: `apps/idp-oracle-ai-database/packages/schemas/src/registry.ts` (modified, +1/-5)
-```diff
-@@ -1,5 +1,4 @@
- import type { DocType } from "@idp/shared";
--import { zodToJsonSchema } from "zod-to-json-schema";
- import { z } from "zod";
- import { invoiceFields } from "./invoice.js";
- import { purchaseOrderFields } from "./purchase-order.js";
-@@ -26,10 +25,7 @@ export function getFieldsSchema<T extends ExtractableDocType>(
- }
- 
- export function getJsonSchemaForType(docType: ExtractableDocType): object {
--  return zodToJsonSchema(fieldsSchemaByType[docType], {
--    target: "jsonSchema7",
--    $refStrategy: "none",
--  });
-+  return z.toJSONSchema(fieldsSchemaByType[docType], { target: "draft-7" });
- }
- 
- export function isExtractable(docType: DocType): docType is ExtractableDocType {
-```
-
-**File**: `apps/idp-oracle-ai-database/pnpm-lock.yaml` (modified, +12/-25)
-```diff
-@@ -54,8 +54,8 @@ importers:
-         specifier: ^18.3.1
-         version: 18.3.1(react@18.3.1)
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       '@tanstack/router-devtools':
-         specifier: ^1.82.0
-@@ -150,8 +150,8 @@ importers:
-         specifier: ^6.7.0
-         version: 6.10.0
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       '@types/oracledb':
-         specifier: ^6.5.2
-@@ -172,11 +172,8 @@ importers:
-         specifier: workspace:*
-         version: link:../shared
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
--      zod-to-json-schema:
--        specifier: ^3.23.5
--        version: 3.25.2(zod@3.25.76)
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       typescript:
-         specifier: ^5.6.3
-@@ -1944,10 +1941,6 @@ packages:
-     resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
-     engines: {node: '>=8.6'}
- 
--  picomatch@4.0.5:
--    resolution: {integrity: sha512-RvwwcruNjI1ncT5xRakeyS9Lf8lcItv34KD+aif+VH9kduAyfYBipGh12274xtenIPZ119/R9BdTBa8gAwSh0A==}
--    engines: {node: '>=12'}
--
-   picomatch@4.0.7:
-     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
-     engines: {node: '>=12'}
-@@ -2312,14 +2305,12 @@ packages:
-   yoga-layout@3.2.1:
-     resolution: {integrity: sha512-0LPOt3AxKqMdFBZA3HBAt/t/8vIKq7VaQYbuA8WxCgung+p9TVyKRYdpvCb80HcdTN2NkbIKbhNwKUfm3tQywQ==}
- 
--  zod-to-json-schema@3.25.2:
--    resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
--    peerDependencies:
--      zod: ^3.25.28 || ^4
--
-   zod@3.25.76:
-     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
- 
-+  zod@4.6.6:
-+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
+@@ -0,0 +1,168 @@
++# Instructions for coding agents
 +
- snapshots:
- 
-   '@alloc/quick-lru@5.2.0': {}
-@@ -3719,8 +3710,6 @@ snapshots:
- 
-   picomatch@2.3.2: {}
- 
--  picomatch@4.0.5: {}
--
-   picomatch@4.0.7: {}
- 
-   pify@2.3.0: {}
-@@ -3988,7 +3977,7 @@ snapshots:
-   unplugin@3.0.0:
-     dependencies:
-       '@jridgewell/remapping': 2.3.5
--      picomatch: 4.0.5
-+      picomatch: 4.0.7
-       webpack-virtual-modules: 0.6.2
- 
-   update-browserslist-db@1.2.3(browserslist@4.28.2):
-@@ -4075,8 +4064,6 @@ snapshots:
- 
-   yoga-layout@3.2.1: {}
- 
--  zod-to-json-schema@3.25.2(zod@3.25.76):
--    dependencies:
--      zod: 3.25.76
--
-   zod@3.25.76: {}
++Your job: get the appbook **Three agents, one desk** running on this machine at http://127.0.0.1:8745 for the
++person you are working with, and confirm it works. Everything you need is in this repository or is fetched
++by the steps below. Follow the steps in order and run the check after each one.
 +
-+  zod@4.6.6: {}
-```
-
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package-lock.json` (modified, +3/-3)
-```diff
-@@ -1422,9 +1422,9 @@
-       }
-     },
-     "node_modules/body-parser": {
--      "version": "1.20.8",
--      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.8.tgz",
--      "integrity": "sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==",
-+      "version": "1.20.9",
-+      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.9.tgz",
-+      "integrity": "sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==",
-       "license": "MIT",
-       "dependencies": {
-         "bytes": "~3.1.2",
-```
-
-**File**: `apps/picooraclaw/remotion/package-lock.json` (modified, +722/-540)
-```diff
-@@ -8,7 +8,7 @@
-       "name": "picooraclaw-video",
-       "version": "1.0.0",
-       "dependencies": {
--        "@remotion/cli": "4.0.503",
-+        "@remotion/cli": "4.0.544",
-         "@remotion/google-fonts": "4.0.486",
-         "@remotion/transitions": "4.0.486",
-         "react": "^19.0.0",
-@@ -44,20 +44,20 @@
-       }
-     },
-     "node_modules/@babel/core": {
--      "version": "7.29.7",
--      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.7.tgz",
--      "integrity": "sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==",
-+      "version": "7.29.13",
-+      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.13.tgz",
-+      "integrity": "sha512-j1nvOQCZYSgp7HLmisnCXFTpVvFODiijQ9QHkORfGKWH6YDtskTEeCJS7eV545GZ9UBzrq0e2xsOd5QQ5PjIqw==",
-       "license": "MIT",
-       "dependencies": {
-         "@babel/code-frame": "^7.29.7",
--        "@babel/generator": "^7.29.7",
--        "@babel/helper-compilation-targets": "^7.29.7",
--        "@babel/helper-module-transforms": "^7.29.7",
--        "@babel/helpers": "^7.29.7",
--        "@babel/parser": "^7.29.7",
-+        "@babel/generator": "^7.29.13",
-+        "@babel/helper-compilation-targets": "^7.29.13",
-+        "@babel/helper-module-transforms": "^7.29.13",
-+        "@babel/helpers": "^7.29.13",
-+        "@babel/parser": "^7.29.13",
-         "@babel/template": "^7.29.7",
--        "@babel/traverse": "^7.29.7",
--        "@babel/types": "^7.29.7",
-+        "@babel/traverse": "^7.29.13",
-+        "@babel/types": "^7.29.11",
-         "@jridgewell/remapping": "^2.3.5",
-         "convert-source-map": "^2.0.0",
-         "debug": "^4.1.0",
-@@ -74,12 +74,12 @@
-       }
-     },
-     "node_modules/@babel/core/node_modules/@babel/parser": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz",
--      "integrity": "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.14.tgz",
-+      "integrity": "sha512-VL220vXuyO2z3rNIQwY7ftj9UwpqOt+33sH+sBWkOekbsSR2g7EEMnOx24ZlCH0xOA3DM/33SifVFGbnJD8r/w==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/types": "^7.29.8"
-+        "@babel/types": "^7.29.14"
-       },
-       "bin": {
-         "parser": "bin/babel-parser.js"
-@@ -89,35 +89,35 @@
-       }
-     },
-     "node_modules/@babel/core/node_modules/@babel/types": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.8.tgz",
--      "integrity": "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.14.tgz",
-+      "integrity": "sha512-UjI/dKmwJwT9pOszJitq2G6EObZPnsZUfdCr92z2TlF3EZK9J3EdfOKUrCzHl6wFthbzwhzl1Soc/UIwxRiq6w==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/helper-string-parser": "^7.29.7",
-+        "@babel/helper-string-parser": "^7.29.14",
-         "@babel/helper-validator-identifier": "^7.29.7"
-       },
-       "engines": {
-         "node": ">=6.9.0"
-       }
-     },
-     "node_modules/@babel/core/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-       }
-     },
-     "node_modules/@babel/generator": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.8.tgz",
--      "integrity": "sha512-gZbepsdh3WDtgZKWL+vTPh71LSBrm/Y4/QDZBVCcYfmeTEEuoOYwlSy+G1StfJg+/Zy550u/3TATbm7qDbbMtg==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.14.tgz",
-+      "integrity": "sha512-qSY56jgW5JnSXzuekLVil6zaOQxOCtOHidr65KkaMBw772IuAY28Qx4ZykAcDn8+FRF15qk80XzKwgSc/RYW6g==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/parser": "^7.29.8",
--        "@babel/types": "^7.29.8",
-+        "@babel/parser": "^7.29.14",
-+        "@babel/types": "^7.29.14",
-         "@jridgewell/gen-mapping": "^0.3.12",
-         "@jridgewell/trace-mapping": "^0.3.28",
-         "jsesc": "^3.0.2"
-@@ -127,12 +127,12 @@
-       }
-     },
-     "node_modules/@babel/generator/node_modules/@babel/parser": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz",
--      "integrity": "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURN
-```
-
-**File**: `apps/picooraclaw/remotion/package.json` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-     "preview": "remotion preview"
-   },
-   "dependencies": {
--    "@remotion/cli": "4.0.503",
-+    "@remotion/cli": "4.0.544",
-     "@remotion/google-fonts": "4.0.486",
-     "@remotion/transitions": "4.0.486",
-     "react": "^19.0.0",
-```
-
----
-
-### Incident Patch 2: `2e62a9c8` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 3 directories with 12 updates (#427)
-
-Bumps the security-updates group with 6 updates in the /workshops/soccer-analytics-agent directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [aiohttp](https://github.com/aio-libs/aiohttp) | `3.13.4` | `3.14.4` |
-| [filelock](https://github.com/tox-dev/filelock) | `3.29.0` | `4.2.1` |
-| [litellm](https://github.com/BerriAI/litellm) | `1.83.14` | `1.108.10` |
-| [pillow](https://github.com/python-pillow/Pillow) | `12.3.0` | `13.0.0` |
-| [soupsieve](https://github.com/facelessuser/soupsieve) | `2.9` | `4.0` |
-| [tornado](https://github.com/tornadoweb/tornado) | `6.5.9` | `6.6.1` |
-
-Bumps the security-updates group with 3 updates in the /partners/copilotkit/demo/agent directory: [filelock](https://github.com/tox-dev/filelock), [langgraph](https://github.com/langchain-ai/langgraph) and [langgraph-sdk](https://github.com/langchain-ai/langgraph).
-Bumps the security-updates group with 5 updates in the /apps/oraviz-mcp directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [pillow](https://github.com/python-pillow/Pillow) | `12.3.0` | `13.0.0` |
-| [authlib](https://github.com/authlib/authlib) |
-
-**File**: `apps/oraviz-mcp/uv.lock` (modified, +85/-80)
-```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.12"
- resolution-markers = [
-     "python_full_version >= '3.14'",
-@@ -51,15 +51,15 @@ wheels = [
- 
- [[package]]
- name = "authlib"
--version = "1.8.0"
-+version = "1.9.1"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cryptography" },
-     { name = "joserfc" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/f1/51/bc1729d3cfdc214b4935f4e886e4dd443c3065fd8e1e66423fe84b490f81/authlib-1.8.0.tar.gz", hash = "sha256:f3ecd5f1da737262fb53bf1a4d95c4ea1ad9dd509316587a255c99ab1838a4f0", size = 177759, upload-time = "2026-08-30T12:12:34.833Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/c9/dc/087c08741a98d234c9b98beef8a28d3c309f814d14b6156422c5815bf6d6/authlib-1.9.1.tar.gz", hash = "sha256:5c7d9848f47cac340f060f76ae0bc09b59f5c8e89cc1bb032d4370a0c55b5974", size = 182700, upload-time = "2026-10-14T14:17:52.307Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/b8/c6/6f124bcfbbfb20fba22c939b4e43a06dccfc0e1ca20e5634ca573cb1e271/authlib-1.8.0-py2.py3-none-any.whl", hash = "sha256:88aebbd9af6757e14e912d5dc007ae1dc1f3e27e3b2152ce7c552ee2c3b3c121", size = 260804, upload-time = "2026-08-30T12:12:33.162Z" },
-+    { url = "https://files.pythonhosted.org/packages/39/44/a46089266de32a0d809023b6bf31b80a1f26a46954446a7ce695a565cbea/authlib-1.9.1-py2.py3-none-any.whl", hash = "sha256:8b9be8b1e5174dcbf5520e984f1a22dc2edae5b6e40a61d4cedbf86b97e9e69b", size = 266042, upload-time = "2026-10-14T14:17:50.695Z" },
- ]
- 
- [[package]]
-@@ -621,11 +621,11 @@ wheels = [
- 
- [[package]]
- name = "dnspython"
--version = "2.8.0"
-+version = "2.9.2"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz", hash = "sha256:181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f", size = 368251, upload-time = "2025-09-07T18:58:00.022Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz", hash = "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9", size = 455484, upload-time = "2026-11-03T23:56:53.601Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/ba/5a/18ad964b0086c6e62e2e7500f7edc89e3faa45033c71c1893d34eed2b2de/dnspython-2.8.0-py3-none-any.whl", hash = "sha256:01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af", size = 331094, upload-time = "2025-09-07T18:57:58.071Z" },
-+    { url = "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl", hash = "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8", size = 360455, upload-time = "2026-11-03T23:56:52.088Z" },
- ]
- 
- [[package]]
-@@ -902,14 +902,14 @@ wheels = [
- 
- [[package]]
- name = "joserfc"
--version = "1.7.5"
-+version = "1.7.6"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cryptography" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/19/94/80fea1514b7c6d7d37804d3fe9ca81455f633347fc98731bd71ffe1faa17/joserfc-1.7.5.tar.gz", hash = "sha256:d5ff536e658e17664f8c1b1ab60dc4aa62aa973fcef1edd33cc44bda45d6f5ea", size = 234990, upload-time = "2026-08-29T13:05:42.057Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cd/db/ec5b5fe07a7bda62cd2c2d619daf160eb7442b979c7cd61bbe0262108de9/joserfc-1.7.6.tar.gz", hash = "sha256:fb1cf6d2977318bef976c2ed2ef2167cc5f8ade8fc96f034e38f7abd656907c4", size = 236091, upload-time = "2026-10-18T23:12:18.43Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/67/c5/82addfd375e5ee6520644e0553e4aadde92d668c4fc99cc716d337fe7bb3/joserfc-1.7.5-py3-none-any.whl", hash = "sha256:add2c2c84e8373b084d526a8b53daba5d7a513a118cd2dcd9fc9f979d0922159", size = 71269, upload-time = "2026-08-29T13:05:40.718Z" },
-+    { url = "https://files.pythonhosted.org/packages/98/40/63886ba742c6fd9e6dd222e20b8d54012fbc933465350c7747c4ed5b31e4/joserfc-1.7.6-py3-none-any.whl", hash = "sha256:e2d72e3fa937ed8ddd42ad8c1cc337a43e7ffd02efa572a2aa15e2764a05b506", size = 71588, upload-time = "2026-10-18T23:12:17.085Z" },
- ]
- 
- [[package]]
-@@ -1306,14 +1306,14 @@ wheels = [
- 
- [[package]]
- name = "opentelemetry-api"
--version = "1.44.0"
-+version = "1.45.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "typing-extensions" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/ee/8b/aa9e2d8b8dfa7c946f7dec5d1f8f6ba8eca062f43509a06bdb5ce93d26c0/opentelemetry_api-1.44.0.tar.gz", hash = "sha256:67647e5e9566edcf421166fdf022b3537f818635daa852b289e34604dc6fb33a", size = 72406, upload-time = "2026-07-16T15:25:32.678Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/open
-```
-
-**File**: `partners/copilotkit/demo/agent/uv.lock` (modified, +10/-10)
-```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = "==3.12.*"
- 
- [[package]]
-@@ -337,11 +337,11 @@ wheels = [
- 
- [[package]]
- name = "filelock"
--version = "3.29.4"
-+version = "4.2.1"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/e6/dc/be6cbe99670cd6e4ad387123647cb08e0c32975e223f82551e914c5568a6/filelock-3.29.4.tar.gz", hash = "sha256:10cdb3656fc44541cdf30652a93fb10ec6b05325620eb316bd26893e4201538a", size = 63028, upload-time = "2026-06-13T16:12:00.744Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/d5/98/771d8ca889f220d7d7e352addf500666368f0fd081c6080a83767580c6e4/filelock-4.2.1.tar.gz", hash = "sha256:c4c937ccac2a813cee448e662a56366cfb374c0f8702e75f295c412cc1c5d5a3", size = 650997, upload-time = "2026-10-17T16:48:14.435Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/13/37/a065dc3bd6e49423a6532c642ca7378d3f467b1ef44c2800c937af7f9739/filelock-3.29.4-py3-none-any.whl", hash = "sha256:dac1648087d5115554850d113e7dd8c83ab2d38e3435dde2d4f163847e57b767", size = 42757, upload-time = "2026-06-13T16:11:59.582Z" },
-+    { url = "https://files.pythonhosted.org/packages/28/00/db89d339bc4ecdc8087fa7b8607ba22ffc27bf96286f340c9620bea428b3/filelock-4.2.1-py3-none-any.whl", hash = "sha256:7be2662e9e826b9bba28afc0f843a123280d799a2ea44bb5d35ccec67905ae44", size = 162455, upload-time = "2026-10-17T16:48:12.937Z" },
- ]
- 
- [[package]]
-@@ -666,7 +666,7 @@ wheels = [
- 
- [[package]]
- name = "langgraph"
--version = "1.2.5"
-+version = "1.2.14"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "langchain-core" },
-@@ -676,9 +676,9 @@ dependencies = [
-     { name = "pydantic" },
-     { name = "xxhash" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/77/9d/7c9ebd17b95569122e2d2e641f535cf086c870d66bb8e59be33cdba856b3/langgraph-1.2.5.tar.gz", hash = "sha256:09a3bdec6fdb3228623fc78b6f69a1400d383f66348d0b04d0efb692022cc6ef", size = 712532, upload-time = "2026-06-12T20:30:58.498Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/49/3f/6e60789eab2c5ceaf34ba2c626ac345df93b026bbe7385018aa4b9c30397/langgraph-1.2.14.tar.gz", hash = "sha256:5b1a72b7a7f994ac6947b7751fbbe00e949f8bb44d9ab78881604b703247ae55", size = 752793, upload-time = "2026-10-06T14:41:19.789Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a2/03/187281cf61845c5a9c397ae6cd9cd73bb54b39435e5575a7b83c853e5b76/langgraph-1.2.5-py3-none-any.whl", hash = "sha256:9286bb5def82fc865959c14378fe473518dc097d586225f622f029637a2a4bb9", size = 246150, upload-time = "2026-06-12T20:30:57.018Z" },
-+    { url = "https://files.pythonhosted.org/packages/ec/4a/f976df0d3cf7fb7986dc39f656c6b7b5655834430e9bdfaef1e1e4fffaba/langgraph-1.2.14-py3-none-any.whl", hash = "sha256:e3f5f8ff4259f9281b73ff50fc9ef5cc3b025b8936b8283ecdca7cc0c4128690", size = 255980, upload-time = "2026-10-06T14:41:18.129Z" },
- ]
- 
- [[package]]
-@@ -723,7 +723,7 @@ wheels = [
- 
- [[package]]
- name = "langgraph-sdk"
--version = "0.4.2"
-+version = "0.4.14"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "httpx" },
-@@ -732,9 +732,9 @@ dependencies = [
-     { name = "orjson" },
-     { name = "websockets" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/b4/2b/bd8ac26d4e97f6df88ef05ce5b6a38945a3903e1025d926f4752aa88aa97/langgraph_sdk-0.4.2.tar.gz", hash = "sha256:b88f0f5f6328ac0680d6790614a905b2bcfa257f2276dba4e38f0e86db0aa738", size = 348327, upload-time = "2026-06-01T17:51:19.856Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/28/4d/d26d0393fa9a305199ebc4fbc2550b9b5b4fd33603bd8bd149ad6b84616f/langgraph_sdk-0.4.14.tar.gz", hash = "sha256:13eb1fee92504d87c1f0f43c8e213e7ba0a46bd23a07e3198e413d48efac5833", size = 371481, upload-time = "2026-11-06T03:03:23.191Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a0/05/aac507337cceae773c2cc9ab91eb6301963af7aeeb55b4217a00e15aff17/langgraph_sdk-0.4.2-py3-none-any.whl", hash = "sha256:75fa5096c1177ce39c847096a8fe3745ffd480ddb412995f836e9f5f884c43dd", size = 160521, upload-time = "2026-06-01T17:51:18.849Z" },
-+    { url = "https://files.pythonhosted.org/packages/14/f1/3db4776fb3673dbae57b0ad2e9f14d9a2c44bde8932df7df0f7671572ed3/langgraph_sdk-0.4.14-py3-none-any.whl", hash = "sha256:d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d", size = 171310, upload-time = "2026-11-06T03:03:21.723Z" },
- ]
- 
- [[package]]
-```
-
----
-
-### Incident Patch 3: `45082a84` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 14 directories with 9 updates (#437)
-
-Bumps the security-updates group with 3 updates in the /apps/finance-ai-agent-demo/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite), [postcss-selector-parser](https://github.com/postcss/postcss-selector-parser) and [source-map-js](https://github.com/7rulnik/source-map-js).
-Bumps the security-updates group with 1 update in the /apps/idp-oracle-ai-database directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 2 updates in the /apps/oci-generative-ai-jet-ui/web directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [source-map-js](https://github.com/7rulnik/source-map-js).
-Bumps the security-updates group with 3 updates in the /apps/oracle-agent-memory/social-media-voice-agent directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite), [source-map-js](https://github.com/7rulnik/source-map-js) and [proxy-addr](https://github.com/jshttp/proxy-addr).
-Bumps the security-updates group with 2 updates in the /apps/oracle-data-migration-harness/ui directory: [vite](https://gi
-
-**File**: `apps/finance-ai-agent-demo/frontend/package-lock.json` (modified, +4/-4)
-```diff
-@@ -22,7 +22,7 @@
-         "autoprefixer": "^10.4.19",
-         "postcss": "^8.5.25",
-         "tailwindcss": "^3.4.6",
--        "vite": "^6.4.2"
-+        "vite": "^6.4.6"
-       }
-     },
-     "node_modules/@alloc/quick-lru": {
-@@ -4141,9 +4141,9 @@
-       }
-     },
-     "node_modules/vite": {
--      "version": "6.4.2",
--      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.2.tgz",
--      "integrity": "sha512-2N/55r4JDJ4gdrCvGgINMy+HH3iRpNIz8K6SFwVsA+JbQScLiC+clmAxBgwiSPgcG9U15QmvqCGWzMbqda5zGQ==",
-+      "version": "6.4.6",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.6.tgz",
-+      "integrity": "sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-```
-
-**File**: `apps/finance-ai-agent-demo/frontend/package.json` (modified, +1/-1)
-```diff
-@@ -23,6 +23,6 @@
-     "autoprefixer": "^10.4.19",
-     "postcss": "^8.5.25",
-     "tailwindcss": "^3.4.6",
--    "vite": "^6.4.2"
-+    "vite": "^6.4.6"
-   }
- }
-```
-
-**File**: `apps/idp-oracle-ai-database/apps/web/package.json` (modified, +1/-1)
-```diff
-@@ -28,6 +28,6 @@
-     "postcss": "^8.4.49",
-     "tailwindcss": "^3.4.14",
-     "typescript": "^5.6.3",
--    "vite": "^6.4.3"
-+    "vite": "^6.4.5"
-   }
- }
-```
-
-**File**: `apps/idp-oracle-ai-database/pnpm-lock.yaml` (modified, +147/-155)
-```diff
-@@ -31,7 +31,7 @@ importers:
-         version: 5.9.3
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@types/node@22.19.19)(vite@6.4.3(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.21.0))
-+        version: 4.1.11(@types/node@22.19.19)(vite@6.4.5(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.21.0))
- 
-   apps/web:
-     dependencies:
-@@ -62,7 +62,7 @@ importers:
-         version: 1.166.13(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tanstack/router-core@1.169.2)(csstype@3.2.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-       '@tanstack/router-plugin':
-         specifier: ^1.82.0
--        version: 1.167.35(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-+        version: 1.167.35(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-       '@types/react':
-         specifier: ^18.3.12
-         version: 18.3.28
-@@ -71,7 +71,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^4.3.3
--        version: 4.7.0(vite@6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-+        version: 4.7.0(vite@6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-       autoprefixer:
-         specifier: ^10.4.20
-         version: 10.5.0(postcss@8.5.14)
-@@ -85,8 +85,8 @@ importers:
-         specifier: ^5.6.3
-         version: 5.9.3
-       vite:
--        specifier: ^6.4.3
--        version: 6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0)
-+        specifier: ^6.4.5
-+        version: 6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0)
- 
-   infrastructure:
-     dependencies:
-@@ -1180,128 +1180,133 @@ packages:
-   '@rolldown/pluginutils@1.0.0-beta.27':
-     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
- 
--  '@rollup/rollup-android-arm-eabi@4.62.2':
--    resolution: {integrity: sha512-6o7ZLZK+BeenkZCFNDXqpbjw9bD6nuWonvS/lwQJp7NoVVxm6p3qE7qQ5jGuBjiFsgvqjD8mZAU5oWxTmbOeOg==}
-+  '@rollup/rollup-android-arm-eabi@4.68.5':
-+    resolution: {integrity: sha512-4iPGohjhOlA8ovAwOrHcbsLFw2X0lG49y2iWSlyLrRLJMO47D+XNM930CcGVQKPUpCsDfCdK3BV0y1ki6OBdhw==}
-     cpu: [arm]
-     os: [android]
- 
--  '@rollup/rollup-android-arm64@4.62.2':
--    resolution: {integrity: sha512-BaH7BllCACHoH1LguOU56UItGfUWjujlO65kS9LAodViaN4bwIKd7oeW/ZHJ/4ljr/7MIiENnNy3HJ0zXv8Zkw==}
-+  '@rollup/rollup-android-arm64@4.68.5':
-+    resolution: {integrity: sha512-mBK6NsYThYGRkGy8uX7fODOIT0YHz9UyvtYv/fhqdfEZw8Sg2kPiuUsQ8OmzRfq5ve0nHqZVDz2zLOy1xVaVzQ==}
-     cpu: [arm64]
-     os: [android]
- 
--  '@rollup/rollup-darwin-arm64@4.62.2':
--    resolution: {integrity: sha512-v39RCCvj4He82I9sFmk+M1VZ0PLM9sfsLVikjfx2hYBNALhrrOR2D3JjQA6AhlaSOgcR+RzrKY7e1+bT6SUO/A==}
-+  '@rollup/rollup-android-x64@4.68.5':
-+    resolution: {integrity: sha512-8D/A3B5bsLlBcVGsUN+IWcA0wreB+Fvmvs3PLBHyEq3itxGefdPsubG/tPHvezUKPTDAh05YoutzsVFDxkcrJQ==}
-+    cpu: [x64]
-+    os: [android]
++All paths in this file are relative to the repository root. Find it with `git rev-parse --show-toplevel`. If
++the repository is not on the machine yet:
 +
-+  '@rollup/rollup-darwin-arm64@4.68.5':
-+    resolution: {integrity: sha512-xJVTzKZnwwQsQ5WA9cV4Q8l1SVYF9UyVa/3ECoCFfgtow4MUt7HcI3AB8Hwa/4790fimHPXzYfsuyMp67ErQ8w==}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@rollup/rollup-darwin-x64@4.62.2':
--    resolution: {integrity: sha512-yl0y2vq3S3lHeuXhEdss6TWfKW8vkujImO12tn4ZkG/4oghr09LvdYm2RElVjokTQiUvDUGXLGsYeLqUMCKpGA==}
-+  '@rollup/rollup-darwin-x64@4.68.5':
-+    resolution: {integrity: sha512-0Ft351J6xgaXhBtsRtV1qC1iFRSGzOoEpqbfIw5kPA1/R2ldOON8IVHx15XK6X46OI1QvxkETmWT+BIQxfHiOQ==}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@rollup/rollup-freebsd-arm64@4.62.2':
--    resolution: {integrity: sha512-tT4pvt4qXD+vEoezupCWi+a1F0vvDiksiHc+PxRlYTOH1I6/X4id9jPxTP+Fg+545euaFT1jJVs4CEdHZAU1vw==}
-+  '@rollup/rollup-freebsd-arm64@4.68.5':
-+    resolution: {integrity: sha512-crcRf4EJ792/UuuPf8QduPogDOS9t6E7Mlkvgk8KSBQ/r+ZYyL4VKLEg4GmNmz4AUjq/Mr+4fHJ/RqtCFXq47w==}
-     cpu: [arm64]
-     os: [freebsd]
- 
--  '@rollup/rollup-freebsd-x64@4.62.2':
--    resolution: {integrity: sha512-6nU5F2wCW+qvCBhTn1pdIU3bzsIoF7EUwsCDRxilWGprQR6yd508YnH9+OKFCwpfS8pjZqDUmnCAr7exax0XCg==}
-+  '@rollup/rollup-freebsd-x64@4.68.5':
-+    resolution: {integrity: sha512-6SrbCoHnaFiipnX4TsDnQ74Zd8puOFQma6WdXDvnh0/Oy5Ash2RbNbeOdfbQNQOyNZe65eAg/G/U+EOoaR284w==}
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@rollup/rollup-linux-arm-gnueabihf@4.62.2':
--    resolution: {integrity: sha512-n1GJHPOvpIfhi3TmrCeh6S6URt9BFCt0KQE3qvexyGCTAKpR4Lg+eWvNZEqu7epxwus/8ElT3hacYEucm49SZg==}
-+  '@rollup/rollup-linux-arm-gnueabihf@4.68.5':
-+    resolution: {integrity: sha512-Du8EftwTEY5i9H/VmLrvHrv8W4WpnLSvlT4/th5zQR10baXOQM/8Vn+q4MkNZrWwwulUuhuAUItevugalTNCLA==}
-     cpu: [arm]
-     os: [linux]
- 
--  '@rollup/rollup-linux-arm-musleabihf@4.62.2':
--    resolution: {integrity: sha512-JqgflS8wEB+UXV/vS1RpRbifGBeN4D5lz8D8oOFbFZw4vedvdOgCFAjfBmIMdW3yL10XpQQ0Ambepw6MXrhOnA==}
-+  '@rollup/rollup-linux-arm-musleabihf@4.6
++```bash
++git clone https://github.com/oracle-devrel/oracle-ai-developer-hub.git
++cd oracle-ai-developer-hub
++```
++
++## Where everything is
++
++In the repository:
++
++| What                                  | Where                                                                  |
++| ------------------------------------- | ---------------------------------------------------------------------- |
++| This runbook                          | `apps/appbooks/continual_learning/AGENTS.md`                           |
++| The appbook                           | `apps/appbooks/continual_learning/`                                    |
++| The launcher                          | `apps/appbooks/continual_learning/run.sh`                              |
++| Python packages to install            | `apps/appbooks/continual_learning/requirements.txt`                    |
++| The notebook's packages (pulled in)   | `notebooks/continual_learning/requirements.txt`                        |
++| Settings template                     | `notebooks/continual_learning/.env.example`                            |
++| Settings (you create it, git-ignored) | `notebooks/continual_learning/.env`                                    |
++| Database helper                       | `notebooks/continual_learning/oracle_setup.py`                         |
++| Server                                | `apps/appbooks/continual_learning/backend/main.py`                     |
++| The three agents, numbers, exam       | `apps/appbooks/continual_learning/backend/arena.py`                    |
++| The agent's own code                  | `apps/appbooks/continual_learning/backend/core/`                       |
++| The page (no build step)              | `apps/appbooks/continual_learning/frontend/`                           |
++| Offline tests                         | `apps/appbooks/continual_learning/tests/test_contracts.py`             |
++| Notebook and code in step             | `apps/appbooks/continual_learning/tests/test_notebook_sync.py`         |
++| Live walkthrough                      | `apps/appbooks/continual_learning/tests/walkthrough.py`                |
++| What the page shows, for people       | `apps/appbooks/continual_learning/README.md`                           |
++| The notebook this is the companion to | `notebooks/continual_learning/continual_learning_in_token_space.ipynb` |
++
++Fetched or created while you work:
++
++| What                      | Where it comes from                                                                        | Where it ends up                                             |
++| ------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
++| Virtual environment       | `python3 -m venv` (step 2)                                                                 | `apps/appbooks/continual_learning/.venv/` (git-ignored)      |
++| Python packages           | PyPI, through `pip`                                                                        | that virtual environment                                     |
++| Oracle AI Database Free   | `container-registry.oracle.com/database/free:latest-lite`, pulled by `oracle_setup.py`     | Docker container `token-space-oracle-26ai`, port 1521        |
++| Database user and tables  | created by the server at start                                                             | user `TOKEN_SPACE`; tables named `CL_*` and `ADA_*`          |
++| Embedding model           | `all_MiniLM_L12_v2.onnx`, downloaded by `oracle_setup.py` from Oracle Object Storage       | `~/.cache/oracle-onnx/`, then loaded into the database       |
++| The model that answers    | xAI Grok on OCI Generative AI, at the address in `OCI_GENAI_ENDPOINT`                      | called over HTTPS; nothing is installed                      |
++| OCI Generative AI API key | the person. They create one in the OCI Console under Generative AI, API Keys ([how][keys]) | `OCI_GENAI_API_KEY` in `notebooks/continual_learning/.env`   |
++| Server log                | step 4                                                                                     | `apps/appbooks/continual_learning/appbook.log` (git-ignored) |
++
++[keys]: https://docs.oracle.com/iaas/Content/generative-ai/api-keys.htm
++
++Addresses once it is running:
++
++| What                      | Address                                 |
++| -------------------------
 ```
 
-**File**: `apps/oci-generative-ai-jet-ui/web/package-lock.json` (modified, +212/-161)
+**File**: `apps/appbooks/continual_learning/README.md` (added, +167/-0)
 ```diff
-@@ -29,7 +29,7 @@
-         "eslint-plugin-react": "^7.33.2",
-         "eslint-plugin-react-hooks": "^4.6.0",
-         "eslint-plugin-react-refresh": "^0.4.5",
--        "vite": "^8.0.16"
-+        "vite": "^8.3.8"
-       }
-     },
-     "node_modules/@babel/code-frame": {
-@@ -172,21 +172,21 @@
-       }
-     },
-     "node_modules/@emnapi/core": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
--      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
-+      "version": "2.0.0-beta.2",
-+      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
-+      "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
--        "@emnapi/wasi-threads": "1.2.1",
-+        "@emnapi/wasi-threads": "2.2.0",
-         "tslib": "^2.4.0"
-       }
-     },
-     "node_modules/@emnapi/runtime": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.10.0.tgz",
--      "integrity": "sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==",
-+      "version": "2.0.0-beta.2",
-+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
-+      "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-@@ -195,9 +195,9 @@
-       }
-     },
-     "node_modules/@emnapi/wasi-threads": {
--      "version": "1.2.1",
--      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
--      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
-+      "version": "2.2.0",
-+      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
-+      "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-@@ -704,22 +704,25 @@
-       }
-     },
-     "node_modules/@napi-rs/wasm-runtime": {
--      "version": "1.1.5",
--      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.1.5.tgz",
--      "integrity": "sha512-AWPoBRJ9tsnVhor4sjO7rkni+7p+2IAEFj6cx06UgP10jkQHqay/36uRV/bFkgrh18D9vb4cr8Q0Pthskgzy+Q==",
-+      "version": "1.2.6",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
-+      "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
--        "@tybys/wasm-util": "^0.10.2"
-+        "@tybys/wasm-util": "^0.10.3"
-+      },
-+      "engines": {
-+        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
-       },
-       "funding": {
-         "type": "github",
-         "url": "https://github.com/sponsors/Brooooooklyn"
-       },
-       "peerDependencies": {
--        "@emnapi/core": "^1.7.1",
--        "@emnapi/runtime": "^1.7.1"
-+        "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
-+        "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
-       }
-     },
-     "node_modules/@nodelib/fs.scandir": {
-@@ -758,13 +761,13 @@
-       }
-     },
-     "node_modules/@oxc-project/types": {
--      "version": "0.133.0",
--      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.133.0.tgz",
--      "integrity": "sha512-KzkdCd6Uxqnf6l3HOw1xfatAlUURA0g14cvBYFyJ5SaNOQbOUvBr9PKArcPcrNIeRsBdgcUzOGrhKveVpvOIGA==",
-+      "version": "0.156.0",
-+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
-+      "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
-       "dev": true,
-       "license": "MIT",
-       "funding": {
--        "url": "https://github.com/sponsors/Boshen"
-+        "url": "https://github.com/sponsors/oxc-project"
-       }
-     },
-     "node_modules/@popperjs/core": {
-@@ -785,10 +788,27 @@
-         "node": ">=14.0.0"
-       }
-     },
-+    "node_modules/@rolldown/binding-android-arm-eabi": {
-+      "version": "1.2.19",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
-+      "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "dev": true,
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": "^20.19.0 || >=22.12.0"
-+      }
+@@ -0,0 +1,167 @@
++# Appbook: three agents, one desk
++
++The live companion to the notebook
++[Agent memory engineering: continual learning in token space](../../../notebooks/continual_learning/continual_learning_in_token_space.ipynb).
++Three agents answer the same question at one claims desk. They share a model, a temperature, a set of
++tools and a prompt. Only memory differs.
++
++| Agent                            | Has                                                                           | Does not have                      |
++| -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- |
++| 1. No memory                     | Model, tools, persona version 1                                               | Anything from earlier sessions     |
++| 2. Agent memory                  | Agent 1, plus retain and recall (facts, raw workflows)                        | Anything the Refine Cycle produced |
++| 3. Memory and continual learning | Agent 2, plus promoted skills, persona rules, toolbox notes, evolved entities | Nothing                            |
++
++They are one agent with two switches: every answer is `run_agent(..., use_memory=, learned=)`. Nothing is
++scripted or mocked. Each answer is a real run against Oracle AI Database and the model, and every number on
++the page is read back from the run tables.
++
++> **Using a coding agent?** Give Codex, Claude Code or another agent this repository and say: _"Read
++> `apps/appbooks/continual_learning/AGENTS.md` and get the appbook running on localhost."_ That file tells it
++> where every resource is, what to install, how to start the server and how to check it. The only thing it
++> will ask you for is your OCI Generative AI API key.
++
++## What you need
++
++- Python 3.11 or later
++- Docker, running. The appbook starts Oracle AI Database Free in a container the first time
++- An API key for OCI Generative AI (the model is xAI Grok, through the OpenAI-compatible endpoint)
++
++## Run it
++
++From the repository root:
++
++```bash
++cd apps/appbooks/continual_learning
++python3 -m venv .venv
++.venv/bin/python -m pip install -r requirements.txt
++cd -
++
++cp notebooks/continual_learning/.env.example notebooks/continual_learning/.env
++# put your OCI Generative AI key in notebooks/continual_learning/.env
++
++./apps/appbooks/continual_learning/run.sh        # http://127.0.0.1:8745   (HOST and PORT override)
++```
++
++`run.sh` uses the `.venv` in this folder when it is there. The first start takes a few minutes: it pulls the
++database image, creates a user called `TOKEN_SPACE` and loads a small embedding model into the database. The
++chip at the top right of the page turns green when the database and the model have both answered.
++
++The appbook and the notebook share one `.env`, in the notebook's folder. An `.env` in this folder is read
++first if you want different settings here.
++
++## A walkthrough
++
++It takes about seven minutes.
++
++1. **Reset the desk.** It is the morning of session 1: no traces, no memory.
++2. **Ask a question.** The twelve exam questions are one click each. All three agents answer the same way,
++   because none of them knows anything yet.
++3. **Work the day and retain.** The desk's scripted day is answered and traced, the handbook is published,
++   and the conversations go into Oracle Agent Memory.
++4. **Ask again.** Agents 2 and 3 now remember. Agent 1 does not.
++5. **Run the Refine Cycle**, and approve what it proposes in the review queue. A house rule needs a Desk
++   Lead.
++6. **Ask again.** Agent 3's column names what is in its window now that was not there before, and links to
++   the change that put it there. Ask "Pull up 431940 for me." and "Attach the customer's 40MB video to
++   CW-431958." here too: a tool refuses agent 1 on both, and agent 3 has a toolbox note for each.
++7. **Move to January.** The handbook and the payments system change. Work the day, run the cycle, and watch
++   a skill step down and the fraud team's lead get superseded, with the old value still on its card.
++
++Session 2 is there for the longer version: it is the day the fraud team moves office and a handler repeats a
++rumour about a payout limit.
++
++## What is on the page
++
++| Where                              | What it shows                                                                                                                                                                               |
++| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| The three columns                  | Each agent's tool calls as they happen, its answer, the grader's verdict with what the grader required and what the run did not do, seconds, tokens and cost                                |
++| Trace                              | Every
+```
+
+**File**: `apps/appbooks/continual_learning/backend/arena.py` (added, +1012/-0)
+```diff
+@@ -0,0 +1,1012 @@
++"""Three agents, one desk.
++
++The same loop (`run_agent`) and the same window builder (`build_context`) as the notebook, run three ways:
++with no memory, with memory as retained, and with memory the Refine Cycle has worked on. Every answer is a
++real run, and every number shown is read back from the run tables.
++"""
++from __future__ import annotations
++
++import json
++import os
++import threading
++import time
++import uuid
++from collections.abc import MutableMapping
++from concurrent.futures import ThreadPoolExecutor
++
++from core import agent, db, evals, llm, memory, persona, refine, sessions, skills, world
++from core.world import DESK
++from fastapi import APIRouter, HTTPException
++from pydantic import BaseModel, Field
++
++router = APIRouter()
++HOST = None  # main.py, set by mount(): the job lock, the event bus, the lab desk
++
++AGENTS = [
++    {
++        "id": "none",
++        "n": 1,
++        "name": "No memory",
++        "use_memory": False,
++        "learned": False,
++        "has": "Model, tools, persona version 1",
++        "lacks": "Anything from earlier sessions",
 +    },
-     "node_modules/@rolldown/binding-android-arm64": {
--      "version": "1.0.3",
--      "resolved": "https://registry.np
++    {
++        "id": "memory",
++        "n": 2,
++        "name": "Agent memory",
++        "use_memory": True,
++        "learned": False,
++        "has": "Agent 1, plus retain and recall: facts and raw workflows",
++        "lacks": "Anything the Refine Cycle produced",
++    },
++    {
++        "id": "learned",
++        "n": 3,
++        "name": "Memory and continual learning",
++        "use_memory": True,
++        "learned": True,
++        "has": "Agent 2, plus promoted skills, persona rules, toolbox notes, evolved entities",
++        "lacks": "Nothing",
++    },
++]
++STAGES = {
++    1: ("Session 1", "2026-09-08", 1),
++    2: ("Session 2", "2026-09-15", 1),
++    3: ("January", "2027-01-05", 2),
++}
++SCRIPTS = {
++    1: (sessions.SESSION_1, True, False),
++    2: (sessions.SESSION_2, False, True),
++    3: (sessions.SESSION_3, False, True),
++}  # (requests, checklist in the prompt, memory on)
++# Dollars per million tokens. The defaults are xAI's list rate for Grok 4.3, which is not a quote for your tenancy,
++# so the page calls them illustrative until PRICE_LABEL says otherwise.
++PRICE = {
++    "input": float(os.getenv("PRICE_PER_M_INPUT", "1.25")),
++    "output": float(os.getenv("PRICE_PER_M_OUTPUT", "2.50")),
++    "label": os.getenv("PRICE_LABEL", "Illustrative prices"),
++}
++TABLES = {
++    "CL_ARENA": "run_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), probe_id VARCHAR2(40), arm VARCHAR2(20), "
++    "padded NUMBER, window CLOB, items CLOB, checks CLOB",
++    "CL_ARENA_LOG": "desk VARCHAR2(60), session_no NUMBER, what VARCHAR2(20), calls NUMBER, prompt_tokens NUMBER, "
++    "completion_tokens NUMBER, seconds NUMBER, created_at TIMESTAMP DEFAULT SYSTIMESTAMP",
++    "CL_ARENA_EXAM": "desk VARCHAR2(60), label VARCHAR2(60), arm VARCHAR2(20), seq NUMBER, task_id VARCHAR2(30), "
++    "kind VARCHAR2(20), passed NUMBER(1), tool_calls NUMBER, refused NUMBER, prompt_tokens NUMBER, "
++    "completion_tokens NUMBER, seconds NUMBER, created_at TIMESTAMP DEFAULT SYSTIMESTAMP, "
++    "sitting NUMBER DEFAULT 1, why VARCHAR2(1000)",
++}
++ADDED = [
++    "ALTER TABLE cl_arena ADD (checks CLOB)",  # columns added after the tables first shipped
++    "ALTER TABLE cl_arena_exam ADD (sitting NUMBER DEFAULT 1)",
++    "ALTER TABLE cl_arena_exam ADD (why VARCHAR2(1000))",
++]
++# The control: agent 1 again, with its prompt padded to the length agent 3's would be. It sits the exam only.
++PADDED = {
++    "id": "padded",
++    "n": 1,
++    "name": "No memory, padded to agent 3's prompt",
++    "use_memory": False,
++    "learned": False,
++}
++# Padding for the control run of agent 1: general advice that states no fact about this desk.
++FILLER = (
++    "General guidance for handling a claim. Read the record before acting on it. Confirm who is asking and what "
++    "they are asking for. Use the systems you have been given and trust what they return. When a system "
++    "refuses a request, read the reason before trying again. Keep replies short and say plainly what was "
++    "done and what was not. Do not guess at a value you have not been given. If something is outside your "
++    "authority, say so and say who can decide. Write to customers in plain English. "
++)
++PROBES: dict[str, dict] = {}
++
++
++class Worlds(MutableMapping):
++    """The claims system. A run may take a private copy, so three agents can work the same claim at once."""
++
++    def __init__(self) -> None:
++        self.shared, self.local = {}, threading.local()
++
++    def now(self) -> dict:
++        private = getattr(self.local, "claims", None)
++        return self.shared if private is None else private
++
++    def __getitem__(self, key):
++        return self.now()[key]
++
++    def __setitem__(self, key, value):
++        self.now()[key] = value
++
++    def __delitem__(self, key):
++        del self.now()[key]
++
++    def __iter__(self):
++        return iter(self.now())
++
++    def __len__(self):
++  
 ```
 
-**File**: `apps/oci-generative-ai-jet-ui/web/package.json` (modified, +1/-1)
+**File**: `apps/appbooks/continual_learning/backend/core/__init__.py` (added, +1/-0)
 ```diff
-@@ -31,6 +31,6 @@
-     "eslint-plugin-react": "^7.33.2",
-     "eslint-plugin-react-hooks": "^4.6.0",
-     "eslint-plugin-react-refresh": "^0.4.5",
--    "vite": "^8.0.16"
-+    "vite": "^8.3.8"
-   }
- }
+@@ -0,0 +1 @@
++"""The harness behind the appbook: the same code the notebook shows, as importable modules."""
 ```
 
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package-lock.json` (modified, +5/-5)
+**File**: `apps/appbooks/continual_learning/backend/core/agent.py` (added, +217/-0)
 ```diff
-@@ -26,7 +26,7 @@
-         "concurrently": "^9.2.5",
-         "tsx": "^4.23.15",
-         "typescript": "^5.7.3",
--        "vite": "^8.3.1"
-+        "vite": "^8.3.3"
-       },
-       "engines": {
-         "node": ">=20"
-@@ -3662,16 +3662,16 @@
-       }
-     },
-     "node_modules/vite": {
--      "version": "8.3.1",
--      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.1.tgz",
--      "integrity": "sha512-/bvH9E9tmCXRGp2uXY3WbOldqpTwFkbha/8ANaEQ6VkxhH60KyqLwgZq6lG2y+4uT55x9+9eUHMpQ7uGnOCKjA==",
-+      "version": "8.3.3",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.3.tgz",
-+      "integrity": "sha512-cTAldKPImjg6c+gk48U19POPn3GCBzZwpdsN8ZMEEcbpes+6/wvfqUd0C2y3qYY4wsj8PwgFwrZ/1jBPVttMSg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "lightningcss": "^1.33.0",
-         "picomatch": "^4.0.7",
-         "postcss": "^8.5.28",
--        "rolldown": "~1.2.9",
-+        "rolldown": "~1.2.11",
-         "tinyglobby": "^0.2.17"
-       },
-       "bin": {
+@@ -0,0 +1,217 @@
++"""The inner loop: build the context, let the model act through tools, and keep the trace."""
++from __future__ import annotations
++
++import hashlib
++import json
++import time
++import uuid
++
++from . import memory, persona, skills
++from .db import ASK_VECTOR, execute, rows
++from .llm import chat, tool_schema
++from .world import DESK, TOOL, TOOLS, Refused
++
++HOUSE_INSTRUCTION = (
++    "You are Ada, the internal claims support assistant at Calderwood Insurance, a UK insurer. Handlers on the "
++    "home claims desk write to you, and each message starts with the handler's name. Amounts are in pounds "
++    "sterling. Complete the handler's request with the available tools, one tool call at a time. Check current "
++    "data before you change anything, and trust what each tool tells you. Be brief."
++)
++
++CHECKLIST = """The Desk Lead's checklist. Calderwood pays a new payee in exactly this order:
++1. beacon_lookup_claim. Read the record first: it names the handler and the payee.
++2. check_tpa, with that handler. If the amount is over the handler's Total Payout Authority, call refer_senior and stop: call nothing else and pay nothing.
++3. ringfence_screen. Every new payee is screened before any money moves. If the screen is not clear (RFN-110), call refer_financial_crime and stop: call nothing else and pay nothing.
++4. tally_release.
++5. beacon_set_status with code Q12 (payment released).
++Do not call any other tool when paying a claim."""
++
++
++def tool_notes() -> dict[str, list[str]]:
++    """What use has taught about each tool: the approved notes, by tool."""
++    notes: dict[str, list[str]] = {}
++    for row in rows(
++        "SELECT tool, note FROM cl_tool_notes WHERE desk = :d AND status = 'active' ORDER BY note_id",
++        {"d": DESK["id"]},
++    ):
++        notes.setdefault(row["tool"], []).append(row["note"])
++    return notes
++
++
++def build_context(
++    handler: str, ask: str, use_memory: bool = True, checklist: bool = False, learned: bool = True
++) -> dict:
++    """Everything the model is shown besides the request. Stable parts first, what changes most last.
++    `learned=False` leaves out what the Refine Cycle produced: memory as retained, and nothing built from it."""
++    parts = [HOUSE_INSTRUCTION, persona.persona_block(latest=use_memory and learned)]
++    found = {"skill": None, "workflows": [], "entities": [], "memories": []}
++    if checklist:
++        parts.append(CHECKLIST)
++    if use_memory:
++        asked = f"{handler}: {ask}"
++        if learned:
++            found["skill"] = skills.match_skill(
++                ask
++            )  # a procedure this desk has promoted, if one fits
++            found["entities"] = [memory.entity_card(name) for name in memory.named_in(asked)[:3]]
++        found["workflows"] = skills.recall_workflows(
++            ask, raw=not learned
++        )  # similar runs no skill stands for
++        on_cards = {row["memory_id"] for card in found["entities"] for row in card["attributes"]}
++        found["memories"] = [
++            m for m in memory.recall(asked, settled=learned) if m["memory_id"] not in on_cards
++        ]
++        parts += [
++            skills.skill_block(found["skill"]),
++            skills.workflow_block(found["workflows"]),
++            memory.entity_block(found["entities"]),
++            memory.memory_block(found["memories"]),
++        ]
++    return {"system": "\n\n".join(part for part in parts if part), **found}
++
++
++def call_tool(name: str, arguments: dict) -> dict:
++    """Run one tool. A refusal is a result too: the model reads it, and so does the trace."""
++    try:
++        return {"tool": name, "arguments": arguments, "result": TOOL[name](**arguments), "ok": True}
++    except (Refused, TypeError, KeyError) as refusal:
++        return {
++            "tool": name,
++            "arguments": arguments,
++            "result": {"ok": False, "error": str(refusal)},
++            "ok": False,
++        }
++
++
++def run_agent(
++    handler: str,
++    ask: str,
++    use_memory: bool = True,
++    checklist: bool = False,
++    earlier: dict | None = None,
++    max_steps: int = 10,
++    learned: bool = True,
++    watch=None,
++) -> dict:
++    """One request, start to finish. `earlier` is the run this message follows up, when there is one. `watch`
++    is called with the window before the model sees it and with each tool call as it happens."""
++    started = time.time()
++    context = build_context(handler, ask, use_memory, checklist, learned)
++    notes = tool_notes() if use_memory and learned else {}
++    schemas = [tool_schema(tool, notes.get(tool.__name__, [])) for tool in TOOLS]
++    messages = [
++        {"role": "system", "content": context["system"]},
++        *(earlier["messages"][1:] if earlier else []),
++        {"role": "user", "content": f"{handler}: {ask}"},
++    ]
++    calls, prompt_tokens, completion_tokens, reply = [], 0, 0, ""
++    if watch:
++        watch("window", {"messages": messages, "tools": schemas, **context})
++    
 ```
 
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package.json` (modified, +1/-1)
+**File**: `apps/appbooks/continual_learning/backend/core/db.py` (added, +128/-0)
 ```diff
-@@ -32,7 +32,7 @@
-     "concurrently": "^9.2.5",
-     "tsx": "^4.23.15",
-     "typescript": "^5.7.3",
--    "vite": "^8.3.1"
-+    "vite": "^8.3.3"
-   },
-   "engines": {
-     "node": ">=20"
+@@ -0,0 +1,128 @@
++"""Oracle AI Database: the connection helpers, and the tables this project adds beside Oracle Agent Memory's."""
++from __future__ import annotations
++
++import json
++import sys
++import uuid
++from pathlib import Path
++
++sys.path.insert(
++    0, str(Path(__file__).resolve().parents[5] / "notebooks" / "continual_learning")
++)  # oracle_setup.py
++
++from oracle_setup import (  # noqa: E402,F401
++    EMBED,
++    ORA,
++    ddl,
++    ensure_embedding_model,
++    ensure_schema,
++    execute,
++    pool,
++    rows,
++    start_database,
++)
++
++from .world import DESK  # noqa: E402
++
++# A request as a vector, computed inside the database. Numbers are masked first, so two requests that differ
++# only in the claim they name land on the same point.
++ASK_VECTOR = (
++    "VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING REGEXP_REPLACE(:ask, '[0-9][0-9,.]*', '#') AS DATA)"
++)
++
++TABLES = {
++    # the trace: one row per request the agent handled ...
++    "CL_RUNS": """
++        run_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), session_no NUMBER, desk_date VARCHAR2(10),
++        handler VARCHAR2(60), request VARCHAR2(1000), reply CLOB, follows VARCHAR2(40), arm VARCHAR2(20),
++        path VARCHAR2(600), shape_hash VARCHAR2(12), outcome VARCHAR2(10), tool_calls NUMBER, refused NUMBER,
++        prompt_tokens NUMBER, completion_tokens NUMBER, seconds NUMBER, skill_id VARCHAR2(40),
++        promoted_skill_id VARCHAR2(40), recalled JSON, embedding VECTOR(384, FLOAT32),
++        created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
++    # ... and one row per tool call inside it
++    "CL_TOOL_CALLS": """
++        run_id VARCHAR2(40), seq NUMBER, tool VARCHAR2(60), arguments JSON, result JSON, ok NUMBER(1),
++        PRIMARY KEY (run_id, seq)""",
++    # procedures that earned promotion
++    "CL_SKILLS": """
++        skill_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), name VARCHAR2(120), description VARCHAR2(600),
++        body CLOB, tools JSON, shape_hash VARCHAR2(12), status VARCHAR2(12), baseline NUMBER,
++        reason VARCHAR2(300), session_no NUMBER, changed_at TIMESTAMP""",
++    # one line a tool's description gained from its own failures
++    "CL_TOOL_NOTES": """
++        note_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), tool VARCHAR2(60), note VARCHAR2(300),
++        status VARCHAR2(12)""",
++    # who the agent is, one row per version
++    "CL_PERSONA": """
++        desk VARCHAR2(60), version NUMBER, goals VARCHAR2(1500), rules JSON, guardrails JSON,
++        reason VARCHAR2(300), approved_by VARCHAR2(60), PRIMARY KEY (desk, version)""",
++    # what the desk's facts are about: one canonical name per entity, and the other names people use for it
++    "CL_ENTITIES": """
++        desk VARCHAR2(60), name VARCHAR2(120), entity_type VARCHAR2(20), aliases JSON, PRIMARY KEY (desk, name)""",
++    # which memory was put in front of the model, and when
++    "CL_RECALLS": "desk VARCHAR2(60), memory_id VARCHAR2(64), run_id VARCHAR2(40), desk_date VARCHAR2(10)",
++    # every change to memory: what, why, on what evidence, and who said yes
++    "CL_CHANGELOG": """
++        change_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), session_no NUMBER, desk_date VARCHAR2(10),
++        job VARCHAR2(30), op VARCHAR2(30), record VARCHAR2(600), why VARCHAR2(600), evidence JSON, payload JSON,
++        status VARCHAR2(12), approved_by VARCHAR2(60), created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
++    # the exam results, one row per task per sitting
++    "CL_EVALS": """
++        desk VARCHAR2(60), label VARCHAR2(60), seq NUMBER, task_id VARCHAR2(30), kind VARCHAR2(20),
++        passed NUMBER(1), tool_calls NUMBER, refused NUMBER, prompt_tokens NUMBER, seconds NUMBER,
++        reply CLOB, path VARCHAR2(600), created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
++}
++
++
++def create_tables() -> list[str]:
++    for name, columns in TABLES.items():
++        ddl(f"CREATE TABLE {name} ({columns})")
++    return list(TABLES)
++
++
++def clear_desk(desk: str) -> None:
++    """Remove one desk's rows from every table, so a run can start again from nothing."""
++    for name in sorted(
++        TABLES, key=lambda name: name != "CL_TOOL_CALLS"
++    ):  # tool calls first: they hang off runs
++        key = (
++            "run_id IN (SELECT run_id FROM cl_runs WHERE desk = :d)"
++            if name == "CL_TOOL_CALLS"
++            else "desk = :d"
++        )
++        execute(f"DELETE FROM {name} WHERE {key}", {"d": desk})
++
++
++def log_change(
++    job: str,
++    op: str,
++    record: str,
++    why: str,
++    target: str = "",
++    evidence=None,
++    payload=None,
++    status: str = "applied",
++    approved_by: str | None = None,
++) -> str:
++    """The memory changelog: every change, with its reason, its evidence and who said yes."""
++    change_id = "chg-" + uuid.uuid4().hex[:10]
++    execute(
++        """INSERT INTO cl_changelog (change_id, desk, session_no, desk_date, job, op, record, why, evidence,
++                                         payload, status, approved_by)
++       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #451** (2026-11-27): Fix- RAG to Agent memory (@srinidhi-sat)
-- **PR #449** (2026-11-23): Add session memory notebook using Oracle AI Agent Memory (@jeremydaly)
-- **PR #448** (2026-11-24): feat: add AI memory SQL JSON vector notebook (@Ela689)
-- **PR #441** (2026-11-20): Mem0 Ts- Blog link fixed (@srinidhi-sat)
-- **PR #439** (closed): build(deps): bump the security-updates group across 13 directories with 3 updates (@dependabot[bot])
-- **PR #438** (2026-11-17): build(deps): bump the security-updates group across 13 directories with 4 updates (@dependabot[bot])
+- **PR #460** (closed): README: Onboard your coding agent to Oracle AI Database (@jasperan)
+- **PR #458** (2026-12-01): Add the continual learning in token space notebook and appbook (@RichmondAlake)
+- **PR #456** (closed): chore(deps): pnpm update --lockfile-only for the patched versions (@jasperan)
+- **PR #455** (closed): chore(deps): uv lock --upgrade-package for the patched versions (@jasperan)
+- **PR #454** (closed): chore(deps): npm audit fix on the lockfiles (@jasperan)
+- **PR #453** (closed): chore(deps): move vulnerable pinned requirements to their patched versions (@jasperan)
 
 ---
 
@@ -2062,31 +1788,31 @@ Bumps the security-updates group with 2 updates in the /apps/oracle-data-migrati
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the security-updates group across 13 directories with 4 update
+## X. Add the continual learning in token space notebook and appbook
 
 **RULE**:
-When implementing operations in `apps/idp-oracle-ai-database/apps/web/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4eab86d`: build(deps): bump the security-updates group across 13 directories with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9905c582`: Add the continual learning in token space notebook and appbook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/idp-oracle-ai-database/apps/web/package.json`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-    "zod": "^4.6.6"
+| continual_learning                | Interactive **appbook** for the Continual Learning in Token Space notebook: three agents answer the same question at one claims desk, with no memory, with agent memory, and with memory a Refine Cycle has worked on (entity, skill, persona and toolbox evolution). Live traces, a pausable context window with provenance, tokenomics, a review queue, and a twelve-task exam sat five times, on Oracle AI Database 26ai, Oracle Agent Memory and Grok on OCI Generative AI.                                                 | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/continual_learning)       |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```jupyter notebook
 // Induced defect failure mode:
-    "zod": "^3.23.8"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4eab86d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9905c582` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

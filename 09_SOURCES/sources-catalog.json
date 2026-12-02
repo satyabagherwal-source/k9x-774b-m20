@@ -235,8 +235,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "a6c11d443b2f8efdf71d582e0eee1bcf8b7b91f52ccfd1d867afd3a582707b24",
-    "lastHarvestedAt": "2026-11-30T20:56:05.243Z",
+    "contentHash": "b777f6841709978a25cce694112aee0f282bfeb58e571672e9af2c9e0a44a079",
+    "lastHarvestedAt": "2026-12-02T05:44:02.773Z",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "a2bac802",
+    "sourceVersion": "807b8f12",
     "license": "Apache-2.0",
-    "contentHash": "fec6135dd28c14145c82ea3cc2329b0365108fd6a32774741fc3bc7f179785ba",
-    "lastHarvestedAt": "2026-11-21T17:28:16.857Z",
+    "contentHash": "9b56e5aeab9555ef35a1c41cfa721eb41e0450e574f0ee33914507f18a7cac1b",
+    "lastHarvestedAt": "2026-12-02T05:44:12.437Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "7e6c7545",
+    "sourceVersion": "37861845",
     "license": "GPL-3.0",
-    "contentHash": "c181c3da3e85b54844d9a539c9d5360974b2fe55f956692fa1ab411a7df6edce",
-    "lastHarvestedAt": "2026-11-30T21:06:19.002Z",
+    "contentHash": "c3f0dcce53850a3eb9c77211222f2a1f5c351f939b8e87a26396884432b75b66",
+    "lastHarvestedAt": "2026-12-02T05:44:09.538Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "06eb9674",
+    "sourceVersion": "9905c582",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "5418bc7617a5958fc0acd3a7572ff84748626bc130892c61a7e4d1da5b00c0f0",
-    "lastHarvestedAt": "2026-11-30T00:39:01.686Z",
+    "contentHash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
+    "lastHarvestedAt": "2026-12-02T05:44:17.474Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

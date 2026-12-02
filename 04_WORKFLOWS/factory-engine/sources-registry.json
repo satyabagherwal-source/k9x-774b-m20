@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T05:02:31.984Z",
+    "lastChecked": "2026-12-02T05:44:14.467Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T05:02:31.984Z"
+    "lastVerified": "2026-12-02T05:44:14.467Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T05:34:03.509Z",
-    "lastVerified": "2026-12-02T05:34:03.509Z",
+    "lastChecked": "2026-12-02T05:44:21.584Z",
+    "lastVerified": "2026-12-02T05:44:21.584Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,9 +336,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-02T01:16:12.475Z",
+    "lastChecked": "2026-12-02T05:44:09.325Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-02T01:16:12.475Z"
+    "lastVerified": "2026-12-02T05:44:09.325Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -482,11 +482,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-gatekeeper": {
-    "name": "gatekeeper",
+    "name": "open-policy-agent/gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-01T11:42:47.634Z",
-    "revisionIdentifier": "a2bac802",
-    "lastVerified": "2026-12-01T11:42:47.634Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T05:44:10.979Z",
+    "lastVerified": "2026-12-02T05:44:10.979Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-policy-agent-gatekeeper",
+    "contentHash": "9b56e5aeab9555ef35a1c41cfa721eb41e0450e574f0ee33914507f18a7cac1b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -6893,6 +6903,64 @@
     "contentHash": "2237d88abc678a8634ba52aabe68c906d44d452be9151f50fe7a98bdcb033e7e",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ouch-org-ouch": {
+    "name": "ouch",
+    "officialUrl": "https://github.com/ouch-org/ouch",
+    "lastChecked": "2026-12-02T05:43:59.350Z",
+    "revisionIdentifier": "6df14b05",
+    "lastVerified": "2026-12-02T05:43:59.350Z"
+  },
+  "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
+    "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T05:44:01.908Z",
+    "lastVerified": "2026-12-02T05:44:01.908Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "b777f6841709978a25cce694112aee0f282bfeb58e571672e9af2c9e0a44a079",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tw93-mole": {
+    "name": "tw93/Mole",
+    "officialUrl": "https://github.com/tw93/Mole",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-02T05:44:08.114Z",
+    "lastVerified": "2026-12-02T05:44:08.114Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "c3f0dcce53850a3eb9c77211222f2a1f5c351f939b8e87a26396884432b75b66",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oracle-devrel-oracle-ai-developer-hub": {
+    "name": "oracle-devrel/oracle-ai-developer-hub",
+    "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+    "sourceType": "github",
+    "technology": "Jupyter Notebook",
+    "lastChecked": "2026-12-02T05:44:16.046Z",
+    "lastVerified": "2026-12-02T05:44:16.046Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+    "contentHash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

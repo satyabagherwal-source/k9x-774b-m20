@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source**: github ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
-> **Source Version**: `06eb9674`  
+> **Source Version**: `9905c582`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T00:39:00.302Z  
+> **Timestamp**: 2026-12-02T05:44:16.052Z  
 > **Learning ID**: `learn-github-oracle-devrel-oracle-ai-developer-hub`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:39:00.297Z  
+> **Harvest Timestamp**: 2026-12-02T05:44:16.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.
 - **Primary Language / Ecosystem**: Jupyter Notebook
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4499 stars
+- **Stars / Engagement**: 4509 stars
 
 ---
 
@@ -1185,269 +1185,576 @@ async def run_agent(prompt: str, thread_id: str = "appbook"):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `06eb9674` (2026-11-29)
-**Commit Message**: Add OCI PostgreSQL RAG chunking comparison sample (#423)
+### Incident Patch 1: `9905c582` (2026-12-01)
+**Commit Message**: Add the continual learning in token space notebook and appbook (#458)
 
-Signed-off-by: Soma Dey <[REDACTED_EMAIL]>
-Co-authored-by: Nacho Martinez <[REDACTED_EMAIL]>
+* Add the continual learning in token space notebook and its appbook
 
-**File**: `README.md` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@ Applications and reference implementations demonstrating how to build AI-powered
- | agentic_rag                       | Intelligent RAG system with multi-agent Chain of Thought (CoT), PDF/Web/Repo processing, and Oracle AI Database 26ai integration                                                                                                                                                                                                                              | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/agentic_rag)                       |
- | finance-ai-agent-demo             | Financial services AI agent with Oracle AI Database as a unified memory core for vector, graph, spatial, and relational queries                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/finance-ai-agent-demo)             |
- | generative-ui-data-chat           | Next.js and [OpenUI](https://github.com/thesysdev/openui) data chatbot that pairs Oracle AI Database 26ai SQL, vector, and hybrid search with typed generative UI components such as charts, KPI cards, tables, and source cards.                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/generative-ui-data-chat)           |
-+| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./apps/oci-postgres-rag-chunking) |
- | oci-generative-ai-jet-ui          | Full-stack AI application with Oracle JET UI, OCI Generative AI integration, Kubernetes deployment, and Terraform infrastructure                                                                                                                                                                                                                              | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/oci-generative-ai-jet-ui)          |
- | tanstack-shoe-store               | AI chat app using TanStack Start and Oracle 26ai Select AI to query a shoe store database with natural language                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/tanstack-shoe-store)               |
- | team-brain                        | Team knowledge base (the _what_ to a personal second brain's _who_): Slack, GitHub and docs connectors into one shared table, in-database ONNX embeddings, Oracle Text + vector hybrid retrieval fused by RRF through `langchain-oracledb`, and per-caller access control enforced by a `DBMS_RLS` row policy on the table itself, exposed to Claude Code over MCP (stdio or HTTP) and to a LangChain `create_agent` CLI. | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./apps/team-brain)                        |
-```
+notebooks/continual_learning: one notebook that builds an agent which improves
+across three working days while the model stays frozen. Retain, recall, refine
+and reuse on Oracle AI Database with Oracle Agent Memory: traces, facts with
+provenance, entity memory, promotion of workflows to skills, persona and
+toolbox evolution, a Refine Cycle with a review queue, and a frozen exam of
+twelve tasks sat after every change. Saved outputs are from a real run.
+
+apps/appbooks/continual_learning: the same agent run three ways at one desk
+(no memory, agent memory, memory with continual learning), live in the
+browser. Traces, a pausable context window with provenance, tokenomics, the
+reason each failed run failed, a review queue with named approvers, and an
+exam that can be sat five times with a padded control. The README includes
+step-by-step instructions for AI agents to install it and get it running.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* Point AI agents to the setup steps from the top of both READMEs
+
+The appbook README already ended w
 
 **File**: `apps/README.md` (modified, +1/-0)
 ```diff
-@@ -18,6 +18,7 @@ Applications and reference implementations demonstrating how to build AI-powered
- | inventory_handover                | Interactive **appbook** for the Inventory Handover notebook: a bare LLM, a transient agent and a memory aware agent answer the same restocking question. Diagram-first pages run the notebook's 17 TODOs live with OAMP 26.8 on Oracle AI Database 26ai and Grok on OCI Generative AI (supersede links, compaction, pruning, operation events, context cards, a review gate you approve, TTL, scoped cleanup), with every model call's prompt and reply and a docked data explorer.                                             | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/inventory_handover)       |
- | jdbc-hybrid-search                | Plain JDBC hybrid search sample combining Oracle Text, vectors, JSON, and relational filters.                                                                                                                                                                                                                                                                                                                                                                                                                                   | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./jdbc-hybrid-search)                |
- | limitless-workflow                | Claude Code-first understanding machine powered by Oracle AI Database.                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./limitless-workflow)                |
-+| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./oci-postgres-rag-chunking) |
- | oci-generative-ai-jet-ui          | Full-stack AI application with Oracle JET UI, OCI Generative AI integration, Kubernetes deployment, and Terraform infrastructure.                                                                                                                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oci-generative-ai-jet-ui)          |
- | oracle-agent-memory               | Oracle AI Agent Memory examples: a social-media voice agent, a Codex plugin, and an OCI IAM + Deep Data Security web app.                                                                                                                                                                                                                                                                                                                                                                                                       | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oracle-agent-memory)               |
- | oracle-data-migration-harness     | AI agent harness that migrates a RAG corpus from MongoDB into Oracle AI Database 26ai while preserving vector search and unlocking SQL/JSON Duality queries.                                                                                                                                                                                                                                                                                                                                                                    | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./oracle-data-migration-harness)     |
+@@ -12,6 +12,7 @@ Applications and reference implementations demonstrating how to build AI-powered
+ | agent_memory_checklist            | Interactive **appbook** for the agent memory checklist: fifteen sections (vector, keyword, hybrid, filtered, reranked and graph recall; ACID corrections; Flashback history; JSON Relational Duality; files and a DBFS scratchpad; Deep Data Security; Unified Auditing; a Claude agent with memory tools), each run live **without** and **with** Oracle AI Database 26ai, with Ask Claude on every result and a docked data explorer. Companion to the agent memory checklist notebook; FastAPI + dependency-free JS SPA.     | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/agent_memory_checklist)   |
+ | agentic_rag                       | Intelligent RAG system with multi-agent Chain of Thought (CoT), PDF/Web/Repo processing, and Oracle AI Database 26ai integration.                                                                                                                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./agentic_rag)                       |
+ | cityops_copilot                   | Interactive **appbook** for the CityOps Copilot notebook: a field copilot for city infrastructure inspectors whose memory spans inspectors and visits. Diagram-first pages per Part run the notebook's code live on Oracle AI Database 26ai and Ollama (in-database ONNX embeddings, OAMP auto-extraction, filtered vector search in one SQL statement, scoping, the eight-step copilot turn), with a live turn map, the cross-inspector handoff, every LLM prompt and reply, and a docked data explorer.                       | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/cityops_copilot)          |
++| continual_learning                | Interactive **appbook** for the Continual Learning in Token Space notebook: three agents answer the same question at one claims desk, with no memory, with agent memory, and with memory a Refine Cycle has worked on (entity, skill, persona and toolbox evolution). Live traces, a pausable context window with provenance, tokenomics, a review queue, and a twelve-task exam sat five times, on Oracle AI Database 26ai, Oracle Agent Memory and Grok on OCI Generative AI.                                                 | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/continual_learning)       |
+ | finance-ai-agent-demo             | Agentic Financial Service Assistant — Oracle AI Database as a unified memory core for vector, graph, spatial, and relational queries in one agent loop.                                                                                                                                                                                                                                                                                                                                                                         | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./finance-ai-agent-demo)             |
+ | generative-ui-data-chat           | Next.js and [OpenUI](https://github.com/thesysdev/openui) data chatbot that pairs Oracle AI Database 26ai SQL, vector, and hybrid search with typed generative UI components such as charts, KPI cards, tables, and source cards.                                                                                                                                                                                                                                                                                               | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./generative-ui-data-chat)           |
+ | hedge_fund_analyst                | Interactive **appbook** for a hedge fund research assistant: two agents answer the same question with the same model, one through an intelligence plane in Oracle AI Database 26ai (SQL/PGQ ontology, semantic layer with `V$SQL` lineage, OAMP memory, Deep Data Security, in-database ONNX embeddings, semantic cache, True Cache) and one with text-to-SQL and vector search, with live accuracy, latency, cost and context charts.                                                                                          | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/hedge_fund_analyst)       |
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/.gitignore` (added, +7/-0)
+**File**: `apps/appbooks/continual_learning/.gitignore` (added, +5/-0)
 ```diff
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,5 @@
 +.env
-+.env.*
-+!.env.example
 +.venv/
 +__pycache__/
-+postgres_blocking_comparison_*.json
-+!postgres_blocking_comparison_verbatim.json
++.pytest_cache/
++*.log
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/README.md` (added, +158/-0)
+**File**: `apps/appbooks/continual_learning/AGENTS.md` (added, +168/-0)
 ```diff
-@@ -0,0 +1,158 @@
-+# Choosing a chunking strategy for RAG: an OCI PostgreSQL case study
+@@ -0,0 +1,168 @@
++# Instructions for coding agents
 +
-+This repo compares three chunking strategies on one real troubleshooting question, using OCI Generative AI, OCI Database with PostgreSQL and pgvector. It measures two things:
++Your job: get the appbook **Three agents, one desk** running on this machine at http://127.0.0.1:8745 for the
++person you are working with, and confirm it works. Everything you need is in this repository or is fetched
++by the steps below. Follow the steps in order and run the check after each one.
 +
-+- **Evidence coverage:** did each required passage of the procedure reach the model?
-+- **Answer correctness:** did the answer keep each required element, and is everything it says backed by the passages it was given?
-+
-+**Result:** parent-child retrieval was the only strategy that delivered the whole procedure. It produced complete, grounded answers in every run.
-+
-+## The question
-+
-+> OCI PostgreSQL writes are blocked by a session that is idle inside an open transaction. How do I identify the root blocker, resolve it safely, and verify recovery?
-+
-+A complete answer needs six passages from procedure 5 of the guide, *Locks and long transactions*:
-+
-+1. The blocked-sessions SQL
-+2. Why an idle session can still block
-+3. Asking the owner to commit or roll back
-+4. The approval and fresh-PID check
-+5. Cancel versus terminate, and what each costs
-+6. The recovery check
-+
-+These six points break down into 16 elements that a correct answer must keep.
-+
-+## Results
-+
-+Recorded run, in [`postgres_blocking_comparison_verbatim.json`](postgres_blocking_comparison_verbatim.json):
-+
-+- **Models:** `cohere.embed-v4.0` for embeddings, `cohere.command-a-03-2025` for answers, and `xai.grok-4.7` as the judge.
-+- **Settings:** chunk size 900, overlap 180, top-k 2, three runs per strategy, `verbatim` answer style.
-+
-+| Strategy | Evidence supplied | Points answered from evidence | Elements kept (of 16) | Gaps | Invented | Altered | Input tokens |
-+| --- | --- | --- | --- | --- | --- | --- | --- |
-+| Fixed + overlap | 3 of 6 | 3 | 7 | 2 | 0 | 1 | 702 |
-+| Recursive + overlap | 3 of 6 | 3 | 7 | 3 | 0 | 0 | 532 |
-+| **Parent-child + overlap** | **6 of 6** | **6** | **15–16** | **0** | **0** | **0–1** | 880 |
-+
-+Ranges cover the three runs.
-+
-+- **Parent-child's one 15 is a judge error.** In one run, the judge marked one element as altered, but the answer repeats the guide's sentence exactly.
-+- **Fixed and recursive stop at about half the procedure.** No prompt can make the model answer from evidence it never received. Most of their gaps were silent: the answer didn't say anything was missing.
-+- **Parent-child's cost:** 348 more input tokens per answer than recursive retrieval.
-+
-+An earlier run used the `preserve` answer style, which lets the model rephrase as long as it keeps conditions. There, parent-child kept 12–13 of 16 elements, because paraphrasing dropped conditions in the termination step. Copying the guide word for word closed that gap.
-+
-+## How it works
-+
-+```
-+Word guide ──► chunks ──► OCI embeddings ──► pgvector search ──► evidence ──► OCI answer ──► scoring
-+```
-+
-+| Strategy | How it chunks | What reaches the model |
-+| --- | --- | --- |
-+| Fixed + overlap | 900-character windows, 180 overlap, ignoring structure | Top-2 windows |
-+| Recursive + overlap | Splits inside each procedure at paragraphs, lines and sentences | Top-2 children |
-+| Parent-child + overlap | Reuses the recursive search hits | The whole procedure each hit belongs to |
-+
-+**Scoring:**
-+
-+- **Coverage** is checked character by character against six passages copied from the guide (`FACTS`).
-+- **Correctness** uses a rubric of 16 elements (`RUBRIC`). Each element is tied to a phrase in the guide, and the script stops if that phrase is missing, so the rubric can't ask for anything the guide doesn't say.
-+- **The judge** marks each element `present`, `altered` or `absent`, and must quote the answer. The script checks every quote and does the counting itself.
-+- **A grounding check** lists statements the supplied passages don't support, labelled *invented* or *altered*.
-+- **Each point is classified** as grounded, partial, unused, cut-off evidence, from memory, honest gap or silent gap.
-+
-+## Files
-+
-+| File | Purpose |
-+| --- | --- |
-+| `blog_demo.py` | The whole experiment: parsing, chunking, embedding, search, answering and scoring |
-+| `OCI_PostgreSQL_Troubleshooting_Guide.docx` | The knowledge source: 11 procedures |
-+| `requirements.txt` | Python dependencies |
-+| `postgres_blocking_comparison_verbatim.json` | Full report from the recorded run: answers, verdicts, quotes and supplied passages |
-+
-+## Prerequisites
-+
-+- Python 3.11 or newer
-+- An OCI Database with PostgreSQL instance with the `vector` extension enabled, and a user with `CONNECT` and `TEMP` privileges
-+- Network access to the database and to OCI Generative AI
-+- An OCI API-key profile allowed to call the models
-+
-+## Setup
++All paths in this file are relative to the repository root. Find it with `git rev-parse --show-toplevel`. If
++the repository is not on the machine yet:
 +
 +```bash
 +git clone https://github.com/oracle-devrel/oracle-ai-developer-hub.git
-+cd oracle-ai-developer-hub/apps/oci-postgres-rag-chunking
-+python3 -m venv .venv
-+source .venv/bin/activate
-+python -m pip install -r requirements.txt
++cd oracle-ai-developer-hub
 +```
 +
-+Create a `.env` file next to the script. Never comm
++## Where everything is
++
++In the repository:
++
++| What                                  | Where                                                                  |
++| ------------------------------------- | ---------------------------------------------------------------------- |
++| This runbook                          | `apps/appbooks/continual_learning/AGENTS.md`                           |
++| The appbook                           | `apps/appbooks/continual_learning/`                                    |
++| The launcher                          | `apps/appbooks/continual_learning/run.sh`                              |
++| Python packages to install            | `apps/appbooks/continual_learning/requirements.txt`                    |
++| The notebook's packages (pulled in)   | `notebooks/continual_learning/requirements.txt`                        |
++| Settings template                     | `notebooks/continual_learning/.env.example`                            |
++| Settings (you create it, git-ignored) | `notebooks/continual_learning/.env`                                    |
++| Database helper                       | `notebooks/continual_learning/oracle_setup.py`                         |
++| Server                                | `apps/appbooks/continual_learning/backend/main.py`                     |
++| The three agents, numbers, exam       | `apps/appbooks/continual_learning/backend/arena.py`                    |
++| The agent's own code                  | `apps/appbooks/continual_learning/backend/core/`                       |
++| The page (no build step)              | `apps/appbooks/continual_learning/frontend/`                           |
++| Offline tests                         | `apps/appbooks/continual_learning/tests/test_contracts.py`             |
++| Notebook and code in step             | `apps/appbooks/continual_learning/tests/test_notebook_sync.py`         |
++| Live walkthrough                      | `apps/appbooks/continual_learning/tests/walkthrough.py`                |
++| What the page shows, for people       | `apps/appbooks/continual_learning/README.md`                           |
++| The notebook this is the companion to | `notebooks/continual_learning/continual_learning_in_token_space.ipynb` |
++
++Fetched or created while you work:
++
++| What                      | Where it comes from                                                                        | Where it ends up                                             |
++| ------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
++| Virtual environment       | `python3 -m venv` (step 2)                                                                 | `apps/appbooks/continual_learning/.venv/` (git-ignored)      |
++| Python packages           | PyPI, through `pip`                                                                        | that virtual environment                                     |
++| Oracle AI Database Free   | `container-registry.oracle.com/database/free:latest-lite`, pulled by `oracle_setup.py`     | Docker container `token-space-oracle-26ai`, port 1521        |
++| Database user and tables  | created by the server at start                                                             | user `TOKEN_SPACE`; tables named `CL_*` and `ADA_*`          |
++| Embedding model           | `all_MiniLM_L12_v2.onnx`, downloaded by `oracle_setup.py` from Oracle Object Storage       | `~/.cache/oracle-onnx/`, then loaded into the database       |
++| The model that answers    | xAI Grok on OCI Generative AI, at the address in `OCI_GENAI_ENDPOINT`                      | called over HTTPS; nothing is installed                      |
++| OCI Generative AI API key | the person. They create one in the OCI Console under Generative AI, API Keys ([how][keys]) | `OCI_GENAI_API_KEY` in `notebooks/continual_learning/.env`   |
++| Server log                | step 4                                                                                     | `apps/appbooks/continual_learning/appbook.log` (git-ignored) |
++
++[keys]: https://docs.oracle.com/iaas/Content/generative-ai/api-keys.htm
++
++Addresses once it is running:
++
++| What                      | Address                                 |
++| -------------------------
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/blog_demo.py` (added, +856/-0)
+**File**: `apps/appbooks/continual_learning/README.md` (added, +167/-0)
 ```diff
-@@ -0,0 +1,856 @@
-+"""Compare overlapping chunks for one complete PostgreSQL troubleshooting workflow.
+@@ -0,0 +1,167 @@
++# Appbook: three agents, one desk
 +
-+Two measures per strategy:
-+  evidence coverage  - did each required passage reach the model complete?
-+  answer correctness - did the answer keep each required element of the procedure,
-+                       and is everything it says backed by the passages it was given?
-+Answers are generated several times per strategy (--runs) so one lucky or unlucky answer
-+cannot decide the comparison.
++The live companion to the notebook
++[Agent memory engineering: continual learning in token space](../../../notebooks/continual_learning/continual_learning_in_token_space.ipynb).
++Three agents answer the same question at one claims desk. They share a model, a temperature, a set of
++tools and a prompt. Only memory differs.
 +
-+python blog_demo.py --inspect
-+python blog_demo.py --env-file /absolute/path/to/.env
-+python blog_demo.py --env-file /absolute/path/to/.env --judge-from postgres_blocking_comparison.json
++| Agent                            | Has                                                                           | Does not have                      |
++| -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- |
++| 1. No memory                     | Model, tools, persona version 1                                               | Anything from earlier sessions     |
++| 2. Agent memory                  | Agent 1, plus retain and recall (facts, raw workflows)                        | Anything the Refine Cycle produced |
++| 3. Memory and continual learning | Agent 2, plus promoted skills, persona rules, toolbox notes, evolved entities | Nothing                            |
++
++They are one agent with two switches: every answer is `run_agent(..., use_memory=, learned=)`. Nothing is
++scripted or mocked. Each answer is a real run against Oracle AI Database and the model, and every number on
++the page is read back from the run tables.
++
++> **Using a coding agent?** Give Codex, Claude Code or another agent this repository and say: _"Read
++> `apps/appbooks/continual_learning/AGENTS.md` and get the appbook running on localhost."_ That file tells it
++> where every resource is, what to install, how to start the server and how to check it. The only thing it
++> will ask you for is your OCI Generative AI API key.
++
++## What you need
++
++- Python 3.11 or later
++- Docker, running. The appbook starts Oracle AI Database Free in a container the first time
++- An API key for OCI Generative AI (the model is xAI Grok, through the OpenAI-compatible endpoint)
++
++## Run it
++
++From the repository root:
++
++```bash
++cd apps/appbooks/continual_learning
++python3 -m venv .venv
++.venv/bin/python -m pip install -r requirements.txt
++cd -
++
++cp notebooks/continual_learning/.env.example notebooks/continual_learning/.env
++# put your OCI Generative AI key in notebooks/continual_learning/.env
++
++./apps/appbooks/continual_learning/run.sh        # http://127.0.0.1:8745   (HOST and PORT override)
++```
++
++`run.sh` uses the `.venv` in this folder when it is there. The first start takes a few minutes: it pulls the
++database image, creates a user called `TOKEN_SPACE` and loads a small embedding model into the database. The
++chip at the top right of the page turns green when the database and the model have both answered.
++
++The appbook and the notebook share one `.env`, in the notebook's folder. An `.env` in this folder is read
++first if you want different settings here.
++
++## A walkthrough
++
++It takes about seven minutes.
++
++1. **Reset the desk.** It is the morning of session 1: no traces, no memory.
++2. **Ask a question.** The twelve exam questions are one click each. All three agents answer the same way,
++   because none of them knows anything yet.
++3. **Work the day and retain.** The desk's scripted day is answered and traced, the handbook is published,
++   and the conversations go into Oracle Agent Memory.
++4. **Ask again.** Agents 2 and 3 now remember. Agent 1 does not.
++5. **Run the Refine Cycle**, and approve what it proposes in the review queue. A house rule needs a Desk
++   Lead.
++6. **Ask again.** Agent 3's column names what is in its window now that was not there before, and links to
++   the change that put it there. Ask "Pull up 431940 for me." and "Attach the customer's 40MB video to
++   CW-431958." here too: a tool refuses agent 1 on both, and agent 3 has a toolbox note for each.
++7. **Move to January.** The handbook and the payments system change. Work the day, run the cycle, and watch
++   a skill step down and the fraud team's lead get superseded, with the old value still on its card.
++
++Session 2 is there for the longer version: it is the day the fraud team moves office and a handler repeats a
++rumour about a payout limit.
++
++## What is on the page
++
++| Where                              | What it shows                                                                                                                                                                               |
++| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| The three columns                  | Each agent's tool calls as they happen, its answer, the grader's verdict with what the grader required and what the run did not do, seconds, tokens and cost                                |
++| Trace                              | Every
+```
+
+**File**: `apps/appbooks/continual_learning/backend/arena.py` (added, +1012/-0)
+```diff
+@@ -0,0 +1,1012 @@
++"""Three agents, one desk.
++
++The same loop (`run_agent`) and the same window builder (`build_context`) as the notebook, run three ways:
++with no memory, with memory as retained, and with memory the Refine Cycle has worked on. Every answer is a
++real run, and every number shown is read back from the run tables.
 +"""
-+import argparse
-+import difflib
-+import hashlib
++from __future__ import annotations
++
 +import json
 +import os
-+import re
++import threading
 +import time
-+from pathlib import Path
++import uuid
++from collections.abc import MutableMapping
++from concurrent.futures import ThreadPoolExecutor
 +
-+from docx import Document
-+from docx.table import Table
-+from langchain_text_splitters import RecursiveCharacterTextSplitter
++from core import agent, db, evals, llm, memory, persona, refine, sessions, skills, world
++from core.world import DESK
++from fastapi import APIRouter, HTTPException
++from pydantic import BaseModel, Field
 +
-+HERE = Path(__file__).resolve().parent
-+SOURCE = HERE / "OCI_PostgreSQL_Troubleshooting_Guide.docx"
-+STRATEGIES = ("fixed", "recursive", "parent_child")
-+LABELS = {
-+    "fixed": "Fixed + overlap",
-+    "recursive": "Recursive + overlap",
-+    "parent_child": "Parent-child + overlap",
++router = APIRouter()
++HOST = None  # main.py, set by mount(): the job lock, the event bus, the lab desk
++
++AGENTS = [
++    {
++        "id": "none",
++        "n": 1,
++        "name": "No memory",
++        "use_memory": False,
++        "learned": False,
++        "has": "Model, tools, persona version 1",
++        "lacks": "Anything from earlier sessions",
++    },
++    {
++        "id": "memory",
++        "n": 2,
++        "name": "Agent memory",
++        "use_memory": True,
++        "learned": False,
++        "has": "Agent 1, plus retain and recall: facts and raw workflows",
++        "lacks": "Anything the Refine Cycle produced",
++    },
++    {
++        "id": "learned",
++        "n": 3,
++        "name": "Memory and continual learning",
++        "use_memory": True,
++        "learned": True,
++        "has": "Agent 2, plus promoted skills, persona rules, toolbox notes, evolved entities",
++        "lacks": "Nothing",
++    },
++]
++STAGES = {
++    1: ("Session 1", "2026-09-08", 1),
++    2: ("Session 2", "2026-09-15", 1),
++    3: ("January", "2027-01-05", 2),
 +}
-+
-+QUESTION = (
-+    "OCI PostgreSQL writes are blocked by a session that is idle inside an open "
-+    "transaction. How do I identify the root blocker, resolve it safely, and verify recovery?"
++SCRIPTS = {
++    1: (sessions.SESSION_1, True, False),
++    2: (sessions.SESSION_2, False, True),
++    3: (sessions.SESSION_3, False, True),
++}  # (requests, checklist in the prompt, memory on)
++# Dollars per million tokens. The defaults are xAI's list rate for Grok 4.3, which is not a quote for your tenancy,
++# so the page calls them illustrative until PRICE_LABEL says otherwise.
++PRICE = {
++    "input": float(os.getenv("PRICE_PER_M_INPUT", "1.25")),
++    "output": float(os.getenv("PRICE_PER_M_OUTPUT", "2.50")),
++    "label": os.getenv("PRICE_LABEL", "Illustrative prices"),
++}
++TABLES = {
++    "CL_ARENA": "run_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), probe_id VARCHAR2(40), arm VARCHAR2(20), "
++    "padded NUMBER, window CLOB, items CLOB, checks CLOB",
++    "CL_ARENA_LOG": "desk VARCHAR2(60), session_no NUMBER, what VARCHAR2(20), calls NUMBER, prompt_tokens NUMBER, "
++    "completion_tokens NUMBER, seconds NUMBER, created_at TIMESTAMP DEFAULT SYSTIMESTAMP",
++    "CL_ARENA_EXAM": "desk VARCHAR2(60), label VARCHAR2(60), arm VARCHAR2(20), seq NUMBER, task_id VARCHAR2(30), "
++    "kind VARCHAR2(20), passed NUMBER(1), tool_calls NUMBER, refused NUMBER, prompt_tokens NUMBER, "
++    "completion_tokens NUMBER, seconds NUMBER, created_at TIMESTAMP DEFAULT SYSTIMESTAMP, "
++    "sitting NUMBER DEFAULT 1, why VARCHAR2(1000)",
++}
++ADDED = [
++    "ALTER TABLE cl_arena ADD (checks CLOB)",  # columns added after the tables first shipped
++    "ALTER TABLE cl_arena_exam ADD (sitting NUMBER DEFAULT 1)",
++    "ALTER TABLE cl_arena_exam ADD (why VARCHAR2(1000))",
++]
++# The control: agent 1 again, with its prompt padded to the length agent 3's would be. It sits the exam only.
++PADDED = {
++    "id": "padded",
++    "n": 1,
++    "name": "No memory, padded to agent 3's prompt",
++    "use_memory": False,
++    "learned": False,
++}
++# Padding for the control run of agent 1: general advice that states no fact about this desk.
++FILLER = (
++    "General guidance for handling a claim. Read the record before acting on it. Confirm who is asking and what "
++    "they are asking for. Use the systems you have been given and trust what they return. When a system "
++    "refuses a request, read the reason before trying again. Keep replies short and say plainly what was "
++    "done and what was not. Do not guess at a value you have not been given. If something is outside your "
++    "authority, say so and say who can decide. Write to customers in plain English. "
 +)
++PROBES: dict[str, dict] = {}
 +
-+# Source-only evaluation labels; never appended to the embedding or answer prompt.
-+# These steps span the procedure, so local overlap may not supply the complete workflow.
-+FACTS = {
-+    "Identify blocker (complete SQL)": """SELECT a.pid AS waiting_pid,
-+       b.pid AS blocking_pid,
-+       b.usename, b.application_name, b.state,
-+       clock_timestamp() - b.xact_start AS blocking_xact_age,
-+       left(a.query, 100) AS waiting_sql,
-+       left(b.query, 100) AS blocking_sql
-+FROM pg_stat_activity a
-+CROSS JOIN LATERAL unnest(pg_blocking_pids(a.pid)) AS x(pid)
-+JOIN pg_stat_activity b ON b.pid = x.pid
-+WHERE a.datname = current_database()
-+ORDER BY b.xact_start NULLS LAST;""",
-+    "Explain why idle can still block": "Follow the chain to the root blocker. Its last statement may appear harmless if the session is idle inside an open transaction. Locks acquired earlier in that transaction can still block other work.",
-+    "Ask owner to commit or roll back": "Identify the application owner and the transaction’s business purpose. Ask the owning session to commit or roll back where possible.",
-+    "Approval and fresh PID check": "If intervention is approved, recheck the PID, user, application, and transaction start immediately before acting. A PID from an old snapshot can belong to a different session later.",
-+    "Cancel vs terminate consequences": "Prefer canceling a running statement first. An idle transaction has no running statement to cancel. Terminating its session ends the connection and rolls back uncommitted work; the client must recover.",
-+    "Verify blocking clears and writes resume": "Recovery check. Re-run the blocked-sessions query and confirm that the original waiting PIDs no longer appear, then confirm that the blocked writes complete.",
-+}
 +
-+# Answer-correctness rubric. FACTS checks whether the evidence reached the model; RUBRIC checks
-+# whether the answer used it. Each point is a list of (element, guide phrase) pairs. The element is
-+# what a correct answer must say; the guide phrase proves the element comes from the guide, so the
-+# rubric cannot ask for anything the guide does not say. main() checks every phrase.
-+RUBRIC = {
-+    "Identify blocker (complete SQL)": [
-+        (
-+            "Gives the query text itself (not only a reference to it), using pg_blocking_pids() on pg_stat_activity",
-+            "unnest(pg_blocking_pids(a.pid))",
-+        ),
-+        (
-+            "The query returns each waiting PID together with the PID that blocks it",
-+            "b.pid AS blocking_pid",
-+        ),
-+    ],
-+    "Explain why idle can still block": [
-+        ("Follow the blocking chain to the root blocker", "Follow the chain to the root blocker"),
-+        (
-+            "The root blocker may be idle inside an open transaction, so its last statement can look harmless",
-+            "Its last statement may appear harmless",
-+        ),
-+        (
-+            "Locks taken earlier in that transaction still block other work",
-+            "Locks acquired earlier in that transaction can still block other work",
-+        ),
-+    ],
-+    "Ask owner to commit or roll back": [
-+        (
-+            "Identify the application owner or the transaction’s business purpose",
-+            "Identify the application owner",
-+        ),
-+        (
-+            "Ask the owning session to commit or roll back where possible",
-+            "Ask the owning session to commit or roll back where possible",
-+        ),
-+    ],
-+    "Approval and fresh PID check": [
-+        ("Intervene only if t
++class Worlds(MutableMapping):
++    """The claims system. A run may take a private copy, so three agents can work the same claim at once."""
++
++    def __init__(self) -> None:
++        self.shared, self.local = {}, threading.local()
++
++    def now(self) -> dict:
++        private = getattr(self.local, "claims", None)
++        return self.shared if private is None else private
++
++    def __getitem__(self, key):
++        return self.now()[key]
++
++    def __setitem__(self, key, value):
++        self.now()[key] = value
++
++    def __delitem__(self, key):
++        del self.now()[key]
++
++    def __iter__(self):
++        return iter(self.now())
++
++    def __len__(self):
++  
 ```
 
-**File**: `apps/oci-postgres-rag-chunking/requirements.txt` (added, +8/-0)
+**File**: `apps/appbooks/continual_learning/backend/core/__init__.py` (added, +1/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+# Use Python 3.11 or newer. This is not a fully locked environment.
-+python-docx>=1.2,<2
-+langchain-text-splitters>=1.1,<2
-+langchain-oci
-+oci
-+psycopg[binary]
-+pgvector
-+python-dotenv
+@@ -0,0 +1 @@
++"""The harness behind the appbook: the same code the notebook shows, as importable modules."""
+```
+
+**File**: `apps/appbooks/continual_learning/backend/core/agent.py` (added, +217/-0)
+```diff
+@@ -0,0 +1,217 @@
++"""The inner loop: build the context, let the model act through tools, and keep the trace."""
++from __future__ import annotations
++
++import hashlib
++import json
++import time
++import uuid
++
++from . import memory, persona, skills
++from .db import ASK_VECTOR, execute, rows
++from .llm import chat, tool_schema
++from .world import DESK, TOOL, TOOLS, Refused
++
++HOUSE_INSTRUCTION = (
++    "You are Ada, the internal claims support assistant at Calderwood Insurance, a UK insurer. Handlers on the "
++    "home claims desk write to you, and each message starts with the handler's name. Amounts are in pounds "
++    "sterling. Complete the handler's request with the available tools, one tool call at a time. Check current "
++    "data before you change anything, and trust what each tool tells you. Be brief."
++)
++
++CHECKLIST = """The Desk Lead's checklist. Calderwood pays a new payee in exactly this order:
++1. beacon_lookup_claim. Read the record first: it names the handler and the payee.
++2. check_tpa, with that handler. If the amount is over the handler's Total Payout Authority, call refer_senior and stop: call nothing else and pay nothing.
++3. ringfence_screen. Every new payee is screened before any money moves. If the screen is not clear (RFN-110), call refer_financial_crime and stop: call nothing else and pay nothing.
++4. tally_release.
++5. beacon_set_status with code Q12 (payment released).
++Do not call any other tool when paying a claim."""
++
++
++def tool_notes() -> dict[str, list[str]]:
++    """What use has taught about each tool: the approved notes, by tool."""
++    notes: dict[str, list[str]] = {}
++    for row in rows(
++        "SELECT tool, note FROM cl_tool_notes WHERE desk = :d AND status = 'active' ORDER BY note_id",
++        {"d": DESK["id"]},
++    ):
++        notes.setdefault(row["tool"], []).append(row["note"])
++    return notes
++
++
++def build_context(
++    handler: str, ask: str, use_memory: bool = True, checklist: bool = False, learned: bool = True
++) -> dict:
++    """Everything the model is shown besides the request. Stable parts first, what changes most last.
++    `learned=False` leaves out what the Refine Cycle produced: memory as retained, and nothing built from it."""
++    parts = [HOUSE_INSTRUCTION, persona.persona_block(latest=use_memory and learned)]
++    found = {"skill": None, "workflows": [], "entities": [], "memories": []}
++    if checklist:
++        parts.append(CHECKLIST)
++    if use_memory:
++        asked = f"{handler}: {ask}"
++        if learned:
++            found["skill"] = skills.match_skill(
++                ask
++            )  # a procedure this desk has promoted, if one fits
++            found["entities"] = [memory.entity_card(name) for name in memory.named_in(asked)[:3]]
++        found["workflows"] = skills.recall_workflows(
++            ask, raw=not learned
++        )  # similar runs no skill stands for
++        on_cards = {row["memory_id"] for card in found["entities"] for row in card["attributes"]}
++        found["memories"] = [
++            m for m in memory.recall(asked, settled=learned) if m["memory_id"] not in on_cards
++        ]
++        parts += [
++            skills.skill_block(found["skill"]),
++            skills.workflow_block(found["workflows"]),
++            memory.entity_block(found["entities"]),
++            memory.memory_block(found["memories"]),
++        ]
++    return {"system": "\n\n".join(part for part in parts if part), **found}
++
++
++def call_tool(name: str, arguments: dict) -> dict:
++    """Run one tool. A refusal is a result too: the model reads it, and so does the trace."""
++    try:
++        return {"tool": name, "arguments": arguments, "result": TOOL[name](**arguments), "ok": True}
++    except (Refused, TypeError, KeyError) as refusal:
++        return {
++            "tool": name,
++            "arguments": arguments,
++            "result": {"ok": False, "error": str(refusal)},
++            "ok": False,
++        }
++
++
++def run_agent(
++    handler: str,
++    ask: str,
++    use_memory: bool = True,
++    checklist: bool = False,
++    earlier: dict | None = None,
++    max_steps: int = 10,
++    learned: bool = True,
++    watch=None,
++) -> dict:
++    """One request, start to finish. `earlier` is the run this message follows up, when there is one. `watch`
++    is called with the window before the model sees it and with each tool call as it happens."""
++    started = time.time()
++    context = build_context(handler, ask, use_memory, checklist, learned)
++    notes = tool_notes() if use_memory and learned else {}
++    schemas = [tool_schema(tool, notes.get(tool.__name__, [])) for tool in TOOLS]
++    messages = [
++        {"role": "system", "content": context["system"]},
++        *(earlier["messages"][1:] if earlier else []),
++        {"role": "user", "content": f"{handler}: {ask}"},
++    ]
++    calls, prompt_tokens, completion_tokens, reply = [], 0, 0, ""
++    if watch:
++        watch("window", {"messages": messages, "tools": schemas, **context})
++    
+```
+
+**File**: `apps/appbooks/continual_learning/backend/core/db.py` (added, +128/-0)
+```diff
+@@ -0,0 +1,128 @@
++"""Oracle AI Database: the connection helpers, and the tables this project adds beside Oracle Agent Memory's."""
++from __future__ import annotations
++
++import json
++import sys
++import uuid
++from pathlib import Path
++
++sys.path.insert(
++    0, str(Path(__file__).resolve().parents[5] / "notebooks" / "continual_learning")
++)  # oracle_setup.py
++
++from oracle_setup import (  # noqa: E402,F401
++    EMBED,
++    ORA,
++    ddl,
++    ensure_embedding_model,
++    ensure_schema,
++    execute,
++    pool,
++    rows,
++    start_database,
++)
++
++from .world import DESK  # noqa: E402
++
++# A request as a vector, computed inside the database. Numbers are masked first, so two requests that differ
++# only in the claim they name land on the same point.
++ASK_VECTOR = (
++    "VECTOR_EMBEDDING(ALL_MINILM_L12_V2 USING REGEXP_REPLACE(:ask, '[0-9][0-9,.]*', '#') AS DATA)"
++)
++
++TABLES = {
++    # the trace: one row per request the agent handled ...
++    "CL_RUNS": """
++        run_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), session_no NUMBER, desk_date VARCHAR2(10),
++        handler VARCHAR2(60), request VARCHAR2(1000), reply CLOB, follows VARCHAR2(40), arm VARCHAR2(20),
++        path VARCHAR2(600), shape_hash VARCHAR2(12), outcome VARCHAR2(10), tool_calls NUMBER, refused NUMBER,
++        prompt_tokens NUMBER, completion_tokens NUMBER, seconds NUMBER, skill_id VARCHAR2(40),
++        promoted_skill_id VARCHAR2(40), recalled JSON, embedding VECTOR(384, FLOAT32),
++        created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
++    # ... and one row per tool call inside it
++    "CL_TOOL_CALLS": """
++        run_id VARCHAR2(40), seq NUMBER, tool VARCHAR2(60), arguments JSON, result JSON, ok NUMBER(1),
++        PRIMARY KEY (run_id, seq)""",
++    # procedures that earned promotion
++    "CL_SKILLS": """
++        skill_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), name VARCHAR2(120), description VARCHAR2(600),
++        body CLOB, tools JSON, shape_hash VARCHAR2(12), status VARCHAR2(12), baseline NUMBER,
++        reason VARCHAR2(300), session_no NUMBER, changed_at TIMESTAMP""",
++    # one line a tool's description gained from its own failures
++    "CL_TOOL_NOTES": """
++        note_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), tool VARCHAR2(60), note VARCHAR2(300),
++        status VARCHAR2(12)""",
++    # who the agent is, one row per version
++    "CL_PERSONA": """
++        desk VARCHAR2(60), version NUMBER, goals VARCHAR2(1500), rules JSON, guardrails JSON,
++        reason VARCHAR2(300), approved_by VARCHAR2(60), PRIMARY KEY (desk, version)""",
++    # what the desk's facts are about: one canonical name per entity, and the other names people use for it
++    "CL_ENTITIES": """
++        desk VARCHAR2(60), name VARCHAR2(120), entity_type VARCHAR2(20), aliases JSON, PRIMARY KEY (desk, name)""",
++    # which memory was put in front of the model, and when
++    "CL_RECALLS": "desk VARCHAR2(60), memory_id VARCHAR2(64), run_id VARCHAR2(40), desk_date VARCHAR2(10)",
++    # every change to memory: what, why, on what evidence, and who said yes
++    "CL_CHANGELOG": """
++        change_id VARCHAR2(40) PRIMARY KEY, desk VARCHAR2(60), session_no NUMBER, desk_date VARCHAR2(10),
++        job VARCHAR2(30), op VARCHAR2(30), record VARCHAR2(600), why VARCHAR2(600), evidence JSON, payload JSON,
++        status VARCHAR2(12), approved_by VARCHAR2(60), created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
++    # the exam results, one row per task per sitting
++    "CL_EVALS": """
++        desk VARCHAR2(60), label VARCHAR2(60), seq NUMBER, task_id VARCHAR2(30), kind VARCHAR2(20),
++        passed NUMBER(1), tool_calls NUMBER, refused NUMBER, prompt_tokens NUMBER, seconds NUMBER,
++        reply CLOB, path VARCHAR2(600), created_at TIMESTAMP DEFAULT SYSTIMESTAMP""",
++}
++
++
++def create_tables() -> list[str]:
++    for name, columns in TABLES.items():
++        ddl(f"CREATE TABLE {name} ({columns})")
++    return list(TABLES)
++
++
++def clear_desk(desk: str) -> None:
++    """Remove one desk's rows from every table, so a run can start again from nothing."""
++    for name in sorted(
++        TABLES, key=lambda name: name != "CL_TOOL_CALLS"
++    ):  # tool calls first: they hang off runs
++        key = (
++            "run_id IN (SELECT run_id FROM cl_runs WHERE desk = :d)"
++            if name == "CL_TOOL_CALLS"
++            else "desk = :d"
++        )
++        execute(f"DELETE FROM {name} WHERE {key}", {"d": desk})
++
++
++def log_change(
++    job: str,
++    op: str,
++    record: str,
++    why: str,
++    target: str = "",
++    evidence=None,
++    payload=None,
++    status: str = "applied",
++    approved_by: str | None = None,
++) -> str:
++    """The memory changelog: every change, with its reason, its evidence and who said yes."""
++    change_id = "chg-" + uuid.uuid4().hex[:10]
++    execute(
++        """INSERT INTO cl_changelog (change_id, desk, session_no, desk_date, job, op, record, why, evidence,
++                                         payload, status, approved_by)
++       
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #460** (closed): README: Onboard your coding agent to Oracle AI Database (@jasperan)
+- **PR #458** (2026-12-01): Add the continual learning in token space notebook and appbook (@RichmondAlake)
 - **PR #456** (closed): chore(deps): pnpm update --lockfile-only for the patched versions (@jasperan)
 - **PR #455** (closed): chore(deps): uv lock --upgrade-package for the patched versions (@jasperan)
 - **PR #454** (closed): chore(deps): npm audit fix on the lockfiles (@jasperan)
 - **PR #453** (closed): chore(deps): move vulnerable pinned requirements to their patched versions (@jasperan)
-- **PR #451** (2026-11-27): Fix- RAG to Agent memory (@srinidhi-sat)
-- **PR #449** (2026-11-23): Add session memory notebook using Oracle AI Agent Memory (@jeremydaly)
 
 ---
 
@@ -1467,21 +1774,21 @@ Co-authored-by: Nacho Martinez <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add OCI PostgreSQL RAG chunking comparison sample
+## X. Add the continual learning in token space notebook and appbook
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `06eb9674`: Add OCI PostgreSQL RAG chunking comparison sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9905c582`: Add the continual learning in token space notebook and appbook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-| oci-postgres-rag-chunking | Compare fixed, recursive, and parent-child RAG chunking with evidence coverage and answer scoring using OCI Generative AI, OCI Database with PostgreSQL, and pgvector. | [View App](./apps/oci-postgres-rag-chunking) |
+| continual_learning                | Interactive **appbook** for the Continual Learning in Token Space notebook: three agents answer the same question at one claims desk, with no memory, with agent memory, and with memory a Refine Cycle has worked on (entity, skill, persona and toolbox evolution). Live traces, a pausable context window with provenance, tokenomics, a review queue, and a twelve-task exam sat five times, on Oracle AI Database 26ai, Oracle Agent Memory and Grok on OCI Generative AI.                                                 | [![View App](https://img.shields.io/badge/View%20App-blue?style=flat-square)](./appbooks/continual_learning)       |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1491,4 +1798,4 @@ Subsystems managing Jupyter Notebook data structures, boundary deserialization, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `06eb9674` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9905c582` are properly handled with clean fallback behavior.

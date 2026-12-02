@@ -15292,3 +15292,7 @@ Every entry in this ledger must capture:
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `92e9b797` | Multi-dimensional audit evidence | 2026-12-02T05:33:47.762Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `32ab9295` | Multi-dimensional audit evidence | 2026-12-02T05:34:00.067Z |
 | `learn-dom-h-918ff851` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-02T05:34:32.744Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-02T05:44:02.773Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `37861845` | Multi-dimensional audit evidence | 2026-12-02T05:44:09.538Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `807b8f12` | Multi-dimensional audit evidence | 2026-12-02T05:44:12.437Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `9905c582` | Multi-dimensional audit evidence | 2026-12-02T05:44:17.474Z |

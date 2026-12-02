@@ -4,24 +4,24 @@
 {
   "source_repository": "tw93/Mole",
   "source_url": "https://github.com/tw93/Mole",
-  "source_version": "7e6c7545",
+  "source_version": "37861845",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-30T21:06:19.293Z",
+  "timestamp": "2026-12-02T05:44:09.861Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tw93-mole",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `7e6c7545`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-30T21:06:19.293Z`  
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `37861845`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-02T05:44:09.861Z`  
 > **Learning ID**: `learn-github-tw93-mole`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tw93/Mole:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:06:17.711Z  
+> **Harvest Timestamp**: 2026-12-02T05:44:08.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 76709 stars
+- **Stars / Engagement**: 76849 stars
 
 ---
 
@@ -1969,14 +1969,11 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2139** (2026-11-28): **[BUG] mo uninstall lists applications from another macOS volume**
-  *Symptoms*: I have two macOS installations on my internal storage: 	•	macOS Sequoia 	•	macOS 27 When I run mo uninstall while booted into macOS 27, Mole also lists applications that are installed on the Sequoia volume and are not installed in the currently running system.  Expected behavior: mo uninstall should only list applications belonging to the currently running macOS installation, or clearly distinguish applications installed on other macOS volumes.  Actual behavior: Applications from the other macOS installation are included in the uninstall list. This could lead to accidentally uninstalling applications from an inactive macOS installation.  Environment: 	•	macOS: 27 	•	Internal storage: two macOS volumes (Sequoia and macOS 27) 	•	Mole version: 1.75.0
-  **Post-Mortem & Fix Analysis**:
-  > @kde31 You can check which apps Mole found on the Sequoia volume before selecting anything. With `jq` installed, this read-only command lists the bundle paths on mounted volumes:  ```sh mo uninstall --list | jq -r '.[] | select(.path | startswith("/Volumes/")) | .path' ```  I traced this to [application discovery in 1.75.0](https://github.com/tw93/Mole/blob/V1.75.0/bin/uninstall.sh#L532-L562). It includes each readable `/Volumes/*/Applications` directory. I tested the duplicate filter with three synthetic rows: two copies of Shared.app collapsed to the copy in `/Applications`, while OnlyThere.app on the Sequoia volume stayed in the list. The interactive picker has the path available but leaves it out of the displayed row.  I suggest showing the volume name on those rows, for example `OnlyThere (Sequoia)`. That would also help people who deliberately keep apps on another disk, and would preserve the existing scan that protects shared leftovers when a second copy exists. 
-  > @kde31 Thanks for reporting this. Mole looks for apps in the `Applications` folder of every mounted volume, for people who keep apps on an external disk, and it did not tell a second macOS installation apart from such a disk. It now skips a volume that holds another macOS system, so only the apps of the Mac you are booted into are listed, while apps on an ordinary external disk still show up.  It is on main: `mo update --nightly`, or `brew uninstall mole && brew install --HEAD mole` if Homebrew installed it. Please reopen if the Sequoia apps still appear in `mo uninstall` after that. 
+- **Issue #2176** (2026-12-01): **[Mac App Bug] 风扇与充电助手安装失败**
+  *Symptoms*: ### Mole Mac app version  1.21.0 (392)  ### macOS version  15.2.0 (Sequoia)  ### Mac model  Mac15,12 (Apple M3)  ### Affected area  Other  ### What happened?  风扇与充电助手，点击安装按钮，提示：“失败：助手安装没能成功” 电池充电保护打开，提示“需要管理员确认”  ### Steps to reproduce  1、设置-工具-风扇与充电助手 2、点击安装按钮 3、输入密码 4、提示：“失败：助手安装没能成功”  ### Expected behavior  电池充电保护能够正常使用，充电上限可设置为80%  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
-- **Issue #2130** (2026-11-30): **[BUG] Takes forever on orphaned system services, times out**
-  *Symptoms*: ## Before submitting  Run `mo update` to install the latest stable version, then check `mo --version`. Reproduce the problem with that version. If updating itself fails, report that failure and your installed version.  - [x] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Orphaned system services always times out. I manually removed the timeout and found that it takes about 5 minutes, only to come back and say it removed nothing (with 3 'protected' services).  ## Steps to reproduce  1. Run command: `mo clean` 2. Wait for it to get to orphaned system services 3. Watch it time out  ## Expected behavior  It shouldn't take this long—I'm not sure why it does.  Please do let me know if you need more info on my system, since I'm really not sure what the cause of this is.  ## Debug logs  <details> <summary>Debug output</summary>  ```text ➤ App leftovers   ⠖ Scanning installed apps...[DEBUG] Using cached app list, age: 264s [DEBUG] Found 246 active/installed apps [DEBUG] PERF [cleanup step: clean_orphaned_app_data] 0.331s   ⠲ Scanning orphaned system services...[DEBUG] Found 6 orphaned system services   ⠴ Checking orphaned system services...Path validation: protected path skipped: /Library/LaunchDaemons/com.adobe.ARMDC.SMJobBlessHelper.plist [DEBUG] Skipped sudo remove for protected path: /Library/LaunchDaemons/com.adobe.ARMDC.SMJobBlessHelper.plist [DEBUG] Skipping protected orphaned service: /Library/LaunchDaemons/com.adobe.AR
+- **Issue #2174** (2026-12-01): **[Mac App Bug]「整個磁碟」文件合計 238.33 GB，磁碟已用 428 GB，差額在圖中無法辨識**
+  *Symptoms*: ### Mole Mac app version  1.22.0 (410)  ### macOS version  27.0.1  ### Mac model  Mac13,1 (Apple M1 Max)  ### Affected area  Analyze  ### What happened?  同一畫面的右上角顯示「文件合计 238.33 GB · 已用 428 / 494 GB」，相差約 189.67 GB。左側只有 5 項，最大的 Users 顯示「≥ 157.48 GB · 66%」。因此很難從面積圖判斷其餘約 190 GB 在哪裡，或哪些目錄還能繼續分析。  退出並重新開啟 Mole，再按「整個磁碟」右上角的刷新後，仍看到「文件合计 236.09 GB · 已用 428 / 494 GB」，Users、Library 與 tmp 帶有 ≥。另一次相近時間的 diskutil 取樣顯示，內建 APFS 容器總容量 494.38 GB，已配置約 429.10 GB。  工具提示有說明，受保護或還在計算的項目可能未列入。目前無法從主畫面分辨這次差額有多少來自未掃完的目錄、被略過的路徑或其他 APFS 卷宗。  版本補充：本機已啟用測試版更新，實測版本為 1.22.0 (410)。回報時官方穩定版更新來源列出的最新版為 1.21.0 (392)，低於已安裝版本，所以重啟和重掃是在 1.22.0 上驗證。  ### Steps to reproduce  1. 在內建 APFS 磁碟的 Mac 上退出並重新開啟 Mole。 2. 前往「分析」→「整个磁盘」，按右上角的刷新。 3. 比對「文件合计」、同列的「已用」與左側各目錄的佔比；留意帶 ≥ 的目錄。  ### Expected behavior  希望能在整個磁碟的總覽直接看到已列出檔案涵蓋多少已用空間，以及還有多少容量未涵蓋。若目錄仍在估算，請將合計標示為下限，並指出可以繼續掃描的目錄；若差額由系統卷宗、權限或統計口徑造成，也希望能從同一畫面查看說明。請協助確認本例的差距是否符合預期。  ### Screenshots or safe logs  <img width="1253" height="848" alt="mole-analyze-whole-disk" src="https://github.com/user-attachments/assets/ff456d78-0cf6-47c9-a774-851793869221" />  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1993,402 +1990,795 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01cb7ab9` (2026-11-30)
-**Commit Message**: fix(clean): refresh changed launchd registration references (#2147)
+### Incident Patch 1: `70538d85` (2026-12-01)
+**Commit Message**: fix(clean): size the go clean budget to the cache it resets (#2180)
 
-The orphaned-service reference memo from 2e2f3342 keyed entries on whole-second mtime and the registration path, so a same-size rewrite within one second or a changed symlink target could reuse an old Program value before a sudo removal. It now uses subsecond times, reads linked registrations afresh, confirms the file stayed stable while it was read, and reuses the helper identity within one scan.
+* fix(clean): size the go clean budget to the cache it resets
 
-Verified: the three re-read regressions fail before this change; the clean_apps area and the full suite with this batch.
-Rollback: git revert this commit.
+`go clean -modcache` unlinks every file in the module cache, so the time
+it needs grows with the cache, but Mole gave it the flat 20 s package
+cleanup budget. On an Intel Mac (macOS 12.7.6) a 2.86 GB module cache
+with 96,649 files took 31.1 s, and a user's 2.3 GB cache ended every
+`mo clean` as "Go module cache · stopped (timed out)": part of it was
+removed, none of that was counted, and the next run started over.
 
-**File**: `lib/clean/apps.sh` (modified, +31/-26)
+Both Go rows now give `go clean` 30 MB/s of the size they already
+measure before running it, under a third of the measured rate, and never
+less than MOLE_TIMEOUT_PKG_CLEANUP_SEC. A dry run and an unmeasured size
+keep the flat budget.
+
+Same Mac, same 2.7 GB cache, real `go`: origin/main stopped at 20 s with
+2,808 of 96,649 files left and nothing counted; this change cleaned it
+in 27 s and reported 2.94 GB.
+
+* fix(clean): cap scaled go clean budget at 300s
+
+---------
+
+Co-authored-by: Tw93 <[REDACTED_EMAIL]>
+
+**File**: `.claude/rules/clean-dev.md` (modified, +1/-0)
 ```diff
-@@ -1915,14 +1915,9 @@ clean_orphaned_system_services() {
-         orphaned_count=$((orphaned_count + 1))
-     }
+@@ -45,6 +45,7 @@ General clean target policy, including the owner-command rule, is in `.claude/ru
+ - Jupyter runtime connection files are live session state. Keep `~/.jupyter/runtime` out of the Python cleanup producer and protect its root and children at the shared clean boundary; explicit uninstall retains its separate policy. Locked by the two `Jupyter runtime` cases in `tests/clean_developer_state.bats`.
  
--    # What each registration names as its program, remembered for this run
--    # under the plist's path and identity (device, inode, mtime, size). Every
--    # helper asks about every registration, at listing and again before
--    # removal, and each answer is two or more sudo PlistBuddy reads: three
--    # Adobe helpers on a Mac with many registrations ran the whole step to its
--    # 60 second limit and removed nothing (#2130). A registration that is new,
--    # replaced or rewritten has another identity and is read again, so the
--    # scan still sees every change; only conclusive answers are remembered.
-+    # Every helper asks about every registration at preview and removal.
-+    # Re-reading each unchanged plist repeatedly exhausted the section's
-+    # 60-second budget (#2130), so memoize conclusive, stable reads per run.
-     _ORPHAN_REFERENCE_MEMO_KEYS=()
-     _ORPHAN_REFERENCE_MEMO_VALUES=()
- 
-@@ -1935,6 +1930,11 @@ clean_orphaned_system_services() {
-         local deadline="$2"
-         local service_cleanup_deadline="$deadline"
-         local reference_scan_file=""
-+        local helper_identity=""
-+        # A same-size rewrite can keep the same whole-second mtime. A
-+        # symlink's metadata does not describe what PlistBuddy reads.
-+        local registration_stat_format='%d:%i:%Fm:%Fc:%z:%HT'
-+        local regular_registration_identity='^[0-9]+:[0-9]+:-?[0-9]+\.[0-9]{9}:-?[0-9]+\.[0-9]{9}:[0-9]+:Regular File$'
- 
-         if ! reference_scan_file=$(create_temp_file 2> /dev/null); then
-             return 2
-@@ -1975,8 +1975,10 @@ clean_orphaned_system_services() {
-                 local referenced_binary=""
-                 local binary_rc=0
-                 local memo_key="" memo_identity="" memo_index=0 memo_hit=false
--                memo_identity=$(/usr/bin/stat -f '%d:%i:%m:%z' "$plist" 2> /dev/null) || memo_identity=""
--                if [[ -n "$memo_identity" ]]; then
-+                memo_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || memo_identity=""
-+                # Only reuse a regular file with a subsecond change time.
-+                if [[ "$memo_identity" =~ $regular_registration_identity &&
-+                    ! "$memo_identity" =~ \.000000000:[0-9]+:Regular\ File$ ]]; then
-                     memo_key="$plist|$memo_identity"
-                     for ((memo_index = 0; memo_index < ${#_ORPHAN_REFERENCE_MEMO_KEYS[@]}; memo_index++)); do
-                         if [[ "${_ORPHAN_REFERENCE_MEMO_KEYS[memo_index]}" == "$memo_key" ]]; then
-@@ -1987,7 +1989,6 @@ clean_orphaned_system_services() {
-                     done
-                 fi
-                 if [[ "$memo_hit" == "true" ]]; then
--                    # Remembered as naming no absolute program.
-                     [[ -n "$referenced_binary" ]] || continue
-                 else
-                     referenced_binary=$(_plist_binary_path "$plist") || binary_rc=$?
-@@ -1997,10 +1998,8 @@ clean_orphaned_system_services() {
-                     break
-                 fi
-                 if [[ $binary_rc -ne 0 ]]; then
--                    # Distinguish a valid plist with no absolute Program from a
--                    # read failure. Re-read the key after proving the document
--                    # parses so a transient failed probe cannot become absence
--                    # evidence. Any still-inconclusive document keeps helpers.
-+                    # A readable plist can lack an absolute program. Retry
-+                    # the keys after proving the document can be read.
-                     local readable_rc=0
-                     _plist_document_is_readable "$plist" || readable_rc=$?
-                     if mole_rc_timeout_or_signal "$readable_rc"; then
-@@ -2019,24 +2018,30 @@ clean_orphaned_system_services() {
-                     elif [[ $binary_rc -ne 0 && $binary_rc -ne 1 ]]; then
-                         reference_scan_rc=2
-                         break
--                    elif [[ $binary_rc -eq 1 ]]; then
--                        if [[ -n "$memo_key" ]]; then
--                            _ORPHAN_REFERENCE_MEMO_KEYS+=("$memo_key")
--                            _ORPHAN_REFERENCE_MEMO_VALUES+=("")
--                        fi
--                        continue
-                     fi
-                 fi
--                if [[ "$memo_hit" != "true" && -n "$memo_key" && -n "$referenced_binary" ]]; then
-+                if [[ "$memo_hit" != "true" && -n "$memo_key" ]]; then
-+                    local confirmed_identity=""
-+                    confirmed_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || confirmed_identity=""
-+                    if [[ "$confirmed_identity" != "$memo_identity" ]]; then
-+                        reference_scan_rc=2
-+                        break
-+                    fi
-                  
+ - **Classify cleanup by recovery contract, not by directory name or download cost.** Re-downloading is a real cost but not an automatic veto when the user explicitly runs `clean`: Go's module cache is owner-documented, machine-resolvable, and independently whitelistable, so it is reset through `go clean -modcache`. Every `go clean` call runs with `GOFLAGS=-modcacherw`: Go applies GOFLAGS to it, so a `-modcache` or `-fuzzcache` exported or kept with `go env -w` would empty a cache whose root was never checked or listed, and an empty value does not override a saved one, which is why a harmless flag is pinned. Locked by `clean_dev_go pins GOFLAGS so a saved flag cannot widen go clean` (real `go`) and the command strings in `clean_dev_go uses owner dry-run for the same cache roots`.
++- **`go clean` gets a budget sized to the root it resets** (`_owner_clean_budget_sec`): 30 MB/s of the size the row measured first, never below `MOLE_TIMEOUT_PKG_CLEANUP_SEC` and capped at 300 s; an unmeasured size and a dry run keep that flat budget. A reset unlinks every file, so its time grows with the cache: on an Intel Mac (macOS 12.7.6) a 2.86 GB, 96,649-file module cache took 31.1 s right after the row's size walk, and the flat 20 s stopped a user's 2.3 GB cache on every run, leaving part of it and counting none of what went. No kill point tried (4, 5, 5.5, 6, 8 and 20 s into `go clean -modcache`) left a module Go trusts while files are missing: APFS orders `cache/` (the `.ziphash` records) ahead of the large hosts, so Go re-extracts what remains; a kill inside a host listed before `cache/` could still leave one, which is why the budget follows the work instead of cutting it short. Locked by `clean_dev_go sizes the go clean budget to the cache it measured` and `owner cleanup budget keeps the flat floor for small, unmeasured and fractional cases` in `tests/clean_dev_caches.bats`.
+ - Directly consumed or mixed-state stores still stay: `registry/src`, Cargo `git`, `$DENO_DIR`, `~/.ivy2/cache`, `~/.m2/repository`, `~/.nuget/packages`, `~/.cabal/packages`, and `~/.cpan/sources`. Cargo's compressed `registry/cache` is redundant with extracted sources, while Cargo 1.88+ owns age-aware GC for sources and git dependencies.
+ - Downloaded model and experiment roots (`~/.cache/huggingface`, `~/.cache/torch`, `~/.cache/tensorflow`, `~/.cache/wandb`) and toolchain payloads (`~/.sbt/boot`, `~/.sbt/launchers`, `~/.stack/programs`) stay off the blanket delete path. `DENO_DIR` is review-only because the owner command removes the entire root, including origin storage and downloaded runtime payloads.
+ - A default whitelist row is not protection once the user saves a custom file, so fix the delete path itself and remove whitelist inventory entries for targets Mole no longer deletes. Each inventory row names a path a cleanup actually consults, and `package-manager whitelist rows protect the paths their cleaners delete` and `whitelist inventory has no row for a path no cleanup consults` in `tests/manage_whitelist.bats` run the real `clean_dev_*` cleaners for pip, Yarn, RubyGems and Podman against their rows. The Ollama default lives only in `DEFAULT_WHITELIST_PATTERNS`, and a saved line for a dropped or respelled row stays as a custom pattern (`saved lines for dropped whitelist rows survive a menu save and keep protecting`).
 ```
 
-**File**: `tests/clean_apps.bats` (modified, +151/-5)
+**File**: `lib/clean/dev.sh` (modified, +38/-3)
 ```diff
-@@ -3764,7 +3764,9 @@ bundle_has_installed_app() { return 1; }
- 
- tmp_dir=$(mktemp -d)
- count_file="$tmp_dir/reads"
-+identity_count_file="$tmp_dir/helper-identities"
- : > "$count_file"
-+: > "$identity_count_file"
- plists=()
- for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-     plist="$tmp_dir/com.example.other$i.plist"
-@@ -3774,7 +3776,8 @@ done
- # The three registrations that name the helpers sit last, the slow order.
- for name in one two three; do
-     plist="$tmp_dir/com.example.helper-$name.plist"
--    /usr/libexec/PlistBuddy -c "Add :Program string /Library/PrivilegedHelperTools/com.example.$name" "$plist" > /dev/null
-+    : > "$tmp_dir/helper-$name"
-+    /usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-$name" "$plist" > /dev/null
-     plists+=("$plist")
- done
- reference_scan=false
-@@ -3801,10 +3804,25 @@ clean_orphaned_system_services
- reference_scan=true
- service_cleanup_deadline=$((SECONDS + 30))
- reads() { wc -l < "$count_file" | tr -d ' '; }
-+candidate_under_check=""
-+fail_first_helper_lookup=false
-+fixture_stat() {
-+    if [[ "${*: -1}" == "$candidate_under_check" ]]; then
-+        printf 'lookup\n' >> "$identity_count_file"
-+        if [[ "$fail_first_helper_lookup" == "true" && ! -e "$tmp_dir/lookup-retried" ]]; then
-+            # Let both stat forms fail on the first identity lookup.
-+            [[ "$1" == "-L" ]] || : > "$tmp_dir/lookup-retried"
-+            return 1
-+        fi
-+    fi
-+    /usr/bin/stat "$@"
-+}
-+STAT_BSD=fixture_stat
- # Called directly, never in a command substitution: the memo lives in this shell.
- check() {
-     r=0
--    _orphan_service_helper_is_unreferenced "/Library/PrivilegedHelperTools/com.example.$1" "$service_cleanup_deadline" || r=$?
-+    candidate_under_check="$tmp_dir/helper-$1"
-+    _orphan_service_helper_is_unreferenced "$candidate_under_check" "$service_cleanup_deadline" || r=$?
+@@ -48,6 +48,37 @@ _owner_cache_size_kb() {
+     echo "$size_kb"
  }
  
- check one; [[ "$r" == "1" ]] || { echo "one: $r"; exit 1; }
-@@ -3815,7 +3833,8 @@ after_three=$(reads)
- # A second pass, as before removal, over unchanged registrations.
- for name in one two three; do check "$name"; [[ "$r" == "1" ]] || { echo "again $name: $r"; exit 1; }; done
- second_pass=$(reads)
--printf 'READS first=%s three=%s again=%s\n' "$first" "$after_three" "$second_pass"
-+helper_identity_checks=$(wc -l < "$identity_count_file" | tr -d ' ')
-+printf 'READS first=%s three=%s again=%s helper_identities=%s\n' "$first" "$after_three" "$second_pass" "$helper_identity_checks"
- # One helper reads up to its own registration; the next two add only the two
- # registrations not yet read, and the second pass reads nothing.
- [[ "$after_three" -le $((first + 6)) ]] || { echo "later helpers re-read the inventory"; exit 1; }
-@@ -3824,17 +3843,144 @@ printf 'READS first=%s three=%s again=%s\n' "$first" "$after_three" "$second_pas
- check four; [[ "$r" == "0" ]] || { echo "four: $r"; exit 1; }
- # A registration rewritten to name it has another identity and is read again.
- sleep 1
--/usr/libexec/PlistBuddy -c "Set :Program /Library/PrivilegedHelperTools/com.example.four" "${plists[0]}" > /dev/null
-+/usr/libexec/PlistBuddy -c "Set :Program $tmp_dir/helper-four" "${plists[0]}" > /dev/null
- check four; [[ "$r" == "1" ]] || { echo "a rewritten registration was not re-read: $r"; exit 1; }
- # So is a new one.
- plist="$tmp_dir/com.example.new.plist"
--/usr/libexec/PlistBuddy -c "Add :Program string /Library/PrivilegedHelperTools/com.example.five" "$plist" > /dev/null
-+/usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-five" "$plist" > /dev/null
- plists+=("$plist")
- check five; [[ "$r" == "1" ]] || { echo "a new registration was not read: $r"; exit 1; }
-+# A different path to the same binary still claims it.
-+: > "$tmp_dir/helper-six"
-+ln -s "$tmp_dir/helper-six" "$tmp_dir/helper-alias"
-+/usr/libexec/PlistBuddy -c "Add :Program string $tmp_dir/helper-alias" "$tmp_dir/alias.plist" > /dev/null
-+plists+=("$tmp_dir/alias.plist")
-+check six; [[ "$r" == "1" ]] || { echo "the program's alias was not recognized: $r"; exit 1; }
-+fail_first_helper_lookup=true
-+check six
-+[[ -f "$tmp_dir/lookup-retried" ]] || { echo "the simulated lookup did not fail"; exit 1; }
-+[[ "$r" == "1" ]] || { echo "a temporary stat failure hid the program's alias: $r"; exit 1; }
-+[[ "$helper_identity_checks" -eq 6 ]] || { echo "expected one helper identity query per scan"; exit 1; }
- EOF
- 
-     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-     [[ "$output" == *"READS first="* ]] || { echo "$output"; return 1; }
-+    printf '%s\n' "$output"
++# Seconds an owner command may take to reset a cache it just measured. A reset
++# unlinks every file, so the time it needs grows with the cache: on an Intel Mac
++# (macOS 12.7.6) `go clean -modcache` took 31.1s for 2.86GB in 96,649 files,
++# right after a size walk like the one this row runs first, while the flat 20s
++# budget stopped a user's 2.3GB module cache about halfway on every run. The
++# budget allows 30MB/s, under a third of that measured rate, bounded between
++# MOLE_TIMEOUT_PKG_CLEANUP_SEC and 300s so a very large or wedged cache still
++# cannot hang unbounded; an unmeasured size ($1 empty) keeps that flat budget.
++_owner_clean_budget_sec() {
++    local size_kb="${1:-}"
++    local floor="$MOLE_TIMEOUT_PKG_CLEANUP_SEC"
++    local min_kb_per_sec=30720
++    local max_sec=300
++    if [[ ! "$size_kb" =~ ^[0-9]+$ ]]; then
++        printf '%s\n' "$floor"
++        return 0
++    fi
++    local scaled=$(((size_kb + min_kb_per_sec - 1) / min_kb_per_sec))
++    if [[ $scaled -gt $max_sec ]]; then
++        scaled=$max_sec
++    fi
++    # The floor may be fractional when overridden; compare whole seconds.
++    local floor_whole="${floor%%.*}"
++    [[ "$floor_whole" =~ ^[0-9]+$ ]] || floor_whole=0
++    if [[ $scaled -gt $((10#$floor_whole)) ]]; then
++        printf '%s\n' "$scaled"
++    else
++        printf '%s\n' "$floor"
++    fi
 +}
 +
-+run_orphan_service_registration_recheck() {
-+    run env HOME="$BATS_TEST_TMPDIR/home" PROJECT_ROOT="$PROJECT_ROOT" RECHECK_CASE="$1" \
-+        MOLE_TEST_MODE=0 MOLE_TEST_NO_AUTH=0 SYSTEM_CLEAN=true \
+ clean_tool_cache() {
+     local description="$1"
+     local cache_path="$2"
+@@ -1141,6 +1172,7 @@ _run_go_cache_clean_bound() {
+     local cache_kind="$9"
+     local clean_flag="${10}"
+     local owner_dry_run="${11}"
++    local clean_budget="${12:-$MOLE_TIMEOUT_PKG_CLEANUP_SEC}"
+ 
+     _MOLE_GO_CACHE_BOUND_REASON=""
+ 
+@@ -1181,7 +1213,7 @@ _run_go_cache_clean_bound() {
+         command_args+=(-n)
+     fi
+     command_args+=("$clean_flag")
+-    run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" "${command_args[@]}" > /dev/null 2>&1
++    run_with_timeout "$clean_budget" "${command_args[@]}" > /dev/null 2>&1
+ }
+ 
+ clean_go_cache_root() {
+@@ -1263,11 +1295,14 @@ clean_go_cache_root() {
+         fi
+         [[ $size_rc -eq 0 ]] || size_before_kb=""
+     fi
++    # A dry run's `go clean -n` deletes nothing and keeps the flat budget.
++    local clean_budget=""
++    clean_budget=$(_owner_clean_budget_sec "$size_before_kb")
+     _run_go_cache_clean_bound \
+         "$cache_root" "$physical_root" \
+         "$lexical_parent" "$lexical_parent_id" "$lexical_target_id" \
+         "$physical_parent" "$physical_parent_id" "$physical_target_id" \
+-        "$cache_kind" "$clean_flag" "$DRY_RUN" || command_status=$?
++        "$cache_kind" "$clean_flag" "$DRY_RUN" "$clean_budget" || command_status=$?
+     # Record the completed cleanup before measuring the remaining cache.
+     if [[ "$DRY_RUN" != "true" && $command_status -eq 0 ]]; then
+         log_operation "${MOLE_CURRENT_COMMAND:-clean}" "REMOVED" "$cache_root" "owner command: $display_name"
+@@ -1309,7 +1344,7 @@ clean_go_cache_root() {
+         # Go may already have removed part of the root, so say it stopped.
+         echo -e "  ${GRAY}${ICON_WARNING}${NC} ${display_name} · stopped (timed out)"
+         note_activity
+-        log_warning_to_file "$display_name timed out after ${MOLE_TIMEOUT_PKG_CLEANUP_SEC}s and was skipped: go clean $clean_flag $physical_root"
++        log_warning_to_file "$display_name timed out after ${clean_budget}s and was skipped: go clean $clean_flag $physical_root"
+         return 0
+     fi
+     if mole_rc_signal "$command_status"; then
+```
+
+**File**: `tests/clean_dev_caches.bats` (modified, +95/-0)
+```diff
+@@ -3866,6 +3866,101 @@ EOF
+     rm -rf "$module_root" "$build_root"
+ }
+ 
++@test "clean_dev_go sizes the go clean budget to the cache it measured" {
++    # A 2.86GB module cache needed 31.1s to reset on an Intel Mac, so the flat
++    # 20s budget stopped it halfway on every run. The budget now allows 30MB/s
++    # of the size the row measured first, never under the flat 20s; a dry run
++    # measures nothing and keeps 20s.
++    local module_root="$HOME/go-module-budget"
++    local build_root="$HOME/go-build-budget"
++    local trace="$HOME/go-clean-budget.trace"
++    mkdir -p "$module_root" "$build_root"
++
++    local mode
++    for mode in false true; do
++        rm -f "$trace"
++        run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" TEST_DRY_RUN="$mode" \
++            GO_MODULE_ROOT="$module_root" GO_BUILD_ROOT="$build_root" GO_TRACE="$trace" \
++            /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/dev.sh"
++DRY_RUN="$TEST_DRY_RUN"
++MOLE_CURRENT_COMMAND=clean
++go() { :; }
++run_with_timeout() {
++    local budget="$1"
++    shift
++    if [[ "$1" == "go" && "$2" == "env" ]]; then
++        if [[ "$3" == "GOMODCACHE" ]]; then
++            printf '%s\n' "$GO_MODULE_ROOT"
++        else
++            printf '%s\n' "$GO_BUILD_ROOT"
++        fi
++        return 0
++    fi
++    printf '%s %s\n' "$budget" "$*" >> "$GO_TRACE"
++}
++# 2,858,708KB is the module cache that took 31.1s; 4,096KB is a small build cache.
++_owner_cache_size_kb() {
++    case "$1" in
++        "$GO_MODULE_ROOT") printf '2858708\n' ;;
++        *) printf '4096\n' ;;
++    esac
++}
++is_path_whitelisted() { return 1; }
++should_protect_path() { return 1; }
++go_cache_process_state() { return 1; }
++note_activity() { :; }
++clean_dev_go
++EOF
++        [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++        if [[ "$mode" == false ]]; then
++            grep -qFx "94 env GOFLAGS=-modcacherw GOMODCACHE=$module_root go clean -modcache" "$trace" || { cat "$trace"; return 1; }
++            grep -qFx "20 env GOFLAGS=-modcacherw GOCACHE=$build_root go clean -cache" "$trace" || { cat "$trace"; return 1; }
++        else
++            grep -qFx "20 env GOFLAGS=-modcacherw GOMODCACHE=$module_root go clean -n -modcache" "$trace" || { cat "$trace"; return 1; }
++            grep -qFx "20 env GOFLAGS=-modcacherw GOCACHE=$build_root go clean -n -cache" "$trace" || { cat "$trace"; return 1; }
++        fi
++    done
++    rm -f "$trace"
++    rm -rf "$module_root" "$build_root"
++}
++
++@test "owner cleanup budget keeps the flat floor for small, unmeasured and fractional cases" {
++    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/dev.sh"
++for size in "" abc 0 614400 614401 2858708 20971520; do
++    printf '%s=%s\n' "${size:-empty}" "$(_owner_clean_budget_sec "$size")"
++done
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == $'empty=20\nabc=20\n0=20\n614400=20\n614401=21\n2858708=94\n20971520=300' ]] || { echo "$output"; return 1; }
++
++    # An overridden floor below one second still yields whole scaled seconds.
++    run env PROJECT_ROOT="$PROJECT_ROOT" MOLE_TIMEOUT_PKG_CLEANUP_SEC=0.5 /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/dev.sh"
++printf '%s %s\n' "$(_owner_clean_budget_sec "")" "$(_owner_clean_budget_sec 100)"
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [ "$output" = "0.5 1" ] || { echo "$output"; return 1; }
++
++    # A malformed override never reaches shell arithmetic; a measured cache
++    # still gets its scaled seconds.
++    run env PROJECT_ROOT="$PROJECT_ROOT" MOLE_TIMEOUT_PKG_CLEANUP_SEC=abc /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/dev.sh"
++printf '%s\n' "$(_owner_clean_budget_sec 100)"
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [ "$output" = "1" ]
++}
++
+ @test "clean_dev_go treats an errno-derived go clean exit as a failure, not an interrupt" {
+     # An owner command can exit above 127 without a signal (npm's 243 is an
+     # errno), which is an ordinary failure: only a status that names a signal
+```
+
+---
+
+### Incident Patch 2: `b64160f2` (2026-12-01)
+**Commit Message**: Bound project cache scans and fix owner review hints (#2167)
+
+* Bound configured project cache scans and fix owner review hints
+
+* Record cache and owner-review regression coverage
+
+* Make split-scan test assertions fail on Bash 3.2
+
+* Use the shared classifier for project scan timeouts
+
+* fix(clean): tighten fallback timeout status, simctl hint, and symlink checks
+
+---------
+
+Co-authored-by: Tw93 <[REDACTED_EMAIL]>
+
+**File**: `lib/clean/caches.sh` (modified, +206/-81)
+```diff
+@@ -273,77 +273,85 @@ discover_project_cache_roots() {
+     local -a seen_identities=()
+     local root
+ 
+-    for root in "${MOLE_PURGE_DEFAULT_SEARCH_PATHS[@]}"; do
+-        [[ -d "$root" ]] && roots+=("$root")
+-    done
+-
++    # Match purge and the artifact hint: a nonempty explicit scope replaces
++    # default and auto-discovered roots, even when a listed root is offline.
++    local configured=false
+     while IFS= read -r root; do
++        [[ -n "$root" ]] || continue
++        configured=true
+         [[ -d "$root" ]] && roots+=("$root")
+     done < <(mole_purge_read_paths_config "$HOME/.config/mole/purge_paths" 2> /dev/null)
+ 
+-    local _indicator_tmp
+-    _indicator_tmp=$(create_temp_file)
+-    local -a _indicator_pids=()
+-    local _max_jobs
+-    _max_jobs=$(get_optimal_parallel_jobs scan)
+-    if ! [[ "$_max_jobs" =~ ^[0-9]+$ ]] || [[ "$_max_jobs" -lt 1 ]]; then
+-        _max_jobs=1
+-    elif [[ "$_max_jobs" -gt 8 ]]; then
+-        _max_jobs=8
+-    fi
++    if [[ "$configured" == "false" ]]; then
++        for root in "${MOLE_PURGE_DEFAULT_SEARCH_PATHS[@]}"; do
++            [[ -d "$root" ]] && roots+=("$root")
++        done
+ 
+-    local dir
+-    local base
+-    for dir in "$HOME"/*/; do
+-        [[ -d "$dir" ]] || continue
+-        dir="${dir%/}"
+-        base="${dir##*/}"
++        local _indicator_tmp
++        _indicator_tmp=$(create_temp_file)
++        local -a _indicator_pids=()
++        local _max_jobs
++        _max_jobs=$(get_optimal_parallel_jobs scan)
++        if ! [[ "$_max_jobs" =~ ^[0-9]+$ ]] || [[ "$_max_jobs" -lt 1 ]]; then
++            _max_jobs=1
++        elif [[ "$_max_jobs" -gt 8 ]]; then
++            _max_jobs=8
++        fi
+ 
+-        case "$base" in
+-            .* | Library | Applications | Movies | Music | Pictures | Public)
+-                continue
+-                ;;
+-        esac
++        local dir
++        local base
++        for dir in "$HOME"/*/; do
++            [[ -d "$dir" ]] || continue
++            dir="${dir%/}"
++            base="${dir##*/}"
+ 
+-        (project_cache_has_indicators "$dir" 5 && echo "$dir" >> "$_indicator_tmp") < /dev/null &
+-        _indicator_pids+=($!)
++            case "$base" in
++                .* | Library | Applications | Movies | Music | Pictures | Public)
++                    continue
++                    ;;
++            esac
+ 
+-        if [[ ${#_indicator_pids[@]} -ge $_max_jobs ]]; then
+-            local completed_pid="" indicator_slot wait_rc=0
+-            mole_wait_for_any_worker completed_pid "${_indicator_pids[@]}" || wait_rc=$?
+-            if [[ $wait_rc -ge 128 ]]; then
+-                for _pid in "${_indicator_pids[@]}"; do
+-                    kill "$_pid" 2> /dev/null || true
+-                done
+-                for _pid in "${_indicator_pids[@]}"; do
+-                    wait "$_pid" 2> /dev/null || true
++            (project_cache_has_indicators "$dir" 5 && echo "$dir" >> "$_indicator_tmp") < /dev/null &
++            _indicator_pids+=($!)
++
++            if [[ ${#_indicator_pids[@]} -ge $_max_jobs ]]; then
++                local completed_pid="" indicator_slot wait_rc=0
++                mole_wait_for_any_worker completed_pid "${_indicator_pids[@]}" || wait_rc=$?
++                if [[ $wait_rc -ge 128 ]]; then
++                    for _pid in "${_indicator_pids[@]}"; do
++                        kill "$_pid" 2> /dev/null || true
++                    done
++                    for _pid in "${_indicator_pids[@]}"; do
++                        wait "$_pid" 2> /dev/null || true
++                    done
++                    rm -f "$_indicator_tmp"
++                    return "$wait_rc"
++                fi
++                for indicator_slot in "${!_indicator_pids[@]}"; do
++                    if [[ "${_indicator_pids[$indicator_slot]}" == "$completed_pid" ]]; then
++                        unset '_indicator_pids[indicator_slot]'
++                        break
++                    fi
+                 done
+-                rm -f "$_indicator_tmp"
+-                return "$wait_rc"
+             fi
+-            for indicator_slot in "${!_indicator_pids[@]}"; do
+-                if [[ "${_indicator_pids[$indicator_slot]}" == "$completed_pid" ]]; then
+-                    unset '_indicator_pids[indicator_slot]'
+-                    break
+-                fi
++        done
++        # bash 3.2 under nounset treats "${arr[@]}" on an empty array as unbound, and
++        # the loop above leaves the array empty whenever $HOME has no scannable
++        # project dir (every test home, and any real home whose top level is all
++        # Library/Applications/dot dirs).
++        if [[ ${#_indicator_pids[@]} -gt 0 ]]; then
++            for _pid in "${_indicator_pids[@]}"; do
++                wait "$_pid" 2> /dev/null || true
+             done
+         fi
+-    done
+-    # bash 3.2 under nounset treats "${arr[@]}" on an empty array as unbound, and
+-    # the loop above leaves the array empty whenever $HOME has no scannable
+-    # project dir (every te
+```
+
+**File**: `lib/clean/dev.sh` (modified, +22/-19)
+```diff
+@@ -202,7 +202,7 @@ clean_corepack_cache() {
+     # and the command looks frozen until the timeout fires (seen on a Node setup
+     # where corepack is installed; machines without corepack take the else
+     # branch and never hit this).
+-    if command -v corepack > /dev/null 2>&1 && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout "$MOLE_TIMEOUT_QUICK_DETECT_SEC" corepack --version > /dev/null 2>&1; then
++    if command -v corepack > /dev/null 2>&1 && COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout "$MOLE_TIMEOUT_QUICK_DETECT_SEC" corepack --version > /dev/null 2>&1; then
+         COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache "Corepack cache" "$corepack_home" run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" corepack cache clean || return $?
+     else
+         safe_clean "$corepack_home"/* "Corepack cache"
+@@ -670,12 +670,15 @@ list_installed_pnpm_binaries() {
+     fi
+ }
+ 
++_MOLE_PNPM_STORE_PATHS=()
++
+ # Prune every distinct pnpm store generation reachable through an already
+ # installed matching pnpm binary. Owner command only (plain `store prune`,
+ # no --force, no raw directory delete). Dedupes by store path so two
+ # binaries that resolve to the same generation run once (issue #1370).
+ # shellcheck disable=SC2329
+ clean_pnpm_stores() {
++    _MOLE_PNPM_STORE_PATHS=()
+     local pnpm_default_store="$HOME/Library/pnpm/store"
+ 
+     if pnpm_process_blocks_prune; then
+@@ -701,17 +704,17 @@ clean_pnpm_stores() {
+ 
+     local -a seen_stores=()
+     local pruned_any=false
+-    local pnpm_bin store_path store_seen store_entry
++    local pnpm_bin store_path store_identity
+     for pnpm_bin in "${pnpm_bins[@]}"; do
+-        # Usable binary only; never prompt Corepack to download another major.
+-        if ! COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
++        # Corepack may download without prompting. Allow installed versions only.
++        if ! COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
+             "$MOLE_TIMEOUT_QUICK_DETECT_SEC" "$pnpm_bin" --version > /dev/null 2>&1; then
+             debug_log "Skipping unusable pnpm binary: $pnpm_bin"
+             continue
+         fi
+ 
+         start_section_spinner "Checking pnpm store path..."
+-        store_path=$(COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
++        store_path=$(COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
+             "$MOLE_TIMEOUT_QUICK_DETECT_SEC" "$pnpm_bin" store path 2> /dev/null) || store_path=""
+         stop_section_spinner
+ 
+@@ -721,22 +724,15 @@ clean_pnpm_stores() {
+         fi
+         store_path="${store_path%/}"
+ 
+-        store_seen=false
+-        for store_entry in "${seen_stores[@]+"${seen_stores[@]}"}"; do
+-            if [[ "$store_entry" == "$store_path" ]]; then
+-                store_seen=true
+-                break
+-            fi
+-        done
+-        if [[ "$store_seen" == "true" ]]; then
++        store_identity=$(mole_path_identity "$store_path")
++        if [[ ${#seen_stores[@]} -gt 0 ]] && mole_identity_in_list "$store_identity" "${seen_stores[@]}"; then
+             debug_log "pnpm store already scheduled: $store_path"
+             continue
+         fi
+-        seen_stores+=("$store_path")
++        seen_stores+=("$store_identity")
++        _MOLE_PNPM_STORE_PATHS+=("$store_path")
+ 
+-        COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache "pnpm cache" "$store_path" \
+-            run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" \
+-            env COREPACK_ENABLE_DOWNLOAD_PROMPT=0 "$pnpm_bin" store prune || return $?
++        COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache "pnpm cache" "$store_path" run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" env COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 "$pnpm_bin" store prune || return $?
+         pruned_any=true
+     done
+ 
+@@ -2946,6 +2942,7 @@ _simctl_accept_developer_dir() {
+ # silently switch the caller to a different Xcode installation.
+ _resolve_simctl_developer_dir() {
+     _MOLE_SIMCTL_DEVELOPER_DIR=""
++    _MOLE_SIMCTL_NEEDS_DEVELOPER_DIR=false
+     _MOLE_SIMCTL_RESOLUTION_STATUS="unavailable"
+ 
+     if [[ -n "${DEVELOPER_DIR:-}" ]]; then
+@@ -3010,6 +3007,7 @@ _resolve_simctl_developer_dir() {
+ 
+     if [[ ${#candidates[@]} -eq 1 ]]; then
+         _simctl_accept_developer_dir "${candidates[0]}" || return 1
++        _MOLE_SIMCTL_NEEDS_DEVELOPER_DIR=true
+         debug_log "Using detected Xcode for simctl: ${candidates[0]%/Contents/Developer}"
+         return 0
+     fi
+@@ -3182,15 +3180,20 @@ check_orphaned_simulator_runtimes() {
+     # only absence of evidence.
+     [[ "$device_json" == *'"devices"'* ]] || return 0
+ 
+-    local id platform version build size_bytes size_note build_note
++    local id platform version build size_bytes size_note build_note command_hint
+     # Rows print below the caller's spinner line, so clear it first.
+     stop_section_spinner
+     while IFS=$'\t' read -r id platform vers
+```
+
+**File**: `lib/clean/user.sh` (modified, +22/-2)
+```diff
+@@ -3691,6 +3691,23 @@ docker_df_review_segment() {
+ # instead of adding up; rows still print one by one in their usual order.
+ # The report takes a row's result from here when it was queued and measures
+ # inline otherwise, so a row missing from this list is only slower.
++# Include old generations alongside the owner-resolved store. The Library
++# default can exist without any installed binary resolving to it.
++_mole_pnpm_review_paths() {
++    local path identity
++    local -a seen=()
++    for path in "$HOME/Library/pnpm/store" "${_MOLE_PNPM_STORE_PATHS[@]+"${_MOLE_PNPM_STORE_PATHS[@]}"}"; do
++        [[ "${path##*/}" =~ ^v[0-9]+$ ]] && path="${path%/*}"
++        [[ "$path" != "/" && -d "$path" && ! -L "$path" ]] || continue
++        identity=$(mole_path_identity "$path")
++        if [[ ${#seen[@]} -gt 0 ]] && mole_identity_in_list "$identity" "${seen[@]}"; then
++            continue
++        fi
++        seen+=("$identity")
++        printf '%s\n' "$path"
++    done
++}
++
+ _large_prefetch_queue_rows() {
+     local android_avd_root="$HOME/.android/avd"
+     [[ "${ANDROID_AVD_HOME:-}" == /* ]] && android_avd_root="$ANDROID_AVD_HOME"
+@@ -3729,7 +3746,6 @@ _large_prefetch_queue_rows() {
+         "$HOME/.ivy2/cache" \
+         "$HOME/.nuget/packages" \
+         "$deno_module_cache" \
+-        "$HOME/Library/pnpm/store" \
+         "$HOME/.conda/pkgs" \
+         "$HOME/anaconda3/pkgs" \
+         "$HOME/.gradle/caches" \
+@@ -3741,6 +3757,7 @@ _large_prefetch_queue_rows() {
+         [[ -d "$path" && ! -L "$path" ]] || continue
+         printf '%s\n' "$path"
+     done
++    _mole_pnpm_review_paths
+ }
+ 
+ # Measure the queued rows before the report runs, at most four at a time,
+@@ -4245,7 +4262,10 @@ _check_large_file_candidates_body() {
+     if deno_module_cache=$(mole_deno_cache_root 2> /dev/null); then
+         _report_large_or_stop "Deno module cache" "$deno_module_cache" || return $?
+     fi
+-    _report_large_or_stop "pnpm store" "$HOME/Library/pnpm/store" "" stores || return $?
++    local pnpm_store
++    while IFS= read -r pnpm_store; do
++        _report_large_or_stop "pnpm store" "$pnpm_store" "" stores || return $?
++    done < <(_mole_pnpm_review_paths)
+     _report_large_or_stop "Conda packages" "$HOME/.conda/pkgs" || return $?
+     _report_large_or_stop "Anaconda packages" "$HOME/anaconda3/pkgs" || return $?
+     # ~/.gradle/caches holds modules-2, the dependency store builds resolve
+```
+
+**File**: `tests/clean_dev_caches.bats` (modified, +1/-0)
+```diff
+@@ -599,6 +599,7 @@ EOF
+     mkdir -p "$HOME/bin"
+     cat > "$HOME/bin/pnpm" <<'SCRIPT'
+ #!/bin/bash
++[[ "${COREPACK_ENABLE_NETWORK:-}" == 0 ]] || exit 44
+ case "${1:-}" in
+     --version) echo "11.0.0"; exit 0 ;;
+     store)
+```
+
+**File**: `tests/clean_orphaned_runtimes.bats` (modified, +26/-2)
+```diff
+@@ -17,7 +17,7 @@ set -euo pipefail
+ source "$PROJECT_ROOT/lib/core/common.sh"
+ source "$PROJECT_ROOT/lib/clean/dev.sh"
+ _MOLE_SIMCTL_RESOLUTION_STATUS=ready
+-_MOLE_SIMCTL_DEVELOPER_DIR=/fake
++_MOLE_SIMCTL_DEVELOPER_DIR="/fake Xcode"
+ note_activity() { :; }
+ run_with_timeout() {
+     shift
+@@ -77,11 +77,35 @@ DEVICES='{
+     [[ "$output" == *"Orphaned simulator runtime"* ]] || { echo "$output"; return 1; }
+     [[ "$output" == *"iOS 18.4 (22E238)"* ]] || { echo "$output"; return 1; }
+     [[ "$output" == *"8.80GB"* ]] || { echo "$output"; return 1; }
+-    [[ "$output" == *"xcrun simctl runtime delete 70DF9A83-C8CF-458E-B463-356D557B8D2D"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"remove with "*"xcrun simctl runtime delete 70DF9A83-C8CF-458E-B463-356D557B8D2D"* ]] || { echo "$output"; return 1; }
++    [[ "$output" != *"DEVELOPER_DIR="* ]] || { echo "$output"; return 1; }
+     # The in-use runtime must never appear.
+     [[ "$output" != *"26.5"* ]] || { echo "$output"; return 1; }
+ }
+ 
++@test "prefixes DEVELOPER_DIR when Xcode was discovered outside xcode-select" {
++    run env PROJECT_ROOT="$PROJECT_ROOT" RT_OUT="$RUNTIMES" DEV_OUT="$DEVICES" \
 +        /bin/bash --noprofile --norc <<'EOF'
 +set -euo pipefail
 +source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/apps.sh"
-+
-+start_section_spinner() { :; }
-+stop_section_spinner() { :; }
++source "$PROJECT_ROOT/lib/clean/dev.sh"
++_MOLE_SIMCTL_RESOLUTION_STATUS=ready
++_MOLE_SIMCTL_DEVELOPER_DIR="/fake Xcode"
++_MOLE_SIMCTL_NEEDS_DEVELOPER_DIR=true
 +note_activity() { :; }
-+d
++run_with_timeout() {
++    shift
++    case "$*" in
++        *"runtime list"*) printf '%s\n' "$RT_OUT" ;;
++        *"list devices"*) printf '%s\n' "$DEV_OUT" ;;
++    esac
++}
++check_orphaned_simulator_runtimes
++EOF
++    [ "$status" -eq 0 ]
++    [[ "$output" == *"env DEVELOPER_DIR=/fake\\ Xcode xcrun simctl runtime delete 70DF9A83-C8CF-458E-B463-356D557B8D2D"* ]] || { echo "$output"; return 1; }
++}
++
+ @test "a point-release image whose devices exist is never called orphaned (#1505)" {
+     # `runtime list` heads this image "iOS 26.4.1" while `list devices` groups
+     # its simulators under "iOS 26.4". Joining on the printed name reported a
 ```
 
----
-
-### Incident Patch 2: `a0128c03` (2026-11-30)
-**Commit Message**: fix: run the installer probes and the clean preview on the system perl (#2151)
-
-A plenv, asdf or perlbrew shim first in PATH exits 127, which stopped install.sh and mo update at the sw_vers probe and made mo clean --dry-run total nothing. Both sites now prefer /usr/bin/perl, as the timeout backend does since c6d3bb4d. Closes #2149.
-
-Verified: the two #2149 regressions, check.sh --no-format and the full no-auth suite on main plus this batch.
-Rollback: git revert this commit.
-
-**File**: `bin/clean.sh` (modified, +7/-2)
+**File**: `tests/clean_system_caches.bats` (modified, +70/-2)
 ```diff
-@@ -303,8 +303,13 @@ emit_deduplicated_dry_run_ledger() {
-         return 0
-     fi
+@@ -2433,7 +2433,7 @@ EOF
  
--    local perl_bin=""
--    perl_bin=$(command -v perl 2> /dev/null || true)
-+    # The system perl first, as lib/core/timeout.sh resolves it: a PATH perl
-+    # can be a plenv, asdf or perlbrew shim that exits 127 with no version
-+    # selected, and the preview then counted nothing and said "already clean".
-+    local perl_bin="${MO_TIMEOUT_PERL_BIN:-}"
-+    if [[ -z "$perl_bin" || ! -x "$perl_bin" ]]; then
-+        perl_bin=$(command -v perl 2> /dev/null || true)
-+    fi
-     if [[ -n "$perl_bin" && -x "$perl_bin" ]]; then
-         # shellcheck disable=SC2016  # Embedded Perl uses Perl variables inside single quotes.
-         "$perl_bin" -e '
-```
-
-**File**: `install.sh` (modified, +8/-1)
-```diff
-@@ -251,8 +251,15 @@ run_install_probe_with_timeout() {
-     # Stock macOS has no timeout utility, but it does ship Perl. Supervise the
-     # probe from outside its process group so a shell wrapper and every child
-     # holding inherited output descriptors are terminated at the deadline.
-+    # The system perl first, as lib/core/timeout.sh does: a PATH perl can be a
-+    # plenv, asdf or perlbrew shim that exits 127 with no version selected, and
-+    # check_requirements then read the unstarted sw_vers probe as a failure.
-     local perl_bin=""
--    perl_bin=$(command -v perl 2> /dev/null || true)
-+    if [[ -x /usr/bin/perl ]]; then
-+        perl_bin="/usr/bin/perl"
+ @test "scan_project_cache_root prunes build outputs and package stores" {
+     local name
+-    for name in target .build .build-worktree .gradle Index.noindex _cacache; do
++    for name in target dist .build .build-worktree .gradle Index.noindex _cacache; do
+         mkdir -p "$HOME/Projects/app/$name/sub/__pycache__"
+         touch "$HOME/Projects/app/$name/sub/__pycache__/mod.pyc"
+     done
+@@ -2454,7 +2454,7 @@ cat "$output_file"
+ EOF
+     [ "$status" -eq 0 ]
+     [[ "$output" == *"app/__pycache__"* ]] || return 1
+-    for name in target .build .build-worktree .gradle Index.noindex _cacache; do
++    for name in target dist .build .build-worktree .gradle Index.noindex _cacache; do
+         [[ "$output" != *"/$name/"* ]] || return 1
+     done
+ 
+@@ -2508,3 +2508,71 @@ EOF
+     [[ "$output" == *"HINT_RC=0"* ]] || { echo "$output"; return 1; }
+     [[ "$output" == *"$root/other"* ]] || { echo "$output"; return 1; }
+ }
++
++@test "project cache discovery respects configured scope over default and automatic roots" {
++    mkdir -p "$HOME/.config/mole" "$HOME/Code/demo" "$HOME/Documents/demo" "$HOME/Library/CloudStorage/demo" "$HOME/selected root"
++    touch "$HOME/Code/demo/pyproject.toml" "$HOME/Documents/demo/pyproject.toml"
++    printf '%s\n' "$HOME/selected root" "$HOME/offline" > "$HOME/.config/mole/purge_paths"
++    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/caches.sh"
++discover_project_cache_roots
++BASH
++    [ "$status" -eq 0 ]
++    [ "$output" = "$HOME/selected root" ]
++}
++
++@test "a timed-out project cache root keeps completed sibling units and reports partial coverage" {
++    mkdir -p "$HOME/Projects/good/__pycache__" "$HOME/Projects/slow/__pycache__" "$HOME/Projects/node_modules/pkg/__pycache__"
++    touch "$HOME/Projects/good/pyproject.toml" "$HOME/Projects/good/__pycache__/good.pyc"
++    touch "$HOME/Projects/slow/__pycache__/slow.pyc" "$HOME/Projects/node_modules/pkg/__pycache__/ignored.pyc"
++    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/caches.sh"
++discover_project_cache_roots() { printf '%s\n' "$HOME/Projects"; }
++run_with_timeout() {
++    shift
++    case "$*" in
++        *" -maxdepth 9 -mount "*) printf '%s\n' "$HOME/Projects/slow/__pycache__"; return 124 ;;
++        *"/slow -maxdepth 8 -mount "*) printf '%s\n' "$HOME/Projects/slow/__pycache__"; return 124 ;;
++    esac
++    "$@"
++}
++process_project_cache_matches() { cat "$1"; }
++clean_project_caches
++BASH
++    [ "$status" -eq 0 ]
++    [[ "$output" == *"$HOME/Projects/good/__pycache__"* ]] || return 1
++    [[ "$output" != *"$HOME/Projects/slow/__pycache__"* ]] || return 1
++    [[ "$output" != *"node_modules"* ]] || return 1
++    [[ "$output" == *"Project caches · partial coverage in 1 root scan"* ]]
++}
++
++@test "a timed-out project cache root keeps timeout status when no child unit completes" {
++    mkdir -p "$HOME/Projects/foreign/__pycache__"
++    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/caches.sh"
++run_with_timeout() {
++    shift
++    case "$*" in
++        *" -maxdepth 9 -mount "*) return 124 ;;
++    esac
++    "$@"
++}
++STAT_BSD=fake_stat
++fake_stat() {
++    if [[ "$3" == "$HOME/Projects" ]]; then
++        printf '100\n'
 +    else
-+        perl_bin=$(command -v perl 2> /dev/null || true)
++        printf '200\n'
 +    fi
-     [[ -n "$perl_bin" ]] || return 125
-     # shellcheck disable=SC2016 # Perl source is intentionally single-quoted.
-     "$perl_bin" -MPOSIX=:sys_wait_h,setpgid -MTime::HiRes=time,sleep -e '
++}
++out_file="$HOME/matches"
++rc=0
++scan_project_cache_root_with_fallback "$HOME/Projects" "$out_file" || rc=$?
++printf 'rc=%s\n' "$rc"
++BASH
++    [ "$status" -eq 0 ]
++    [[ "$output" == *"rc=124"* ]] || { echo "$output"; return 1; }
++}
 ```
 
-**File**: `tests/clean_core.bats` (modified, +31/-0)
+**File**: `tests/clean_user_core.bats` (modified, +15/-0)
 ```diff
-@@ -1561,6 +1561,8 @@ mkdir -p "$child" "$sibling" "$unknown_child" "$early_child" "$dup_child" "$newl
- 
- for engine in perl bash; do
-     if [[ "$engine" == "bash" ]]; then
-+        # No perl at all: neither the system perl timeout.sh resolved nor a PATH one.
-+        MO_TIMEOUT_PERL_BIN=""
-         command() {
-             if [[ "${1:-}" == "-v" && "${2:-}" == "perl" ]]; then
-                 return 1
-@@ -1667,6 +1669,8 @@ render_case() {
+@@ -5574,3 +5574,18 @@ EOF
+         done
+     done
  }
- render_case perl mixed
- render_case perl covered
-+# No perl at all: neither the system perl timeout.sh resolved nor a PATH one.
-+MO_TIMEOUT_PERL_BIN=""
- command() {
-     if [[ "${1:-}" == "-v" && "${2:-}" == "perl" ]]; then
-         return 1
-@@ -1698,6 +1702,33 @@ EOF
-     [[ "$output" == *"MIXED_PREVIEW_EQUAL"* ]] || return 1
- }
- 
-+@test "dry-run ledger runs the system perl, not a broken PATH shim (#2149)" {
-+    # A plenv shim with no version selected: it never runs anything.
-+    mole_test_fake_command perl 'echo "plenv: perl: command not found" >&2; exit 127'
 +
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_NO_AUTH=1 \
-+        /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+# Resolve the perl backend again with the shim first in PATH, as a fresh run does.
-+unset MO_TIMEOUT_INITIALIZED MO_TIMEOUT_BIN MO_TIMEOUT_PERL_BIN
-+source "$PROJECT_ROOT/bin/clean.sh"
-+
-+DRY_RUN=true
-+CLEAN_PREVIEW_FINAL_FILE="$HOME/perl-shim-preview.txt"
-+prepare_clean_preview_file
-+printf '%s\0%s\0%s\0%s\0%s\0%s\0' "path:/p" 100 1 true "Section" "/p" \
-+    >> "$CLEAN_PREVIEW_LEDGER_FILE"
-+render_clean_preview_from_ledger
-+printf 'TOTAL_KB=%s ITEMS=%s\n' "$total_size_cleaned" "$files_cleaned"
-+EOF
-+
-+    [ "$status" -eq 0 ] || {
-+        echo "$output"
-+        return 1
-+    }
-+    [[ "$output" == *"TOTAL_KB=100 ITEMS=1"* ]]
++@test "pnpm review includes distinct owner-resolved store roots and older generations" {
++    mkdir -p "$HOME/Library/pnpm/store/v10" "$HOME/custom pnpm/store/v11" "$HOME/custom pnpm/store/v10"
++    ln -s "$HOME/custom pnpm" "$HOME/pnpm-alias"
++    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/user.sh"
++_MOLE_PNPM_STORE_PATHS=("$HOME/custom pnpm/store/v11" "$HOME/pnpm-alias/store/v10")
++_mole_pnpm_review_paths
++BASH
++    [ "$status" -eq 0 ]
++    [ "${#lines[@]}" -eq 2 ]
++    [ "${lines[0]}" = "$HOME/Library/pnpm/store" ]
++    [ "${lines[1]}" = "$HOME/custom pnpm/store" ]
 +}
-+
- @test "dry-run preview propagates live-cache and SQLite safety timeouts" {
-     run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_TEST_NO_AUTH=1 \
-         bash --noprofile --norc << 'EOF'
-```
-
-**File**: `tests/install_checksum.bats` (modified, +30/-0)
-```diff
-@@ -917,6 +917,36 @@ EOF
- 	[[ "$output" != *"UNEXPECTED_PROBE_SUCCESS"* ]]
- }
- 
-+@test "installer probes run the system perl, not a broken PATH shim (#2149)" {
-+	# A plenv shim with no version selected: it never runs anything.
-+	mole_test_fake_command perl 'echo "plenv: perl: command not found" >&2; exit 127'
-+
-+	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+mole_source_installer
-+# Stock macOS has no timeout binary, so every probe takes the perl branch.
-+command() {
-+	if [[ "${1:-}" == "-v" && ("${2:-}" == "gtimeout" || "${2:-}" == "timeout") ]]; then
-+		return 1
-+	fi
-+	builtin command "$@"
-+}
-+probe_rc=0
-+run_install_probe_with_timeout 5 /bin/echo PROBE_RAN || probe_rc=$?
-+printf 'PROBE_RC=%s\n' "$probe_rc"
-+EOF
-+
-+	[ "$status" -eq 0 ] || {
-+		echo "$output"
-+		return 1
-+	}
-+	[[ "$output" == *"PROBE_RAN"* ]] || {
-+		echo "$output"
-+		return 1
-+	}
-+	[[ "$output" == *"PROBE_RC=0"* ]]
-+}
-+
- @test "standalone installer cleans source temp under trailing-slash TMPDIR" {
- 	local tmp_root="$HOME/installer-tmp"
- 	mkdir -p "$tmp_root"
 ```
 
 ---
 
-### Incident Patch 3: `f4a3d316` (2026-11-30)
-**Commit Message**: docs(rules): judge Mole CLI (Linux) changes by its CI, not the devbox
+### Incident Patch 3: `10efa3d1` (2026-12-01)
+**Commit Message**: chore(deps): bump github.com/charmbracelet/x/ansi from 0.11.10 to 0.12.0 (#2170)
 
-The linux Test workflow already runs shellcheck, the Go tests and the full
-bats suite as the user mole, plus a release install, on arch and aarch64.
-The maintainer asked to rely on it; the devbox stays for interactive, sudo
-and tool-version checks CI cannot run.
+* chore(deps): bump github.com/charmbracelet/x/ansi from 0.11.10 to 0.12.0
 
-**File**: `.claude/rules/github.md` (modified, +1/-1)
+Bumps [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) from 0.11.10 to 0.12.0.
+- [Commits](https://github.com/charmbracelet/x/compare/ansi/v0.11.10...ansi/v0.12.0)
+
+---
+updated-dependencies:
+- dependency-name: github.com/charmbracelet/x/ansi
+  dependency-version: 0.12.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* chore(nix): update vendorHash for charmbracelet/x/ansi 0.12.0
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Tw93 <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ paths:
- - **Small mechanical fixes on a contributor PR belong on the contributor's branch, not in a review comment.** Contributor-branch edits and pushes need maintainer authorization; a review alone does not authorize them. Confirm `gh pr view <num> --json maintainerCanModify` and the exact fork/head branch before editing. Preserve the contributor's original commits and attribution, but author maintainer fixes as `tw93`, never impersonate the contributor or add AI trailers. Stay on the current branch unless a checkout change is explicitly authorized. Before an authorized push, verify `branch.<name>.pushRemote` and the destination ref; `git push origin HEAD` can land an unrelated branch on this repo without updating the PR. When `maintainerCanModify` is false, or the change is a design choice, a refactor, or work only the author can test, it stays a review comment.
-   - A squash merge gives the PR a new commit, so a `docs/incidents.md` row or `SYNC.md` entry that names the branch's own commit stops resolving and `scripts/audit_incidents.py` fails on `main` (#1993, 2026-11-15). Rewrite that hash to the merge commit in the same turn as the merge, then rerun the audit.
-   - Push a maintainer fix from a detached worktree to the fork's own URL, `git push https://github.com/<fork-owner>/<repo>.git HEAD:<head-branch>`, so no local branch or remote is created, and confirm with `git ls-remote` on that URL: `gh pr view --json headRefOid` lags the push by a while and read as a failed push on 2026-11-21.
--  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, verified on the devbox with any other open `linux` PRs merged together, and squash merged like any other (maintainer 2026-11-21). That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
-+  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the devbox, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The devbox is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
-   - Two CI traps on these PRs: `gh pr ready` starts nothing, because every `pull_request` trigger here uses the default `[opened, synchronize, reopened]` types and excludes `ready_for_review`; an authorized close/reopen can retrigger it. First-time contributor runs can sit at `action_required` until approved through `repos/<owner>/<repo>/actions/runs/<id>/approve`.
- 
- ## Announcements
+@@ -8,7 +8,7 @@ require (
+ 	github.com/cespare/xxhash/v2 v2.3.0
+ 	github.com/charmbracelet/bubbletea v1.3.10
+ 	github.com/charmbracelet/lipgloss v1.1.0
+-	github.com/charmbracelet/x/ansi v0.11.10
++	github.com/charmbracelet/x/ansi v0.12.0
+ 	github.com/ebitengine/purego v0.11.2
+ 	github.com/shirou/gopsutil/v4 v4.26.10
+ 	golang.org/x/sys v0.50.0
 ```
 
-**File**: `.claude/skills/weekly-audit/SKILL.md` (modified, +4/-2)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -183,8 +183,10 @@ up before it is trusted on new code.
-   so PowerShell that has never run on Windows is not pushed for CI to judge:
-   run both hosts on the VM, or on the ThinkPad when the VM's host is leased
-   (the route is in the `windows` branch's `docs/development-pitfalls.md`),
--  then push. Linux: the complete `bats tests/`, the Go tests and shellcheck on
--  the devbox as the user `mole` before pushing `linux`. When the test reaches into a
-+  then push. Linux: push the fix to a scratch branch, run
-+  `gh workflow run test.yml --ref <branch>` and push `linux` only after its
-+  `arch` and `aarch64` jobs pass, then delete the branch; the devbox is only
-+  for what that workflow cannot run (maintainer 2026-11-30). When the test reaches into a
-   helper the fix introduced (Pester extracting a function from the script),
-   restoring the old file fails the whole test file at discovery, which proves
-   nothing; break only the judged condition in the new code instead and check
+@@ -8,8 +8,8 @@ github.com/charmbracelet/colorprofile v0.4.1 h1:a1lO03qTrSIRaK8c3JRxJDZOvhvIeSco
+ github.com/charmbracelet/colorprofile v0.4.1/go.mod h1:U1d9Dljmdf9DLegaJ0nGZNJvoXAhayhmidOdcBwAvKk=
+ github.com/charmbracelet/lipgloss v1.1.0 h1:vYXsiLHVkK7fp74RkV7b2kq9+zDLoEU4MZoFqR/noCY=
+ github.com/charmbracelet/lipgloss v1.1.0/go.mod h1:/6Q8FR2o+kj8rz4Dq0zQc3vYf7X+B0binUUBwA0aL30=
+-github.com/charmbracelet/x/ansi v0.11.10 h1:GjcX3+rAk+8wDX/jY0XwrZstxkjRcLkYU3TvwzZWiRA=
+-github.com/charmbracelet/x/ansi v0.11.10/go.mod h1:DG/hpOnaI2QJ/KMMqLL2h0KVhluuJLazf8973P+Vy5w=
++github.com/charmbracelet/x/ansi v0.12.0 h1:jnU2i7TOTBWrXQdkkQ8JUEDUkQDIR+ED2zRlh+XqcC0=
++github.com/charmbracelet/x/ansi v0.12.0/go.mod h1:DG/hpOnaI2QJ/KMMqLL2h0KVhluuJLazf8973P+Vy5w=
+ github.com/charmbracelet/x/cellbuf v0.0.14 h1:iUEMryGyFTelKW3THW4+FfPgi4fkmKnnaLOXuc+/Kj4=
+ github.com/charmbracelet/x/cellbuf v0.0.14/go.mod h1:P447lJl49ywBbil/KjCk2HexGh4tEY9LH0/1QrZZ9rA=
+ github.com/charmbracelet/x/term v0.2.2 h1:xVRT/S2ZcKdhhOuSP4t5cLi5o+JxklsoEObBSgfgZRk=
+```
+
+**File**: `package.nix` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ buildGo126Module {
+     ];
+   };
+ 
+-  vendorHash = "sha256-mc9pPXqIyGk+Zi480mdgLVJMCwXIw+DcV4CkxbwC0xI=";
++  vendorHash = "sha256-7CVAbIiT5qwGbH9Ai/Kc75TZkvvvKRixZYMKz3WmiSM=";
+ 
+   subPackages = [
+     "cmd/analyze"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2166** (2026-11-30): fix(uninstall): find Antigravity leftover caches and optional user data (#2165) (@Yuxin-Qiao)
-- **PR #2164** (closed): fix(purge): refresh process holders before each removal (@Yuxin-Qiao)
-- **PR #2163** (2026-11-30): fix(analyze): ignore generic backup-exclusion tags on Windows (@Yuxin-Qiao)
-- **PR #2162** (2026-11-30): fix(analyze): ignore generic backup-exclusion tags on Linux (@Yuxin-Qiao)
-- **PR #2159** (2026-11-30): fix(purge): ignore Finder metadata timestamps on Linux (@Yuxin-Qiao)
-- **PR #2158** (2026-11-30): fix(purge): ignore Finder metadata timestamps (@Yuxin-Qiao)
+- **PR #2182** (2026-12-01): feat(clean): list JetBrains caches no installed IDE uses (@HaraldNordgren)
+- **PR #2181** (2026-12-01): feat(clean): clear micromamba's download index and package archives (@HaraldNordgren)
+- **PR #2180** (2026-12-01): fix(clean): size the go clean budget to the cache it resets (@HaraldNordgren)
+- **PR #2179** (2026-12-01): fix(installer): list and stop without a terminal instead of drawing the menu (@divya0795)
+- **PR #2173** (2026-12-01): feat(clean): point to mo analyze when the disk stays critical (@HaraldNordgren)
+- **PR #2172** (2026-12-01): fix(core): step up to 1.0MB and 1.00GB instead of 1000KB and 1000.0MB on Linux (@NotAFlightRisk)
 
 ---
 
@@ -2408,61 +2798,31 @@ and tool-version checks CI cannot run.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clean): refresh changed launchd registration references
+## X. clean): size the go clean budget to the cache it resets
 
 **RULE**:
-When implementing operations in `lib/clean/apps.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/clean-dev.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01cb7ab9`: clean): refresh changed launchd registration references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70538d85`: clean): size the go clean budget to the cache it resets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/clean/apps.sh`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/clean-dev.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-    # Every helper asks about every registration at preview and removal.
-    # Re-reading each unchanged plist repeatedly exhausted the section's
-    # 60-second budget (#2130), so memoize conclusive, stable reads per run.
-        local helper_identity=""
-        # A same-size rewrite can keep the same whole-second mtime. A
-        # symlink's metadata does not describe what PlistBuddy reads.
-        local registration_stat_format='%d:%i:%Fm:%Fc:%z:%HT'
-        local regular_registration_identity='^[0-9]+:[0-9]+:-?[0-9]+\.[0-9]{9}:-?[0-9]+\.[0-9]{9}:[0-9]+:Regular File$'
-                memo_identity=$(LC_ALL=C "$STAT_BSD" -f "$registration_stat_format" "$plist" 2> /dev/null) || memo_identity=""
-                # Only reuse a regular file with a subsecond change time.
-                if [[ "$memo_identity" =~ $regular_registration_identity &&
-                    ! "$memo_identity" =~ \.000000000:[0-9]+:Regular\ File$ ]]; then
-                    # A readable plist can lack an absolute program. Retry
-                    # the keys after proving the document can be read.
-                if [[ "$memo_hit" != "true" && -n "$memo_key" ]]; then
-                    local confirmed_identit
+- **`go clean` gets a budget sized to the root it resets** (`_owner_clean_budget_sec`): 30 MB/s of the size the row measured first, never below `MOLE_TIMEOUT_PKG_CLEANUP_SEC` and capped at 300 s; an unmeasured size and a dry run keep that flat budget. A reset unlinks every file, so its time grows with the cache: on an Intel Mac (macOS 12.7.6) a 2.86 GB, 96,649-file module cache took 31.1 s right after the row's size walk, and the flat 20 s stopped a user's 2.3 GB cache on every run, leaving part of it and counting none of what went. No kill point tried (4, 5, 5.5, 6, 8 and 20 s into `go clean -modcache`) left a module Go trusts while files are missing: APFS orders `cache/` (the `.ziphash` records) ahead of the large hosts, so Go re-extracts what remains; a kill inside a host listed before `cache/` could still leave one, which is why the budget follows the work instead of cutting it short. Locked by `clean_dev_go sizes the go clean budget to the cache it measured` and `owner cleanup budget keeps the flat floor for small, unmeasured and fractional cases` in `tests/clean_dev_caches.bats`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-    # What each registration names as its program, remembered for this run
-    # under the plist's path and identity (device, inode, mtime, size). Every
-    # helper asks about every registration, at listing and again before
-    # removal, and each answer is two or more sudo PlistBuddy reads: three
-    # Adobe helpers on a Mac with many registrations ran the whole step to its
-    # 60 second limit and removed nothing (#2130). A registration that is new,
-    # replaced or rewritten has another identity and is read again, so the
-    # scan still sees every change; only conclusive answers are remembered.
-                memo_identity=$(/usr/bin/stat -f '%d:%i:%m:%z' "$plist" 2> /dev/null) || memo_identity=""
-                if [[ -n "$memo_identity" ]]; then
-                    # Remembered as naming no absolute program.
-                    # Distinguish a valid plist with no absolute Program from a
-                    # read failure. Re-read the key after proving the document
-                    # parses so a transient failed probe cannot become absence
-                    # evidence. Any still-inconclusive document keeps helpers.
-                    elif [[ $binary_rc -eq 1 ]]; then
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01cb7ab9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70538d85` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T05:34:33.473Z",
+  "last_updated": "2026-12-02T05:44:26.427Z",
   "total_records": 3135,
   "domains": {
     "A": {
@@ -18479,8 +18479,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-research-knowledge-intelligence.md",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "content_hash": "113c60728c272f00da653383adf10aea5f60a5b594fd9b7cf53789a572a6ac2a",
-      "created_at": "2026-11-30T20:56:05.599Z"
+      "content_hash": "eb2269f44ba7ea395569d169d19b726169ff049b0172300f42b06bb71cdf6e09",
+      "created_at": "2026-12-02T05:44:03.078Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants",
@@ -18515,8 +18515,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
-      "content_hash": "30c585d1d954299603c84722902ae1488056c8dcf89befe3b373e524038c69d6",
-      "created_at": "2026-11-30T20:56:58.736Z"
+      "content_hash": "b482adf374d72818a4f3026c9fc33facd60ae26966292bad2ac9df0c17355dfa",
+      "created_at": "2026-12-02T05:44:22.136Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants",
@@ -20316,8 +20316,8 @@
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "repository": "tw93/Mole",
-      "content_hash": "ea7e6500ac28e6df36b9dcb3570eecaaffd71102ca907a6945d9328499a4f9bf",
-      "created_at": "2026-11-30T21:06:19.525Z"
+      "content_hash": "94c27d905f19d621b3ff0917be0a42f587e433eb891f91f91cd54352aae5dfac",
+      "created_at": "2026-12-02T05:44:10.204Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants",
@@ -20385,8 +20385,8 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-learnings-architecture-intelligence-tw93-mole-learnings-core-invariant.md",
       "repository": "tw93-mole-learnings",
-      "content_hash": "8a32f69b6a953932997567dbacff64c9e3518572723158d66026ca004a96e50e",
-      "created_at": "2026-11-30T21:06:30.807Z"
+      "content_hash": "9b1493cc7f09dbd52afbc6bb62476906be5b8dee0060194c1a21aba5ac6d0618",
+      "created_at": "2026-12-02T05:44:23.531Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in",
@@ -21708,8 +21708,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "ce120dd0f2402ba10a0dadad7d944c2edf3eece6c2a4bfeae037f4b94343d00e",
-      "created_at": "2026-11-21T17:28:17.339Z"
+      "content_hash": "7fafb21f3e3712729fe57cede5aca5b80e577097bdb5545953057bccef01ced4",
+      "created_at": "2026-12-02T05:44:13.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -21786,8 +21786,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "65df2192abf5c7a0e5bbdfa90323d414ac196e5111c0aaa0b9503db30539b6a3",
-      "created_at": "2026-11-21T17:28:54.739Z"
+      "content_hash": "55ae6d5dab03d58d916e5625b3549de2b2aecfa3b0ee8f35061f0b8c923d850f",
+      "created_at": "2026-12-02T05:44:26.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -47802,8 +47802,8 @@
       "title": "Technical Construction Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oracle-devrel-oracle-ai-developer-hub-technical-construction-intelligence-oracle.md",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "content_hash": "b471c3d6d1e2e3b6f96acc010648d714994a5a81b9bb3e184c83553f22c486f3",
-      "created_at": "2026-11-27T06:14:35.723Z"
+      "content_hash": "fc6e26faa85ff978f238d9238bb8339071f14d45dc74627d36a806cbcd1e0b0d",
+      "created_at": "2026-12-02T05:44:18.107Z"
     },
     "domain_intelligence-technical-construction-intelligence-oracle-devrel-oracle-ai-developer-hub-learni": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oracle-devrel-oracle-ai-developer-hub-learni",
