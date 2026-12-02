@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:19:24.693Z",
+  "last_updated": "2026-12-02T11:34:54.907Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -1298,7 +1298,7 @@
       "staged_for_review": 1
     },
     "paradedb-paradedb-learnings.md": {
-      "processed_at": "2026-12-01T15:22:31.574Z",
+      "processed_at": "2026-12-02T11:34:50.081Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2883,7 +2883,7 @@
       "staged_for_review": 0
     },
     "hf-openmoss-team-moss-image-base-learnings.md": {
-      "processed_at": "2026-12-01T01:43:08.102Z",
+      "processed_at": "2026-12-02T11:34:47.673Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4023,7 +4023,7 @@
       "staged_for_review": 1
     },
     "litmuschaos-litmus-learnings.md": {
-      "processed_at": "2026-11-27T06:06:13.551Z",
+      "processed_at": "2026-12-02T11:34:48.419Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6858,
+  "total_dossiers_evaluated": 6861,
   "total_canonical_promoted": 674,
-  "total_staged_for_review": 5116
+  "total_staged_for_review": 5118
 }

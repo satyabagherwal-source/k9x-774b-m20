@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "966b480c12ef66ac8188ff992b01abe36a534018efde54171c5a20cf83b5df06",
-    "lastHarvestedAt": "2026-12-01T01:42:47.913Z",
+    "contentHash": "aa1a97d9a94c67366b7570ce5fdeb1e0fd233c1cefe062ab364de45cdef5b222",
+    "lastHarvestedAt": "2026-12-02T11:34:28.622Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {
@@ -2913,10 +2913,10 @@
     "repository": "litmuschaos/litmus",
     "platform": "github",
     "sourceUrl": "https://github.com/litmuschaos/litmus",
-    "sourceVersion": "434832d4",
+    "sourceVersion": "7a7a4ebb",
     "license": "Apache-2.0",
-    "contentHash": "0120c6fd87062857e97592d0fa2e8fe47f9820f45278794272aa94ddff018fe7",
-    "lastHarvestedAt": "2026-11-27T06:06:09.609Z",
+    "contentHash": "d7eb8e2f0f6ea478744835faafac4a7cc19df62ce313bfdcb2f51e36b53f82b2",
+    "lastHarvestedAt": "2026-12-02T11:34:39.583Z",
     "learningId": "learn-github-litmuschaos-litmus"
   },
   "provablehq-snarkos": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "7f704117",
+    "sourceVersion": "0043e8e9",
     "license": "AGPL-3.0",
-    "contentHash": "f7f6d49eb064dc3e94317d0697960914244dd0b825bcda356140cb10cf04e90a",
-    "lastHarvestedAt": "2026-12-01T15:22:25.535Z",
+    "contentHash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
+    "lastHarvestedAt": "2026-12-02T11:34:43.633Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {

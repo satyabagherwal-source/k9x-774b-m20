@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:19:24.039Z",
+  "last_updated": "2026-12-02T11:34:53.995Z",
   "directives": [
     {
       "id": "CD-001",
@@ -94042,6 +94042,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-THSX",
+      "directive_title": "fetch probe execution history without $lookup",
+      "source_repo": "litmuschaos/litmus",
+      "source_commit": "7a7a4ebb",
+      "staged_file": "11_INBOX/candidate-directives/CD-THSX-fetch-probe-execution-history-without-lookup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TSMB",
+      "directive_title": "build(deps): bump the cargo-dependencies group across 1 directory with 12 update",
+      "source_repo": "paradedb-paradedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TSMB-build-deps-bump-the-cargo-dependencies-group-across-1-directory-with-12-update.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TOUT",
+      "directive_title": "chaoscenter): fetch probe execution history without $lookup",
+      "source_repo": "litmuschaos-litmus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TOUT-chaoscenter-fetch-probe-execution-history-without-lookup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-E31117",
+      "directive_title": "build(deps): bump the cargo-dependencies group across 1 directory with 12 update",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "paradedb-paradedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E31117-build-deps-bump-the-cargo-dependencies-g.md",
+      "staged_date": "2026-12-02"
     }
   ]
 }

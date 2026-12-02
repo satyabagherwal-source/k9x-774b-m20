@@ -15378,3 +15378,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-02T11:19:03.197Z |
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `3f4e8f8b` | Multi-dimensional audit evidence | 2026-12-02T11:19:05.386Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `745305c0` | Multi-dimensional audit evidence | 2026-12-02T11:19:18.304Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-02T11:34:28.622Z |
+| `learn-github-litmuschaos-litmus` | `https://github.com/litmuschaos/litmus` | `7a7a4ebb` | Multi-dimensional audit evidence | 2026-12-02T11:34:39.583Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `0043e8e9` | Multi-dimensional audit evidence | 2026-12-02T11:34:43.633Z |

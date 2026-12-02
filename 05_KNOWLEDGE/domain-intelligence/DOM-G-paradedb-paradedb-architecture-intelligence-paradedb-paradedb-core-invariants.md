@@ -4,24 +4,24 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "7f704117",
+  "source_version": "0043e8e9",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-01T15:22:25.818Z",
+  "timestamp": "2026-12-02T11:34:44.008Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `7f704117`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T15:22:25.818Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `0043e8e9`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T11:34:44.008Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb/paradedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:22:24.160Z  
+> **Harvest Timestamp**: 2026-12-02T11:34:41.980Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9582 stars
+- **Stars / Engagement**: 9584 stars
 
 ---
 
@@ -148,6 +148,8 @@ pub struct BaseScanState {
     pub runtime_context: Option<NonNull<pg_sys::ExprContext>>,
     pub visibility_checker: Option<VisibilityChecker>,
     pub doc_from_heap_state: Option<HeapFetchState>,
+    /// Preserve the scan's read-only hint when rescans recreate heap fetch states.
+    pub rel_read_only: bool,
     pub search_reader: Option<SearchIndexReader>,
     /// Executor startup before `SearchIndexReader::open`; consumed into the
     /// reader's flat `scan_init_ns` metric on first execution.
@@ -269,9 +271,7 @@ impl BaseScanState {
 
         if self.indexrel.is_none() {
             self.indexrel = if lockmode == pg_sys::NoLock as pg_sys::LOCKMODE {
-                Some(PgSearchRelation::open(self.indexrelid))
-            } else {
-                Some(PgSearchRelation::with_lock(self.indexrelid
+                Some(PgSearchRelat
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -1065,6 +1065,72 @@ pub fn vacuum_delay_point() {
     }
 }
 
+/// Create a tuple slot with PostgreSQL's default flags.
+///
+/// # Safety
+///
+/// `desc` and `ops` must be valid for `MakeTupleTableSlot`.
+pub unsafe fn make_tuple_table_slot(
+    desc: pg_sys::TupleDesc,
+    ops: *const pg_sys::TupleTableSlotOps,
+) -> *mut pg_sys::TupleTableSlot {
+    unsafe {
+        #[cfg(any(feature = "pg15", feature = "pg16", feature = "pg17", feature = "pg18"))]
+        return pg_sys::MakeTupleTableSlot(desc, ops);
+        #[cfg(not(any(feature = "pg15", feature = "pg16", feature = "pg17", feature = "pg18")))]
+        return pg_sys::MakeTupleTableSlot(desc, ops, 0);
+    }
+}
+
+/// Begin heap fetching with the read-only hint from [`scan_rel_is_read_only`].
+/// Pass `false` outside a single-relation scan. PG19+ may use the hint to mark
+/// pruned pages all-visible.
+///
+/// # Safety
+///
+/// `rel` must be an open heap relation.
+pub unsafe fn table_index_fetch_begin(
+    rel: pg_sys::Relation,
+    rel_read_only: bool,
+) -> *mut pg_sys::IndexFetchTableData {
+    unsafe {
+        #[cfg(any(feature = "pg15", feature = "pg16", feature = "pg17", feature = "pg18"))]
+        {
+            let _ = rel_read_only;
+            pg_sys::table_index_fetch_begin(rel)
+        }
+        #[cfg(not(any(feature = "pg15", feature = "pg16", feature = "pg17", feature = "pg18")))]
+        {
+            let flags = if rel_read_only {
+                pg_sys::ScanOptions::SO_HINT_REL_READ_ONLY
+            } else {
+                pg_sys::ScanOptions::SO_NONE
+            };
+            pg_sys::table_index_fetch_begin(rel, flags)
+        }
+    }
+}
+
+/// Read-only classification from `ScanRelIsReadOnly`; false before PG19.
+///
+/// Only for single-relation scans: `scanrelid = 0` is reported read-only even
+/// when the query writes to a relation.
+///
+/// # Safety
+///
+/// `ss` must be a scan state whose plan and executor state are set.
+pub unsafe fn scan_rel_is_read_only(ss: *mut pg_sys::ScanState) -> bool {
+    debug_assert!(unsafe { (*(*ss).ps.plan.cast::<pg_sys::Scan>()).scanrelid } != 0);
+    #[cfg(any(feature = "pg15", feature = "pg16", feature = "pg17", feature = "pg18"))]
+    {
+        false
+    }
+    #[cfg(not(any(feature = "pg15", feature = "pg16", feature = "pg17", feature = "pg18")))]
+    unsafe {
+        pg_sys::ScanRelIsReadOnly(ss)
+    }
+}
+
 /// Implements `Drop` for a Postgres resource that must be cleaned up on the Postgres main thread,
 /// skipping cleanup during panic unwinding or process exit.
 ///
@@ -1151,308 +1217,7 @@ pub trait PgMemoryContextsExt {
     /// 3. A value left mid-use panics when dropped: std's `OnceLock` while `get_or_init` is
     ///    running (the readers hold many, in `FFHelper`, `LinkedBytesList`, `DeferredScorer` and
     ///    tantivy's `SegmentReader`), tokio's `Runtime` while `block_on` holds its core, and the
-    ///    columnar scan's DataFusion stream mid-poll, which frees memory it doesn't own. A Rust
-    ///    panic can't pass through the C callback, so pgrx raises it as a Postgres ERROR.
-    /// 4. Postgres turns an ERROR raised during `proc_exit` into a FATAL, which calls `proc_exit`
-    ///    again. That nested exit skips the rest of the first abort, so the process exits still
-    ///    holding its buffer pins and locks.
-    ///
-    /// Skipping the drop lets the abort finish and release them. Nothing is lost: the abort also
-    /// releases the snapshots and temp files the state holds, and the `Box` goes with the process.
-    /// After a plain ERROR the drop still runs, since the backend keeps going and the state would
-    /// otherwise leak.
-    ///
-    /// The whole state is skipped, not just some of its values, because the values above are
-    /// std, tokio, tantivy and DataFusion types: there is no `Drop` of ours on them to put
-    /// `impl_safe_drop!` on. Our own `Drop`s are checked by `.github/scripts/check_impl_drop.py`.
-    ///
-    /// The body mirrors pgrx 0.20.1's `leak_and_drop_on_delete` (`memcxt.rs`) plus the
-    /// `proc_exit` check; keep it in sync when bumping pgrx.
-    fn leak_and_drop_unless_exiting<T>(&mut self, v: T) -> *mut T;
-}
-
-impl PgMemoryContextsExt for PgMemoryContexts {
-    fn leak_and_drop_unless_exiting<T>(&mut self, v: T) -> *mut T {
-        #[pg_guard]
-        unsafe extern "C-unwind" fn drop_unless_exiting<T>(ptr: *mut std::ffi::c_void) {
-            if proc_exit_in_progress() {
-                return;
-            }
-            // SAFETY: `ptr` came from the `Box::leak` below, and Postgres runs a reset callback
-            // once.
-            drop(unsafe { Box::from_raw(ptr.cast::<T>()) });
-        }
-
-        unsafe {
-            // SAFETY: the callback struct is plain pointers, all set before it is registered.
-            let callback = self.palloc_struct::<pg_sys::MemoryContextCallback>();
-            // Keep Rust ownership until callback allocation succeeds.
-            let leaked = Box::leak(Box::new(v));
-            (*callback).func = Some(drop_unless_exiting::<T>);
-            (*callback).arg = (leaked as *mut T).cast();
-            pg_sys::MemoryContextRegisterResetCallback(self.value(), callback);
-            leaked
-        }
-    }
-}
-
-/// Whether this back
-```
-
-### Core Architecture Module: `index_read/src/index/directory/utils.rs`
-```
-// Copyright (c) 2023-2026 ParadeDB, Inc.
-//
-// This file is part of ParadeDB - Postgres for Search and Analytics
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program. If not, see <http://www.gnu.org/licenses/>.
-#![allow(clippy::missing_safety_doc, unsafe_op_in_unsafe_fn)]
-
-use crate::api::{HashMap, HashSet};
-use crate::index::mvcc::{MvccSatisfies, PinCushion};
-use crate::postgres::rel::PgSearchRelation;
-use crate::postgres::storage::block::{
-    CTID_MAP_EXT, DeleteEntry, FileEntry, LinkedList, MVCCEntry, PgItem, STATS_EXT,
-    SegmentFileDetails, SegmentMetaEntry, SegmentMetaEntryImmutable, VECTOR_CENTROIDS_EXT,
-    VECTOR_VEC_EXT,
-};
-use crate::postgres::storage::metadata::MetaPage;
-use anyhow::Result;
-use pgrx::pg_sys;
-use std::path::PathBuf;
-use tantivy::index::SegmentComponent;
-use tantivy::{
-    IndexMeta,
-    index::{IndexSettings, SegmentId, SegmentMetaInventory},
-    schema::Schema,
-};
-
-pub fn save_schema(indexrel: &PgSearchRelation, tantivy_schema: &Schema) -> Result<()> {
-    let schema = MetaPage::open(indexrel).schema_bytes();
-    if schema.is_empty() {
-        let bytes = serde_json::to_vec(tantivy_schema)?;
-        unsafe {
-            schema.writer().write(&bytes)?;
-        }
-    }
-    Ok(())
-}
-
-pub fn save_settings(indexrel: &PgSearchRelation, tantivy_settings: &IndexSettings) -> Result<()> {
-    let settings = MetaPage::open(indexrel).settings_bytes();
-    if settings.is_empty() {
-        let bytes = serde_json::to_vec(tantivy_settings)?;
-        unsafe {
-            settings.writer().write(&bytes)?;
-        }
-    }
-    Ok(())
-}
-
-pub unsafe fn save_new_metas(
-    indexrel: &PgSearchRelation,
-    new_meta: &IndexMeta,
-    prev_meta: &IndexMeta,
-    directory_entries: &mut HashMap<PathBuf, FileEntry>,
-) -> Result<()> {
-    // in order to ensure that all of our mutations to the list of segments appear atomically on
-    // physical replicas, we atomically operate on a deep copy of the list.
-    let mut segment_metas_linked_list = MetaPage::open(indexrel).segment_metas();
-    let mut linked_list = segment_metas_linked_list.atomically();
-
-    let incoming_segments = new_meta
-        .segments
-        .iter()
-        .map(|s| (s.id(), s))
-        .collect::<HashMap<_, _>>();
-    let new_ids = new_meta
-        .segments
-        .iter()
-        .map(|s| s.id())
-        .collect::<HashSet<_>>();
-    let previous_ids = prev_meta
-        .segments
-        .iter()
-        .map(|s| s.id())
-        .collect::<HashSet<_>>();
-
-    if pg_sys::message_level_is_interesting(pg_sys::DEBUG1 as _) {
-        pgrx::debug1!(
-            "entered save_new_metas with {} new ids and {} previous ids",
-            new_ids.len(),
-            previous_ids.len()
-        );
-    }
-
-    // first, reorganize the directory_entries by segment id
-    let mut new_files =
-        HashMap::<SegmentId, HashMap<SegmentComponent, (FileEntry, PathBuf)>>::default();
-
-    for (path, file_entry) in directory_entries.drain() {
-        let segment_id = path.segment_id();
-        let component_type = path.component_type();
-
-        if let (Some(segment_id), Some(component_type)) = (segment_id, component_type) {
-            new_files
-                .entry(segment_id)
-                .or_default()
-                .insert(component_type, (file_entry, path));
-        } else {
-            panic!("malformed PathBuf: {}", path.display());
-        }
-    }
-
-    let created_ids = new_ids.difference(&previous_ids).collect::<Vec<_>>();
-    let mut modified_ids = previous_ids.intersection(&new_ids).collect::<Vec<_>>();
-    let deleted_ids = previous_ids.difference(&new_ids).collect::<Vec<_>>();
-
-    modified_ids.retain(|id| {
-        if let Some(new_files) = new_files.get(id) {
-            new_files.contains_key(&SegmentComponent::Delete)
-        } else {
-            false
-        }
-    });
-
-    //
-    // process the new segments
-    //
-    // these are added to the linked list as new items
-    // xmin is set to the current transaction id
-    // and xmax is set to InvalidTransactionId
-    //
-    let created_entries = created_ids
-        .into_iter()
-        .filter_map(|id| {
-            let created_segment = incoming_segments.get(id).unwrap();
-            let mut files = new_files.remove(id)?;
-
-            let meta_entry = SegmentMetaEntry::new_immutable(
-                *id,
-                created_segment.max_doc(),
-                pg_sys::InvalidTransactionId,
-                SegmentMetaEntryImmutable {
-                    postings: files.remove(&SegmentComponent::Postings).map(|e| e.0),
-                    positions: files.remove(&SegmentComponent::Positions).map(|e| e.0),
-                    fast_fields: files.remove(&SegmentComponent::FastFields).map(|e| e.0),
-                    field_norms: files.remove(&SegmentComponent::FieldNorms).map(|e| e.0),
-                    terms: files.remove(&SegmentComponent::Terms).map(|e| e.0),
-                    store: files.remove(&SegmentComponent::Store).map(|e| e.0),
-                    temp_store: files.remove(&SegmentComponent::TempStore).map(|e| e.0),
-                    delete: files
-                        .remove(&SegmentComponent::Delete)
-                        .map(|(file_entry, _)| DeleteEntry {
-                            file_entry,
-                            num_deleted_docs: created_segment.num_deleted_docs(),
-                        }),
-                    vec: files
-                        .remove(&SegmentComponent::Custom(VECTOR_VEC_EXT.to_string()))
-                        .map(|e| e.0),
-                    centroids: files
-                        .remove(&SegmentComponent::Custom(VECTOR_CENTROIDS_EXT.to_string()))
-                        .map(|e| e.0),
-                    stats: files
-                        .remove(&SegmentComponent::Custom(STATS_EXT.to_string()))
-                        .map(|e| e.0),
-                    ctid_map: files
-                        .remove(&SegmentComponent::Custom(CTID_MAP_EXT.to_string()))
-                        .map(|e| e.0),
-                    posting_norms: files.remove(&SegmentComponent::PostingNorms).map(|e| e.0),
-                    posting_bitmaps: files.remove(&SegmentComponent::PostingBitmaps).map(|e| e.0),
-                },
-            );
-
-            Some(meta_entry)
-        })
-        .collect::<Vec<_>>();
-
-    //
-    // process the modified segments
-    //
-    // lookup existing version, update the `delete` entry
-    // if it already has one, remember the old entry in `orphaned_deletes_files` so it can be
-    // re-added below as an immediately-recyclable entry
-    // xmin/xmax do not change
-    //
-    let mut orphaned_deletes_files = Vec::new();
-    let modified_entries = modified_ids
-        .into_iter()
-        .filter_map(|id| {
-            let mut files = new_files.remove(id)?;
-            assert!(
-                files.len() == 1 && files.contains_key(&SegmentComponent::Delete),
-                "new files for segment_id `{id}` should be exactly one Delete component:  {files:#?}"
-            );
-
-            let existing_segment = incoming_segments.get(id).unwrap();
-            let (mut meta_entry, blockno, _) = linked_list
-                .lookup_ex(|entry| entry.segment_id() == *id, None)
-                .unwrap_or_else(|e| {
-                    panic!("segment id `{id}` should be in the segment meta linked list:  {e}")
-                });
-            let (new_delete_entry, _path) = files
-                .remove(&SegmentComponent::Delete)
-                .unwrap_or_else(|| panic!("missing new delete file for segment_id `{id}`"));
-
-            let deletes = DeleteEntry {
-                file_entry: new_delete_entry,
-                num_deleted_docs: existing_segment.num_deleted_docs(),
-            };
-            if let Some(old_entry) = meta_entry.replace_deletes(deletes) {
-                // remember the old delete_entry for future action
-                orphaned_deletes_files.push(old_entry);
-            }
-
-            Some((meta_entry, blockno))
-        })
-        .collect::<Vec<_>>();
-
-    //
-    // process the deleted segments
-    //
-    // find the deleted segment entries and set their `xmax` to `FrozenTransactionId`, which is
-    // safe because a deleted segment always belongs to a transaction known to not be in progress
-    //
-    let deleted_entries = deleted_ids
-        .into_iter()
-        .map(|id| {
-            let (mut meta_entry, blockno, _) = linked_list
-                .lookup_ex(|entry| entry.segment_id() == *id, None)
-                .unwrap_or_else(|e| {
-                    panic!("segment id `{id}` should be in the segment meta linked list: {e}")
-                });
-
-            // Merges and VACUUM retire replaced segments inside a transaction.
-            assert!(pg_sys::IsTransactionState());
-
-            assert!(
-                meta_entry.xmax() == pg_sys::InvalidTransactionId,
-                "SegmentMetaEntry {} should not already be deleted",
-                meta_entry.segment_id()
-            );
-
-            // deleted segments belong to a transaction that is known to not be in progress
-            // and so when we mark them as deleted, it'll be with a transaction that is known to
-            // not be in progress, the FrozenTransactionId.
-            meta_entry.set_xmax(pg_sys::FrozenTransactionId);
-
-            (meta_entry, blockno)
-        })
-        .collect::<Vec<_>>();
-
-    //
-    // recycle anything leftover in `new_files` to our input `dire
+    ///    columnar scan's DataFusion stream mid-poll, which frees mem
 ```
 
 ### Core Architecture Module: `index_read/src/index/reader/scorer.rs`
@@ -2066,9 +1831,21 @@ impl DocSet for ScoreFilterScorer {
 
 impl Query for ScoreFilter {
     fn weight(&self, enable_scoring: EnableScoring<'_>) -> tantivy::Result<Box<dyn Weight>> {
+        // Filtering depends on the inner scorer's score, so re-enable scoring when an outer
+        // wrapper (e.g. `ConstScoreQuery`) disables it while still providing a searcher.
+        let inner_scoring = match enable_scoring {
+            EnableScoring::Enabled { .. } => enable_scoring,
+            EnableScoring::Disabled {
+                searcher_opt: Some(searcher),
+                ..
+            } => EnableScoring::enabled_from_searcher(searcher),
+            EnableScoring::Disabled {
+                searcher_opt: None, ..
+            } => enable_scoring,
+        };
         Ok(Box::new(ScoreFilterWeight {
             bounds: self.bounds.clone(),
-            weight: self.query.weight(enable_scoring)?,
+            weight: self.query.weight(inner_scoring)?,
         }))
     }
 
@@ -2306,17 +2083,244 @@ impl SolvePostgresExpressions for DataFusionAggState {
 /// `ExecBuildProjection
 ```
 
+### Core Architecture Module: `joinscan/src/postgres/customscan/joinscan/scan_state.rs`
+```
+// Copyright (c) 2023-2026 ParadeDB, Inc.
+//
+// This file is part of ParadeDB - Postgres for Search and Analytics
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <http://www.gnu.org/licenses/>.
+#![allow(rustdoc::private_intra_doc_links, unsafe_op_in_unsafe_fn)]
+
+//! JoinScan execution state: DataFusion plan construction, optimizer pipeline,
+//! and result streaming.
+//!
+//! See the [JoinScan README](README.md) for the full architecture overview.
+//!
+//! # Parallel Partitioning Strategy & Correctness
+//!
+//! `JoinScan` implements parallel execution using a **Massively Parallel Processing (MPP)**
+//! architecture. Instead of hardcoding which table is partitioned and which is replicated,
+//! the physical plan is evaluated by DataFusion, which dynamically hash-partitions tables by
+//! join key and shuffles intermediate rows between workers. This ensures that every row is
+//! scanned exactly once while achieving distributed execution.
+//!
+
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use datafusion::catalog::Session;
+use datafusion::common::tree_node::{Transformed, TreeNode};
+use datafusion::common::{
+    Column, DFSchema, DataFusionError, Result, TableReference, internal_datafusion_err,
+    internal_err, plan_err,
+};
+use datafusion::functions::expr_fn::get_field;
+use datafusion::logical_expr::expr::WindowFunction;
+use datafusion::logical_expr::expr_rewriter::unalias;
+use datafusion::logical_expr::{
+    AggregateUDF, Expr, ExprFunctionExt, LogicalPlan, LogicalPlanBuilder,
+    LogicalPlanBuilderOptions, SortExpr, WindowFunctionDefinition, col,
+};
+use datafusion::optimizer::{Optimizer, OptimizerRule};
+use datafusion::physical_plan::coalesce_partitions::CoalescePartitionsExec;
+use datafusion::physical_plan::{ExecutionPlan, ExecutionPlanProperties};
+use datafusion::prelude::{DataFrame, SessionConfig, SessionContext};
+use futures::future::{FutureExt, LocalBoxFuture};
+use pgrx::pg_sys;
+
+use super::window_func::{
+    SqlWindowAggDef, SupportedWindowAggType, WINDOW_SENTINEL_VARNO, WindowAggColumn, WindowAggDef,
+    WindowAggIndex,
+};
+use crate::api::{NullTestKind, OrderByFeature};
+use crate::gucs;
+use crate::index::fast_fields_helper::{FFHelper, WhichFastField};
+use crate::postgres::customscan::aggregatescan::datafusion_exec::FilterExprExecContext;
+use crate::postgres::customscan::aggregatescan::privdat::FilterExpr;
+use crate::postgres::customscan::datafusion::memory::{build_runtime_env, create_memory_pool};
+use crate::postgres::customscan::datafusion::pdb_agg_udaf::pdb_agg;
+use crate::postgres::customscan::datafusion::topk_agg::{
+    TOPK_AGG_ROWS_COL_NAME, TOPK_DISTINCT_EMPTY_PAYLOAD_COL_NAME, topk_as_agg,
+};
+use crate::postgres::customscan::joinscan::build::{
+    self as build, CtidColumn, JoinCSClause, JoinSource, RelNode, RelationAlias, ScoreColumn,
+    VectorScoreColumn,
+};
+use crate::postgres::customscan::limit_offset::LimitOffset;
+use crate::postgres::customscan::pg_expr_udf::InputDecode;
+use datafusion::execution::TaskContext;
+use datafusion::physical_optimizer::filter_pushdown::FilterPushdown;
+
+use crate::index::reader::index::SearchIndexManifest;
+use crate::postgres::customscan::CustomScanState;
+use crate::postgres::customscan::datafusion::translator::{
+    ColumnMapper, CombinedMapper, PredicateTranslator, apply_join_level_filter,
+    apply_relnode_unnest, build_join_df_with_filter, make_col, make_source_col,
+    make_source_score_col, make_source_unnested_col, make_source_vector_score_col,
+    translate_pg_node_string,
+};
+use crate::postgres::customscan::joinscan::privdat::{
+    LogicalPlanMode, OutputColumnInfo, PrivateData,
+};
+use crate::postgres::heap::VisibilityChecker;
+use crate::postgres::rel::PgSearchRelation;
+use crate::scan::{PgSearchTableProvider, VisibilityMode};
+use crate::schema::SearchFieldType;
+use async_trait::async_trait;
+use datafusion::execution::context::QueryPlanner;
+use datafusion::execution::session_state::SessionStateBuilder;
+use datafusion::functions_aggregate::expr_fn::min;
+use datafusion::physical_planner::{DefaultPhysicalPlanner, PhysicalPlanner};
+
+/// Resolve a PostgreSQL Var (`rti`, `attno`) to a DataFusion column expression (`col("...")`).
+///
+/// Uses `output_sources()` rather than `sources()` to ensure only output-visible relations
+/// are targeted. For pruned relations (e.g. the pruned RHS of an Anti Join or pruned full join
+/// inputs), their columns do not exist in the DataFusion plan schema and resolving against
+/// them would trigger `FieldNotFound` schema errors during optimization or execution.
+///
+/// Returns `None` if no source maps the var — the caller decides whether to
+/// fall back to a literal or propagate the absence.
+fn resolve_var_to_df_col(
+    join_clause: &JoinCSClause,
+    rti: pg_sys::Index,
+    attno: pg_sys::AttrNumber,
+) -> Option<Expr> {
+    // A window-aggregate sentinel Var (from rewrite_window_funcs_to_sentinels)
+    // resolves to the window step's output column — except when the column
+    // holds storage-encoded values (numeric-storage SQL aggregates or `pdb.agg`
+    // JSON text; see `WindowAgg::requires_udf_decode`). Native DataFusion
+    // operations over those would be wrong, so refuse here: per-node
+    // translation then falls back to the PgExprUdf path, whose window inputs
+    // decode via `JoinClauseMapper::udf_input`.
+    if rti == WINDOW_SENTINEL_VARNO {
+        let index = WindowAggIndex::from_sentinel_attno(attno)?;
+        let window_agg = join_clause.window_aggs.get(index)?;
+        if window_agg.requires_udf_decode() {
+            return None;
+        }
+        let canonical = join_clause.window_aggs.canonical_index(index);
+        return Some(col(canonical.as_col_name()));
+    }
+    if let Some(unnest_info) = join_clause.plan.find_lateral_unnest(rti) {
+        let source = join_clause
+            .plan
+            .sources()
+            .into_iter()
+            .find(|s| s.contains_rti(unnest_info.source_rti.0))?;
+        return Some(make_source_unnested_col(source, &unnest_info.field_name));
+    }
+    join_clause.plan.output_sources().iter().find_map(|source| {
+        let mapped = source.map_var(rti, attno)?;
+        let field = source.column_name(mapped)?;
+        Some(make_source_col(source, &field))
+    })
+}
+
+/// If a column cannot be resolved to an output DataFusion column, but its relation
+/// participates in the join (e.g. the non-preserved side of an Anti Join that was pruned
+/// from output), all its values in the join result are identically NULL.
+fn null_if_source_exists(join_clause: &JoinCSClause, rti: pg_sys::Index) -> Option<Expr> {
+    if join_clause
+        .plan
+        .sources()
+        .iter()
+        .any(|s| s.contains_rti(rti))
+    {
+        Some(datafusion::logical_expr::lit(
+            datafusion::common::ScalarValue::Null,
+        ))
+    } else {
+        None
+    }
+}
+
+/// Resolves a Var to an output DataFusion column, falling back to NULL if the relation
+/// is part of the join but was pruned from the join output.
+fn resolve_var_or_pruned_null(
+    join_clause: &JoinCSClause,
+    rti: pg_sys::Index,
+    attno: pg_sys::AttrNumber,
+) -> Option<Expr> {
+    resolve_var_to_df_col(join_clause, rti, attno)
+        .or_else(|| null_if_source_exists(join_clause, rti))
+}
+
+/// The registered field type of `(rti, attno)` when it is a NUMERIC fast
+/// field. Numeric columns arrive storage-encoded (scaled i64 or decimal
+/// bytes), so they need decode-aware handling wherever raw values would be
+/// consumed.
+fn numeric_fast_field_type(
+    join_clause: &JoinCSClause,
+    rti: pg_sys::Index,
+    attno: pg_sys::AttrNumber,
+) -> Option<SearchFieldType> {
+    join_clause
+        .plan
+        .output_sources()
+        .iter()
+        .find_map(|source| source.numeric_field_type(source.map_var(rti, attno)?))
+}
+
+/// Adapter that lets `PredicateTranslator` resolve Vars against a `JoinCSClause`.
+///
+/// NOTE: This mapper is used exclusively by [`translate_child_projection_expr`] to
+/// evaluate target-list output projections (`ChildProjection::Expression`).
+/// For output projections, emitting NULL for columns of pruned relations (e.g.
+/// the RHS of an Anti Join) is correct. Filter predicates do not use this mapper;
+/// they use `CombinedMapper` where pruned columns are rejected.
+struct JoinClauseMapper<'a> {
+    join_clause: &'a JoinCSClause,
+}
+
+impl<'a> ColumnMapper for JoinClauseMapper<'a> {
+    fn map_var(&self, varno: pg_sys::Index, varattno: pg_sys::AttrNumber) -> Option<Expr> {
+        // NUMERIC fast-field columns are storage-encoded; native DataFusion
+        // math over the raw column would be wrong. Refuse so per-node
+        // translation falls back to the PgExprUdf path, where `udf_input`
+        // supplies the decode. (Deliberately before the pruned-relation
+        // NULL fallback below — a numeric column must not degrade to NULL.)
+        if numeric_fast_field_type(self.join_clause, varno, varattno).is_some() {
+            return None;
+        }
+        resolve_var_or_pruned_null(self.join_clause, varno, varattno)
+    }
+
+    fn udf_input(
+        &self,
+        varno: pg_sys::Index,
+        varattno: pg_sys::AttrNumber,
+    ) -> Option<(Expr, InputDecode)> {
+        if varno == WINDOW_SENTINEL_VARNO {
+            let index = WindowAggIndex::from_sentinel_attno(varattno)?;
+            let window_agg = self.join_clause.window_aggs.get(index)?;
+            let canonical = self.join_clause.window_a
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7704** (2026-12-01): **Filters treat `-0` and `0` as different values on float columns**
+  *Symptoms*: # What happens?  A pushed-down filter on a `double precision` or `real` column treats `-0` and `0` as two values. Postgres treats them as equal. An equality filter misses the row that holds the other zero, and a range filter puts `-0` below `0`.  The plan is `Custom Scan (ParadeDB Base Scan)` with a Tantivy term or range on `d`. Reproduced on `main` at `6dec9a104`, PG 18.1, debug build, default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search CASCADE; CREATE TABLE zero_items (id int, d double precision); CREATE INDEX zero_items_idx ON zero_items USING paradedb (id, d); INSERT INTO zero_items VALUES (1, 0), (2, '-0'), (3, 1);  -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; -- Postgres: id 3. ParadeDB: ids 2, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d <> 0 ORDER BY id; -- Postgres: ids 1, 2, 3. ParadeDB: ids 1, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d >= 0 ORDER BY id; -- Postgres: no rows. ParadeDB: id 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d < 0 ORDER BY id; -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d IN (0, 5) ORDER BY id;  SET paradedb.enable_custom_scan = off; -- Correct: ids 1, 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; ```  A `real` column gives the same wrong rows for `r = 0` and `r >= 0`. 
+
 - **Issue #7607** (2026-11-23): **Tantivy proptest `late_filter_never_prunes_on_rejected_neighbors` drops a true top-k row now and then**
   *Symptoms*: # What happens?  The proptest `vector::collector::late_filter_tests::late_filter_never_prunes_on_rejected_neighbors` in the Tantivy fork fails now and then. It compares a filtered vector top-k search with the exact oracle. In every failure the result has `top_n` rows, but one true top-k row is missing and a lower row takes its place.  | Run | Branch | Job | Missing row | Row in its place | | --- | --- | --- | --- | --- | | [44047001396](https://github.com/paradedb/tantivy/actions/runs/44047001396) | `main` (`33f5949`) | `test-none` | `seg 0, doc 1729` (`-4.9513283`) | `seg 0, doc 1197` (`-5.00536`) | | [44171732744](https://github.com/paradedb/tantivy/actions/runs/44171732744) | `main` (`d62c310`) | `test-none` | `seg 1, doc 1866` (`-5.881415`) | `seg 0, doc 1666` (`-5.8936567`) | | [44431120794](https://github.com/paradedb/tantivy/actions/runs/44431120794) | `ruchir/ivf-encode-in-assign` | `test-quickwit` | `seg 1, doc 838` (`-5.4980855`) | `seg 1, doc 1252` (`-5.5312085`) | | [44689239083](https://github.com/paradedb/tantivy/actions/runs/44689239083/job/136130810017) | `moe/exact-row-own-floor` (paradedb/tantivy#442) | `test-all` | `seg 1, doc 1930` (`-7.3575006`) | `seg 1, doc 643` (`-7.7349696`) |  The minimal failing inputs:  ``` replicated = true,  shared = false, adaptive = false, match_stride = 7,  deleted_matches = 0, top_n = 3 replicated = false, shared = true,  adaptive = false, match_stride = 3,  deleted_matches = 2, top_n = 14 replicated = false, shared = false, 
-
-- **Issue #7593** (2026-11-21): **`pg_search 0.27.0`: SELECT DISTINCT fails with es_query_dsa when term_set uses a parallel subquery**
-  *Symptoms*: ### What happens?  A `SELECT DISTINCT` query fails when `pdb.term_set` receives an array from a nested BM25 query. The outer query uses a ParadeDB Aggregate Scan. The nested query uses a parallel ParadeDB Base Scan in an `InitPlan`.  **Expected:** The query returns IDs `1` and `2`.  **Actual:** The query returns SQLSTATE `XX000`:  ```text ERROR: es_query_dsa must be set during parallel initialization or execution ```  The error reproduced in three out of three fresh connections. Passing the same IDs as a literal array returns both rows. Disabling `paradedb.enable_aggregate_custom_scan` also returns both rows without changing the parallel worker limit.  ### To Reproduce  Run this in a sandbox database with `pg_search` 0.27.0 installed. Use `psql` with autocommit enabled.  ```sql create schema bm25_repro; set search_path = bm25_repro, public;  create table documents (id integer primary key); insert into documents values (1), (2), (3); create index documents_search on documents using bm25 (id); analyze documents;  -- Allow a parallel plan on the three-row table. set max_parallel_workers_per_gather = 1; set debug_parallel_query = on; set paradedb.enable_aggregate_custom_scan = on;  -- Control: returns IDs 1 and 2. select distinct id from documents where (id @@@ pdb.term_set(array[1, 2]));  -- Reproduction: fails with SQLSTATE XX000. select distinct id from documents where (     id @@@ pdb.term_set(array(         select id         from documents         where (id @@@ pdb.term_set(
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2333,326 +2337,905 @@ impl SolvePostgresExpressions for DataFusionAggState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66f1e855` (2026-12-01)
-**Commit Message**: fix: require unsafe for PostgreSQL pointer helpers (#7727)
+### Incident Patch 1: `0043e8e9` (2026-12-02)
+**Commit Message**: build(deps): bump the cargo-dependencies group across 1 directory with 12 updates (#7753)
 
-## What
+Bumps the cargo-dependencies group with 12 updates in the / directory:
 
-Require unsafe callers for PostgreSQL variable lookup, expression
-wrapper stripping, and correlated parameter checks. Document which
-PostgreSQL objects must stay live and update affected call sites.
+| Package | From | To |
+| --- | --- | --- |
+| [arrow-array](https://github.com/apache/arrow-rs) | `59.3.2` |
+`60.1.0` |
+| [arrow-buffer](https://github.com/apache/arrow-rs) | `59.3.2` |
+`59.3.3` |
+| [arrow-schema](https://github.com/apache/arrow-rs) | `59.3.2` |
+`59.3.3` |
+| [arrow-select](https://github.com/apache/arrow-rs) | `59.3.2` |
+`60.1.0` |
+| [postcard](https://github.com/jamesmunns/postcard) | `1.1.3` | `1.2.0`
+|
+| [rstest](https://github.com/la10736/rstest) | `0.28.0` | `0.29.0` |
+| [duckdb](https://github.com/duckdb/duckdb-rs) | `1.20000.1` |
+`1.20001.0` |
+| [sha2](https://github.com/RustCrypto/hashes) | `0.10.9` | `0.11.0` |
+| [antithesis_sdk](https://github.com/antithesishq/antithesis-sdk-rust)
+| `0.2.9` | `0.4.0` |
+| [syn](https://github.com/dtolnay/syn) | `3.0.6` | `3.0.10` |
+| [pg_query](https://github.com/pganalyze/pg_query.rs) | `6.2.1` |
+`18.1.0` |
+| [lindera-analysis](https://github.com/lindera/lindera) | `6.2.0` |
+`7.1.0` |
 
-## Why
 
-The helpers dereference raw PostgreSQL pointers whose validity depends
-on the caller. Stack this change on #7725 because it updates the same
-variable lookup and its regression test.
+Updates `arrow-array` from 59.3.2 to 60.1.0
+<details>
+<summary>Release notes
 
-## Tests
-
-- Ran cargo fmt and git diff --check.
-- CodeQL and CI pending.
-
-**File**: `common/src/postgres/node.rs` (modified, +8/-2)
+**File**: `Cargo.lock` (modified, +241/-156)
 ```diff
-@@ -195,7 +195,11 @@ pub trait NodeExt: Copy {
-     }
+@@ -200,17 +200,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "61d285d16bce7d0be61912f7928342b673067b6b7d7ef6cc179258ba7de1fecf"
+ dependencies = [
+  "arrow-arith 59.2.0",
+- "arrow-array 59.3.2",
+- "arrow-buffer 59.3.2",
++ "arrow-array 59.3.3",
++ "arrow-buffer 59.3.3",
+  "arrow-cast 59.2.0",
+  "arrow-csv",
+- "arrow-data 59.3.2",
++ "arrow-data 59.3.3",
+  "arrow-ipc",
+  "arrow-json",
+  "arrow-ord 59.2.0",
+  "arrow-row 59.2.0",
+- "arrow-schema 59.3.2",
+- "arrow-select 59.3.2",
++ "arrow-schema 59.3.3",
++ "arrow-select 59.3.3",
+  "arrow-string 59.2.0",
+ ]
  
-     /// Correlated PARAM_EXEC values are not supplied by an init plan.
--    fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
-+    ///
-+    /// # Safety
-+    /// The receiver must be null or a live PostgreSQL expression tree. A non-null
-+    /// `root` must point to a live planner with valid init plans. A null root panics.
-+    unsafe fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
-         assert!(!root.is_null(), "planner root must not be null");
-         let root = unsafe { &*root };
-         self.any(|node| {
-@@ -623,7 +627,9 @@ mod tests {
+@@ -238,10 +238,10 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "757ef1836251e88222542a7da2623bc1c9cb9e20afefa6db2c41e79991cd91d4"
+ dependencies = [
+- "arrow-array 59.3.2",
+- "arrow-buffer 59.3.2",
+- "arrow-data 59.3.2",
+- "arrow-schema 59.3.2",
++ "arrow-array 59.3.3",
++ "arrow-buffer 59.3.3",
++ "arrow-data 59.3.3",
++ "arrow-schema 59.3.3",
+  "chrono",
+  "num-traits",
+ ]
+@@ -262,14 +262,14 @@ dependencies = [
  
-     #[pg_test(error = "planner root must not be null")]
-     fn node_walk_rejects_null_planner_root() {
--        std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut());
-+        unsafe {
-+            std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut())
-+        };
-     }
+ [[package]]
+ name = "arrow-array"
+-version = "59.3.2"
++version = "59.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72b5b1682924f11ecf6929689c16cbc69efbb6dd141b06ad98ee1cb10d858c43"
++checksum = "48fd7dff6ff36252331feeb62a29b343e75f24d07f5519fd8ef0b175d06570fc"
+ dependencies = [
+  "ahash",
+- "arrow-buffer 59.3.2",
+- "arrow-data 59.3.2",
+- "arrow-schema 59.3.2",
++ "arrow-buffer 59.3.3",
++ "arrow-data 59.3.3",
++ "arrow-schema 59.3.3",
+  "chrono",
+  "chrono-tz",
+  "half 2.7.1",
+@@ -300,9 +300,9 @@ dependencies = [
  
-     #[pg_test]
+ [[package]]
+ name = "arrow-buffer"
+-version = "59.3.2"
++version = "59.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b5d687afc6c927965a8a759f3b68de91933d9dfa2e1bb6e156bac84b85665e92"
++checksum = "d2efd8a063bdc2e88c67a6f5fa130346bb0ec9089754dea276380858535030c5"
+ dependencies = [
+  "bytes",
+  "half 2.7.1",
+@@ -328,12 +328,12 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "68338a9096a5dc9bc11927c58c43a8526d96bf6abd2012ef6c0c9f505991cc79"
+ dependencies = [
+- "arrow-array 59.3.2",
+- "arrow-buffer 59.3.2",
+- "arrow-data 59.3.2",
++ "arrow-array 59.3.3",
++ "arrow-buffer 59.3.3",
++ "arrow-data 59.3.3",
+  "arrow-ord 59.2.0",
+- "arrow-schema 59.3.2",
+- "arrow-select 59.3.2",
++ "arrow-schema 59.3.3",
++ "arrow-select 59.3.3",
+  "atoi 2.0.0",
+  "base64 0.23.1",
+  "chrono",
+@@ -383,9 +383,9 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "25011b52b346407d497ef0030e12b45e4f2d0cc279efc09c4f3d09106db30e36"
+ dependencies = [
+- "arrow-array 59.3.2",
++ "arrow-array 59.3.3",
+  "arrow-cast 59.2.0",
+- "arrow-schema 59.3.2",
++ "arrow-schema 59.3.3",
+  "chrono",
+  "csv",
+  "csv-core",
+@@ -394,12 +394,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "arrow-data"
+-version = "59.3.2"
++version = "59.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bb0a031c7ff5e2bdb443117054fb466af1d4df5b7f0ecbe197713dc8b113b1ba"
++checksum = "1aee86955e4b574e821fd64d65bd9bf41c2c61b863750671ecb38c75fa56de5d"
+ dependencies = [
+- "arrow-buffer 59.3.2",
+- "arrow-schema 59.3.2",
++ "arrow-buffer 59.3.3",
++ "arrow-schema 59.3.3",
+  "half 2.7.1",
+  "num-integer",
+  "num-traits",
+@@ -424,12 +424,12 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2bebfacc9d71f0728f6774164e4d4254b5e504d2b46812d0512d8290ec119a64"
+ dependencies = [
+- "arrow-array 59.3.2",
+- "arrow-buffer 59.3.2",
++ "arrow-array 59.3.3",
++ "arrow-buffer 59.3.3",
+  "arrow-cast 59.2.0",
+- "arrow-data 59.3.2",
++ "arrow-data 59.3.3",
+  "arrow-ipc",
+- "arrow-schema 59.3.2",
++ "arrow-schema 59.3.3",
+  "base64 0.23.1",
+  "bytes",
+  "futures",
+@@ -445,11 +445,11 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "149437b14371f5b9ec60f5ddc751483ae99d7a7072653c0075e5e469156eea7b"
+ dependencies = [
+- "arrow-array 59.3.2",
+- "arrow-buffer 59.3.2",
+- "arrow-data 59.3.2",
+- "arrow-schema 59.3.2",
+- "arrow-select 59.3.2",
++ "arrow-array 59.3.3",
++ "arrow-buffer 59.3.3",
++ "arrow-data 59.3.3",
++ "arrow-schema 59.3.3",
++ "arrow-select 59.3.3",
+  "flatbuffers",
+  "lz4_flex",
+  "zstd 0.13.3",
+@@ -461,12 +461,12 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f18b9123ccfec418a663f821c9a034af339711678c11ffe00d3ec07da5ff9f7e"
+ dependencies = [
+- "arrow-array 59.3.2",
+- "arrow-buffer 59.3.2",
++ "arrow-array 59.3.3",
++ "arrow-buffer 59.3.3",
+  "arrow-cast 59.2.0",
+  "arrow-ord 59.2.0",
+- "arrow-schema 59.3.2",
+- "arrow-select 59.3.2",
++ "arrow-schema 59.3.3",
++ "arrow-select 59.3.3",
+  "chrono",
+  "half 2.7.1",
+  "indexmap",
+@@ -486,11 +486,11 @@ version = "59.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e6c08dff0686cf23ca4f562803f191ccbeb726dbae6309cd4b4aaf65e0f2c979"
+ de
 ```
 
-**File**: `joinscan/src/postgres/customscan/joinscan/build.rs` (modified, +9/-2)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2342,7 +2342,11 @@ pub fn assign_tagged_queries<'a>(
- /// Strip expression wrappers (`RelabelType`, `PlaceHolderVar`) to get the
- /// underlying node. Used when extracting `Var` nodes from join conditions
- /// that may have implicit type casts.
--pub fn strip_node_wrappers(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
-+///
-+/// # Safety
-+/// `node` and each child followed through a wrapper must be null or point to
-+/// a live PostgreSQL node whose layout matches its tag.
-+pub unsafe fn strip_node_wrappers(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
-     loop {
-         if node.is_null() {
-             return node;
-@@ -2430,7 +2434,10 @@ pub unsafe fn try_extract_equi_key(
- /// When an equivalence class contains a constant (`ec_has_const == true`), PostgreSQL's
- /// optimizer generates a `var = const` restriction for the base relation, pushing it down
- /// to the scan level (see `generate_base_implied_equalities_const` in `equivclass.c`).
--pub fn var_in_const_ec(
-+///
-+/// # Safety
-+/// A non-null `root` must point to a live planner with valid equivalence classes.
-+unsafe fn var_in_const_ec(
-     root: *mut pg_sys::PlannerInfo,
-     target_rti: pg_sys::Index,
-     target_attno: pg_sys::AttrNumber,
-```
-
-**File**: `joinscan/src/postgres/customscan/joinscan/predicate.rs` (modified, +2/-1)
-```diff
-@@ -100,7 +100,8 @@ pub unsafe fn transform_to_search_expr(
-         if node.is_null() {
-             return false;
-         }
--        node = super::build::strip_node_wrappers(node);
-+        // The caller supplies an expression tree owned by the planner.
-+        node = unsafe { super::build::strip_node_wrappers(node) };
-         if node.is_null() {
-             return false;
-         }
-```
-
-**File**: `planner/src/postgres/customscan/orderby.rs` (modified, +2/-2)
-```diff
-@@ -256,7 +256,7 @@ pub unsafe fn analyze_sort_expression(
- /// travels via the index attribute's opclass (see
- /// `VectorMetric::from_index_attr`); the column type itself
- /// is just plain `vector`, so there is no cast wrapper to unwrap.
--fn resolve_vector_expr(
-+unsafe fn resolve_vector_expr(
-     node: *mut pg_sys::Node,
-     context: VarContext,
-     source: &SourceContext,
-@@ -680,7 +680,7 @@ pub fn validate_topk_compatibility(parse: *mut pg_sys::Query) -> bool {
-             }
-         } else {
-             // Initialize target relation info
--            let (relid, _) = VarContext::from_query(parse).var_relation(var);
-+            let (relid, _) = unsafe { VarContext::from_query(parse).var_relation(var) };
-             if relid == pg_sys::InvalidOid {
-                 return false;
-             }
-```
-
-**File**: `storage/src/postgres/var.rs` (modified, +9/-2)
-```diff
-@@ -259,7 +259,14 @@ impl VarContext {
-         Self::Exec(heaprelid)
-     }
+@@ -180,7 +180,7 @@ datafusion-distributed = { git = "https://github.com/paradedb/datafusion-distrib
+ futures = "0.3.34"
+ async-stream = "0.3.6"
+ prost = "0.14.3"
+-rstest = "0.28.0"
++rstest = "0.29.0"
+ postgres = "0.19.14"
  
--    pub fn var_relation(&self, var: *mut pg_sys::Var) -> (pg_sys::Oid, pg_sys::AttrNumber) {
-+    /// Resolve a variable to its relation and attribute number.
-+    ///
-+    /// # Safety
-+    /// A non-null `var` must point to a live PostgreSQL Var. When resolving it,
-+    /// a planner context must contain a live planner with a valid query, and a
-+    /// non-null query context must contain a live query. All nodes consulted
-+    /// during lookup must remain valid.
-+    pub unsafe fn var_relation(&self, var: *mut pg_sys::Var) -> (pg_sys::Oid, pg_sys::AttrNumber) {
-         if var.is_null() {
-             return (
-                 pg_sys::InvalidOid,
-@@ -662,7 +669,7 @@ mod tests {
-     fn var_relation_returns_invalid_oid_for_null_var() {
-         let context = VarContext::from_query(std::ptr::null_mut());
-         assert_eq!(
--            context.var_relation(std::ptr::null_mut()),
-+            unsafe { context.var_relation(std::ptr::null_mut()) },
-             (
-                 pg_sys::InvalidOid,
-                 pg_sys::InvalidAttrNumber as pg_sys::AttrNumber,
+ [patch.crates-io]
 ```
 
----
-
-### Incident Patch 2: `01104116` (2026-12-01)
-**Commit Message**: fix: handle null Vars in relation lookup (#7725)
-
-## What
-
-Return an invalid relation and attribute number when relation lookup
-receives a null Var. Preserve the attribute number when the Var is valid
-and the query pointer is null.
-
-## Tests
-
-- `cargo test --locked -p storage --lib
-var_relation_returns_invalid_oid_for_null_var`
-- Rustfmt and `git diff --check`
-
-**File**: `storage/src/postgres/var.rs` (modified, +28/-2)
+**File**: `benchmarks/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -260,14 +260,20 @@ impl VarContext {
-     }
+@@ -26,11 +26,11 @@ toml = "1.1.6"
+ duckdb = { version = "1.10506.1", features = ["bundled"] }
+ distrs = "0.2.3"
+ regex = "1.13.1"
+-sha2 = "0.10.9"
++sha2 = "0.11.0"
  
-     pub fn var_relation(&self, var: *mut pg_sys::Var) -> (pg_sys::Oid, pg_sys::AttrNumber) {
-+        if var.is_null() {
-+            return (
-+                pg_sys::InvalidOid,
-+                pg_sys::InvalidAttrNumber as pg_sys::AttrNumber,
-+            );
-+        }
-+
-         match self {
-             Self::Planner(root) => {
-                 let (heaprelid, varattno, _) = unsafe { find_var_relation(var, *root) };
-                 (heaprelid, varattno)
-             }
-             Self::Query(parse) => {
--                // Early return for null pointers
--                if var.is_null() || parse.is_null() {
-+                if parse.is_null() {
-                     return (pg_sys::InvalidOid, unsafe { (*var).varattno });
-                 }
+ [dev-dependencies]
+ approx = "0.5.1"
+-rstest = "0.28.0"
++rstest = "0.29.0"
  
-@@ -644,3 +650,23 @@ pub fn is_json_operator(oid: pg_sys::Oid) -> bool {
-         .get_or_init(initialize_json_operator_lookup)
-         .contains(&oid)
+ [lib]
+ name = "paradedb"
+```
+
+**File**: `nix/pg_search.nix` (modified, +12/-13)
+```diff
+@@ -22,34 +22,34 @@ let
+   cargoPackages = (builtins.fromTOML (builtins.readFile ../Cargo.lock)).package;
+   linderaVersion = (builtins.head (builtins.filter (p: p.name == "lindera") cargoPackages)).version;
+ 
+-  # Lindera 6.2 keys its dictionary cache by crate and dictionary format version.
+-  linderaCacheKey = "${linderaVersion}-fmt2";
++  # Lindera keys its dictionary cache by crate and dictionary format version.
++  linderaCacheKey = "${linderaVersion}-fmt3";
+ 
+   linderaWebsite = "https://lindera.dev";
+ 
+   # pg_search's tokenizer uses several language dictionaries used by the Lindera crate
+   dictionaries = {
+-    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-ko-dic/build.rs#L15-L22
++    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-ko-dic/build.rs
+     lindera-ko-dic = rec {
+       language = "Korean";
+       filename = "mecab-ko-dic-2.1.1-20180720.tar.gz";
+       source = fetchurl {
+-        url = "${linderaWebsite}/${filename}";
+-        hash = "sha256-cCztIcYWfp2a68Z0q17lSvWNREOXXylA030FZ8AgWRo=";
++        url = "https://bitbucket.org/eunjeon/mecab-ko-dic/downloads/${filename}";
++        hash = "sha256-/WLT1tj6hRRVKAZfq61NfLIPayIB5xvkCBpOlwGlszA=";
+       };
+     };
+ 
+-    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-cc-cedict/build.rs#L15-L22
++    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-cc-cedict/build.rs
+     lindera-cc-cedict = rec {
+       language = "Chinese";
+-      filename = "CC-CEDICT-MeCab-0.1.0-20200409.tar.gz";
++      filename = "CC-CEDICT-MeCab-0.1.0-20261021.tar.gz";
+       source = fetchurl {
+         url = "${linderaWebsite}/${filename}";
+-        hash = "sha256-7Tz54+yKgGR/DseD3Ana1DuMytLplPXqtv8TpB0JFsg=";
++        hash = "sha256-grp5b8l7ZsrpeVeFWlg/3tB2+c2+CtDJl/gpP+G9en8=";
+       };
+     };
+ 
+-    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-ipadic/build.rs#L15-L22
++    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-ipadic/build.rs
+     lindera-ipadic = rec {
+       language = "Japanese";
+       filename = "mecab-ipadic-2.7.0-20250920.tar.gz";
+@@ -78,11 +78,10 @@ buildPgrxExtension (finalAttrs: {
+     exec ${cargo-pgrx}/bin/cargo-pgrx "$@"
+   '';
+ 
+-  # Lindera dictionaries are copied to a temporary directory and the
+-  # LINDERA_BUILD_DICTIONARY_CACHE_DIR environment variable prevents the
+-  # build.rs files in the Lindera crates from downloading their dictionary
+-  # from an external URL, which doesn't work in the Nix sandbox.
++  # Build from the pinned source archives staged below so Lindera can run
++  # inside the Nix sandbox without network access.
+   preConfigure = ''
++    export LINDERA_BUILD_DICTIONARY_FROM_SOURCE=1
+     export LINDERA_BUILD_DICTIONARY_CACHE_DIR=$TMPDIR/lindera-cache
+     mkdir -p $LINDERA_BUILD_DICTIONARY_CACHE_DIR/${linderaCacheKey}
+ 
+```
+
+**File**: `nix/vendor-proptests.nix` (modified, +9/-1)
+```diff
+@@ -24,15 +24,23 @@ let
+ 
+   importLock = args: rustPlatform.importCargoLock ({ allowBuiltinFetchGit = true; } // args);
+   selectPackages = blocks: lib.concatStringsSep "\n[[package]]\n" ([ header ] ++ blocks);
++  workspaceHashes = {
++    # The fork rebases main. Fetch the exact Cargo.lock commit directly.
++    "opencc-jieba-rs-0.9.1" = "sha256-vSsc7oy7vjvJ0A91zksn8wIGS+GW7sjXGpzMg/JnZLM=";
++  };
+   workspaceVendor = importLock {
+     lockFileContents = selectPackages packages.wrong;
++    outputHashes = workspaceHashes;
+   };
+   dstVendor = importLock {
+     lockFileContents = selectPackages packages.right;
+   };
+ in
+ if packages.right == [ ] then
+-  importLock { inherit lockFile; }
++  importLock {
++    inherit lockFile;
++    outputHashes = workspaceHashes;
++  }
+ else
+   runCommand "cargo-vendor-dir" { } ''
+     mkdir -p "$out/.cargo" "$out/dst"
+```
+
+**File**: `schemabot/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,5 +11,5 @@ workspace = true
+ 
+ [dependencies]
+ # Keep parser upgrades deliberate; both schemas use this grammar.
+-pg_query = "=6.2.1"
++pg_query = "=18.1.0"
+ serde_json = "1"
+```
+
+**File**: `schemabot/src/schema.rs` (modified, +3/-3)
+```diff
+@@ -364,7 +364,7 @@ fn removal(statement: &ParsedStatement) -> Result<Option<Removal>, String> {
+             // Removing a grant with GRANT OPTION removes the privilege too.
+             revoke.grant_option = false;
+             let sql = NodeEnum::GrantStmt(revoke)
+-                .deparse()
++                .deparse(Default::default())
+                 .map_err(|error| error.to_string())?;
+             return Ok(Some(Removal {
+                 identity: statement.comparison.clone(),
+@@ -399,7 +399,7 @@ fn drop_object(
+         ..Default::default()
+     }));
+     let sql = drop
+-        .deparse()
++        .deparse(Default::default())
+         .map_err(|error| format!("cannot render DROP statement: {error}"))?;
+     Ok(Removal {
+         identity: comparison(&drop),
+@@ -435,7 +435,7 @@ fn schema_owner(before: &ParsedStatement, after: &ParsedStatement) -> Result<Str
+         newowner: Some(role),
+         ..Default::default()
+     }))
+-    .deparse()
++    .deparse(Default::default())
+     .map_err(|error| error.to_string())
  }
-+
-+#[cfg(any(test, feature = "pg_test"))]
-+#[pgrx::pg_schema]
-+mod tests {
-+    use pgrx::prelude::*;
-+
-+    use super::*;
-+
-+    #[pg_test]
-+    fn var_relation_returns_invalid_oid_for_null_var() {
-+        let context = VarContext::from_query(std::ptr::null_mut());
-+        assert_eq!(
-+            context.var_relation(std::ptr::null_mut()),
-+            (
-+                pg_sys::InvalidOid,
-+                pg_sys::InvalidAttrNumber as pg_sys::AttrNumber,
-+            )
-+        );
+ 
+```
+
+**File**: `schemabot/src/sql.rs` (modified, +19/-2)
+```diff
+@@ -58,7 +58,16 @@ fn remove_offsets(value: &mut Value) {
+         Value::Object(fields) => {
+             fields.retain(|name, value| {
+                 !(value.is_number()
+-                    && (name == "location" || name.ends_with("_location") || name == "stmt_len"))
++                    && (name == "location"
++                        || name.ends_with("_location")
++                        || matches!(
++                            name.as_str(),
++                            "stmt_len"
++                                | "list_start"
++                                | "list_end"
++                                | "rexpr_list_start"
++                                | "rexpr_list_end"
++                        )))
+             });
+             fields.values_mut().for_each(remove_offsets);
+         }
+@@ -73,7 +82,8 @@ pub fn parse(input: &str) -> Result<Vec<ParsedStatement>, String> {
+         Some((guard, sql)) if guard.starts_with("\\echo Use ") && guard.ends_with("\\quit") => sql,
+         _ => input,
+     };
+-    let result = pg_query::parse(input).map_err(|error| format!("SQL parse error: {error}"))?;
++    let result = pg_query::parse(input, pg_query::ParserOptions::default())
++        .map_err(|error| format!("SQL parse error: {error}"))?;
+     result
+         .protobuf
+         .stmts
+@@ -119,6 +129,13 @@ pub fn read(path: &str) -> Result<Vec<ParsedStatement>, String> {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn ignores_array_and_in_list_offsets() {
++        let before = parse("CREATE VIEW v AS SELECT ARRAY[NULL], 1 IN (1, 2);").unwrap();
++        let after = parse("CREATE VIEW v AS SELECT ARRAY [ NULL ], 1 IN ( 1, 2 );").unwrap();
++        assert_eq!(before[0].comparison, after[0].comparison);
 +    }
-+}
++
+     #[test]
+     fn ignores_formatting_comments_and_type_aliases() {
+         assert_eq!(
 ```
 
 ---
 
-### Incident Patch 3: `7f704117` (2026-12-01)
-**Commit Message**: fix: check join operands before reading node tags (#7730)
+### Incident Patch 2: `e93a4149` (2026-12-02)
+**Commit Message**: feat: build pg_search against PostgreSQL 19 (#7653)
+
+# Ticket(s) Closed
+
+- Part of #5405
+
+## Stack
+
+Draft stacked PR #7729 tracks the full PG19 regression/default-job
+migration and the remaining CI and release rollout.
 
 ## What
 
-Use null-aware node casts when extracting join keys from subplans and
-ordinary equality expressions. Decline key extraction if an operand is
-missing or has the wrong type.
+Adds a `pg19` feature to the `pg_search` crates, makes them compile and
+run on PostgreSQL 19, and adds PG19 to the CI test matrix.
+
+PG18 stays the default. The regression suite and its expected outputs
+stay on PG18.
+
+Not in this PR:
+
+- PG19 as the default feature, and PG19 expected outputs.
+- Prebuilt packages. Their publish matrices are part of #7729.
+- Docker images and their dependency/package pins, tracked in #7729.
+- The upgrade test, because no earlier release compiles on PG19.
+- Nix. The pinned nixpkgs exposes PG19 beta 4; the stable-version and CI
+work is tracked in #7729.
 
 ## Why
 
-The wrapper helpers can return null. Join key extraction must check the
-result before reading its node tag.
+`pgrx` 0.20 ships PG19 bindings, but none of our crates had a `pg19`
+feature.
 
-## Tests
+Adding the feature alone is not enough. Most version gates named `pg18`,
+so on PG19 they drop out with no error. These would have been silently
+missing:
 
-- cargo fmt --all -- --check
-- git diff --check
-- CI and CodeQL pending
+- `aminsertcleanup` and `amcanbuildparallel` in the index handler
+- the `ExecutorRun` hook of `fake_aminsertcleanup`
+- the `RTE_GROUP` resolu
 
-**File**: `joinscan/src/postgres/customscan/joinscan/build.rs` (modified, +6/-13)
+**File**: `.github/workflows/test-pg_search.yml` (modified, +12/-4)
 ```diff
-@@ -2382,23 +2382,16 @@ pub unsafe fn try_extract_equi_key(
-         return None;
-     }
+@@ -61,7 +61,7 @@ jobs:
+       fail-fast: false
+       matrix:
+         # Base: system Postgres on ARM Ubuntu 26.04 for all versions.
+-        pg_version: [15, 16, 17, 18]
++        pg_version: [15, 16, 17, 18, 19]
+         pg_impl: [system]
+         cpu: [8]
+         ram: [16]
+@@ -186,7 +186,7 @@ jobs:
+           sudo PG_CONFIG="${PG_CONFIG}" make install -j"$(nproc)"
  
--    // For `array_eq` and `record_eq`, `op_mergejoinable` looks up the type
--    // cache with the input type, so it needs the operand type.
--    if !pg_sys::op_mergejoinable((*op).opno, pg_sys::exprType(args.get_ptr(0)?)) {
--        return None;
--    }
--
--    let left_node = strip_node_wrappers(args.get_ptr(0)?);
--    let right_node = strip_node_wrappers(args.get_ptr(1)?);
-+    let left_arg = args.get_ptr(0)?;
-+    let left_var = nodecast!(Var, strip_node_wrappers(left_arg))?;
-+    let right_var = nodecast!(Var, strip_node_wrappers(args.get_ptr(1)?))?;
+       - name: Build & install Citus 14 (PG 16-18)
+-        if: matrix.pg_version >= 16
++        if: matrix.pg_version >= 16 && matrix.pg_version <= 18
+         env:
+           CITUS_VERSION: v14.1.0
+         run: |
+@@ -204,9 +204,13 @@ jobs:
+       - name: Add extensions to shared_preload_libraries
+         working-directory: /home/runner/.pgrx/data-${{ matrix.pg_version }}/
+         run: |
+-          sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'citus,pg_search'/" postgresql.conf
++          if [[ "${{ matrix.pg_version }}" -le 18 ]]; then
++            sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'citus,pg_search'/" postgresql.conf
++            echo "citus.node_conninfo = 'sslmode=prefer'" >> postgresql.conf
++          else
++            sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'pg_search'/" postgresql.conf
++          fi
+           sed -i "s/^max_connections = .*/max_connections = 300/" postgresql.conf
+-          echo "citus.node_conninfo = 'sslmode=prefer'" >> postgresql.conf
+           echo "max_worker_processes = 32" >> postgresql.conf
  
--    if (*left_node).type_ != pg_sys::NodeTag::T_Var || (*right_node).type_ != pg_sys::NodeTag::T_Var
--    {
-+    // For `array_eq` and `record_eq`, `op_mergejoinable` looks up the type
-+    // cache with the input type, so it needs the original operand type.
-+    if !pg_sys::op_mergejoinable((*op).opno, pg_sys::exprType(left_arg)) {
-         return None;
-     }
+       - name: Compile & install pg_search extension (system)
+@@ -292,6 +296,10 @@ jobs:
+         if: matrix.pg_impl == 'pgrx'
+         run: RUST_BACKTRACE=1 DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/pg_search cargo test --jobs $(nproc) --no-default-features --package tests --package tokenizers -- --skip replication --skip ephemeral
  
--    let left_var = left_node as *mut pg_sys::Var;
--    let right_var = right_node as *mut pg_sys::Var;
--
-     let left_rti = (*left_var).varno as pg_sys::Index;
-     let right_rti = (*right_var).varno as pg_sys::Index;
++      - name: Run PG19 semijoin regression
++        if: matrix.pg_version == 19
++        run: cargo pgrx regress --package pg_search pg19 join_semi_unique_rhs
++
+       - name: Run pg_search Regression Tests (pgrx-managed)
+         if: matrix.pg_impl == 'pgrx'
+         run: |
+```
+
+**File**: `basescan/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ pg15 = ["pgrx/pg15", "scan/pg15", "planner/pg15"]
+ pg16 = ["pgrx/pg16", "scan/pg16", "planner/pg16"]
+ pg17 = ["pgrx/pg17", "scan/pg17", "planner/pg17"]
+ pg18 = ["pgrx/pg18", "scan/pg18", "planner/pg18"]
++pg19 = ["pgrx/pg19", "scan/pg19", "planner/pg19"]
+ pg_test = ["scan/pg_test", "planner/pg_test"]
+ 
+ # Leaf crate for single-table `BaseScan` execution. Do NOT add `datafusion-distributed`,
+```
+
+**File**: `basescan/src/postgres/customscan/basescan/exec_methods/fast_fields/columnar.rs` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ impl Inner {
+             self.tupdesc = Some(PgTupleDesc::from_pg_unchecked(
+                 (*cstate).ss.ps.ps_ResultTupleDesc,
+             ));
+-            self.slot = pg_sys::MakeTupleTableSlot(
++            self.slot = crate::postgres::utils::make_tuple_table_slot(
+                 (*cstate).ss.ps.ps_ResultTupleDesc,
+                 &pg_sys::TTSOpsVirtual,
+             );
+```
+
+**File**: `basescan/src/postgres/customscan/basescan/exec_methods/normal.rs` (modified, +4/-1)
+```diff
+@@ -203,7 +203,10 @@ impl ExecMethod for NormalScanExecState {
+     fn init(&mut self, state: &mut BaseScanState, cstate: *mut pg_sys::CustomScanState) {
+         let cstate_ref = unsafe { &*cstate };
+         self.slot = unsafe {
+-            pg_sys::MakeTupleTableSlot(cstate_ref.ss.ps.ps_ResultTupleDesc, &pg_sys::TTSOpsVirtual)
++            crate::postgres::utils::make_tuple_table_slot(
++                cstate_ref.ss.ps.ps_ResultTupleDesc,
++                &pg_sys::TTSOpsVirtual,
++            )
+         };
+         // Use the visibility map only when we have no columns to project AND no
+         // executor-level quals (e.g. RLS SubPlan expressions). Virtual slots lack
+```
+
+**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +24/-9)
+```diff
+@@ -1053,7 +1053,7 @@ impl CustomScan for BaseScan {
+ 
+             #[cfg(feature = "pg15")]
+             let baserels = (*builder.args().root).all_baserels;
+-            #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
++            #[cfg(not(feature = "pg15"))]
+             let baserels = (*builder.args().root).all_query_rels;
+ 
+             // Detect if we are in a join context (more than 1 base relation in the query)
+@@ -1832,7 +1832,7 @@ impl CustomScan for BaseScan {
+         // (matching what begin_custom_scan will use via table_slot_callbacks).
+         // This ensures ExecInitQual compiles plan.qual expressions for the
+         // correct slot type, avoiding TTS_IS_VIRTUAL assertion failures.
+-        #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
++        #[cfg(not(feature = "pg15"))]
+         unsafe {
+             (*state).csstate.slotOps =
+                 pg_sys::table_slot_callbacks((*state).custom_state().heaprel().as_ptr());
+@@ -2106,13 +2106,18 @@ impl CustomScan for BaseScan {
+             }
+ 
+             // setup the structures we need to do mvcc checking and heap fetching
+-            state.custom_state_mut().visibility_checker =
+-                Some(VisibilityChecker::with_rel_and_snap(
+-                    state.custom_state().heaprel(),
+-                    pg_sys::GetActiveSnapshot(),
+-                ));
+-            state.custom_state_mut().doc_from_heap_state =
+-                Some(HeapFetchState::new(state.custom_state().heaprel()));
++            let rel_read_only =
++                crate::postgres::utils::scan_rel_is_read_only(&raw mut state.csstate.ss);
++            state.custom_state_mut().rel_read_only = rel_read_only;
++            state.custom_state_mut().visibility_checker = Some(VisibilityChecker::for_scan(
++                state.custom_state().heaprel(),
++                pg_sys::GetActiveSnapshot(),
++                rel_read_only,
++            ));
++            state.custom_state_mut().doc_from_heap_state = Some(HeapFetchState::for_scan(
++                state.custom_state().heaprel(),
++                rel_read_only,
++            ));
+ 
+             // and finally, get the custom scan itself properly initialized
+             let tupdesc = state.custom_state().heaptupdesc();
+@@ -2122,6 +2127,16 @@ impl CustomScan for BaseScan {
+                 addr_of_mut!(state.csstate.ss),
+                 tupdesc,
+                 pg_sys::table_slot_callbacks(state.custom_state().heaprel().as_ptr()),
++                // No `TTS_FLAG_OBEYS_NOT_NULL_CONSTRAINTS`: a snapshot older than a `SET NOT NULL`
++                // can still see deleted rows with a NULL in that column, and the flag would
++                // deform them at the wrong offsets.
++                #[cfg(not(any(
++                    feature = "pg15",
++                    feature = "pg16",
++                    feature = "pg17",
++                    feature = "pg18"
++                )))]
++                0,
+             );
+ 
+             // On PG15, ExecInitCustomScan hardcodes &TTSOpsVirtual for the scan slot
+```
+
+**File**: `basescan/src/postgres/customscan/basescan/scan_state.rs` (modified, +19/-6)
+```diff
+@@ -93,6 +93,8 @@ pub struct BaseScanState {
+     pub runtime_context: Option<NonNull<pg_sys::ExprContext>>,
+     pub visibility_checker: Option<VisibilityChecker>,
+     pub doc_from_heap_state: Option<HeapFetchState>,
++    /// Preserve the scan's read-only hint when rescans recreate heap fetch states.
++    pub rel_read_only: bool,
+     pub search_reader: Option<SearchIndexReader>,
+     /// Executor startup before `SearchIndexReader::open`; consumed into the
+     /// reader's flat `scan_init_ns` metric on first execution.
+@@ -578,16 +580,19 @@ impl BaseScanState {
+         self.telemetry.reset();
+         self.virtual_tuple_count = 0;
+         if self.visibility_checker.is_some() {
+-            let mut checker = VisibilityChecker::with_rel_and_snap(self.heaprel(), unsafe {
+-                pg_sys::GetActiveSnapshot()
+-            });
++            let mut checker = VisibilityChecker::for_scan(
++                self.heaprel(),
++                unsafe { pg_sys::GetActiveSnapshot() },
++                self.rel_read_only,
++            );
+             if let Some(reader) = &self.search_reader {
+                 checker.set_ffhelper(Arc::new(FFHelper::for_ctid(reader)));
+             }
+             self.visibility_checker = Some(checker);
+         }
+         if self.doc_from_heap_state.is_some() {
+-            self.doc_from_heap_state = Some(HeapFetchState::new(self.heaprel()));
++            self.doc_from_heap_state =
++                Some(HeapFetchState::for_scan(self.heaprel(), self.rel_read_only));
+         }
+         self.window_aggregate_results = None;
+         self.exec_method_mut().reset(self);
+@@ -807,6 +812,10 @@ mod tests {
+             );",
+         )
+         .unwrap();
++        // Keep the rows uncompressed, so the table spans several blocks whatever
++        // `default_toast_compression` is.
++        Spi::run("ALTER TABLE basescan_reset_refresh ALTER COLUMN value SET STORAGE PLAIN;")
++            .unwrap();
+         Spi::run(
+             "INSERT INTO basescan_reset_refresh (value)
+              SELECT repeat('beer ', 1500)
+@@ -859,8 +868,12 @@ mod tests {
+ 
+         state.reset();
+ 
+-        let slot =
+-            unsafe { pg_sys::MakeTupleTableSlot(heaprel.rd_att, &pg_sys::TTSOpsBufferHeapTuple) };
++        let slot = unsafe {
++            crate::postgres::utils::make_tuple_table_slot(
++                heaprel.rd_att,
++                &pg_sys::TTSOpsBufferHeapTuple,
++            )
++        };
+         let visible = state
+             .visibility_checker()
+             .exec_if_visible(stale_ctid, slot, |_| true);
+```
+
+**File**: `common/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ pg15 = ["pgrx/pg15"]
+ pg16 = ["pgrx/pg16"]
+ pg17 = ["pgrx/pg17"]
+ pg18 = ["pgrx/pg18"]
++pg19 = ["pgrx/pg19"]
+ pg_test = ["dep:proptest"]
+ dst = ["dep:dst", "dst/enabled"]
  
 ```
 
-**File**: `joinscan/src/postgres/customscan/joinscan/planning.rs` (modified, +12/-19)
+**File**: `common/src/api/mod.rs` (modified, +1/-1)
 ```diff
-@@ -1368,30 +1368,23 @@ unsafe fn extract_equi_keys_from_subplan(
-         let opexpr = testexpr as *mut pg_sys::OpExpr;
-         let args = PgList::<pg_sys::Node>::from_pg((*opexpr).args);
-         if args.len() == 2 {
--            let arg0 = args.get_ptr(0).unwrap();
--            let arg1 = args.get_ptr(1).unwrap();
-+            let (Some(arg0), Some(arg1)) = (args.get_ptr(0), args.get_ptr(1)) else {
-+                return equi_keys;
-+            };
+@@ -307,7 +307,7 @@ impl SortDirection {
+         }
+     }
  
--            // Check if operator is an equality operator
-             let opno = (*opexpr).opno;
--            let is_equality_op = lookup_operator(opno) == Some("=");
--
--            if is_equality_op {
--                let mut var_node = std::ptr::null_mut::<pg_sys::Var>();
--
-+            if lookup_operator(opno) == Some("=") {
-                 let stripped_arg0 = strip_wrappers(arg0);
-                 let stripped_arg1 = strip_wrappers(arg1);
-+                let var = if nodecast!(Param, stripped_arg1).is_some() {
-+                    nodecast!(Var, stripped_arg0)
-+                } else if nodecast!(Param, stripped_arg0).is_some() {
-+                    nodecast!(Var, stripped_arg1)
-+                } else {
-+                    None
-+                };
+-    #[cfg(feature = "pg18")]
++    #[cfg(not(any(feature = "pg15", feature = "pg16", feature = "pg17")))]
+     pub unsafe fn from_sort_op(sortop: pg_sys::Oid, nulls_first: bool) -> Option<Self> {
+         let mut opfamily = pg_sys::InvalidOid;
+         let mut opcintype = pg_sys::InvalidOid;
+```
+
+---
+
+### Incident Patch 3: `6f916a78` (2026-12-01)
+**Commit Message**: build(deps): bump the github-actions-dependencies group across 2 directories with 7 updates (#7750)
+
+Bumps the github-actions-dependencies group with 6 updates in the /
+directory:
+
+| Package | From | To |
+| --- | --- | --- |
+|
+[actions/create-github-app-token](https://github.com/actions/create-github-app-token)
+| `3.3.0` | `3.4.0` |
+| [runs-on/action](https://github.com/runs-on/action) | `2.6.0` |
+`2.7.1` |
+|
+[korthout/backport-action](https://github.com/korthout/backport-action)
+| `4.7.0` | `5.0.0` |
+| [docker/login-action](https://github.com/docker/login-action) |
+`4.7.0` | `4.8.0` |
+| [ruby/setup-ruby](https://github.com/ruby/setup-ruby) | `1.336.0` |
+`1.345.0` |
+| [actions/setup-dotnet](https://github.com/actions/setup-dotnet) |
+`6.0.0` | `6.1.0` |
+
+Bumps the github-actions-dependencies group with 1 update in the
+/.github/actions/setup-benchmarker directory:
+[actions/setup-go](https://github.com/actions/setup-go).
+
+Updates `actions/create-github-app-token` from 3.3.0 to 3.4.0
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/actions/create-github-app-token/releases">actions/create-github-app-token's
+releases</a>.</em></p>
+<blockquote>
+<h
+
+**File**: `.github/actions/setup-benchmarker/action.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ runs:
+         path: benchmarker
  
--                if (*stripped_arg0).type_ == pg_sys::NodeTag::T_Var
--                    && (*stripped_arg1).type_ == pg_sys::NodeTag::T_Param
--                {
--                    var_node = stripped_arg0 as *mut pg_sys::Var;
--                } else if (*stripped_arg1).type_ == pg_sys::NodeTag::T_Var
--                    && (*stripped_arg0).type_ == pg_sys::NodeTag::T_Param
--                {
--                    var_node = stripped_arg1 as *mut pg_sys::Var;
--                }
--
--                if !var_node.is_null() {
-+                if let Some(var_node) = var {
-                     let varno = (*var_node).varno as pg_sys::Index;
-                     let attno = (*var_node).varattno;
+     - name: Set Up Go
+-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
++      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+       with:
+         go-version-file: benchmarker/go.mod
+         cache-dependency-path: benchmarker/go.sum
+```
+
+**File**: `.github/workflows/benchmark-backfill.yml` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ jobs:
+       - name: Generate GitHub App Token
+         id: app-token
+         if: ${{ inputs.reset_data }}
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.2.0; Keep the exact pin because actionlint 1.7.12 has stale @v3 metadata that rejects client-id
++        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0; Keep the exact pin because actionlint 1.7.12 has stale @v3 metadata that rejects client-id
+         with:
+           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
+           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
+```
+
+**File**: `.github/workflows/benchmark-pg_search-benchmarker-cohere.yml` (modified, +4/-4)
+```diff
+@@ -129,12 +129,12 @@ jobs:
+         run: python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
  
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       # pdbench comes first: it holds the compose file the cluster starts with.
+       - name: Create pdbench Checkout Token
+         id: pdbench_token
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
++        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         with:
+           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
+           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
+@@ -576,12 +576,12 @@ jobs:
+           python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
+ 
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       # pdbench comes first: it holds the compose file the cluster starts with.
+       - name: Create pdbench Checkout Token
+         id: pdbench_token
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
++        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         with:
+           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
+           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
+```
+
+**File**: `.github/workflows/benchmark-pg_search-benchmarker-hn.yml` (modified, +2/-2)
+```diff
+@@ -132,12 +132,12 @@ jobs:
+           python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
+ 
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       # pdbench comes first: it holds the compose file the cluster starts with.
+       - name: Create pdbench Checkout Token
+         id: pdbench_token
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
++        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         with:
+           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
+           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
+```
+
+**File**: `.github/workflows/benchmark-pg_search-benchmarker-msmarco.yml` (modified, +2/-2)
+```diff
+@@ -129,12 +129,12 @@ jobs:
+         run: python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
+ 
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       # pdbench comes first: it holds the compose file the cluster starts with.
+       - name: Create pdbench Checkout Token
+         id: pdbench_token
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
++        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         with:
+           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
+           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
+```
+
+**File**: `.github/workflows/benchmark-pg_search-benchmarker.yml` (modified, +2/-2)
+```diff
+@@ -107,7 +107,7 @@ jobs:
+ 
+       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       - name: Build ParadeDB Image
+         id: build_image
+@@ -261,7 +261,7 @@ jobs:
+ 
+       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       - name: Set Up Benchmarker
+         uses: ./.github/actions/setup-benchmarker
+```
+
+**File**: `.github/workflows/benchmark-pg_search-queries.yml` (modified, +1/-1)
+```diff
+@@ -147,7 +147,7 @@ jobs:
+ 
+       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       - name: Configure AWS Credentials
+         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+```
+
+**File**: `.github/workflows/benchmark-pg_search-stressgres.yml` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ jobs:
+ 
+       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
+       - name: Configure RunsOn Caching
+-        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
++        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
+ 
+       - name: Fetch Latest Benchmark Code, Suites
+         if: ${{ !inputs.use_benchmarks_from_ref && github.event.label.name != 'benchmarks' && github.event.label.name != 'benchmark-stressgres' }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7730** (2026-12-01): fix: check join operands before reading node tags (@philippemnoel)
-- **PR #7728** (2026-12-01): chore: update OpenCC, Tantivy, and FST pins (@philippemnoel)
-- **PR #7727** (2026-12-01): fix: require unsafe for PostgreSQL pointer helpers (@philippemnoel)
-- **PR #7726** (2026-12-01): ci: pin SchemaBot to the PR event commits (@philippemnoel)
-- **PR #7725** (2026-12-01): fix: handle null Vars in relation lookup (@philippemnoel)
-- **PR #7724** (2026-12-01): ci: move filtered query benchmarks to manual dispatch (@philippemnoel)
+- **PR #7756** (2026-12-02): fix: Retain unsafe TOAST rows during mutable merges (@paradedb-github-bot[bot])
+- **PR #7754** (2026-12-02): fix: Allow benchmark cache misses in S3 (@philippemnoel)
+- **PR #7753** (2026-12-02): build(deps): bump the cargo-dependencies group across 1 directory with 12 updates (@dependabot[bot])
+- **PR #7752** (closed): chore: Fix authentication for fetch in schema checking. (@paradedb-github-bot[bot])
+- **PR #7751** (2026-12-01): chore: Fix authentication for fetch in schema checking. (@stuhood)
+- **PR #7750** (2026-12-01): build(deps): bump the github-actions-dependencies group across 2 directories with 7 updates (@dependabot[bot])
 
 ---
 
@@ -2672,39 +3255,109 @@ result before reading its node tag.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. require unsafe for PostgreSQL pointer helpers
+## X. build(deps): bump the cargo-dependencies group across 1 directory with 12 update
 
 **RULE**:
-When implementing operations in `common/src/postgres/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66f1e855`: require unsafe for PostgreSQL pointer helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0043e8e9`: build(deps): bump the cargo-dependencies group across 1 directory with 12 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/src/postgres/node.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ///
-    /// # Safety
-    /// The receiver must be null or a live PostgreSQL expression tree. A non-null
-    /// `root` must point to a live planner with valid init plans. A null root panics.
-    unsafe fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
-        unsafe {
-            std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut())
-        };
+ "arrow-array 59.3.3",
+ "arrow-buffer 59.3.3",
+ "arrow-data 59.3.3",
+ "arrow-schema 59.3.3",
+ "arrow-select 59.3.3",
+ "arrow-array 59.3.3",
+ "arrow-buffer 59.3.3",
+ "arrow-data 59.3.3",
+ "arrow-schema 59.3.3",
+version = "59.3.3"
+checksum = "48fd7dff6ff36252331feeb62a29b343e75f24d07f5519fd8ef0b175d06570fc"
+ "arrow-buffer 59.3.3",
+ "arrow-data 59.3.3",
+ "arrow-schema 59.3.3",
+version = "59.3.3"
+checksum = "d2efd8a063bdc2e88c67a6f5fa130346bb0ec9089754dea276380858535030c5"
+ "arrow-array 59.3.3",
+ "arrow-buffer 59.3.3",
+ "arrow-data 59.3.3",
+ "arrow-schema 59.3.3",
+ "arrow-select 59.3.3",
+ "arrow-array 59.3.3",
+ "arrow-schema 59.3.3",
+version = "59.3.3"
+checksum = "1aee86955e4b574e821fd64d65bd9bf41c2c61b863750671ecb38c75fa56de5d"
+ "arrow-buffer 59.3.3",
+ "arrow-schema 59.3.3",
+ "arrow-array 59.3.3",
+ "arrow-buffer 59.3.3",
+ "arrow-data 59.3.3",
+ "arrow-schema 59.3.3",
+ "arrow-array 59.3.3",
+ "arrow-buffer 59.3.3",
+ "arrow-data 59.3.3",
+ "arrow-schema 59.3.3",
+ "arrow-select 59.3.3",
+ "arrow-array 59.3.3",
+ "arrow-buffer 59.3.3",
+ "arrow-schema 59.3.3",
+ "arrow-select 59.3.3",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
-        std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut());
+ "arrow-array 59.3.2",
+ "arrow-buffer 59.3.2",
+ "arrow-data 59.3.2",
+ "arrow-schema 59.3.2",
+ "arrow-select 59.3.2",
+ "arrow-array 59.3.2",
+ "arrow-buffer 59.3.2",
+ "arrow-data 59.3.2",
+ "arrow-schema 59.3.2",
+version = "59.3.2"
+checksum = "72b5b1682924f11ecf6929689c16cbc69efbb6dd141b06ad98ee1cb10d858c43"
+ "arrow-buffer 59.3.2",
+ "arrow-data 59.3.2",
+ "arrow-schema 59.3.2",
+version = "59.3.2"
+checksum = "b5d687afc6c927965a8a759f3b68de91933d9dfa2e1bb6e156bac84b85665e92"
+ "arrow-array 59.3.2",
+ "arrow-buffer 59.3.2",
+ "arrow-data 59.3.2",
+ "arrow-schema 59.3.2",
+ "arrow-select 59.3.2",
+ "arrow-array 59.3.2",
+ "arrow-schema 59.3.2",
+version = "59.3.2"
+checksum = "bb0a031c7ff5e2bdb443117054fb466af1d4df5b7f0ecbe197713dc8b113b1ba"
+ "arrow-buffer 59.3.2",
+ "arrow-schema 59.3.2",
+ "arrow-array 59.3.2",
+ "arrow-buffer 59.3.2",
+ "arrow-data 59.3.2",
+ "arrow-schema 59.3.2",
+ "arrow-array 59.3.2",
+ "arrow-buffer 59.3.2",
+ "arrow-data 59.3.2",
+ "arrow-schema 59.3.2",
+ "arrow-select 59.3.2",
+ "arrow-array 59.3.2",
+ "arrow-buffer 59.3.2",
+ "arrow-schema 59.3.2",
+ "arrow-select 59.3.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66f1e855` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0043e8e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

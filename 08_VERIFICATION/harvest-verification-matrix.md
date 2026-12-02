@@ -15345,3 +15345,6 @@
 | `CYCLE-20261202-9EZD` | `2026-12-02T11:19:03.193Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`c7fa439a...`) |
 | `CYCLE-20261202-9GO5` | `2026-12-02T11:19:05.381Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11765` | Yes (`3a68a8a4...`) |
 | `CYCLE-20261202-9QMZ` | `2026-12-02T11:19:18.299Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11766` | Yes (`66c85d18...`) |
+| `CYCLE-20261202-T91K` | `2026-12-02T11:34:28.616Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`aa1a97d9...`) |
+| `CYCLE-20261202-THI2` | `2026-12-02T11:34:39.578Z` | `litmuschaos/litmus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11767` | Yes (`d7eb8e2f...`) |
+| `CYCLE-20261202-TKMK` | `2026-12-02T11:34:43.628Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11768` | Yes (`078ccda5...`) |

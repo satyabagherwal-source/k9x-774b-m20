@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T11:19:24.498Z",
+  "last_updated": "2026-12-02T11:34:54.636Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29017,
+  "total_items": 29024,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219130,8 +219130,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "7f704117",
-      "content_hash": "f7f6d49eb064dc3e94317d0697960914244dd0b825bcda356140cb10cf04e90a",
+      "source_version": "0043e8e9",
+      "content_hash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -219204,6 +219204,11 @@
           "number": 11598,
           "title": "require unsafe for PostgreSQL pointer helpers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11768,
+          "title": "build(deps): bump the cargo-dependencies group across 1 directory with 12 update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219211,7 +219216,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:22:25.248Z",
+      "verified_at": "2026-12-02T11:34:43.276Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219265,10 +219270,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "7f704117",
-      "content_hash": "09cfadf0041e18b3d27e3897761d16ff82421f1b898820027be128fb7be1fe57",
+      "source_version": "0043e8e9",
+      "content_hash": "8ccbaf5625ad35c3dde96f639e67621b22e5893e3221603dbae619ff1966a8b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:22:26.323Z"
+      "persisted_at": "2026-12-02T11:34:44.660Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -249724,7 +249729,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "966b480c12ef66ac8188ff992b01abe36a534018efde54171c5a20cf83b5df06",
+      "content_hash": "aa1a97d9a94c67366b7570ce5fdeb1e0fd233c1cefe062ab364de45cdef5b222",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "promoted_rules": [],
@@ -249733,7 +249738,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:42:47.516Z",
+      "verified_at": "2026-12-02T11:34:28.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249750,9 +249755,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "58f68967e036cd2ad37eb82e572fd95aaa993e716ff8e1e995f32069a94aebfc",
+      "content_hash": "1a3a0bdbea2e2268e239618341734bc2d8ccd08951dd5334da09af0fe5ba76a4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:42:48.303Z"
+      "persisted_at": "2026-12-02T11:34:28.973Z"
     },
     "learn-github-crosspaste-crosspaste-desktop": {
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
@@ -249892,9 +249897,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8087a4787175c53cd8da8583ee8ed40827e275989f11ef6d6aba5e157741c16",
+      "content_hash": "a7d784890a5c5c5dc4afa81d0565afdcfddbf9e5d0f8fd21be3778a72587d3ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:43:08.472Z"
+      "persisted_at": "2026-12-02T11:34:48.074Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -253340,10 +253345,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "7f704117",
-      "content_hash": "9a03f1883b152926f2bdc7ac7b4f3f7618805789272e5d3766620ccee700e95f",
+      "source_version": "0043e8e9",
+      "content_hash": "2481c8596db48e62dcd44847839f7b44b8417be847e2f7f0ce2d9b9c1f86b57a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T15:22:26.085Z"
+      "persisted_at": "2026-12-02T11:34:44.361Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -269629,9 +269634,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "997b4a191243ec6af6cee9b0f4e1586ca55e982461ef4bf9d0b493cd53dd80f5",
+      "content_hash": "46a57f2a847c59ece877945f009ed07bce66a63bc3ee44a38578f1a80a5e95c6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T15:22:32.374Z"
+      "persisted_at": "2026-12-02T11:34:54.311Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -269641,9 +269646,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3baa114f4b394476eb496621cb79ef765e271a5908277d9ac72b4b12a8c99132",
+      "content_hash": "5e717b9f35edcdca797571ed3736f008f259ae2544d845e0c3bb8966f1fb7f69",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:22:32.616Z"
+      "persisted_at": "2026-12-02T11:34:54.636Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -366660,14 +366665,19 @@
       "slug": "litmuschaos-litmus",
       "platform": "github",
       "source_url": "https://github.com/litmuschaos/litmus",
-      "source_version": "434832d4",
-      "content_hash": "0120c6fd87062857e97592d0fa2e8fe47f9820f45278794272aa94ddff018fe7",
+      "source_version": "7a7a4ebb",
+      "content_hash": "d7eb8e2f0f6ea478744835faafac4a7cc19df62ce313bfdcb2f51e36b53f82b2",
       "dossier_path": "07_PROJECT_LEARNING/litmuschaos-litmus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/litmuschaos-litmus-learnings.md",
       "promoted_rules": [
         {
           "number": 10840,
           "title": "rename typo variable 'diable' to 'disable' in EnableDisableCronBut",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11767,
+          "title": "fetch probe execution history without $lookup",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -366676,7 +366686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T06:06:09.359Z",
+      "verified_at": "2026-12-02T11:34:39.230Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366730,10 +366740,10 @@
       "relative_path": "08_VERIFICATION/litmuschaos-litmus-verification-protocol-empirical-defect-shield-for-litmuschaos.md",
       "title": "Verification Protocol: Empirical Defect Shield for litmuschaos/litmus",
       "repository": "litmuschaos/litmus",
-      "source_version": "434832d4",
-      "content_hash": "d9ea7a78d6a289cf6bfde11e2f76fdd8403277ab4ba35d3720dd62bb6f2219e1",
+      "source_version": "7a7a4ebb",
+      "content_hash": "98a5289ab7ed2bf3d17505f3872ca39e0a2e9e50b8007362bdd0b9fc05b8bbab",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T06:06:10.255Z"
+      "persisted_at": "2026-12-02T11:34:40.628Z"
     },
     "candidate_directive-chaoscenter-rename-typo-variable-diable-to-disable-in-enabledisablecronbut": {
       "item_id": "candidate_directive-chaoscenter-rename-typo-variable-diable-to-disable-in-enabledisablecronbut",
@@ -366767,9 +366777,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for litmuschaos-litmus-learnings",
       "repository": "litmuschaos-litmus-learnings",
       "source_version": "HEAD",
-      "content_hash": "b165d1b9d4d54a9a75a72de075b8193d317c3e8ed49099f5417b8cff5212558a",
+      "content_hash": "517e7126d523fffe0e49b27661f1cc4d0641c58e7d51b271a9ce472925457ad8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T06:06:14.484Z"
+      "persisted_at": "2026-12-02T11:34:49.728Z"
     },
     "learn-github-oracle-devrel-oracle-ai-developer-hub": {
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -400842,6 +400852,94 @@
       "content_hash": "439035872352104fa354aa8e65204faf3789e7cf07a13719251dd03f7fe3ea26",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T11:19:24.039Z"
+    },
+    "rule-11767": {
+      "learning_id": "rule-11767",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11767,
+      "title": "fetch probe execution history without $lookup",
+      "source_url": "https://github.com/litmuschaos/litmus",
+      "source_version": "7a7a4ebb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:34:39.230Z"
+    },
+    "candidate_directive-fetch-probe-execution-history-without-lookup": {
+      "item_id": "candidate_directive-fetch-probe-execution-history-without-lookup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THSX-fetch-probe-execution-history-without-lookup.md",
+      "title": "fetch probe execution history without $lookup",
+      "repository": "litmuschaos/litmus",
+      "source_version": "7a7a4ebb",
+      "content_hash": "ac99e393151611449b2aeb06b9d246b2cb39df458841f4a36299fa751f96f7a3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T11:34:39.977Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-litmuschaos-litmus-quality-verification-intelligence-litmuschaos-litmus-core-inv.md",
+      "title": "Quality & Verification Intelligence: litmuschaos/litmus Core Invariants",
+      "repository": "litmuschaos/litmus",
+      "source_version": "7a7a4ebb",
+      "content_hash": "a091825c8a9f3a2f1e99f77c3aba40ca11af63a9bb9f8de75526f9ab8a516e46",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T11:34:40.335Z"
+    },
+    "rule-11768": {
+      "learning_id": "rule-11768",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11768,
+      "title": "build(deps): bump the cargo-dependencies group across 1 directory with 12 update",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "0043e8e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:34:43.276Z"
+    },
+    "candidate_directive-build-deps-bump-the-cargo-dependencies-group-across-1-directory-with-12-update": {
+      "item_id": "candidate_directive-build-deps-bump-the-cargo-dependencies-group-across-1-directory-with-12-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TSMB-build-deps-bump-the-cargo-dependencies-group-across-1-directory-with-12-update.md",
+      "title": "build(deps): bump the cargo-dependencies group across 1 directory with 12 update",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "21c1c7ad3fb7604f8f030cf53f442ff842c1efbcb65a5f108f441eb8cc936627",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T11:34:53.995Z"
+    },
+    "candidate_directive-chaoscenter-fetch-probe-execution-history-without-lookup": {
+      "item_id": "candidate_directive-chaoscenter-fetch-probe-execution-history-without-lookup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TOUT-chaoscenter-fetch-probe-execution-history-without-lookup.md",
+      "title": "chaoscenter): fetch probe execution history without $lookup",
+      "repository": "litmuschaos-litmus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b857b60ca82795d34e64f2039627ac00a877e43e05971aa8160ab9b2a6522e10",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T11:34:49.117Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-litmuschaos-litmus-learnings-quality-verification-intelligence-litmuschaos-litmu.md",
+      "title": "Quality & Verification Intelligence: litmuschaos-litmus-learnings Core Invariants",
+      "repository": "litmuschaos-litmus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9a0cde90828581ed0e1ffff0d4c90956dce6d6faf59e183576280b3b8891ff4d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T11:34:49.428Z"
     }
   },
   "ai-builder-brain": {

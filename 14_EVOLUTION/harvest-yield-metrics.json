@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:19:18.310Z",
-  "total_cycles_completed": 14545,
-  "total_learnings_persisted": 14545,
-  "total_rules_promoted": 12746,
+  "last_updated": "2026-12-02T11:34:43.640Z",
+  "total_cycles_completed": 14548,
+  "total_learnings_persisted": 14548,
+  "total_rules_promoted": 12748,
   "history": [
-    {
-      "timestamp": "2026-12-01T22:42:06.186Z",
-      "repository": "react/metro",
-      "learningId": "learn-github-react-metro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T22:42:08.968Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T22:52:35.625Z",
-      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T23:03:09.108Z",
       "repository": "meta-llama/Llama-2-7b",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T11:19:18.310Z",
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T11:34:28.629Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T11:34:39.590Z",
+      "repository": "litmuschaos/litmus",
+      "learningId": "learn-github-litmuschaos-litmus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T11:34:43.640Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

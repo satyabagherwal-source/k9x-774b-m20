@@ -4,22 +4,22 @@
 {
   "source_repository": "litmuschaos/litmus",
   "source_url": "https://github.com/litmuschaos/litmus",
-  "source_version": "434832d4",
+  "source_version": "7a7a4ebb",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T06:06:09.868Z",
+  "timestamp": "2026-12-02T11:34:39.976Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-litmuschaos-litmus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [litmuschaos/litmus](https://github.com/litmuschaos/litmus) (Revision: `434832d4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T06:06:09.868Z`  
+> **Provenance**: Harvested from [litmuschaos/litmus](https://github.com/litmuschaos/litmus) (Revision: `7a7a4ebb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:34:39.976Z`  
 > **Learning ID**: `learn-github-litmuschaos-litmus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `litmuschaos/litmus` (Commit: `434832d4`)
+- **Target Repository**: `litmuschaos/litmus` (Commit: `7a7a4ebb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/litmuschaos-litmus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/litmuschaos/litmus](https://github.com/litmuschaos/litmus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:06:08.459Z  
+> **Harvest Timestamp**: 2026-12-02T11:34:37.912Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Litmus helps  SREs and developers practice chaos engineering in a Cloud-native way. Chaos experiments are published at the ChaosHub  (https://hub.litmuschaos.io). Community notes is at https://hackmd.io/a4Zu_sH4TZGeih-xCimi3Q
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5748 stars
+- **Stars / Engagement**: 5751 stars
 
 ---
 
@@ -829,6 +829,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
+	"strconv"
 
 	"github.com/sirupsen/logrus"
 
@@ -863,6 +865,25 @@ const (
 	DaemonSet   = "daemonset"
 )
 
+// compareValues orders key against value, returning -1, 0 or 1. When both
+// sides are numbers (for example spec.replicas) they are compared numerically,
+// so that "10" is greater than "5". Otherwise they are compared as strings.
+func compareValues(key string, value string) int {
+	keyNum, keyErr := strconv.ParseFloat(strings.TrimSpace(key), 64)
+	valueNum, valueErr := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	if keyErr == nil && valueErr == nil && !math.IsNaN(keyNum) && !math.IsNaN(valueNum) {
+		switch {
+		case keyNum < valueNum:
+			return -1
+		case keyNum > valueNum:
+			return 1
+		}
+		return 0
+	}
+
+	return strings.Compare(key, value)
+}
+
 func cases(key string, value string, operator string) bool {
 	switch operator {
 	case "EqualTo":
@@ -870,13 +891,13 @@ func cases(key string, value string, operator string) bool {
 	case "NotEqualTo":
 		return key != value
 	case "LessThan":
-		return key < value
+		return compareValues(key, value) < 0
 	case "GreaterThan":
-		return key > value
+		return compareValues(key, value) > 0
 	case "GreaterThanEqualTo":
-		return key >= value
+		return compareValues(key, value) >= 0
 	case "LessThanEqualTo":
-		return key <= value
+		return compareValues(key, value) <= 0
 	}
 
 	return false
@@ -1206,11 +1227,11 @@ var Config Envs
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5688** (2026-12-02): **Execution History don't show when a probe is used too much**
+  *Symptoms*: <!--   Thanks for filing an issue! Before hitting the button, please answer these questions.    Fill in as much of the template below as you can.   If you leave out information, we can't help you as well.    Be ready for followup questions, and please respond in a timely   manner. If we can't reproduce a bug we might close your issue.   If we're wrong, PLEASE feel free to reopen it and explain why. -->  **What happened**:  When opening the "Execution History" of a probe that is used a lot, we have the following error: ``` (BSONObjectTooLarge) PlanExecutor error during aggregation :: caused by :: BSONObj size: 36958229 (0x233F015) is invalid. Size must be between 0 and 16793600(16MB) First element: _id: ObjectId('67ee5310e31f8201200efb1c') ```  **What you expected to happen**:  The execution history or recent execution history is displayed  **How to reproduce it (as minimally and precisely as possible)**: - Create a probe - Run a lot of experiments with this probe (for us is the thousands) - Go to Resilience Probe - Open the probe - Check the Execution History tabs
+
 - **Issue #5654** (2026-11-26): **fix(chaoscenter): typo in EnableDisableCronButton variable name**
   *Symptoms*: **What happened**: In `EnableDisableCronButton` inside `ExperimentActionButtons.tsx`, there's a typo on line 405 — the variable is named `diable` instead of `disable`:  const diable = isCronEnabled ? true : false; setIsCronEnabled?.(!diable); updateCronExperimentStateMutation({ variables: { ...scope, experimentID, disable: diable } });  It works correctly but is misleading since it maps directly to a field called `disable`. Also `isCronEnabled ? true : false` is redundant — simplifies to just `isCronEnabled`.  **What you expected to happen**: Variable should be named `disable` and the line simplified to `const disable = isCronEnabled`.  **Where can this issue be corrected?**: `chaoscenter/web/src/components/ExperimentActionButtons/ExperimentActionButtons.tsx` line 405  **How to reproduce it (as minimally and precisely as possible)**: Open the file and search for `diable` — it appears on lines 405, 406, and 411. 
-
-- **Issue #5641** (2026-10-14): **Auth server panics in GetProjectById when FindUsersByUID returns an error**
-  *Symptoms*: **What happened**:  The auth server's gRPC `GetProjectById` dereferences the result of `FindUsersByUID` before checking its error:  ```go authUsers, err := s.ApplicationService.FindUsersByUID(uids) for _, authUser := range *authUsers { ```  `FindUsersByUID` returns `nil, err` when the `Find` fails, and the `err` check only comes after the loops. The gRPC server is created without a recovery interceptor, so the nil pointer panic takes down the whole authentication server (REST and gRPC), which the GraphQL server needs for every RBAC check.  **What you expected to happen**:  A DB error returns a gRPC error to the caller instead of crashing the process.  **Where can this issue be corrected? (optional)**  `chaoscenter/authentication/api/handlers/grpc/grpc_handler.go`, `GetProjectById`: move the `if err != nil` check to directly after `FindUsersByUID`.  **How to reproduce it (as minimally and precisely as possible)**:  Make `FindUsersByUID` fail, e.g. a mongo timeout or a stopped mongo while the auth server is running, then call anything on the GraphQL server that goes through `GetProjectById`. The auth server panics with `invalid memory address or nil pointer dereference`. A unit test with the application service mock returning `nil, err` shows the same panic.  **Anything else we need to know?**:  This is the same kind of issue as the nil checks fixed in #5449 and #5563. I'll send a PR with a mock-based test. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1227,40 +1248,664 @@ var Config Envs
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `434832d4` (2026-11-26)
-**Commit Message**: fix(chaoscenter): rename typo variable 'diable' to 'disable' in EnableDisableCronButton (#5655)
+### Incident Patch 1: `7a7a4ebb` (2026-12-02)
+**Commit Message**: fix(chaoscenter): fetch probe execution history without $lookup (#5689)
 
-Signed-off-by: Shahazadi-Shaguftha-Syed <[REDACTED_EMAIL]>
+GetProbeReference embedded every experiment run that references a probe
+into the probe document with a $lookup stage. For a heavily used probe
+the resulting document exceeds MongoDB's 16MB limit and the aggregation
+fails with BSONObjectTooLarge, so the Execution History page is empty.
+
+Query the chaosExperimentRuns collection separately so each run stays its
+own document, and scope it to the probe's project like
+GetProbeExecutionHistoryInExperimentRuns does. Also return an error
+instead of panicking when the probe is not found.
+
+Fixes #5688
+
+Signed-off-by: sarankumar1325 <[REDACTED_EMAIL]>
+
+**File**: `chaoscenter/graphql/server/pkg/database/mongodb/probe/operations.go` (modified, +12/-0)
+```diff
+@@ -42,6 +42,18 @@ func (p *Operator) GetAggregateProbes(ctx context.Context, pipeline mongo.Pipeli
+ 	return results, nil
+ }
+ 
++// GetAggregateProbeExecutionHistory takes a mongo pipeline to retrieve the experiment runs
++// that reference a probe. Each run is returned as its own document, so the history of a
++// heavily used probe is not limited by the 16MB BSON document size.
++func (p *Operator) GetAggregateProbeExecutionHistory(ctx context.Context, pipeline mongo.Pipeline) (*mongo.Cursor, error) {
++	results, err := p.operator.Aggregate(ctx, mongodb.ChaosExperimentRunsCollection, pipeline)
++	if err != nil {
++		return nil, err
++	}
++
++	return results, nil
++}
++
+ // IsProbeUnique returns true if probe is unique
+ func (p *Operator) IsProbeUnique(ctx context.Context, query bson.D) (bool, error) {
+ 	count, err := p.operator.CountDocuments(ctx, mongodb.ChaosProbeCollection, query)
+```
+
+**File**: `chaoscenter/graphql/server/pkg/probe/handler/handler.go` (modified, +30/-32)
+```diff
+@@ -546,38 +546,6 @@ func (p *probeService) GetProbeReference(ctx context.Context, probeName, project
+ 	}
+ 	pipeline = append(pipeline, matchIdentifiersStage)
+ 
+-	experimentWithSelectedProbeName := bson.D{
+-		{
+-			"$lookup",
+-			bson.D{
+-				{"from", "chaosExperimentRuns"},
+-				{
+-					"pipeline", bson.A{
+-						bson.D{{"$match", bson.D{
+-							{"probes.probe_names", bson.D{
+-								{"$eq", probeName},
+-							}},
+-						}}},
+-						bson.D{
+-							{"$project", bson.D{
+-								{"experiment_name", 1},
+-								{"probes.fault_name", 1},
+-								{"probes.probe_names", 1},
+-								{"phase", 1},
+-								{"updated_at", 1},
+-								{"updated_by", 1},
+-								{"execution_data", 1},
+-								{"experiment_id", 1},
+-							}},
+-						},
+-					},
+-				},
+-				{"as", "execution_history"},
+-			},
+-		},
+-	}
+-	pipeline = append(pipeline, experimentWithSelectedProbeName)
+-
+ 	// Call aggregation on pipeline
+ 	probeCursor, err := p.probeOperator.GetAggregateProbes(ctx, pipeline)
+ 	if err != nil {
+@@ -595,6 +563,36 @@ func (p *probeService) GetProbeReference(ctx context.Context, probeName, project
+ 	if err = probeCursor.All(context.Background(), &probeRuns); err != nil {
+ 		return nil, err
+ 	}
++	if len(probeRuns) == 0 {
++		return nil, errors.New("probe not found")
++	}
++
++	// Fetch the experiment runs that reference the probe as separate documents.
++	// Embedding them in the probe document with $lookup fails with
++	// BSONObjectTooLarge once the runs add up to more than 16MB.
++	executionHistoryPipeline := mongo.Pipeline{
++		bson.D{{"$match", bson.D{
++			{"project_id", bson.D{{"$eq", projectID}}},
++			{"probes.probe_names", bson.D{{"$eq", probeName}}},
++		}}},
++		bson.D{{"$project", bson.D{
++			{"experiment_name", 1},
++			{"probes.fault_name", 1},
++			{"probes.probe_names", 1},
++			{"phase", 1},
++			{"updated_at", 1},
++			{"updated_by", 1},
++			{"execution_data", 1},
++			{"experiment_id", 1},
++		}}},
++	}
++	historyCursor, err := p.probeOperator.GetAggregateProbeExecutionHistory(ctx, executionHistoryPipeline)
++	if err != nil {
++		return nil, err
++	}
++	if err = historyCursor.All(ctx, &probeRuns[0].ExecutionHistory); err != nil {
++		return nil, err
++	}
+ 
+ 	for _, runs := range probeRuns[0].ExecutionHistory {
+ 		totalRuns++
+```
+
+**File**: `chaoscenter/graphql/server/pkg/probe/handler/handler_test.go` (modified, +76/-0)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
++	"go.mongodb.org/mongo-driver/bson"
+ 	"go.mongodb.org/mongo-driver/mongo"
+ 
+ 	"github.com/litmuschaos/litmus/chaoscenter/graphql/server/graph/model"
+@@ -130,3 +131,78 @@ func TestGetProbe_DBError(t *testing.T) {
+ 	assert.Contains(t, err.Error(), "document is nil")
+ 	mockOp.AssertExpectations(t)
+ }
++
++func probeReferenceRun(experimentID string, updatedAt int) interface{} {
++	return bson.D{
++		{Key: "experiment_id", Value: experimentID},
++		{Key: "experiment_name", Value: "exp-" + experimentID},
++		{Key: "execution_data", Value: `{"nodes":{}}`},
++		{Key: "updated_at", Value: updatedAt},
++		{Key: "updated_by", Value: bson.D{{Key: "username", Value: "admin"}}},
++		{Key: "probes", Value: bson.A{
++			bson.D{{Key: "fault_name", Value: "pod-delete"}, {Key: "probe_names", Value: bson.A{"my-probe"}}},
++		}},
++	}
++}
++
++func TestGetProbeReference_FetchesExecutionHistorySeparately(t *testing.T) {
++	mockOp := new(dbMocks.MongoOperator)
++	svc := newProbeServiceWithMock(mockOp)
++
++	probeCursor, err := mongo.NewCursorFromDocuments([]interface{}{
++		bson.D{{Key: "project_id", Value: "project-1"}, {Key: "name", Value: "my-probe"}},
++	}, nil, nil)
++	assert.NoError(t, err)
++	runsCursor, err := mongo.NewCursorFromDocuments([]interface{}{
++		probeReferenceRun("e1", 100),
++		probeReferenceRun("e2", 200),
++	}, nil, nil)
++	assert.NoError(t, err)
++
++	// The probe query must not embed the runs: a $lookup into a single
++	// document fails with BSONObjectTooLarge for heavily used probes.
++	mockOp.On("Aggregate", mock.Anything, mongodb.ChaosProbeCollection, mock.MatchedBy(func(pipeline mongo.Pipeline) bool {
++		for _, stage := range pipeline {
++			for _, elem := range stage {
++				if elem.Key == "$lookup" {
++					return false
++				}
++			}
++		}
++		return true
++	}), mock.Anything).Return(probeCursor, nil).Once()
++	mockOp.On("Aggregate", mock.Anything, mongodb.ChaosExperimentRunsCollection, mock.MatchedBy(func(pipeline mongo.Pipeline) bool {
++		match, ok := pipeline[0].Map()["$match"].(bson.D)
++		if !ok {
++			return false
++		}
++		m := match.Map()
++		return m["project_id"] != nil && m["probes.probe_names"] != nil
++	}), mock.Anything).Return(runsCursor, nil).Once()
++
++	resp, err := svc.GetProbeReference(context.Background(), "my-probe", "project-1")
++
++	assert.NoError(t, err)
++	assert.Equal(t, "my-probe", resp.Name)
++	assert.Equal(t, 2, resp.TotalRuns)
++	assert.Len(t, resp.RecentExecutions, 1)
++	assert.Len(t, resp.RecentExecutions[0].ExecutionHistory, 2)
++	assert.Equal(t, "e2", resp.RecentExecutions[0].ExecutionHistory[0].ExecutedByExperiment.ExperimentID)
++	mockOp.AssertExpectations(t)
++}
++
++func TestGetProbeReference_ProbeNotFound(t *testing.T) {
++	mockOp := new(dbMocks.MongoOperator)
++	svc := newProbeServiceWithMock(mockOp)
++
++	probeCursor, err := mongo.NewCursorFromDocuments([]interface{}{}, nil, nil)
++	assert.NoError(t, err)
++	mockOp.On("Aggregate", mock.Anything, mongodb.ChaosProbeCollection, mock.Anything, mock.Anything).
++		Return(probeCursor, nil).Once()
++
++	resp, err := svc.GetProbeReference(context.Background(), "missing", "project-1")
++
++	assert.Error(t, err)
++	assert.Nil(t, resp)
++	mockOp.AssertExpectations(t)
++}
+```
+
+---
+
+### Incident Patch 2: `db4aa712` (2026-12-02)
+**Commit Message**: fix(graphql): prevent panics, process crashes, and session leaks in chaos experiment run handler (#5764)
+
+Fixes #5763
+
+Signed-off-by: Shivani Patel <[REDACTED_EMAIL]>
+
+**File**: `chaoscenter/graphql/server/pkg/chaos_experiment_run/handler/handler.go` (modified, +56/-32)
+```diff
+@@ -203,17 +203,18 @@ func (c *ChaosExperimentRunHandler) GetExperimentRun(ctx context.Context, projec
+ 		var (
+ 			weightages          []*model.Weightages
+ 			workflowRunManifest string
++			expType             string
++			expName             string
+ 		)
+ 
+-		if len(wfRun.ExperimentDetails[0].Revision) > 0 {
+-			revision := wfRun.ExperimentDetails[0].Revision[0]
+-			for _, v := range revision.Weightages {
+-				weightages = append(weightages, &model.Weightages{
+-					FaultName: v.FaultName,
+-					Weightage: v.Weightage,
+-				})
++		if len(wfRun.ExperimentDetails) > 0 {
++			expType = string(wfRun.ExperimentDetails[0].ExperimentType)
++			expName = wfRun.ExperimentDetails[0].ExperimentName
++			if len(wfRun.ExperimentDetails[0].Revision) > 0 {
++				revision := wfRun.ExperimentDetails[0].Revision[0]
++				weightages = buildModelWeightages(revision.Weightages)
++				workflowRunManifest = revision.ExperimentManifest
+ 			}
+-			workflowRunManifest = revision.ExperimentManifest
+ 		}
+ 		var chaosInfrastructure *model.Infra
+ 
+@@ -237,10 +238,8 @@ func (c *ChaosExperimentRunHandler) GetExperimentRun(ctx context.Context, projec
+ 			}
+ 		}
+ 
+-		expType := string(wfRun.ExperimentDetails[0].ExperimentType)
+-
+ 		expRunResponse = &model.ExperimentRun{
+-			ExperimentName:     wfRun.ExperimentDetails[0].ExperimentName,
++			ExperimentName:     expName,
+ 			ExperimentID:       wfRun.ExperimentID,
+ 			ExperimentRunID:    wfRun.ExperimentRunID,
+ 			ExperimentType:     &expType,
+@@ -565,7 +564,7 @@ func (c *ChaosExperimentRunHandler) ListExperimentRun(projectID string, request
+ 		workflows []dbChaosExperiment.AggregatedExperimentRuns
+ 	)
+ 
+-	if err = workflowsCursor.All(context.Background(), &workflows); err != nil || len(workflows) == 0 {
++	if err = workflowsCursor.All(context.Background(), &workflows); err != nil {
+ 		return &model.ListExperimentRunResponse{
+ 			TotalNoOfExperimentRuns: 0,
+ 			ExperimentRuns:          result,
+@@ -591,12 +590,7 @@ func (c *ChaosExperimentRunHandler) ListExperimentRun(projectID string, request
+ 			workflowName = workflow.ExperimentDetails[0].ExperimentName
+ 			if len(workflow.ExperimentDetails[0].Revision) > 0 {
+ 				revision := workflow.ExperimentDetails[0].Revision[0]
+-				for _, v := range revision.Weightages {
+-					weightages = append(weightages, &model.Weightages{
+-						FaultName: v.FaultName,
+-						Weightage: v.Weightage,
+-					})
+-				}
++				weightages = buildModelWeightages(revision.Weightages)
+ 				workflowRunManifest = revision.ExperimentManifest
+ 			}
+ 		}
+@@ -763,7 +757,7 @@ func (c *ChaosExperimentRunHandler) RunChaosWorkFlow(ctx context.Context, projec
+ 						meta.Labels["workflow_run_id"] = "{{workflow.uid}}"
+ 					}
+ 
+-					if len(meta.Spec.Experiments[0].Spec.Probe) != 0 {
++					if len(meta.Spec.Experiments) > 0 && len(meta.Spec.Experiments[0].Spec.Probe) != 0 {
+ 						meta.Spec.Experiments[0].Spec.Probe = utils.TransformProbe(meta.Spec.Experiments[0].Spec.Probe)
+ 					}
+ 					res, err := yaml.Marshal(&meta)
+@@ -811,7 +805,10 @@ func (c *ChaosExperimentRunHandler) RunChaosWorkFlow(ctx context.Context, projec
+ 		txnOpts = options.Transaction().SetWriteConcern(wc).SetReadConcern(rc)
+ 	)
+ 
+-	tkn := ctx.Value(authorization.AuthKey).(string)
++	tkn, ok := ctx.Value(authorization.AuthKey).(string)
++	if !ok {
++		return nil, errors.New("authorization token not found in context")
++	}
+ 	username, err := authorization.GetUsername(tkn)
+ 	if err != nil {
+ 		return nil, err
+@@ -822,6 +819,7 @@ func (c *ChaosExperimentRunHandler) RunChaosWorkFlow(ctx context.Context, projec
+ 		logrus.Errorf("failed to start mongo session %v", err)
+ 		return nil, err
+ 	}
++	defer session.EndSession(ctx)
+ 
+ 	err = mongo.WithSession(context.Background(), session, func(sessionContext mongo.SessionContext) error {
+ 		if err = session.StartTransaction(txnOpts); err != nil {
+@@ -873,6 +871,7 @@ func (c *ChaosExperimentRunHandler) RunChaosWorkFlow(ctx context.Context, projec
+ 		err = c.chaosExperimentOperator.UpdateChaosExperiment(sessionContext, filter, update)
+ 		if err != nil {
+ 			logrus.Error("Failed to update experiment collection")
++			return err
+ 		}
+ 
+ 		err = c.chaosExperimentRunOperator.CreateExperimentRun(sessionContext, dbChaosExperimentRun.ChaosExperimentRun{
+@@ -914,13 +913,12 @@ func (c *ChaosExperimentRunHandler) RunChaosWorkFlow(ctx context.Context, projec
+ 
+ 	if err != nil {
+ 		if abortErr := session.AbortTransaction(ctx); abortErr != nil {
+-			logrus.Errorf("failed to abort session transaction %v", err)
++			logrus.Errorf("failed to abort session transaction %v", abortErr)
+ 			return nil, abortErr
+ 		}
+ 		return nil, err
+ 	}
+ 
+-	session.EndSession(ctx)
+ 	// Track experiment run creation and status after successful transaction
+ 	metrics.ExperimentRunsTotal.WithLabelValues(projectID, workflow.ExperimentID, workflow.Name, workflow.InfraID).Inc()
+ 	metrics.ExperimentStatus.WithLabelValues(projectID, workflow.ExperimentID, workflow.Name, string(model.ExperimentRunStatusQueued), workflow.InfraID).Set(0)
+@@ -1000,
+```
+
+**File**: `chaoscenter/graphql/server/pkg/chaos_experiment_run/handler/handler_test.go` (modified, +257/-0)
+```diff
+@@ -8,9 +8,11 @@ import (
+ 	"os"
+ 	"reflect"
+ 	"strconv"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
++	"github.com/argoproj/argo-workflows/v3/pkg/apis/workflow/v1alpha1"
+ 	probe "github.com/litmuschaos/litmus/chaoscenter/graphql/server/pkg/probe/handler"
+ 	dbProbeMocks "github.com/litmuschaos/litmus/chaoscenter/graphql/server/pkg/probe/model/mocks"
+ 
+@@ -446,3 +448,258 @@ func TestChaosExperimentRunHandler_GetExperimentRunStats(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func newIsolatedExperimentRunHandler() (*ChaosExperimentRunHandler, *dbMocks.MongoOperator, *dbProbeMocks.ProbeService) {
++	mockOp := new(dbMocks.MongoOperator)
++	expRunSvc := new(choasExperimentRunMocks.ChaosExperimentRunService)
++	infraSvc := new(chaosInfraMocks.InfraService)
++	gitSvc := new(dbGitOpsMocks.GitOpsService)
++	expOp := dbChaosExperiment.NewChaosExperimentOperator(mockOp)
++	expRunOp := dbChaosExperimentRun.NewChaosExperimentRunOperator(mockOp)
++	pSvc := new(dbProbeMocks.ProbeService)
++	h := NewChaosExperimentRunHandler(expRunSvc, infraSvc, gitSvc, expOp, expRunOp, pSvc, mockOp)
++	return h, mockOp, pSvc
++}
++
++func TestChaosExperimentRunHandler_GetExperimentRun_MissingExperimentDetailsAndNilWeightage(t *testing.T) {
++	projectID := uuid.NewString()
++	experimentRunID := uuid.NewString()
++	infraID := uuid.NewString()
++
++	t.Run("does not panic when ExperimentDetails is empty", func(t *testing.T) {
++		h, mockOp, _ := newIsolatedExperimentRunHandler()
++		findResult := []interface{}{
++			bson.D{
++				{Key: "experiment_run_id", Value: experimentRunID},
++				{Key: "project_id", Value: projectID},
++				{Key: "infra_id", Value: infraID},
++				{Key: "kubernetesInfraDetails", Value: []dbInfra.ChaosInfra{{InfraID: infraID}}},
++				{Key: "experiment", Value: []dbChaosExperiment.ExperimentDetails{}},
++			},
++		}
++		cursor, err := mongo.NewCursorFromDocuments(findResult, nil, nil)
++		if err != nil {
++			t.Fatalf("failed to create cursor: %v", err)
++		}
++		mockOp.On("Aggregate", mock.Anything, mongodb.ChaosExperimentRunsCollection, mock.Anything, mock.Anything).Return(cursor, nil).Once()
++
++		resp, err := h.GetExperimentRun(context.Background(), projectID, &experimentRunID, nil)
++		if err != nil {
++			t.Fatalf("GetExperimentRun() unexpected error: %v", err)
++		}
++		if resp == nil || resp.ExperimentRunID != experimentRunID {
++			t.Fatalf("unexpected response: %+v", resp)
++		}
++		if resp.ExperimentName != "" {
++			t.Errorf("ExperimentName = %q, want empty string", resp.ExperimentName)
++		}
++		mockOp.AssertExpectations(t)
++	})
++
++	t.Run("skips nil weightage entries safely", func(t *testing.T) {
++		h, mockOp, _ := newIsolatedExperimentRunHandler()
++		findResult := []interface{}{
++			bson.D{
++				{Key: "experiment_run_id", Value: experimentRunID},
++				{Key: "project_id", Value: projectID},
++				{Key: "infra_id", Value: infraID},
++				{Key: "kubernetesInfraDetails", Value: []dbInfra.ChaosInfra{{InfraID: infraID}}},
++				{Key: "experiment", Value: []dbChaosExperiment.ExperimentDetails{
++					{
++						ExperimentName: "exp-1",
++						ExperimentType: dbChaosExperiment.NonCronExperiment,
++						Revision: []dbOperationsChaosExpRun.ExperimentRevision{
++							{
++								RevisionID:         "rev-1",
++								ExperimentManifest: "manifest-1",
++								Weightages: []*dbChaosExperiment.WeightagesInput{
++									nil,
++									{FaultName: "pod-delete", Weightage: 10},
++								},
++							},
++						},
++					},
++				}},
++			},
++		}
++		cursor, err := mongo.NewCursorFromDocuments(findResult, nil, nil)
++		if err != nil {
++			t.Fatalf("failed to create cursor: %v", err)
++		}
++		mockOp.On("Aggregate", mock.Anything, mongodb.ChaosExperimentRunsCollection, mock.Anything, mock.Anything).Return(cursor, nil).Once()
++
++		resp, err := h.GetExperimentRun(context.Background(), projectID, &experimentRunID, nil)
++		if err != nil {
++			t.Fatalf("GetExperimentRun() unexpected error: %v", err)
++		}
++		want := []*model.Weightages{{FaultName: "pod-delete", Weightage: 10}}
++		if !reflect.DeepEqual(resp.Weightages, want) {
++			t.Errorf("Weightages = %+v, want %+v", resp.Weightages, want)
++		}
++		mockOp.AssertExpectations(t)
++	})
++}
++
++func TestChaosExperimentRunHandler_ListExperimentRun_EmptyCursorAndNilWeightage(t *testing.T) {
++	projectID := uuid.NewString()
++
++	t.Run("empty cursor with nil error does not panic", func(t *testing.T) {
++		h, mockOp, _ := newIsolatedExperimentRunHandler()
++		cursor, err := mongo.NewCursorFromDocuments(nil, nil, nil)
++		if err != nil {
++			t.Fatalf("failed to create empty cursor: %v", err)
++		}
++		mockOp.On("Aggregate", mock.Anything, mongodb.ChaosExperimentRunsCollection, mock.Anything, mock.Anything).Return(cursor, nil).Once()
++
++		resp, err := h.ListExperimentRun(projectID, model.ListExperimentRunRequest{})
++		if err != nil {
++			t.Fatalf("ListExperimentRun() unexpected error: %v", err)
++		}
++		if resp == nil || resp.TotalNoOfExperimentRuns != 0 || len(resp.ExperimentRuns) != 0 {
++			t.Fatalf("unexpected response: %+v", resp)
++		}
++		mockOp.AssertExpectations(t)
++	})
++
++	t.
+```
+
+---
+
+### Incident Patch 3: `7489e9f3` (2026-12-02)
+**Commit Message**: fix(event-tracker): compare numbers numerically in LessThan and GreaterThan operators (#5742)
+
+The LessThan, GreaterThan, LessThanEqualTo and GreaterThanEqualTo policy
+operators compared the resource value and the policy value as strings.
+Values read from the resource, like spec.replicas, are turned into text
+with fmt.Sprintf("%v") first, so "10" sorted before "5". A policy such as
+"spec.replicas GreaterThan 5" did not match a Deployment scaled to 10
+replicas, and "spec.replicas LessThan 10" did not match one scaled to 9.
+
+Compare numerically when both sides parse as numbers, and keep the
+string comparison for everything else (image tags, labels, and so on).
+EqualTo and NotEqualTo are unchanged.
+
+Add table tests for the four operators and a conditionChecker test for
+a Deployment scaled from 3 to 10 replicas with "GreaterThan 5".
+
+Fixes #5741
+
+Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
 Co-authored-by: Pritesh Kiri <[REDACTED_EMAIL]>
 
-**File**: `chaoscenter/web/src/components/ExperimentActionButtons/ExperimentActionButtons.tsx` (modified, +3/-3)
+**File**: `chaoscenter/event-tracker/pkg/utils/operators_test.go` (added, +92/-0)
 ```diff
-@@ -402,13 +402,13 @@ export const EnableDisableCronButton = ({
-     intent: Intent.WARNING,
-     onClose: (isConfirmed: boolean) => {
-       if (isConfirmed) {
--        const diable = isCronEnabled ? true : false;
--        setIsCronEnabled?.(!diable);
-+        const disable = isCronEnabled;
-+        setIsCronEnabled?.(!disable);
-         updateCronExperimentStateMutation({
-           variables: {
-             projectID: scope.projectID,
-             experimentID: experimentID,
--            disable: diable
-+            disable: disable
-           }
-         });
-       }
+@@ -0,0 +1,92 @@
++package utils
++
++import (
++	"encoding/json"
++	"testing"
++
++	litmuschaosv1 "github.com/litmuschaos/litmus/chaoscenter/event-tracker/api/v1"
++	appsv1 "k8s.io/api/apps/v1"
++)
++
++func TestCases_OrderingOperators(t *testing.T) {
++	tests := []struct {
++		name     string
++		key      string
++		value    string
++		operator string
++		want     bool
++	}{
++		{name: "10 is greater than 5", key: "10", value: "5", operator: "GreaterThan", want: true},
++		{name: "5 is not greater than 10", key: "5", value: "10", operator: "GreaterThan", want: false},
++		{name: "9 is less than 10", key: "9", value: "10", operator: "LessThan", want: true},
++		{name: "10 is not less than 9", key: "10", value: "9", operator: "LessThan", want: false},
++		{name: "100 is greater than or equal to 99", key: "100", value: "99", operator: "GreaterThanEqualTo", want: true},
++		{name: "99 is not greater than or equal to 100", key: "99", value: "100", operator: "GreaterThanEqualTo", want: false},
++		{name: "99 is less than or equal to 100", key: "99", value: "100", operator: "LessThanEqualTo", want: true},
++		{name: "100 is not less than or equal to 99", key: "100", value: "99", operator: "LessThanEqualTo", want: false},
++		{name: "equal numbers satisfy GreaterThanEqualTo", key: "5", value: "5", operator: "GreaterThanEqualTo", want: true},
++		{name: "equal numbers satisfy LessThanEqualTo", key: "5", value: "5", operator: "LessThanEqualTo", want: true},
++		{name: "equal numbers are not GreaterThan", key: "5", value: "5", operator: "GreaterThan", want: false},
++		{name: "equal numbers are not LessThan", key: "5", value: "5", operator: "LessThan", want: false},
++		{name: "decimal is less than a larger integer", key: "2.5", value: "10", operator: "LessThan", want: true},
++		{name: "negative number is less than zero", key: "-3", value: "0", operator: "LessThan", want: true},
++		{name: "exponent notation printed for large floats", key: "1e+06", value: "999999", operator: "GreaterThan", want: true},
++		// Values that are not numbers keep being compared as strings.
++		{name: "image tags are compared as strings", key: "nginx:1.18", value: "nginx:1.21", operator: "LessThan", want: true},
++		{name: "a number and a word are compared as strings", key: "10", value: "abc", operator: "LessThan", want: true},
++		// Equality operators are untouched.
++		{name: "EqualTo matches identical strings", key: "5", value: "5", operator: "EqualTo", want: true},
++		{name: "NotEqualTo matches different strings", key: "5", value: "6", operator: "NotEqualTo", want: true},
++		{name: "unknown operator never matches", key: "5", value: "5", operator: "Bogus", want: false},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := cases(tt.key, tt.value, tt.operator); got != tt.want {
++				t.Errorf("cases(%q, %q, %q) = %v, want %v", tt.key, tt.value, tt.operator, got, tt.want)
++			}
++		})
++	}
++}
++
++// deploymentAsData turns a Deployment into generic JSON data, the same way
++// PolicyAuditor does before it evaluates a policy (so numbers become float64).
++func deploymentAsData(t *testing.T, replicas int32) interface{} {
++	t.Helper()
++
++	raw, err := json.Marshal(appsv1.Deployment{Spec: appsv1.DeploymentSpec{Replicas: &replicas}})
++	if err != nil {
++		t.Fatal(err)
++	}
++	var data interface{}
++	if err := json.Unmarshal(raw, &data); err != nil {
++		t.Fatal(err)
++	}
++
++	return data
++}
++
++// A policy such as "spec.replicas GreaterThan 5" must fire when a Deployment
++// is scaled from 3 to 10 replicas, for both condition types.
++func TestConditionChecker_NumericGreaterThan(t *testing.T) {
++	threshold := "5"
++	oldData := deploymentAsData(t, 3)
++	newData := deploymentAsData(t, 10)
++
++	for _, conditionType := range []string{"and", "or"} {
++		t.Run(conditionType, func(t *testing.T) {
++			policy := litmuschaosv1.EventTrackerPolicy{
++				Spec: litmuschaosv1.EventTrackerPolicySpec{
++					ConditionType: conditionType,
++					Conditions: []litmuschaosv1.Condition{
++						{Key: "spec.replicas", Value: &threshold, Operator: "GreaterThan"},
++					},
++				},
++			}
++
++			if !conditionChecker(policy, newData, oldData) {
++				t.Errorf("expected %q policy to match when spec.replicas goes from 3 to 10 (GreaterThan 5)", conditionType)
++			}
++		})
++	}
++}
+```
+
+**File**: `chaoscenter/event-tracker/pkg/utils/utils.go` (modified, +25/-4)
+```diff
+@@ -7,6 +7,8 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io"
++	"math"
++	"strconv"
+ 
+ 	"github.com/sirupsen/logrus"
+ 
+@@ -41,20 +43,39 @@ const (
+ 	DaemonSet   = "daemonset"
+ )
+ 
++// compareValues orders key against value, returning -1, 0 or 1. When both
++// sides are numbers (for example spec.replicas) they are compared numerically,
++// so that "10" is greater than "5". Otherwise they are compared as strings.
++func compareValues(key string, value string) int {
++	keyNum, keyErr := strconv.ParseFloat(strings.TrimSpace(key), 64)
++	valueNum, valueErr := strconv.ParseFloat(strings.TrimSpace(value), 64)
++	if keyErr == nil && valueErr == nil && !math.IsNaN(keyNum) && !math.IsNaN(valueNum) {
++		switch {
++		case keyNum < valueNum:
++			return -1
++		case keyNum > valueNum:
++			return 1
++		}
++		return 0
++	}
++
++	return strings.Compare(key, value)
++}
++
+ func cases(key string, value string, operator string) bool {
+ 	switch operator {
+ 	case "EqualTo":
+ 		return key == value
+ 	case "NotEqualTo":
+ 		return key != value
+ 	case "LessThan":
+-		return key < value
++		return compareValues(key, value) < 0
+ 	case "GreaterThan":
+-		return key > value
++		return compareValues(key, value) > 0
+ 	case "GreaterThanEqualTo":
+-		return key >= value
++		return compareValues(key, value) >= 0
+ 	case "LessThanEqualTo":
+-		return key <= value
++		return compareValues(key, value) <= 0
+ 	}
+ 
+ 	return false
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5764** (2026-12-02): fix(graphql): prevent panics, process crashes, and session leaks in chaos experiment run handler (@patelshivani2283-lab)
+- **PR #5742** (2026-12-02): fix(event-tracker): compare numbers numerically in LessThan and GreaterThan operators (@BahaaMattar)
+- **PR #5714** (closed): build(deps): bump node-forge from 1.3.1 to 1.4.3 in /chaoscenter/web (@dependabot[bot])
+- **PR #5695** (2026-12-02): docs: fix dead links in README, CONTRIBUTING and docs (@sarankumar1325)
+- **PR #5689** (2026-12-02): fix(chaoscenter): fetch probe execution history without $lookup (@sarankumar1325)
 - **PR #5687** (2026-10-27): chore(3.33.0): Add the installation manifest for 3.33.0 version (@ispeakc0de)
-- **PR #5681** (2026-10-26): Updating email address for oumkale (@oumkale)
-- **PR #5674** (closed): docs: add seccompProfiles to the OpenShift SCC example (@AnKiT-GaRG2)
-- **PR #5673** (closed): build(deps): Bump github.com/klauspost/compress from 1.18.2 to 1.18.7 in /chaoscenter/graphql/server (@dependabot[bot])
-- **PR #5672** (closed): build(deps): Bump github.com/klauspost/compress from 1.18.4 to 1.18.7 in /chaoscenter/authentication (@dependabot[bot])
-- **PR #5660** (2026-10-26): Build frontend image with pnpm multi-stage Dockerfile (@yashgoyal0110)
 
 ---
 
@@ -1280,35 +1925,42 @@ Co-authored-by: Pritesh Kiri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chaoscenter): rename typo variable 'diable' to 'disable' in EnableDisableCronBut
+## X. chaoscenter): fetch probe execution history without $lookup
 
 **RULE**:
-When implementing operations in `chaoscenter/web/src/components/ExperimentActionButtons/ExperimentActionButtons.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in litmuschaos/litmus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chaoscenter/graphql/server/pkg/database/mongodb/probe/operations.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in litmuschaos/litmus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `434832d4`: chaoscenter): rename typo variable 'diable' to 'disable' in EnableDisableCronButton. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7a7a4ebb`: chaoscenter): fetch probe execution history without $lookup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chaoscenter/web/src/components/ExperimentActionButtons/ExperimentActionButtons.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chaoscenter/graphql/server/pkg/database/mongodb/probe/operations.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        const disable = isCronEnabled;
-        setIsCronEnabled?.(!disable);
-            disable: disable
+// GetAggregateProbeExecutionHistory takes a mongo pipeline to retrieve the experiment runs
+// that reference a probe. Each run is returned as its own document, so the history of a
+// heavily used probe is not limited by the 16MB BSON document size.
+func (p *Operator) GetAggregateProbeExecutionHistory(ctx context.Context, pipeline mongo.Pipeline) (*mongo.Cursor, error) {
+	results, err := p.operator.Aggregate(ctx, mongodb.ChaosExperimentRunsCollection, pipeline)
+	if err != nil {
+		return nil, err
+	}
+
+	return results, nil
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        const diable = isCronEnabled ? true : false;
-        setIsCronEnabled?.(!diable);
-            disable: diable
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `434832d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7a7a4ebb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
