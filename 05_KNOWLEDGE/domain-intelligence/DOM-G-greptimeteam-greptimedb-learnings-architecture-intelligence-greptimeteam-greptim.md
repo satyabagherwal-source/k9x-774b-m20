@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:48:26.768Z",
+  "timestamp": "2026-12-02T01:26:09.483Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:48:26.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T01:26:09.483Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from greptimeteam-greptimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `fe4c603e`  
+> **Source Version**: `5e5b2166`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:48:20.899Z  
+> **Timestamp**: 2026-12-02T01:26:03.631Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:48:20.895Z  
+> **Harvest Timestamp**: 2026-12-02T01:26:03.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6848 stars
+- **Stars / Engagement**: 6854 stars
 
 ---
 
@@ -1770,14 +1770,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10723** (2026-11-28): **test(promql): isolate position counters per thread**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Two `#[cfg(test)]` counters in the `promql` crate were process-global `AtomicU64`s, while their tests assert exact deltas:  - `range_eval::POSITION_COMPARISONS` — incremented by `timestamp_le`. - `instant_eval::AXIS_ROWS_READ` — incremented by `row_read`.  Any concurrent test in the same lib-test process can increment the counter between the measuring test's reset and read, so the exact assertions are not isolated. Nextest happens to run each test in its own process; libtest (`cargo test`) does not.  Use the same per-thread pattern already used by the other work counters in this crate (`select.rs`, `float_histogram.rs`, `vector_match.rs`): `#[cfg(test)] thread_local! Cell<u64>` plus cfg(test) reset/read helpers. Production `timestamp_le`/`row_read` behavior is unchanged, and the counters remain absent from non-test builds.  ## Verification  - `cargo fmt --check`: passed. - `cargo check -p promql --tests`: passed. - `cargo check -p promql` (production): passed; the cfg(test) items are absent from the non-test build. - `cargo nextest run -p promql -E 'test(=range_eval::tests::accumulate_positioning_comparison_counts) | test(=instant_eval::tests::a_selection_reads_its_axis_once)'`: 2 passed, 1335 skipped. - `git diff --check`: passed. - Not run: full workspace nextest, clippy, sqlness.  ## PR Checklist - [x] I have written 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **38** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 9463: fix\(flow\)\: clean up cross\-mode replacements without checker deadlocks](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9463) - [PR 9496: test\: query option regressions separate from capability](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9496) - [PR 9557: feat\(query\)\: materialized broadcast join for volatile small sides](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9557) - [PR 9742: feat\(flow\)\: remove the streaming executor and the dual\-engine router](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9742) - [PR 10119: feat\(ci\)\: add narthex native PromQL CI](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10119) - [PR 10266: feat\(flow\)\: per\-flow query memory budget](htt
-  > Closing per review: the thread-local implementation does not remove hidden global state. Follow-up will either use instance-level counting or remove the metric-only tests.
+- **Issue #10781** (2026-12-01): **fix(mito2): hand over WAL tails even when skip_wal is set**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follows #10641, #10699, and #10761.  ## What's changed and what's your intention?  Under Object Store WAL (`WalOptions::ObjectStore`, conditional manifest publication), tables created with `skip_wal = 'true'` from day 1 receive `WalOptions::Noop` / `Provider::Noop` and do not use conditional manifest publication. Only a region originally created with Object Store WAL and later altered via `ALTER TABLE ... SET 'skip_wal' = 'true'` enters conditional handover and takeover with `options.skip_wal == true`.  Because `ALTER skip_wal` only affects subsequent writes, the source node's WAL may still hold unflushed durable entries written before `ALTER` ran. Previously, `prepare_takeovers`, `check_takeover`, and `hand_over` bypassed source WAL listing, destination WAL handoff, and `PendingTail` recording whenever `options.skip_wal == true`, committing an empty `RegionEdit` and dropping those pre-ALTER WAL rows on both graceful handover and takeover.  This PR removes the `options.skip_wal` bypass from conditional handover and takeover:  - **`prepare_takeovers` (`src/mito2/src/engine.rs`)**: Always lists each takeover source WAL once per batch (sharing the per-source cache across mixed `skip_wal` regions) and preserves the non-retryable `ListNodeWal` failure when a source prefix has no WAL objects. - **`hand_over` and `Takeover
 
-- **Issue #10713** (2026-11-28): **feat(mito2): show SST levels in verbose analyze output**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Include the numeric SST level in each entry of the `files` list in `EXPLAIN ANALYZE VERBOSE`. The formatter reads the level from the file handle so users can identify the compaction level of each scanned SST.  `git diff --check` passed. Built the standalone binary, inserted one row, flushed the table, and verified that `EXPLAIN ANALYZE VERBOSE SELECT *` emitted `"level":0` next to the SST file ID.  The full-text, inverted, and skipping index SQLness cases now check the reported SST levels, including level 0 after flush and level 1 after compaction. All three passed locally in standalone and distributed mode.  The earlier distributed repartition fuzz failure matches the known merge refusal tracked in [#10692](https://github.com/GreptimeTeam/greptimedb/issues/10692).  ## PR Checklist  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the matching labels.  ## Merge timing  - [ ] Skip nightly merge
+- **Issue #10780** (2026-12-01): **refactor(promql): share the repeated checks of native tree validation**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10704.  ## What's changed and what's your intention?  `NativeNode::validate` is what checks a tree deserialized off the wire, and most of its arms spelled out the same checks by hand: "the input is an evaluated vector", "the output has the input's fields on this grid", "this parameter is a scalar on that grid", and the partial/final aggregate state binding, which was written out twice.  They are now `ensure_evaluated`, `ensure_vector_of`, `ensure_scalar_parameters` / `is_scalar_on` and `ensure_state_binding`. Two branches that could not be reached go away: the Binary arm's `AggregateState` case (both sides already passed the grid check) and the separate non-histogram pre-check in `ParameterizedHistogram` (the arity match rejects the same ops). A tautological `ensure_grid(&input.output, input_grid)` in `ParameterizedTopK` and the one-line `merge_shape_supported` wrapper are dropped.  The accepted set is unchanged except in one place: `ParameterizedHistogram` now also requires sample output. The compiler always gives it its input's samples, and the executor already refused anything else at run time; this moves that refusal into `validate`. `a_parameterized_histogram_produces_samples` pins it. Some error texts now end in ", not <type>"; no asserted substring changed.  `native/plan.rs` +127 / −229.  ## PR 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,455 +1791,870 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe4c603e` (2026-11-29)
-**Commit Message**: refactor(mito2): retire Parquet series and range indexes (#10709)
+### Incident Patch 1: `029ecd8e` (2026-12-01)
+**Commit Message**: fix(promql): pull native input while a dynamic scalar is pending (#10755)
 
-* refactor(mito2): retire Parquet companion indexes and two-phase series scans
+* refactor(promql): walk native runtime children through one accessor
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+Eight recursive passes over RuntimeNode each matched all twenty RuntimeOp
+variants to reach the same four child shapes. They now go through
+children()/children_mut(), and each pass keeps only its node-specific logic.
 
-* refactor(mito2): read native series files with SST lifetime pins
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+* fix(promql): pull native input while a dynamic scalar is pending
 
-* refactor(mito2): remove retired scan and cache plumbing
+Broadcast, ParameterizedMap, ParameterizedTopK and ParameterizedHistogram
+returned without pulling their vector input until their scalar parameter
+arrived. The input then stayed queued at the source, where each slice is
+billed its whole allocation, so the pool could refuse a query that fits.
+They now pull it meanwhile: the streaming nodes hold it billing each
+allocation once, the whole-input ones retain it, as ParameterizedAggregate
+already folds it.
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-* refactor(mito2): finish isolating Narthex scan preparation
+* fix(promql): release a held allocation once its last chunk is handed on
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+HeldInput billed every held allocation until the whole queue emptied, so while
+a broadcast drained it, the inputs it had already handed on 
 
-* test(mito2): verify retries while a failed range reader is pinned
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): import the set used by Narthex partition filters
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): remove stale series scan errors and lint failures
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* refactor(mito2): centralize Narthex manifest paths
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): propagate per-series scan errors and account for buffered batches
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* refactor(mito2): use Narthex names for series-index maintenance
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* refactor(mito2): read Narthex sa
-
-**File**: `config/config.md` (modified, +4/-12)
+**File**: `src/promql/src/native/execute.rs` (modified, +232/-64)
 ```diff
-@@ -189,12 +189,9 @@
- | `region_engine.mito.worker_request_batch_size` | Integer | `64` | Max batch size for a worker to handle requests. |
- | `region_engine.mito.manifest_checkpoint_distance` | Integer | `10` | Number of meta action updated to trigger a new checkpoint for the manifest. |
- | `region_engine.mito.compress_manifest` | Bool | `false` | Whether to compress manifest and checkpoint file by gzip (default false). |
--| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Under development; do not enable. Whether to enable series indexes.<br/>Indexes are stored on the local filesystem under `{data_home}/series_index`. |
--| `region_engine.mito.experimental_series_index_format` | String | `legacy` | Under development. Select legacy Parquet indexes or paired columnar series and samples. |
--| `region_engine.mito.experimental_series_index_max_size` | String | `5GiB` | Approximate size limit for local series and range index sidecars in open regions, shared across workers.<br/>Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation<br/>can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots<br/>retained by readers are not counted.<br/>Minimum: 1KiB. Takes effect on restart. |
--| `region_engine.mito.experimental_enable_range_index` | Bool | `false` | Whether to build and query range indexes when series indexes are enabled.<br/>Obsolete range-index metadata and files are still cleaned up when disabled. |
-+| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
- | `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
--| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. Local series indexes round up to a compaction window multiple. |
-+| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
- | `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
- | `region_engine.mito.max_background_flushes` | Integer | Auto | Max number of running background flush jobs (default: 1/2 of cpu cores). |
- | `region_engine.mito.max_background_compactions` | Integer | Auto | Max number of running background compaction jobs (default: 1/4 of cpu cores).<br/>The same limit bounds engine-wide admission of local compaction units and<br/>the merge-output budget of each automatic per-region pick. Outputs sharing<br/>inputs form one unit. Expired SSTs may add one expiration-only unit outside<br/>the merge-output budget; it still consumes a slot in the same admission limit.<br/>Manual compaction keeps using the request's parallelism. |
-@@ -229,7 +226,6 @@
- | `region_engine.mito.min_compaction_interval` | String | `0m` | Minimum time interval between two compactions.<br/>To align with the old behavior, the default value is 0 (no restrictions). |
- | `region_engine.mito.schedule_compaction_after_edit` | Bool | `true` | Whether to allow to schedule a compaction after a successful region edit.<br/><br/>Setting this to "true" is a necessary but not sufficient condition for scheduling compaction after a region edit.<br/>Other constraints, such as "min_compaction_interval", may still prevent compaction from being scheduled.<br/>Setting this to "false", however, guarantees that compaction will not be scheduled after a region edit. |
- | `region_engine.mito.default_flat_format` | Bool | `true` | Whether to enable flat format as the default SST format. |
--| `region_engine.mito.experimental_series_scan_v2` | Bool | `false` | Whether to enable the experimental two-phase mode for eligible metric series scans. |
- | `region_engine.mito.index` | -- | -- | The options for index in Mito engine. |
- | `region_engine.mito.index.aux_path` | String | `""` | Auxiliary directory path for the index in filesystem, used to store intermediate files for<br/>creating the index and staging files for searching the index, defaults to `{data_home}/index_intermediate`.<br/>The default name for this directory is `index_intermediate` for backward compatibility.<br/><br/>This path contains two subdirectories:<br/>- `__intm`: for storing intermediate files used during creating index.<br/>- `staging`: for storing staging files used during searching index. |
- | `region_engine.mito.index.staging_size` | String | `2GB` | The max capacity of the staging directory. |
-@@ -683,12 +679,9 @@
- | `region_engine.mito.experimental_manifest_keep_removed_file_count` | Integer | `256` | Number of removed files to keep in manifest's `removed_files
-```
-
-**File**: `config/datanode.example.toml` (modified, +2/-20)
-```diff
-@@ -575,29 +575,14 @@ experimental_manifest_keep_removed_file_ttl = "1h"
- ## Whether to compress manifest and checkpoint file by gzip (default false).
- compress_manifest = false
+@@ -18,7 +18,7 @@
+ //! one tree builds independent executions. A caller registers the tree's per-node metric handles
+ //! into its own metrics set once, before the execution starts.
  
--## Under development; do not enable. Whether to enable series indexes.
--## Indexes are stored on the local filesystem under `{data_home}/series_index`.
-+## Build certified series indexes for Narthex regions.
- #+ experimental_enable_series_index = false
+-use std::collections::{HashSet, VecDeque};
++use std::collections::{HashMap, HashSet, VecDeque};
+ use std::sync::Arc;
  
--## Under development. Select legacy Parquet indexes or paired columnar series and samples.
--#+ experimental_series_index_format = "legacy"
--
--## Approximate size limit for local series and range index sidecars in open regions, shared across workers.
--## Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation
--## can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots
--## retained by readers are not counted.
--## Minimum: 1KiB. Takes effect on restart.
--#+ experimental_series_index_max_size = "5GiB"
--
--## Whether to build and query range indexes when series indexes are enabled.
--## Obsolete range-index metadata and files are still cleaned up when disabled.
--#+ experimental_enable_range_index = false
--
- ## Interval between series-index maintenance runs. Zero uses the default of 5 min.
- #+ experimental_series_index_maintenance_interval = "5m"
+ use common_query::promql_annotations::PromqlAnnotationCollector;
+@@ -200,86 +200,62 @@ fn sample_slice_bytes(fields: &SeriesFields) -> usize {
+         .fold(0usize, usize::saturating_add)
+ }
  
- ## Series-index window width (default: 5 days). Native series indexes persist the
--## width on first build. Local series indexes round up to a compaction window multiple.
-+## width on first build.
- #+ experimental_series_index_bucket_width = "5days"
- 
- ## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
-@@ -759,9 +744,6 @@ schedule_compaction_after_edit = true
- ## Whether to enable flat format as the default SST format.
- default_flat_format = true
- 
--## Whether to enable the experimental two-phase mode for eligible metric series scans.
--experimental_series_scan_v2 = false
--
- ## The options for index in Mito engine.
- [region_engine.mito.index]
- 
-```
-
-**File**: `config/standalone.example.toml` (modified, +2/-20)
-```diff
-@@ -806,29 +806,14 @@ manifest_checkpoint_distance = 10
- ## Whether to compress manifest and checkpoint file by gzip (default false).
- compress_manifest = false
- 
--## Under development; do not enable. Whether to enable series indexes.
--## Indexes are stored on the local filesystem under `{data_home}/series_index`.
-+## Build certified series indexes for Narthex regions.
- #+ experimental_enable_series_index = false
- 
--## Under development. Select legacy Parquet indexes or paired columnar series and samples.
--#+ experimental_series_index_format = "legacy"
--
--## Approximate size limit for local series and range index sidecars in open regions, shared across workers.
--## Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation
--## can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots
--## retained by readers are not counted.
--## Minimum: 1KiB. Takes effect on restart.
--#+ experimental_series_index_max_size = "5GiB"
--
--## Whether to build and query range indexes when series indexes are enabled.
--## Obsolete range-index metadata and files are still cleaned up when disabled.
--#+ experimental_enable_range_index = false
--
- ## Interval between series-index maintenance runs. Zero uses the default of 5 min.
- #+ experimental_series_index_maintenance_interval = "5m"
- 
- ## Series-index window width (default: 5 days). Native series indexes persist the
--## width on first build. Local series indexes round up to a compaction window multiple.
-+## width on first build.
- #+ experimental_series_index_bucket_width = "5days"
- 
- ## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
-@@ -990,9 +975,6 @@ schedule_compaction_after_edit = true
- ## Whether to enable flat format as the default SST format.
- default_flat_format = true
- 
--## Whether to enable the experimental two-phase mode for eligible metric series scans.
--experimental_series_scan_v2 = false
--
- ## The options for index in Mito engine.
- [region_engine.mito.index]
- 
-```
-
-**File**: `docs/formats/mito-samples.md` (modified, +7/-71)
-```diff
-@@ -31,7 +31,7 @@ An artifact written before exact identity has the same version number and record
- only `(table_id, tsid)`, a hash; it can be structurally valid and perfectly ordered
- while two distinct series were merged. Nothing in such an artifact proves
- otherwise, so a manifest without the `identity_encoding` discriminator is
--rejected, and its artifact rebuilt from SSTs; there is no dual reader. The same
-+rejected when opened. The same
- applies to an artifact of the earlier layout of this format, whose keys sat inside
- the block descriptors: its `identity_encoding` value is the older
- `exact-sparse-key`, so it is refused when the manifest is opened rather than when a
-@@ -43,40 +43,9 @@ and operation types in single-series blocks bounded by rows and decoded bytes.
- 
- ## Artifact manifest
- 
--The catalog identifier is `columnar-samples`. Its file and manifest version is 1,
--independent of the series format's version and both formats' codec identifiers.
--Existing `parquet` and `columnar-series` identifiers keep their meaning.
--
--An artifact is derived either from one immutable source SST (legacy) or from
--a bounded group of snapshot SSTs contributing to one UTC day. It owns
--these objects:
--
--```text
--<region_id>/samples/<generation>/manifest.json
--<region_id>/samples/<generation>/part-0.samples
--<region_id>/samples/<generation>/part-1.samples
--...
--```
--
--Daily catalog entries add `source_file_ids` (the complete, sorted source SST
--set) and `window` (signed UTC day number since the Unix epoch). Missing fields
--retain legacy whole-SST semantics. The catalog key and manifest owner ID for a
--daily artifact are its unique generation ID, not an individual source SST.
--Each source group is merged once and rows are routed to nonempty days; sequence numbers, deletion markers,
--and duplicate versions are preserved. Blocks and parts retain their existing
--size bounds. An SST crossing midnight contributes to multiple artifacts.
--
--Publication uses the existing atomic samples catalog, which also commits series
--and range indexes. Readers pin each generation once. A grouped artifact is
--ineligible if any source SST is absent from the query's data snapshot; exact
--sequence-range or SST-sequence-pruned scans fall back to the existing path.
--Maintenance retains complete visible groups and groups only uncovered sources,
--with at most 64 sources per merge. One anchor entry per group records `source_windows`, the
--actual populated days for every source in its group. Other daily entries share
--the same ordered source set without repeating the coverage map. Coverage checks use this
--record rather than enumerating the timestamp span. Earlier daily entries without
--this record require rebuilding. Publication commits all days together; retired
--objects remain pinned until readers release them. Source Parquet SSTs are unchanged.
-+The region manifest publishes each samples file and its object sizes. The file's
-+manifest and parts share its generation directory. Readers pin the SST while
-+using those objects.
- 
- The source file ID and generation use existing `FileId` serialization. The
- generation is unique for each build. A manifest contains:
-@@ -87,8 +56,8 @@ generation is unique for each build. A manifest contains:
- | `version` | Integer 1 |
- | `identity_encoding` | String `exact-sparse-key-area`; required, never defaulted. It names the identity *and* the layout that stores it, so `exact-sparse-key` (keys inline in the block descriptors) is different and not readable |
- | `region_id` | Physical region ID, u64 |
--| `source_file_id` | Artifact owner ID matching `SamplesEntry.file_id`; the SST ID for legacy artifacts, or the generation ID for daily artifacts |
--| `generation` | `FileId` matching the catalog artifact generation |
-+| `source_file_id` | Physical samples SST file ID |
-+| `generation` | Physical samples SST file ID, using `FileId` serialization |
- | `timestamp` | Object with `column_id`, `name`, and `unit` |
- | `fields` | Ordered objects with `column_id`, `name`, `type`, and `nullable` |
- | `files` | Ordered part descriptors, defined below |
-@@ -136,7 +105,7 @@ Readers consider every matching part rather than choosing a unique owner.
- the artifact's `file_size` is their checked sum. An empty artifact has an empty
- file list and no part files. The manifest is at most 64 MiB.
- 
--Region, source SST, and generation must match the catalog entry. The artifact
-+Region, source SST, and generation must match the owning SST metadata. The artifact
- object list must contain exactly the derived manifest and part paths, without
- duplicates, extra objects, or inconsistent size totals. Part order comes from
- the manifest.
-@@ -639,36 +608,3 @@ New column encodings or compression methods receive new IDs. Structural changes,
- changed field meanings, or incompatible limits require a new version. Deeper
- metadata trees require an explicit reader-support and rollout decision; an
- unchanged layout alone does not make them readable by versio
-```
-
-**File**: `docs/formats/mito-series.md` (modified, +11/-13)
-```diff
-@@ -56,16 +56,15 @@ from SSTs; there is no dual reader. For samples, see
- 
- ## Artifact manifest
- 
--The catalog format identifier is `columnar-series`. Its wire version is separate
--from that identifier and from all column-encoding and compression identifiers.
--Legacy catalog entries and the `parquet` identifier keep their existing meaning.
-+The format identifier is `columnar-series`. Its wire version is separate
-+from that identifier and from column-encoding and compression identifiers.
- 
- One immutable artifact owns the following objects under a unique generation:
- 
- ```text
--<region_id>/series/<index_uuid>/manifest.json
--<region_id>/series/<index_uuid>/part-0.series
--<region_id>/series/<index_uuid>/part-1.series
-+<region_dir>/<file_id>/manifest.json
-+<region_dir>/<file_id>/part-0.series
-+<region_dir>/<file_id>/part-1.series
- ...
- ```
- 
-@@ -79,20 +78,20 @@ One immutable artifact owns the following objects under a unique generation:
- | `region_id` | Physical region ID |
- | `generation` | Index UUID, using the existing `FileId` serialization |
- | `tags` | Ordered objects with `column_id` and `name`; all are nullable UTF-8 |
--| `coverage` | Existing `SeriesIndexEntry` representation, with `artifact` omitted and `file_size` zero. Native artifacts omit `source_file_ids` |
-+| `coverage` | Version 1 header with the file ID and time bounds. Size and sequence counters are zero, window summaries are empty, and optional source and artifact fields are omitted |
- | `files` | Ordered objects with `part_id`, `file_size`, `num_series`, `first`, and `last` |
- 
- `part_id` is an unsigned 32-bit integer, starting at zero and increasing by one
- in file order. The object name is derived as `part-<part_id>.series`, using the
- decimal ID without leading zeros, under the artifact's generation prefix. No
- path is stored in a file entry. `first` and `last` are inclusive identifiers,
--represented as objects with `table_id` and `tsid`. Ranges are strictly ordered
--and disjoint. Coverage and generation must match the catalog entry.
-+represented as objects with `table_id` and `tsid`. Ranges are ordered and may touch where distinct exact keys share a TSID.
-+The time bounds and generation must match the region manifest.
- 
- The tag list records the schema at build time, including tags currently absent
- from some logical tables. The logical Arrow schema is `__table_id`, `__tsid`,
- `__series_row_count`, followed by stored tags in manifest order. It has no
--timestamp columns and is separate from the existing Parquet index schema.
-+timestamp columns.
- 
- `ArtifactMetadata.objects` lists the manifest and every part as `{ path, file_size }`
- objects. The artifact-level `file_size` is their total stored size; the manifest
-@@ -133,8 +132,7 @@ order are not wire contracts. Reject trailing bytes in decoded structures.
- 
- ### Column payloads
- 
--An artifact indexes the series in one Mito series-index bucket. In sidecar mode, authoritative
--data remains in Parquet SSTs and these indexes can be rebuilt. Each record contains:
-+An artifact indexes series in one certified Narthex window. Each record contains the following fields.
- 
- | Logical column | Type | Storage |
- | --- | --- | --- |
-@@ -167,7 +165,7 @@ for that identifier under the uniqueness assumption. The count is not necessaril
- the query-visible row count after deduplication or snapshot filtering.
- 
- No per-series or per-block timestamps or timestamp unit are stored. Time coverage
--is recorded only in the catalog bucket. Tags named `job` and `instance` are
-+is recorded in the region manifest. Tags named `job` and `instance` are
- ordinary tag columns, not dedicated identifier components.
- 
- #### Integer encoding 1
-```
-
-**File**: `src/cmd/tests/load_config_test.rs` (modified, +0/-2)
-```diff
-@@ -199,7 +199,6 @@ fn test_load_datanode_example_config() {
-             },
-             region_engine: vec![
-                 RegionEngineConfig::Mito(MitoConfig {
--                    experimental_series_index_max_size: ReadableSize::gb(5),
-                     auto_flush_interval: Duration::from_secs(10 * 60),
-                     default_region_write_buffer_size: ReadableSize::mb(0),
-                     write_cache_ttl: Some(Duration::from_secs(60 * 60 * 8)),
-@@ -441,7 +440,6 @@ fn test_load_standalone_example_config() {
-             }),
-             region_engine: vec![
-                 RegionEngineConfig::Mito(MitoConfig {
--                    experimental_series_index_max_size: ReadableSize::gb(5),
-                     auto_flush_interval: Duration::from_secs(10 * 60),
-                     default_region_write_buffer_size: ReadableSize::mb(0),
-                     write_cache_ttl: Some(Duration::from_secs(60 * 60 * 8)),
-```
-
-**File**: `src/metric-engine/src/engine.rs` (modified, +5/-2)
-```diff
-@@ -786,14 +786,17 @@ mod test {
-                 options: Some(build_index_request::Options::SeriesIndex(Default::default())),
-             })
-         };
--        // Default Mito config disables series indexes: reaching that error proves forwarding.
-+        // The physical region uses Parquet. Its Narthex-only error comes from Mito.
-         let error = env
-             .metric()
-             .handle_request(env.default_physical_region_id(), request())
-             .await
-             .unwrap_err();
-         let error = format!("{error:?}");
--        assert!(error.contains("series index is disabled"), "{error}");
-+        assert!(
-+            error.contains("series indexes require Narthex storage"),
-+            "{error}"
-+        );
-         let error = env
-             .metric()
-             .handle_request(env.default_logical_region_id(), request())
-```
-
-**File**: `src/metric-engine/src/engine/read.rs` (modified, +6/-42)
-```diff
-@@ -590,13 +590,10 @@ mod test {
+-/// The Arrow allocations (values and validity bitmaps) `series`' samples live in that neither
+-/// `billed` nor this chunk has already listed, with their bytes: full capacity plus one identity
+-/// slot each. A retained slice keeps its whole allocation resident, so it is billed in full, once.
++/// Every Arrow allocation (values and validity bitmaps) `series`' samples live in, once, with its
++/// bytes: full capacity plus one identity slot. A retained slice keeps its whole allocation
++/// resident, so it is billed in full.
+ ///
+ /// The identity is [`Buffer::data_ptr`], shared by every slice of one allocation; it stays unique
+-/// while remembered because the retained chunk keeps the allocation alive. The caller adds the
+-/// returned identities to `billed` after retaining the chunk.
+-pub(crate) fn unbilled_sample_buffers(
+-    series: &Series,
+-    billed: &HashSet<usize>,
+-) -> (Vec<usize>, usize) {
+-    let mut fresh: Vec<usize> = Vec::new();
+-    let mut bytes = 0usize;
++/// while remembered because the retained chunk keeps the allocation alive.
++fn sample_allocations(series: &Series) -> Vec<(usize, usize)> {
++    let mut allocations = Vec::new();
+     for field in series.fields.iter() {
+         for segment in field.segments() {
+             match segment.dense() {
+-                Some(DenseSamplesRef::Float(values)) => {
+-                    unbilled_array_buffers(values, &mut fresh, billed, &mut bytes)
+-                }
++                Some(DenseSamplesRef::Float(values)) => array_allocations(values, &mut allocations),
+                 Some(DenseSamplesRef::Histogram(histograms)) => {
+-                    unbilled_array_buffers(histograms.indices(), &mut fresh, billed, &mut bytes)
++                    array_allocations(histograms.indices(), &mut allocations)
+                 }
+                 Some(DenseSamplesRef::Mixed(mixed)) => {
+-                    unbilled_array_buffers(mixed.floats(), &mut fresh, billed, &mut bytes);
+-                    unbilled_array_buffers(
+-                        mixed.histograms().indices(),
+-                        &mut fresh,
+-                        billed,
+-                        &mut bytes,
+-                    );
++                    array_allocations(mixed.floats(), &mut allocations);
++                    array_allocations(mixed.histograms().indices(), &mut allocations);
+                 }
+                 // `segments` hands out dense segments only, so a nested chunk never reaches here.
+                 None => {}
+             }
+         }
      }
+-    (fresh, bytes)
++    allocations
+ }
  
-     #[tokio::test]
--    async fn test_two_phase_series_scan_reads_metric_region() {
-+    async fn test_series_scan_reads_metric_region() {
-         let env = TestEnv::with_mito_config(
--            "test_two_phase_series_scan",
--            MitoConfig {
--                experimental_series_scan_v2: true,
--                ..Default::default()
--            },
-+            "test_series_scan",
-+            MitoConfig::default(),
-             EngineConfig::default(),
-         )
-         .await;
-@@ -665,21 +662,18 @@ mod test {
-             count_scanner_rows(&mut scanner, 2),
-         )
+-/// [`unbilled_buffer`] for a sample array's values and validity bitmap.
+-fn unbilled_array_buffers<T: ArrowPrimitiveType>(
++/// [`sample_allocations`] for a sample array's values and validity bitmap.
++fn array_allocations<T: ArrowPrimitiveType>(
+     values: &PrimitiveArray<T>,
+-    fresh: &mut Vec<usize>,
+-    billed: &HashSet<usize>,
+-    bytes: &mut usize,
++    allocations: &mut Vec<(usize, usize)>,
+ ) {
+-    unbilled_buffer(values.values().inner(), fresh, billed, bytes);
++    buffer_allocation(values.values().inner(), allocations);
+     if let Some(nulls) = values.nulls() {
+-        unbilled_buffer(nulls.buffer(), fresh, billed, bytes);
++        buffer_allocation(nulls.buffer(), allocations);
+     }
+ }
+ 
+-/// Adds the allocation `buffer` is a slice of to `fresh` and `bytes`, once.
+-fn unbilled_buffer(
+-    buffer: &Buffer,
+-    fresh: &mut Vec<usize>,
+-    billed: &HashSet<usize>,
+-    bytes: &mut usize,
+-) {
++/// Adds the allocation `buffer` is a slice of to `allocations`, once.
++fn buffer_allocation(buffer: &Buffer, allocations: &mut Vec<(usize, usize)>) {
+     let held = buffer_bytes(buffer);
+     if held == 0 {
+         return;
+     }
+     let identity = buffer.data_ptr().as_ptr() as usize;
+-    if billed.contains(&identity) || fresh.contains(&identity) {
++    if allocations.iter().any(|(seen, _)| *seen == identity) {
+         return;
+     }
+-    fresh.push(identity);
+-    *bytes = bytes
+-        .saturating_add(held)
+-        .saturating_add(std::mem::size_of::<usize>());
++    allocations.push((identity, held.saturating_add(std::mem::size_of::<usize>())));
+ }
+ 
+-/// The histogram tables `series` references that neither `billed` nor this chunk has already
+-/// listed, with their [`table_bytes`] plus one identity slot each. The identity is the `Arc`'s
+-/// address, unique while the retained chunk keeps the table alive. The caller adds the identities
+-/// to `billed` after re
+```
+
+**File**: `src/promql/src/native/execute/tests.rs` (modified, +155/-0)
+```diff
+@@ -14716,3 +14716,158 @@ fn grid_position_reports_a_timestamp_whose_offset_overflows_and_misses_the_latti
+     let error = grid_position(&grid, i64::MAX).unwrap_err().to_string();
+     assert!(error.contains("is not a point of"), "{error}");
+ }
++
++/// While a dynamic scalar is pending, a broadcast, a parameterized map, a parameterized `topk` and
++/// a parameterized histogram function pull their vector input instead of leaving it queued at the
++/// source, where every slice of one allocation is billed that whole allocation.
++#[test]
++fn a_node_waiting_for_a_dynamic_scalar_bills_its_input_allocation_once() {
++    const POINTS: usize = 4096;
++    const SLICES: usize = 32;
++    const LEN: usize = POINTS / SLICES;
++    let grid = grid(0, 1_000, POINTS as u64);
++    let schema = evaluated_schema(Arc::clone(&grid));
++    let vector = || evaluated_input(Arc::clone(&grid));
++    let parameter = || scalar_of(evaluated_input_with_source_index(Arc::clone(&grid), 1));
++    let topk = {
++        let input = vector();
++        NativeNode {
++            output: input.output.clone(),
++            expr: NativeExpr::ParameterizedTopK {
++                input: Box::new(input),
++                op: BoundVectorOp::TopK {
++                    k: 0.0,
++                    top: true,
++                    group: Grouping::By(Arc::from([])),
++                },
++                parameter: Box::new(parameter()),
++            },
++        }
++    };
++    let histogram = {
++        let input = vector();
++        NativeNode {
++            output: input.output.clone(),
++            expr: NativeExpr::ParameterizedHistogram {
++                input: Box::new(input),
++                op: BoundVectorOp::Histogram(HistogramFunction::Quantile(0.0)),
++                parameters: vec![parameter()],
++            },
++        }
++    };
++    let answers = |answer: fn(f64) -> f64| {
++        Some(
++            (0..POINTS)
++                .map(|at| Some(answer(at as f64)))
++                .collect::<Vec<_>>(),
++        )
++    };
++    // `x * scalar(y)`, `clamp_min(x, scalar(y))`, `topk(scalar(y), x)` with `y` = 2, and
++    // `histogram_quantile(scalar(y), x)`, which has no histogram to answer from.
++    let cases = [
++        (
++            scalar_binary(vector(), parameter(), binary_matching(BinaryOp::Mul)),
++            answers(|x| x * 2.0),
++        ),
++        (
++            parameterized(vector(), ParameterizedOp::ClampMin, vec![parameter()]),
++            answers(|x| x.max(2.0)),
++        ),
++        (topk, answers(|x| x)),
++        (histogram, None),
++    ];
++    let values = Float64Array::from_iter_values((0..POINTS).map(|at| at as f64));
++    let allocation = POINTS * std::mem::size_of::<f64>();
++    for (root, expected) in cases {
++        let tree = NativeTree::try_new(root).unwrap();
++        let pool = bounded_pool(64 << 20);
++        let mut execution = executor(&tree, Arc::clone(&pool));
++        let x = execution.state().input_ids(0).next().unwrap();
++        let y = execution.state().input_ids(1).next().unwrap();
++        for slice in 0..SLICES {
++            let chunk = evaluated_array_chunk_of(
++                &schema,
++                named_metric("x", "a"),
++                slice * LEN,
++                values.slice(slice * LEN, LEN),
++                slice + 1 == SLICES,
++            );
++            execution.push_evaluated(x, chunk).unwrap();
++            assert!(execution.next_chunk().unwrap().is_none());
++        }
++        // One slice per queued chunk would hold `SLICES` allocations.
++        assert!(pool.reserved() < 4 * allocation, "{}", pool.reserved());
++        execution
++            .push_evaluated(
++                y,
++                evaluated_chunk_of(
++                    &schema,
++                    named_metric("y", "b"),
++                    0,
++                    vec![Some(2.0); POINTS],
++                    true,
++                ),
++            )
++            .unwrap();
++        let chunks = execution.finish().unwrap();
++        let answered: Vec<Option<f64>> = chunks.iter().flat_map(sample_values).collect();
++        match expected {
++            Some(expected) => assert_eq!(answered, expected),
++            None => assert!(answered.iter().all(Option::is_none), "{answered:?}"),
++        }
++        drop(execution);
++        assert_eq!(pool.reserved(), 0);
++    }
++}
++
++/// `sort(x * scalar(y))` over series in allocations of their own: a held chunk's allocation stops
++/// being billed once the broadcast hands it on, so the input and the sort's copy of the output are
++/// not both billed in full. Billing every held allocation until the last one is out needs about 76
++/// allocations here; the source queue releasing per chunk needed about 43.
++#[test]
++fn a_held_chunk_is_released_as_the_broadcast_hands_it_on() {
++    const SERIES: usize = 32;
++    const POINTS: usize = 1024;
++    let grid = grid(0, 1_000, POINTS as u64);
++    let schema = evaluated_schema(Arc::clone(&grid));
++    let root = vector_op(
++     
+```
+
+---
+
+### Incident Patch 2: `710c81ef` (2026-11-30)
+**Commit Message**: fix(function): handle mask 0 and panic in ipv4_to_cidr/ipv6_to_cidr (#10733)
+
+* fix(function): handle mask 0 and panic in ipv4_to_cidr/ipv6_to_cidr
+
+Fixes #10732
+
+Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
+
+* fix(function): invalid IPs return NULL in ipv4_to_cidr/ipv6_to_cidr
+
+Fixes #10732
+
+Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
+Co-authored-by: Boaz Shuster <[REDACTED_EMAIL]>
+
+**File**: `src/common/function/src/scalars/ip/cidr.rs` (modified, +162/-98)
+```diff
+@@ -12,11 +12,11 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::net::{Ipv4Addr, Ipv6Addr};
++use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+ use std::str::FromStr;
+ use std::sync::Arc;
+ 
+-use common_query::error::{InvalidFuncArgsSnafu, Result};
++use common_query::error::InvalidFuncArgsSnafu;
+ use datafusion_common::arrow::array::{Array, AsArray, StringViewBuilder};
+ use datafusion_common::arrow::compute;
+ use datafusion_common::arrow::datatypes::{DataType, UInt8Type};
+@@ -113,56 +113,42 @@ impl Function for Ipv4ToCidr {
+ 
+         for i in 0..ip_vec.len() {
+             let ip_str = ip_vec.is_valid(i).then(|| ip_vec.value(i));
+-            let subnet = subnets.and_then(|v| v.is_valid(i).then(|| v.value(i)));
+ 
+-            let cidr = match (ip_str, subnet) {
+-                (Some(ip_str), Some(mask)) => {
+-                    if ip_str.is_empty() {
+-                        return Err(DataFusionError::Execution("empty IPv4 address".to_string()));
+-                    }
+-
+-                    let ip_addr = complete_and_parse_ipv4(ip_str)?;
+-                    // Apply the subnet mask to the IP by zeroing out the host bits
+-                    let mask_bits = u32::MAX.wrapping_shl(32 - mask as u32);
+-                    let masked_ip = Ipv4Addr::from(u32::from(ip_addr) & mask_bits);
++            let cidr = (|| {
++                let ip_str = ip_str?;
++                let ip_addr = complete_and_parse_ipv4(ip_str)?;
+ 
+-                    Some(format!("{}/{}", masked_ip, mask))
+-                }
+-                (Some(ip_str), None) => {
+-                    if ip_str.is_empty() {
+-                        return Err(DataFusionError::Execution("empty IPv4 address".to_string()));
++                let subnet_mask = match subnets {
++                    Some(subnets) => {
++                        if subnets.is_null(i) {
++                            return None;
++                        }
++                        subnets.value(i)
+                     }
+-
+-                    let ip_addr = complete_and_parse_ipv4(ip_str)?;
+-
+-                    // Determine the subnet mask based on trailing zeros or dots
+-                    let ip_bits = u32::from(ip_addr);
+-                    let dots = ip_str.chars().filter(|&c| c == '.').count();
+-
+-                    let subnet_mask = match dots {
+-                        0 => 8,  // If just one number like "192", use /8
+-                        1 => 16, // If two numbers like "192.168", use /16
+-                        2 => 24, // If three numbers like "192.168.1", use /24
+-                        _ => {
+-                            // For complete addresses, use trailing zeros
+-                            let trailing_zeros = ip_bits.trailing_zeros();
+-                            // Round to 8-bit boundaries if it's not a complete mask
+-                            if trailing_zeros % 8 == 0 {
+-                                32 - trailing_zeros.min(32) as u8
+-                            } else {
+-                                32 - (trailing_zeros as u8 / 8) * 8
++                    None => {
++                        let ip_bits = u32::from(ip_addr);
++                        let dots = ip_str.chars().filter(|&c| c == '.').count();
++
++                        match dots {
++                            0 => 8,  // If just one number like "192", use /8
++                            1 => 16, // If two numbers like "192.168", use /16
++                            2 => 24, // If three numbers like "192.168.1", use /24
++                            _ => {
++                                // For complete addresses, use trailing zeros
++                                let trailing_zeros = ip_bits.trailing_zeros();
++                                // Round to 8-bit boundaries if it's not a complete mask
++                                if trailing_zeros % 8 == 0 {
++                                    32 - trailing_zeros.min(32) as u8
++                                } else {
++                                    32 - (trailing_zeros as u8 / 8) * 8
++                                }
+                             }
+                         }
+-                    };
+-
+-                    // Apply the subnet mask to zero out host bits
+-                    let mask_bits = u32::MAX.wrapping_shl(32 - subnet_mask as u32);
+-                    let masked_ip = Ipv4Addr::from(ip_bits & mask_bits);
++                    }
++                };
+ 
+-                    Some(format!("{}/{}", masked_ip, subnet_mask))
+-                }
+-                _ => None,
+-            };
++                to_cidr(ip_addr.into(), subnet_mask)
++            })();
+ 
+             builder.append_option(cidr.as_deref());
+         }
+@@ -242,38 +228,23 @@ impl Function for Ipv6ToCidr {
+ 
+         for i in 0..size {
+             let ip_str = ip_vec.is_valid(i).then(|| ip_vec.value(i));
+-            let subnet = subnets.and_then(|v| v.is_valid(i).then(|| v.va
+```
+
+**File**: `tests/cases/standalone/common/function/ip.result` (modified, +42/-0)
+```diff
+@@ -330,6 +330,48 @@ ORDER BY total_bytes DESC;
+ | fe80::/48       | 1            | 65536       |
+ +-----------------+--------------+-------------+
+ 
++-- Subnet mask edge cases: 0 clears every bit, out-of-range and NULL masks yield NULL
++SELECT
++    ipv4_to_cidr('192.168.1.1', 0) AS v4_mask_0,
++    ipv4_to_cidr('192.168.1.1', 32) AS v4_mask_32,
++    ipv4_to_cidr('192.168.1.1', 33) AS v4_mask_33,
++    ipv4_to_cidr('192.168.1.1', 256) AS v4_mask_256,
++    ipv4_to_cidr('192.168.1.1', -1) AS v4_mask_neg,
++    ipv4_to_cidr('192.168.1.1', arrow_cast(NULL, 'UInt8')) AS v4_mask_null;
++
+++-----------+----------------+------------+-------------+-------------+--------------+
++| v4_mask_0 | v4_mask_32     | v4_mask_33 | v4_mask_256 | v4_mask_neg | v4_mask_null |
+++-----------+----------------+------------+-------------+-------------+--------------+
++| 0.0.0.0/0 | 192.168.1.1/32 |            |             |             |              |
+++-----------+----------------+------------+-------------+-------------+--------------+
++
++SELECT
++    ipv6_to_cidr('2001:db8::1', arrow_cast(0, 'UInt8')) AS v6_mask_0,
++    ipv6_to_cidr('2001:db8::1', arrow_cast(128, 'UInt8')) AS v6_mask_128,
++    ipv6_to_cidr('2001:db8::1', arrow_cast(129, 'UInt8')) AS v6_mask_129,
++    ipv6_to_cidr('2001:db8::1', arrow_cast(NULL, 'UInt8')) AS v6_mask_null;
++
+++-----------+-----------------+-------------+--------------+
++| v6_mask_0 | v6_mask_128     | v6_mask_129 | v6_mask_null |
+++-----------+-----------------+-------------+--------------+
++| ::/0      | 2001:db8::1/128 |             |              |
+++-----------+-----------------+-------------+--------------+
++
++-- Empty and invalid IP addresses yield NULL
++SELECT
++    ipv4_to_cidr('abc', 24) AS v4_invalid,
++    ipv4_to_cidr('', 24) AS v4_empty,
++    ipv4_to_cidr('abc') AS v4_invalid_auto,
++    ipv6_to_cidr('zzzz::ffff', arrow_cast(64, 'UInt8')) AS v6_invalid,
++    ipv6_to_cidr('', arrow_cast(64, 'UInt8')) AS v6_empty,
++    ipv6_to_cidr('') AS v6_empty_auto;
++
+++------------+----------+-----------------+------------+----------+---------------+
++| v4_invalid | v4_empty | v4_invalid_auto | v6_invalid | v6_empty | v6_empty_auto |
+++------------+----------+-----------------+------------+----------+---------------+
++|            |          |                 |            |          |               |
+++------------+----------+-----------------+------------+----------+---------------+
++
+ drop table ip_v4_data;
+ 
+ Affected Rows: 0
+```
+
+**File**: `tests/cases/standalone/common/function/ip.sql` (modified, +24/-0)
+```diff
+@@ -192,6 +192,30 @@ WHERE source_ip LIKE '%:%'
+ GROUP BY ipv6_to_cidr(source_ip, arrow_cast(48,'UInt8'))
+ ORDER BY total_bytes DESC;
+ 
++-- Subnet mask edge cases: 0 clears every bit, out-of-range and NULL masks yield NULL
++SELECT
++    ipv4_to_cidr('192.168.1.1', 0) AS v4_mask_0,
++    ipv4_to_cidr('192.168.1.1', 32) AS v4_mask_32,
++    ipv4_to_cidr('192.168.1.1', 33) AS v4_mask_33,
++    ipv4_to_cidr('192.168.1.1', 256) AS v4_mask_256,
++    ipv4_to_cidr('192.168.1.1', -1) AS v4_mask_neg,
++    ipv4_to_cidr('192.168.1.1', arrow_cast(NULL, 'UInt8')) AS v4_mask_null;
++
++SELECT
++    ipv6_to_cidr('2001:db8::1', arrow_cast(0, 'UInt8')) AS v6_mask_0,
++    ipv6_to_cidr('2001:db8::1', arrow_cast(128, 'UInt8')) AS v6_mask_128,
++    ipv6_to_cidr('2001:db8::1', arrow_cast(129, 'UInt8')) AS v6_mask_129,
++    ipv6_to_cidr('2001:db8::1', arrow_cast(NULL, 'UInt8')) AS v6_mask_null;
++
++-- Empty and invalid IP addresses yield NULL
++SELECT
++    ipv4_to_cidr('abc', 24) AS v4_invalid,
++    ipv4_to_cidr('', 24) AS v4_empty,
++    ipv4_to_cidr('abc') AS v4_invalid_auto,
++    ipv6_to_cidr('zzzz::ffff', arrow_cast(64, 'UInt8')) AS v6_invalid,
++    ipv6_to_cidr('', arrow_cast(64, 'UInt8')) AS v6_empty,
++    ipv6_to_cidr('') AS v6_empty_auto;
++
+ drop table ip_v4_data;
+ 
+ drop table ip_v6_data;
+```
+
+---
+
+### Incident Patch 3: `c63f9e42` (2026-12-01)
+**Commit Message**: fix(mito2): hand over WAL tails even when skip_wal is set (#10781)
+
+* fix(mito2): hand over WAL tails even when skip_wal is set
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* test(mito2): verify recovery across skip_wal changes during takeover
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+**File**: `src/mito2/AGENTS.md` (modified, +1/-1)
+```diff
+@@ -193,7 +193,7 @@ Tests live next to the code as `*_test.rs` (e.g. `src/mito2/src/engine/flush_tes
+   the worker holds a catchup or reload registration for the region (`is_catching_up_or_reloading`);
+   a follower opened after a close is not refused for its predecessor's catchup.
+   A takeover (no reported entry) is prepared by `prepare_takeovers` in `engine.rs` (manifest
+-  version, one heartbeat request, one WAL listing per source of a region that writes the WAL)
++  version, one heartbeat request, one WAL listing per source, even after ALTER enables skip_wal)
+   and waits for its candidate lease (`GrantedLeases::wait_for_candidate_lease`) before it
+   commits after that version.
+ - A leader that is writable, altering or editing replays its pending tails in one
+```
+
+**File**: `src/mito2/src/engine.rs` (modified, +14/-17)
+```diff
+@@ -1232,24 +1232,21 @@ impl EngineInner {
+             let region_id = region.region_id;
+             let result = async {
+                 let version = version?;
+-                let bound = if region.version().options.skip_wal {
+-                    None
+-                } else {
+-                    let bound = match bounds.get(&node_id) {
+-                        Some(bound) => bound.clone(),
+-                        None => {
+-                            let bound = self
+-                                .wal_raw_entry_reader()?
+-                                .list_upper_bound(node_id, region_id)
+-                                .await
+-                                .map_err(Arc::new);
+-                            bounds.insert(node_id, bound.clone());
+-                            bound
+-                        }
+-                    };
+-                    let bound = bound.context(ListNodeWalSnafu { region_id, node_id })?;
+-                    Some(bound.context(RemoteWalUnsupportedSnafu { region_id, node_id })?)
++                // Entries written before ALTER enabled skip_wal may still need replay.
++                let bound = match bounds.get(&node_id) {
++                    Some(bound) => bound.clone(),
++                    None => {
++                        let bound = self
++                            .wal_raw_entry_reader()?
++                            .list_upper_bound(node_id, region_id)
++                            .await
++                            .map_err(Arc::new);
++                        bounds.insert(node_id, bound.clone());
++                        bound
++                    }
+                 };
++                let bound = bound.context(ListNodeWalSnafu { region_id, node_id })?;
++                let bound = bound.context(RemoteWalUnsupportedSnafu { region_id, node_id })?;
+                 Ok(TakeoverPrepared {
+                     version,
+                     read_at,
+```
+
+**File**: `src/mito2/src/engine/region_hook.rs` (modified, +2/-3)
+```diff
+@@ -73,9 +73,8 @@
+ //!   The intermediate staging `RegionEdit` is staged in memory and does not
+ //!   fire the hook — its file list is included in the promote notification.
+ //! ³ Only under conditional manifest publication: the catchup commits a `RegionEdit` while the
+-//!   region is still a Follower. The edit is empty for a catchup that is not a handover and for a
+-//!   handover of a region that skips the WAL. A handover's edit records only this node's handoff
+-//!   floor if the manifest already covers the source's reported entry, and otherwise also the
++//!   region is still a Follower. A catchup that replays the WAL commits an empty edit. A handover
++//!   records this node's handoff floor. If the source bound exceeds its replay start, it also records the
+ //!   region's pending tails with the source's new tail appended, and the raised committed
+ //!   sequence.
+ //!
+```
+
+**File**: `src/mito2/src/engine/tail_replay_test.rs` (modified, +208/-109)
+```diff
+@@ -29,7 +29,7 @@ use common_error::ext::{BoxedError, ErrorExt};
+ use common_error::status_code::StatusCode;
+ use common_recordbatch::RecordBatches;
+ use common_wal::config::object_store::FIXED_DIRECTORY_GENERATION;
+-use common_wal::options::WAL_OPTIONS_KEY;
++use common_wal::options::{ObjectStoreWalOptions, WAL_OPTIONS_KEY, WalOptions};
+ use datatypes::arrow::array::Array;
+ use futures::FutureExt;
+ use log_store::ObjectStoreLogStore;
+@@ -63,7 +63,8 @@ use crate::engine::index_build_test::async_build_mode_config;
+ use crate::engine::listener::EventListener;
+ use crate::engine::object_store_wal_test::{
+     count_rows, count_ssts, create_leased_region_on, create_region, is_replaced,
+-    next_manifest_version, put_range, stored_entry_ids, wait_until, wal_config, wal_options,
++    next_manifest_version, open_request, put_range, stored_entry_ids, wait_until, wal_config,
++    wal_options,
+ };
+ use crate::engine::pending_tail_test::{add_field, commit_edit, set_pending_tails};
+ use crate::engine::region_hook::RegionHookRef;
+@@ -3321,32 +3322,165 @@ async fn test_catchup_of_region_with_rows_in_memtable(
+     assert_eq!(expected, count_rows(&region.engine, region.region_id).await);
+ }
+ 
+-/// A handover of a region that skips the WAL hands nothing over to the log store and commits an
+-/// empty edit: no handoff floor and no tail.
++/// Rows still in the source's WAL when ALTER enables skip_wal survive a migration.
++#[rstest]
++#[case::handover(UptoKind::Reported, 6)]
++#[case::takeover(UptoKind::Listed, 6)]
++#[case::start_only_takeover(UptoKind::Listed, 0)]
+ #[tokio::test]
+-async fn test_handover_of_region_that_skips_wal_commits_empty_edit() {
+-    let region = TestRegion::new("handover-skip-wal", true, None).await;
+-    region.flush_and_demote().await;
+-    region
+-        .engine
+-        .handle_request(region.region_id, set_skip_wal_request(true))
++async fn test_migration_replays_pre_alter_skip_wal_rows(
++    #[case] kind: UptoKind,
++    #[case] rows: usize,
++) {
++    let wal_store = ObjectStore::new(Memory::default()).unwrap();
++    let config = wal_config();
++    let open_wal = |node_id| {
++        ObjectStoreLogStore::try_new(
++            wal_store.clone(),
++            &config,
++            node_id,
++            FIXED_DIRECTORY_GENERATION,
++        )
++    };
++    let mut env = TestEnv::with_prefix("migration-pre-alter-rows")
++        .await
++        .with_node_id(NODE_ID);
++    let source = env
++        .create_engine_with_log_store(MitoConfig::default(), open_wal(NODE_ID).await.unwrap())
++        .await;
++    let id = RegionId::new(1, 1);
++    let (table_dir, schema, _) = create_leased_region_on(&source, id).await;
++    if rows > 0 {
++        put_range(&source, id, &schema, 0, rows).await;
++    }
++    source
++        .handle_request(id, set_skip_wal_request(true))
          .await
--        .expect("two-phase series scan should not deadlock");
-+        .expect("series scan should complete");
-         assert_eq!(7, rows);
+         .unwrap();
+-    let manifest = region.manifest().await;
+-    // A hand-off would fail.
+-    region.log_store.fail_creates();
++    let source_region = source.get_region(id).unwrap();
++    let last = source_region.version_control.current().last_entry_id;
++    assert_eq!(0, source_region.version().flushed_entry_id);
++    source.set_region_role(id, RegionRole::Follower).unwrap();
  
-         let explain = ScannerDisplay(scanner.as_ref()).to_string();
--        assert!(explain.contains("\"mode\":\"two_phase\""), "{explain}");
-+        assert!(explain.contains("\"mode\":\"legacy\""), "{explain}");
-     }
- 
-     #[tokio::test]
-     async fn test_raw_series_scan_uses_logical_metric_route_and_bound_metadata() {
-         let env = TestEnv::with_mito_config(
-             "test_logical_raw_series_scan",
--            MitoConfig {
--                experimental_series_scan_v2: true,
--                ..Default::default()
--            },
+-    region
+-        .catchup_from(region.entries[1] + 1, Some(REMOTE_NODE_ID))
++    let mut env = env.with_node_id(REMOTE_NODE_ID);
++    let listener = Arc::new(TailReplayListener::default());
++    listener.hold_from(1);
++    let dest = env
++        .create_engine_with_log_store_and_time(
 +            MitoConfig::default(),
-             EngineConfig::default(),
-         )
-         .await;
-@@ -968,34 +962,4 @@ mod test {
-         );
-         assert_eq!(last_markers, 2);
-     }
--
--    #[tokio::test]
--    async fn test_series_scan_v2_flag_disables_two_phase_mode() {
--        let env = TestEnv::with_mito_config(
--            "test_disable_two_phase_series_scan",
--            MitoConfig {
--                experimental_series_scan_v2: false,
--                ..Default::default()
--            },
--            EngineConfig::default(),
--        )
--        .await;
--        env.init_metric_region().await;
--
--        let data_region_id = utils::to_data_region_id(env.default_physical_region_id());
--        let scanner = env
--            .mito()
--            .handle_query(
--                data_region_id,
--                ScanRequest {
--                    distribution: Some(TimeSeriesDistribution::PerSeries),
--                    ..Default::default()
--                },
--            )
--            .await
--            .unwrap();
--
--        let explain = ScannerDisplay(scanner.as_ref()).to_string();
--        assert!(explain.contains("\"mode\":\"legacy\""), "{explain}");
++            open_wal(REMOTE_NODE_ID).await.unwrap(),
++            Arc::new(StdTimeProvider),
++            Some(listener.clone()),
++        )
++        .await;
++    dest.require_write_lease();
++    let mut open = open_request(table_dir.clone());
++    let dest_wal = WalOptions::ObjectStore(ObjectStoreWalOptions::new(remote_prefix()));
++    open.options.insert(
++        WAL_OPTIONS_KEY.to_string(),
++        serde_json::to_string(&dest_wal).unwrap(),
++    );
++    let options = open.options.clone();
++    open.skip_wal_replay = true;
++    dest.handle_request(id, RegionRequest::Open(open))
++        .await
++        .unwrap();
++    dest.handle_request(id, set_skip_wal_request(true))
+         .await
+         .unwrap();
+ 
+-    let caught_up = region.manifest().await;
+-    assert_eq!(manifest.manifest_version + 1, caught_up.manifest_version);
+-    assert!(caught_up.handoff_floors.is_empty());
+-    assert!(caught_up.pending_tails.is_empty());
+-    let mito_region = region.engine.get_region(region.region_id).unwrap();
+-    assert!(mito_region.is_writable());
++    let reported = kind == UptoKind::Reported;
++    let request = RegionCatchupRequest {
++        entry_id: reported.then_some(last),
++        source_node_id: Some(NODE_ID),
++        set_writable: true,
++        candidate_lease_id: (!reported).then_some(CANDIDATE_LEASE_ID),
++        ..Default::default()
++    };
++    let catchup = spawn_batch_catchup(&dest, vec![(id, request)]);
++    if !rep
+```
+
+**File**: `src/mito2/src/region/catchup.rs` (modified, +6/-21)
+```diff
+@@ -57,8 +57,8 @@ pub(crate) struct TakeoverPrepared {
+     /// When reading that version returned. Only a lease of a heartbeat sent later counts.
+     pub(crate) read_at: Instant,
+     /// The bound the listing of the source's WAL returned, at or above every entry in the listed
+-    /// objects; None for a region that skips the WAL, which is not listed.
+-    pub(crate) bound: Option<EntryId>,
++    /// objects.
++    pub(crate) bound: EntryId,
+     /// The candidate lease id of the migration's registration of the region.
+     pub(crate) candidate_lease_id: u64,
+ }
+@@ -149,32 +149,17 @@ pub(crate) fn takeover_source(request: &RegionCatchupRequest, region: &MitoRegio
+ /// Returns the receipt of the manifest hook and the committed edit, which the region's worker
+ /// applies to the region's version, in order with the edits of flushes and compactions.
+ ///
+-/// A region that skips the WAL commits an empty edit and returns no edit. Fails, before the log
+-/// store hands anything over, if the source has such entries and the request names no source, or
+-/// if the region has no sequences left for another handover.
++/// Fails before the log store handoff if there are entries to recover and the request names
++/// no source, or if the region has no sequences left for another handover.
+ pub(crate) async fn hand_over<S: LogStore>(
+     region: &MitoRegion,
+     wal: &Wal<S>,
+     node_id: Option<u64>,
+     source_node_id: Option<u64>,
+     upto: EntryId,
+     candidate: Option<CandidateLease<'_>>,
+-) -> Result<(PendingManifestHook, Option<RegionEdit>)> {
++) -> Result<(PendingManifestHook, RegionEdit)> {
+     let region_id = region.region_id;
+-    if region.version().options.skip_wal {
+-        if let Some(candidate) = &candidate {
+-            candidate.wait(region).await?;
+-        }
+-        let mut manager = region.manifest_ctx.manifest_manager.write().await;
+-        if let Some(candidate) = &candidate {
+-            candidate.check(region_id, &manager)?;
+-        }
+-        let pending = region
+-            .manifest_ctx
+-            .commit_catchup_locked(&mut manager, RegionEdit::default())
+-            .await?;
+-        return Ok((pending, None));
 -    }
+     let node_id = node_id.with_context(|| error::UnexpectedSnafu {
+         reason: format!("No node id to hand region {region_id} over to"),
+     })?;
+@@ -230,7 +215,7 @@ pub(crate) async fn hand_over<S: LogStore>(
+         .manifest_ctx
+         .commit_catchup_locked(&mut manager, edit.clone())
+         .await?;
+-    Ok((pending, Some(edit)))
++    Ok((pending, edit))
+ }
+ 
+ pub struct RegionCatchupTask<S> {
+```
+
+**File**: `src/mito2/src/request.rs` (modified, +2/-3)
+```diff
+@@ -1671,9 +1671,8 @@ pub(crate) struct CaughtUpAgain {
+ pub(crate) struct HandedOver {
+     /// The instance the catchup handed over.
+     pub(crate) region: MitoRegionRef,
+-    /// The committed edit, None for a region that skips the WAL, whose catchup committed an
+-    /// empty one.
+-    pub(crate) edit: Option<RegionEdit>,
++    /// The committed handover edit.
++    pub(crate) edit: RegionEdit,
+     /// Receives the result of the catchup.
+     pub(crate) sender: OptionOutputTx,
  }
 ```
 
+**File**: `src/mito2/src/worker/handle_alter.rs` (modified, +1/-3)
+```diff
+@@ -76,9 +76,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
+         // Followers only accept skip-WAL changes, which are in-memory option changes and must
+         // never enter the leader path that may flush memtables.
+         if let Some(skip_wal) = follower_skip_wal {
+-            // A catchup reads the region's skip_wal option outside the worker, when it decides
+-            // whether to hand the region's WAL over, and a reload reopens the region with the
+-            // options it read when it began.
++            // Catchup and reload may replace the region using options copied at the start.
+             if self.is_catching_up_or_reloading(&region) {
+                 warn!(
+                     "Region {region_id} is in a catchup or reload, refusing to change its options"
+```
+
+**File**: `src/mito2/src/worker/handle_catchup.rs` (modified, +10/-20)
+```diff
+@@ -104,7 +104,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
+             return;
+         };
+         let takeover = match takeover_source(&request, &region)
+-            .map(|_| check_takeover(&region, takeover))
++            .map(|_| check_takeover(region_id, takeover))
+             .transpose()
+         {
+             Ok(takeover) => takeover,
+@@ -133,7 +133,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
+         // its candidate lease arrives.
+         let conditional = request.set_writable && region.manifest_ctx.is_conditional_publication();
+         let handover = match (request.entry_id, takeover) {
+-            (_, Some(prepared)) => Some((prepared.bound.unwrap_or_default(), Some(prepared))),
++            (_, Some(prepared)) => Some((prepared.bound, Some(prepared))),
+             (Some(entry_id), None) if conditional => Some((entry_id, None)),
+             _ => None,
+         };
+@@ -499,11 +499,9 @@ impl<S: LogStore> RegionWorkerLoop<S> {
+             });
+             return;
+         }
+-        if let Some(edit) = edit {
+-            region
+-                .version_control
+-                .apply_edit(Some(edit), &[], region.file_purger.clone());
+-        }
++        region
++            .version_control
++            .apply_edit(Some(edit), &[], region.file_purger.clone());
+         // The region takes writes under the node lease until its next Leader grant.
+         self.node_lease.seed(&region.manifest_ctx.leader_deadline);
+         let promoted = region.manifest_ctx.promote_after_catchup(region_id);
+@@ -777,25 +775,17 @@ impl<S> RegionWorkerLoop<S> {
+     }
+ }
+ 
+-/// Returns what the engine prepared for the takeover of `region`. `None` means the engine prepared
++/// Returns what the engine prepared for the takeover of `region_id`. `None` means the engine prepared
+ /// nothing, as for a catchup sent to the worker directly, and fails with `InvalidRequest`;
+-/// `Some(Err(e))` fails with the error of the preparation. Fails retryably with `RegionBusy` if the
+-/// region's choice to skip the WAL changed since the preparation, as the takeover then listed the
+-/// source's WAL or not by mistake.
++/// `Some(Err(e))` fails with the error of the preparation.
+ fn check_takeover(
+-    region: &MitoRegion,
++    region_id: RegionId,
+     takeover: Option<Result<TakeoverPrepared>>,
+ ) -> Result<TakeoverPrepared> {
+-    let region_id = region.region_id;
+-    let prepared = takeover.with_context(|| error::InvalidRequestSnafu {
++    takeover.with_context(|| error::InvalidRequestSnafu {
+         region_id,
+         reason: "a takeover must be prepared by the engine",
+-    })??;
+-    ensure!(
+-        prepared.bound.is_none() == region.version().options.skip_wal,
+-        error::RegionBusySnafu { region_id }
+-    );
+-    Ok(prepared)
++    })?
+ }
+ 
+ /// What ends a successful catchup: it finalizes the leadership of a promoted region, ends the
+```
+
 #### Recent Merged Pull Requests:
-- **PR #10723** (closed): test(promql): isolate position counters per thread (@discord9)
-- **PR #10713** (2026-11-28): feat(mito2): show SST levels in verbose analyze output (@evenyag)
-- **PR #10710** (2026-11-27): fix(delete): route deletes using partition columns on value-partitioned tables (@zaidrain06)
-- **PR #10709** (2026-11-29): refactor(mito2): retire Parquet series and range indexes (@evenyag)
-- **PR #10707** (2026-11-27): fix(mito): defer field filters for last_non_null scans (@evenyag)
-- **PR #10704** (2026-11-27): refactor(promql): trim native PromQL comments and redundant tests (@killme2008)
+- **PR #10781** (2026-12-01): fix(mito2): hand over WAL tails even when skip_wal is set (@fengjiachun)
+- **PR #10780** (2026-12-01): refactor(promql): share the repeated checks of native tree validation (@killme2008)
+- **PR #10779** (2026-12-01): refactor(promql): build native runtime nodes through one tree builder (@killme2008)
+- **PR #10778** (2026-12-01): feat: update dashboard to v0.14.8 (@sunchanglong)
+- **PR #10773** (2026-12-01): refactor: extract shared sketch states (@WenyXu)
+- **PR #10770** (2026-12-01): feat(meta-srv): add follower migration hooks for the migrate RPC and datanode drain (@WenyXu)
 
 ---
 
@@ -2262,36 +2674,70 @@ Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mito2): retire Parquet series and range indexes
+## X. promql): pull native input while a dynamic scalar is pending
 
 **RULE**:
-When implementing operations in `config/config.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/promql/src/native/execute.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe4c603e`: mito2): retire Parquet series and range indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `029ecd8e`: promql): pull native input while a dynamic scalar is pending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/promql/src/native/execute.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
-| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
+use std::collections::{HashMap, HashSet, VecDeque};
+/// Every Arrow allocation (values and validity bitmaps) `series`' samples live in, once, with its
+/// bytes: full capacity plus one identity slot. A retained slice keeps its whole allocation
+/// resident, so it is billed in full.
+/// while remembered because the retained chunk keeps the allocation alive.
+fn sample_allocations(series: &Series) -> Vec<(usize, usize)> {
+    let mut allocations = Vec::new();
+                Some(DenseSamplesRef::Float(values)) => array_allocations(values, &mut allocations),
+                    array_allocations(histograms.indices(), &mut allocations)
+                    array_allocations(mixed.floats(), &mut allocations);
+                    array_allocations(mixed.histograms().indices(), &mut allocations);
+    allocations
+/// [`sample_allocations`] for a sample array's values and validity bitmap.
+fn array_allocations<T: ArrowPrimitiveType>(
+    allocations: &mut Vec<(usize, usize)>,
+    buffer_allocation(values.values().inner(), allocations);
+        buffer_allocation(nulls.buffer(), allocations);
+/// Adds the allocation `buffer` is a slice of to `allocations`, once.
+fn buffer_allocation(buffer: &Bu
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Under development; do not enable. Whether to enable series indexes.<br/>Indexes are stored on the local filesystem under `{data_home}/series_index`. |
-| `region_engine.mito.experimental_series_index_format` | String | `legacy` | Under development. Select legacy Parquet indexes or paired columnar series and samples. |
-| `region_engine.mito.experimental_series_index_max_size` | String | `5GiB` | Approximate size limit for local series and range index sidecars in open regions, shared across workers.<br/>Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation<br/>can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots<br/>retained by readers are not counted.<br/>Minimum: 1KiB. Takes effect on restart. |
-| `region_engine.mito.experimental_enable_range_index` | Bool | `false` | Whether to build and query range indexes when series indexes are enabled.<br/>Obsolete range-index metadata and files are still cleaned up when disabled. |
-| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (def
+use std::collections::{HashSet, VecDeque};
+/// The Arrow allocations (values and validity bitmaps) `series`' samples live in that neither
+/// `billed` nor this chunk has already listed, with their bytes: full capacity plus one identity
+/// slot each. A retained slice keeps its whole allocation resident, so it is billed in full, once.
+/// while remembered because the retained chunk keeps the allocation alive. The caller adds the
+/// returned identities to `billed` after retaining the chunk.
+pub(crate) fn unbilled_sample_buffers(
+    series: &Series,
+    billed: &HashSet<usize>,
+) -> (Vec<usize>, usize) {
+    let mut fresh: Vec<usize> = Vec::new();
+    let mut bytes = 0usize;
+                Some(DenseSamplesRef::Float(values)) => {
+                    unbilled_array_buffers(values, &mut fresh, billed, &mut bytes)
+                }
+                    unbilled_array_buffers(histograms.indices(), &mut fresh, billed, &mut bytes)
+                    unbilled_array_buffers(mixed.floats(), &mut fresh, billed, &mut bytes);
+                    unbilled_array_buffers(
+                        mixed.histograms().indices(),
+                        &mut fresh,
+                        billed,
+   
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe4c603e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `029ecd8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

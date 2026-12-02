@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "d78e6f77f1fe74d442379ab6bc9dd4ffb592c2e9203ac1a6a32d340a28988606",
-    "lastHarvestedAt": "2026-11-30T16:30:20.905Z",
+    "contentHash": "cda59675576f419b265d309b1bda638aa81cc69b1b7f67516b5525b8ad162a36",
+    "lastHarvestedAt": "2026-12-02T01:25:49.063Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "cafa744e",
+    "sourceVersion": "5e5b2166",
     "license": "Apache-2.0",
-    "contentHash": "b228897d092d1e415c26700b6e7d2196e91626b8c6e73b0df3c9cec4ba1b1797",
-    "lastHarvestedAt": "2026-11-30T16:49:15.037Z",
+    "contentHash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
+    "lastHarvestedAt": "2026-12-02T01:26:05.011Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {

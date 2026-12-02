@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T01:16:25.763Z",
-    "lastVerified": "2026-12-02T01:16:25.763Z",
+    "lastChecked": "2026-12-02T01:26:08.506Z",
+    "lastVerified": "2026-12-02T01:26:08.506Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T00:47:06.571Z",
+    "lastChecked": "2026-12-02T01:26:00.455Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T00:47:06.571Z"
+    "lastVerified": "2026-12-02T01:26:00.455Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -408,9 +408,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-01T20:54:04.020Z",
+    "lastChecked": "2026-12-02T01:25:55.466Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-01T20:54:04.020Z"
+    "lastVerified": "2026-12-02T01:25:55.466Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -5345,6 +5345,61 @@
     "contentHash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gotham-rs-gotham": {
+    "name": "gotham",
+    "officialUrl": "https://github.com/gotham-rs/gotham",
+    "lastChecked": "2026-12-02T01:25:45.504Z",
+    "revisionIdentifier": "53fe844b",
+    "lastVerified": "2026-12-02T01:25:45.504Z"
+  },
+  "hf-facebookai-xlm-roberta-base": {
+    "name": "FacebookAI/xlm-roberta-base",
+    "officialUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T01:25:48.297Z",
+    "lastVerified": "2026-12-02T01:25:48.297Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+    "contentHash": "cda59675576f419b265d309b1bda638aa81cc69b1b7f67516b5525b8ad162a36",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-ani-animeko": {
+    "name": "animeko",
+    "officialUrl": "https://github.com/open-ani/animeko",
+    "lastChecked": "2026-12-02T01:25:50.612Z",
+    "revisionIdentifier": "5bc9006b",
+    "lastVerified": "2026-12-02T01:25:50.612Z"
+  },
+  "architect-architect": {
+    "name": "architect",
+    "officialUrl": "https://github.com/architect/architect",
+    "lastChecked": "2026-12-02T01:25:53.000Z",
+    "revisionIdentifier": "9924cd0a",
+    "lastVerified": "2026-12-02T01:25:53.000Z"
+  },
+  "greptimeteam-greptimedb": {
+    "name": "GreptimeTeam/greptimedb",
+    "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T01:26:03.625Z",
+    "lastVerified": "2026-12-02T01:26:03.625Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

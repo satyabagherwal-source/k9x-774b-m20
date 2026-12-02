@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T01:16:22.322Z",
+  "last_updated": "2026-12-02T01:26:05.021Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1505,14 +1505,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
-      "content_hash": "d78e6f77f1fe74d442379ab6bc9dd4ffb592c2e9203ac1a6a32d340a28988606",
-      "verified_at": "2026-11-30T16:30:20.913Z",
+      "content_hash": "cda59675576f419b265d309b1bda638aa81cc69b1b7f67516b5525b8ad162a36",
+      "verified_at": "2026-12-02T01:25:49.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:30:20.913Z"
+      "last_updated": "2026-12-02T01:25:49.071Z"
     },
     "openai-community/gpt2": {
       "repository": "openai-community/gpt2",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "b228897d092d1e415c26700b6e7d2196e91626b8c6e73b0df3c9cec4ba1b1797",
-      "verified_at": "2026-11-30T16:49:15.045Z",
+      "content_hash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
+      "verified_at": "2026-12-02T01:26:05.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:49:15.045Z"
+      "last_updated": "2026-12-02T01:26:05.020Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
