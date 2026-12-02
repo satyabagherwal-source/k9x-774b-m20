@@ -15324,3 +15324,8 @@
 | `CYCLE-20261202-7CUU` | `2026-12-02T09:53:28.278Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11749` | Yes (`964577bb...`) |
 | `CYCLE-20261202-7CYY` | `2026-12-02T09:53:28.426Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`c3911f69...`) |
 | `CYCLE-20261202-7GPB` | `2026-12-02T09:53:33.263Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11750` | Yes (`07008f15...`) |
+| `CYCLE-20261202-N97P` | `2026-12-02T10:05:50.053Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11751` | Yes (`47dcd0ab...`) |
+| `CYCLE-20261202-NAPR` | `2026-12-02T10:05:51.999Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`3e550b94...`) |
+| `CYCLE-20261202-NEXX` | `2026-12-02T10:05:57.478Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11752` | Yes (`00e38012...`) |
+| `CYCLE-20261202-NHSP` | `2026-12-02T10:06:01.177Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11753` | Yes (`a3ee2820...`) |
+| `CYCLE-20261202-NIBP` | `2026-12-02T10:06:01.861Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11754` | Yes (`34d4bfce...`) |

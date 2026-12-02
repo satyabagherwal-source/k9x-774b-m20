@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T09:53:40.362Z",
+  "last_updated": "2026-12-02T10:06:08.092Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93730,6 +93730,72 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-336410-mirror-from-private-3631d4cc-.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-N9F3",
+      "directive_title": "[C++][Gandiva] Build the expression cache key from the expression tree",
+      "source_repo": "apache/arrow",
+      "source_commit": "fbf6c9f8",
+      "staged_file": "11_INBOX/candidate-directives/CD-N9F3-c-gandiva-build-the-expression-cache-key-from-the-expression-tree.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-NF55",
+      "directive_title": "treat a stop before Serve as a clean gRPC shutdown",
+      "source_repo": "authzed/spicedb",
+      "source_commit": "7ff826b7",
+      "staged_file": "11_INBOX/candidate-directives/CD-NF55-treat-a-stop-before-serve-as-a-clean-grpc-shutdown.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NI0T",
+      "directive_title": "build(deps): bump tornado from 6.5.10 to 6.6.1",
+      "source_repo": "mitmproxy/mitmproxy",
+      "source_commit": "a8e2fe53",
+      "staged_file": "11_INBOX/candidate-directives/CD-NI0T-build-deps-bump-tornado-from-6-5-10-to-6-6-1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NIJW",
+      "directive_title": "fix invalid centroids in rotated INT8 IVF training",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "82298e52",
+      "staged_file": "11_INBOX/candidate-directives/CD-NIJW-fix-invalid-centroids-in-rotated-int8-ivf-training.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NLKG",
+      "directive_title": "GH-55614: [C++][Gandiva] Build the expression cache key from the expression tree",
+      "source_repo": "apache-arrow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NLKG-gh-55614-c-gandiva-build-the-expression-cache-key-from-the-expression-tree.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-NN4R",
+      "directive_title": "cmd): treat a stop before Serve as a clean gRPC shutdown",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NN4R-cmd-treat-a-stop-before-serve-as-a-clean-grpc-shutdown.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T09:53:40.685Z",
+  "last_updated": "2026-12-02T10:06:08.310Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -9136,8 +9136,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "f749e2ab98e8b3b1ac0a1f40a7c30cdd2223f86edae4c6830eb9d3b639db2d3a",
-      "created_at": "2026-11-23T15:37:32.137Z"
+      "content_hash": "ab7eee0d6f6c72bccfe8e1de708d5365c73c0d400de1a0074bbdb87bd67fefe9",
+      "created_at": "2026-12-02T10:06:01.709Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -18122,8 +18122,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "175aa9f02ec250b0be28a8d2cb8f33f15ee338bd8d2d955b011cd3502fc692c6",
-      "created_at": "2026-12-01T00:15:08.087Z"
+      "content_hash": "172b74e19a0bf300232fc7abc32e354b36ada888c468156a12b64c5877bb4a3e",
+      "created_at": "2026-12-02T10:05:50.561Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -18140,8 +18140,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "6f660cb844d8db0d1e38dc39cc79da6bacf4bdf819e26381a1d9d1fbbb163fda",
-      "created_at": "2026-12-01T00:15:16.861Z"
+      "content_hash": "a09efa5c1159df7a4cb66c9be9b2588566f11e353e13296f06d04a35e722cdc0",
+      "created_at": "2026-12-02T10:06:06.295Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -25519,8 +25519,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "500d68fa5fc042958b96d3786f0067d6a39cadec2642acf47a92167ee92de259",
-      "created_at": "2026-12-01T14:06:23.435Z"
+      "content_hash": "38b84391c1662bcef139f73e4ab8f6f433bc024b66705b01b9ad77fadb9e6a0d",
+      "created_at": "2026-12-02T10:06:02.388Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -26056,8 +26056,8 @@
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "repository": "authzed/spicedb",
-      "content_hash": "30900896292d04a1908ea6a5b88c37f2ba0f1a41d470554268fc8fc09549a8fb",
-      "created_at": "2026-12-01T15:36:41.109Z"
+      "content_hash": "18182feec6387173292744f4e3baa3741a022af3104021cc87eaa99d0544b9c2",
+      "created_at": "2026-12-02T10:05:57.949Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-",
@@ -26092,8 +26092,8 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-learnings-technical-construction-intelligence-authzed-spicedb-le.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "ef53d38d09d138101023c869bacd5f0980d5d6c6a2786f64318115fb5873dde9",
-      "created_at": "2026-12-01T15:36:47.619Z"
+      "content_hash": "36d9021c7bd74034f04dbc67a84c2ac8801b3d568ab8f47f509b45e14bafe8a6",
+      "created_at": "2026-12-02T10:06:08.310Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants",
@@ -34658,8 +34658,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-research-knowledge-intelligence-liquidai-lfm2-5-.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "6302fb30cae18ab0ae40b1730e3420f43ca6949977723488f71814c416d24ef2",
-      "created_at": "2026-12-01T00:34:30.010Z"
+      "content_hash": "df6f2b1ed39878c50f1b0394d712712ff1a65286d76c6170af27a68ec2712cd6",
+      "created_at": "2026-12-02T10:05:52.260Z"
     },
     "DOM-D-B8ECD4B4": {
       "record_id": "DOM-D-B8ECD4B4",
@@ -34709,8 +34709,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-research-knowledge-intelligence-hf-liq.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "60965337ca4ba2bce58b55df414e5990db6fe786b2c0821cf0b6a060145b0b87",
-      "created_at": "2026-12-01T00:34:46.111Z"
+      "content_hash": "e60cb1e6937a684babac556315427f4ff242f6b3852848a4863dc61ad20fcd78",
+      "created_at": "2026-12-02T10:06:06.993Z"
     },
     "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants",

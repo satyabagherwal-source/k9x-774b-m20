@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T09:53:40.980Z",
+  "last_updated": "2026-12-02T10:06:08.526Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28981,
+  "total_items": 28990,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112605,10 +112605,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "04661852",
-      "content_hash": "f749e2ab98e8b3b1ac0a1f40a7c30cdd2223f86edae4c6830eb9d3b639db2d3a",
+      "source_version": "a8e2fe53",
+      "content_hash": "ab7eee0d6f6c72bccfe8e1de708d5365c73c0d400de1a0074bbdb87bd67fefe9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T15:37:32.137Z"
+      "persisted_at": "2026-12-02T10:06:01.709Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112629,10 +112629,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "04661852",
-      "content_hash": "3d92d8b75f1d2ecf5462621001e7acde81e6f05ffee53b2fdb96318185322542",
+      "source_version": "a8e2fe53",
+      "content_hash": "dd14df164a701de9c640cd9d8c8658ba2dc5255cf59f4e275175ff0cf1bb7c18",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T15:37:32.501Z"
+      "persisted_at": "2026-12-02T10:06:01.943Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -216291,10 +216291,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "5f63cc20",
-      "content_hash": "e1127b40bba11dfb78683b5f89c2b601a810ec4b399b4d6f8517fac24671a99d",
+      "source_version": "82298e52",
+      "content_hash": "59a83f0a15924e2300ee0b9945375870ab6a3b3d96a1c8b223170a01da11e922",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:06:23.731Z"
+      "persisted_at": "2026-12-02T10:06:02.606Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -226301,8 +226301,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "04661852",
-      "content_hash": "81aefc6307a53563056718ea3c6d239b5efdb560738d11dda8fe39c36e13d03b",
+      "source_version": "a8e2fe53",
+      "content_hash": "a3ee282038b42cb6440943998fe276968e76f646072513088b086a38d921447b",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -226325,6 +226325,11 @@
           "number": 10061,
           "title": "Update to aioquic 1.9.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11753,
+          "title": "build(deps): bump tornado from 6.5.10 to 6.6.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226332,7 +226337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T15:37:31.427Z",
+      "verified_at": "2026-12-02T10:06:00.892Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227690,8 +227695,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "7e8b190d",
-      "content_hash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
+      "source_version": "7ff826b7",
+      "content_hash": "00e380125c7338f672ceb4e20cb16a556e4685f0b3e9752844cdcd187431c881",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -227759,6 +227764,11 @@
           "number": 11601,
           "title": "deflake TestGenerateVariantWithMutationKindWeight",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11752,
+          "title": "treat a stop before Serve as a clean gRPC shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227766,7 +227776,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:36:40.076Z",
+      "verified_at": "2026-12-02T10:05:57.219Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227884,10 +227894,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "7e8b190d",
-      "content_hash": "a349bf771d79a02c9fd7597cb7aebdfe79c458a0e48d39c5b9ead2afa630ae74",
+      "source_version": "7ff826b7",
+      "content_hash": "2cbf0c1456f1899afd46c79b31373153015c1e771edf34eb6d998d630b0040ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:36:41.409Z"
+      "persisted_at": "2026-12-02T10:05:58.160Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -239456,8 +239466,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "bda07c46",
-      "content_hash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
+      "source_version": "fbf6c9f8",
+      "content_hash": "47dcd0ab9038741c1243c79d8230e897bc527e5b15884ce4ad58d953f9286c1c",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -239525,6 +239535,11 @@
           "number": 11470,
           "title": "[CI][C++]  Workaround absl::Mutex ABI incompatibility by making sure t",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11751,
+          "title": "[C++][Gandiva] Build the expression cache key from the expression tree",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239532,7 +239547,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:15:07.335Z",
+      "verified_at": "2026-12-02T10:05:49.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239574,10 +239589,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "bda07c46",
-      "content_hash": "175aa9f02ec250b0be28a8d2cb8f33f15ee338bd8d2d955b011cd3502fc692c6",
+      "source_version": "fbf6c9f8",
+      "content_hash": "172b74e19a0bf300232fc7abc32e354b36ada888c468156a12b64c5877bb4a3e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T00:15:08.087Z"
+      "persisted_at": "2026-12-02T10:05:50.561Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -239586,10 +239601,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "bda07c46",
-      "content_hash": "db77de0f95c09339d7d07aa857da2bf495eb0299e7bcfb54d3dcf812652081dc",
+      "source_version": "fbf6c9f8",
+      "content_hash": "88ebd3df3b4be8a99d4acec4b2d204f5a97d203988499cbaf87f8d2ec934887e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:15:08.300Z"
+      "persisted_at": "2026-12-02T10:05:50.774Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -239759,9 +239774,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f660cb844d8db0d1e38dc39cc79da6bacf4bdf819e26381a1d9d1fbbb163fda",
+      "content_hash": "a09efa5c1159df7a4cb66c9be9b2588566f11e353e13296f06d04a35e722cdc0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T00:15:16.861Z"
+      "persisted_at": "2026-12-02T10:06:06.295Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -239771,9 +239786,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "50d7503c2ccb7e8f93e8a38128da609d468502942b8b7015db1dc282298d5c3f",
+      "content_hash": "db4fde0e3de1e13a2dbeebb06bdf6eb1edf7113d302887045daaa5de1228f548",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:15:17.067Z"
+      "persisted_at": "2026-12-02T10:06:06.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -247846,7 +247861,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "187362a7c81dab04e1ec9885114c592ee6315c894906dd1ec7491e2a33543e63",
+      "content_hash": "3e550b94d98769154373cb49200e596d946f331adbc88587e97ba6e3bcf495c6",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "promoted_rules": [
@@ -247866,7 +247881,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:34:29.467Z",
+      "verified_at": "2026-12-02T10:05:51.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268309,10 +268324,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "5f63cc20",
-      "content_hash": "500d68fa5fc042958b96d3786f0067d6a39cadec2642acf47a92167ee92de259",
+      "source_version": "82298e52",
+      "content_hash": "38b84391c1662bcef139f73e4ab8f6f433bc024b66705b01b9ad77fadb9e6a0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:06:23.435Z"
+      "persisted_at": "2026-12-02T10:06:02.388Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -271807,10 +271822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "7e8b190d",
-      "content_hash": "30900896292d04a1908ea6a5b88c37f2ba0f1a41d470554268fc8fc09549a8fb",
+      "source_version": "7ff826b7",
+      "content_hash": "18182feec6387173292744f4e3baa3741a022af3104021cc87eaa99d0544b9c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:36:41.109Z"
+      "persisted_at": "2026-12-02T10:05:57.949Z"
     },
     "rule-8822": {
       "learning_id": "rule-8822",
@@ -271921,9 +271936,9 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef53d38d09d138101023c869bacd5f0980d5d6c6a2786f64318115fb5873dde9",
+      "content_hash": "36d9021c7bd74034f04dbc67a84c2ac8801b3d568ab8f47f509b45e14bafe8a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:36:47.619Z"
+      "persisted_at": "2026-12-02T10:06:08.310Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-authzed-spicedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-authzed-spicedb-learnings",
@@ -271933,9 +271948,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3eace2c768ef73811195ba3aa556f4e4e4acb7f4e365925a4bd5b10d4a4fa96f",
+      "content_hash": "ce2d152fa8957b1e21f4d599f658c54ca0fe1446a000492dfa8e5eaa2616a73b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:36:47.933Z"
+      "persisted_at": "2026-12-02T10:06:08.526Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -306385,9 +306400,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "6302fb30cae18ab0ae40b1730e3420f43ca6949977723488f71814c416d24ef2",
+      "content_hash": "df6f2b1ed39878c50f1b0394d712712ff1a65286d76c6170af27a68ec2712cd6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T00:34:30.010Z"
+      "persisted_at": "2026-12-02T10:05:52.260Z"
     },
     "rule-9406": {
       "learning_id": "rule-9406",
@@ -306461,9 +306476,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "60965337ca4ba2bce58b55df414e5990db6fe786b2c0821cf0b6a060145b0b87",
+      "content_hash": "e60cb1e6937a684babac556315427f4ff242f6b3852848a4863dc61ad20fcd78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T00:34:46.111Z"
+      "persisted_at": "2026-12-02T10:06:06.993Z"
     },
     "rule-9408": {
       "learning_id": "rule-9408",
@@ -400305,6 +400320,120 @@
       "content_hash": "49ba0c0622a4f0bdd88f1e83d5851804114448fde9710f61b918f36c79729d6e",
       "domain_letter": "D",
       "persisted_at": "2026-12-02T09:53:40.362Z"
+    },
+    "rule-11751": {
+      "learning_id": "rule-11751",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11751,
+      "title": "[C++][Gandiva] Build the expression cache key from the expression tree",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "fbf6c9f8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T10:05:49.787Z"
+    },
+    "candidate_directive-c-gandiva-build-the-expression-cache-key-from-the-expression-tree": {
+      "item_id": "candidate_directive-c-gandiva-build-the-expression-cache-key-from-the-expression-tree",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N9F3-c-gandiva-build-the-expression-cache-key-from-the-expression-tree.md",
+      "title": "[C++][Gandiva] Build the expression cache key from the expression tree",
+      "repository": "apache/arrow",
+      "source_version": "fbf6c9f8",
+      "content_hash": "771ce7ec90778a1f2cd7dd8760c593fff007def0b47c590128d79536881338c2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T10:05:50.323Z"
+    },
+    "rule-11752": {
+      "learning_id": "rule-11752",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11752,
+      "title": "treat a stop before Serve as a clean gRPC shutdown",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "7ff826b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T10:05:57.219Z"
+    },
+    "candidate_directive-treat-a-stop-before-serve-as-a-clean-grpc-shutdown": {
+      "item_id": "candidate_directive-treat-a-stop-before-serve-as-a-clean-grpc-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NF55-treat-a-stop-before-serve-as-a-clean-grpc-shutdown.md",
+      "title": "treat a stop before Serve as a clean gRPC shutdown",
+      "repository": "authzed/spicedb",
+      "source_version": "7ff826b7",
+      "content_hash": "7ceab82baba08b76fc551019251bf0056a72c31180e75cbe2950fc41972086fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T10:05:57.738Z"
+    },
+    "rule-11753": {
+      "learning_id": "rule-11753",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11753,
+      "title": "build(deps): bump tornado from 6.5.10 to 6.6.1",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "a8e2fe53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T10:06:00.892Z"
+    },
+    "candidate_directive-build-deps-bump-tornado-from-6-5-10-to-6-6-1": {
+      "item_id": "candidate_directive-build-deps-bump-tornado-from-6-5-10-to-6-6-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NI0T-build-deps-bump-tornado-from-6-5-10-to-6-6-1.md",
+      "title": "build(deps): bump tornado from 6.5.10 to 6.6.1",
+      "repository": "mitmproxy/mitmproxy",
+      "source_version": "a8e2fe53",
+      "content_hash": "104c7ddf3bd4ee8e8b2c496711277067f44bd0833bf40d6085b9b5038e975c54",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T10:06:01.470Z"
+    },
+    "candidate_directive-fix-invalid-centroids-in-rotated-int8-ivf-training": {
+      "item_id": "candidate_directive-fix-invalid-centroids-in-rotated-int8-ivf-training",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NIJW-fix-invalid-centroids-in-rotated-int8-ivf-training.md",
+      "title": "fix invalid centroids in rotated INT8 IVF training",
+      "repository": "alibaba/zvec",
+      "source_version": "82298e52",
+      "content_hash": "4777c5259c1c44b62ccd4ce60db5494df3dfa9839cb7dc34c9b6def41b0981ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T10:06:02.160Z"
+    },
+    "candidate_directive-gh-55614-c-gandiva-build-the-expression-cache-key-from-the-expression-tree": {
+      "item_id": "candidate_directive-gh-55614-c-gandiva-build-the-expression-cache-key-from-the-expression-tree",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NLKG-gh-55614-c-gandiva-build-the-expression-cache-key-from-the-expression-tree.md",
+      "title": "GH-55614: [C++][Gandiva] Build the expression cache key from the expression tree",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d08f52c21136fd7d0a7d259b8ca387cd5d2d3aa6ec283992694362c56506438",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T10:06:06.068Z"
+    },
+    "candidate_directive-cmd-treat-a-stop-before-serve-as-a-clean-grpc-shutdown": {
+      "item_id": "candidate_directive-cmd-treat-a-stop-before-serve-as-a-clean-grpc-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NN4R-cmd-treat-a-stop-before-serve-as-a-clean-grpc-shutdown.md",
+      "title": "cmd): treat a stop before Serve as a clean gRPC shutdown",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "916340c402b4dc6e3d6347664335f9152a58730d20621cc39f520a302e4e0094",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T10:06:08.092Z"
     }
   },
   "ai-builder-brain": {

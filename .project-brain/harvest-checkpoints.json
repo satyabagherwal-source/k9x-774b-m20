@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T09:53:33.280Z",
+  "last_updated": "2026-12-02T10:06:01.875Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2361,14 +2361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-      "content_hash": "187362a7c81dab04e1ec9885114c592ee6315c894906dd1ec7491e2a33543e63",
-      "verified_at": "2026-12-01T00:34:29.769Z",
+      "content_hash": "3e550b94d98769154373cb49200e596d946f331adbc88587e97ba6e3bcf495c6",
+      "verified_at": "2026-12-02T10:05:52.011Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:34:29.769Z"
+      "last_updated": "2026-12-02T10:05:52.011Z"
     },
     "amplifthq/openmeld": {
       "repository": "amplifthq/openmeld",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
-      "verified_at": "2026-12-01T15:36:40.451Z",
+      "content_hash": "00e380125c7338f672ceb4e20cb16a556e4685f0b3e9752844cdcd187431c881",
+      "verified_at": "2026-12-02T10:05:57.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:36:40.451Z"
+      "last_updated": "2026-12-02T10:05:57.491Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "81aefc6307a53563056718ea3c6d239b5efdb560738d11dda8fe39c36e13d03b",
-      "verified_at": "2026-11-23T15:37:31.691Z",
+      "content_hash": "a3ee282038b42cb6440943998fe276968e76f646072513088b086a38d921447b",
+      "verified_at": "2026-12-02T10:06:01.191Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T15:37:31.691Z"
+      "last_updated": "2026-12-02T10:06:01.191Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "753a635f23f7082501981e379dd81f71d21ae41b3b96222f9816a8f6e6b452a4",
-      "verified_at": "2026-12-01T14:06:22.730Z",
+      "content_hash": "34d4bfce40829418d26d5ff95c56f3b706ebd25164ae14ac3207d646cfba92da",
+      "verified_at": "2026-12-02T10:06:01.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:06:22.730Z"
+      "last_updated": "2026-12-02T10:06:01.874Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
-      "verified_at": "2026-12-01T00:15:07.612Z",
+      "content_hash": "47dcd0ab9038741c1243c79d8230e897bc527e5b15884ce4ad58d953f9286c1c",
+      "verified_at": "2026-12-02T10:05:50.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:15:07.612Z"
+      "last_updated": "2026-12-02T10:05:50.066Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",

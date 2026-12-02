@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "187362a7c81dab04e1ec9885114c592ee6315c894906dd1ec7491e2a33543e63",
-    "lastHarvestedAt": "2026-12-01T00:34:29.761Z",
+    "contentHash": "3e550b94d98769154373cb49200e596d946f331adbc88587e97ba6e3bcf495c6",
+    "lastHarvestedAt": "2026-12-02T10:05:52.004Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "7e8b190d",
+    "sourceVersion": "7ff826b7",
     "license": "Apache-2.0",
-    "contentHash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
-    "lastHarvestedAt": "2026-12-01T15:36:40.440Z",
+    "contentHash": "00e380125c7338f672ceb4e20cb16a556e4685f0b3e9752844cdcd187431c881",
+    "lastHarvestedAt": "2026-12-02T10:05:57.483Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "04661852",
+    "sourceVersion": "a8e2fe53",
     "license": "MIT",
-    "contentHash": "81aefc6307a53563056718ea3c6d239b5efdb560738d11dda8fe39c36e13d03b",
-    "lastHarvestedAt": "2026-11-23T15:37:31.682Z",
+    "contentHash": "a3ee282038b42cb6440943998fe276968e76f646072513088b086a38d921447b",
+    "lastHarvestedAt": "2026-12-02T10:06:01.183Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "5f63cc20",
+    "sourceVersion": "82298e52",
     "license": "Apache-2.0",
-    "contentHash": "753a635f23f7082501981e379dd81f71d21ae41b3b96222f9816a8f6e6b452a4",
-    "lastHarvestedAt": "2026-12-01T14:06:22.720Z",
+    "contentHash": "34d4bfce40829418d26d5ff95c56f3b706ebd25164ae14ac3207d646cfba92da",
+    "lastHarvestedAt": "2026-12-02T10:06:01.866Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "bda07c46",
+    "sourceVersion": "fbf6c9f8",
     "license": "Apache-2.0",
-    "contentHash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
-    "lastHarvestedAt": "2026-12-01T00:15:07.604Z",
+    "contentHash": "47dcd0ab9038741c1243c79d8230e897bc527e5b15884ce4ad58d953f9286c1c",
+    "lastHarvestedAt": "2026-12-02T10:05:50.058Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

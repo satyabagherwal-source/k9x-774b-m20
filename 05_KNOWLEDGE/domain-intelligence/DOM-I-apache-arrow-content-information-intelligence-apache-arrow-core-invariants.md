@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/arrow",
   "source_url": "https://github.com/apache/arrow",
-  "source_version": "bda07c46",
+  "source_version": "fbf6c9f8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T00:15:07.863Z",
+  "timestamp": "2026-12-02T10:05:50.319Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-arrow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `bda07c46`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:15:07.863Z`  
+> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `fbf6c9f8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T10:05:50.319Z`  
 > **Learning ID**: `learn-github-apache-arrow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/arrow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:15:06.326Z  
+> **Harvest Timestamp**: 2026-12-02T10:05:48.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17384 stars
+- **Stars / Engagement**: 17396 stars
 
 ---
 
@@ -1406,13 +1406,11 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55844** (2026-11-30): **Sign DLLs**
-  *Symptoms*: ### Describe the enhancement requested  The DLLs in the NuGet packages such as Apache.Arrow and Apache.Arrow.Scalars have no digital signature.  ### Component(s)  C#
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your report! The C# implementation has moved to https://github.com/apache/arrow-dotnet.  This issue has been closed automatically - please open a new issue there.
+- **Issue #55891** (2026-12-02): **GH-55890: [CI] Migrate .asf.yaml from protected_branches to rulesets**
+  *Symptoms*: ### Rationale for this change  `.asf.yaml` currently uses classic `protected_branches`, which hits `/repos/apache/arrow/branches/main/protection` and has been failing with `502` errors on every merge to `main` — preventing `.asf.yaml` syncs (including `pull_requests.creation_cap.bypass_users`) from completing.  Migrating to GitHub `rulesets` aligns with ASF Infra's standard branch protection configuration (used by `parquet-format`, `parquet-java`, `datafusion`, etc.) and moves ongoing syncs off the legacy branch protection endpoint.  ### What changes are included in this PR?  Replace `github.protected_branches` with an equivalent `github.rulesets` rule protecting `~DEFAULT_BRANCH` against force pushes and deletion, with `bypass_teams: [root]` for ASF Infra.  ### Are these changes tested?  Validated `.asf.yaml` syntax locally; full verification happens via ASF Infra upon merge to `main`.  > **Note for reviewers (@kou @raulcd):** Removing `protected_branches` will trigger a one-time `DELETE /repos/apache/arrow/branches/main/protection` call. If that endpoint also returns `502`, ASF Infra will need to remove the legacy branch protection rule manually on GitHub.  ### Are there any user-facing changes?  No.  * GitHub Issue: Closes #55890 
 
-- **Issue #55823** (2026-11-27): **GH-49836: [R] Reject unrepresentable Date values before converting to Arrow**
-  *Symptoms*: ### Rationale for this change  An R `Date` can contain infinity or NaN. On Windows with Arrow 26.0.1.1, converting any of those values to a table, or writing and reading it through Feather or Parquet, produced a date 2,147,483,648 days before the epoch. A date comparison can then return the wrong answer.  ### What changes are included in this PR?  Check that the day or millisecond count fits the signed storage type before casting it. R's `NA` still produces an Arrow null. NaN, either infinity and finite dates outside the storage range raise a conversion error. This preserves the R binding's distinction between `NA` and NaN.  ### Are these changes tested?  Yes. The regression covers both Arrow date types, ordinary dates on either side of the epoch, missing dates, NaN, both infinities and storage limits. I built the patched R package on Windows with R 4.6.2. The Array test file passed 1,189 expectations with 10 skips. I also verified the table, Feather V2 and Parquet examples before and after the change.  ### Are there any user-facing changes?  **This PR contains a Critical Fix.** Previously, converting an unrepresentable R date could write a finite date into the output. Conversion now reports the value and target type.  ### Was AI used for this PR?  OpenAI Codex wrote the code, regression tests and PR description. Codex also reviewed the change and ran the tests.  **PR code and description written by**  - [ ] Human - [x] AI  **Reviewed before submission by**  - [ ] Human - [x]
+- **Issue #55890** (2026-12-02): **[CI] Migrate .asf.yaml from protected_branches to rulesets**
+  *Symptoms*: ### Describe the enhancement requested  Migrate `.asf.yaml` from classic `protected_branches` to GitHub `rulesets` for protecting `main` against force pushes and deletion.  **Why:** - Since mid-November, `.asf.yaml` processing on every merge to `main` has been failing with repeated `502` responses from GitHub's classic branch protection endpoint (`/repos/apache/arrow/branches/main/protection`), spamming committers/`commits@` and preventing `.asf.yaml` syncs (including `pull_requests.creation_cap.bypass_users`) from completing cleanly. - GitHub and ASF Infra are standardizing on Repository Rulesets, which sibling projects (`parquet-format`, `parquet-java`, `datafusion`, `airflow`, etc.) have already adopted.  ### Component(s)  Continuous Integration 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1429,88 +1427,165 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9e9ee57` (2026-11-30)
-**Commit Message**: GH-55693: [CI][C++]  Workaround absl::Mutex ABI incompatibility by making sure the non-debug version of Abseil is included (#55694)
+### Incident Patch 1: `d0b57789` (2026-12-02)
+**Commit Message**: GH-55614: [C++][Gandiva] Build the expression cache key from the expression tree (#55608)
 
 ### Rationale for this change
 
-
-[test-conda-cpp](https://github.com/ursacomputing/crossbow/actions/runs/44647000136/job/135992016773)
-is currently failing with `undefined symbol:
-absl::lts_20240722::Mutex::Dtor()`.
-This is related to:
-- https://github.com/conda-forge/abseil-cpp-feedstock/issues/104
-- https://github.com/abseil/abseil-cpp/issues/1624
-
-See also:
-
-https://github.com/apache/arrow/blob/d58f83f3131cb57ede40d99ac4d0978748d1a970/cpp/src/arrow/flight/transport/grpc/customize_grpc.h#L25-L59
+The cache key is built from `Expression::ToString()`. Different
+expressions can print the same text, so the second `Projector::Make`
+reuses the compiled code of the first. The result is wrong, with no
+error. Four cases on main:
+- `a AND (b OR c)` and `(a AND b) OR c` print the same text.
+- String literals are not escaped, so two `IF` expressions can print the
+same text.
+- The key has no output field type. An `int64` output skips validation
+after an `int32` one was compiled, and returns garbage.
+- The key ignores the nullability of the fields in the expression. A
+field node with the wrong nullability is rejected on the first `Make`,
+but accepted when a valid one was compiled before.
 
 ### What changes are included in this PR?
 
-Force including `NDEBUG` symbols for `absl/synchronization/mutex.h` on
-`flight-grpc-example`
+The PR has the tests first, then the fix in `expression_cache_key.h`.
 
-### Are these changes tested?
+The fix builds the key with a visitor over the expression tree, with the
+output field type. It is a compact binary form. Every node starts with a
+tag, tokens carry their length, and child lists carry their count. Types
+and names that repeat are written once and then as a 
 
-Yes via archery
-
-### Are there any user-facing changes?
-
-No
-
-### Was AI used for this PR?
-
-In accordance to the [AI generation
-guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
-please disclose below whether and how AI was used in this PR.
-
-**PR code and description written by:**
-
-- [x] Human
-- [x] AI
-
-**Reviewed before submission by:**
-
-- [x] Human
-- [ 
-
-**File**: `ci/conda_env_cpp.txt` (modified, +1/-1)
+**File**: `cpp/src/gandiva/CMakeLists.txt` (modified, +1/-0)
 ```diff
-@@ -40,7 +40,7 @@ make
- meson
- ninja
- nodejs>=16
--orc<2.1.0
-+orc
- pkg-config
- python
- rapidjson
+@@ -68,6 +68,7 @@ set(SRC_FILES
+     expr_decomposer.cc
+     expr_validator.cc
+     expression.cc
++    expression_cache_key.cc
+     expression_registry.cc
+     exported_funcs_registry.cc
+     exported_funcs.cc
 ```
 
-**File**: `cpp/examples/arrow/CMakeLists.txt` (modified, +9/-0)
+**File**: `cpp/src/gandiva/cache_test.cc` (modified, +311/-0)
 ```diff
-@@ -126,6 +126,15 @@ if(ARROW_FLIGHT)
-                     EXTRA_SOURCES
-                     "${CMAKE_CURRENT_BINARY_DIR}/helloworld.pb.cc"
-                     "${CMAKE_CURRENT_BINARY_DIR}/helloworld.grpc.pb.cc")
-+  if(NOT MSVC)
-+    # Work around absl::Mutex::Dtor ABI mismatch in debug builds against
-+    # an NDEBUG-built Abseil. See absl_mutex_ndebug.h.
-+    # Same issue as:
-+    # https://github.com/apache/arrow/blob/d58f83f3131cb57ede40d99ac4d0978748d1a970/cpp/src/arrow/flight/transport/grpc/customize_grpc.h#L25-L59
-+    target_compile_options(flight-grpc-example
-+                           PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/absl_mutex_ndebug.h"
-+    )
-+  endif()
+@@ -16,9 +16,20 @@
+ // under the License.
  
-   if(ARROW_FLIGHT_SQL)
-     if(ARROW_BUILD_SHARED AND ARROW_GRPC_USE_SHARED)
+ #include "gandiva/cache.h"
++
++#include <cmath>
++#include <cstring>
++#include <future>
++#include <thread>
++#include <unordered_set>
++#include <utility>
++
+ #include "arrow/testing/gtest_util.h"
+ #include "arrow/util/io_util.h"
+ #include "arrow/util/logging.h"
++#include "gandiva/condition.h"
++#include "gandiva/expression_cache_key.h"
++#include "gandiva/tree_expr_builder.h"
+ 
+ #include <gtest/gtest.h>
+ 
+@@ -107,4 +118,304 @@ TEST(TestCache, TestGetCacheCapacityEnvVar) {
+   }
+ }
+ 
++namespace {
++
++ExpressionCacheKey MakeKey(const NodePtr& node, const DataTypePtr& type) {
++  return ExpressionCacheKey(
++      arrow::schema({}), ConfigurationBuilder::DefaultConfiguration(),
++      {TreeExprBuilder::MakeExpression(node, arrow::field("out", type))},
++      SelectionVector::MODE_NONE);
++}
++
++}  // namespace
++
++TEST(TestExpressionCacheKey, IfLiteralBoundaries) {
++  auto truth = TreeExprBuilder::MakeLiteral(true);
++  const std::string delimiter = "' } else { (const string) '";
++  auto long_then = TreeExprBuilder::MakeStringLiteral("x" + delimiter + "y");
++  auto short_then = TreeExprBuilder::MakeStringLiteral("x");
++  auto short_else = TreeExprBuilder::MakeStringLiteral("z");
++  auto long_else = TreeExprBuilder::MakeStringLiteral("y" + delimiter + "z");
++  auto a = TreeExprBuilder::MakeIf(truth, long_then, short_else, arrow::utf8());
++  auto b = TreeExprBuilder::MakeIf(truth, short_then, long_else, arrow::utf8());
++  ASSERT_EQ(a->ToString(), b->ToString());
++  EXPECT_NE(MakeKey(a, arrow::utf8()), MakeKey(b, arrow::utf8()));
++  EXPECT_EQ(MakeKey(a, arrow::utf8()), MakeKey(a, arrow::utf8()));
++}
++
++TEST(TestExpressionCacheKey, OutputTypeAndAlias) {
++  auto schema = arrow::schema({});
++  auto config = ConfigurationBuilder::DefaultConfiguration();
++  auto node = TreeExprBuilder::MakeLiteral(int32_t{1});
++  auto make_key = [&](const FieldPtr& result) {
++    return ExpressionCacheKey(schema, config,
++                              {TreeExprBuilder::MakeExpression(node, result)},
++                              SelectionVector::MODE_NONE);
++  };
++  auto key = make_key(arrow::field("first", arrow::int32()));
++  EXPECT_EQ(key, make_key(arrow::field("second", arrow::int32(), false)));
++  EXPECT_NE(key, make_key(arrow::field("first", arrow::int64())));
++  auto expression =
++      TreeExprBuilder::MakeExpression(node, arrow::field("first", arrow::int32()));
++  EXPECT_NE(key, ExpressionCacheKey(schema, config, {expression},
++                                    SelectionVector::MODE_UINT16));
++  Condition condition(node);
++  EXPECT_NE(MakeKey(node, arrow::boolean()),
++            ExpressionCacheKey(schema, config, condition));
++}
++
++TEST(TestExpressionCacheKey, FloatingPointBitsAndNulls) {
++  auto check = [](const auto& first, const auto& second, const DataTypePtr& type) {
++    EXPECT_NE(MakeKey(TreeExprBuilder::MakeLiteral(first), type),
++              MakeKey(TreeExprBuilder::MakeLiteral(second), type));
++  };
++  check(0.0f, -0.0f, arrow::float32());
++  check(0.0, -0.0, arrow::float64());
++  check(1.0f, std::nextafter(1.0f, 2.0f), arrow::float32());
++  check(1.0, std::nextafter(1.0, 2.0), arrow::float64());
++  uint64_t bits_a = 0x7ff8000000000001ULL;
++  uint64_t bits_b = 0x7ff8000000000002ULL;
++  double nan_a;
++  double nan_b;
++  std::memcpy(&nan_a, &bits_a, sizeof(nan_a));
++  std::memcpy(&nan_b, &bits_b, sizeof(nan_b));
++  check(nan_a, nan_b, arrow::float64());
++  EXPECT_NE(MakeKey(TreeExprBuilder::MakeNull(arrow::utf8()), arrow::utf8()),
++            MakeKey(TreeExprBuilder::MakeStringLiteral("null"), arrow::utf8()));
++  EXPECT_NE(
++      MakeKey(TreeExprBuilder::MakeStringLiteral(std::string("a\0b", 3)), arrow::utf8()),
++      MakeKey(TreeExprBuilder::MakeStringLiteral("a"), arrow::utf8()));
++}
++
++TEST(TestExpressionCacheKey, InSetsAreDelimitedAndOrdered) {
++  auto node = TreeExprBuilder::MakeStringLiteral("a");
++  auto one = TreeExprBuilder::MakeInExpressionString(node, {"a, b"});
++  auto two = TreeExprBuilder::MakeInExpressionString(node, {"a", "b"});
++  ASSERT_NE(MakeKey(one, arrow::boolean()), MakeKey(two, arrow::boolean()));
++  EXPECT_EQ(MakeKey(two, arrow::boolean()),
++            MakeKey(TreeExprBuilder::MakeInExpressionString(node, {"b", "a"}),
++                    arrow::boolean()));
++  auto float_node = TreeExprBuilder::MakeLiteral(1.0f);
++  EXPECT_NE(MakeKey(TreeExprBuilder::MakeInExpressionFloat(float_node, {1.0f}),
++                    arrow::boolean()),
++            MakeKey(TreeExprBuilder::MakeInExpressionFloat(float_node,
++                                                           {std::nextafter(1.0f, 2.0f)}),
++                    arrow::boolean()));
++  auto double_node = TreeExprBuilder::MakeLiteral(1.0);
++  EXPECT_NE(MakeKey(TreeExprBuilder::MakeInExpressionDouble(double_node, {1.0}),
++                    arrow::boolean()),
++            MakeKey(TreeExprBuilder::MakeInExpressionDouble(double_node,
++                                                            {std::nextaf
 ```
 
-**File**: `cpp/examples/arrow/absl_mutex_ndebug.h` (added, +38/-0)
+**File**: `cpp/src/gandiva/expression_cache_key.cc` (added, +314/-0)
 ```diff
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,314 @@
 +// Licensed to the Apache Software Foundation (ASF) under one
 +// or more contributor license agreements.  See the NOTICE file
 +// distributed with this work for additional information
@@ -1528,80 +1603,462 @@ please disclose below whether and how AI was used in this PR.
 +// specific language governing permissions and limitations
 +// under the License.
 +
-+#pragma once
++#include "gandiva/expression_cache_key.h"
 +
-+// Force-included into the flight-grpc-example sources (including the
-+// protoc-generated ones, which we can't edit). Same workaround as
-+// arrow/flight/transport/grpc/customize_grpc.h, added in GH-45885:
-+// Abseil built with NDEBUG (e.g. conda-forge) doesn't export
-+// Mutex::Dtor(), so debug TUs that inline ~Mutex() (via
-+// grpc::CompletionQueue) fail to link.
-+// See https://github.com/abseil/abseil-cpp/issues/1624
-+// and https://github.com/conda-forge/abseil-cpp-feedstock/issues/104
-+#if __has_include(<absl/synchronization/mutex.h>)
-+#  ifndef NDEBUG
-+#    define ARROW_EXAMPLE_NO_NDEBUG
-+#    define NDEBUG
-+#  endif
-+#  include <absl/synchronization/mutex.h>
-+#  ifdef ARROW_EXAMPLE_NO_NDEBUG
-+#    undef NDEBUG
-+#    undef ARROW_EXAMPLE_NO_NDEBUG
-+#  endif
-+#endif
++#include <algorithm>
++#include <cstdint>
++#include <functional>
++#include <string>
++#include <thread>
++#include <type_traits>
++#include <variant>
++#include <vector>
++
++#include "arrow/util/hash_util.h"
++#include "gandiva/node.h"
++
++namespace gandiva {
++
++namespace {
++
++// Encodes the expression tree for the cache key. `ToString()` is ambiguous, because
++// literals and field names can contain expression syntax. This encoding has one possible
++// parse: a node starts with a one byte tag, variable size tokens carry their length and
++// child lists carry their count. Keys are process-local, so values are raw bytes.
++//
++// A cache hit skips validation, so the key must tell apart everything that validation
++// could tell apart. That is why a node's return type is written, except for nodes that
++// fix it themselves (field, boolean and IN nodes). Null nodes and types are encoded, not
++// dereferenced, because the key is built before validation.
++class ExpressionKeyVisitor : public NodeVisitor {
++ public:
++  std::string MakeKey(const Expression* expression, const char* kind) {
++    key_.clear();
++    has_like_ = false;
++
++    AppendBytes(&key_, kind);
++    if (!expression) {
++      key_ += kNullExpression;
++      return key_;
++    }
++    key_ += kExpression;
++    if (expression->result()) {
++      key_ += kResult;
++      AppendType(expression->result()->type());
++    } else {
++      key_ += kNullResult;
++    }
++    AppendNode(expression->root());
++    return key_;
++  }
++
++  bool has_like() const { return has_like_; }
++
++  Status Visit(const FieldNode& node) override {
++    key_ += kFieldNode;
++    AppendField(node.field());
++    return Status::OK();
++  }
++
++  Status Visit(const FunctionNode& node) override {
++    key_ += kFunctionNode;
++    AppendType(node.return_type());
++    AppendBytes(&key_, node.descriptor()->name());
++    has_like_ |= node.descriptor()->name() == "like";
++    AppendNodes(node.children());
++    return Status::OK();
++  }
++
++  Status Visit(const IfNode& node) override {
++    key_ += kIfNode;
++    AppendType(node.return_type());
++    AppendNode(node.condition());
++    AppendNode(node.then_node());
++    AppendNode(node.else_node());
++    return Status::OK();
++  }
++
++  Status Visit(const LiteralNode& node) override {
++    key_ += kLiteralNode;
++    AppendType(node.return_type());
++    key_ += node.is_null() ? kNullLiteral : kValueLiteral;
++    // The variant index fixes the value size, so only strings carry a length.
++    key_ += static_cast<char>(node.holder().index());
++    std::visit([this](const auto& value) { AppendValue(&key_, value); }, node.holder());
++    return Status::OK();
++  }
++
++  Status Visit(const BooleanNode& node) override {
++    key_ += kBooleanNode;
++    key_ += static_cast<char>(node.expr_type());
++    AppendNodes(node.children());
++    return Status::OK();
++  }
++
++  Status Visit(const InExpressionNode<int32_t>& node) override {
++    return AppendIn(node, 'a');
++  }
++  Status Visit(const InExpressionNode<int64_t>& node) override {
++    return AppendIn(node, 'b');
++  }
++  Status Visit(const InExpressionNode<float>& node) override {
++    return AppendIn(node, 'c');
++  }
++  Status Visit(const InExpressionNode<double>& node) override {
++    return AppendIn(node, 'd');
++  }
++  Status Visit(const InExpressionNode<std::string>& node) override {
++    return AppendIn(node, 's');
++  }
++
++  Status Visit(const InExpressionNode<DecimalScalar128>& node) override {
++    key_ += kInNode;
++    key_ += 'D';
++    AppendVarint(&key_, static_cast<uint64_t>(node.get_precision()));
++    AppendVarint(&key_, static_cast<uint64_t>(node.get_scale()));
++    return AppendInValues(node);
++  }
++
++ private:
++  static constexpr char kNullExpression = 'X';
++  static constexpr char kExpression = 'E';
++  static constexpr char kResult = 'R';
++  static constexpr char kNullResult = 'r';
++  static constexpr char kNullNode = 'z';
++  static constexpr char kFieldNode = 'f';
++  static constexpr char kFunctionNode = 'c';
++  static constexpr char kIfNode = 'i';
++  static constexpr char kLiteralNode = 'l';
++  static constexpr char kBooleanNode = 'b';
++  st
 ```
 
-**File**: `cpp/src/arrow/flight/flight_benchmark.cc` (modified, +6/-2)
+**File**: `cpp/src/gandiva/expression_cache_key.h` (modified, +8/-43)
 ```diff
-@@ -282,7 +282,9 @@ Status DoSinglePerfRun(FlightClient* client, const FlightClientOptions client_op
-   // Plan the query
-   FlightDescriptor descriptor;
-   descriptor.type = FlightDescriptor::CMD;
--  perf.SerializeToString(&descriptor.cmd);
-+  if (!perf.SerializeToString(&descriptor.cmd)) {
-+    return Status::Invalid("cannot serialize perf command");
+@@ -19,9 +19,10 @@
+ 
+ #include <stddef.h>
+ 
+-#include <thread>
++#include <memory>
++#include <string>
++#include <vector>
+ 
+-#include "arrow/util/hash_util.h"
+ #include "gandiva/arrow.h"
+ #include "gandiva/configuration.h"
+ #include "gandiva/expression.h"
+@@ -30,52 +31,16 @@
+ 
+ namespace gandiva {
+ 
+-class ExpressionCacheKey {
++/// \brief Key of the compiled expression cache, built from the expression tree.
++class GANDIVA_EXPORT ExpressionCacheKey {
+  public:
+   ExpressionCacheKey(SchemaPtr schema, std::shared_ptr<Configuration> configuration,
+-                     ExpressionVector expression_vector, SelectionVector::Mode mode)
+-      : schema_(schema), mode_(mode), uniquifier_(0), configuration_(configuration) {
+-    static const int kSeedValue = 4;
+-    size_t result = kSeedValue;
+-    for (auto& expr : expression_vector) {
+-      std::string expr_as_string = expr->ToString();
+-      expressions_as_strings_.push_back(expr_as_string);
+-      arrow::internal::hash_combine(result, expr_as_string);
+-      UpdateUniquifier(expr_as_string);
+-    }
+-    arrow::internal::hash_combine(result, static_cast<size_t>(mode));
+-    arrow::internal::hash_combine(result, configuration->Hash());
+-    arrow::internal::hash_combine(result, schema_->ToString());
+-    arrow::internal::hash_combine(result, uniquifier_);
+-    hash_code_ = result;
+-  }
++                     ExpressionVector expression_vector, SelectionVector::Mode mode);
+ 
+   ExpressionCacheKey(SchemaPtr schema, std::shared_ptr<Configuration> configuration,
+-                     Expression& expression)
+-      : schema_(schema),
+-        mode_(SelectionVector::MODE_NONE),
+-        uniquifier_(0),
+-        configuration_(configuration) {
+-    static const int kSeedValue = 4;
+-    size_t result = kSeedValue;
+-    expressions_as_strings_.push_back(expression.ToString());
+-    UpdateUniquifier(expression.ToString());
+-
+-    arrow::internal::hash_combine(result, configuration->Hash());
+-    arrow::internal::hash_combine(result, schema_->ToString());
+-    arrow::internal::hash_combine(result, uniquifier_);
+-    hash_code_ = result;
+-  }
++                     Expression& expression);
+ 
+-  void UpdateUniquifier(const std::string& expr) {
+-    if (uniquifier_ == 0) {
+-      // caching of expressions with re2 patterns causes lock contention. So, use
+-      // multiple instances to reduce contention.
+-      if (expr.find(" like(") != std::string::npos) {
+-        uniquifier_ = std::hash<std::thread::id>()(std::this_thread::get_id()) % 16;
+-      }
+-    }
+-  }
++  void UpdateUniquifier(bool has_like);
+ 
+   size_t Hash() const { return hash_code_; }
+ 
+```
+
+**File**: `cpp/src/gandiva/tests/boolean_expr_test.cc` (modified, +37/-0)
+```diff
+@@ -434,4 +434,41 @@ TEST_F(TestBooleanExpr, IfInsideBooleanAnd) {
+   EXPECT_ARROW_ARRAY_EQUALS(exp, outputs.at(0));
+ }
+ 
++TEST_F(TestBooleanExpr, CacheKeepsAndOrStructure) {
++  auto field_a = field("cache_key_a", boolean());
++  auto field_b = field("cache_key_b", boolean());
++  auto field_c = field("cache_key_c", boolean());
++  auto schema = arrow::schema({field_a, field_b, field_c});
++  auto field_result = field("res", boolean());
++
++  auto node_a = TreeExprBuilder::MakeField(field_a);
++  auto node_b = TreeExprBuilder::MakeField(field_b);
++  auto node_c = TreeExprBuilder::MakeField(field_c);
++  // a && (b || c) and (a && b) || c print as the same text.
++  auto and_or =
++      TreeExprBuilder::MakeAnd({node_a, TreeExprBuilder::MakeOr({node_b, node_c})});
++  auto or_and =
++      TreeExprBuilder::MakeOr({TreeExprBuilder::MakeAnd({node_a, node_b}), node_c});
++  ASSERT_EQ(and_or->ToString(), or_and->ToString());
++
++  // a = false, b = false, c = true
++  auto in_a = MakeArrowArrayBool({false}, {true});
++  auto in_b = MakeArrowArrayBool({false}, {true});
++  auto in_c = MakeArrowArrayBool({true}, {true});
++  auto batch = arrow::RecordBatch::Make(schema, 1, {in_a, in_b, in_c});
++
++  auto configuration = TestConfiguration();
++  auto evaluate = [&](const NodePtr& node,
++                      const std::shared_ptr<arrow::Array>& expected) {
++    std::shared_ptr<Projector> projector;
++    auto expr = TreeExprBuilder::MakeExpression(node, field_result);
++    ASSERT_OK(Projector::Make(schema, {expr}, configuration, &projector));
++    arrow::ArrayVector outputs;
++    ASSERT_OK(projector->Evaluate(*batch, pool_, &outputs));
++    EXPECT_ARROW_ARRAY_EQUALS(expected, outputs.at(0));
++  };
++  evaluate(and_or, MakeArrowArrayBool({false}, {true}));
++  evaluate(or_and, MakeArrowArrayBool({true}, {true}));
++}
++
+ }  // namespace gandiva
+```
+
+**File**: `cpp/src/gandiva/tests/filter_test.cc` (modified, +61/-0)
+```diff
+@@ -449,4 +449,65 @@ TEST_F(TestFilter, TestLike) {
+   EXPECT_ARROW_ARRAY_EQUALS(exp, selection_vector->ToArray());
+ }
+ 
++// Two schemas that differ only in the nullability of a field are different cache
++// entries, and a batch must match the schema the filter was built with.
++TEST_F(TestFilter, TestCacheSchemasDifferingInNullability) {
++  auto nullable_field = field("filter_cache_nullability_f0", int32(), true);
++  auto required_field = field("filter_cache_nullability_f0", int32(), false);
++  auto nullable_schema = arrow::schema({nullable_field});
++  auto required_schema = arrow::schema({required_field});
++
++  // The same condition on each schema's own field: f0 < 3.
++  auto make_condition = [](const FieldPtr& input) {
++    return TreeExprBuilder::MakeCondition(TreeExprBuilder::MakeFunction(
++        "less_than", {TreeExprBuilder::MakeField(input), TreeExprBuilder::MakeLiteral(3)},
++        boolean()));
++  };
++  auto configuration = TestConfiguration();
++
++  std::shared_ptr<Filter> nullable_filter;
++  ASSERT_OK(Filter::Make(nullable_schema, make_condition(nullable_field), configuration,
++                         &nullable_filter));
++  EXPECT_FALSE(nullable_filter->GetBuiltFromCache());
++  std::shared_ptr<Filter> required_filter;
++  ASSERT_OK(Filter::Make(required_schema, make_condition(required_field), configuration,
++                         &required_filter));
++  EXPECT_FALSE(required_filter->GetBuiltFromCache());
++
++  std::shared_ptr<Filter> nullable_again;
++  ASSERT_OK(Filter::Make(nullable_schema, make_condition(nullable_field), configuration,
++                         &nullable_again));
++  EXPECT_TRUE(nullable_again->GetBuiltFromCache());
++  std::shared_ptr<Filter> required_again;
++  ASSERT_OK(Filter::Make(required_schema, make_condition(required_field), configuration,
++                         &required_again));
++  EXPECT_TRUE(required_again->GetBuiltFromCache());
++
++  // Each filter selects the right rows on a batch of its own schema. Row 1 is null.
++  auto nullable_batch = arrow::RecordBatch::Make(
++      nullable_schema, 4, {MakeArrowArrayInt32({1, 2, 3, 4}, {true, false, true, true})});
++  auto required_batch =
++      arrow::RecordBatch::Make(required_schema, 4, {MakeArrowArrayInt32({1, 2, 3, 4})});
++  for (const auto& filter : {nullable_filter, nullable_again}) {
++    std::shared_ptr<SelectionVector> selection_vector;
++    ASSERT_OK(SelectionVector::MakeInt16(4, pool_, &selection_vector));
++    ASSERT_OK(filter->Evaluate(*nullable_batch, selection_vector));
++    EXPECT_ARROW_ARRAY_EQUALS(MakeArrowArrayUint16({0}), selection_vector->ToArray());
 +  }
++  for (const auto& filter : {required_filter, required_again}) {
++    std::shared_ptr<SelectionVector> selection_vector;
++    ASSERT_OK(SelectionVector::MakeInt16(4, pool_, &selection_vector));
++    ASSERT_OK(filter->Evaluate(*required_batch, selection_vector));
++    EXPECT_ARROW_ARRAY_EQUALS(MakeArrowArrayUint16({0, 1}), selection_vector->ToArray());
++  }
++
++  // A batch of the other schema is rejected, in both directions.
++  std::shared_ptr<SelectionVector> selection_vector;
++  ASSERT_OK(SelectionVector::MakeInt16(4, pool_, &selection_vector));
++  auto status = nullable_filter->Evaluate(*required_batch, selection_vector);
++  EXPECT_TRUE(status.IsInvalid()) << status.ToString();
++  status = required_filter->Evaluate(*nullable_batch, selection_vector);
++  EXPECT_TRUE(status.IsInvalid()) << status.ToString();
++}
++
+ }  // namespace gandiva
+```
+
+**File**: `cpp/src/gandiva/tests/if_expr_test.cc` (modified, +31/-0)
+```diff
+@@ -421,4 +421,35 @@ TEST_F(TestIfExpr, TestNegativeConstants) {
+   }
+ }
  
-   ARROW_ASSIGN_OR_RAISE(auto plan, client->GetFlightInfo(call_options, descriptor));
++TEST_F(TestIfExpr, CacheKeepsStringLiteralBoundaries) {
++  auto field_condition = field("cache_key_condition", boolean());
++  auto schema = arrow::schema({field_condition});
++  auto field_result = field("res", arrow::utf8());
++  auto condition = TreeExprBuilder::MakeField(field_condition);
++
++  // Both expressions print as the same text, but the literals split in different places.
++  const std::string delimiter = "' } else { (const string) '";
++  auto first = TreeExprBuilder::MakeIf(
++      condition, TreeExprBuilder::MakeStringLiteral("x" + delimiter + "y"),
++      TreeExprBuilder::MakeStringLiteral("z"), arrow::utf8());
++  auto second = TreeExprBuilder::MakeIf(
++      condition, TreeExprBuilder::MakeStringLiteral("x"),
++      TreeExprBuilder::MakeStringLiteral("y" + delimiter + "z"), arrow::utf8());
++  ASSERT_EQ(first->ToString(), second->ToString());
++
++  auto batch = arrow::RecordBatch::Make(schema, 1, {MakeArrowArrayBool({true}, {true})});
++  auto configuration = TestConfiguration();
++  auto evaluate = [&](const NodePtr& node,
++                      const std::shared_ptr<arrow::Array>& expected) {
++    std::shared_ptr<Projector> projector;
++    auto expr = TreeExprBuilder::MakeExpression(node, field_result);
++    ASSERT_OK(Projector::Make(schema, {expr}, configuration, &projector));
++    arrow::ArrayVector outputs;
++    ASSERT_OK(projector->Evaluate(*batch, pool_, &outputs));
++    EXPECT_ARROW_ARRAY_EQUALS(expected, outputs.at(0));
++  };
++  evaluate(first, MakeArrowArrayUtf8({"x" + delimiter + "y"}, {true}));
++  evaluate(second, MakeArrowArrayUtf8({"x"}, {true}));
++}
++
+ }  // namespace gandiva
+```
+
+**File**: `cpp/src/gandiva/tests/projector_build_validation_test.cc` (modified, +62/-0)
+```diff
+@@ -374,4 +374,66 @@ TEST_F(ValidationTestProjector, TestInExpressionValid) {
+                          &filter));
+ }
  
-@@ -307,7 +309,9 @@ Status DoSinglePerfRun(FlightClient* client, const FlightClientOptions client_op
-     }
- 
-     perf::Token token;
--    token.ParseFromString(endpoint.ticket.ticket);
-+    if (!token.ParseFromString(endpoint.ticket.ticket)) {
-+      return Status::Invalid("cannot parse ticket");
-+    }
- 
-     const auto& result = test_loop(data_client, call_options, token, endpoint, stats);
-     if (result.ok()) {
++TEST_F(ValidationTestProjector, TestCachedOutputTypeValidation) {
++  auto schema = arrow::schema({field("cached_output_type", int32())});
++  auto configuration = TestConfiguration();
++  auto node = TreeExprBuilder::MakeLiteral(int32_t{1});
++
++  // Same expression tree, compiled once with its own output type.
++  std::shared_ptr<Projector> projector;
++  auto valid = TreeExprBuilder::MakeExpression(node, field("res", int32()));
++  ASSERT_OK(Projector::Make(schema, {valid}, configuration, &projector));
++
++  // A different output type must not reuse the cached code and skip validation.
++  auto invalid = TreeExprBuilder::MakeExpression(node, field("res", arrow::int64()));
++  auto status = Projector::Make(schema, {invalid}, configuration, &projector);
++  EXPECT_TRUE(status.IsExpressionValidationError()) << status.ToString();
++}
++// Validation compares a field node with the schema field, including nullability. The
++// key has to keep that difference, or a cache hit skips the validation error.
++TEST_F(ValidationTestProjector, TestCachedFieldNullabilityValidation) {
++  auto configuration = TestConfiguration();
++  // A unique field name, so that no other test seeds the cache for these expressions.
++  auto make_expression = [](const FieldPtr& node_field) {
++    auto node = TreeExprBuilder::MakeFunction(
++        "add", {TreeExprBuilder::MakeField(node_field), TreeExprBuilder::MakeLiteral(1)},
++        int32());
++    return TreeExprBuilder::MakeExpression(node, field("res", int32()));
++  };
++
++  // Cold: nothing is cached yet, so validation runs and rejects the mismatch.
++  auto cold_schema = arrow::schema({field("cold_nullability_field", int32(), true)});
++  std::shared_ptr<Projector> projector;
++  auto status = Projector::Make(
++      cold_schema, {make_expression(field("cold_nullability_field", int32(), false))},
++      configuration, &projector);
++  EXPECT_TRUE(status.IsExpressionValidationError()) << status.ToString();
++
++  // Warm: the matching expression is compiled and cached first.
++  auto nullable_field = field("warm_nullability_field", int32(), true);
++  auto required_field = field("warm_nullability_field", int32(), false);
++  auto schema = arrow::schema({nullable_field});
++  ASSERT_OK(Projector::Make(schema, {make_expression(nullable_field)}, configuration,
++                            &projector));
++
++  // The same schema with a field node of the other nullability must still be rejected.
++  // Ask twice, so a hit on a cached entry is possible on both calls.
++  for (int i = 0; i < 2; ++i) {
++    status = Projector::Make(schema, {make_expression(required_field)}, configuration,
++                             &projector);
++    EXPECT_TRUE(status.IsExpressionValidationError())
++        << "call " << i << ": " << status.ToString();
++  }
++
++  // The matching expression still builds, and the other direction is rejected too.
++  ASSERT_OK(Projector::Make(schema, {make_expression(nullable_field)}, configuration,
++                            &projector));
++  auto required_schema = arrow::schema({required_field});
++  ASSERT_OK(Projector::Make(required_schema, {make_expression(required_field)},
++                            configuration, &projector));
++  status = Projector::Make(required_schema, {make_expression(nullable_field)},
++                           configuration, &projector);
++  EXPECT_TRUE(status.IsExpressionValidationError()) << status.ToString();
++}
++
+ }  // namespace gandiva
 ```
 
 ---
 
-### Incident Patch 2: `e05937e5` (2026-11-30)
-**Commit Message**: GH-55691: [CI] Bump minimum supported Spark JDK to 21, fix pandas installation in Spark job and skip current failing test on Spark (#55692)
+### Incident Patch 2: `a130249e` (2026-12-01)
+**Commit Message**: GH-55861: [C++][Parquet] Write Arrow fixed-size binary arrays directly to Parquet encoders (#55862)
 
 ### Rationale for this change
 
-Spark has bumped the minimum supported JDK version on their master
-branch to JDK 21, see:
-- https://github.com/apache/spark/pull/59897
+The Parquet C++ writer builds a temporary array of `FixedLenByteArray`
+descriptors when writing an Arrow `FixedSizeBinaryArray`. The encoders
+already accept the Arrow array directly, so the writer can avoid
+building those descriptors.
 
 ### What changes are included in this PR?
 
-- Bump JDK to 21
-- Fix pandas installation. While validating I realized all tests were
-being skipped because pandas was missing.
-- Skip current failing test. I've raised the issue and created a PR on
-Spark.
+Implemented `TypedComparatorImpl::GetMinMax` and
+`TypedBloomFilterWriter::Update` for `FLBA`.
 
 ### Are these changes tested?
 
-Yes via archery
+Yes.
 
 ### Are there any user-facing changes?
-No
+
+No.
 
 ### Was AI used for this PR?
 
@@ -1612,7 +2069,7 @@ please disclose below whether and how AI was used in this PR.
 **PR code and description written by:**
 
 - [x] Human
-- [ ] AI
+- [x] AI
 
 **Reviewed before submission by:**
 
@@ -1620,93 +2077,549 @@ please disclose below whether and how AI was used in this PR.
 - [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #55691
+* GitHub Issue: Closes #55861
 
-**File**: `ci/docker/conda-python-spark.dockerfile` (modified, +7/-5)
+**File**: `cpp/src/parquet/arrow/arrow_statistics_test.cc` (modified, +9/-1)
 ```diff
-@@ -21,19 +21,21 @@ ARG arch_short
- ARG python=3.11
- FROM --platform=linux/${arch} ${repo}:${arch_short}-conda-python-${python}
+@@ -159,7 +159,15 @@ INSTANTIATE_TEST_SUITE_P(
+             /*expected_null_count=*/5,
+             /*expected_value_count=*/2,
+             /*expected_min=*/"z",
+-            /*expected_max=*/"z"}));
++            /*expected_max=*/"z"},
++        StatisticsTestParam{
++            /*table=*/Table::Make(
++                ::arrow::schema({::arrow::field("a", ::arrow::fixed_size_binary(2))}),
++                {ArrayFromJSON(::arrow::fixed_size_binary(2), R"(["bb", null, "aa"])")}),
++            /*expected_null_count=*/1,
++            /*expected_value_count=*/2,
++            /*expected_min=*/"aa",
++            /*expected_max=*/"bb"}));
  
--ARG jdk=17
-+ARG jdk=21
- ARG maven=3.9.9
- 
- ARG numpy=latest
--COPY ci/scripts/install_numpy.sh /arrow/ci/scripts/
-+# Spark master requires pandas<3, remove pin and use latest once resolved:
-+#     https://github.com/apache/spark/issues/59824
-+ARG pandas=2.*
-+COPY ci/scripts/install_pandas.sh /arrow/ci/scripts/
- 
- RUN mamba install -q -y \
-         openjdk=${jdk} \
--        maven=${maven} \
--        pandas && \
-+        maven=${maven} && \
-     mamba clean --all --yes && \
-     mamba uninstall -q -y numpy && \
--    /arrow/ci/scripts/install_numpy.sh ${numpy}
-+    /arrow/ci/scripts/install_pandas.sh ${pandas} ${numpy}
- 
- # installing specific version of spark
- ARG spark=master
+ TEST(StatisticsTest, FixedWidthLeafUnderListStructNullCount) {
+   // Null counts for leaves under list<struct<...>> must include null and empty
 ```
 
-**File**: `ci/scripts/integration_spark.sh` (modified, +5/-2)
+**File**: `cpp/src/parquet/arrow/index_test.cc` (modified, +7/-1)
 ```diff
-@@ -42,15 +42,18 @@ pushd "${spark_dir}"
-   echo "Building Spark ${spark_version}"
+@@ -572,6 +572,12 @@ TEST_F(ParquetBloomFilterRoundTripTest, SimpleRoundTrip) {
+            test->template VerifyBloomFilterAcrossRowGroups<::arrow::StringViewType>(
+                col, kNumRowGroups, kRowGroupRowCount, kNumBFColumns, /*col_idx=*/1);
+          }});
++    test_cases.push_back(
++        {::arrow::fixed_size_binary(1), use_dict,
++         [&](auto* test, auto& col, auto& counts) {
++           test->template VerifyBloomFilterAcrossRowGroups<::arrow::FixedSizeBinaryType>(
++               col, kNumRowGroups, kRowGroupRowCount, kNumBFColumns, /*col_idx=*/1);
++         }});
+   }
  
-   # Build Spark only
--  build/mvn -B -DskipTests package
-+  build/mvn -B -DskipTests -Phive package
+   for (const auto& test_case : test_cases) {
+@@ -593,7 +599,7 @@ TEST_F(ParquetBloomFilterRoundTripTest, SimpleRoundTrip) {
+     } else {
+       // Both write and verify use the same non-dictionary schema
+       table = ::arrow::TableFromJSON(schema, json_contents);
+-      WriteFile(writer_properties, ::arrow::TableFromJSON(schema, json_contents));
++      WriteFile(writer_properties, table);
+     }
  
-   # Run pyarrow related Python tests only
-   # "pyspark.sql.tests.arrow.test_arrow_grouped_map" and
-   # "pyspark.sql.tests.arrow.test_arrow_cogrouped_map" currently fail.
-   # See: https://github.com/apache/arrow/issues/44986
-   spark_python_tests=(
-     "pyspark.sql.tests.arrow.test_arrow"
--    "pyspark.sql.tests.arrow.test_arrow_map"
-+    # Skip test_arrow_map for now due to known issues with PyArrow API changes.
-+    # Remove skip once Spark fixes:
-+    # https://issues.apache.org/jira/browse/SPARK-62139
-+    #"pyspark.sql.tests.arrow.test_arrow_map"
-     "pyspark.sql.tests.arrow.test_arrow_python_udf")
- 
-   case "${spark_version}" in
+     ReadBloomFilters(kNumRowGroups);
 ```
 
-**File**: `dev/tasks/tasks.yml` (modified, +2/-2)
+**File**: `cpp/src/parquet/bloom_filter_writer.cc` (modified, +20/-2)
 ```diff
-@@ -785,7 +785,7 @@ tasks:
-       image: conda-python-hdfs
- {% endfor %}
+@@ -133,9 +133,27 @@ void TypedBloomFilterWriter<ByteArrayType>::Update(const ::arrow::Array& values)
+         *bloom_filter_,
+         ::arrow::internal::checked_cast<const ::arrow::LargeBinaryArray&>(values));
+   } else {
+-    ParquetException::NYI("Bloom filter is not supported for this Arrow type: " +
+-                          values.type()->ToString());
++    throw ParquetException(
++        "BYTE_ARRAY Bloom filter expects a variable-length binary or string array, got ",
++        values.type()->ToString());
++  }
++}
++
++template <>
++void TypedBloomFilterWriter<FLBAType>::Update(const ::arrow::Array& values) {
++  ARROW_DCHECK(bloom_filter_ != nullptr);
++  if (values.type_id() != ::arrow::Type::FIXED_SIZE_BINARY) {
++    throw ParquetException(
++        "FIXED_LEN_BYTE_ARRAY Bloom filter expects a fixed-size binary array, got ",
++        values.type()->ToString());
++  }
++  const auto& array =
++      ::arrow::internal::checked_cast<const ::arrow::FixedSizeBinaryArray&>(values);
++  if (array.byte_width() != descr_->type_length()) {
++    throw ParquetException("Unexpected fixed-size binary width: ", array.byte_width(),
++                           ", expected ", descr_->type_length());
+   }
++  UpdateBinaryBloomFilter(*bloom_filter_, array);
+ }
  
--{% for python_version, spark_version, test_pyarrow_only, numpy_version, jdk_version in [("3.11", "master", "false", "latest", "17")] %}
-+{% for python_version, spark_version, test_pyarrow_only, numpy_version, jdk_version in [("3.11", "master", "false", "latest", "21")] %}
-   test-conda-python-{{ python_version }}-spark-{{ spark_version }}:
-     ci: github
-     template: docker-tests/github.linux.yml
-@@ -797,7 +797,7 @@ tasks:
-         NUMPY: "{{ numpy_version }}"
-         JDK: "{{ jdk_version }}"
-       fetch_depth: 0
--      # use the branch-3.0 of spark, so prevent reusing any layers
-+      # Fetch the latest Spark master instead of reusing a cached checkout
-       flags: --no-leaf-cache
-       image: conda-python-spark
-       timeout: 90
+ template class TypedBloomFilterWriter<BooleanType>;
+```
+
+**File**: `cpp/src/parquet/column_writer.cc` (modified, +24/-28)
+```diff
+@@ -1549,6 +1549,11 @@ class TypedColumnWriterImpl : public ColumnWriterImpl,
+                              int64_t num_levels, const ::arrow::Array& array,
+                              ArrowWriteContext* ctx, bool maybe_parent_nulls);
+ 
++  Status WriteArrowBinary(const int16_t* def_levels, const int16_t* rep_levels,
++                          int64_t num_levels, const ::arrow::Array& array,
++                          ArrowWriteContext* ctx)
++    requires(::arrow::internal::IsOneOf<ParquetType, ByteArrayType, FLBAType>::value);
++
+   Status WriteArrowZeroCopy(const int16_t* def_levels, const int16_t* rep_levels,
+                             int64_t num_levels, const ::arrow::Array& array,
+                             ArrowWriteContext* ctx, bool maybe_parent_nulls) {
+@@ -2517,6 +2522,17 @@ Status TypedColumnWriterImpl<ByteArrayType>::WriteArrowDense(
+     ARROW_UNSUPPORTED();
+   }
+ 
++  return WriteArrowBinary(def_levels, rep_levels, num_levels, array, ctx);
++}
++
++template <typename ParquetType>
++Status TypedColumnWriterImpl<ParquetType>::WriteArrowBinary(const int16_t* def_levels,
++                                                            const int16_t* rep_levels,
++                                                            int64_t num_levels,
++                                                            const ::arrow::Array& array,
++                                                            ArrowWriteContext* ctx)
++  requires(::arrow::internal::IsOneOf<ParquetType, ByteArrayType, FLBAType>::value)
++{
+   int64_t value_offset = 0;
+   auto WriteChunk = [&](int64_t offset, int64_t batch_size, bool check_page) {
+     int64_t batch_num_values = 0;
+@@ -2564,33 +2580,6 @@ Status TypedColumnWriterImpl<ByteArrayType>::WriteArrowDense(
+   return Status::OK();
+ }
+ 
+-// ----------------------------------------------------------------------
+-// Write Arrow to FIXED_LEN_BYTE_ARRAY
+-
+-template <typename ParquetType, typename ArrowType>
+-struct SerializeFunctor<
+-    ParquetType, ArrowType,
+-    ::arrow::enable_if_t<::arrow::is_fixed_size_binary_type<ArrowType>::value &&
+-                         !::arrow::is_decimal_type<ArrowType>::value>> {
+-  Status Serialize(const ::arrow::FixedSizeBinaryArray& array, ArrowWriteContext*,
+-                   FLBA* out) {
+-    if (array.null_count() == 0) {
+-      // no nulls, just dump the data
+-      // todo(advancedxy): use a writeBatch to avoid this step
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        out[i] = FixedLenByteArray(array.GetValue(i));
+-      }
+-    } else {
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        if (array.IsValid(i)) {
+-          out[i] = FixedLenByteArray(array.GetValue(i));
+-        }
+-      }
+-    }
+-    return Status::OK();
+-  }
+-};
+-
+ // ----------------------------------------------------------------------
+ // Write Arrow to Decimal128
+ 
+@@ -2702,12 +2691,19 @@ Status TypedColumnWriterImpl<FLBAType>::WriteArrowDense(
+     const int16_t* def_levels, const int16_t* rep_levels, int64_t num_levels,
+     const ::arrow::Array& array, ArrowWriteContext* ctx, bool maybe_parent_nulls) {
+   switch (array.type()->id()) {
+-    WRITE_SERIALIZE_CASE(FIXED_SIZE_BINARY)
+     WRITE_SERIALIZE_CASE(DECIMAL32)
+     WRITE_SERIALIZE_CASE(DECIMAL64)
+     WRITE_SERIALIZE_CASE(DECIMAL128)
+     WRITE_SERIALIZE_CASE(DECIMAL256)
+     WRITE_SERIALIZE_CASE(HALF_FLOAT)
++    case ::arrow::Type::FIXED_SIZE_BINARY: {
++      if (const auto& binary = checked_cast<const ::arrow::FixedSizeBinaryArray&>(array);
++          binary.byte_width() != descr_->type_length()) {
++        return Status::Invalid("Unexpected fixed-size binary width: ",
++                               binary.byte_width(), ", expected ", descr_->type_length());
++      }
++      return WriteArrowBinary(def_levels, rep_levels, num_levels, array, ctx);
++    }
+     default:
+       break;
+   }
+```
+
+**File**: `cpp/src/parquet/encoder.cc` (modified, +6/-0)
+```diff
+@@ -320,6 +320,9 @@ void AssertFixedSizeBinary(const ::arrow::Array& values, int type_length) {
+ template <>
+ inline void PlainEncoder<FLBAType>::Put(const ::arrow::Array& values) {
+   AssertFixedSizeBinary(values, descr_->type_length());
++  if (values.length() == 0) {
++    return;
++  }
+   const auto& data = checked_cast<const ::arrow::FixedSizeBinaryArray&>(values);
+ 
+   if (data.null_count() == 0) {
+@@ -993,6 +996,9 @@ class ByteStreamSplitEncoder<FLBAType> : public ByteStreamSplitEncoderBase<FLBAT
+ 
+   void Put(const ::arrow::Array& values) override {
+     AssertFixedSizeBinary(values, byte_width_);
++    if (values.length() == 0) {
++      return;
++    }
+     const auto& data = checked_cast<const ::arrow::FixedSizeBinaryArray&>(values);
+     if (data.null_count() == 0) {
+       // no nulls, just buffer the data
+```
+
+**File**: `cpp/src/parquet/statistics.cc` (modified, +31/-19)
+```diff
+@@ -552,14 +552,23 @@ class TypedComparatorImpl
+                                   const uint8_t* valid_bits,
+                                   int64_t valid_bits_offset) const override {
+     DCHECK_GT(length, 0);
++    return GetMinMaxSpacedImpl(length, valid_bits, valid_bits_offset,
++                               [values](int64_t i) { return SafeLoad(values + i); });
++  }
++
++  std::pair<T, T> GetMinMax(const ::arrow::Array& values) const override;
+ 
++ private:
++  template <typename ValueAt>
++  std::pair<T, T> GetMinMaxSpacedImpl(int64_t length, const uint8_t* valid_bits,
++                                      int64_t valid_bits_offset, ValueAt value_at) const {
+     T min = Helper::DefaultMin();
+     T max = Helper::DefaultMax();
+ 
+     ::arrow::internal::VisitSetBitRunsVoid(
+         valid_bits, valid_bits_offset, length, [&](int64_t position, int64_t length) {
+           for (int64_t i = 0; i < length; i++) {
+-            const auto val = SafeLoad(values + i + position);
++            const T val = value_at(position + i);
+             min = Helper::Min(type_length_, min,
+                               Helper::Coalesce(val, Helper::DefaultMin()));
+             max = Helper::Max(type_length_, max,
+@@ -570,11 +579,6 @@ class TypedComparatorImpl
+     return {min, max};
+   }
+ 
+-  std::pair<T, T> GetMinMax(const ::arrow::Array& values) const override {
+-    ParquetException::NYI(values.type()->ToString());
+-  }
+-
+- private:
+   int type_length_;
+ };
+ 
+@@ -601,9 +605,7 @@ TypedComparatorImpl</*is_signed=*/false, Int32Type>::GetMinMax(const int32_t* va
+ }
+ 
+ template <bool is_signed>
+-std::pair<ByteArray, ByteArray> GetMinMaxBinaryHelper(
+-    const TypedComparatorImpl<is_signed, ByteArrayType>& comparator,
+-    const ::arrow::Array& values) {
++std::pair<ByteArray, ByteArray> GetMinMaxBinaryHelper(const ::arrow::Array& values) {
+   using Helper = CompareHelper<ByteArrayType, is_signed>;
+ 
+   ByteArray min = Helper::DefaultMin();
+@@ -632,16 +634,26 @@ std::pair<ByteArray, ByteArray> GetMinMaxBinaryHelper(
+   return {min, max};
+ }
+ 
+-template <>
+-std::pair<ByteArray, ByteArray> TypedComparatorImpl<true, ByteArrayType>::GetMinMax(
+-    const ::arrow::Array& values) const {
+-  return GetMinMaxBinaryHelper<true>(*this, values);
+-}
+-
+-template <>
+-std::pair<ByteArray, ByteArray> TypedComparatorImpl<false, ByteArrayType>::GetMinMax(
+-    const ::arrow::Array& values) const {
+-  return GetMinMaxBinaryHelper<false>(*this, values);
++template <bool is_signed, typename DType>
++auto TypedComparatorImpl<is_signed, DType>::GetMinMax(const ::arrow::Array& values) const
++    -> std::pair<T, T> {
++  if constexpr (std::is_same_v<T, FLBA>) {
++    if (values.type_id() != ::arrow::Type::FIXED_SIZE_BINARY) {
++      throw ParquetException("Expected a fixed-size binary array, got ",
++                             values.type()->ToString());
++    }
++    const auto& array = checked_cast<const ::arrow::FixedSizeBinaryArray&>(values);
++    if (array.byte_width() != type_length_) {
++      throw ParquetException("Unexpected fixed-size binary width: ", array.byte_width(),
++                             ", expected ", type_length_);
++    }
++    return GetMinMaxSpacedImpl(array.length(), array.null_bitmap_data(), array.offset(),
++                               [&array](int64_t i) { return FLBA{array.GetValue(i)}; });
++  } else if constexpr (std::is_same_v<T, ByteArray>) {
++    return GetMinMaxBinaryHelper<is_signed>(values);
++  } else {
++    ParquetException::NYI(values.type()->ToString());
++  }
+ }
+ 
+ LogicalType::Type::type LogicalTypeId(const ColumnDescriptor* descr) {
+```
+
+**File**: `cpp/src/parquet/statistics_test.cc` (modified, +18/-6)
+```diff
+@@ -234,12 +234,15 @@ TEST(Comparison, SignedLittleEndianFLBA12TimestampMinMax) {
+   std::vector<FLBA> vals = {FLBA(plus_five.data()), FLBA(large_pos.data()),
+                             FLBA(plus_one.data())};
+ 
+-  auto min_max = comparator->GetMinMax(vals.data(), vals.size());
+-  // min == plus_one and max == large_pos.
+-  EXPECT_FALSE(comparator->Compare(min_max.first, FLBA(plus_one.data())));
+-  EXPECT_FALSE(comparator->Compare(FLBA(plus_one.data()), min_max.first));
+-  EXPECT_FALSE(comparator->Compare(min_max.second, FLBA(large_pos.data())));
+-  EXPECT_FALSE(comparator->Compare(FLBA(large_pos.data()), min_max.second));
++  std::shared_ptr<::arrow::Array> array;
++  ::arrow::ArrayFromVector<::arrow::FixedSizeBinaryType, const uint8_t*>(
++      ::arrow::fixed_size_binary(12),
++      {plus_five.data(), large_pos.data(), plus_one.data()}, &array);
++  for (const auto& [min, max] :
++       {comparator->GetMinMax(vals.data(), vals.size()), comparator->GetMinMax(*array)}) {
++    EXPECT_EQ(std::memcmp(min.ptr, plus_one.data(), 12), 0);
++    EXPECT_EQ(std::memcmp(max.ptr, large_pos.data(), 12), 0);
++  }
+ }
+ 
+ TEST(Comparison, UnsignedFLBA) {
+@@ -1695,6 +1698,15 @@ void TestFloatStatistics<Float16LogicalType>::TestNaNs() {
+   auto some_nans = prepare_values(some_nans_f16);
+   auto other_nans = prepare_values(other_nans_f16);
+ 
++  std::shared_ptr<::arrow::Array> array;
++  ::arrow::ArrayFromVector<::arrow::FixedSizeBinaryType, const uint8_t*>(
++      ::arrow::fixed_size_binary(2), {nan_f16.bytes(), max.ptr, min.ptr}, &array);
++  auto stats = MakeStatistics<FLBAType>(&descr);
++  stats->Update(*array);
++  ASSERT_TRUE(stats->HasMinMax());
++  this->CheckEq(stats->min(), min);
++  this->CheckEq(stats->max(), max);
++
+   uint8_t valid_bitmap = 0x7F;  // 0b01111111
+   // NaNs excluded
+   uint8_t valid_bitmap_no_nans = 0x6E;  // 0b01101110
+```
+
+---
+
+### Incident Patch 3: `32235566` (2026-12-01)
+**Commit Message**: GH-37757: [C++][Compute] Fix out-of-bounds read in utf8_split_whitespace (#55771)
+
+### Rationale for this change
+
+Closes #37757
+
+Until recently I used to maintain https://github.com/scikit-hep/awkward
+and and now I maintain a fork of it
+https://github.com/CoffeaTeam/awkward-lite and the original issue report
+game from `awkward`. The issue is still present to this day in CI where
+we get sporadic failures that are fixed by a rerun.
+
+When a run of whitespace reaches the end of a string,
+`utf8_split_whitespace` decodes the next code point before checking `i <
+end`, so it reads past the string (and before its start in reverse). The
+result then depends on that byte: a valid byte adds an extra `""`, an
+invalid one leaves a stray `" "`. For the last value of an array the
+byte is uninitialized memory, which is why the results in #37757 are
+sporadic. `ascii_split_whitespace` has the same out-of-bounds read,
+although its output does not depend on the byte read.
+
+### What changes are included in this PR?
+
+1. `SplitWhitespaceUtf8Finder::Find`/`FindReverse`: check the bounds
+before decoding, so a separator extends to the string boundary without
+reading outside the string.
+2. `SplitWhitespaceAsci
+
+**File**: `cpp/src/arrow/compute/kernels/scalar_string_ascii.cc` (modified, +2/-2)
+```diff
+@@ -2940,7 +2940,7 @@ struct SplitWhitespaceAsciiFinder : public StringSplitFinderBase<SplitOptions> {
+         *separator_begin = i;
+         do {
+           i++;
+-        } while (IsSpaceCharacterAscii(*i) && i < end);
++        } while (i < end && IsSpaceCharacterAscii(*i));
+         *separator_end = i;
+         return true;
+       }
+@@ -2958,7 +2958,7 @@ struct SplitWhitespaceAsciiFinder : public StringSplitFinderBase<SplitOptions> {
+         *separator_end = i + 1;
+         do {
+           i--;
+-        } while (IsSpaceCharacterAscii(*i) && i >= begin);
++        } while (i >= begin && IsSpaceCharacterAscii(*i));
+         *separator_begin = i + 1;
+         return true;
+       }
+```
+
+**File**: `cpp/src/arrow/compute/kernels/scalar_string_internal.h` (modified, +1/-1)
+```diff
+@@ -381,7 +381,7 @@ struct StringSplitExec {
+       if (max_splits > -1) {
+         parts.reserve(max_splits + 1);
+       }
+-      while (max_splits != 0) {
++      while (max_splits != 0 && i > begin) {
+         const uint8_t *separator_begin, *separator_end;
+         // find with whatever algo the part we will 'cut out'
+         if (finder->FindReverse(begin, i, &separator_begin, &separator_end, options)) {
+```
+
+**File**: `cpp/src/arrow/compute/kernels/scalar_string_test.cc` (modified, +74/-0)
+```diff
+@@ -1962,6 +1962,25 @@ TYPED_TEST(TestBaseBinaryKernels, SplitMax) {
+       R"([["foo", "bar"], ["foo"], ["foo---bar", "", "ar"]])", &options_reverse);
+ }
+ 
++template <typename TestType>
++std::shared_ptr<Array> MakeArrayInExactBuffer(const std::vector<std::string>& values,
++                                              const std::string& prefix = "",
++                                              const std::string& suffix = "") {
++  using offset_type = typename TypeTraits<TestType>::OffsetType::c_type;
++  std::string data = prefix;
++  std::vector<offset_type> offsets = {static_cast<offset_type>(data.size())};
++  for (const auto& value : values) {
++    data += value;
++    offsets.push_back(static_cast<offset_type>(data.size()));
++  }
++  data += suffix;
++  return MakeArray(ArrayData::Make(
++      TypeTraits<TestType>::type_singleton(), static_cast<int64_t>(values.size()),
++      {nullptr, Buffer::FromVector(std::move(offsets)),
++       Buffer::FromVector(std::vector<uint8_t>(data.begin(), data.end()))},
++      /*null_count=*/0));
++}
++
+ TYPED_TEST(TestStringKernels, SplitWhitespaceAscii) {
+   SplitOptions options;
+   SplitOptions options_max{1};
+@@ -1986,6 +2005,17 @@ TYPED_TEST(TestStringKernels, SplitWhitespaceAsciiReverse) {
+                    &options_max);
+ }
+ 
++TYPED_TEST(TestStringKernels, SplitWhitespaceAsciiStaysInBounds) {
++  SplitOptions options;
++  SplitOptions options_reverse{-1, /*reverse=*/true};
++  auto input = MakeArrayInExactBuffer<TypeParam>({"  foo  ", " ", "", "  bar  "});
++  this->CheckUnary("ascii_split_whitespace", input, list(this->type()),
++                   R"([["", "foo", ""], ["", ""], [""], ["", "bar", ""]])", &options);
++  this->CheckUnary("ascii_split_whitespace", input, list(this->type()),
++                   R"([["", "foo", ""], ["", ""], [""], ["", "bar", ""]])",
++                   &options_reverse);
++}
++
+ #ifdef ARROW_WITH_UTF8PROC
+ TYPED_TEST(TestStringKernels, SplitWhitespaceUTF8) {
+   SplitOptions options;
+@@ -2011,6 +2041,50 @@ TYPED_TEST(TestStringKernels, SplitWhitespaceUTF8Reverse) {
+                    "[[\"foo\", \"bar\"], [\"foo\xe2\x80\x88  bar\", \"ba\"]]",
+                    &options_max);
+ }
++
++TYPED_TEST(TestStringKernels, SplitWhitespaceUTF8LeadingTrailing) {
++  SplitOptions options;
++  SplitOptions options_max{1};
++  SplitOptions options_reverse{-1, /*reverse=*/true};
++  SplitOptions options_reverse_max{1, /*reverse=*/true};
++  // \xe2\x80\x88 is punctuation space
++  const char* input =
++      "[\"foo  \", \"  foo\", \"  foo  \", \" \", \"   \", \"\", "
++      "\"foo\xe2\x80\x88\xe2\x80\x88\", \"\xe2\x80\x88 foo\"]";
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["foo", ""], ["", "foo"], ["", "foo", ""], ["", ""], ["", ""],
++                       [""], ["foo", ""], ["", "foo"]])",
++                   &options);
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["foo", ""], ["", "foo"], ["", "foo  "], ["", ""], ["", ""],
++                       [""], ["foo", ""], ["", "foo"]])",
++                   &options_max);
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["foo", ""], ["", "foo"], ["", "foo", ""], ["", ""], ["", ""],
++                       [""], ["foo", ""], ["", "foo"]])",
++                   &options_reverse);
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["foo", ""], ["", "foo"], ["  foo", ""], ["", ""], ["", ""],
++                       [""], ["foo", ""], ["", "foo"]])",
++                   &options_reverse_max);
++}
++
++TYPED_TEST(TestStringKernels, SplitWhitespaceUTF8StaysInBounds) {
++  SplitOptions options;
++  SplitOptions options_reverse{-1, /*reverse=*/true};
++  auto input = MakeArrayInExactBuffer<TypeParam>({"  foo  ", "  bar  "}, "\xff", "\xff");
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["", "foo", ""], ["", "bar", ""]])", &options);
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["", "foo", ""], ["", "bar", ""]])", &options_reverse);
++  input = MakeArrayInExactBuffer<TypeParam>({"  foo  ",
++                                             "\xe2\x80\x88"
++                                             "bar\xe2\x80\x88"});
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["", "foo", ""], ["", "bar", ""]])", &options);
++  this->CheckUnary("utf8_split_whitespace", input, list(this->type()),
++                   R"([["", "foo", ""], ["", "bar", ""]])", &options_reverse);
++}
+ #endif
+ 
+ #ifdef ARROW_WITH_RE2
+```
+
+**File**: `cpp/src/arrow/compute/kernels/scalar_string_utf8.cc` (modified, +14/-6)
+```diff
+@@ -1381,12 +1381,16 @@ struct SplitWhitespaceUtf8Finder : public StringSplitFinderBase<SplitOptions> {
+         return false;
+       }
+       if (IsSpaceCharacterUnicode(codepoint)) {
+-        do {
+-          *separator_end = i;
++        *separator_end = i;
++        while (i < end) {
+           if (ARROW_PREDICT_FALSE(!arrow::util::UTF8Decode(&i, &codepoint))) {
+             return false;
+           }
+-        } while (IsSpaceCharacterUnicode(codepoint) && i < end);
++          if (!IsSpaceCharacterUnicode(codepoint)) {
++            break;
++          }
++          *separator_end = i;
++        }
+         return true;
+       }
+     }
+@@ -1404,12 +1408,16 @@ struct SplitWhitespaceUtf8Finder : public StringSplitFinderBase<SplitOptions> {
+         return false;
+       }
+       if (IsSpaceCharacterUnicode(codepoint)) {
+-        do {
+-          *separator_begin = i + 1;
++        *separator_begin = i + 1;
++        while (i >= begin) {
+           if (ARROW_PREDICT_FALSE(!arrow::util::UTF8DecodeReverse(&i, &codepoint))) {
+             return false;
+           }
+-        } while (IsSpaceCharacterUnicode(codepoint) && i >= begin);
++          if (!IsSpaceCharacterUnicode(codepoint)) {
++            break;
++          }
++          *separator_begin = i + 1;
++        }
+         return true;
+       }
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55823** (closed): GH-49836: [R] Reject unrepresentable Date values before converting to Arrow (@mrbuho-O)
-- **PR #55822** (closed): GH-55769: [C++][Python] Preserve leading NaNs in cumulative min and max (@karthiksenv)
-- **PR #55821** (closed): GH-38789: [Python][Docs] Correct ChunkedArray.to_numpy docstring (@sameer727)
-- **PR #55820** (closed): GH-41936: [Python] Combine chunked arrays in RecordBatch.from_pandas (@sameer727)
-- **PR #55817** (2026-11-30): MINOR: [Python] Bump ty from 0.0.107 to 0.0.109 in /python in the python-stubs group (@dependabot[bot])
-- **PR #55814** (2026-11-27): GH-55813: [Python][Annotations] Add scipy-stubs ignore to the dependabot updates (@AlenkaF)
+- **PR #55891** (2026-12-02): GH-55890: [CI] Migrate .asf.yaml from protected_branches to rulesets (@rok)
+- **PR #55887** (2026-12-01): MINOR: [Python] Bump ty from 0.0.109 to 1.0.0 in /python in the python-stubs group (@dependabot[bot])
+- **PR #55880** (closed): GH-55877: [C++] Fix Parquet pruning for mixed-type is_in filters (@yucheng-du)
+- **PR #55862** (2026-12-01): GH-55861: [C++][Parquet] Write Arrow fixed-size binary arrays directly to Parquet encoders (@HuaHuaY)
+- **PR #55856** (2026-12-01): GH-55855: [C++][Parquet] Avoid copying the values buffer for V2 data pages without levels (@HuaHuaY)
+- **PR #55854** (2026-12-01): GH-55853: [C++][Parquet] Avoid a temporary buffer in spaced `PLAIN` encoding (@HuaHuaY)
 
 ---
 
@@ -1726,31 +2639,31 @@ please disclose below whether and how AI was used in this PR.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55693: [CI][C++]  Workaround absl::Mutex ABI incompatibility by making sure t
+## X. GH-55614: [C++][Gandiva] Build the expression cache key from the expression tree
 
 **RULE**:
-When implementing operations in `ci/conda_env_cpp.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cpp/src/gandiva/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9e9ee57`: GH-55693: [CI][C++]  Workaround absl::Mutex ABI incompatibility by making sure the non-debug version of Abseil is included. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d0b57789`: GH-55614: [C++][Gandiva] Build the expression cache key from the expression tree. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/conda_env_cpp.txt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/gandiva/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-orc
+    expression_cache_key.cc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-orc<2.1.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9e9ee57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d0b57789` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

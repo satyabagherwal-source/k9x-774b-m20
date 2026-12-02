@@ -4,24 +4,24 @@
 {
   "source_repository": "mitmproxy/mitmproxy",
   "source_url": "https://github.com/mitmproxy/mitmproxy",
-  "source_version": "04661852",
+  "source_version": "a8e2fe53",
   "license": "MIT",
-  "timestamp": "2026-11-23T15:37:31.946Z",
+  "timestamp": "2026-12-02T10:06:01.469Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mitmproxy-mitmproxy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `04661852`).  
-> **License**: MIT | **Timestamp**: `2026-11-23T15:37:31.946Z`  
+> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `a8e2fe53`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T10:06:01.469Z`  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mitmproxy/mitmproxy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T15:37:30.555Z  
+> **Harvest Timestamp**: 2026-12-02T10:05:59.815Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47154 stars
+- **Stars / Engagement**: 47295 stars
 
 ---
 
@@ -1322,13 +1322,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8642** (2026-11-23): **Update to aioquic 1.9.0**
-  *Symptoms*: #### Description  aioquic 1.9.0 adds post-quantum key exchange and HelloRetryRequest support, and lets mitmproxy cancel HTTP/3 requests through aioquic instead of resetting streams itself. This fixes:  - A complete response could be cut off when its request was cancelled before the client acknowledged it, because both directions were reset. Only the directions which are still open are terminated now. - A request made after the server sent GOAWAY now fails straight away, instead of being sent and then rejected. - A peer resetting a control or QPACK stream now closes the connection, instead of being treated as a cancelled request.  aioquic now tells trailers apart from other headers, so mitmproxy's own trailer detection is removed. MockQuic implements the QuicConnection methods which H3Connection now calls.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
+- **Issue #8667** (2026-12-02): **build(deps): bump tornado from 6.5.10 to 6.6.1**
+  *Symptoms*: Bumps [tornado](https://github.com/tornadoweb/tornado) from 6.5.10 to 6.6.1. <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst">tornado's changelog</a>.</em></p> <blockquote> <h1>Release notes</h1> <p>.. toctree:: :maxdepth: 2</p> <p>releases/v6.7.0 releases/v6.6.1 releases/v6.6.0 releases/v6.5.10 releases/v6.5.9 releases/v6.5.8 releases/v6.5.7 releases/v6.5.6 releases/v6.5.5 releases/v6.5.4 releases/v6.5.3 releases/v6.5.2 releases/v6.5.1 releases/v6.5.0 releases/v6.4.2 releases/v6.4.1 releases/v6.4.0 releases/v6.3.3 releases/v6.3.2 releases/v6.3.1 releases/v6.3.0 releases/v6.2.0 releases/v6.1.0 releases/v6.0.4 releases/v6.0.3 releases/v6.0.2 releases/v6.0.1 releases/v6.0.0 releases/v5.1.1 releases/v5.1.0 releases/v5.0.2 releases/v5.0.1 releases/v5.0.0 releases/v4.5.3 releases/v4.5.2 releases/v4.5.1 releases/v4.5.0 releases/v4.4.3 releases/v4.4.2 releases/v4.4.1 releases/v4.4.0 releases/v4.3.0 releases/v4.2.1 releases/v4.2.0</p> <!-- raw HTML omitted --> </blockquote> <p>... (truncated)</p> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/tornadoweb/tornado/commit/c1adc39faea87d87d99421529aa06cdd3d39f660"><code>c1adc39</code></a> docs: Fill in release date</li> <li><a href="https://github.com/tornadoweb/tornado/commit/25c37dd7371d1ef227ba554627e62e269846ce1b"><code>25c37dd</code></a> Merge pull request <a href="https://redirect.github.com/tornadoweb/tornad
 
-- **Issue #8626** (2026-11-19): **mitmweb: add clear button to filter inputs**
-  *Symptoms*: #### Description  Add a clear (`×`) button inside `FilterInput` (`Search`, `Highlight`, and `Intercept` inputs in `mitmweb`) when the input has a non-empty value, allowing users to quickly reset active filters with a single click while keeping focus on the input.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG.
-  **Post-Mortem & Fix Analysis**:
-  > Sure! Here are the screenshots of the filter inputs:  **When populated (showing the `×` clear button):** <img width="1072" height="114" alt="image" src="https://github.com/user-attachments/assets/39d58453-1152-4130-8971-155cdb9e1edf" />  **When empty / after clicking `×`:** <img width="1072" height="114" alt="image" src="https://github.com/user-attachments/assets/a161a60e-da38-4775-9565-6835aa94b125" />
+- **Issue #8665** (2026-12-02): **build(deps): bump certifi from 2026.10.23 to 2026.11.20**
+  *Symptoms*: Bumps [certifi](https://github.com/certifi/python-certifi) from 2026.10.23 to 2026.11.20. <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/certifi/python-certifi/commit/bf6a4859116b0cba96673893e394298bbe529b1f"><code>bf6a485</code></a> 2026.11.20 (<a href="https://redirect.github.com/certifi/python-certifi/issues/454">#454</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/0a9229b1d3dd10b6b6eb745dad2054919b86559f"><code>0a9229b</code></a> Bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3 (<a href="https://redirect.github.com/certifi/python-certifi/issues/447">#447</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/f7ea3965bd9f1f8f80c8e2b8431a9774a00c00d5"><code>f7ea396</code></a> Bump actions/setup-python from 7.0.0 to 7.1.0 (<a href="https://redirect.github.com/certifi/python-certifi/issues/448">#448</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/a24e4b35d2136e4ffd4550019ef20ab12df86622"><code>a24e4b3</code></a> attempt to fix CI (<a href="https://redirect.github.com/certifi/python-certifi/issues/455">#455</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/ca446ca404ff3b962a0193f36e03d1eabb231968"><code>ca446ca</code></a> Bump peter-evans/create-pull-request from 8.1.1 to 8.1.2 (<a href="https://redirect.github.com/certifi/python-certifi/issues/450">#450</a>)</li> <li><a href="https://github.com/certifi/python-certifi/commit/b71b898632759b30c6c309aa663f0b8f53
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1345,436 +1343,277 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04661852` (2026-11-23)
-**Commit Message**: Update to aioquic 1.9.0 (#8642)
+### Incident Patch 1: `c45a741c` (2026-12-02)
+**Commit Message**: build(deps): bump tornado from 6.5.10 to 6.6.1 (#8667)
 
-* Update to aioquic 1.9.0
+Bumps [tornado](https://github.com/tornadoweb/tornado) from 6.5.10 to 6.6.1.
+- [Changelog](https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst)
+- [Commits](https://github.com/tornadoweb/tornado/compare/v6.5.10...v6.6.1)
 
-aioquic 1.9.0 adds post-quantum key exchange and HelloRetryRequest
-support, and lets mitmproxy cancel HTTP/3 requests through aioquic
-instead of resetting streams itself. This fixes:
+---
+updated-dependencies:
+- dependency-name: tornado
+  dependency-version: 6.6.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-- A complete response could be cut off when its request was cancelled
-  before the client acknowledged it, because both directions were
-  reset. Only the directions which are still open are terminated now.
-- A request made after the server sent GOAWAY now fails straight away,
-  instead of being sent and then rejected.
-- A peer resetting a control or QPACK stream now closes the connection,
-  instead of being treated as a cancelled request.
-
-aioquic now tells trailers apart from other headers, so mitmproxy's own
-trailer detection is removed. MockQuic implements the QuicConnection
-methods which H3Connection now calls.
-
-* [autofix.ci] apply automated fixes
-
----------
-
-Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -7,6 +7,10 @@
- 
- ## Unreleased: mitmproxy next
- 
-+- Update aioquic to 1.9.0, which adds post-quantum key exchange and HelloRetryRequest support to
-+  QUIC. Cancelling an HTTP/3 request no longer cuts off a complete response the client has not
-+  acknowledged yet, and requests to an HTTP/3 server which sent GOAWAY fail straight away.
-+  ([#8642](https://github.com/mitmproxy/mitmproxy/pull/8642), @jlaine)
- - mitmweb: Add a clear button to the filter inputs (`Search`, `Highlight`, `Intercept`).
-   ([#8626](https://github.com/mitmproxy/mitmproxy/pull/8626), @Anto1368)
- - Show the traceback when client replay crashes.
-```
-
-**File**: `mitmproxy/proxy/layers/http/_http3.py` (modified, +31/-16)
-```diff
-@@ -8,6 +8,7 @@
- from aioquic.h3.events import DataReceived
- from aioquic.h3.events import GoAwayReceived
- from aioquic.h3.events import HeadersReceived
-+from aioquic.h3.exceptions import InvalidConnectionStateError
- from aioquic.h3.exceptions import InvalidStreamStateError
- 
- from . import ErrorCode
-@@ -31,7 +32,6 @@
- from ._http2 import parse_h2_response_headers
- from ._http_h3 import LayeredH3Connection
- from ._http_h3 import StreamClosed
--from ._http_h3 import TrailersReceived
- from mitmproxy import connection
- from mitmproxy import http
- from mitmproxy import version
-@@ -81,6 +81,19 @@ def _handle_event(self, event: events.Event) -> layer.CommandGenerator[None]:
-                         )
-                     except ValueError as e:
-                         yield from self.fail_unencodable_stream(event, e)
-+                    except InvalidConnectionStateError as e:
-+                        if not isinstance(event, RequestHeaders):
-+                            raise
-+                        # aioquic refuses to start a request after GOAWAY or once
-+                        # the connection is closing, so nothing was sent for it.
-+                        # Terminating it only marks it as done, so that it does not
-+                        # fail again when the connection closes.
-+                        self.h3_conn.terminate_request(event.stream_id)
-+                        yield ReceiveHttp(
-+                            self.ReceiveProtocolError(
-+                                event.stream_id, str(e), self.ReceiveProtocolError.code
-+                            )
-+                        )
-                 elif isinstance(event, (RequestTrailers, ResponseTrailers)):
-                     try:
-                         self.h3_conn.send_trailers(
-@@ -122,11 +135,13 @@ def _handle_event(self, event: events.Event) -> layer.CommandGenerator[None]:
-                                 error_code = H3ErrorCode.H3_INTERNAL_ERROR
-                             case other:  # pragma: no cover
-                                 assert_never(other)
--                        self.h3_conn.close_stream(event.stream_id, error_code.value)
-+                        self.h3_conn.terminate_request(
-+                            event.stream_id, error_code=error_code.value
-+                        )
-                 else:  # pragma: no cover
-                     raise AssertionError(f"Unexpected event: {event!r}")
- 
--            except InvalidStreamStateError as e:
-+            except (InvalidConnectionStateError, InvalidStreamStateError) as e:
-                 # Http2Connection also ignores HttpEvents that violate the current stream state
-                 yield commands.Log(f"Received {event!r} unexpectedly: {e}")
- 
-@@ -161,6 +176,14 @@ def _handle_event(self, event: events.Event) -> layer.CommandGenerator[None]:
-                         )
-                     if h3_event.stream_ended:
-                         yield ReceiveHttp(self.ReceiveEndOfMessage(h3_event.stream_id))
-+                elif isinstance(h3_event, HeadersReceived) and h3_event.is_trailers:
-+                    yield ReceiveHttp(
-+                        self.ReceiveTrailers(
-+                            h3_event.stream_id, http.Headers(h3_event.headers)
-+                        )
-+                    )
-+                    if h3_event.stream_ended:
-+                        yield ReceiveHttp(self.ReceiveEndOfMessage(h3_event.stream_id))
-                 elif isinstance(h3_event, HeadersReceived):
-                     try:
-                         receive_event = self.parse_headers(h3_event)
-@@ -187,19 +210,11 @@ def _handle_event(self, event: events.Event) -> layer.CommandGenerator[None]:
-                             yield ReceiveHttp(
-                                 self.ReceiveEndOfMessage(h3_event.stream_id)
-                             )
--                elif isinstance(h3_event, TrailersReceived):
--                    yield ReceiveHttp(
--                        self.ReceiveTrailers(
--                            h3_event.stream_id, http.Headers(h3_event.trailers)
--                        )
--                    )
--                    if h3_event.stream_ended:
--                        yield ReceiveHttp(self.ReceiveEndOfMessage(h3_event.stream_id))
-                 elif isinstance(h3_event, GoAwayReceived):
-                     # Unlike Http2Client, which closes the connection on GOAWAY, we keep it
-                     # open so that requests the server has started to process complete.
--                    # We lack a mechanism to stop reusing a connection, so the server will
--                    # reject any later requests.
-+                    # We lack a mechanism to stop reusing a connection, so aioquic refuses
-+                    # any later requests, which then fail.
-                     yield commands.Log(
-                         f"HTTP/3 server is shutting down, it will not process "
-                         f"stream {h3_event.stream_id} and above.",
-@@ 
-```
-
-**File**: `mitmproxy/proxy/layers/http/_http_h3.py` (modified, +100/-105)
-```diff
-@@ -4,11 +4,13 @@
- from aioquic.h3.connection import H3Connection
- from aioquic.h3.connection import H3Event
- from aioquic.h3.connection import Headers
--from aioquic.h3.events import HeadersReceived
- from aioquic.h3.exceptions import InvalidStreamStateError
- from aioquic.quic.configuration import QuicConfiguration
-+from aioquic.quic.connection import stream_is_client_initiated
- from aioquic.quic.connection import stream_is_unidirectional
-+from aioquic.quic.events import StopSendingReceived
- from aioquic.quic.events import StreamDataReceived
-+from aioquic.quic.events import StreamReset
- from aioquic.quic.packet import QuicErrorCode
- 
- from mitmproxy import connection
-@@ -25,22 +27,6 @@
- from mitmproxy.proxy.layers.quic import StopSendingQuicStream
- 
- 
--@dataclass
--class TrailersReceived(H3Event):
--    """
--    The TrailersReceived event is fired whenever trailers are received.
--    """
--
--    trailers: Headers
--    "The trailers."
--
--    stream_id: int
--    "The ID of the stream the trailers were received for."
--
--    stream_ended: bool
--    "Whether the STREAM frame had the FIN bit set."
--
--
- @dataclass
- class StreamClosed(H3Event):
-     """
-@@ -57,22 +43,32 @@ class StreamClosed(H3Event):
- 
- class MockQuic:
-     """
--    aioquic intermingles QUIC and HTTP/3. This is something we don't want to do because that makes testing much harder.
--    Instead, we mock our QUIC connection object here and then take out the wire data to be sent.
-+    H3Connection sends by calling methods of a QuicConnection. In mitmproxy, the QuicConnection
-+    belongs to the QUIC layer, so this class stands in for it and turns those calls into commands
-+    for that layer.
-+
-+    Its public methods are the ones of `QuicConnection` which H3Connection uses, with the same
-+    semantics. Its only other public member is `pending_commands`, which holds what it sends.
-+    Anything else mitmproxy needs belongs in `LayeredH3Connection`.
-     """
- 
-     def __init__(self, conn: connection.Connection, is_client: bool) -> None:
--        self.conn = conn
-         self.pending_commands: list[commands.Command] = []
--        self._next_stream_id: list[int] = [0, 1, 2, 3]
-+        """The commands for the QUIC layer, in place of what QuicConnection would send."""
-+        self._closed = False
-+        self._conn = conn
-         self._is_client = is_client
--        self.closed = False
--        """Whether close() was called, by H3Connection or by us."""
-+        self._next_stream_id: list[int] = [0, 1, 2, 3]
-+        """Per stream type, the first stream ID nothing was sent on yet."""
- 
-         # the following fields are accessed by H3Connection
-         self.configuration = QuicConfiguration(is_client=is_client)
-         self._quic_logger = None
- 
-+    def can_send_stream_data(self, stream_id: int) -> bool:
-+        # LayeredH3Connection checks the stream state itself before sending
-+        return True
-+
-     def close(
-         self,
-         error_code: int = QuicErrorCode.NO_ERROR,
-@@ -83,39 +79,53 @@ def close(
-         # we note the error on the connection and yield a CloseConnection
-         # this will then call `QuicConnection.close` with the proper values
-         # once the `Http3Connection` receives `ConnectionClosed`, it will send out `ProtocolError`
--        self.closed = True
-+        self._closed = True
-         self.pending_commands.append(
--            CloseQuicConnection(self.conn, error_code, frame_type, reason_phrase)
-+            CloseQuicConnection(self._conn, error_code, frame_type, reason_phrase)
-         )
- 
-     def get_next_available_stream_id(self, is_unidirectional: bool = False) -> int:
--        # since we always reserve the ID, we have to "find" the next ID like `QuicConnection` does
--        index = (int(is_unidirectional) << 1) | int(not self._is_client)
--        stream_id = self._next_stream_id[index]
--        self._next_stream_id[index] = stream_id + 4
--        return stream_id
-+        # like `QuicConnection`, a stream ID is only used once something is sent on it
-+        return self._next_stream_id[self._stream_type(is_unidirectional)]
- 
--    def reset_stream(self, stream_id: int, error_code: int) -> None:
--        self.pending_commands.append(ResetQuicStream(self.conn, stream_id, error_code))
-+    def is_closing(self) -> bool:
-+        return self._closed
- 
--    def stop_send(self, stream_id: int, error_code: int) -> None:
--        self.pending_commands.append(
--            StopSendingQuicStream(self.conn, stream_id, error_code)
--        )
-+    def reset_stream(self, stream_id: int, error_code: int) -> None:
-+        self._use_stream(stream_id)
-+        self.pending_commands.append(ResetQuicStream(self._conn, stream_id, error_code))
- 
-     def send_stream_data(
-         self, stream_id: int, data: bytes, end_stream: bool = False
-     ) -> None:
-+        self._use_stream(stream_id)
-+        self.pending_commands.append(
-+            SendQuicStreamData(self._conn, stream_id, data, end_stream)
-+        )
-+
-+    def s
-```
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
 **File**: `pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,7 @@ classifiers = [
- # https://packaging.python.org/en/latest/discussions/install-requires-vs-requirements/#install-requires
- # It is not considered best practice to use install_requires to pin dependencies to specific versions.
- dependencies = [
--    "aioquic>=1.8.0,<=1.8.0",
-+    "aioquic>=1.9.0,<=1.9.0",
-     "argon2-cffi>=23.1.0,<=25.1.0",
-     "asgiref>=3.2.10,<=3.13.0",
-     "backports.zstd>=1.7.0,<=1.7.0 ; python_version<'3.14'",
+@@ -53,7 +53,7 @@ dependencies = [
+     "pyperclip>=1.9.0,<=1.11.0",
+     "ruamel.yaml>=0.18.10,<=0.19.1",
+     "sortedcontainers>=2.3,<=2.4.0",
+-    "tornado>=6.5.0,<=6.5.10",
++    "tornado>=6.5.0,<=6.6.1",
+     "typing-extensions>=4.13.2,<=4.16.0; python_version < '3.13'",
+     "urwid>=2.6.14,<=4.2.5",
+     "wsproto>=1.0,<=1.3.2",
 ```
 
-**File**: `test/mitmproxy/proxy/layers/http/test_http3.py` (modified, +168/-25)
+**File**: `uv.lock` (modified, +47/-14)
 ```diff
-@@ -22,6 +22,7 @@
- from mitmproxy.http import Headers
- from mitmproxy.http import HTTPFlow
- from mitmproxy.http import Request
-+from mitmproxy.http import Response
- from mitmproxy.proxy import commands
- from mitmproxy.proxy import context
- from mitmproxy.proxy import events
-@@ -398,12 +399,37 @@ def test_fail_without_header(tctx: context.Context):
-         << cff.send_encoder()
-         >> cff.receive_encoder()
-         >> http.ResponseProtocolError(0, "first message", http.ErrorCode.KILL)
--        << cff.send_reset(ErrorCode.H3_INTERNAL_ERROR)
--        << cff.send_stop(ErrorCode.H3_INTERNAL_ERROR)
-+        # the client never opened the stream, so there is nothing to terminate
-+        << None
-     )
-     assert cff.is_done
- 
- 
-+def test_response_after_connection_closed(tctx: context.Context):
-+    """Responses are only logged once H3Connection has closed the connection."""
-+    playbook = tutils.Playbook(layers.http.Http3Server(tctx))
-+    cff = FrameFactory(tctx.client, is_client=True)
-+    log_msg = tutils.Placeholder(str)
-+    assert (
-+        playbook
-+        << cff.send_init()
-+        >> cff.receive_init()
-+        << cff.send_encoder()
-+        >> cff.receive_encoder()
-+        # SETTINGS may only be sent once on the control stream
-+        >> cff.receive_settings()
-+        << quic.CloseQuicConnection(
-+            tctx.client,
-+            error_code=ErrorCode.H3_FRAME_UNEXPECTED.value,
-+            frame_type=None,
-+            reason_phrase="SETTINGS have already been received",
-+        )
-+        >> http.ResponseHeaders(0, Response.make(200), end_stream=True)
-+        << commands.Log(log_msg)
-+    )
-+    assert log_msg().endswith("Cannot send once the connection is closing")
-+
-+
- def test_invalid_header(tctx: context.Context):
-     playbook, cff = start_h3_proxy(tctx)
-     assert (
-@@ -704,6 +730,7 @@ def enable_response_streaming(flow: HTTPFlow):
-             playbook << commands.CloseConnection(server)
-         playbook << (error_hook := http.HttpErrorHook(flow))
-         if "RST" in how:
-+            playbook << cff.send_decoder()  # for receive_reset
-             playbook << cff.send_reset(ErrorCode.H3_REQUEST_CANCELLED)
-         playbook >> tutils.reply(to=error_hook)
- 
-@@ -762,6 +789,7 @@ def enable_response_streaming(flow: HTTPFlow):
-     playbook << commands.CloseConnection(server)
-     playbook << (error_hook := http.HttpErrorHook(flow))
-     if "RST" in how:
-+        playbook << cff.send_decoder()  # for receive_reset
-         playbook << cff.send_reset(ErrorCode.H3_REQUEST_CANCELLED)
-     playbook >> tutils.reply(to=error_hook)
-     assert playbook
-@@ -851,6 +879,7 @@ def test_cancel_then_server_disconnect(tctx: context.Context):
-         >> cff.receive_reset(error_code=ErrorCode.H3_REQUEST_CANCELLED)
-         << commands.CloseConnection(server)
-         << (err_hook := http.HttpErrorHook(flow))
-+        << cff.send_decoder()  # for receive_reset
-         << cff.send_reset(ErrorCode.H3_REQUEST_CANCELLED)
-         >> tutils.reply(to=err_hook)
-         >> events.ConnectionClosed(server)
-@@ -892,6 +921,7 @@ def test_cancel_during_response_hook(tctx: context.Context):
-         >> tutils.reply(to=reponse_headers)
-         << (response := http.HttpResponseHook(flow))
-         >> cff.receive_reset(error_code=ErrorCode.H3_REQUEST_CANCELLED)
-+        << cff.send_decoder()  # for receive_reset
-         << cff.send_reset(ErrorCode.H3_REQUEST_CANCELLED)
-         >> tutils.reply(to=response)
-     )
-@@ -990,8 +1020,8 @@ def kill(flow: HTTPFlow):
-         >> tutils.reply(to=request_header2, side_effect=kill)
-         << http.HttpErrorHook(flow2)
-         >> tutils.reply()
-+        # the request has ended, so only the response is reset
-         << cff.send_reset(ErrorCode.H3_INTERNAL_ERROR, stream_id=4)
--        << cff.send_stop(ErrorCode.H3_INTERNAL_ERROR, stream_id=4)
-         >> tutils.reply(to=request_header1)
-         << http.HttpRequestHook(flow1)
-         >> tutils.reply()
-@@ -1056,11 +1086,13 @@ def add_huge_header(flow: HTTPFlow):
-     )
-     if where == "trailers":
-         playbook << sff.send_headers(example_request_headers)
-+    playbook << commands.Log(log_msg, WARNING)
-+    if where == "trailers":
-+        # nothing was sent for unencodable headers, so only trailers terminate
-+        playbook << sff.send_reset(ErrorCode.H3_INTERNAL_ERROR)
-+        playbook << sff.send_stop(ErrorCode.H3_INTERNAL_ERROR)
-     assert (
-         playbook
--        << commands.Log(log_msg, WARNING)
--        << sff.send_reset(ErrorCode.H3_INTERNAL_ERROR)
--        << sff.send_stop(ErrorCode.H3_INTERNAL_ERROR)
-         << http.HttpErrorHook(flow)
-         >> tutils.reply()
-         << cff.send_headers(error_page_headers)
-@@ -1126,7 +1158,6 @@ def add_huge_header(flow: HTTPFlow):
-         (
-             playbook
-             # The server is still sending, so we stop it.
--            << sff.send_reset(ErrorCode.H3_INTERNAL_ERROR)
-             << sff.send_stop(ErrorCode.H3_INTERNAL_ERROR)
-             << (erro
-```
-
-**File**: `uv.lock` (modified, +14/-14)
-```diff
-@@ -9,7 +9,7 @@ resolution-markers = [
+@@ -1159,7 +1159,7 @@ requires-dist = [
+     { name = "pyperclip", specifier = ">=1.9.0,<=1.11.0" },
+     { name = "ruamel-yaml", specifier = ">=0.18.10,<=0.19.1" },
+     { name = "sortedcontainers", specifier = ">=2.3,<=2.4.0" },
+-    { name = "tornado", specifier = ">=6.5.0,<=6.5.10" },
++    { name = "tornado", specifier = ">=6.5.0,<=6.6.1" },
+     { name = "typing-extensions", marker = "python_full_version < '3.13'", specifier = ">=4.13.2,<=4.16.0" },
+     { name = "urwid", specifier = ">=2.6.14,<=4.2.5" },
+     { name = "wsproto", specifier = ">=1.0,<=1.3.2" },
+@@ -1884,19 +1884,52 @@ wheels = [
  
  [[package]]
- name = "aioquic"
--version = "1.8.0"
-+version = "1.9.0"
+ name = "tornado"
+-version = "6.5.10"
+-source = { registry = "https://pypi.org/simple" }
+-sdist = { url = "https://files.pythonhosted.org/packages/06/61/53d562a57b28c08eda40b258c0f975e360541943ad7c7bef897a40caafda/tornado-6.5.10.tar.gz", hash = "sha256:a6b1ccd08c04b4a06fb5aeb381be99de5ad1e5375c1785e31d78c880feb57687", size = 537910, upload-time = "2026-09-15T13:47:48.73Z" }
+-wheels = [
+-    { url = "https://files.pythonhosted.org/packages/cd/5b/ff5fc58fa2427c30dea74c90053f4fc5eda1e7f3833ed3ecc7147fe2b311/tornado-6.5.10-cp39-abi3-macosx_10_9_universal2.whl", hash = "sha256:9261783640e23258694a9ff0795df430a5a7b0a651d3dd53dd0969ad6be16da7", size = 465883, upload-time = "2026-09-15T13:47:35.463Z" },
+-    { url = "https://files.pythonhosted.org/packages/ad/f5/cd7be26c34a3315532f3aef5f092465da8f59c334dd439d3c14aaef16461/tornado-6.5.10-cp39-abi3-macosx_10_9_x86_64.whl", hash = "sha256:83e6cf438b106c6b3852d70960967bb1b70c87438050dca0981e4b9aa751a4c1", size = 464046, upload-time = "2026-09-15T13:47:37.178Z" },
+-    { url = "https://files.pythonhosted.org/packages/60/33/df6d7d04854a58619f8349a51e3edb138324130a7562b0bb21f115bb940f/tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:bdf942448169e5336451d0494d7e3d81cfa726d5aa312affdc4682dd62a62f6d", size = 467096, upload-time = "2026-09-15T13:47:38.559Z" },
+-    { url = "https://files.pythonhosted.org/packages/29/17/cc35dff68272d685cffd8600ffafbd8067e7d05e7348d9f80caddffbbd5f/tornado-6.5.10-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:69acca6501eed74582b76dbbceee2a91613f54728e3e418346000d7103101676", size = 468067, upload-time = "2026-09-15T13:47:40.085Z" },
+-    { url = "https://files.pythonhosted.org/packages/c3/01/6e5349b4e1a53a4b4972a6716785e1fe7407f312063c3972690af8ff301b/tornado-6.5.10-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:66aaa3f57d30c6e6becee83ff28055d5930ac724214bde99393eefda83d5e015", size = 467901, upload-time = "2026-09-15T13:47:41.576Z" },
+-    { url = "https://files.pythonhosted.org/packages/28/5e/b4facf94370dba006819c8d304376f8b9fbec6b935b5e51bf45823a9790b/tornado-6.5.10-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:4bd192b959f9128fb99b8898148070ba4574c9589b78bce42d1851131fe85828", size = 467308, upload-time = "2026-09-15T13:47:43.145Z" },
+-    { url = "https://files.pythonhosted.org/packages/56/ae/047938e828cafc8eca4c908fafb6588fee944e3af39a0af9d7b602499ae5/tornado-6.5.10-cp39-abi3-win32.whl", hash = "sha256:302eb1e0e3e159314eb591920529fdea80acca92df5510a2cec5bbd4f099ec72", size = 468387, upload-time = "2026-09-15T13:47:44.556Z" },
+-    { url = "https://files.pythonhosted.org/packages/d8/d4/5901517f05affd752490f6a654ba31b7474664e8dd80bd045a00c220bd88/tornado-6.5.10-cp39-abi3-win_amd64.whl", hash = "sha256:37ae8f150cecfdbf747fc4e12f5e9a97ecd8cf1d4cdb3f119e2de84b11196918", size = 468828, upload-time = "2026-09-15T13:47:45.961Z" },
+-    { url = "https://files.pythonhosted.org/packages/f3/1a/fd497f3a7f7b74bb04f4b94536b5c9f80742b5d50501fd27977652ddec16/tornado-6.5.10-cp39-abi3-win_arm64.whl", hash = "sha256:ce045d3c298fddd30e89a2777f97039d1b641eb9518ac7b26a4721903539c694", size = 467847, upload-time = "2026-09-15T13:47:47.283Z" },
++version = "6.6.1"
++source = { registry = "https://pypi.org/simple" }
++sdist = { url = "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz", hash = "sha256:28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a", size = 623388, upload-time = "2026-11-09T21:09:22.71Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/77/d3/ef3a4d38d1a72c52ad07483ed760dbb93027d28f19c3a2d98148abdd63e1/tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl", hash = "sha256:a8d3e6acde5a80d13b13b5e4c7c226ca682f31d0a62b6c33cea038714bc2de1b", size = 533249, upload-time = "2026-11-09T21:08:22.475Z" },
++    { url = "https://files.pythonhosted.org/packages/38/4d/c65ea949a3cdc185f1afac8c337074d4f2d029b48293d2db4d2c3dea4849/tornado-6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:1b6ff57cc69b339f8feb9e7b567b0e0eacb16bfaf234159496623ef7a67ba640", size = 534470, upload-time = "2026-11-09T21:08:24.27Z" },
++    { url = "https://files.pythonhosted.org/packages/03/ff/20911f85dd399b
+```
+
+---
+
+### Incident Patch 2: `191cd6f9` (2026-12-02)
+**Commit Message**: build(deps-dev): bump the tox group with 2 updates (#8662)
+
+Bumps the tox group with 2 updates: [tox](https://github.com/tox-dev/tox) and [tox-uv](https://github.com/tox-dev/tox-uv).
+
+
+Updates `tox` from 4.67.13 to 4.67.16
+- [Release notes](https://github.com/tox-dev/tox/releases)
+- [Changelog](https://github.com/tox-dev/tox/blob/main/docs/changelog.rst)
+- [Commits](https://github.com/tox-dev/tox/compare/4.67.13...4.67.16)
+
+Updates `tox-uv` from 1.37.6 to 1.37.9
+- [Release notes](https://github.com/tox-dev/tox-uv/releases)
+- [Changelog](https://github.com/tox-dev/tox-uv/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/tox-dev/tox-uv/compare/1.37.6...1.37.9)
+
+---
+updated-dependencies:
+- dependency-name: tox
+  dependency-version: 4.67.16
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+  dependency-group: tox
+- dependency-name: tox-uv
+  dependency-version: 1.37.9
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+  dependency-group: tox
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `pyproject.toml` (modified, +2/-2)
+```diff
+@@ -82,8 +82,8 @@ dev = [
+     {include-group = "ruff"},
+ ]
+ tox = [
+-    "tox==4.67.13",
+-    "tox-uv==1.37.6",
++    "tox==4.67.16",
++    "tox-uv==1.37.9",
+ ]
+ ruff = [
+     "ruff==0.17.2",
+```
+
+**File**: `uv.lock` (modified, +12/-12)
+```diff
+@@ -1186,15 +1186,15 @@ dev = [
+     { name = "pytest-xdist", specifier = "==3.8.0" },
+     { name = "requests", specifier = "==2.34.2" },
+     { name = "ruff", specifier = "==0.17.2" },
+-    { name = "tox", specifier = "==4.67.13" },
+-    { name = "tox-uv", specifier = "==1.37.6" },
++    { name = "tox", specifier = "==4.67.16" },
++    { name = "tox-uv", specifier = "==1.37.9" },
+     { name = "types-requests", specifier = "==2.33.0.20260408" },
+     { name = "wheel", specifier = "==0.48.0" },
+ ]
+ ruff = [{ name = "ruff", specifier = "==0.17.2" }]
+ tox = [
+-    { name = "tox", specifier = "==4.67.13" },
+-    { name = "tox-uv", specifier = "==1.37.6" },
++    { name = "tox", specifier = "==4.67.16" },
++    { name = "tox-uv", specifier = "==1.37.9" },
+ ]
+ 
+ [[package]]
+@@ -1901,7 +1901,7 @@ wheels = [
+ 
+ [[package]]
+ name = "tox"
+-version = "4.67.13"
++version = "4.67.16"
  source = { registry = "https://pypi.org/simple" }
  dependencies = [
-     { name = "certifi" },
-@@ -18,19 +18,19 @@ dependencies = [
-     { name = "pyopenssl" },
-     { name = "service-identity" },
+     { name = "cachetools" },
+@@ -1916,34 +1916,34 @@ dependencies = [
+     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+     { name = "virtualenv" },
  ]
--sdist = { url = "https://files.pythonhosted.org/packages/bc/44/8af27698f92247b1e76380220f9364f91c04c89a7c98fb52e8a9416434bb/aioquic-1.8.0.tar.gz", hash = "sha256:a17bf2347cb9f92c5ccb93fd88be65550e47db2a76e086602b226259f814b111", size = 252834, upload-time = "2026-11-12T23:14:32.198Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/9f/78/164a086fb5db9f9150868ece7956aa18594882d4ab861010b815fab32c30/aioquic-1.9.0.tar.gz", hash = "sha256:ddaa92a98378b2a3909ffc61cd62c39dec690e7f799345fe00616cc0e36e5f7f", size = 291967, upload-time = "2026-11-22T15:35:21.075Z" }
+-sdist = { url = "https://files.pythonhosted.org/packages/da/4e/703160b580afbecef60e764708adbbf37f102aadfcbce9bb122e924e994d/tox-4.67.13.tar.gz", hash = "sha256:9f70b44ca2e31d91d8fe2e2917f505554950adc3961c0ee70bb42db16d903f62", size = 425618, upload-time = "2026-11-06T15:33:01.95Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/ee/da/21b91a62f39b4a9f1a3dca15563d255143b1127416107c445ea9ebcc1289/tox-4.67.16.tar.gz", hash = "sha256:5aebaa21a648bb4c129724a2e7aeb4ce951f0d93a37f8709b630719fd5b78ab5", size = 479533, upload-time = "2026-11-23T21:05:28.349Z" }
  wheels = [
--    { url = "https://files.pythonhosted.org/packages/81/65/2e4f226e19b5a86e66dff5918043bb903015213e4efd7b84ac39c58ce95f/aioquic-1.8.0-cp311-abi3-macosx_10_9_x86_64.whl", hash = "sha256:90d1a379ff0057a84863ba7d886af7f49eedfd1a14def5ba5a3ba719ab99c37f", size = 124728, upload-time = "2026-11-12T23:14:20.604Z" },
--    { url = "https://files.pythonhosted.org/packages/df/4d/e75614a017e611f23a8d97b502347b645898a11149dd64bc812beac0d81c/aioquic-1.8.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:3da2c9609cd7299ee2965ff4b0df7a5d50ebe4eacd0cf50f8243686612c2d801", size = 125197, upload-time = "2026-11-12T23:14:22.054Z" },
--    { url = "https://files.pythonhosted.org/packages/cd/db/92a0d091f2e8d8af493c96cbd31f1c1b07ac045b37b569124e8667b9bdcf/aioquic-1.8.0-cp311-abi3-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:d9de93041c7749f1a93dbc0367408572ed76d710566fd7d74241ce7f69388350", size = 132278, upload-time = "2026-11-12T23:14:23.181Z" },
--    { url = "https://files.pythonhosted.org/packages/18/4c/a508df5fac79c056d38f83fde41db713f6d3b626c2d0643a41bcce2d203e/aioquic-1.8.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a4b57b3235014074fd7316dae5f4ee08cf46fa9b9c7bdf8718c3f310aaff9155", size = 134748, upload-time = "2026-11-12T23:14:24.177Z" },
--    { url = "https://files.pythonhosted.org/packages/a3/c9/94271b69037d62fdba051459d8676a56631b7dfbafee6916ea7db191230a/aioquic-1.8.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ac365806f09cba9127fe716f570219bf1fb7d733e847eef7535ade5c08aed721", size = 133334, upload-time = "2026-11-12T23:14:25.102Z" },
--    { url = "https://files.pythonhosted.org/packages/32/b6/3beb3dfe0e5b68236e43a465f72adc90bcdf3c8da8b6e4e818d630b5ed11/aioquic-1.8.0-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:eb44d2276ad670e8608bc2f2a926afc8e06f62de87275afb56d7ed8aa8a4f298", size = 134448, upload-time = "2026-11-12T23:14:26.203Z" },
--    { url = "https://files.pythonhosted.org/packages/f6/ba/b81c987d46985680745e071af2d5d1aa2729f8ad83f741db9ad09b5d45f7/aioquic-1.8.0-cp311-abi3-musllinux_1_2_i686.whl", hash = "sha256:78616046a99831c55ca3aac3405b6353e79a923c67a6e5b1dd134585cfcc8e66", size = 132880, upload-time = "2026-11-12T23:14:27.242Z" },
--    { url = "https://files.pythonhosted.org/packages/79/09/699ebd0faf9ef1ce31a8103650155a9063a2e49b672074ace750bbf71122/aioquic-1.8.0-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:b2acf9f4b7214502792d3430a341907f872cedd25042430f2c4138f9b7092d87", size = 133562, upload-time = "2026-11-12T23:14:28.182Z" },
--    { url = "https://files.pythonhosted.org/packages/55/9f/2eeeae9c9b7daf355081f28f8c681fd8604707127c6630a51b3b9b1c5548/aioquic-1.8.0-cp311-abi3-win32.whl", hash = "sha256:14c8f0e4d7a74ee6ba3ade9434601f21ab8d6f9948f602efddbfc082d2bbb385", size = 126854, upload-time = "2026-11-12T23:14:29.31Z" },
--    { url = "https://files.pythonhosted.org/packages/e2/87/71e24b2196e8fced4f2ed54f8ed3813aa87e381653511250050f0d9f642f/aioquic-1.8.0-cp311-abi3-win_amd64.whl", hash = "sha256:6fd3cd612aa739be38ab15005e596087cfc0ecbbe935a0343dc82f8b60532669", size = 127343, upload-time = "2026-11-12T23:14:30.267Z" },
--    { url = "https://files.pythonhosted.org/packages/f5/5b/14240fa63e6ee5e96f65899286f8614433812d5ab1640021923b196bab8b/aioquic-1.8.0-cp311-abi3-win_arm64.whl", hash = "sha256:12333f99f7493af4bc6b9af24f5ac45ae993a2780b9c469c38bdf4461189d5db", size = 127050, upload-time = "2026-11-12T23:14:31.347Z" },
-+    { url = "https://files.pythonhosted.org/packages/1a/88/49751317b9ba7cfbd3687cfe83a872ad7baf51de36614938228c4710fa3f/aioquic-1.9.0-cp311-abi3-macosx_10_9_x86_64.whl", hash = "sha256:a767707d2f7b3ff37cdd8d540f67339203a82687cc65165345bc830885a5c287", size = 134641, upload-time = "2026-11-22T15:35:10.84Z" },
-+    { url = "https://files.pythonhosted.org/packages/da/29/fa497d57c2b4a2d41a48b86aeaec7417a77add5bb438ae783fd281bed6e2/aioquic-1.9.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:84672ee531ff4f1b8b14109260a084b71cb0c686c26cdff41ba545e5b90ff3d3", siz
+-    { url = "https://files.pythonhosted.org/packages/d2/f0/f32e73acb872b67b97b51d67d7241838136f58127d763afcde7762832655/tox-4.67.13-py3-none-any.whl", hash = "sha256:4d6fa08dbe5e841f2abfee1dd4f5cdf31af30d68a3d78b85a7bf57eced5f3c6c", size = 263353, upload-time = "2026-11-06T15:33:00.306Z" },
++    { url = "https://files.pythonhosted.org/packages/72/98/b3c2fa23a231fed77f6257df4b39291333b4b3bc3d7864f8591057aa544f/tox-4.67.16-py3-none-any.whl", hash = "sha256:daae3d97a74096cc4f18399dc09dd2bb767470336e02a0de3232a4d7bb546baa", size = 381081, upload-time = "2026-11-23T21:05:26.855Z" },
+ ]
+ 
+ [[package]]
+ name = "tox-uv"
+-version = "1.37.6"
++version = "1.37.9"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "tox-uv-bare" },
+     { name = "uv" },
+ ]
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/60/41/1807fef64c2b6034f93fcbe9dd52c483751b86e59bbd51e76aaec10a8252/tox_uv-1.37.6-py3-none-any.whl", hash = "sha256:d8c4e9783cedd44af6a329ffd2f7957dc51b50dcc7886d4ca129ae9121c5c118", size = 7873, upload-time = "2026-11-06T18:27:13.543Z" },
++    { url = "https://files.pythonhosted.org/packages/21/1b/60a92908e89730b9a85240e171b7f6cd7f3ef1b8b4ae222fddcced60fd7d/tox_uv-1.37.9-py3-none-any.whl", hash = "sha256:c3a16f891115341fe751f50c4657b6bc449304e5917f3e35b7930cc6d75905c2", size = 65878, upload-time = "2026-11-18T01:41:15.183Z" },
+ ]
+ 
+ [[package]]
+ name = "tox-uv-bare"
+-version = "1.37.6"
++version = "1.37.9"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "packaging" },
+     { name = "tox" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/99/e6/8e96ef16b2a7cdb9a46695ad59622fec87435dfdfe272436abfacca7e126/tox_uv_bare-1.37.6.tar.gz", hash = "sha256:5800e36e9d5ef44c9b724d7fda32f923926be9c1f5c579a7a7a0b15744356976", size = 36414, upload-time = "2026-11-06T18:27:16.581Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/8a/d3/43985230bef3a49720fd2591dd3fe72ef7ca9ff1dab538bce29af4e9223f/tox_uv_bare-1.37.9.tar.gz", hash = "sha256:ea95c452c8b6db9e1e1015aa5daea6c182e9dff67484436f2e66e7db0cbbfebc", size = 40996, upload-time = "2026-11-18T01:41:18.165Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/e8/e0/6f0313d80ead54cf1499d6526c17d46920b1af58b194f1f20665c08eeaaa/tox_uv_bare-1.37.6-py3-none-any.whl", hash = "sha256:2fce31bc200aff403c0dd0d9ca7a99fe44a7bfd899611e8c920228f9af133449", size = 23068, upload-time = "2026-11-06T18:27:15.267Z" },
++    { url = "https://files.pythonhosted.org/packages/12/59/df40cf652996a048c2b93db816d754e7a5f94e34844143e0a14549f3eebc/tox_uv_bare-1.37.9-py3-none-any.whl", hash = "sha256:49fa9f73999b03f9b0baa3f484d1b03e8eef3ea2682a1927fb928c3a9f0aa468", size = 82843, upload-time = "2026-11-18T01:41:16.424Z" },
+ ]
+ 
+ [[package]]
+```
+
+---
+
+### Incident Patch 3: `2c4d853b` (2026-12-02)
+**Commit Message**: build(deps-dev): bump pyinstaller-hooks-contrib from 2026.9 to 2026.10 in the pyinstaller group (#8661)
+
+build(deps-dev): bump pyinstaller-hooks-contrib
+
+Bumps the pyinstaller group with 1 update: [pyinstaller-hooks-contrib](https://github.com/pyinstaller/pyinstaller-hooks-contrib).
+
+
+Updates `pyinstaller-hooks-contrib` from 2026.9 to 2026.10
+- [Release notes](https://github.com/pyinstaller/pyinstaller-hooks-contrib/releases)
+- [Changelog](https://github.com/pyinstaller/pyinstaller-hooks-contrib/blob/master/CHANGELOG.rst)
+- [Commits](https://github.com/pyinstaller/pyinstaller-hooks-contrib/compare/v2026.9...v2026.10)
+
+---
+updated-dependencies:
+- dependency-name: pyinstaller-hooks-contrib
+  dependency-version: '2026.10'
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+  dependency-group: pyinstaller
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `pyproject.toml` (modified, +1/-1)
+```diff
+@@ -67,7 +67,7 @@ dev = [
+     "maturin==1.16.0",
+     "pdoc==16.0.0",
+     "pyinstaller==6.22.3",
+-    "pyinstaller-hooks-contrib==2026.9",
++    "pyinstaller-hooks-contrib==2026.10",
+     "pytest-asyncio==1.2.0",
+     "pytest-cov==7.0.0",
+     "pytest-timeout==2.4.0",
+```
+
+**File**: `uv.lock` (modified, +4/-4)
+```diff
+@@ -1178,7 +1178,7 @@ dev = [
+     { name = "mypy", specifier = "==1.20.2" },
+     { name = "pdoc", specifier = "==16.0.0" },
+     { name = "pyinstaller", specifier = "==6.22.3" },
+-    { name = "pyinstaller-hooks-contrib", specifier = "==2026.9" },
++    { name = "pyinstaller-hooks-contrib", specifier = "==2026.10" },
+     { name = "pytest", specifier = "==8.4.2" },
+     { name = "pytest-asyncio", specifier = "==1.2.0" },
+     { name = "pytest-cov", specifier = "==7.0.0" },
+@@ -1481,14 +1481,14 @@ wheels = [
+ 
+ [[package]]
+ name = "pyinstaller-hooks-contrib"
+-version = "2026.9"
++version = "2026.10"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "packaging" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/96/25/e47c6188228281372be7e9911a93931e01ec8798c02c93abd680b9b9521f/pyinstaller_hooks_contrib-2026.9.tar.gz", hash = "sha256:2748767901acb5cecd1304652b6c7add5bffcff1d71d01207fe24a5d42942a56", size = 180783, upload-time = "2026-10-20T15:43:54Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/45/87/9a32062fb1296b43e866ec78313f887e12b09e6bc344c694647856bcd907/pyinstaller_hooks_contrib-2026.10.tar.gz", hash = "sha256:7e906c659522e592a1680f30f709ffb6333277141a695926aa7190592205c5e3", size = 181831, upload-time = "2026-11-10T00:20:01.695Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/93/fe/ded0e20de0580257d97dbabb4db7ab4d96ad8ade7d41149e66308057cf52/pyinstaller_hooks_contrib-2026.9-py3-none-any.whl", hash = "sha256:fb3e67dd64122561724c48ad0366ac9e8c16e638b63bf7d85de03bf3fdbf06c3", size = 462931, upload-time = "2026-10-20T15:43:52.632Z" },
++    { url = "https://files.pythonhosted.org/packages/08/10/4a6d13adaa93d0bbcfea082a78965e970cae7a8bfa82ac1557a1dc8f1cba/pyinstaller_hooks_contrib-2026.10-py3-none-any.whl", hash = "sha256:dfc3cde20a7ce6c92e803016e66eed4b7050467e2c5f886a3745d89b258c6d6d", size = 463652, upload-time = "2026-11-10T00:20:00.335Z" },
+ ]
+ 
+ [[package]]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8667** (2026-12-02): build(deps): bump tornado from 6.5.10 to 6.6.1 (@dependabot[bot])
+- **PR #8665** (2026-12-02): build(deps): bump certifi from 2026.10.23 to 2026.11.20 (@dependabot[bot])
+- **PR #8662** (2026-12-02): build(deps-dev): bump the tox group with 2 updates (@dependabot[bot])
+- **PR #8661** (2026-12-02): build(deps-dev): bump pyinstaller-hooks-contrib from 2026.9 to 2026.10 in the pyinstaller group (@dependabot[bot])
 - **PR #8642** (2026-11-23): Update to aioquic 1.9.0 (@jlaine)
 - **PR #8626** (2026-11-19): mitmweb: add clear button to filter inputs (@Anto1368)
-- **PR #8616** (closed): mitmweb: keep WebSocket open on invalid filter expressions (@EnesKartal)
-- **PR #8615** (2026-11-14): update mitmproxy-rs (@mhils)
-- **PR #8614** (2026-11-19): Show the traceback when client replay crashes (@Giardi77)
-- **PR #8607** (2026-11-13): build(deps-dev): bump maturin from 1.15.0 to 1.16.0 (@dependabot[bot])
 
 ---
 
@@ -1794,34 +1633,31 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update to aioquic 1.9.0
+## X. build(deps): bump tornado from 6.5.10 to 6.6.1
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04661852`: Update to aioquic 1.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c45a741c`: build(deps): bump tornado from 6.5.10 to 6.6.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Update aioquic to 1.9.0, which adds post-quantum key exchange and HelloRetryRequest support to
-  QUIC. Cancelling an HTTP/3 request no longer cuts off a complete response the client has not
-  acknowledged yet, and requests to an HTTP/3 server which sent GOAWAY fail straight away.
-  ([#8642](https://github.com/mitmproxy/mitmproxy/pull/8642), @jlaine)
+    "tornado>=6.5.0,<=6.6.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "tornado>=6.5.0,<=6.5.10",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04661852` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c45a741c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

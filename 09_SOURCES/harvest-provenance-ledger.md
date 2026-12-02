@@ -15357,3 +15357,8 @@ Every entry in this ledger must capture:
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `07a9896f` | Multi-dimensional audit evidence | 2026-12-02T09:53:28.286Z |
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-02T09:53:28.432Z |
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `dd253886` | Multi-dimensional audit evidence | 2026-12-02T09:53:33.268Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `fbf6c9f8` | Multi-dimensional audit evidence | 2026-12-02T10:05:50.058Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-02T10:05:52.004Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `7ff826b7` | Multi-dimensional audit evidence | 2026-12-02T10:05:57.483Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `a8e2fe53` | Multi-dimensional audit evidence | 2026-12-02T10:06:01.183Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `82298e52` | Multi-dimensional audit evidence | 2026-12-02T10:06:01.866Z |

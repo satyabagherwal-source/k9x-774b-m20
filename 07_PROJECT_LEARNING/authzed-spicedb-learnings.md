@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
-> **Source Version**: `7e8b190d`  
+> **Source Version**: `7ff826b7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T15:36:38.739Z  
+> **Timestamp**: 2026-12-02T10:05:56.149Z  
 > **Learning ID**: `learn-github-authzed-spicedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:36:38.733Z  
+> **Harvest Timestamp**: 2026-12-02T10:05:56.143Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7252 stars
+- **Stars / Engagement**: 7256 stars
 
 ---
 
@@ -1091,8 +1091,8 @@ func inputMessagesForService[S any](
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3544?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
 
-- **Issue #3530** (2026-11-27): **docs(serve): explain preshared key ordering for dispatch**
-  *Symptoms*: ## Summary  Updates the `--grpc-preshared-key` help text. It now says that SpiceDB accepts any configured key, but sends only the **first** key when dispatching to other SpiceDB nodes, so list order matters when rotating keys.  Today the help text only says the keys "must be provided by clients", so nothing tells users that a rotated key placed first can break dispatch. A node restarted with the new key first will send it to peers that don't accept it yet, and those dispatches fail with `PermissionDenied`. This has caused dispatch failures during key rotation in a customer environment.  The help text syncs to the command reference on the docs site through the existing "Update Docs Repo" workflow. The full rotation procedure is in authzed/docs#611.  ## Changes  - `pkg/cmd/serve.go`: expanded flag description - `docs/spicedb.md`: regenerated with `go run ./cmd/docs`  ## Test plan  - [x] `go build ./pkg/cmd/...` - [x] `go run ./cmd/docs` regenerates `docs/spicedb.md` with the new text  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #3541** (2026-12-01): **fix(cmd): treat a stop before Serve as a clean gRPC shutdown**
+  *Symptoms*: ## Description  If the stop (via `closeFunc` -> `GracefulStop`) runs before `Serve` has started, grpc-go's `Serve` returns `grpc.ErrServerStopped`, so `completedGRPCServer.Run` reported a normal shutdown as an error ("error shutting down server"). A stop during `Serve` already returned nil. This treats `ErrServerStopped` from `Serve` as a clean shutdown, mirroring the `http.ErrServerClosed` check in the same file.  Seen on main as `TestHealthCheck/cockroachdb` failing in cleanup with `grpc: the server has been stopped` (run 40753462141).  ## Testing  - New `TestGRPCRunAfterGracefulStop`: stops the server, then requires `Run` to return nil. Fails on main with `grpc: the server has been stopped`, passes with the fix. - `go test -race ./pkg/cmd/...`, `TestHealthCheck` dockertests, golangci-lint and keep-a-changelog all pass locally.  ## References  None (no issue filed). Possible follow-up: `healthcheck_test.go` calls `require.NoError` inside a `require.Eventually` condition, so a transient error fails instead of retrying.  --- done with AI help (Claude Code), reviewed and tested by me.  https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1109,62 +1109,75 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e8b190d` (2026-12-01)
-**Commit Message**: test: deflake TestGenerateVariantWithMutationKindWeight (#3544)
+### Incident Patch 1: `7ff826b7` (2026-12-01)
+**Commit Message**: fix(cmd): treat a stop before Serve as a clean gRPC shutdown (#3541)
 
-The test asserted that a kind with a weight of 50, against ten kinds of
-weight 1, is chosen for most variants. rapid's draws favor the first
-elements of the list a kind is sampled from, so the weighted kind is
-chosen only about half of the time: over 1000 runs of 100 cases, the
-assertion failed 173 times.
+* fix(cmd): treat a stop before Serve as a clean gRPC shutdown
 
-Assert instead that the weighted kind is chosen more often than any
-other kind, which held in all 1000 runs, by at least 24 cases.
+If GracefulStop runs before Serve starts, grpc-go's Serve returns
+grpc.ErrServerStopped, so completedGRPCServer.Run reported an error for
+a normal shutdown. Return nil in that case, matching how the HTTP
+server already ignores http.ErrServerClosed.
 
-**File**: `pkg/schema/v2/testing/variant_generate_test.go` (modified, +12/-6)
+Claude-Session: https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78
+
+* docs(changelog): link PR for gRPC stop-before-Serve fix
+
+Claude-Session: https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -377,20 +377,26 @@ func TestGenerateVariantWithMutationCount(t *testing.T) {
- }
+@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ - LookupResources v3: fixed an issue with concurrent map writes in the caveat runner by giving each producer its own caveat runner. (https://github.com/authzed/spicedb/pull/3509)
+ - Watch: with `--experimental-schema-mode` set to `read-new-write-new`, writing a schema now produces a Watch schema event. Schema events were always built from the legacy namespace and caveat tables, which that mode does not write, so schema changes were never reported. With `read-new-write-both` and `read-new-write-new`, schema events are now built from the single-store schema. The default legacy schema mode is unchanged, and MySQL still does not support watching schema. Spanner: a new migration, `add-schema-revision-to-change-stream`, adds the `schema_revision` table to the change stream, and a Watch with checkpoints no longer emits a checkpoint for a transaction that wrote to several tables before that transaction's changes. (https://github.com/authzed/spicedb/pull/3513)
+ - Single Schema Store: If a schema was written and reverted within a quantization window, CRDB and Spanner-backed SpiceDB instances could select the wrong pairing of datastore revision and schema revision. (https://github.com/authzed/spicedb/pull/3510)
++- Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
+ - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
  
- func TestGenerateVariantWithMutationKindWeight(t *testing.T) {
--	weighted, total := 0, 0
-+	counts := map[MutationKind]int{}
- 
- 	rapid.Check(t, func(t *rapid.T) {
- 		base, _ := GenerateSchema(t)
- 		v := GenerateVariant(t, base, WithMutationKindWeight(AddUnionChild, 50), WithMutationCount(1, 1))
- 		requireVariantProperties(t, v)
- 
--		total++
--		if v.Mutations[0].Kind == AddUnionChild {
--			weighted++
--		}
-+		counts[v.Mutations[0].Kind]++
- 	})
- 
--	require.Greater(t, weighted*2, total, "expected most variants to add a union child")
-+	// rapid's draws favor the first elements of the list a kind is sampled from, so a weight
-+	// makes a kind more likely without making its share proportional: against ten kinds of
-+	// weight 1, a weight of 50 gets AddUnionChild chosen about half of the time, not five
-+	// sixths. A test that it is chosen most of the time fails on about one run in six, so test
-+	// instead that it is chosen more often than any other kind.
-+	for kind, count := range counts {
-+		if kind != AddUnionChild {
-+			require.Greater(t, counts[AddUnionChild], count, "expected more variants to add a union child than to %s", kind)
-+		}
+ ## [1.57.1] - 2026-11-10
+```
+
+**File**: `pkg/cmd/util/util.go` (modified, +4/-1)
+```diff
+@@ -228,7 +228,10 @@ func (c *completedGRPCServer) Run(ctx context.Context) error {
+ 			return err
+ 		}
+ 	}
+-	return c.srv.Serve(c.listener)
++	if err := c.srv.Serve(c.listener); !errors.Is(err, grpc.ErrServerStopped) {
++		return err
 +	}
++	return nil
  }
  
- func TestGenerateVariantWithMutationKindWeightOfZero(t *testing.T) {
+ func (c *completedGRPCServer) BufferedListener() *bufconn.Listener {
+```
+
+**File**: `pkg/cmd/util/util_test.go` (modified, +7/-0)
+```diff
+@@ -25,6 +25,13 @@ func TestDisabledGRPC(t *testing.T) {
+ 	s.GracefulStop()
+ }
+ 
++func TestGRPCRunAfterGracefulStop(t *testing.T) {
++	s, err := (&GRPCServerConfig{Enabled: true, Network: BufferedNetwork}).Complete(zerolog.InfoLevel, func(*grpc.Server) {})
++	require.NoError(t, err)
++	s.GracefulStop()
++	require.NoError(t, s.Run(t.Context()))
++}
++
+ func TestDisabledHTTP(t *testing.T) {
+ 	s, err := (&HTTPServerConfig{HTTPEnabled: false}).Complete(zerolog.InfoLevel, nil)
+ 	require.NoError(t, err)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3544** (2026-12-01): test: deflake TestGenerateVariantWithMutationKindWeight (@ostafen)
+- **PR #3541** (2026-12-01): fix(cmd): treat a stop before Serve as a clean gRPC shutdown (@nikolauspschuetz)
+- **PR #3540** (closed): fix(postgres): stop the strict read guard trusting a hot standby's empty in-progress list (@guilhermesimas)
 - **PR #3530** (2026-11-27): docs(serve): explain preshared key ordering for dispatch (@julianleonard123)
 - **PR #3524** (2026-11-23): chore(lint): add ctxkeycheck analyzer and migrate context keys to ctxkey (@josephschorr)
 - **PR #3523** (2026-11-24): chore(deps): bump the go-mod group across 2 directories with 39 updates (@dependabot[bot])
-- **PR #3522** (2026-11-23): fix(lookupsubjects): stop combining found subjects into a shared slice (@mazdakb)
-- **PR #3519** (closed): chore(deps): bump the go-mod group across 2 directories with 38 updates (@dependabot[bot])
 
 ---
 
@@ -1184,44 +1197,28 @@ other kind, which held in all 1000 runs, by at least 24 cases.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: deflake TestGenerateVariantWithMutationKindWeight
+## X. cmd): treat a stop before Serve as a clean gRPC shutdown
 
 **RULE**:
-When implementing operations in `pkg/schema/v2/testing/variant_generate_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e8b190d`: test: deflake TestGenerateVariantWithMutationKindWeight. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ff826b7`: cmd): treat a stop before Serve as a clean gRPC shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/schema/v2/testing/variant_generate_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	counts := map[MutationKind]int{}
-		counts[v.Mutations[0].Kind]++
-	// rapid's draws favor the first elements of the list a kind is sampled from, so a weight
-	// makes a kind more likely without making its share proportional: against ten kinds of
-	// weight 1, a weight of 50 gets AddUnionChild chosen about half of the time, not five
-	// sixths. A test that it is chosen most of the time fails on about one run in six, so test
-	// instead that it is chosen more often than any other kind.
-	for kind, count := range counts {
-		if kind != AddUnionChild {
-			require.Greater(t, counts[AddUnionChild], count, "expected more variants to add a union child than to %s", kind)
-		}
-	}
+- Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	weighted, total := 0, 0
-		total++
-		if v.Mutations[0].Kind == AddUnionChild {
-			weighted++
-		}
-	require.Greater(t, weighted*2, total, "expected most variants to add a union child")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e8b190d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ff826b7` are properly handled with clean fallback behavior.
