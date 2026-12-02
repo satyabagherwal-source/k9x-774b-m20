@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T14:03:18.265Z",
+  "last_updated": "2026-12-02T14:23:57.828Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
-      "verified_at": "2026-12-01T04:10:51.593Z",
+      "content_hash": "c05eb6c122473244f2b9b3a2ff530a926d4f131be9bb223a3d6a3ca9ee227509",
+      "verified_at": "2026-12-02T14:23:44.846Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T04:10:51.593Z"
+      "last_updated": "2026-12-02T14:23:44.846Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
-      "verified_at": "2026-12-01T10:43:47.804Z",
+      "content_hash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
+      "verified_at": "2026-12-02T14:23:57.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T10:43:47.804Z"
+      "last_updated": "2026-12-02T14:23:57.827Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "813d940dd0af2192d5d204eede9659dfd0dae412e52dcc004e87b73bb1fd0f24",
-      "verified_at": "2026-12-01T23:44:44.626Z",
+      "content_hash": "e0bfa934a1c1ad65ad58990bb5e2d8f04a65dddcbe3bcbb741406d1117e7ac2a",
+      "verified_at": "2026-12-02T14:23:56.590Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:44:44.626Z"
+      "last_updated": "2026-12-02T14:23:56.590Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

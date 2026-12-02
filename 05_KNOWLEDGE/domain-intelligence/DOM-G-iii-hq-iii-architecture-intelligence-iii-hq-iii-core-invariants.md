@@ -4,24 +4,24 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "0bd1b01b",
+  "source_version": "e5702d5d",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-01T04:10:51.857Z",
+  "timestamp": "2026-12-02T14:23:45.127Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `0bd1b01b`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-01T04:10:51.857Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `e5702d5d`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-02T14:23:45.127Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from iii-hq/iii:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:10:48.224Z  
+> **Harvest Timestamp**: 2026-12-02T14:23:43.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18976 stars
+- **Stars / Engagement**: 18981 stars
 
 ---
 
@@ -118,8 +118,10 @@ fn log_tail(log_dir: &std::path::Path, container: &str) -> Option<String> {
     const WIDTH: usize = 200;
 
     let text = std::fs::read_to_string(log_dir.join(format!("{container}.log"))).ok()?;
+    // What the container said: the file's header and each record's stream tag are the log's.
     let tail: Vec<&str> = text
         .lines()
+        .filter_map(crate::logs::message_of)
         .filter(|line| !line.trim().is_empty())
         .rev()
         .take(LINES)
@@ -303,11 +305,7 @@ impl EngineClient {
                     action: None,
                     timeout_ms: Some(CALL_TIMEOUT_MS),
                 }
-                .namespace(DEFAULT_NAMESPACE),
-            )
-            .await
-            .map_err(|err| ComposeError::ConfigFetchFailed {
-           
+             
 ```
 
 ### Core Architecture Module: `crates/iii-compose/src/engine_compat.rs`
@@ -1329,26 +1327,7 @@ impl ManagedEngine {
             source,
         })?;
 
-        let mut command = tokio::process::Command::new(executable);
-        command
-            .arg("--config")
-            .arg(config_path)
-            .env(ENGINE_LIFELINE_STDIN_ENV, "1")
-            .stdin(Stdio::piped());
-        #[cfg(target_os = "linux")]
-        {
-            use std::os::unix::process::CommandExt;
-
-            command
-                .as_std_mut()
-                .arg0(crate::process_title::command_name(
-                    crate::process_title::Role::Engine,
-                    namespace,
-                ));
-        }
-        #[cfg(not(target_os = "linux"))]
-        let _ = namespace;
-
+        let command = engine_command(executable, config_path, namespace);
         let (process, output, lifeline) =
             spawn_managed_engine(command).map_err(|err| ComposeError::EngineSpawnFailed {
                 message: format!("could not start {}: {err}", executable.display()),
@@ -1431,6 +1410,39 @@ struct EngineLifeline {
     _stdin: tokio::process::ChildStdin,
 }
 
+/// The command that starts the managed engine. It inherits Compose's environment, except a
+/// registry credential ([`iii_registry::credentials::CREDENTIAL_ENV`]): Compose installs packages
+/// itself, and the engine has no use for the token.
+fn engine_command(
+    executable: &Path,
+    config_path: &Path,
+    namespace: &str,
+) -> tokio::process::Command {
+    let mut command = tokio::process::Command::new(executable);
+    command
+        .arg("--config")
+        .arg(config_path)
+        .env(ENGINE_LIFELINE_STDIN_ENV, "1")
+        .stdin(Stdio::piped());
+    for name in iii_registry::credentials::CREDENTIAL_ENV {
+        command.env_remove(name);
+    }
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::unix::process::CommandExt;
+
+        command
+            .as_std_mut()
+            .arg0(crate::process_title::command_name(
+                crate::process_title::Role::Engine,
+                namespace,
+            ));
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = namespace;
+    command
+}
+
 fn spawn_managed_engine(
     command: tokio::process::Command,
 ) -> std::io::Result<(Supervised, ChildOutput, EngineLifeline)> {
@@ -1472,20 +1484,7 @@ fn materialize_engine_config(
         path: namespace_dir.to_path_buf(),
         source,
     })?;
-    owner_only(namespace_dir).map_err(|source| ComposeError::Io {
-        path: namespace_dir.to_path_buf(),
-        source,
-    })?;
-
-    let inferred_worker_manager = (!spec.workers.contains_key("iii-worker-manager"))
-        .then(|| worker_manager_config_from_url(&spec.url))
-        .transpose()?;
-    let mut workers = Vec::new();
-    for worker_type in CONFIGURABLE_ENGINE_WORKERS {
-        workers.extend(
-            spec.workers
-                .iter()
-                .filter(|(name, 
+    owner_only(na
 ```
 
 ### Core Architecture Module: `crates/iii-compose/src/state.rs`
@@ -2247,1645 +2246,591 @@ pub use tui::run;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a07ccd4` (2026-11-30)
-**Commit Message**: fix(website): retire the Thanksgiving iii mark from the header and footer (#2636)
+### Incident Patch 1: `b83db967` (2026-12-01)
+**Commit Message**: fix(engine): drop worker sessions that stop answering; let a replacement wait for the name (#2640)
 
-**File**: `website/components/seasonal/seasonal-link.tsx` (removed, +0/-68)
+**File**: `docs/next/creating-workers/worker-manager.mdx` (modified, +20/-0)
 ```diff
-@@ -1,68 +0,0 @@
--'use client'
--
--import { lazy, Suspense, useEffect, useState } from 'react'
--
--import { currentSeason, type Season } from '@/lib/seasons'
--
--// Loaded only while a season is showing, so the rest of the year no visitor downloads it.
--const ThanksgivingLink = lazy(() => import('./thanksgiving/thanksgiving-link'))
--
--/** The plain mark at the seasonal size, held in place while the seasonal code loads. */
--function RestingMark({ size }: { size: number }) {
--  return (
--    <svg aria-hidden="true" viewBox="0 0 16 16" width={size} height={size} className="fill-foreground">
--      {[0, 6, 12].map((x) => (
--        <g key={x}>
--          <rect x={x} y={0} width={4} height={4} />
--          <rect x={x} y={6} width={4} height={10} />
--        </g>
--      ))}
--    </svg>
--  )
--}
--
--/**
-- * The header and footer home link. Outside a season it renders `children` (the site's own logo) exactly as before;
-- * during one it swaps in that season's mark at `size` px. The season is read after mount, from the reader's local
-- * date or a `?season=` preview, so the static HTML is the same all year.
-- */
--export function SeasonalLink({
--  href,
--  label,
--  size,
--  autoplay,
--  className,
--  children,
--}: {
--  href: string
--  label: string
--  /** The seasonal mark's size in px. */
--  size: number
--  /** Play on its own every few seconds while on screen (default on). */
--  autoplay?: boolean
--  className?: string
--  children: React.ReactNode
--}) {
--  const [season, setSeason] = useState<Season | null>(null)
--  useEffect(() => setSeason(currentSeason()), [])
--
--  if (season === 'thanksgiving') {
--    return (
--      <Suspense
--        fallback={
--          <a href={href} aria-label={label} className={className}>
--            <RestingMark size={size} />
--          </a>
--        }
--      >
--        <ThanksgivingLink href={href} label={label} size={size} autoplay={autoplay} className={className} />
--      </Suspense>
--    )
--  }
--
--  return (
--    <a href={href} aria-label={label} className={className}>
--      {children}
--    </a>
--  )
--}
-```
-
-**File**: `website/components/seasonal/thanksgiving/anim.ts` (removed, +0/-116)
-```diff
-@@ -1,116 +0,0 @@
--'use client'
--
--import { useEffect, useRef, useState } from 'react'
--
--/*
-- * A tiny timeline toolkit for the seasonal mark prototypes. Each mark is a pure drawing of a progress value `t`
-- * (0 = the plain iii mark, 1 = fully dressed), so every stage of an idea is easy to tune and to freeze as a still.
-- */
--
--export const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
--/** Progress through the slice [a, b] of the timeline, clamped to 0..1. */
--export const seg = (t: number, a: number, b: number) => clamp01((t - a) / (b - a))
--export const lerp = (a: number, b: number, p: number) => a + (b - a) * p
--
--export const easeInOut = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2)
--export const easeOut = (p: number) => 1 - (1 - p) ** 3
--export const easeIn = (p: number) => p * p
--/** Ease out with one small overshoot, for things that pop into place. */
--export const backOut = (p: number, s = 1.7) => 1 + (s + 1) * (p - 1) ** 3 + s * (p - 1) ** 2
--
--/** Blend two #rrggbb colours. */
--export function mix(a: string, b: string, p: number): string {
--  const x = Number.parseInt(a.slice(1), 16)
--  const y = Number.parseInt(b.slice(1), 16)
--  const ch = (shift: number) => Math.round(lerp((x >> shift) & 0xff, (y >> shift) & 0xff, clamp01(p)))
--  return `rgb(${ch(16)} ${ch(8)} ${ch(0)})`
--}
--
--/** An SVG transform that scales around (x, y). */
--export const scaleAt = (x: number, y: number, sx: number, sy = sx) =>
--  `translate(${x} ${y}) scale(${Math.max(0, sx)} ${Math.max(0, sy)}) translate(${-x} ${-y})`
--
--/**
-- * A detail popping into place around (x, y): it grows from half size with a small overshoot while it fades in, so
-- * nothing ever appears out of scale(0).
-- */
--export function pop(x: number, y: number, p: number, squashY = 1) {
--  const s = p <= 0 ? 0.5 : lerp(0.5, 1, backOut(p))
--  return { transform: scaleAt(x, y, s, s * squashY), opacity: clamp01(p * 2.5) }
--}
--
--/**
-- * Runs `t` toward 1 while `on` and back toward 0 when it turns off, picking up from wherever it is. A `oneshot`
-- * timeline instead plays 0 → 1 once per rising edge of `on` and snaps back to 0, ignoring `on` turning off midway.
-- */
--export function useTimeline(
--  on: boolean,
--  { duration, back = duration * 0.6, oneshot = false }: { duration: number; back?: number; oneshot?: boolean },
--): number {
--  const [t, setT] = useState(0)
--  const current = useRef(0)
--  const running = useRef(false)
--
--  useEffect(() => {
--    if (oneshot && (!on || running.current)) return
--    const from = oneshot ? 0 : current.current
--    const to = oneshot || on ? 1 : 0
--    if (from === to) return
--
--    const span = Math.abs(to - from) * (to > from ? duration : back) * 1000
--    const start = performance.now()
--    let frame = 0
--    running.current = true
--    const tick = (now: number) => {
--      const p = Math.min(1, (now - start) / span)
--      current.current = lerp(from, to, p)
--      setT(current.current)
--      if (p < 1) {
--        frame = requestAnimationFrame(tick)
--        return
--      }
--      running.current = false
--      if (oneshot) {
--        current.current = 0
--        setT(0)
--      }
--    }
--    frame = requestAnimationFrame(tick)
--    if (oneshot) return
--    return () => {
--      cancelAnimationFrame(frame)
--      running.current = false
--    }
--  }, [on, oneshot, duration, back])
--
--  return t
--}
--
--/**
-- * Seconds since `active` last turned on, ticking every frame; 0 while inactive. Drives idle loops like blinking, so it
-- * only runs while a mark is held fully on.
-- */
--export function useClock(active: boolean): number {
--  const [now, setNow] = useState(0)
--  useEffect(() => {
--    if (!active) {
--      setNow(0)
--      return
--    }
--    const start = performance.now()
--    let frame = 0
--    const tick = (time: number) => {
--      setNow((time - start) / 1000)
--      frame = requestAnimationFrame(tick)
--    }
--    frame = requestAnimationFrame(tick)
--    return () => cancelAnimationFrame(frame)
--  }, [active])
--  return now
--}
--
--/** 1, dipping to 0.15 for the last 0.18s of every `period`: a blink. */
--export function blink(clock: number, period = 2.6): number {
--  if (clock <= 0) return 1
--  return clock % period > period - 0.18 ? 0.15 : 1
--}
-```
-
-**File**: `website/components/seasonal/thanksgiving/cube-mark.tsx` (removed, +0/-171)
-```diff
-@@ -1,171 +0,0 @@
--'use client'
--
--import { motion, type Transition } from 'motion/react'
--import { useRef, useState } from 'react'
--
--import { cn } from '@/lib/utils'
--
--import { FACES, type Px, tint } from './faces'
--
--/*
-- * The cube turn from the Halloween mark (#2435), kept as-is so the harvest faces can be judged against it. When it
-- * turns on, the six bars fold into a square while it blushes toward the face's colour, then the square turns like
-- * the front of a cube to show the face on the next side. Turning off plays it backwards.
-- *
-- * The bars use the mark's own proportions on a 16-unit grid: bars 4 wide with 2-unit gaps, a dot 4 tall, a gap of
-- * 2, a stem 10 tall. Folded, each column takes a third of the square and dot and stem meet halfway down.
-- */
--const BARS = [0, 1, 2].flatMap((col) => [
--  { mark: { left: col * 6, top: 0, width: 4, height: 4 }, fold: { left: col * (16 / 3), top: 0, height: 8.1 } },
--  { mark: { left: col * 6, top: 6, width: 4, height: 10 }, fold: { left: col * (16 / 3), top: 8, height: 8 } },
--])
--
--const pct = (u: number) => `${(u / 16) * 100}%`
--
--const FOLD_IN: Transition = { duration: 0.22, ease: [0.2, 0, 0, 1] }
--/** Unfolding waits for the cube to turn back, unless it never got as far as turning. */
--const FOLD_OUT = (turned: boolean): Transition => ({ duration: 0.24, ease: [0.4, 0, 0.2, 1], delay: turned ? 0.3 : 0 })
--const TURN_IN: Transition = { type: 'spring', stiffness: 210, damping: 19, delay: 0.16 }
--const TURN_OUT: Transition = { type: 'spring', stiffness: 260, damping: 28, delay: 0.04 }
--
--function Rects({ px, fill }: { px: readonly Px[]; fill?: string }) {
--  return px.map(([x, y, width, height, f], i) => (
--    // biome-ignore lint/suspicious/noArrayIndexKey: static pixel art, never reordered
--    <rect key={i} x={x} y={y} width={width} height={height} fill={f ?? fill} />
--  ))
--}
--
--/** The animation alone, with no interaction: whoever renders it decides when it is `on`. */
--export function CubeMark({
--  on,
--  face,
--  size,
--  ink = '#ffffff',
--  className,
--}: {
--  on: boolean
--  /** Index into FACES. A change waits until the mark is back at rest, so a face never swaps mid-turn. */
--  face: number
--  /** In px; the cube depth is derived from it. */
--  size: number
--  /** The mark's colour at rest. */
--  ink?: string
--  className?: string
--}) {
--  const [shown, setShown] = useState(face)
--  const [resting, setResting] = useState(true)
--  if (resting && shown !== face) setShown(face)
--  if (resting && on) setResting(false)
--
--  // Whether the cube has started to turn since it last came to rest; read when the fold-out is scheduled.
--  const turned = useRef(false)
--
--  const m = FACES[shown % FACES.length]
--  const state = on ? 'on' : 'off'
--
--  return (
--    <div
--      aria-hidden
--      className={cn('relative perspective-[900px]', className)}
--      style={{ width: size, height: size, ['--s' as string]: `${size}px` }}
--    >
--      <motion.div
--        className="relative size-full transform-3d [transform-origin:50%_50%_calc(var(--s)*-0.5)]"
--        initial={false}
--        animate={state}
--        variants={{ off: { rotateY: 0, transition: TURN_OUT }, on: { rotateY: -90, transition: TURN_IN } }}
--        onUpdate={(latest) => {
--          if (Number(latest.rotateY) < -1) turned.current = true
--        }}
--        onAnimationComplete={(definition) => {
--          if (definition !== 'off') return
--          turned.current = false
--          setResting(true)
--        }}
--      >
--        {/* Front: the mark folding into a square. */}
--        <motion.div
--          className="absolute inset-0 backface-hidden"
--          initial={false}
--          animate={{ filter: on ? 'brightness(0.55)' : 'brightness(1)' }}
--          transition={on ? TURN_IN : TURN_OUT}
--        >
--          {BARS.map((bar, i) => (
--            <motion.span
--              // biome-ignore lint/suspicious/noArrayIndexKey: the six bars are fixed
--              key={i}
--              className="absolute block"
--              initial={false}
--              animate={state}
--              variants={{
--                off: {
--                  left: pct(bar.mark.left),
--                  top: pct(bar.mark.top),
--                  width: pct(bar.mark.width),
--                  height: pct(bar.mark.height),
--                  backgroundColor: ink,
--                  transition: FOLD_OUT(turned.current),
--                },
--                on: {
--                  left: pct(bar.fold.left),
--                  top: pct(bar.fold.top),
--                  width: pct(16 / 3 + 0.1),
--                  height: pct(bar.fold.height),
--                  backgroundColor: tint(m.color, 0.45),
--                  transition: FOLD_IN,
--                },
--              }}
--            />
--          ))}
--        </motion.div>
--
--        {/* Right side: the face, turned toward the viewer by the cube's -90° spin. */}
--        <motion.div
--          className="absolute top-0 left-full size-full origin-left
-```
-
-**File**: `website/components/seasonal/thanksgiving/faces.ts` (removed, +0/-177)
-```diff
-@@ -1,177 +0,0 @@
--/**
-- * Pixel harvest faces for the cube-turn mark, in the Halloween monsters' format. Every shape is drawn on a 16×16 head
-- * grid; accessories may reach 4 cells past it on any side. A rect is [x, y, width, height, fill?].
-- */
--export type Px = readonly [x: number, y: number, w: number, h: number, fill?: string]
--
--export interface Face {
--  name: string
--  /** Skin colour; the front face tints toward it while the bars fold into a square. */
--  color: string
--  /** Head silhouette, filled with `color`. */
--  head: readonly Px[]
--  /** Markings painted on the head under the visor. */
--  marks?: readonly Px[]
--  /** The dark screen the eyes sit on. */
--  visor?: readonly Px[]
--  /** These blink. */
--  eyes: readonly Px[]
--  /** Painted over the eyes, unanimated. */
--  details?: readonly Px[]
--  /** Pop out once the face has turned toward the viewer. */
--  extras?: readonly Px[]
--}
--
--const RED = '#c9472f'
--const ORANGE = '#e5852e'
--const AMBER = '#ebb24b'
--const CREAM = '#f7e3b5'
--
--const SQUARE: readonly Px[] = [[0, 0, 16, 16]]
--const EYES = (fill: string): readonly Px[] => [
--  [5, 7, 2, 3, fill],
--  [9, 7, 2, 3, fill],
--]
--
--/**
-- * One ring of the tail fan behind the turkey's head: a stepped arch from `inset` cells inside the 24-cell canvas
-- * down to row 9. Rings are stacked outer-first, so each inner ring leaves a one-cell band of the one behind it.
-- */
--function arch(inset: number, fill: string): Px[] {
--  const left = -4 + inset
--  const width = 24 - inset * 2
--  const top = -4 + inset
--  return [
--    [left + 2, top, width - 4, 1, fill],
--    [left + 1, top + 1, width - 2, 1, fill],
--    [left, top + 2, width, 9 - (top + 2), fill],
--  ]
--}
--
--const TURKEY: Face = {
--  name: 'Turkey',
--  color: '#9a643b',
--  head: [
--    [2, 0, 12, 1],
--    [1, 1, 14, 1],
--    [0, 2, 16, 14],
--  ],
--  marks: [
--    [3, 4, 4, 4, '#f5f5f5'],
--    [9, 4, 4, 4, '#f5f5f5'],
--  ],
--  eyes: [
--    [5, 6, 2, 2, '#1d130c'],
--    [9, 6, 2, 2, '#1d130c'],
--  ],
--  details: [
--    [8, 10, 2, 5, '#e04a3c'],
--    [8, 15, 1, 1, '#e04a3c'],
--    [6, 9, 4, 2, '#f4b53c'],
--    [7, 11, 1, 1, '#f4b53c'],
--  ],
--  // The fan: red outside, then orange, then amber, with cream feather tips along the outer edge.
--  extras: [
--    ...arch(0, RED),
--    ...arch(1, ORANGE),
--    ...arch(2, AMBER),
--    [0, -4, 2, 1, CREAM],
--    [5, -4, 2, 1, CREAM],
--    [9, -4, 2, 1, CREAM],
--    [14, -4, 2, 1, CREAM],
--    [-4, 0, 1, 2, CREAM],
--    [19, 0, 1, 2, CREAM],
--  ],
--}
--
--const PIE: Face = {
--  name: 'Pumpkin pie',
--  color: '#d9822b',
--  head: SQUARE,
--  marks: [
--    [0, 0, 16, 3, '#c99a5b'],
--    [0, 0, 16, 1, '#b07e45'],
--    [1, 3, 2, 1, '#c99a5b'],
--    [5, 3, 2, 1, '#c99a5b'],
--    [9, 3, 2, 1, '#c99a5b'],
--    [13, 3, 2, 1, '#c99a5b'],
--    [3, 10, 2, 1, '#eaa25f'],
--    [11, 10, 2, 1, '#eaa25f'],
--  ],
--  eyes: EYES('#3a1d0a'),
--  details: [
--    [6, 12, 4, 1, '#3a1d0a'],
--    [5, 11, 1, 1, '#3a1d0a'],
--    [10, 11, 1, 1, '#3a1d0a'],
--  ],
--  extras: [
--    [4, -2, 8, 2, '#fbf4e6'],
--    [6, -4, 4, 2, '#fbf4e6'],
--  ],
--}
--
--const LEAF: Face = {
--  name: 'Maple leaf',
--  color: RED,
--  head: [
--    [6, 0, 4, 2],
--    [5, 2, 6, 2],
--    [1, 2, 3, 2],
--    [12, 2, 3, 2],
--    [0, 4, 16, 7],
--    [2, 11, 12, 2],
--    [4, 13, 8, 1],
--    [6, 14, 4, 1],
--  ],
--  eyes: [
--    [5, 6, 2, 3, '#fdf2e0'],
--    [9, 6, 2, 3, '#fdf2e0'],
--  ],
--  details: [
--    [6, 10, 1, 1, '#5c1810'],
--    [9, 10, 1, 1, '#5c1810'],
--    [7, 11, 2, 1, '#5c1810'],
--  ],
--  extras: [
--    [7, 15, 2, 4, '#6b3f22'],
--    [-4, -2, 2, 2, AMBER],
--    [18, 1, 2, 2, ORANGE],
--    [-3, 13, 2, 2, ORANGE],
--  ],
--}
--
--const CORN: Face = {
--  name: 'Corn',
--  color: '#ecc54c',
--  head: [
--    [3, 0, 10, 1],
--    [2, 1, 12, 14],
--    [3, 15, 10, 1],
--  ],
--  marks: [1, 3, 5, 13].flatMap((y) => [3, 5, 7, 9, 11].map((x): Px => [x, y, 1, 1, '#d4a332'])),
--  eyes: EYES('#2a1d08'),
--  details: [
--    [6, 10, 1, 1, '#2a1d08'],
--    [9, 10, 1, 1, '#2a1d08'],
--    [7, 11, 2, 1, '#2a1d08'],
--  ],
--  extras: [
--    [-3, 9, 2, 7, '#4a7530'],
--    [17, 9, 2, 7, '#4a7530'],
--    [-2, 5, 3, 11, '#5f8f3a'],
--    [15, 5, 3, 11, '#5f8f3a'],
--    [6, -3, 1, 3, '#c9a35a'],
--    [8, -4, 1, 4, '#d9b56a'],
--    [10, -3, 1, 3, '#c9a35a'],
--  ],
--}
--
--export const FACES: readonly Face[] = [TURKEY, PIE, LEAF, CORN]
--
--/** Blend a #rrggbb colour toward white; the front face passes through this pale tint before the turn. */
--export function tint(hex: string, amount: number): string {
--  const n = Number.parseInt(hex.slice(1), 16)
--  const mix = (c: number) => Math.round(c + (255 - c) * amount)
--  const [r, g, b] = [mix(n >> 16), mix((n >> 8) & 0xff), mix(n & 0xff)]
--  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`
--}
-```
-
-**File**: `website/components/seasonal/thanksgiving/ideas.tsx` (removed, +0/-59)
-```diff
-@@ -1,59 +0,0 @@
--'use client'
--
--import { type ComponentType, useEffect, useRef, useState } from 'react'
--
--import { CubeMark } from './cube-mark'
--import { FACES } from './faces'
--import { ChorusMark, GobbleMark, INK, type MarkProps, StrutMark, TrotMark } from './marks'
--
--/** The Halloween cube turn showing the pixel turkey. */
--export function TurkeyCubeMark({ on, size, still }: MarkProps) {
--  return <CubeMark on={on || !!still} face={0} size={size} ink={INK} />
--}
--
--/** The cube turn with a rotating cast: turkey, pumpkin pie, maple leaf, corn. Each play shows the next face. */
--export function LineupCubeMark({ on, size, still }: MarkProps) {
--  const [face, setFace] = useState(0)
--  const wasOn = useRef(false)
--  useEffect(() => {
--    if (wasOn.current && !on) setFace((n) => (n + 1) % FACES.length)
--    wasOn.current = on
--  }, [on])
--  return <CubeMark on={on || !!still} face={face} size={size} ink={INK} />
--}
--
--export type Idea = {
--  id: string
--  name: string
--  Mark: ComponentType<MarkProps>
--  /** How long an autoplay holds the mark on. */
--  showMs: number
--  /** How long one play runs once started, even if `on` drops; only play-once ideas need it. */
--  playMs: number
--  /** After `on` drops, how long until the mark is back at rest and the next idea can take over. */
--  settleMs: number
--}
--
--/** The six ideas the site rotates through during Thanksgiving week, in order. */
--export const IDEAS: readonly Idea[] = [
--  { id: 'strut', name: 'Strut', Mark: StrutMark, showMs: 2600, playMs: 0, settleMs: 900 },
--  { id: 'gobble', name: 'Gobble', Mark: GobbleMark, showMs: 2600, playMs: 0, settleMs: 700 },
--  {
--    id: 'turkey-cube',
--    name: 'Turkey cube',
--    Mark: TurkeyCubeMark,
--    showMs: 2600,
--    playMs: 0,
--    settleMs: 1100,
--  },
--  {
--    id: 'lineup',
--    name: 'Harvest lineup',
--    Mark: LineupCubeMark,
--    showMs: 2600,
--    playMs: 0,
--    settleMs: 1100,
--  },
--  { id: 'trot', name: 'Turkey trot', Mark: TrotMark, showMs: 2800, playMs: 2900, settleMs: 200 },
--  { id: 'chorus', name: 'Gobble chorus', Mark: ChorusMark, showMs: 3000, playMs: 0, settleMs: 900 },
--]
-```
-
-**File**: `website/components/seasonal/thanksgiving/marks.tsx` (removed, +0/-421)
-```diff
-@@ -1,421 +0,0 @@
--'use client'
--
--import { cn } from '@/lib/utils'
--
--import {
--  backOut,
--  blink,
--  clamp01,
--  easeInOut,
--  easeOut,
--  lerp,
--  mix,
--  pop,
--  scaleAt,
--  seg,
--  useClock,
--  useTimeline,
--} from './anim'
--
--/*
-- * Thanksgiving takes on the iii mark, drawn on the mark's own 16-unit grid: three columns 4 wide with 2-unit gaps, a
-- * dot 4 tall, a gap of 2, a stem 10 tall. At t = 0 every idea draws exactly the plain mark.
-- */
--
--export type MarkProps = {
--  on: boolean
--  /** The mark's size in px; the drawing may spill past it. */
--  size: number
--  /** Freeze on the frame a reduced-motion reader would see. */
--  still?: boolean
--}
--
--/** oklch(0.97 0 0), the dark theme's foreground. */
--export const INK = '#f5f5f5'
--export const RED = '#c9472f'
--export const ORANGE = '#e5852e'
--export const AMBER = '#ebb24b'
--export const BODY = '#7c4c2c'
--export const BODY_DARK = '#5f3820'
--const BREAST = '#94603a'
--const HEAD = '#9a643b'
--export const TAN = '#c08048'
--export const WATTLE = '#e04a3c'
--export const BEAK = '#f4b53c'
--export const PUPIL = '#1d130c'
--export const BAND = '#3b2014'
--/** Feather tips blend toward this gold; blending red toward white reads pink. */
--export const TIP = '#f6d48c'
--
--export const COLS = [0, 1, 2] as const
--export const colX = (col: number) => col * 6
--
--/** An SVG canvas whose 0..16 box is exactly `size` px, with `pad` units of room on every side for things to spill. */
--export function MarkSvg({
--  size,
--  pad = 6,
--  className,
--  style,
--  children,
--}: {
--  size: number
--  pad?: number
--  className?: string
--  style?: React.CSSProperties
--  children: React.ReactNode
--}) {
--  const box = 16 + pad * 2
--  const offset = `${(-pad / 16) * 100}%`
--  const extent = `${(box / 16) * 100}%`
--  return (
--    <div aria-hidden className={cn('relative shrink-0', className)} style={{ width: size, height: size, ...style }}>
--      <svg
--        aria-hidden="true"
--        viewBox={`${-pad} ${-pad} ${box} ${box}`}
--        className="pointer-events-none absolute overflow-visible"
--        style={{ left: offset, top: offset, width: extent, height: extent }}
--      >
--        {children}
--      </svg>
--    </div>
--  )
--}
--
--/* ------------------------------------------------------------------------------------------------------------------ */
--/* 1. Strut: the mark becomes the turkey. Stems fan out into tail feathers, the dots become body, head and wattle.    */
--/* ------------------------------------------------------------------------------------------------------------------ */
--
--const PIVOT = { x: 8, y: 13 }
--/** The three stems become the front feathers. Every feather is the same length, so the tips draw one arc. */
--const STRUT_STEMS = [
--  { col: 0, angle: -51, fill: ORANGE, length: 13, width: 4.2 },
--  { col: 1, angle: 0, fill: RED, length: 13, width: 4.2 },
--  { col: 2, angle: 51, fill: ORANGE, length: 13, width: 4.2 },
--]
--/** Four more grow in behind them, the inner pair first, so the fan opens outward. */
--const STRUT_EXTRAS = [
--  { angle: -26, fill: AMBER, at: 0.3 },
--  { angle: 26, fill: AMBER, at: 0.3 },
--  { angle: -76, fill: RED, at: 0.37 },
--  { angle: 76, fill: RED, at: 0.37 },
--]
--
--/** A tail feather standing on (x, y): a rounded tip in a lighter shade of its colour, edged by a thin dark band. */
--function Feather({
--  x,
--  y,
--  angle,
--  w,
--  h,
--  r,
--  fill,
--  tipFill,
--  tip,
--  opacity = 1,
--}: {
--  x: number
--  y: number
--  angle: number
--  w: number
--  h: number
--  r: number
--  fill: string
--  tipFill: string
--  tip: number
--  opacity?: number
--}) {
--  const cap = Math.min(2.6, h)
--  return (
--    <g transform={`translate(${x} ${y}) rotate(${angle})`} opacity={opacity}>
--      <rect x={-w / 2} y={-h} width={w} height={h} rx={r} fill={fill} />
--      <rect x={-w / 2} y={-h} width={w} height={cap} rx={r} fill={tipFill} opacity={tip} />
--      <rect x={-w / 2} y={-h + cap} width={w} height={0.55} fill={BAND} opacity={0.45 * tip} />
--    </g>
--  )
--}
--
--export function StrutMark({ on, size, still }: MarkProps) {
--  const live = useTimeline(on, { duration: 1.15 })
--  const t = still ? 1 : live
--  const idle = on && t === 1 && !still
--  const clock = useClock(idle)
--
--  const fan = easeInOut(seg(t, 0, 0.5))
--  const tint = easeOut(seg(t, 0, 0.3))
--  const fold = easeInOut(seg(t, 0.1, 0.55))
--  const tip = easeOut(seg(t, 0.62, 0.88))
--  const breast = easeOut(seg(t, 0.45, 0.7))
--
--  // Idle life while held: the fan breathes, and every few seconds the head gives a little gobble.
--  const breathe = idle ? 1 + 0.035 * Math.sin(clock * 2.2) : 1
--  const gobblePhase = clock % 3.4
--  const gobble =
--    idle && gobblePhase > 1.6 && gobblePhase < 2.15
--      ? Math.sin(((gobblePhase - 1.6) / 0.55) * Math.PI * 4) * (1 - (gobblePhase - 1.6) / 0.55)
--      : 0
--  const headShift = 0.35 * gobble
--  const feet = pop(8, 14.6, seg(t, 0.58, 0.8))
--  const beak = pop(8 + headShift, 6.3, seg(t, 0.55, 0.76))
--  const eyes = pop(8 + headShift, 4.9, seg(t, 0.62, 0
-```
-
-**File**: `website/components/seasonal/thanksgiving/thanksgiving-link.tsx` (removed, +0/-110)
-```diff
-@@ -1,110 +0,0 @@
--'use client'
--
--import { useInView, useReducedMotion } from 'motion/react'
--import { useEffect, useRef, useState } from 'react'
--
--import { IDEAS } from './ideas'
--
--/** Autoplay: the first play this long after the mark comes on screen... */
--const FIRST_MS = 1750
--/**
-- * ...then a pause this long after each play before the next one. With a ~2.6s play that is a new idea about every
-- * 6s, 30% quicker than the Halloween mark's 8.6s.
-- */
--const REST_MS = 3400
--
--/**
-- * A link wearing the iii mark for Thanksgiving week. It plays on hover or keyboard focus and, with `autoplay`, on its
-- * own every few seconds while it is on screen. Each play shows the next of the six ideas, starting from a random one
-- * so a returning reader meets something new.
-- */
--export default function ThanksgivingLink({
--  href,
--  label,
--  size,
--  autoplay = true,
--  className,
--}: {
--  href: string
--  label: string
--  /** The mark's size in px. */
--  size: number
--  autoplay?: boolean
--  className?: string
--}) {
--  const ref = useRef<HTMLAnchorElement>(null)
--  const inView = useInView(ref)
--  const reduceMotion = useReducedMotion()
--  const [hovered, setHovered] = useState(false)
--  const [visiting, setVisiting] = useState(false)
--  const [index, setIndex] = useState(0)
--  const on = hovered || visiting
--
--  const idea = IDEAS[index]
--  const ideaRef = useRef(idea)
--  ideaRef.current = idea
--
--  // Picked after mount so the server and client markup agree.
--  useEffect(() => setIndex(Math.floor(Math.random() * IDEAS.length)), [])
--
--  // Once a play ends and the mark is back at rest, queue the next idea. A play-once idea (the trot) keeps going after
--  // the pointer leaves, so wait for it to finish too; hovering again before then replays the same one, so the mark
--  // never swaps mid-animation.
--  const played = useRef(false)
--  const busyUntil = useRef(0)
--  useEffect(() => {
--    if (on) {
--      played.current = true
--      busyUntil.current = performance.now() + idea.playMs
--      return
--    }
--    if (!played.current) return
--    const wait = Math.max(idea.settleMs, busyUntil.current - performance.now())
--    const timer = window.setTimeout(() => {
--      played.current = false
--      setIndex((n) => (n + 1) % IDEAS.length)
--    }, wait)
--    return () => window.clearTimeout(timer)
--  }, [on, idea])
--
--  // Autoplay: only while the mark is on screen and the tab is visible, and never for readers who asked for less motion.
--  useEffect(() => {
--    if (!autoplay || reduceMotion || !inView) return
--    let timer = 0
--    const next = (wait: number) => {
--      timer = window.setTimeout(() => {
--        if (document.hidden) return next(REST_MS)
--        setVisiting(true)
--        timer = window.setTimeout(() => {
--          setVisiting(false)
--          next(REST_MS)
--        }, ideaRef.current.showMs)
--      }, wait)
--    }
--    next(FIRST_MS)
--    return () => {
--      window.clearTimeout(timer)
--      setVisiting(false)
--    }
--  }, [autoplay, reduceMotion, inView])
--
--  const { Mark } = idea
--  return (
--    <a
--      ref={ref}
--      href={href}
--      aria-label={label}
--      className={className}
--      data-idea={idea.id}
--      data-playing={on || undefined}
--      // Touch fires a hover on tap, which would start a play right as the page navigates away.
--      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
--      onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(false)}
--      onFocus={() => setHovered(true)}
--      onBlur={() => setHovered(false)}
--    >
--      {/* Readers who asked for less motion get the finished pose without the animation. */}
--      <Mark on={on} size={size} still={!!reduceMotion && on} />
--    </a>
--  )
--}
-```
-
-**File**: `website/components/site/footer.tsx` (modified, +3/-6)
-```diff
-@@ -3,7 +3,6 @@ import type { ComponentType } from 'react'
+@@ -317,6 +317,26 @@ and reaches only what `expose_functions` exposes.
+ Return an empty `namespaces` (or omit it) to leave the session unscoped: it declares any namespace,
+ and only `allowed_functions` and `expose_functions` apply.
  
- import { assistantIcons } from '@/components/icons/assistants'
- import { IconDiscord, IconGitHub, IconLinkedIn, IconX } from '@/components/icons/iconly'
--import { SeasonalLink } from '@/components/seasonal/seasonal-link'
- import { askAbout, links } from '@/lib/site'
- import { cn } from '@/lib/utils'
- import { Logo } from './logo'
-@@ -53,15 +52,13 @@ export function Footer({ container }: { container?: string } = {}) {
-       <div className={cn(container ?? 'mx-auto max-w-[1240px] px-5 sm:px-6 md:px-5', 'pt-14 md:pt-16')}>
-         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
-           <div className="flex flex-col">
--            {/* Wears a seasonal mark during its date window (Thanksgiving week), playing on its own every few seconds. */}
--            <SeasonalLink
-+            <a
-               href="#hero"
--              label="iii, back to top"
--              size={32}
-+              aria-label="iii, back to top"
-               className="inline-flex w-fit items-center rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-4"
-             >
-               <Logo className="h-7 text-foreground" />
--            </SeasonalLink>
-+            </a>
-             <p className="mt-4 max-w-[320px] text-pretty text-[15px] text-muted-foreground leading-relaxed">
-               A next-generation software system. One primitive: Functions you call and observe.
-             </p>
++## Drop silent sessions and hand names over
++
++Every listener, trusted or RBAC, accepts two more keys:
++
++```yaml config.yaml
++- name: iii-worker-manager
++  config:
++    port: 49134
++    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
++    worker_name_conflict: reject # default; or wait
++```
++
++- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
++  disconnect, which frees its worker name, functions, and observers. The engine pings a session
++  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
++- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
++  connected and takes the name when that connection closes, instead of being rejected with
++  `WORKER_NAMESPACE_CONFLICT`. See
++  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
++
+ ## Intercept calls with middleware
+ 
+ Set `middleware_function_id` on the listener to run a function on **every** invocation that comes
+```
+
+**File**: `docs/next/creating-workers/worker-manager.mdx.skill.md` (modified, +20/-0)
+```diff
+@@ -311,6 +311,26 @@ and reaches only what `expose_functions` exposes.
+ Return an empty `namespaces` (or omit it) to leave the session unscoped: it declares any namespace,
+ and only `allowed_functions` and `expose_functions` apply.
+ 
++## Drop silent sessions and hand names over
++
++Every listener, trusted or RBAC, accepts two more keys:
++
++```yaml config.yaml
++- name: iii-worker-manager
++  config:
++    port: 49134
++    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
++    worker_name_conflict: reject # default; or wait
++```
++
++- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
++  disconnect, which frees its worker name, functions, and observers. The engine pings a session
++  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
++- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
++  connected and takes the name when that connection closes, instead of being rejected with
++  `WORKER_NAMESPACE_CONFLICT`. See
++  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
++
+ ## Intercept calls with middleware
+ 
+ Set `middleware_function_id` on the listener to run a function on **every** invocation that comes
+```
+
+**File**: `docs/next/reference/engine-protocol.mdx` (modified, +16/-0)
+```diff
+@@ -58,6 +58,16 @@ no header.
+ The connection is bidirectional from that point on: the engine pushes `InvokeFunction` frames at the
+ worker, and the worker pushes `InvocationResult`, additional registrations, or unregistrations back.
+ 
++A connection that sends nothing (no frame, nor part of one) for the listener's `idle_timeout_ms`
++(default `60000`, `0` turns it off, at least `1000` otherwise), counted from when the engine
++accepts its session (after RBAC auth), is closed and cleaned up like a
++disconnect: the engine stops its in-flight invocations and frees its worker name, functions, and
++observers. The engine sends a WebSocket ping to a connection quiet for a third of that time, ahead of
++any queued message, so a client that answers pings (every SDK, and every browser) stays connected
++without sending pings of its own. A ping does wait for a message the engine is already writing: a
++client that sends nothing while it receives one message for longer than `idle_timeout_ms` is
++dropped, so raise it for clients that download that slowly.
++
+ A connection gets its namespace from the `engine::workers::register` call.
+ 
+ A client can send registration messages before this call. The engine holds these messages until it
+@@ -658,6 +668,12 @@ severity:
+ | `UNSUPPORTED`                 | `function_id`  | stays open           | Non-fatal. A 0.25 SDK's [`observe` object](#registrations-from-older-sdks) asks for `delivery: "owner"`, or a value the engine does not know; the function is not registered. |
+ | `NAMESPACE_FORBIDDEN`         | `worker_name`  | closed by the engine | Fatal. The session's auth scope does not permit the namespace the worker declared. `owner_worker_id` is empty.                                                                |
+ 
++On a listener with `worker_name_conflict: wait`, the engine sends no `WORKER_NAMESPACE_CONFLICT`.
++It holds the worker's `engine::workers::register` until the owner's connection closes, then
++registers the worker and processes its held messages. A `Reattach` takes the previous connection's
++observers only once the worker holds its name: a worker refused its name, or still waiting for it,
++gets none of them back.
++
+ A function id refused because it is [reserved](#reserved-ids) also arrives as
+ `FUNCTION_NAMESPACE_CONFLICT`. No worker owns it, so `owner_worker_id` is `engine (reserved prefix)`.
+ 
+```
+
+**File**: `docs/next/reference/engine-protocol.mdx.skill.md` (modified, +16/-0)
+```diff
+@@ -56,6 +56,16 @@ no header.
+ The connection is bidirectional from that point on: the engine pushes `InvokeFunction` frames at the
+ worker, and the worker pushes `InvocationResult`, additional registrations, or unregistrations back.
+ 
++A connection that sends nothing (no frame, nor part of one) for the listener's `idle_timeout_ms`
++(default `60000`, `0` turns it off, at least `1000` otherwise), counted from when the engine
++accepts its session (after RBAC auth), is closed and cleaned up like a
++disconnect: the engine stops its in-flight invocations and frees its worker name, functions, and
++observers. The engine sends a WebSocket ping to a connection quiet for a third of that time, ahead of
++any queued message, so a client that answers pings (every SDK, and every browser) stays connected
++without sending pings of its own. A ping does wait for a message the engine is already writing: a
++client that sends nothing while it receives one message for longer than `idle_timeout_ms` is
++dropped, so raise it for clients that download that slowly.
++
+ A connection gets its namespace from the `engine::workers::register` call.
+ 
+ A client can send registration messages before this call. The engine holds these messages until it
+@@ -656,6 +666,12 @@ severity:
+ | `UNSUPPORTED`                 | `function_id`  | stays open           | Non-fatal. A 0.25 SDK's [`observe` object](#registrations-from-older-sdks) asks for `delivery: "owner"`, or a value the engine does not know; the function is not registered. |
+ | `NAMESPACE_FORBIDDEN`         | `worker_name`  | closed by the engine | Fatal. The session's auth scope does not permit the namespace the worker declared. `owner_worker_id` is empty.                                                                |
+ 
++On a listener with `worker_name_conflict: wait`, the engine sends no `WORKER_NAMESPACE_CONFLICT`.
++It holds the worker's `engine::workers::register` until the owner's connection closes, then
++registers the worker and processes its held messages. A `Reattach` takes the previous connection's
++observers only once the worker holds its name: a worker refused its name, or still waiting for it,
++gets none of them back.
++
+ A function id refused because it is [reserved](#reserved-ids) also arrives as
+ `FUNCTION_NAMESPACE_CONFLICT`. No worker owns it, so `owner_worker_id` is `engine (reserved prefix)`.
+ 
+```
+
+**File**: `docs/next/using-iii/namespaces.mdx` (modified, +30/-0)
+```diff
+@@ -233,6 +233,36 @@ same namespace.
+ For a worker-name conflict, change the worker name or namespace. For a function conflict, remove the
+ duplicate function id or move one worker to another namespace.
+ 
++### Let a replacement wait for the name
++
++A rollout starts the new instance of a worker while the old one still drains, so the new one meets a
++live owner of its name. Set `worker_name_conflict: wait` on the listener the workers connect
++through, and the engine holds the new registration instead of rejecting it:
++
++```yaml config.yaml
++workers:
++  - name: iii-worker-manager
++    config:
++      port: 49134
++      worker_name_conflict: wait # default: reject
++```
++
++The new worker stays connected, and the engine queues its function registrations and observers.
++When the old connection closes, the new worker takes the name and the engine registers what it
++queued, so its functions answer the next call. The SDK reports the waiting worker as connected, so a
++readiness check must not require it to own its name. A duplicate started by mistake also waits,
++without an error, which is why `reject` is the default. The SDKs register right after they connect;
++a registration that arrives after `registration_namespace_grace_ms` is rejected as with `reject`,
++because the engine has already registered what the worker sent before it. A waiting worker queues at
++most 64 MiB of registrations; past that, the engine closes its connection.
++
++A connection that stops answering, such as a frozen process or a host lost behind a partition, keeps
++its name until the engine drops it after `idle_timeout_ms` (default `60000`, `0` turns it off, at
++least `1000` otherwise): a
++session that sends no frame for that long is closed and cleaned up like a disconnect. The engine
++pings a quiet session, and every SDK answers, so an idle worker is not dropped. A worker that
++comes back after its replacement took the name does not get its functions or observers back.
++
+ <Warning>
+   A connected worker does not confirm that all its functions are registered. SDKs report a function
+   conflict as a warning. Treat the warning as a startup error when the worker requires every
+```
+
+**File**: `docs/next/using-iii/namespaces.mdx.skill.md` (modified, +30/-0)
+```diff
+@@ -231,6 +231,36 @@ same namespace.
+ For a worker-name conflict, change the worker name or namespace. For a function conflict, remove the
+ duplicate function id or move one worker to another namespace.
+ 
++### Let a replacement wait for the name
++
++A rollout starts the new instance of a worker while the old one still drains, so the new one meets a
++live owner of its name. Set `worker_name_conflict: wait` on the listener the workers connect
++through, and the engine holds the new registration instead of rejecting it:
++
++```yaml config.yaml
++workers:
++  - name: iii-worker-manager
++    config:
++      port: 49134
++      worker_name_conflict: wait # default: reject
++```
++
++The new worker stays connected, and the engine queues its function registrations and observers.
++When the old connection closes, the new worker takes the name and the engine registers what it
++queued, so its functions answer the next call. The SDK reports the waiting worker as connected, so a
++readiness check must not require it to own its name. A duplicate started by mistake also waits,
++without an error, which is why `reject` is the default. The SDKs register right after they connect;
++a registration that arrives after `registration_namespace_grace_ms` is rejected as with `reject`,
++because the engine has already registered what the worker sent before it. A waiting worker queues at
++most 64 MiB of registrations; past that, the engine closes its connection.
++
++A connection that stops answering, such as a frozen process or a host lost behind a partition, keeps
++its name until the engine drops it after `idle_timeout_ms` (default `60000`, `0` turns it off, at
++least `1000` otherwise): a
++session that sends no frame for that long is closed and cleaned up like a disconnect. The engine
++pings a quiet session, and every SDK answers, so an idle worker is not dropped. A worker that
++comes back after its replacement took the name does not get its functions or observers back.
++
+ <Warning>
+   A connected worker does not confirm that all its functions are registered. SDKs report a function
+   conflict as a warning. Treat the warning as a startup error when the worker requires every
+```
+
+**File**: `engine/src/engine/mod.rs` (modified, +591/-71)
+```diff
+@@ -59,6 +59,13 @@ const LOGS_WS_PREFIX: &[u8] = b"LOGS";
+ /// down directly (wedged reader guard).
+ const REATTACH_EVICT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
+ 
++/// The registrations a connection on a `worker_name_conflict: wait` listener
++/// may queue before its namespace resolves. Waiting for a worker name keeps it
++/// unresolved for as long as the name's holder lives, past the grace period
++/// that bounds the queue elsewhere; past this limit the queue goes and the
++/// connection is closed. One message of the largest size the engine accepts.
++const MAX_WAITING_REGISTRATION_BYTES: usize = crate::workers::worker::MAX_JSON_MESSAGE_BYTES;
++
+ /// Function provided by the standalone `queue` worker in each project
+ /// namespace. The engine owns receipt generation and uses this function only
+ /// as the durable transport boundary.
+@@ -110,8 +117,10 @@ pub const REGISTRATION_NAMESPACE_GRACE: Duration = Duration::from_secs(5);
+ /// drainer applies everything in arrival order and only publishes `Resolved`
+ /// once the queue is empty.
+ enum NamespaceState {
+-    /// Namespace unknown; registration messages queue in arrival order.
+-    Pending(VecDeque<Message>),
++    /// Namespace unknown; registration messages queue in arrival order. The
++    /// count is their encoded bytes, kept only on a `worker_name_conflict:
++    /// wait` listener (see [`MAX_WAITING_REGISTRATION_BYTES`]).
++    Pending(VecDeque<Message>, usize),
+     /// Namespace known, queue not yet empty.
+     Draining(String, VecDeque<Message>),
+     /// Namespace known and queue drained; registrations take the direct path.
+@@ -157,6 +166,14 @@ fn is_namespaced_registration(msg: &Message) -> bool {
+     )
+ }
+ 
++/// Whether `worker` connected through a listener with `worker_name_conflict:
++/// wait`, where a held worker name is waited for instead of refused.
++fn waits_for_its_name(worker: &WorkerConnection) -> bool {
++    worker.session.as_ref().is_some_and(|session| {
++        session.config.worker_name_conflict == crate::workers::worker::WorkerNameConflict::Wait
++    })
++}
++
+ /// The 0.25 message types this engine does not decode, with what replaces
+ /// each. A worker that sends one gets one `warn` per connection and type
+ /// (`WorkerConnection::first_removed_message`), and the frame is dropped.
+@@ -230,6 +247,15 @@ async fn handle_telemetry_frame(bytes: &[u8], peer: &SocketAddr) -> bool {
+ /// Messages a connection's writer queues before it flushes them together.
+ const WRITER_BATCH: usize = 128;
+ 
++/// Each connection's namespace grace timer, with the flag a cancel clears.
++type NamespaceGraceTasks = DashMap<
++    Uuid,
++    (
++        tokio::task::JoinHandle<()>,
++        Arc<std::sync::atomic::AtomicBool>,
++    ),
++>;
++
+ #[derive(Debug)]
+ #[allow(clippy::large_enum_variant)]
+ pub enum Outbound {
+@@ -472,6 +498,9 @@ pub struct Engine {
+     /// worker that has gone away — or whose connection is tearing down — is
+     /// taken over, so a worker restart reclaims its own name.
+     pub(crate) worker_name_owners: Arc<DashMap<(String, String), Uuid>>,
++    /// Woken whenever a worker-name lease is released, for the connections
++    /// waiting for a name (`worker_name_conflict: wait`).
++    worker_names_released: Arc<tokio::sync::Notify>,
+     /// Namespace resolution state per WS connection, seeded by
+     /// `begin_namespace_resolution` when the connection is accepted and dropped
+     /// by `cleanup_worker`. A connection with no entry here (in-process
+@@ -482,7 +511,7 @@ pub struct Engine {
+     /// rejected, or the connection tears down — instead of lingering (with its
+     /// `engine`/`worker` clones) for the full grace, or, worse, firing after a
+     /// rejection and draining a rejected worker's buffered registrations.
+-    namespace_grace_tasks: Arc<DashMap<Uuid, tokio::task::JoinHandle<()>>>,
++    namespace_grace_tasks: Arc<NamespaceGraceTasks>,
+     pub(crate) active_scope: Arc<std::sync::Mutex<Option<crate::workers::reload::ScopeBuilder>>>,
+     /// Registration namespace grace in milliseconds, resolved from the global
+     /// engine config by `EngineBuilder::build`. Read through
+@@ -544,6 +573,7 @@ impl Engine {
+             configuration_listeners: Arc::new(Default::default()),
+             function_owners,
+             worker_name_owners: Arc::new(DashMap::new()),
++            worker_names_released: Arc::new(tokio::sync::Notify::new()),
+             namespace_states: Arc::new(DashMap::new()),
+             namespace_grace_tasks: Arc::new(DashMap::new()),
+             active_scope,
+@@ -1190,36 +1220,42 @@ impl Engine {
+     #[doc(hidden)]
+     pub fn begin_namespace_resolution(&self, worker: &WorkerConnection) {
+         self.namespace_states
+-            .insert(worker.id, NamespaceState::Pending(VecDeque::new()));
++            .insert(worker.id, NamespaceState::Pending(VecDeque::new(), 0));
+ 
+         let engine = self.clone();
+         let worker = worker.clone();
+         let grace = self.registration
+```
+
+**File**: `engine/src/worker_connections/mod.rs` (modified, +38/-0)
+```diff
+@@ -402,6 +402,10 @@ pub struct WorkerConnection {
+     /// path runs the connection's cleanup). Shared across clones so the
+     /// registry's copy can wake the socket task.
+     pub evict: Arc<Notify>,
++    /// The connection's socket writer task, set by `handle_worker`, so
++    /// [`Self::end_session`] can stop it even while it is stuck on a peer
++    /// that stopped reading.
++    pub(crate) writer: Arc<std::sync::OnceLock<tokio::task::AbortHandle>>,
+     /// True once a `handle_worker` read loop services this connection — i.e.
+     /// `evict` has a listener whose exit path will run the cleanup. Reattach
+     /// uses this to choose between "evict and await the reader's own
+@@ -438,9 +442,35 @@ pub struct WorkerConnection {
+     /// The routed calls this connection answered last, when it declared
+     /// `observe.v2`: its report items for them are refused (decision 38).
+     pub routed_answers: Arc<crate::observer::RoutedAnswers>,
++    /// A `Reattach`'s `(previous connection, token)` whose observers wait for
++    /// this connection's namespace resolution, which runs after its worker
++    /// name is granted.
++    pub pending_reattach: Arc<std::sync::Mutex<Option<PendingReattach>>>,
++    /// The worker-name lease a `Reattach` moved to this connection, until its
++    /// register keeps or releases it.
++    pub(crate) moved_lease: Arc<std::sync::Mutex<Option<(String, String)>>>,
++    /// When the peer last sent bytes (the connection's inbound reader keeps it).
++    pub(crate) activity: Arc<crate::workers::worker::inbound::Activity>,
+ }
+ 
++/// `(previous connection, reattach token)` of a deferred `Reattach`.
++pub type PendingReattach = (Uuid, Option<String>);
++
+ impl WorkerConnection {
++    /// Ends the session at once: aborts the writer, which fails the read
++    /// loop's pending sends to it, and evicts the connection, so the read loop
++    /// exits and runs the cleanup. A loop waiting on another connection's
++    /// queue gets there once that one moves or is dropped by its own deadline.
++    /// A loop waiting on something else that never returns (an RBAC
++    /// registration hook with no answer) is never cleaned up: its name stays
++    /// held.
++    pub(crate) fn end_session(&self) {
++        if let Some(writer) = self.writer.get() {
++            writer.abort();
++        }
++        self.evict.notify_one();
++    }
++
+     pub fn new(channel: mpsc::Sender<Outbound>) -> Self {
+         let id = Uuid::new_v4();
+         Self {
+@@ -467,6 +497,7 @@ impl WorkerConnection {
+             receive_sdk_version: Arc::new(StdRwLock::new(None)),
+             session: None,
+             evict: Arc::new(Notify::new()),
++            writer: Arc::default(),
+             has_reader: Arc::new(AtomicBool::new(false)),
+             cleanup_claimed: Arc::new(AtomicBool::new(false)),
+             cleanup_done: Arc::new(watch::channel(false).0),
+@@ -476,6 +507,9 @@ impl WorkerConnection {
+             removed_messages_pending: Arc::default(),
+             inflight_depths: Arc::default(),
+             routed_answers: Arc::new(crate::observer::RoutedAnswers::default()),
++            pending_reattach: Arc::default(),
++            moved_lease: Arc::default(),
++            activity: Arc::new(crate::workers::worker::inbound::Activity::new()),
+         }
+     }
+ 
+@@ -500,6 +534,7 @@ impl WorkerConnection {
+             namespace: None,
+             session: Some(Arc::new(session)),
+             evict: Arc::new(Notify::new()),
++            writer: Arc::default(),
+             has_reader: Arc::new(AtomicBool::new(false)),
+             cleanup_claimed: Arc::new(AtomicBool::new(false)),
+             cleanup_done: Arc::new(watch::channel(false).0),
+@@ -514,6 +549,9 @@ impl WorkerConnection {
+             removed_messages_pending: Arc::default(),
+             inflight_depths: Arc::default(),
+             routed_answers: Arc::new(crate::observer::RoutedAnswers::default()),
++            pending_reattach: Arc::default(),
++            moved_lease: Arc::default(),
++            activity: Arc::new(crate::workers::worker::inbound::Activity::new()),
+         }
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `1ad847b5` (2026-11-30)
-**Commit Message**: fix(observability): redact credentials in URL values of recorded payloads (#2627)
+### Incident Patch 2: `7177e045` (2026-12-01)
+**Commit Message**: fix(website): deduplicate email_submit in GA4/PostHog and attach PostHog email via $set_once (#2642)
 
-**File**: `engine/src/workers/observability/README.md` (modified, +29/-3)
+Co-authored-by: iii harness (openrouter/google/gemini-4-neon) <[REDACTED_EMAIL]>
+
+**File**: `website/components/site/analytics.tsx` (modified, +14/-7)
 ```diff
-@@ -181,12 +181,38 @@ the engine applies its own rule to every span, including spans from older SDKs.
-   `"[REDACTED]"`. The JSON text is rewritten in place, so key order and formatting are kept and a
-   truncated payload is still redacted. A payload the engine cannot read as JSON is replaced as a
-   whole.
-+- In a captured payload, a string value that is a URL keeps everything but its credentials. A URL
-+  starts, past leading ASCII whitespace and one `<`, with a chain of schemes and `://`
-+  (`https://`, `jdbc:postgresql://`), with `//` or with `/`. The password of its userinfo
-+  (`https://user:[REDACTED]@host`), or the whole userinfo when it has no password
-+  (`https://[REDACTED]@github.com/…`, where a token is the user name), and the value of every query
-+  or fragment parameter with a sensitive name become `[REDACTED]`, so the `Location` of a redirect
-+  to a presigned URL, an upload URL in a response body or an OAuth redirect
-+  (`#access_token=…`) is stored without its credential. The fragment is read as `name=value` pairs
-+  split on `&`, `?` or `#`; anchors and hash routes without `=` are kept. The placeholder is not
-+  percent-encoded. A string with JSON escapes is decoded before it is read (an escape may hide a
-+  `?`, `#`, `@`, `/` or leading whitespace) and written back re-encoded only when it held a
-+  credential; one whose escapes do not decode is replaced as a whole if it may hold one. A URL that
-+  a truncated payload cut inside its authority is replaced as a whole, since the `@` of a userinfo
-+  may be what was cut off.
+@@ -7,18 +7,25 @@ import { ANALYTICS_ENABLED, CONSENT_KEY, GA_MEASUREMENT_ID } from '@/lib/analyti
+ const GTM_ID = 'GTM-N8DCTFB8'
+ const COMMON_ROOM_SITE = 'da18833a-8f00-4ad0-9833-6608b59a713a'
  
- A key is sensitive when, lowercased and with every character that is not a letter or digit removed,
- it ends in `token` or contains `password`, `passwd`, `secret`, `credential`, `authorization`,
--`apikey`, `privatekey`, `bearer`, `cookie`, `signature`, `accesstoken`, `refreshtoken` or
--`authtoken`. So `Cookie`, `set-cookie`, `http.request.header.set-cookie`, `idToken`, `X-CSRF-Token`
--and `x-hub-signature-256` are redacted, while counts such as `max_tokens` or `token_count` are kept.
-+`apikey`, `privatekey`, `bearer`, `cookie`, `signature`, `accesstoken`, `refreshtoken`,
-+`authtoken` or `accesskey`. So `Cookie`, `set-cookie`, `http.request.header.set-cookie`, `idToken`,
-+`X-CSRF-Token`, `x-hub-signature-256` and `aws_secret_access_key` are redacted, while counts such as
-+`max_tokens` or `token_count` are kept.
++// Events already forwarded to GA4 by GTM-N8DCTFB8 tag #39's Custom Event trigger.
++// For those events we only push to `dataLayer` (avoiding double-counting in GA4);
++// for newer events (e.g. `install_command_copied`, `ask_ai_click`, `email_signup_confirmed`)
++// we dispatch directly via `gtag('event', ...)` so no GTM container edits are needed.
++const GTM_FORWARDED_RE =
++  '/^(?:cta_click|tab_switch|flow_control|nav_click|experience_start|experience_step_reveal|experience_step_advance|experience_complete|experience_restart|email_submit)$/'
 +
-+A query or fragment parameter name is sensitive when, percent-decoded (`to%6Ben` is `token`), it
-+is a sensitive key or, in any ASCII case, one of the names signed URLs carry their credential in:
-+`token`, `sig` (Azure SAS), `signature`, `policy` and `key-pair-id` (CloudFront), `awsaccesskeyid`,
-+`x-amz-signature`, `x-amz-credential` and `x-amz-security-token` (S3, R2), `x-goog-signature` and
-+`x-goog-credential` (GCS), or `pwd`, `pass` and `auth` (Firebase), matched whole so `passage` and
-+`author` are kept. So `?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=…&X-Amz-Signature=…`
-+keeps its algorithm, date and expiry but loses its credential and signature, and
-+`?page=2&sort=name` is left alone. The name is kept as written; only the value is replaced. The SDKs
-+apply the same URL rule before they export; the shared vectors in `sdk/fixtures/redaction` keep
-+them in step.
- 
- ### Alert Rule Fields
- 
+ // Window-level bridge:
+-// 1. Pushes `{ event, ...params }` to `dataLayer` so existing GTM Custom Event triggers keep firing.
+-// 2. Calls `gtag('event', name, { send_to: GA_MEASUREMENT_ID, ...params })` so every custom event and parameter
+-//    lands directly in GA4 (with session UTMs attached) without needing per-event GTM tag/macro edits.
+-// 3. Calls `posthog.capture(name, params)` so custom events (e.g. `install_command_copied`, `email_signup_submitted`)
+-//    also appear in PostHog funnels and breakdowns.
++// 1. Pushes `{ event, ...params }` to `dataLayer` so existing GTM Custom Event triggers fire.
++// 2. Calls `gtag('event', name, { send_to: GA_MEASUREMENT_ID, ...params })` for events not already
++//    forwarded by GTM tag #39 so every custom event lands in GA4 exactly once (with session UTMs attached).
++// 3. Calls `posthog.capture(name, { ...params, ...posthogOnlyParams })` so PostHog receives both shared params and
++//    any PostHog-only properties (e.g. `email` on `email_submit`) without ever sending PII to GA4/dataLayer.
+ const loaders = `(function(){
+-var K=${JSON.stringify(CONSENT_KEY)},G=${JSON.stringify(GA_MEASUREMENT_ID)};
++var K=${JSON.stringify(CONSENT_KEY)},G=${JSON.stringify(GA_MEASUREMENT_ID)},F=${GTM_FORWARDED_RE};
+ function ok(){try{return localStorage.getItem(K)==="accepted"}catch(e){return false}}
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+-window.iiiTrack=function(n,p){if(!ok())return;var o={event:n},c={};if(p)for(var k in p)if(Object.prototype.hasOwnProperty.call(p,k)&&p[k]!==undefined){o[k]=p[k];c[k]=p[k]}window.dataLayer.push(o);try{window.gtag("event",n,Object.assign({send_to:G},c))}catch(_){}try{if(window.posthog&&typeof window.posthog.capture==="function")window.posthog.capture(n,c)}catch(_){}};
++window.iiiTrack=function(n,p,ph){if(!ok())return;var o={event:n},c={};if(p)for(var k in p)if(Object.prototype.hasOwnProperty.call(p,k)&&p[k]!==undefined){o[k]=p[k];c[k]=p[k]}window.dataLayer.push(o);if(!F.test(n)){try{window.gtag("event",n,Object.assign({send_to:G},c))}catch(_){}}try{if(window.posthog&&typeof window.posthog.capture==="function"){var pc=Object.assign({},c);if(ph)for(var j in ph)if(Object.prototype.hasOwnProperty.call(ph,j)&&ph[j]!==undefined)pc[j]=ph[j];window.posthog.capture(n,pc)}}catch(_){}};
+ window.iiiLoadGTM=function(){if(window.__iiiGTMLoaded||!ok())return;window.__iiiGTMLoaded=true;
+ window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
+ var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}";document.head.appendChild(s)};
 ```
 
-**File**: `engine/src/workers/observability/redaction.rs` (modified, +829/-31)
+**File**: `website/lib/analytics.ts` (modified, +25/-11)
 ```diff
-@@ -17,10 +17,17 @@
- //! Both passes are idempotent:
- //! - an attribute whose key is sensitive has its whole value replaced;
- //! - in the JSON text of `iii.payload.json`, the value of every sensitive key
--//!   at any depth is replaced. The text is rewritten in place instead of
--//!   parsed and re-serialized, so key order and formatting survive and a
--//!   truncated payload is still redacted. A text that is not JSON is replaced
--//!   as a whole (fail closed).
-+//!   at any depth is replaced, and so is every credential inside a string
-+//!   value that is a URL: the password of its userinfo (the whole userinfo
-+//!   when it has no password, as a token used as the user name) and the value
-+//!   of each query or fragment parameter with a sensitive name, such as the
-+//!   signature of a presigned URL or the `access_token` of an OAuth redirect.
-+//!   The text is rewritten in place instead of parsed and re-serialized, so
-+//!   key order and formatting survive and a truncated payload is still
-+//!   redacted. A text that is not JSON is replaced as a whole (fail closed).
-+//!
-+//! The SDKs run the same URL rule; the shared vectors in
-+//! `sdk/fixtures/redaction` keep them in step.
- 
- use std::borrow::Cow;
- 
-@@ -51,6 +58,7 @@ const SENSITIVE_FRAGMENTS: &[&str] = &[
-     "accesstoken",
-     "refreshtoken",
-     "authtoken",
-+    "accesskey",
- ];
- 
- /// Bit per lowercase letter that starts a [`SENSITIVE_FRAGMENTS`] entry, so
-@@ -66,6 +74,31 @@ const FRAGMENT_FIRST_LETTERS: u32 = {
-     mask
- };
- 
-+/// URL parameter names that carry a credential, lowercased and matched whole
-+/// in any ASCII case: those of signed URLs (S3 and R2 SigV2/SigV4, GCS, Azure
-+/// SAS, CloudFront, the storage worker's local provider) and short password
-+/// and auth names (`pwd`, `pass`, Firebase's `auth`). [`is_sensitive_key`]
-+/// already catches some of them (`X-Amz-Signature`, `token`) but not `sig`,
-+/// `policy`, `key-pair-id`, `awsaccesskeyid`, `pwd`, `pass` or `auth`, which
-+/// as fragments would also catch `passage` or `author`. Every SDK carries the
-+/// same list and, for URL parameter names, the same key rule.
-+const SENSITIVE_URL_PARAMS: &[&str] = &[
-+    "token",
-+    "sig",
-+    "signature",
-+    "policy",
-+    "key-pair-id",
-+    "awsaccesskeyid",
-+    "x-amz-signature",
-+    "x-amz-credential",
-+    "x-amz-security-token",
-+    "x-goog-signature",
-+    "x-goog-credential",
-+    "pwd",
-+    "pass",
-+    "auth",
-+];
-+
- /// Longest normalized key kept on the stack; longer keys go to the heap.
- const STACK_KEY_BYTES: usize = 64;
- 
-@@ -80,13 +113,21 @@ const STACK_KEY_BYTES: usize = 64;
- /// It runs for every attribute of every span and every key of every payload,
- /// so the key is normalized on the stack rather than allocated.
- pub(crate) fn is_sensitive_key(key: &str) -> bool {
-+    is_sensitive_key_bytes(key.as_bytes())
-+}
-+
-+/// [`is_sensitive_key`] for a key that may not be UTF-8, such as a
-+/// percent-decoded URL parameter name: bytes outside ASCII are dropped like
-+/// any other character that is not a letter or digit.
-+fn is_sensitive_key_bytes(key: &[u8]) -> bool {
-     let mut buf = [0u8; STACK_KEY_BYTES];
-     let mut len = 0;
--    for byte in key.bytes() {
-+    for &byte in key {
-         if byte.is_ascii_alphanumeric() {
-             if len == buf.len() {
-                 let normalized: Vec<u8> = key
--                    .bytes()
-+                    .iter()
-+                    .copied()
-                     .filter(u8::is_ascii_alphanumeric)
-                     .map(|byte| byte.to_ascii_lowercase())
-                     .collect();
-@@ -113,6 +154,207 @@ fn is_sensitive_normalized(key: &[u8]) -> bool {
-         })
+@@ -23,8 +23,12 @@ declare global {
+     gtag?: (...args: unknown[]) => void
+     posthog?: {
+       capture?: (event: string, properties?: Record<string, unknown>) => void
++      setPersonProperties?: (
++        userPropertiesToSet?: Record<string, unknown>,
++        userPropertiesToSetOnce?: Record<string, unknown>,
++      ) => void
+     }
+-    iiiTrack?: (event: string, params?: AnalyticsParams) => void
++    iiiTrack?: (event: string, params?: AnalyticsParams, posthogOnlyParams?: AnalyticsParams) => void
+     iiiLoadGTM?: () => void
+     iiiLoadCommonRoomSignals?: () => void
+     iiiLoadPostHog?: () => void
+@@ -54,10 +58,13 @@ export function writeConsent(value: Consent) {
+   }
  }
  
-+/// Whether the value of the URL parameter `name` must not leave the engine:
-+/// its name, percent-decoded (`to%6Ben` is `token`), is a sensitive key or
-+/// one of [`SENSITIVE_URL_PARAMS`]. Case is folded for ASCII letters only, so
-+/// a look-alike such as the Kelvin sign (U+212A) never stands for a `k`.
-+fn is_sensitive_url_param(name: &str) -> bool {
-+    let name: Cow<'_, [u8]> = if name.contains('%') {
-+        Cow::Owned(percent_decoded(name.as_bytes()))
-+    } else {
-+        Cow::Borrowed(name.as_bytes())
-+    };
-+    is_sensitive_key_bytes(&name)
-+        || SENSITIVE_URL_PARAMS
-+            .iter()
-+            .any(|param| name.eq_ignore_ascii_case(param.as_bytes()))
-+}
-+
-+/// `text` with every `%XX` escape decoded to its byte; a `%` that does not
-+/// start one is kept as it is.
-+fn percent_decoded(text: &[u8]) -> Vec<u8> {
-+    let hex = |byte: u8| char::from(byte).to_digit(16);
-+    let mut out = Vec::with_capacity(text.len());
-+    let mut i = 0;
-+    while i < text.len() {
-+        if text[i] == b'%'
-+            && let Some(&[high, low]) = text.get(i + 1..i + 3)
-+            && let (Some(high), Some(low)) = (hex(high), hex(low))
-+        {
-+            out.push((high * 16 + low) as u8);
-+            i += 3;
-+        } else {
-+            out.push(text[i]);
-+        
-```
-
-**File**: `sdk/fixtures/redaction/README.md` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+# Payload redaction vectors
-+
-+Shared vectors for the credentials that payload redaction finds inside URL string values of a
-+recorded invocation payload (`iii.payload.json`). **Every implementation runs the full set**: the
-+engine (`engine/src/workers/observability/redaction.rs`, on the payload's JSON text) and the Node,
-+Python, Rust and Go SDKs (`redact`, on the value before it is serialized). Changing the rule means
-+changing this file first.
-+
-+`url-credentials.json` holds `{ "note", "value", "expect" }` cases. A runner redacts
-+`{"headers":{"location":value},"links":[value]}` and expects the same shape with `expect` in both
-+places, then redacts that result and expects it unchanged.
-+
-+The rule: a string value is read as a URL when, past any leading ASCII whitespace (space, tab, LF,
-+FF, CR) and one `<`, it starts with a chain of schemes and `://` (`https://`,
-+`jdbc:postgresql://`; a scheme is a letter followed by letters, digits, `+`, `-` or `.`, and
-+schemes are joined by `:`), with `//`, or with `/`. The first two have an authority; a single
-+leading `/` starts a path, which has none. The URL ends before trailing ASCII whitespace or, after
-+a `<`, at the last `>`. What lies outside it (the whitespace, the `<` and `>`) is kept, and so is a
-+string with anything else before the URL: text such as `see https://…` or an HTML attribute is not
-+read. `mailto:` and `urn:` values have no `://` and are not URLs here.
-+
-+- In `scheme://user:password@host` (or `//user:password@host`), the password becomes `[REDACTED]`
-+  and the user is kept. A userinfo without a `:` (`scheme://user@host`) becomes `[REDACTED]` as a
-+  whole, since a token is often sent as the user name (GitHub PATs, CI clone URLs). The authority
-+  ends at the first `/`, `?` or `#`, and the userinfo at its last `@`.
-+- The query runs from the first `?` that comes before the first `#` to that `#`, in `&`-separated
-+  `name=value` pairs.
-+- The fragment, after the first `#`, is read as `name=value` pairs separated by `&`, `?` or `#`.
-+  That covers OAuth implicit-flow redirects (`#access_token=…&token_type=bearer`), hash routes
-+  with a query (`#/reset-password?token=…`, whose `/reset-password` part is no pair) and an OAuth
-+  redirect to a hash route (`#/callback#access_token=…`). An anchor (`#section-2`) or a route
-+  (`#/settings`) has no `=` and is kept as it is. A raw `?` or `#` therefore ends a fragment value
-+  (`#next=/home?tab=1` reads `tab=1` as a pair of its own); the tokens that end up in a URL hold
-+  neither unencoded.
-+- Each query or fragment pair whose name is sensitive has its value replaced by `[REDACTED]`; the
-+  name is kept as written. To be classified, a name is percent-decoded (`to%6Ben` is `token`; a `%`
-+  that does not start a `%XX` escape stays as it is, and `+` is left alone). The decoded name is
-+  sensitive under the engine's key rule, which every implementation applies to parameter names:
-+  stripped to ASCII letters and digits and lowercased, it ends in `token` or contains `password`,
-+  `passwd`, `secret`, `credential`, `authorization`, `apikey`, `privatekey`, `bearer`, `cookie`,
-+  `signature`, `accesstoken`, `refreshtoken`, `authtoken` or `accesskey` (so `idToken` and
-+  `secret_access_key` are sensitive and `max_tokens` is not). It is also sensitive when it is one of
-+  `token`, `sig`, `signature`, `policy`, `key-pair-id`, `awsaccesskeyid`, `x-amz-signature`,
-+  `x-amz-credential`, `x-amz-security-token`, `x-goog-signature`, `x-goog-credential`, `pwd`,
-+  `pass` or `auth`, in any ASCII case. These last three match whole names only, so `passage`,
-+  `pass_count`, `author` and `authority` are kept. Generic names such as `key`, `code` and `jwt`
-+  are left out on purpose: they name too many things that are not credentials.
-+- Case is folded for ASCII letters only, in every implementation: `Key-Pair-Id` spelled with the
-+  Kelvin sign (U+212A) in place of the `K` is not `key-pair-id`, though Unicode lowercases that
-+  sign to `k`.
-+- Empty values and values that are already `[REDACTED]` are kept, so the rule is idempotent.
-+  Everything else (scheme, host, path, other parameters, their order, anchors) is kept byte for
-+  byte.
-+
-+The placeholder is not percent-encoded: it is the same `[REDACTED]` as everywhere else in a
-+recorded payload. The SDKs keep their older key rule for object keys; for URL parameter names they
-+all use the engine's.
-+
-+What only the engine sees, the JSON text of a payload, is tested in the engine: strings with
-+escapes (`\u003f` for `?`, `\u0023` for `#`, `\u003c` for `<`, `\n` before the URL, `\/` for `/`),
-+and payloads truncated inside a URL. A string cut inside the authority of a URL is replaced whole,
-+since the `@` of a userinfo may be what was cut off.
-```
-
-**File**: `sdk/fixtures/redaction/url-credentials.json` (added, +310/-0)
-```diff
-@@ -0,0 +1,310 @@
-+{
-+  "description": "Credentials carried in URL string values of a recorded payload (iii.payload.json). A string value is read as a URL when, past leading ASCII whitespace and one `<`, it starts with a chain of schemes and `://` (`https://`, `jdbc:postgresql://`), `//` or `/`. The password of its userinfo (the whole userinfo when it has no `:`) and the value of every query or fragment parameter whose name, percent-decoded, is sensitive are replaced by [REDACTED]; everything else is kept byte for byte. See README.md. Each case wraps `value` as {\"headers\":{\"location\":value},\"links\":[value]}, expects the same shape with `expect`, and expects `expect` to come back unchanged (idempotence).",
-+  "cases": [
-+    {
-+      "note": "R2 presigned GET (SigV4): credential and signature redacted, the rest of the query kept in order",
-+      "value": "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/iii-registry/workers/acme/image-resize/1.4.0/worker.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=3f2a9c1d7e8b4a5f6c0d1e2f3a4b5c6d%2F20261126%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261126T120000Z&X-Amz-Expires=300&X-Amz-Signature=9b1c6d0e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c&X-Amz-SignedHeaders=host&x-id=GetObject",
-+      "expect": "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/iii-registry/workers/acme/image-resize/1.4.0/worker.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=[REDACTED]&X-Amz-Date=20261126T120000Z&X-Amz-Expires=300&X-Amz-Signature=[REDACTED]&X-Amz-SignedHeaders=host&x-id=GetObject"
-+    },
-+    {
-+      "note": "S3 presigned PUT with a session token",
-+      "value": "https://iii-uploads.s3.us-east-1.amazonaws.com/skills/acme/1.4.0/skill.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXAMPLEKEYID0000%2F20261126%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T120000Z&X-Amz-Expires=900&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEXAMPLE%2F%2F%2F%2Fwqb3JpZ2luX2Vj&X-Amz-Signature=5d41402abc4b2a76b9719d911017c592ae0f1f9c3d2e1b0a9f8e7d6c5b4a3921&X-Amz-SignedHeaders=content-length%3Bhost&x-id=PutObject",
-+      "expect": "https://iii-uploads.s3.us-east-1.amazonaws.com/skills/acme/1.4.0/skill.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=[REDACTED]&X-Amz-Date=20261126T120000Z&X-Amz-Expires=900&X-Amz-Security-Token=[REDACTED]&X-Amz-Signature=[REDACTED]&X-Amz-SignedHeaders=content-length%3Bhost&x-id=PutObject"
-+    },
-+    {
-+      "note": "storage worker local provider: download URL signed with ?token=",
-+      "value": "http://localhost:49200/v1/objects/download?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJidWNrZXQiOiJyZWdpc3RyeSIsImtleSI6IndvcmtlcnMvYWNtZS50Z3oifQ.ZXhhbXBsZS1zaWduYXR1cmU",
-+      "expect": "http://localhost:49200/v1/objects/download?token=[REDACTED]"
-+    },
-+    {
-+      "note": "a relative URL is read the same way",
-+      "value": "/v1/objects/upload?token=eyJhbGciOiJIUzI1NiJ9.eyJrZXkiOiJza2lsbHMvYWNtZS56aXAifQ.ZXhhbXBsZQ&content_type=application%2Fzip",
-+      "expect": "/v1/objects/upload?token=[REDACTED]&content_type=application%2Fzip"
-+    },
-+    {
-+      "note": "a protocol-relative URL has an authority: password and query",
-+      "value": "//deploy:pass@host.example/path?token=abc",
-+      "expect": "//deploy:[REDACTED]@host.example/path?token=[REDACTED]"
-+    },
-+    {
-+      "note": "a protocol-relative URL with a token as the user name",
-+      "value": "//ghp_EXAMPLEtoken0000@github.com/acme/workers.git",
-+      "expect": "//[REDACTED]@github.com/acme/workers.git"
-+    },
-+    {
-+      "note": "a protocol-relative URL without userinfo",
-+      "value": "//cdn.example.com/lib.js?token=abc&v=2",
-+      "expect": "//cdn.example.com/lib.js?token=[REDACTED]&v=2"
-+    },
-+    {
-+      "note": "a single leading / is a path: no userinfo",
-+      "value": "/users/@ana:pass?tab=likes",
-+      "expect": "/users/@ana:pass?tab=likes"
-+    },
-+    {
-+      "note": "GCS V4 signed URL",
-+      "value": "https://storage.googleapis.com/iii-registry/workers/acme.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=registry%40example-project.iam.gserviceaccount.com%2F20261126%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261126T120000Z&X-Goog-Expires=600&X-Goog-SignedHeaders=host&X-Goog-Signature=1a2b3c4d5e6f7a8b9c0d",
-+      "expect": "https://storage.googleapis.com/iii-registry/workers/acme.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=[REDACTED]&X-Goog-Date=20261126T120000Z&X-Goog-Expires=600&X-Goog-SignedHeaders=host&X-Goog-Signature=[REDACTED]"
-+    },
-+    {
-+      "note": "Azure SAS",
-+      "value": "https://iiiregistry.blob.core.windows.net/workers/acme.tar.gz?sv=2025-01-05&st=2026-11-26T12%3A00%3A00Z&se=2026-11-26T12%3A05%3A00Z&sr=b&sp=r&sig=k1J0bZQ8%2Bq3yXcVb7nP2wT5sR9uL4mH6gF1dE0cA%3D",
-+      "expect": "https://iiiregistry.blob.core.windows.net/workers/acme.tar.gz?sv=2025-01-05&st=202
-```
-
-**File**: `sdk/packages/go/iii/internal/telemetry/payload.go` (modified, +253/-6)
-```diff
-@@ -46,6 +46,247 @@ func IsSensitiveKey(key string) bool {
- 	return lower == "token" || strings.HasSuffix(lower, "_token") || strings.HasSuffix(lower, "-token")
+-/** Push a named event to GTM/GA4 and PostHog. Safe no-op without consent. */
+-export function track(event: string, params?: AnalyticsParams) {
++/**
++ * Push a named event to GTM/GA4 and PostHog. Safe no-op without consent.
++ * Optional `posthogOnlyParams` are attached solely to `posthog.capture` and never sent to `dataLayer` or GA4.
++ */
++export function track(event: string, params?: AnalyticsParams, posthogOnlyParams?: AnalyticsParams) {
+   if (typeof window === 'undefined') return
+-  window.iiiTrack?.(event, params)
++  window.iiiTrack?.(event, params, posthogOnlyParams)
  }
  
-+// urlParamFragments is the engine's key rule (engine/src/workers/observability/
-+// redaction.rs), which every SDK applies to URL parameter names: a name stripped to
-+// ASCII letters and digits and lowercased is sensitive when it ends in "token" or
-+// contains one of these. Object keys keep the rule of IsSensitiveKey.
-+var urlParamFragments = []string{
-+	"password",
-+	"passwd",
-+	"secret",
-+	"credential",
-+	"authorization",
-+	"apikey",
-+	"privatekey",
-+	"bearer",
-+	"cookie",
-+	"signature",
-+	"accesstoken",
-+	"refreshtoken",
-+	"authtoken",
-+	"accesskey",
-+}
-+
-+// sensitiveURLParams are the URL parameter names that carry a credential, lowercased and
-+// matched whole: those of signed URLs (S3 and R2 SigV2/SigV4, GCS, Azure SAS, CloudFront,
-+// the storage worker's local provider) and short password and auth names ("pwd", "pass",
-+// Firebase's "auth"), which as fragments would also catch "passage" or "author". The
-+// engine and every SDK carry the same list.
-+var sensitiveURLParams = map[string]bool{
-+	"token":                true,
-+	"sig":                  true,
-+	"signature":            true,
-+	"policy":               true,
-+	"key-pair-id":          true,
-+	"awsaccesskeyid":       true,
-+	"x-amz-signature":      true,
-+	"x-amz-credential":     true,
-+	"x-amz-security-token": true,
-+	"x-goog-signature":     true,
-+	"x-goog-credential":    true,
-+	"pwd":                  true,
-+	"pass":                 true,
-+	"auth":                 true,
-+}
-+
-+// isSensitiveURLParam reports whether the value of the URL parameter name is a
-+// credential: its name, percent-decoded ("to%6Ben" is "token"), is sensitive under the
-+// engine's key rule or is one of sensitiveURLParams. Case is folded for ASCII letters
-+// only, so the Kelvin sign (U+212A), which strings.ToLower turns into 'k', never stands
-+// for one.
-+func isSensitiveURLParam(name string) bool {
-+	decoded := []byte(name)
-+	if strings.IndexByte(name, '%') >= 0 {
-+		decoded = percentDecoded(name)
-+	}
-+	lower := make([]byte, len(decoded))
-+	normalized := make([]byte, 0, len(decoded))
-+	for i, c := range decoded {
-+		if 'A' <= c && c <= 'Z' {
-+			c += 'a' - 'A'
-+		}
-+		lower[i] = c
-+		if 'a' <= c && c <= 'z' || '0' <= c && c <= '9' {
-+			normalized = append(normalized, c)
-+		}
-+	}
-+	n := string(normalized)
-+	if strings.HasSuffix(n, "token") {
-+		return true
-+	}
-+	for _, fragment := range urlParamFragments {
-+		if strings.Contains(n, fragment) {
-+			return true
-+		}
-+	}
-+	return sensitiveURLParams[string(lower)]
-+}
-+
-+// percentDecoded returns text with every %XX escape decoded to its byte. Unlike
-+// url.QueryUnescape it does not fail on a '%' that starts no escape: that '%' is kept and
-+// the rest is still decoded. It leaves '+' alone, which is no letter or digit either way.
-+func percentDecoded(text string) []byte {
-+	unhex := func(c byte) int {
-+		switch {
-+		case '0' <= c && c <= '9':
-+			return int(c - '0')
-+		case 'a' <= c && c <= 'f':
-+			return int(c-'a') + 10
-+		case 'A' <= c && c <= 'F':
-+			return int(c-'A') + 10
-+		}
-+		return -1
-+	}
-+	out := make([]byte, 0, len(text))
-+	for i := 0; i < len(text); i++ {
-+		if text[i] == '%' && i+2 < len(text) {
-+			if high, low := unhex(text[i+1]), unhex(text[i+2]); high >= 0 && low >= 0 {
-+				out = append(out, byte(high<<4|low))
-+				i += 2
-+				continue
-+			}
-+		}
-+		out = append(out, text[i])
-+	}
-+	return out
-+}
-+
-+// isURLSpace reports whether c is ASCII whitespace that may come before or after a URL
-+// in a string value.
-+func isURLSpace(c byte) bool {
-+	return c == ' ' || c == '\t' || c == '\n' || c == '\f' || c == '\r'
-+}
-+
-+// urlBounds returns where the URL in text starts and ends: past leading ASCII
-+// whitespace and one '<', and before trailing ASCII whitespace or, after a '<', the last
-+// '>'.
-+func urlBounds(text string) (int, int) {
-+	start := 0
-+	for start < len(text) && isURLSpace(text[start]) {
-+		start++
-+	}
-+	end := len(text)
-+	for end > start && isURLSpace(text[end-1]) {
-+		end--
-+	}
-+	if start < len(text) && text[start] == '<' {
-+		start++
-+		if closing := strings.LastIndexByte(text[start:end], '>'); closing >= 0 {
-+			end = start + closing
-+		}
-+	}
-+	return start, end
-+}
-+
-+// redactURLCredentials replaces the credentials in text with RedactedPlaceholder when it
-+// is a URL. Past leading ASCII whitespace and one '<' (kept, like trailing whitespace and
-+// the closing '>'), a URL starts with a chain of schemes and :// or with // (both with an
-+// authority), or with a single / (a path, without one). The password of its userinfo
-+// goes, or the whole userinfo when it has no ':' (a token used as the user name); the
-+// authority runs to the first '/', '?' or '#', the userinfo to the last '@' in it. So
-+// does the value of every query or fragment parameter whose name is sensitive: the query
-+// runs from the first '?' before t
-```
-
-**File**: `sdk/packages/go/iii/internal/telemetry/payload_test.go` (modified, +166/-0)
-```diff
-@@ -2,6 +2,9 @@ package telemetry
- 
- import (
- 	"encoding/json"
-+	"os"
-+	"path/filepath"
-+	"reflect"
- 	"strings"
- 	"testing"
- 	"unicode/utf8"
-@@ -158,3 +161,166 @@ func TestSafeStringify(t *testing.T) {
- 		t.Errorf("map -> %q", got)
- 	}
- }
-+
-+// urlVectorsPath is sdk/fixtures/redaction/url-credentials.json, relative to this
-+// package: the vectors the engine and every SDK run.
-+var urlVectorsPath = filepath.Join("..", "..", "..", "..", "..", "fixtures", "redaction", "url-credentials.json")
-+
-+func wrapURL(value string) map[string]any {
-+	return map[string]any{"headers": map[string]any{"location": value}, "links": []any{value}}
-+}
-+
-+func TestRedactURLCredentialsVectors(t *testing.T) {
-+	raw, err := os.ReadFile(urlVectorsPath)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	var vectors struct {
-+		Cases []struct {
-+			Note   string `json:"note"`
-+			Value  string `json:"value"`
-+			Expect string `json:"expect"`
-+		} `json:"cases"`
-+	}
-+	if err := json.Unmarshal(raw, &vectors); err != nil {
-+		t.Fatal(err)
-+	}
-+	if len(vectors.Cases) <= 10 {
-+		t.Fatalf("found %d cases in %s, expected the full set", len(vectors.Cases), urlVectorsPath)
-+	}
-+	for _, c := range vectors.Cases {
-+		t.Run(c.Note, func(t *testing.T) {
-+			want := wrapURL(c.Expect)
-+			if got := Redact(wrapURL(c.Value)); !reflect.DeepEqual(got, want) {
-+				t.Errorf("Redact = %v, want %v", got, want)
-+			}
-+			// RedactAndTruncate goes through RedactJSON.
-+			if got := redactedMap(t, wrapURL(c.Value)); !reflect.DeepEqual(got, want) {
-+				t.Errorf("RedactAndTruncate = %v, want %v", got, want)
-+			}
-+			if got := Redact(want); !reflect.DeepEqual(got, want) {
-+				t.Errorf("not idempotent: %v", got)
-+			}
-+		})
-+	}
-+}
-+
-+func TestRedactURLCredentials(t *testing.T) {
-+	response := map[string]any{
-+		"status_code": 302,
-+		"headers": map[string]any{
-+			"location": "https://acct.r2.cloudflarestorage.com/bucket/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AK%2F20261126&X-Amz-Signature=abc",
-+		},
-+		"body": map[string]any{"upload": map[string]any{"url": "http://localhost:49200/v1/objects/upload?token=eyJ.a.b"}},
-+	}
-+	got, _ := RedactAndTruncate(response, 0)
-+	want := `{"body":{"upload":{"url":"http://localhost:49200/v1/objects/upload?token=[REDACTED]"}},"headers":{"location":"https://acct.r2.cloudflarestorage.com/bucket/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=[REDACTED]&X-Amz-Signature=[REDACTED]"},"status_code":302}`
-+	if got != want {
-+		t.Errorf("RedactAndTruncate =\n%s\nwant\n%s", got, want)
-+	}
-+
-+	// A struct goes through RedactJSON and keeps its field order.
-+	type upload struct {
-+		URL  string `json:"url"`
-+		Note string `json:"note"`
-+	}
-+	if raw := Redact(upload{URL: "/v1/objects/upload?token=abc", Note: "see https://h.example/?token=abc"}).(json.RawMessage); string(raw) != `{"url":"/v1/objects/upload?token=[REDACTED]","note":"see https://h.example/?token=abc"}` {
-+		t.Errorf("struct: %s", raw)
-+	}
-+
-+	for in, want := range map[string]string{
-+		"/v1/objects/download?token=abc":   "/v1/objects/download?token=[REDACTED]",
-+		"https://u:pw@h.example/":          "https://u:[REDACTED]@h.example/",
-+		"https://ghp_x@github.com/o/r.git": "https://[REDACTED]@github.com/o/r.git",
-+		"see https://h.example/?token=abc": "see https://h.example/?token=abc",
-+		"ana@example.com":                  "ana@example.com",
-+		"a?token=b":                        "a?token=b",
-+		"mailto:ana@example.com":           "mailto:ana@example.com",
-+		"urn:isbn:0451450523":              "urn:isbn:0451450523",
-+		" ":                                " ",
-+		"<":                                "<",
-+		"":                                 "",
-+	} {
-+		if got := Redact(in); got != want {
-+			t.Errorf("Redact(%q) = %q, want %q", in, got, want)
-+		}
-+	}
-+
-+	out := redactedMap(t, map[string]any{"https://h.example/?token=abc": 1, "token": "https://h.example/?sig=a"})
-+	if out["https://h.example/?token=abc"] != float64(1) || out["token"] != RedactedPlaceholder {
-+		t.Errorf("keys are not URLs; a sensitive key replaces a URL whole: %v", out)
-+	}
-+}
-+
-+func TestIsSensitiveURLParam(t *testing.T) {
-+	for _, name := range []string{
-+		"token", "TOKEN", "idToken", "PWD", "Pass", "auth", "access_key", "secret_access_key",
-+		"Key-Pair-Id",
-+		// Percent-decoded to be classified.
-+		"to%6Ben", "Key%2dPair%2dId", "%70wd", "to%ken",
-+	} {
-+		if !isSensitiveURLParam(name) {
-+			t.Errorf("%q must be redacted", name)
-+		}
-+	}
-+	for _, name := range []string{
-+		"max_tokens", "passage", "author", "authority", "pass_count", "key", "code", "jwt",
-+		"p%61ge", "sig%zz", "%", "%7",
-+		// Case is folded for ASCII only: the Kelvin sign is not a 'k'.
-+		"\u212aey-Pair-Id", "%E2%84%AAey-Pair-Id",
-+		"",
-+	} {
-+		if isSensitiveURLParam(name) {
-+			t.Errorf("%q must stay visible", name)
-+		}
-+	}
-+}
-+
-+// Values that become a URL string or an object only when encoding/json serializes them.
-+type marshalerLink string
-+
-+func (l marshalerLink) MarshalJSON() ([]byte, error) { return json.Marshal(s
-```
-
-**File**: `sdk/packages/go/iii/observability/payload.go` (modified, +14/-4)
-```diff
-@@ -10,10 +10,20 @@ const RedactedPlaceholder = telemetry.RedactedPlaceholder
- // [RedactedPlaceholder] (Node redact). A key is sensitive when it contains api_key,
- // apikey, api-key, password, secret, credential, authorization, auth_token,
- // access_token, refresh_token, bearer, private_key or client_secret (any case), or is
--// "token" or ends with "_token" or "-token". A map[string]any or []any is copied
--// recursively and nil and scalars are returned as they are; any other value (a struct,
--// a typed map, json.RawMessage) is serialized and returned as a redacted
--// json.RawMessage.
-+// "token" or ends with "_token" or "-token". A string value that is a URL (past leading
-+// ASCII whitespace and one '<', it starts with a chain of schemes and :// as in https://
-+// or jdbc:postgresql://, with // or with /) loses its credentials too: the password of
-+// its userinfo (the whole userinfo when it has no password, as a token used as the user
-+// name) and the value of every query or fragment parameter whose name, percent-decoded,
-+// stripped to ASCII letters and digits and lowercased, ends in token or contains
-+// password, passwd, secret, credential, authorization, apikey, privatekey, bearer,
-+// cookie, signature, accesstoken, refreshtoken, authtoken or accesskey (the engine's key
-+// rule), or is sig, policy, key-pair-id, awsaccesskeyid, pwd, pass, auth or another
-+// signed-URL parameter (in any ASCII case), become [RedactedPlaceholder], so a presigned
-+// URL or an OAuth redirect is recorded without its credential. A
-+// map[string]any or []any is copied recursively and nil and other scalars are returned
-+// as they are; any other value (a struct, a typed map, json.RawMessage) is serialized
-+// and returned as a redacted json.RawMessage.
- func Redact(v any) any { return telemetry.Redact(v) }
- 
- // RedactAndTruncate redacts v, serializes it to JSON and caps the result at maxBytes
-```
-
-**File**: `sdk/packages/node/helpers/src/observability/telemetry-system/payload.ts` (modified, +225/-3)
-```diff
-@@ -44,12 +44,214 @@ function isSensitiveKey(key: string): boolean {
+ /** Shorthand for the site-wide `cta_click` event. */
+@@ -97,13 +104,20 @@ export function trackInstallCommandCopy(options: {
+   })
  }
  
- /**
-- * Recursively redact values of sensitive keys. Returns a new value.
-+ * The engine's key rule (engine/src/workers/observability/redaction.rs), which
-+ * every SDK applies to URL parameter names: a name stripped to ASCII letters
-+ * and digits and lowercased is sensitive when it ends in `token` or contains
-+ * one of these. Object keys keep the rule of `isSensitiveKey`.
-+ */
-+const URL_PARAM_FRAGMENTS = [
-+  'password',
-+  'passwd',
-+  'secret',
-+  'credential',
-+  'authorization',
-+  'apikey',
-+  'privatekey',
-+  'bearer',
-+  'cookie',
-+  'signature',
-+  'accesstoken',
-+  'refreshtoken',
-+  'authtoken',
-+  'accesskey',
-+]
-+
+-/** Track an email signup submission across both GA4 (`generate_lead` + `email_signup_submitted`) and PostHog. */
+-export function trackEmailSignup(location: string) {
 +/**
-+ * URL parameter names that carry a credential, lowercased and matched whole:
-+ * those of signed URLs (S3 and R2 SigV2/SigV4, GCS, Azure SAS, CloudFront, the
-+ * storage worker's local provider) and short password and auth names (`pwd`,
-+ * `pass`, Firebase's `auth`), which as fragments would also catch `passage` or
-+ * `author`. The engine and every SDK carry the same list.
++ * Track an email signup submission:
++ * - Attaches `email` to the visitor's PostHog person profile using `$set_once` (never overwrites an existing email).
++ * - Emits a single `email_submit` event across GTM/GA4 (PII-free) and PostHog (with `email` as an event property so
++ *   append-only event history retains every email submitted by a user).
 + */
-+const SENSITIVE_URL_PARAMS = new Set([
-+  'token',
-+  'sig',
-+  'signature',
-+  'policy',
-+  'key-pair-id',
-+  'awsaccesskeyid',
-+  'x-amz-signature',
-+  'x-amz-credential',
-+  'x-amz-security-token',
-+  'x-goog-signature',
-+  'x-goog-credential',
-+  'pwd',
-+  'pass',
-+  'auth',
-+])
-+
-+/** `text` with every `%XX` escape decoded to one char per byte; a `%` that starts none is kept. */
-+function percentDecoded(text: string): string {
-+  return text.replace(/%([0-9A-Fa-f]{2})/g, (_, hex: string) => String.fromCharCode(Number.parseInt(hex, 16)))
-+}
-+
-+/**
-+ * Whether the value of the URL parameter `name` is a credential: its name,
-+ * percent-decoded (`to%6Ben` is `token`), is sensitive under the engine's key
-+ * rule or one of `SENSITIVE_URL_PARAMS`. Case is folded for ASCII letters only,
-+ * so the Kelvin sign (U+212A) never stands for a `k`.
-+ */
-+function isSensitiveUrlParam(rawName: string): boolean {
-+  const name = rawName.includes('%') ? percentDecoded(rawName) : rawName
-+  const normalized = name.replace(/[^A-Za-z0-9]/g, '').toLowerCase()
-+  return (
-+    normalized.endsWith('token') ||
-+    URL_PARAM_FRAGMENTS.some((fragment) => normalized.includes(fragment)) ||
-+    SENSITIVE_URL_PARAMS.has(name.replace(/[A-Z]/g, (letter) => letter.toLowerCase()))
-+  )
-+}
-+
-+/** A chain of schemes (`https`, `jdbc:postgresql`) and `://`. No `i` flag: case is ASCII only. */
-+const URL_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*(?::[A-Za-z][A-Za-z0-9+.-]*)*:\/\//
-+
-+/** ASCII whitespace that may come before or after a URL in a string value. */
-+const URL_SPACE = ' \t\n\f\r'
-+
-+/**
-+ * Where the URL in `text` starts and ends: past leading ASCII whitespace and
-+ * one `<`, and before trailing ASCII whitespace or, after a `<`, the last `>`.
-+ */
-+function urlBounds(text: string): [number, number] {
-+  let start = 0
-+  while (start < text.length && URL_SPACE.includes(text[start])) start++
-+  let end = text.length
-+  while (end > start && URL_SPACE.includes(text[end - 1])) end--
-+  if (text[start] === '<') {
-+    start++
-+    const close = text.lastIndexOf('>', end - 1)
-+    if (close >= start) end = close
-+  }
-+  return [start, end]
-+}
-+
-+/**
-+ * Replaces the credentials in `text` with the placeholder when it is a URL.
-+ * Past leading ASCII whitespace and one `<` (kept, like trailing whitespace
-+ * and the closing `>`), a URL starts with a chain of schemes and `://` or with
-+ * `//` (both with an authority), or with a single `/` (a path, without one).
-+ * The password of its userinfo goes, or the whole userinfo when it has no `:`
-+ * (a token used as the user name); the authority runs to the first `/`, `?`
-+ * or `#`, the userinfo to the last `@` in it. So does the value of every
-+ * query or fragment parameter whose name is sensitive: the query runs from the
-+ * first `?` before the first `#` to that `#` in `&`-separated pairs, and the
-+ * fragment, after the first `#`, is read as `name=value` pairs separated by
-+ * `&`, `?` or `#` (`#access_token=…`, `#/reset?token=…`,
-+ * `#/callback#access_token=…`). Everything else is kept as it is; empty and
-+ * already redacted values are skipped.
-+ */
-+function redactUrl(text: string): string {
-+  const [urlStart, urlEnd] = urlBounds(text)
-+  const url = text.slice(urlStart, urlEnd)
-+  let authorityStart = -1
-+  if (url.startsWith('//')) {
-+    authorityStart = 2
-+  } else if (!url.startsWith('/')) {
-+    const scheme = URL_SCHEME.exec(url)
-+    if (scheme === null) return text
-+    authorityStart = scheme[0].length
-+  }
-+  const secrets: Array<[number, number]> = []
-+  const secret = (start: number, end: number) => {
-+    const value = url.slice(start, end)
-+    if (value !== '' && value !== REDACTED_PLACEHOLDER) {
-+      secrets.push([urlStart + start, urlStart + end])
++export function trackEmailSignup(location: string, email?: string) {
+   const params = { form_location: location, method: 'website_email_signup' }
+-  track('email_submit', params)
+-  track('email_signup_submitted', params)
+-  // Emit GA4's standard lead key-event name directly to gtag without duplicating a PostHog event.
+-  if (typeof window !== 'undefined' && readConsent() === 'accepted') {
+-    window.gtag?.('event', 'generate_lead', { send_to: GA_MEASUREMENT_ID, ...params })
++  if (email && typeof window !== 'undefined' && readConsent() === 'accepted') {
++    try {
++      window.posthog?.setPersonProperties?.(undefined, { email })
++    } catch {
++      // best-effort enrichment
 +    }
+   }
++  track('email_submit', params, email ? { email } : undefined)
+ }
+```
+
+**File**: `website/lib/subscribe.ts` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ const EMAIL_KEY = 'iii_access_email'
+  * already subscribed also answers 200, and gets no email).
+  */
+ export async function subscribe(email: string, location: string) {
+-  trackEmailSignup(location)
++  trackEmailSignup(location, email)
+   try {
+     localStorage.setItem(REQUESTED_KEY, 'true')
+     localStorage.setItem(EMAIL_KEY, email)
+```
+
+**File**: `website/scripts/analytics.test.ts` (modified, +42/-1)
+```diff
+@@ -1,6 +1,6 @@
+ import assert from "node:assert/strict"
+ import { test } from "node:test"
+-import { detectInstallCommandType } from "../lib/analytics"
++import { CONSENT_KEY, detectInstallCommandType, trackEmailSignup } from "../lib/analytics"
+ 
+ test("detectInstallCommandType recognizes the standard curl installer", () => {
+   assert.equal(detectInstallCommandType("curl -fsSL https://iii.dev/registry/install/iii/latest.sh | sh"), "curl")
+@@ -51,3 +51,44 @@ test("detectInstallCommandType ignores standalone non-install commands and unrel
+   assert.equal(detectInstallCommandType("iii call math::add a=2 b=3"), null)
+   assert.equal(detectInstallCommandType("npm install iii-sdk"), null)
+ })
++
++test("trackEmailSignup keeps email PostHog-only (event property + $set_once) and out of shared/GA params", () => {
++  const tracked: Array<{ event: string; params: unknown; posthogOnly: unknown }> = []
++  const setPersonCalls: Array<{ set: unknown; setOnce: unknown }> = []
++
++  const origWindow = globalThis.window
++  const origStorage = globalThis.localStorage
++  try {
++    Object.defineProperty(globalThis, "localStorage", {
++      configurable: true,
++      value: { getItem: (key: string) => (key === CONSENT_KEY ? "accepted" : null) },
++    })
++    Object.defineProperty(globalThis, "window", {
++      configurable: true,
++      value: {
++        iiiTrack: (event: string, params?: unknown, posthogOnly?: unknown) => {
++          tracked.push({ event, params, posthogOnly })
++        },
++        posthog: {
++          setPersonProperties: (set?: unknown, setOnce?: unknown) => {
++            setPersonCalls.push({ set, setOnce })
++          },
++        },
++      },
++    })
++
++    trackEmailSignup("hero", "dev@acme.io")
++
++    assert.deepEqual(setPersonCalls, [{ set: undefined, setOnce: { email: "dev@acme.io" } }])
++    assert.deepEqual(tracked, [
++      {
++        event: "email_submit",
++        params: { form_location: "hero", method: "website_email_signup" },
++        posthogOnly: { email: "dev@acme.io" },
++      },
++    ])
++  } finally {
++    Object.defineProperty(globalThis, "window", { configurable: true, value: origWindow })
++    Object.defineProperty(globalThis, "localStorage", { configurable: true, value: origStorage })
 +  }
-+  const params = (start: number, end: number, separators: RegExp) => {
-+    let paramStart = start
-+    for (const param of ur
++})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2637** (2026-11-30): docs: replace README header with iii logo and remove Chinese README (@anthonyiscoding)
-- **PR #2636** (2026-11-30): fix(website): retire the Thanksgiving iii mark from the header and footer (@arihantcodes)
-- **PR #2628** (closed): perf(experiment): evaluate Sonic JSON serialization (@guibeira)
-- **PR #2627** (2026-11-30): fix(observability): redact credentials in URL values of recorded payloads (@sergiofilhowz)
-- **PR #2624** (2026-11-30): feat(website): how to diagnose context rot in long-running AI agents blog post (@arihantcodes)
-- **PR #2623** (2026-11-25): docs: date the 0.27.0 changelog and pin the tutorial to the 0.27 SDKs (@guibeira)
+- **PR #2646** (2026-12-01): docs(changelog): add 0.27.1 release notes (@ytallo)
+- **PR #2644** (2026-12-01): feat(website): add IPv4-only CloudFront PostHog proxy at e.iii.dev (@anthonyiscoding)
+- **PR #2643** (2026-12-01): feat(docs): track install_command_copied across Next.js docs (@anthonyiscoding)
+- **PR #2642** (2026-12-01): fix(website): deduplicate email_submit in GA4/PostHog and attach PostHog email via $set_once (@anthonyiscoding)
+- **PR #2640** (2026-12-01): fix(engine): drop worker sessions that stop answering; let a replacement wait for the name (@ytallo)
+- **PR #2638** (2026-12-01): feat(website): track install command copies and email signups in GA4 and PostHog (@anthonyiscoding)
 
 ---
 
@@ -3899,6 +2844,56 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. engine): drop worker sessions that stop answering; let a replacement wait for th
+
+**RULE**:
+When implementing operations in `docs/next/creating-workers/worker-manager.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b83db967`: engine): drop worker sessions that stop answering; let a replacement wait for the name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/next/creating-workers/worker-manager.mdx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+## Drop silent sessions and hand names over
+
+Every listener, trusted or RBAC, accepts two more keys:
+
+```yaml config.yaml
+- name: iii-worker-manager
+  config:
+    port: 49134
+    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
+    worker_name_conflict: reject # default; or wait
+```
+
+- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
+  disconnect, which frees its worker name, functions, and observers. The engine pings a session
+  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
+- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
+  connected and takes the name when that connection closes, instead of being rejected with
+  `WORKER_NAMESPACE_CONFLICT`. See
+  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b83db967` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

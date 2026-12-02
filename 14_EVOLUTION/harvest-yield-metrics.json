@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T14:03:18.262Z",
-  "total_cycles_completed": 14580,
-  "total_learnings_persisted": 14580,
-  "total_rules_promoted": 12771,
+  "last_updated": "2026-12-02T14:23:57.825Z",
+  "total_cycles_completed": 14583,
+  "total_learnings_persisted": 14583,
+  "total_rules_promoted": 12773,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:47:10.007Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T00:56:25.396Z",
-      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-      "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T00:56:28.098Z",
-      "repository": "sentence-transformers/all-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T00:56:44.042Z",
       "repository": "StarRocks/starrocks",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T14:03:18.262Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:23:44.843Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:23:56.588Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:23:57.825Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

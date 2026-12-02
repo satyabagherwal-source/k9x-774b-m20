@@ -15417,3 +15417,6 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `02ec33f3` | Multi-dimensional audit evidence | 2026-12-02T13:53:34.532Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `5781b467` | Multi-dimensional audit evidence | 2026-12-02T13:53:38.915Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `f602a968` | Multi-dimensional audit evidence | 2026-12-02T14:03:18.256Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `e5702d5d` | Multi-dimensional audit evidence | 2026-12-02T14:23:44.789Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1b9f39d8` | Multi-dimensional audit evidence | 2026-12-02T14:23:56.582Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6a6e0645` | Multi-dimensional audit evidence | 2026-12-02T14:23:57.819Z |

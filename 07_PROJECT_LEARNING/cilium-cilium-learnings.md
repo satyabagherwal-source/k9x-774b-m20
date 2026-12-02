@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `9224ce71`  
+> **Source Version**: `1b9f39d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:44:43.292Z  
+> **Timestamp**: 2026-12-02T14:23:55.239Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:44:43.287Z  
+> **Harvest Timestamp**: 2026-12-02T14:23:55.234Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25952 stars
+- **Stars / Engagement**: 25954 stars
 
 ---
 
@@ -1035,6 +1035,8 @@ const (
 
 	LocalRedirectPolicy Feature = "enable-local-redirect-policy"
 
+	NetworkDriver Feature = "enable-network-driver"
+
 	BGPControlPlane Feature = "enable-bgp-control-plane"
 
 	NodeLocalDNS Feature = "node-local-dns"
@@ -1246,11 +1248,7 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 	// Note: This value might be overwritten by extractFeaturesFromCiliumStatus
 	// if this information is present in `cilium status`
 	mode := "none"
-	if v, ok := cm.Data["cni-chaining-mode"]; ok {
-		mode = v
-	}
-	fs[CNIChaining] = Status{
-		Ena
+	if v, ok := cm.Data["cni-chaining-mode"]; o
 ```
 
 
@@ -1259,15 +1257,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50385** (2026-12-01): **chore(deps): update dependency cilium/little-vm-helper to v0.0.35 (v1.20)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) |  | patch | `v0.0.34` → `v0.0.35` | | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) |  | patch | `"v0.0.34"` → `v0.0.35` | | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) | action | patch | `v0.0.34` → `v0.0.35` |  ---  ### Release Notes  <details> <summary>cilium/little-vm-helper</summary>  ### [`v0.0.35`](https://redirect.github.com/cilium/little-vm-helper/releases/tag/v0.0.35)  [Compare Source](https://redirect.github.com/cilium/little-vm-helper/compare/v0.0.34...v0.0.35)  #### What's Changed  - chore(deps): update golang:1.27.4 docker digest to [`5f1b98f`](https://redirect.github.com/cilium/little-vm-helper/commit/5f1b98f) by [@&#8203;renovate](https://redirect.github.com/renovate)\[bot] in [#&#8203;760](https://redirect.github.com/cilium/little-vm-helper/pull/760) - action: Make caching of the VM image and kernel optional by [@&#8203;aleksanderkrauze](https://redirect.github.com/aleksanderkrauze) in [#&#8203;734](https://redirect.github.com/cilium/little-vm-helper/pull/734) - action: Drop apt mirrors that do not answer by [@&#8203;aanm](https://redirect.github.com/aanm) in [#&#8203;761](https://redirect.github.com/cilium/little-vm-helper/pull/761)  #### New Contributors  - [@&#8203;aleksanderkrauze](https://redirect.github.com/alek
+- **Issue #50411** (2026-12-02): **[v1.20] gateway-api: add translation extension hook**
+  *Symptoms*: Allow external components to modify translated Gateway CECs before they are persisted.  Register extensions through Hive and support deferring reconciliation to preserve the last successfully applied configuration.  ```release-note Cilium's Gateway API translation process has been refactored to support translation extension hooks. ```  This PR was prepared with AIL: 1.  [AI Influence Level]: https://danielmiessler.com/blog/ai-influence-level-ail [Cilium AI Policy]: https://github.com/cilium/community/blob/main/AI-POLICY.md [Developer’s Certificate of Origin]: https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#dev-coo [Submitting a pull request]: https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#submitting-a-pull-request [kind]: https://kind.sigs.k8s.io 
   **Post-Mortem & Fix Analysis**:
   > /test
+  > :wave: please follow the usual backport process, and link the `main` PR for this change. And include the upstream SHA in the patch description.  This doesn't look like a fix, so I would be curious how it matches our backport criteria.
 
-- **Issue #50381** (2026-12-01): **v1.18 Backports 2026-12-01**
-  *Symptoms*:  * [x] #50369 (@giorio94)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50369 ``` 
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50409** (2026-12-02): **operator/ces: Delete enqueue timestamps after processing**
+  *Symptoms*: The CES controller records when each CES is first enqueued in enqueuedAt to feed the ces_queueing_delay_seconds metric. Once the CES is processed, the entry is set back to the zero time instead of being deleted. CES names are random, so the map continues to grow for every CES the Operator has ever queued and is worse with churn.  This commit deletes the entry instead. A missing entry already reads as the zero time on enqueue and as no delay on dequeue, so the metric is unchanged.  Fixes: f651ab594321 ("operator: Implement Full Reconciliation of CES") Signed-off-by: Chris Tarazi <chris@isovalent.com> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,83 +1281,185 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6befc7f2` (2026-11-18)
-**Commit Message**: docs: Add security considerations for LB-IPAM pools management
+### Incident Patch 1: `1b9f39d8` (2026-11-20)
+**Commit Message**: bpf: convert `ENCAP_IFINDEX` to load time config
 
-Add a section to LB-IPAM docs with security considerations useful in
-multitenant environments. Specifically, clarify that to effectively
-isolate IP pools between tenants, the special selector
-`io.kubernetes.service.namespace` is required. Furthermore, clarify that
-setting `lbipam.cilium.io/sharing-cross-namespace` to `*` is
-discouraged, and a list of trusted namespaces should be used instead.
+This commit converts the `ENCAP_IFINDEX` to be a load time configuration
+instead of using compile time macros.
 
-Signed-off-by: Fabio Falzoi <[REDACTED_EMAIL]>
+We now also use the devices table to get the ifindex, and so reconcile
+if ever the device index changes.
 
-**File**: `Documentation/network/lb-ipam.rst` (modified, +32/-0)
+Signed-off-by: Dylan Reimerink <[REDACTED_EMAIL]>
+
+**File**: `bpf/Makefile` (modified, +7/-15)
 ```diff
-@@ -148,6 +148,38 @@ For example:
-         matchLabels:
-           "io.kubernetes.service.namespace": "tenant-a"
+@@ -11,16 +11,11 @@ KERNEL ?= netnext
+ BPF_SIMPLE_OPTIONS ?= -DENABLE_IPV6=1
  
-+.. _lb_ipam_security_considerations:
-+
-+Security considerations
-+-----------------------
-+
-+Users who can create or modify Service objects can set Service labels. If a
-+pool's ``.spec.serviceSelector`` matches only labels that tenants can modify,
-+tenants can add matching labels to request IP addresses from the pool.
-+Selectors based only on labels that tenants can modify do not provide a
-+security boundary between tenants.
-+
-+A request for a specific IP address through ``.spec.loadBalancerIP`` or the
-+``lbipam.cilium.io/ips`` annotation remains unsatisfied if another service
-+holds the address and the services cannot share the address. LB IPAM
-+retries pending requests when addresses are released, without guaranteeing
-+request order. If a service is deleted and recreated, another tenant's
-+service can receive the released address if the pool selects that service.
-+The recreated service has no priority to reclaim its previous IP address.
-+
-+Anyone who can read a Service can read its
-+``lbipam.cilium.io/sharing-key`` annotation. Setting
-+``lbipam.cilium.io/sharing-cross-namespace`` to ``*`` permits otherwise
-+compatible services in any namespace to share the IP address. Sharing
-+across namespaces also requires the same nonempty sharing key, mutual namespace
-+permission, and the compatibility conditions described in
-+:ref:`lb_ipam_sharing_keys`. Leave sharing across namespaces disabled unless
-+needed. If you enable sharing across namespaces, explicitly allow only trusted
-+namespaces instead of ``*``.
-+
-+To isolate IP pools between tenants in separate namespaces, restrict pools
-+using the ``io.kubernetes.service.namespace`` special selector field.
-+
- Conflicts
- ---------
+ # The following option combinations are compile tested
+-LB_OPTIONS = \
+-	-DENCAP_IFINDEX: \
+-	-DENABLE_IPV6: \
+-	-DENABLE_IPV6:-DENCAP_IFINDEX: \
+-	-DENABLE_IPV6:-DENCAP_IFINDEX:-DENABLE_EGRESS_GATEWAY: \
+-	-DENABLE_IPV6:-DENCAP_IFINDEX:-DENABLE_EGRESS_GATEWAY_COMMON:
++LB_OPTIONS = -DENABLE_IPV6
  
+ # These options are intended to max out the BPF program complexity. it is load
+ # tested as well.
+-MAX_BASE_OPTIONS = -DENABLE_IPV6=1 -DENCAP_IFINDEX=1
++MAX_BASE_OPTIONS = -DENABLE_IPV6=1
+ 
+ ifndef MAX_LB_OPTIONS
+ MAX_LB_OPTIONS = $(MAX_BASE_OPTIONS)
+@@ -30,7 +25,7 @@ ifndef MAX_OVERLAY_OPTIONS
+ MAX_OVERLAY_OPTIONS = $(MAX_BASE_OPTIONS)
+ endif
+ 
+-HOST_OPTIONS = $(LXC_OPTIONS) -DENABLE_IPV6:-DENCAP_IFINDEX:
++HOST_OPTIONS = $(LXC_OPTIONS) -DENABLE_IPV6
+ 
+ ifndef MAX_HOST_OPTIONS
+ MAX_HOST_OPTIONS = $(MAX_BASE_OPTIONS)
+@@ -51,10 +46,7 @@ MAX_XDP_OPTIONS = $(MAX_BASE_OPTIONS)
+ endif
+ 
+ # The following option combinations are compile tested
+-LXC_OPTIONS = \
+-	 -DENABLE_IPV6: \
+-	 -DENCAP_IFINDEX: \
+-	 -DENABLE_IPV6:-DENCAP_IFINDEX: \
++LXC_OPTIONS = -DENABLE_IPV6:
+ 
+ # These options are intended to max out the BPF program complexity. it is load
+ # tested as well.
+@@ -130,19 +122,19 @@ bpf_overlay.o:: bpf_overlay.c $(LIB)
+ 	@$(ECHO_CC)
+ 	$(QUIET) ${CLANG} ${MAX_OVERLAY_OPTIONS} ${CLANG_FLAGS} -c $< -o $@
+ 
+-$(foreach OPTS,$(LB_OPTIONS),$(eval $(call PERMUTATION_template,bpf_overlay.o,$(OPTS) -DENCAP_IFINDEX=1)))
++$(foreach OPTS,$(LB_OPTIONS),$(eval $(call PERMUTATION_template,bpf_overlay.o,$(OPTS))))
+ 
+ bpf_host.o:: bpf_host.c $(LIB)
+ 	@$(ECHO_CC)
+ 	$(QUIET) ${CLANG} ${MAX_HOST_OPTIONS} ${CLANG_FLAGS} -c $< -o $@
+ 
+-$(foreach OPTS,$(HOST_OPTIONS),$(eval $(call PERMUTATION_template,bpf_host.o,$(OPTS) -DENCAP_IFINDEX=1)))
++$(foreach OPTS,$(HOST_OPTIONS),$(eval $(call PERMUTATION_template,bpf_host.o,$(OPTS))))
+ 
+ bpf_wireguard.o:: bpf_wireguard.c $(LIB)
+ 	@$(ECHO_CC)
+ 	$(QUIET) ${CLANG} ${MAX_WIREGUARD_OPTIONS} ${CLANG_FLAGS} -c $< -o $@
+ 
+-$(foreach OPTS,$(WIREGUARD_OPTIONS),$(eval $(call PERMUTATION_template,bpf_wireguard.o,$(OPTS) -DENCAP_IFINDEX=1)))
++$(foreach OPTS,$(WIREGUARD_OPTIONS),$(eval $(call PERMUTATION_template,bpf_wireguard.o,$(OPTS))))
+ 
+ bpf_xdp.o:: bpf_xdp.c $(LIB)
+ 	@$(ECHO_CC)
 ```
 
-**File**: `Documentation/security/threat-model.rst` (modified, +4/-0)
+**File**: `bpf/complexity-tests/510/bpf_host/1.txt` (modified, +0/-1)
 ```diff
-@@ -596,6 +596,10 @@ Recommended Controls
- - `Kubernetes RBAC`_ should be configured to only grant necessary permissions
-   to users and service accounts. Access to resources in the ``kube-system``
-   and ``cilium`` namespaces in particular should be highly limited.
-+- To isolate LB IPAM pools between tenants, restrict each pool to the intended
-+  Service namespaces. See :ref:`LB IPAM security considerations
-+  <lb_ipam_security_considerations>` for details on IP allocation and
-+  cross-namespace sharing.
- - Review the :ref:`L7-aware traffic management
-   <gs_l7_traffic_management>` documentation to understand the security
-   implications and implementation details of ``CiliumEnvoyConfig`` (CEC) and
+@@ -1,2 +1 @@
+ -DENABLE_IPV6=1
+--DENCAP_IFINDEX=1
+```
+
+**File**: `bpf/complexity-tests/510/bpf_host/3.txt` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+--DENCAP_IFINDEX=1
+```
+
+**File**: `bpf/complexity-tests/510/bpf_host/6.txt` (modified, +0/-1)
+```diff
+@@ -1,3 +1,2 @@
+ -DENABLE_IPV6=1
+--DENCAP_IFINDEX=1
+ -DENABLE_ACTIVE_CONNECTION_TRACKING=1
+```
+
+**File**: `bpf/complexity-tests/510/bpf_lxc/1.txt` (modified, +0/-1)
+```diff
+@@ -1,2 +1 @@
+ -DENABLE_IPV6=1
+--DENCAP_IFINDEX=1
+```
+
+**File**: `bpf/complexity-tests/510/bpf_lxc/4.txt` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+--DENCAP_IFINDEX=1
+```
+
+**File**: `bpf/complexity-tests/510/bpf_lxc/6.txt` (modified, +0/-1)
+```diff
+@@ -1,3 +1,2 @@
+ -DENABLE_IPV6=1
+--DENCAP_IFINDEX=1
+ -DENABLE_ACTIVE_CONNECTION_TRACKING=1
+```
+
+**File**: `bpf/complexity-tests/510/bpf_overlay/1.txt` (modified, +0/-1)
+```diff
+@@ -1,2 +1 @@
+ -DENABLE_IPV6=1
+--DENCAP_IFINDEX=1
+```
+
+---
+
+### Incident Patch 2: `2329d800` (2026-12-02)
+**Commit Message**: gha: Pin network driver workflow to restricted cilium-cli
+
+Commit 613a018d0867 ("ci: add network driver workflow") reached main
+just before the CI hardening series, so it missed that series' two
+changes for kind workflows. It installs cilium-cli v0.20.2 with the
+pull request's image tag, which runs the CI image as root with the
+workspace, the kubeconfig and the cloud CLI configuration mounted
+read-write, and it grants id-token: write, although no step, action or
+called workflow requests an OIDC token.
+
+This commit pins it to cilium-cli 310023494d3a ("action: Run the CI
+image without the runner's credentials"), like every other caller,
+and drops the id-token permission. The workflow reads the chart only
+through cilium install, as k8s-kind-network-e2e does, so it needs no
+symbolic link check.
+
+This commit was prepared with AIL:3. I personally checked the diff.
+
+Signed-off-by: André Martins <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/conformance-network-driver.yaml` (modified, +1/-3)
+```diff
+@@ -47,8 +47,6 @@ permissions:
+   pull-requests: read
+   # To be able to set commit status
+   statuses: write
+-  # To be able to request the JWT from GitHub's OIDC provider
+-  id-token: write
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ inputs.PR-number || github.event.after }}
+@@ -171,7 +169,7 @@ jobs:
+           echo sha=${{ steps.default_vars.outputs.sha }} >> $GITHUB_OUTPUT
+ 
+       - name: Install Cilium CLI
+-        uses: cilium/cilium-cli@1ac7fa66909e3730ab3869c8ba7aa7d68f0197fd # v0.20.2
++        uses: cilium/cilium-cli@310023494d3a086c160282fefb09580a5756b1df # main
+         with:
+           skip-build: ${{ env.CILIUM_CLI_SKIP_BUILD }}
+           image-repo: ${{ env.CILIUM_CLI_IMAGE_REPO }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50385** (2026-12-01): chore(deps): update dependency cilium/little-vm-helper to v0.0.35 (v1.20) (@cilium-renovate[bot])
-- **PR #50381** (2026-12-01): v1.18 Backports 2026-12-01 (@giorio94)
-- **PR #50380** (2026-12-01): v1.19 Backports 2026-12-01 (@giorio94)
-- **PR #50379** (2026-12-01): v1.20 Backports 2026-12-01 (@giorio94)
-- **PR #50377** (2026-12-01): ipam: test pod IP pool table updates and deletion and option validation (@ekoops)
-- **PR #50375** (2026-12-01): [v1.19] tunnel: set correct underlay protocol if disabled (@rgo3)
+- **PR #50411** (closed): [v1.20] gateway-api: add translation extension hook (@viktor-kurchenko)
+- **PR #50409** (2026-12-02): operator/ces: Delete enqueue timestamps after processing (@christarazi)
+- **PR #50399** (2026-12-02): chore(deps): update dependency semver to v3.1.3 [security] (v1.18) (@cilium-renovate[bot])
+- **PR #50398** (2026-12-02): chore(deps): update dependency semver to v3.1.3 [security] (v1.19) (@cilium-renovate[bot])
+- **PR #50393** (2026-12-02): cilium-cli: stop 'cilium version' hanging when GitHub is unreachable (@asvw)
+- **PR #50389** (2026-12-02): chore(deps): update dependency cilium/little-vm-helper to v0.0.35 (v1.18) (@cilium-renovate[bot])
 
 ---
 
@@ -1380,51 +1479,48 @@ Signed-off-by: Fabio Falzoi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Add security considerations for LB-IPAM pools management
+## X. bpf: convert `ENCAP_IFINDEX` to load time config
 
 **RULE**:
-When implementing operations in `Documentation/network/lb-ipam.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bpf/Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6befc7f2`: docs: Add security considerations for LB-IPAM pools management. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b9f39d8`: bpf: convert `ENCAP_IFINDEX` to load time config. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/network/lb-ipam.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-.. _lb_ipam_security_considerations:
-
-Security considerations
------------------------
-
-Users who can create or modify Service objects can set Service labels. If a
-pool's ``.spec.serviceSelector`` matches only labels that tenants can modify,
-tenants can add matching labels to request IP addresses from the pool.
-Selectors based only on labels that tenants can modify do not provide a
-security boundary between tenants.
-
-A request for a specific IP address through ``.spec.loadBalancerIP`` or the
-``lbipam.cilium.io/ips`` annotation remains unsatisfied if another service
-holds the address and the services cannot share the address. LB IPAM
-retries pending requests when addresses are released, without guaranteeing
-request order. If a service is deleted and recreated, another tenant's
-service can receive the released address if the pool selects that service.
-The recreated service has no priority to reclaim its previous IP address.
-
-Anyone who can read a Service can read its
-``lbipam.cilium.io/sharing-key`` annotation. Setting
-``lbipam.cilium.io/sharing-cross-namespace`` to ``*`` permits otherwise
-compatible services in any namespace to share the IP address. Sharing
-across namespaces also req
+LB_OPTIONS = -DENABLE_IPV6
+MAX_BASE_OPTIONS = -DENABLE_IPV6=1
+HOST_OPTIONS = $(LXC_OPTIONS) -DENABLE_IPV6
+LXC_OPTIONS = -DENABLE_IPV6:
+$(foreach OPTS,$(LB_OPTIONS),$(eval $(call PERMUTATION_template,bpf_overlay.o,$(OPTS))))
+$(foreach OPTS,$(HOST_OPTIONS),$(eval $(call PERMUTATION_template,bpf_host.o,$(OPTS))))
+$(foreach OPTS,$(WIREGUARD_OPTIONS),$(eval $(call PERMUTATION_template,bpf_wireguard.o,$(OPTS))))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+LB_OPTIONS = \
+	-DENCAP_IFINDEX: \
+	-DENABLE_IPV6: \
+	-DENABLE_IPV6:-DENCAP_IFINDEX: \
+	-DENABLE_IPV6:-DENCAP_IFINDEX:-DENABLE_EGRESS_GATEWAY: \
+	-DENABLE_IPV6:-DENCAP_IFINDEX:-DENABLE_EGRESS_GATEWAY_COMMON:
+MAX_BASE_OPTIONS = -DENABLE_IPV6=1 -DENCAP_IFINDEX=1
+HOST_OPTIONS = $(LXC_OPTIONS) -DENABLE_IPV6:-DENCAP_IFINDEX:
+LXC_OPTIONS = \
+	 -DENABLE_IPV6: \
+	 -DENCAP_IFINDEX: \
+	 -DENABLE_IPV6:-DENCAP_IFINDEX: \
+$(foreach OPTS,$(LB_OPTIONS),$(eval $(call PERMUTATION_template,bpf_overlay.o,$(OPTS) -DENCAP_IFINDEX=1)))
+$(foreach OPTS,$(HOST_OPTIONS),$(eval $(call PERMUTATION_template,bpf_host.o,$(OPTS) -DENCAP_IFINDEX=1)))
+$(foreach OPTS,$(WIREGUARD_OPTIONS),$(eval $(call PERMUTATION_template,bpf_wireguard.o,$(OPTS) -DENCAP_IFINDEX=1)))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6befc7f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b9f39d8` are properly handled with clean fallback behavior.

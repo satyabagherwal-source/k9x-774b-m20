@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T14:14:14.744Z",
+  "last_updated": "2026-12-02T14:24:05.552Z",
   "total_verified_learnings": 9189,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29088,
+  "total_items": 29093,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "9224ce71",
-      "content_hash": "73cfa67cc2ab0a8a74fd3cf421183f9c1034f54b54dad9d9da7819bb06535bf5",
+      "source_version": "1b9f39d8",
+      "content_hash": "97ce5010c644e55be294674db7530b6ba169660c2bba690f003c0f9ac2681b3d",
       "domain_letter": "B",
-      "persisted_at": "2026-12-01T23:44:45.108Z"
+      "persisted_at": "2026-12-02T14:23:57.085Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a9aa4845293d16bf627ea8abed963c901e4c58e1dd5ce75e6f8bde434f41542",
+      "content_hash": "8a4e8f7c00dbb450cd5f39d8715c5444a26201d4f7c5fc8560250e14345990a9",
       "domain_letter": "B",
-      "persisted_at": "2026-12-01T23:44:49.774Z"
+      "persisted_at": "2026-12-02T14:24:03.772Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "521d7830be9532109bf65abf7413b5dbbbfe4b5945def7a32096c50e5d1811b0",
+      "content_hash": "062a477740408d44fada986efe52bf9c244c57c3b36258739ba563bc29d45ace",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:44:49.995Z"
+      "persisted_at": "2026-12-02T14:24:04.017Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "c54c0668",
-      "content_hash": "c5596685ebd417956b931e0abd97384825e9ddc6d261307a69526d72018ed21b",
+      "source_version": "6a6e0645",
+      "content_hash": "14617f1a65f70bdf1cd579fb9ea696ac1411a5d0087af2fc96b032f614a8509d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:34:59.718Z"
+      "persisted_at": "2026-12-02T14:23:58.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bca7acbc43efad2701de02f11dcfe0de6ece94cf4872d43355c7118eabb7658",
+      "content_hash": "d613e359b5c44e4967c9fa87ecf8fe7086438244d5e7a770734eca112518bbb5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:35:43.643Z"
+      "persisted_at": "2026-12-02T14:24:05.552Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -214647,8 +214647,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "9224ce71",
-      "content_hash": "813d940dd0af2192d5d204eede9659dfd0dae412e52dcc004e87b73bb1fd0f24",
+      "source_version": "1b9f39d8",
+      "content_hash": "e0bfa934a1c1ad65ad58990bb5e2d8f04a65dddcbe3bcbb741406d1117e7ac2a",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214841,6 +214841,11 @@
           "number": 11656,
           "title": "Add security considerations for LB-IPAM pools management",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11789,
+          "title": "convert `ENCAP_IFINDEX` to load time config",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214848,7 +214853,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:44:44.343Z",
+      "verified_at": "2026-12-02T14:23:56.300Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221459,8 +221464,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "bac7b498",
-      "content_hash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
+      "source_version": "6a6e0645",
+      "content_hash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221815,7 +221820,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T10:43:47.498Z",
+      "verified_at": "2026-12-02T14:23:57.540Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223112,10 +223117,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "bac7b498",
-      "content_hash": "2141b330742ba2580703ce7585b72b66702e9a7c6793da3c82e499f829f85506",
+      "source_version": "6a6e0645",
+      "content_hash": "cae64dbeefd37b7b22ec2c284243760e96208ad73628f7f503cc9bee2c9a1cab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T10:43:48.059Z"
+      "persisted_at": "2026-12-02T14:23:58.319Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -223185,9 +223190,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "f067c4cda7653a441b5a32eea3a91184d8e844f44e54cec19e7a1cdb4b931e82",
+      "content_hash": "07642efcdd2202fabf832523ca8da5b4f0702c042f3545f82a1d7cb8d67e6287",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:30:43.448Z"
+      "persisted_at": "2026-12-02T14:24:05.300Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -242433,13 +242438,13 @@
       "item_id": "candidate_directive-update-lock-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4143-update-lock-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V7UX-update-lock-file.md",
       "title": "update lock file",
       "repository": "dathere/qsv",
-      "source_version": "3a3d137a",
-      "content_hash": "5f15815fa02ffcbe4f38176efe107d371d01b3ef58614ae1b05d88cccf652acd",
+      "source_version": "6a6e0645",
+      "content_hash": "f27598a22bce17053755b924b4189d962e9ed1bdc84cbfc37d9eb5957b7094fc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T19:44:23.720Z"
+      "persisted_at": "2026-12-02T14:23:58.093Z"
     },
     "learn-huggingface-qwen-qwen-image-2-1-turbo": {
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
@@ -242710,8 +242715,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "0bd1b01b",
-      "content_hash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
+      "source_version": "e5702d5d",
+      "content_hash": "c05eb6c122473244f2b9b3a2ff530a926d4f131be9bb223a3d6a3ca9ee227509",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -242766,7 +242771,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T04:10:51.242Z",
+      "verified_at": "2026-12-02T14:23:44.466Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242808,10 +242813,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "0bd1b01b",
-      "content_hash": "ef664ef622111f3e34bc53768b221416ad1b1dcb9ff5d5979a4245b3502281ce",
+      "source_version": "e5702d5d",
+      "content_hash": "c99337651d3e55910bafc5bff1ed9bbf4c30420475f2d4d569f56c6e521eb323",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:10:51.862Z"
+      "persisted_at": "2026-12-02T14:23:45.359Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -242820,10 +242825,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/iii-hq-iii-agent-contract-iii-hq-iii-autonomous-specialist-persona.md",
       "title": "Agent Contract: iii-hq/iii Autonomous Specialist Persona",
       "repository": "iii-hq/iii",
-      "source_version": "0bd1b01b",
-      "content_hash": "1d4848a8aa33de018d542c6e6893ddc07c2ca1df7202bbd0c8620f70b8dda371",
+      "source_version": "e5702d5d",
+      "content_hash": "b4b9eca31ed592beb0a01936e6d7c8af87ae364c39aee4b0f8ad25abcef0cc2a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:10:52.098Z"
+      "persisted_at": "2026-12-02T14:23:45.583Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii",
@@ -242832,10 +242837,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "f06f7917",
-      "content_hash": "1d4d3b369b31724692da7a616bf18b170dfbdf732fa4c246f0cb3cbcd14ce521",
+      "source_version": "e5702d5d",
+      "content_hash": "c5550be68d897b9879abfbae636b5c2195ba24675b3357a47518a64011e91eaa",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T13:44:37.960Z"
+      "persisted_at": "2026-12-02T14:23:45.781Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -243030,9 +243035,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e44019ac335386be558caaf80d96d3e16e3eb12097a8c3f11b8e937dd1a32db",
+      "content_hash": "0d62dedc65b0fd75b10d82870d9b0078f4b8e1ec0ff8a732e90f6f0fc34ea786",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:11:01.489Z"
+      "persisted_at": "2026-12-02T14:24:02.404Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -243042,9 +243047,9 @@
       "title": "Agent Contract: iii-hq-iii-learnings Autonomous Specialist Persona",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc9aad80769e6b7faabd55cf8b83c3096cee1d6248df5c25415db5370eef8cc5",
+      "content_hash": "77e62a63b5eb6457ca211eac0a4e62ec156c2c735d212338d2456eeb24f7ce7c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:11:01.711Z"
+      "persisted_at": "2026-12-02T14:24:02.631Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings",
@@ -243054,9 +243059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bc726da5a95ee8f38297a489d2113bd06c497bb746149475fc29e1da699b225",
+      "content_hash": "a1ff74299b7b75fd1ca128c7149bfdf7f33caf74424f87d3883adb7ffd556556",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T13:44:55.840Z"
+      "persisted_at": "2026-12-02T14:24:02.831Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -299083,13 +299088,13 @@
       "item_id": "candidate_directive-deps-update-lock-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4503-deps-update-lock-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VD8R-deps-update-lock-file.md",
       "title": "deps: update lock file",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "e608105b718c5860d8569b0ec64195a1f6b9887ddbd6f72c04fdd7372402bdb3",
+      "content_hash": "c4ad4d85a78d367d693cc86cb5d82e00a5a4ceca6074fbbfc24faf855ad3b23e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T19:44:28.758Z"
+      "persisted_at": "2026-12-02T14:24:05.071Z"
     },
     "rule-9244": {
       "learning_id": "rule-9244",
@@ -401898,6 +401903,68 @@
       "content_hash": "6d987f1964e4f5fb1e7c378aa71dbfe1b20d07391e0d772ae41b6449d343e14d",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T14:03:22.284Z"
+    },
+    "candidate_directive-drop-worker-sessions-that-stop-answering-let-a-replacement-wait-for-th": {
+      "item_id": "candidate_directive-drop-worker-sessions-that-stop-answering-let-a-replacement-wait-for-th",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UXUV-drop-worker-sessions-that-stop-answering-let-a-replacement-wait-for-th.md",
+      "title": "drop worker sessions that stop answering; let a replacement wait for th",
+      "repository": "iii-hq/iii",
+      "source_version": "e5702d5d",
+      "content_hash": "68e7999722a39cebc0d5297096110f92ff1669a772be863e72d8284dbb64fc59",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:23:45.131Z"
+    },
+    "rule-11789": {
+      "learning_id": "rule-11789",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11789,
+      "title": "convert `ENCAP_IFINDEX` to load time config",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "1b9f39d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:23:56.300Z"
+    },
+    "candidate_directive-convert-encap_ifindex-to-load-time-config": {
+      "item_id": "candidate_directive-convert-encap_ifindex-to-load-time-config",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V6WI-convert-encap_ifindex-to-load-time-config.md",
+      "title": "convert `ENCAP_IFINDEX` to load time config",
+      "repository": "cilium/cilium",
+      "source_version": "1b9f39d8",
+      "content_hash": "9538a81eac89fc80a682b9705551074718e8160a1eb770c4bd1e2c5950f2388c",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T14:23:56.851Z"
+    },
+    "candidate_directive-engine-drop-worker-sessions-that-stop-answering-let-a-replacement-wait-for-th": {
+      "item_id": "candidate_directive-engine-drop-worker-sessions-that-stop-answering-let-a-replacement-wait-for-th",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VAZV-engine-drop-worker-sessions-that-stop-answering-let-a-replacement-wait-for-th.md",
+      "title": "engine): drop worker sessions that stop answering; let a replacement wait for th",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9ad9fdf686f88899cdec5f1a28974c2d53167bd4f3079237c5295c171dde7617",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:24:02.160Z"
+    },
+    "candidate_directive-bpf-convert-encap_ifindex-to-load-time-config": {
+      "item_id": "candidate_directive-bpf-convert-encap_ifindex-to-load-time-config",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VC2C-bpf-convert-encap_ifindex-to-load-time-config.md",
+      "title": "bpf: convert `ENCAP_IFINDEX` to load time config",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cdf12e26f0048173c90e5c27aca5e222704b38355d0ae29c7d517966c4727b3",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T14:24:03.540Z"
     }
   },
   "ai-builder-brain": {

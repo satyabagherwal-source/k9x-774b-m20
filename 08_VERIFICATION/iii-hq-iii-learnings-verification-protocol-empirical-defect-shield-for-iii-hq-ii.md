@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T13:44:55.000Z",
+  "timestamp": "2026-12-02T14:24:01.998Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T13:44:55.000Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T14:24:01.998Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `f06f7917`  
+> **Source Version**: `e5702d5d`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T13:44:35.679Z  
+> **Timestamp**: 2026-12-02T14:23:44.098Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T13:44:35.673Z  
+> **Harvest Timestamp**: 2026-12-02T14:23:43.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18977 stars
+- **Stars / Engagement**: 18981 stars
 
 ---
 
@@ -129,8 +129,10 @@ fn log_tail(log_dir: &std::path::Path, container: &str) -> Option<String> {
     const WIDTH: usize = 200;
 
     let text = std::fs::read_to_string(log_dir.join(format!("{container}.log"))).ok()?;
+    // What the container said: the file's header and each record's stream tag are the log's.
     let tail: Vec<&str> = text
         .lines()
+        .filter_map(crate::logs::message_of)
         .filter(|line| !line.trim().is_empty())
         .rev()
         .take(LINES)
@@ -314,11 +316,7 @@ impl EngineClient {
                     action: None,
                     timeout_ms: Some(CALL_TIMEOUT_MS),
                 }
-                .namespace(DEFAULT_NAMESPACE),
-            )
-            .await
-            .map_err(|err| ComposeError::ConfigFetchFailed {
-           
+             
 ```
 
 ### Core Architecture Module: `crates/iii-compose/src/engine_compat.rs`
@@ -1340,26 +1338,7 @@ impl ManagedEngine {
             source,
         })?;
 
-        let mut command = tokio::process::Command::new(executable);
-        command
-            .arg("--config")
-            .arg(config_path)
-            .env(ENGINE_LIFELINE_STDIN_ENV, "1")
-            .stdin(Stdio::piped());
-        #[cfg(target_os = "linux")]
-        {
-            use std::os::unix::process::CommandExt;
-
-            command
-                .as_std_mut()
-                .arg0(crate::process_title::command_name(
-                    crate::process_title::Role::Engine,
-                    namespace,
-                ));
-        }
-        #[cfg(not(target_os = "linux"))]
-        let _ = namespace;
-
+        let command = engine_command(executable, config_path, namespace);
         let (process, output, lifeline) =
             spawn_managed_engine(command).map_err(|err| ComposeError::EngineSpawnFailed {
                 message: format!("could not start {}: {err}", executable.display()),
@@ -1442,6 +1421,39 @@ struct EngineLifeline {
     _stdin: tokio::process::ChildStdin,
 }
 
+/// The command that starts the managed engine. It inherits Compose's environment, except a
+/// registry credential ([`iii_registry::credentials::CREDENTIAL_ENV`]): Compose installs packages
+/// itself, and the engine has no use for the token.
+fn engine_command(
+    executable: &Path,
+    config_path: &Path,
+    namespace: &str,
+) -> tokio::process::Command {
+    let mut command = tokio::process::Command::new(executable);
+    command
+        .arg("--config")
+        .arg(config_path)
+        .env(ENGINE_LIFELINE_STDIN_ENV, "1")
+        .stdin(Stdio::piped());
+    for name in iii_registry::credentials::CREDENTIAL_ENV {
+        command.env_remove(name);
+    }
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::unix::process::CommandExt;
+
+        command
+            .as_std_mut()
+            .arg0(crate::process_title::command_name(
+                crate::process_title::Role::Engine,
+                namespace,
+            ));
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = namespace;
+    command
+}
+
 fn spawn_managed_engine(
     command: tokio::process::Command,
 ) -> std::io::Result<(Supervised, ChildOutput, EngineLifeline)> {
@@ -1483,20 +1495,7 @@ fn materialize_engine_config(
         path: namespace_dir.to_path_buf(),
         source,
     })?;
-    owner_only(namespace_dir).map_err(|source| ComposeError::Io {
-        path: namespace_dir.to_path_buf(),
-        source,
-    })?;
-
-    let inferred_worker_manager = (!spec.workers.contains_key("iii-worker-manager"))
-        .then(|| worker_manager_config_from_url(&spec.url))
-        .transpose()?;
-    let mut workers = Vec::new();
-    for worker_type in CONFIGURABLE_ENGINE_WORKERS {
-        workers.extend(
-            spec.workers
-                .iter()
-                .filter(|(name, 
+    owner_only(na
 ```
 
 ### Core Architecture Module: `crates/iii-compose/src/state.rs`
@@ -2258,408 +2257,591 @@ pub use tui::run;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f06f7917` (2026-11-25)
-**Commit Message**: docs: date the 0.27.0 changelog and pin the tutorial to the 0.27 SDKs (#2623)
+### Incident Patch 1: `b83db967` (2026-12-01)
+**Commit Message**: fix(engine): drop worker sessions that stop answering; let a replacement wait for the name (#2640)
 
-Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
-
-**File**: `docs/changelog/index.mdx` (modified, +1/-1)
+**File**: `docs/next/creating-workers/worker-manager.mdx` (modified, +20/-0)
 ```diff
-@@ -7,7 +7,7 @@ type: "reference"
+@@ -317,6 +317,26 @@ and reaches only what `expose_functions` exposes.
+ Return an empty `namespaces` (or omit it) to leave the session unscoped: it declares any namespace,
+ and only `allowed_functions` and `expose_functions` apply.
  
- <Visibility for="humans">
++## Drop silent sessions and hand names over
++
++Every listener, trusted or RBAC, accepts two more keys:
++
++```yaml config.yaml
++- name: iii-worker-manager
++  config:
++    port: 49134
++    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
++    worker_name_conflict: reject # default; or wait
++```
++
++- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
++  disconnect, which frees its worker name, functions, and observers. The engine pings a session
++  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
++- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
++  connected and takes the name when that connection closes, instead of being rejected with
++  `WORKER_NAMESPACE_CONFLICT`. See
++  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
++
+ ## Intercept calls with middleware
  
--<Update label="0.27.0" description="Unreleased">
-+<Update label="0.27.0" description="November 2026">
-   ## Streams in call payloads and results
- 
-   Every SDK (TypeScript for Node and the browser, Python, Rust, and Go) replaces the Channels API
+ Set `middleware_function_id` on the listener to run a function on **every** invocation that comes
 ```
 
-**File**: `docs/next/tutorials/linkly/_workspace/browser-stand-in/package.json` (modified, +1/-1)
+**File**: `docs/next/creating-workers/worker-manager.mdx.skill.md` (modified, +20/-0)
 ```diff
-@@ -4,6 +4,6 @@
-   "private": true,
-   "type": "module",
-   "dependencies": {
--    "iii-browser-sdk": "0.26.0"
-+    "iii-browser-sdk": "0.27.0"
-   }
+@@ -311,6 +311,26 @@ and reaches only what `expose_functions` exposes.
+ Return an empty `namespaces` (or omit it) to leave the session unscoped: it declares any namespace,
+ and only `allowed_functions` and `expose_functions` apply.
+ 
++## Drop silent sessions and hand names over
++
++Every listener, trusted or RBAC, accepts two more keys:
++
++```yaml config.yaml
++- name: iii-worker-manager
++  config:
++    port: 49134
++    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
++    worker_name_conflict: reject # default; or wait
++```
++
++- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
++  disconnect, which frees its worker name, functions, and observers. The engine pings a session
++  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
++- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
++  connected and takes the name when that connection closes, instead of being rejected with
++  `WORKER_NAMESPACE_CONFLICT`. See
++  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
++
+ ## Intercept calls with middleware
+ 
+ Set `middleware_function_id` on the listener to run a function on **every** invocation that comes
+```
+
+**File**: `docs/next/reference/engine-protocol.mdx` (modified, +16/-0)
+```diff
+@@ -58,6 +58,16 @@ no header.
+ The connection is bidirectional from that point on: the engine pushes `InvokeFunction` frames at the
+ worker, and the worker pushes `InvocationResult`, additional registrations, or unregistrations back.
+ 
++A connection that sends nothing (no frame, nor part of one) for the listener's `idle_timeout_ms`
++(default `60000`, `0` turns it off, at least `1000` otherwise), counted from when the engine
++accepts its session (after RBAC auth), is closed and cleaned up like a
++disconnect: the engine stops its in-flight invocations and frees its worker name, functions, and
++observers. The engine sends a WebSocket ping to a connection quiet for a third of that time, ahead of
++any queued message, so a client that answers pings (every SDK, and every browser) stays connected
++without sending pings of its own. A ping does wait for a message the engine is already writing: a
++client that sends nothing while it receives one message for longer than `idle_timeout_ms` is
++dropped, so raise it for clients that download that slowly.
++
+ A connection gets its namespace from the `engine::workers::register` call.
+ 
+ A client can send registration messages before this call. The engine holds these messages until it
+@@ -658,6 +668,12 @@ severity:
+ | `UNSUPPORTED`                 | `function_id`  | stays open           | Non-fatal. A 0.25 SDK's [`observe` object](#registrations-from-older-sdks) asks for `delivery: "owner"`, or a value the engine does not know; the function is not registered. |
+ | `NAMESPACE_FORBIDDEN`         | `worker_name`  | closed by the engine | Fatal. The session's auth scope does not permit the namespace the worker declared. `owner_worker_id` is empty.                                                                |
+ 
++On a listener with `worker_name_conflict: wait`, the engine sends no `WORKER_NAMESPACE_CONFLICT`.
++It holds the worker's `engine::workers::register` until the owner's connection closes, then
++registers the worker and processes its held messages. A `Reattach` takes the previous connection's
++observers only once the worker holds its name: a worker refused its name, or still waiting for it,
++gets none of them back.
++
+ A function id refused because it is [reserved](#reserved-ids) also arrives as
+ `FUNCTION_NAMESPACE_CONFLICT`. No worker owns it, so `owner_worker_id` is `engine (reserved prefix)`.
+ 
+```
+
+**File**: `docs/next/reference/engine-protocol.mdx.skill.md` (modified, +16/-0)
+```diff
+@@ -56,6 +56,16 @@ no header.
+ The connection is bidirectional from that point on: the engine pushes `InvokeFunction` frames at the
+ worker, and the worker pushes `InvocationResult`, additional registrations, or unregistrations back.
+ 
++A connection that sends nothing (no frame, nor part of one) for the listener's `idle_timeout_ms`
++(default `60000`, `0` turns it off, at least `1000` otherwise), counted from when the engine
++accepts its session (after RBAC auth), is closed and cleaned up like a
++disconnect: the engine stops its in-flight invocations and frees its worker name, functions, and
++observers. The engine sends a WebSocket ping to a connection quiet for a third of that time, ahead of
++any queued message, so a client that answers pings (every SDK, and every browser) stays connected
++without sending pings of its own. A ping does wait for a message the engine is already writing: a
++client that sends nothing while it receives one message for longer than `idle_timeout_ms` is
++dropped, so raise it for clients that download that slowly.
++
+ A connection gets its namespace from the `engine::workers::register` call.
+ 
+ A client can send registration messages before this call. The engine holds these messages until it
+@@ -656,6 +666,12 @@ severity:
+ | `UNSUPPORTED`                 | `function_id`  | stays open           | Non-fatal. A 0.25 SDK's [`observe` object](#registrations-from-older-sdks) asks for `delivery: "owner"`, or a value the engine does not know; the function is not registered. |
+ | `NAMESPACE_FORBIDDEN`         | `worker_name`  | closed by the engine | Fatal. The session's auth scope does not permit the namespace the worker declared. `owner_worker_id` is empty.                                                                |
+ 
++On a listener with `worker_name_conflict: wait`, the engine sends no `WORKER_NAMESPACE_CONFLICT`.
++It holds the worker's `engine::workers::register` until the owner's connection closes, then
++registers the worker and processes its held messages. A `Reattach` takes the previous connection's
++observers only once the worker holds its name: a worker refused its name, or still waiting for it,
++gets none of them back.
++
+ A function id refused because it is [reserved](#reserved-ids) also arrives as
+ `FUNCTION_NAMESPACE_CONFLICT`. No worker owns it, so `owner_worker_id` is `engine (reserved prefix)`.
+ 
+```
+
+**File**: `docs/next/using-iii/namespaces.mdx` (modified, +30/-0)
+```diff
+@@ -233,6 +233,36 @@ same namespace.
+ For a worker-name conflict, change the worker name or namespace. For a function conflict, remove the
+ duplicate function id or move one worker to another namespace.
+ 
++### Let a replacement wait for the name
++
++A rollout starts the new instance of a worker while the old one still drains, so the new one meets a
++live owner of its name. Set `worker_name_conflict: wait` on the listener the workers connect
++through, and the engine holds the new registration instead of rejecting it:
++
++```yaml config.yaml
++workers:
++  - name: iii-worker-manager
++    config:
++      port: 49134
++      worker_name_conflict: wait # default: reject
++```
++
++The new worker stays connected, and the engine queues its function registrations and observers.
++When the old connection closes, the new worker takes the name and the engine registers what it
++queued, so its functions answer the next call. The SDK reports the waiting worker as connected, so a
++readiness check must not require it to own its name. A duplicate started by mistake also waits,
++without an error, which is why `reject` is the default. The SDKs register right after they connect;
++a registration that arrives after `registration_namespace_grace_ms` is rejected as with `reject`,
++because the engine has already registered what the worker sent before it. A waiting worker queues at
++most 64 MiB of registrations; past that, the engine closes its connection.
++
++A connection that stops answering, such as a frozen process or a host lost behind a partition, keeps
++its name until the engine drops it after `idle_timeout_ms` (default `60000`, `0` turns it off, at
++least `1000` otherwise): a
++session that sends no frame for that long is closed and cleaned up like a disconnect. The engine
++pings a quiet session, and every SDK answers, so an idle worker is not dropped. A worker that
++comes back after its replacement took the name does not get its functions or observers back.
++
+ <Warning>
+   A connected worker does not confirm that all its functions are registered. SDKs report a function
+   conflict as a warning. Treat the warning as a startup error when the worker requires every
+```
+
+**File**: `docs/next/using-iii/namespaces.mdx.skill.md` (modified, +30/-0)
+```diff
+@@ -231,6 +231,36 @@ same namespace.
+ For a worker-name conflict, change the worker name or namespace. For a function conflict, remove the
+ duplicate function id or move one worker to another namespace.
+ 
++### Let a replacement wait for the name
++
++A rollout starts the new instance of a worker while the old one still drains, so the new one meets a
++live owner of its name. Set `worker_name_conflict: wait` on the listener the workers connect
++through, and the engine holds the new registration instead of rejecting it:
++
++```yaml config.yaml
++workers:
++  - name: iii-worker-manager
++    config:
++      port: 49134
++      worker_name_conflict: wait # default: reject
++```
++
++The new worker stays connected, and the engine queues its function registrations and observers.
++When the old connection closes, the new worker takes the name and the engine registers what it
++queued, so its functions answer the next call. The SDK reports the waiting worker as connected, so a
++readiness check must not require it to own its name. A duplicate started by mistake also waits,
++without an error, which is why `reject` is the default. The SDKs register right after they connect;
++a registration that arrives after `registration_namespace_grace_ms` is rejected as with `reject`,
++because the engine has already registered what the worker sent before it. A waiting worker queues at
++most 64 MiB of registrations; past that, the engine closes its connection.
++
++A connection that stops answering, such as a frozen process or a host lost behind a partition, keeps
++its name until the engine drops it after `idle_timeout_ms` (default `60000`, `0` turns it off, at
++least `1000` otherwise): a
++session that sends no frame for that long is closed and cleaned up like a disconnect. The engine
++pings a quiet session, and every SDK answers, so an idle worker is not dropped. A worker that
++comes back after its replacement took the name does not get its functions or observers back.
++
+ <Warning>
+   A connected worker does not confirm that all its functions are registered. SDKs report a function
+   conflict as a warning. Treat the warning as a startup error when the worker requires every
+```
+
+**File**: `engine/src/engine/mod.rs` (modified, +591/-71)
+```diff
+@@ -59,6 +59,13 @@ const LOGS_WS_PREFIX: &[u8] = b"LOGS";
+ /// down directly (wedged reader guard).
+ const REATTACH_EVICT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
+ 
++/// The registrations a connection on a `worker_name_conflict: wait` listener
++/// may queue before its namespace resolves. Waiting for a worker name keeps it
++/// unresolved for as long as the name's holder lives, past the grace period
++/// that bounds the queue elsewhere; past this limit the queue goes and the
++/// connection is closed. One message of the largest size the engine accepts.
++const MAX_WAITING_REGISTRATION_BYTES: usize = crate::workers::worker::MAX_JSON_MESSAGE_BYTES;
++
+ /// Function provided by the standalone `queue` worker in each project
+ /// namespace. The engine owns receipt generation and uses this function only
+ /// as the durable transport boundary.
+@@ -110,8 +117,10 @@ pub const REGISTRATION_NAMESPACE_GRACE: Duration = Duration::from_secs(5);
+ /// drainer applies everything in arrival order and only publishes `Resolved`
+ /// once the queue is empty.
+ enum NamespaceState {
+-    /// Namespace unknown; registration messages queue in arrival order.
+-    Pending(VecDeque<Message>),
++    /// Namespace unknown; registration messages queue in arrival order. The
++    /// count is their encoded bytes, kept only on a `worker_name_conflict:
++    /// wait` listener (see [`MAX_WAITING_REGISTRATION_BYTES`]).
++    Pending(VecDeque<Message>, usize),
+     /// Namespace known, queue not yet empty.
+     Draining(String, VecDeque<Message>),
+     /// Namespace known and queue drained; registrations take the direct path.
+@@ -157,6 +166,14 @@ fn is_namespaced_registration(msg: &Message) -> bool {
+     )
  }
-```
-
-**File**: `docs/next/tutorials/linkly/agentic.mdx` (modified, +1/-1)
-```diff
-@@ -615,7 +615,7 @@ Turn a browser tab into a worker.
-   the tab's user::confirm_destructive_op in the `browser-${session}` namespace, which it builds from
-   the session id the caller passes.
- - Create a Vite React app in frontend/ with `npm create vite@latest frontend -- --template
--  react-ts --no-interactive`, install iii-browser-sdk@0.26.0, and write frontend/src/iii.ts and
-+  react-ts --no-interactive`, install iii-browser-sdk@0.27.0, and write frontend/src/iii.ts and
-   frontend/src/App.tsx that connect in a per-tab `browser-<session>` namespace, call link::create
-   in the default namespace, and register user::confirm_destructive_op. For a live click counter,
-   observe click-streamer::on-click (namespace "default", deliver "output") with ui::on_click as the
-```
-
-**File**: `docs/next/tutorials/linkly/agentic.mdx.skill.md` (modified, +1/-1)
-```diff
-@@ -613,7 +613,7 @@ Turn a browser tab into a worker.
-   the tab's user::confirm_destructive_op in the `browser-${session}` namespace, which it builds from
-   the session id the caller passes.
- - Create a Vite React app in frontend/ with `npm create vite@latest frontend -- --template
--  react-ts --no-interactive`, install iii-browser-sdk@0.26.0, and write frontend/src/iii.ts and
-+  react-ts --no-interactive`, install iii-browser-sdk@0.27.0, and write frontend/src/iii.ts and
-   frontend/src/App.tsx that connect in a per-tab `browser-<session>` namespace, call link::create
-   in the default namespace, and register user::confirm_destructive_op. For a live click counter,
-   observe click-streamer::on-click (namespace "default", deliver "output") with ui::on_click as the
-```
-
-**File**: `docs/next/tutorials/linkly/foundations.mdx` (modified, +2/-2)
-```diff
-@@ -134,8 +134,8 @@ TypeScript source directly and reloads the worker whenever you save a change.
-     "start": "tsx watch src/index.ts"
-   },
-   "dependencies": {
--    "iii-sdk": "0.26.0",
--    "@iii-dev/helpers": "0.26.0",
-+    "iii-sdk": "0.27.0",
-+    "@iii-dev/helpers": "0.27.0",
-     "tsx": "^4.22.3"
-   },
-   "devDependencies": {
-```
-
-**File**: `docs/next/tutorials/linkly/foundations.mdx.skill.md` (modified, +2/-2)
-```diff
-@@ -130,8 +130,8 @@ TypeScript source directly and reloads the worker whenever you save a change.
-     "start": "tsx watch src/index.ts"
-   },
-   "dependencies": {
--    "iii-sdk": "0.26.0",
--    "@iii-dev/helpers": "0.26.0",
-+    "iii-sdk": "0.27.0",
-+    "@iii-dev/helpers": "0.27.0",
-     "tsx": "^4.22.3"
-   },
-   "devDependencies": {
-```
-
-**File**: `docs/next/tutorials/linkly/frontend.mdx` (modified, +3/-3)
-```diff
-@@ -207,11 +207,11 @@ Now install the dependencies:
- ```bash
- cd frontend
- npm install
--npm install iii-browser-sdk@0.26.0
-+npm install iii-browser-sdk@0.27.0
- ```
  
--`iii-browser-sdk` is pinned to 0.26.0, the same version as the `iii-sdk` the backend workers pin:
--the tab uses the 0.26 `observe` and `call` API. Each one connects to the engine, never to the other.
-+`iii-browser-sdk` is pinned to 0.27.0, the same version as the `iii-sdk` the backend workers pin:
-+the tab uses the 0.27 `observe` and `call` API. Each one connects to the engine, never to the other.
++/// Whether `worker` connected through a listener with `worker_name_conflict:
++/// wait`, where a held worker name is waited for instead of refused.
++fn waits_for_its_name(worker: &WorkerConnection) -> bool {
++    worker.session.as_ref().is_some_and(|session| {
++        session.config.worker_name_conflict == crate::workers::worker::WorkerNameConflict::Wait
++    })
++}
++
+ /// The 0.25 message types this engine does not decode, with what replaces
+ /// each. A worker that sends one gets one `warn` per connection and type
+ /// (`WorkerConnection::first_removed_message`), and the frame is dropped.
+@@ -230,6 +247,15 @@ async fn handle_telemetry_frame(bytes: &[u8], peer: &SocketAddr) -> bool {
+ /// Messages a connection's writer queues before it flushes them together.
+ const WRITER_BATCH: usize = 128;
  
- Then tell the app where the proxy is and which token to send. Create `frontend/.env.local`; Vite
- reads it at startup. `VITE_LINKLY_TOKEN` must equal `LINKLY_BROWSER_TOKEN` in the project's `.env`,
++/// Each connection's namespace grace timer, with the flag a cancel clears.
++type NamespaceGraceTasks = DashMap<
++    Uuid,
++    (
++        tokio::task::JoinHandle<()>,
++        Arc<std::sync::atomic::AtomicBool>,
++    ),
++>;
++
+ #[derive(Debug)]
+ #[allow(clippy::large_enum_variant)]
+ pub enum Outbound {
+@@ -472,6 +498,9 @@ pub struct Engine {
+     /// worker that has gone away — or whose connection is tearing down — is
+     /// taken over, so a worker restart reclaims its own name.
+     pub(crate) worker_name_owners: Arc<DashMap<(String, String), Uuid>>,
++    /// Woken whenever a worker-name lease is released, for the connections
++    /// waiting for a name (`worker_name_conflict: wait`).
++    worker_names_released: Arc<tokio::sync::Notify>,
+     /// Namespace resolution state per WS connection, seeded by
+     /// `begin_namespace_resolution` when the connection is accepted and dropped
+     /// by `cleanup_worker`. A connection with no entry here (in-process
+@@ -482,7 +511,7 @@ pub struct Engine {
+     /// rejected, or the connection tears down — instead of lingering (with its
+     /// `engine`/`worker` clones) for the full grace, or, worse, firing after a
+     /// rejection and draining a rejected worker's buffered registrations.
+-    namespace_grace_tasks: Arc<DashMap<Uuid, tokio::task::JoinHandle<()>>>,
++    namespace_grace_tasks: Arc<NamespaceGraceTasks>,
+     pub(crate) active_scope: Arc<std::sync::Mutex<Option<crate::workers::reload::ScopeBuilder>>>,
+     /// Registration namespace grace in milliseconds, resolved from the global
+     /// engine config by `EngineBuilder::build`. Read through
+@@ -544,6 +573,7 @@ impl Engine {
+             configuration_listeners: Arc::new(Default::default()),
+             function_owners,
+             worker_name_owners: Arc::new(DashMap::new()),
++            worker_names_released: Arc::new(tokio::sync::Notify::new()),
+             namespace_states: Arc::new(DashMap::new()),
+             namespace_grace_tasks: Arc::new(DashMap::new()),
+             active_scope,
+@@ -1190,36 +1220,42 @@ impl Engine {
+     #[doc(hidden)]
+     pub fn begin_namespace_resolution(&self, worker: &WorkerConnection) {
+         self.namespace_states
+-            .insert(worker.id, NamespaceState::Pending(VecDeque::new()));
++            .insert(worker.id, NamespaceState::Pending(VecDeque::new(), 0));
+ 
+         let engine = self.clone();
+         let worker = worker.clone();
+         let grace = self.registration
 ```
 
-**File**: `docs/next/tutorials/linkly/frontend.mdx.skill.md` (modified, +3/-3)
+**File**: `engine/src/worker_connections/mod.rs` (modified, +38/-0)
 ```diff
-@@ -203,11 +203,11 @@ Now install the dependencies:
- ```bash
- cd frontend
- npm install
--npm install iii-browser-sdk@0.26.0
-+npm install iii-browser-sdk@0.27.0
- ```
+@@ -402,6 +402,10 @@ pub struct WorkerConnection {
+     /// path runs the connection's cleanup). Shared across clones so the
+     /// registry's copy can wake the socket task.
+     pub evict: Arc<Notify>,
++    /// The connection's socket writer task, set by `handle_worker`, so
++    /// [`Self::end_session`] can stop it even while it is stuck on a peer
++    /// that stopped reading.
++    pub(crate) writer: Arc<std::sync::OnceLock<tokio::task::AbortHandle>>,
+     /// True once a `handle_worker` read loop services this connection — i.e.
+     /// `evict` has a listener whose exit path will run the cleanup. Reattach
+     /// uses this to choose between "evict and await the reader's own
+@@ -438,9 +442,35 @@ pub struct WorkerConnection {
+     /// The routed calls this connection answered last, when it declared
+     /// `observe.v2`: its report items for them are refused (decision 38).
+     pub routed_answers: Arc<crate::observer::RoutedAnswers>,
++    /// A `Reattach`'s `(previous connection, token)` whose observers wait for
++    /// this connection's namespace resolution, which runs after its worker
++    /// name is granted.
++    pub pending_reattach: Arc<std::sync::Mutex<Option<PendingReattach>>>,
++    /// The worker-name lease a `Reattach` moved to this connection, until its
++    /// register keeps or releases it.
++    pub(crate) moved_lease: Arc<std::sync::Mutex<Option<(String, String)>>>,
++    /// When the peer last sent bytes (the connection's inbound reader keeps it).
++    pub(crate) activity: Arc<crate::workers::worker::inbound::Activity>,
+ }
  
--`iii-browser-sdk` is pinned to 0.26.0, the same version as the `iii-sdk` the backend workers pin:
--the tab uses the 0.26 `observe` and `call` API. Each one connects to the engine, never to the other.
-+`iii-browser-sdk` is pinned to 0.27.0, the same version as the `iii-sdk` the backend workers pin:
-+the tab uses the 0.27 `observe` and `call` API. Each one connects to the engine, never to the other.
++/// `(previous connection, reattach token)` of a deferred `Reattach`.
++pub type PendingReattach = (Uuid, Option<String>);
++
+ impl WorkerConnection {
++    /// Ends the session at once: aborts the writer, which fails the read
++    /// loop's pending sends to it, and evicts the connection, so the read loop
++    /// exits and runs the cleanup. A loop waiting on another connection's
++    /// queue gets there once that one moves or is dropped by its own deadline.
++    /// A loop waiting on something else that never returns (an RBAC
++    /// registration hook with no answer) is never cleaned up: its name stays
++    /// held.
++    pub(crate) fn end_session(&self) {
++        if let Some(writer) = self.writer.get() {
++            writer.abort();
++        }
++        self.evict.notify_one();
++    }
++
+     pub fn new(channel: mpsc::Sender<Outbound>) -> Self {
+         let id = Uuid::new_v4();
+         Self {
+@@ -467,6 +497,7 @@ impl WorkerConnection {
+             receive_sdk_version: Arc::new(StdRwLock::new(None)),
+             session: None,
+             evict: Arc::new(Notify::new()),
++            writer: Arc::default(),
+             has_reader: Arc::new(AtomicBool::new(false)),
+             cleanup_claimed: Arc::new(AtomicBool::new(false)),
+             cleanup_done: Arc::new(watch::channel(false).0),
+@@ -476,6 +507,9 @@ impl WorkerConnection {
+             removed_messages_pending: Arc::default(),
+             inflight_depths: Arc::default(),
+             routed_answers: Arc::new(crate::observer::RoutedAnswers::default()),
++            pending_reattach: Arc::default(),
++            moved_lease: Arc::default(),
++            activity: Arc::new(crate::workers::worker::inbound::Activity::new()),
+         }
+     }
  
- Then tell the app where the proxy is and which token to send. Create `frontend/.env.local`; Vite
- reads it at startup. `VITE_LINKLY_TOKEN` must equal `LINKLY_BROWSER_TOKEN` in the project's `.env`,
+@@ -500,6 +534,7 @@ impl WorkerConnection {
+             namespace: None,
+             session: Some(Arc::new(session)),
+             evict: Arc::new(Notify::new()),
++            writer: Arc::default(),
+             has_reader: Arc::new(AtomicBool::new(false)),
+             cleanup_claimed: Arc::new(AtomicBool::new(false)),
+             cleanup_done: Arc::new(watch::channel(false).0),
+@@ -514,6 +549,9 @@ impl WorkerConnection {
+             removed_messages_pending: Arc::default(),
+             inflight_depths: Arc::default(),
+             routed_answers: Arc::new(crate::observer::RoutedAnswers::default()),
++            pending_reattach: Arc::default(),
++            moved_lease: Arc::default(),
++            activity: Arc::new(crate::workers::worker::inbound::Activity::new()),
+         }
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `9c0ac2ea` (2026-11-25)
-**Commit Message**: chore: bump versions for release -- iii(iii/v0.27.0)
+### Incident Patch 2: `7177e045` (2026-12-01)
+**Commit Message**: fix(website): deduplicate email_submit in GA4/PostHog and attach PostHog email via $set_once (#2642)
 
-Co-authored-by: iii harness (codex/gpt-6-astra) <[REDACTED_EMAIL]>
+Co-authored-by: iii harness (openrouter/google/gemini-4-neon) <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `website/components/site/analytics.tsx` (modified, +14/-7)
 ```diff
-@@ -1657,7 +1657,7 @@ dependencies = [
+@@ -7,18 +7,25 @@ import { ANALYTICS_ENABLED, CONSENT_KEY, GA_MEASUREMENT_ID } from '@/lib/analyti
+ const GTM_ID = 'GTM-N8DCTFB8'
+ const COMMON_ROOM_SITE = 'da18833a-8f00-4ad0-9833-6608b59a713a'
  
- [[package]]
- name = "iii"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "anyhow",
-  "arc-swap",
-@@ -1798,7 +1798,7 @@ dependencies = [
- 
- [[package]]
- name = "iii-filter"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "criterion",
-  "serde",
-@@ -1807,7 +1807,7 @@ dependencies = [
- 
- [[package]]
- name = "iii-helpers"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "futures-util",
-  "opentelemetry",
-@@ -1828,14 +1828,14 @@ dependencies = [
- 
- [[package]]
- name = "iii-observability"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "iii-helpers",
- ]
- 
- [[package]]
- name = "iii-sandbox-contract"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "hex",
-  "hmac",
-@@ -1848,7 +1848,7 @@ dependencies = [
- 
- [[package]]
- name = "iii-sdk"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "arc-swap",
-  "async-trait",
-@@ -3496,7 +3496,7 @@ dependencies = [
- 
- [[package]]
- name = "scaffolder-core"
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- dependencies = [
-  "anyhow",
-  "cliclack",
++// Events already forwarded to GA4 by GTM-N8DCTFB8 tag #39's Custom Event trigger.
++// For those events we only push to `dataLayer` (avoiding double-counting in GA4);
++// for newer events (e.g. `install_command_copied`, `ask_ai_click`, `email_signup_confirmed`)
++// we dispatch directly via `gtag('event', ...)` so no GTM container edits are needed.
++const GTM_FORWARDED_RE =
++  '/^(?:cta_click|tab_switch|flow_control|nav_click|experience_start|experience_step_reveal|experience_step_advance|experience_complete|experience_restart|email_submit)$/'
++
+ // Window-level bridge:
+-// 1. Pushes `{ event, ...params }` to `dataLayer` so existing GTM Custom Event triggers keep firing.
+-// 2. Calls `gtag('event', name, { send_to: GA_MEASUREMENT_ID, ...params })` so every custom event and parameter
+-//    lands directly in GA4 (with session UTMs attached) without needing per-event GTM tag/macro edits.
+-// 3. Calls `posthog.capture(name, params)` so custom events (e.g. `install_command_copied`, `email_signup_submitted`)
+-//    also appear in PostHog funnels and breakdowns.
++// 1. Pushes `{ event, ...params }` to `dataLayer` so existing GTM Custom Event triggers fire.
++// 2. Calls `gtag('event', name, { send_to: GA_MEASUREMENT_ID, ...params })` for events not already
++//    forwarded by GTM tag #39 so every custom event lands in GA4 exactly once (with session UTMs attached).
++// 3. Calls `posthog.capture(name, { ...params, ...posthogOnlyParams })` so PostHog receives both shared params and
++//    any PostHog-only properties (e.g. `email` on `email_submit`) without ever sending PII to GA4/dataLayer.
+ const loaders = `(function(){
+-var K=${JSON.stringify(CONSENT_KEY)},G=${JSON.stringify(GA_MEASUREMENT_ID)};
++var K=${JSON.stringify(CONSENT_KEY)},G=${JSON.stringify(GA_MEASUREMENT_ID)},F=${GTM_FORWARDED_RE};
+ function ok(){try{return localStorage.getItem(K)==="accepted"}catch(e){return false}}
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+-window.iiiTrack=function(n,p){if(!ok())return;var o={event:n},c={};if(p)for(var k in p)if(Object.prototype.hasOwnProperty.call(p,k)&&p[k]!==undefined){o[k]=p[k];c[k]=p[k]}window.dataLayer.push(o);try{window.gtag("event",n,Object.assign({send_to:G},c))}catch(_){}try{if(window.posthog&&typeof window.posthog.capture==="function")window.posthog.capture(n,c)}catch(_){}};
++window.iiiTrack=function(n,p,ph){if(!ok())return;var o={event:n},c={};if(p)for(var k in p)if(Object.prototype.hasOwnProperty.call(p,k)&&p[k]!==undefined){o[k]=p[k];c[k]=p[k]}window.dataLayer.push(o);if(!F.test(n)){try{window.gtag("event",n,Object.assign({send_to:G},c))}catch(_){}}try{if(window.posthog&&typeof window.posthog.capture==="function"){var pc=Object.assign({},c);if(ph)for(var j in ph)if(Object.prototype.hasOwnProperty.call(ph,j)&&ph[j]!==undefined)pc[j]=ph[j];window.posthog.capture(n,pc)}}catch(_){}};
+ window.iiiLoadGTM=function(){if(window.__iiiGTMLoaded||!ok())return;window.__iiiGTMLoaded=true;
+ window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
+ var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}";document.head.appendChild(s)};
 ```
 
-**File**: `Cargo.toml` (modified, +4/-4)
+**File**: `website/lib/analytics.ts` (modified, +25/-11)
 ```diff
-@@ -15,17 +15,17 @@ members = [
- ]
+@@ -23,8 +23,12 @@ declare global {
+     gtag?: (...args: unknown[]) => void
+     posthog?: {
+       capture?: (event: string, properties?: Record<string, unknown>) => void
++      setPersonProperties?: (
++        userPropertiesToSet?: Record<string, unknown>,
++        userPropertiesToSetOnce?: Record<string, unknown>,
++      ) => void
+     }
+-    iiiTrack?: (event: string, params?: AnalyticsParams) => void
++    iiiTrack?: (event: string, params?: AnalyticsParams, posthogOnlyParams?: AnalyticsParams) => void
+     iiiLoadGTM?: () => void
+     iiiLoadCommonRoomSignals?: () => void
+     iiiLoadPostHog?: () => void
+@@ -54,10 +58,13 @@ export function writeConsent(value: Consent) {
+   }
+ }
  
- [workspace.package]
--version = "0.26.1-rc.2"
-+version = "0.27.0"
- edition = "2024"
- authors = ["Motia LLC"]
- repository = "https://github.com/iii-hq/iii"
- homepage = "https://iii.dev"
+-/** Push a named event to GTM/GA4 and PostHog. Safe no-op without consent. */
+-export function track(event: string, params?: AnalyticsParams) {
++/**
++ * Push a named event to GTM/GA4 and PostHog. Safe no-op without consent.
++ * Optional `posthogOnlyParams` are attached solely to `posthog.capture` and never sent to `dataLayer` or GA4.
++ */
++export function track(event: string, params?: AnalyticsParams, posthogOnlyParams?: AnalyticsParams) {
+   if (typeof window === 'undefined') return
+-  window.iiiTrack?.(event, params)
++  window.iiiTrack?.(event, params, posthogOnlyParams)
+ }
  
- [workspace.dependencies]
- iii-sdk = { path = "sdk/packages/rust/iii" }
--iii-observability = { path = "sdk/packages/rust/observability", version = "0.26.1-rc.2" }
--iii-helpers = { path = "sdk/packages/rust/helpers", version = "0.26.1-rc.2" }
--iii-filter = { path = "crates/iii-filter", version = "0.26.1-rc.2" }
-+iii-observability = { path = "sdk/packages/rust/observability", version = "0.27.0" }
-+iii-helpers = { path = "sdk/packages/rust/helpers", version = "0.27.0" }
-+iii-filter = { path = "crates/iii-filter", version = "0.27.0" }
- scaffolder-core = { path = "crates/scaffolder-core" }
+ /** Shorthand for the site-wide `cta_click` event. */
+@@ -97,13 +104,20 @@ export function trackInstallCommandCopy(options: {
+   })
+ }
  
- # Shared dependencies used by tooling crates
-```
-
-**File**: `docs/0-26-0/assets/favicon-black.svg` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+<svg viewBox="0 0 1075.74 1075.74" xmlns="http://www.w3.org/2000/svg" fill="#000000">
-+  <rect y="0.05" width="268.94" height="268.94"/>
-+  <rect y="403.45" width="268.94" height="672.24"/>
-+  <rect x="403.4" y="0.05" width="268.94" height="268.94"/>
-+  <rect x="403.4" y="403.45" width="268.94" height="672.24"/>
-+  <rect x="806.81" y="0.05" width="268.94" height="268.94"/>
-+  <rect x="806.81" y="403.45" width="268.94" height="672.24"/>
-+</svg>
-```
-
-**File**: `docs/0-26-0/assets/favicon-white.svg` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+<svg viewBox="0 0 1075.74 1075.74" xmlns="http://www.w3.org/2000/svg" fill="#FFFFFF">
-+  <rect y="0.05" width="268.94" height="268.94"/>
-+  <rect y="403.45" width="268.94" height="672.24"/>
-+  <rect x="403.4" y="0.05" width="268.94" height="268.94"/>
-+  <rect x="403.4" y="403.45" width="268.94" height="672.24"/>
-+  <rect x="806.81" y="0.05" width="268.94" height="268.94"/>
-+  <rect x="806.81" y="403.45" width="268.94" height="672.24"/>
-+</svg>
-```
-
-**File**: `docs/0-26-0/assets/favicon.svg` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+<svg viewBox="0 0 1075.74 1075.74" xmlns="http://www.w3.org/2000/svg">
-+  <style>
-+    .bar { fill: #000000; }
-+    @media (prefers-color-scheme: dark) {
-+      .bar { fill: #FFFFFF; }
+-/** Track an email signup submission across both GA4 (`generate_lead` + `email_signup_submitted`) and PostHog. */
+-export function trackEmailSignup(location: string) {
++/**
++ * Track an email signup submission:
++ * - Attaches `email` to the visitor's PostHog person profile using `$set_once` (never overwrites an existing email).
++ * - Emits a single `email_submit` event across GTM/GA4 (PII-free) and PostHog (with `email` as an event property so
++ *   append-only event history retains every email submitted by a user).
++ */
++export function trackEmailSignup(location: string, email?: string) {
+   const params = { form_location: location, method: 'website_email_signup' }
+-  track('email_submit', params)
+-  track('email_signup_submitted', params)
+-  // Emit GA4's standard lead key-event name directly to gtag without duplicating a PostHog event.
+-  if (typeof window !== 'undefined' && readConsent() === 'accepted') {
+-    window.gtag?.('event', 'generate_lead', { send_to: GA_MEASUREMENT_ID, ...params })
++  if (email && typeof window !== 'undefined' && readConsent() === 'accepted') {
++    try {
++      window.posthog?.setPersonProperties?.(undefined, { email })
++    } catch {
++      // best-effort enrichment
 +    }
-+  </style>
-+  <rect class="bar" y="0.05" width="268.94" height="268.94"/>
-+  <rect class="bar" y="403.45" width="268.94" height="672.24"/>
-+  <rect class="bar" x="403.4" y="0.05" width="268.94" height="268.94"/>
-+  <rect class="bar" x="403.4" y="403.45" width="268.94" height="672.24"/>
-+  <rect class="bar" x="806.81" y="0.05" width="268.94" height="268.94"/>
-+  <rect class="bar" x="806.81" y="403.45" width="268.94" height="672.24"/>
-+</svg>
+   }
++  track('email_submit', params, email ? { email } : undefined)
+ }
 ```
 
-**File**: `docs/0-26-0/assets/iii-black.svg` (added, +9/-0)
+**File**: `website/lib/subscribe.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,9 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<svg id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075.74 1075.74">
-+  <rect x="806.81" y="403.45" width="268.94" height="672.24"/>
-+  <rect x="403.4" y="403.45" width="268.94" height="672.24"/>
-+  <rect x="0" y="403.45" width="268.94" height="672.24"/>
-+  <rect x="806.81" y=".05" width="268.94" height="268.94"/>
-+  <rect x="403.4" y=".05" width="268.94" height="268.94"/>
-+  <rect x="0" y=".05" width="268.94" height="268.94"/>
-+</svg>
-\ No newline at end of file
+@@ -19,7 +19,7 @@ const EMAIL_KEY = 'iii_access_email'
+  * already subscribed also answers 200, and gets no email).
+  */
+ export async function subscribe(email: string, location: string) {
+-  trackEmailSignup(location)
++  trackEmailSignup(location, email)
+   try {
+     localStorage.setItem(REQUESTED_KEY, 'true')
+     localStorage.setItem(EMAIL_KEY, email)
 ```
 
-**File**: `docs/0-26-0/assets/iii-white.svg` (added, +19/-0)
+**File**: `website/scripts/analytics.test.ts` (modified, +42/-1)
 ```diff
-@@ -0,0 +1,19 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<svg id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075.74 1075.74">
-+  <defs>
-+    <style>
-+      .cls-1 {
-+        fill: #f4f4f4;
-+      }
-+    </style>
-+  </defs>
-+  <path class="cls-1" d="M1008.82,1025.81h-13.67v-6.06h34.68v6.06h-13.82v37.22h-7.19v-37.22ZM1043.08,1028.77v34.26h-6.77v-43.28h9.73l13.67,27.91,13.11-27.91h9.3v43.28h-7.05v-34.82l-13.39,27.77h-5.22l-13.39-27.21Z"/>
-+  <g>
-+    <rect class="cls-1" x="806.81" y="403.45" width="268.94" height="672.24"/>
-+    <rect class="cls-1" x="403.4" y="403.45" width="268.94" height="672.24"/>
-+    <rect class="cls-1" x="0" y="403.45" width="268.94" height="672.24"/>
-+    <rect class="cls-1" x="806.81" y=".05" width="268.94" height="268.94"/>
-+    <rect class="cls-1" x="403.4" y=".05" width="268.94" height="268.94"/>
-+    <rect class="cls-1" x="0" y=".05" width="268.94" height="268.94"/>
-+  </g>
-+</svg>
-\ No newline at end of file
-```
-
-**File**: `docs/0-26-0/cli-reference/index.mdx` (added, +223/-0)
-```diff
-@@ -0,0 +1,223 @@
-+---
-+title: "CLI reference"
-+description: "Every flag, argument, and subcommand of the iii CLI, generated from the CLI definitions in source."
-+owner: "devrel"
-+type: "reference"
-+---
+@@ -1,6 +1,6 @@
+ import assert from "node:assert/strict"
+ import { test } from "node:test"
+-import { detectInstallCommandType } from "../lib/analytics"
++import { CONSENT_KEY, detectInstallCommandType, trackEmailSignup } from "../lib/analytics"
+ 
+ test("detectInstallCommandType recognizes the standard curl installer", () => {
+   assert.equal(detectInstallCommandType("curl -fsSL https://iii.dev/registry/install/iii/latest.sh | sh"), "curl")
+@@ -51,3 +51,44 @@ test("detectInstallCommandType ignores standalone non-install commands and unrel
+   assert.equal(detectInstallCommandType("iii call math::add a=2 b=3"), null)
+   assert.equal(detectInstallCommandType("npm install iii-sdk"), null)
+ })
 +
-+{/* AUTO-GENERATED FILE, DO NOT EDIT. Generated from the clap CLI definitions by the hidden `gen-cli-docs` subcommand. Regenerate with `scripts/generate-cli-docs.sh`. */}
++test("trackEmailSignup keeps email PostHog-only (event property + $set_once) and out of shared/GA params", () => {
++  const tracked: Array<{ event: string; params: unknown; posthogOnly: unknown }> = []
++  const setPersonCalls: Array<{ set: unknown; setOnce: unknown }> = []
 +
-+Reference for the `iii` binary. Running `iii` with no subcommand starts the engine. The same information is available from the binary itself via `iii --help` and `iii <subcommand> --help`. For a guided overview, see [CLI](../using-iii/cli).
++  const origWindow = globalThis.window
++  const origStorage = globalThis.localStorage
++  try {
++    Object.defineProperty(globalThis, "localStorage", {
++      configurable: true,
++      value: { getItem: (key: string) => (key === CONSENT_KEY ? "accepted" : null) },
++    })
++    Object.defineProperty(globalThis, "window", {
++      configurable: true,
++      value: {
++        iiiTrack: (event: string, params?: unknown, posthogOnly?: unknown) => {
++          tracked.push({ event, params, posthogOnly })
++        },
++        posthog: {
++          setPersonProperties: (set?: unknown, setOnce?: unknown) => {
++            setPersonCalls.push({ set, setOnce })
++          },
++        },
++      },
++    })
 +
-+## `iii`
++    trackEmailSignup("hero", "dev@acme.io")
 +
-+Process communication engine
-+
-+```text
-+iii [OPTIONS] [COMMAND]
-+```
-+
-+| Option | Description |
-+| ------ | ----------- |
-+| `-c, --config <CONFIG>` | Path to the config file [default: config.yaml]. When the file does not exist, `iii` offers to create it with an empty workers list (and creates it without asking in non-interactive sessions) |
-+| `-v, --version` | Print version and exit |
-+| `--no-update-check` | Disable background update and security advisory checks |
-+
-+**Subcommands:**
-+
-+| Command | Description |
-+| ------- | ----------- |
-+| [`call`](#iii-call) | Call a function on a running iii engine |
-+| `cloud` | Manage iii Cloud deployments. Dispatches to the external `iii-cloud` binary, which is temporarily maintained outside this repository; run `iii cloud --help` for its current surface. |
-+| [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
-+| [`kill`](#iii-kill) | Stop iii processes by engine port, by compose project, or every orphaned worker |
-+| [`project`](#iii-project) | Manage iii projects (init, generate-docker) |
-+| [`ps`](#iii-ps) | List iii processes on this machine: engines, compose daemons and workers, with the compose project each belongs to |
-+| [`update`](#iii-update) | Update iii and managed binaries to their latest versions |
-+
-+### `iii call`
-+
-+Call a function on a running iii engine
-+
-+Alias: `trigger`, `t`
-+
-+```text
-+iii call [OPTIONS] [FUNCTION_PATH] [KV]...
-+```
-+
-+| Argument | Description |
-+| -------- | ----------- |
-+| `[FUNCTION_PATH]` | Function path (e.g. `my::fn`, `sandbox::create`). Positional |
-+| `[KV]...` | Key=value payload tokens (`a=10 b="hello world"`). Combinable with `--json`: kv pairs override individual keys of the json object |
-+
-+| Option | Description |
-+| ------ | ----------- |
-+| `--json <JSON>` | JSON payload (`--json '{"a":1}'`). When combined with kv pairs the json must be an object; kv pairs override its keys (shallow merge) |
-+| `--engine <URL>` | Engine WebSocket address (`ws://host:port`). Overrides `III_URL` and the working directory's compose file. The local default is used when none of them supplies a URL. Encrypted (`wss://`) connections are not supported |
-+| `--address <ADDRESS>` | DEPRECATED: use `--engine ws://host:port`. Engine host address. Taken from `--engine`, `III_URL` or the working directory's compose file when omitted, else `localhost` |
-+| `--port <PORT>` | DEPRECATED: use `--engine ws://host:port`. Engine WebSocket port. Taken from `--engine`, `III_URL` or the working directory's compose file when omitted, else 49134 |
-+| `--timeout-ms <TIMEOUT_MS>` | Max time to wait for the invocation result (milliseconds) [default: 30000] |
-+| `-n, --namespace <NS>` | Namespace to resolve FUNCTION_PATH in. Omit to resolve in the engine's `default` namespace; routing is strict, so a function registered in another namespace is only reachable with this flag |
-+
-+<Note>
-+  `iii call <function> --help` also queries a running engine for the function's description, request schema and observer args, and says when the function is private (observed, not called). That output depends on which workers are registered and is not part of this page; see [Creating Workers / Functions](../creating-workers/functions#attach-request-and-response-schemas).
-+</Note>
-+
-+### `iii compose`
-+
-+Serve worker-compose projects or prepare their registry packages.
-+
-+Without `--up`, worker-compose.yaml supplies daemon defaults but no project starts. Projects are then managed through `compose::*` calls. With `--up`, the initial project also starts, together with its declared engine unless `--engine` selects an existing one. `build` downloads packages without starting an engine or worker.
-+
-+```text
-+iii compose [OPTIONS]
-+iii compose <COMMAND>
-+```
-+
-+| Option | Description |
-+| ------ | ----------- |
-+| `--engine <URL>` | Existing engine WebSocket address. Overrides the compose file and III_URL. The local default is used when none of them supplies a URL |
-+| `-n, --namespace <NS>` | Namespace this daemon answers `compose::*` in and applies to every project it loads. Several daemons attach to one engine; this is what tells them apart |
-+| `--up` | Serve with one project brought up first, starting its declared engine unless `--engine` selects an existing one |
-+| `--frozen` | Require worker-compose.loc
++    assert.deepEqual(setPersonCalls, [{ set: undefined, setOnce: { email: "dev@acme.io" } }])
++    assert.deepEqual(tracked, [
++      {
++        event: "email_submit",
++        params: { form_location: "hero", method: "website_email_signup" },
++        posthogOnly: { email: "dev@acme.io" },
++      },
++    ])
++  } finally {
++    Object.defineProperty(globalThis, "window", { configurable: true, value: origWindow })
++    Object.defineProperty(globalThis, "localStorage", { configurable: true, value: origStorage })
++  }
++})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2623** (2026-11-25): docs: date the 0.27.0 changelog and pin the tutorial to the 0.27 SDKs (@guibeira)
-- **PR #2619** (2026-11-24): docs(compose): make the rest of Using iii / Compose a how-to page (@guibeira)
-- **PR #2618** (2026-11-24): docs(compose): leave the cloud block out of the docs for now (@guibeira)
-- **PR #2617** (2026-11-24): chore(compose): stop rewriting iii sandbox run and build lines (@guibeira)
-- **PR #2616** (2026-11-24): feat(cli): drop --stdout, --stderr and --stdin FIELD from iii call (@guibeira)
-- **PR #2615** (2026-11-24): docs(compose): keep Using iii to how-to and move VM detail out (@guibeira)
+- **PR #2646** (2026-12-01): docs(changelog): add 0.27.1 release notes (@ytallo)
+- **PR #2644** (2026-12-01): feat(website): add IPv4-only CloudFront PostHog proxy at e.iii.dev (@anthonyiscoding)
+- **PR #2643** (2026-12-01): feat(docs): track install_command_copied across Next.js docs (@anthonyiscoding)
+- **PR #2642** (2026-12-01): fix(website): deduplicate email_submit in GA4/PostHog and attach PostHog email via $set_once (@anthonyiscoding)
+- **PR #2640** (2026-12-01): fix(engine): drop worker sessions that stop answering; let a replacement wait for the name (@ytallo)
+- **PR #2638** (2026-12-01): feat(website): track install command copies and email signups in GA4 and PostHog (@anthonyiscoding)
 
 ---
 
@@ -2679,31 +2861,50 @@ Co-authored-by: iii harness (codex/gpt-6-astra) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: date the 0.27.0 changelog and pin the tutorial to the 0.27 SDKs
+## X. engine): drop worker sessions that stop answering; let a replacement wait for th
 
 **RULE**:
-When implementing operations in `docs/changelog/index.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/next/creating-workers/worker-manager.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f06f7917`: docs: date the 0.27.0 changelog and pin the tutorial to the 0.27 SDKs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b83db967`: engine): drop worker sessions that stop answering; let a replacement wait for the name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog/index.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/next/creating-workers/worker-manager.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-<Update label="0.27.0" description="November 2026">
+## Drop silent sessions and hand names over
+
+Every listener, trusted or RBAC, accepts two more keys:
+
+```yaml config.yaml
+- name: iii-worker-manager
+  config:
+    port: 49134
+    idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
+    worker_name_conflict: reject # default; or wait
+```
+
+- `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
+  disconnect, which frees its worker name, functions, and observers. The engine pings a session
+  quiet for a third of it, and every SDK and browser answers, so an idle worker stays connected.
+- `worker_name_conflict`: with `wait`, a worker whose name another live connection holds stays
+  connected and takes the name when that connection closes, instead of being rejected with
+  `WORKER_NAMESPACE_CONFLICT`. See
+  [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-<Update label="0.27.0" description="Unreleased">
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f06f7917` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b83db967` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

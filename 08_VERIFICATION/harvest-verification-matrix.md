@@ -15384,3 +15384,6 @@
 | `CYCLE-20261202-S4SF` | `2026-12-02T13:53:34.527Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11703` | Yes (`18faa4fe...`) |
 | `CYCLE-20261202-S866` | `2026-12-02T13:53:38.910Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8822` | Yes (`200b192a...`) |
 | `CYCLE-20261202-4N6Z` | `2026-12-02T14:03:18.251Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11788` | Yes (`d6089308...`) |
+| `CYCLE-20261202-UXLB` | `2026-12-02T14:23:44.783Z` | `iii-hq/iii` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/iii-hq-iii-learnings.md` | Yes (`c05eb6c1...`) |
+| `CYCLE-20261202-V6OX` | `2026-12-02T14:23:56.577Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11789` | Yes (`e0bfa934...`) |
+| `CYCLE-20261202-V7NA` | `2026-12-02T14:23:57.814Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`21eca445...`) |

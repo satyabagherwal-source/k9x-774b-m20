@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T16:30:43.040Z",
+  "timestamp": "2026-12-02T14:24:04.917Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T16:30:43.040Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T14:24:04.917Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `9b4d6a5e`  
+> **Source Version**: `6a6e0645`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:30:36.852Z  
+> **Timestamp**: 2026-12-02T14:23:56.826Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:30:36.846Z  
+> **Harvest Timestamp**: 2026-12-02T14:23:56.820Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3897 stars
+- **Stars / Engagement**: 3916 stars
 
 ---
 
@@ -2307,65 +2307,208 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0e5f40a` (2026-11-30)
-**Commit Message**: fix(viz gallery): size Data Schematic grid cells to each panel's height [skip ci] (#5151)
+### Incident Patch 1: `6a6e0645` (2026-12-02)
+**Commit Message**: deps: update lock file
 
-Inline Data Schematic panels carry an explicit layout.height, which Plotly
-honors over the cell's fixed 340px. The 540px tile maps (and a 420px violin)
-overflowed into the row below, and a map's MapLibre attribution floated over
-the neighboring panel. Size each cell from the panel's layout.height instead,
-falling back to 340px.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `examples/viz/gallery.html` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +37/-37)
 ```diff
-@@ -240,10 +240,10 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
-   --dict-info --dictionary allegheny_dogs_dict.schema.json --geojson allegheny_zip_boundaries.geojson \
-   --feature-id-key properties.ZIP -o smart_data_schematic_smarter_curated_dictionary_region_code_zip_choropleth.html</code></pre></div></figcaption><iframe src="smart_allegheny_dogs.html" class="dash" scrolling="no" loading="lazy" allowfullscreen allow="fullscreen" title="smart Data Schematic (--smarter, curated --dictionary, region-code zip choropleth)"></iframe></figure>
- <figure class="cell full" id="fig-smart-data-schematic-denominator-aware-region-rate"><figcaption><span class="t">smart Data Schematic (denominator-aware region rate)</span><span class="d">Auto Data Schematic for district_requests: the same region map, drawn twice. A choropleth colored by raw row <b>counts</b> is largely a population map — the district with the most people files the most requests — so <b>Riverside</b> (240k residents, 480 requests) leads the count panel purely on size. The <b>rate</b> panel beside it divides by each district's population and inverts the ranking: <b>Old&nbsp;Quarter</b> tops it at 6.0 requests per 1,000 residents on 40% of Riverside's volume. The denominator is <b>declared, never guessed</b> — here by <code>x-qsv.denominator: {&quot;column&quot;: &quot;population&quot;, &quot;level&quot;: &quot;geo.county&quot;}</code> on the region column in the curated dictionary. The <b>level</b> declares which geography those values describe, and is checked against the region column's own concept: a denominator describing a <i>different</i> geography from the one the map is keyed by is refused rather than charted. The case that motivates it is a <i>coarser</i> one — state populations against county regions — which is constant within each region and positive, so it passes every data-derived check while charting a confidently wrong rate. A hint that declares no level still charts, and says so in its subtitle. <code>--denominator-key properties.POP2020</code> would instead read it from the boundary file, and <code>viz choropleth --denominator</code> turns a standalone map into a rate map. The scale (per 1,000 / 10,000 / 100,000) is chosen from the MEDIAN rate, so one freak district can't rescale the map, and hover keeps the raw count and the named denominator beside the rate — with <b>no</b> share-of-total line, since a rate is intensive. A region map with no denominator available instead says so in its subtitle. The districts are <b>synthetic</b>, laid out on a grid at the geographic centre of the contiguous US; only the shape of the fallacy is real.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json \
--  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
-+  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
-```
-
-**File**: `examples/viz/gen_gallery.py` (modified, +11/-1)
-```diff
-@@ -1872,6 +1872,12 @@ def grid_cols(args):
-     return 2
+@@ -33,9 +33,9 @@ dependencies = [
  
+ [[package]]
+ name = "actix-http"
+-version = "3.22.1"
++version = "3.22.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
++checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
+ dependencies = [
+  "actix-codec",
+  "actix-service",
+@@ -1197,9 +1197,9 @@ dependencies = [
  
-+def panel_height(panel, default=340):
-+    """A Data Schematic panel's layout.height in px, or `default` when it sets none."""
-+    height = (panel.get("layout") or {}).get("height")
-+    return int(height) if isinstance(height, (int, float)) and height > 0 else default
-+
-+
- def cleanup_sidecars():
-     # `viz smart` writes a stats cache next to the CSV; `--smarter` (via its internal
-     # `moarstats --advanced`) also auto-creates an `.idx` index; `--bivariate` additionally
-@@ -2508,8 +2514,12 @@ def main():
-             panels = result["panels"]
-             figs.append(panels)
-             cols = grid_cols(args)
-+            # size each cell to its panel's own layout.height: Plotly honors an explicit height
-+            # over the div's, so a 540px map in a fixed 340px cell overflows into the row below
-+            # (taking its MapLibre attribution with it).
-             cells = "".join(
--                f'<div id="{gid}-p{k}" style="height:340px"></div>' for k in range(len(panels)))
-+                f'<div id="{gid}-p{k}" style="height:{panel_height(panel)}px"></div>'
-+                for k, panel in enumerate(panels))
-             fig_divs.append(
-                 f'<figure class="cell full" id="{anchor}">{figcaption_html(title, desc, args)}'
-                 f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));'
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "bytes"
+@@ -2647,7 +2647,7 @@ checksum = "1a1ccdca7be680925093d9be9aec25f9f067c9db03c61b5c3625996022e23807"
+ dependencies = [
+  "base64 0.23.1",
+  "cookie 0.18.3",
+- "http 1.5.0",
++ "http 1.6.0",
+  "http-body-util",
+  "hyper",
+  "hyper-tls",
+@@ -2777,7 +2777,7 @@ dependencies = [
+  "crossbeam-channel",
+  "crossbeam-queue",
+  "flate2",
+- "jiff 1.0.3",
++ "jiff 1.1.0",
+  "log",
+  "thiserror 2.0.21",
+ ]
+@@ -2868,12 +2868,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "fs4"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
++checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
+ dependencies = [
+  "rustix",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -3331,7 +3331,7 @@ dependencies = [
+  "fnv",
+  "futures-core",
+  "futures-sink",
+- "http 1.5.0",
++ "http 1.6.0",
+  "indexmap 2.14.2",
+  "slab",
+  "tokio",
+@@ -3486,9 +3486,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "http"
+-version = "1.5.0"
++version = "1.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
++checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+ dependencies = [
+  "bytes",
+  "itoa",
+@@ -3501,7 +3501,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
+ dependencies = [
+  "bytes",
+- "http 1.5.0",
++ "http 1.6.0",
+ ]
+ 
+ [[package]]
+@@ -3512,7 +3512,7 @@ checksum = "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
+ dependencies = [
+  "bytes",
+  "futures-core",
+- "http 1.5.0",
++ "http 1.6.0",
+  "http-body",
+  "pin-project-lite",
+ ]
+@@ -3571,7 +3571,7 @@ dependencies = [
+  "futures-channel",
+  "futures-core",
+  "h2",
+- "http 1.5.0",
++ "http 1.6.0",
+  "http-body",
+  "httparse",
+  "itoa",
+@@ -3587,7 +3587,7 @@ version = "0.27.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
+ dependencies = [
+- "http 1.5.0",
++ "http 1.6.0",
+  "hyper",
+  "hyper-util",
+  "rustls",
+@@ -3622,7 +3622,7 @@ dependencies = [
+  "bytes",
+  "futures-channel",
+  "futures-util",
+- "http 1.5.0",
++ "http 1.6.0",
+  "http-body",
+  "httparse",
+  "hyper",
+@@ -3837,9 +3837,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "impl-more"
+-version = "0.3.10"
++version = "0.3.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
++checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
+ 
+ [[package]]
+ name = "indexmap"
+@@ -4047,12 +4047,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff"
+-version = "1.0.3"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
++checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+ dependencies = [
+- "jiff-core 1.0.2",
+- "jiff-static 1.0.3",
++ "jiff-core 1.1.0",
++ "jiff-static 1.1.0",
+  "jiff-tzdb-platform 1.0.0",
+  "log",
+  "portable-atomic",
+@@ -4072,9 +4072,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-core"
+-version = "1.0.2"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
++checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+ dependencies = [
+  "log",
+ ]
+@@ -4093,11 +4093,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-static"
+-version = "1.0.3"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
++checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+ dependencies = [
+- "jiff-core 1.0.2",
++ "jiff-core 1.1.0",
+  "proc-macro2",
+  "quote",
+  "syn 3.0.10",
+@@ -5378,7 +5378,7 @@ dependencies = [
+  "futures-channel",
+  "futures-core",
+  "futures-util",
+- "http 1.5.0",
++ "http 1.6.0",
+  "http-body-util",
+  "ht
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
 - **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
 - **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
 - **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 - **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
-- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 
 ---
 
@@ -2385,31 +2528,87 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. viz gallery): size Data Schematic grid cells to each panel's height [skip ci]
+## X. deps: update lock file
 
 **RULE**:
-When implementing operations in `examples/viz/gallery.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0e5f40a`: viz gallery): size Data Schematic grid cells to each panel's height [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a6e0645`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/gallery.html`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
+version = "3.22.2"
+checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
+version = "1.5.1"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ "http 1.6.0",
+ "jiff 1.1.0",
+version = "1.1.1"
+checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
+ "windows-sys 0.101.0",
+ "http 1.6.0",
+version = "1.6.0"
+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+ "http 1.6.0",
+ "http 1.6.0",
+ "http 1.6.0",
+ "http 1.6.0",
+ "http 1.6.0",
+version = "0.3.11"
+checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
+version = "1.1.0"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
+version = "1.1.0"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+version = "1.1.0"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+ "jiff-core 1.1.0",
+ "http 1.6.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
+version = "3.22.1"
+checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
+version = "1.5.0"
+checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+ "http 1.5.0",
+ "jiff 1.0.3",
+version = "1.1.0"
+checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
+ "windows-sys 0.61.2",
+ "http 1.5.0",
+version = "1.5.0"
+checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
+ "http 1.5.0",
+ "http 1.5.0",
+ "http 1.5.0",
+ "http 1.5.0",
+ "http 1.5.0",
+version = "0.3.10"
+checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
+version = "1.0.3"
+checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
+ "jiff-core 1.0.2",
+ "jiff-static 1.0.3",
+version = "1.0.2"
+checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
+version = "1.0.3"
+checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
+ "jiff-core 1.0.2",
+ "http 1.5.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0e5f40a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a6e0645` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T14:14:14.446Z",
+  "last_updated": "2026-12-02T14:24:05.300Z",
   "total_records": 3158,
   "domains": {
     "A": {
@@ -8901,8 +8901,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "73cfa67cc2ab0a8a74fd3cf421183f9c1034f54b54dad9d9da7819bb06535bf5",
-      "created_at": "2026-12-01T23:44:45.108Z"
+      "content_hash": "97ce5010c644e55be294674db7530b6ba169660c2bba690f003c0f9ac2681b3d",
+      "created_at": "2026-12-02T14:23:57.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -8919,8 +8919,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "7a9aa4845293d16bf627ea8abed963c901e4c58e1dd5ce75e6f8bde434f41542",
-      "created_at": "2026-12-01T23:44:49.774Z"
+      "content_hash": "8a4e8f7c00dbb450cd5f39d8715c5444a26201d4f7c5fc8560250e14345990a9",
+      "created_at": "2026-12-02T14:24:03.772Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -13215,8 +13215,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "2141b330742ba2580703ce7585b72b66702e9a7c6793da3c82e499f829f85506",
-      "created_at": "2026-12-01T10:43:48.059Z"
+      "content_hash": "cae64dbeefd37b7b22ec2c284243760e96208ad73628f7f503cc9bee2c9a1cab",
+      "created_at": "2026-12-02T14:23:58.319Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13284,8 +13284,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f067c4cda7653a441b5a32eea3a91184d8e844f44e54cec19e7a1cdb4b931e82",
-      "created_at": "2026-11-30T16:30:43.448Z"
+      "content_hash": "07642efcdd2202fabf832523ca8da5b4f0702c042f3545f82a1d7cb8d67e6287",
+      "created_at": "2026-12-02T14:24:05.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -18932,8 +18932,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "ef664ef622111f3e34bc53768b221416ad1b1dcb9ff5d5979a4245b3502281ce",
-      "created_at": "2026-12-01T04:10:51.862Z"
+      "content_hash": "c99337651d3e55910bafc5bff1ed9bbf4c30420475f2d4d569f56c6e521eb323",
+      "created_at": "2026-12-02T14:23:45.359Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -18941,8 +18941,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "6e44019ac335386be558caaf80d96d3e16e3eb12097a8c3f11b8e937dd1a32db",
-      "created_at": "2026-12-01T04:11:01.489Z"
+      "content_hash": "0d62dedc65b0fd75b10d82870d9b0078f4b8e1ec0ff8a732e90f6f0fc34ea786",
+      "created_at": "2026-12-02T14:24:02.404Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",

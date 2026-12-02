@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "0bd1b01b",
+    "sourceVersion": "e5702d5d",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
-    "lastHarvestedAt": "2026-12-01T04:10:51.584Z",
+    "contentHash": "c05eb6c122473244f2b9b3a2ff530a926d4f131be9bb223a3d6a3ca9ee227509",
+    "lastHarvestedAt": "2026-12-02T14:23:44.789Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "bac7b498",
+    "sourceVersion": "6a6e0645",
     "license": "NOASSERTION",
-    "contentHash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
-    "lastHarvestedAt": "2026-12-01T10:43:47.796Z",
+    "contentHash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
+    "lastHarvestedAt": "2026-12-02T14:23:57.819Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "9224ce71",
+    "sourceVersion": "1b9f39d8",
     "license": "Apache-2.0",
-    "contentHash": "813d940dd0af2192d5d204eede9659dfd0dae412e52dcc004e87b73bb1fd0f24",
-    "lastHarvestedAt": "2026-12-01T23:44:44.618Z",
+    "contentHash": "e0bfa934a1c1ad65ad58990bb5e2d8f04a65dddcbe3bcbb741406d1117e7ac2a",
+    "lastHarvestedAt": "2026-12-02T14:23:56.582Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
