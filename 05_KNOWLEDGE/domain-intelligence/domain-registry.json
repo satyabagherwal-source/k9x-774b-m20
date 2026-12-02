@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T21:50:19.151Z",
-  "total_records": 3181,
+  "last_updated": "2026-12-02T22:06:37.460Z",
+  "total_records": 3186,
   "domains": {
     "A": {
       "total": 30,
@@ -1937,7 +1937,7 @@
       ]
     },
     "H": {
-      "total": 774,
+      "total": 775,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2712,7 +2712,8 @@
         "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants",
         "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
         "DOM-H-FEEF566B",
-        "DOM-H-6B831FB8"
+        "DOM-H-6B831FB8",
+        "DOM-H-C74CC29F"
       ]
     },
     "I": {
@@ -2978,7 +2979,7 @@
       ]
     },
     "K": {
-      "total": 223,
+      "total": 227,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3202,7 +3203,11 @@
         "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants",
         "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-learnings-core-invariants",
-        "DOM-K-9ECC0212"
+        "DOM-K-9ECC0212",
+        "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-rook-rook-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria"
       ]
     },
     "L": {
@@ -24580,8 +24585,8 @@
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "repository": "JuulLabs/kable",
-      "content_hash": "e5996c67f13718888660f3ab929c4191217778b1346a17f7cec2be6dbb7e16ab",
-      "created_at": "2026-11-28T00:38:19.908Z"
+      "content_hash": "bb03d9f51aa1b367dbbf1d7fb9144f065b4eb7f663345b457be2d34f6c595cba",
+      "created_at": "2026-12-02T22:05:42.985Z"
     },
     "DOM-F-4F38FEA1": {
       "record_id": "DOM-F-4F38FEA1",
@@ -24640,8 +24645,8 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-learnings-architecture-intelligence-juullabs-kable-learnings-core.md",
       "repository": "juullabs-kable-learnings",
-      "content_hash": "5f2b2cfc54fa774025527175e79604f29a8fc84a0256afdb6735782374f65ee0",
-      "created_at": "2026-11-28T00:38:33.057Z"
+      "content_hash": "6959f0158c343dd34cb56d70df3ad170e7e67d20fc325194f2fce0bd78cb526c",
+      "created_at": "2026-12-02T22:05:55.712Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants",
@@ -54750,6 +54755,90 @@
       "repository": "yshrsmz-buildkonfig-learnings",
       "content_hash": "6731514fc0fd7483e0e53d89921e83d72c1d6b5a25088977921aab655e1e48ab",
       "created_at": "2026-12-02T21:30:46.629Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: rook/rook Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-quality-verification-intelligence-rook-rook-core-invariants.md",
+      "repository": "rook/rook",
+      "content_hash": "8cef823915d7a2c90e3e09659bf40baa9e801048c3b78de5f60b1b8e157be99d",
+      "created_at": "2026-12-02T22:05:43.915Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: GreptimeTeam/greptimedb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-greptimeteam-greptimedb-quality-verification-intelligence-greptimeteam-greptimed.md",
+      "repository": "GreptimeTeam/greptimedb",
+      "content_hash": "9184b2956c703ded6aa1895aae4b58a6d7007db4128eb379e47fa30dce8096ad",
+      "created_at": "2026-12-02T22:05:50.862Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-rook-rook-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-rook-rook-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: rook-rook-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-learnings-quality-verification-intelligence-rook-rook-learnings-core-i.md",
+      "repository": "rook-rook-learnings",
+      "content_hash": "a33b18e508ed6403b6ac04b1e13ba3829944ad4c11d759bf05a336343f9bc84c",
+      "created_at": "2026-12-02T22:05:57.556Z"
+    },
+    "DOM-H-C74CC29F": {
+      "record_id": "DOM-H-C74CC29F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "postgres): account CSV and JSONL COPY memory",
+      "content": "When implementing operations in `src/common/memory-manager/src/guard.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "63e88734929ca3ac433746cef91ce675055483045f32a8e3d7a64bada6a6fa3c",
+      "summary": "Prevents defects observed in production commit `464ccc3a`: postgres): account CSV and JSONL COPY memory. Unvalidated execution paths cause r -> When implementing operations in `src/common/memory-manager/src/guard.rs`, engineers MUST enforce rigorous boundary validation, safe state tr",
+      "provenance": {
+        "source_uri": "project://greptimeteam-greptimedb/greptimeteam-greptimedb-learnings.md",
+        "source_version": "3a99741c",
+        "observed_at": "2026-12-02T22:05:48.438Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (greptimeteam-greptimedb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of greptimeteam-greptimedb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T22:06:36.422Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-greptimeteam-greptimedb-learnings-quality-verification-intelligence-greptimeteam.md",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "content_hash": "e6cded5bb5deda693fe50df6d8c2f61e60b67b97ed12e71ba701c9d9214a0f92",
+      "created_at": "2026-12-02T22:06:37.460Z"
     }
   }
 }

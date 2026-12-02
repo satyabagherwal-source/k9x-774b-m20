@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-BLUT",
-    "timestamp": "2026-12-01T10:09:06.149Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "c5ddb5f1339dc4b8028e3db927c119a5df40ae21db5462811cd60e8ece35fd1b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-5VT0",
-    "timestamp": "2026-12-01T10:32:38.724Z",
-    "repository": "android/kotlin-multiplatform-samples",
-    "learningId": "learn-github-android-kotlin-multiplatform-samples",
-    "contentHash": "568919d091b22f88ada5502c91c3835319e4726ec8b5c207199ecd1c5f5253c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-61HT",
-    "timestamp": "2026-12-01T10:32:46.097Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "dd19913501da97fd0619947575579d14aa7389b33342ffe45709c5d8e4d6895d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-JTD0",
     "timestamp": "2026-12-01T10:43:28.740Z",
     "repository": "netease-youdao/LobsterAI",
@@ -7490,6 +7445,51 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-D0JA",
+    "timestamp": "2026-12-02T22:05:42.262Z",
+    "repository": "JuulLabs/kable",
+    "learningId": "learn-github-juullabs-kable",
+    "contentHash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-D181",
+    "timestamp": "2026-12-02T22:05:43.153Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-D6LJ",
+    "timestamp": "2026-12-02T22:05:50.119Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

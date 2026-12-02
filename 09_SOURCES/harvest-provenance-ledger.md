@@ -15497,3 +15497,7 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `50aa01c7` | Multi-dimensional audit evidence | 2026-12-02T21:40:22.718Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `7ef08070` | Multi-dimensional audit evidence | 2026-12-02T21:50:04.223Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `ce602dd7` | Multi-dimensional audit evidence | 2026-12-02T21:50:11.034Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `35363ddd` | Multi-dimensional audit evidence | 2026-12-02T22:05:42.269Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `7b52d9fc` | Multi-dimensional audit evidence | 2026-12-02T22:05:43.159Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `3a99741c` | Multi-dimensional audit evidence | 2026-12-02T22:05:50.124Z |
+| `learn-dom-h-c74cc29f` | `project://greptimeteam-greptimedb` | `3a99741c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | 2026-12-02T22:06:36.473Z |

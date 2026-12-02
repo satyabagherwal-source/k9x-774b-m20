@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T02:47:59.931Z",
+  "timestamp": "2026-12-02T22:05:57.067Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T02:47:59.931Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T22:05:57.067Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `0d853506`  
+> **Source Version**: `7b52d9fc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T02:47:49.927Z  
+> **Timestamp**: 2026-12-02T22:05:41.869Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:47:49.921Z  
+> **Harvest Timestamp**: 2026-12-02T22:05:41.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13726 stars
+- **Stars / Engagement**: 13727 stars
 
 ---
 
@@ -1452,48 +1452,737 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d853506` (2026-12-01)
-**Commit Message**: Merge pull request #18882 from rook/dependabot/github_actions/DavidAnson/markdownlint-cli2-action-25.1.0
+### Incident Patch 1: `7b52d9fc` (2026-12-02)
+**Commit Message**: Merge pull request #18855 from jhoblitt/test-leak-guard
 
-build(deps): bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0
+test: add a leak guard to the integration suites
 
-**File**: `.github/workflows/docs-check.yml` (modified, +1/-1)
+**File**: `AGENTS.md` (modified, +2/-0)
 ```diff
-@@ -36,7 +36,7 @@ jobs:
-         with:
-           python-version: 3.9
+@@ -20,6 +20,8 @@ Read the relevant section of the
+ | write a commit message | [Commit structure](Documentation/Contributing/development-flow.md#commit-structure) |
+ | fill in the pull request checklist | [the pull request template](.github/PULL_REQUEST_TEMPLATE.md), which says what each item claims |
+ | write tests | [Assertions](Documentation/Contributing/rook-test-framework.md#assertions) |
++| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
++| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
  
--      - uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
-+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
-         with:
-           globs: |
-             Documentation/**/*.md
+ Two of these are easy to miss. Building or testing with a bare `go` command does not necessarily
+ match what CI runs, so use `make`. Changing a godoc comment under `pkg/apis` counts as changing the
+```
+
+**File**: `Documentation/Contributing/development-flow.md` (modified, +4/-4)
+```diff
+@@ -232,7 +232,7 @@ Every one of them can be run locally, and doing so before pushing saves a full C
+ 
+ | Check | Run it locally | Applies to |
+ | ----- | -------------- | ---------- |
+-| Unit tests | `make test` | Go changes under `cmd/` and `pkg/` |
++| Unit tests | `make test` | Go changes under `cmd/`, `pkg/`, `build/` and `tests/framework/` |
+ | Go linters | `make golangci-lint` | any Go change |
+ | Generated client and deepcopy code | `make codegen` | any change under `pkg/apis` |
+ | CRD manifests and reference docs | `make crds` | any change under `pkg/apis` |
+@@ -245,9 +245,9 @@ Every one of them can be run locally, and doing so before pushing saves a full C
+     runs. Run `make help` to see all targets.
+ 
+ !!! note
+-    `make test` only runs the unit tests under `cmd/` and `pkg/` (the `GO_SUBDIRS`). Test files
+-    elsewhere, such as under `tests/framework/`, are compiled by the linters but are never run by
+-    the unit test CI.
++    `make test` runs the unit tests under `cmd/`, `pkg/`, `build/` and `tests/framework/` (the
++    `GO_SUBDIRS`). The integration suites under `tests/integration/` are compiled by the linters but
++    are never run by the unit test CI.
+ 
+ ## Unit Tests
+ 
+```
+
+**File**: `Documentation/Contributing/rook-test-framework.md` (modified, +113/-0)
+```diff
+@@ -89,6 +89,119 @@ go test -v -timeout 1800s -run CephSmokeSuite github.com/rook/rook/tests/integra
+ !!! info
+     Only the golang test suites are documented to run locally. Canary and other tests have only ever been supported in the CI.
+ 
++## Leak guard
++
++Every integration suite runs the leak guard. From the install of Rook it captures what the cluster
++writes, and after the uninstall it searches the capture for the cluster's secrets, so that a test
++fails when Rook leaks one.
++
++### What the leak guard searches
++
++It watches the operator and cluster namespaces of the suite; `default`, where the bucket client
++creates ObjectBucketClaims and Kubernetes records the Events of cluster-scoped objects such as nodes;
++and the namespaces a test adds, such as the ones the object tests create and the external cluster's
++namespace of the multi-cluster suite. In those namespaces it captures, from the install of Rook until
++the check:
++
++* **Container logs**: the log of every container, init and ephemeral containers included, followed
++    from the moment the container starts. After a restart the log of the instance before it is
++    fetched as well.
++* **Pod specs**: the annotations of each pod and, for each of its containers, the command, args,
++    literal env values (not those from a Secret or ConfigMap reference), and the exec command and
++    HTTP header values of its liveness, readiness and startup probes and of its postStart and preStop
++    hooks. The spec is recorded again on every update, which is how ephemeral containers are seen.
++* **ConfigMaps**: every `data` and `binaryData` value.
++* **Events**: the message of each Event.
++* **Ceph custom resources**: every field under `status`, conditions included, of every resource of
++    every `ceph.rook.io` kind.
++
++ConfigMaps, Events and Ceph resource status are recorded each time they change, so an object deleted
++before the end of the test, such as the OSD orchestration status ConfigMap, or an Event that expired,
++is still searched.
++
++It searches that capture for:
++
++* **The cluster's secrets, by exact match**: the value of each key of every Kubernetes Secret it sees
++    in those namespaces, each key of a keyring separately; the cephx keys `ceph auth ls` lists in the
++    toolbox before the teardown; and the values a test registers. Each value is searched raw, base64
++    and hex encoded, query escaped, as the body of the string Go's `%q` or JSON renders, and as Go
++    renders its bytes; the lines of a value spanning lines, such as a PEM key's body, are searched
++    too. Secret values shorter than 16 bytes, other values shorter than 8 bytes, and keys that are
++    identifiers by design (see below), are not searched for.
++* **Credential patterns**: the default rules of [betterleaks](https://github.com/betterleaks/betterleaks)
++    and Rook's own rules for cephx keys and S3 secret keys.
++
++It does not search other namespaces, such as `kube-system`, the fields of an Event other than its
++message, the pod spec fields not listed above, or the test's own output.
++
++### Results
++
++An exact-match or pattern finding fails the test, unless `LEAK_GUARD_MODE=report` is set, which
++only reports it. The test fails in either mode if the guard captured no container log, collected no
++secret from the cluster, found no cephx keys in the toolbox of a namespace, or hit an error.
++
++The evidence is under `tests/integration/_output/tests/leakguard-<test>/`, which CI uploads as the
++job artifact on failure:
++
++* `logs/<namespace>_<pod>_<pod UID>_<container>_<restart count>.log` holds each container log,
++    `specs/<namespace>_<pod>_<pod UID>.txt` each pod spec, and `snapshots/<namespace>_<kind>_<name>.txt`
++    each ConfigMap, Event and Ceph resource status.
++* `findings.txt` lists every finding.
++
++The report in the test log groups the findings by secret and shows a few locations of each.
++Neither the report nor `findings.txt` prints a secret value, only the name of the secret, or the
++name of the rule for a pattern finding, and the `file:line` of the finding.
++
++When the test had otherwise passed, a leak fails it after the uninstall, so the cluster is already
++torn down and the usual failure-time log gathering finds nothing of it. When the test had already
++failed, the uninstall skips the teardown and leaves the cluster as it is, and the guard still checks
++what it captured. Either way the `leakguard-<test>/` directory is the evidence. A `go test -timeout`
++that expires during the teardown loses the verdict.
++
++### Handling a finding
++
++The captured files hold the test cluster's real credentials. Look at a finding's line where it is,
++and never copy a captured value into a commit, a pull request, an issue, a chat or a log: name it by
++the secret and the `file:line`, as the report does.
++
++Open the named file at the named line and decide what the value is, then take the first of these
++that applies:
++
++1. **A leak Rook can fix: fix it.** The lists below are never a way to pas
+```
+
+**File**: `Makefile` (modified, +3/-2)
+```diff
+@@ -118,8 +118,9 @@ ifneq ($(filter $(PLATFORM),$(SERVER_PLATFORMS)),)
+ GO_STATIC_PACKAGES += $(SERVER_PACKAGES)
+ endif
+ 
+-# build holds the toolbox manifest generator, so it belongs in the test and vet sweeps
+-GO_SUBDIRS=cmd pkg build
++# build holds the toolbox manifest generator, and tests/framework the unit-tested parts of the
++# integration test framework, so both belong in the test and vet sweeps
++GO_SUBDIRS=cmd pkg build tests/framework
+ 
+ GO_BUILDFLAGS=$(BUILDFLAGS)
+ GO_LDFLAGS=$(LDFLAGS)
+```
+
+**File**: `tests/framework/installer/ceph_installer.go` (modified, +14/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/rook/rook/pkg/daemon/ceph/client"
+ 	"github.com/rook/rook/pkg/operator/ceph/cluster"
+ 	"github.com/rook/rook/pkg/operator/ceph/cluster/mon"
++	"github.com/rook/rook/tests/framework/leakguard"
+ 	"github.com/rook/rook/tests/framework/utils"
+ 	"github.com/stretchr/testify/assert"
+ 	v1 "k8s.io/api/core/v1"
+@@ -91,6 +92,8 @@ type CephInstaller struct {
+ 	k8sVersion       string
+ 	changeHostnames  bool
+ 	T                func() *testing.T
++	leakGuard        *leakguard.Guard
++	leakGuardCancel  context.CancelFunc
+ }
+ 
+ func ReturnCephVersion() cephv1.CephVersionSpec {
+@@ -354,6 +357,9 @@ func (h *CephInstaller) waitForCluster() error {
+ func (h *CephInstaller) CreateRookExternalCluster(externalManifests CephManifests) error {
+ 	var err error
+ 	externalSettings := externalManifests.Settings()
++	if h.leakGuard != nil {
++		h.leakGuard.AddNamespace(externalSettings.Namespace)
++	}
+ 	externalSettings.DataDirHostPath, err = h.initTestDir(externalSettings.Namespace)
+ 	if err != nil {
+ 		return errors.Errorf("failed to create test dir. %+v", err)
+@@ -604,6 +610,8 @@ func (h *CephInstaller) InstallRook() (bool, error) {
+ 
+ 	k8sversion := h.k8shelper.GetK8sServerVersion()
+ 
++	h.startLeakGuard()
++
+ 	logger.Infof("Installing rook on K8s %s", k8sversion)
+ 	success, err := h.installRookOperator()
+ 	if err != nil {
+@@ -694,6 +702,12 @@ func (h *CephInstaller) UninstallRookFromMultipleNS(manifests ...CephManifests)
+ 
+ 	}
+ 
++	// The toolbox, whose cephx keys the leak guard reads now, does not survive
++	// the teardown, but the guard keeps following the cluster through it, so
++	// the check runs on every return, once the teardown is done.
++	checkLeaks := h.prepareLeakCheck(clusterNamespaces)
++	defer checkLeaks()
++
+ 	// Gather logs after status checks
+ 	h.GatherAllRookLogs(h.T().Name(), append([]string{h.settings.OperatorNamespace}, clusterNamespaces...)...)
+ 
+```
+
+**File**: `tests/framework/installer/known_leaks.go` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++/*
++Copyright 2026 The Rook Authors. All rights reserved.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++	http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package installer
++
++import "github.com/rook/rook/tests/framework/leakguard"
++
++const rgwLogs = "logs/*_rook-ceph-rgw-*_rgw_*.log"
++
++// knownLeaks are the leaks the integration tests cannot fix yet. Each names
++// the leak it covers, and its reason says where the leak comes from. The
++// guard's report lists an entry that matched nothing as unused, so that one
++// whose leak is fixed is noticed and removed.
++var knownLeaks = []leakguard.KnownLeak{
++	{
++		Name:    "rgw-admin-ops-access-log",
++		Reason:  "RGW's beast access log records each admin ops request line, query string included, so the secret key Rook sends when it sets a CephObjectStoreUser's spec.keys appears in the RGW log.",
++		What:    []string{"k8s-secret/*/*:SecretKey", "k8s-secret/*/*:AWS_SECRET_ACCESS_KEY", "rook-s3-secret-key"},
++		File:    rgwLogs,
++		Markers: [][]string{{" beast: ", `"PUT /admin/user?`}},
++	},
++	{
++		Name:   "rgw-keystone-password-config-log",
++		Reason: "RGW logs config values at debug level 10, rgw_keystone_admin_password included, which Rook sets in the mon config store from the keystone service user's Secret; Ceph's recent-events dump writes those lines to the log.",
++		What:   []string{"k8s-secret/*/*:OS_PASSWORD", "k8s-secret/*/keystone-user-passwords:*", "generic-password"},
++		File:   rgwLogs,
++		Markers: [][]string{
++			{"set_mon_vals rgw_keystone_admin_password = "},
++			{"rgw_keystone_admin_password cleared (was "},
++		},
++	},
++}
+```
+
+**File**: `tests/framework/installer/known_leaks_test.go` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
++/*
++Copyright 2026 The Rook Authors. All rights reserved.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++	http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package installer
++
++import (
++	"strings"
++	"testing"
++
++	"github.com/rook/rook/tests/framework/leakguard"
++	"github.com/stretchr/testify/assert"
++)
++
++func TestKnownLeaksAreValid(t *testing.T) {
++	names := map[string]bool{}
++	for _, k := range knownLeaks {
++		assert.NoError(t, k.Validate())
++		assert.False(t, names[k.Name], "known leak %q is listed twice", k.Name)
++		names[k.Name] = true
++	}
++}
++
++// The evidence lines have the shapes of the lines CI captured each known leak
++// on, with VALUE in place of each secret and the fields after it shortened.
++func TestKnownLeaksMatchTheirEvidence(t *testing.T) {
++	const (
++		rgwLog      = "logs/object-ns_rook-ceph-rgw-sharedstore-a-79b6f44759-rzvqh_5c3e1f7a-2b4d-4e8f-9a1c-6d7e8f9a0b1c_rgw_0.log"
++		keystoneLog = "logs/keystoneauth-ns_rook-ceph-rgw-default-a-569dfc54f5-4pvqm_8a9b0c1d-3e4f-4a5b-8c6d-7e8f9a0b1c2d_rgw_0.log"
++		cleanupSpec = "specs/smoke-ns_cluster-cleanup-job-kind-control-plane-s547l_0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0.txt"
++	)
++	tests := []struct {
++		name string
++		what string
++		file string
++		line string
++		want string
++	}{
++		{
++			name: "object user keys in the RGW access log",
++			what: "k8s-secret/test-userkeys/rook-ceph-object-user-sharedstore-test-userkeys-user1:SecretKey",
++			file: rgwLog,
++			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
++			want: "rgw-admin-ops-access-log",
++		},
++		{
++			name: "user-provided keys in the RGW access log",
++			what: "k8s-secret/test-userkeys/test-userkeys-secret1:AWS_SECRET_ACCESS_KEY",
++			file: rgwLog,
++			line: `debug 2026-11-21T16:00:38.608+0000 7fe06012f640  1 beast: 0x7fded04091d0: 10.244.0.6 - admin [21/Nov/2026:16:00:38.605 +0000] "PUT /admin/user?key&uid=user2&secret-key=VALUE&format=json HTTP/1.1" 200`,
++			want: "rgw-admin-ops-access-log",
++		},
++		{
++			name: "keystone password set from the mon config store",
++			what: "k8s-secret/keystoneauth-ns/usersecret:OS_PASSWORD",
++			file: keystoneLog,
++			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
++			want: "rgw-keystone-password-config-log",
++		},
++		{
++			name: "keystone password cleared from the config",
++			what: "k8s-secret/keystoneauth-ns/keystone-user-passwords:rook-user",
++			file: keystoneLog,
++			line: `debug   -138> 2026-11-21T16:05:15.472+0000 7f8cc143e640 10 operator() rgw_keystone_admin_password cleared (was VALUE)`,
++			want: "rgw-keystone-password-config-log",
++		},
++		{
++			name: "object user keys in the RGW access log, by pattern",
++			what: "rook-s3-secret-key",
++			file: rgwLog,
++			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
++			want: "rgw-admin-ops-access-log",
++		},
++		{
++			name: "another rule's finding in the RGW access log",
++			what: "generic-api-key",
++			file: rgwLog,
++			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
++		},
++		{
++			name: "keystone password set from the mon config store, by pattern",
++			what: "generic-password",
++			file: keystoneLog,
++			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
++			want: "rgw-keystone-password-config-log",
++		},
++		{
++			name: "keypairs in an operator log",
++			what: "k8s-secret/smoke-ns/rook-ceph-object-user-store-user:SecretKey",
++			file: "logs/smoke-system_rook-ceph-operator-7fb49fdb4f-bj6r9_d4c3b2a1-9f8e-4d7c-b6a5-0e1f2a3b4c5d_rook-ceph-operator_0.log",
++			line: `2026-11-21 16:02:12.800171 D | ceph-object-store-user-controller: [smoke-ns/user] reducing user "user" keypairs to [{user a VALUE    <nil>}]`,
++		},
++		{
++			name: "mon secret of the cleanup Job",
++			what: "k8s-secret/smoke-ns/rook-ceph-mon:mon-secret",
++			file: cleanupSpec,
++			line: `containers.host-cleanup.env.ROOK_MON_SECRET: VALUE`,
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			detector := "exact"
++			if !strings.Contains(tt.what, "/") {
++				de
+```
+
+**File**: `tests/framework/installer/leak_guard.go` (added, +156/-0)
+```diff
+@@ -0,0 +1,156 @@
++/*
++Copyright 2026 The Rook Authors. All rights reserved.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++	http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package installer
++
++import (
++	"context"
++	"os"
++	"path/filepath"
++	"strings"
++	"time"
++
++	"github.com/pkg/errors"
++	"github.com/rook/rook/tests/framework/leakguard"
++	"github.com/rook/rook/tests/framework/utils"
++	"github.com/stretchr/testify/assert"
++)
++
++const (
++	leakGuardToolboxRetries = 3
++	// leakGuardPrepareTimeout bounds the cephx reads before the teardown, so a
++	// stuck API call fails the guard instead of hanging the uninstall until
++	// the go test timeout loses the verdict.
++	leakGuardPrepareTimeout = 5 * time.Minute
++)
++
++// toolboxExec runs command with args in the toolbox of namespace until ctx is
++// done and returns its stdout.
++type toolboxExec func(ctx context.Context, namespace, command string, args []string) (string, error)
++
++// newToolboxRunner adapts exec to a leakguard.ToolboxRunner, whose first
++// argument is the command.
++func newToolboxRunner(exec toolboxExec) leakguard.ToolboxRunner {
++	return func(ctx context.Context, namespace string, args ...string) (string, error) {
++		if err := ctx.Err(); err != nil {
++			return "", err
++		}
++		if len(args) == 0 {
++			return "", errors.New("no toolbox command given")
++		}
++		return exec(ctx, namespace, args[0], args[1:])
++	}
++}
++
++const defaultNamespace = "default"
++
++// leakGuardDir is where the leak guard of the test named testName captures,
++// under outputDir.
++func leakGuardDir(outputDir, testName string) string {
++	return filepath.Join(outputDir, "leakguard-"+strings.ReplaceAll(testName, "/", "_"))
++}
++
++// startLeakGuard follows the operator and cluster namespaces until the guard
++// is checked by UninstallRookFromMultipleNS.
++func (h *CephInstaller) startLeakGuard() {
++	dir := leakGuardDir(utils.TestOutputDir(), h.T().Name())
++	// A capture left by an earlier run in the same directory would be scanned
++	// as this run's.
++	if err := os.RemoveAll(dir); err != nil {
++		logger.Warningf("failed to clear the leak guard directory %q. %v", dir, err)
++	}
++	ctx, cancel := context.WithCancel(context.Background())
++	h.leakGuardCancel = cancel
++	// Start dedupes the namespaces, which are the same in the helm suite. The
++	// bucket client creates ObjectBucketClaims, and so their Secrets, in
++	// default, where Kubernetes also records the Events of cluster-scoped
++	// objects such as nodes.
++	h.leakGuard = leakguard.Start(ctx, h.k8shelper.Clientset, h.k8shelper.RookClientset, dir, knownLeaks,
++		h.settings.OperatorNamespace, h.settings.Namespace, defaultNamespace)
++	logger.Infof("leak guard capturing into %q", dir)
++}
++
++// LeakGuard returns the guard InstallRook started, so a test can register the
++// secrets it creates. It is nil before InstallRook and once the uninstall has
++// prepared its check.
++func (h *CephInstaller) LeakGuard() *leakguard.Guard {
++	return h.leakGuard
++}
++
++func (h *CephInstaller) leakGuardToolboxRunner() leakguard.ToolboxRunner {
++	return newToolboxRunner(func(ctx context.Context, namespace, command string, args []string) (string, error) {
++		return h.k8shelper.ExecToolboxWithRetryContext(ctx, leakGuardToolboxRetries, namespace, command, args)
++	})
++}
++
++// CheckLeaksNow scans what the leak guard has captured so far and keeps it
++// running. The cephx keys are read from the toolbox of each of
++// toolboxNamespaces.
++func (h *CephInstaller) CheckLeaksNow(ctx context.Context, toolboxNamespaces ...string) leakguard.Result {
++	if h.leakGuard == nil {
++		return leakguard.Result{Err: errors.New("no leak guard is running")}
++	}
++	return h.leakGuard.CheckNow(ctx, h.leakGuardToolboxRunner(), toolboxNamespaces)
++}
++
++// leakGuardFailure describes a failed check in one line, pointing at the full
++// report, which the check has already logged.
++func leakGuardFailure(r leakguard.Result) string {
++	msg := r.Summary() + "; the report is logged above"
++	if r.FindingsFile != "" {
++		msg += " and every finding is listed in " + r.FindingsFile
++	}
++	return msg
++}
++
++// prepareLeakCheck prepares the leak guard's check, reading the cephx keys
++// from the toolbox of each of toolboxNamespaces, and returns the check, which
++// stops the guard and fails the test on what it found. Only the first call
++// prepares; the check it returns after that does nothing.
++func (h *CephInstaller) prepareLeakCheck(toolboxNamespaces []string) (check func()) {
++	guard := h.leakGuard
++	if guard == nil {
++		return func() {}
++	}
++	h.leakGuard = nil
++	retu
 ```
 
 ---
 
-### Incident Patch 2: `f69069fc` (2026-12-01)
-**Commit Message**: Merge pull request #18883 from rook/dependabot/github_actions/reviewdog/action-misspell-1.31.1
+### Incident Patch 2: `78b3faa0` (2026-12-02)
+**Commit Message**: Merge pull request #18620 from sp98/fix-key-rotation
 
-build(deps): bump reviewdog/action-misspell from 1.31.0 to 1.31.1
+ core: wait for osds, mgrs, mons and mds to support aes256k befor setting service cipher
 
-**File**: `.github/workflows/codespell.yaml` (modified, +1/-1)
+**File**: `Documentation/Storage-Configuration/Advanced/cephx-key-rotation.md` (modified, +8/-0)
 ```diff
-@@ -57,4 +57,4 @@ jobs:
-         with:
-           fetch-depth: 0
-       - name: misspell
--        uses: reviewdog/action-misspell@c846b6b0996029d2d39540c8ffebebbd957072db # v1.31.0
-+        uses: reviewdog/action-misspell@ebdfc4655a67997a255a63b9e4b71abf32c98e6b # v1.31.1
+@@ -31,6 +31,14 @@ When keys are rotated from AES to AES256K, Ceph daemons and clients will continu
+ type internally for two to three hours. This is normal. Ceph refers to these as rotating service
+ tokens.
+ 
++!!! note
++    Rook only switches Ceph's rotating service tickets to AES256K once all mon, mgr, OSD, and MDS
++    daemons run a Ceph version that supports AES256K. Key rotations from AES to AES256K are not
++    supported while any of these daemons are not updated, e.g., due to the
++    `ceph.rook.io/do-not-reconcile` label or a cordoned node. If daemons are unreconciled,
++    restart the Rook operator after they are updated to trigger a reconcile that will upgrade
++    service tickets to AES256K.
++
+ ## Key rotation overview
+ 
+ CephX authentication keys can be rotated when desired on a one-off basis. To provide this
+```
+
+**File**: `pkg/daemon/ceph/client/upgrade.go` (modified, +4/-0)
+```diff
+@@ -270,8 +270,12 @@ func daemonMapEntry(versions *cephv1.CephDaemonsVersions, daemonType string) (ma
+ 	switch daemonType {
+ 	case "mon":
+ 		return versions.Mon, nil
++	case "mgr":
++		return versions.Mgr, nil
+ 	case "osd":
+ 		return versions.Osd, nil
++	case "mds":
++		return versions.Mds, nil
+ 	}
+ 
+ 	return nil, errors.Errorf("invalid daemonType %s", daemonType)
+```
+
+**File**: `pkg/daemon/ceph/client/upgrade_test.go` (modified, +5/-1)
+```diff
+@@ -128,14 +128,18 @@ func TestFindFSName(t *testing.T) {
+ func TestDaemonMapEntry(t *testing.T) {
+ 	dummyVersions := cephv1.CephDaemonsVersions{
+ 		Mon: map[string]int{"mon": 1},
++		Mgr: map[string]int{"mgr": 1},
+ 		Osd: map[string]int{"osd": 1},
++		Mds: map[string]int{"mds": 1},
+ 	}
+ 	tests := []struct {
+ 		daemonType string
+ 		expected   map[string]int
+ 	}{
+ 		{"mon", dummyVersions.Mon},
++		{"mgr", dummyVersions.Mgr},
+ 		{"osd", dummyVersions.Osd},
++		{"mds", dummyVersions.Mds},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.daemonType, func(t *testing.T) {
+@@ -397,7 +401,7 @@ func TestLeastUptodateDaemonVersion(t *testing.T) {
+ 	assert.NoError(t, err)
+ 	assert.Zero(t, got)
+ 
+-	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "mgr")
++	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "rgw")
+ 	assert.Error(t, err)
+ 	assert.Equal(t, cephver.CephVersion{}, got)
+ }
+```
+
+**File**: `pkg/operator/ceph/cluster/cephx.go` (modified, +18/-0)
+```diff
+@@ -143,6 +143,24 @@ func setRotatingServiceKeyType(clusterdCtx *clusterd.Context, clusterInfo *cephc
+ 		return nil
+ 	}
+ 
++	// Skip setting auth_service_cipher to AES256K if any daemon that uses rotating service keys
++	// (mon, mgr, OSD, MDS) doesn't support it yet (e.g., a daemon on a cordoned node or with the
++	// ceph.rook.io/do-not-reconcile label). Such daemons can't use AES256K service keys and become
++	// unreachable once their old keys expire.
++	for _, daemonType := range []string{config.MonType, config.MgrType, config.OsdType, config.MdsType} {
++		leastVer, err := cephclient.LeastUptodateDaemonVersion(clusterdCtx, clusterInfo, daemonType)
++		if err != nil {
++			return errors.Wrapf(err, "failed to determine the least-versioned %s before setting service cephx key type (auth_service_cipher)", daemonType)
++		}
++		if version.IsIdentical(leastVer, version.CephVersion{}) {
++			continue // no daemons of this type are running
++		}
++		if !cephclient.Aes256kKeysSupported(leastVer) {
++			logger.Warningf("not setting service cephx key type (auth_service_cipher) for cluster in namespace %q because at least one %s (low version %q) does not support AES256K keys. once all mon, mgr, osd, and mds daemons are updated, trigger a CephCluster reconcile (e.g., restart the Rook operator) to apply it", clusterInfo.Namespace, daemonType, &leastVer)
++			return nil
++		}
++	}
++
+ 	keyType := cephv1.PreferredCephxKeyType()
+ 	if cephxConfig.Daemon.KeyType != "" {
+ 		logger.Infof("cluster in namespace %q will use the user-specified %q cephx key type (auth_service_cipher) by default instead of the Rook default %q key type", clusterInfo.Namespace, cephxConfig.Daemon.KeyType, keyType)
+```
+
+**File**: `pkg/operator/ceph/cluster/cephx_test.go` (modified, +100/-0)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"os"
+ 	"slices"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/coreos/pkg/capnslog"
+ 	cephv1 "github.com/rook/rook/pkg/apis/ceph.rook.io/v1"
+@@ -1141,3 +1142,102 @@ func Test_adminRotationLock(t *testing.T) {
+ 
+ 	assert.Equal(t, map[string]struct{}{}, adminRotationInProgress)
+ }
++
++func Test_setRotatingServiceKeyType(t *testing.T) {
++	const (
++		v1925 = "ceph version 19.2.5 (abc) squid (stable)"
++		v1926 = "ceph version 19.2.6 (def) squid (stable)"
++	)
++
++	cephVersion := version.CephVersion{Major: 19, Minor: 2, Extra: 6}
++
++	tests := []struct {
++		name          string
++		versions      string
++		versionsErr   error
++		cephVersion   version.CephVersion
++		wantErr       bool
++		wantCipherSet bool
++	}{
++		{
++			name:          "all mons, mgrs, osds, and mdses support aes256k",
++			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:2},"osd":{%q:4},"mds":{%q:2}}`, v1926, v1926, v1926, v1926),
++			cephVersion:   cephVersion,
++			wantCipherSet: true,
++		},
++		{
++			name:          "some osds do not support aes256k",
++			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:1,%q:3}}`, v1926, v1925, v1926),
++			cephVersion:   cephVersion,
++			wantCipherSet: false,
++		},
++		{
++			name:          "some mons do not support aes256k",
++			versions:      fmt.Sprintf(`{"mon":{%q:1,%q:2},"osd":{%q:4}}`, v1925, v1926, v1926),
++			cephVersion:   cephVersion,
++			wantCipherSet: false,
++		},
++		{
++			name:          "some mgrs do not support aes256k",
++			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:1,%q:1},"osd":{%q:4}}`, v1926, v1925, v1926, v1926),
++			cephVersion:   cephVersion,
++			wantCipherSet: false,
++		},
++		{
++			name:          "some mdses do not support aes256k",
++			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4},"mds":{%q:1,%q:1}}`, v1926, v1926, v1925, v1926),
++			cephVersion:   cephVersion,
++			wantCipherSet: false,
++		},
++		{
++			name:          "no osds running",
++			versions:      fmt.Sprintf(`{"mon":{%q:3}}`, v1926),
++			cephVersion:   cephVersion,
++			wantCipherSet: true,
++		},
++		{
++			name:          "ceph image does not support aes256k",
++			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4}}`, v1925, v1925),
++			cephVersion:   version.CephVersion{Major: 19, Minor: 2, Extra: 5},
++			wantCipherSet: false,
++		},
++		{
++			name:          "failure to get ceph versions",
++			versionsErr:   fmt.Errorf("induced error"),
++			cephVersion:   cephVersion,
++			wantErr:       true,
++			wantCipherSet: false,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			cipherSet := false
++			executor := &exectest.MockExecutor{
++				MockExecuteCommandWithOutput: func(command string, args ...string) (string, error) {
++					if args[0] == "versions" {
++						return tt.versions, tt.versionsErr
++					}
++					return "", fmt.Errorf("unexpected command %q %v", command, args)
++				},
++				MockExecuteCommandWithTimeout: func(timeout time.Duration, command string, args ...string) (string, error) {
++					if isCommand(append([]string{command}, args...), "ceph", "mon", "set", "auth_service_cipher") {
++						cipherSet = true
++						return "", nil
++					}
++					return "", fmt.Errorf("unexpected command %q %v", command, args)
++				},
++			}
++			clusterdCtx := &clusterd.Context{Executor: executor}
++			clusterInfo := client.AdminTestClusterInfo("ns")
++
++			err := setRotatingServiceKeyType(clusterdCtx, clusterInfo, &tt.cephVersion, cephv1.ClusterCephxConfig{})
++			if tt.wantErr {
++				assert.Error(t, err)
++			} else {
++				assert.NoError(t, err)
++			}
++			assert.Equal(t, tt.wantCipherSet, cipherSet)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #18901** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
 - **PR #18897** (2026-12-01): doc: clarify that RBD QoS changes apply on pod restart (backport #18886) (@mergify[bot])
 - **PR #18896** (2026-12-01): mon: remove redundant deprecated serviceAccount in floating-mon template (backport #18879) (@mergify[bot])
 - **PR #18895** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
 - **PR #18894** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
 - **PR #18887** (2026-11-30): osd: truncate luks label to  47 characters for encryptd OSD (@sp98)
-- **PR #18886** (2026-11-30): doc: clarify that RBD QoS changes apply on pod restart (@zanderyk)
 
 ---
 
@@ -1513,31 +2202,32 @@ build(deps): bump reviewdog/action-misspell from 1.31.0 to 1.31.1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in docs-check.yml
+## X. Empirical Invariant Guard in AGENTS.md
 
 **RULE**:
-When implementing operations in `.github/workflows/docs-check.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d853506`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b52d9fc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs-check.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
+| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d853506` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b52d9fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

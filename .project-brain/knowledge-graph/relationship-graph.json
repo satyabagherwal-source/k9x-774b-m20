@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-02T20:17:19.573Z",
+  "updated_at": "2026-12-02T22:06:36.468Z",
   "statistics": {
-    "total_nodes": 687,
-    "total_edges": 269,
+    "total_nodes": 688,
+    "total_edges": 270,
     "domain_distribution": {
       "D": 402,
       "M": 1,
-      "H": 143,
+      "H": 144,
       "J": 23,
       "K": 46,
       "L": 10,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 262,
+      "CONSTRAINED_BY_ARCHITECTURE": 263,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15329,6 +15329,29 @@
       ],
       "created_at": "2026-12-02T20:17:19.572Z",
       "updated_at": "2026-12-02T20:17:19.572Z"
+    },
+    "DOM-H-C74CC29F": {
+      "id": "DOM-H-C74CC29F",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "postgres): account CSV and JSONL COPY memory",
+      "summary": "Prevents defects observed in production commit `464ccc3a`: postgres): account CSV and JSONL COPY memory. Unvalidated execution paths cause r -> When implementing operations in `src/common/memory-manager/src/guard.rs`, engineers MUST enforce rigorous boundary validation, safe state tr",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://greptimeteam-greptimedb/greptimeteam-greptimedb-learnings.md",
+        "source_version": "3a99741c",
+        "observed_at": "2026-12-02T22:05:48.438Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (greptimeteam-greptimedb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "I"
+      ],
+      "created_at": "2026-12-02T22:06:36.468Z",
+      "updated_at": "2026-12-02T22:06:36.468Z"
     }
   },
   "edges": [
@@ -18021,6 +18044,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-6B831FB8 [H] with Domain G",
       "created_at": "2026-12-02T20:17:19.573Z"
+    },
+    {
+      "id": "EDGE-B55121B8E46B",
+      "sourceId": "DOM-H-C74CC29F",
+      "targetId": "NODE-I-domain-bridge-i",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-C74CC29F [H] with Domain I",
+      "created_at": "2026-12-02T22:06:36.468Z"
     }
   ]
 }

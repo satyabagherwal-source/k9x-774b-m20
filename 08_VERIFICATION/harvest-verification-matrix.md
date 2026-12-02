@@ -15464,3 +15464,7 @@
 | `CYCLE-20261202-GG1L` | `2026-12-02T21:40:22.713Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11840` | Yes (`7186be2a...`) |
 | `CYCLE-20261202-SWQH` | `2026-12-02T21:50:04.217Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11841` | Yes (`eb4b4e0a...`) |
 | `CYCLE-20261202-T1ZO` | `2026-12-02T21:50:11.028Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11842` | Yes (`6b0382d6...`) |
+| `CYCLE-20261202-D0JA` | `2026-12-02T22:05:42.262Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11843` | Yes (`d287a0b4...`) |
+| `CYCLE-20261202-D181` | `2026-12-02T22:05:43.153Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`2b7ab3ae...`) |
+| `CYCLE-20261202-D6LJ` | `2026-12-02T22:05:50.119Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11844` | Yes (`177d53e8...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T22:06:36.473Z` | `greptimeteam-greptimedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C74CC29F` [Domain H] | Yes (`63e88734...`) |

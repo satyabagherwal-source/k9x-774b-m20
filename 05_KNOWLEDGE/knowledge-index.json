@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T21:50:19.384Z",
+  "last_updated": "2026-12-02T22:06:37.798Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29264,
+  "total_items": 29273,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213691,10 +213691,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "0d853506",
-      "content_hash": "634b2e44d48cb0133455d001321629811f6d55d4deacabacb409820720edf06f",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:47:51.950Z"
+      "source_version": "7b52d9fc",
+      "content_hash": "7e166e6ed876b40fe87e72a6b45c7776f2798b554baa7c286f058813df3a7ff7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T22:05:44.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -213703,10 +213703,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "0d853506",
-      "content_hash": "5b68addd5337ac28c220735c533cb070743d85bb3cf1abc96ec6c67f61f8a4ca",
+      "source_version": "7b52d9fc",
+      "content_hash": "c50716582e1a196c746bd01e5383d983eece1bd1d00a52f8de2752465103c9c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:47:52.140Z"
+      "persisted_at": "2026-12-02T22:05:44.498Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -239799,8 +239799,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "5e5b2166",
-      "content_hash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
+      "source_version": "3a99741c",
+      "content_hash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -239873,6 +239873,11 @@
           "number": 11670,
           "title": "pull native input while a dynamic scalar is pending",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11844,
+          "title": "account CSV and JSONL COPY memory",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239880,7 +239885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T01:26:04.721Z",
+      "verified_at": "2026-12-02T22:05:49.767Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239934,10 +239939,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "5e5b2166",
-      "content_hash": "de93544552ff15da40d092cfbc1f657c94d9c55178f1318a13210477623c8a5e",
+      "source_version": "3a99741c",
+      "content_hash": "7274947ed35a3f737a454144419b8139f240e91b40f66f6185564819bd32de56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:26:05.787Z"
+      "persisted_at": "2026-12-02T22:05:51.162Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -240007,9 +240012,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "abcf53631cd0ab11f2e1667e48133c134b3ac5f370ee1a67eb0c1db40cd23073",
+      "content_hash": "4f9a31cdb719a0bfa4556073488558a2712151259296285da4f0bafd353e5fe8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:26:10.124Z"
+      "persisted_at": "2026-12-02T22:06:37.798Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -249193,9 +249198,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "c14ca264df47947313f7e28f7c1e21fed5e6c2c23521b4a3ae0c6d8cc563e5a9",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:48:00.534Z"
+      "content_hash": "4dc8a5484ef15d849c8d549cdf5f7846313f141f1618d920da422ce2f03f4866",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T22:05:57.855Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -249205,9 +249210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "322ce1425529f8cb458e1ebb0da96bb4d5199200cc2c7a9ef1c6e64094c96aa7",
+      "content_hash": "a12801b46ca20abc6ce3989576e11038011e4c929db6f0a13ba6eff7dde8d296",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:48:00.727Z"
+      "persisted_at": "2026-12-02T22:05:58.122Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -262794,8 +262799,8 @@
       "slug": "juullabs-kable",
       "platform": "github",
       "source_url": "https://github.com/JuulLabs/kable",
-      "source_version": "7db7f3ed",
-      "content_hash": "7350b11216b278e82a029105abf8cc5da4f21018e69d7eddf65a6522cf60b91c",
+      "source_version": "35363ddd",
+      "content_hash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
       "dossier_path": "07_PROJECT_LEARNING/juullabs-kable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juullabs-kable-learnings.md",
       "promoted_rules": [
@@ -262818,6 +262823,11 @@
           "number": 11001,
           "title": "Update Rust crate uuid to v1.29.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11843,
+          "title": "Update agp to v9.5.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262825,7 +262835,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T00:38:19.072Z",
+      "verified_at": "2026-12-02T22:05:41.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262867,10 +262877,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "repository": "JuulLabs/kable",
-      "source_version": "7db7f3ed",
-      "content_hash": "e5996c67f13718888660f3ab929c4191217778b1346a17f7cec2be6dbb7e16ab",
+      "source_version": "35363ddd",
+      "content_hash": "bb03d9f51aa1b367dbbf1d7fb9144f065b4eb7f663345b457be2d34f6c595cba",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T00:38:19.908Z"
+      "persisted_at": "2026-12-02T22:05:42.985Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable",
@@ -262942,9 +262952,9 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "repository": "juullabs-kable-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f2b2cfc54fa774025527175e79604f29a8fc84a0256afdb6735782374f65ee0",
+      "content_hash": "6959f0158c343dd34cb56d70df3ad170e7e67d20fc325194f2fce0bd78cb526c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T00:38:33.057Z"
+      "persisted_at": "2026-12-02T22:05:55.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable-learnings",
@@ -262954,9 +262964,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juullabs-kable-learnings",
       "repository": "juullabs-kable-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4e4538bf0ba113470c084981f01d3603feab8343418b8b2f9eb99a7442772bd",
+      "content_hash": "ffe5f3fdb3ef749a8f70f7d57d51056744b11ecb5b77746c79cf62b52d407a5d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:38:33.287Z"
+      "persisted_at": "2026-12-02T22:05:56.010Z"
     },
     "candidate_directive-deps-bump-golang-org-x-crypto-v0-58-0-v0-59-0": {
       "item_id": "candidate_directive-deps-bump-golang-org-x-crypto-v0-58-0-v0-59-0",
@@ -291153,13 +291163,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-agents-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EIGX-empirical-invariant-guard-in-agents-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DC34-empirical-invariant-guard-in-agents-md.md",
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "repository": "neuron-core-neuron-ai-learnings",
+      "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ccd5fea5c8516ebebbdf88e1c6fa39fdc8aac3cc6f4945e26c983fc950123ce",
+      "content_hash": "1dc302daa53f94e66a0656a82de3755031258947723e1ccdace5b0e6b9665d6f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-18T00:43:46.306Z"
+      "persisted_at": "2026-12-02T22:05:57.233Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -404473,6 +404483,118 @@
       "content_hash": "375419cf718d4b0a09713c9acbdce05936eb8e22cd5ad0baffe9faccbb47d777",
       "domain_letter": "J",
       "persisted_at": "2026-12-02T21:50:15.157Z"
+    },
+    "rule-11843": {
+      "learning_id": "rule-11843",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11843,
+      "title": "Update agp to v9.5.3",
+      "source_url": "https://github.com/JuulLabs/kable",
+      "source_version": "35363ddd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:05:41.864Z"
+    },
+    "candidate_directive-update-agp-to-v9-5-3": {
+      "item_id": "candidate_directive-update-agp-to-v9-5-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DANL-update-agp-to-v9-5-3.md",
+      "title": "Update agp to v9.5.3",
+      "repository": "juullabs-kable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "502096b620047c357df375e69ebf9c4dc9fcb8ae237b2fb1d86f3c4a027291a1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T22:05:55.378Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-quality-verification-intelligence-rook-rook-core-invariants.md",
+      "title": "Quality & Verification Intelligence: rook/rook Core Invariants",
+      "repository": "rook/rook",
+      "source_version": "7b52d9fc",
+      "content_hash": "8cef823915d7a2c90e3e09659bf40baa9e801048c3b78de5f60b1b8e157be99d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T22:05:43.915Z"
+    },
+    "rule-11844": {
+      "learning_id": "rule-11844",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11844,
+      "title": "account CSV and JSONL COPY memory",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "3a99741c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:05:49.767Z"
+    },
+    "candidate_directive-account-csv-and-jsonl-copy-memory": {
+      "item_id": "candidate_directive-account-csv-and-jsonl-copy-memory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6W7-account-csv-and-jsonl-copy-memory.md",
+      "title": "account CSV and JSONL COPY memory",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "3a99741c",
+      "content_hash": "31d879bdf5c94ae0a17c62a18ce4313b2a541fb4109dd9bbb58bcb9ab83371f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T22:05:50.511Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-greptimeteam-greptimedb-quality-verification-intelligence-greptimeteam-greptimed.md",
+      "title": "Quality & Verification Intelligence: GreptimeTeam/greptimedb Core Invariants",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "3a99741c",
+      "content_hash": "9184b2956c703ded6aa1895aae4b58a6d7007db4128eb379e47fa30dce8096ad",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T22:05:50.862Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-rook-rook-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-rook-rook-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-learnings-quality-verification-intelligence-rook-rook-learnings-core-i.md",
+      "title": "Quality & Verification Intelligence: rook-rook-learnings Core Invariants",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a33b18e508ed6403b6ac04b1e13ba3829944ad4c11d759bf05a336343f9bc84c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T22:05:57.556Z"
+    },
+    "candidate_directive-postgres-account-csv-and-jsonl-copy-memory": {
+      "item_id": "candidate_directive-postgres-account-csv-and-jsonl-copy-memory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E6UN-postgres-account-csv-and-jsonl-copy-memory.md",
+      "title": "postgres): account CSV and JSONL COPY memory",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f17a94e029c3d4eef5d3fe6d8f6ab6432e2c5333e5211f9b63c27ec2558f1661",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T22:06:37.118Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-greptimeteam-greptimedb-learnings-quality-verification-intelligence-greptimeteam.md",
+      "title": "Quality & Verification Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e6cded5bb5deda693fe50df6d8c2f61e60b67b97ed12e71ba701c9d9214a0f92",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T22:06:37.460Z"
     }
   },
   "ai-builder-brain": {

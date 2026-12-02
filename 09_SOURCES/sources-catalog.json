@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "5e5b2166",
+    "sourceVersion": "3a99741c",
     "license": "Apache-2.0",
-    "contentHash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
-    "lastHarvestedAt": "2026-12-02T01:26:05.011Z",
+    "contentHash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
+    "lastHarvestedAt": "2026-12-02T22:05:50.124Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "0d853506",
+    "sourceVersion": "7b52d9fc",
     "license": "Apache-2.0",
-    "contentHash": "55bfb550973749da53caad874d10c13b493fd32d1e92e7387671d4c573e0f66b",
-    "lastHarvestedAt": "2026-12-02T02:47:51.252Z",
+    "contentHash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
+    "lastHarvestedAt": "2026-12-02T22:05:43.159Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -8773,10 +8773,10 @@
     "repository": "JuulLabs/kable",
     "platform": "github",
     "sourceUrl": "https://github.com/JuulLabs/kable",
-    "sourceVersion": "7db7f3ed",
+    "sourceVersion": "35363ddd",
     "license": "Apache-2.0",
-    "contentHash": "7350b11216b278e82a029105abf8cc5da4f21018e69d7eddf65a6522cf60b91c",
-    "lastHarvestedAt": "2026-11-28T00:38:19.364Z",
+    "contentHash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
+    "lastHarvestedAt": "2026-12-02T22:05:42.269Z",
     "learningId": "learn-github-juullabs-kable"
   },
   "tmolavi-siteprobe": {

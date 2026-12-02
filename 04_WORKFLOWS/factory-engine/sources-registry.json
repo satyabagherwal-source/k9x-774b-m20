@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T21:19:43.738Z",
+    "lastChecked": "2026-12-02T22:05:44.604Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T21:19:43.738Z"
+    "lastVerified": "2026-12-02T22:05:44.604Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T21:50:14.550Z",
-    "lastVerified": "2026-12-02T21:50:14.550Z",
+    "lastChecked": "2026-12-02T22:05:53.961Z",
+    "lastVerified": "2026-12-02T22:05:53.961Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -898,8 +898,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T17:14:25.311Z",
-    "lastVerified": "2026-12-02T17:14:25.311Z",
+    "lastChecked": "2026-12-02T22:05:39.055Z",
+    "lastVerified": "2026-12-02T22:05:39.055Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -3606,9 +3606,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-01T19:39:37.607Z",
+    "lastChecked": "2026-12-02T22:05:29.095Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-01T19:39:37.607Z"
+    "lastVerified": "2026-12-02T22:05:29.095Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -5629,14 +5629,14 @@
     "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T01:26:03.625Z",
-    "lastVerified": "2026-12-02T01:26:03.625Z",
+    "lastChecked": "2026-12-02T22:05:48.430Z",
+    "lastVerified": "2026-12-02T22:05:48.430Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
+    "contentHash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6082,14 +6082,14 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T02:47:49.921Z",
-    "lastVerified": "2026-12-02T02:47:49.921Z",
+    "lastChecked": "2026-12-02T22:05:41.862Z",
+    "lastVerified": "2026-12-02T22:05:41.862Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "55bfb550973749da53caad874d10c13b493fd32d1e92e7387671d4c573e0f66b",
+    "contentHash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9523,5 +9523,29 @@
     "lastChecked": "2026-12-02T21:49:56.110Z",
     "revisionIdentifier": "3048f024",
     "lastVerified": "2026-12-02T21:49:56.110Z"
+  },
+  "giuucmp-seoaudit": {
+    "name": "seoaudit",
+    "officialUrl": "https://github.com/giuucmp/seoaudit",
+    "lastChecked": "2026-12-02T22:05:31.590Z",
+    "revisionIdentifier": "9d5b0d4f",
+    "lastVerified": "2026-12-02T22:05:31.590Z"
+  },
+  "juullabs-kable": {
+    "name": "JuulLabs/kable",
+    "officialUrl": "https://github.com/JuulLabs/kable",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-02T22:05:40.199Z",
+    "lastVerified": "2026-12-02T22:05:40.199Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-juullabs-kable",
+    "contentHash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

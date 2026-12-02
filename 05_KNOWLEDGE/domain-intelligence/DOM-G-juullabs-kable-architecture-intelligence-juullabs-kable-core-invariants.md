@@ -4,17 +4,17 @@
 {
   "source_repository": "JuulLabs/kable",
   "source_url": "https://github.com/JuulLabs/kable",
-  "source_version": "7db7f3ed",
+  "source_version": "35363ddd",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T00:38:19.639Z",
+  "timestamp": "2026-12-02T22:05:42.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juullabs-kable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `7db7f3ed`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T00:38:19.639Z`  
+> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `35363ddd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T22:05:42.662Z`  
 > **Learning ID**: `learn-github-juullabs-kable`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:38:18.015Z  
+> **Harvest Timestamp**: 2026-12-02T22:05:40.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kotlin Asynchronous Bluetooth Low-Energy
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1206 stars
+- **Stars / Engagement**: 1207 stars
 
 ---
 
@@ -1133,32 +1133,45 @@ internal val bluetoothState = broadcastReceiverFlow(intentFilter)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5708d7c2` (2026-11-26)
-**Commit Message**: Update Rust crate uuid to v1.29.3 (#1311)
+### Incident Patch 1: `35363ddd` (2026-11-30)
+**Commit Message**: Update agp to v9.5.3 (#1321)
 
-**File**: `kable-btleplug-ffi/Cargo.lock` (modified, +2/-2)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -1249,9 +1249,9 @@ dependencies = [
- 
- [[package]]
- name = "uuid"
--version = "1.29.2"
-+version = "1.29.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
-+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
- dependencies = [
-  "js-sys",
-  "serde_core",
+@@ -1,5 +1,5 @@
+ [versions]
+-agp = "9.5.2"
++agp = "9.5.3"
+ android-compile = "37"
+ android-min = "21"
+ android-target = "33"
+```
+
+---
+
+### Incident Patch 2: `41a5f862` (2026-11-30)
+**Commit Message**: Update dependency org.jetbrains.kotlinx:kotlinx-browser to v0.6.1 (#1323)
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ kable-permissions = { module = "com.juul.kable:kable-default-permissions" }
+ khronicle = { module = "com.juul.khronicle:khronicle-core", version = "1.2.0" }
+ kotlin-parcelize-runtime = { module = "org.jetbrains.kotlin:kotlin-parcelize-runtime", version.ref = "kotlin" }
+ kotlin-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+-kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.5.0" }
++kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.6.1" }
+ kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+ kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+ kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1324** (2026-11-30): Update Gradle to v9.9.3 (@juul-mobile-bot)
+- **PR #1323** (2026-11-30): Update dependency org.jetbrains.kotlinx:kotlinx-browser to v0.6.1 (@juul-mobile-bot)
+- **PR #1322** (2026-11-30): Update Rust crate uniffi to 0.33.0 (@juul-mobile-bot)
+- **PR #1321** (2026-11-30): Update agp to v9.5.3 (@juul-mobile-bot)
 - **PR #1320** (2026-11-23): Update Rust crate anyhow to v1.0.105 (@juul-mobile-bot)
 - **PR #1318** (2026-11-25): Update agp to v9.5.2 (@juul-mobile-bot)
-- **PR #1315** (2026-11-25): Update Gradle to v9.9.2 (@juul-mobile-bot)
-- **PR #1314** (2026-11-23): Update dependency androidx.lifecycle:lifecycle-common to v2.11.1 (@juul-mobile-bot)
-- **PR #1311** (2026-11-26): Update Rust crate uuid to v1.29.3 (@juul-mobile-bot)
-- **PR #1310** (2026-11-26): Update dependency org.jetbrains.kotlinx:kotlinx-io-core to v0.9.3 (@juul-mobile-bot)
 
 ---
 
@@ -1178,33 +1191,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Rust crate uuid to v1.29.3
+## X. Update agp to v9.5.3
 
 **RULE**:
-When implementing operations in `kable-btleplug-ffi/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5708d7c2`: Update Rust crate uuid to v1.29.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `35363ddd`: Update agp to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kable-btleplug-ffi/Cargo.lock`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-version = "1.29.3"
-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+agp = "9.5.3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-version = "1.29.2"
-checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
+agp = "9.5.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5708d7c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `35363ddd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T21:50:11.043Z",
+  "last_updated": "2026-12-02T22:05:50.136Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "db565bcb6bbdfe3ba7665433ea44b7bbee3faed8869b00c90c8d5ab77ab3877c",
-      "verified_at": "2026-12-02T01:26:05.020Z",
+      "content_hash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
+      "verified_at": "2026-12-02T22:05:50.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:26:05.020Z"
+      "last_updated": "2026-12-02T22:05:50.136Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "55bfb550973749da53caad874d10c13b493fd32d1e92e7387671d4c573e0f66b",
-      "verified_at": "2026-12-02T02:47:51.260Z",
+      "content_hash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
+      "verified_at": "2026-12-02T22:05:43.170Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:47:51.260Z"
+      "last_updated": "2026-12-02T22:05:43.170Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -13206,14 +13206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juullabs-kable",
-      "content_hash": "7350b11216b278e82a029105abf8cc5da4f21018e69d7eddf65a6522cf60b91c",
-      "verified_at": "2026-11-28T00:38:19.374Z",
+      "content_hash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
+      "verified_at": "2026-12-02T22:05:42.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T00:38:19.374Z"
+      "last_updated": "2026-12-02T22:05:42.285Z"
     },
     "tmolavi/siteprobe": {
       "repository": "tmolavi/siteprobe",
