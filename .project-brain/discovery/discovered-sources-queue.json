@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T13:01:59.361Z",
+  "updated_at": "2026-12-02T13:14:53.848Z",
   "stats": {
-    "total_discovered": 12956,
-    "approved_pending_harvest": 12300,
+    "total_discovered": 12968,
+    "approved_pending_harvest": 12312,
     "harvested_count": 0,
     "rejected_count": 656,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12344,
+      "COMMUNITY_AND_EXPERT": 12356,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -280470,6 +280470,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md",
         "fileName": "hf-caveman-so-caveling-2-mini-learnings.md"
+      }
+    },
+    "SRC-D59CDBA196C2": {
+      "id": "SRC-D59CDBA196C2",
+      "url": "https://www.npmjs.com/package/@el4cteo/fast-anything",
+      "title": "https://www.npmjs.com/package/@el4cteo/fast-anything",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:52.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-68B2BF2EBFB0": {
+      "id": "SRC-68B2BF2EBFB0",
+      "url": "https://img.shields.io/npm/v/@el4cteo/fast-anything?color=f74c00&label=npm",
+      "title": "https://img.shields.io/npm/v/@el4cteo/fast-anything?color=f74c00&label=npm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:52.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-48A8E93062F3": {
+      "id": "SRC-48A8E93062F3",
+      "url": "https://crates.io/crates/fast-anything",
+      "title": "https://crates.io/crates/fast-anything",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:52.861Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-C7A3C1168B34": {
+      "id": "SRC-C7A3C1168B34",
+      "url": "https://img.shields.io/crates/v/fast-anything?color=f74c00",
+      "title": "https://img.shields.io/crates/v/fast-anything?color=f74c00",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:52.986Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-E41AE1A55020": {
+      "id": "SRC-E41AE1A55020",
+      "url": "https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml",
+      "title": "https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.096Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-D8B35AB95EAB": {
+      "id": "SRC-D8B35AB95EAB",
+      "url": "https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml/badge.svg",
+      "title": "https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.197Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-717E27EF4FD3": {
+      "id": "SRC-717E27EF4FD3",
+      "url": "https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R-2563eb",
+      "title": "https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R-2563eb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.300Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-B8606369C43E": {
+      "id": "SRC-B8606369C43E",
+      "url": "https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R%20%C2%B7%20PowerShell-2563eb",
+      "title": "https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23%20%C2%B7%20R%20%C2%B7%20PowerShell-2563eb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.423Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-76C9824EC865": {
+      "id": "SRC-76C9824EC865",
+      "url": "https://img.shields.io/badge/Claude%20Code-plugin-d97757",
+      "title": "https://img.shields.io/badge/Claude%20Code-plugin-d97757",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.519Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-8A7689EE6891": {
+      "id": "SRC-8A7689EE6891",
+      "url": "https://img.shields.io/badge/MCP-server-555",
+      "title": "https://img.shields.io/badge/MCP-server-555",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.625Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-051658A70D39": {
+      "id": "SRC-051658A70D39",
+      "url": "https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555",
+      "title": "https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-9AA2F21E3A23": {
+      "id": "SRC-9AA2F21E3A23",
+      "url": "https://github.com/EL4CTEO/fast-anything/issues/193",
+      "title": "https://github.com/EL4CTEO/fast-anything/issues/193",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:14:53.848Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
       }
     }
   }

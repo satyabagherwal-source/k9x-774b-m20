@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T13:01:29.707Z",
-    "lastVerified": "2026-12-02T13:01:29.707Z",
+    "lastChecked": "2026-12-02T13:14:52.294Z",
+    "lastVerified": "2026-12-02T13:14:52.294Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T12:31:01.021Z",
+    "lastChecked": "2026-12-02T13:11:45.600Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T12:31:01.021Z"
+    "lastVerified": "2026-12-02T13:11:45.600Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1174,9 +1174,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-02T07:32:04.805Z",
+    "lastChecked": "2026-12-02T13:11:40.561Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-02T07:32:04.805Z"
+    "lastVerified": "2026-12-02T13:11:40.561Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2660,9 +2660,9 @@
   "pingcap-autoflow": {
     "name": "autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-12-01T16:59:41.572Z",
+    "lastChecked": "2026-12-02T13:11:43.082Z",
     "revisionIdentifier": "15382be4",
-    "lastVerified": "2026-12-01T16:59:41.572Z"
+    "lastVerified": "2026-12-02T13:11:43.082Z"
   },
   "asciinema-asciinema": {
     "name": "asciinema",
@@ -3051,12 +3051,12 @@
     "lastVerified": "2026-12-01T18:22:06.067Z"
   },
   "okteto-okteto": {
-    "name": "okteto/okteto",
+    "name": "okteto",
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T18:22:15.207Z",
-    "lastVerified": "2026-12-01T18:22:15.207Z",
+    "lastChecked": "2026-12-02T13:11:38.058Z",
+    "lastVerified": "2026-12-02T13:11:38.058Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -3065,7 +3065,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cb8b0d5f"
   },
   "neuron-core-neuron-ai": {
     "name": "neuron-core/neuron-ai",
@@ -8478,5 +8479,36 @@
     "lastChecked": "2026-12-02T13:01:13.583Z",
     "revisionIdentifier": "b8097bb4",
     "lastVerified": "2026-12-02T13:01:13.583Z"
+  },
+  "el4cteo-fast-anything": {
+    "name": "EL4CTEO/fast-anything",
+    "officialUrl": "https://github.com/EL4CTEO/fast-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T13:11:34.149Z",
+    "lastVerified": "2026-12-02T13:11:34.149Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hartemyaakoub-seo-toolkit": {
+    "name": "seo-toolkit",
+    "officialUrl": "https://github.com/hartemyaakoub/seo-toolkit",
+    "lastChecked": "2026-12-02T13:11:33.087Z",
+    "revisionIdentifier": "e1126c75",
+    "lastVerified": "2026-12-02T13:11:33.087Z"
+  },
+  "alin23-lunar": {
+    "name": "Lunar",
+    "officialUrl": "https://github.com/alin23/Lunar",
+    "lastChecked": "2026-12-02T13:11:35.558Z",
+    "revisionIdentifier": "06950e25",
+    "lastVerified": "2026-12-02T13:11:35.558Z"
   }
 }

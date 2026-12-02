@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-8HUP",
-    "timestamp": "2026-12-01T01:42:47.905Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "966b480c12ef66ac8188ff992b01abe36a534018efde54171c5a20cf83b5df06",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-8K9O",
     "timestamp": "2026-12-01T01:42:51.036Z",
     "repository": "tuist/tuist",
@@ -7490,6 +7475,21 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "df9b5f3b6f345b93402e1761459a92e1f9d8e375e7c02b959360157b2c6dd18f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-EA8I",
+    "timestamp": "2026-12-02T13:14:48.786Z",
+    "repository": "EL4CTEO/fast-anything",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
