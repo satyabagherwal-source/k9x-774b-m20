@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "c28f8fb6",
+    "sourceVersion": "e110eab5",
     "license": "NOASSERTION",
-    "contentHash": "fb8e8b5115f523351968edbc7e9140f3872b3e76bd8c81d5b1c97b98f46e22d4",
-    "lastHarvestedAt": "2026-11-27T07:58:26.807Z",
+    "contentHash": "7764990268edf843a891e89a61d619ad6a17ef2599ea6e48ef9771deb7628099",
+    "lastHarvestedAt": "2026-12-02T13:43:56.419Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "59fb3210",
+    "sourceVersion": "70245274",
     "license": "MIT",
-    "contentHash": "f209bef0f7875f7f2b473c848144bdaffe5c4c6b9e449cfdb796ac424fc8079a",
-    "lastHarvestedAt": "2026-12-01T03:13:56.252Z",
+    "contentHash": "ceb300d94525026f02abdb472062fa26444989305675cd5fa656b6d32e3e38d3",
+    "lastHarvestedAt": "2026-12-02T13:43:48.915Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source**: github ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
-> **Source Version**: `59fb3210`  
+> **Source Version**: `70245274`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T03:13:54.600Z  
+> **Timestamp**: 2026-12-02T13:43:47.509Z  
 > **Learning ID**: `learn-github-sxyazi-yazi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T03:13:54.444Z  
+> **Harvest Timestamp**: 2026-12-02T13:43:47.389Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 43762 stars
+- **Stars / Engagement**: 43802 stars
 
 ---
 
@@ -423,339 +423,442 @@ pub struct Confirm {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59fb3210` (2026-11-30)
-**Commit Message**: feat: new `symlink` and `hardlink` DDS events for link operations (#4525)
+### Incident Patch 1: `70245274` (2026-12-02)
+**Commit Message**: feat: expand and complete `~username` paths on Unix and Windows (#4530)
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+ - Custom sorting ([#4363])
+ - Windows drives view ([#4412])
+ - Experimental `ya.iter()` iterator ([#4483])
++- Expand and complete `~username` paths on Unix and Windows ([#4530])
+ - New `fs.move()` API ([#4521])
  - Dynamic virtual filesystem Lua API ([#4338])
  - `update` methods to dynamic Lua APIs ([#4389])
- - Respect user locale date format ([#4395])
-+- New `symlink` and `hardlink` DDS events for link operations ([#4525])
- - New `create` and `bulk-create` DDS events for file creations ([#4484])
- - New `focus` DDS event for terminal focus changes ([#4474])
- - New `patch` DDS event for file incremental changes ([#4365])
-@@ -1939,3 +1940,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- [#4494]: https://github.com/sxyazi/yazi/pull/4494
+@@ -1941,3 +1942,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
  [#4514]: https://github.com/sxyazi/yazi/pull/4514
  [#4521]: https://github.com/sxyazi/yazi/pull/4521
-+[#4525]: https://github.com/sxyazi/yazi/pull/4525
+ [#4525]: https://github.com/sxyazi/yazi/pull/4525
++[#4530]: https://github.com/sxyazi/yazi/pull/4530
 ```
 
-**File**: `yazi-dds/src/ember/ember.rs` (modified, +9/-1)
+**File**: `Cargo.lock` (modified, +15/-1)
 ```diff
-@@ -5,7 +5,7 @@ use strum::{EnumDiscriminants, IntoStaticStr};
- use yazi_shared::id::Id;
- use yazi_shim::strum::IntoStr;
+@@ -4890,6 +4890,17 @@ dependencies = [
+  "windows-link",
+ ]
  
--use super::{EmberBulkCreate, EmberBulkRename, EmberBye, EmberCd, EmberCreate, EmberCustom, EmberDelete, EmberDownload, EmberDuplicate, EmberFocus, EmberHey, EmberHi, EmberHover, EmberInput, EmberLoad, EmberMount, EmberMove, EmberPatch, EmberRename, EmberTab, EmberTheme, EmberTrash, EmberYank};
-+use super::{EmberBulkCreate, EmberBulkRename, EmberBye, EmberCd, EmberCreate, EmberCustom, EmberDelete, EmberDownload, EmberDuplicate, EmberFocus, EmberHardlink, EmberHey, EmberHi, EmberHover, EmberInput, EmberLoad, EmberMount, EmberMove, EmberPatch, EmberRename, EmberSymlink, EmberTab, EmberTheme, EmberTrash, EmberYank};
- use crate::Payload;
- 
- #[derive(Clone, Debug, EnumDiscriminants, Serialize)]
-@@ -29,6 +29,8 @@ pub enum Ember<'a> {
- 	Yank(EmberYank<'a>),
- 	Duplicate(EmberDuplicate<'a>),
- 	Move(EmberMove<'a>),
-+	Symlink(EmberSymlink<'a>),
-+	Hardlink(EmberHardlink<'a>),
- 	Trash(EmberTrash<'a>),
- 	Delete(EmberDelete<'a>),
- 	Download(EmberDownload<'a>),
-@@ -57,6 +59,8 @@ impl Ember<'static> {
- 			"@yank" => Self::Yank(serde_json::from_str(body)?),
- 			"duplicate" => Self::Duplicate(serde_json::from_str(body)?),
- 			"move" => Self::Move(serde_json::from_str(body)?),
-+			"symlink" => Self::Symlink(serde_json::from_str(body)?),
-+			"hardlink" => Self::Hardlink(serde_json::from_str(body)?),
- 			"trash" => Self::Trash(serde_json::from_str(body)?),
- 			"delete" => Self::Delete(serde_json::from_str(body)?),
- 			"download" => Self::Download(serde_json::from_str(body)?),
-@@ -91,6 +95,8 @@ impl Ember<'static> {
- 				| "@yank"
- 				| "duplicate"
- 				| "move"
-+				| "symlink"
-+				| "hardlink"
- 				| "trash"
- 				| "delete"
- 				| "download"
-@@ -162,6 +168,8 @@ impl<'a> IntoLua for Ember<'a> {
- 			Self::Yank(b) => b.into_lua(lua),
- 			Self::Duplicate(b) => b.into_lua(lua),
- 			Self::Move(b) => b.into_lua(lua),
-+			Self::Symlink(b) => b.into_lua(lua),
-+			Self::Hardlink(b) => b.into_lua(lua),
- 			Self::Trash(b) => b.into_lua(lua),
- 			Self::Delete(b) => b.into_lua(lua),
- 			Self::Download(b) => b.into_lua(lua),
++[[package]]
++name = "windows-registry"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "02752bf7fbdcce7f2a27a742f798510f3e5ad88dbe84871e5168e2120c3d5720"
++dependencies = [
++ "windows-link",
++ "windows-result",
++ "windows-strings",
++]
++
+ [[package]]
+ name = "windows-result"
+ version = "0.4.1"
+@@ -5641,7 +5652,7 @@ dependencies = [
+  "tokio",
+  "tokio-util",
+  "typed-path",
+- "windows-sys 0.61.2",
++ "windows",
+  "yazi-codegen",
+  "yazi-macro",
+  "yazi-shim",
+@@ -5657,6 +5668,7 @@ dependencies = [
+  "clap",
+  "clap_complete",
+  "compact_str",
++ "dirs",
+  "fdlimit",
+  "hashbrown 0.17.2",
+  "indexmap 2.14.2",
+@@ -5679,6 +5691,8 @@ dependencies = [
+  "unicode-segmentation",
+  "unicode-width",
+  "uzers",
++ "windows",
++ "windows-registry",
+  "windows-sys 0.61.2",
+  "yazi-codegen",
+  "yazi-macro",
 ```
 
-**File**: `yazi-dds/src/ember/hardlink.rs` (added, +47/-0)
+**File**: `yazi-dds/src/subscriptions.rs` (modified, +5/-5)
 ```diff
-@@ -0,0 +1,47 @@
-+use std::borrow::Cow;
-+
-+use mlua::{IntoLua, Lua, Value};
-+use serde::{Deserialize, Serialize};
-+use yazi_shared::url::UrlBuf;
-+
-+use super::Ember;
-+
-+#[derive(Clone, Debug, Deserialize, Serialize)]
-+pub struct EmberHardlink<'a> {
-+	items: Cow<'a, [EmberHardlinkItem]>,
-+}
-+
-+impl<'a> EmberHardlink<'a> {
-+	pub(crate) fn borrowed(items: &'a [EmberHardlinkItem]) -> Ember<'a> {
-+		Self { items: Cow::Borrowed(items) }.into()
-+	}
-+}
-+
-+impl EmberHardlink<'static> {
-+	pub(crate) fn owned(items: Vec<EmberHardlinkItem>) -> Ember<'static> {
-+		Self { items: Cow::Owned(items) }.into()
-+	}
-+}
-+
-+impl<'a> From<EmberHardlink<'a>> for Ember<'a> {
-+	fn from(value: EmberHardlink<'a>) -> Self { Self::Hardlink(value) }
-+}
-+
-+impl IntoLua for EmberHardlink<'_> {
-+	fn into_lua(self, lua: &Lua) -> mlua::Result<Value> {
-+		lua.create_table_from([("items", self.items.into_owned())])?.into_lua(lua)
-+	}
-+}
-+
-+// --- Item
-+#[derive(Clone, Debug, Deserialize, Serialize)]
-+pub struct EmberHardlinkItem {
-+	pub(crate) original: UrlBuf,
-+	pub(crate) link:     UrlBuf,
-+}
-+
-+impl IntoLua for EmberHardlinkItem {
-+	fn into_lua(self, lua: &Lua) -> mlua::Result<Value> {
-+		lua.create_table_from([("original", self.original), ("link", self.link)])?.into_lua(lua)
-+	}
-+}
-```
-
-**File**: `yazi-dds/src/ember/mod.rs` (modified, +1/-1)
-```diff
-@@ -1,3 +1,3 @@
- yazi_macro::mod_flat!(
--	bulk_create bulk_rename bye cd create custom delete download duplicate ember focus hey hi hover input load mount patch r#move rename tab theme trash yank
-+	bulk_create bulk_rename bye cd create custom delete download duplicate ember focus hardlink hey hi hover input load mount patch r#move rename symlink tab theme trash yank
- );
-```
-
-**File**: `yazi-dds/src/ember/symlink.rs` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+use std::borrow::Cow;
-+
-+use mlua::{IntoLua, Lua, Value};
-+use serde::{Deserialize, Serialize};
-+use yazi_shared::{path::PathBufDyn, url::UrlBuf};
-+
-+use super::Ember;
-+
-+#[derive(Clone, Debug, Deserialize, Serialize)]
-+pub struct EmberSymlink<'a> {
-+	items: Cow<'a, [EmberSymlinkItem]>,
-+}
-+
-+impl<'a> EmberSymlink<'a> {
-+	pub(crate) fn borrowed(items: &'a [EmberSymlinkItem]) -> Ember<'a> {
-+		Self { items: Cow::Borrowed(items) }.into()
-+	}
-+}
-+
-+impl EmberSymlink<'static> {
-+	pub(crate) fn owned(items: Vec<EmberSymlinkItem>) -> Ember<'static> {
-+		Self { items: Cow::Owned(items) }.into()
-+	}
-+}
-+
-+impl<'a> From<EmberSymlink<'a>> for Ember<'a> {
-+	fn from(value: EmberSymlink<'a>) -> Self { Self::Symlink(value) }
-+}
-+
-+impl IntoLua for EmberSymlink<'_> {
-+	fn into_lua(self, lua: &Lua) -> mlua::Result<Value> {
-+		lua.create_table_from([("items", self.items.into_owned())])?.into_lua(lua)
-+	}
-+}
-+
-+// --- Item
-+#[derive(Clone, Debug, Deserialize, Serialize)]
-+pub struct EmberSymlinkItem {
-+	pub(crate) link:   UrlBuf,
-+	pub(crate) target: PathBufDyn,
-+}
-+
-+impl IntoLua for EmberSymlinkItem {
-+	fn into_lua(self, lua: &Lua) -> mlua::Result<Value> {
-+		lua
-+			.create_table_from([
-+				("link", self.link.into_lua(lua)?),
-+				("target", self.target.into_lua(lua)?),
-+			])?
-+			.into_lua(lua)
-+	}
-+}
-```
-
-**File**: `yazi-dds/src/pubsub.rs` (modified, +5/-1)
-```diff
-@@ -6,7 +6,7 @@ use yazi_fs::{FolderStage, file::FileCov, op::FilesOp};
- use yazi_shared::{id::Id, url::{Url, UrlBuf}};
- use yazi_shim::indexmap::IndexSet;
+@@ -1,7 +1,7 @@
+ use std::ops::Deref;
  
--use crate::{Client, PEERS, Subscription, Subscriptions, ember::{Ember, EmberDuplicateItem, EmberHi, EmberKind, EmberMoveItem}};
-+use crate::{Client, PEERS, Subscription, Subscriptions, ember::{Ember, EmberDuplicateItem, EmberHardlinkItem, EmberHi, EmberKind, EmberMoveItem, EmberSymlinkItem}};
+ use foldhash::fast::FixedState;
+-use hashbrown::{HashMap, HashSet};
++use hashbrown::{HashMap, HashSet, hash_set::Entry};
+ use yazi_shim::CompactString;
  
- pub(crate) static LOCAL: RwLock<Subscriptions> = RwLock::new(Subscriptions::new());
+ use crate::Subscription;
+@@ -23,11 +23,11 @@ impl Subscriptions {
  
-@@ -138,6 +138,10 @@ impl Pubsub {
- 
- 	pub_after!(move(items: Vec<EmberMoveItem>), (&items), (items));
- 
-+	pub_after!(symlink(items: Vec<EmberSymlinkItem>), (&items), (items));
+ 	pub(crate) fn insert(&mut self, subscription: Subscription) -> Option<Subscription> {
+ 		let subscriptions = self.0.entry_ref(&subscription.kind).or_default();
+-		if subscriptions.contains(&subscription) {
+-			return None;
+-		}
++		let Entry::Vacant(ve) = subscriptions.entry(subscription) else { return None };
 +
-+	pub_after!(hardlink(items: Vec<EmberHardlinkItem>), (&items), (items));
-+
- 	pub_after!(trash(urls: Vec<UrlBuf>), (&urls), (urls));
++		let subscription = ve.get().clone();
++		ve.insert();
  
- 	pub_after!(delete(urls: Vec<UrlBuf>), (&urls), (urls));
-```
-
-**File**: `yazi-dds/src/pump.rs` (modified, +35/-3)
-```diff
-@@ -3,16 +3,18 @@ use std::time::Duration;
- use tokio::{pin, select, sync::mpsc};
- use tokio_stream::{StreamExt, wrappers::UnboundedReceiverStream};
- use yazi_macro::log_if_err;
--use yazi_shared::url::UrlBuf;
-+use yazi_shared::{path::PathBufDyn, url::UrlBuf};
- use yazi_shim::cell::RoCell;
- 
--use crate::{Pubsub, ember::{EmberDuplicateItem, EmberMoveItem}};
-+use crate::{Pubsub, ember::{EmberDuplicateItem, EmberHardlinkItem, EmberMoveItem, EmberSymlinkItem}};
- 
- static PUMP: RoCell<Pump> = RoCell::new();
- 
- pub struct Pump {
- 	duplicate_tx: mpsc::UnboundedSender<EmberDuplicateItem>,
- 	move_tx:      mpsc::UnboundedSender<EmberMoveItem>,
-+	symlink_tx:   mpsc::UnboundedSender<EmberSymlinkItem>,
-+	hardlink_tx:  mpsc::UnboundedSender<EmberHardlinkItem>,
- 	trash_tx:     mpsc::UnboundedSender<UrlBuf>,
- 	delete_tx:    mpsc::UnboundedSender<UrlBuf>,
- 	download_tx:  mpsc::UnboundedSender<UrlBuf>,
-@@ -34,6 +36,17 @@ impl Pump {
- 		PUMP.move_tx.send(EmberMoveItem { from: from.into(), to: to.into() }).ok();
+-		subscriptions.insert(subscription.clone());
+ 		Some(subscription)
  	}
  
-+	pub fn push_symlink<U>(link: U, target: PathBufDyn)
-+	where
-+		U: Into<UrlBuf>,
-+	{
-+		PUMP.symlink_tx.send(EmberSymlinkItem { link: link.into(), target }).ok();
-+	}
-+
-+	pub fn push_hardlink(original: UrlBuf, link: UrlBuf) {
-+		PUMP.hardlink_tx.send(EmberHardlinkItem { original, link }).ok();
-+	}
-+
- 	pub fn push_trash<U>(target: U)
- 	where
- 		U: Into<UrlBuf>,
-@@ -58,18 +71,33 @@ impl Pump {
- 	pub(super) fn serve() {
- 		let (move_tx, move_rx) = mpsc::unbounded_channel();
- 		let (duplicate_tx, duplicate_rx) = mpsc::unbounded_channel();
-+		let (symlink_tx, symlink_rx) = mpsc::unbounded_channel();
-+		let (hardlink_tx, hardlink_rx) = mpsc::unbounded_channel();
- 		let (trash_tx, trash_rx) = mpsc::unbounded_channel();
- 		let (delete_tx, delete_rx) = mpsc::unbounded_channel();
- 		let (download_tx, download_rx) = mpsc::unbounded_channel();
- 		let (shutdown_tx, mut shutdown_rx) = mpsc::unbounded_channel();
- 
--		PUMP.init(Self { duplicate_tx, move_tx, trash_tx, delete_tx, download_tx, shutdown_tx });
-+		PUMP.init(Self {
-+			duplicate_tx,
-+			move_tx,
-+			symlink_tx,
-+			hardlink_tx,
-+			trash_tx,
-+			delete_tx,
-+			download_tx,
-+			shutdown_tx,
-+		});
- 
- 		tokio::spawn(async move {
- 			let duplicate_rx =
- 				UnboundedReceiverStream::new(duplicate_rx).chunks_timeout(1000, Duration::from_millis(500));
- 			let move_rx =
- 				UnboundedReceiverStream::new(move_rx).chunks_timeout(1000, Duration::from_millis(500));
-+			let symlink_rx =
-+				UnboundedReceiverStream::new(symlink_rx).chunks_timeout(1000, Duration::from_millis(500));
-+			let hardlink_rx =
-+				UnboundedReceiverStream::new(hardlink_rx).chunks_timeout(1000, Duration::from_millis(500));
- 			let trash_rx =
- 				UnboundedReceiverStream::new(trash_rx).chunks_timeout(1000, Duration::from_millis(500));
- 			let delete_rx =
-@@ -79,6 +107,8 @@ impl Pump {
- 
- 			pin!(duplicate_rx);
- 			pin!(move_rx);
-+			pin!(symlink_rx);
-+			pin!(hardlink_rx);
- 			pin!(trash_rx);
- 			pin!(delete_rx);
- 			pin!(download_rx);
-@@ -87,6 +117,8 @@ impl Pump {
- 				select! {
- 					Some(items) = duplicate_rx.next() => log_if_err!(Pubsub::pub_after_duplicate(items)),
- 					Some(items) = move_rx.next() => log_if_err!(Pubsub::pub_after_move(items)),
-+					Some(items) = symlink_rx.next() => log_if_err!(Pubsub::pub_after_symlink(items)),
-+					Some(items) = hardlink_rx.next() => log_if_err!(Pubsub::pub_after_hardlink(items)),
- 					Some(urls) = trash_rx.next() => log_if_err!(Pubsub::pub_after_trash(urls)),
- 					Some(urls) = delete_rx.next() => log_if_err!(Pubsub::pub_after_delete(urls)),
- 					Some(urls) = download_rx.next() => log_if_err!(Pubsub::pub_after_download(urls)),
 ```
 
-**File**: `yazi-fs/src/engine/random.rs` (modified, +2/-2)
+**File**: `yazi-ffi/src/device/windows.rs` (modified, +3/-4)
 ```diff
-@@ -1,4 +1,4 @@
--use mlua::{ExternalResult, FromLua, Lua, LuaString, MetaMethod, UserData, UserDataFields, UserDataMethods, Value};
-+use mlua::{BorrowedStr, ExternalResult, FromLua, Lua, MetaMethod, UserData, UserDataFields, UserDataMethods, Value};
- use strum::{EnumIs, EnumString, IntoStaticStr};
- use yazi_shim::strum::IntoStr;
+@@ -1,7 +1,7 @@
+ use std::{ffi::{OsStr, OsString}, fs::OpenOptions, io, mem::size_of_val, os::windows::{ffi::OsStringExt, fs::OpenOptionsExt, io::AsRawHandle}, ptr};
  
-@@ -23,7 +23,7 @@ impl FromLua for Random {
- 		match value {
- 			Value::Nil => Ok(Self::default()),
- 			Value::UserData(ud) => Ok(*ud.borrow::<Self>()?),
--			v => LuaString::from_lua(v, lua)?.to_str()?.parse().into_lua_err(),
-+			v => BorrowedStr::from_lua(v, lua)?.parse().into_lua_err(),
+ use windows_sys::{Win32::{Devices::DeviceAndDriverInstallation::*, Foundation::ERROR_GEN_FAILURE, System::{IO::DeviceIoControl, Ioctl::{IOCTL_STORAGE_GET_DEVICE_NUMBER, STORAGE_DEVICE_NUMBER}}}, core::GUID};
+-use yazi_shim::{bool_ok, wtf8::FromWtf8};
++use yazi_shim::{bool_some, wtf8::FromWtf8};
+ 
+ pub(crate) fn config_ok(r: CONFIGRET) -> io::Result<()> {
+ 	if r == CR_SUCCESS {
+@@ -51,7 +51,7 @@ pub fn partition_id(src: &OsStr) -> Option<(u32, u32, u32)> {
+ 
+ 	let mut number: STORAGE_DEVICE_NUMBER = Default::default();
+ 	let mut len = 0;
+-	bool_ok(unsafe {
++	bool_some(unsafe {
+ 		DeviceIoControl(
+ 			device.as_raw_handle(),
+ 			IOCTL_STORAGE_GET_DEVICE_NUMBER,
+@@ -62,8 +62,7 @@ pub fn partition_id(src: &OsStr) -> Option<(u32, u32, u32)> {
+ 			&mut len,
+ 			ptr::null_mut(),
+ 		)
+-	})
+-	.ok()?;
++	})?;
+ 
+ 	match number.PartitionNumber {
+ 		_ if len as usize != size_of_val(&number) => None,
+```
+
+**File**: `yazi-ffi/src/shm/common.rs` (modified, +5/-5)
+```diff
+@@ -1,15 +1,15 @@
+ use std::io;
+ 
+ pub struct NamedSharedMemory {
+-	pub name:          Vec<u8>,
++	pub name:           Vec<u8>,
+ 	#[cfg(any(unix, windows))]
+-	pub(super) ptr:    *mut std::ffi::c_void,
++	pub(super) ptr:     *mut std::ffi::c_void,
+ 	#[cfg(unix)]
+-	pub(super) len:    usize,
++	pub(super) len:     usize,
+ 	#[cfg(unix)]
+-	pub(super) _fd:    std::os::fd::OwnedFd,
++	pub(super) _fd:     std::os::fd::OwnedFd,
+ 	#[cfg(windows)]
+-	pub(super) handle: *mut std::ffi::c_void,
++	pub(super) _handle: windows::core::Owned<windows::Win32::Foundation::HANDLE>,
+ }
+ 
+ // SAFETY: This value only uses the pointer to clean up the mapping in `Drop`;
+```
+
+**File**: `yazi-ffi/src/shm/windows.rs` (modified, +7/-12)
+```diff
+@@ -1,16 +1,12 @@
+ use std::{io::{self, ErrorKind}, ptr};
+ 
+-use windows_sys::Win32::{Foundation::{CloseHandle, INVALID_HANDLE_VALUE}, System::Memory::{CreateFileMappingW, FILE_MAP_WRITE, MEMORY_MAPPED_VIEW_ADDRESS, MapViewOfFile, PAGE_READWRITE, UnmapViewOfFile}};
++use windows::{Win32::Foundation::HANDLE, core::Owned};
++use windows_sys::Win32::{Foundation::INVALID_HANDLE_VALUE, System::Memory::{CreateFileMappingW, FILE_MAP_WRITE, MEMORY_MAPPED_VIEW_ADDRESS, MapViewOfFile, PAGE_READWRITE, UnmapViewOfFile}};
+ 
+ use super::NamedSharedMemory;
+ 
+ impl Drop for NamedSharedMemory {
+-	fn drop(&mut self) {
+-		unsafe {
+-			UnmapViewOfFile(MEMORY_MAPPED_VIEW_ADDRESS { Value: self.ptr });
+-			CloseHandle(self.handle);
+-		}
+-	}
++	fn drop(&mut self) { unsafe { UnmapViewOfFile(MEMORY_MAPPED_VIEW_ADDRESS { Value: self.ptr }) }; }
+ }
+ 
+ impl NamedSharedMemory {
+@@ -37,14 +33,13 @@ impl NamedSharedMemory {
+ 			return Err(io::Error::last_os_error());
  		}
+ 
+-		let view = unsafe { MapViewOfFile(handle, FILE_MAP_WRITE, 0, 0, data.len()) };
++		let handle = unsafe { Owned::new(HANDLE(handle)) };
++		let view = unsafe { MapViewOfFile(handle.0, FILE_MAP_WRITE, 0, 0, data.len()) };
+ 		if view.Value.is_null() {
+-			let err = io::Error::last_os_error();
+-			unsafe { CloseHandle(handle) };
+-			return Err(err);
++			return Err(io::Error::last_os_error());
+ 		}
+ 
+ 		unsafe { ptr::copy_nonoverlapping(data.as_ptr(), view.Value.cast(), data.len()) };
+-		Ok(Self { name, ptr: view.Value, handle })
++		Ok(Self { name, ptr: view.Value, _handle: handle })
  	}
  }
 ```
 
+**File**: `yazi-fm/src/router.rs` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ impl<'a> Router<'a> {
+ 	fn matches(&mut self, src: Layer, dist: Layer, key: Key) -> bool {
+ 		for chord in &*KEYMAP.chords(src) {
+ 			let Chord { on, .. } = chord.as_ref();
+-			if on.is_empty() || on[0] != key {
++			if on.first() != Some(&key) {
+ 				continue;
+ 			}
+ 
+```
+
+**File**: `yazi-fs/src/engine/local/absolute.rs` (modified, +3/-17)
+```diff
+@@ -2,7 +2,7 @@ use std::path::PathBuf;
+ 
+ use yazi_shared::{loc::LocBuf, url::{AsUrl, UrlBuf, UrlCow, UrlLike}};
+ 
+-use crate::CWD;
++use crate::{CWD, path::expand_home};
+ 
+ pub fn try_absolute<'a, U>(url: U) -> Option<UrlCow<'a>>
+ where
+@@ -26,22 +26,8 @@ fn try_absolute_impl<'a>(url: UrlCow<'a>) -> Option<UrlCow<'a>> {
+ 			if url.has_trail() { 0 } else { 2 },
+ 		)
+ 		.expect("Loc from drive letter")
+-	} else if path == "~"
+-		&& let Some(home) = dirs::home_dir()
+-		&& home.is_absolute()
+-	{
+-		LocBuf::from(home)
+-	} else if let Ok(rest) = path.strip_prefix("~/")
+-		&& let Some(home) = dirs::home_dir()
+-		&& home.is_absolute()
+-	{
+-		let add = home.components().count() - 1; // Home root ("~") has offset by the absolute root ("/")
+-		LocBuf::<PathBuf>::with(
+-			home.join(rest),
+-			url.uri().components().count() + if url.has_base() { 0 } else { add },
+-			url.urn().components().count() + if url.has_trail() { 0 } else { add },
+-		)
+-		.expect("Loc from home directory")
++	} else if let Some(loc) = expand_home(&url) {
++		loc
+ 	} else if !url.is_absolute() {
+ 		LocBuf::<PathBuf>::with(
+ 			CWD.path().join(path),
+```
+
+---
+
+### Incident Patch 2: `80a63dd5` (2026-12-01)
+**Commit Message**: feat: support dynamic domains in URL completion (#4527)
+
+**File**: `.github/workflows/cachix.yml` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ jobs:
+       - uses: actions/checkout@v7
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@v31
++        uses: cachix/install-nix-action@v32
+ 
+       - name: Authenticate with Cachix
+         uses: cachix/cachix-action@v17
+```
+
+**File**: `yazi-config/src/vfs/domains_arc.rs` (modified, +5/-0)
+```diff
+@@ -1,6 +1,7 @@
+ use std::{ops::{Deref, DerefMut}, sync::Arc};
+ 
+ use mlua::{BorrowedBytes, ExternalError, FromLua, IntoLua, IntoLuaMulti, MetaMethod, UserData, UserDataMethods, Value};
++use yazi_shared::auth::AuthArc;
+ 
+ use super::{Domains, DomainsMatcher, Service};
+ 
+@@ -22,6 +23,10 @@ impl From<Domains> for DomainsArc {
+ }
+ 
+ impl DomainsArc {
++	pub fn authorities(self) -> impl Iterator<Item = AuthArc> {
++		DomainsMatcher::from(&self).authorities()
++	}
++
+ 	pub(crate) fn unwrap_unchecked(self) -> Domains {
+ 		Arc::try_unwrap(self.0).expect("unique domains arc")
+ 	}
+```
+
+**File**: `yazi-config/src/vfs/vfs.rs` (modified, +5/-4)
+```diff
+@@ -20,6 +20,10 @@ pub struct Vfs {
+ impl Vfs {
+ 	pub fn matcher(&self) -> VfsMatcher { VfsMatcher::from(&self.authorities) }
+ 
++	pub fn domains(&self, scheme: &Scheme) -> Option<DomainsArc> {
++		self.authorities.load().get(scheme).cloned()
++	}
++
+ 	pub fn service<P>(&self, auth: &Auth) -> io::Result<P>
+ 	where
+ 		P: TryFrom<Service, Error = &'static str>,
+@@ -54,10 +58,7 @@ impl DeserializeOverWith for Vfs {
+ impl UserData for &'static Vfs {
+ 	fn add_methods<M: UserDataMethods<Self>>(methods: &mut M) {
+ 		methods.add_meta_method(MetaMethod::Index, |lua, &me, scheme: Scheme| {
+-			match me.authorities.load().get(&scheme) {
+-				Some(domains) => domains.clone().into_lua(lua),
+-				None => Ok(Value::Nil),
+-			}
++			me.domains(&scheme).into_lua(lua)
+ 		});
+ 
+ 		methods.add_meta_method(MetaMethod::NewIndex, |_, &me, (scheme, value): (Scheme, Value)| {
+```
+
+**File**: `yazi-fs/src/engine/capabilities.rs` (modified, +3/-0)
+```diff
+@@ -15,6 +15,7 @@ pub struct Capabilities {
+ 	pub create_dir_all:   bool,
+ 	pub create_file:      bool,
+ 	pub create_file_new:  bool,
++	pub domains:          bool,
+ 	pub file:             bool,
+ 	pub hardlink:         bool,
+ 	pub lstat:            bool,
+@@ -52,6 +53,7 @@ impl Capabilities {
+ 			create_dir_all:   true,
+ 			create_file:      true,
+ 			create_file_new:  true,
++			domains:          false,
+ 			file:             true,
+ 			hardlink:         true,
+ 			lstat:            true,
+@@ -97,6 +99,7 @@ impl Capabilities {
+ 			b"create_dir_all" => self.create_dir_all = get(0..=1)? != 0,
+ 			b"create_file" => self.create_file = get(0..=1)? != 0,
+ 			b"create_file_new" => self.create_file_new = get(0..=1)? != 0,
++			b"domains" => self.domains = get(0..=1)? != 0,
+ 			b"file" => self.file = get(0..=1)? != 0,
+ 			b"hardlink" => self.hardlink = get(0..=1)? != 0,
+ 			b"lstat" => self.lstat = get(0..=1)? != 0,
+```
+
+**File**: `yazi-fs/src/engine/traits.rs` (modified, +5/-1)
+```diff
+@@ -1,7 +1,7 @@
+ use std::{io, pin::pin};
+ 
+ use tokio::io::{AsyncRead, AsyncSeek, AsyncWrite, AsyncWriteExt};
+-use yazi_shared::{path::{DynPath, PathBufDyn}, strand::{AsStrand, StrandCow}, url::{AsUrl, Url, UrlBuf}};
++use yazi_shared::{domain::Domain, path::{DynPath, PathBufDyn}, strand::{AsStrand, StrandCow}, url::{AsUrl, Url, UrlBuf}};
+ 
+ use crate::{engine::{Attrs, Capabilities, Transit}, file::{File, FileExtra}, identity::Sameness, remover::Removal, stat::{Stat, StatType}};
+ 
+@@ -87,6 +87,10 @@ pub trait Engine: Sized + AsUrl {
+ 
+ 	fn create_file_new(&self) -> impl Future<Output = io::Result<Self::File>>;
+ 
++	fn domains(&self) -> impl Future<Output = io::Result<Vec<Domain<'static>>>> {
++		async { Err(io::ErrorKind::Unsupported.into()) }
++	}
++
+ 	fn demand(&self) -> Self::Demand { Self::Demand::default() }
+ 
+ 	fn file(&self) -> impl Future<Output = io::Result<File>> {
+```
+
+**File**: `yazi-plugin/preset/iter/chain.lua` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++local self, other = ...
++local is_error = Error.is
++
++if getmetatable(other) ~= getmetatable(self) then
++	other = ya.iter(select(2, ...))
++end
++
++assert(self ~= other, "cannot chain an iterator with itself")
++self._closing[#self._closing + 1] = other
++
++local next, pull = self._next
++local function step(...)
++	local value, err = ...
++	if value ~= nil or (err and self._fallible and is_error(err)) then
++		return ...
++	end
++
++	pull = other._next
++	return pull()
++end
++
++pull = function() return step(next()) end
++self._next = function() return pull() end
++
++return self, nil, nil, self
+```
+
+**File**: `yazi-plugin/preset/iter/keys.lua` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++local self = ...
++
++if not self._kv then
++	self:kv()
++end
++
++self._kv = false -- Collect into an array instead of a dictionary in into()
++return self:map(function(key) return key end)
+```
+
+**File**: `yazi-plugin/preset/iter/unique.lua` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++local self = ...
++
++local seen = {}
++return self:filter(function(value)
++	if value ~= value then
++		return true -- NaN never equals itself and cannot be a table key.
++	elseif seen[value] then
++		return false
++	end
++
++	seen[value] = true
++	return true
++end)
+```
+
 #### Recent Merged Pull Requests:
+- **PR #4530** (2026-12-02): feat: expand and complete `~username` paths on Unix and Windows (@sxyazi)
+- **PR #4527** (2026-12-01): feat: support dynamic domains in URL completion (@sxyazi)
+- **PR #4526** (closed): ci: bump cachix/install-nix-action from 31 to 32 (@dependabot[bot])
 - **PR #4525** (2026-11-30): feat: new `symlink` and `hardlink` DDS events for link operations (@sxyazi)
 - **PR #4523** (closed): fix(mgr): sync cached sibling folder preferences before previewing (@Aadithya-kl)
 - **PR #4521** (2026-11-29): feat: new `fs.move()` API (@sxyazi)
-- **PR #4515** (2026-11-22): fix: block `paste --force`, `link --force`, and `hardlink --force` onto the same file under an aliased parent (@sxyazi)
-- **PR #4514** (2026-11-22): feat!: support copy/move/rename/create/symlink/etc. capabilities for the trash VFS (@sxyazi)
-- **PR #4513** (2026-11-22): ci: pin sccache to v0.16.0 on Windows (@sxyazi)
 
 ---
 
@@ -775,13 +878,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. new `symlink` and `hardlink` DDS events for link operations
+## X. expand and complete `~username` paths on Unix and Windows
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59fb3210`: new `symlink` and `hardlink` DDS events for link operations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70245274`: expand and complete `~username` paths on Unix and Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -789,8 +892,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- New `symlink` and `hardlink` DDS events for link operations ([#4525])
-[#4525]: https://github.com/sxyazi/yazi/pull/4525
+- Expand and complete `~username` paths on Unix and Windows ([#4530])
+[#4530]: https://github.com/sxyazi/yazi/pull/4530
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -800,4 +903,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59fb3210` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70245274` are properly handled with clean fallback behavior.

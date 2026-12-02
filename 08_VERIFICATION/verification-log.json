@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-L7GG",
-    "timestamp": "2026-12-01T01:52:40.960Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-    "contentHash": "b0adc65770e98761520f69c5b5c4fdc05eb6c637f6a07089eb2d74571cdf4cc6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-L9A7",
-    "timestamp": "2026-12-01T01:52:43.327Z",
-    "repository": "Folkbench/folkbench",
-    "learningId": "learn-github-folkbench-folkbench",
-    "contentHash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-LIVB",
     "timestamp": "2026-12-01T01:52:55.751Z",
     "repository": "paradedb/paradedb",
@@ -7490,6 +7460,36 @@
     "repository": "PeerDB-io/peerdb",
     "learningId": "learn-github-peerdb-io-peerdb",
     "contentHash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-FKXB",
+    "timestamp": "2026-12-02T13:43:48.911Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "ceb300d94525026f02abdb472062fa26444989305675cd5fa656b6d32e3e38d3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-FQPP",
+    "timestamp": "2026-12-02T13:43:56.413Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "7764990268edf843a891e89a61d619ad6a17ef2599ea6e48ef9771deb7628099",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

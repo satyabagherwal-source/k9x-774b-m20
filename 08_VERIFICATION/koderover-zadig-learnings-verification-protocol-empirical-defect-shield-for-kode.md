@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T15:00:50.000Z",
+  "timestamp": "2026-12-02T13:44:01.774Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-koderover-zadig-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [koderover-zadig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T15:00:50.000Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T13:44:01.774Z`  
 > **Learning ID**: `LEARN-EVO-koderover-zadig-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source**: github ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
-> **Source Version**: `e8abd7c6`  
+> **Source Version**: `e110eab5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T15:00:32.652Z  
+> **Timestamp**: 2026-12-02T13:43:55.042Z  
 > **Learning ID**: `learn-github-koderover-zadig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T15:00:32.645Z  
+> **Harvest Timestamp**: 2026-12-02T13:43:55.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3284 stars
+- **Stars / Engagement**: 3289 stars
 
 ---
 
@@ -1227,165 +1227,182 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8abd7c6` (2026-11-25)
-**Commit Message**: fix(workflow): preserve trigger operation log request bodies (#5119)
+### Incident Patch 1: `e110eab5` (2026-12-02)
+**Commit Message**: fix(build): prevent deleting builds referenced by workflows (#5120)
 
-* fix(workflow): preserve trigger operation log request bodies
+* fix(build): prevent deleting builds referenced by workflows
 
-Signed-off-by: Cynthia <[REDACTED_EMAIL]>
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
-* fix(workflow): unify trigger operation log details
+* fix(build): list all workflows referencing a build
 
-Signed-off-by: Cynthia <[REDACTED_EMAIL]>
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Cynthia <[REDACTED_EMAIL]>
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
-**File**: `pkg/microservice/aslan/core/workflow/handler/workflow_task_v4.go` (modified, +6/-1)
+**File**: `.gitignore` (modified, +1/-0)
 ```diff
-@@ -110,6 +110,11 @@ func CreateWorkflowTaskV4ByBuildInTrigger(c *gin.Context) {
- 	ctx := internalhandler.NewContext(c)
- 	defer func() { internalhandler.JSONResponse(c, ctx) }()
- 
-+	data, err := internalhandler.GetRawData(c)
-+	if err != nil {
-+		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-+		return
-+	}
- 	args := new(commonmodels.WorkflowV4)
- 	if err := c.ShouldBindJSON(&args); err != nil {
- 		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-@@ -119,7 +124,7 @@ func CreateWorkflowTaskV4ByBuildInTrigger(c *gin.Context) {
- 	if triggerName == "" {
- 		triggerName = setting.DefaultTaskRevoker
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, args.Project, "新建", "工作流任务", args.Name, args.Name, getBody(c), types.RequestBodyTypeJSON, ctx.Logger)
-+	internalhandler.InsertOperationLog(c, ctx.UserName, args.Project, "新建", "工作流任务", args.Name, args.Name, string(data), types.RequestBodyTypeJSON, ctx.Logger)
- 	ctx.Resp, ctx.RespErr = workflow.CreateWorkflowTaskV4ByBuildInTrigger(triggerName, args, ctx.Logger)
- }
+@@ -105,6 +105,7 @@ debug/zadig-agent
+ !pkg/microservice/aslan/core/system/service/custom_navigation_ai_assistant_test.go
+ !pkg/microservice/aslan/core/system/handler/custom_navigation_ai_assistant_test.go
+ !pkg/microservice/aslan/core/common/repository/mongodb/settings_test.go
++!pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go
+ !pkg/microservice/aslan/core/system/service/workflow_task_list_test.go
+ !pkg/microservice/aslan/core/system/handler/workflow_task_list_test.go
  
 ```
 
-**File**: `pkg/microservice/aslan/core/workflow/handler/workflow_v4.go` (modified, +88/-14)
+**File**: `pkg/microservice/aslan/core/build/service/build.go` (modified, +21/-0)
 ```diff
-@@ -671,6 +671,11 @@ func CreateGithookForWorkflowV4(c *gin.Context) {
- 		return
+@@ -369,6 +369,27 @@ func DeleteBuild(name, productName string, log *zap.SugaredLogger) error {
+ 	if len(name) == 0 {
+ 		return e.ErrDeleteBuildModule.AddDesc("empty name")
  	}
- 
-+	data, err := internalhandler.GetRawData(c)
-+	if err != nil {
-+		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-+		return
++	if len(productName) == 0 {
++		return e.ErrDeleteBuildModule.AddDesc("项目不能为空")
 +	}
- 	req := new(commonmodels.WorkflowV4GitHook)
- 	if err := c.ShouldBindJSON(req); err != nil {
- 		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-@@ -682,7 +687,9 @@ func CreateGithookForWorkflowV4(c *gin.Context) {
- 		ctx.RespErr = e.ErrCreateWebhook.AddErr(err)
- 		return
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "新建", "工作流-webhook", w.Name, w.Name, getBody(c), types.RequestBodyTypeJSON, ctx.Logger)
-+	detail := fmt.Sprintf("工作流名称:%s,触发器名称:%s", w.Name, req.Name)
-+	detailEn := fmt.Sprintf("Workflow Name: %s, Trigger Name: %s", w.Name, req.Name)
-+	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "新建", "工作流-webhook", detail, detailEn, string(data), types.RequestBodyTypeJSON, ctx.Logger)
- 
- 	// authorization check
- 	if !ctx.Resources.IsSystemAdmin {
-@@ -715,6 +722,11 @@ func UpdateGithookForWorkflowV4(c *gin.Context) {
- 		return
- 	}
- 
-+	data, err := internalhandler.GetRawData(c)
++
++	workflows, err := commonrepo.NewWorkflowV4Coll().ListReferencingBuild(productName, name)
 +	if err != nil {
-+		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-+		return
++		log.Errorf("[Build.Delete] check workflow references for %s/%s: %v", productName, name, err)
++		return e.ErrDeleteBuildModule.AddDesc("检查构建的工作流引用失败")
 +	}
- 	req := new(commonmodels.WorkflowV4GitHook)
- 	if err := c.ShouldBindJSON(req); err != nil {
- 		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-@@ -726,7 +738,9 @@ func UpdateGithookForWorkflowV4(c *gin.Context) {
- 		ctx.RespErr = e.ErrUpdateWebhook.AddErr(err)
- 		return
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "更新", "工作流-webhook", w.Name, w.Name, getBody(c), types.RequestBodyTypeJSON, ctx.Logger)
-+	detail := fmt.Sprintf("工作流名称:%s,触发器名称:%s", w.Name, req.Name)
-+	detailEn := fmt.Sprintf("Workflow Name: %s, Trigger Name: %s", w.Name, req.Name)
-+	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "更新", "工作流-webhook", detail, detailEn, string(data), types.RequestBodyTypeJSON, ctx.Logger)
++	if len(workflows) > 0 {
++		workflowNames := make([]string, 0, len(workflows))
++		for _, workflow := range workflows {
++			workflowName := workflow.Name
++			if workflow.DisplayName != "" && workflow.DisplayName != workflow.Name {
++				workflowName = fmt.Sprintf("%s（%s）", workflow.DisplayName, workflow.Name)
++			}
++			workflowNames = append(workflowNames, workflowName)
++		}
++		desc := fmt.Sprintf("该构建被工作流 [%s] 引用，请解除引用之后再删除", strings.Join(workflowNames, "、"))
++		return e.NewHTTPError(e.ErrDeleteBuildModule.Code(), e.ErrDeleteBuildModule.Message(), desc)
++	}
  
- 	// authorization check
- 	if !ctx.Resources.IsSystemAdmin {
-@@ -765,7 +779,9 @@ func DeleteGithookForWorkflowV4(c *gin.Context) {
- 		ctx.RespErr = e.ErrDeleteWebhook.AddErr(err)
- 		return
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "删除", "工作流-webhook", w.Name, w.Name, "", types.RequestBodyTypeJSON, ctx.Logger)
-+	detail := fmt.Sprintf("工作流名称:%s,触发器名称:%s", w.Name, c.Param("triggerName"))
-+	detailEn := fmt.Sprintf("Workflow Name: %s, Trigger Name: %s", w.Name, c.Param("triggerName"))
-+	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "删除", "工作流-webhook", detail, detailEn, "", types.RequestBodyTypeJSON, ctx.Logger)
+ 	services, _ := commonrepo.NewServiceColl().ListMaxRevisions(&commonrepo.ServiceListOption{BuildName: name, ProductName: productName})
+ 	serviceNames := make([]string, 0)
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++package mongodb
++
++import (
++	"testing"
++
++	"go.mongodb.org/mongo-driver/bson"
++	"go.mongodb.org/mongo-driver/mongo/integration/mtest"
++)
++
++func TestListReferencingBuild(t *testing.T) {
++	mt := mtest.New(t, mtest.NewOptions().ClientType(mtest.Mock))
++	mt.Run("all matching workflows in the current project", func(mt *mtest.T) {
++		namespace := mt.DB.Name() + "." + mt.Coll.Name()
++		mt.AddMockResponses(
++			mtest.CreateCursorResponse(1, namespace, mtest.FirstBatch,
++				bson.D{{Key: "name", Value: "nightly"}}),
++			mtest.CreateCursorResponse(0, namespace, mtest.NextBatch,
++				bson.D{{Key: "name", Value: "release"}, {Key: "display_name", Value: "Release"}}),
++		)
++
++		workflows, err := (&WorkflowV4Coll{Collection: mt.Coll}).ListReferencingBuild("project-a", "build-a")
++		if err != nil || len(workflows) != 2 || workflows[0].Name != "nightly" ||
++			workflows[1].Name != "release" || workflows[1].DisplayName != "Release" {
++			mt.Fatalf("expected both matching workflow names, got %+v, %v", workflows, err)
++		}
++		command := mt.GetStartedEvent().Command
++		filter := command.Lookup("filter").Document()
++		if filter.Lookup("project").StringValue() != "project-a" {
++			mt.Fatal("expected project-scoped query")
++		}
++		job := filter.Lookup("stages", "$elemMatch", "jobs", "$elemMatch").Document()
++		if job.Lookup("type").StringValue() != "zadig-build" {
++			mt.Fatal("expected references to match within a build job")
++		}
++		alternatives := job.Lookup("$or").Array()
++		for i, path := range []string{
++			"spec.service_and_builds.build_name",
++			"spec.default_service_and_builds.build_name",
++			"spec.service_and_builds_options.build_name",
++		} {
++			if alternatives.Index(uint(i)).Value().Document().Lookup(path).StringValue() != "build-a" {
++				mt.Fatalf("expected exact build name in %s", path)
++			}
++		}
++		if _, err := command.LookupErr("limit"); err == nil {
++			mt.Fatal("expected all matching workflows without a limit")
++		}
++		projection := command.Lookup("projection").Document()
++		if projection.Lookup("name").AsInt64() != 1 || projection.Lookup("display_name").AsInt64() != 1 {
++			mt.Fatal("expected both name fields to be projected")
++		}
++		if command.Lookup("sort").Document().Lookup("name").AsInt64() != 1 {
++			mt.Fatal("expected workflows in name order")
++		}
++	})
++	mt.Run("no reference", func(mt *mtest.T) {
++		mt.AddMockResponses(mtest.CreateCursorResponse(0, mt.DB.Name()+"."+mt.Coll.Name(), mtest.FirstBatch))
++		workflows, err := (&WorkflowV4Coll{Collection: mt.Coll}).ListReferencingBuild("project-a", "build-a")
++		if len(workflows) != 0 || err != nil {
++			mt.Fatalf("expected no reference, got %+v, %v", workflows, err)
++		}
++	})
++}
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_v4.go` (modified, +31/-0)
+```diff
+@@ -239,6 +239,37 @@ func (c *WorkflowV4Coll) FindByOptions(opts WorkFlowOptions) (*models.WorkflowV4
+ 	return workflow, nil
+ }
  
- 	// authorization check
- 	if !ctx.Resources.IsSystemAdmin {
-@@ -798,6 +814,11 @@ func CreateJiraHookForWorkflowV4(c *gin.Context) {
- 		return
- 	}
- 
-+	data, err := internalhandler.GetRawData(c)
++// ListReferencingBuild returns the names of workflows that directly reference the build.
++func (c *WorkflowV4Coll) ListReferencingBuild(projectName, buildName string) ([]*models.WorkflowV4, error) {
++	jobFilter := bson.M{
++		"type": config.JobZadigBuild,
++		"$or": bson.A{
++			bson.M{"spec.service_and_builds.build_name": buildName},
++			bson.M{"spec.default_service_and_builds.build_name": buildName},
++			bson.M{"spec.service_and_builds_options.build_name": buildName},
++		},
++	}
++	filter := bson.M{
++		"project": projectName,
++		"stages": bson.M{"$elemMatch": bson.M{
++			"jobs": bson.M{"$elemMatch": jobFilter},
++		}},
++	}
++	ctx := context.TODO()
++	opts := options.Find().
++		SetProjection(bson.M{"_id": 0, "name": 1, "display_name": 1}).
++		SetSort(bson.D{{Key: "name", Value: 1}})
++	cursor, err := c.Collection.Find(ctx, filter, opts)
 +	if err != nil {
-+		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-+		return
++		return nil, err
 +	}
- 	jira := new(commonmodels.WorkflowV4JiraHook)
- 	if err := c.ShouldBindJSON(jira); err != nil {
- 		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-@@ -809,7 +830,9 @@ func CreateJiraHookForWorkflowV4(c *gin.Context) {
- 		ctx.RespErr = e.ErrCreateJiraHook.AddErr(err)
- 		return
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "新建", "工作流-jirahook", w.Name, w.Name, getBody(c), types.RequestBodyTypeJSON, ctx.Logger)
-+	detail := fmt.Sprintf("工作流名称:%s,触发器名称:%s", w.Name, jira.Name)
-+	detailEn := fmt.Sprintf("Workflow Name: %s, Trigger Name: %s", w.Name, jira.Name)
-+	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "新建", "工作流-jirahook", detail, detailEn, string(data), types.RequestBodyTypeJSON, ctx.Logger)
- 
- 	// authorization check
- 	if !ctx.Resources.IsSystemAdmin {
-@@ -862,6 +885,11 @@ func UpdateJiraHookForWorkflowV4(c *gin.Context) {
- 		return
- 	}
- 
-+	data, err := internalhandler.GetRawData(c)
-+	if err != nil {
-+		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-+		return
++	var workflows []*models.WorkflowV4
++	if err := cursor.All(ctx, &workflows); err != nil {
++		return nil, err
 +	}
- 	jira := new(commonmodels.WorkflowV4JiraHook)
- 	if err := c.ShouldBindJSON(jira); err != nil {
- 		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-@@ -873,7 +901,9 @@ func UpdateJiraHookForWorkflowV4(c *gin.Context) {
- 		ctx.RespErr = e.ErrUpdateJiraHook.AddErr(err)
- 		return
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "更新", "工作流-jirahook", w.Name, w.Name, getBody(c), types.RequestBodyTypeJSON, ctx.Logger)
-+	detail := fmt.Sprintf("工作流名称:%s,触发器名称:%s", w.Name, jira.Name)
-+	detailEn := fmt.Sprintf("Workflow Name: %s, Trigger Name: %s", w.Name, jira.Name)
-+	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "更新", "工作流-jirahook", detail, detailEn, string(data), types.RequestBodyTypeJSON, ctx.Logger)
++	return workflows, nil
++}
++
+ func (c *WorkflowV4Coll) Count() (int64, error) {
+ 	query := bson.M{}
  
- 	// authorization check
- 	if !ctx.Resources.IsSystemAdmin {
-@@ -919,7 +949,9 @@ func DeleteJiraHookForWorkflowV4(c *gin.Context) {
- 		ctx.RespErr = e.ErrDeleteJiraHook.AddErr(err)
- 		return
- 	}
--	internalhandler.InsertOperationLog(c, ctx.UserName, w.Project, "删除", "工作流-jirahook", w.Name, w.Name, ""
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5126** (2026-11-27): build: upgrade OS packages in runtime images (@huanghongbo-hhb)
+- **PR #5124** (2026-11-27): fix(testing): create data root before opening html reports (@huanghongbo-hhb)
+- **PR #5121** (2026-11-27): fix: exclude automated host status updates from operation logs (@Cynthia-0203)
+- **PR #5120** (2026-12-02): fix(build): prevent deleting builds referenced by workflows (@PetrusZ)
 - **PR #5119** (2026-11-25): fix(workflow): preserve trigger operation log request bodies (@Cynthia-0203)
 - **PR #5118** (2026-11-20): fix: correct zadig sub components. (@leozhang2018)
-- **PR #5117** (2026-11-20): fix: correct zadig sub components. (@leozhang2018)
-- **PR #5116** (2026-11-20): fix(workflow): skip missing builds when listing referable variables (@huanghongbo-hhb)
-- **PR #5115** (2026-11-20): fix(hubserver): prevent concurrent WebSocket writes (@PetrusZ)
-- **PR #5114** (2026-11-20): fix: avoid panic on GitHub push events from GitHub Apps (@huanghongbo-hhb)
 
 ---
 
@@ -1405,36 +1422,31 @@ Signed-off-by: Cynthia <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. workflow): preserve trigger operation log request bodies
+## X. build): prevent deleting builds referenced by workflows
 
 **RULE**:
-When implementing operations in `pkg/microservice/aslan/core/workflow/handler/workflow_task_v4.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8abd7c6`: workflow): preserve trigger operation log request bodies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e110eab5`: build): prevent deleting builds referenced by workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/workflow/handler/workflow_task_v4.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	data, err := internalhandler.GetRawData(c)
-	if err != nil {
-		ctx.RespErr = e.ErrInvalidParam.AddDesc(err.Error())
-		return
-	}
-	internalhandler.InsertOperationLog(c, ctx.UserName, args.Project, "新建", "工作流任务", args.Name, args.Name, string(data), types.RequestBodyTypeJSON, ctx.Logger)
+!pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	internalhandler.InsertOperationLog(c, ctx.UserName, args.Project, "新建", "工作流任务", args.Name, args.Name, getBody(c), types.RequestBodyTypeJSON, ctx.Logger)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8abd7c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e110eab5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

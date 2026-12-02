@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source**: github ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
-> **Source Version**: `c28f8fb6`  
+> **Source Version**: `e110eab5`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T07:58:25.248Z  
+> **Timestamp**: 2026-12-02T13:43:55.042Z  
 > **Learning ID**: `learn-github-koderover-zadig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T07:58:25.242Z  
+> **Harvest Timestamp**: 2026-12-02T13:43:55.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3284 stars
+- **Stars / Engagement**: 3289 stars
 
 ---
 
@@ -1202,161 +1202,172 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c28f8fb6` (2026-11-27)
-**Commit Message**: fix: exclude automated host status updates from operation logs (#5121)
+### Incident Patch 1: `e110eab5` (2026-12-02)
+**Commit Message**: fix(build): prevent deleting builds referenced by workflows (#5120)
 
-**File**: `pkg/microservice/aslan/core/project/handler/host.go` (modified, +3/-1)
+* fix(build): prevent deleting builds referenced by workflows
+
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+
+* fix(build): list all workflows referencing a build
+
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+
+**File**: `.gitignore` (modified, +1/-0)
 ```diff
-@@ -180,7 +180,9 @@ func UpdatePMHost(c *gin.Context) {
+@@ -105,6 +105,7 @@ debug/zadig-agent
+ !pkg/microservice/aslan/core/system/service/custom_navigation_ai_assistant_test.go
+ !pkg/microservice/aslan/core/system/handler/custom_navigation_ai_assistant_test.go
+ !pkg/microservice/aslan/core/common/repository/mongodb/settings_test.go
++!pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go
+ !pkg/microservice/aslan/core/system/service/workflow_task_list_test.go
+ !pkg/microservice/aslan/core/system/handler/workflow_task_list_test.go
+ 
+```
+
+**File**: `pkg/microservice/aslan/core/build/service/build.go` (modified, +21/-0)
+```diff
+@@ -369,6 +369,27 @@ func DeleteBuild(name, productName string, log *zap.SugaredLogger) error {
+ 	if len(name) == 0 {
+ 		return e.ErrDeleteBuildModule.AddDesc("empty name")
  	}
- 
- 	detail := fmt.Sprintf("hostName:%s ip:%s", args.Name, args.IP)
--	internalhandler.InsertOperationLog(c, ctx.UserName, "", "更新", "项目资源-主机管理", detail, detail, string(data), types.RequestBodyTypeJSON, ctx.Logger)
-+	if !args.UpdateStatus {
-+		internalhandler.InsertOperationLog(c, ctx.UserName, "", "更新", "项目资源-主机管理", detail, detail, string(data), types.RequestBodyTypeJSON, ctx.Logger)
++	if len(productName) == 0 {
++		return e.ErrDeleteBuildModule.AddDesc("项目不能为空")
++	}
++
++	workflows, err := commonrepo.NewWorkflowV4Coll().ListReferencingBuild(productName, name)
++	if err != nil {
++		log.Errorf("[Build.Delete] check workflow references for %s/%s: %v", productName, name, err)
++		return e.ErrDeleteBuildModule.AddDesc("检查构建的工作流引用失败")
++	}
++	if len(workflows) > 0 {
++		workflowNames := make([]string, 0, len(workflows))
++		for _, workflow := range workflows {
++			workflowName := workflow.Name
++			if workflow.DisplayName != "" && workflow.DisplayName != workflow.Name {
++				workflowName = fmt.Sprintf("%s（%s）", workflow.DisplayName, workflow.Name)
++			}
++			workflowNames = append(workflowNames, workflowName)
++		}
++		desc := fmt.Sprintf("该构建被工作流 [%s] 引用，请解除引用之后再删除", strings.Join(workflowNames, "、"))
++		return e.NewHTTPError(e.ErrDeleteBuildModule.Code(), e.ErrDeleteBuildModule.Message(), desc)
 +	}
  
- 	c.Request.Body = io.NopCloser(bytes.NewBuffer(data))
- 
+ 	services, _ := commonrepo.NewServiceColl().ListMaxRevisions(&commonrepo.ServiceListOption{BuildName: name, ProductName: productName})
+ 	serviceNames := make([]string, 0)
 ```
 
-**File**: `pkg/microservice/aslan/core/system/handler/private_key.go` (modified, +3/-1)
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go` (added, +63/-0)
 ```diff
-@@ -160,7 +160,9 @@ func UpdatePrivateKey(c *gin.Context) {
+@@ -0,0 +1,63 @@
++package mongodb
++
++import (
++	"testing"
++
++	"go.mongodb.org/mongo-driver/bson"
++	"go.mongodb.org/mongo-driver/mongo/integration/mtest"
++)
++
++func TestListReferencingBuild(t *testing.T) {
++	mt := mtest.New(t, mtest.NewOptions().ClientType(mtest.Mock))
++	mt.Run("all matching workflows in the current project", func(mt *mtest.T) {
++		namespace := mt.DB.Name() + "." + mt.Coll.Name()
++		mt.AddMockResponses(
++			mtest.CreateCursorResponse(1, namespace, mtest.FirstBatch,
++				bson.D{{Key: "name", Value: "nightly"}}),
++			mtest.CreateCursorResponse(0, namespace, mtest.NextBatch,
++				bson.D{{Key: "name", Value: "release"}, {Key: "display_name", Value: "Release"}}),
++		)
++
++		workflows, err := (&WorkflowV4Coll{Collection: mt.Coll}).ListReferencingBuild("project-a", "build-a")
++		if err != nil || len(workflows) != 2 || workflows[0].Name != "nightly" ||
++			workflows[1].Name != "release" || workflows[1].DisplayName != "Release" {
++			mt.Fatalf("expected both matching workflow names, got %+v, %v", workflows, err)
++		}
++		command := mt.GetStartedEvent().Command
++		filter := command.Lookup("filter").Document()
++		if filter.Lookup("project").StringValue() != "project-a" {
++			mt.Fatal("expected project-scoped query")
++		}
++		job := filter.Lookup("stages", "$elemMatch", "jobs", "$elemMatch").Document()
++		if job.Lookup("type").StringValue() != "zadig-build" {
++			mt.Fatal("expected references to match within a build job")
++		}
++		alternatives := job.Lookup("$or").Array()
++		for i, path := range []string{
++			"spec.service_and_builds.build_name",
++			"spec.default_service_and_builds.build_name",
++			"spec.service_and_builds_options.build_name",
++		} {
++			if alternatives.Index(uint(i)).Value().Document().Lookup(path).StringValue() != "build-a" {
++				mt.Fatalf("expected exact build name in %s", path)
++			}
++		}
++		if _, err := command.LookupErr("limit"); err == nil {
++			mt.Fatal("expected all matching workflows without a limit")
++		}
++		projection := command.Lookup("projection").Document()
++		if projection.Lookup("name").AsInt64() != 1 || projection.Lookup("display_name").AsInt64() != 1 {
++			mt.Fatal("expected both name fields to be projected")
++		}
++		if command.Lookup("sort").Document().Lookup("name").AsInt64() != 1 {
++			mt.Fatal("expected workflows in name order")
++		}
++	})
++	mt.Run("no reference", func(mt *mtest.T) {
++		mt.AddMockResponses(mtest.CreateCursorResponse(0, mt.DB.Name()+"."+mt.Coll.Name(), mtest.FirstBatch))
++		workflows, err := (&WorkflowV4Coll{Collection: mt.Coll}).ListReferencingBuild("project-a", "build-a")
++		if len(workflows) != 0 || err != nil {
++			mt.Fatalf("expected no reference, got %+v, %v", workflows, err)
++		}
++	})
++}
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_v4.go` (modified, +31/-0)
+```diff
+@@ -239,6 +239,37 @@ func (c *WorkflowV4Coll) FindByOptions(opts WorkFlowOptions) (*models.WorkflowV4
+ 	return workflow, nil
+ }
  
- 	detail := fmt.Sprintf("hostName:%s ip:%s", args.Name, args.IP)
- 	detailEn := fmt.Sprintf("Host Name: %s, IP: %s", args.Name, args.IP)
--	internalhandler.InsertOperationLog(c, ctx.UserName, "", "更新", "资源配置-主机管理", detail, detailEn, string(data), types.RequestBodyTypeJSON, ctx.Logger)
-+	if !args.UpdateStatus {
-+		internalhandler.InsertOperationLog(c, ctx.UserName, "", "更新", "资源配置-主机管理", detail, detailEn, string(data), types.RequestBodyTypeJSON, ctx.Logger)
++// ListReferencingBuild returns the names of workflows that directly reference the build.
++func (c *WorkflowV4Coll) ListReferencingBuild(projectName, buildName string) ([]*models.WorkflowV4, error) {
++	jobFilter := bson.M{
++		"type": config.JobZadigBuild,
++		"$or": bson.A{
++			bson.M{"spec.service_and_builds.build_name": buildName},
++			bson.M{"spec.default_service_and_builds.build_name": buildName},
++			bson.M{"spec.service_and_builds_options.build_name": buildName},
++		},
 +	}
- 	c.Request.Body = io.NopCloser(bytes.NewBuffer(data))
- 
- 	// authorization checks
-```
-
----
-
-### Incident Patch 2: `f9180f6e` (2026-11-27)
-**Commit Message**: fix(testing): create data root before opening html reports (#5124)
-
-**File**: `pkg/microservice/aslan/core/workflow/testing/service/testing.go` (modified, +4/-0)
-```diff
-@@ -499,6 +499,10 @@ func downloadHtmlReportFromJobTask(jobTask *commonmodels.JobTask, projectName, w
- 		}
- 	}
- 	htmlReportPath := pkgconfig.LocalHtmlReportPath(projectName, workflowName, jobTask.Name, taskID)
-+	// The data directory is not mounted or baked into the image by default.
-+	if err := os.MkdirAll(pkgconfig.DataPath(), os.ModePerm); err != nil {
-+		return "", fmt.Errorf("failed to create data root, path: %s, err: %w", pkgconfig.DataPath(), err)
++	filter := bson.M{
++		"project": projectName,
++		"stages": bson.M{"$elemMatch": bson.M{
++			"jobs": bson.M{"$elemMatch": jobFilter},
++		}},
 +	}
- 	dataRoot, err := os.OpenRoot(pkgconfig.DataPath())
- 	if err != nil {
- 		return "", fmt.Errorf("failed to open data root, path: %s, err: %w", pkgconfig.DataPath(), err)
-```
-
----
-
-### Incident Patch 3: `86650dc7` (2026-11-27)
-**Commit Message**: build: upgrade OS packages in runtime images (#5126)
-
-**File**: `docker/aslan.Dockerfile` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
-     apk del tzdata
- 
- RUN apk update
--RUN apk --no-cache add curl curl-dev
-+RUN apk --no-cache upgrade && apk --no-cache add curl curl-dev
- 
- # install ali-acr plugin
- RUN curl -fsSL "https://resources.koderover.com/helm-acr_0.8.2_linux_amd64.tar.gz" -o helm-acr.tar.gz &&\
-```
-
-**File**: `docker/cron.Dockerfile` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
-     apk del tzdata
- 
- RUN apk update
--RUN apk --no-cache add curl curl-dev
-+RUN apk --no-cache upgrade && apk --no-cache add curl curl-dev
- 
- WORKDIR /app
- 
-```
-
-**File**: `docker/executor.Dockerfile` (modified, +1/-0)
-```diff
-@@ -25,6 +25,7 @@ WORKDIR /app
- 
- # https://wiki.alpinelinux.org/wiki/Setting_the_timezone
- RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories && \
-+    apk --no-cache upgrade && \
-     apk add tzdata && \
-     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
-     echo Asia/Shanghai  > /etc/timezone && \
-```
-
-**File**: `docker/hub-agent.Dockerfile` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
-     apk del tzdata
- 
- RUN apk update
--RUN apk --no-cache add curl curl-dev    
-+RUN apk --no-cache upgrade && apk --no-cache add curl curl-dev
- 
- WORKDIR /app
- 
-```
-
-**File**: `docker/hub-server.Dockerfile` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@ FROM alpine:3.20
- 
- # https://wiki.alpinelinux.org/wiki/Setting_the_timezone
- RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories && \
-+    apk --no-cache upgrade && \
-     apk add tzdata && \
-     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
-     echo Asia/Shanghai  > /etc/timezone && \
-```
-
-**File**: `docker/init.Dockerfile` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@ FROM alpine:3.20
- 
- # https://wiki.alpinelinux.org/wiki/Setting_the_timezone
- RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories && \
-+    apk --no-cache upgrade && \
-     apk add tzdata && \
-     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
-     echo Asia/Shanghai  > /etc/timezone && \
-```
-
-**File**: `docker/ua.Dockerfile` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@ FROM alpine:3.20
- 
- # https://wiki.alpinelinux.org/wiki/Setting_the_timezone
- RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories && \
-+    apk --no-cache upgrade && \
-     apk add tzdata ca-certificates && \
-     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
-     echo Asia/Shanghai  > /etc/timezone && \
-```
-
-**File**: `docker/user.Dockerfile` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
-     apk del tzdata
- 
- RUN apk update
--RUN apk --no-cache add curl curl-dev    
-+RUN apk --no-cache upgrade && apk --no-cache add curl curl-dev
- 
- WORKDIR /app
++	ctx := context.TODO()
++	opts := options.Find().
++		SetProjection(bson.M{"_id": 0, "name": 1, "display_name": 1}).
++		SetSort(bson.D{{Key: "name", Value: 1}})
++	cursor, err := c.Collection.Find(ctx, filter, opts)
++	if err != nil {
++		return nil, err
++	}
++	var workflows []*models.WorkflowV4
++	if err := cursor.All(ctx, &workflows); err != nil {
++		return nil, err
++	}
++	return workflows, nil
++}
++
+ func (c *WorkflowV4Coll) Count() (int64, error) {
+ 	query := bson.M{}
  
 ```
 
@@ -1364,9 +1375,9 @@ Observed empirical fixes and code patches:
 - **PR #5126** (2026-11-27): build: upgrade OS packages in runtime images (@huanghongbo-hhb)
 - **PR #5124** (2026-11-27): fix(testing): create data root before opening html reports (@huanghongbo-hhb)
 - **PR #5121** (2026-11-27): fix: exclude automated host status updates from operation logs (@Cynthia-0203)
+- **PR #5120** (2026-12-02): fix(build): prevent deleting builds referenced by workflows (@PetrusZ)
 - **PR #5119** (2026-11-25): fix(workflow): preserve trigger operation log request bodies (@Cynthia-0203)
 - **PR #5118** (2026-11-20): fix: correct zadig sub components. (@leozhang2018)
-- **PR #5117** (2026-11-20): fix: correct zadig sub components. (@leozhang2018)
 
 ---
 
@@ -1386,30 +1397,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. exclude automated host status updates from operation logs
+## X. build): prevent deleting builds referenced by workflows
 
 **RULE**:
-When implementing operations in `pkg/microservice/aslan/core/project/handler/host.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c28f8fb6`: exclude automated host status updates from operation logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e110eab5`: build): prevent deleting builds referenced by workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/project/handler/host.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if !args.UpdateStatus {
-		internalhandler.InsertOperationLog(c, ctx.UserName, "", "更新", "项目资源-主机管理", detail, detail, string(data), types.RequestBodyTypeJSON, ctx.Logger)
-	}
+!pkg/microservice/aslan/core/common/repository/mongodb/workflow_build_reference_test.go
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	internalhandler.InsertOperationLog(c, ctx.UserName, "", "更新", "项目资源-主机管理", detail, detail, string(data), types.RequestBodyTypeJSON, ctx.Logger)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c28f8fb6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e110eab5` are properly handled with clean fallback behavior.

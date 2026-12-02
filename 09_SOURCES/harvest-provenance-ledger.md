@@ -15412,3 +15412,5 @@ Every entry in this ledger must capture:
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `6e984161` | Multi-dimensional audit evidence | 2026-12-02T13:24:22.325Z |
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `5073afec` | Multi-dimensional audit evidence | 2026-12-02T13:24:28.554Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `e576a024` | Multi-dimensional audit evidence | 2026-12-02T13:34:21.556Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `70245274` | Multi-dimensional audit evidence | 2026-12-02T13:43:48.915Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `e110eab5` | Multi-dimensional audit evidence | 2026-12-02T13:43:56.419Z |
