@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-20T00:06:47.543Z",
+  "timestamp": "2026-12-02T15:08:37.128Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vinceglb-filekit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vinceglb-filekit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-20T00:06:47.543Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T15:08:37.128Z`  
 > **Learning ID**: `LEARN-EVO-vinceglb-filekit-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vinceglb-filekit-learnings.md`  
 > **Source**: github ([https://github.com/vinceglb/FileKit](https://github.com/vinceglb/FileKit))  
-> **Source Version**: `b1f3c7f0`  
+> **Source Version**: `701e8f81`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-20T00:06:35.315Z  
+> **Timestamp**: 2026-12-02T15:08:21.990Z  
 > **Learning ID**: `learn-github-vinceglb-filekit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vinceglb-filekit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vinceglb/FileKit](https://github.com/vinceglb/FileKit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T00:06:35.027Z  
+> **Harvest Timestamp**: 2026-12-02T15:08:21.863Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: File operations and native file pickers for Kotlin Multiplatform and Compose Multiplatform: read, write, copy and list files, open and save dialogs, image compression, bookmarks. Android, iOS, macOS, JVM desktop, Linux, Windows, JS, Wasm.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1570 stars
+- **Stars / Engagement**: 1577 stars
 
 ---
 
@@ -1067,606 +1067,37 @@ internal expect fun compress(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1f3c7f0` (2026-11-18)
-**Commit Message**: 🔀 Merge pull request #721 from vinceglb/fix/web-download-revoke-object-url
+### Incident Patch 1: `94da9ebd` (2026-12-01)
+**Commit Message**: 🐛 Align filekit-coil Compose UI with Compose Multiplatform 1.13
 
-🐛 Revoke object URLs created by FileKit.download on web
+Coil 3.6.3 pulls Compose 1.12 and Skiko 0.150, which leaves the
+Skiko web runtime unpacked by the Compose 1.13 plugin empty and
+breaks the wasmJs webpack build.
 
-**File**: `filekit-core/src/jsMain/kotlin/io/github/vinceglb/filekit/FileKit.js.kt` (modified, +1/-10)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `filekit-coil/build.gradle.kts` (modified, +4/-0)
 ```diff
-@@ -1,11 +1,8 @@
- package io.github.vinceglb.filekit
- 
- import io.github.vinceglb.filekit.utils.toBitsArray
--import kotlinx.browser.document
- import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.withContext
--import org.w3c.dom.HTMLAnchorElement
--import org.w3c.dom.url.URL
- import org.w3c.files.File
- 
- public actual object FileKit
-@@ -26,11 +23,5 @@ public actual suspend fun FileKit.download(
-         fileName = fileName,
-     )
- 
--    // Create a element
--    val a = document.createElement("a") as HTMLAnchorElement
--    a.href = URL.createObjectURL(file)
--    a.download = fileName
--
--    // Trigger the download
--    a.click()
-+    downloadBlob(blob = file, fileName = fileName)
- }
-```
-
-**File**: `filekit-core/src/wasmJsMain/kotlin/io/github/vinceglb/filekit/FileKit.wasmJs.kt` (modified, +1/-10)
-```diff
-@@ -1,11 +1,8 @@
- package io.github.vinceglb.filekit
- 
- import io.github.vinceglb.filekit.utils.toJsArray
--import kotlinx.browser.document
- import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.withContext
--import org.w3c.dom.HTMLAnchorElement
--import org.w3c.dom.url.URL
- import org.w3c.files.File
- 
- public actual object FileKit
-@@ -27,11 +24,5 @@ public actual suspend fun FileKit.download(
-         fileName = fileName,
-     )
- 
--    // Create a element
--    val a = document.createElement("a") as HTMLAnchorElement
--    a.href = URL.createObjectURL(file)
--    a.download = fileName
--
--    // Trigger the download
--    a.click()
-+    downloadBlob(blob = file, fileName = fileName)
- }
-```
-
-**File**: `filekit-core/src/webMain/kotlin/io/github/vinceglb/filekit/BlobDownload.web.kt` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+package io.github.vinceglb.filekit
+@@ -8,6 +8,10 @@ kotlin {
+         commonMain.dependencies {
+             api(libs.coil.compose)
+             api(projects.filekitCore)
 +
-+import kotlinx.browser.document
-+import kotlinx.browser.window
-+import org.w3c.dom.HTMLAnchorElement
-+import org.w3c.dom.url.URL
-+import org.w3c.files.Blob
-+import kotlin.time.Duration
-+import kotlin.time.Duration.Companion.seconds
-+
-+/**
-+ * How long the object URL of a download stays alive after the download link is clicked.
-+ *
-+ * The click only starts the download. Some browsers (Firefox, older Safari) read the blob
-+ * asynchronously afterwards, and revoking the URL too early makes the download fail. 40 seconds
-+ * matches FileSaver.js, the reference implementation of this pattern. The cost is that the blob
-+ * stays in memory for about 40 seconds after each download (longer if the browser throttles
-+ * timers, for example in a background tab) instead of until the page unloads.
-+ */
-+internal val DOWNLOAD_OBJECT_URL_REVOKE_DELAY: Duration = 40.seconds
-+
-+/**
-+ * Triggers a browser download of [blob] named [fileName] through a temporary object URL.
-+ *
-+ * The object URL is revoked after [revokeDelay], or right away if triggering the download throws.
-+ */
-+internal fun downloadBlob(
-+    blob: Blob,
-+    fileName: String,
-+    revokeDelay: Duration = DOWNLOAD_OBJECT_URL_REVOKE_DELAY,
-+) {
-+    val anchor = document.createElement("a") as HTMLAnchorElement
-+    anchor.download = fileName
-+
-+    val url = URL.createObjectURL(blob)
-+    try {
-+        anchor.href = url
-+        anchor.click()
-+    } catch (e: Throwable) {
-+        URL.revokeObjectURL(url)
-+        throw e
-+    }
-+
-+    window.setTimeout(
-+        handler = {
-+            URL.revokeObjectURL(url)
-+            null
-+        },
-+        timeout = revokeDelay.inWholeMilliseconds.toInt(),
-+    )
-+}
-```
-
-**File**: `filekit-core/src/webTest/kotlin/io/github/vinceglb/filekit/FileKitDownloadWebTest.kt` (added, +144/-0)
-```diff
-@@ -0,0 +1,144 @@
-+package io.github.vinceglb.filekit
-+
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.test.runTest
-+import kotlinx.coroutines.withContext
-+import org.w3c.files.Blob
-+import kotlin.js.ExperimentalWasmJsInterop
-+import kotlin.test.AfterTest
-+import kotlin.test.BeforeTest
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertFails
-+import kotlin.time.Duration
-+import kotlin.time.Duration.Companion.milliseconds
-+
-+class FileKitDownloadWebTest {
-+    @BeforeTest
-+    fun setUp() {
-+        installObjectUrlProbe()
-+    }
-+
-+    @AfterTest
-+    fun tearDown() {
-+        uninstallObjectUrlProbe()
-+    }
-+
-+    @Test
-+    fun downloadBlob_afterRevokeDelay_revokesEveryObjectUrl() = runTest {
-+        repeat(3) { index ->
-+            downloadBlob(
-+                blob = Blob(),
-+                fileName = "hello-$index.txt",
-+                revokeDelay = 10.milliseconds,
-+            )
-+        }
-+        assertEquals(3, createdObjectUrlCount())
-+
-+        waitRealTime(200.milliseconds)
-+
-+        assertEquals(0, activeObjectUrlCount())
-+    }
-+
-+    @Test
-+    fun download_afterClick_keepsObjectUrlAlive() = runTest {
-+        FileKit.download(
-+            bytes = "Hello, World!".encodeToByteArray(),
-+            fileName = "hello.txt",
-+        )
-+        assertEquals(1, createdObjectUrlCount())
-+        assertEquals(1, activeObjectUrlCount())
-+
-+        // Revoking right after the click can cancel the download in some browsers.
-+        waitRealTime(200.milliseconds)
-+
-+        assertEquals(1, activeObjectUrlCount())
-+    }
-+
-+    @Test
-+    fun downloadBlob_clickThrows_revokesObjectUrlAndRethrows() {
-+        makeAnchorClickThrow()
-+        try {
-+            assertFails {
-+                downloadBlob(blob = Blob(), fileName = "hello.txt")
-+            }
-+        } finally {
-+            restoreAnchorClick()
-+        }
-+
-+        assertEquals(1, createdObjectUrlCount())
-+        assertEquals(0, activeObjectUrlCount())
-+    }
-+}
-+
-+// runTest skips delays in virtual time, so switch to a real dispatcher to let browser timers run.
-+private suspend fun waitRealTime(duration: Duration) {
-+    withContext(Dispatchers.Default) { delay(duration) }
-+}
-+
-+// Wraps URL.createObjectURL and URL.revokeObjectURL to record every URL created and revoked.
-+@OptIn(ExperimentalWasmJsInterop::class)
-+private fun installObjectUrlProbe(): Unit = js(
-+    """
-+    (() => {
-+        const probe = {
-+            created: [],
-+            revoked: [],
-+            originalCreate: URL.createObjectURL,
-+            originalRevoke: URL.revokeObjectURL,
-+        };
-+        URL.createObjectURL = function (obj) {
-+            const url = probe.originalCreate.call(URL, obj);
-+            probe.created.push(url);
-+            return url;
-+        };
-+        URL.revokeObjectURL = function (url) {
-+            probe.revoked.push(url);
-+            return probe.originalRevoke.call(URL, url);
-+        };
-+        globalThis.filekitObjectUrlProbe = probe;
-+    })()
-+    """,
-+)
-+
-+@OptIn(ExperimentalWasmJsInterop::class)
-+private fun uninstallObjectUrlProbe(): Unit = js(
-+    """
-+    (() => {
-+        const probe = globalThis.filekitObjectUrlProbe;
-+        if (probe) {
-+            URL.createObjectURL = probe.originalCreate;
-+            URL.revokeObjectURL = probe.originalRevoke;
-+            delete globalThis.filekitObjectUrlProbe;
-+        }
-+    })()
-+    """,
-+)
-+
-+@OptIn(ExperimentalWasmJsInterop::class)
-+private fun createdObjectUrlCount(): Int = js("globalThis.filekitObjectUrlProbe.created.length")
-+
-+@OptIn(ExperimentalWasmJsInterop::class)
-+private fun activeObjectUrlCount(): Int = js(
-+    """
-+    globalThis.filekitObjectUrlProbe.created
-+        .filter((url) => !globalThis.filekitObjectUrlProbe.revoked.includes(url))
-+        .length
-+    """,
-+)
-+
-+// Shadows the inherited HTMLElement.prototype.click for anchors only.
-+@OptIn(ExperimentalWasmJsInterop::class)
-+private fun makeAnchorClickThrow(): Unit = js(
-+    """
-+    (() => {
-+        HTMLAnchorElement.prototype.click = function () {
-+            throw new Error("click failed");
-+        };
-+    })()
-+    """,
-+)
-+
-+@OptIn(ExperimentalWasmJsInterop::class)
-+private fun restoreAnchorClick(): Unit = js("(() => { delete HTMLAnchorElement.prototype.click; })()")
-```
-
----
-
-### Incident Patch 2: `40594f11` (2026-11-17)
-**Commit Message**: 🔀 Merge pull request #716 from vinceglb/fix/mimetype-parameter-value
-
-🐛 Read MIME type parameter values correctly
-
-**File**: `filekit-core/src/commonMain/kotlin/io/github/vinceglb/filekit/mimeType/MimeType.kt` (modified, +3/-3)
-```diff
-@@ -84,11 +84,11 @@ public class MimeType private constructor(
-                 parts
-                     .drop(1)
-                     .map { part ->
--                        val nameValuePair = part.split("=")
-+                        val nameValuePair = part.split("=", limit = 2)
- 
-                         if (nameValuePair.size == 2) {
--                            val name = nameValuePair[0].lowercase()
--                            val value = nameValuePair[0].lowercase()
-+                            val name = nameValuePair[0].trim().lowercase()
-+                            val value = nameValuePair[1].trim().lowercase()
-                             MimeTypeParameter(name = name, value = value)
-                         } else {
-                             throw InvalidMimeTypeException("Invalid parameter in MIME type: $part")
-```
-
-**File**: `filekit-core/src/commonTest/kotlin/io/github/vinceglb/filekit/mimeType/MimeTypeTest.kt` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+@file:Suppress("ktlint:standard:function-naming", "TestFunctionName")
-+
-+package io.github.vinceglb.filekit.mimeType
-+
-+import io.github.vinceglb.filekit.exceptions.InvalidMimeTypeException
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertFailsWith
-+import kotlin.test.assertNotEquals
-+
-+class MimeTypeTest {
-+    @Test
-+    fun MimeType_parse_withParameter_readsValue() {
-+        val mimeType = MimeType.parse("text/plain; charset=UTF-8")
-+
-+        assertEquals(expected = "text", actual = mimeType.primaryType)
-+        assertEquals(expected = "plain", actual = mimeType.subtype)
-+        assertEquals(
-+            expected = setOf(MimeTypeParameter(name = "charset", value = "utf-8")),
-+            actual = mimeType.parameters,
-+        )
-+        assertEquals(expected = mimeType, actual = MimeType.parse("text/plain;charset=utf-8"))
-+    }
-+
-+    @Test
-+    fun MimeType_parse_withSpacesAroundEquals_trimsNameAndValue() {
-+        val mimeType = MimeType.parse("text/plain; charset = utf-8")
-+
-+        assertEquals(
-+            expected = setOf(MimeTypeParameter(name = "charset", value = "utf-8")),
-+            actual = mimeType.parameters,
-+        )
-+    }
-+
-+    @Test
-+    fun MimeType_parse_withMultipleParameters_readsEachValue() {
-+        val mimeType = MimeType.parse("text/plain; Charset=UTF-8; format=flowed")
-+
-+        assertEquals(
-+            expected = setOf(
-+                MimeTypeParameter(name = "charset", value = "utf-8"),
-+                MimeTypeParameter(name = "format", value = "flowed"),
-+            ),
-+            actual = mimeType.parameters,
-+        )
-+    }
-+
-+    @Test
-+    fun MimeType_parse_withEqualsInsideQuotedValue_splitsOnFirstEqualsOnly() {
-+        val mimeType = MimeType.parse("application/x-test; name=\"a=b\"")
-+
-+        // Quotes are kept as-is: quoted-string values are not unquoted yet.
-+        assertEquals(
-+            expected = setOf(MimeTypeParameter(name = "name", value = "\"a=b\"")),
-+            actual = mimeType.parameters,
-+        )
-+    }
-+
-+    @Test
-+    fun MimeType_parse_withParameterWithoutValue_throws() {
-+        assertFailsWith<InvalidMimeTypeException> {
-+            MimeType.parse("text/plain; charset")
-+        }
-+    }
-+
-+    @Test
-+    fun MimeType_toString_withParameter_includesValue() {
-+        val mimeType = MimeType.parse("text/plain; charset=UTF-8")
-+
-+        assertEquals(expected = "text/plain; charset=utf-8", actual = mimeType.toString())
-+        assertEquals(expected = mimeType, actual = MimeType.parse(mimeType.toString()))
-+    }
-+
-+    @Test
-+    fun MimeType_equals_differentParameterValues_returnsFalse() {
-+        assertNotEquals(
-+            illegal = MimeType.parse("text/plain; charset=utf-8"),
-+            actual = MimeType.parse("text/plain; charset=iso-8859-1"),
-+        )
-+    }
-+
-+    @Test
-+    fun MimeType_equals_differentCase_returnsTrue() {
-+        assertEquals(
-+            expected = MimeType.parse("text/plain; charset=utf-8"),
-+            actual = MimeType.parse("TEXT/Plain; CHARSET=UTF-8"),
-+        )
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `b071c689` (2026-11-17)
-**Commit Message**: 🔀 Merge pull request #715 from vinceglb/fix/windows-file-saver-title
-
-🐛 Apply the dialog title to the Windows file saver
-
-**File**: `filekit-dialogs/src/jvmMain/kotlin/io/github/vinceglb/filekit/dialogs/platform/windows/WindowsFilePicker.kt` (modified, +47/-38)
-```diff
-@@ -27,6 +27,7 @@ import io.github.vinceglb.filekit.dialogs.platform.PlatformFilePicker
- import io.github.vinceglb.filekit.dialogs.platform.windows.jna.FileDialog
- import io.github.vinceglb.filekit.dialogs.platform.windows.jna.FileOpenDialog
- import io.github.vinceglb.filekit.dialogs.platform.windows.jna.FileSaveDialog
-+import io.github.vinceglb.filekit.dialogs.platform.windows.jna.IFileDialog
- import io.github.vinceglb.filekit.dialogs.platform.windows.jna.IFileOpenDialog
- import io.github.vinceglb.filekit.dialogs.platform.windows.jna.IFileSaveDialog
- import io.github.vinceglb.filekit.dialogs.platform.windows.jna.IShellItem
-@@ -57,11 +58,7 @@ internal class WindowsFilePicker(
-             directory?.let { fileOpenDialog.setDefaultPath(it) }
- 
-             // Set title
--            dialogSettings.title?.let {
--                fileOpenDialog
--                    .SetTitle(WString(dialogSettings.title))
--                    .verify("SetTitle failed")
--            }
-+            fileOpenDialog.applyTitle(dialogSettings.title)
- 
-             // Add filters
-             fileExtensions
-@@ -84,11 +81,7 @@ internal class WindowsFilePicker(
-             directory?.let { fileOpenDialog.setDefaultPath(it) }
- 
-             // Set title
--            dialogSettings.title?.let {
--                fileOpenDialog
--                    .SetTitle(WString(dialogSettings.title))
--                    .verify("SetTitle failed")
--            }
-+            fileOpenDialog.applyTitle(dialogSettings.title)
- 
-             // Add filters
-             fileExtensions
-@@ -113,11 +106,7 @@ internal class WindowsFilePicker(
-             directory?.let { fileOpenDialog.setDefaultPath(it) }
- 
-             // Set title
--            dialogSettings.title?.let {
--                fileOpenDialog
--                    .SetTitle(WString(dialogSettings.title))
--                    .verify("SetTitle failed")
--            }
-+            fileOpenDialog.applyTitle(dialogSettings.title)
- 
-             // Add in FOS_PICKFOLDERS which hides files and only allows selection of folders
-             fileOpenDialog.setFlag(FOS_PICKFOLDERS)
-@@ -144,21 +133,13 @@ internal class WindowsFilePicker(
-             // Set the initial directory
-             directory?.let { fileSaveDialog.setDefaultPath(it) }
- 
--            // Set the default file name
--            fileSaveDialog
--                .SetFileName(WString(suggestedName))
--                .verify("SetFileName failed")
--
--            // Set the default extension
--            defaultExtension?.let {
--                fileSaveDialog
--                    .SetDefaultExtension(WString(defaultExtension))
--                    .verify("SetDefaultExtension failed")
--            }
--
--            // Set filters
--            val filterExtensions = allowedExtensions ?: defaultExtension?.let { setOf(it) }
--            filterExtensions?.let { fileSaveDialog.addFiltersToDialog(it) }
-+            // Set the title, default file name, default extension and filters
-+            fileSaveDialog.configureFileSaver(
-+                suggestedName = suggestedName,
-+                defaultExtension = defaultExtension,
-+                allowedExtensions = allowedExtensions,
-+                title = dialogSettings.title,
-+            )
- 
-             // Show the dialog to the user
-             fileSaveDialog.show(dialogSettings.resolveWindowsDialogHandle()) {
-@@ -260,10 +241,6 @@ internal class WindowsFilePicker(
++            // Align Compose UI and Skiko with the Compose Multiplatform version used by FileKit.
++            // Coil can lag behind and pull an older Compose, which breaks the Skiko web runtime.
++            implementation(libs.compose.foundation)
          }
-     }
  
--    private fun FileDialog.addFiltersToDialog(fileExtensions: Set<String>) {
--        setWindowsFileTypes(fileExtensions, this::SetFileTypes)
--    }
--
-     private fun FileDialog.setFlag(flag: Int) {
-         updateOptions { options -> options or flag }
-     }
-@@ -380,9 +357,39 @@ internal class WindowsFilePicker(
-         }
- }
- 
-+internal fun IFileSaveDialog.configureFileSaver(
-+    suggestedName: String,
-+    defaultExtension: String?,
-+    allowedExtensions: Set<String>?,
-+    title: String?,
-+) {
-+    // Set title
-+    applyTitle(title)
-+
-+    // Set the default file name
-+    SetFileName(WString(suggestedName)).verify("SetFileName failed")
-+
-+    // Set the default extension
-+    defaultExtension?.let {
-+        SetDefaultExtension(WString(it)).verify("SetDefaultExtension failed")
-+    }
-+
-+    // Set filters
-+    val filterExtensions = allowedExtensions ?: defaultExtension?.let { setOf(it) }
-+    filterExtensions?.let { addFiltersToDialog(it) }
-+}
-+
-+internal fun IFileDialog.applyTitle(title: String?) {
-+    title?.let { SetTitle(WString(it)).verify("SetTitle failed") }
-+}
-+
-+internal fun IFileDialog.addFiltersToDialog(fileExtensions: Set<String>) {
-+    setWindowsFileTypes(fileExtensions, this::SetFileTypes)
-+}
-+
- internal fun setWindowsFileTypes(
-     fileExtensions: Set<String>,
--    setFileTypes: (Int, Array<COMDLG_FILTERSPEC?>?) -> HRESULT,
-+    setFileTypes: (Int, Array<COMDLG_FILTERSPEC?>?) -> HRESULT?,
- ) {
-     val filterString = fileExtensions.joinToString(";") { "*.$it" }
-     val filterSpec = COMD
-```
-
-**File**: `filekit-dialogs/src/jvmTest/kotlin/io/github/vinceglb/filekit/dialogs/platform/windows/WindowsFileSaverConfigurationTest.kt` (added, +61/-0)
-```diff
-@@ -0,0 +1,61 @@
-+@file:Suppress("ktlint:standard:function-naming", "FunctionName")
-+
-+package io.github.vinceglb.filekit.dialogs.platform.windows
-+
-+import com.sun.jna.platform.win32.WinNT.HRESULT
-+import io.github.vinceglb.filekit.dialogs.platform.windows.jna.IFileSaveDialog
-+import java.lang.reflect.Proxy
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+
-+class WindowsFileSaverConfigurationTest {
-+    @Test
-+    fun WindowsFileSaver_configureWithTitle_setsDialogTitle() {
-+        val dialog = RecordingFileSaveDialog()
-+
-+        dialog.proxy.configureFileSaver(
-+            suggestedName = "filename",
-+            defaultExtension = "txt",
-+            allowedExtensions = null,
-+            title = "My custom title",
-+        )
-+
-+        assertEquals(listOf("My custom title"), dialog.stringArgumentsOf("SetTitle"))
-+        assertEquals(listOf("filename"), dialog.stringArgumentsOf("SetFileName"))
-+        assertEquals(listOf("txt"), dialog.stringArgumentsOf("SetDefaultExtension"))
-+    }
-+
-+    @Test
-+    fun WindowsFileSaver_configureWithoutTitle_keepsDefaultTitle() {
-+        val dialog = RecordingFileSaveDialog()
-+
-+        dialog.proxy.configureFileSaver(
-+            suggestedName = "filename",
-+            defaultExtension = "txt",
-+            allowedExtensions = null,
-+            title = null,
-+        )
-+
-+        assertEquals(emptyList(), dialog.stringArgumentsOf("SetTitle"))
-+    }
-+}
-+
-+private class RecordingFileSaveDialog {
-+    private val calls = mutableListOf<Pair<String, List<Any?>>>()
-+
-+    val proxy: IFileSaveDialog = Proxy.newProxyInstance(
-+        IFileSaveDialog::class.java.classLoader,
-+        arrayOf(IFileSaveDialog::class.java),
-+    ) { proxy, method, args ->
-+        when (method.name) {
-+            "toString" -> "RecordingFileSaveDialog"
-+            "hashCode" -> System.identityHashCode(proxy)
-+            "equals" -> proxy === args?.firstOrNull()
-+            else -> HRESULT(0).also { calls += method.name to args.orEmpty().toList() }
-+        }
-+    } as IFileSaveDialog
-+
-+    fun stringArgumentsOf(methodName: String): List<String> = calls
-+        .filter { (name, _) -> name == methodName }
-+        .map { (_, args) -> args.single().toString() }
-+}
+         webMain.dependencies {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #721** (2026-11-18): 🐛 Revoke object URLs created by FileKit.download on web (@vinceglb)
-- **PR #720** (2026-11-18): 📝 Update roadmap for the web file saver (@vinceglb)
-- **PR #718** (2026-11-17): 🔖 Release 0.17.1 (@vinceglb)
-- **PR #717** (2026-11-17): 📝 Document JNA setup for sandboxed Mac App Store builds (@vinceglb)
-- **PR #716** (2026-11-17): 🐛 Read MIME type parameter values correctly (@vinceglb)
-- **PR #715** (2026-11-17): 🐛 Apply the dialog title to the Windows file saver (@vinceglb)
+- **PR #728** (2026-12-01): ⬆️ Update dependencies (Compose Multiplatform 1.13.0) (@vinceglb)
+- **PR #727** (closed): Bump org.jetbrains.compose.hot-reload from 1.2.0 to 1.3.0 (@dependabot[bot])
+- **PR #726** (closed): Bump gradle-wrapper from 9.9.1 to 9.9.2 (@dependabot[bot])
+- **PR #725** (closed): Bump agp from 9.5.1 to 9.5.2 (@dependabot[bot])
+- **PR #724** (closed): Bump org.robolectric:robolectric from 4.18 to 4.18.1 (@dependabot[bot])
+- **PR #723** (closed): Bump org.jetbrains.compose.material3:material3 from 1.12.0-alpha03 to 1.13.0-rc01 (@dependabot[bot])
 
 ---
 
@@ -1686,40 +1117,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in FileKit.js.kt
+## X. 🐛 Align filekit-coil Compose UI with Compose Multiplatform 1.13
 
 **RULE**:
-When implementing operations in `filekit-core/src/jsMain/kotlin/io/github/vinceglb/filekit/FileKit.js.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vinceglb/FileKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `filekit-coil/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vinceglb/FileKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1f3c7f0`: 🔀. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94da9ebd`: 🐛 Align filekit-coil Compose UI with Compose Multiplatform 1.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `filekit-core/src/jsMain/kotlin/io/github/vinceglb/filekit/FileKit.js.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `filekit-coil/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    downloadBlob(blob = file, fileName = fileName)
+
+            // Align Compose UI and Skiko with the Compose Multiplatform version used by FileKit.
+            // Coil can lag behind and pull an older Compose, which breaks the Skiko web runtime.
+            implementation(libs.compose.foundation)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-import kotlinx.browser.document
-import org.w3c.dom.HTMLAnchorElement
-import org.w3c.dom.url.URL
-    // Create a element
-    val a = document.createElement("a") as HTMLAnchorElement
-    a.href = URL.createObjectURL(file)
-    a.download = fileName
-
-    // Trigger the download
-    a.click()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1f3c7f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94da9ebd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

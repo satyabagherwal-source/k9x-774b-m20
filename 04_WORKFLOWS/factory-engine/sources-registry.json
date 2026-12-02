@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T14:58:41.020Z",
-    "lastVerified": "2026-12-02T14:58:41.020Z",
+    "lastChecked": "2026-12-02T15:08:36.579Z",
+    "lastVerified": "2026-12-02T15:08:36.579Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,12 +112,12 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T14:23:56.820Z",
-    "lastVerified": "2026-12-02T14:23:56.820Z",
+    "lastChecked": "2026-12-02T15:08:31.679Z",
+    "lastVerified": "2026-12-02T15:08:31.679Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
+    "contentHash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -847,9 +847,9 @@
   "ducaale-xh": {
     "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-01T12:33:13.398Z",
+    "lastChecked": "2026-12-02T15:08:09.683Z",
     "revisionIdentifier": "8b21cc07",
-    "lastVerified": "2026-12-01T12:33:13.398Z"
+    "lastVerified": "2026-12-02T15:08:09.683Z"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -2030,12 +2030,12 @@
     "lastVerified": "2026-12-02T09:38:53.645Z"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T10:05:59.815Z",
-    "lastVerified": "2026-12-02T10:05:59.815Z",
+    "lastChecked": "2026-12-02T15:08:19.750Z",
+    "lastVerified": "2026-12-02T15:08:19.750Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2044,7 +2044,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a8e2fe53"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3307,14 +3308,14 @@
     "officialUrl": "https://github.com/doobidoo/mcp-memory-service",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-01T18:52:51.598Z",
-    "lastVerified": "2026-12-01T18:52:51.598Z",
+    "lastChecked": "2026-12-02T15:08:29.697Z",
+    "lastVerified": "2026-12-02T15:08:29.697Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
+    "contentHash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3740,9 +3741,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-01T20:09:40.846Z",
+    "lastChecked": "2026-12-02T15:08:17.332Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-01T20:09:40.846Z"
+    "lastVerified": "2026-12-02T15:08:17.332Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -8732,6 +8733,30 @@
     "contentHash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sarfrz-novacrawl": {
+    "name": "NovaCrawl",
+    "officialUrl": "https://github.com/SArfrz/NovaCrawl",
+    "lastChecked": "2026-12-02T15:08:12.122Z",
+    "revisionIdentifier": "68c95079df",
+    "lastVerified": "2026-12-02T15:08:12.122Z"
+  },
+  "vinceglb-filekit": {
+    "name": "vinceglb/FileKit",
+    "officialUrl": "https://github.com/vinceglb/FileKit",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-02T15:08:21.863Z",
+    "lastVerified": "2026-12-02T15:08:21.863Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vinceglb-filekit",
+    "contentHash": "98a2fd3f8e5cb5ab70a25e47ac849cd6094394ccbac901a422d7bff4c09cf9ed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

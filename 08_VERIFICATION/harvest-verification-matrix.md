@@ -15395,3 +15395,6 @@
 | `CYCLE-20261202-3JCV` | `2026-12-02T14:58:25.855Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11794` | Yes (`14cc0f64...`) |
 | `CYCLE-20261202-3N4T` | `2026-12-02T14:58:30.749Z` | `zacharee/Bifrost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11795` | Yes (`31a5a624...`) |
 | `CYCLE-20261202-3S48` | `2026-12-02T14:58:37.208Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11796` | Yes (`e833abac...`) |
+| `CYCLE-20261202-GCEO` | `2026-12-02T15:08:23.376Z` | `vinceglb/FileKit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11797` | Yes (`98a2fd3f...`) |
+| `CYCLE-20261202-GICO` | `2026-12-02T15:08:31.080Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11798` | Yes (`a314b3ef...`) |
+| `CYCLE-20261202-GJWY` | `2026-12-02T15:08:33.106Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11799` | Yes (`1465e15e...`) |

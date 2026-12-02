@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T14:58:37.225Z",
+  "last_updated": "2026-12-02T15:08:33.120Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
-      "verified_at": "2026-12-02T14:23:57.827Z",
+      "content_hash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
+      "verified_at": "2026-12-02T15:08:33.119Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T14:23:57.827Z"
+      "last_updated": "2026-12-02T15:08:33.119Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
-      "verified_at": "2026-12-01T18:52:52.921Z",
+      "content_hash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
+      "verified_at": "2026-12-02T15:08:31.094Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:52:52.921Z"
+      "last_updated": "2026-12-02T15:08:31.094Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -12306,14 +12306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vinceglb-filekit",
-      "content_hash": "d4a82bbb7641636a59756160cc28e42bb4142daf4076318e261f5574362e07b4",
-      "verified_at": "2026-11-20T00:06:36.536Z",
+      "content_hash": "98a2fd3f8e5cb5ab70a25e47ac849cd6094394ccbac901a422d7bff4c09cf9ed",
+      "verified_at": "2026-12-02T15:08:23.390Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-20T00:06:36.536Z"
+      "last_updated": "2026-12-02T15:08:23.390Z"
     },
     "nsh07/Tomato": {
       "repository": "nsh07/Tomato",

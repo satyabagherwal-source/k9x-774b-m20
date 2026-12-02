@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T14:58:45.740Z",
+  "last_updated": "2026-12-02T15:08:41.711Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29122,
+  "total_items": 29132,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112125,10 +112125,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "23809a00",
-      "content_hash": "33a99bf18db88a8f096b7b07534ff5ffb5711a73e2a4c9e844cf25c0a9744f2d",
+      "source_version": "1300ae47",
+      "content_hash": "dc77e19f02b598bfac1df0e9059a264cb688b0908bdff7ea9f7b88f0b113606d",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T22:54:51.342Z"
+      "persisted_at": "2026-12-02T15:08:33.614Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv",
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "6a6e0645",
-      "content_hash": "14617f1a65f70bdf1cd579fb9ea696ac1411a5d0087af2fc96b032f614a8509d",
+      "source_version": "1300ae47",
+      "content_hash": "53d95bd00187c60d4886e7f73de68ba0e8994d10368d613a0e997a4320768896",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:23:58.544Z"
+      "persisted_at": "2026-12-02T15:08:33.843Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112162,9 +112162,9 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "f82950581b00b998ecdb16c0c3f683e258c09c8c133146f5cdc231cd9b55f575",
+      "content_hash": "1fcb63557f8a1b36c042776cbc774b7e0d287e6218372e7b5509498819ccc32c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T22:55:30.204Z"
+      "persisted_at": "2026-12-02T15:08:41.482Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv-learnings",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "d613e359b5c44e4967c9fa87ecf8fe7086438244d5e7a770734eca112518bbb5",
+      "content_hash": "b6bc568c4bcdc0b936f7407842562450e35c498cd36dbec9c57f6f8d90f0646e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:24:05.552Z"
+      "persisted_at": "2026-12-02T15:08:41.711Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -221464,8 +221464,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "6a6e0645",
-      "content_hash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
+      "source_version": "1300ae47",
+      "content_hash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221813,6 +221813,11 @@
           "number": 11433,
           "title": "support deployment-owned CARTO basemap keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11799,
+          "title": "add --mask-values; bump jsonschema to 0.64",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221820,7 +221825,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T14:23:57.540Z",
+      "verified_at": "2026-12-02T15:08:32.826Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226445,8 +226450,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "10c70444",
-      "content_hash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
+      "source_version": "692b9885",
+      "content_hash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -226534,6 +226539,11 @@
           "number": 11625,
           "title": "import debug and time_parser from the real utils package",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11798,
+          "title": "move minimatch in the bridge test dependencies past two advisories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226541,7 +226551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:52:52.640Z",
+      "verified_at": "2026-12-02T15:08:30.791Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226583,10 +226593,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "10c70444",
-      "content_hash": "3295fc9ff9a4708c9ce95849ec3623fccf294380e7c278e4f2249b7739e2f872",
+      "source_version": "692b9885",
+      "content_hash": "b20139214d24201edc4165ee7ea6909b5359af3edb03f7332129f06809a05a6f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T18:52:53.415Z"
+      "persisted_at": "2026-12-02T15:08:31.641Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -226595,10 +226605,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "10c70444",
-      "content_hash": "15d91fe99ae32edf1bdf194f4ba62cff2b8db790dcb3f57f1e07b1764a921949",
+      "source_version": "692b9885",
+      "content_hash": "b04cc98422fa05ce9d0820613eeb15a1561a1687093ea59658fa186ac64f0d77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T18:52:53.635Z"
+      "persisted_at": "2026-12-02T15:08:31.884Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -226607,10 +226617,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "10c70444",
-      "content_hash": "f9ea503b50d62121d7b7a611ac6aadecf561643aa3c538483047f62a01aea56d",
+      "source_version": "692b9885",
+      "content_hash": "4eb992f60b300f0dd4e6a60c14b1bde954c76865d42f11edaaf4bb777a0b12d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:52:53.832Z"
+      "persisted_at": "2026-12-02T15:08:32.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -256036,9 +256046,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "a50df05578091d54f42624329161eb0ba94401324dc35a49c73c063fdfa6a3eb",
+      "content_hash": "6b6219ef977aa5bbc1863529680524ae9f6f63834a00b79ea9ab2b1830fcbc52",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:10:04.188Z"
+      "persisted_at": "2026-12-02T15:08:39.178Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -256048,9 +256058,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd18c193dd4065b57ede2d883a48faae34bbb440563cf9585456d564ff543536",
+      "content_hash": "f89df2c81b454888ccb45a4130609917365278e0332d758b5fa2bcbe8c8e7ac5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:10:04.492Z"
+      "persisted_at": "2026-12-02T15:08:39.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -256060,9 +256070,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d610ecf69fe10d9189fdf6ced9a4cee635b31939cd70d245e1b8cd67251552e",
+      "content_hash": "9850ac4f214e586937a4ad0cc88fde5f2e4aee63b6f2577d0a8e81f93361e271",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:10:04.752Z"
+      "persisted_at": "2026-12-02T15:08:39.610Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -309305,14 +309315,19 @@
       "slug": "vinceglb-filekit",
       "platform": "github",
       "source_url": "https://github.com/vinceglb/FileKit",
-      "source_version": "b1f3c7f0",
-      "content_hash": "d4a82bbb7641636a59756160cc28e42bb4142daf4076318e261f5574362e07b4",
+      "source_version": "701e8f81",
+      "content_hash": "98a2fd3f8e5cb5ab70a25e47ac849cd6094394ccbac901a422d7bff4c09cf9ed",
       "dossier_path": "07_PROJECT_LEARNING/vinceglb-filekit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vinceglb-filekit-learnings.md",
       "promoted_rules": [
         {
           "number": 9469,
           "title": "Empirical Invariant Guard in FileKit.js.kt",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11797,
+          "title": "🐛 Align filekit-coil Compose UI with Compose Multiplatform 1.13",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -309321,7 +309336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T00:06:36.285Z",
+      "verified_at": "2026-12-02T15:08:23.094Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309375,10 +309390,10 @@
       "relative_path": "08_VERIFICATION/vinceglb-filekit-verification-protocol-empirical-defect-shield-for-vinceglb-file.md",
       "title": "Verification Protocol: Empirical Defect Shield for vinceglb/FileKit",
       "repository": "vinceglb/FileKit",
-      "source_version": "b1f3c7f0",
-      "content_hash": "33ad4f81a88921da17e21938083fe73784e5f66b9f53f8758f20f7d7a13ea639",
+      "source_version": "701e8f81",
+      "content_hash": "6293998fe862bb09b8a9bfd4d93c67389a2f1fca1f270d31e04c5866fc9d3ba7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T00:06:37.169Z"
+      "persisted_at": "2026-12-02T15:08:24.113Z"
     },
     "rule-9470": {
       "learning_id": "rule-9470",
@@ -309478,9 +309493,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vinceglb-filekit-learnings",
       "repository": "vinceglb-filekit-learnings",
       "source_version": "HEAD",
-      "content_hash": "62d925eede0658cdd169f2349609e22a48723963caf7d7efa3b7140615340e23",
+      "content_hash": "bcb47268a62eb31f75183f7b0dde196d219987898e50635658723a2443fa3d37",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T00:06:48.067Z"
+      "persisted_at": "2026-12-02T15:08:37.737Z"
     },
     "candidate_directive-sdk-go-honor-the-retry-after-header-on-429-responses": {
       "item_id": "candidate_directive-sdk-go-honor-the-retry-after-header-on-429-responses",
@@ -402394,6 +402409,132 @@
       "content_hash": "2bb19f255740f50df1bc212980cd7f01f5a56b1d6fef50799674dc1015e63127",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T14:58:45.142Z"
+    },
+    "rule-11797": {
+      "learning_id": "rule-11797",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11797,
+      "title": "🐛 Align filekit-coil Compose UI with Compose Multiplatform 1.13",
+      "source_url": "https://github.com/vinceglb/FileKit",
+      "source_version": "701e8f81",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T15:08:23.094Z"
+    },
+    "candidate_directive-align-filekit-coil-compose-ui-with-compose-multiplatform-1-13": {
+      "item_id": "candidate_directive-align-filekit-coil-compose-ui-with-compose-multiplatform-1-13",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GN4O-align-filekit-coil-compose-ui-with-compose-multiplatform-1-13.md",
+      "title": "🐛 Align filekit-coil Compose UI with Compose Multiplatform 1.13",
+      "repository": "vinceglb-filekit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cf24e11f8ed5b7f653472d5eb56c25fd0a61e43ef86e066c836e279e2c291bb",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-02T15:08:37.273Z"
+    },
+    "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-vinceglb-filekit-design-intelligence-vinceglb-filekit-core-invariants.md",
+      "title": "Design Intelligence: vinceglb/FileKit Core Invariants",
+      "repository": "vinceglb/FileKit",
+      "source_version": "701e8f81",
+      "content_hash": "fed32b9f943b7b0dcb20e4086bd1956426ede46e585f604242521ece13445246",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-02T15:08:23.885Z"
+    },
+    "rule-11798": {
+      "learning_id": "rule-11798",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11798,
+      "title": "move minimatch in the bridge test dependencies past two advisories",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "692b9885",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T15:08:30.791Z"
+    },
+    "candidate_directive-move-minimatch-in-the-bridge-test-dependencies-past-two-advisories": {
+      "item_id": "candidate_directive-move-minimatch-in-the-bridge-test-dependencies-past-two-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GIKW-move-minimatch-in-the-bridge-test-dependencies-past-two-advisories.md",
+      "title": "move minimatch in the bridge test dependencies past two advisories",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "692b9885",
+      "content_hash": "dc287aedc498027738478776c3898ce288c2d62b45e261a2f09b3119fb023de4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T15:08:31.381Z"
+    },
+    "rule-11799": {
+      "learning_id": "rule-11799",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11799,
+      "title": "add --mask-values; bump jsonschema to 0.64",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "1300ae47",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T15:08:32.826Z"
+    },
+    "candidate_directive-add-mask-values-bump-jsonschema-to-0-64": {
+      "item_id": "candidate_directive-add-mask-values-bump-jsonschema-to-0-64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GK4J-add-mask-values-bump-jsonschema-to-0-64.md",
+      "title": "add --mask-values; bump jsonschema to 0.64",
+      "repository": "dathere/qsv",
+      "source_version": "1300ae47",
+      "content_hash": "b7c4e77da7880302862672b88758acaa16a32a6b94c9f7be095b28344cfe9f67",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T15:08:33.383Z"
+    },
+    "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-vinceglb-filekit-learnings-design-intelligence-vinceglb-filekit-learnings-core-i.md",
+      "title": "Design Intelligence: vinceglb-filekit-learnings Core Invariants",
+      "repository": "vinceglb-filekit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70a497e47d5786b2c54803c048afe264f2662cdf9e8e4b3a0c32f0a9fcc91d90",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-02T15:08:37.501Z"
+    },
+    "candidate_directive-deps-move-minimatch-in-the-bridge-test-dependencies-past-two-advisories": {
+      "item_id": "candidate_directive-deps-move-minimatch-in-the-bridge-test-dependencies-past-two-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GOFB-deps-move-minimatch-in-the-bridge-test-dependencies-past-two-advisories.md",
+      "title": "deps): move minimatch in the bridge test dependencies past two advisories",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8fa0ff0e203eb419336944444098758c909b0f13602e084c15de8a9cbe35b93",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T15:08:38.955Z"
+    },
+    "candidate_directive-validate-add-mask-values-bump-jsonschema-to-0-64": {
+      "item_id": "candidate_directive-validate-add-mask-values-bump-jsonschema-to-0-64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GQ7C-validate-add-mask-values-bump-jsonschema-to-0-64.md",
+      "title": "validate): add --mask-values; bump jsonschema to 0.64",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2042b3f1c53ecc799fa52cbbea2c112d78af46300a74cd2d5b535b6788c81743",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T15:08:41.260Z"
     }
   },
   "ai-builder-brain": {

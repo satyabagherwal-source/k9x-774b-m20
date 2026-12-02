@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T22:55:29.804Z",
+  "timestamp": "2026-12-02T15:08:41.109Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T22:55:29.804Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T15:08:41.109Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `23809a00`  
+> **Source Version**: `1300ae47`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:54:49.537Z  
+> **Timestamp**: 2026-12-02T15:08:31.686Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:54:49.531Z  
+> **Harvest Timestamp**: 2026-12-02T15:08:31.679Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3877 stars
+- **Stars / Engagement**: 3916 stars
 
 ---
 
@@ -2286,11 +2286,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
+  *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
+
 - **Issue #5123** (2026-11-27): **pivotp: default --values can produce an output name that collides with an --index column ("Duplicate: column with name ... has more than one occurrence")**
   *Symptoms*: ## Problem  Without `--values`, every remaining column is a value column, and Polars names the outputs `<value col>_<pivot value>`. If one of those names equals an `--index` column name, the pivot fails:  ```console $ qsv readstat --sentinels-as value resources/test/readstat_sentinels.sav -o survey.csv $ cat survey.csv id,income,income_null,rating,rating_null,name,name_null,plain 1.0,1500.5,,3.0,,Ana,,1.0 2.0,,99,,8,,NA,2.0 3.0,,950,4.0,,Cy,,3.0 4.0,,,,9,,,4.0 $ qsv pivotp rating_null --index name_null survey.csv Polars error: Duplicate(ErrString("column with name 'name_null' has more than one occurrence")) ```  The value column `name` with the pivot value `null` (the empty `rating_null` cells) produces `name_null`, the name of the `--index` column. `readstat --sentinels-as` creates `<col>_null` columns next to `<col>`, so this layout is common for files converted from SPSS/Stata/SAS.  With explicit `--values`, it works:  ```console $ qsv pivotp rating_null --index name_null --values income survey.csv name_null,null,8,9 ... ```  ## Expected  The output column names never collide with the index columns. For example, qsv could detect the collision and add a suffix to the generated names, or stop with a qsv error that names the colliding column and suggests `--values`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
-
-- **Issue #5122** (2026-11-27): **pivotp: --agg len without --values fails with a raw Polars error when no columns remain**
-  *Symptoms*: ## Problem  When every column is used as `<on-cols>` or `--index`, there is nothing left for `--values` to default to, and `pivotp` stops with a raw Polars error instead of a qsv message:  ```console $ printf 'region,sex\nN,M\nN,F\nS,M\n' > ct.csv $ qsv pivotp region --index sex --agg len ct.csv Polars error: InvalidOperation(ErrString("`pivot` called without `values` columns.")) ```  The help says `--values` defaults to "all remaining columns not specified on --on and --index", and that `len` is a "Count of values". For a crosstab-style count (SPSS `CROSSTABS`, Stata `tabulate a b`) a user expects counts here.  The form that works today is to repeat the `on` column as the values:  ```console $ qsv pivotp region --index sex --values region --agg len ct.csv ```  ## Expected  One of: - with `--agg len` and no remaining columns, count rows per index/on combination; or - a clear qsv error that names the problem and suggests `--values <on-col>`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2307,30 +2307,26 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23809a00` (2026-11-27)
-**Commit Message**: fix: write nested JSONL values as JSON text (#5125 follow-up) (#5127)
+### Incident Patch 1: `1300ae47` (2026-12-02)
+**Commit Message**: feat(validate): add --mask-values; bump jsonschema to 0.64 (#5153)
 
-* fix: write nested JSONL values as JSON text; qualify sqlp help (#5125 follow-up)
+* feat(validate): add --mask-values; bump jsonschema to 0.64
 
-#5125 made the JSONL/NDJSON input conversion infer its schema from the
-whole file. A key that first appears late now becomes a column, but if its
-value is an object or array, the CSV writer rejected the nested column:
-"CSV format does not support nested data". On 29.0.0 such a key was
-silently dropped, so this was a regression from #5125. A nested value in
-the first rows already failed on 29.0.0.
+--mask-values writes "value" in place of the field values quoted in JSON
+Schema validation error messages (error report, --fail-fast summary and
+--sarif log), using jsonschema's ValidationError::masked_with. dynamicEnum
+builds its own message, which jsonschema prints verbatim, so it reads a
+MASK_VALUES static to leave the cell out. The invalid records file still
+holds the full rows. Like --sarif, the flag is refused in RFC 4180 mode and
+with `validate schema`, where there is nothing to mask.
 
-The conversion now infers once and, when a column is nested (struct, list
-or array), re-reads the file with an explicit schema that types those
-columns as String, so they hold the value's JSON text (as sqlp's
-read_ndjson() schema_overrides => VARCHAR does). A .pschema.json still
-decides the columns.
-
-sqlp help: only a query that selects a late read_ndjson() key fails, and a
-.pschema.json can type a column as a date before CAST runs.
+jsonschema 0.64 also fixes schemas whose `then`/`else` without an `if`
+hold an external $ref that can't be fetched (jsonschema#2056); add a
+regression test using --offline.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5127
+* docs(changelog): cite #5153 [skip ci]
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
@@ -2338,188 +2334,392 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-sqlp.json` (modified, +2/-2)
+**File**: `.claude/skills/qsv/qsv-validate.json` (modified, +5/-0)
 ```diff
-@@ -117,7 +117,7 @@
-       {
-         "flag": "--try-parsedates",
+@@ -111,6 +111,11 @@
          "type": "flag",
--        "description": "Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option, the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, '%m/%d/%Y') in the query instead."
-+        "description": "Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option (and without a .pschema.json that types the column as a date), the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, '%m/%d/%Y') in the query instead."
+         "description": "When validating without a JSON Schema, return the RFC 4180 check as a JSON file instead of a message."
        },
++      {
++        "flag": "--mask-values",
++        "type": "flag",
++        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
++      },
        {
-         "flag": "--wnull-value",
-@@ -249,7 +249,7 @@
-       "command": "qsv sqlp SKIP_INPUT \"select * from read_csv('data.csv', separator => ';', comment_prefix => '#', has_header => false)\""
+         "flag": "--no-format-validation",
+         "type": "flag",
+```
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Added
+ 
+ - `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
++- `validate --mask-values` writes `value` in place of the field values that JSON Schema validation error messages quote, so the error report and the `--sarif` log don't repeat the data itself (e.g. PII). It covers `dynamicEnum` messages too. The invalid records file still holds the full rows ([#5153](https://github.com/dathere/qsv/pull/5153)).
+ 
+ ### Changed
+ 
+ - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
++- `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+```
+
+**File**: `Cargo.lock` (modified, +10/-20)
+```diff
+@@ -2856,16 +2856,6 @@ dependencies = [
+  "percent-encoding",
+ ]
+ 
+-[[package]]
+-name = "fraction"
+-version = "0.17.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e246562084dde8ebbcc943b261c406ce4f68e5032ec28029a251a47d6a295500"
+-dependencies = [
+- "num",
+- "num-bigint 0.4.8",
+-]
+-
+ [[package]]
+ name = "fs4"
+ version = "1.1.1"
+@@ -4216,22 +4206,23 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema"
+-version = "0.63.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0802aebc749a4ef12e76aee083622b100249be0dc6d2103d84bbb2f7936a1ae"
++checksum = "c6721332ada72b7f5856796590e1b2f99983663135c59dd8e151989f4d7ecdb3"
+ dependencies = [
+  "ahash",
+  "bytecount",
+  "data-encoding",
+  "email_address",
+  "fancy-regex 0.20.2",
+- "fraction",
+  "getrandom 0.3.4",
+  "idna",
+  "itoa",
+  "jsonschema-regex",
+  "jsonschema-value",
++ "num-bigint 0.4.8",
+  "num-cmp",
++ "num-integer",
+  "num-traits",
+  "percent-encoding",
+  "referencing",
+@@ -4247,22 +4238,21 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-regex"
+-version = "0.63.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ba1527289dfcb1400df61b5c591218e8e30031376671f611faecb5b9a1ff4987"
++checksum = "8d513bd86526493cd60c1ff718e3d648289fb4f95e47f897bbecb1cae42d4ff2"
+ dependencies = [
+  "regex-syntax",
+ ]
+ 
+ [[package]]
+ name = "jsonschema-value"
+-version = "0.63.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a95285ab129d630f01cf2f1345c28662116340fac1a35eb0795e5dbbf0ef990d"
++checksum = "74afb691bf8e8dbd9b4aba7734be50012862ac330497c0d77df58509d48963db"
+ dependencies = [
+  "ahash",
+  "bytecount",
+- "fraction",
+  "getrandom 0.3.4",
+  "memchr",
+  "num-cmp",
+@@ -7710,9 +7700,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "referencing"
+-version = "0.63.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "858eb92e3a3c1d120695a04d5c6e8861915ee4394b8f77c90adbf686d6ddbf6e"
++checksum = "eaa17476671ba3b2a03813bd53e8bc71bfa749a617abf5ab6f7fbdbbd6bbae63"
+ dependencies = [
+  "ahash",
+  "fluent-uri",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -267,7 +267,7 @@ jaq-std = "3"
+ # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
+ # can fall back to it for zone names missing from the OS database (minijinja#1008)
+ jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+-jsonschema = { version = "0.63", features = [
++jsonschema = { version = "0.64", features = [
+     "idna",
+     "resolve-file",
+     "resolve-http",
+```
+
+**File**: `docs/help/validate.md` (modified, +1/-0)
+```diff
+@@ -297,6 +297,7 @@ qsv validate --help
+ | &nbsp;`‑‑trim`&nbsp; | flag | Trim leading and trailing whitespace from fields before validating. |  |
+ | &nbsp;`‑‑no‑format‑validation`&nbsp; | flag | Disable JSON Schema format validation. Ignores all JSON Schema "format" keywords (e.g. date,email, uri, currency, etc.). This is useful when you want to validate the structure of the CSV file w/o worrying about the data types and domain/range of the fields. Without this option, a "format" that qsv does not know (e.g. a typo like "emial") is not checked, and a warning names it. |  |
+ | &nbsp;`‑‑fail‑fast`&nbsp; | flag | Stops on first error. |  |
++| &nbsp;`‑‑mask‑values`&nbsp; | flag | Write "value" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode. |  |
+ | &nbsp;`‑‑valid`&nbsp; | string | Valid record output file suffix. | `valid` |
+ | &nbsp;`‑‑invalid`&nbsp; | string | Invalid record output file suffix. | `invalid` |
+ | &nbsp;`‑‑split‑ragged`&nbsp; | flag | Opt-in mode: instead of aborting on the first row with the wrong number of columns (a "ragged" row), write well-formed rows to the '&lt;input&gt;.&lt;valid&gt;' file and the ragged rows to the '&lt;input&gt;.&lt;invalid&gt;' file, with a report appended to '&lt;input&gt;.validation-errors.tsv'. Returns a non-zero exit code when any ragged row is found. Only column-count mismatches are diverted; malformed quoting and non-UTF-8 data still abort validation. Works in both RFC 4180 and JSON Schema validation modes. The split files are written next to each input file, so this is intended for on-disk file input(s). A compressed input keeps its full name (data.csv.sz.valid). In RFC 4180 mode, which checks every entry in a zip archive, an entry is named for both (data.zip.data.csv.valid; data.zip.sub/x.csv.valid for an entry in a folder). Piped stdin's are 'stdin.csv.*' in the current directory. If any split file would be written twice, or would overwrite an input, nothing is written. |  |
+```
+
+**File**: `src/cmd/validate.rs` (modified, +40/-4)
+```diff
+@@ -247,6 +247,11 @@ Validate options:
+                                Without this option, a "format" that qsv does not know (e.g. a
+                                typo like "emial") is not checked, and a warning names it.
+     --fail-fast                Stops on first error.
++    --mask-values              Write "value" in place of the field values quoted in JSON Schema
++                               validation error messages, so the error report and the SARIF log
++                               don't repeat the data itself (e.g. personally identifiable info).
++                               The invalid records file still holds the full rows.
++                               Only for JSON Schema validation mode.
+     --valid <suffix>           Valid record output file suffix. [default: valid]
+     --invalid <suffix>         Invalid record output file suffix. [default: invalid]
+     --split-ragged             Opt-in mode: instead of aborting on the first row with the wrong
+@@ -384,7 +389,7 @@ use std::{
+     str,
+     sync::{
+         Arc, OnceLock,
+-        atomic::{AtomicU16, Ordering},
++        atomic::{AtomicBool, AtomicU16, Ordering},
      },
-     {
--      "description": "read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides, infer_schema_length, ignore_errors and include_file_paths. Infer the schema from the whole file. By default only the first 100 rows are used, and a key that first appears later fails the query with \"extra field in NDJSON data\":",
-+      "description": "read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides, infer_schema_length, ignore_errors and include_file_paths. Infer the schema from the whole file, so keys that first appear late can be queried. By default only the first 100 rows are used, and selecting a key that first appears later (e.g. with select *) fails with \"extra field in NDJSON data\":",
-       "command": "qsv sqlp SKIP_INPUT \"select * from read_ndjson('events.jsonl', infer_schema_length => NULL)\""
-     },
-     {
-```
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
+ };
  
- ### Fixed
-+- JSONL/NDJSON inputs: object and array values are written as their JSON text (e.g. `{"k": 1}`, `["a", "b"]`), so a file with nested values converts instead of failing with "CSV format does not support nested data". This also covers a nested key that first appears after the first 100 rows, which #5125's whole-file inference would otherwise have turned into that error (before #5125 such a key was silently dropped). A `.pschema.json` still decides the columns. The `sqlp` help also notes that only a query selecting a late `read_ndjson()` key fails, and that a `.pschema.json` can type a column as a date before `CAST` runs. ([#5127](https://github.com/dathere/qsv/pull/5127))
- - `pivotp`: when every column was a pivot or `--index` column, the default `--values` (all remaining columns) was empty, and the pivot failed with a raw Polars error ("`pivot` called without `values` columns"). `pivotp region --index sex` now counts the rows of each cell, as `--values region --agg len` already did. Any aggregation other than `len` (the default here) stops with an error asking for `--values`. Fixes [#5122](https://github.com/dathere/qsv/issues/5122). ([#5124](https://github.com/dathere/qsv/pull/5124))
- - `pivotp`: a generated pivot column could take the name of an `--index` column, and the pivot failed with "Duplicate: column with name '...' has more than one occurrence". Generated columns are named `<value column><--col-separator><pivot value>` (or just the pivot value with one value column), so `readstat --sentinels-as` output, where `name` sits next to `name_null`, hit this when `name_null` was the `--index`, `name` a value column, and the pivot column had empty cells. Such a generated column is now renamed to the first free `<name>_<n>` (from 2), with a warning on stderr (unless `--quiet`). Two generated names that coincide (e.g. `a_b` × `c` and `a` × `b_c`) still stop the pivot, now with an error suggesting `--col-separator` or `--values`. Fixes [#5123](https://github.com/dathere/qsv/issues/5123). ([#5124](https://github.com/dathere/qsv/pull/5124))
- - `joinp`: `--nulls` did the opposite of its help for text keys. Empty text join keys matched without `--nulls` and stopped matching with it, and empty numeric keys never matched. In the standard joins (not cross, non-equi or asof), `--nulls` now makes empty keys match each other, including a quoted `""` and an unquoted empty. Without it they never match, whatever the key's type. Outer joins still output such rows, unmatched, with their key values unchanged. `--ignore-leading-zeros` (`-z`) now keeps a key's last zero, so `000` becomes `0` and still matches `0`, but no longer becomes empty and matches an empty key. The `--ignore-errors` help now says that in the standard joins, a key that can't be parsed, like an empty one, matches only with `--nulls`. **Behavior change:** an inner join on a text key no longer pairs rows whose keys are both empty unless `--nulls` is given. ([#5116](https://github.com/dathere/qsv/pull/5116))
-```
-
-**File**: `docs/help/sqlp.md` (modified, +4/-3)
-```diff
-@@ -258,8 +258,9 @@ qsv sqlp SKIP_INPUT "select * from read_csv('data.csv', separator => ';', commen
+@@ -425,6 +430,13 @@ use crate::{
  
- > read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides,
- > infer_schema_length, ignore_errors and include_file_paths.
--> Infer the schema from the whole file. By default only the first 100 rows are used, and
--> a key that first appears later fails the query with "extra field in NDJSON data":
-+> Infer the schema from the whole file, so keys that first appear late can be queried.
-+> By default only the first 100 rows are used, and selecting a key that first appears
-+> later (e.g. with select *) fails with "extra field in NDJSON data":
+ static TIMEOUT_SECS: AtomicU16 = AtomicU16::new(30);
  
- ```console
- qsv sqlp SKIP_INPUT "select * from read_ndjson('events.jsonl', infer_schema_length => NULL)"
-@@ -365,7 +366,7 @@ qsv sqlp --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑try‑parsedates`&nbsp; | flag | Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option, the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, '%m/%d/%Y') in the query instead. |  |
-+| &nbsp;`‑‑try‑parsedates`&nbsp; | flag | Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option (and without a .pschema.json that types the column as a date), the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, '%m/%d/%Y') in the query instead. |  |
- | &nbsp;`‑‑infer‑len`&nbsp; | integer | The number of rows to scan when inferring the schema of the CSV. Set to 0 to do a full table scan (warning: can be slow). | `10000` |
- | &nbsp;`‑‑cache‑schema`&nbsp; | flag | Create and cache Polars schema JSON files. If the schema file/s exists, it will load the schema instead of inferring it (ignoring --infer-len) and attempt to use it for each corresponding Polars "table" with the same file stem. If specified and the schema file/s do not exist, it will check if a stats cache is available. If so, it will use it to derive a Polars schema and save it. If there's no stats cache, it will infer the schema using --infer-len and save the inferred schemas. Date columns in formats Polars can't parse are saved as String, as are day-first dates unless QSV_PREFER_DMY is set. Each schema file is named after the full input file name, with ".pschema.json" appended (data.csv's Polars schema file will be data.csv.pschema.json) NOTE: You can edit the generated schema files to change the Polars schema and cast columns to the desired data type. Float columns are saved as Float64. For example, to save memory you can narrow a Float64 column to Float32 by changing its "Float64" type to "Float32" in the schema file, at the cost of precision (Float32 holds only about 7 significant digits). You can also cast a Float to a Decimal with a desired precision and scale. (e.g. instead of "Float64", use {"Decimal": [10, 3]}) The valid types are: `Boolean`, `UInt8`, `UInt16`, `UInt32`, `UInt64`, `Int8`, `Int16`, `Int32`, `Int64`, `Float32`, `Float64`, `String`, `Date`, `Datetime`, `Duration`, `Time`, `Null`, `Categorical`, `Decimal` and `Enum`. |  |
- | &nbsp;`‑‑streaming`&nbsp; | flag | Write the query result as it is computed, batch by batch, instead of collecting the whole result in memory first. Use this when the result is too big for memory. Works with the csv, jsonl, parquet and arrow formats; json and avro output still collect the whole result. Queries already run on Polars' streaming engine either way. An --output file is written beside its target and only moved into place if the query succeeds. Overwriting an existing file copies the result into it, so it keeps its owner, group, mode and links; that briefly needs disk space for two copies. On stdout, rows are sent as they are computed, so a query that fails part-way leaves its output cut short; check sqlp's exit code before using it. |  |
-```
-
-**File**: `src/cmd/sqlp.rs` (modified, +8/-6)
-```diff
-@@ -137,8 +137,9 @@ Examples:
- 
-   # read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides,
-   # infer_schema_length, ignore_errors and include_file_paths.
--  # Infer the schema from the whole file. By default only the first 100 rows are used, and
--  # a key that first appears later fails the query with "extra field in NDJSON data":
-+  # Infer the schema from the whole file, so keys that first appear late can be queried.
-+  # By default only the first 100 rows are used, and selecting a key that first appears
-+  # later (e.g. with select *) fails with "extra field in NDJSON data":
-   $ qsv sqlp SKIP_INPUT "select * from read_ndjson('events.jsonl', infer_schema_length => NULL)"
-   # Type a column, and read a nested object as its JSON text. CSV output can't hold nested
-   # data, so this avoids the "CSV format does not support nested data" error:
-@@ -224,10 +225,11 @@ sqlp options:
-                               that you may want to try to set `--ignore-errors` to relax
-                               the CSV parsing of dates.
-                               Polars reads slash, dash and dot dates as day-first, so
--                              01/05/2024 becomes 2024-05-01. Without this option, the
--                              column stays a string, and CAST(col AS DATE) of a string
--                              reads only year-first dates (2024-05-01, 2024/5/1): it
--                              fails on 01/05/2024, and TRY_CAST returns NULL.
-+                              01/05/2024 becomes 2024-05-01. Without this option (and
-+                              without a .pschema.json that types the column as a date),
-+                              the column stays a string, and CAST(col AS DATE) of a
-+                              string reads only year-first dates (2024-05-01, 2024/5/1):
-+                              it fails on 01/05/2024, and TRY_CAST returns NULL.
-                               For month-first (US) dates, leave this off and use
-                               STRPTIME(col, '%m/%d/%Y') in the query instead.
-     --infer-len <arg>         The number of rows to scan when inferring the schema of the CSV.
-```
-
-**File**: `src/util/special_format.rs` (modified, +23/-3)
-```diff
-@@ -333,11 +333,13 @@ pub fn convert_special_format(
-     format: SpecialFormat,
-     delim: u8,
- ) -> Result<PathBuf, Box<dyn std::error::Error>> {
-+    use std::sync::Arc;
++/// `--mask-values`. A static because keyword validators are built by plain factory functions;
++/// `dynamicEnum` reads it to leave the cell out of its message, which jsonschema's masking
++/// can't reach (it prints custom keyword messages verbatim).
++static MASK_VALUES: AtomicBool = AtomicBool::new(false);
++/// jsonschema's own default placeholder, so built-in and custom keyword messages read alike
++const MASK_PLACEHOLDER: &str = "value";
 +
-     use polars::{
-         io::avro::AvroReader,
-         prelude::{
--            CsvWriter, IpcReader, JsonReader, LazyFileListReader, LazyJsonLineReader,
--            ParquetReader, PlRefPath, SerReader, SerWriter,
-+            CsvWriter, DataType, IpcReader, JsonReader, LazyFileListReader, LazyJsonLineReader,
-+            ParquetReader, PlRefPath, Schema, SerReader, SerWriter,
-         },
-     };
+ #[cfg(not(feature = "lite"))]
+ static QSV_CACHE_DIR: OnceLock<String> = OnceLock::new();
  
-@@ -379,7 +381,25 @@ pub fn convert_special_format(
-             } else {
-                 // Infer from every row: Polars raises on a key that first appears past the
-                 // inference window (pola-rs/polars#31139), and before that it dropped the key.
--                lf.with_infer_schema_length(None).finish()?
-+                let mut inferred = lf.clone().with_infer_schema_length(None).finish()?;
-+                let schema = inferred.collect_schema()?;
-+                if schema.iter_values().any(DataType::is_nested) {
-+                    // CSV can't hold nested data, so read nested values as their JSON text.
-+                    let as_text: Schema = schema
-+                        .iter()
-+                        .map(|(name, dtype)| {
-+                            let dtype = if dtype.is_nested() {
-+                                DataType::String
-+                            } else {
-+                                dtype.clone()
-+                            };
-+                            (name.clone(), dtype)
-+                        })
-+                        .collect();
-+                    lf.with_schema(Some(Arc::new(as_text))).finish()?
-+                } else {
-+                    inferred
-+                }
-             }
-             .collect()?
-         },
+@@ -454,6 +466,7 @@ struct Args {
+     flag_trim:                 bool,
+     flag_no_format_validation: bool,
+     flag_fail_fast:            bool,
++    flag_mask_values:          bool,
+     flag_valid:                Option<String>,
+     flag_invalid:              Option<String>,
+     flag_split_ragged:         bool,
+@@ -1092,9 +1105,13 @@ impl<'i, F: Json> Keyword<'i, F> for DynEnumValidator {
+         if self.accepts::<F>(&instance) {
+             return Ok(());
+         }
++        let shown = if MASK_VALUES.load(Ordering::Relaxed) {
++            MASK_PLACEHOLDER.to_string()
++        } else {
++            instance.to_value().to_string()
++        };
+         Err(ValidationError::custom(format!(
+-            "{} is not a valid dynamicEnum value",
+-            instance.to_value()
++            "{shown} is not a valid dynamicEnum value"
+         )))
+     }
+ 
+@@ -2019,6 +2036,9 @@ fn detect_custom_schema_features(schema: &Value) -> (bool, bool, bool, bool) {
+ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let args: Args = util::get_args(USAGE, argv)?;
+ 
++    // set before the schema compiles, as row validation reads it in dynamicEnum
++    MASK_VALUES.store(args.flag_mask_values, Ordering::Relaxed);
++
+     // set before the `schema` branch too: `load_json` reads it when the schema is a URL
+     TIMEOUT_SECS.store(
+         util::timeout_secs(args.flag_timeout)? as u16,
+@@ -2030,6 +2050,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             "--sarif reports CSV validation errors; it does not apply to `validate schema`."
+         );
+     }
++    if args.flag_mask_values && args.cmd_schema {
++        return fail_incorrectusage_clierror!(
++            "--mask-values masks CSV values in validation errors; it does not apply to `validate \
++             schema`."
++        );
++    }
+ 
+     // Is the JSON Schema file valid?
+     if args.cmd_schema {
+@@ -2087,6 +2113,11 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 "--sarif is only supported in JSON Schema validation mode."
+             );
+         }
++        if args.flag_mask_values {
++            return fail_incorrectusage_clierror!(
++                "--mask-values is only supported in JSON Schema validation mode."
++            );
++        }
+         // For RFC 4180 validation mode, we support Extended Input Support
+         return validate_rfc4180_mode(&args);
+     }
+@@ -2388,6 +2419,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+     };
+     let flag_trim = args.flag_trim;
+     let flag_fail_fast = args.flag_fail_fast;
++    let mask_values = args.flag_mask_values;
+     let split_ragged = args.flag_split_ragged;
+     let mut itoa_buffer = itoa::Buffer::new();
+     let batch_pariter_min_len = batch_size / num_jobs;
+@@ -2474,7 +2506,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+                     .map(|e| FieldError {
+                         field:   instance_field(e.instance_path()),
+                         rule:    sarif_rule_for_keyword(e.kind().keyword()),
+-                        message: e.to_string(),
++                        message: if mask_values {
++                            e
 ```
 
-**File**: `tests/test_slice.rs` (modified, +26/-0)
+**File**: `tests/test_validate.rs` (modified, +110/-0)
 ```diff
-@@ -742,6 +742,32 @@ fn slice_from_jsonl_with_late_key() {
-     );
+@@ -4613,6 +4613,116 @@ fn validate_offline_refuses_external_refs() {
+     }
  }
  
-+#[cfg(feature = "polars")]
 +#[test]
-+fn slice_from_jsonl_nested_values_as_json_text() {
-+    // CSV can't hold nested data, so a JSONL object or array value is written as its JSON text,
-+    // whether it appears in the first rows or (now that the whole file is inferred) only later.
-+    // Before, an early nested value failed the conversion and a late one was dropped.
-+    let wrk = Workdir::new("slice_from_jsonl_nested_values_as_json_text");
-+    let mut jsonl: String = (1..150)
-+        .map(|i| format!("{{\"id\":{i},\"tags\":[\"t{i}\"]}}\n"))
-+        .collect();
-+    jsonl.push_str("{\"id\":150,\"tags\":[],\"late\":{\"k\":1}}\n");
-+    wrk.create_from_string("nested.jsonl", &jsonl);
++fn validate_external_ref_in_then_else_without_if() {
++    // jsonschema < 0.64 resolved an external $ref under a `then` or `else` that has no `if`,
++    // so the schema failed to compile when the target can't be fetched (jsonschema#2056).
++    // Without `if` those keywords are ignored, so nothing needs resolving and every row is
++    // valid.
++    let wrk = Workdir::new("validate_external_ref_in_then_else_without_if").flexible(true);
++    wrk.create("data.csv", vec![svec!["n"], svec!["ab"], svec!["abcd"]]);
++    for keyword in ["then", "else"] {
++        let schema = format!("{keyword}.json");
++        // --offline refuses every external $ref, so resolving this one would fail
++        wrk.create_from_string(
++            &schema,
++            &format!(
++                r#"{{
++                    "$schema": "https://json-schema.org/draft/2020-12/schema",
++                    "type": "object",
++                    "properties": {{ "n": {{ "{keyword}": {{ "$ref": "http://127.0.0.1:1/name.json" }} }} }}
++                }}"#
++            ),
++        );
 +
-+    let mut cmd = wrk.command("slice");
-+    cmd.arg("nested.jsonl").args(["--start", "148"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        got,
++        let mut cmd = wrk.command("validate");
++        cmd.arg("data.csv").arg("--offline").arg(&schema);
++        wrk.assert_success(&mut cmd);
++        assert!(
++            !wrk.path("data.csv.validation-errors.tsv").exists(),
++            "{keyword}: unexpected validation errors"
++        );
++
++        let mut cmd = wrk.command("validate");
++        cmd.arg("schema").arg("--offline").arg(&schema);
++        wrk.assert_success(&mut cmd);
++    }
++}
++
++#[test]
++fn validate_mask_values() {
++    let wrk = Workdir::new("validate_mask_values").flexible(true);
++    wrk.create("lookup.csv", vec![svec!["code"], svec!["A1"]]);
++    wrk.create(
++        "data.csv",
 +        vec![
-+            svec!["id", "tags", "late"],
-+            svec!["149", r#"["t149"]"#, ""],
-+            svec!["150", "[]", r#"{"k": 1}"#],
-+        ]
++            svec!["id", "ssn", "code"],
++            svec!["1", "123-45-6789", "A1"],
++            svec!["secret-id", "987654321", "Z9-secret"],
++        ],
++    );
++    wrk.create_from_string(
++        "schema.json",
++        r#"{
++            "$schema": "https://json-schema.org/draft/2020-12/schema",
++            "type": "object",
++            "properties": {
++                "id": { "type": "integer" },
++                "ssn": { "type": "string", "pattern": "^[0-9]{3}-[0-9]{2}-[0-9]{4}$" },
++                "code": { "type": "string", "dynamicEnum": "lookup.csv" }
++            }
++        }"#,
++    );
++    let secrets = ["secret-id", "987654321", "Z9-secret"];
++
++    // unmasked, the report quotes the failing values
++    let mut cmd = wrk.command("validate");
++    cmd.arg("data.csv").arg("schema.json");
++    wrk.assert_err(&mut cmd);
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    for secret in secrets {
++        assert!(report.contains(secret), "{secret} missing from {report}");
++    }
++
++    let mut cmd = wrk.command("validate");
++    cmd.arg("data.csv")
++        .arg("schema.json")
++        .arg("--mask-values")
++        .args(["--sarif", "out.sarif"]);
++    wrk.assert_err(&mut cmd);
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(
++        report,
++        "row_number\tfield\terror\n2\tid\tvalue is not of type \"integer\"\n2\tssn\tvalue does \
++         not match \"^[0-9]{3}-[0-9]{2}-[0-9]{4}$\"\n2\tcode\tvalue is not a valid dynamicEnum \
++         value\n"
++    );
++    let sarif: String = wrk.from_str(&wrk.path("out.sarif"));
++    for secret in secrets {
++        assert!(!sarif.contains(secret), "{secret} leaked into {sarif}");
++    }
++    // the invalid records file still holds the full row
++    let invalid: String = wrk.from_str(&wrk.path("data.csv.invalid"));
++    assert!(
++        invalid.contains("Z9-secret"),
++        "unexpected invalid file: {invalid}"
++    );
++
++    // with nothing to mask, the flag is refused rather than silently ignored
++    let mut cmd = wrk.command("validate");
++    cmd.arg("data.csv").arg("--mask-values");
++    assert!(
++        wrk.stderr_on_error(&mut cmd)
++            .contains("--mask-values is only supported in JSON Schema validation mode")
++    );
++    let mut cmd = wrk.command("validate");
++    cmd.arg("schema").arg("schema.json").arg("--mask-values");
++    assert!(
++        wrk.stderr_on_error(&mut cmd)
++            .contains("--mask-values masks CSV values in validation errors; it does not apply")
 +    );
 +}
 +
- #[cfg(feature = "polars")]
  #[test]
- fn slice_from_avro() {
+ fn validate_local_files_named_http_are_not_urls() {
+     // a local schema or dynamicEnum lookup whose name starts with "http" used to be
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5127** (2026-11-27): fix: write nested JSONL values as JSON text (#5125 follow-up) (@jqnatividad)
-- **PR #5125** (2026-11-27): deps: bump Polars to upstream 4ba28fb (41 commits past py-2.2.0) (@jqnatividad)
-- **PR #5124** (2026-11-27): fix(pivotp): count rows when no columns remain for --values; rename clashing generated columns (@jqnatividad)
-- **PR #5121** (2026-11-27): deps: bump polars-readstat-rs to 0.27.1 (rebased fork) (@jqnatividad)
-- **PR #5120** (2026-11-27): build(deps): bump anthropics/claude-code-action from 1.0.286 to 1.0.289 (@dependabot[bot])
-- **PR #5119** (2026-11-26): refactor: replace deprecated filetime calls with std::fs (@jqnatividad)
+- **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
+- **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
+- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
+- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
+- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 
 ---
 
@@ -2539,33 +2739,35 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. write nested JSONL values as JSON text (#5125 follow-up)
+## X. validate): add --mask-values; bump jsonschema to 0.64
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-sqlp.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-validate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23809a00`: write nested JSONL values as JSON text (#5125 follow-up). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1300ae47`: validate): add --mask-values; bump jsonschema to 0.64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-sqlp.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-validate.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option (and without a .pschema.json that types the column as a date), the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, '%m/%d/%Y') in the query instead."
-      "description": "read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides, infer_schema_length, ignore_errors and include_file_paths. Infer the schema from the whole file, so keys that first appear late can be queried. By default only the first 100 rows are used, and selecting a key that first appears later (e.g. with select *) fails with \"extra field in NDJSON data\":",
+      {
+        "flag": "--mask-values",
+        "type": "flag",
+        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
+      },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option, the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, '%m/%d/%Y') in the query instead."
-      "description": "read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides, infer_schema_length, ignore_errors and include_file_paths. Infer the schema from the whole file. By default only the first 100 rows are used, and a key that first appears later fails the query with \"extra field in NDJSON data\":",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23809a00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1300ae47` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

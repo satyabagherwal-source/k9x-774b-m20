@@ -4,22 +4,22 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "10c70444",
+  "source_version": "692b9885",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T18:52:53.189Z",
+  "timestamp": "2026-12-02T15:08:31.380Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `10c70444`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T18:52:53.189Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `692b9885`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T15:08:31.380Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `10c70444`)
+- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `692b9885`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:52:51.598Z  
+> **Harvest Timestamp**: 2026-12-02T15:08:29.697Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2175 stars
+- **Stars / Engagement**: 2180 stars
 
 ---
 
@@ -2933,345 +2933,275 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdc150d8` (2026-12-01)
-**Commit Message**: fix(handlers): import debug and time_parser from the real utils package (#1998) (#2161)
+### Incident Patch 1: `8c1177ad` (2026-12-01)
+**Commit Message**: fix(deps): move minimatch in the bridge test dependencies past two advisories (#2177)
 
-* fix(handlers): import debug and time_parser from the real utils package (#1998)
+* fix(deps): move minimatch in the bridge test dependencies past two advisories
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Both JavaScript test projects pinned minimatch at 11.0.3 through an override of ^11.0.1. Raise the override to ^11.0.8 and relock, which resolves to 11.0.10 and clears GHSA-cf2h-pxjq-68xw (quadratic compile time for long wildcard patterns) and GHSA-c859-jr93-m5j4 (minimatch.escape() output mismatch). Dev-only dependency of mocha; nothing ships in the package.
 
-* test(handlers): assert the get_raw_embedding success message; add changelog fragment (#2161)
+* docs(changelog): add fragment for #2177
 
-The embedding success test matched the word "embedding", which the
-handler's error texts also contain, so a failed embedding still passed.
-It now checks the success line, a positive dimension and the vector.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(debug): encode one text as a one-item list so the hash fallback works (#2161)
-
-get_raw_embedding and check_embedding_model called model.encode(content).tolist().
-The hash-embedding fallback returns plain lists (no .tolist()) and iterates its
-input, so a bare string was embedded per character. Encode [content], take [0],
-and convert with .tolist() only when the vector has it.
-
-Also wraps the two test lines over the 88-character limit.
-
----------
-
-Co-authored-by: Anton Dziatkovskii <[REDACTED_EMAIL]>
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
-Co-auth
-
-**File**: `changelog.d/2161.fixed.md` (added, +11/-0)
+**File**: `changelog.d/2177.internal.md` (added, +1/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+- **`debug_retrieve`, `exact_match_retrieve`, `get_raw_embedding` and `recall_memory` failed on every call with `ModuleNotFoundError` (#2161, closes #1998).**
-+  `server/handlers/memory.py` imported `..utils.debug` and `..utils.time_parser`, which
-+  resolve to `server/utils`, where neither module exists; they live in
-+  `mcp_memory_service/utils`. The four imports now point there. The integration tests that
-+  hid it are stricter: the two recall tests fail on `ModuleNotFoundError` instead of
-+  skipping, and the `get_raw_embedding` test checks the success message and the dimension
-+  instead of the word "embedding", which every error text also contains.
-+  With the import fixed, `get_raw_embedding` and `check_embedding_model` then failed on the
-+  hash-embedding fallback (`'list' object has no attribute 'tolist'`), and would have
-+  embedded a bare string character by character; both now encode a one-item list and
-+  accept a list or an array back.
+@@ -0,0 +1 @@
++- **Move minimatch in the bridge test dependencies past two advisories (#2177).** Both JavaScript test projects now lock minimatch 11.0.10 to address GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4. Development-only dependency of Mocha; the published package is unaffected.
 ```
 
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +4/-4)
+**File**: `tests/bridge/package-lock.json` (modified, +8/-8)
 ```diff
-@@ -2012,7 +2012,7 @@ async def handle_debug_retrieve(server, arguments: dict) -> List[types.TextConte
-         # Initialize storage lazily when needed
-         storage = await server._ensure_storage_initialized()
- 
--        from ..utils.debug import debug_retrieve_memory
-+        from ...utils.debug import debug_retrieve_memory
-         results = await debug_retrieve_memory(
-             storage,
-             query,
-@@ -2065,7 +2065,7 @@ async def handle_exact_match_retrieve(server, arguments: dict) -> List[types.Tex
-         # Initialize storage lazily when needed
-         storage = await server._ensure_storage_initialized()
- 
--        from ..utils.debug import exact_match_retrieve
-+        from ...utils.debug import exact_match_retrieve
-         memories = await exact_match_retrieve(storage, content)
- 
-         if not memories:
-@@ -2101,7 +2101,7 @@ async def handle_get_raw_embedding(server, arguments: dict) -> List[types.TextCo
-         # Initialize storage lazily when needed
-         storage = await server._ensure_storage_initialized()
- 
--        from ..utils.debug import get_raw_embedding
-+        from ...utils.debug import get_raw_embedding
-         result = await asyncio.to_thread(get_raw_embedding, storage, content)
- 
-         if result["status"] == "success":
-@@ -2140,7 +2140,7 @@ async def handle_recall_memory(server, arguments: dict) -> List[types.TextConten
-     - "last Monday"
-     - "from January to March"
-     """
--    from ..utils.time_parser import extract_time_expression, parse_time_expression
-+    from ...utils.time_parser import extract_time_expression, parse_time_expression
- 
-     query = arguments.get("query", "")
-     n_results = arguments.get("n_results", 5)
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -621,17 +621,17 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
 ```
 
-**File**: `src/mcp_memory_service/utils/debug.py` (modified, +14/-2)
+**File**: `tests/bridge/package.json` (modified, +1/-1)
 ```diff
-@@ -34,11 +34,23 @@ def _get_embedding_model(storage):
-     else:
-         raise AttributeError(f"Storage backend {type(storage).__name__} has no embedding model attribute")
- 
-+def _encode_one(model, content: str) -> List[float]:
-+    """
-+    Encode one text and return its vector as a plain list of floats.
-+
-+    Pass a one-item list rather than the bare string: SentenceTransformer and
-+    ONNX accept both, but the hash-embedding fallback iterates its input, so a
-+    bare string would be embedded character by character. The fallback also
-+    returns plain lists, which have no ``.tolist()``.
-+    """
-+    vector = model.encode([content])[0]
-+    return vector.tolist() if hasattr(vector, "tolist") else list(vector)
-+
- def get_raw_embedding(storage, content: str) -> Dict[str, Any]:
-     """Get raw embedding vector for content."""
-     try:
-         model = _get_embedding_model(storage)
--        embedding = model.encode(content).tolist()
-+        embedding = _encode_one(model, content)
-         return {
-             "status": "success",
-             "embedding": embedding,
-@@ -54,7 +66,7 @@ def check_embedding_model(storage) -> Dict[str, Any]:
-     """Check if embedding model is loaded and working."""
-     try:
-         model = _get_embedding_model(storage)
--        test_embedding = model.encode("test").tolist()
-+        test_embedding = _encode_one(model, "test")
-         
-         # Try to get model name, handling different model types
-         model_name = "unknown"
+@@ -14,7 +14,7 @@
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+     "glob": "^14.0.7",
+-    "minimatch": "^11.0.1",
++    "minimatch": "^11.0.8",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "testing"],
 ```
 
-**File**: `tests/integration/test_all_memory_handlers.py` (modified, +13/-5)
+**File**: `tests/integration/package-lock.json` (modified, +8/-8)
 ```diff
-@@ -544,8 +544,7 @@ async def test_recall_with_time_expression(self, unique_content):
-             text = result[0].text.lower()
-             assert "memory" in text or "found" in text or "error" in text or "required" in text
-         except ModuleNotFoundError as e:
--            # Known issue: time_utils import path is incorrect
--            pytest.skip(f"Skipping due to known import issue: {e}")
-+            pytest.fail(f"handler import path is broken: {e}")
- 
-     @pytest.mark.asyncio
-     async def test_recall_missing_query(self):
-@@ -567,8 +566,7 @@ async def test_recall_missing_query(self):
-             text = result[0].text.lower()
-             assert "error" in text and ("query" in text or "required" in text)
-         except ModuleNotFoundError as e:
--            # Known issue: time_utils import path is incorrect
--            pytest.skip(f"Skipping due to known import issue: {e}")
-+            pytest.fail(f"handler import path is broken: {e}")
- 
- 
- class TestHandleRecallByTimeframe:
-@@ -861,8 +859,18 @@ async def test_get_raw_embedding_success(self):
-         assert isinstance(result[0], types.TextContent)
- 
-         # Should contain embedding info (dimension, vector preview)
-+        # Match the success message itself: an error result ("Failed to generate
-+        # embedding: ...", "Error getting raw embedding: ...") also contains the
-+        # word "embedding", so a keyword check would pass on a failure.
-         text = result[0].text
--        assert "embedding" in text.lower() or "dimension" in text.lower() or "vector" in text.lower()
-+        assert text.startswith("Embedding generated successfully"), (
-+            f"get_raw_embedding returned an error: {text}"
-+        )
-+        dimension_line = next(
-+            line for line in text.splitlines() if line.startswith("Dimension: ")
-+        )
-+        assert int(dimension_line.split(": ", 1)[1]) > 0
-+        assert "Vector: [" in text
- 
-     @pytest.mark.asyncio
-     async def test_get_raw_embedding_missing_content(self):
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -621,17 +621,17 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `tests/integration/package.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+     "glob": "^14.0.7",
+-    "minimatch": "^11.0.1",
++    "minimatch": "^11.0.8",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "integration", "testing"],
 ```
 
 ---
 
-### Incident Patch 2: `cb97dd38` (2026-12-01)
-**Commit Message**: fix(storage): keep superseded and deleted memories out of Milvus conflicts (#2169)
+### Incident Patch 2: `21c135a6` (2026-12-02)
+**Commit Message**: Merge pull request #2175 from henry201605/fix/milvus-conflict-tag-cleanup
 
-sqlite-vec drops superseded and soft-deleted rows in SQL: conflict
-detection compares a new memory only with current rows, and
-get_conflicts lists a pair only when both sides are current. Milvus did
-neither. A new memory conflicted with an already replaced version, and a
-pair stayed listed after one side was superseded. Resolving such a pair
-rewrote the old version's superseded_by and broke its version chain.
+fix(storage): clear Milvus conflict:unresolved once no current partner is left (#2169)
 
-- _detect_conflicts reads the metadata of each hit and skips superseded
-  or soft-deleted ones (_hit_is_live, the rule _is_recallable_memory
-  applies). Both markers sit in the serialized metadata column, which
-  the ANN filter cannot read, so the search window grows until five live
-  candidates are found, the result set is exhausted, a hit falls below
-  the similarity threshold, or the Milvus query cap is reached, as
-  _search_live_hits does for recall.
-- get_conflicts skips a pair when either side is superseded or
-  soft-deleted.
-
-resolve_conflict is unchanged: sqlite-vec's also rewrites superseded_by
-and is safe because its get_conflicts filters stale pairs first.
-Clearing conflict:unresolv
-
-**File**: `changelog.d/2169.fixed.md` (added, +8/-0)
+**File**: `changelog.d/2175.fixed.md` (added, +11/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+- **On Milvus, superseded and soft-deleted memories still took part in conflicts (#2169, part 1).**
-+  A new memory was flagged as conflicting with an old version that had already been
-+  replaced, and a pair stayed in `get_conflicts` after one side was superseded by a
-+  versioned update, `mark_superseded_batch` or a resolve. Resolving such a pair rewrote the
-+  old version's `superseded_by` and broke its version chain. Conflict detection now compares
-+  a new memory only with current memories, widening the search when replaced rows crowd the
-+  nearest five, and `get_conflicts` lists a pair only when both sides are current, as on
-+  sqlite-vec. Clearing `conflict:unresolved` tags left on the other side is part 2.
+@@ -0,0 +1,11 @@
++- **On Milvus, `conflict:unresolved` stayed on a memory after its last conflict partner was deleted or replaced, and maintenance could not clear it (#2169, #2175).**
++  Only `resolve_conflict` touched the tag, and it removed it from the winner even when
++  the winner still contradicted another current memory. A delete, a versioned update, a
++  semantic-dedup supersede or `mark_superseded_batch` now clears the tag from partners
++  that have no current conflict left, and from a new version that inherited it.
++  `resolve_conflict` keeps the winner's tag while another current conflict remains and
++  clears it from the loser's other partners, as on sqlite-vec (#1840).
++  `reconcile_conflict_tags`, run by the maintenance step, is implemented for Milvus
++  instead of reporting `supported: false`; it clears tags left by bulk deletes, direct
++  metadata supersedes and the cross-store detection fixed in #2168. Superseded and
++  deleted memories keep their tags as history.
 ```
 
-**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +57/-13)
+**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +230/-4)
 ```diff
-@@ -1192,6 +1192,23 @@ def _combine_filter(*parts: Optional[str]) -> str:
-     # Conflict = cosine similarity > 0.95 AND Levenshtein divergence > 0.20
-     _CONFLICT_SIMILARITY_THRESHOLD = 0.95
-     _CONFLICT_DIVERGENCE_THRESHOLD = 0.20
-+    # Live nearest neighbours compared per new memory, as sqlite_vec's LIMIT 5.
-+    _CONFLICT_CANDIDATES = 5
+@@ -1467,6 +1467,213 @@ async def _record_conflicts(
+             "Recorded %d of %d conflict(s) for %s", recorded, len(conflicts), new_hash[:8]
+         )
+ 
++    # -- conflict:unresolved cleanup (#1840 on sqlite_vec, #2169 here) --------
++    #
++    # A current memory keeps conflict:unresolved only while one of its
++    # contradicts partners is current too. The tag is cleared right after a
++    # delete or supersede that removed the last current partner, and
++    # reconcile_conflict_tags() catches what that does not reach (bulk
++    # deletes, direct metadata supersedes, tags written before this fix).
++    # Superseded and deleted rows keep their own tags as history. Milvus has
++    # no transactions, so the inline clearing is best effort, after the write.
 +
-+    @staticmethod
-+    def _hit_is_live(hit: Dict[str, Any]) -> bool:
-+        """Whether a search hit is neither superseded nor soft-deleted.
++    async def _contradicts_partners(self, content_hash: str) -> List[str]:
++        """Hashes linked to ``content_hash`` by a contradicts edge, either direction.
 +
-+        Same rule as ``_is_recallable_memory``, read from the hit's serialized
-+        metadata, which the ANN filter cannot reach (#2169).
++        Raises on a failed scan, so a caller never mistakes an unreadable graph
++        for "no partner left" and clears a tag that is still valid.
 +        """
-+        entity = hit.get("entity") or {}
-+        raw = entity.get("metadata", "")
-+        metadata = raw if isinstance(raw, dict) else _safe_json_loads(raw, "milvus_conflict_hit")
-+        return (
-+            metadata.get("superseded_by") in (None, "")
-+            and metadata.get("deleted_at") is None
++        graph = await self._get_graph_storage()
++        h = escape_expr_value(content_hash)
++        rows = await graph._drain_edges(
++            f'relationship_type == "contradicts" and '
++            f'(source_hash == "{h}" or target_hash == "{h}")',
++            ["source_hash", "target_hash"],
 +        )
- 
-     # Cached graph storage instance for conflict operations. Avoids creating
-     # a new MilvusClient + gRPC connection on every store() call.
-@@ -1263,7 +1280,13 @@ async def _detect_conflicts(
-         if not self._ensure_initialized():
-             return []
- 
--        # Find top-5 nearest memories (excluding self), confined to the store.
-+        # Find the top-5 live nearest memories (excluding self), confined to the
-+        # store. sqlite_vec drops superseded and deleted rows in SQL before its
-+        # LIMIT 5. Here both markers live in the serialized metadata column,
-+        # which the ANN filter cannot read, so stale hits are dropped after the
-+        # search and the window grows until five live candidates are found, as
-+        # _search_live_hits does for recall (#2169). Hits come back most similar
-+        # first, so once one falls below the threshold no later one can pass.
-         try:
-             refused, confine = self._store_scope(store)
-             if refused:
-@@ -1274,25 +1297,40 @@ async def _detect_conflicts(
-             store_clause = self._store_filter(confine)
-             if store_clause is not None:
-                 filters.append(store_clause)
--            results = await self._call_client(
--                "search",
--                collection_name=self.collection_name,
--                data=[embedding],
--                anns_field="vector",
--                filter=" and ".join(filters),
--                limit=5,
--                output_fields=["id", "content"],
--                search_params={"metric_type": "COSINE"},
--            )
-+            filter_expr = " and ".join(filters)
++        partners: Dict[str, None] = {}
++        for row in rows:
++            for key in ("source_hash", "target_hash"):
++                other = row.get(key)
++                if other and other != content_hash:
++                    partners[other] = None
++        return list(partners)
 +
-+            wanted = self._CONFLICT_CANDIDATES
-+            fetch_n = wanted
-+            live_hits: List[Dict[str, Any]] = []
-+            while True:
-+                results = await self._call_client(
-+                    "search",
-+                    collection_name=self.collection_name,
-+                    data=[embedding],
-+                    anns_field="vector",
-+                    filter=filter_expr,
-+                    limit=fetch_n,
-+                    output_fields=["id", "content", "metadata"],
-+                    search_params={"metric_type": "COSINE"},
++    async def _fetch_memories(self, hashes: List[str]) -> Dict[str, Memory]:
++        """Read rows by id, tombstoned ones included; callers decide liveness."""
++        found: Dict[str, Memory] = {}
++        ids = list(dict.fromkeys(h for h in hashes if h))
++        for start in range(0, len(ids), 1000):
++            rows = await self._call_client(
++                "get",
++                collection_name=self.collection_name,
++                ids=ids[start:start + 1000],
++                output_fields=list(self._OUTPUT_FIELDS),
++            )
++            for row in rows or []:
++                memory = self._entity_to_memory(row)
++                if memory:
++                    found[memory.content_hash] = memory
++        return found
++
++    async def _clear_stale_conflict_tags(self, hashes: List[str]) -> int:
++        """Drop conflict:unresolved from current ``hashes`` with no current partner.
++
++        Clear-only: it never adds the tag. Leaves updated_at alone, as
++        _record_conflicts does. Best effort: a failed read clears nothing and a
++        failed write is logged; reconcile_conflict_tags() picks either up.
++        """
++        cleared = 0
++        for content_hash in dict.fromkeys(h for h in hashes if h):
++            try:
++                if await self._drop_conflict_tag(content_hash):
++                    cleared += 1
++            except Exception as exc:  # noqa: BLE001
++                logger.warning(
++                    "Failed to clear conflict tag on %s: %s",
++                    _sanitize_log_value(content_hash[:8]), _sanitize_log_value(exc),
 +                )
-+                hits = results[0] if results else []
-+                live_hits = [hit for hit in hits if self._hit_is_live(hit)]
-+                if len(live_hits) >= wanted or len(hits) < fetch_n:
-+                    break
-+                if float(hits[-1].get("distance", 0.0)) < self._CONFLICT_SIMILARITY_THRESHOLD:
-+                    break
-+                if fetch_n >= _MILVUS_MAX_LIMIT:
-+                    break
-+                fetch_n = min(fetch_n * 2, _MILVUS_MAX_LIMIT)
-         except Exception as exc:  # noqa: BLE001
-             logger.warning("Conflict detection search failed: %s", _sanitize_log_value(exc))
-             return []
- 
--        if not results or not results[0]:
-+        if not live_hits:
-             return []
- 
-         conflicts = []
--        for hit in results[0]:
-+        for hit in live_hits[:wanted]:
-             # Milvus COSINE metric returns similarity directly as distance
-             similarity = float(hit.get("distance", 0.0))
-             if similarity < self._CONFLICT_SIMILARITY_THRESHOLD:
-@@ -1502,6 +1540,12 @@ async def get_conflicts(self) -> List[Dict[str, Any]]:
-             mem_b = mem_map.get(tgt)
-             if not mem_a or not mem_b:
-                 continue
-+            # A superseded or soft-deleted side is no longer a current fact, as
-+            # sqlite_vec's query requires of both sides. Listing the pair would
-+            # invite a resolve that rewrites the loser's superseded_by and so
-+            # breaks its version chain (#2169).
-+            if not (self._is_recallable_memory(mem_a) and self._is_recallable_memory(mem_b)):
-+                continue
-             if (
-                 "conflict:unresolved" not in mem_a.tags
-                 and "conflict:unresolved" not in mem_b.
++        return cleared
++
++    async def _drop_conflict_tag(self, content_hash: str) -> bool:
++        """Remove conflict:unresolved from one memory if it is still stale.
++
++        Every check is made again here, right before the write, so a decision
++        taken earlier (a reconcile scan, a partner list read before a delete)
++        cannot clear a tag that became valid in between. The tag list written
++        back is the row's latest one minus the conflict tag, read in the same
++        step as the upsert, so a tag edit made while the caller was scanning is
++        kept. What remains is the read-upsert gap every Milvus metadata write
++        has; there is no transaction to close it.
++        """
++        if not await self._conflict_tag_is_stale(content_hash):
++            return False
++        return await self._upsert_without_conflict_tag(content_hash)
++
++    def _carries_live_conflict_tag(self, memory: Optional[Memory]) -> bool:
++        """A current (not superseded, not deleted) memory tagged conflict:unresolved."""
++        return (
++            memory is not None
++            and self._is_recallable_memory(memory)
++            and "conflict:unresolved" in memory.tags
++        )
++
++    async def _has_current_partner(self, content_hash: str) -> bool:
++        """Whether any contradicts partner of ``content_hash`` is current. Raises on a failed read."""
++        partners = await self._fetch_memories(await self._contradicts_partners(content_hash))
++        return any(self._is_recallable_memory(p) for p in partners.values())
++
++    async def _conflict_tag_is_stale(self, content_hash: str) -> bool:
++        """The memory is current, tagged, and has
 ```
 
-**File**: `tests/storage/test_milvus_conflict_superseded.py` (added, +169/-0)
+**File**: `tests/storage/test_milvus_conflict_tag_cleanup.py` (added, +374/-0)
 ```diff
-@@ -0,0 +1,169 @@
-+"""Superseded and soft-deleted memories stay out of Milvus conflicts (#2169, part 1).
+@@ -0,0 +1,374 @@
++"""Milvus clears conflict:unresolved once no current partner is left (#2169, part 2).
 +
-+sqlite_vec filters both markers in SQL: ``_detect_conflicts`` only compares a new
-+memory with current rows, and ``get_conflicts`` only lists pairs whose two sides
-+are current. Milvus did neither, so a new memory conflicted with an old version,
-+and a pair stayed listed after one side was replaced. Resolving such a pair
-+rewrites the loser's ``superseded_by`` and breaks its version chain.
++sqlite_vec does this since #1840: a delete or supersede that removes the last
++current contradicts partner of a memory clears its tag, and
++reconcile_conflict_tags() catches the rest. Milvus left the tag in place for
++good, and reconcile_conflict_tags() reported {"supported": False}.
 +
 +Runs against a real Milvus Lite file. Only the embedding is stubbed: texts that
 +share a ``topic|`` prefix get near-identical vectors (cosine > 0.95), and the
-+texts listed in ``_FIXED`` get an exact vector, so the ANN order is known.
-+Semantic dedup is off, as its 0.85 threshold would otherwise reject the later
-+memories before conflict detection runs.
++texts in ``_FIXED`` get exact vectors so which pairs conflict is known.
++Semantic dedup is off unless a test turns it on.
 +
-+Run: pytest tests/storage/test_milvus_conflict_superseded.py -v
++Run: pytest tests/storage/test_milvus_conflict_tag_cleanup.py -v
 +"""
 +
 +import hashlib
-+import time
++import json
 +import uuid
 +
 +import numpy as np
@@ -3286,20 +3216,38 @@ Clearing conflict:unresolv
 +from mcp_memory_service.utils.hashing import generate_content_hash  # noqa: E402
 +
 +_DIM = 16
++_TAG = "conflict:unresolved"
++
++
++def _unit(i: int) -> np.ndarray:
++    v = np.zeros(_DIM)
++    v[i] = 1.0
++    return v
++
++
++# Hub and spokes: HUB conflicts with both spokes (cosine 0.98), the spokes do
++# not conflict with each other (cosine 0.92).
++_HUB = "spoke|The scheduler runs every job on Kubernetes CronJobs"
++_SPOKE_1 = "spoke|Batch work is triggered from a Jenkins pipeline at night"
++_SPOKE_2 = "spoke|Jobs are kicked off by systemd timers on two VMs"
++# Semantic supersede: NEW is 0.90 from OLD (inside the 0.85-0.97 supersede band)
++# and 0.88 from PARTNER (no conflict); OLD and PARTNER conflict (0.98).
++_OLD = "dedup|The search cluster runs Elasticsearch 7 with three nodes"
++_PARTNER = "dedup|Search traffic is served by a single Solr instance"
++_NEW = "dedup|The search cluster now runs OpenSearch 2 on five nodes"
++
++_FIXED = {
++    _HUB: _unit(0),
++    _SPOKE_1: 0.98 * _unit(0) + 0.199 * _unit(1),
++    _SPOKE_2: 0.98 * _unit(0) - 0.199 * _unit(1),
++    _OLD: _unit(2),
++    _PARTNER: 0.98 * _unit(2) + 0.199 * _unit(3),
++    _NEW: 0.90 * _unit(2) + 0.436 * _unit(4),
++}
 +
 +
 +def _seed(text: str) -> int:
 +    return int(hashlib.md5(text.encode()).hexdigest()[:8], 16)
-+
-+
-+# Crowding case: five old versions sit exactly on the probe, the one live
-+# memory slightly off it (cosine ~0.99), so a fixed top-5 sees only old rows.
-+_BASE = np.random.default_rng(7).random(_DIM)
-+_NEAR = _BASE + np.random.default_rng(8).random(_DIM) * 0.05
-+_OLD = [f"crowd|Old note {i}: the gateway timeout was set to {10 + i} seconds" for i in range(5)]
-+_LIVE = "crowd|Deploys go through ArgoCD with automatic sync turned on"
-+_PROBE = "crowd|Releases are pushed by hand with a weekly change window"
-+_FIXED = {**{text: _BASE for text in _OLD}, _PROBE: _BASE, _LIVE: _NEAR}
 +
 +
 +class _TopicEncoder:
@@ -3320,7 +3268,7 @@ Clearing conflict:unresolv
 +
 +@pytest.fixture(scope="module")
 +def milvus_db_path(tmp_path_factory):
-+    return tmp_path_factory.mktemp("milvus_conflict_superseded") / "milvus.db"
++    return tmp_path_factory.mktemp("milvus_conflict_tag_cleanup") / "milvus.db"
 +
 +
 +@pytest_asyncio.fixture
@@ -3334,7 +3282,7 @@ Clearing conflict:unresolv
 +    )
 +    instance = MilvusMemoryStorage(
 +        uri=str(milvus_db_path),
-+        collection_name=f"mcp_conflict_sup_{uuid.uuid4().hex[:12]}",
++        collection_name=f"mcp_conflict_tags_{uuid.uuid4().hex[:12]}",
 +        embedding_model="stub",
 +    )
 +    await instance.initialize()
@@ -3345,218 +3293,236 @@ Clearing conflict:unresolv
 +        await instance.close()
 +
 +
-+async def _store(storage, content: str):
++async def _store(storage, content: str, tags=None):
 +    content_hash = generate_content_hash(content)
 +    ok, msg = await storage.store(
-+        Memory(content=content, content_hash=content_hash, tags=["t"], memory_type="note")
++        Memory(content=content, content_hash=content_hash, tags=tags or ["t"], memory_type="note")
 +    )
 +    assert ok, msg
-+    return content_hash, msg
++    return content_hash
 +
 +
-+async def _pairs(storage):
-+    return {frozenset((c["hash_a"], c["hash_b"])) for c in await storage.get_conflicts()}
++async def _is_tagged(storage, content_hash: str) -> bool:
++    rows = await storage._call_client(
++        "get",
++        collection_name=storage.collection_name,
++        ids=[content_hash],
++        output_fields=["tags"],
++    )
++    assert rows, f"memory {content_hash[:8]} is missing"
++    return _TAG in (rows[0].get("tags") or "")
++
++
++# -- inline cleanup -------------------------------------------------------------
 +
 +
 +@pytest.mark.asyncio
-+async def test_versioned_update_drops_the_old_version_from_conflicts(storage):
-+    a, _ = await _store(storage, "svc|The auth service is written in Go and deployed with Helm")
-+    c, _ = await _store(storage, "svc|Authentication is a Java Spring app shipped through Jenkins")
-+    assert await _pairs(storage) == {frozenset((a, c))}
++async def test_delete_clears_the_survivors_tag(storage):
++    a = await _store(storage, "db|The main database cluster runs PostgreSQL 14 on bare metal")
++    b = await _store(storage, "db|Production storage is MySQL 8 hosted in the cloud region")
++    assert await _is_tagged(storage, a)
 +
-+    ok, msg, a2 = await storage.update_memory_versioned(
-+        a, "svc|The auth service was rewritten in Rust last quarter, Helm deploy"
-+    )
++    ok, msg = await storage.delete(b)
 +    assert ok, msg
 +
-+    pairs = await _pairs(storage)
-+    assert all(a not in pair for pair in pairs)
-+    assert frozenset((a2, c)) in pairs
++    assert not await _is_tagged(storage, a)
 +
 +
-+@pytest.mark.asyncio
-+async def test_mark_superseded_batch_drops_the_pair(storage):
-+    x, _ = await _store(storage, "q|Queue backend is RabbitMQ with three mirrored nodes")
-+    y, _ = await _store(storage, "q|Messaging runs on Kafka with a six broker cluster")
-+    w, _ = await _store(storage, "other|An unrelated note about the lunch menu")
-+    assert await _pairs(storage) == {frozenset((x, y))}
-+
-+    assert aw
++@py
 ```
 
 ---
 
-### Incident Patch 3: `10c70444` (2026-12-01)
-**Commit Message**: fix(dashboard): keep loading spinners centered while they spin (#2173)
+### Incident Patch 3: `23001c30` (2026-12-02)
+**Commit Message**: Merge branch 'main' into fix/milvus-conflict-tag-cleanup
 
-The dashboard stylesheet defined @keyframes spin twice. The later
-definition, which centers the search filter button's spinner, replaced
-the rotation-only animation, so every other ring drifted up-left and
-snapped back. The filter ring now uses spin-centered.
-
-Fixes #2167
-
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: BowenX <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2167.fixed.md` (added, +7/-0)
+**File**: `CHANGELOG.md` (modified, +134/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+- **Dashboard loading rings slid off center while they spun (#2167).**
-+  `style.css` defined `@keyframes spin` twice. The later block, which keeps the
-+  search filter button's absolutely positioned ring centered with
-+  `translate(-50%, -50%) rotate(360deg)`, replaced the rotation-only animation.
-+  Every other spinner interpolated that translation, drifted up-left by half its
-+  own size, and snapped back at the next cycle. The filter ring now uses
-+  `spin-centered`; `spin` only rotates. Reported by andrunio.
-```
-
-**File**: `src/mcp_memory_service/web/static/style.css` (modified, +4/-2)
-```diff
-@@ -2513,10 +2513,12 @@ body.dark-mode .form-group label {
-     border: 2px solid currentColor;
-     border-radius: 50%;
-     border-top-color: transparent;
--    animation: spin 1s linear infinite;
-+    animation: spin-centered 1s linear infinite;
- }
+@@ -17,6 +17,140 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
  
--@keyframes spin {
-+/* Not named `spin`. A second `@keyframes spin` used to override the
-+   rotation-only animation and slide every other spinner off center (#2167). */
-+@keyframes spin-centered {
-     to {
-         transform: translate(-50%, -50%) rotate(360deg);
-     }
+ ## [Unreleased]
+ 
++## [13.2.0] - 2026-12-01
++
++### Added
++
++- **MCP ontology tool, entity alias resolution, and subtype inference fixes.**
++  Added the `memory_ontology` MCP tool (`get`, `resolve_alias`, and overlay
++  mutations) and an `entity_alias` overlay layer (`sqlite_vec` + REST + sync)
++  so synonyms map to canonical entities across extraction, linking, search, and
++  graph queries. Fixed subtype parent resolution in `RelationshipInferenceEngine`,
++  expanded built-in `TYPE_PATTERNS` across all 12 base types, implemented
++  `SemanticReasoner.abstract_to_concept()`, and wired `rel_type`/`direction`
++  filtering through `memory_graph`.
++- **Delta-sync peers can be verified against a private CA, or, on a trusted network, not verified (#2153, massimiliano1991).**
++  `RemoteHTTPStorage` built its `httpx.AsyncClient` without `verify`, so a hub serving a
++  certificate from a private or mkcert CA failed the capability probe with
++  `CERTIFICATE_VERIFY_FAILED`, and the only way round it was the process-wide
++  `SSL_CERT_FILE`. Two client-side variables now reach the delta-sync client:
++  `MCP_SYNC_PEER_SSL_CA_FILE` (a PEM bundle, which wins when both are set) and
++  `MCP_SYNC_PEER_VERIFY_SSL` (default `true`; `false` logs a warning once per peer). A CA
++  file that can't be loaded skips the peer and shows the variable name in the Delta sync
++  panel. They are separate from `MCP_PEER_*`, which stays discovery-only, and the hybrid
++  HTTP secondary is unchanged.
++- **`memory_search` can return typed graph neighbours with each result (#2162).**
++  The new optional `expand_hops` (0 by default, 1 or 2) adds a `Related` block to every
++  hit: relationship type, direction, hop distance and a short excerpt. At most five per
++  hit, typed edges before generic `related` ones, then the stronger edge first. Until now
++  that took one `memory_graph` `connected` call per hit, and `connected` returns hashes
++  without the relationship. Neighbours obey the same `store`, `agent_id`,
++  `include_superseded` and `as_of` rules as the search, and the walk never continues
++  through a memory the caller may not see. Works on the SQLite graph (`sqlite_vec`,
++  `hybrid`); Milvus and Cloudflare return an error instead of an empty list.
++
++### Fixed
++
++- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
++  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
++  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
++  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
++  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
++  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
++  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
++  writing its own. Rows written before this change carry no marker and are left alone: they
++  are only reachable through their salted hash and there is no safe way to tell them from a
++  chunk another memory shares.
++- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
++  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
++  transcript entry as the prompt, skipping only tool results. Claude Code also writes
++  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
++  compaction summaries under that role, so they were captured as "User: ..." and fed to the
++  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
++  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
++  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
++  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
++  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
++- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
++  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
++  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
++  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
++  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
++  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
++  so the git repository or directory name is used; memories already tagged with a plac
 ```
 
-**File**: `tests/web/test_dashboard_spinner_spin.py` (added, +115/-0)
+**File**: `changelog.d/2024.added.md` (removed, +0/-8)
 ```diff
-@@ -0,0 +1,115 @@
-+"""Ordinary spinners rotate in place; the search button keeps its own animation.
-+
-+``style.css`` used to define ``@keyframes spin`` twice. The later block is the
-+one the search filter button needs, ``translate(-50%, -50%) rotate(...)``, and
-+it replaced the rotation-only animation. Every other spinner then drifted
-+up-left by half its size and snapped back (#2167).
-+"""
-+
-+import re
-+from pathlib import Path
-+
-+CSS = re.sub(
-+    r"/\*.*?\*/",
-+    "",
-+    (
-+        Path(__file__).parents[2]
-+        / "src"
-+        / "mcp_memory_service"
-+        / "web"
-+        / "static"
-+        / "style.css"
-+    ).read_text(encoding="utf-8"),
-+    flags=re.DOTALL,
-+)
-+
-+ORDINARY_SPINNERS = (".loading-spinner", ".action-spinner", ".restart-spinner")
-+FILTER_SPINNER = ".filter-actions .btn.loading::after"
-+CENTERED_NAME = "spin-centered"
-+
-+
-+def _brace_body(text, open_index):
-+    """Return the text inside the brace that starts at ``open_index``."""
-+    depth = 0
-+    for index in range(open_index, len(text)):
-+        char = text[index]
-+        if char == "{":
-+            depth += 1
-+        elif char == "}":
-+            depth -= 1
-+            if depth == 0:
-+                return text[open_index + 1 : index]
-+    raise AssertionError("unbalanced braces")
-+
-+
-+def _keyframes(name):
-+    """Bodies of ``@keyframes <name>``, excluding names that only share a prefix."""
-+    pattern = re.compile(r"@keyframes\s+" + re.escape(name) + r"\s*\{")
-+    return [_brace_body(CSS, match.end() - 1) for match in pattern.finditer(CSS)]
-+
-+
-+def _rule_bodies(selector):
-+    """Bodies of rules whose selector is exactly ``selector`` on its own line."""
-+    pattern = re.compile(
-+        r"(?:^|\n)\s*" + re.escape(selector) + r"\s*\{",
-+    )
-+    return [_brace_body(CSS, match.end() - 1) for match in pattern.finditer(CSS)]
-+
-+
-+def _animation_name(body):
-+    """The name in an ``animation`` shorthand, ignoring timing tokens."""
-+    match = re.search(r"(?<![\w-])animation:\s*([^;]+)", body)
-+    if match is None:
-+        return None
-+    skip = {
-+        "linear",
-+        "ease",
-+        "ease-in",
-+        "ease-out",
-+        "ease-in-out",
-+        "infinite",
-+        "forwards",
-+        "backwards",
-+        "both",
-+        "none",
-+        "normal",
-+        "reverse",
-+        "alternate",
-+        "alternate-reverse",
-+        "paused",
-+        "running",
-+    }
-+    for token in match.group(1).split():
-+        if token in skip or re.match(r"^[\d.]+m?s$", token):
-+            continue
-+        if token.startswith(("cubic-bezier", "steps")):
-+            continue
-+        return token
-+    return None
-+
-+
-+def test_spin_is_defined_once_and_only_rotates():
-+    """The shared animation must not pick up the filter button's translation."""
-+    blocks = _keyframes("spin")
-+    assert len(blocks) == 1, f"expected one @keyframes spin, found {len(blocks)}"
-+    body = blocks[0]
-+    assert "rotate(" in body
-+    assert "translate(" not in body, body
-+
-+
-+def test_search_filter_spinner_has_its_own_centered_animation():
-+    """The absolutely positioned filter ring keeps translate(-50%, -50%)."""
-+    bodies = _rule_bodies(FILTER_SPINNER)
-+    assert len(bodies) == 1
-+    assert _animation_name(bodies[0]) == CENTERED_NAME, _animation_name(bodies[0])
-+    blocks = _keyframes(CENTERED_NAME)
-+    assert len(blocks) == 1, f"expected one @keyframes {CENTERED_NAME}"
-+    assert "translate(-50%, -50%)" in blocks[0]
-+    assert "rotate(360deg)" in blocks[0]
-+
-+
-+def test_ordinary_spinners_keep_the_rotation_only_animation():
-+    for selector in ORDINARY_SPINNERS:
-+        bodies = [body for body in _rule_bodies(selector) if _animation_name(body)]
-+        assert bodies, selector
-+        assert [_animation_name(body) for body in bodies] == ["spin"]
+@@ -1,8 +0,0 @@
+-- **MCP ontology tool, entity alias resolution, and subtype inference fixes.**
+-  Added the `memory_ontology` MCP tool (`get`, `resolve_alias`, and overlay
+-  mutations) and an `entity_alias` overlay layer (`sqlite_vec` + REST + sync)
+-  so synonyms map to canonical entities across extraction, linking, search, and
+-  graph queries. Fixed subtype parent resolution in `RelationshipInferenceEngine`,
+-  expanded built-in `TYPE_PATTERNS` across all 12 base types, implemented
+-  `SemanticReasoner.abstract_to_concept()`, and wired `rel_type`/`direction`
+-  filtering through `memory_graph`.
+```
+
+**File**: `changelog.d/2120.removed.md` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-- **The fail-closed store guards are gone, and a per-store credential reaches
+-  `memory_explore` and `memory_detail` (#2120, closes #1683, massimiliano1991).** Every
+-  backend now confines hash-addressed operations to `store` (sqlite_vec, hybrid,
+-  cloudflare and milvus always; remote_http against a peer that advertises
+-  `store_scoped_access`, refusing a named store otherwise), so the branches that refused
+-  a store-scoped call by reading `get_by_hash_is_store_scoped` were removed from the
+-  `content_hash` lookup in `memory_search`, `memory_update`, `memory_detail`, the REST
+-  delete and update routes (including the content-edit helpers from #2129: the
+-  replacement lookup, the split-chunk lookup and update, and the versioned path),
+-  `evolve_memory` and the harvester's evolution path. The
+-  handlers now pass `store` to the storage call and let the backend answer.
+-  `memory_detail` also reads each chunk row with the claimed store. The flag is still
+-  read in two places, on the live storage object: `store_grant_target` and
+-  `require_store_scope` accept a `read:<store>`/`write:<store>` credential only where the
+-  backend confines, so remote_http against an older peer still refuses one.
+-  `memory_graph` stays on the global grant, because `connected`, `path` and `subgraph`
+-  walk association edges that take no `store`.
+```
+
+**File**: `changelog.d/2143.fixed.md` (removed, +0/-10)
+```diff
+@@ -1,10 +0,0 @@
+-- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
+-  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
+-  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
+-  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
+-  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
+-  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
+-  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
+-  writing its own. Rows written before this change carry no marker and are left alone: they
+-  are only reachable through their salted hash and there is no safe way to tell them from a
+-  chunk another memory shares.
+```
+
+**File**: `changelog.d/2149.fixed.md` (removed, +0/-10)
+```diff
+@@ -1,10 +0,0 @@
+-- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
+-  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
+-  transcript entry as the prompt, skipping only tool results. Claude Code also writes
+-  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
+-  compaction summaries under that role, so they were captured as "User: ..." and fed to the
+-  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
+-  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
+-  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
+-  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
+-  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
+```
+
+**File**: `changelog.d/2150.fixed.md` (removed, +0/-7)
+```diff
+@@ -1,7 +0,0 @@
+-- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
+-  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
+-  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
+-  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
+-  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
+-  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
+-  so the git repository or directory name is used; memories already tagged with a placeholder keep it.
+```
+
+**File**: `changelog.d/2153.added.md` (removed, +0/-10)
+```diff
+@@ -1,10 +0,0 @@
+-- **Delta-sync peers can be verified against a private CA, or, on a trusted network, not verified (#2153, massimiliano1991).**
+-  `RemoteHTTPStorage` built its `httpx.AsyncClient` without `verify`, so a hub serving a
+-  certificate from a private or mkcert CA failed the capability probe with
+-  `CERTIFICATE_VERIFY_FAILED`, and the only way round it was the process-wide
+-  `SSL_CERT_FILE`. Two client-side variables now reach the delta-sync client:
+-  `MCP_SYNC_PEER_SSL_CA_FILE` (a PEM bundle, which wins when both are set) and
+-  `MCP_SYNC_PEER_VERIFY_SSL` (default `true`; `false` logs a warning once per peer). A CA
+-  file that can't be loaded skips the peer and shows the variable name in the Delta sync
+-  panel. They are separate from `MCP_PEER_*`, which stays discovery-only, and the hybrid
+-  HTTP secondary is unchanged.
+```
+
+**File**: `changelog.d/2155.fixed.md` (removed, +0/-14)
+```diff
+@@ -1,14 +0,0 @@
+-- **The default local quality model scored memories evaluated without a query at or near 0.0 (#2155).**
+-  `ms-marco-MiniLM-L-6-v2` is a query-relevance cross-encoder: on an empty query the ONNX
+-  ranker returns 0.0, and its CPU batch path scores a " " query to near-zero relevance.
+-  `POST /api/quality/memories/{hash}/evaluate` without a body (since #797) and store-time
+-  async scoring both pass "", so with the `[ml]` extra installed every hook-evaluated
+-  session summary was stored with quality at or near 0.0; without it the model failed to
+-  load and the same memories got an implicit-signals score. The evaluator now skips a
+-  cross-encoder when there is no query and falls through to the next configured tier (Groq
+-  under `auto`), otherwise implicit signals. Scoring with a query, and with the
+-  `nvidia-quality-classifier-deberta` classifier, is unchanged. Memories already stored
+-  with 0.0 keep that score until they are re-evaluated. The Groq tier no longer blocks the
+-  event loop: the synchronous Groq call runs on a worker thread, one at a time per
+-  evaluator, where before every Groq-scored memory (also when the local model failed to
+-  load) stalled all other requests while it waited.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2174** (2026-12-01): fix(storage): keep superseded and deleted memories out of Milvus conflicts (#2169) (@henry201605)
-- **PR #2173** (2026-12-01): fix(dashboard): keep loading spinners centered while they spin (@Bowen-Xue-ac2)
-- **PR #2170** (2026-12-01): fix(storage): keep Milvus conflict detection inside one store (#2168) (@henry201605)
-- **PR #2164** (2026-11-30): feat(search): optional graph expansion in memory_search (@doobidoo)
-- **PR #2161** (2026-12-01): fix(handlers): import debug and time_parser from the real utils package (#1998) (@tonydzi)
-- **PR #2160** (2026-11-30): feat(sync): configurable TLS verification for delta-sync peers (#2153) (@massimiliano1991)
+- **PR #2184** (2026-12-02): fix(plugin): start the MCP server with uvx and stop pinning the hybrid backend (@doobidoo)
+- **PR #2183** (2026-12-02): fix(hooks): keep ensure-server alive when no server command is installed (@doobidoo)
+- **PR #2181** (2026-12-02): chore(deps): bump the uv group with 6 updates (@dependabot[bot])
+- **PR #2180** (2026-12-02): chore(deps): bump the actions group with 2 updates (@dependabot[bot])
+- **PR #2179** (2026-12-02): docs: add AssetFeed to external embeddings backends (@nikolai-vysotskyi)
+- **PR #2178** (2026-12-01): chore(release): v13.2.0 (@doobidoo)
 
 ---
 
@@ -3576,31 +3542,21 @@ Co-authored-by: BowenX <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handlers): import debug and time_parser from the real utils package
+## X. deps): move minimatch in the bridge test dependencies past two advisories
 
 **RULE**:
-When implementing operations in `changelog.d/2161.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2177.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdc150d8`: handlers): import debug and time_parser from the real utils package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c1177ad`: deps): move minimatch in the bridge test dependencies past two advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2161.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2177.internal.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **`debug_retrieve`, `exact_match_retrieve`, `get_raw_embedding` and `recall_memory` failed on every call with `ModuleNotFoundError` (#2161, closes #1998).**
-  `server/handlers/memory.py` imported `..utils.debug` and `..utils.time_parser`, which
-  resolve to `server/utils`, where neither module exists; they live in
-  `mcp_memory_service/utils`. The four imports now point there. The integration tests that
-  hid it are stricter: the two recall tests fail on `ModuleNotFoundError` instead of
-  skipping, and the `get_raw_embedding` test checks the success message and the dimension
-  instead of the word "embedding", which every error text also contains.
-  With the import fixed, `get_raw_embedding` and `check_embedding_model` then failed on the
-  hash-embedding fallback (`'list' object has no attribute 'tolist'`), and would have
-  embedded a bare string character by character; both now encode a one-item list and
-  accept a list or an array back.
+- **Move minimatch in the bridge test dependencies past two advisories (#2177).** Both JavaScript test projects now lock minimatch 11.0.10 to address GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4. Development-only dependency of Mocha; the published package is unaffected.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3610,7 +3566,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdc150d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c1177ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

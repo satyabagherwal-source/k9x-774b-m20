@@ -15428,3 +15428,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `352ce807` | Multi-dimensional audit evidence | 2026-12-02T14:58:25.863Z |
 | `learn-github-zacharee-bifrost` | `https://github.com/zacharee/Bifrost` | `e070022d` | Multi-dimensional audit evidence | 2026-12-02T14:58:30.755Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `7edc089a` | Multi-dimensional audit evidence | 2026-12-02T14:58:37.214Z |
+| `learn-github-vinceglb-filekit` | `https://github.com/vinceglb/FileKit` | `701e8f81` | Multi-dimensional audit evidence | 2026-12-02T15:08:23.381Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `692b9885` | Multi-dimensional audit evidence | 2026-12-02T15:08:31.086Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1300ae47` | Multi-dimensional audit evidence | 2026-12-02T15:08:33.111Z |

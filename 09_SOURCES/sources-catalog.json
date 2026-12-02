@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "6a6e0645",
+    "sourceVersion": "1300ae47",
     "license": "NOASSERTION",
-    "contentHash": "21eca445565a1cc4215abf53c0ae57300702a5a195757dc1d0ecf2f7c8cf4871",
-    "lastHarvestedAt": "2026-12-02T14:23:57.819Z",
+    "contentHash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
+    "lastHarvestedAt": "2026-12-02T15:08:33.111Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "10c70444",
+    "sourceVersion": "692b9885",
     "license": "Apache-2.0",
-    "contentHash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
-    "lastHarvestedAt": "2026-12-01T18:52:52.912Z",
+    "contentHash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
+    "lastHarvestedAt": "2026-12-02T15:08:31.086Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -8183,10 +8183,10 @@
     "repository": "vinceglb/FileKit",
     "platform": "github",
     "sourceUrl": "https://github.com/vinceglb/FileKit",
-    "sourceVersion": "b1f3c7f0",
+    "sourceVersion": "701e8f81",
     "license": "MIT",
-    "contentHash": "d4a82bbb7641636a59756160cc28e42bb4142daf4076318e261f5574362e07b4",
-    "lastHarvestedAt": "2026-11-20T00:06:36.525Z",
+    "contentHash": "98a2fd3f8e5cb5ab70a25e47ac849cd6094394ccbac901a422d7bff4c09cf9ed",
+    "lastHarvestedAt": "2026-12-02T15:08:23.381Z",
     "learningId": "learn-github-vinceglb-filekit"
   },
   "nsh07-tomato": {

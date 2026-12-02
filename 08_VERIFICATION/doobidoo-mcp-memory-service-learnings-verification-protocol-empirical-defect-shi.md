@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T05:10:03.714Z",
+  "timestamp": "2026-12-02T15:08:38.801Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T05:10:03.714Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T15:08:38.801Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `a1491d50`  
+> **Source Version**: `692b9885`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:09:55.370Z  
+> **Timestamp**: 2026-12-02T15:08:29.703Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:09:55.362Z  
+> **Harvest Timestamp**: 2026-12-02T15:08:29.697Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2174 stars
+- **Stars / Engagement**: 2180 stars
 
 ---
 
@@ -2947,37 +2947,449 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16be4243` (2026-11-30)
-**Commit Message**: fix(storage): replace the previous edit's chunks on a second split edit (#2147)
+### Incident Patch 1: `8c1177ad` (2026-12-01)
+**Commit Message**: fix(deps): move minimatch in the bridge test dependencies past two advisories (#2177)
 
-* fix(storage): replace the previous edit's chunks on a second split edit
+* fix(deps): move minimatch in the bridge test dependencies past two advisories
 
-On a backend without update_memory_versioned, an oversized edit went through
-_store_unversioned_split_replacement(), which only deleted the row the edit was
-addressed to. Once that row came back as chunk 0, the chunks of the previous
-edit stayed live under an original_hash naming text that no longer existed, so
-two edits left five rows instead of three.
+Both JavaScript test projects pinned minimatch at 11.0.3 through an override of ^11.0.1. Raise the override to ^11.0.8 and relock, which resolves to 11.0.10 and clears GHSA-cf2h-pxjq-68xw (quadratic compile time for long wildcard patterns) and GHSA-c859-jr93-m5j4 (minimatch.escape() output mismatch). Dev-only dependency of mocha; nothing ships in the package.
 
-A split edit now writes the hash the memory keeps across edits on every chunk it
-stores, and lists those hashes on the first chunk. The next edit reads the list,
-reuses what it still needs and deletes the rest after writing its own. The
-deletion only touches a row that still carries this memory's marker, so a row
-another memory shares is left alone, and rows written before this change carry
-no marker at all.
+* docs(changelog): add fragment for #2177
 
-The function is a plan pass and a write pass now, which also answers the
-complexity finding on it.
-
-Refs #2143
-
-* fix(storage): only the last edit of a split cleans up after itself
-
-Two edits of the same memory can start from the same chunk list, keep different
-chunks and t
-
-**File**: `changelog.d/2143.fixed.md` (added, +10/-0)
+**File**: `changelog.d/2177.internal.md` (added, +1/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1 @@
++- **Move minimatch in the bridge test dependencies past two advisories (#2177).** Both JavaScript test projects now lock minimatch 11.0.10 to address GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4. Development-only dependency of Mocha; the published package is unaffected.
+```
+
+**File**: `tests/bridge/package-lock.json` (modified, +8/-8)
+```diff
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -621,17 +621,17 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `tests/bridge/package.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+     "glob": "^14.0.7",
+-    "minimatch": "^11.0.1",
++    "minimatch": "^11.0.8",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "testing"],
+```
+
+**File**: `tests/integration/package-lock.json` (modified, +8/-8)
+```diff
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -621,17 +621,17 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `tests/integration/package.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+     "glob": "^14.0.7",
+-    "minimatch": "^11.0.1",
++    "minimatch": "^11.0.8",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "integration", "testing"],
+```
+
+---
+
+### Incident Patch 2: `21c135a6` (2026-12-02)
+**Commit Message**: Merge pull request #2175 from henry201605/fix/milvus-conflict-tag-cleanup
+
+fix(storage): clear Milvus conflict:unresolved once no current partner is left (#2169)
+
+**File**: `changelog.d/2175.fixed.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++- **On Milvus, `conflict:unresolved` stayed on a memory after its last conflict partner was deleted or replaced, and maintenance could not clear it (#2169, #2175).**
++  Only `resolve_conflict` touched the tag, and it removed it from the winner even when
++  the winner still contradicted another current memory. A delete, a versioned update, a
++  semantic-dedup supersede or `mark_superseded_batch` now clears the tag from partners
++  that have no current conflict left, and from a new version that inherited it.
++  `resolve_conflict` keeps the winner's tag while another current conflict remains and
++  clears it from the loser's other partners, as on sqlite-vec (#1840).
++  `reconcile_conflict_tags`, run by the maintenance step, is implemented for Milvus
++  instead of reporting `supported: false`; it clears tags left by bulk deletes, direct
++  metadata supersedes and the cross-store detection fixed in #2168. Superseded and
++  deleted memories keep their tags as history.
+```
+
+**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +230/-4)
+```diff
+@@ -1467,6 +1467,213 @@ async def _record_conflicts(
+             "Recorded %d of %d conflict(s) for %s", recorded, len(conflicts), new_hash[:8]
+         )
+ 
++    # -- conflict:unresolved cleanup (#1840 on sqlite_vec, #2169 here) --------
++    #
++    # A current memory keeps conflict:unresolved only while one of its
++    # contradicts partners is current too. The tag is cleared right after a
++    # delete or supersede that removed the last current partner, and
++    # reconcile_conflict_tags() catches what that does not reach (bulk
++    # deletes, direct metadata supersedes, tags written before this fix).
++    # Superseded and deleted rows keep their own tags as history. Milvus has
++    # no transactions, so the inline clearing is best effort, after the write.
++
++    async def _contradicts_partners(self, content_hash: str) -> List[str]:
++        """Hashes linked to ``content_hash`` by a contradicts edge, either direction.
++
++        Raises on a failed scan, so a caller never mistakes an unreadable graph
++        for "no partner left" and clears a tag that is still valid.
++        """
++        graph = await self._get_graph_storage()
++        h = escape_expr_value(content_hash)
++        rows = await graph._drain_edges(
++            f'relationship_type == "contradicts" and '
++            f'(source_hash == "{h}" or target_hash == "{h}")',
++            ["source_hash", "target_hash"],
++        )
++        partners: Dict[str, None] = {}
++        for row in rows:
++            for key in ("source_hash", "target_hash"):
++                other = row.get(key)
++                if other and other != content_hash:
++                    partners[other] = None
++        return list(partners)
++
++    async def _fetch_memories(self, hashes: List[str]) -> Dict[str, Memory]:
++        """Read rows by id, tombstoned ones included; callers decide liveness."""
++        found: Dict[str, Memory] = {}
++        ids = list(dict.fromkeys(h for h in hashes if h))
++        for start in range(0, len(ids), 1000):
++            rows = await self._call_client(
++                "get",
++                collection_name=self.collection_name,
++                ids=ids[start:start + 1000],
++                output_fields=list(self._OUTPUT_FIELDS),
++            )
++            for row in rows or []:
++                memory = self._entity_to_memory(row)
++                if memory:
++                    found[memory.content_hash] = memory
++        return found
++
++    async def _clear_stale_conflict_tags(self, hashes: List[str]) -> int:
++        """Drop conflict:unresolved from current ``hashes`` with no current partner.
++
++        Clear-only: it never adds the tag. Leaves updated_at alone, as
++        _record_conflicts does. Best effort: a failed read clears nothing and a
++        failed write is logged; reconcile_conflict_tags() picks either up.
++        """
++        cleared = 0
++        for content_hash in dict.fromkeys(h for h in hashes if h):
++            try:
++                if await self._drop_conflict_tag(content_hash):
++                    cleared += 1
++            except Exception as exc:  # noqa: BLE001
++                logger.warning(
++                    "Failed to clear conflict tag on %s: %s",
++                    _sanitize_log_value(content_hash[:8]), _sanitize_log_value(exc),
++                )
++        return cleared
++
++    async def _drop_conflict_tag(self, content_hash: str) -> bool:
++        """Remove conflict:unresolved from one memory if it is still stale.
++
++        Every check is made again here, right before the write, so a decision
++        taken earlier (a reconcile scan, a partner list read before a delete)
++        cannot clear a tag that became valid in between. The tag list written
++        back is the row's latest one minus the conflict tag, read in the same
++        step as the upsert, so a tag edit made while the caller was scanning is
++        kept. What remains is the read-upsert gap every Milvus metadata write
++        has; there is no transaction to close it.
++        """
++        if not await self._conflict_tag_is_stale(content_hash):
++            return False
++        return await self._upsert_without_conflict_tag(content_hash)
++
++    def _carries_live_conflict_tag(self, memory: Optional[Memory]) -> bool:
++        """A current (not superseded, not deleted) memory tagged conflict:unresolved."""
++        return (
++            memory is not None
++            and self._is_recallable_memory(memory)
++            and "conflict:unresolved" in memory.tags
++        )
++
++    async def _has_current_partner(self, content_hash: str) -> bool:
++        """Whether any contradicts partner of ``content_hash`` is current. Raises on a failed read."""
++        partners = await self._fetch_memories(await self._contradicts_partners(content_hash))
++        return any(self._is_recallable_memory(p) for p in partners.values())
++
++    async def _conflict_tag_is_stale(self, content_hash: str) -> bool:
++        """The memory is current, tagged, and has
+```
+
+**File**: `tests/storage/test_milvus_conflict_tag_cleanup.py` (added, +374/-0)
+```diff
+@@ -0,0 +1,374 @@
++"""Milvus clears conflict:unresolved once no current partner is left (#2169, part 2).
++
++sqlite_vec does this since #1840: a delete or supersede that removes the last
++current contradicts partner of a memory clears its tag, and
++reconcile_conflict_tags() catches the rest. Milvus left the tag in place for
++good, and reconcile_conflict_tags() reported {"supported": False}.
++
++Runs against a real Milvus Lite file. Only the embedding is stubbed: texts that
++share a ``topic|`` prefix get near-identical vectors (cosine > 0.95), and the
++texts in ``_FIXED`` get exact vectors so which pairs conflict is known.
++Semantic dedup is off unless a test turns it on.
++
++Run: pytest tests/storage/test_milvus_conflict_tag_cleanup.py -v
++"""
++
++import hashlib
++import json
++import uuid
++
++import numpy as np
++import pytest
++import pytest_asyncio
++
++pymilvus = pytest.importorskip("pymilvus")
++milvus_lite = pytest.importorskip("milvus_lite")
++
++from mcp_memory_service.models.memory import Memory  # noqa: E402
++from mcp_memory_service.storage.milvus import MilvusMemoryStorage  # noqa: E402
++from mcp_memory_service.utils.hashing import generate_content_hash  # noqa: E402
++
++_DIM = 16
++_TAG = "conflict:unresolved"
++
++
++def _unit(i: int) -> np.ndarray:
++    v = np.zeros(_DIM)
++    v[i] = 1.0
++    return v
++
++
++# Hub and spokes: HUB conflicts with both spokes (cosine 0.98), the spokes do
++# not conflict with each other (cosine 0.92).
++_HUB = "spoke|The scheduler runs every job on Kubernetes CronJobs"
++_SPOKE_1 = "spoke|Batch work is triggered from a Jenkins pipeline at night"
++_SPOKE_2 = "spoke|Jobs are kicked off by systemd timers on two VMs"
++# Semantic supersede: NEW is 0.90 from OLD (inside the 0.85-0.97 supersede band)
++# and 0.88 from PARTNER (no conflict); OLD and PARTNER conflict (0.98).
++_OLD = "dedup|The search cluster runs Elasticsearch 7 with three nodes"
++_PARTNER = "dedup|Search traffic is served by a single Solr instance"
++_NEW = "dedup|The search cluster now runs OpenSearch 2 on five nodes"
++
++_FIXED = {
++    _HUB: _unit(0),
++    _SPOKE_1: 0.98 * _unit(0) + 0.199 * _unit(1),
++    _SPOKE_2: 0.98 * _unit(0) - 0.199 * _unit(1),
++    _OLD: _unit(2),
++    _PARTNER: 0.98 * _unit(2) + 0.199 * _unit(3),
++    _NEW: 0.90 * _unit(2) + 0.436 * _unit(4),
++}
++
++
++def _seed(text: str) -> int:
++    return int(hashlib.md5(text.encode()).hexdigest()[:8], 16)
++
++
++class _TopicEncoder:
++    """``_FIXED`` texts get their vector; otherwise same ``topic|`` -> 1% noise."""
++
++    def encode(self, texts, convert_to_numpy=True, **kwargs):
++        out = []
++        for text in texts:
++            if text in _FIXED:
++                out.append(np.asarray(_FIXED[text], dtype=np.float32))
++                continue
++            topic = text.split("|", 1)[0]
++            base = np.random.default_rng(_seed(topic)).random(_DIM)
++            noise = np.random.default_rng(_seed(text)).random(_DIM) * 0.01
++            out.append((base + noise).astype(np.float32))
++        return np.array(out)
++
++
++@pytest.fixture(scope="module")
++def milvus_db_path(tmp_path_factory):
++    return tmp_path_factory.mktemp("milvus_conflict_tag_cleanup") / "milvus.db"
++
++
++@pytest_asyncio.fixture
++async def storage(milvus_db_path, monkeypatch):
++    async def _stub_init_embedding(self):
++        self.embedding_model = _TopicEncoder()
++        self.embedding_dimension = _DIM
++
++    monkeypatch.setattr(
++        MilvusMemoryStorage, "_initialize_embedding_model", _stub_init_embedding
++    )
++    instance = MilvusMemoryStorage(
++        uri=str(milvus_db_path),
++        collection_name=f"mcp_conflict_tags_{uuid.uuid4().hex[:12]}",
++        embedding_model="stub",
++    )
++    await instance.initialize()
++    instance.semantic_dedup_enabled = False
++    try:
++        yield instance
++    finally:
++        await instance.close()
++
++
++async def _store(storage, content: str, tags=None):
++    content_hash = generate_content_hash(content)
++    ok, msg = await storage.store(
++        Memory(content=content, content_hash=content_hash, tags=tags or ["t"], memory_type="note")
++    )
++    assert ok, msg
++    return content_hash
++
++
++async def _is_tagged(storage, content_hash: str) -> bool:
++    rows = await storage._call_client(
++        "get",
++        collection_name=storage.collection_name,
++        ids=[content_hash],
++        output_fields=["tags"],
++    )
++    assert rows, f"memory {content_hash[:8]} is missing"
++    return _TAG in (rows[0].get("tags") or "")
++
++
++# -- inline cleanup -------------------------------------------------------------
++
++
++@pytest.mark.asyncio
++async def test_delete_clears_the_survivors_tag(storage):
++    a = await _store(storage, "db|The main database cluster runs PostgreSQL 14 on bare metal")
++    b = await _store(storage, "db|Production storage is MySQL 8 hosted in the cloud region")
++    assert await _is_tagged(storage, a)
++
++    ok, msg = await storage.delete(b)
++    assert ok, msg
++
++    assert not await _is_tagged(storage, a)
++
++
++@py
+```
+
+---
+
+### Incident Patch 3: `23001c30` (2026-12-02)
+**Commit Message**: Merge branch 'main' into fix/milvus-conflict-tag-cleanup
+
+**File**: `CHANGELOG.md` (modified, +134/-0)
+```diff
+@@ -17,6 +17,140 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ 
+ ## [Unreleased]
+ 
++## [13.2.0] - 2026-12-01
++
++### Added
++
++- **MCP ontology tool, entity alias resolution, and subtype inference fixes.**
++  Added the `memory_ontology` MCP tool (`get`, `resolve_alias`, and overlay
++  mutations) and an `entity_alias` overlay layer (`sqlite_vec` + REST + sync)
++  so synonyms map to canonical entities across extraction, linking, search, and
++  graph queries. Fixed subtype parent resolution in `RelationshipInferenceEngine`,
++  expanded built-in `TYPE_PATTERNS` across all 12 base types, implemented
++  `SemanticReasoner.abstract_to_concept()`, and wired `rel_type`/`direction`
++  filtering through `memory_graph`.
++- **Delta-sync peers can be verified against a private CA, or, on a trusted network, not verified (#2153, massimiliano1991).**
++  `RemoteHTTPStorage` built its `httpx.AsyncClient` without `verify`, so a hub serving a
++  certificate from a private or mkcert CA failed the capability probe with
++  `CERTIFICATE_VERIFY_FAILED`, and the only way round it was the process-wide
++  `SSL_CERT_FILE`. Two client-side variables now reach the delta-sync client:
++  `MCP_SYNC_PEER_SSL_CA_FILE` (a PEM bundle, which wins when both are set) and
++  `MCP_SYNC_PEER_VERIFY_SSL` (default `true`; `false` logs a warning once per peer). A CA
++  file that can't be loaded skips the peer and shows the variable name in the Delta sync
++  panel. They are separate from `MCP_PEER_*`, which stays discovery-only, and the hybrid
++  HTTP secondary is unchanged.
++- **`memory_search` can return typed graph neighbours with each result (#2162).**
++  The new optional `expand_hops` (0 by default, 1 or 2) adds a `Related` block to every
++  hit: relationship type, direction, hop distance and a short excerpt. At most five per
++  hit, typed edges before generic `related` ones, then the stronger edge first. Until now
++  that took one `memory_graph` `connected` call per hit, and `connected` returns hashes
++  without the relationship. Neighbours obey the same `store`, `agent_id`,
++  `include_superseded` and `as_of` rules as the search, and the walk never continues
++  through a memory the caller may not see. Works on the SQLite graph (`sqlite_vec`,
++  `hybrid`); Milvus and Cloudflare return an error instead of an empty list.
++
++### Fixed
++
 +- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
 +  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
 +  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
@@ -2988,751 +3400,143 @@ chunks and t
 +  writing its own. Rows written before this change carry no marker and are left alone: they
 +  are only reachable through their salted hash and there is no safe way to tell them from a
 +  chunk another memory shares.
++- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
++  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
++  transcript entry as the prompt, skipping only tool results. Claude Code also writes
++  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
++  compaction summaries under that role, so they were captured as "User: ..." and fed to the
++  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
++  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
++  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
++  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
++  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
++- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
++  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
++  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
++  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
++  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
++  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
++  so the git repository or directory name is used; memories already tagged with a plac
 ```
 
-**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +8/-1)
+**File**: `changelog.d/2024.added.md` (removed, +0/-8)
 ```diff
-@@ -224,7 +224,12 @@ def _with_chunk_dedup(response: dict, decisions: List[Dict[str, Any]]) -> dict:
- 
- 
- def _chunk_metadata(
--    metadata: Dict[str, Any], index: int, total: int, content_hash: str, chunk_hash: str
-+    metadata: Dict[str, Any],
-+    index: int,
-+    total: int,
-+    content_hash: str,
-+    chunk_hash: str,
-+    extra: Optional[Dict[str, Any]] = None,
- ) -> Dict[str, Any]:
-     """Metadata for one chunk of a split memory."""
-     chunk_metadata = dict(metadata, chunk_index=index, total_chunks=total, original_hash=content_hash)
-@@ -233,6 +238,8 @@ def _chunk_metadata(
-     # time is read as describing other text.
-     if chunk_metadata.get("source_content_hash") == content_hash:
-         chunk_metadata["source_content_hash"] = chunk_hash
-+    if extra:
-+        chunk_metadata.update(extra)
-     return chunk_metadata
- 
- 
+@@ -1,8 +0,0 @@
+-- **MCP ontology tool, entity alias resolution, and subtype inference fixes.**
+-  Added the `memory_ontology` MCP tool (`get`, `resolve_alias`, and overlay
+-  mutations) and an `entity_alias` overlay layer (`sqlite_vec` + REST + sync)
+-  so synonyms map to canonical entities across extraction, linking, search, and
+-  graph queries. Fixed subtype parent resolution in `RelationshipInferenceEngine`,
+-  expanded built-in `TYPE_PATTERNS` across all 12 base types, implemented
+-  `SemanticReasoner.abstract_to_concept()`, and wired `rel_type`/`direction`
+-  filtering through `memory_graph`.
 ```
 
-**File**: `src/mcp_memory_service/web/api/memories.py` (modified, +463/-74)
+**File**: `changelog.d/2120.removed.md` (removed, +0/-17)
 ```diff
-@@ -20,8 +20,10 @@
- import heapq
- import logging
- import socket
-+import uuid
-+import weakref
- from collections import Counter
--from typing import List, Optional, Dict, Any, Literal, Tuple
-+from typing import List, Optional, Dict, Any, Literal, Set, Tuple
- 
- from fastapi import APIRouter, HTTPException, Depends, Query, Request
- from pydantic import BaseModel, Field, field_validator
-@@ -55,6 +57,12 @@
-     AuthenticationResult,
- )
- 
-+# Markers a split edit writes on the chunks it stores (#2143): the hash the
-+# memory keeps across edits, and the chunks of its last edit.
-+SPLIT_OF_KEY = "split_of"
-+SPLIT_CHUNKS_KEY = "split_chunk_hashes"
-+SPLIT_EDIT_KEY = "split_edit"
-+
- router = APIRouter()
- logger = logging.getLogger(__name__)
- 
-@@ -626,12 +634,26 @@ def _owns_chunk_row(
-     plain_chunk_hash: str,
-     content_hash: str,
-     replacement_hash: str,
-+    previous_ledger: Set[str] = frozenset(),
-+    split_of: Optional[str] = None,
- ) -> bool:
--    """Whether a split edit of content_hash may update the row at chunk_hash in place."""
-+    """Whether a split edit of content_hash may update the row at chunk_hash in place.
-+
-+    The rows the previous edit of this memory wrote are the only ones it may touch
-+    besides its own. A marker alone is not enough: a chunk of a family can be edited
-+    on its own, and that independent memory still carries the marker.
-+    """
-     if existing is None:
-         return False
-     return (
-         chunk_hash == content_hash
-+        # Named by the previous edit of this memory AND still carrying its marker:
-+        # a chunk edited on its own keeps its hash but belongs to another group, and
-+        # the older list still names it.
-+        or (
-+            chunk_hash in previous_ledger
-+            and (existing.metadata or {}).get(SPLIT_OF_KEY) == split_of
-+        )
-         # A salted hash is derived from the edited memory's own hash and the
-         # chunk position, so only an earlier split edit of this memory can have
-         # written the row, whatever full text that edit carried.
-@@ -640,6 +662,394 @@ def _owns_chunk_row(
-     )
- 
- 
-+def _split_of(base_row: Optional[Memory], content_hash: str) -> str:
-+    """The hash a memory keeps across split edits, so its chunks stay recognisable."""
-+    if base_row is not None:
-+        metadata = base_row.metadata or {}
-+        # Every chunk of the family carries the marker, but only the one holding the
-+        # list owns the group. An oversized edit that starts from a later chunk opens
-+        # its own group under an identity of its own: reusing the family's would let
-+        # it recognise and overwrite rows that belong to another chunk (#2143).
-+        if metadata.get(SPLIT_OF_KEY):
-+            if metadata.get(SPLIT_CHUNKS_KEY):
-+                return metadata[SPLIT_OF_KEY]
-+            return uuid.uuid4().hex
-+    return content_hash
-+
-+
-+def _split_chunk_hashes(row: Optional[Memory]) -> Set[str]:
-+    """Hashes of the chunks the last split edit of this memory wrote."""
-+    values = (row.metadata or {}).get(SPLIT_CHUNKS_KEY) if row is not None else None
-+    return {value for value in values or [] if isinstance(value, str)}
-+
-+
-+def _salt_chunk_hash(chunk: str, content_hash: str, index: int) -> str:
-+    """Hash for a chunk that cannot keep its plain hash in this split edit."""
-+    return generate_content_hash(f"{chunk}\0{content_hash}\0{index}")
-+
-+
-+_SPLIT_EDIT_LOCKS: "weakref.WeakKeyDictionary[Any, asyncio.Lock]" = weakref.WeakKeyDictionary()
-+
-+
-+def _split_edit_lock() -> asyncio.Lock:
-+    """One lock for split edits, so two of them never interleave.
-+
-+    Per event loop: a lock remembers the loop it was first awaited on and refuses
-+    another one, which would break a second server instance or a test run.
-+    """
-+    loop = asyncio.get_running_loop()
-+    lock = _SPLIT_EDIT_LOCKS.get(loop)
-+    if lock is None:
-+        lock = asyncio.Lock()
-+        _SPLIT_EDIT_LOCKS[loop] = lock
-+    return lock
-+
-+
-+async def _owns_current_edit(
-+    storage: MemoryStorage,
-+    lookup_store: Optional[str],
-+    owner_hash: str,
-+    edit_token: str,
-+) -> bool:
-+    """Whether this edit is still the last one to have written the list.
-+
-+    Comparing the lists is not enough. An older edit that keeps A and B while C
-+    waits for deletion saves the same [A, B, C] as a newer edit that keeps all
-+    three, and would then delete a chunk the newer edit has just kept. Each edit
-+    writes its own token on the owner row, so only the last writer matches.
-+    """
-+    owner = await storage.get_by_hash(owner_hash, store=lookup_store)
-+    if owner is None:
-+        return False
-+    return (owner.metadata or {}).get(SPLIT_EDIT_KEY) == edit_token
-+
-+
-+def _reusable_row(
-+    existing: Optional[Memory],
-+    chunk: str,
-+    chunk_hash: str,
-+    plain_chunk_hash: str,
-+    content_hash: str,
-+    replacement_hash: str,
-+    previous_ledger: Set[str],
-+    split_of: str,
-+) -> Optional[Memory]:
-+    """The row under
+@@ -1,17 +0,0 @@
+-- **The fail-closed store guards are gone, and a per-store credential reaches
+-  `memory_explore` and `memory_detail` (#2120, closes #1683, massimiliano1991).** Every
+-  backend now confines hash-addressed operations to `store` (sqlite_vec, hybrid,
+-  cloudflare and milvus always; remote_http against a peer that advertises
+-  `store_scoped_access`, refusing a named store otherwise), so the branches that refused
+-  a store-scoped call by reading `get_by_hash_is_store_scoped` were removed from the
+-  `content_hash` lookup in `memory_search`, `memory_update`, `memory_detail`, the REST
+-  delete and update routes (including the content-edit helpers from #2129: the
+-  replacement lookup, the split-chunk lookup and update, and the versioned path),
+-  `evolve_memory` and the harvester's evolution path. The
+-  handlers now pass `store` to the storage call and let the backend answer.
+-  `memory_detail` also reads each chunk row with the claimed store. The flag is still
+-  read in two places, on the live storage object: `store_grant_target` and
+-  `require_store_scope` accept a `read:<store>`/`write:<store>` credential only where the
+-  backend confines, so remote_http against an older peer still refuses one.
+-  `memory_graph` stays on the global grant, because `connected`, `path` and `subgraph`
+-  walk association edges that take no `store`.
 ```
 
-**File**: `tests/web/api/test_memories_api.py` (modified, +364/-0)
+**File**: `changelog.d/2143.fixed.md` (removed, +0/-10)
 ```diff
-@@ -1434,3 +1434,367 @@ async def get_by_hash(content_hash, store=None):
-     assert response.json()["content_hash"] == updated.content_hash
-     assert storage._get_for_write.await_args.args == (original.content_hash, "default")
-     assert storage.update_memory_metadata.await_args.kwargs["store"] == "default"
-+
-+
-+@pytest.mark.integration
-+def test_update_memory_split_edit_replaces_the_previous_edit_chunks(
-+    test_app, initialized_storage, monkeypatch
-+):
-+    """A second oversized edit leaves only its own chunks in the store (#2143)."""
-+    from mcp_memory_service.storage.mixins.metadata import MetadataMixin
-+    from mcp_memory_service.utils.hashing import generate_content_hash
-+
-+    monkeypatch.delattr(MetadataMixin, "update_memory_versioned")
-+    target = test_app.post("/api/memories", json={"content": "target original"})
-+    target_hash = target.json()["content_hash"]
-+    monkeypatch.setattr(
-+        type(initialized_storage), "max_content_length", property(lambda _self: 10)
-+    )
-+    chunks = ["target original", "middle", "tail"]
-+    monkeypatch.setattr(
-+        "mcp_memory_service.web.api.memories.split_content",
-+        lambda *_args, **_kwargs: list(chunks),
-+    )
-+
-+    first = test_app.put(
-+        f"/api/memories/{target_hash}", json={"content": "\n\n".join(chunks)}
-+    )
-+    assert first.status_code == 200, first.text
-+    old_tail_hash = generate_content_hash("tail")
-+    assert test_app.get(f"/api/memories/{old_tail_hash}").status_code == 200
-+
-+    chunks[2] = "changed tail"
-+    second = test_app.put(
-+        f"/api/memories/{target_hash}", json={"content": "\n\n".join(chunks)}
-+    )
-+
-+    assert second.status_code == 200, second.text
-+    assert second.json()["success"] is True
-+    listed = test_app.get("/api/memories").json()["memories"]
-+    new_full_hash = generate_content_hash("\n\n".join(chunks))
-+    assert sorted(
-+        (memory["content"], memory["metadata"]["chunk_index"]) for memory in listed
-+    ) == [("changed tail", 2), ("middle", 1), ("target original", 0)]
-+    assert {memory["metadata"]["original_hash"] for memory in listed} == {new_full_hash}
-+    assert test_app.get(f"/api/memories/{old_tail_hash}").status_code == 404
-+    # Only chunk 0 carries the list: a later chunk that copied it would send its own
-+    # edit after the whole family (#2143).
-+    for memory in listed:
-+        if memory["metadata"]["chunk_index"] == 0:
-+            assert memory["metadata"]["split_chunk_hashes"]
-+        else:
-+            assert not memory["metadata"].get("split_chunk_hashes")
-+
-+@pytest.mark.integration
-+def test_the_original_row_stops_owning_the_list_when_it_moves_back(
-+    test_app, initialized_storage, monkeypatch
-+):
-+    """A reused owner that becomes a later chunk must lose the list (#2143).
-+
-+    update_memory_metadata() merges, so leaving the key out would keep the old one
-+    and that row would still look like the owner to the next edit.
-+    """
-+    from mcp_memory_service.storage.mixins.metadata import MetadataMixin
-+
-+    target = test_app.post("/api/memories", json={"content": "target original"})
-+    target_hash = target.json()["content_hash"]
-+    monkeypatch.delattr(MetadataMixin, "update_memory_versioned")
-+    monkeypatch.setattr(
-+        type(initialized_storage), "max_content_length", property(lambda _self: 10)
-+    )
-+
-+    monkeypatch.setattr(
-+        "mcp_memory_service.web.api.memories.split_content",
-+        lambda *_args, **_kwargs: ["target original", "middle", "tail"],
-+    )
-+    first = test_app.put(
-+        f"/api/memories/{target_hash}",
-+        json={"content": "target original\nmiddle\ntail"},
-+    )
-+    assert first.status_code == 200, first.text
-+
-+    owner = test_app.get(f"/api/memories/{target_hash}").json()
-+    assert owner["metadata"]["split_chunk_hashes"]
-+
-+    # Same memory, now starting from the middle: the original row moves to index 1.
-+    monkeypatch.setattr(
-+        "mcp_memory_service.web.api.memories.split_content",
-+        lambda *_args, **_kwargs: ["middle", "target original", "tail"],
-+    )
-+    second = test_app.put(
-+        f"/api/memories/{target_hash}",
-+        json={"content": "middle\ntarget original\ntail"},
-+    )
-+    assert second.status_code == 200, second.text
-+
-+    moved = test_app.get(f"/api/memories/{target_hash}").json()
-+    assert moved["metadata"]["chunk_index"] == 1
-+    assert not moved["metadata"].get("split_chunk_hashes")
-+
-+
-+@pytest.mark.integration
-+def test_a_chunk_edited_on_its_own_survives_a_later_edit_of_the_owner(
-+    test_app, initialized_storage, monkeypatch
-+):
-+    """Membership in the old list is not enough: the marker has to match too (#2143)."""
-+    from mcp_memory_service.storage.mixins.metadata import MetadataMixin
-+    from mcp_memory_service.utils.hashing import generate_content_hash
-+
-+    target = test_app.post("/api/memories", json={"content": "alpha original"})
-+    a_hash = target.json()["content_hash"]
-+    monkeypatch.delattr(MetadataM
+@@ -1,10 +0,0 @@
+-- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
+-  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
+-  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
+-  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
+-  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
+-  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
+-  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
+-  writing its own. Rows written before this change carry no marker and are left alone: they
+-  are only reachable through their salted hash and there is no safe way to tell them from a
+-  chunk another memory shares.
 ```
 
----
-
-### Incident Patch 2: `a1491d50` (2026-11-30)
-**Commit Message**: feat(search): optional graph expansion in memory_search (#2164)
-
-* feat(search): optional graph expansion in memory_search (#2162)
-
-memory_search returned the matching memories and nothing about what they
-are connected to. Getting the neighbours took one memory_graph call per
-hit, and "connected" returns hashes without the relationship.
-
-expand_hops (0 by default, 1 or 2) adds a Related block to each hit:
-relationship type, direction, hop distance and a short excerpt, at most
-five per hit, typed edges before generic "related" ones, then the
-stronger edge first.
-
-Expansion is the one stage that returns memories the search did not
-select, so every neighbour is checked against what the search itself was
-allowed to return: store, agent filter, supersession, as_of, and no
-memory still waiting for its embedding. The walk
-goes hop by hop and continues only from neighbours that passed, so
-nothing is reached through a memory the caller may not see.
-
-GraphStorage.get_incident_edges is new: find_connected has no edge type
-and get_subgraph dedupes by pair and swallows SQL errors. Milvus and
-Cloudflare return an error rather than an empty list.
-
-* fix(search): review findings on graph expansion
-
-**File**: `changelog.d/2162.added.md` (added, +9/-0)
+**File**: `changelog.d/2149.fixed.md` (removed, +0/-10)
 ```diff
-@@ -0,0 +1,9 @@
-+- **`memory_search` can return typed graph neighbours with each result (#2162).**
-+  The new optional `expand_hops` (0 by default, 1 or 2) adds a `Related` block to every
-+  hit: relationship type, direction, hop distance and a short excerpt. At most five per
-+  hit, typed edges before generic `related` ones, then the stronger edge first. Until now
-+  that took one `memory_graph` `connected` call per hit, and `connected` returns hashes
-+  without the relationship. Neighbours obey the same `store`, `agent_id`,
-+  `include_superseded` and `as_of` rules as the search, and the walk never continues
-+  through a memory the caller may not see. Works on the SQLite graph (`sqlite_vec`,
-+  `hybrid`); Milvus and Cloudflare return an error instead of an empty list.
+@@ -1,10 +0,0 @@
+-- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
+-  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
+-  transcript entry as the prompt, skipping only tool results. Claude Code also writes
+-  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
+-  compaction summaries under that role, so they were captured as "User: ..." and fed to the
+-  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
+-  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
+-  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
+-  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
+-  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
 ```
 
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +15/-2)
+**File**: `changelog.d/2150.fixed.md` (removed, +0/-7)
 ```diff
-@@ -40,6 +40,7 @@
- 
- # Import response limiter for truncation support
- from ..utils.response_limiter import format_truncated_response, truncate_memories
-+from .search_expand import attach_related, format_related
- 
- logger = logging.getLogger(__name__)
- 
-@@ -1308,6 +1309,7 @@ async def _search_tag_fallback(
-     "limit",
-     "max_response_chars",
-     "include_beliefs",
-+    "expand_hops",
- })
- 
- 
-@@ -1638,7 +1640,7 @@ def _format_search_memory(memory: dict, index: int, fallback_used: bool) -> str:
-         f"   Hash: {content_hash}\n"
-         f"   Created: {created_at}{tags_display}{match_info}\n"
-         f"{status_info}".rstrip("\n")
--    )
-+    ) + format_related(memory)
- 
- 
- async def _format_truncated_memory_search(
-@@ -1650,7 +1652,9 @@ async def _format_truncated_memory_search(
- 
-     memory_dicts = [
-         {
--            "content": memory.get("content", ""),
-+            # Neighbours from expand_hops ride in the content so the limiter
-+            # counts them and drops them with their memory (#2162).
-+            "content": memory.get("content", "") + format_related(memory),
-             "content_hash": memory.get("content_hash", ""),
-             "created_at": memory.get("created_at_iso")
-             or str(memory.get("created_at", "")),
-@@ -1818,6 +1822,15 @@ async def _finish_memory_search(
-     if summary_response is not None:
-         return [summary_response]
- 
-+    # Graph expansion (#2162): opt-in, after every narrowing stage and only
-+    # when raw results are returned. A summary replaces the memories, so it
-+    # has nothing to hang neighbours on.
-+    related_error = await attach_related(
-+        storage, arguments, memories, may_truncate=max_response_chars > 0
-+    )
-+    if related_error:
-+        return [types.TextContent(type="text", text=related_error)]
-+
-     if max_response_chars > 0 and memories:
-         return [await _format_truncated_memory_search(
-             arguments, storage, memories, total, result, fallback_used,
+@@ -1,7 +0,0 @@
+-- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
+-  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
+-  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
+-  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
+-  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
+-  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
+-  so the git repository or directory name is used; memories already tagged with a placeholder keep it.
 ```
 
-**File**: `src/mcp_memory_service/server/handlers/search_expand.py` (added, +250/-0)
+**File**: `changelog.d/2153.added.md` (removed, +0/-10)
 ```diff
-@@ -0,0 +1,250 @@
-+"""Graph expansion for memory_search: typed neighbours with each hit (#2162).
-+
-+Every other stage of memory_search narrows what retrieval selected. This one
-+adds memories the search did not select, so a neighbour is shown only if the
-+search itself would have been allowed to return it: same store, same agent
-+filter, same supersession and as_of rules, and no memory that is still waiting
-+for its embedding. The walk goes hop by hop and
-+continues only from neighbours that passed, so nothing is reached through a
-+memory the caller may not see.
-+"""
-+
-+from dataclasses import dataclass, field
-+from typing import TYPE_CHECKING, Any, Dict, Iterator, List, Optional, Tuple
-+
-+from ...models.ontology import is_symmetric_relationship
-+from ...utils.agent_context import get_current_agent_read_filter
-+from ...utils.time_parser import parse_as_of
-+
-+if TYPE_CHECKING:
-+    from ...models.memory import Memory
-+    from ...storage.base import MemoryStorage
-+
-+MAX_RELATED_PER_HIT = 5
-+# ponytail: fixed cap on neighbours looked up per hit, so a hub whose edges are
-+# mostly filtered out cannot turn one search into thousands of lookups. Make it
-+# a parameter if a real graph needs more.
-+MAX_CANDIDATES_PER_HIT = 50
-+EXCERPT_CHARS = 160
-+
-+# shares_entity is auto-linked for every pair of memories mentioning the same
-+# entity and would drown the typed edges. (has_entity is never returned: its
-+# target is an entity name, not a memory.)
-+_SKIPPED_RELATIONSHIPS = ("shares_entity",)
-+
-+
-+@dataclass
-+class _Scope:
-+    """What the calling search was allowed to see."""
-+
-+    storage: "MemoryStorage"
-+    graph: Any
-+    store: Optional[str]
-+    agent_id: Optional[str]
-+    as_of: Optional[float]
-+    include_superseded: bool
-+    cache: Dict[str, Optional[dict]] = field(default_factory=dict)
-+
-+
-+def parse_expand_hops(arguments: dict) -> int:
-+    value = arguments.get("expand_hops", 0)
-+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 2:
-+        raise ValueError("expand_hops must be 0, 1 or 2")
-+    return value
-+
-+
-+async def _build_scope(
-+    storage: "MemoryStorage", arguments: dict
-+) -> Tuple[Optional[_Scope], Optional[str]]:
-+    from .graph import get_graph_storage  # inline import
-+
-+    graph = await get_graph_storage()
-+    if graph is None or not hasattr(graph, "get_incident_edges"):
-+        return None, (
-+            "Error: expand_hops is not available on this storage backend "
-+            "(it needs the SQLite graph: sqlite_vec or hybrid)."
-+        )
-+    # Same resolution as the search itself: no store means "default". Every
-+    # backend confines get_by_hash to the store (#2120), so a neighbour from
-+    # another store comes back missing.
-+    store = arguments.get("store", "default")
-+    if store == "all":
-+        store = None
-+    as_of = arguments.get("as_of")
-+    return _Scope(
-+        storage=storage,
-+        graph=graph,
-+        store=store,
-+        agent_id=arguments.get("agent_id") or get_current_agent_read_filter(),
-+        as_of=parse_as_of(as_of) if as_of is not None else None,
-+        include_superseded=bool(arguments.get("include_superseded", False)),
-+    ), None
-+
-+
-+def _agent_may_read(agent_id: Optional[str], memory: "Memory") -> bool:
-+    if agent_id is None:
-+        return True
-+    return memory.agent_id == agent_id or f"agent:{agent_id}" in (memory.tags or [])
-+
-+
-+async def _is_superseded(scope: _Scope, content_hash: str) -> bool:
-+    """Superseded at the moment the search looks at (now, or as_of)."""
-+    mapping = await scope.storage._get_supersession_map([content_hash], store=scope.store)
-+    superseded_by, superseded_at = mapping.get(content_hash, (None, None))
-+    if not superseded_by:
-+        return False
-+    return scope.as_of is None or superseded_at is None or superseded_at <= scope.as_of
-+
-+
-+async def _load_visible(scope: _Scope, content_hash: str) -> Optional[dict]:
-+    memory = await scope.storage.get_by_hash(content_hash, store=scope.store)
-+    if memory is None or not _agent_may_read(scope.agent_id, memory):
-+        return None
-+    created_at = memory.created_at
-+    if scope.as_of is not None and created_at is not None and created_at > scope.as_of:
-+        return None
-+    superseded = await _is_superseded(scope, content_hash)
-+    if superseded and not scope.include_superseded:
-+        return None
-+    return {"content": memory.content, "superseded": superseded}
-+
-+
-+async def _visible(scope: _Scope, content_hash: str) -> Optional[dict]:
-+    """The neighbour as the search could have returned it, or None."""
-+    if content_hash not in scope.cache:
-+        scope.cache[content_hash] = await _load_visible(scope, content_hash)
-+    return scope.cache[content_hash]
-+
-+
-+def _candidates(
-+    edges: List[dict], frontier: set, seen: set
-+) -> Iterator[Tuple[str, str, str, str]]:
-+    """(via, neighbour, relationship, direction) for each unseen far end.
-+
-+    Typed edges (fixes, causes, contradic
+@@ -1,10 +0,0 @@
+-- **Delta-sync peers can be verified against a private CA, or, on a trusted network, not verified (#2153, massimiliano1991).**
+-  `RemoteHTTPStorage` built its `httpx.AsyncClient` without `verify`, so a hub serving a
+-  certificate from a private or mkcert CA failed the capability probe with
+-  `CERTIFICATE_VERIFY_FAILED`, and the only way round it was the process-wide
+-  `SSL_CERT_FILE`. Two client-side variables now reach the delta-sync client:
+-  `MCP_SYNC_PEER_SSL_CA_FILE` (a PEM bundle, which wins when both are set) and
+-  `MCP_SYNC_PEER_VERIFY_SSL` (default `true`; `false` logs a warning once per peer). A CA
+-  file that can't be loaded skips the peer and shows the variable name in the Delta sync
+-  panel. They are separate from `MCP_PEER_*`, which stays discovery-only, and the hybrid
+-  HTTP secondary is unchanged.
 ```
 
-**File**: `src/mcp_memory_service/storage/graph.py` (modified, +73/-0)
+**File**: `changelog.d/2155.fixed.md` (removed, +0/-14)
 ```diff
-@@ -492,6 +492,79 @@ async def find_connected(
-             logger.error(f"Failed to find connected memories: {_sanitize_log_value(e)}")
-             return []
- 
-+    async def get_incident_edges(
-+        self,
-+        memory_hashes: List[str],
-+        as_of: Optional[float] = None,
-+        exclude_types: Tuple[str, ...] = (),
-+    ) -> List[Dict[str, Any]]:
-+        """Memory-to-memory edges touching any of the given memories, with their type.
-+
-+        find_connected returns hashes and distances only; a caller that has to
-+        say how two memories are related needs the edge itself (#2162).
-+        ``has_entity`` rows are left out, their target is an entity name and
-+        not a memory. ``as_of`` follows find_connected: an edge that carries
-+        valid_from/valid_until in its metadata counts only when valid then.
-+        ``exclude_types`` drops further relationship types in SQL, so a hub's
-+        auto-linked edges are never fetched.
-+
-+        An edge with an endpoint still waiting for its embedding is left out,
-+        the rule every search surface applies to embedding_pending rows. The
-+        memories table is in the same file (see _store_predicate).
-+
-+        Unlike the traversal methods this lets sqlite3.Error propagate. An
-+        empty list would read as "no relationships".
-+        """
-+        hashes = list(dict.fromkeys(memory_hashes))
-+        excluded = ["has_entity", *exclude_types]
-+        excluded_marks = ",".join("?" * len(excluded))
-+        edges: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
-+        conn = await self._get_connection()
-+        # 400 per batch: each hash is bound twice, SQLite allows 999 parameters.
-+        for start in range(0, len(hashes), 400):
-+            batch = hashes[start:start + 400]
-+            # Safety: the IN lists are "?" repeated, never caller text.
-+            placeholders = ",".join("?" * len(batch))
-+            cursor = conn.cursor()
-+            try:
-+                cursor.execute(
-+                    "SELECT source_hash, target_hash, relationship_type, similarity, metadata "
-+                    "FROM memory_graph "
-+                    f"WHERE (source_hash IN ({placeholders}) OR target_hash IN ({placeholders})) "
-+                    f"AND COALESCE(relationship_type, 'related') NOT IN ({excluded_marks}) "
-+                    "AND NOT EXISTS (SELECT 1 FROM memories p "
-+                    "WHERE p.content_hash IN (memory_graph.source_hash, memory_graph.target_hash) "
-+                    "AND p.embedding_pending = 1 AND p.deleted_at IS NULL)",
-+                    batch + batch + excluded,
-+                )
-+                rows = cursor.fetchall()
-+            finally:
-+                cursor.close()
-+            for row in rows:
-+                edge = self._incident_edge(row, as_of)
-+                if edge:
-+                    edges[(edge["source"], edge["target"], edge["relationship_type"])] = edge
-+        return list(edges.values())
-+
-+    @staticmethod
-+    def _incident_edge(row: sqlite3.Row, as_of: Optional[float]) -> Optional[Dict[str, Any]]:
-+        if as_of is not None:
-+            try:
-+                meta = json.loads(row["metadata"]) if row["metadata"] else {}
-+            except (json.JSONDecodeError, TypeError):
-+                meta = {}
-+            valid_from, valid_until = meta.get("valid_from"), meta.get("valid_until")
-+            if (valid_from is not None and valid_from > as_of) or (
-+                valid_until is not None and valid_until < as_of
-+            ):
-+                return None
-+        return {
-+            "source": row["source_hash"],
-+            "target": row["target_hash"],
-+            "relationship_type": row["relationship_type"] or "related",
-+            "similarity": row["similarity"],
-+        }
-+
-     async def get_temporal_edges(
-         self,
-         memory_hash: str,
-```
-
-**File**: `src/mcp_memory_service/tools/registry.py` (modified, +7/-0)
-```diff
-@@ -364,6 +364,13 @@ class ToolDef:
-                     "type": "string",
-                     "description": "Filter by linked entity name. Returns only memories linked to this entity via entity extraction. Requires a populated entity graph: run memory_quality {\"action\": \"maintain\", \"dry_run\": false} first (the dry_run default of true stores nothing). Unavailable on the Cloudflare backend.",
-                 },
-+                "expand_hops": {
-+                    "type": "integer",
-+                    "default": 0,
-+                    "minimum": 0,
-+                    "maximum": 2,
-+                    "description": "Return typed graph neighbours with each result (0 = off, 1 or 2 hops). Each neighbour carries the relationship type, its direction, the hop distance and a short excerpt; at most 5 per result, typed edges before generic 'related' ones, then the stronger edge first. Neighbours obey the same store, agent_id, include_superseded and as_of rules as the search. Auto-linked shares_entity edges are not followed. Ignored when a summary is returned. Needs the SQLite graph (sqlite_vec or hybrid).",
-+                },
-                 "fallback": {
-                     "type": "boolean",
-                     "default": False,
-```
-
-**File**: `tests/test_search_graph_expansion.py` (added, +305/-0)
-```diff
-@@ -0,0 +1,305 @@
-+"""memory_search expand_hops: typed graph neighbours returned with each hit (#2162).
-+
-+Expansion is the one stage of memory_search that returns memories the search
-+did not select, so every test below that hides something asserts on the whole
-+response text: a hidden neighbour must not appear as a hash, an excerpt or an
-+edge.
-+"""
-+import os
-+import time
-+from datetime import datetime, timedelta, timezone
-+from unittest.mock import AsyncMock, MagicMock, patch
-+
-+import pytest
-+
-+os.environ.setdefault("MCP_MEMORY_STORAGE_BACKEND", "sqlite_vec")
-+
-+from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.server.handlers.memory import handle_memory_search
-+from mcp_memory_service.storage.graph import GraphStorage
-+from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
-+
-+GRAPH_PATCH = "mcp_memory_service.server.handlers.graph.get_graph_storage"
-+
-+
-+@pytest.fixture
-+async def env(tmp_path):
-+    db_path = str(tmp_path / "expand.db")
-+    storage = SqliteVecMemoryStorage(db_path)
-+    await storage.initialize()
-+    graph = GraphStorage(db_path)
-+    server = MagicMock()
-+    server._ensure_storage_initialized = AsyncMock(return_value=storage)
-+    with patch(GRAPH_PATCH, AsyncMock(return_value=graph)):
-+        yield storage, graph, server
-+    await graph.close()
-+    await storage.close()
-+
-+
-+async def _put(storage, content_hash, content, tags=(), store="default"):
-+    memory = Memory(content=content, content_hash=content_hash, tags=list(tags))
-+    ok, message = await storage.store(memory, skip_semantic_dedup=True, store=store)
-+    assert ok, message
-+    return content_hash
-+
-+
-+async def _link(graph, source, target, rel="related", similarity=0.8, metadata=None):
-+    assert await graph.store_association(
-+        source, target, similarity, ["test"], metadata=metadata, relationship_type=rel
-+    )
-+
-+
-+async def _search(server, **arguments):
-+    result = await handle_memory_search(server, arguments)
-+    return result[0].text
-+
-+
-+@pytest.mark.asyncio
-+async def test_neighbour_is_returned_with_type_and_direction(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_fix", "raise the busy timeout to fifteen seconds")
-+    await _put(storage, "hash_bug", "database is locked under concurrent writes")
-+    await _link(graph, "hash_fix", "hash_bug", rel="fixes")
-+
-+    from_fix = await _search(server, content_hash="hash_fix", expand_hops=1)
-+    assert "Related (1):" in from_fix
-+    assert "fixes (outgoing) hash_bug" in from_fix
-+    assert "database is locked under concurrent writes" in from_fix
-+
-+    from_bug = await _search(server, content_hash="hash_bug", expand_hops=1)
-+    assert "fixes (incoming) hash_fix" in from_bug
-+
-+
-+@pytest.mark.asyncio
-+async def test_second_hop_needs_expand_hops_two(env):
-+    storage, graph, server = env
-+    for name in ("a", "b", "c"):
-+        await _put(storage, f"hash_{name}", f"memory {name} body")
-+    await _link(graph, "hash_a", "hash_b", rel="causes")
-+    await _link(graph, "hash_b", "hash_c", rel="causes")
-+
-+    one = await _search(server, content_hash="hash_a", expand_hops=1)
-+    assert "hash_b" in one and "hash_c" not in one
-+
-+    two = await _search(server, content_hash="hash_a", expand_hops=2)
-+    assert "causes (outgoing) hash_c, hop 2 via hash_b" in two
-+
-+
-+@pytest.mark.asyncio
-+async def test_without_expand_hops_the_response_is_unchanged(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_a", "alpha body")
-+    await _put(storage, "hash_b", "beta body")
-+    await _link(graph, "hash_a", "hash_b")
-+
-+    plain = await _search(server, content_hash="hash_a")
-+    assert await _search(server, content_hash="hash_a", expand_hops=0) == plain
-+    assert "Related" not in plain and "hash_b" not in plain
-+
-+
-+@pytest.mark.asyncio
-+async def test_neighbour_in_another_store_is_invisible_and_not_walked_through(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_a", "alpha body")
-+    await _put(storage, "hash_foreign", "foreign secret body", store="docs")
-+    await _put(storage, "hash_beyond", "beyond the foreign one")
-+    await _link(graph, "hash_a", "hash_foreign", rel="causes")
-+    await _link(graph, "hash_foreign", "hash_beyond", rel="causes")
-+
-+    scoped = await _search(server, content_hash="hash_a", expand_hops=2)
-+    assert "hash_foreign" not in scoped and "foreign secret" not in scoped
-+    # Reachable only through the foreign memory, so it must not be linked either.
-+    assert "hash_beyond" not in scoped
-+    assert "Related" not in scoped
-+
-+    everywhere = await _search(server, content_hash="hash_a", expand_hops=2, store="all")
-+    assert "hash_foreign" in everywhere and "hash_beyond" in everywhere
-+
-+
-+@pytest.mark.asyncio
-+async def test_agent_filter_applies_to_neighbours(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_hit", "quokkaword in the hit", tags=["agent:alice"])
-+    await _put(storage, "hash_min
+@@ -1,14 +0,0 @@
+-- **The default local quality model scored memories evaluated without a query at or near 0.0 (#2155).**
+-  `ms-marco-MiniLM-L-6-v2` is a query-relevance cross-encoder: on an empty query the ONNX
+-  ranker returns 0.0, and its CPU batch path scores a " " query to near-zero relevance.
+-  `POST /api/quality/memories/{hash}/evaluate` without a body (since #797) and store-time
+-  async scoring both pass "", so with the `[ml]` extra installed every hook-evaluated
+-  session summary was stored with quality at or near 0.0; without it the model failed to
+-  load and the same memories got an implicit-signals score. The evaluator now skips a
+-  cross-encoder when there is no query and falls through to the next configured tier (Groq
+-  under `auto`), otherwise implicit signals. Scoring with a query, and with the
+-  `nvidia-quality-classifier-deberta` classifier, is unchanged. Memories already stored
+-  with 0.0 keep that score until they are re-evaluated. The Groq tier no longer blocks the
+-  event loop: the synchronous Groq call runs on a worker thread, one at a time per
+-  evaluator, where before every Groq-scored memory (also when the local model failed to
+-  load) stalled all other requests while it waited.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2164** (2026-11-30): feat(search): optional graph expansion in memory_search (@doobidoo)
-- **PR #2160** (2026-11-30): feat(sync): configurable TLS verification for delta-sync peers (#2153) (@massimiliano1991)
-- **PR #2159** (2026-11-29): docs: install the SQLite embedding extra in the setup guide (@jepharaujo)
-- **PR #2156** (2026-11-29): fix(quality): don't score with a cross-encoder when there is no query (@marcoabreu)
-- **PR #2154** (2026-11-29): feat(ontology): add memory_ontology MCP tool, entity aliases, and inference fixes (@doobidoo)
-- **PR #2152** (2026-11-29): fix(hooks): keep one session summary per session and stop naming projects rust-project (@marcoabreu)
+- **PR #2184** (2026-12-02): fix(plugin): start the MCP server with uvx and stop pinning the hybrid backend (@doobidoo)
+- **PR #2183** (2026-12-02): fix(hooks): keep ensure-server alive when no server command is installed (@doobidoo)
+- **PR #2181** (2026-12-02): chore(deps): bump the uv group with 6 updates (@dependabot[bot])
+- **PR #2180** (2026-12-02): chore(deps): bump the actions group with 2 updates (@dependabot[bot])
+- **PR #2179** (2026-12-02): docs: add AssetFeed to external embeddings backends (@nikolai-vysotskyi)
+- **PR #2178** (2026-12-01): chore(release): v13.2.0 (@doobidoo)
 
 ---
 
@@ -3752,30 +3556,21 @@ Cloudflare return an error rather than an empty list.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): replace the previous edit's chunks on a second split edit
+## X. deps): move minimatch in the bridge test dependencies past two advisories
 
 **RULE**:
-When implementing operations in `changelog.d/2143.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2177.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16be4243`: storage): replace the previous edit's chunks on a second split edit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c1177ad`: deps): move minimatch in the bridge test dependencies past two advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2143.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2177.internal.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
-  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
-  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
-  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
-  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
-  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
-  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
-  writing its own. Rows written before this change carry no marker and are left alone: they
-  are only reachable through their salted hash and there is no safe way to tell them from a
-  chunk another memory shares.
+- **Move minimatch in the bridge test dependencies past two advisories (#2177).** Both JavaScript test projects now lock minimatch 11.0.10 to address GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4. Development-only dependency of Mocha; the published package is unaffected.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3785,7 +3580,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16be4243` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c1177ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

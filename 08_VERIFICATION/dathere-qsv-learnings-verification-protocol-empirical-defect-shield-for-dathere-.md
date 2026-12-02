@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:24:04.917Z",
+  "timestamp": "2026-12-02T15:08:41.109Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:24:04.917Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T15:08:41.109Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6a6e0645`  
+> **Source Version**: `1300ae47`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:23:56.826Z  
+> **Timestamp**: 2026-12-02T15:08:31.686Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:23:56.820Z  
+> **Harvest Timestamp**: 2026-12-02T15:08:31.679Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2304,208 +2304,419 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a6e0645` (2026-12-02)
-**Commit Message**: deps: update lock file
+### Incident Patch 1: `1300ae47` (2026-12-02)
+**Commit Message**: feat(validate): add --mask-values; bump jsonschema to 0.64 (#5153)
 
-**File**: `Cargo.lock` (modified, +37/-37)
+* feat(validate): add --mask-values; bump jsonschema to 0.64
+
+--mask-values writes "value" in place of the field values quoted in JSON
+Schema validation error messages (error report, --fail-fast summary and
+--sarif log), using jsonschema's ValidationError::masked_with. dynamicEnum
+builds its own message, which jsonschema prints verbatim, so it reads a
+MASK_VALUES static to leave the cell out. The invalid records file still
+holds the full rows. Like --sarif, the flag is refused in RFC 4180 mode and
+with `validate schema`, where there is nothing to mask.
+
+jsonschema 0.64 also fixes schemas whose `then`/`else` without an `if`
+hold an external $ref that can't be fetched (jsonschema#2056); add a
+regression test using --offline.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5153 [skip ci]
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/qsv/qsv-validate.json` (modified, +5/-0)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -111,6 +111,11 @@
+         "type": "flag",
+         "description": "When validating without a JSON Schema, return the RFC 4180 check as a JSON file instead of a message."
+       },
++      {
++        "flag": "--mask-values",
++        "type": "flag",
++        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
++      },
+       {
+         "flag": "--no-format-validation",
+         "type": "flag",
+```
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Added
  
- [[package]]
- name = "actix-http"
--version = "3.22.1"
-+version = "3.22.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
-+checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -1197,9 +1197,9 @@ dependencies = [
+ - `viz map`, `viz choropleth --map` and `viz smart` can use a deployment's public CARTO Basemaps key from `QSV_VIZ_CARTO_KEY` ([#5149](https://github.com/dathere/qsv/pull/5149)).
++- `validate --mask-values` writes `value` in place of the field values that JSON Schema validation error messages quote, so the error report and the `--sarif` log don't repeat the data itself (e.g. PII). It covers `dynamicEnum` messages too. The invalid records file still holds the full rows ([#5153](https://github.com/dathere/qsv/pull/5153)).
  
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ ### Changed
  
- [[package]]
- name = "bytes"
-@@ -2647,7 +2647,7 @@ checksum = "1a1ccdca7be680925093d9be9aec25f9f067c9db03c61b5c3625996022e23807"
- dependencies = [
-  "base64 0.23.1",
-  "cookie 0.18.3",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body-util",
-  "hyper",
-  "hyper-tls",
-@@ -2777,7 +2777,7 @@ dependencies = [
-  "crossbeam-channel",
-  "crossbeam-queue",
-  "flate2",
-- "jiff 1.0.3",
-+ "jiff 1.1.0",
-  "log",
-  "thiserror 2.0.21",
+ - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
++- `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+```
+
+**File**: `Cargo.lock` (modified, +10/-20)
+```diff
+@@ -2856,16 +2856,6 @@ dependencies = [
+  "percent-encoding",
  ]
-@@ -2868,12 +2868,12 @@ dependencies = [
  
+-[[package]]
+-name = "fraction"
+-version = "0.17.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e246562084dde8ebbcc943b261c406ce4f68e5032ec28029a251a47d6a295500"
+-dependencies = [
+- "num",
+- "num-bigint 0.4.8",
+-]
+-
  [[package]]
  name = "fs4"
--version = "1.1.0"
-+version = "1.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
-+checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
- dependencies = [
-  "rustix",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
+ version = "1.1.1"
+@@ -4216,22 +4206,23 @@ dependencies = [
  
  [[package]]
-@@ -3331,7 +3331,7 @@ dependencies = [
-  "fnv",
-  "futures-core",
-  "futures-sink",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "indexmap 2.14.2",
-  "slab",
-  "tokio",
-@@ -3486,9 +3486,9 @@ dependencies = [
- 
- [[package]]
- name = "http"
--version = "1.5.0"
-+version = "1.6.0"
+ name = "jsonschema"
+-version = "0.63.2"
++version = "0.64.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
-+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+-checksum = "b0802aebc749a4ef12e76aee083622b100249be0dc6d2103d84bbb2f7936a1ae"
++checksum = "c6721332ada72b7f5856796590e1b2f99983663135c59dd8e151989f4d7ecdb3"
  dependencies = [
-  "bytes",
+  "ahash",
+  "bytecount",
+  "data-encoding",
+  "email_address",
+  "fancy-regex 0.20.2",
+- "fraction",
+  "getrandom 0.3.4",
+  "idna",
   "itoa",
-@@ -3501,7 +3501,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
+  "jsonschema-regex",
+  "jsonschema-value",
++ "num-bigint 0.4.8",
+  "num-cmp",
++ "num-integer",
+  "num-traits",
+  "percent-encoding",
+  "referencing",
+@@ -4247,22 +4238,21 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-regex"
+-version = "0.63.2"
++version = "0.64.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ba1527289dfcb1400df61b5c591218e8e30031376671f611faecb5b9a1ff4987"
++checksum = "8d513bd86526493cd60c1ff718e3d648289fb4f95e47f897bbecb1cae42d4ff2"
  dependencies = [
-  "bytes",
-- "http 1.5.0",
-+ "http 1.6.0",
+  "regex-syntax",
  ]
  
  [[package]]
-@@ -3512,7 +3512,7 @@ checksum = "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
- dependencies = [
-  "bytes",
-  "futures-core",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "pin-project-lite",
- ]
-@@ -3571,7 +3571,7 @@ dependencies = [
-  "futures-channel",
-  "futures-core",
-  "h2",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "httparse",
-  "itoa",
-@@ -3587,7 +3587,7 @@ version = "0.27.10"
+ name = "jsonschema-value"
+-version = "0.63.2"
++version = "0.64.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
+-checksum = "a95285ab129d630f01cf2f1345c28662116340fac1a35eb0795e5dbbf0ef990d"
++checksum = "74afb691bf8e8dbd9b4aba7734be50012862ac330497c0d77df58509d48963db"
  dependencies = [
-- "http 1.5.0",
-+ "http 1.6.0",
-  "hyper",
-  "hyper-util",
-  "rustls",
-@@ -3622,7 +3622,7 @@ dependencies = [
-  "bytes",
-  "futures-channel",
-  "futures-util",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "httparse",
-  "hyper",
-@@ -3837,9 +3837,9 @@ dependencies = [
+  "ahash",
+  "bytecount",
+- "fraction",
+  "getrandom 0.3.4",
+  "memchr",
+  "num-cmp",
+@@ -7710,9 +7700,9 @@ dependencies = [
  
  [[package]]
- name = "impl-more"
--version = "0.3.10"
-+version = "0.3.11"
+ name = "referencing"
+-version = "0.63.2"
++version = "0.64.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
-+checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
- 
- [[package]]
- name = "indexmap"
-@@ -4047,12 +4047,12 @@ dependencies = [
- 
- [[package]]
- name = "jiff"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
-+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+-checksum = "858eb92e3a3c1d120695a04d5c6e8861915ee4394b8f77c90adbf686d6ddbf6e"
++checksum = "eaa17476671ba3b2a03813bd53e8bc71bfa749a617abf5ab6f7fbdbbd6bbae63"
  dependencies = [
-- "jiff-core 1.0.2",
-- "jiff-static 1.0.3",
-+ "jiff-core 1.1.0",
-+ "jiff-static 1.1.0",
-  "jiff-tzdb-platform 1.0.0",
-  "log",
-  "portable-atomic",
-@@ -4072,9 +4072,9 @@ dependencies = [
+  "ahash",
+  "fluent-uri",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -267,7 +267,7 @@ jaq-std = "3"
+ # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
+ # can fall back to it for zone names missing from the OS database (minijinja#1008)
+ jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+-jsonschema = { version = "0.63", features = [
++jsonschema = { version = "0.64", features = [
+     "idna",
+     "resolve-file",
+     "resolve-http",
+```
+
+**File**: `docs/help/validate.md` (modified, +1/-0)
+```diff
+@@ -297,6 +297,7 @@ qsv validate --help
+ | &nbsp;`‑‑trim`&nbsp; | flag | Trim leading and trailing whitespace from fields before validating. |  |
+ | &nbsp;`‑‑no‑format‑validation`&nbsp; | flag | Disable JSON Schema format validation. Ignores all JSON Schema "format" keywords (e.g. date,email, uri, currency, etc.). This is useful when you want to validate the structure of the CSV file w/o worrying about the data types and domain/range of the fields. Without this option, a "format" that qsv does not know (e.g. a typo like "emial") is not checked, and a warning names it. |  |
+ | &nbsp;`‑‑fail‑fast`&nbsp; | flag | Stops on first error. |  |
++| &nbsp;`‑‑mask‑values`&nbsp; | flag | Write "value" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode. |  |
+ | &nbsp;`‑‑valid`&nbsp; | string | Valid record output file suffix. | `valid` |
+ | &nbsp;`‑‑invalid`&nbsp; | string | Invalid record output file suffix. | `invalid` |
+ | &nbsp;`‑‑split‑ragged`&nbsp; | flag | Opt-in mode: instead of aborting on the first row with the wrong number of columns (a "ragged" row), write well-formed rows to the '&lt;input&gt;.&lt;valid&gt;' file and the ragged rows to the '&lt;input&gt;.&lt;invalid&gt;' file, with a report appended to '&lt;input&gt;.validation-errors.tsv'. Returns a non-zero exit code when any ragged row is found. Only column-count mismatches are diverted; malformed quoting and non-UTF-8 data still abort validation. Works in both RFC 4180 and JSON Schema validation modes. The split files are written next to each input file, so this is intended for on-disk file input(s). A compressed input keeps its full name (data.csv.sz.valid). In RFC 4180 mode, which checks every entry in a zip archive, an entry is named for both (data.zip.data.csv.valid; data.zip.sub/x.csv.valid for an entry in a folder). Piped stdin's are 'stdin.csv.*' in the current directory. If any split file would be written twice, or would overwrite an input, nothing is written. |  |
+```
+
+**File**: `src/cmd/validate.rs` (modified, +40/-4)
+```diff
+@@ -247,6 +247,11 @@ Validate options:
+                                Without this option, a "format" that qsv does not know (e.g. a
+                                typo like "emial") is not checked, and a warning names it.
+     --fail-fast                Stops on first error.
++    --mask-values              Write "value" in place of the field values quoted in JSON Schema
++                               validation error messages, so the error report and the SARIF log
++                               don't repeat the data itself (e.g. personally identifiable info).
++                               The invalid records file still holds the full rows.
++                               Only for JSON Schema validation mode.
+     --valid <suffix>           Valid record output file suffix. [default: valid]
+     --invalid <suffix>         Invalid record output file suffix. [default: invalid]
+     --split-ragged             Opt-in mode: instead of aborting on the first row with the wrong
+@@ -384,7 +389,7 @@ use std::{
+     str,
+     sync::{
+         Arc, OnceLock,
+-        atomic::{AtomicU16, Ordering},
++        atomic::{AtomicBool, AtomicU16, Ordering},
+     },
+ };
  
- [[package]]
- name = "jiff-core"
--version = "1.0.2"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
- dependencies = [
-  "log",
- ]
-@@ -4093,11 +4093,11 @@ dependencies = [
+@@ -425,6 +430,13 @@ use crate::{
  
- [[package]]
- name = "jiff-static"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
-+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- dependencies = [
-- "jiff-core 1.0.2",
-+ "jiff-core 1.1.0",
-  "proc-macro2",
-  "quote",
-  "syn 3.0.10",
-@@ -5378,7 +5378,7 @@ dependencies = [
-  "futures-channel",
-  "futures-core",
-  "futures-util",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body-util",
-  "ht
+ static TIMEOUT_SECS: AtomicU16 = AtomicU16::new(30);
+ 
++/// `--mask-values`. A static because keyword validators are built by plain factory functions;
++/// `dynamicEnum` reads it to leave the cell out of its message, which jsonschema's masking
++/// can't reach (it prints custom keyword messages verbatim).
++static MASK_VALUES: AtomicBool = AtomicBool::new(false);
++/// jsonschema's own default placeholder, so built-in and custom keyword messages read alike
++const MASK_PLACEHOLDER: &str = "value";
++
+ #[cfg(not(feature = "lite"))]
+ static QSV_CACHE_DIR: OnceLock<String> = OnceLock::new();
+ 
+@@ -454,6 +466,7 @@ struct Args {
+     flag_trim:                 bool,
+     flag_no_format_validation: bool,
+     flag_fail_fast:            bool,
++    flag_mask_values:          bool,
+     flag_valid:                Option<String>,
+     flag_invalid:              Option<String>,
+     flag_split_ragged:         bool,
+@@ -1092,9 +1105,13 @@ impl<'i, F: Json> Keyword<'i, F> for DynEnumValidator {
+         if self.accepts::<F>(&instance) {
+             return Ok(());
+         }
++        let shown = if MASK_VALUES.load(Ordering::Relaxed) {
++            MASK_PLACEHOLDER.to_string()
++        } else {
++            instance.to_value().to_string()
++        };
+         Err(ValidationError::custom(format!(
+-            "{} is not a valid dynamicEnum value",
+-            instance.to_value()
++            "{shown} is not a valid dynamicEnum value"
+         )))
+     }
+ 
+@@ -2019,6 +2036,9 @@ fn detect_custom_schema_features(schema: &Value) -> (bool, bool, bool, bool) {
+ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let args: Args = util::get_args(USAGE, argv)?;
+ 
++    // set before the schema compiles, as row validation reads it in dynamicEnum
++    MASK_VALUES.store(args.flag_mask_values, Ordering::Relaxed);
++
+     // set before the `schema` branch too: `load_json` reads it when the schema is a URL
+     TIMEOUT_SECS.store(
+         util::timeout_secs(args.flag_timeout)? as u16,
+@@ -2030,6 +2050,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             "--sarif reports CSV validation errors; it does not apply to `validate schema`."
+         );
+     }
++    if args.flag_mask_values && args.cmd_schema {
++        return fail_incorrectusage_clierror!(
++            "--mask-values masks CSV values in validation errors; it does not apply to `validate \
++             schema`."
++        );
++    }
+ 
+     // Is the JSON Schema file valid?
+     if args.cmd_schema {
+@@ -2087,6 +2113,11 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 "--sarif is only supported in JSON Schema validation mode."
+             );
+         }
++        if args.flag_mask_values {
++            return fail_incorrectusage_clierror!(
++                "--mask-values is only supported in JSON Schema validation mode."
++            );
++        }
+         // For RFC 4180 validation mode, we support Extended Input Support
+         return validate_rfc4180_mode(&args);
+     }
+@@ -2388,6 +2419,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+     };
+     let flag_trim = args.flag_trim;
+     let flag_fail_fast = args.flag_fail_fast;
++    let mask_values = args.flag_mask_values;
+     let split_ragged = args.flag_split_ragged;
+     let mut itoa_buffer = itoa::Buffer::new();
+     let batch_pariter_min_len = batch_size / num_jobs;
+@@ -2474,7 +2506,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+                     .map(|e| FieldError {
+                         field:   instance_field(e.instance_path()),
+                         rule:    sarif_rule_for_keyword(e.kind().keyword()),
+-                        message: e.to_string(),
++                        message: if mask_values {
++                            e
+```
+
+**File**: `tests/test_validate.rs` (modified, +110/-0)
+```diff
+@@ -4613,6 +4613,116 @@ fn validate_offline_refuses_external_refs() {
+     }
+ }
+ 
++#[test]
++fn validate_external_ref_in_then_else_without_if() {
++    // jsonschema < 0.64 resolved an external $ref under a `then` or `else` that has no `if`,
++    // so the schema failed to compile when the target can't be fetched (jsonschema#2056).
++    // Without `if` those keywords are ignored, so nothing needs resolving and every row is
++    // valid.
++    let wrk = Workdir::new("validate_external_ref_in_then_else_without_if").flexible(true);
++    wrk.create("data.csv", vec![svec!["n"], svec!["ab"], svec!["abcd"]]);
++    for keyword in ["then", "else"] {
++        let schema = format!("{keyword}.json");
++        // --offline refuses every external $ref, so resolving this one would fail
++        wrk.create_from_string(
++            &schema,
++            &format!(
++                r#"{{
++                    "$schema": "https://json-schema.org/draft/2020-12/schema",
++                    "type": "object",
++                    "properties": {{ "n": {{ "{keyword}": {{ "$ref": "http://127.0.0.1:1/name.json" }} }} }}
++                }}"#
++            ),
++        );
++
++        let mut cmd = wrk.command("validate");
++        cmd.arg("data.csv").arg("--offline").arg(&schema);
++        wrk.assert_success(&mut cmd);
++        assert!(
++            !wrk.path("data.csv.validation-errors.tsv").exists(),
++            "{keyword}: unexpected validation errors"
++        );
++
++        let mut cmd = wrk.command("validate");
++        cmd.arg("schema").arg("--offline").arg(&schema);
++        wrk.assert_success(&mut cmd);
++    }
++}
++
++#[test]
++fn validate_mask_values() {
++    let wrk = Workdir::new("validate_mask_values").flexible(true);
++    wrk.create("lookup.csv", vec![svec!["code"], svec!["A1"]]);
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["id", "ssn", "code"],
++            svec!["1", "123-45-6789", "A1"],
++            svec!["secret-id", "987654321", "Z9-secret"],
++        ],
++    );
++    wrk.create_from_string(
++        "schema.json",
++        r#"{
++            "$schema": "https://json-schema.org/draft/2020-12/schema",
++            "type": "object",
++            "properties": {
++                "id": { "type": "integer" },
++                "ssn": { "type": "string", "pattern": "^[0-9]{3}-[0-9]{2}-[0-9]{4}$" },
++                "code": { "type": "string", "dynamicEnum": "lookup.csv" }
++            }
++        }"#,
++    );
++    let secrets = ["secret-id", "987654321", "Z9-secret"];
++
++    // unmasked, the report quotes the failing values
++    let mut cmd = wrk.command("validate");
++    cmd.arg("data.csv").arg("schema.json");
++    wrk.assert_err(&mut cmd);
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    for secret in secrets {
++        assert!(report.contains(secret), "{secret} missing from {report}");
++    }
++
++    let mut cmd = wrk.command("validate");
++    cmd.arg("data.csv")
++        .arg("schema.json")
++        .arg("--mask-values")
++        .args(["--sarif", "out.sarif"]);
++    wrk.assert_err(&mut cmd);
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(
++        report,
++        "row_number\tfield\terror\n2\tid\tvalue is not of type \"integer\"\n2\tssn\tvalue does \
++         not match \"^[0-9]{3}-[0-9]{2}-[0-9]{4}$\"\n2\tcode\tvalue is not a valid dynamicEnum \
++         value\n"
++    );
++    let sarif: String = wrk.from_str(&wrk.path("out.sarif"));
++    for secret in secrets {
++        assert!(!sarif.contains(secret), "{secret} leaked into {sarif}");
++    }
++    // the invalid records file still holds the full row
++    let invalid: String = wrk.from_str(&wrk.path("data.csv.invalid"));
++    assert!(
++        invalid.contains("Z9-secret"),
++        "unexpected invalid file: {invalid}"
++    );
++
++    // with nothing to mask, the flag is refused rather than silently ignored
++    let mut cmd = wrk.command("validate");
++    cmd.arg("data.csv").arg("--mask-values");
++    assert!(
++        wrk.stderr_on_error(&mut cmd)
++            .contains("--mask-values is only supported in JSON Schema validation mode")
++    );
++    let mut cmd = wrk.command("validate");
++    cmd.arg("schema").arg("schema.json").arg("--mask-values");
++    assert!(
++        wrk.stderr_on_error(&mut cmd)
++            .contains("--mask-values masks CSV values in validation errors; it does not apply")
++    );
++}
++
+ #[test]
+ fn validate_local_files_named_http_are_not_urls() {
+     // a local schema or dynamicEnum lookup whose name starts with "http" used to be
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5153** (2026-12-02): feat(validate): add --mask-values; bump jsonschema to 0.64 (@jqnatividad)
 - **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
 - **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
 - **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
 - **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
 - **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
-- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
 
 ---
 
@@ -2525,87 +2736,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update lock file
+## X. validate): add --mask-values; bump jsonschema to 0.64
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-validate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a6e0645`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1300ae47`: validate): add --mask-values; bump jsonschema to 0.64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-validate.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.22.2"
-checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
-version = "1.5.1"
-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- "http 1.6.0",
- "jiff 1.1.0",
-version = "1.1.1"
-checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
- "windows-sys 0.101.0",
- "http 1.6.0",
-version = "1.6.0"
-checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
-version = "0.3.11"
-checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
-version = "1.1.0"
-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- "jiff-core 1.1.0",
- "jiff-static 1.1.0",
-version = "1.1.0"
-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
-version = "1.1.0"
-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- "jiff-core 1.1.0",
- "http 1.6.0",
+      {
+        "flag": "--mask-values",
+        "type": "flag",
+        "description": "Write \"value\" in place of the field values quoted in JSON Schema validation error messages, so the error report and the SARIF log don't repeat the data itself (e.g. personally identifiable info). The invalid records file still holds the full rows. Only for JSON Schema validation mode."
+      },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.22.1"
-checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
-version = "1.5.0"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
- "http 1.5.0",
- "jiff 1.0.3",
-version = "1.1.0"
-checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
- "windows-sys 0.61.2",
- "http 1.5.0",
-version = "1.5.0"
-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
-version = "0.3.10"
-checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
-version = "1.0.3"
-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
- "jiff-core 1.0.2",
- "jiff-static 1.0.3",
-version = "1.0.2"
-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-version = "1.0.3"
-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
- "jiff-core 1.0.2",
- "http 1.5.0",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a6e0645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1300ae47` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

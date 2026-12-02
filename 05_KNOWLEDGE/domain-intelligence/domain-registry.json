@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T14:58:45.444Z",
-  "total_records": 3162,
+  "last_updated": "2026-12-02T15:08:41.482Z",
+  "total_records": 3164,
   "domains": {
     "A": {
       "total": 30,
@@ -1256,7 +1256,7 @@
       ]
     },
     "F": {
-      "total": 136,
+      "total": 138,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1393,7 +1393,9 @@
         "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
         "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
         "DOM-F-D29DE4C2",
-        "DOM-F-1C890DC6"
+        "DOM-F-1C890DC6",
+        "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants",
+        "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants"
       ]
     },
     "G": {
@@ -8950,8 +8952,8 @@
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "33a99bf18db88a8f096b7b07534ff5ffb5711a73e2a4c9e844cf25c0a9744f2d",
-      "created_at": "2026-11-27T22:54:51.342Z"
+      "content_hash": "dc77e19f02b598bfac1df0e9059a264cb688b0908bdff7ea9f7b88f0b113606d",
+      "created_at": "2026-12-02T15:08:33.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -8968,8 +8970,8 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-learnings-content-information-intelligence-dathere-qsv-learnings-cor.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f82950581b00b998ecdb16c0c3f683e258c09c8c133146f5cdc231cd9b55f575",
-      "created_at": "2026-11-27T22:55:30.204Z"
+      "content_hash": "1fcb63557f8a1b36c042776cbc774b7e0d287e6218372e7b5509498819ccc32c",
+      "created_at": "2026-12-02T15:08:41.482Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -14112,8 +14114,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "3295fc9ff9a4708c9ce95849ec3623fccf294380e7c278e4f2249b7739e2f872",
-      "created_at": "2026-12-01T18:52:53.415Z"
+      "content_hash": "b20139214d24201edc4165ee7ea6909b5359af3edb03f7332129f06809a05a6f",
+      "created_at": "2026-12-02T15:08:31.641Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -22828,8 +22830,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "a50df05578091d54f42624329161eb0ba94401324dc35a49c73c063fdfa6a3eb",
-      "created_at": "2026-12-01T05:10:04.188Z"
+      "content_hash": "6b6219ef977aa5bbc1863529680524ae9f6f63834a00b79ea9ab2b1830fcbc52",
+      "created_at": "2026-12-02T15:08:39.178Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -54395,6 +54397,24 @@
       "repository": "zacharee-bifrost-learnings",
       "content_hash": "91dec7b3b950782e2b22fdbbb2d19ec804e3a929172aacb55c12df96ab1bde36",
       "created_at": "2026-12-02T14:58:44.017Z"
+    },
+    "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: vinceglb/FileKit Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-vinceglb-filekit-design-intelligence-vinceglb-filekit-core-invariants.md",
+      "repository": "vinceglb/FileKit",
+      "content_hash": "fed32b9f943b7b0dcb20e4086bd1956426ede46e585f604242521ece13445246",
+      "created_at": "2026-12-02T15:08:23.885Z"
+    },
+    "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: vinceglb-filekit-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-vinceglb-filekit-learnings-design-intelligence-vinceglb-filekit-learnings-core-i.md",
+      "repository": "vinceglb-filekit-learnings",
+      "content_hash": "70a497e47d5786b2c54803c048afe264f2662cdf9e8e4b3a0c32f0a9fcc91d90",
+      "created_at": "2026-12-02T15:08:37.501Z"
     }
   }
 }
