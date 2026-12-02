@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "c634afb6",
+    "sourceVersion": "18d9fbe4",
     "license": "GPL-2.0",
-    "contentHash": "a5346830dd13e72dd61a6b5f3bec3c2da5960e7f1bb45edd8f374ec4c9cf75a3",
-    "lastHarvestedAt": "2026-12-01T07:26:08.703Z",
+    "contentHash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
+    "lastHarvestedAt": "2026-12-02T17:48:34.721Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "2a75caa1",
+    "sourceVersion": "1d64d182",
     "license": "MPL-2.0",
-    "contentHash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
-    "lastHarvestedAt": "2026-12-01T21:24:37.819Z",
+    "contentHash": "3f5626cf24608475826bc934c125add4b64770248f35ac04f7ac457294d32aaf",
+    "lastHarvestedAt": "2026-12-02T17:48:47.141Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "74746b68",
+    "sourceVersion": "f1e0fd34",
     "license": "Apache-2.0",
-    "contentHash": "638b380ba7daf27b87d239975a745ddd237376ce6581073acb907a005b866034",
-    "lastHarvestedAt": "2026-12-01T22:42:08.960Z",
+    "contentHash": "cc382d18bb175ce7bc33fcfdf6673ec5b6e2cf7640fef03dd34000a2912df0d0",
+    "lastHarvestedAt": "2026-12-02T17:48:43.342Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {

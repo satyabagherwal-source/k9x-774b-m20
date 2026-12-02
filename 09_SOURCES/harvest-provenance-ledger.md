@@ -15451,3 +15451,6 @@ Every entry in this ledger must capture:
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `f73445de` | Multi-dimensional audit evidence | 2026-12-02T17:36:37.926Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `ebfd68db` | Multi-dimensional audit evidence | 2026-12-02T17:36:45.372Z |
 | `learn-dom-d-1cb3441d` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-02T17:37:30.634Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `18d9fbe4` | Multi-dimensional audit evidence | 2026-12-02T17:48:34.721Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `f1e0fd34` | Multi-dimensional audit evidence | 2026-12-02T17:48:43.342Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `1d64d182` | Multi-dimensional audit evidence | 2026-12-02T17:48:47.141Z |

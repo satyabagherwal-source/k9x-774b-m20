@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-8LL2",
-    "timestamp": "2026-12-01T04:58:50.054Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "af3eb86177c54ff5b58dd7b1c8e7d45ebcc2849fc1f27fb0221e2e2244f95f4c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-MMB5",
-    "timestamp": "2026-12-01T05:09:44.177Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "05c78c74281c059df8e5fc8e6126d8c5125f1f036f4c173e6aea032fb2e52f33",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-MW6D",
-    "timestamp": "2026-12-01T05:09:56.965Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "b267d7c264d9d08a5ab33b2e77b8adcac62ac0959fb046741527e3afa10453e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-YTAC",
     "timestamp": "2026-12-01T05:19:13.092Z",
     "repository": "nsh07/Tomato",
@@ -7490,6 +7445,51 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6CKB",
+    "timestamp": "2026-12-02T17:48:34.715Z",
+    "repository": "flox/flox",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6J7P",
+    "timestamp": "2026-12-02T17:48:43.333Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "cc382d18bb175ce7bc33fcfdf6673ec5b6e2cf7640fef03dd34000a2912df0d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6M5B",
+    "timestamp": "2026-12-02T17:48:47.135Z",
+    "repository": "typedb/typedb",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "3f5626cf24608475826bc934c125add4b64770248f35ac04f7ac457294d32aaf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

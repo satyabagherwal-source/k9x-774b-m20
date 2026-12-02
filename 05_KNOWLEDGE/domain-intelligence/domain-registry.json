@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T17:37:34.770Z",
+  "last_updated": "2026-12-02T17:48:56.941Z",
   "total_records": 3171,
   "domains": {
     "A": {
@@ -15633,8 +15633,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "8c0ebf9cd693689d88b1fb62fc083d3d94654ff2e21a481fa6481170db01d6d3",
-      "created_at": "2026-12-01T21:24:38.317Z"
+      "content_hash": "4f806d67aeb97559f82d634b0eb75de6baa9ef2689e5f3e9f3e5959c7c6baa45",
+      "created_at": "2026-12-02T17:48:47.855Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -15693,8 +15693,8 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-learnings-technical-construction-intelligence-typedb-typedb-learni.md",
       "repository": "typedb-typedb-learnings",
-      "content_hash": "a055dee32f68bb165f9dcec2cdbc65affbbf00937be5273b445a77738cb57273",
-      "created_at": "2026-12-01T21:24:43.712Z"
+      "content_hash": "9616592794708ae34516f6ee849321ef9ca1c23d01f16ce7d68992ff94adc5d1",
+      "created_at": "2026-12-02T17:48:56.941Z"
     },
     "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants",
@@ -18683,8 +18683,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "1ba74f41ca71d82969b20afec1cc7cab3b225fde5fba73f58710a63469eb6d77",
-      "created_at": "2026-12-01T22:42:09.649Z"
+      "content_hash": "72ea1fda65a84ff3f0df2e8c3536a7e32d976682b34fc3f1571e0cc13977cdf6",
+      "created_at": "2026-12-02T17:48:44.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -18752,8 +18752,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "d86e8108eb401d4140bb8068bcff0d6c2885084f269f7d2298b5b8015fccba0e",
-      "created_at": "2026-12-01T22:42:18.781Z"
+      "content_hash": "b01736f73cd49b9095af9defb239fd6e548d9b19ec76613030b1b0073da39440",
+      "created_at": "2026-12-02T17:48:55.271Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -20439,8 +20439,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "314cae813bae97bc5b02c3c3eaf8cacf87e69ba4fb286416d3773faba32f0ac5",
-      "created_at": "2026-11-28T20:36:48.442Z"
+      "content_hash": "262d335369c44adef4f7ff1aea072d75d4bc4de4172c1085cd3fba728e38a9d3",
+      "created_at": "2026-12-02T17:48:35.427Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -20448,8 +20448,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "036459c4c8a16f92aca1ba392932daacc51ec1713e450cde3e3e21efcb5a09e0",
-      "created_at": "2026-11-28T20:37:03.929Z"
+      "content_hash": "e5c50700e72f9e5be3b177a5e30656a04fe68fea18d0de8a8632bf934a9e8059",
+      "created_at": "2026-12-02T17:48:52.372Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",

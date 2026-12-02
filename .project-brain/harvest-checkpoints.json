@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T17:36:45.385Z",
+  "last_updated": "2026-12-02T17:48:47.152Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "a5346830dd13e72dd61a6b5f3bec3c2da5960e7f1bb45edd8f374ec4c9cf75a3",
-      "verified_at": "2026-12-01T07:26:08.769Z",
+      "content_hash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
+      "verified_at": "2026-12-02T17:48:34.732Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T07:26:08.769Z"
+      "last_updated": "2026-12-02T17:48:34.732Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
-      "verified_at": "2026-12-01T21:24:37.827Z",
+      "content_hash": "3f5626cf24608475826bc934c125add4b64770248f35ac04f7ac457294d32aaf",
+      "verified_at": "2026-12-02T17:48:47.151Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T21:24:37.827Z"
+      "last_updated": "2026-12-02T17:48:47.151Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "638b380ba7daf27b87d239975a745ddd237376ce6581073acb907a005b866034",
-      "verified_at": "2026-12-01T22:42:08.972Z",
+      "content_hash": "cc382d18bb175ce7bc33fcfdf6673ec5b6e2cf7640fef03dd34000a2912df0d0",
+      "verified_at": "2026-12-02T17:48:43.353Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:42:08.972Z"
+      "last_updated": "2026-12-02T17:48:43.353Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",

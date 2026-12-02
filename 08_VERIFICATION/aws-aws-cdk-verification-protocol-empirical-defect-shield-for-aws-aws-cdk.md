@@ -4,22 +4,22 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "74746b68",
+  "source_version": "f1e0fd34",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T22:42:09.331Z",
+  "timestamp": "2026-12-02T17:48:43.690Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `74746b68`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T22:42:09.331Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `f1e0fd34`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T17:48:43.690Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aws/aws-cdk` (Commit: `74746b68`)
+- **Target Repository**: `aws/aws-cdk` (Commit: `f1e0fd34`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:42:07.260Z  
+> **Harvest Timestamp**: 2026-12-02T17:48:42.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12999 stars
+- **Stars / Engagement**: 12998 stars
 
 ---
 
@@ -1211,56 +1211,248 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74746b68` (2026-12-01)
-**Commit Message**: docs(sns): use MESSAGE_GROUP in the high throughput FIFO example (#39660)
+### Incident Patch 1: `f1e0fd34` (2026-12-02)
+**Commit Message**: chore: npm-check-updates && yarn upgrade (#39962)
 
-### Issue # (if applicable)
+Ran npm-check-updates and yarn upgrade to keep the `yarn.lock` file up-to-date.
 
-Closes #39662.
-
-### Reason for this change
-
-The `aws-sns` README says "You can configure high-throughput mode for your FIFO topics by setting the `fifoThroughputScope` property", but its example sets `sns.FifoThroughputScope.TOPIC`. `TOPIC` maps to `Topic` (`packages/aws-cdk-lib/aws-sns/lib/topic.ts:130`), which is the topic-level quota and the SNS default (`@default` at `topic.ts:116`). The [SNS guide](https://docs.aws.amazon.com/sns/latest/dg/fifo-high-throughput.html#enable-high-throughput-on-fifo-topic) says: "To enable high throughput for your Amazon SNS FIFO topic, update the FifoThroughputScope attribute to MessageGroup".
-
-### Description of changes
-
-One line in `packages/aws-cdk-lib/aws-sns/README.md`:
-
+**File**: `package.json` (modified, +2/-2)
 ```diff
--  fifoThroughputScope: sns.FifoThroughputScope.TOPIC,
-+  fifoThroughputScope: sns.FifoThroughputScope.MESSAGE_GROUP,
+@@ -33,7 +33,7 @@
+     "jsii-diff": "1.143.0",
+     "jsii-pacmak": "1.143.0",
+     "jsii-reflect": "1.143.0",
+-    "jsii-rosetta": "~6.0.27",
++    "jsii-rosetta": "~6.0.28",
+     "lerna": "^8.2.4",
+     "nx": "^24",
+     "semver": "^7.8.6",
+@@ -183,7 +183,7 @@
+   },
+   "dependencies": {
+     "string-width": "^4.2.3",
+-    "tar": "^7.5.23"
++    "tar": "^7.5.7"
+   },
+   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+ }
 ```
 
-`MESSAGE_GROUP` maps to `MessageGroup` (`topic.ts:137`).
-
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-Checked the enum values in `topic.ts:124-138` and the SNS guide quoted above
-
-**File**: `packages/aws-cdk-lib/aws-sns/README.md` (modified, +1/-1)
+**File**: `packages/@aws-cdk-testing/framework-integ/package.json` (modified, +1/-1)
 ```diff
-@@ -378,7 +378,7 @@ You can configure high-throughput mode for your FIFO topics by setting the `fifo
- ```ts
- const topic = new sns.Topic(this, 'MyTopic', {
-   fifo: true,
--  fifoThroughputScope: sns.FifoThroughputScope.TOPIC,
-+  fifoThroughputScope: sns.FifoThroughputScope.MESSAGE_GROUP,
- });
- ```
+@@ -55,7 +55,7 @@
+     "@aws-cdk/lambda-layer-kubectl-v37": "^2.0.0",
+     "@aws-cdk/region-info": "0.0.0",
+     "aws-cdk-lib": "0.0.0",
+-    "cdk8s": "2.70.129",
++    "cdk8s": "2.70.130",
+     "cdk8s-plus-27": "2.9.5",
+     "constructs": "^10.5.0"
+   },
+```
+
+**File**: `packages/aws-cdk-lib/package.json` (modified, +3/-3)
+```diff
+@@ -129,7 +129,7 @@
+     "ignore": "^5.3.2",
+     "jsonschema": "^1.5.0",
+     "mime-types": "^2.1.35",
+-    "minimatch": "^11.0.9",
++    "minimatch": "^11.0.10",
+     "punycode": "^2.3.1",
+     "semver": "^7.8.6",
+     "yaml": "1.10.3"
+@@ -166,13 +166,13 @@
+     "@smithy/util-stream": "3.3.4",
+     "@types/aws-lambda": "^8.10.164",
+     "@types/jest": "^29.5.14",
+-    "@types/lodash": "^4.17.27",
++    "@types/lodash": "^4.17.28",
+     "@types/mime-types": "^2.1.4",
+     "@types/punycode": "^2.1.4",
+     "aws-cdk": "^2.1149.0",
+     "aws-sdk-client-mock": "4.1.0",
+     "aws-sdk-client-mock-jest": "4.1.0",
+-    "cdk8s": "2.70.129",
++    "cdk8s": "2.70.130",
+     "constructs": "^10.5.0",
+     "delay": "5.0.0",
+     "esbuild": "^0.28.2",
+```
+
+**File**: `tools/@aws-cdk/cdk-build-tools/package.json` (modified, +1/-1)
+```diff
+@@ -54,7 +54,7 @@
+     "jest": "^29.7.0",
+     "jest-junit": "^13.2.0",
+     "jsii": "~6.0.25",
+-    "jsii-rosetta": "~5.9.77",
++    "jsii-rosetta": "~5.9.78",
+     "jsii-pacmak": "1.143.0",
+     "jsii-reflect": "1.143.0",
+     "markdownlint-cli": "^0.50.1",
+```
+
+**File**: `tools/@aws-cdk/eslint-config/package.json` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@
+   "license": "Apache-2.0",
+   "dependencies": {
+     "eslint": "^9",
+-    "@cdklabs/eslint-plugin": "^2.0.29",
++    "@cdklabs/eslint-plugin": "^2.0.30",
+     "typescript-eslint": "^8",
+     "@stylistic/eslint-plugin": "^5",
+     "eslint-import-resolver-node": "^0.4.0",
+```
+
+**File**: `tools/@aws-cdk/integration-test-deployment/package.json` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@
+   },
+   "dependencies": {
+     "@aws-sdk/client-sts": "3.632.0",
+-    "@cdklabs/cdk-atmosphere-client": "^0.0.129"
++    "@cdklabs/cdk-atmosphere-client": "^0.0.130"
+   },
+   "devDependencies": {
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+```
+
+**File**: `yarn.lock` (modified, +247/-240)
+```diff
+@@ -1035,12 +1035,12 @@
+     tslib "^2.6.2"
  
+ "@aws-sdk/client-inspector2@^3":
+-  version "3.1177.0"
+-  resolved "https://registry.npmjs.org/@aws-sdk/client-inspector2/-/client-inspector2-3.1177.0.tgz#170d47727b04cc5760ccf512a3066808181d935a"
+-  integrity sha512-vyh9FSFvjn29FzCwIcJri/0zPx4X94VBwEzYiTYjUAGjjkV7SieNVQOrkYg1QXo+dTLg/X5sK9TgT9bKmdtg2A==
++  version "3.1183.0"
++  resolved "https://registry.npmjs.org/@aws-sdk/client-inspector2/-/client-inspector2-3.1183.0.tgz#cdfccafe30ef31ef3c72d7fadcb12a446899bca3"
++  integrity sha512-RERWXCRJllSNdf/1Rsk1td3XGhV3dqXBQAaW9KG/F7/JQFgswJSHCnZFiDU/NQ0vWI6OcAfV5qx+KLW0Sbptdw==
+   dependencies:
+     "@aws-sdk/core" "^3.981.2"
+-    "@aws-sdk/credential-provider-node" "^3.972.99"
++    "@aws-sdk/credential-provider-node" "^3.972.100"
+     "@aws-sdk/types" "^3.975.1"
+     "@smithy/core" "^3.41.1"
+     "@smithy/fetch-http-handler" "^5.8.1"
+@@ -1872,10 +1872,10 @@
+     "@smithy/util-stream" "^3.1.3"
+     tslib "^2.6.2"
+ 
+-"@aws-sdk/credential-provider-http@^3.972.88":
+-  version "3.972.88"
+-  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.88.tgz#1d2ef31c5ad891340fcdb6a7894b92ff63515327"
+-  integrity sha512-92dpM3lwCyDjcDI3R+olUI2IG8R+qfUdnMQgxWZB4XM37P+N+oBaRd5xGc7uOH7FqMQY03XsrVKQeuWbPfIrKg==
++"@aws-sdk/credential-provider-http@^3.972.89":
++  version "3.972.89"
++  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.89.tgz#8b54ce061f92dffcaa3678c4ee4796ca01f4215d"
++  integrity sha512-vxYNKrLdpHz7PF6grBBAC9QIC5bK7sP7/SFdx0PewJwbQbjpjiR/JuNDzXQQr+ix9Pb5ABRm6HcO68Vu401JuQ==
+   dependencies:
+     "@aws-sdk/core" "^3.981.2"
+     "@aws-sdk/types" "^3.975.1"
+@@ -1902,14 +1902,14 @@
+     "@smithy/types" "^3.3.0"
+     tslib "^2.6.2"
+ 
+-"@aws-sdk/credential-provider-ini@^3.973.32":
+-  version "3.973.32"
+-  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.32.tgz#c8d940e16a220fcc104c3f35cc00cada3da88b4b"
+-  integrity sha512-MdIAf70d701Hj04Yo7AKqI1RfjTW5dFf+tEvUirYFMbs3NRHWiwqQj/C9wGFptZtmX+z/c57H3gQfzTt5Bsn8A==
++"@aws-sdk/credential-provider-ini@^3.973.33":
++  version "3.973.33"
++  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.33.tgz#b56f42ee619fdd53720112f7829381f3f1f6d97d"
++  integrity sha512-5h3d9kIhkUBWgzOMcmDSpnPxOKVWivwrdJe2K4E7D7n5sSJsYuBFkK6D5m2/KBnPpfcqYc/HIYfeRpQDFGVnOg==
+   dependencies:
+     "@aws-sdk/core" "^3.981.2"
+     "@aws-sdk/credential-provider-env" "^3.972.86"
+-    "@aws-sdk/credential-provider-http" "^3.972.88"
++    "@aws-sdk/credential-provider-http" "^3.972.89"
+     "@aws-sdk/credential-provider-login" "^3.972.94"
+     "@aws-sdk/credential-provider-process" "^3.972.86"
+     "@aws-sdk/credential-provider-sso" "^3.973.30"
+@@ -1951,14 +1951,14 @@
+     "@smithy/types" "^3.3.0"
+     tslib "^2.6.2"
+ 
+-"@aws-sdk/credential-provider-node@^3.972.96", "@aws-sdk/credential-provider-node@^3.972.99":
+-  version "3.972.99"
+-  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.99.tgz#d427f455efd3668633546813d6826b3be3ff317c"
+-  integrity sha512-AgS2qV8P9XmT4M44LfGcFtKbbt/yLgBydETKxPvqN9y7gMnKYv8GY+QfH7JsNvu6eQgDl600uAjvzC6K7ilkJQ==
++"@aws-sdk/credential-provider-node@^3.972.100", "@aws-sdk/credential-provider-node@^3.972.96":
++  version "3.972.100"
++  resolved "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.100.tgz#e32fc54aec7d7620df6ba78569c2dc1553af9120"
++  integrity sha512-7VCE4tJSre4xuC1M77AleZv0MPwQh/KfvozgYEbfqKAbfMhUYATRv011NZgqVn4Mf+4NeVZJ0NC3Ci8OagwHrg==
+   dependencies:
+     "@aws-sdk/credential-provider-env" "^3.972.86"
+-    "@aws-sdk/credential-provider-http" "^3.972.88"
+-    "@aws-sdk/credential-provider-ini" "^3.973.32"
++    "@aws-sdk/credential-provider-http" "^3.972.89"
++    "@aws-sdk/credential-provider-ini" "^3.973.33"
+     "@aws-sdk/credential-provider-process" "^3.972.86"
+     "@aws-sdk/credential-provider-sso" "^3.973.30"
+     "@aws-sdk/credential-provider-web-identity" "^3.972.92"
+@@ -2060,18 +2060,18 @@
+     "@smithy/types" "^3.3.0"
+     tslib "^2.6.2"
+ 
+-"@aws-sdk/credential-providers@^3.1175.0":
+-  version "3.1177.0"
+-  resolved "https://registry.npmjs.org/@aws-sdk/credential-providers/-/credential-providers-3.1177.0.tgz#5f046e19cee456787984cc5be93156475112807e"
+-  integrity sha512-jcWzP92Kab5CD9asI2pNymg57meUqjves8ugnY0WzSnDf6iueAO3bX6LaWjtdJ5A3h9RFnnsPPQkMeCnJR8PNQ==
++"@aws-sdk/credential-providers@^3.1181.0":
++  version "3.1183.0"
++  resolved "https://registry.npmjs.org/@aws-sdk/credential-providers/-/credential-providers-3.1183.0.tgz#e580d4e87a03cec56806c7feb677f36e006a6076"
++  integrity sha512-whThadsUHLzm/BoJtr4K2om23mIQeOH0vY/E1oC5HZYVH24Qyr4BtY9yyAfss5hMGCtLK9AwxN0QBpDfpLK24g==
+   dependencies:
+     "@aws-sdk/core" "^3.981.2"
+     "@aws-sdk/credential-provider-cognito-identity" "^3.972.85"
+     "@aws-sdk/credential-provider-env" "^
+```
+
+---
+
+### Incident Patch 2: `9bac398b` (2026-12-02)
+**Commit Message**: ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (#39960)
+
+Your `.mergify.yml` uses syntax that Mergify is retiring. This pull request updates it for you: **Rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral`**.
+
+**Why now:** no rush. The old syntax keeps working until 2027-02-24.
+
+### Is it safe to merge?
+🟡 **Yes, after a quick look at the diff**, hence the `review` label. Mergify runs the new syntax just as it ran the old one: the look is only to check that the diff is written the way you want.
+
+<details>
+<summary>More about this pull request</summary>
+
+- Mergify rebuilds this branch from your default branch when it needs to, so commits pushed to it are lost. Make your own changes in a separate pull request.
+- If you close this pull request, Mergify won't open it again. Once Mergify stops accepting the old syntax, after 2027-02-24, it rejects your configuration and runs none of your rules until you make this change yourself.
+- Questions? Write to [REDACTED_EMAIL].
+
+</details>
+
+**File**: `.mergify.yml` (modified, +1/-1)
+```diff
+@@ -202,7 +202,7 @@ pull_request_rules:
+     conditions:
+       - author!=dependabot[bot]
+       - author!=dependabot-preview[bot]
+-      - status-failure=Semantic Pull Request
++      - check-failure=Semantic Pull Request
+       - -merged
+       - -closed
+   - name: automatic merge of Dependabot PRs
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39962** (2026-12-02): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
+- **PR #39960** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
 - **PR #39947** (2026-12-01): chore: update Contributors File (@aws-cdk-automation)
 - **PR #39941** (2026-11-30): fix(stepfunctions-tasks): use a dedicated Lambda function for each CallAwsServiceCrossRegion task (@kumsmrit)
+- **PR #39940** (2026-12-02): chore(autoscaling): make the deletion protection integ test assert its setting (@ozelalisen)
 - **PR #39938** (closed): fix(docdb): rename DBInstanceReference.dbInstanceId to dbInstanceIdentifier after CFN schema identifier change (@kumvprat)
-- **PR #39937** (closed): docs: add the bootstrap and destroy steps to the readme quick start (@ozelalisen)
-- **PR #39935** (2026-11-30): feat: update L1 CloudFormation resource definitions (@aws-cdk-automation)
-- **PR #39934** (2026-11-30): docs: fix stale links and the build badge in the readme (@ozelalisen)
 
 ---
 
@@ -1280,31 +1472,33 @@ Checked the enum values in `topic.ts:124-138` and the SNS guide quoted above
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(sns): use MESSAGE_GROUP in the high throughput FIFO example
+## X. npm-check-updates && yarn upgrade
 
 **RULE**:
-When implementing operations in `packages/aws-cdk-lib/aws-sns/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74746b68`: docs(sns): use MESSAGE_GROUP in the high throughput FIFO example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1e0fd34`: npm-check-updates && yarn upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-sns/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  fifoThroughputScope: sns.FifoThroughputScope.MESSAGE_GROUP,
+    "jsii-rosetta": "~6.0.28",
+    "tar": "^7.5.7"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  fifoThroughputScope: sns.FifoThroughputScope.TOPIC,
+    "jsii-rosetta": "~6.0.27",
+    "tar": "^7.5.23"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74746b68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1e0fd34` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

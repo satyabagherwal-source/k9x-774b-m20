@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `c634afb6`  
+> **Source Version**: `18d9fbe4`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T07:26:07.526Z  
+> **Timestamp**: 2026-12-02T17:48:32.954Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T07:26:07.398Z  
+> **Harvest Timestamp**: 2026-12-02T17:48:32.746Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4224 stars
+- **Stars / Engagement**: 4226 stars
 
 ---
 
@@ -1442,490 +1442,641 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17e071b2` (2026-11-17)
-**Commit Message**: fix(show): compare versions against the default systems
+### Incident Patch 1: `46a5457b` (2026-11-20)
+**Commit Message**: fix(lock): report a missing version once, not once per system
 
-`flox show` marks a version with "(<systems> only)" when it lacks a build
-for an expected system. It took that set from its own four-system literal,
-so once x86_64-darwin stops getting builds every version would carry the
-annotation. It now uses DEFAULT_SYSTEMS_STR, the systems an environment
-without `options.systems` is locked for, which includes the host system.
+The catalog sends one version-not-found message per system, and each
+message names its system. When there was no other stability to suggest,
+each was printed as it arrived, so a version that exists nowhere was
+reported once per system.
 
-The annotation now lists every system the version has rather than only
-the expected ones. A version on the defaults plus x86_64-darwin shows no
-annotation, and an x86_64-darwin-only version shows
-"(x86_64-darwin only)" instead of "( only)".
+Those messages now merge into one failure per install ID, written
+from the manifest rather than from the catalog's text. The failure
+ends with a line naming `flox show` for the package, the command that
+lists the versions that exist.
 
-TDD: RED-GREEN-REFACTOR
+Before:
 
-Refs: DEV-253
-Forge-Agent: implementation-worker (7fbb8f9c)
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+    $ flox install nodejs@99
+    ✘ ERROR: resolution failed: multiple resolution failures:
+    - No version compatible with '99' found for 'nodejs' on 'aarch64-darwin'.
+    - No version compatible with '99' found for 'nodejs' on 'aarch64-linux'.
+    - No version compatible with '99' found for 'nodejs' on 'x86_64-linux'.
 
-**File**: `cli/flox/src/commands/show.rs` (modified, +88/-34)
+After:
+
+    $ flox install nodejs@99
+    ✘ ERROR: resolution failed:
+    No version compatible with '99' found for 'nodejs'.
+    Run 'flox show nodejs' to see the versions that exist.
+
+The systems are named only when the failure is on fewer systems than
+were requested for the package, so a package that is missing everywhere
+reads d
+
+**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +390/-24)
 ```diff
-@@ -3,6 +3,7 @@ use std::io::Write;
- 
- use anyhow::{Result, bail};
- use bpaf::Bpaf;
-+use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
- use flox_rust_sdk::data::System;
- use flox_rust_sdk::flox::Flox;
- use floxhub_client::{CatalogClientTrait, DeprecationInfo, PackageBuild, VersionsError};
-@@ -65,15 +66,9 @@ impl Show {
-                 self.pkg_path
-             );
-         }
--        let expected_systems = [
--            "aarch64-darwin",
--            "aarch64-linux",
--            "x86_64-darwin",
--            "x86_64-linux",
--        ]
--        .iter()
--        .map(|s| s.to_string())
--        .collect::<HashSet<_>>();
-+        // A version is only worth flagging when an environment locked for the
-+        // default systems couldn't install it.
-+        let expected_systems = DEFAULT_SYSTEMS_STR.iter().cloned().collect::<HashSet<_>>();
-         if self.json {
-             render_show_versions_json(
-                 &mut std::io::stdout(),
-@@ -219,13 +214,14 @@ fn render_show_catalog(
- }
- 
- /// One line of the "Other versions" list.
--#[derive(Clone, Debug)]
-+#[derive(Clone, Debug, PartialEq)]
- struct VersionRow {
-     version: String,
-     /// The stabilities that have the version on every system it's listed for,
-     /// strictest first, or `None` if the catalog doesn't report them
-     stabilities: Option<String>,
--    /// The systems the version is limited to, if not all expected ones
-+    /// Every system the version is available on, if that misses any expected
-+    /// system
-     systems: Option<String>,
- }
- 
-@@ -255,11 +251,6 @@ fn version_rows(
-                 .iter()
-                 .map(|pkg| pkg.system.to_string())
-                 .collect::<HashSet<_>>();
--            let mut available_systems = expected_systems
--                .intersection(&systems)
--                .cloned()
--                .collect::<Vec<_>>();
--            available_systems.sort();
- 
-             // Intersecting keeps the catalog's strictest-first order.
-             let stabilities = builds
-@@ -279,8 +270,11 @@ fn version_rows(
-             VersionRow {
-                 version: format!("    {pkg_path}@{version}"),
-                 stabilities,
--                systems: (available_systems.len() != expected_systems.len())
--                    .then(|| available_systems.join(", ")),
-+                // A build for a system outside the defaults, such as a
-+                // retired one, neither triggers the annotation nor is hidden
-+                // from it.
-+                systems: (!expected_systems.is_subset(&systems))
-+                    .then(|| systems.iter().sorted().join(", ")),
-             }
-         })
-         .collect()
-@@ -444,16 +438,8 @@ mod test {
-         }
+@@ -1172,9 +1172,7 @@ impl LockManifest {
+                         tracing::debug!(kind = "version_not_found");
+                         let Some(failure) = versions_at_other_stabilities.get(&inner.install_id)
+                         else {
+-                            failures.push(ResolutionFailure::FallbackMessage {
+-                                msg: inner.msg.clone(),
+-                            });
++                            Self::record_version_unavailable(&mut failures, inner, manifest);
+                             continue;
+                         };
+                         // The catalog sends one message per system; report
+@@ -1222,15 +1220,53 @@ impl LockManifest {
+         Ok(failures)
      }
  
--    fn all_systems() -> HashSet<System> {
--        [
--            "aarch64-darwin",
--            "aarch64-linux",
--            "x86_64-darwin",
--            "x86_64-linux",
--        ]
--        .iter()
--        .map(|s| s.to_string())
--        .collect()
-+    fn default_systems() -> HashSet<System> {
-+        DEFAULT_SYSTEMS_STR.iter().cloned().collect()
-     }
++    /// Adds the system a version is missing on to the failure for its install
++    /// ID, starting one if there is none.
++    ///
++    /// The catalog reports a missing version once per system, and its message
++    /// names the system, so those messages can't be shown as they are without
++    /// repeating the failure for each system. A message that doesn't name a
++    /// system has nothing to merge on, so it is kept as the catalog sent it.
++    fn record_version_unavailable(
++        failures: &mut Vec<ResolutionFailure>,
++        msg: &MsgVersionNotFound,
++        manifest: &ManifestLatest,
++    ) {
++        if msg.system.is_empty() {
++            failures.push(ResolutionFailure::FallbackMessage {
++                msg: msg.msg.clone(),
++            });
++            return;
++        }
++        let reported = failures.iter_mut().find_map(|f| match f {
++            ResolutionFailure::VersionUnavailable(reported)
++                if reported.install_id == msg.install_id =>
++            {
++                Some(reported)
++            },
++            _ => None,
++        });
++        if let Some(reported) = reported {
++            reported.add_system(&msg.system);
++            return;
++        }
++        let failure = match VersionUnavailable::new(msg, manifest) {
++            Some(failure) => ResolutionFailure::VersionUnavailable(failure),
++            None => ResolutionFailure::FallbackMessage {
++                msg: msg.msg.clone(),
++            },
++        };
++        failures.push(failure);
++    }
++
+     /// Versions that a group's stability lacks but another stability has,
+     /// keyed by install ID.
+     ///
+     /// The catalog reports a missing version once per system, so this keeps
+     /// the stabilities with a build on every system. A version that no
+-    /// stability has on every system is left out, and its per-system messages
+-    /// are reported as the catalog sent them. So is a version with a message
+-    /// that doesn't name stabilities: stability advice would hide that
+-    /// system's failure.
++    /// stability has on every system is left out, and is reported without
++    /// stability advice. So is a version with a message that doesn't name
++    /// stabilities: stability advice would hide that system's failure.
+     fn versions_at_other_stabilities(
+         msgs: &[ResolutionMessage],
+         manifest: &ManifestLatest,
+@@ -1528,6 +1564,7 @@ pub enum ResolutionFailure {
+         invalid_systems: Vec<String>,
+     },
+     SystemsNotOnSamePage(MsgAttrPathNotFoundSystemsNotOnSamePage),
++    VersionUnavailable(VersionUnavailable),
+     ConstraintsTooTight {
+         catalog_message: MsgConstraintsTooTight,
+         group: String,
+@@ -1538,6 +1575,84 @@ pub enum ResolutionFailure {
+     },
+ }
  
-     #[test]
-@@ -464,7 +450,7 @@ mod test {
-         ];
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
-+        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         // Verify that system restrictions are aligned despite different version lengths
-@@ -490,10 +476,10 @@ mod test {
-         let stable = ["stable", "staging", "unstable"];
-         let lts = ["lts", "stable", "staging", "unstable"];
-         let mut packages = vec![mock_pkg_at("10.0.0", "aarch64-darwin", &["unstable"])];
--        for system in all_systems() {
-+        for system in default_systems() {
-             packages.push(mock_pkg_at("2.0", &system, &stable));
-         }
--        for system in all_systems() {
-+        for system in default_systems() {
-             // One system has the version at lts too.
-             let stabilities = if system == "x86_64-linux" {
-                 &lts[..]
-@@ -504,7 +490,7 @@ mod test {
-         }
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
-+        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         assert_eq!(output, indoc! {"
-@@ -532,7 +518,7 @@ mod test {
-         ];
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
-+        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         assert_eq!(output, indoc! {"
-@@ -558,7 +544,7 @@ mod test {
-         ];
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
-+        render_show_catalog(&mut buf, &packag
++/// A package with no build that satisfies its version constraint, on one or
++/// more of the systems requested for it.
++#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
++pub struct VersionUnavailable {
++    pub install_id: String,
++    pub pkg_path: String,
++    /// The version constraint from the manifest
++    pub version: Option<String>,
++    /// The systems the catalog reported the failure on, sorted
++    pub systems: Vec<String>,
++    /// The systems requested for the package, sorted
++    pub requested_systems: Vec<String>,
++}
++
++impl VersionUnavailable {
++    /// `None` when the manifest doesn't have the package.
++    fn new(msg: &MsgVersionNotFound, manifest: &ManifestLatest) -> Option<Self> {
++        let descriptor = manifest.catalog_descriptor_with_id(&msg.install_id)?;
++        let mut requested_systems = descriptor
++            .systems
++            .as_deref()
++            .or(manifest.options.systems.as_deref())
++            .unwrap_or(&DEFAULT_SYSTEMS_STR)
++            .to_vec();
++        requested_systems.sort();
++        Some(Self {
++            install_id: msg.install_id.clone(),
++            pkg_path: descriptor.pkg_path,
++            version: descriptor.version,
++            systems: vec![msg.system.clone()],
++            requested_systems,
++        })
++    }
++
++    fn add_system(&mut self, system: &str) {
++        if let Err(position) = self.systems.binary_search_by(|s| s.as_str().cmp(system)) {
++            self.systems.insert(position, system.to_st
+```
+
+**File**: `cli/tests/install.bats` (modified, +1/-0)
+```diff
+@@ -445,6 +445,7 @@ EOF
+     cat << EOF
+ ✘ ERROR: resolution failed:$SPACE
+ No version compatible with '14.16.1' found for 'nodejs' on 'aarch64-darwin'.
++Run 'flox show nodejs' to see the versions that exist.
+ EOF
+   )"
+ }
 ```
 
 ---
 
-### Incident Patch 2: `c634afb6` (2026-11-30)
-**Commit Message**: fix(show): DEV-253 compare versions against the default systems (#4904)
+### Incident Patch 2: `9105aeb3` (2026-12-02)
+**Commit Message**: ci: push the remote build-time closure to the R2 CI cache (#4844)
 
-## Proposed Changes
+## Problem
 
-Linear:
-[DEV-253](https://linear.app/floxdotdev/issue/DEV-253/flox-show-narrower-default-systems-will-make-the-systems-list).
-Part of the "Retire x86_64-darwin" project.
+`remote-execute-nix-build.sh` only copies the product closures
+(`$DRV^*`) to S3. Everything built along the way (toolchains, test
+dependencies) stays in the remote builder's local store until it is
+garbage collected.
 
-`flox show` marks a version with "(<systems> only)" when it lacks a
-build for an expected system. The expected set was a four-system literal
-that included `x86_64-darwin`, so once that system stops getting builds
-every version would carry the annotation.
+Since the cacert override in `flake.nix` changed the hash of most of
+nixpkgs, `cache.nixos.org` no longer has our toolchain. aarch64-darwin
+and x86_64-linux get it into R2 because runners build them with
+`nix develop`, but x86_64-darwin and aarch64-linux only build on the
+remote builders, so nothing caches them. On #4649 the x86_64-darwin
+build rebuilt 399 derivations (cargo, Python packages, Haskell packages)
+and hit the 120 minute timeout.
 
-- The expected systems now come from `DEFAULT_SYSTEMS_STR`.
-- A version is annotated only when it lacks an expected system.
-- Behavior change: the annotation lists all of that version's systems,
-not only the expected ones. Otherwise a version built only for
-`x86_64-darwin` would print "( only)".
+## Change
 
-The top-level "Systems:" line still lists `x86_64-darwin` when the
-catalog has it.
+- After the existing S3 push, also copy the build-time closure (every
+  valid output in the derivation closure) to the **R2 CI cache**
+  (`MANAGED_CACHE_PUBLIC_R2_BUCKET`). R2, not S3, so toolchains stay out
+  of the cache users download from.
+- Paths already on `cache.nixos.org` are skipped: one parallel `curl`
+run sends a HEAD request for each path's `.narinfo` and only the misses
+are pushed. On a `hello` build that's 5 of 372 paths. A ski
 
-`DEFAULT_SYSTEMS_STR` includes the host system. On an Intel Mac, a
-version without an `x86_64-darwin` build is thus still annotated,
-because a default environment on that host cannot install it.
-
-The unit tests pass a fixed expected set, so their results do not depend
-on the host.
-
-### Verified
-
-
-
-**File**: `cli/flox/src/commands/show.rs` (modified, +64/-34)
+**File**: `.github/scripts/local-nix-build.sh` (modified, +16/-3)
 ```diff
-@@ -3,6 +3,7 @@ use std::io::Write;
+@@ -45,14 +45,16 @@ function main() {
+     (
+       paths=$(mktemp)
+       cached=$(mktemp)
++      trap 'rm -f "$paths" "$cached"' EXIT
+       nix-store --query --requisites --include-outputs "$drv" \
+         | grep -v '\.drv$' >"$paths"
+       awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
+         | curl --silent --head --parallel --parallel-max 32 --config - \
+             --write-out '%{http_code} %{url_effective}\n' \
+         | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
+         || true
+-      echo "Pushing $(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths (rest are on cache.nixos.org)"
++      # Not what gets uploaded: nix copy skips paths the CI cache already has.
++      echo "$(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths are not on cache.nixos.org, copying them to the CI cache"
  
- use anyhow::{Result, bail};
- use bpaf::Bpaf;
-+use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
- use flox_rust_sdk::data::System;
- use flox_rust_sdk::flox::Flox;
- use floxhub_client::{CatalogClientTrait, DeprecationInfo, PackageBuild, VersionsError};
-@@ -65,15 +66,9 @@ impl Show {
-                 self.pkg_path
-             );
-         }
--        let expected_systems = [
--            "aarch64-darwin",
--            "aarch64-linux",
--            "x86_64-darwin",
--            "x86_64-linux",
--        ]
--        .iter()
--        .map(|s| s.to_string())
--        .collect::<HashSet<_>>();
-+        // A version is only worth flagging when an environment locked for the
-+        // default systems couldn't install it.
-+        let expected_systems = DEFAULT_SYSTEMS_STR.iter().cloned().collect::<HashSet<_>>();
-         if self.json {
-             render_show_versions_json(
-                 &mut std::io::stdout(),
-@@ -219,13 +214,14 @@ fn render_show_catalog(
+       { set +x; } 2>/dev/null
+       unset AWS_SESSION_TOKEN
+@@ -62,10 +64,21 @@ function main() {
+       # The cache URL may already carry query parameters.
+       sep='?'
+       [[ "$build_cache" == *\?* ]] && sep='&'
++      # A cold push can be several GB: stop it after 30 minutes so it cannot
++      # run into the job timeout. Uploaded paths stay, so the next run picks up
++      # where this one stopped.
+       { grep -vFf "$cached" "$paths" || true; } \
+         | nix copy --extra-experimental-features nix-command --stdin \
+-            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd"
+-    ) || echo "::warning::Failed to push the build-time closure to the CI cache"
++            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd" &
++      copy=$!
++      { sleep 1800 && kill "$copy"; } >/dev/null 2>&1 &
++      watchdog=$!
++      status=0
++      wait "$copy" || status=$?
++      pkill -P "$watchdog" 2>/dev/null || true
++      kill "$watchdog" 2>/dev/null || true
++      exit "$status"
++    ) || echo "::warning::Failed or timed out pushing the build-time closure to the CI cache"
+   fi
  }
+ main "$@"
+```
+
+**File**: `.github/scripts/remote-execute-nix-build.sh` (modified, +63/-2)
+```diff
+@@ -9,6 +9,9 @@ function render_remote_cmd() {
+   shift
+   # Whether to publish the build-time outputs as well, see below.
+   local -r copy_build_outputs=${1:-false}
++  shift || true
++  # The R2 CI cache to push the build-time closure to, see below.
++  local -r build_cache=${1:-}
  
- /// One line of the "Other versions" list.
--#[derive(Clone, Debug)]
-+#[derive(Clone, Debug, PartialEq)]
- struct VersionRow {
-     version: String,
-     /// The stabilities that have the version on every system it's listed for,
-     /// strictest first, or `None` if the catalog doesn't report them
-     stabilities: Option<String>,
--    /// The systems the version is limited to, if not all expected ones
-+    /// Every system the version is available on, if that misses any expected
-+    /// system
-     systems: Option<String>,
- }
- 
-@@ -255,11 +251,6 @@ fn version_rows(
-                 .iter()
-                 .map(|pkg| pkg.system.to_string())
-                 .collect::<HashSet<_>>();
--            let mut available_systems = expected_systems
--                .intersection(&systems)
--                .cloned()
--                .collect::<Vec<_>>();
--            available_systems.sort();
- 
-             // Intersecting keeps the catalog's strictest-first order.
-             let stabilities = builds
-@@ -279,8 +270,11 @@ fn version_rows(
-             VersionRow {
-                 version: format!("    {pkg_path}@{version}"),
-                 stabilities,
--                systems: (available_systems.len() != expected_systems.len())
--                    .then(|| available_systems.join(", ")),
-+                // A build for a system outside the defaults, such as a
-+                // retired one, neither triggers the annotation nor is hidden
-+                // from it.
-+                systems: (!expected_systems.is_subset(&systems))
-+                    .then(|| systems.iter().sorted().join(", ")),
-             }
-         })
-         .collect()
-@@ -444,16 +438,13 @@ mod test {
-         }
-     }
- 
--    fn all_systems() -> HashSet<System> {
--        [
--            "aarch64-darwin",
--            "aarch64-linux",
--            "x86_64-darwin",
--            "x86_64-linux",
--        ]
--        .iter()
--        .map(|s| s.to_string())
--        .collect()
-+    fn systems(systems: &[&str]) -> HashSet<System> {
-+        systems.iter().map(|s| s.to_string()).collect()
-+    }
+   local -r nix_build_args=(
+     nix build
+@@ -53,16 +56,72 @@ function render_remote_cmd() {
+   ${nix_copy_args[@]}
+   $nix_copy_build_outputs
+   "
 +
-+    /// A fixed set, because `DEFAULT_SYSTEMS_STR` depends on the host.
-+    fn expected_systems() -> HashSet<System> {
-+        systems(&["aarch64-darwin", "aarch64-linux", "x86_64-linux"])
-     }
++  # The copies above only publish the product closures and the crate
++  # artifacts. Everything else built along the way (toolchains, test
++  # dependencies) otherwise lives only in the builder's store until it is
++  # garbage collected, so also push the build-time closure to the R2 CI
++  # cache, minus what cache.nixos.org already serves. A skipped path is
++  # still uploaded when a pushed path references it, since a binary cache
++  # only accepts paths whose references it holds. Best effort: a failed
++  # push must not fail the build, and if the cache.nixos.org lookup fails
++  # nothing is skipped.
++  #
++  # Keep in sync with the same block in local-nix-build.sh.
++  if [ -n "$build_cache" ]; then
++    # The cache URL may already carry query parameters.
++    local sep='?'
++    [[ "$build_cache" == *\?* ]] && sep='&'
++    printf '  BUILD_CACHE_URL=%q\n' "$build_cache${sep}secret-key=/tmp/nix-substituter-secret-key&compression=zstd"
++    cat <<'EOF'
++  (
++    paths=$(mktemp)
++    cached=$(mktemp)
++    trap 'rm -f "$paths" "$cached"' EXIT
++    nix-store --query --requisites --include-outputs "$DRV" \
++      | grep -v '\.drv$' >"$paths"
++    awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
++      | curl --silent --head --parallel --parallel-max 32 --config - \
++          --write-out '%{http_code} %{url_effective}\n' \
++      | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
++      || true
++    # Not what gets uploaded: nix copy skips paths the CI cache already has.
++    echo "$(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths are not on cache.nixos.org, copying them to the CI cache"
++
++    { set +x; } 2>/dev/null
++    unset AWS_SESSION_TOKEN
++    export AWS_ACCESS_KEY_ID="$AWS_R2_ACCESS_KEY_ID"
++    export AWS_SECRET_ACCESS_KEY="$AWS_R2_SECRET_ACCESS_KEY"
++    set -x
++    # A cold push can be several GB: stop it after 30 minutes so it cannot
++    # run into the job timeout. Uploaded paths stay, so the next run picks up
++    # where this one stopped.
++    { grep -vFf "$cached" "$paths" || true; } \
++      | nix copy --extra-experimental-features nix-command --stdin \
++          --to "$BUILD_CACHE_URL" &
++    copy=$!
++    { sleep 1800 && kill "$copy"; } >/dev/null 2>&1 &
++    watchdog=$!
++    status=0
++    wait "$copy" || status=$?
++    pkill -P "$watchdog" 2>/dev/null || true
++    kill "$watchdog" 2>/dev/null || true
++    exit "$status"
++  ) || echo "::warning::Failed or timed out pushing the build-time closure to the CI cache"
++EOF
++  fi
+ }
+ export -f render_remote_cmd
  
-     #[test]
-@@ -464,7 +455,7 @@ mod test {
-         ];
+ function main() {
+-  local -r usage="USAGE: remote-execute-nix-build.sh <attr_path> <remote store> [copy build outputs]"
++  local -r usage="USAGE: remote-execute-nix-build.sh <attr_path> <remote store> [copy build outputs] [build cache]"
+   local -r attr_path=${1?$usage}
+   shift
+   local -r remote_store=${1?$usage}
+   shift
+   local -r copy_build_outputs=${1:-false}
++  shift || true
++  local -r build_cache=${1:-}
  
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
-         let output = String::from_utf8(buf).unwrap();
+   printenv NIX_SUBSTITUTER_KEY >/tmp/secret-key
  
-         // Verify that system restrictions are aligned despite different version lengths
-@@ -490,10 +481,10 @@ mod test {
-         let stable = ["stable", "staging", "unstable"];
-         let lts = ["lts", "stable", "staging", "unstable"];
-         let mut packages = vec![mock_pkg_at("10.0.0", "aarch64-darwin", &["unstable"])];
--        for system in all_systems() {
-+        for system in expected_systems() {
-             packages.push(mock_pkg_at("2.0", &system, &stable));
-         }
--        for system in all_systems() {
-+        for system in expected_systems() {
-             // One system has the version at lts too.
-             let stabilities = if system == "x86_64-linux" {
-                 &lts[..]
-@@ -504,7 +495,7 @@ mod test {
-         }
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), true).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         assert_eq!(output, indoc! {"
-@@ -532,7 +523,7 @@ mod test {
-         ];
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         assert_eq!(outpu
+@@ -79,7 +138,9 @@ function main() {
+     -o SendEnv=AWS_ACCESS_KEY_ID \
+     -o SendEnv=AWS_SECRET_ACCESS_KEY \
+     -o SendEnv=AWS_SESSION_TOKEN \
++    -o SendEnv=AWS_R2_ACCESS_KEY_ID \
++    -o SendEnv=AWS_R2_SECRET_ACCESS_KEY \
+     "bash -s" \
+-    < <(render_remote_cmd "$attr_path" "$remote_store" "$copy_build_outputs")
++    < <(render_remote_cmd "$attr_path" "$remote_store" "$copy_build_outputs" "$build_cache")
+ }
+ main "$@"
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +14/-12)
+```diff
+@@ -536,8 +536,9 @@ jobs:
+           # from there to users, flox-installers, and the bats test builders.
+           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
+           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
+-          # The CI cache (R2), where local builds also push their build-time
+-          # closure, so the sticky disk is only an optimization.
++          # The CI cache (R2), where every build also pushes its build-time
++          # closure, so the sticky disks and builder stores are only an
++          # optimization.
+           BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
+           AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
+           AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+@@ -554,7 +555,7 @@ jobs:
+             if [ "${{ matrix.local }}" = true ]; then
+               ./.github/scripts/local-nix-build.sh "$package" "$NIX_SUBSTITUTER" "$BUILD_CACHE"
+             else
+-              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER"
++              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" false "$BUILD_CACHE"
+             fi
+             echo "::endgroup::"
+           done
+@@ -678,8 +679,9 @@ jobs:
+         env:
+           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
+           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
+-          # The CI cache (R2), where local builds also push their build-time
+-          # closure, so the sticky disk is only an optimization.
++          # The CI cache (R2), where every build also pushes its build-time
++          # closure, so the sticky disks and builder stores are only an
++          # optimization.
+           BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
+           AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
+           AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+@@ -694,16 +696,16 @@ jobs:
+           for package in 'packages.${{ matrix.system }}.crate2nix-flox' 'packages.${{ matrix.system }}.crate2nix-flox-activations' 'packages.${{ matrix.system }}.crate2nix-nef-lock-catalog'; do
+             echo "::group::Building $package"
+             if [ "${{ matrix.local }}" = true ]; then
+-              # No `true` here: the per-crate outputs only matter to the next
+-              # Linux build, and those now run on runners that substitute
+-              # from the CI cache (R2), where the build-time closure push
+-              # already puts them. Darwin still builds on the remote
+-              # builders, which need them in S3.
++              # No `true` here: the per-crate outputs reach the CI cache (R2)
++              # through the build-time closure push, and every build reads
++              # R2 (cache.floxsdlc.com in the flake, and common-setup).
+               ./.github/scripts/local-nix-build.sh "$package" "$NIX_SUBSTITUTER" "$BUILD_CACHE"
+             else
+               # `true`: also publish the per-crate build outputs, which the
+-              # product closures do not reference.
+-              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" true
++              # product closures do not reference, to S3. The closure push
++              # puts them in R2 too; the S3 copy stays as a safety net while
++              # that push is best effort.
++              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" true "$BUILD_CACHE"
+             fi
+             echo "::endgroup::"
+           done
 ```
 
 ---
 
-### Incident Patch 3: `4cc30b8d` (2026-11-25)
-**Commit Message**: test(show): DEV-253 give the show tests a fixed expected set
+### Incident Patch 3: `94126a75` (2026-12-02)
+**Commit Message**: ci: build Linux packages on Blacksmith runners (#4850)
 
-The render tests read DEFAULT_SYSTEMS_STR, which includes the host
-system, although the functions under test take the expected set as a
-parameter. They now pass a fixed three-system set.
+## What
 
-Remove the test for an expected set that includes x86_64-darwin. It runs
-the same subset check as
-versions_are_annotated_when_missing_an_expected_system with other input.
+Build the Linux packages on Blacksmith runners instead of the Tailscale
+remote builders. Darwin is unchanged.
 
-Refs: DEV-253
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+- The `x86_64-linux` and `aarch64-linux` legs of `Nix build` and
+  `crate2nix build` build on the runner itself, on
+`blacksmith-16vcpu-ubuntu-2404` and `blacksmith-16vcpu-ubuntu-2404-arm`.
+- `.github/scripts/local-nix-build.sh` is the local counterpart of
+  `remote-execute-nix-build.sh`. It builds `.#<attr>` and copies
+`$DRV $DRV^*` to the same S3 cache, so cache.flox.dev and the bats test
+builders still find the products. It also pushes the build-time closure
+  (minus what cache.nixos.org serves) to the CI cache on R2, so a cold
+  sticky disk mostly downloads instead of rebuilding.
+- `/nix` lives on a sticky disk with one key per job and CPU type
+  (`flox/flox-nix-nix-build-X64`, …), so the dev-shell jobs and the two
+  build jobs never overwrite each other's snapshots. Only main saves
+  snapshots.
+- The "Verify Nix store" check runs on main only for these jobs: main is
+  the only branch that saves the snapshot, and on PR runs the check cost
+  1-2 minutes per job. If main ever saves a broken store, a manual
+ 
 
-**File**: `cli/flox/src/commands/show.rs` (modified, +14/-38)
+**File**: `.github/actionlint.yaml` (modified, +2/-0)
 ```diff
-@@ -438,8 +438,13 @@ mod test {
-         }
-     }
- 
--    fn default_systems() -> HashSet<System> {
--        DEFAULT_SYSTEMS_STR.iter().cloned().collect()
-+    fn systems(systems: &[&str]) -> HashSet<System> {
-+        systems.iter().map(|s| s.to_string()).collect()
-+    }
+@@ -4,4 +4,6 @@ self-hosted-runner:
+     - "blacksmith-2vcpu-ubuntu-2404"
+     - "blacksmith-4vcpu-ubuntu-2404"
+     - "blacksmith-8vcpu-ubuntu-2204"
++    - "blacksmith-16vcpu-ubuntu-2404"
++    - "blacksmith-16vcpu-ubuntu-2404-arm"
+     - "blacksmith-12vcpu-macos-26"
+```
+
+**File**: `.github/scripts/local-nix-build.sh` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++#!/usr/bin/env bash
 +
-+    /// A fixed set, because `DEFAULT_SYSTEMS_STR` depends on the host.
-+    fn expected_systems() -> HashSet<System> {
-+        systems(&["aarch64-darwin", "aarch64-linux", "x86_64-linux"])
-     }
++# Build a package on this runner and publish its closure, the local
++# counterpart of remote-execute-nix-build.sh.
++
++set -euxo pipefail
++
++function main() {
++  local -r usage="USAGE: local-nix-build.sh <attr_path> <remote store> [<build cache>]"
++  local -r attr_path=${1?$usage}
++  shift
++  local -r remote_store=${1?$usage}
++  shift
++  local -r build_cache=${1:-}
++
++  local drv
++  drv="$(nix build \
++    --no-link \
++    --print-build-logs \
++    --json \
++    ".#$attr_path" | jq -r '.[0].drvPath')"
++
++  # Its own copy of the signing key, like remote-execute-nix-build.sh, so
++  # it cannot drift from the one common-setup wrote for the CI cache.
++  local secret_key
++  secret_key="$(mktemp)"
++  printenv NIX_SUBSTITUTER_KEY >"$secret_key"
++
++  nix copy \
++    --to "$remote_store?secret-key=$secret_key" \
++    "$drv" \
++    "$drv^*"
++
++  # The copy above only publishes the product closures. Everything built
++  # along the way (toolchains, test dependencies) otherwise lives only on
++  # the sticky disk, so also push the build-time closure to the CI cache,
++  # minus what cache.nixos.org already serves. A skipped path is still
++  # uploaded when a pushed path references it, since a binary cache only
++  # accepts paths whose references it holds. Best effort: a failed push
++  # must not fail the build, and if the cache.nixos.org lookup fails
++  # nothing is skipped.
++  #
++  # Keep in sync with the same block in remote-execute-nix-build.sh.
++  if [ -n "$build_cache" ]; then
++    (
++      paths=$(mktemp)
++      cached=$(mktemp)
++      nix-store --query --requisites --include-outputs "$drv" \
++        | grep -v '\.drv$' >"$paths"
++      awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
++        | curl --silent --head --parallel --parallel-max 32 --config - \
++            --write-out '%{http_code} %{url_effective}\n' \
++        | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
++        || true
++      echo "Pushing $(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths (rest are on cache.nixos.org)"
++
++      { set +x; } 2>/dev/null
++      unset AWS_SESSION_TOKEN
++      export AWS_ACCESS_KEY_ID="$AWS_R2_ACCESS_KEY_ID"
++      export AWS_SECRET_ACCESS_KEY="$AWS_R2_SECRET_ACCESS_KEY"
++      set -x
++      # The cache URL may already carry query parameters.
++      sep='?'
++      [[ "$build_cache" == *\?* ]] && sep='&'
++      { grep -vFf "$cached" "$paths" || true; } \
++        | nix copy --extra-experimental-features nix-command --stdin \
++            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd"
++    ) || echo "::warning::Failed to push the build-time closure to the CI cache"
++  fi
++}
++main "$@"
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +149/-28)
+```diff
+@@ -421,7 +421,7 @@ jobs:
+           sudo pkill -9 nix-daemon 2>/dev/null || true
  
-     #[test]
-@@ -450,7 +455,7 @@ mod test {
-         ];
+   nix-build:
+-    name: "Nix build"
++    name: "Nix build (${{ matrix.system }})"
+     # Fork PRs can't access the AWS OIDC / Tailscale secrets this job needs, so
+     # it can only fail. The required "Nix build (*)" contexts are posted on the
+     # same commit by the maintainer-run community-ci draft PR (CONTRIBUTING.md).
+@@ -430,7 +430,10 @@ jobs:
+     # See `scope`: `!cancelled()` keeps the pre-existing fork condition as the
+     # *only* reason this job is ever skipped.
+     if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+-    runs-on: "blacksmith-4vcpu-ubuntu-2404"
++    # Linux builds run on the runner itself, with /nix on a sticky disk.
++    # Darwin builds still run on the Tailscale remote builders, driven
++    # from a small Linux runner.
++    runs-on: ${{ matrix.runner }}
+     timeout-minutes: 120
  
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
-         let output = String::from_utf8(buf).unwrap();
+     needs:
+@@ -442,11 +445,19 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        system:
+-          - "x86_64-linux"
+-          - "x86_64-darwin"
+-          - "aarch64-linux"
+-          - "aarch64-darwin"
++        include:
++          - system: "x86_64-linux"
++            runner: "blacksmith-16vcpu-ubuntu-2404"
++            local: true
++          - system: "x86_64-darwin"
++            runner: "blacksmith-4vcpu-ubuntu-2404"
++            local: false
++          - system: "aarch64-linux"
++            runner: "blacksmith-16vcpu-ubuntu-2404-arm"
++            local: true
++          - system: "aarch64-darwin"
++            runner: "blacksmith-4vcpu-ubuntu-2404"
++            local: false
  
-         // Verify that system restrictions are aligned despite different version lengths
-@@ -476,10 +481,10 @@ mod test {
-         let stable = ["stable", "staging", "unstable"];
-         let lts = ["lts", "stable", "staging", "unstable"];
-         let mut packages = vec![mock_pkg_at("10.0.0", "aarch64-darwin", &["unstable"])];
--        for system in default_systems() {
-+        for system in expected_systems() {
-             packages.push(mock_pkg_at("2.0", &system, &stable));
-         }
--        for system in default_systems() {
-+        for system in expected_systems() {
-             // One system has the version at lts too.
-             let stabilities = if system == "x86_64-linux" {
-                 &lts[..]
-@@ -490,7 +495,7 @@ mod test {
-         }
+     steps:
+       - name: "Checkout"
+@@ -455,6 +466,34 @@ jobs:
+         with:
+           fetch-depth: 0
  
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), true).unwrap();
-         let output = String::from_utf8(buf).unwrap();
++      - name: "Create Nix store mount point"
++        if: ${{ matrix.local }}
++        run: |
++          sudo mkdir -p /nix/store
++          sudo chmod -R 777 /nix
++
++      # One disk per job, so the dev-shell jobs and the two build jobs
++      # never overwrite each other's snapshots.
++      - name: "Mount Nix store"
++        if: ${{ matrix.local }}
++        uses: useblacksmith/stickydisk@74f3f01ab1392726dd6ee06904f0452b0ec1e151 # v1
++        with:
++          key: "${{ github.repository }}-nix-${{ github.job }}-${{ runner.arch }}"
++          path: "/nix"
++          # Only main saves snapshots, so a PR run can never leave a broken
++          # store behind for everyone else.
++          commit: "${{ github.ref == 'refs/heads/main' }}"
++
++      # Only on main, which is the only branch that saves the snapshot: a PR
++      # run would pay 1-2 minutes to check a store it never saves. If main
++      # ever saves a broken store, PRs and the merge queue fail and nothing
++      # reaches main to repair it: run this workflow by hand
++      # (workflow_dispatch) on main, which verifies, wipes and saves a fresh
++      # snapshot.
++      - name: "Verify Nix store"
++        if: ${{ matrix.local && github.ref == 'refs/heads/main' && needs.scope.outputs.heavy != 'false' }}
++        run: ".github/scripts/verify-nix-store.sh"
++
+       - name: "Setup upterm session"
+         if: ${{ (true == inputs.enableUpterm) && (inputs.breakOnJob == github.job) }}
+         uses: owenthereal/action-upterm@f26ebc11e22a09b8365f39d2cdafd06f63b42053 # v1
+@@ -473,11 +512,10 @@ jobs:
+           AWS_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
+           AWS_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+           SSH_KEY: "${{ secrets.MANAGED_FLOXBOT_SSH_KEY }}"
+-          TAILSCALE_URL: "${{ vars.MANAGED_TAILSCALE_URL }}"
+-          TAILSCALE_AUTH_KEY: "${{ secrets.MANAGED_TAILSCALE_AUTH_KEY }}"
+-          REMOTE_BUILDERS: "${{ vars.MANAGED_REMOTE_BUILDERS }}"
+-          SYSTEM: "${{ matrix.system }}"
+-          SETUP_NIX: "false"
++          TAILSCALE_URL: "${{ !matrix.local && vars.MANAGED_TAILSCALE_URL || '' }}"
++          TAILSCALE_AUTH_KEY: "${{ !matrix.local && secrets.MANAGED_TAILSCALE_AUTH_KEY || '' }}"
++          REMOTE_BUILDERS: "${{ !matrix.local && vars.MANAGED_REMOTE_BUILDERS || '' }}"
++          SYSTEM: "${{ !matrix.local && matrix.system || '' }}"
  
-         assert_eq!(output, indoc! {"
-@@ -518,7 +523,7 @@ mod test {
-         ];
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         assert_eq!(output, indoc! {"
-@@ -544,7 +549,7 @@ mod test {
-         ];
- 
-         let mut buf = vec![];
--        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
-+        render_show_catalog(&mut buf, &packages, &expected_systems(), true).unwrap();
-         let output = String::from_utf8(buf).unwrap();
- 
-         assert_eq!(output, indoc! {"
-@@ -561,10 +566,6 @@ mod test {
-             "});
-     }
- 
--    fn systems(systems: &[&str]) -> HashSet<System> {
--        systems.iter().map(|s| s.to_string()).collect()
--    }
--
-     fn version_row(version: &str, systems: Option<&str>) -> VersionRow {
-         VersionRow {
-             version: format!("    pkg@{version}"),
-@@ -577,7 +578,6 @@ mod test {
-     /// the annotation lists every system it has, including unexpected ones.
-     #[test]
-     fn versions_are_annotated_when_missing_an_expected_system() {
--        let expected = systems(&["aarch64-darwin", "aarch64-linux", "x86_64-linux"]);
-         let builds = [
-             (
-                 "4.0",
-@@ -597,38 +597,14 @@ mod test {
-             .flat_map(|(version, systems)| systems.iter().map(|system| mock_pkg(version, system)))
-             .collect::<Vec<_>>();
- 
--        assert_eq!(version_rows("pkg", &packages, &expected), vec![
-+        assert_eq!(version_rows("pkg", &packages, &expected_systems()), vec![
-             version_row("4.0", None),
-             version_row("3.0", None),
-             version_row("2.0", Some("aarch64-darwin, x86_64-darwin")),
-             version_row("1.0", Some("x86_64-darwin")),
-         ]);
-     }
- 
--    /// An expected set that includes `x86_64-darwin` annotates a version
--    /// without a build for it.
--    #[test]
--    fn versions_missing_x86_64_darwin_are_annotated_when_it_is_expected() {
--        let expected = systems(&[
--            "aarch64-darwin",
--            "aarch64-linux",
--            "x86_64-darwin",
--            "x86_64-linux",
--        ]);
--        let mut packages = Vec::new();
--        for system in &expected {
--            packages.push(mock_pkg("2.0", system));
--        }
--        for system in ["aarch64-darwin", "aarch64-linux", "x86_64-linux"] {
--            packages.push(mock_pkg("1.0", system));
--        }
--
--        assert_eq!(version_rows("pkg", &packages, &expected), vec![
--            version_row("2.0", None),
--            version_row("1.0", Some("aarch64-darwin, aarch64-linux, x86_64-linux")),
--        ]);
--    }
--
-     /// `--json` serializes the version results, including each build's
-     /// stabilities, as a single-line array.
-     #[test]
+       - name: "Configure AWS Credentials"
+         if: ${{ needs.scope.outputs.heavy != 'false' }}
+@@ -498,27 +536,50 @@ jobs:
+           # from there to users, flox-installers, and the bats test builders.
+           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
+           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
++          # The CI cache (R2), where local builds also push their build-time
++          # closure, so the sticky disk is only an optimization.
++          BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
++          AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
++          AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+    
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4948** (2026-12-01): ci: allow Claude review for mkenigs-agent PRs (@mkenigs)
 - **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
 - **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
 - **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
+- **PR #4932** (closed): fix(github): match Feature label capitalization in issue template (@madhusudanpatnaik)
 - **PR #4931** (closed): fix(cli): preserve explicitly-set $HOME when $USER is unset or custom (@madhusudanpatnaik)
-- **PR #4922** (2026-11-24): feat(show,search): Warn about deprecated packages (@mkenigs)
-- **PR #4920** (2026-11-26): Community CI (#4883) (@ysndr)
 
 ---
 
@@ -1945,79 +2096,61 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. show): compare versions against the default systems
+## X. lock): report a missing version once, not once per system
 
 **RULE**:
-When implementing operations in `cli/flox/src/commands/show.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-rust-sdk/src/providers/lock_manifest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17e071b2`: show): compare versions against the default systems. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46a5457b`: lock): report a missing version once, not once per system. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox/src/commands/show.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/lock_manifest.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
-        // A version is only worth flagging when an environment locked for the
-        // default systems couldn't install it.
-        let expected_systems = DEFAULT_SYSTEMS_STR.iter().cloned().collect::<HashSet<_>>();
-#[derive(Clone, Debug, PartialEq)]
-    /// Every system the version is available on, if that misses any expected
-    /// system
-                // A build for a system outside the defaults, such as a
-                // retired one, neither triggers the annotation nor is hidden
-                // from it.
-                systems: (!expected_systems.is_subset(&systems))
-                    .then(|| systems.iter().sorted().join(", ")),
-    fn default_systems() -> HashSet<System> {
-        DEFAULT_SYSTEMS_STR.iter().cloned().collect()
-        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
-        for system in default_systems() {
-        for system in default_systems() {
-        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
-        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
-        render_show_catalog(&mut buf, &packag
+                            Self::record_version_unavailable(&mut failures, inner, manifest);
+    /// Adds the system a version is missing on to the failure for its install
+    /// ID, starting one if there is none.
+    ///
+    /// The catalog reports a missing version once per system, and its message
+    /// names the system, so those messages can't be shown as they are without
+    /// repeating the failure for each system. A message that doesn't name a
+    /// system has nothing to merge on, so it is kept as the catalog sent it.
+    fn record_version_unavailable(
+        failures: &mut Vec<ResolutionFailure>,
+        msg: &MsgVersionNotFound,
+        manifest: &ManifestLatest,
+    ) {
+        if msg.system.is_empty() {
+            failures.push(ResolutionFailure::FallbackMessage {
+                msg: msg.msg.clone(),
+            });
+            return;
+        }
+        let reported = failures.iter_mut().find_map(|f| match f {
+            ResolutionFailure::VersionUnavailable(reported)
+                if reported.install_id == msg.install_id =>
+            {
+                Some(reported)
+            },
+            _ => None,
+        });
+        if let Some(reported) = reported 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let expected_systems = [
-            "aarch64-darwin",
-            "aarch64-linux",
-            "x86_64-darwin",
-            "x86_64-linux",
-        ]
-        .iter()
-        .map(|s| s.to_string())
-        .collect::<HashSet<_>>();
-#[derive(Clone, Debug)]
-    /// The systems the version is limited to, if not all expected ones
-            let mut available_systems = expected_systems
-                .intersection(&systems)
-                .cloned()
-                .collect::<Vec<_>>();
-            available_systems.sort();
-                systems: (available_systems.len() != expected_systems.len())
-                    .then(|| available_systems.join(", ")),
-    fn all_systems() -> HashSet<System> {
-        [
-            "aarch64-darwin",
-            "aarch64-linux",
-            "x86_64-darwin",
-            "x86_64-linux",
-        ]
-        .iter()
-        .map(|s| s.to_string())
-        .collect()
-        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
-        for system in all_systems() {
-        for system in all_systems() {
-        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
-        render_show_catalog(&mut buf, &pack
+                            failures.push(ResolutionFailure::FallbackMessage {
+                                msg: inner.msg.clone(),
+                            });
+    /// stability has on every system is left out, and its per-system messages
+    /// are reported as the catalog sent them. So is a version with a message
+    /// that doesn't name stabilities: stability advice would hide that
+    /// system's failure.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17e071b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46a5457b` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:37:03.619Z",
+  "timestamp": "2026-12-02T17:48:51.825Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-flox-flox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [flox-flox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:37:03.619Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T17:48:51.825Z`  
 > **Learning ID**: `LEARN-EVO-flox-flox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flox-flox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `6cd3aacd`  
+> **Source Version**: `18d9fbe4`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:36:46.856Z  
+> **Timestamp**: 2026-12-02T17:48:32.954Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:36:46.851Z  
+> **Harvest Timestamp**: 2026-12-02T17:48:32.746Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4223 stars
+- **Stars / Engagement**: 4226 stars
 
 ---
 
@@ -1470,1025 +1470,641 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6cd3aacd` (2026-11-27)
-**Commit Message**: feat(activate): add print-hook subcommand (#4892)
+### Incident Patch 1: `46a5457b` (2026-11-20)
+**Commit Message**: fix(lock): report a missing version once, not once per system
 
-## Proposed Changes
+The catalog sends one version-not-found message per system, and each
+message names its system. When there was no other stability to suggest,
+each was printed as it arrived, so a version that exists nowhere was
+reported once per system.
 
-`flox activate print-hook` prints the shell code that adds the Flox
-prompt hook, without activating an environment. A startup file can use
-it to turn on auto-activation without also activating a default
-environment, which needs a FloxHub account.
+Those messages now merge into one failure per install ID, written
+from the manifest rather than from the catalog's text. The failure
+ends with a line naming `flox show` for the package, the command that
+lists the versions that exist.
 
-Until now, a startup file could install the hook only by activating an
-environment in place. That is still the recommended setup:
-`flox-activate(1)` keeps its advice and links to the new
-`flox-activate-print-hook(1)`.
+Before:
 
-The command takes no environment or activation options, and it fails
-when the hook is disabled:
+    $ flox install nodejs@99
+    ✘ ERROR: resolution failed: multiple resolution failures:
+    - No version compatible with '99' found for 'nodejs' on 'aarch64-darwin'.
+    - No version compatible with '99' found for 'nodejs' on 'aarch64-linux'.
+    - No version compatible with '99' found for 'nodejs' on 'x86_64-linux'.
 
-```console
-$ flox activate print-hook -d .
-✘ ERROR: `-d` is not expected in this context
+After:
 
-$ FLOX_DISABLE_HOOK=true flox activate print-hook
-✘ ERROR: The Flox prompt hook is disabled ('disable_hook = true').
-Re-enable it with 'flox config --delete disable_hook', then restart your shell.
-```
+    $ flox install nodejs@99
+    ✘ ERROR: resolution failed:
+    No version compatible with '99' found for 'nodejs'.
+    Run 'flox show nodejs' to see the versions that exist.
 
-The output comes from the generators in-place activation uses, so both
-install the same hook. `print-hook` is a separate parser variant with no
-fields, so the parser rejects those options itself. It starts up like
-any other command: it records `activate::print-hook` and r
+The systems are named only when the failure is on fewer systems than
+were requested for the package, so a package that is missing everywhere
+reads d
 
-**File**: `cli/flox-activations/src/gen_rc/fish.rs` (modified, +5/-4)
+**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +390/-24)
 ```diff
-@@ -296,10 +296,11 @@ pub fn generate_fish_profile_commands(
-                     InvocationType::Interactive | InvocationType::InPlace
-                 )
-             {
--                if let Some(mode) = &args.auto_activate_fish_mode {
--                    writeln!(writer, "set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};")?;
--                }
--                write!(writer, "{}", crate::hook::fish_hook(&args.flox_bin))?;
-+                write!(
-+                    writer,
-+                    "{}",
-+                    crate::hook::fish_hook(&args.flox_bin, args.auto_activate_fish_mode)
-+                )?;
-             }
-         },
-         Action::Deactivate(_) => {
-```
-
-**File**: `cli/flox-activations/src/hook.rs` (modified, +27/-2)
-```diff
-@@ -48,6 +48,7 @@
+@@ -1172,9 +1172,7 @@ impl LockManifest {
+                         tracing::debug!(kind = "version_not_found");
+                         let Some(failure) = versions_at_other_stabilities.get(&inner.install_id)
+                         else {
+-                            failures.push(ResolutionFailure::FallbackMessage {
+-                                msg: inner.msg.clone(),
+-                            });
++                            Self::record_version_unavailable(&mut failures, inner, manifest);
+                             continue;
+                         };
+                         // The catalog sends one message per system; report
+@@ -1222,15 +1220,53 @@ impl LockManifest {
+         Ok(failures)
+     }
  
- use std::borrow::Cow;
- 
-+use flox_core::activate::context::AutoActivateFishMode;
- use flox_core::activate::vars::{FLOX_INVOCATION_TYPES_VAR, FLOX_INVOCATION_TYPES_WIRE_VAR};
- use flox_core::hook_actions::{PROMPT_HOOK_VERSION_ENV, prompt_hook_marker_value};
- use indoc::formatdoc;
-@@ -149,7 +150,7 @@ pub fn zsh_hook(flox_bin: &str) -> String {
-     )
- }
- 
--pub fn fish_hook(flox_bin: &str) -> String {
-+pub fn fish_hook(flox_bin: &str, auto_activate_fish_mode: Option<AutoActivateFishMode>) -> String {
-     // Fish's command substitution (flox activate) collapses newlines to spaces,
-     // so semicolons are required as statement delimiters to survive. The
-     // newlines are kept for readability — fish treats them as whitespace.
-@@ -179,9 +180,12 @@ pub fn fish_hook(flox_bin: &str) -> String {
-     //   - disable_arrow: no PWD reaction; only prompt-based evaluation.
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    let mode = auto_activate_fish_mode.map_or_else(String::new, |mode| {
-+        format!("set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};\n")
-+    });
-     formatdoc!(
-         r#"
--        set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
-+        {mode}set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
-         function _flox_hook --on-event fish_prompt;
-             eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
-             if test "$FLOX_AUTO_ACTIVATE_FISH_MODE" != "disable_arrow";
-@@ -294,3 +298,24 @@ fn tcsh_escape_in_alias(word: &str) -> String {
- pub fn tcsh_alias_can_embed(word: &str) -> bool {
-     !word.contains(['\'', '"', '$', '`', '!'])
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use expect_test::expect;
-+    use flox_core::activate::context::AutoActivateFishMode;
-+
-+    use super::fish_hook;
-+
-+    // The configured mode travels inside the hook as a leading export, so a
-+    // `fish_hook` that dropped it would leave `FLOX_AUTO_ACTIVATE_FISH_MODE`
-+    // unset and silently fall back to the default mode.
-+    #[test]
-+    fn fish_hook_exports_configured_mode_before_version_marker() {
-+        let script = fish_hook("/flox", Some(AutoActivateFishMode::DisableArrow));
-+        let head = script.lines().take(2).collect::<Vec<_>>().join("\n");
-+        expect![[r#"
-+            set -gx FLOX_AUTO_ACTIVATE_FISH_MODE disable_arrow;
-+            set -gx _FLOX_PROMPT_HOOK_VERSION 1:true;"#]]
-+        .assert_eq(&head);
-+    }
-+}
-```
-
-**File**: `cli/flox/doc/flox-activate-print-hook.md` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+---
-+title: FLOX-ACTIVATE-PRINT-HOOK
-+section: 1
-+header: "Flox User Manuals"
-+...
-+
-+
-+# NAME
-+
-+flox-activate-print-hook - print the Flox prompt hook without activating an
-+environment
-+
-+# SYNOPSIS
-+
-+```text
-+flox [<general-options>] activate print-hook
-+```
-+
-+# DESCRIPTION
-+
-+Prints shell code that adds the Flox auto-activation prompt hook.
-+Source the output in an interactive shell to enable auto-activation without
-+activating a default environment.
-+
-+To add the prompt hook to your shell,
-+add the command to your shell's startup file:
-+
-+Bash (`~/.bashrc`) and Zsh (`~/.zshrc`):
-+
-+```bash
-+eval "$(flox activate print-hook)"
-+```
-+
-+Fish (`~/.config/fish/config.fish`):
-+
-+```fish
-+flox activate print-hook | source
-+```
-+
-+Tcsh (`~/.tcshrc`):
-+
-+```tcsh
-+eval "`flox activate print-hook`"
-+```
-+
-+Any in-place activation, such as `eval "$(flox activate -D)"`,
-+already adds the hook, so `print-hook` is not needed as well.
-+The command fails if `disable_hook = true`.
-+
-+See the *AUTO-ACTIVATION* section of [`flox-activate(1)`](./flox-activate.md)
-+for how the hook decides which environments to activate.
-+
-+# OPTIONS
-+
-+```{.include}
-+./include/general-options.md
-+```
-+
-+# SEE ALSO
-+
-+[`flox-activate(1)`](./flox-activate.md),
-+[`flox-activate-allow(1)`](./flox-activate-allow.md),
-+[`flox-activate-deny(1)`](./flox-activate-deny.md),
-+[`flox-config(1)`](./flox-config.md)
-```
-
-**File**: `cli/flox/doc/flox-activate.md` (modified, +3/-0)
-```diff
-@@ -111,6 +111,8 @@ file (for example `~/.bashrc`, `~/.zshrc`, `~/.config/fish/config.fish`, or
- `~/.tcshrc`).
- If you already activate a default or other environment in-place at startup,
- the hook is already installed.
-+To install the hook without activating an environment, see
-+[`flox-activate-print-hook(1)`](./flox-activate-print-hook.md).
- 
- Run `flox config --set disable_hook true` to opt out of the hook entirely,
- which both disables auto-activation and other features like `flox deactivate`.
-@@ -358,6 +360,7 @@ eval "$(flox activate)"
- [`flox-develop(1)`](./flox-develop.md),
- [`flox-activate-allow(1)`](./flox-activate-allow.md),
- [`flox-activate-deny(1)`](./flox-activate-deny.md),
-+[`flox-activate-print-hook(1)`](./flox-activate-print-hook.md),
- [`flox-config(1)`](./flox-config.md),
- [`flox-push(1)`](./flox-push.md),
- [`flox-pull(1)`](./flox-pull.md),
-```
-
-**File**: `cli/flox/src/commands/activate.rs` (modified, +93/-27)
-```diff
-@@ -1,4 +1,4 @@
--use std::io::{BufWriter, stdout};
-+use std::io::{BufWriter, Write, stdout};
- use std::os::unix::process::CommandExt;
- use std::path::{Path, PathBuf};
- use std::process::Stdio;
-@@ -7,6 +7,7 @@ use std::{env, fs};
- use anyhow::{Context, Result, anyhow, bail};
- use bpaf::Bpaf;
- use crossterm::tty::IsTty;
-+use flox_activations::hook::{bash_hook, fish_hook, tcsh_hook, zsh_hook};
- use flox_config::{AutoActivationPreference, Config, EnvironmentPromptConfig};
- use flox_core::activate::context::{
-     ActivateCtx,
-@@ -42,6 +43,7 @@ use flox_rust_sdk::providers::services::process_compose::{PROCESS_COMPOSE_BIN, P
- use flox_rust_sdk::providers::upgrade_checks::UpgradeInformationGuard;
- use flox_rust_sdk::utils::FLOX_INTERPRETER;
- use indoc::{formatdoc, indoc};
-+use shell_gen::ShellWithPath;
- use toml_edit::Key;
- use tracing::{debug, trace, warn};
- 
-@@ -94,28 +96,77 @@ pub enum CommandSelect {
- }
- 
- #[derive(Bpaf, Clone)]
--pub struct Activate {
--    #[bpaf(external(environment_select), fallback(Default::default()))]
--    pub environment: EnvironmentSelect,
-+pub enum Activate {
-+    /// Print the Flox prompt hook without activating an environment
-+    #[bpaf(command("print-hook"))]
-+    PrintHook,
- 
--    #[bpaf(external(activate_subcommand_or_options))]
--    pub subcommand_or_options: ActivateSubcommandOrOptions,
-+    Environment {
-+        #[bpaf(external(environment_select), fallback(Default::default()))]
-+        environment: EnvironmentSelect,
-+
-+        #[bpaf(external(activate_subcommand_or_options))]
-+        subcommand_or_options: ActivateSubcommandOrOptions,
-+    },
- }
- 
- impl Activate {
-     /// Centrally-derived subcommand string for this invocation. Returns
-     /// the `activate::allow` / `activate::deny` form for the auto-activate
-     /// permission-management sub-commands, preserving the join-key
-     /// continuity the legacy `environment_subcommand_metric!` stream
--    /// already used.
-+    /// already used, and `activate::print-hook` for `print-hook`.
-     pub fn subcommand_name(&self) -> &'static str {
--        match &self.subcommand_or_options {
--            ActivateSubcommandOrOptions::AutoActivate { auto_activate } => match auto_activate {
-+        match self {
-+            Self::PrintHook => "activate::print-hook",
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::AutoActivate { auto_activate },
-+                ..
-+            } => match auto_activate {
-                 AutoActivate::Allow => "activate::allow",
-                 AutoActivate::Deny => "activate::deny",
-             },
--            ActivateSubcommandOrOptions::ActivateOptions { .. } => "activate",
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::ActivateOptions { .. },
-+                ..
-+            } => "activate",
++    /// Adds the system a version is missing on to the failure for its install
++    /// ID, starting one if there is none.
++    ///
++    /// The catalog reports a missing version once per system, and its message
++    /// names the system, so those messages can't be shown as they are without
++    /// repeating the failure for each system. A message that doesn't name a
++    /// system has nothing to merge on, so it is kept as the catalog sent it.
++    fn record_version_unavailable(
++        failures: &mut Vec<ResolutionFailure>,
++        msg: &MsgVersionNotFound,
++        manifest: &ManifestLatest,
++    ) {
++        if msg.system.is_empty() {
++            failures.push(ResolutionFailure::FallbackMessage {
++                msg: msg.msg.clone(),
++            });
++            return;
 +        }
-+    }
-+
-+    /// Whether the prompt hook launched this activation for a directory it
-+    /// entered, rather than the user running it.
-+    pub fn launched_by_hook(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::ActivateOptions { options },
-+                ..
-+            } if options.from_hook
-+        )
-+    }
-+
-+    fn print_hook(config: &Config) -> Result<()> {
-+        if config.flox.disable_hook.unwrap_or(false) {
-+            bail!(indoc! {"
-+                The Flox prompt hook is disabled ('disable_hook = true').
-+                Re-enable it with 'flox config --delete disable_hook', then restart your shell."});
-+        }
-+        let prompt_hook_version = env::var(PROMPT_HOOK_VERSION_ENV).ok();
-+        if prompt_hook_version_mismatched(prompt_hook_version.as_deref()) {
-+            bail!(indoc! {"
-+                This shell's Flox prompt hook was set up by an incompatible version of Flox.
-+                Restart your shell to pick up the current version."});
-         }
-+        let shell = detect_shell_for_in_place()?;
-+        let flox_bin = flox_bin_for_hook(&shell);
-+        let script = match shell {
-+            ShellWithPath::Bash(_) => bash_hook(&flox_bin),
-+            ShellWithPath::Zsh(_) => zsh_hook(&flox_bin),
-+            ShellWithPath::Fish(_) => fish_hook(&flox_bin, config.flox.auto_activate_fish_mode),
-+            ShellWithPath::Tcsh(_) => tcsh_hook(&flox_bin),
-+        };
-+        stdout().write_all(script.as_bytes())?;
-+        Ok(())
-     }
- }
- 
-@@ -175,6 +226,10 @@ pub struct ActivateOptions {
-     #[bpaf(long, short)]
-     pub generation: Option<GenerationId>,
- 
-+    /// Set by the prompt hook on the activations it launches.
-+    #[bpaf(long("from-hook"), hide)]
-+    pub from_hook: bool,
-+
-     #[bpaf(external(command_select), optional)]
-     pub command: Option<CommandSelect>,
- }
-@@ -191,21 +246,32 @@ impl ActivateOptions {
- }
- 
- impl Activate {
--    pub async fn handle(self, mut config: Config, mut flox: Flox) -> Result<()> {
--        let o
-```
-
-**File**: `cli/flox/src/commands/hook_env.rs` (modified, +35/-15)
-```diff
-@@ -999,7 +999,8 @@ async fn prompt_for_auto_activation(project_dirs: &[PathBuf]) -> Result<AutoActi
- /// The emitted command is itself evaluated by the shell's prompt hook, and
- /// runs `flox activate` with stdout captured — which selects in-place mode —
- /// so this reuses the full activation path (hooks, services, attach
--/// semantics) of `eval "$(flox activate)"`.
-+/// semantics) of `eval "$(flox activate)"`. `--from-hook` marks the
-+/// activation as launched by the hook rather than typed by the user.
- ///
- /// It runs flox through [`FLOX_BIN_FOR_SHELL`], the same command the hook
- /// used to start this process. `command` (`exec` in tcsh) keeps a user
-@@ -1012,19 +1013,19 @@ fn write_activate_command(shell: Shell, project_dir: &Path, writer: &mut impl Wr
-         Shell::Bash | Shell::Zsh => {
-             writeln!(
-                 writer,
--                r#"eval "$(command {escaped_bin} activate --dir {escaped_dir})";"#
-+                r#"eval "$(command {escaped_bin} activate --dir {escaped_dir} --from-hook)";"#
-             )?;
-         },
-         Shell::Fish => {
-             writeln!(
-                 writer,
--                "command {escaped_bin} activate --dir {escaped_dir} | source;"
-+                "command {escaped_bin} activate --dir {escaped_dir} --from-hook | source;"
-             )?;
-         },
-         Shell::Tcsh => {
-             writeln!(
-                 writer,
--                r#"eval "`exec {escaped_bin} activate --dir {escaped_dir}`";"#
-+                r#"eval "`exec {escaped_bin} activate --dir {escaped_dir} --from-hook`";"#
-             )?;
-         },
-     }
-@@ -1841,21 +1842,40 @@ mod tests {
-         });
-     }
- 
-+    // The directory is passed through `shell_escape` (a space is the canonical
-+    // needs-quoting case; the crate's own tests cover the rest), and the
-+    // activation is marked `--from-hook` in each shell's wrapping.
-     #[test]
--    fn activate_command_is_shell_escaped() {
--        // A smoke test that the directory is passed through `shell_escape` and
--        // the `eval "$(...)"` wrapping stays intact; a space is the canonical
--        // needs-quoting case. The full range of shell-significant characters
--        // (`&`, `;`, `$`, quotes, globs, ...) is exercised by the
--        // `shell-escape` crate's own tests, not re-tested here.
-+    fn activate_command_bash_is_shell_escaped_and_marked_from_hook() {
-+        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
-         let mut buf = Vec::new();
-         write_activate_command(Shell::Bash, Path::new("/home/user/my proj"), &mut buf).unwrap();
--        let script = String::from_utf8(buf).unwrap();
--        assert!(
--            script.contains("activate --dir '/home/user/my proj'"),
--            "{script}"
-+        assert_eq!(
-+            String::from_utf8(buf).unwrap(),
-+            format!("eval \"$(command {bin} activate --dir '/home/user/my proj' --from-hook)\";\n")
-+        );
-+    }
-+
-+    #[test]
-+    fn activate_command_fish_is_shell_escaped_and_marked_from_hook() {
-+        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
-+        let mut buf = Vec::new();
-+        write_activate_command(Shell::Fish, Path::new("/home/user/my proj"), &mut buf).unwrap();
-+        assert_eq!(
-+            String::from_utf8(buf).unwrap(),
-+            format!("command {bin} activate --dir '/home/user/my proj' --from-hook | source;\n")
-+        );
-+    }
-+
-+    #[test]
-+    fn activate_command_tcsh_is_shell_escaped_and_marked_from_hook() {
-+        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
-+        let mut buf = Vec::new();
-+        write_activate_command(Shell::Tcsh, Path::new("/home/user/my proj"), &mut buf).unwrap();
-+        assert_eq!(
-+            String::from_utf8(buf).unwrap(),
-+            format!("eval \"`exec {bin} activate --dir '/home/user/my proj' --from-hook`\";\n")
-         );
--        assert!(script.starts_with(r#"eval "$(command "#), "{script}");
-     }
- 
-     #[test]
-```
-
-**File**: `cli/flox/src/commands/mod.rs` (modified, +22/-3)
-```diff
-@@ -609,8 +609,9 @@ impl FloxArgs {
-     /// Remind a user who is not logged in — no credential, or one whose `exp`
-     /// claim has passed — to run 'flox auth login'. The reminder is suppressed
-     /// for `flox auth`, `push`, and `publish` subcommands, the prompt-hook
--    /// flow, invocations nested inside an activation, and when the
--    /// `auth_notifications` config key is set to `false`.
-+    /// flow, activations the prompt hook launches, invocations nested inside
-+    /// an activation, and when the `auth_notifications` config key is set to
-+    /// `false`.
-     ///
-     /// The credential is not consumed when the configured authn mode does not
-     /// use it (e.g. Kerberos), so warning about its state never happens there.
-@@ -650,8 +651,20 @@ impl FloxArgs {
-             // shell, including in-place `eval "$(flox activate)"` ones, so
-             // it is a reliable signal even across the parent shell.
-             let nested = activated_environments().last_active().is_some();
-+            // An activation the prompt hook launches on entering a directory
-+            // stays quiet as well, whether or not an environment is already
-+            // active, as in a shell set up with `flox activate print-hook`.
-+            let launched_by_hook = matches!(
-+                &self.command,
-+                Some(Commands::Use(UseCommands::Activate(activate))) if activate.launched_by_hook()
-+            );
-             let quieted = !config.flox.auth_notifications.unwrap_or(true);
--            if !reports_auth && !self.is_prompt_hook_flow() && !nested && !quieted {
-+            if !reports_auth
-+                && !self.is_prompt_hook_flow()
-+                && !nested
-+                && !launched_by_hook
-+                && !quieted
++        let reported = failures.iter_mut().find_map(|f| match f {
++            ResolutionFailure::VersionUnavailable(reported)
++                if reported.install_id == msg.install_id =>
 +            {
-                 message::warning(
-                     "You are not logged in to FloxHub. Run 'flox auth login' to log in.",
-                 );
-@@ -2197,6 +2210,12 @@ mod subcommand_name_tests {
-         assert_eq!(command.subcommand_name(), "activate::deny");
-     }
- 
-+    #[test]
-+    fn activate_print_hook_uses_parent_child_join_encoding() {
-+        let command = parse_command(&["activate", "print-hook"]);
-+        assert_eq!(command.subcommand_name(), "activate::print-hook");
++                Some(reported)
++            },
++            _ => None,
++        });
++        if let Some(reported) = reported {
++            reported.add_system(&msg.system);
++            return;
++        }
++        let failure = match VersionUnavailable::new(msg, manifest) {
++            Some(failure) => ResolutionFailure::VersionUnavailable(failure),
++            None => ResolutionFailure::FallbackMessage {
++                msg: msg.msg.clone(),
++            },
++        };
++        failures.push(failure);
 +    }
 +
-     /// `flox build` has three pseudo-subcommands — `clean`,
-     /// `import-nixpkgs`, and `update-catalogs` — that the legacy
-     /// stream stamps as `build::clean` / `build::import-nixpkgs` /
+     /// Versions that a group's stability lacks but another stability has,
+     /// keyed by install ID.
+     ///
+     /// The catalog reports a missing version once per system, so this keeps
+     /// the stabilities with a build on every system. A version that no
+-    /// stability has on every system is left out, and its per-system messages
+-    /// are reported as the catalog sent them. So is a version with a message
+-    /// that doesn't name stabilities: stability advice would hide that
+-    /// system's failure.
++    /// stability has on every system is left out, and is reported without
++    /// stability advice. So is a version with a message that doesn't name
++    /// stabilities: stability advice would hide that system's failure.
+     fn versions_at_other_stabilities(
+         msgs: &[ResolutionMessage],
+         manifest: &ManifestLatest,
+@@ -1528,6 +1564,7 @@ pub enum ResolutionFailure {
+         invalid_systems: Vec<String>,
+     },
+     SystemsNotOnSamePage(MsgAttrPathNotFoundSystemsNotOnSamePage),
++    VersionUnavailable(VersionUnavailable),
+     ConstraintsTooTight {
+         catalog_message: MsgConstraintsTooTight,
+         group: String,
+@@ -1538,6 +1575,84 @@ pub enum ResolutionFailure {
+     },
+ }
+ 
++/// A package with no build that satisfies its version constraint, on one or
++/// more of the systems requested for it.
++#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
++pub struct VersionUnavailable {
++    pub install_id: String,
++    pub pkg_path: String,
++    /// The version constraint from the manifest
++    pub version: Option<String>,
++    /// The systems the catalog reported the failure on, sorted
++    pub systems: Vec<String>,
++    /// The systems requested for the package, sorted
++    pub requested_systems: Vec<String>,
++}
++
++impl VersionUnavailable {
++    /// `None` when the manifest doesn't have the package.
++    fn new(msg: &MsgVersionNotFound, manifest: &ManifestLatest) -> Option<Self> {
++        let descriptor = manifest.catalog_descriptor_with_id(&msg.install_id)?;
++        let mut requested_systems = descriptor
++            .systems
++            .as_deref()
++            .or(manifest.options.systems.as_deref())
++            .unwrap_or(&DEFAULT_SYSTEMS_STR)
++            .to_vec();
++        requested_systems.sort();
++        Some(Self {
++            install_id: msg.install_id.clone(),
++            pkg_path: descriptor.pkg_path,
++            version: descriptor.version,
++            systems: vec![msg.system.clone()],
++            requested_systems,
++        })
++    }
++
++    fn add_system(&mut self, system: &str) {
++        if let Err(position) = self.systems.binary_search_by(|s| s.as_str().cmp(system)) {
++            self.systems.insert(position, system.to_st
 ```
 
-**File**: `cli/flox/src/commands/services/mod.rs` (modified, +1/-0)
+**File**: `cli/tests/install.bats` (modified, +1/-0)
 ```diff
-@@ -416,6 +416,7 @@ pub async fn start_services_with_new_process_compose(
-         add_sbin: false,
-         mode: Some(activate_mode),
-         generation,
-+        from_hook: false,
-         // this isn't actually used because we pass invocation type below
-         command: Some(CommandSelect::ExecCommand {
-             command: "true".to_string(),
+@@ -445,6 +445,7 @@ EOF
+     cat << EOF
+ ✘ ERROR: resolution failed:$SPACE
+ No version compatible with '14.16.1' found for 'nodejs' on 'aarch64-darwin'.
++Run 'flox show nodejs' to see the versions that exist.
+ EOF
+   )"
+ }
 ```
 
 ---
 
-### Incident Patch 2: `6437c95e` (2026-11-27)
-**Commit Message**: Merge branch 'main' into feat/activate-hook-only-v2
+### Incident Patch 2: `9105aeb3` (2026-12-02)
+**Commit Message**: ci: push the remote build-time closure to the R2 CI cache (#4844)
 
-**File**: `cli/factory-api-v1/openapi.json` (modified, +5/-5)
-```diff
-@@ -13,7 +13,7 @@
-           "runs"
-         ],
-         "summary": "List Runs",
--        "description": "Return a paginated list of runs, newest first.\n\nThe ``status`` filter matches runs by an effective status derived\nfrom the run's lifecycle (never stored), drawn from a six-value\nvocabulary:\n\n- ``pending``: accepted but not yet building, whether waiting for\n  dispatch or in the build coordinator's queue.\n- ``running``: building.\n- ``completed``: finished successfully.\n- ``failed``: finished unsuccessfully. Excludes timed-out runs,\n  which match ``timed_out``.\n- ``timed_out``: terminated for exceeding its time budget.\n- ``cancelled``: cancelled, whether before or after dispatch.\n\nThese six values are both the filter vocabulary and the response\nvocabulary: a timed-out run matches ``?status=timed_out`` and\nreports ``status: \"timed_out\"`` in the response body.\n\nFilters:\n\n- ``status``: match one or more effective-status values.\n- ``system``: match system names exactly. A name outside the\n  server's system vocabulary returns 422 naming the accepted\n  values, which are the systems this deployment's catalog holds\n  and so may differ between deployments.\n- ``attr_path``: match attr_path by prefix.\n- ``source_commit_sha``: match source commit SHA by prefix.\n- ``since``: return runs created at or after this time. An ISO\n  8601 timestamp carrying a UTC offset, e.g.\n  ``2026-07-17T08:30:00Z``.\n\nFilters combine with AND across parameters and OR within a repeated\none: ``?status=running&status=failed`` matches either status, and\nadding ``&system=x86_64-linux`` further requires that system. Each\nrepeated parameter accepts at most 50 values.\n\n``cursor`` and ``sort`` are reserved for future use and have no\neffect in v1; results are always ordered newest-first.",
-+        "description": "Return a paginated list of runs, newest first.\n\nThe ``status`` filter matches runs by an effective status derived\nfrom the run's lifecycle (never stored), drawn from a six-value\nvocabulary:\n\n- ``pending``: accepted but not yet building, whether waiting for\n  dispatch or in the build coordinator's queue.\n- ``running``: building.\n- ``completed``: finished successfully.\n- ``failed``: finished unsuccessfully. Excludes timed-out runs,\n  which match ``timed_out``.\n- ``timed_out``: terminated for exceeding its time budget.\n- ``cancelled``: cancelled, whether before or after dispatch.\n\nThese six values are both the filter vocabulary and the response\nvocabulary: a timed-out run matches ``?status=timed_out`` and\nreports ``status: \"timed_out\"`` in the response body.\n\nFilters:\n\n- ``status``: match one or more effective-status values.\n- ``system``: match system names exactly. A name outside the\n  server's system vocabulary returns 422 naming the accepted\n  values, which are the systems this deployment's catalog holds\n  and so may differ between deployments.\n- ``pkg_path``: match pkgPath, ``<catalog>/<attr_path>``, by a\n  case-insensitive substring, as ``flox search`` does.\n- ``source_commit_sha``: match source commit SHA by prefix.\n- ``since``: return runs created at or after this time. An ISO\n  8601 timestamp carrying a UTC offset, e.g.\n  ``2026-07-17T08:30:00Z``.\n\nFilters combine with AND across parameters and OR within a repeated\none: ``?status=running&status=failed`` matches either status, and\nadding ``&system=x86_64-linux`` further requires that system. Each\nrepeated parameter accepts at most 50 values.\n\n``cursor`` and ``sort`` are reserved for future use and have no\neffect in v1; results are always ordered newest-first.",
-         "operationId": "list_runs_api_v1_factory_runs_get",
-         "security": [
-           {
-@@ -58,12 +58,12 @@
-             "description": "Filter by system, matched exactly; repeatable, matched as OR. Values must be non-empty, and a value outside the server's system vocabulary returns 422 naming the accepted values."
-           },
-           {
--            "name": "attr_path",
-+            "name": "pkg_path",
-             "in": "query",
-             "required": false,
-             "schema": {
--              "description": "Filter by attr_path prefix; repeatable, matched as OR. Values must be non-empty.",
--              "title": "Attr Path",
-+              "description": "Filter by pkgPath, `<catalog>/<attr_path>`, containing the value, ignoring case; repeatable, matched as OR. Values must be non-empty.",
-+              "title": "Pkg Path",
-               "nullable": true,
-               "type": "array",
-               "items": {
-@@ -72,7 +72,7 @@
-               },
-               "maxItems": 50
-             },
--            "description": "Filter by attr_path prefix; repeatable, matched as OR. Values must be non-empty."
-+            "description": "Filter by pkgPath, `<catalog>/<attr_path>`, containing the value, ignoring case; repeatable, matched as OR. Values must be non-empty."
-           },
-           {
-             "name": "source_commit_sh
-```
+## Problem
 
-**File**: `cli/factory-api-v1/src/client.rs` (modified, +82/-81)
-```diff
-@@ -37,83 +37,6 @@ pub mod types {
-             }
-         }
-     }
--    ///`AttrPathItem`
--    ///
--    /// <details><summary>JSON schema</summary>
--    ///
--    /// ```json
--    ///{
--    ///  "type": "string",
--    ///  "minLength": 1
--    ///}
--    /// ```
--    /// </details>
--    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
--    #[serde(transparent)]
--    pub struct AttrPathItem(::std::string::String);
--    impl ::std::ops::Deref for AttrPathItem {
--        type Target = ::std::string::String;
--        fn deref(&self) -> &::std::string::String {
--            &self.0
--        }
--    }
--    impl ::std::convert::From<AttrPathItem> for ::std::string::String {
--        fn from(value: AttrPathItem) -> Self {
--            value.0
--        }
--    }
--    impl ::std::convert::From<&AttrPathItem> for AttrPathItem {
--        fn from(value: &AttrPathItem) -> Self {
--            value.clone()
--        }
--    }
--    impl ::std::str::FromStr for AttrPathItem {
--        type Err = self::error::ConversionError;
--        fn from_str(
--            value: &str,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            if value.chars().count() < 1usize {
--                return Err("shorter than 1 characters".into());
--            }
--            Ok(Self(value.to_string()))
--        }
--    }
--    impl ::std::convert::TryFrom<&str> for AttrPathItem {
--        type Error = self::error::ConversionError;
--        fn try_from(
--            value: &str,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            value.parse()
--        }
--    }
--    impl ::std::convert::TryFrom<&::std::string::String> for AttrPathItem {
--        type Error = self::error::ConversionError;
--        fn try_from(
--            value: &::std::string::String,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            value.parse()
--        }
--    }
--    impl ::std::convert::TryFrom<::std::string::String> for AttrPathItem {
--        type Error = self::error::ConversionError;
--        fn try_from(
--            value: ::std::string::String,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            value.parse()
--        }
--    }
--    impl<'de> ::serde::Deserialize<'de> for AttrPathItem {
--        fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
--        where
--            D: ::serde::Deserializer<'de>,
--        {
--            ::std::string::String::deserialize(deserializer)?
--                .parse()
--                .map_err(|e: self::error::ConversionError| {
--                    <D::Error as ::serde::de::Error>::custom(e.to_string())
--                })
--        }
--    }
-     ///A repository URL and the revision locked from it.
-     ///
-     /// <details><summary>JSON schema</summary>
-@@ -340,6 +263,83 @@ stats endpoints.*/
-             value.clone()
-         }
-     }
-+    ///`PkgPathItem`
-+    ///
-+    /// <details><summary>JSON schema</summary>
-+    ///
-+    /// ```json
-+    ///{
-+    ///  "type": "string",
-+    ///  "minLength": 1
-+    ///}
-+    /// ```
-+    /// </details>
-+    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-+    #[serde(transparent)]
-+    pub struct PkgPathItem(::std::string::String);
-+    impl ::std::ops::Deref for PkgPathItem {
-+        type Target = ::std::string::String;
-+        fn deref(&self) -> &::std::string::String {
-+            &self.0
-+        }
-+    }
-+    impl ::std::convert::From<PkgPathItem> for ::std::string::String {
-+        fn from(value: PkgPathItem) -> Self {
-+            value.0
-+        }
-+    }
-+    impl ::std::convert::From<&PkgPathItem> for PkgPathItem {
-+        fn from(value: &PkgPathItem) -> Self {
-+            value.clone()
-+        }
-+    }
-+    impl ::std::str::FromStr for PkgPathItem {
-+        type Err = self::error::ConversionError;
-+        fn from_str(
-+            value: &str,
-+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-+            if value.chars().count() < 1usize {
-+                return Err("shorter than 1 characters".into());
-+            }
-+            Ok(Self(value.to_string()))
-+        }
-+    }
-+    impl ::std::convert::TryFrom<&str> for PkgPathItem {
-+        type Error = self::error::ConversionError;
-+        fn try_from(
-+            value: &str,
-+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-+            value.parse()
-+        }
-+    }
-+    impl ::std::convert::TryFrom<&::std::string::String> for PkgPathItem {
-+        type Error = self::error::ConversionError;
-+        fn try_from(
-+            value: &::std::string::String,
-+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-+            value.parse()
-+        }
-+    }
-+    impl ::std::convert::TryFrom<::std::string::String> for PkgPathItem {
-+        type Error = self::error::ConversionError;
-+        fn try_from(
-+            value: ::std::str
-```
+`remote-execute-nix-build.sh` only copies the product closures
+(`$DRV^*`) to S3. Everything built along the way (toolchains, test
+dependencies) stays in the remote builder's local store until it is
+garbage collected.
 
-**File**: `cli/flox-activations/src/gen_rc/bash.rs` (modified, +30/-6)
-```diff
-@@ -426,11 +426,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-@@ -475,11 +487,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-```
+Since the cacert override in `flake.nix` changed the hash of most of
+nixpkgs, `cache.nixos.org` no longer has our toolchain. aarch64-darwin
+and x86_64-linux get it into R2 because runners build them with
+`nix develop`, but x86_64-darwin and aarch64-linux only build on the
+remote builders, so nothing caches them. On #4649 the x86_64-darwin
+build rebuilt 399 derivations (cargo, Python packages, Haskell packages)
+and hit the 120 minute timeout.
 
-**File**: `cli/flox-activations/src/hook.rs` (modified, +43/-3)
-```diff
-@@ -56,6 +56,34 @@ use indoc::formatdoc;
- pub fn bash_hook(flox_bin: &str) -> String {
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    // Before 5.1, Bash runs only element zero of a PROMPT_COMMAND array, so the
-+    // hook counts only there and is added by prefixing that element, which keeps
-+    // the user's callback running. Bash 5.1+ runs every element, so the hook
-+    // counts in any of them. There, it is added to an array as its own element,
-+    // which keeps `$_` and PIPESTATUS intact for the user's callbacks; a string
-+    // is prefixed.
-+    //
-+    // Every in-place activation registers again, including each one the hook
-+    // itself performs, so missing an existing hook adds calls to every prompt.
-+    // Two external integrations rewrite PROMPT_COMMAND after the hook registers,
-+    // so we hardcode an exception for each:
-+    //
-+    // 1. VS Code's shell integration moves element zero's text into
-+    //    `__vsc_original_prompt_command` and replaces it with the
-+    //    `__vsc_prompt_cmd_original` function, which runs that text. The saved
-+    //    text counts only while that function is still element zero.
-+    // 2. bash-preexec, which iTerm2 also bundles, joins commands with newlines,
-+    //    so newlines count as separators. Its own lines aren't matched because
-+    //    they differ between versions.
-+    //
-+    // Other layouts that hide the hook, such as Starship's or a command beside
-+    // VS Code's function, get one extra call per prompt. `_flox_hook` alone on a
-+    // line of quoted data counts as registered; we accept that to keep this
-+    // simple.
-+    //
-+    // The version test asks for old Bash, so that if it ever fails, Bash 5.1+ is
-+    // unaffected. The check runs in a subshell so that it leaves no variables
-+    // behind.
-     formatdoc!(
-         r#"
-         export {PROMPT_HOOK_VERSION_ENV}={marker};
-@@ -68,11 +96,23 @@ pub fn bash_hook(flox_bin: &str) -> String {
-           trap - SIGINT;
-           return $_prev_exit;
-         }};
--        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
--          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-+        if ! (
-+          _flox_nl=$'\n';
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+            _flox_commands="${{PROMPT_COMMAND:-}}";
-           else
-+            builtin printf -v _flox_commands '%s;' "${{PROMPT_COMMAND[@]:-}}";
-+          fi;
-+          if [[ "${{PROMPT_COMMAND:-}}" == "__vsc_prompt_cmd_original" ]]; then
-+            _flox_commands="$_flox_commands;${{__vsc_original_prompt_command:-}}";
-+          fi;
-+          _flox_commands=";${{_flox_commands//$_flox_nl/;}};";
-+          [[ "${{_flox_commands//; /;}}" == *";_flox_hook;"* ]];
-+        ); then
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-             PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
-+          else
-+            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-           fi;
-         fi;
-         "#
-```
+## Change
 
-**File**: `cli/flox/src/commands/factory/list.rs` (modified, +10/-9)
+- After the existing S3 push, also copy the build-time closure (every
+  valid output in the derivation closure) to the **R2 CI cache**
+  (`MANAGED_CACHE_PUBLIC_R2_BUCKET`). R2, not S3, so toolchains stay out
+  of the cache users download from.
+- Paths already on `cache.nixos.org` are skipped: one parallel `curl`
+run sends a HEAD request for each path's `.narinfo` and only the misses
+are pushed. On a `hello` build that's 5 of 372 paths. A ski
+
+**File**: `.github/scripts/local-nix-build.sh` (modified, +16/-3)
 ```diff
-@@ -6,11 +6,11 @@ use anyhow::{Result, anyhow, bail};
- use bpaf::Bpaf;
- use chrono::{DateTime, Months, TimeDelta, Utc};
- use floxhub_client::{
--    AttrPathItem,
-     EffectiveFactoryRunStatus,
-     FactoryClientTrait,
-     FactoryRunFilters,
-     FactoryRunResponse,
-+    PkgPathItem,
-     SourceCommitShaItem,
-     SystemItem,
- };
-@@ -40,10 +40,11 @@ pub struct List {
-     #[bpaf(long, argument::<String>("SYSTEM"), parse(parse_non_empty("System")), many)]
-     pub system: Vec<SystemItem>,
+@@ -45,14 +45,16 @@ function main() {
+     (
+       paths=$(mktemp)
+       cached=$(mktemp)
++      trap 'rm -f "$paths" "$cached"' EXIT
+       nix-store --query --requisites --include-outputs "$drv" \
+         | grep -v '\.drv$' >"$paths"
+       awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
+         | curl --silent --head --parallel --parallel-max 32 --config - \
+             --write-out '%{http_code} %{url_effective}\n' \
+         | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
+         || true
+-      echo "Pushing $(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths (rest are on cache.nixos.org)"
++      # Not what gets uploaded: nix copy skips paths the CI cache already has.
++      echo "$(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths are not on cache.nixos.org, copying them to the CI cache"
  
--    /// Filter by attribute path, without the catalog shown in the PACKAGE
--    /// column; a prefix matches; repeat to match any of several.
--    #[bpaf(long, argument::<String>("PATH"), parse(parse_non_empty("Attribute path")), many)]
--    pub attr_path: Vec<AttrPathItem>,
-+    /// Filter by package; repeat to match any of several.
-+    /// A run matches when its PACKAGE column (`<catalog>/<attr_path>`) contains
-+    /// the term, ignoring case.
-+    #[bpaf(long("package"), argument::<String>("PACKAGE"), parse(parse_non_empty("Package")), many)]
-+    pub pkg_path: Vec<PkgPathItem>,
- 
-     /// Filter by source revision (commit SHA); a prefix matches; repeat to
-     /// match any of several.
-@@ -72,7 +73,7 @@ impl List {
-         let filters = FactoryRunFilters {
-             status: self.status,
-             system: self.system,
--            attr_path: self.attr_path,
-+            pkg_path: self.pkg_path,
-             source_commit_sha: self.source_commit_sha,
-             since: self.since,
-         };
-@@ -393,7 +394,7 @@ mod tests {
-                 EffectiveFactoryRunStatus::Failed,
-             ],
-             system: vec!["aarch64-darwin".parse().unwrap()],
--            attr_path: vec!["hello".parse().unwrap()],
-+            pkg_path: vec!["hello".parse().unwrap()],
-             source_commit_sha: vec!["abc123".parse().unwrap()],
-             since: Some("2026-07-17T12:00:00Z".parse().unwrap()),
-             json: false,
-@@ -410,7 +411,7 @@ mod tests {
-                     EffectiveFactoryRunStatus::Failed
-                 ],
-                 system: vec!["aarch64-darwin".parse().unwrap()],
--                attr_path: vec!["hello".parse().unwrap()],
-+                pkg_path: vec!["hello".parse().unwrap()],
-                 source_commit_sha: vec!["abc123".parse().unwrap()],
-                 since: Some("2026-07-17T12:00:00Z".parse().unwrap()),
-             })
-@@ -450,7 +451,7 @@ mod tests {
-         // applies inside the optional lift; it is covered here to pin that the
-         // lift does not skip the parse.
-         let cases = [
--            ("--attr-path", "Attribute path must not be empty."),
-+            ("--package", "Package must not be empty."),
-             ("--source-rev", "Source revision must not be empty."),
-             ("--system", "System must not be empty."),
-             ("--since", "Time must not be empty."),
+       { set +x; } 2>/dev/null
+       unset AWS_SESSION_TOKEN
+@@ -62,10 +64,21 @@ function main() {
+       # The cache URL may already carry query parameters.
+       sep='?'
+       [[ "$build_cache" == *\?* ]] && sep='&'
++      # A cold push can be several GB: stop it after 30 minutes so it cannot
++      # run into the job timeout. Uploaded paths stay, so the next run picks up
++      # where this one stopped.
+       { grep -vFf "$cached" "$paths" || true; } \
+         | nix copy --extra-experimental-features nix-command --stdin \
+-            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd"
+-    ) || echo "::warning::Failed to push the build-time closure to the CI cache"
++            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd" &
++      copy=$!
++      { sleep 1800 && kill "$copy"; } >/dev/null 2>&1 &
++      watchdog=$!
++      status=0
++      wait "$copy" || status=$?
++      pkill -P "$watchdog" 2>/dev/null || true
++      kill "$watchdog" 2>/dev/null || true
++      exit "$status"
++    ) || echo "::warning::Failed or timed out pushing the build-time closure to the CI cache"
+   fi
+ }
+ main "$@"
 ```
 
-**File**: `cli/floxhub-client/src/factory.rs` (modified, +13/-12)
+**File**: `.github/scripts/remote-execute-nix-build.sh` (modified, +63/-2)
 ```diff
-@@ -14,9 +14,9 @@ use std::str::FromStr;
+@@ -9,6 +9,9 @@ function render_remote_cmd() {
+   shift
+   # Whether to publish the build-time outputs as well, see below.
+   local -r copy_build_outputs=${1:-false}
++  shift || true
++  # The R2 CI cache to push the build-time closure to, see below.
++  local -r build_cache=${1:-}
  
- use chrono::{DateTime, Utc};
- use factory_api_v1::types::{
--    AttrPathItem,
-     EffectiveRunStatus,
-     ErrorResponse,
-+    PkgPathItem,
-     RunDetailResponse,
-     RunResponse,
-     SourceCommitShaItem,
-@@ -250,8 +250,9 @@ pub struct FactoryRunFilters {
-     /// Match runs for any of these systems, compared exactly. The server owns
-     /// the system vocabulary and rejects a name outside it.
-     pub system: Vec<SystemItem>,
--    /// Match runs whose attribute path starts with any of these prefixes.
--    pub attr_path: Vec<AttrPathItem>,
-+    /// Match runs whose `<catalog>/<attr_path>` contains any of these terms,
-+    /// ignoring case.
-+    pub pkg_path: Vec<PkgPathItem>,
-     /// Match runs whose source commit SHA starts with any of these prefixes.
-     pub source_commit_sha: Vec<SourceCommitShaItem>,
-     /// Restrict to runs created at or after this instant. Resolving a time
-@@ -316,7 +317,7 @@ impl FactoryClientTrait for crate::FloxhubClient {
-         // closure reuses them each call.
-         let status = (!filters.status.is_empty()).then_some(&filters.status);
-         let system = (!filters.system.is_empty()).then_some(&filters.system);
--        let attr_path = (!filters.attr_path.is_empty()).then_some(&filters.attr_path);
-+        let pkg_path = (!filters.pkg_path.is_empty()).then_some(&filters.pkg_path);
-         let source_commit_sha =
-             (!filters.source_commit_sha.is_empty()).then_some(&filters.source_commit_sha);
-         let since = filters.since.as_ref();
-@@ -326,11 +327,11 @@ impl FactoryClientTrait for crate::FloxhubClient {
-                 let response = self
-                     .factory
-                     .list_runs_api_v1_factory_runs_get(
--                        attr_path,
-                         None,
-                         // The Factory API types `page` as `i64`.
-                         Some(page_number as i64),
-                         NonZeroU64::new(page_size),
-+                        pkg_path,
-                         since,
-                         None,
-                         source_commit_sha,
-@@ -525,7 +526,7 @@ pub mod tests {
-         });
-     }
+   local -r nix_build_args=(
+     nix build
+@@ -53,16 +56,72 @@ function render_remote_cmd() {
+   ${nix_copy_args[@]}
+   $nix_copy_build_outputs
+   "
++
++  # The copies above only publish the product closures and the crate
++  # artifacts. Everything else built along the way (toolchains, test
++  # dependencies) otherwise lives only in the builder's store until it is
++  # garbage collected, so also push the build-time closure to the R2 CI
++  # cache, minus what cache.nixos.org already serves. A skipped path is
++  # still uploaded when a pushed path references it, since a binary cache
++  # only accepts paths whose references it holds. Best effort: a failed
++  # push must not fail the build, and if the cache.nixos.org lookup fails
++  # nothing is skipped.
++  #
++  # Keep in sync with the same block in local-nix-build.sh.
++  if [ -n "$build_cache" ]; then
++    # The cache URL may already carry query parameters.
++    local sep='?'
++    [[ "$build_cache" == *\?* ]] && sep='&'
++    printf '  BUILD_CACHE_URL=%q\n' "$build_cache${sep}secret-key=/tmp/nix-substituter-secret-key&compression=zstd"
++    cat <<'EOF'
++  (
++    paths=$(mktemp)
++    cached=$(mktemp)
++    trap 'rm -f "$paths" "$cached"' EXIT
++    nix-store --query --requisites --include-outputs "$DRV" \
++      | grep -v '\.drv$' >"$paths"
++    awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
++      | curl --silent --head --parallel --parallel-max 32 --config - \
++          --write-out '%{http_code} %{url_effective}\n' \
++      | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
++      || true
++    # Not what gets uploaded: nix copy skips paths the CI cache already has.
++    echo "$(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths are not on cache.nixos.org, copying them to the CI cache"
++
++    { set +x; } 2>/dev/null
++    unset AWS_SESSION_TOKEN
++    export AWS_ACCESS_KEY_ID="$AWS_R2_ACCESS_KEY_ID"
++    export AWS_SECRET_ACCESS_KEY="$AWS_R2_SECRET_ACCESS_KEY"
++    set -x
++    # A cold push can be several GB: stop it after 30 minutes so it cannot
++    # run into the job timeout. Uploaded paths stay, so the next run picks up
++    # where this one stopped.
++    { grep -vFf "$cached" "$paths" || true; } \
++      | nix copy --extra-experimental-features nix-command --stdin \
++          --to "$BUILD_CACHE_URL" &
++    copy=$!
++    { sleep 1800 && kill "$copy"; } >/dev/null 2>&1 &
++    watchdog=$!
++    status=0
++    wait "$copy" || status=$?
++    pkill -P "$watchdog" 2>/dev/null || true
++    kill "$watchdog" 2>/dev/null || true
++    exit "$status"
++  ) || echo "::warning::Failed or timed out pushing the build-time closure to the CI cache"
++EOF
++  fi
+ }
+ export -f render_remote_cmd
  
--    /// Verify `list_factory_runs` forwards the system, attr_path, source_commit_sha,
-+    /// Verify `list_factory_runs` forwards the system, pkg_path, source_commit_sha,
-     /// and since filters as query params.
-     #[tokio::test]
-     async fn list_factory_runs_forwards_remaining_filter_params() {
-@@ -535,7 +536,7 @@ pub mod tests {
-             when.method("GET")
-                 .path("/api/v1/factory/runs")
-                 .query_param("system", "aarch64-darwin")
--                .query_param("attr_path", "hello")
-+                .query_param("pkg_path", "hello")
-                 .query_param("source_commit_sha", "abc123")
-                 .query_param("since", SINCE);
-             then.status(200).json_body(json!({
-@@ -553,7 +554,7 @@ pub mod tests {
-         let client = crate::FloxhubClient::new(config).unwrap();
-         let filters = FactoryRunFilters {
-             system: vec!["aarch64-darwin".parse().unwrap()],
--            attr_path: vec!["hello".parse().unwrap()],
-+            pkg_path: vec!["hello".parse().unwrap()],
-             source_commit_sha: vec!["abc123".parse().unwrap()],
-             since: Some(SINCE.parse().unwrap()),
-             ..Default::default()
-@@ -587,7 +588,7 @@ pub mod tests {
-                 .query_param("page", "0")
-                 .query_param("status", "running")
-                 .query_param("system", "aarch64-darwin")
--                .query_param("attr_path", "hello")
-+                .query_param("pkg_path", "hello")
-                 .query_param("source_commit_sha", "abc123")
-                 .query_param("since", SINCE);
-             then.status(200).json_body(json!({
-@@ -604,7 +605,7 @@ pub mod tests {
-                 .query_param("page", "1")
-                 .query_param("status", "running")
-                 .query_param("system", "aarch64-darwin")
--                .query_param("attr_path", "hello")
-+                .query_param("pkg_path", "hello")
-                 .query_param("source_commit_sha", "abc123")
-                 .query_param("since", SINCE);
-             then.status(200).json_body(json!({
-@@ -623,7 +624,7 @@ pub mod tests {
-         let filters = FactoryRunFilters {
-             status: vec![EffectiveRunStatus::Running],
-             system: vec!["aarch64-darwin".parse().unwrap()],
--            attr_path: vec!["hello".parse().unwrap()],
-+            pkg_path: vec!["hello".parse().unwrap()],
-             source_commit_sha: vec!["abc123".parse().unwrap()],
-             since: Some(SINCE.parse().unwrap()),
-         };
-@@ -648,7 +649,7 @@ pub mod tests {
-                 .path("/api/v1/factory/runs")
-                 .query_param_missing("status")
-                 .query_param_missing("system")
--                .query_param_missing("attr_path")
-+                .query_param_missing("pk
+ function main() {
+-  local -r usage="USAGE: remote-execute-nix-build.sh <attr_path> <remote store> [copy build outputs]"
++  local -r usage="USAGE: remote-execute-nix-build.sh <attr_path> <remote store> [copy build outputs] [build cache]"
+   local -r attr_path=${1?$usage}
+   shift
+   local -r remote_store=${1?$usage}
+   shift
+   local -r copy_build_outputs=${1:-false}
++  shift || true
++  local -r build_cache=${1:-}
+ 
+   printenv NIX_SUBSTITUTER_KEY >/tmp/secret-key
+ 
+@@ -79,7 +138,9 @@ function main() {
+     -o SendEnv=AWS_ACCESS_KEY_ID \
+     -o SendEnv=AWS_SECRET_ACCESS_KEY \
+     -o SendEnv=AWS_SESSION_TOKEN \
++    -o SendEnv=AWS_R2_ACCESS_KEY_ID \
++    -o SendEnv=AWS_R2_SECRET_ACCESS_KEY \
+     "bash -s" \
+-    < <(render_remote_cmd "$attr_path" "$remote_store" "$copy_build_outputs")
++    < <(render_remote_cmd "$attr_path" "$remote_store" "$copy_build_outputs" "$build_cache")
+ }
+ main "$@"
 ```
 
-**File**: `cli/floxhub-client/src/lib.rs` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +14/-12)
 ```diff
-@@ -107,9 +107,9 @@ pub use factory::{
-     ParseFactoryRunIdError,
- };
- pub use factory_api_v1::types::{
--    AttrPathItem,
-     EffectiveRunStatus as EffectiveFactoryRunStatus,
-     ErrorResponse as FactoryErrorResponse,
-+    PkgPathItem,
-     RunDetailResponse as FactoryRunDetailResponse,
-     RunResponse as FactoryRunResponse,
-     RunTrigger as FactoryRunTrigger,
+@@ -536,8 +536,9 @@ jobs:
+           # from there to users, flox-installers, and the bats test builders.
+           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
+           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
+-          # The CI cache (R2), where local builds also push their build-time
+-          # closure, so the sticky disk is only an optimization.
++          # The CI cache (R2), where every build also pushes its build-time
++          # closure, so the sticky disks and builder stores are only an
++          # optimization.
+           BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
+           AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
+           AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+@@ -554,7 +555,7 @@ jobs:
+             if [ "${{ matrix.local }}" = true ]; then
+               ./.github/scripts/local-nix-build.sh "$package" "$NIX_SUBSTITUTER" "$BUILD_CACHE"
+             else
+-              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER"
++              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" false "$BUILD_CACHE"
+             fi
+             echo "::endgroup::"
+           done
+@@ -678,8 +679,9 @@ jobs:
+         env:
+           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
+           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
+-          # The CI cache (R2), where local builds also push their build-time
+-          # closure, so the sticky disk is only an optimization.
++          # The CI cache (R2), where every build also pushes its build-time
++          # closure, so the sticky disks and builder stores are only an
++          # optimization.
+           BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
+           AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
+           AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+@@ -694,16 +696,16 @@ jobs:
+           for package in 'packages.${{ matrix.system }}.crate2nix-flox' 'packages.${{ matrix.system }}.crate2nix-flox-activations' 'packages.${{ matrix.system }}.crate2nix-nef-lock-catalog'; do
+             echo "::group::Building $package"
+             if [ "${{ matrix.local }}" = true ]; then
+-              # No `true` here: the per-crate outputs only matter to the next
+-              # Linux build, and those now run on runners that substitute
+-              # from the CI cache (R2), where the build-time closure push
+-              # already puts them. Darwin still builds on the remote
+-              # builders, which need them in S3.
++              # No `true` here: the per-crate outputs reach the CI cache (R2)
++              # through the build-time closure push, and every build reads
++              # R2 (cache.floxsdlc.com in the flake, and common-setup).
+               ./.github/scripts/local-nix-build.sh "$package" "$NIX_SUBSTITUTER" "$BUILD_CACHE"
+             else
+               # `true`: also publish the per-crate build outputs, which the
+-              # product closures do not reference.
+-              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" true
++              # product closures do not reference, to S3. The closure push
++              # puts them in R2 too; the S3 copy stays as a safety net while
++              # that push is best effort.
++              ./.github/scripts/remote-execute-nix-build.sh "$package" "$NIX_SUBSTITUTER" true "$BUILD_CACHE"
+             fi
+             echo "::endgroup::"
+           done
 ```
 
-**File**: `cli/tests/activate/hook-prompt-callback.bashrc` (added, +10/-0)
+---
+
+### Incident Patch 3: `94126a75` (2026-12-02)
+**Commit Message**: ci: build Linux packages on Blacksmith runners (#4850)
+
+## What
+
+Build the Linux packages on Blacksmith runners instead of the Tailscale
+remote builders. Darwin is unchanged.
+
+- The `x86_64-linux` and `aarch64-linux` legs of `Nix build` and
+  `crate2nix build` build on the runner itself, on
+`blacksmith-16vcpu-ubuntu-2404` and `blacksmith-16vcpu-ubuntu-2404-arm`.
+- `.github/scripts/local-nix-build.sh` is the local counterpart of
+  `remote-execute-nix-build.sh`. It builds `.#<attr>` and copies
+`$DRV $DRV^*` to the same S3 cache, so cache.flox.dev and the bats test
+builders still find the products. It also pushes the build-time closure
+  (minus what cache.nixos.org serves) to the CI cache on R2, so a cold
+  sticky disk mostly downloads instead of rebuilding.
+- `/nix` lives on a sticky disk with one key per job and CPU type
+  (`flox/flox-nix-nix-build-X64`, …), so the dev-shell jobs and the two
+  build jobs never overwrite each other's snapshots. Only main saves
+  snapshots.
+- The "Verify Nix store" check runs on main only for these jobs: main is
+  the only branch that saves the snapshot, and on PR runs the check cost
+  1-2 minutes per job. If main ever saves a broken store, a manual
+ 
+
+**File**: `.github/actionlint.yaml` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+# rc file for hook-prompt-callback.exp: the user's own prompt callback reports
-+# the exit status it was run with, and the hook is installed by evaluating
-+# in-place activation twice. Activation builds the prompt from the PS1 it
-+# finds, or from FLOX_SAVE_BASH_PS1 when a surrounding Flox shell exported one.
-+unset FLOX_SAVE_BASH_PS1
-+PS1='callback> '
-+user_prompt() { printf 'USER:%s\n' "$?"; }
-+PROMPT_COMMAND=user_prompt
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
+@@ -4,4 +4,6 @@ self-hosted-runner:
+     - "blacksmith-2vcpu-ubuntu-2404"
+     - "blacksmith-4vcpu-ubuntu-2404"
+     - "blacksmith-8vcpu-ubuntu-2204"
++    - "blacksmith-16vcpu-ubuntu-2404"
++    - "blacksmith-16vcpu-ubuntu-2404-arm"
+     - "blacksmith-12vcpu-macos-26"
+```
+
+**File**: `.github/scripts/local-nix-build.sh` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++#!/usr/bin/env bash
++
++# Build a package on this runner and publish its closure, the local
++# counterpart of remote-execute-nix-build.sh.
++
++set -euxo pipefail
++
++function main() {
++  local -r usage="USAGE: local-nix-build.sh <attr_path> <remote store> [<build cache>]"
++  local -r attr_path=${1?$usage}
++  shift
++  local -r remote_store=${1?$usage}
++  shift
++  local -r build_cache=${1:-}
++
++  local drv
++  drv="$(nix build \
++    --no-link \
++    --print-build-logs \
++    --json \
++    ".#$attr_path" | jq -r '.[0].drvPath')"
++
++  # Its own copy of the signing key, like remote-execute-nix-build.sh, so
++  # it cannot drift from the one common-setup wrote for the CI cache.
++  local secret_key
++  secret_key="$(mktemp)"
++  printenv NIX_SUBSTITUTER_KEY >"$secret_key"
++
++  nix copy \
++    --to "$remote_store?secret-key=$secret_key" \
++    "$drv" \
++    "$drv^*"
++
++  # The copy above only publishes the product closures. Everything built
++  # along the way (toolchains, test dependencies) otherwise lives only on
++  # the sticky disk, so also push the build-time closure to the CI cache,
++  # minus what cache.nixos.org already serves. A skipped path is still
++  # uploaded when a pushed path references it, since a binary cache only
++  # accepts paths whose references it holds. Best effort: a failed push
++  # must not fail the build, and if the cache.nixos.org lookup fails
++  # nothing is skipped.
++  #
++  # Keep in sync with the same block in remote-execute-nix-build.sh.
++  if [ -n "$build_cache" ]; then
++    (
++      paths=$(mktemp)
++      cached=$(mktemp)
++      nix-store --query --requisites --include-outputs "$drv" \
++        | grep -v '\.drv$' >"$paths"
++      awk -F/ '{ printf "url = \"https://cache.nixos.org/%s.narinfo\"\noutput = \"/dev/null\"\n", substr($4, 1, 32) }' "$paths" \
++        | curl --silent --head --parallel --parallel-max 32 --config - \
++            --write-out '%{http_code} %{url_effective}\n' \
++        | awk '$1 == 200 { n = split($2, p, "/"); sub(/\.narinfo$/, "", p[n]); print p[n] }' >"$cached" \
++        || true
++      echo "Pushing $(grep -cvFf "$cached" "$paths") of $(grep -c '' "$paths") build-time paths (rest are on cache.nixos.org)"
++
++      { set +x; } 2>/dev/null
++      unset AWS_SESSION_TOKEN
++      export AWS_ACCESS_KEY_ID="$AWS_R2_ACCESS_KEY_ID"
++      export AWS_SECRET_ACCESS_KEY="$AWS_R2_SECRET_ACCESS_KEY"
++      set -x
++      # The cache URL may already carry query parameters.
++      sep='?'
++      [[ "$build_cache" == *\?* ]] && sep='&'
++      { grep -vFf "$cached" "$paths" || true; } \
++        | nix copy --extra-experimental-features nix-command --stdin \
++            --to "$build_cache${sep}secret-key=$secret_key&compression=zstd"
++    ) || echo "::warning::Failed to push the build-time closure to the CI cache"
++  fi
++}
++main "$@"
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +149/-28)
+```diff
+@@ -421,7 +421,7 @@ jobs:
+           sudo pkill -9 nix-daemon 2>/dev/null || true
+ 
+   nix-build:
+-    name: "Nix build"
++    name: "Nix build (${{ matrix.system }})"
+     # Fork PRs can't access the AWS OIDC / Tailscale secrets this job needs, so
+     # it can only fail. The required "Nix build (*)" contexts are posted on the
+     # same commit by the maintainer-run community-ci draft PR (CONTRIBUTING.md).
+@@ -430,7 +430,10 @@ jobs:
+     # See `scope`: `!cancelled()` keeps the pre-existing fork condition as the
+     # *only* reason this job is ever skipped.
+     if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+-    runs-on: "blacksmith-4vcpu-ubuntu-2404"
++    # Linux builds run on the runner itself, with /nix on a sticky disk.
++    # Darwin builds still run on the Tailscale remote builders, driven
++    # from a small Linux runner.
++    runs-on: ${{ matrix.runner }}
+     timeout-minutes: 120
+ 
+     needs:
+@@ -442,11 +445,19 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        system:
+-          - "x86_64-linux"
+-          - "x86_64-darwin"
+-          - "aarch64-linux"
+-          - "aarch64-darwin"
++        include:
++          - system: "x86_64-linux"
++            runner: "blacksmith-16vcpu-ubuntu-2404"
++            local: true
++          - system: "x86_64-darwin"
++            runner: "blacksmith-4vcpu-ubuntu-2404"
++            local: false
++          - system: "aarch64-linux"
++            runner: "blacksmith-16vcpu-ubuntu-2404-arm"
++            local: true
++          - system: "aarch64-darwin"
++            runner: "blacksmith-4vcpu-ubuntu-2404"
++            local: false
+ 
+     steps:
+       - name: "Checkout"
+@@ -455,6 +466,34 @@ jobs:
+         with:
+           fetch-depth: 0
+ 
++      - name: "Create Nix store mount point"
++        if: ${{ matrix.local }}
++        run: |
++          sudo mkdir -p /nix/store
++          sudo chmod -R 777 /nix
++
++      # One disk per job, so the dev-shell jobs and the two build jobs
++      # never overwrite each other's snapshots.
++      - name: "Mount Nix store"
++        if: ${{ matrix.local }}
++        uses: useblacksmith/stickydisk@74f3f01ab1392726dd6ee06904f0452b0ec1e151 # v1
++        with:
++          key: "${{ github.repository }}-nix-${{ github.job }}-${{ runner.arch }}"
++          path: "/nix"
++          # Only main saves snapshots, so a PR run can never leave a broken
++          # store behind for everyone else.
++          commit: "${{ github.ref == 'refs/heads/main' }}"
++
++      # Only on main, which is the only branch that saves the snapshot: a PR
++      # run would pay 1-2 minutes to check a store it never saves. If main
++      # ever saves a broken store, PRs and the merge queue fail and nothing
++      # reaches main to repair it: run this workflow by hand
++      # (workflow_dispatch) on main, which verifies, wipes and saves a fresh
++      # snapshot.
++      - name: "Verify Nix store"
++        if: ${{ matrix.local && github.ref == 'refs/heads/main' && needs.scope.outputs.heavy != 'false' }}
++        run: ".github/scripts/verify-nix-store.sh"
++
+       - name: "Setup upterm session"
+         if: ${{ (true == inputs.enableUpterm) && (inputs.breakOnJob == github.job) }}
+         uses: owenthereal/action-upterm@f26ebc11e22a09b8365f39d2cdafd06f63b42053 # v1
+@@ -473,11 +512,10 @@ jobs:
+           AWS_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
+           AWS_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+           SSH_KEY: "${{ secrets.MANAGED_FLOXBOT_SSH_KEY }}"
+-          TAILSCALE_URL: "${{ vars.MANAGED_TAILSCALE_URL }}"
+-          TAILSCALE_AUTH_KEY: "${{ secrets.MANAGED_TAILSCALE_AUTH_KEY }}"
+-          REMOTE_BUILDERS: "${{ vars.MANAGED_REMOTE_BUILDERS }}"
+-          SYSTEM: "${{ matrix.system }}"
+-          SETUP_NIX: "false"
++          TAILSCALE_URL: "${{ !matrix.local && vars.MANAGED_TAILSCALE_URL || '' }}"
++          TAILSCALE_AUTH_KEY: "${{ !matrix.local && secrets.MANAGED_TAILSCALE_AUTH_KEY || '' }}"
++          REMOTE_BUILDERS: "${{ !matrix.local && vars.MANAGED_REMOTE_BUILDERS || '' }}"
++          SYSTEM: "${{ !matrix.local && matrix.system || '' }}"
+ 
+       - name: "Configure AWS Credentials"
+         if: ${{ needs.scope.outputs.heavy != 'false' }}
+@@ -498,27 +536,50 @@ jobs:
+           # from there to users, flox-installers, and the bats test builders.
+           NIX_SUBSTITUTER: "${{ vars.MANAGED_CACHE_PUBLIC_S3_BUCKET }}"
+           NIX_SUBSTITUTER_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_SECRET_KEY }}"
++          # The CI cache (R2), where local builds also push their build-time
++          # closure, so the sticky disk is only an optimization.
++          BUILD_CACHE: "${{ vars.MANAGED_CACHE_PUBLIC_R2_BUCKET }}"
++          AWS_R2_ACCESS_KEY_ID: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_ACCESS_KEY_ID }}"
++          AWS_R2_SECRET_ACCESS_KEY: "${{ secrets.MANAGED_CACHE_PUBLIC_R2_SECRET_ACCESS_KEY }}"
+    
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4948** (2026-12-01): ci: allow Claude review for mkenigs-agent PRs (@mkenigs)
 - **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
 - **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
 - **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
+- **PR #4932** (closed): fix(github): match Feature label capitalization in issue template (@madhusudanpatnaik)
 - **PR #4931** (closed): fix(cli): preserve explicitly-set $HOME when $USER is unset or custom (@madhusudanpatnaik)
-- **PR #4922** (2026-11-24): feat(show,search): Warn about deprecated packages (@mkenigs)
-- **PR #4920** (2026-11-26): Community CI (#4883) (@ysndr)
 
 ---
 
@@ -2508,38 +2124,64 @@ any other command: it records `activate::print-hook` and r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. activate): add print-hook subcommand
+## X. lock): report a missing version once, not once per system
 
 **RULE**:
-When implementing operations in `cli/flox-activations/src/gen_rc/fish.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-rust-sdk/src/providers/lock_manifest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6cd3aacd`: activate): add print-hook subcommand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46a5457b`: lock): report a missing version once, not once per system. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-activations/src/gen_rc/fish.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/lock_manifest.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                write!(
-                    writer,
-                    "{}",
-                    crate::hook::fish_hook(&args.flox_bin, args.auto_activate_fish_mode)
-                )?;
+                            Self::record_version_unavailable(&mut failures, inner, manifest);
+    /// Adds the system a version is missing on to the failure for its install
+    /// ID, starting one if there is none.
+    ///
+    /// The catalog reports a missing version once per system, and its message
+    /// names the system, so those messages can't be shown as they are without
+    /// repeating the failure for each system. A message that doesn't name a
+    /// system has nothing to merge on, so it is kept as the catalog sent it.
+    fn record_version_unavailable(
+        failures: &mut Vec<ResolutionFailure>,
+        msg: &MsgVersionNotFound,
+        manifest: &ManifestLatest,
+    ) {
+        if msg.system.is_empty() {
+            failures.push(ResolutionFailure::FallbackMessage {
+                msg: msg.msg.clone(),
+            });
+            return;
+        }
+        let reported = failures.iter_mut().find_map(|f| match f {
+            ResolutionFailure::VersionUnavailable(reported)
+                if reported.install_id == msg.install_id =>
+            {
+                Some(reported)
+            },
+            _ => None,
+        });
+        if let Some(reported) = reported 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                if let Some(mode) = &args.auto_activate_fish_mode {
-                    writeln!(writer, "set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};")?;
-                }
-                write!(writer, "{}", crate::hook::fish_hook(&args.flox_bin))?;
+                            failures.push(ResolutionFailure::FallbackMessage {
+                                msg: inner.msg.clone(),
+                            });
+    /// stability has on every system is left out, and its per-system messages
+    /// are reported as the catalog sent them. So is a version with a message
+    /// that doesn't name stabilities: stability advice would hide that
+    /// system's failure.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6cd3aacd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46a5457b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

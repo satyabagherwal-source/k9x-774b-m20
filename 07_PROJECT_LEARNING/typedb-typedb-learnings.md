@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source**: github ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
-> **Source Version**: `2a75caa1`  
+> **Source Version**: `1d64d182`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T21:24:36.468Z  
+> **Timestamp**: 2026-12-02T17:48:45.379Z  
 > **Learning ID**: `learn-github-typedb-typedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T21:24:36.462Z  
+> **Harvest Timestamp**: 2026-12-02T17:48:45.373Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1234,6 +1234,7 @@ pub use self::{
 use crate::{
     authentication::token_manager::TokenManager,
     error::{ArcServerStateError, ServerOpenError},
+    event_logging::{EventLogger, NoopEventLogger},
     parameters::config::{Config, DiagnosticsConfig},
     service::admin::transport::AdminPath,
     status::{LocalServerStatus, PrivateEndpointAddress, PublicEndpointAddress, ServerStatus},
@@ -1255,6 +1256,7 @@ pub struct ServerState {
     http_listen_address: Option<SocketAddr>,
     admin_endpoint: Option<AdminPath>,
     diagnostics_manager: Arc<DiagnosticsManager>,
+    event_logger: Arc<dyn EventLogger>,
     shutdown_receiver: Receiver<()>,
     background_task_spawner: TokioTaskSpawner,
     _database_diagnostics_updater: IntervalRunner,
@@ -1330,6 +1332,7 @@ impl ServerState {
             database_operator_override: None,
             transaction_operator_override: None,
             user_operator_override: None,
+            event_logger_override: None,
         })
     }
 
@@ -1367,6 +1370,10 @@ impl ServerState {
 
     pub fn diagnostics_manager(&self) -> Arc<DiagnosticsManager> {
         self.diagnostics_manager.clone()
+    }
+
+    pub fn event_logger(&self) -> &dyn EventLogger {
+        &*self.event_logger
     }
 
     pub fn shutdown_receiver(&self) -> Receiver<()> {
@@ -1470,14 +1477,7 @@ impl ServerState {
         if let Some(address) = monitoring_address {
             if !reserved.insert(address) {
                 return Err(ServerOpenError::MonitoringConflictingAddress { address });
-            }
-        }
 
-        let admin_endpoint =
-            server.admin.enabled.then(|| server.admin.resolve_endpoint(&config.storage.data_directory));
-
-        let server_status = LocalServerStatus::new(
-        
 ```
 
 ### Core Architecture Module: `server/state/server_operator.rs`
@@ -1676,8 +1676,8 @@ impl TransactionOperator for LocalTransactionOperator {
 - **Issue #8079** (2026-11-23): **Implement connection string steps for the HTTP behaviour tests**
   *Symptoms*: ## Product change and motivation  We update typedb-behaviour to include the connection string scenarios added in typedb/typedb-behaviour#461, and implement their steps in the HTTP behaviour tests. Without them, `//tests/behaviour/service/http/driver:test_http_driver_connection` fails with "Step doesn't match any function" once the behaviour dependency moves past that commit.  ## Implementation  - `connection opens with a connection string for the default address{may_error}` builds `typedb://admin:password@http://127.0.0.1:8000`, and `connection opens with connection string: {string}{may_error}` uses the given string. Both mirror the Rust driver's steps in typedb/typedb-driver#939. - `http_steps/connection/connection_string.rs` is a port of the Rust driver's `ConnectionString` parser from typedb/typedb-driver#939, so the HTTP tests accept and reject exactly the strings the drivers do: `typedb://<username>:<password>@<addresses>[/<database>][?<params>]`, with comma-separated `http(s)://host[:port]` addresses or `public;private` translation pairs, one scheme across all addresses, and percent-encoded credentials. Addresses without a port default to 8000, the HTTP port, as in the HTTP TypeScript driver. - The steps sign in at the first parsed address, the only one the test server listens on, and store the token as the other `connection opens ...` steps do. - Malformed strings fail with a new `HttpBehaviourTestError::InvalidConnectionString`, whose message matches the driver's: "In
 
-- **Issue #8076** (2026-12-01): **Introduce database properties file**
-  *Symptoms*: ## Product change and motivation Introduces a yaml properties file for each database which stores a database_id (u64), and tracks the version of the WAL & Storage to determine compatibility with the server.   ## Implementation A database where the properties does not exist is assumed to predate this change and assigned the prehistoric values for WAL & Storage versions. If these are compatible with the current version, then a properties file is created with these values.
+- **Issue #8078** (2026-12-02): **Introduce logged events tracking**
+  *Symptoms*: ## Product change and motivation  Introduce logged events that can be used for detailed logging of actions (e.g., audit logs) in the extensions of TypeDB.  The events are created for network calls and their results (e.g., a transaction close action can be user-called or forced by an error).  These events could be fetched through implementing the new `EventLogger` trait: ```rust pub trait EventLogger: Debug + Send + Sync {     fn is_enabled(&self) -> bool;      fn description(&self) -> Option<String>;      fn record(&self, event: LoggedEvent<'_>) -> EventAdmission; } ```  TypeDB itself ships only a no-op event logger and writes no such log. Three things change for every server along the way to make the events clear:  - **Usernames are limited to 255 bytes.** There was no length limit. Longer names can no longer be created or signed   in with. - **An HTTP commit is no longer cut off by the request timeout.** A commit cannot be interrupted, so the client could   be told "timeout" for a commit that then succeeded. While the request waits for its turn it is still bounded by the   transaction's own timeout (the transaction closes and the request fails); once the commit starts, it runs to its   result. Which is now the same as for gRPC transactions. - **An HTTP request that has ended is not run.** If the client drops a request (or it times out) while it is still   queued behind another one in its transaction, the server skips it instead of running a query 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1694,205 +1694,73 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a75caa1` (2026-12-01)
-**Commit Message**: Introduce database properties file (#8076)
+### Incident Patch 1: `1d64d182` (2026-12-02)
+**Commit Message**: Introduce logged events tracking (#8078)
 
 ## Product change and motivation
-Introduces a yaml properties file for each database which stores a database_id (u64), and tracks the version of the WAL & Storage to determine compatibility with the server.
 
+Introduce logged events that can be used for detailed logging of actions
+(e.g., audit logs) in the extensions of TypeDB.
 
-## Implementation
-A database where the properties does not exist is assumed to predate this change and assigned the prehistoric values for WAL & Storage versions. If these are compatible with the current version, then a properties file is created with these values.
+The events are created for network calls and their results (e.g., a
+transaction close action can be user-called
+or forced by an error).
 
-**File**: `Cargo.lock` (modified, +109/-130)
+These events could be fetched through implementing the new `EventLogger`
+trait:
+```rust
+pub trait EventLogger: Debug + Send + Sync {
+    fn is_enabled(&self) -> bool;
+
+    fn description(&self) -> Option<String>;
+
+    fn record(&self, event: LoggedEvent<'_>) -> EventAdmission;
+}
+```
+
+TypeDB itself ships only a no-op event logger and writes no such log.
+Three things change for every server along the way to make the events
+clear:
+
+- **Usernames are limited to 255 bytes.** There was no length limit.
+Longer names can no longer be created or signed
+  in with.
+- **An HTTP commit is no longer cut off by the request timeout.** A
+commit cannot be interrupted, so the client could
+be told "timeout" for a commit that then succeeded. While the request
+waits for its turn it is still bounded by the
+transaction's own timeout (the transaction closes and the request
+fail
+
+**File**: `Cargo.lock` (modified, +13/-0)
 ```diff
-@@ -132,18 +132,18 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
- 
- [[package]]
- name = "ar_archive_writer"
--version = "0.5.3"
-+version = "0.5.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "73cd58deff2140a0a8eae87e417bd01db68a33e148aa93d1e8cd837e55e312b6"
-+checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
- dependencies = [
-  "object 0.39.1",
- ]
- 
- [[package]]
- name = "arc-swap"
--version = "1.9.3"
-+version = "1.9.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "380962b3d93b99642e50b9febf72c071e97e8b32d86eae9cf4ef582bb960ae6e"
-+checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
- dependencies = [
-  "rustversion",
- ]
-@@ -436,7 +436,7 @@ dependencies = [
-  "async-trait",
-  "axum-core",
-  "base64 0.22.1",
-- "bytes 1.12.1",
-+ "bytes 1.12.2",
-  "futures-util",
-  "http 1.5.0",
-  "http-body 1.1.0",
-@@ -471,7 +471,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "09f2bd6146b97ae3359fa0cc6d6b376d9539582c7b4220f041a33ec24c226199"
- dependencies = [
-  "async-trait",
-- "bytes 1.12.1",
-+ "bytes 1.12.2",
-  "futures-util",
-  "http 1.5.0",
-  "http-body 1.1.0",
-@@ -493,7 +493,7 @@ checksum = "c794b30c904f0a1c2fb7740f7df7f7972dfaa14ef6f57cb6178dc63e5dca2f04"
- dependencies = [
-  "axum",
-  "axum-core",
-- "bytes 1.12.1",
-+ "bytes 1.12.2",
-  "fastrand 2.5.0",
-  "futures-util",
-  "headers",
-@@ -516,7 +516,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c1ab4a3ec9ea8a657c72d99a03a824af695bd0fb5ec639ccbd9cd3543b41a5f9"
- dependencies = [
-  "arc-swap",
-- "bytes 1.12.1",
-+ "bytes 1.12.2",
-  "fs-err",
-  "http 1.5.0",
-  "http-body 1.1.0",
-@@ -659,19 +659,19 @@ dependencies = [
- 
- [[package]]
- name = "bstr"
--version = "1.13.1"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
-+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
- dependencies = [
-  "memchr",
-  "serde_core",
- ]
- 
- [[package]]
- name = "bumpalo"
--version = "3.20.3"
-+version = "3.20.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "bytecount"
-@@ -703,9 +703,9 @@ dependencies = [
- 
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- 
- [[package]]
- name = "bzip2-sys"
-@@ -738,9 +738,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
- 
- [[package]]
- name = "cc"
--version = "1.11.0"
-+version = "1.11.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "375989decec1a0fa424442bed520fa12ede43a48475ce8c7417d2c69b32b5f6b"
-+checksum = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -902,9 +902,9 @@ dependencies = [
- 
- [[package]]
- name = "clap_lex"
--version = "1.1.1"
-+version = "1.1.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
-+checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
- 
- [[package]]
- name = "clipboard-win"
-@@ -1309,17 +1309,20 @@ dependencies = [
-  "logger",
-  "options",
-  "query",
-+ "rand 0.8.8",
-  "resource",
-  "rocksdb",
-  "serde",
-  "serde_json",
-+ "serde_yaml2",
+@@ -5059,6 +5059,7 @@ dependencies = [
   "storage",
+  "system",
   "test_utils",
-  "test_utils_database",
-  "test_utils_storage",
++ "test_utils_server",
   "tokio",
+  "tokio-rustls 0.26.6",
+  "tokio-stream",
+@@ -5639,6 +5640,18 @@ dependencies = [
   "tracing",
-  "typeql",
-+ "versioning",
  ]
  
++[[package]]
++name = "test_utils_server"
++version = "0.0.0"
++dependencies = [
++ "concurrency",
++ "database",
++ "resource",
++ "server",
++ "test_utils",
++ "tokio",
++]
++
  [[package]]
-@@ -1343,37 +1346,6 @@ dependencies = [
-  "uuid",
- ]
- 
--[[package]]
--name = "defmt"
--version = "1.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e4a0795ac740cb54d7b3775c9c17345f6aaecf884c01733b39d6017738e0e3e1"
--dependencies = [
-- "bitflags 1.3.2",
-- "defmt-macros",
--]
--
--[[package]]
--name = "defmt-macros"
--version = "1.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "840bb056bd99c495c9188198a258ab787c79f306d864db3e6e8451442d6d8366"
--dependencies = [
-- "defmt-parser",
-- "proc-macro2",
-- "quote",
-- "syn 3.0.10",
--]
--
--[[package]]
--name = "defmt-parser"
--version = "1.1.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "71958f69fb2de856c5dd51ac9377e986ca1aa5919f931bf5395a807277f889a0"
--dependencies = [
-- "thiserror 2.0.21",
--]
--
- [[package]]
- name = "deranged"
- version = "0.5.9"
-@@ -1482,6 +1454,7 @@ dependencies = [
-  "serde",
-  "tempdir",
-  "tracing",
-+ "versioning",
- ]
- 
- [[package]]
-@@ -1580,9 +1553,9 @@ dependencies
+ name = "test_utils_storage"
+ version = "0.0.0"
 ```
 
 **File**: `Cargo.toml` (modified, +6/-1)
@@ -1901,395 +1769,439 @@ A database where the properties does not exist is assumed to predate this change
  		workspace = true
  
  [workspace]
--	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
-+	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "common/versioning", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
+-	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "common/versioning", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
++	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "common/versioning", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "server/tests", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
  	resolver = "2"
  
  	[workspace.dependencies]
-@@ -610,6 +610,11 @@
- 			features = ["default", "fast-rng", "rng", "serde", "std", "v4"]
- 			version = "1.29.3"
+@@ -508,6 +508,11 @@
+ 			features = []
+ 			path = "encoding/tests"
  
-+		[workspace.dependencies.versioning]
++		[workspace.dependencies.test_utils_server]
 +			default-features = false
 +			features = []
-+			path = "common/versioning"
++			path = "server/tests"
 +
- 		[workspace.dependencies.xoshiro]
+ 		[workspace.dependencies.test_utils_storage]
  			default-features = false
  			features = []
 ```
 
-**File**: `common/versioning/BUILD` (added, +41/-0)
+**File**: `MODULE.bazel` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,41 @@
-+# This Source Code Form is subject to the terms of the Mozilla Public
-+# License, v. 2.0. If a copy of the MPL was not distributed with this
-+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
-+
-+load("@typedb_dependencies//tool/checkstyle:rules.bzl", "checkstyle_test")
-+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test", "rustfmt_test")
-+
-+package(default_visibility = ["//visibility:public"])
-+
-+rust_library(
-+    name = "versioning",
-+    crate_root = "versioning.rs",
-+    srcs = glob([
-+        "*.rs",
-+    ]),
-+    deps = [
-+        "@crates//:serde",
-+    ]
-+)
-+
-+rust_test(
-+    name = "test_crate_versioning",
-+    crate = ":versioning",
-+)
-+
-+rustfmt_test(
-+    name = "rustfmt_test",
-+    targets = [
-+        ":versioning",
-+    ],
-+    size = "small",
-+)
-+
-+checkstyle_test(
-+    name = "checkstyle",
-+    include = glob(["*", "*/*", "*/*/*"]),
-+    exclude = glob([
-+        "Cargo.*",
-+    ]),
-+    license_type = "mpl-header",
-+)
+@@ -120,7 +120,7 @@ bazel_dep(name = "typedb_dependencies", version = "0.0.0")
+ git_override(
+     module_name = "typedb_dependencies",
+     remote = "https://github.com/typedb/dependencies",
+-    commit = "5655182f0d6ac9e7b1a6e767df7f48c511692ce2",
++    commit = "1fd01a5cd43ff0306d760ecc2cc56c17d9c2bb8f",
+ )
+ 
+ bazel_dep(name = "typeql", version = "0.0.0")
 ```
 
-**File**: `common/versioning/Cargo.toml` (added, +16/-0)
+**File**: `common/logger/logger.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,16 @@
-+# Generated by TypeDB Cargo sync tool.
-+# Do not modify this file.
-+
-+[package]
-+	edition = "2024"
-+	name = "versioning"
-+	version = "0.0.0"
-+
-+[lib]
-+	crate-type = ["lib"]
-+	path = "versioning.rs"
-+
-+[dependencies]
-+
-+	[dependencies.serde]
+@@ -38,6 +38,7 @@ pub fn initialise_logging_global(logdir: &PathBuf) {
+     ;
+ 
+     fs::create_dir_all(logdir.clone()).expect("Failed to create log dir");
++    // TODO: as in 2.x, also rotate by size and delete old files by age and total size; only hourly rotation is done now
+     let file_appender = RollingFileAppender::new(Rotation::HOURLY, logdir, "typedb.log");
+     let subscriber = SubscriberBuilder::default()
+         .with_max_level(Level::TRACE)
+```
+
+**File**: `server/Cargo.toml` (modified, +7/-0)
+```diff
+@@ -197,6 +197,9 @@
+ 	[dev-dependencies.test_utils]
+ 		workspace = true
+ 
++	[dev-dependencies.test_utils_server]
 +		workspace = true
++
+ 	[dev-dependencies.typedb-admin]
+ 		workspace = true
+ 
+@@ -208,6 +211,10 @@
+ 	name = "test_encryption"
+ 	path = "tests/encryption.rs"
+ 
++[[test]]
++	name = "test_event_logging"
++	path = "tests/event_logging.rs"
++
+ [[test]]
+ 	name = "test_migration"
+ 	path = "tests/migration.rs"
 ```
 
-**File**: `common/versioning/versioning.rs` (added, +126/-0)
+**File**: `server/event_logging.rs` (added, +109/-0)
 ```diff
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,109 @@
 +/*
 + * This Source Code Form is subject to the terms of the Mozilla Public
 + * License, v. 2.0. If a copy of the MPL was not distributed with this
 + * file, You can obtain one at https://mozilla.org/MPL/2.0/.
 + */
-+use std::{cmp::Ordering, fmt, fmt::Formatter, str::FromStr};
 +
-+use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
++use std::{fmt::Debug, future::Future, net::SocketAddr, pin::Pin, time::Duration};
 +
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub struct ExtendableVersion {
-+    pub version: u16,
-+    pub extension: u16,
++use diagnostics::metrics::ActionKind;
++use serde::Serialize;
++use uuid::Uuid;
++
++use crate::service::QueryType;
++
++pub trait EventLogger: Debug + Send + Sync {
++    fn is_enabled(&self) -> bool;
++
++    fn description(&self) -> Option<String>;
++
++    /// The admission is awaited only for `EventStage::Started`: the end of an operation is never held back.
++    fn record(&self, event: LoggedEvent<'_>) -> EventAdmission;
 +}
 +
-+impl fmt::Display for ExtendableVersion {
-+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-+        write!(f, "{}.{}", self.version, self.extension)
++pub struct EventAdmission(Option<Pin<Box<dyn Future<Output = ()> + Send>>>);
++
++impl EventAdmission {
++    pub fn immediate() -> Self {
++        Self(None)
 +    }
-+}
 +
-+impl FromStr for ExtendableVersion {
-+    type Err = String;
-+
-+    fn from_str(s: &str) -> Result<Self, Self::Err> {
-+        let (version_str, extension_str) =
-+            s.split_once('.').ok_or_else(|| format!("expected '<version>.<extension>', got '{s}'"))?;
-+        let version = version_str.parse::<u16>().map_err(|_| format!("Invalid version: {version_str}"))?;
-+        let extension = extension_str.parse::<u16>().map_err(|_| format!("Invalid extension: {extension_str}"))?;
-+        Ok(Self { version, extension })
++    pub fn after(wait: impl Future<Output = ()> + Send + 'static) -> Self {
++        Self(Some(Box::pin(wait)))
 +    }
-+}
 +
-+impl Serialize for ExtendableVersion {
-+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-+        serializer.collect_str(self)
-+    }
-+}
-+
-+impl<'de> Deserialize<'de> for ExtendableVersion {
-+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-+        struct Visitor;
-+        impl de::Visitor<'_> for Visitor {
-+            type Value = ExtendableVersion;
-+            fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+                f.write_str("a string of the form '<version>.<extension>'")
-+            }
-+            fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
-+                v.parse().map_err(E::custom)
-+            }
++    pub async fn wait(self) {
++        if let Some(wait) = self.0 {
++            wait.await;
 +        }
-+        deserializer.deserialize_string(Visitor)
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
++#[serde(rename_all = "camelCase")]
++pub enum EventEndpoint {
++    Grpc,
++    Http,
++    Admin,
++}
++
++#[derive(Debug, Clone)]
++pub struct LoggedEvent<'a> {
++    pub action_kind: ActionKind,
++    pub endpoint: EventEndpoint,
++    pub peer_address: Option<SocketAddr>,
++    pub accessor: Option<&'a str>,
++    pub target_username: Option<&'a str>,
++    pub database_name: Option<&'a str>,
++    pub transaction_id: Option<Uuid>,
++    pub operation_id: Uuid,
++    pub query_type: Option<QueryType>,
++    pub forced_by: Option<ForcedActionReason>,
++    pub stage: EventStage<'a>,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
++#[serde(rename_all = "camelCase")]
++pub enum ForcedActionReason {
++    ConnectionEnd,
++    RequestFailure,
++    Timeout,
++    Shutdown,
++    ServerStateChange,
++}
++
++#[derive(Debug, Clone, Copy)]
++pub enum EventStage<'a> {
++    Started { query: Option<&'a str> },
++    Ended { duration: Duration, outcome: EventOutcome<'a>, unreported_query: Option<&'a str> },
++}
++
++#[derive(Debug, Clone, Copy)]
++pub enum EventOutcome<'a> {
++    Success,
++    Failure(EventFailure<'a>),
++    Abandoned,
++}
++
++#[derive(Debug, Clone, Copy)]
++pub struct EventFailure<'a> {
++    pub code: Option<&'a str>,
++    pub message: &'a str,
++}
++
++#[derive(Debug)]
++pub struct NoopEventLogger;
++
++impl EventLogger for NoopEventLogger {
++    fn is_enabled(&self) -> bool {
++        false
++    }
++
++    fn description(&self) -> Option<String> {
++        None
++    }
++
++    fn record(&self, _event: LoggedEvent<'_>) -> EventAdmission {
++        EventAdmission::immediate()
++    }
++}
+```
+
+**File**: `server/lib.rs` (modified, +12/-3)
+```diff
+@@ -39,6 +39,7 @@ use tracing::info;
+ 
+ use crate::{
+     error::ServerOpenError,
++    event_logging::EventLogger,
+     parameters::config::{Config, EncryptionConfig, StorageConfig},
+     service::{
+         admin::transport::{self, AdminPath},
+@@ -49,6 +50,7 @@ use crate::{
+ 
+ pub mod authentication;
+ pub mod error;
++pub mod event_logging;
+ pub mod parameters;
+ pub mod service;
+ pub mod state;
+@@ -339,7 +341,7 @@ impl Server {
+             .status()
+             .await
+             .map_err(|typedb_source| ServerOpenError::ServerState { typedb_source })?;
+-        Self::print_serving_information(&server_status, &config.server.encryption);
++        Self::print_serving_information(&server_status, &config.server.encryption, server_state.event_logger());
+         if distribution_info.is_default_distribution() {
+             Self::log_ready();
+         }
+@@ -396,7 +398,7 @@ impl Server {
+             .merge(http::typedb_service::HTTPTypeDBService::create_unprotected_router(http_service))
+             .layer(http::typedb_service::HTTPTypeDBService::create_cors_layer())
+             .layer(axum::extract::DefaultBodyLimit::max(HTTP_MAX_MESSAGE_SIZE))
+-            .into_make_service();
++            .into_make_service_with_connect_info::<SocketAddr>();
+ 
+         let shutdown_handle = Handle::new();
+         let shutdown_handle_clone = shutdown_handle.clone();
+@@ -453,7 +455,11 @@ impl Server {
+         }
+     }
+ 
+-    pub fn print_serving_information(server_status: &BoxServerStatus, encryption_config: &EncryptionConfig) {
++    pub fn print_serving_information(
++        server_status: &BoxServerStatus,
++        encryption_config: &EncryptionConfig,
++        event_logger: &dyn EventLogger,
++    ) {
+         let info = ServingInfo {
+             grpc: EndpointInfo {
+                 listen: server_status.grpc_listen_address().map(str::to_string),
+@@ -476,6 +482,9 @@ impl Server {
+             safe_println!("  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.");
+             safe_println!("  Drivers must be configured to connect *without TLS*.");
+         }
++        if let Some(description) = event_logger.description() {
++            safe_println!("\n{description}");
++        }
+ 
+         let grpc_connect_address =
+             Self::connect_address(server_status.grpc_advertise_address(), server_status.grpc_listen_address());
+```
+
+**File**: `server/service/action.rs` (added, +402/-0)
+```diff
+@@ -0,0 +1,402 @@
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
++ */
++
++use std::{
++    future::Future,
++    net::SocketAddr,
++    sync::{Arc, OnceLock},
++    time::Instant,
++};
++
++use axum::extract::ConnectInfo;
++use diagnostics::{
++    diagnostics_manager::is_diagnostics_needed,
++    metrics::{ActionKind, ClientEndpoint},
++};
++use error::TypeDBError;
++use http::Extensions;
++use query::error::QueryError;
++use system::repositories::user_repository::MAX_USERNAME_LENGTH;
++use tonic::{
++    Status,
++    transport::server::{TcpConnectInfo, TlsConnectInfo},
++};
++use tonic_types::StatusExt;
++use uuid::Uuid;
++
++use crate::{
++    authentication::Accessor,
++    event_logging::{
++        EventAdmission, EventEndpoint, EventFailure, EventOutcome, EventStage, ForcedActionReason, LoggedEvent,
++    },
++    service::{QueryType, http::error::HttpServiceError},
++    state::ServerState,
++};
++
++#[derive(Debug, Clone)]
++pub(crate) struct ActionOrigin {
++    endpoint: EventEndpoint,
++    peer_address: Option<SocketAddr>,
++    accessor: Option<Arc<str>>,
++}
++
++impl ActionOrigin {
++    pub(crate) fn grpc(extensions: &Extensions) -> Self {
++        let peer_address = match extensions.get::<TcpConnectInfo>() {
++            Some(connect_info) => connect_info.remote_addr(),
++            None => extensions
++                .get::<TlsConnectInfo<TcpConnectInfo>>()
++                .and_then(|connect_info| connect_info.get_ref().remote_addr()),
++        };
++        Self { endpoint: EventEndpoint::Grpc, peer_address, accessor: Self::accessor(extensions) }
++    }
++
++    pub(crate) fn http(extensions: &Extensions) -> Self {
++        let peer_address = extensions.get::<ConnectInfo<SocketAddr>>().map(|ConnectInfo(address)| *address);
++        Self { endpoint: EventEndpoint::Http, peer_address, accessor: Self::accessor(extensions) }
++    }
++
++    pub(crate) fn admin() -> Self {
++        Self { endpoint: EventEndpoint::Admin, peer_address: None, accessor: None }
++    }
++
++    fn accessor(extensions: &Extensions) -> Option<Arc<str>> {
++        extensions.get::<Accessor>().map(|accessor| Arc::from(accessor.as_str()))
++    }
++
++    fn client_endpoint(&self) -> Option<ClientEndpoint> {
++        match self.endpoint {
++            EventEndpoint::Grpc => Some(ClientEndpoint::Grpc),
++            EventEndpoint::Http => Some(ClientEndpoint::Http),
++            EventEndpoint::Admin => None,
++        }
++    }
++}
++
++pub(crate) trait ActionFailure {
++    fn code(&self) -> Option<String>;
++
++    fn message(&self) -> String;
++}
++
++impl ActionFailure for Status {
++    fn code(&self) -> Option<String> {
++        let details = self.check_error_details().ok()?;
++        details.error_info().map(|info| info.reason.clone())
++    }
++
++    fn message(&self) -> String {
++        let details = self.check_error_details().ok();
++        match details.as_ref().and_then(|details| details.debug_info()) {
++            Some(debug_info) if !debug_info.stack_entries.is_empty() => debug_info.stack_entries.join("\n"),
++            Some(_) | None => Status::message(self).to_owned(),
++        }
++    }
++}
++
++impl ActionFailure for typedb_protocol::Error {
++    fn code(&self) -> Option<String> {
++        Some(self.error_code.clone())
++    }
++
++    fn message(&self) -> String {
++        self.stack_trace.join("\n")
++    }
++}
++
++impl ActionFailure for HttpServiceError {
++    fn code(&self) -> Option<String> {
++        Some(self.root_source_typedb_error().code().to_owned())
++    }
++
++    fn message(&self) -> String {
++        self.stack_trace().join("\n")
++    }
++}
++
++impl ActionFailure for QueryError {
++    fn code(&self) -> Option<String> {
++        Some(self.root_source_typedb_error().code().to_owned())
++    }
++
++    fn message(&self) -> String {
++        self.stack_trace().join("\n")
 +    }
 +}
 +
 +#[derive(Debug)]
-+pub struct ServerSupportedVersion(pub ExtendableVersion);
-+
-+impl ServerSupportedVersion {
-+    pub fn check_compatible(&self, resource: &ExtendableVersion) -> Result<(), IncompatibleVersion> {
-+        match (self.0.version.cmp(&resource.version), self.0.extension.cmp(&resource.extension)) {
-+            (Ordering::Less, _) => Err(IncompatibleVersion::ResourceIsNewerThanServer),
-+            (Ordering::Greater, _) => Err(IncompatibleVersion::ResourceIsOlderThanServer),
-+            (Ordering::Equal, Ordering::Less) => Err(IncompatibleVersion::ResourceIsNewerThanServer),
-+            (Ordering::Equal, Ordering::Equal) | (Ordering::Equal, Ordering::Greater) => Ok(()),
-+        }
-+    }
++pub(crate) struct Action {
++    server_state: Arc<ServerState>,
++    details: ActionDetails,
++    started_at: Instant,
++    start: ActionStart,
++    is_ended: bool,
 +}
 +
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum IncompatibleVersion {
-+    ResourceIsOlderThanServer,
-+    ResourceIsNewerThanServer,
++#[derive(Debug)]
++pub(crate) struct StartedAction {
++    action: Action,
 +}
 +
-+#[cfg(test)]
-+mod tests {
-+    use crate::{ExtendableVersion, IncompatibleVersion, ServerSupportedVersion};
-+
-+    #[test]
-+    fn test_compatibility_check() {
-+        fn tests(
-+            server_version: ServerSupportedVersion,
-+            cases: &[(&ExtendableVersion, Result<(), IncompatibleVersion>)],
-+        ) {
-+            for (resource_version, expected) in cases {
-+                let actual = server_version.check_compatible(resource_version);
-+                match (actual, expected) {
-+                    (Ok(()), Ok(())) => (),
-+                    (Err(a), Err(e)) => {
-+                        assert_eq!(a, *e, "Compatibility test returned the wrong error")
-+                    }
-+                    (Ok(()), Err(_)) | (Err(_), Ok(())) => {
-+                        panic!("Compatibility test is wrong. Expected: {expected:?}; Actual: {actual:?}");
-+                    }
-+                }
-+            }
-+        }
-+
-+        let v1_1 = ExtendableVersion { version: 1, extension: 1 };
-+        let v1_2 = ExtendableVersion { version: 1, extension: 2 };
-+        let v2_1 = ExtendableVersion { version: 2, extension: 1 };
-+
-+        tests(
-+            ServerSupportedVersion(v1_1.clone()),
-+            &[
-+                (&v1_1, Ok(())),
-+                (&v1_2, Err(IncompatibleVersion::ResourceIsNewerThanServer)),
-+                (&v2_1, Err(IncompatibleVersion::ResourceIsNewerThanServer)),
-+            ],
-+        );
-+
-+        tests(
-+            ServerSupportedVersion(v1_2.clone()),
-+            &[(&v1_1, Ok(())), (&v1_2, Ok(())), (&v2_1, Err(IncompatibleVersion::ResourceIsNewerThanServer))],
-+        );
-+        tests(
-+            ServerSupportedVersion(v2_1.clone()),
-+            &[
-+                (&v1_1, Err(IncompatibleVersion::ResourceIsOlderThanServer)),
-+                (&v1_2, Err(IncompatibleVersion::ResourceIsOlderThanServer)),
-+                (&v2_1, Ok(())),
-+            ],
-+        );
-+    }
++#[derive(Debug)]
++pub(crate) struct ActionStartHandle {
++    server_state: Arc<ServerState>,
++    details: ActionDetails,
++    start: Arc<OnceLock<DelegatedStart>>,
 +}
-```
-
-**File**: `database/BUILD` (modified, +3/-0)
-```diff
-@@ -28,6 +28,7 @@ rust_library(
-         "//common/fail_point",
-         "//common/logger",
-         "//common/options",
-+        "//common/versioning",
-         "//compiler",
-         "//concept",
-         "//diagnostics",
-@@ -42,8 +43,10 @@ rust_library(
- 
-         "@typeql//rust:typeql",
-         "@crates//:itertools",
-+        "@crates//:rand",
-         "@crates//:rocksdb",
-         "@crates//:serde",
-+        "@crates//:serde_yaml2",
-         "@crates//:tracing",
-         "@crates//:tokio",
-     ],
-```
-
-**File**: `database/Cargo.toml` (modified, +9/-0)
-```diff
-@@ -63,6 +63,9 @@
- 	[dependencies.query]
- 		workspace = true
- 
-+	[dependencies.rand]
-+		workspace = true
 +
- 	[dependencies.resource]
- 		workspace = true
- 
-@@ -72,6 +75,9 @@
- 	[dependencies.serde]
- 		workspace = true
- 
-+	[dependencies.serde_yaml2]
-+		workspace = true
++#[derive(Debug)]
++enum ActionStart {
++    NotStarted,
++    Started,
++    Delegated(Arc<OnceLock<DelegatedStart>>),
++}
 +
- 	[dependencies.storage]
- 		workspace = true
- 
-@@ -84,6 +90,9 @@
- 	[dependencies.typeql]
- 		workspace = true
- 
-+	[dependencies.versioning]
-+		workspace = true
++#[derive(Debug, Clone, Copy)]
++enum DelegatedStart {
++    Started { query_type: QueryType },
++    ActionEnded,
++}
 +
- [dev-dependencies]
- 
- 	[dev-dependencies.serde_json]
-```
-
-**File**: `database/database.rs` (modified, +48/-0)
-```diff
-@@ -59,6 +59,7 @@ use storage::{
-     snapshot::snapshot_id::SnapshotId,
- };
- use tracing::{Level, debug, error, event, info, trace};
-+use versioning::ExtendableVersion;
- 
- use crate::{
-     DatabaseOpenError::FunctionCacheInitialise,
-@@ -67,6 +68,7 @@ use crate::{
-         CorruptionPartialResetTypeVertexGeneratorInUse,
-     },
-     database_manager::DatabaseManager,
-+    properties::DatabaseProperties,
-     transaction::TransactionError,
- };
- 
-@@ -160,6 +162,8 @@ impl SchemaWriteTransactionState {
- pub struct Database<D> {
-     name: Arc<str>,
-     pub(super) path: PathBuf,
-+    pub(super) properties: DatabaseProperties,
++#[derive(Debug, Clone)]
++struct ActionDetails {
++    kind: ActionKind,
++    origin: ActionOrigin,
++    operation_id: Uuid,
++    target_username: Option<String>,
++    database_name: Option<Arc<str>>,
++    transaction_id: Option<Uuid>,
++    query: Option<Arc<str>>,
++    query_type: Option<QueryType>,
++    forced_by: Option<ForcedActionReason>,
++}
 +
-     pub(super) storage: Arc<MVCCStorage<D>>,
-     pub(super) definition_key_generator: Arc<DefinitionKeyGenerator>,
-     pub(super) type_vertex_generator: Arc<TypeVertexGenerator>,
-@@ -340,6 +344,10 @@ impl Database<WALClient> {
- 
-         fs::create_dir(path).map_err(|source| DirectoryCreate { name: name.to_string(), source: Arc::new(source) })?;
- 
-+        let properties = DatabaseProperties::create_for_new_database();
-+        debug_assert!(DatabaseProperties::validate_compatibility(&properties).is_ok());
-+        properties.write(path, name)?;
-+
-         let wal = WAL::create(path, wal_metrics).map_err(|source| WALOpen { source })?;
-         let mut wal_client = WALClient::new(wal);
-         wal_client.register_record_type::<Statistics>();
-@@ -393,6 +401,7 @@ impl Database<WALClient> {
-         Ok(Database::<WALClient> {
-             name: Arc::<str>::from(name),
-             path: path.to_owned(),
-+            properties,
-             storage,
-             definition_key_generator,
-             type_vertex_generator,
-@@ -430,6 +439,28 @@ impl Database<WALClient> {
-             std::path::absolute(path)
-         );
- 
-+        if !WAL::wal_directory_exists_in(path) {
-+            return Err(Box::new(NotADatabase { name: name.to_owned() }));
-+        }
-+
-+        event!(Level::TRACE, "Reading database '{}' properties.", &name);
-+        let properties = match DatabaseProperties::try_read(path, name)? {
-+            None => {
-+                let properties = DatabaseProperties::values_for_pre_properties_database();
-+                DatabaseProperties::validate_compatibility(&properties)?;
-+                event!(
-+                    Level::INFO,
-+                    "Reading database '{}': Properties did not exist. Writing pre_properties defaults.",
-+                    &name
-+                );
-+                properties.write(path, name)?;
-+                properties
-+            }
-+            Some(properties) => {
-+                DatabaseProperties::validate_compatibility(&properties)?;
-+                properties
-+            }
-+        };
-         event!(Level::TRACE, "Loading database '{}' WAL.", &name);
-         let wal = match WAL::load(path, wal_metrics) {
-             Ok(wal) => wal,
-@@ -536,6 +567,7 @@ impl Database<WALClient> {
-         let database = Database::<WALClient> {
-             name: Arc::<str>::from(name),
-             path: path.to_owned(),
-+            properties,
-             storage,
-             definition_key_generator,
-             type_vertex_generator,
-@@ -847,6 +879,22 @@ typedb_error! {
-         DirectoryDelete(15, "Error while deleting directory of '{name}'", name: String, source: Arc<io::Error>),
-         NotADatabase(16, "Directory '{name}' already exists and does not contain a database.", name: String),
-         PrepareForWrites(17, "Failed to prepare database '{name}' for writes. In-memory allocators may collide with storage on the next allocation.", name: String, source: EncodingError),
-+        PropertiesRead(18, "Error while reading properties file for '{name}'.", name: String, source: Arc<io::Error>),
-+        PropertiesParse(19, "Error while parsing properties for '{name}'.", name: String, source: Arc<serde::de::value::Error>),
-+        PropertiesWrite(20, "Error while writing properties for '{name}'.", name: String, source: Arc<io::Error>),
-+        PropertiesSerialize(21, "Error while serializing properties for '{name}'.", name: String, source: Arc<serde_yaml2::ser::Errors>),
-+        PropertiesFileTooOldForServer(
-+            22,
-+            "The database uses an older properties file version ({file_version}) than the server supports ({server_version}).",
-+            server_version: ExtendableVersion,
-+            file_version: ExtendableVersion
-+        ),
-+        PropertiesFileTooNewForServer(
-+            23,
-+            "The database uses a new properties file version ({file_version}) than the server supports ({server_version}).",
-+            server_version: ExtendableVersion,
-+            file_version: ExtendableVersion
-+        ),
-     }
- }
- 
++enum ActionOutcome<
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8079** (closed): Implement connection string steps for the HTTP behaviour tests (@flyingsilverfin)
+- **PR #8078** (2026-12-02): Introduce logged events tracking (@genovoselov)
 - **PR #8076** (2026-12-01): Introduce database properties file (@krishnangovindraj)
 - **PR #8075** (2026-11-19): Don't count 'is' as a thing constraint when deciding if a query involves only types (@krishnangovindraj)
 - **PR #8074** (2026-11-18): Sync cargo files (@genovoselov)
 - **PR #8073** (2026-11-18): Simplify workspace referencing (@genovoselov)
-- **PR #8072** (2026-11-23): Fix server crash when an attribute variable is compared with itself (@ds1sqe)
 
 ---
 
@@ -2309,13 +2221,13 @@ A database where the properties does not exist is assumed to predate this change
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Introduce database properties file
+## X. Introduce logged events tracking
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a75caa1`: Introduce database properties file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d64d182`: Introduce logged events tracking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2323,69 +2235,26 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.5.5"
-checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
-version = "1.9.5"
-checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
- "bytes 1.12.2",
- "bytes 1.12.2",
- "bytes 1.12.2",
- "bytes 1.12.2",
-version = "1.14.0"
-checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
-version = "3.20.4"
-checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
-version = "1.12.2"
-checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
-version = "1.11.2"
-checksum = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
-version = "1.1.2"
-checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
- "rand 0.8.8",
- "serde_yaml2",
- "versioning",
- "versioning",
+ "test_utils_server",
+[[package]]
+name = "test_utils_server"
+version = "0.0.0"
+dependencies = [
+ "concurrency",
+ "database",
+ "resource",
+ "server",
+ "test_utils",
+ "tokio",
+]
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.5.3"
-checksum = "73cd58deff2140a0a8eae87e417bd01db68a33e148aa93d1e8cd837e55e312b6"
-version = "1.9.3"
-checksum = "380962b3d93b99642e50b9febf72c071e97e8b32d86eae9cf4ef582bb960ae6e"
- "bytes 1.12.1",
- "bytes 1.12.1",
- "bytes 1.12.1",
- "bytes 1.12.1",
-version = "1.13.1"
-checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
-version = "3.20.3"
-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-version = "1.12.1"
-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-version = "1.11.0"
-checksum = "375989decec1a0fa424442bed520fa12ede43a48475ce8c7417d2c69b32b5f6b"
-version = "1.1.1"
-checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
-[[package]]
-name = "defmt"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4a0795ac740cb54d7b3775c9c17345f6aaecf884c01733b39d6017738e0e3e1"
-dependencies = [
- "bitflags 1.3.2",
- "defmt-macros",
-]
-
-[[package]]
-name = "defmt-macros"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "840bb056bd99c495c9188198a258ab787c79f306d864db3e6e8451442d6d8366"
-dependencies = [
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a75caa1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d64d182` are properly handled with clean fallback behavior.

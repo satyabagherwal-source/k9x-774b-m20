@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T17:37:35.123Z",
+  "last_updated": "2026-12-02T17:48:57.272Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29179,
+  "total_items": 29185,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -47160,15 +47160,15 @@
       "learning_id": "rule-2631",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 2631,
-      "title": "npm-check-updates && yarn upgrade (#38488)",
+      "title": "npm-check-updates && yarn upgrade",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "f6ad73c8",
+      "source_version": "f1e0fd34",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-10-19T14:33:33.001Z"
+      "verified_at": "2026-12-02T17:48:42.951Z"
     },
     "rule-2632": {
       "learning_id": "rule-2632",
@@ -231037,8 +231037,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "2a75caa1",
-      "content_hash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
+      "source_version": "1d64d182",
+      "content_hash": "3f5626cf24608475826bc934c125add4b64770248f35ac04f7ac457294d32aaf",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -231071,6 +231071,11 @@
           "number": 11641,
           "title": "Introduce database properties file",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11816,
+          "title": "Introduce logged events tracking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231078,7 +231083,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T21:24:37.536Z",
+      "verified_at": "2026-12-02T17:48:46.716Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231120,10 +231125,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "2a75caa1",
-      "content_hash": "8c0ebf9cd693689d88b1fb62fc083d3d94654ff2e21a481fa6481170db01d6d3",
+      "source_version": "1d64d182",
+      "content_hash": "4f806d67aeb97559f82d634b0eb75de6baa9ef2689e5f3e9f3e5959c7c6baa45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T21:24:38.317Z"
+      "persisted_at": "2026-12-02T17:48:47.855Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -231132,10 +231137,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "2a75caa1",
-      "content_hash": "51cfc8a27058f9572fcb0c681fd455bbdd9536193583ed5897f0c6a9b535a8d2",
+      "source_version": "1d64d182",
+      "content_hash": "810517e3b5cb01bd202197b1cc4ce1b037a03917b89ce9f55a0e42d121adcb72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T21:24:38.542Z"
+      "persisted_at": "2026-12-02T17:48:48.195Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -231169,9 +231174,9 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a055dee32f68bb165f9dcec2cdbc65affbbf00937be5273b445a77738cb57273",
+      "content_hash": "9616592794708ae34516f6ee849321ef9ca1c23d01f16ce7d68992ff94adc5d1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T21:24:43.712Z"
+      "persisted_at": "2026-12-02T17:48:56.941Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings",
@@ -231181,9 +231186,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d7d7e567b6541bf3b5ba29f92ba044c15bfd6f7ec5ff6b8b30c372f42d6c6ea",
+      "content_hash": "1d52b0bbc3583837eb5d83ece6a903006975a2af6a45f9e466ead50dc2622aa1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T21:24:43.946Z"
+      "persisted_at": "2026-12-02T17:48:57.272Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -241905,11 +241910,16 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "74746b68",
-      "content_hash": "638b380ba7daf27b87d239975a745ddd237376ce6581073acb907a005b866034",
+      "source_version": "f1e0fd34",
+      "content_hash": "cc382d18bb175ce7bc33fcfdf6673ec5b6e2cf7640fef03dd34000a2912df0d0",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
+        {
+          "number": 2631,
+          "title": "npm-check-updates && yarn upgrade",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8527,
           "title": "embed structured design context in synthesized templates (MetadataContext",
@@ -241986,7 +241996,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:42:08.601Z",
+      "verified_at": "2026-12-02T17:48:42.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242028,10 +242038,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "74746b68",
-      "content_hash": "1ba74f41ca71d82969b20afec1cc7cab3b225fde5fba73f58710a63469eb6d77",
+      "source_version": "f1e0fd34",
+      "content_hash": "72ea1fda65a84ff3f0df2e8c3536a7e32d976682b34fc3f1571e0cc13977cdf6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T22:42:09.649Z"
+      "persisted_at": "2026-12-02T17:48:44.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -242040,10 +242050,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "74746b68",
-      "content_hash": "9a071e6e18969080594632ba0045cec8c016217e2b2c0be9d1f8b3f00efdbf68",
+      "source_version": "f1e0fd34",
+      "content_hash": "78ea32991ff8781926c46211b0a54007ff6b19f60f6b3d0ad52e022b499cad68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:42:09.955Z"
+      "persisted_at": "2026-12-02T17:48:44.428Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -242116,9 +242126,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d86e8108eb401d4140bb8068bcff0d6c2885084f269f7d2298b5b8015fccba0e",
+      "content_hash": "b01736f73cd49b9095af9defb239fd6e548d9b19ec76613030b1b0073da39440",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T22:42:18.781Z"
+      "persisted_at": "2026-12-02T17:48:55.271Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -242128,9 +242138,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffeedd6949b13fa0c542dac44b5f8aac2ac60756eac1df597eb4774c1cc3a039",
+      "content_hash": "7cdd422b281745ee0faa78783f91b3f078ad68c3850899994e2831adc5132048",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:42:19.077Z"
+      "persisted_at": "2026-12-02T17:48:55.597Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -248673,8 +248683,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "c634afb6",
-      "content_hash": "a5346830dd13e72dd61a6b5f3bec3c2da5960e7f1bb45edd8f374ec4c9cf75a3",
+      "source_version": "18d9fbe4",
+      "content_hash": "f478ff31dbea9cc37b73bb8e8c74365ed728265204697faa086354882b580513",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -248732,6 +248742,11 @@
           "number": 11142,
           "title": "add print-hook subcommand",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11815,
+          "title": "report a missing version once, not once per system",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248739,7 +248754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T07:26:08.324Z",
+      "verified_at": "2026-12-02T17:48:34.293Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248781,10 +248796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "6cd3aacd",
-      "content_hash": "314cae813bae97bc5b02c3c3eaf8cacf87e69ba4fb286416d3773faba32f0ac5",
+      "source_version": "18d9fbe4",
+      "content_hash": "262d335369c44adef4f7ff1aea072d75d4bc4de4172c1085cd3fba728e38a9d3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T20:36:48.442Z"
+      "persisted_at": "2026-12-02T17:48:35.427Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -248793,10 +248808,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "c634afb6",
-      "content_hash": "c960fcfb89848ecc7cd7b783dfc020763c05a727455092c3d30dc4660b1588cf",
+      "source_version": "18d9fbe4",
+      "content_hash": "054b88afd971079073465f01cd7035dd97920b465ea2110cb7e6c5eeb993888e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:26:09.740Z"
+      "persisted_at": "2026-12-02T17:48:35.842Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -248844,9 +248859,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "036459c4c8a16f92aca1ba392932daacc51ec1713e450cde3e3e21efcb5a09e0",
+      "content_hash": "e5c50700e72f9e5be3b177a5e30656a04fe68fea18d0de8a8632bf934a9e8059",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T20:37:03.929Z"
+      "persisted_at": "2026-12-02T17:48:52.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -248856,9 +248871,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9548108797ff59b1bebaebcc63f45e4f5e5fc88d06a8e71d0c3e8507fb4158d",
+      "content_hash": "346c2e13d7fe4289fbd04d715e9080be54a20fb4140bc11cb4f51c268b9d2842",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:26:20.004Z"
+      "persisted_at": "2026-12-02T17:48:52.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -403204,6 +403219,82 @@
       "content_hash": "a45cc5a6e308e6140bff3eb6e45a80840c36da64c380d165c90b58118e8ad204",
       "domain_letter": "D",
       "persisted_at": "2026-12-02T17:37:32.685Z"
+    },
+    "rule-11815": {
+      "learning_id": "rule-11815",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11815,
+      "title": "report a missing version once, not once per system",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "18d9fbe4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T17:48:34.293Z"
+    },
+    "candidate_directive-report-a-missing-version-once-not-once-per-system": {
+      "item_id": "candidate_directive-report-a-missing-version-once-not-once-per-system",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6CTX-report-a-missing-version-once-not-once-per-system.md",
+      "title": "report a missing version once, not once per system",
+      "repository": "flox/flox",
+      "source_version": "18d9fbe4",
+      "content_hash": "0d893c5e8f7d541cb96030631085db71d1329a27a84206220c33941183e7f0d2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T17:48:35.065Z"
+    },
+    "candidate_directive-npm-check-updates-yarn-upgrade": {
+      "item_id": "candidate_directive-npm-check-updates-yarn-upgrade",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6S5S-npm-check-updates-yarn-upgrade.md",
+      "title": "npm-check-updates && yarn upgrade",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60bacc19ca4eb9611b0d91450d8e7bf9ad528d0a9ae2361808ea1c1480e3a2f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T17:48:54.929Z"
+    },
+    "rule-11816": {
+      "learning_id": "rule-11816",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11816,
+      "title": "Introduce logged events tracking",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "1d64d182",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T17:48:46.716Z"
+    },
+    "candidate_directive-introduce-logged-events-tracking": {
+      "item_id": "candidate_directive-introduce-logged-events-tracking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6TFQ-introduce-logged-events-tracking.md",
+      "title": "Introduce logged events tracking",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4b3e7a050486520bec9433344d466b2ed6170d36fbc8d4effd13ee8931f4b024",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T17:48:56.586Z"
+    },
+    "candidate_directive-lock-report-a-missing-version-once-not-once-per-system": {
+      "item_id": "candidate_directive-lock-report-a-missing-version-once-not-once-per-system",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6PWS-lock-report-a-missing-version-once-not-once-per-system.md",
+      "title": "lock): report a missing version once, not once per system",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d1d3c87ee4b0cd9553a0346b7e6d93323055999ebf81dd6bf13acc675a140c7c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T17:48:52.017Z"
     }
   },
   "ai-builder-brain": {
