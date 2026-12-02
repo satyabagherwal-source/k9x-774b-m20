@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-FRF0",
-    "timestamp": "2026-11-30T21:36:30.348Z",
-    "repository": "meilisearch/meilisearch",
-    "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "0bb1e55b0b3cb99e6c8e1549754180d6721f1a9b5121df1983ba9641c1cfdbcc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-R7UR",
-    "timestamp": "2026-11-30T21:45:24.867Z",
-    "repository": "Qwen/Qwen-Image-2.1-Turbo",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-    "contentHash": "e00acf3269a80975550e801c3bd991dd37440f8521a38ba7a263fb8f0bc9c80d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-34Y2",
-    "timestamp": "2026-11-30T21:54:40.970Z",
-    "repository": "Phocinae/Phocinae-Largha-150M-v1",
-    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "4df8ff81c3f11f772c4db69dec672b328235d85f2453a2b74fb1c56c04a93cdd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-3A63",
     "timestamp": "2026-11-30T21:54:47.739Z",
     "repository": "microsoft/react-native-windows",
@@ -7490,6 +7445,51 @@
     "repository": "codewhale-hq/Codewhale",
     "learningId": "learn-github-codewhale-hq-codewhale",
     "contentHash": "332575ab6614b3adac96f5a3095052ce253e24cc9329a23379c4dad4c7c56e6e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-JFKQ",
+    "timestamp": "2026-12-02T08:10:53.210Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "e79562253eb70f045f47125dbf68f3243da289bb4a36559bb6e2e3ced5d7b39d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-L0NX",
+    "timestamp": "2026-12-02T08:12:07.197Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "3551471491de139685703e0259122254c24b6e6f0d9fbb818a99853c969798e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-RG28",
+    "timestamp": "2026-12-02T08:17:07.088Z",
+    "repository": "loft-sh/vcluster",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

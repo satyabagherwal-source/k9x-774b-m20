@@ -15297,3 +15297,7 @@
 | `CYCLE-20261202-MPDC` | `2026-12-02T07:45:26.256Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11732` | Yes (`92d37e63...`) |
 | `CYCLE-20261202-Z2VQ` | `2026-12-02T07:55:03.638Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`2bf97855...`) |
 | `CYCLE-20261202-Z639` | `2026-12-02T07:55:07.797Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11733` | Yes (`332575ab...`) |
+| `CYCLE-20261202-JFKQ` | `2026-12-02T08:10:53.210Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`e7956225...`) |
+| `CYCLE-20261202-L0NX` | `2026-12-02T08:12:07.197Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11734` | Yes (`35514714...`) |
+| `CYCLE-20261202-RG28` | `2026-12-02T08:17:07.088Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11735` | Yes (`95ed7a13...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T08:17:45.231Z` | `biomejs-biome` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-1C890DC6` [Domain F] | Yes (`70f618c9...`) |

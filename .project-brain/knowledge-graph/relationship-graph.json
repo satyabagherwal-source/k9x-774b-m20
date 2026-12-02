@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-02T05:34:32.741Z",
+  "updated_at": "2026-12-02T08:17:45.227Z",
   "statistics": {
-    "total_nodes": 677,
-    "total_edges": 264,
+    "total_nodes": 678,
+    "total_edges": 265,
     "domain_distribution": {
       "D": 396,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 45,
       "L": 10,
       "G": 1,
-      "F": 36,
+      "F": 37,
       "B": 5,
       "E": 2,
       "I": 15,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 257,
+      "CONSTRAINED_BY_ARCHITECTURE": 258,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15104,6 +15104,29 @@
       ],
       "created_at": "2026-12-02T05:34:32.741Z",
       "updated_at": "2026-12-02T05:34:32.741Z"
+    },
+    "DOM-F-1C890DC6": {
+      "id": "DOM-F-1C890DC6",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "parse/tailwind): parse functions with dashed names",
+      "summary": "Prevents defects observed in production commit `f1259d2d`: parse/tailwind): parse functions with dashed names. Unvalidated execution paths c -> When implementing operations in `.changeset/dashed-tailwind-functions.md`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://biomejs-biome/biomejs-biome-learnings.md",
+        "source_version": "5deff76b",
+        "observed_at": "2026-12-02T08:12:05.578Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (biomejs-biome)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-02T08:17:45.227Z",
+      "updated_at": "2026-12-02T08:17:45.227Z"
     }
   },
   "edges": [
@@ -17746,6 +17769,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-C90033D3 [D] with Domain M",
       "created_at": "2026-12-02T00:26:45.339Z"
+    },
+    {
+      "id": "EDGE-F6A7E2212F71",
+      "sourceId": "DOM-F-1C890DC6",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-1C890DC6 [F] with Domain G",
+      "created_at": "2026-12-02T08:17:45.227Z"
     }
   ]
 }

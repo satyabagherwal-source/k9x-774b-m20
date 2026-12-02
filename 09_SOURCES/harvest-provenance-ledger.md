@@ -15330,3 +15330,7 @@ Every entry in this ledger must capture:
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `8220b05c` | Multi-dimensional audit evidence | 2026-12-02T07:45:26.261Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-02T07:55:03.642Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `d993895c` | Multi-dimensional audit evidence | 2026-12-02T07:55:07.802Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T08:10:53.215Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `5deff76b` | Multi-dimensional audit evidence | 2026-12-02T08:12:07.202Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `79007955` | Multi-dimensional audit evidence | 2026-12-02T08:17:07.093Z |
+| `learn-dom-f-1c890dc6` | `project://biomejs-biome` | `5deff76b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md` | 2026-12-02T08:17:45.231Z |

@@ -1355,8 +1355,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B",
     "sourceVersion": "hf-autotrust-jev-35b",
     "license": "Open-Source",
-    "contentHash": "2e5ceb4b1dfe9aa37068a09dc3e83fb6a2c5eddd51b4cfa8c74af0960aa04f57",
-    "lastHarvestedAt": "2026-11-30T23:14:38.123Z",
+    "contentHash": "e79562253eb70f045f47125dbf68f3243da289bb4a36559bb6e2e3ced5d7b39d",
+    "lastHarvestedAt": "2026-12-02T08:10:53.215Z",
     "learningId": "learn-huggingface-autotrust-jev-35b"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "b6dee459",
+    "sourceVersion": "79007955",
     "license": "Apache-2.0",
-    "contentHash": "cadbce49e0f26cae4929899a29c63c22b0e2bb020dadb6998c8f115cb81944f6",
-    "lastHarvestedAt": "2026-12-01T14:06:17.158Z",
+    "contentHash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
+    "lastHarvestedAt": "2026-12-02T08:17:07.093Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "32ada578",
+    "sourceVersion": "5deff76b",
     "license": "Apache-2.0",
-    "contentHash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
-    "lastHarvestedAt": "2026-11-30T22:35:16.176Z",
+    "contentHash": "3551471491de139685703e0259122254c24b6e6f0d9fbb818a99853c969798e5",
+    "lastHarvestedAt": "2026-12-02T08:12:07.202Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

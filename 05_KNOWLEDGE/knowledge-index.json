@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T07:55:18.973Z",
+  "last_updated": "2026-12-02T08:17:50.980Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28941,
+  "total_items": 28947,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224392,8 +224392,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "b6dee459",
-      "content_hash": "cadbce49e0f26cae4929899a29c63c22b0e2bb020dadb6998c8f115cb81944f6",
+      "source_version": "79007955",
+      "content_hash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -224441,6 +224441,11 @@
           "number": 11581,
           "title": "use scoped tokens for ServiceMonitor scrapes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11735,
+          "title": "guidance on resetting the admin password with an external database",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224448,7 +224453,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:06:16.794Z",
+      "verified_at": "2026-12-02T08:17:06.757Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224490,10 +224495,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "b6dee459",
-      "content_hash": "90ca6e032ffc1bb71c8489aeb7f88fc2179280cce9b9ab7c1710d84cf354dcb6",
+      "source_version": "79007955",
+      "content_hash": "3ca9bc285faa2816a1415cf63d4d1410537b17c46db35ef5abce328197e928a1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T14:06:17.870Z"
+      "persisted_at": "2026-12-02T08:17:07.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -224502,10 +224507,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "b6dee459",
-      "content_hash": "57d90046402ff392ac5d2e5a157aced458940c8cedbe44e2f02bd572c5570fa5",
+      "source_version": "79007955",
+      "content_hash": "b56827852845f1634490dea2d715fa80a7dcaf8dd61ea7139a33d99621858655",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:06:18.480Z"
+      "persisted_at": "2026-12-02T08:17:08.295Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -224657,9 +224662,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "bccc8cd4ddc04a5af5a6aa5601b14fca370cb297f8e68bd0b80871a6cf1ad274",
+      "content_hash": "0f4f105945b03ed5b85bdbf9e01ce09e305bb1a7499b8513c93901c8060fa9e1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T14:06:28.501Z"
+      "persisted_at": "2026-12-02T08:17:50.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -224669,9 +224674,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "576ed3fd96c89e4d9fd04660f545044500aebc0afa8f5df24f614219248bc7ed",
+      "content_hash": "988ec8c60b7cace7694c90b0ad462de2209017cef4a9afc632f5fed55009a015",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:06:29.064Z"
+      "persisted_at": "2026-12-02T08:17:50.980Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -235908,8 +235913,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "32ada578",
-      "content_hash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
+      "source_version": "5deff76b",
+      "content_hash": "3551471491de139685703e0259122254c24b6e6f0d9fbb818a99853c969798e5",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -235997,6 +236002,11 @@
           "number": 11451,
           "title": "keep whitespace-only lines in list code blocks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11734,
+          "title": "parse/tailwind): parse functions with dashed names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236004,7 +236014,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:35:15.831Z",
+      "verified_at": "2026-12-02T08:12:06.855Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236058,10 +236068,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "32ada578",
-      "content_hash": "a28d6eed2ea56a4e274e079be8886208bbccc5ca74454e50a55e3de3a06b5024",
+      "source_version": "5deff76b",
+      "content_hash": "0e77e9ea265b076d60549030333758c7c8f14ec62dc6b7086357dcec5120e154",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:35:16.985Z"
+      "persisted_at": "2026-12-02T08:12:08.186Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -236259,9 +236269,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c130344366994e99a9e1a92a687d5f5108ef1f535ea623a05508a1544d3bb9d",
+      "content_hash": "6ea2c1ec6b532a0eae6cd5581e0b1b5dda18708534860c4877ca15f846863834",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:35:26.962Z"
+      "persisted_at": "2026-12-02T08:17:48.162Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -245406,7 +245416,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "2e5ceb4b1dfe9aa37068a09dc3e83fb6a2c5eddd51b4cfa8c74af0960aa04f57",
+      "content_hash": "e79562253eb70f045f47125dbf68f3243da289bb4a36559bb6e2e3ced5d7b39d",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "promoted_rules": [],
@@ -245415,7 +245425,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:14:37.824Z",
+      "verified_at": "2026-12-02T08:10:52.834Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245432,9 +245442,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "fa69f366bb9e4bae3c1b2356f6fedbf7232cca9a56fd24585b8a9ec4a64cba92",
+      "content_hash": "312c096d3bfff4ed055701e5238128102bd6132cd718df5c8ee10a13f954de63",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:14:38.374Z"
+      "persisted_at": "2026-12-02T08:10:53.567Z"
     },
     "learn-huggingface-conceptcountry-qwen-concept-27b": {
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
@@ -245495,9 +245505,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5c8fa009bd323f8a1517a3fde16fdb94209f422e96087394382fff3fba98199",
+      "content_hash": "e2096f83f2e6d31e92e35d5f1c986a1587315531eed49ef89189b6afceecdace",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:14:50.723Z"
+      "persisted_at": "2026-12-02T08:17:48.862Z"
     },
     "learn-github-shifthackz-sdai-kmp": {
       "learning_id": "learn-github-shifthackz-sdai-kmp",
@@ -371481,10 +371491,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "b6dee459",
-      "content_hash": "7602c8e631f6a04a717c067f53186e54fd0f2b65efc49476fd7eee8a2baa4f16",
+      "source_version": "79007955",
+      "content_hash": "8703b07ea3bd456c7586944b4c45b11257635f9f166df9443fe7871a8d9982b6",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T14:06:18.200Z"
+      "persisted_at": "2026-12-02T08:17:08.042Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -371532,9 +371542,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "08464553898700e68d1b78c8dfbc17b82a0e8046ee64cc9ece6c06fbb525e163",
+      "content_hash": "dca083bced469d3f24e4677b9acd1090b674163f1e55951b6a131ce46aa52b20",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T14:06:28.799Z"
+      "persisted_at": "2026-12-02T08:17:50.706Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -375378,9 +375388,9 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe9c06e73c228260c5f4f8810571a8a822e65a24f9adc290f8ab4485e6f36f79",
+      "content_hash": "abec948f16515c08b6fedb7f1f86eef0fa2f751b9097dcfd227e0a78cab60220",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:34:17.430Z"
+      "persisted_at": "2026-12-02T08:17:47.856Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -399713,6 +399723,82 @@
       "content_hash": "6904076c399fb35155d75cfe6667133fd2b9deaed89bedd913c1568f33638a91",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T07:55:15.507Z"
+    },
+    "rule-11734": {
+      "learning_id": "rule-11734",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11734,
+      "title": "parse/tailwind): parse functions with dashed names",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "5deff76b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:12:06.855Z"
+    },
+    "candidate_directive-parse-tailwind-parse-functions-with-dashed-names": {
+      "item_id": "candidate_directive-parse-tailwind-parse-functions-with-dashed-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SB9M-parse-tailwind-parse-functions-with-dashed-names.md",
+      "title": "parse/tailwind): parse functions with dashed names",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23f85544f9282cfa3e7f010c9ad21462f85e71de00b6da67ce87b77844da15c6",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-02T08:17:47.543Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-biomejs-biome-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-biomejs-biome-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
+      "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
+      "repository": "biomejs/biome",
+      "source_version": "5deff76b",
+      "content_hash": "6f4e4b99abc8151ece2edbcbb500e423774985b4a72befdd104cb7776769fe56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T08:12:07.900Z"
+    },
+    "rule-11735": {
+      "learning_id": "rule-11735",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11735,
+      "title": "guidance on resetting the admin password with an external database",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "79007955",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:17:06.757Z"
+    },
+    "candidate_directive-guidance-on-resetting-the-admin-password-with-an-external-database": {
+      "item_id": "candidate_directive-guidance-on-resetting-the-admin-password-with-an-external-database",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RGD6-guidance-on-resetting-the-admin-password-with-an-external-database.md",
+      "title": "guidance on resetting the admin password with an external database",
+      "repository": "loft-sh/vcluster",
+      "source_version": "79007955",
+      "content_hash": "bf1f31a91c43d1b961d07404fa0f1c617138195a63e6098cdc9ee8f104a71372",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-02T08:17:07.484Z"
+    },
+    "candidate_directive-cli-guidance-on-resetting-the-admin-password-with-an-external-database": {
+      "item_id": "candidate_directive-cli-guidance-on-resetting-the-admin-password-with-an-external-database",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SD8G-cli-guidance-on-resetting-the-admin-password-with-an-external-database.md",
+      "title": "cli): guidance on resetting the admin password with an external database",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9950afa82c48b3285e91220cdce6e608ad81f28afea9e597f2e9c75bda0e91c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-02T08:17:50.080Z"
     }
   },
   "ai-builder-brain": {

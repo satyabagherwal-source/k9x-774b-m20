@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T07:55:18.485Z",
-  "total_records": 3143,
+  "last_updated": "2026-12-02T08:17:50.393Z",
+  "total_records": 3144,
   "domains": {
     "A": {
       "total": 30,
@@ -1246,7 +1246,7 @@
       ]
     },
     "F": {
-      "total": 135,
+      "total": 136,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1382,7 +1382,8 @@
         "DOM-F-FF6C8BD3",
         "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
         "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
-        "DOM-F-D29DE4C2"
+        "DOM-F-D29DE4C2",
+        "DOM-F-1C890DC6"
       ]
     },
     "G": {
@@ -13752,8 +13753,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "90ca6e032ffc1bb71c8489aeb7f88fc2179280cce9b9ab7c1710d84cf354dcb6",
-      "created_at": "2026-12-01T14:06:17.870Z"
+      "content_hash": "3ca9bc285faa2816a1415cf63d4d1410537b17c46db35ef5abce328197e928a1",
+      "created_at": "2026-12-02T08:17:07.766Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -13821,8 +13822,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "bccc8cd4ddc04a5af5a6aa5601b14fca370cb297f8e68bd0b80871a6cf1ad274",
-      "created_at": "2026-12-01T14:06:28.501Z"
+      "content_hash": "0f4f105945b03ed5b85bdbf9e01ce09e305bb1a7499b8513c93901c8060fa9e1",
+      "created_at": "2026-12-02T08:17:50.393Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -19580,8 +19581,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-research-knowledge-intelligence-autotrust-autotrust-decider.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "content_hash": "fa69f366bb9e4bae3c1b2356f6fedbf7232cca9a56fd24585b8a9ec4a64cba92",
-      "created_at": "2026-11-30T23:14:38.374Z"
+      "content_hash": "312c096d3bfff4ed055701e5238128102bd6132cd718df5c8ee10a13f954de63",
+      "created_at": "2026-12-02T08:10:53.567Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants",
@@ -19697,8 +19698,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-learnings-research-knowledge-intelligence-hf-autotrust-jev-.md",
       "repository": "hf-autotrust-jev-35b-learnings",
-      "content_hash": "f5c8fa009bd323f8a1517a3fde16fdb94209f422e96087394382fff3fba98199",
-      "created_at": "2026-11-30T23:14:50.723Z"
+      "content_hash": "e2096f83f2e6d31e92e35d5f1c986a1587315531eed49ef89189b6afceecdace",
+      "created_at": "2026-12-02T08:17:48.862Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -49377,8 +49378,8 @@
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "10bb2503063894e8934afc5148a496f353214575e24d40be091c0a683afa83b1",
-      "created_at": "2026-11-28T09:30:51.077Z"
+      "content_hash": "6f4e4b99abc8151ece2edbcbb500e423774985b4a72befdd104cb7776769fe56",
+      "created_at": "2026-12-02T08:12:07.900Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants",
@@ -49429,8 +49430,8 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-learnings-technical-construction-intelligence-biomejs-biome-learni.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "fe9c06e73c228260c5f4f8810571a8a822e65a24f9adc290f8ab4485e6f36f79",
-      "created_at": "2026-11-28T09:34:17.430Z"
+      "content_hash": "abec948f16515c08b6fedb7f1f86eef0fa2f751b9097dcfd227e0a78cab60220",
+      "created_at": "2026-12-02T08:17:47.856Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -54040,6 +54041,48 @@
       "repository": "msasikanth-twine-learnings",
       "content_hash": "3051810d4c9c1de5e236f9b8a42538cbe12f725b2ea977462641cf0d66183d30",
       "created_at": "2026-12-02T07:13:11.371Z"
+    },
+    "DOM-F-1C890DC6": {
+      "record_id": "DOM-F-1C890DC6",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "parse/tailwind): parse functions with dashed names",
+      "content": "When implementing operations in `.changeset/dashed-tailwind-functions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "70f618c9af5d3e6c5b91ca2364e29d6f65bc4e8319f72e0f715f8dae39d79f22",
+      "summary": "Prevents defects observed in production commit `f1259d2d`: parse/tailwind): parse functions with dashed names. Unvalidated execution paths c -> When implementing operations in `.changeset/dashed-tailwind-functions.md`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://biomejs-biome/biomejs-biome-learnings.md",
+        "source_version": "5deff76b",
+        "observed_at": "2026-12-02T08:12:05.578Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (biomejs-biome)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of biomejs-biome"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T08:17:45.175Z"
     }
   }
 }

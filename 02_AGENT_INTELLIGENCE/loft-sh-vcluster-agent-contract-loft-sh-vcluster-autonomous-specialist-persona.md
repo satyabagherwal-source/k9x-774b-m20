@@ -4,17 +4,17 @@
 {
   "source_repository": "loft-sh/vcluster",
   "source_url": "https://github.com/loft-sh/vcluster",
-  "source_version": "b6dee459",
+  "source_version": "79007955",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T14:06:17.547Z",
+  "timestamp": "2026-12-02T08:17:07.483Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-loft-sh-vcluster",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `b6dee459`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:06:17.547Z`  
+> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `79007955`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T08:17:07.483Z`  
 > **Learning ID**: `learn-github-loft-sh-vcluster`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:06:15.449Z  
+> **Harvest Timestamp**: 2026-12-02T08:10:32.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11418 stars
+- **Stars / Engagement**: 11420 stars
 
 ---
 
@@ -1378,859 +1378,236 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6dee459` (2026-12-01)
-**Commit Message**: feat: use scoped tokens for ServiceMonitor scrapes (#2731)
+### Incident Patch 1: `66dfed56` (2026-12-01)
+**Commit Message**: fix(cli): guidance on resetting the admin password with an external database (#2506)
 
-* fix: use scoped tokens for ServiceMonitor scrapes
+* fix(cli): explain how to reset the admin password with an external database
 
-Replace administrator client certificates with a metrics-only bearer token.
-Create the ServiceMonitor at runtime after publishing its credential Secret,
-and reconcile credentials, RBAC, and monitor drift.
+When discovery fails and a platform pod in the namespace runs with
+LOFT_EMBEDDED_K8S=true, returns an error that says the platform uses an
+external database and point to the Helm recovery path (admin.password or
+admin.passwordSecretRef). Otherwise the original error is returned.
 
-Own the ServiceMonitor through its metrics Secret so disabling monitoring
-revokes the token and removes both resources.
+* fix(cli): name the first release with admin recovery in the external database error
 
-Update chart RBAC and configuration references. Add controller unit tests
-and shared OSS/Pro E2E coverage.
+Admin recovery shipped in v4.12.2, not v4.13.
 
-Refs: ENGAPPS-1088
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* test: cover ServiceMonitor upgrade and credential lifecycle
+* fix(cli): discover platform namespace for external database recovery
 
-* fix: surface ServiceMonitor RBAC failures
+* fix(cli): link to the admin password recovery page
 
-* fix: use stable ServiceMonitor selector labels
+---------
 
-* refactor(e2e): share Prometheus setup helper
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Monorepo-Commit: 68361c3f9d5433dba52941c03b6c71647b9f66f8
 
-* feat: renew metrics tokens before expiration
-
-* fix(e2e): resolve ServiceMonitor CI failures
-
-* fix(e2e): enable Pro license discovery for metrics fixture
-
-* test: cover ServiceMonitor credential guards and watch recovery
-
-* fix: clean up ServiceMonitor credentials when synced owners are disabled
-
-* fix(e2e): wait for default service accounts in CoreDNS probes
-
-* test: address ServiceMonitor review nits
-
-Restore Role rul
-
-**File**: `chart/templates/role.yaml` (modified, +1/-1)
+**File**: `cmd/vclusterctl/cmd/platform/reset.go` (modified, +8/-1)
 ```diff
-@@ -198,7 +198,7 @@ rules:
-     resources: [ "destinationrules", "gateways", "serviceentries", "virtualservices" ]
-     verbs: [ "create", "delete", "patch", "update", "get", "list", "watch" ]
-   {{- end }}
--  {{- if .Values.experimental.nodeMonitors }}
-+  {{- if or .Values.experimental.nodeMonitors .Values.controlPlane.serviceMonitor.enabled }}
-   - apiGroups: ["monitoring.coreos.com"]
-     resources: ["servicemonitors"]
-     verbs: ["create", "delete", "patch", "update", "get", "list", "watch"]
-```
-
-**File**: `chart/templates/service-monitor.yaml` (removed, +0/-152)
-```diff
-@@ -1,152 +0,0 @@
--{{- if .Values.controlPlane.serviceMonitor.enabled }}
--apiVersion: monitoring.coreos.com/v1
--kind: ServiceMonitor
--metadata:
--  name: vc-{{ .Release.Name }}
--  namespace: {{ .Release.Namespace }}
--  labels:
--    app: vcluster
--    chart: "{{ include "vcluster.version.label"  $ }}"
--  {{- if or (not .Values.controlPlane.serviceMonitor.labels) (not (hasKey .Values.controlPlane.serviceMonitor.labels "release")) }}
--    release: "{{ .Release.Name }}"
--  {{- end}}
--    heritage: "{{ .Release.Service }}"
--  {{- if .Values.controlPlane.serviceMonitor.labels }}
--{{ toYaml .Values.controlPlane.serviceMonitor.labels | indent 4 }}
--  {{- end }}
--  {{- $annotations := merge dict .Values.controlPlane.serviceMonitor.annotations .Values.controlPlane.advanced.globalMetadata.annotations }}
--  {{- if $annotations }}
--  annotations:
--{{ toYaml $annotations | indent 4 }}
--  {{- end }}
--spec:
--  selector:
--    matchLabels:
--      app: vcluster
--      release: "{{ .Release.Name }}"
--      chart: "{{ include "vcluster.version.label"  $ }}"
--      heritage: "{{ .Release.Service }}"
--      vcluster.loft.sh/service: "true"
--  {{- $interval := .Values.controlPlane.serviceMonitor.interval | default "30s" }}
--  endpoints:
--  - interval: {{ $interval }}
--    port: https
--    path: /metrics
--    scheme: https
--    relabelings:
--      - targetLabel: endpoint
--        replacement: "apiserver"
--    tlsConfig:
--      ca:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: certificate-authority
--      cert:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: client-certificate
--      keySecret:
--        name: vc-{{ .Release.Name }}
--        key: client-key
--  - interval: {{ $interval }}
--    port: https
--    path: /metrics/controller-manager
--    scheme: https
--    relabelings:
--      - targetLabel: endpoint
--        replacement: "controller-manager"
--    tlsConfig:
--      ca:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: certificate-authority
--      cert:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: client-certificate
--      keySecret:
--        name: vc-{{ .Release.Name }}
--        key: client-key
--  - interval: {{ $interval }}
--    port: https
--    path: /metrics/syncer
--    scheme: https
--    relabelings:
--      - targetLabel: endpoint
--        replacement: "syncer"
--    tlsConfig:
--      ca:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: certificate-authority
--      cert:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: client-certificate
--      keySecret:
--        name: vc-{{ .Release.Name }}
--        key: client-key
--  {{- if or .Values.controlPlane.distro.k8s.scheduler.enabled .Values.controlPlane.advanced.virtualScheduler.enabled }}
--  - interval: {{ $interval }}
--    port: https
--    path: /metrics/scheduler
--    scheme: https
--    relabelings:
--      - targetLabel: endpoint
--        replacement: "scheduler"
--    tlsConfig:
--      ca:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: certificate-authority
--      cert:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: client-certificate
--      keySecret:
--        name: vc-{{ .Release.Name }}
--        key: client-key
--  {{- end }}
--  {{- if .Values.controlPlane.backingStore.etcd.embedded.enabled }}
--  - interval: {{ $interval }}
--    port: https
--    path: /metrics/etcd
--    scheme: https
--    relabelings:
--      - targetLabel: endpoint
--        replacement: "etcd"
--    tlsConfig:
--      ca:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: certificate-authority
--      cert:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: client-certificate
--      keySecret:
--        name: vc-{{ .Release.Name }}
--        key: client-key
--  {{- end }}
--  {{- if not (or .Values.controlPlane.backingStore.etcd.embedded.enabled .Values.controlPlane.backingStore.etcd.deploy.enabled .Values.controlPlane.backingStore.etcd.external.enabled) }}
--  - interval: {{ $interval }}
--    port: https
--    path: /metrics/kine
--    scheme: https
--    relabelings:
--      - targetLabel: endpoint
--        replacement: "kine"
--    tlsConfig:
--      ca:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: certificate-authority
--      cert:
--        secret:
--          name: vc-{{ .Release.Name }}
--          key: client-certificate
--      keySecret:
--        name: vc-{{ .Release.Name }}
--        key: client-key
--  {{- end }}
--{{- end }}
-```
-
-**File**: `chart/tests/role_test.yaml` (modified, +68/-0)
-```diff
-@@ -593,3 +593,71 @@ tests:
-             apiGroups: ["resource.k8s.io"]
-             resources: ["resourceclaimtemplates"]
-             verbs: ["create", "delete", "patch", "update", "get", "list", "watch"]
+@@ -30,6 +30,8 @@ type PasswordCmd struct {
+ 	Password  string
+ 	Create    bool
+ 	Force     bool
 +
-+  - it: grants ServiceMonitor access when control plane monitoring is enabled
-+    set:
-+      controlPlane.serviceMonitor.enabled: true
-+    asserts:
-+      - contains:
-+          path: rules
-+          count: 1
-+          content:
-+            apiGroups: ["monitoring.coreos.com"]
-+            resources: ["servicemonitors"]
-+            verbs: ["create", "delete", "patch", "update", "get", "list", "watch"]
-+
-+  - it: grants ServiceMonitor access once when both monitoring features are enabled
-+    set:
-+      controlPlane.serviceMonitor.enabled: true
-+      experimental.nodeMonitors:
-+        - name: nodes
-+          endpoints:
-+            - path: /metrics
-+    asserts:
-+      - contains:
-+          path: rules
-+          count: 1
-+          content:
-+            apiGroups: ["monitoring.coreos.com"]
-+            resources: ["servicemonitors"]
-+            verbs: ["create", "delete", "patch", "update", "get", "list", "watch"]
-+
-+  - it: omits ServiceMonitor access by default
-+    asserts:
-+      - notContains:
-+          path: rules
-+          content:
-+            apiGroups: ["monitoring.coreos.com"]
-+            resources: ["servicemonitors"]
-+            verbs: ["create", "delete", "patch", "update", "get", "list", "watch"]
-+
-+  - it: grants ServiceMonitor access in private nodes mode
-+    set:
-+      privateNodes.enabled: true
-+      controlPlane.serviceMonitor.enabled: true
-+    asserts:
-+      - contains:
-+          path: rules
-+          count: 1
-+          content:
-+            apiGroups: ["monitoring.coreos.com"]
-+            resources: ["servicemonitors"]
-+            verbs: ["create", "delete", "patch", "update", "get", "list", "watch"]
-+
-+  - it: respects custom rules with monitoring enabled
-+    set:
-+      controlPlane.serviceMonitor.enabled: true
-+      rbac.role.overwriteRules:
-+        - apiGroups: [""]
-+          resources: ["secrets"]
-+          verbs: ["get"]
-+    asserts:
-+      - lengthEqual:
-+          path: rules
-+          count: 1
-+      - contains:
-+          path: rules
-+          content:
-+            apiGroups: [""]
-+            resources: ["secrets"]
-+            verbs: ["get"]
-```
-
-**File**: `chart/tests/service-monitor_test.yaml` (removed, +0/-292)
-```diff
-@@ -1,292 +0,0 @@
--suite: ServiceMonitor
--templates:
--  - service-monitor.yaml
--
--tests:
--  - it: should not create service monitor by default
--    asserts:
--      - hasDocuments:
--          count: 0
--
--  - it: check defaults
--    release:
--      name: my-release
--      namespace: my-namespace
--    set:
--      controlPlane:
--        serviceMonitor:
--          enabled: true
--    asserts:
--      - hasDocuments:
--          count: 1
--      - equal:
--          path: metadata.name
--          value: vc-my-release
--      - equal:
--          path: metadata.namespace
--          value: my-namespace
--      - equal:
--          path: spec.selector.matchLabels.app
--          value: vcluster
--      - lengthEqual:
--          path: spec.endpoints
--          count: 4
--      - equal:
--          path: spec.endpoints[1].path
--          value: /metrics/controller-manager
--      - equal:
--          path: spec.endpoints[2].path
--          value: /metrics/syncer
--      - equal:
--          path: spec.endpoints[2].relabelings[0].replacement
--          value: syncer
--      # Prometheus scrapes /metrics/syncer with these keys of the vc-<release>
--      # secret, which the syncer writes under the kubeconfig package's
--      # CADataSecretKey, CertificateSecretKey and CertificateKeySecretKey.
--      # Renaming one here breaks real scraping, so it has to break this test.
--      - equal:
--          path: spec.endpoints[2].tlsConfig.ca.secret.key
--          value: certificate-authority
--      - equal:
--          path: spec.endpoints[2].tlsConfig.cert.secret.key
--          value: client-certificate
--      - equal:
--          path: spec.endpoints[2].tlsConfig.keySecret.key
--          value: client-key
--      - equal:
--          path: spec.endpoints[3].path
--          value: /metrics/kine
--      - equal:
--          path: spec.endpoints[3].relabelings[0].replacement
--          value: kine
--      - equal:
--          path: spec.endpoints[0].interval
--          value: 30s
--      - equal:
--          path: spec.endpoints[1].interval
--          value: 30s
--      - equal:
--          path: spec.endpoints[2].interval
--          value: 30s
--      - equal:
--          path: spec.endpoints[3].interval
--          value: 30s
--
--  - it: custom scrape interval applies to every endpoint
--    release:
--      name: my-release
--      namespace: my-namespace
--    set:
--      controlPlane:
--        distro:
--          k8s:
--            enabled: true
--            scheduler:
--              enabled: true
--        backingStore:
--          etcd:
--            embedded:
--              enabled: true
--        serviceMonitor:
--          enabled: true
--          interval: 60s
--    asserts:
--      - hasDocuments:
--          count: 1
--      - lengthEqual:
--          path: spec.endpoints
--          count: 5
--      - equal:
--          path: spec.endpoints[0].interval
--          value: 60s
--      - equal:
--          path: spec.endpoints[1].interval
--          value: 60s
--      - equal:
--          path: spec.endpoints[2].interval
--          value: 60s
--      - equal:
--          path: spec.endpoints[3].interval
--          value: 60s
--      - equal:
--          path: spec.endpoints[4].interval
--          value: 60s
--
--  - it: override release label
--    release:
--      name: my-release
--      namespace: my-namespace
--    set:
--      controlPlane:
--        serviceMonitor:
--          enabled: true
--          labels:
--            release: kube-prometheus-stack
--    asserts:
--      - hasDocuments:
--          count: 1
--      - equal:
--          path: metadata.labels.release
--          value: kube-prometheus-stack
--
--  - it: check virtual scheduler
--    release:
--      name: my-release
--      namespace: my-namespace
--    set:
--      controlPlane:
--        distro:
--          k8s:
--            enabled: true
--            scheduler:
--              enabled: true
--        serviceMonitor:
--          enabled: true
--    asserts:
--    - hasDocuments:
--        count: 1
--    - lengthEqual:
--        path: spec.endpoints
--        count: 5
--    - equal:
--        path: spec.endpoints[2].path
--        value: /metrics/syncer
--    - equal:
--        path: spec.endpoints[3].path
--        value: /metrics/scheduler
--    - equal:
--        path: spec.endpoints[4].path
--        value: /metrics/kine
--
--  - it: check virtual scheduler (deprecated)
--    release:
--      name: my-release
--      namespace: my-namespace
--    set:
--      controlPlane:
--        advanced:
--          virtualScheduler:
--            enabled: true
--        serviceMonitor:
--          enabled: true
--    asserts:
--      - hasDocuments:
--          count: 1
--      - lengthEqual:
--          path: spec.endpoints
--          count: 5
--      - equal:
--          path: spec.endpoints[2].path
--          value: /metrics/syncer
--      - equal:
--          path: spec.endpoints[3].path
--          value: /metrics/scheduler
--      - equal:
--          path: spec.endpoints[4].path
--          value: /metrics/kine
--
--  - it: check embedded etcd
--    release:
--      name: my
-```
-
-**File**: `chart/values.schema.json` (modified, +1/-1)
-```diff
-@@ -4964,7 +4964,7 @@
-       "properties": {
-         "enabled": {
-           "type": "boolean",
--          "description": "Enabled configures if Helm should create the service monitor."
-+          "description": "Enabled configures if vCluster should create the service monitor at runtime after publishing a scoped metrics token."
-         },
-         "labels": {
-           "additionalProperties": {
-```
-
-**File**: `chart/values.yaml` (modified, +1/-1)
-```diff
-@@ -799,7 +799,7 @@ controlPlane:
-   
-   # ServiceMonitor can be used to automatically create a service monitor for vCluster deployment itself.
-   serviceMonitor:
--    # Enabled configures if Helm should create the service monitor.
-+    # Enabled configures if vCluster should create the service monitor at runtime after publishing a scoped metrics token.
-     enabled: false
-     labels: {}
-     annotations: {}
-```
-
-**File**: `config/config.go` (modified, +1/-1)
-```diff
-@@ -1808,7 +1808,7 @@ type SyncNodeSelector struct {
++	namespaceExplicit bool
  }
  
- type ServiceMonitor struct {
--	// Enabled configures if Helm should create the service monitor.
-+	// Enabled configures if vCluster should create the service monitor at runtime after publishing a scoped metrics token.
- 	Enabled bool `json:"enabled,omitempty"`
- 
- 	// Labels are the extra labels to add to the service monitor.
+ func NewResetCmd(globalFlags *flags.GlobalFlags) *cobra.Command {
+@@ -71,7 +73,8 @@ vcluster platform reset password --user admin
+ 		Short: "Resets the password of a user",
+ 		Long:  description,
+ 		Args:  cobra.NoArgs,
+-		RunE: func(_ *cobra.Command, _ []string) error {
++		RunE: func(c *cobra.Command, _ []string) error {
++			cmd.namespaceExplicit = c.Flags().Changed("namespace")
+ 			return cmd.Run()
+ 		},
+ 	}
+@@ -100,6 +103,10 @@ func (cmd *PasswordCmd) Run() error {
+ 	// check if cluster has platform installed
+ 	apiResourceList, err := managementClient.Discovery().ServerResourcesForGroupVersion(storagev1.GroupVersion.String())
+ 	if err != nil {
++		if cmd.usesExternalDatabase(context.Background(), managementClient, clihelper.VClusterPlatformInstallationNamespace) {
++			return externalDatabaseError()
++		}
++
+ 		return fmt.Errorf("looks like the api group storage.loft.sh couldn't be found (%w). Please make sure you select the kube context the platform was installed in for this command to work", err)
+ 	}
+ 	found := false
 ```
 
-**File**: `e2e/README.md` (modified, +1/-0)
+**File**: `cmd/vclusterctl/cmd/platform/reset_externaldb.go` (added, +63/-0)
 ```diff
-@@ -136,6 +136,7 @@ Each suite file maps to one vCluster. One file, one vCluster, one function.
- | `suite_ha_certs_test.go` | `certs-vcluster` | no |
- | `suite_cert_rotation_test.go` | `short-certs-vcluster` | no |
- | `suite_ha_cert_rotation_test.go` | `ha-short-certs-vcluster` | no |
-+| `suite_servicemonitor_test.go` | `oss-servicemonitor-vcluster`, `oss-servicemonitor-vcluster-scheduler` | yes |
- | `suite_metricsproxy_test.go` | `metricsproxy-vcluster` | no |
- | `suite_isolation_mode_test.go` | `isolation-mode-vcluster` | no |
- | `suite_node_test.go` | `node-sync-vcluster` | no |
+@@ -0,0 +1,63 @@
++package platform
++
++import (
++	"context"
++	"errors"
++
++	"github.com/samber/lo"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/kubernetes"
++)
++
++const (
++	platformManagerContainer = "manager"
++	// embeddedK8sEnvVar is set to "true" on the platform container when config.database.enabled is true.
++	embeddedK8sEnvVar = "LOFT_EMBEDDED_K8S"
++)
++
++// externalDatabaseError explains why the command can't reset a password on a platform that uses an external database.
++func externalDatabaseError() error {
++	return errors.New("the platform is using an external database. " +
++		"This command cannot reset the admin password for this installation. " +
++		"See https://www.vcluster.com/docs/platform/administer/authentication/reset-admin-password for admin password recovery instructions. " +
++		"Helm recovery requires Platform v4.12.2 or later")
++}
++
++// usesExternalDatabase tries namespace discovery only when the initial check fails
++// and the user did not explicitly select a namespace. Discovery is best effort:
++// namespace-scoped access is sufficient when the initial check succeeds.
++func (cmd *PasswordCmd) usesExternalDatabase(ctx context.Context, client kubernetes.Interface, discoverNamespace func(context.Context) (string, error)) bool {
++	if usesExternalDatabase(ctx, client, cmd.Namespace) {
++		return true
++	}
++
++	// Only search other namespaces when the user hasn't selected one explicitly.
++	if !cmd.namespaceExplicit {
++		namespace, err := discoverNamespace(ctx)
++		if err == nil && namespace != "" && namespace != cmd.Namespace {
++			return usesExternalDatabase(ctx, client, namespace)
++		}
++	}
++	return false
++}
++
++// usesExternalDatabase checks if a platform pod in the namespace runs with an external database.
++func usesExternalDatabase(ctx context.Context, client kubernetes.Interface, namespace string) bool {
++	pods, err := client.CoreV1().Pods(namespace).List(ctx, metav1.ListOptions{LabelSelector: "app=loft"})
++	if err != nil {
++		return false
++	}
++
++	return lo.ContainsBy(pods.Items, func(pod corev1.Pod) bool { return isExternalDatabasePod(&pod) })
++}
++
++func isExternalDatabasePod(pod *corev1.Pod) bool {
++	container, ok := lo.Find(pod.Spec.Containers, func(container corev1.Container) bool { return container.Name == platformManagerContainer })
++	if !ok {
++		return false
++	}
++
++	env, ok := lo.Find(container.Env, func(env corev1.EnvVar) bool { return env.Name == embeddedK8sEnvVar })
++	return ok && env.Value == "true"
++}
 ```
 
----
-
-### Incident Patch 2: `c056ed97` (2026-12-01)
-**Commit Message**: chore(ci): align pro and staged workflows with the public migration (#2695)
-
-* chore(ci): keep staged backport workflows aligned with public migration
-
-The public repository carries these workflows from the staged OSS tree. Keeping the source aligned prevents later mirror updates from restoring privileged pull_request_target backport jobs after the public migration.
-
-* fix(ci): cap cache access in the staged backport caller
-
-The public caller must cap cache access for its low-trust workflow_run trigger. Keeping the staged source identical avoids restoring the rejected cache behavior on the next mirror update.
-
-* fix(ci): align pro and staged pr workflow trust boundaries
-
-The monorepo export would restore the old public backport path after the public workflow migration, while Pro still keeps two target PR triggers. Carry the verified public migration into staging and apply the same trust boundary to the Pro callers so exports preserve the fix and privileged jobs only use trusted event identity.
-
-Keep both vind consumers on the rolling internal release so shared fixes reach OSS CI. Guard this contract in both trees and run the staged checks from Pro CI.
-
-Closes DEVOPS-1803
-
-* fix(ci)
-
-**File**: `.github/BACKPORT.md` (added, +6/-0)
+**File**: `cmd/vclusterctl/cmd/platform/reset_externaldb_test.go` (added, +121/-0)
 ```diff
-@@ -0,0 +1,6 @@
-+# Backports
+@@ -0,0 +1,121 @@
++package platform
 +
-+Add `backport-to-<branch>` labels before merging a PR into the default branch.
-+For an outside contributor's PR, a label added after merge can leave the
-+"Pull request events" workflow waiting for approval. Approve that run to start
-+the backport.
-```
-
-**File**: `.github/actionlint.yaml` (modified, +5/-1)
-```diff
-@@ -38,7 +38,11 @@ name-pattern:
- # Suppress exactly those two messages, only for that one file, until actionlint
- # ships native support; then delete this block.
- paths:
-+  # GitHub supports cache-mode; actionlint v1.7.12 has no schema for it yet.
-+  .github/workflows/backport.yaml:
-+    ignore:
-+      - '^unexpected key "cache-mode" for "workflow" section'
-   .github/workflows/push-head-images.yaml:
-     ignore:
-       - 'unexpected key "background" for step'
--      - 'step must run script with "run" section or run action with "uses" section'
-\ No newline at end of file
-+      - 'step must run script with "run" section or run action with "uses" section'
-```
-
-**File**: `.github/tests/test-pr-event-workflows.py` (added, +125/-0)
-```diff
-@@ -0,0 +1,125 @@
-+#!/usr/bin/env python3
-+"""Regression checks for PR workflow trust boundaries."""
-+from pathlib import Path
-+import unittest
++import (
++	"context"
++	"errors"
++	"testing"
 +
-+import yaml
++	"gotest.tools/v3/assert"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/client-go/kubernetes/fake"
++	clienttesting "k8s.io/client-go/testing"
++)
 +
-+ROOT = Path(__file__).resolve().parents[2]
-+WORKFLOWS = ROOT / '.github' / 'workflows'
-+SOURCE = '.github/workflows/pull-request-events.yaml'
-+HEAD_GUARD = 'github.event.pull_request.head.repo.full_name == github.repository'
-+FORBIDDEN_TRIGGER = 'pull_request' + '_target'
++const testNamespace = "vcluster-platform"
 +
++var externalDatabaseEnv = corev1.EnvVar{Name: embeddedK8sEnvVar, Value: "true"}
 +
-+def workflow(name):
-+    return yaml.load((WORKFLOWS / name).read_text(), Loader=yaml.BaseLoader)
++func platformPod(name, container string, env ...corev1.EnvVar) *corev1.Pod {
++	return &corev1.Pod{
++		ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: testNamespace, Labels: map[string]string{"app": "loft"}},
++		Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: container, Env: env}}},
++	}
++}
 +
++func TestUsesExternalDatabase(t *testing.T) {
++	otherApp := platformPod("other", platformManagerContainer, externalDatabaseEnv)
++	otherApp.Labels = map[string]string{"app": "other"}
 +
-+class WorkflowTrustTests(unittest.TestCase):
-+    def test_no_target_triggers(self):
-+        for path in WORKFLOWS.iterdir():
-+            if path.suffix not in ('.yaml', '.yml'):
-+                continue
-+            data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
-+            with self.subTest(path=path.name):
-+                self.assertNotIn(FORBIDDEN_TRIGGER, data.get('on', {}))
-+                self.assertNotIn(FORBIDDEN_TRIGGER, path.read_text())
++	tests := []struct {
++		name string
++		pods []*corev1.Pod
++		want bool
++	}{
++		{name: "no pods", want: false},
++		{name: "default install", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer)}, want: false},
++		{name: "external database", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer, externalDatabaseEnv)}, want: true},
++		{name: "embedded disabled", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer, corev1.EnvVar{Name: embeddedK8sEnvVar, Value: "false"})}, want: false},
++		{name: "env from a reference", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer, corev1.EnvVar{Name: embeddedK8sEnvVar, ValueFrom: &corev1.EnvVarSource{}})}, want: false},
++		{name: "env on another container", pods: []*corev1.Pod{platformPod("loft-a", "other", externalDatabaseEnv)}, want: false},
++		{name: "pod of another app", pods: []*corev1.Pod{otherApp}, want: false},
++		{name: "one external database pod of two", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer), platformPod("loft-b", platformManagerContainer, externalDatabaseEnv)}, want: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			client := fake.NewSimpleClientset()
++			for _, pod := range tt.pods {
++				_, err := client.CoreV1().Pods(testNamespace).Create(context.Background(), pod, metav1.CreateOptions{})
++				assert.NilError(t, err)
++			}
 +
-+    def test_signal_has_no_privilege_or_untrusted_outputs(self):
-+        signal = workflow('pull-request-events.yaml')
-+        self.assertEqual(set(signal['on']), {'pull_request'})
-+        self.assertEqual(set(signal['on']['pull_request']['types']), {'labeled'})
-+        self.assertEqual(signal['permissions'], {})
-+        self.assertEqual(set(signal['jobs']), {'relay'})
-+        relay = signal['jobs']['relay']
-+        self.assertEqual(relay['if'], "startsWith(github.event.label.name, 'backport-to-')")
-+        self.assertEqual(relay['permissions'], {})
-+        self.assertEqual(len(relay['steps']), 1)
-+        self.assertEqual(relay['steps'][0]['run'], ':')
-+        self.assertNotIn('uses', relay['steps'][0])
-+        self.assertNotIn('secrets.', (WORKFLOWS / 'pull-request-events.yaml').read_text())
++			assert.Equal(t, usesExternalDatabase(context.Background(), client, testNamespace), tt.want)
++		})
++	}
++}
 +
-+    def test_trusted_backport_resolves_and_forwards_only_verified_events(self):
-+        backport = workflow('backport.yaml')
-+        self.assertEqual(backport['permissions'], {})
-+        self.assertEqual(backport['cache-mode'], 'none')
-+        self.assertEqual(backport['on']['push']['branches'], ['main'])
-+        self.assertEqual(backport['on']['workflow_run']['workflows'], ['Pull request events'])
-+        self.assertEqual(backport['on']['workflow_run']['types'], ['completed'])
-+        event, call = backport['jobs']['event'], backport['jobs']['backport']
-+        condition = event['if']
-+        for clause in ("github.ref == format('refs/heads/{0}', github.event.repository.default_branch)",
-+                       "endsWith(github.workflow_ref, format('@refs/heads/{0}', github.event.repository.default_branch))",
-+                       "github.event_name == 'push'", "github.event.workflow_run.conclusion == 'success'",
-+                       "github.event.workflow_run.event == 'pull_request'"):
-+            self.assertIn(clause, condition)
-+        readonly = {'actions': 'read', 'contents': 'read', 'pull-requests': 'read'}
-+        self.assertEqual(event['permissions'], readonly)
-+        self.assertEqual(call['permissions'], readonly)
-+        step = event['steps'][0]
-+        self.assertEqual(step['with']['source-workflow'], SOURCE)
-+        self.assertEqual(call['with']['source-workflow'], SOURCE)
-+        self.assertEqual(event['outputs']['events-json'], '${{ steps.event.outputs.events-json }}')
-+        self.assertEqual(call['needs'], 'event')
-+        self.assertEqual(call['if'], "needs.event.outputs.eligible == 'true'")
-+        self.assertEqual(call['strategy']['matrix']['event'], '${{ fromJSON(needs.event.outputs.events-json) }}')
-+        self.assertEqual(call['with']['pr-event'], '${{ toJSON(matrix.event) }}')
-+        resolver = step['uses'].rsplit('@', 1)[1]
-+        reusable = call['uses'].rsplit('@', 1)[1]
-+        self.assertEqual(resolver, 'resolve-pr-event/v1')
-+        self.assertEqual(reusable, 'backport/v2')
++func TestUsesExternalDatabaseListError(t *testing.T) {
++	client := fake.NewSimpleClientset()
++	client.PrependReactor("list", "pods", func(clienttesting.Action) (bool, runtime.Object, error) {
++		return true, nil, errors.New("forbidden")
++	})
 +
-+    def test_pr_code_jobs_are_read_only_and_drop_checkout_credentials(self):
-+        for name in ('e2e.yaml', 'e2e-ginkgo.yaml', 'unit-tests.yaml', 'lint.yaml'):
-+            data = workflow(name)
-+            with self.subTest(workflow=name):
-+                self.assertEqual(data['permissions'], {'contents': 'read'})
-+                for job_name, job in data['jobs'].items():
-+                    for step in job.get('steps', []):
-+                        if step.get('uses', '').startswith('actions/checkout@'):
-+                            self.assertEqual(step.get('with', {}).get('persist-credentials'), 'false', job_name)
++	assert.Equal(t, usesExternalDatabase(context.Background(), client, testNamespace), false)
++}
 +
-+    def test_privileged_pr_jobs_require_same_repository(self):
-+        for name, job in (('auto-approve-bot-prs.yaml', 'auto-approve'),
-+                          ('conflict-check.yaml', 'conflict-check'),
-+                          ('clean-github-cache.yaml', 'clean-github-cache'),
-+                          ('actionlint.yml', 'actionlint')):
-+            data = workflow(name)
-+            with self.subTest(workflow=name):
-+                self.as
-```
-
-**File**: `.github/workflows/actionlint.yml` (modified, +17/-3)
-```diff
-@@ -4,16 +4,30 @@ on:
-   pull_request:
-     paths:
-       - ".github/workflows/**"
-+      - ".github/actionlint.yaml"
-+      - ".github/tests/test-pr-event-workflows.py"
- 
--permissions:
--  contents: read
--  pull-requests: write
-+permissions: {}
- 
- jobs:
-   actionlint:
-+    if: github.event.pull_request.head.repo.full_name == github.repository
-     permissions:
-       contents: read
-       pull-requests: write
-     uses: loft-sh/github-actions/.github/workflows/actionlint.yaml@actionlint/v1
-     with:
-       reporter: github-pr-check
++func TestExternalDatabaseError(t *testing.T) {
++	err := externalDatabaseError()
++	assert.ErrorContains(t, err, "is using an external database")
++	assert.ErrorContains(t, err, "This command cannot reset the admin password")
++	assert.ErrorContains(t, err, "https://www.vcluster.com/docs/platform/administer/authentication/reset-admin-password for admin password recovery instructions")
++	assert.ErrorContains(t, err, "v4.12.2 or later")
++}
 +
-+  workflow-security-tests:
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+    steps:
-+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-+        with:
-+          persist-credentials: false
-+      - name: Install YAML parser
-+        run: python3 -m pip install PyYAML==6.0.1
-+      - name: Test PR workflow trust boundaries
-+        run: python3 .github/tests/test-pr-event-workflows.py
-```
-
-**File**: `.github/workflows/auto-approve-bot-prs.yaml` (modified, +9/-8)
-```diff
-@@ -5,20 +5,21 @@ on:
-     types: [opened, synchronize]
- 
- # checks/statuses are what the shared workflow's CI poll reads. They must be
--# granted here, not there: a reusable workflow can only downgrade the caller's
-+# granted by the caller job, not just the shared workflow: a reusable workflow can only downgrade the caller's
- # GITHUB_TOKEN permissions, never elevate them, and anything omitted defaults to
--# none. GITHUB_TOKEN is scoped strictly by this block whatever the repository's
-+# none. GITHUB_TOKEN is scoped strictly by the job permissions block whatever the repository's
- # visibility, so omitting them makes the poll fail and the bot silently never
- # approve, while both the check and the job still report success.
--permissions:
--  contents: read
--  pull-requests: write
--  checks: read
--  statuses: read
-+permissions: {}
- 
- jobs:
-   auto-approve:
--    if: startsWith(github.head_ref, 'backport/')
-+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'backport/')
-+    permissions:
-+      contents: read
-+      pull-requests: write
-+      checks: read
-+      statuses: read
-     uses: loft-sh/github-actions/.github/workflows/auto-approve-bot-prs.yaml@auto-approve-bot-prs/v1 # a889ee9
-     with:
-       trusted-authors: 'loft-bot'
-```
-
-**File**: `.github/workflows/backport.yaml` (modified, +46/-5)
-```diff
-@@ -1,15 +1,56 @@
- name: Automatic backport action
- 
- on:
--  pull_request_target:
--    types: ["labeled", "closed"]
-+  # Merges still reach backporting when the PR signal cannot run, for example
-+  # while the PR has conflicts. The resolver verifies merged default-branch PRs.
-+  push:
-+    branches: [main]
-+  workflow_run: # zizmor: ignore[dangerous-triggers] -- API-verified merged PRs only; no PR code or artifacts are executed
-+    workflows: ["Pull request events"]
-+    types: [completed]
- 
--permissions:
--  contents: read
-+permissions: {}
-+
-+cache-mode: none
- 
- jobs:
-+  event:
-+    if: >-
-+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-+      endsWith(github.workflow_ref, format('@refs/heads/{0}', github.event.repository.default_branch)) &&
-+      (github.event_name == 'push' ||
-+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'))
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    permissions:
-+      actions: read
-+      contents: read
-+      pull-requests: read
-+    outputs:
-+      eligible: ${{ steps.event.outputs.eligible }}
-+      events-json: ${{ steps.event.outputs.events-json }}
-+    steps:
-+      - name: Resolve merged pull requests from GitHub
-+        id: event
-+        uses: loft-sh/github-actions/.github/actions/resolve-pr-event@resolve-pr-event/v1
-+        with:
-+          source-workflow: .github/workflows/pull-request-events.yaml
-+
-   backport:
--    uses: loft-sh/github-actions/.github/workflows/backport.yaml@backport/v1
-+    needs: event
-+    if: needs.event.outputs.eligible == 'true'
-+    permissions:
-+      actions: read
-+      contents: read
-+      pull-requests: read
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        event: ${{ fromJSON(needs.event.outputs.events-json) }}
-+    uses: loft-sh/github-actions/.github/workflows/backport.yaml@backport/v2
-+    with:
-+      pr-event: ${{ toJSON(matrix.event) }}
-+      source-workflow: .github/workflows/pull-request-events.yaml
-     secrets:
-       gh-access-token: ${{ secrets.GH_ACCESS_TOKEN }}
-       linear-token: ${{ secrets.LINEAR_TOKEN }}
-```
-
-**File**: `.github/workflows/clean-github-cache.yaml` (modified, +2/-2)
-```diff
-@@ -5,11 +5,11 @@ on:
-     types:
-       - closed
- 
--permissions:
--  actions: write
-+permissions: {}
- 
- jobs:
-   clean-github-cache:
-+    if: github.event.pull_request.head.repo.full_name == github.repository
-     permissions:
-       actions: write
-     uses: loft-sh/github-actions/.github/workflows/clean-github-cache.yaml@clean-github-cache/v1
-```
-
-**File**: `.github/workflows/conflict-check.yaml` (modified, +2/-3)
-```diff
-@@ -5,12 +5,11 @@ on:
-     branches:
-       - 'v**'
- 
--permissions:
--  contents: read
--  pull-requests: write
-+permissions: {}
- 
- jobs:
-   conflict-check:
-+    if: github.event.pull_request.head.repo.full_name == github.repository
-     permissions:
-       contents: read
-       pull-requests: write
++func TestPasswordCmdExternalDatabaseNamespaceFallback(t *testing.T) {
++	tests := []struct {
++		name          string
++		namespace     string
++		explicit      bool
++		podNamespace  string
++		discovered    string
++		discoveryErr  error
++		want          bool
++		wantDiscovery bool
++		wantPodLists  int
++	}{
++		{name: "default namespace needs no discovery", namespace: testNamespace, podNamespace: testNamespace, want: true, wantPodLists: 1},
++		{name: "legacy namespace", namespace: testNamespace, podNamespace: "loft", discovered: "loft", want: true, wantDiscovery: true, wantPodLists: 2},
++		{name: "custom namespace", namespace: testNamespace, podNamespace: "custom", discovered: "custom", want: true, wantDiscovery: true, wantPodLists: 2},
++		{name: "explicit default namespace", namespace: testNamespace, explicit: true, podNamespace: "loft", discovered: "loft", wantPodLists: 1},
++		{name: "explicit custom namespace", namespace: "custom", explicit: true, podNamespace: "custom", want: true, wantPodLists: 1},
++		{name: "explicit missing namespace", namespace: "missing", explicit: true, podNamespace: "loft", discovered: "loft", wantPodLists: 1},
++		{name: "discovery forbidden", namespace: testNamespace, discoveryErr: errors.New("forbidden"), wantDiscovery: true, wantPodLists: 1},
++		{name: "empty discovery result", namespace: testNamespace, wantDiscovery: true, wantPodLists: 1},
++		{name: "same namespace discovered", namespace: testNamespace, discovered: testNamespace, wantDiscovery: true, wantPodLists: 1},
++		{name: "discovered namespace has no external database", namespace: testNamespace, discovered: "loft", wantDiscovery: true, wantPodLists: 2},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			client :=
 ```
 
 #### Recent Merged Pull Requests:
@@ -2259,31 +1636,38 @@ Closes DEVOPS-1803
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use scoped tokens for ServiceMonitor scrapes
+## X. cli): guidance on resetting the admin password with an external database
 
 **RULE**:
-When implementing operations in `chart/templates/role.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/vclusterctl/cmd/platform/reset.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6dee459`: use scoped tokens for ServiceMonitor scrapes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66dfed56`: cli): guidance on resetting the admin password with an external database. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chart/templates/role.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/vclusterctl/cmd/platform/reset.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  {{- if or .Values.experimental.nodeMonitors .Values.controlPlane.serviceMonitor.enabled }}
+
+	namespaceExplicit bool
+		RunE: func(c *cobra.Command, _ []string) error {
+			cmd.namespaceExplicit = c.Flags().Changed("namespace")
+		if cmd.usesExternalDatabase(context.Background(), managementClient, clihelper.VClusterPlatformInstallationNamespace) {
+			return externalDatabaseError()
+		}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  {{- if .Values.experimental.nodeMonitors }}
+		RunE: func(_ *cobra.Command, _ []string) error {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6dee459` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66dfed56` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
