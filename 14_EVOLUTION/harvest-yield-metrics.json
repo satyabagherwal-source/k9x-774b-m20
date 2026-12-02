@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:38:21.664Z",
-  "total_cycles_completed": 14641,
-  "total_learnings_persisted": 14641,
-  "total_rules_promoted": 12824,
+  "last_updated": "2026-12-02T20:48:23.027Z",
+  "total_cycles_completed": 14643,
+  "total_learnings_persisted": 14643,
+  "total_rules_promoted": 12826,
   "history": [
-    {
-      "timestamp": "2026-12-02T04:33:32.145Z",
-      "repository": "autotrust/GEV-26B-Decide",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T04:33:35.308Z",
-      "repository": "topgrade-rs/topgrade",
-      "learningId": "learn-github-topgrade-rs-topgrade",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T04:43:25.184Z",
       "repository": "google/embeddinggemma-2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T20:38:21.664Z",
       "repository": "apple/foundationdb",
       "learningId": "learn-github-apple-foundationdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T20:48:17.221Z",
+      "repository": "ShiftHackZ/SDAI-KMP",
+      "learningId": "learn-github-shifthackz-sdai-kmp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T20:48:23.027Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

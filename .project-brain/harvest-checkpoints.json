@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T20:38:21.669Z",
+  "last_updated": "2026-12-02T20:48:23.031Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
-      "verified_at": "2026-12-02T00:16:25.518Z",
+      "content_hash": "5c51e372fc4fd7a1d1e2b91760d72cb60281872ea85aa5de0877d3e93db0ebdc",
+      "verified_at": "2026-12-02T20:48:23.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:16:25.518Z"
+      "last_updated": "2026-12-02T20:48:23.030Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -18306,14 +18306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shifthackz-sdai-kmp",
-      "content_hash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
-      "verified_at": "2026-11-28T20:14:32.248Z",
+      "content_hash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
+      "verified_at": "2026-12-02T20:48:17.224Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:14:32.248Z"
+      "last_updated": "2026-12-02T20:48:17.224Z"
     },
     "qybaihe/bla": {
       "repository": "qybaihe/bla",

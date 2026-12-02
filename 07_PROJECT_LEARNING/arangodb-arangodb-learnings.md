@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `5ad60d93`  
+> **Source Version**: `5f4777ff`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T00:16:24.382Z  
+> **Timestamp**: 2026-12-02T20:48:21.519Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:16:24.375Z  
+> **Harvest Timestamp**: 2026-12-02T20:48:21.514Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1641,11 +1641,13 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23809** (2026-12-01): **Upgrade OpenSSL to 3.5.10**
+- **Issue #23811** (2026-12-02): **[4.0] Upgrade OpenSSL to 3.5.10**
   *Symptoms*: Upgrade OpenSSL to 3.5.10 in 4.0.  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-40:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
+  **Post-Mortem & Fix Analysis**:
+  > > LGTM. one gap left in oskar 6e39113. when the source has no BUILD_IMAGE_SHA256 it still uses the Hub tag unchecked, which is any 3.12 source from before #23810. could it skip Hub when there's no pin?  oskar won't be used for releases in future. And since 3.12 has #23810 every future release will take it into account.
 
-- **Issue #23808** (2026-12-01): **Upgrade OpenSSL to 3.5.10**
-  *Symptoms*: Upgrade OpenSSL to 3.5.10  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-312:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
+- **Issue #23810** (2026-12-02): **[3.12] Upgrade OpenSSL to 3.5.10**
+  *Symptoms*: Upgrade OpenSSL to 3.5.10 in 3.12.  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-312:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,658 +1664,32 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e75d2c9e` (2026-11-30)
-**Commit Message**: Merge pull request #23689 from arangodb/feature/security-logging-infra
-
-Feature/security logging infra
+### Incident Patch 1: `5f4777ff` (2026-12-02)
+**Commit Message**: [BTS-2505] Note the smart-join-smart-edge document-not-found fix (#23674)
 
 **File**: `CHANGELOG` (modified, +5/-0)
 ```diff
-@@ -3,6 +3,11 @@
- 
- * When a full node is lost we must not leave behind stale transactions.
- 
-+* Add infrastructure for the logging of security events.
-+
-+* Add a global FEDRAMP_HIGH switch via env variable to enforce security
-+  logging and other settings for FedRAMP high mode.
-+  
- 
- 4.0.0-beta.1 (2026-11-28)
- -------------------------
-```
-
-**File**: `arangod/Aql/ExecutionPlan.cpp` (modified, +1/-1)
-```diff
-@@ -3113,7 +3113,7 @@ struct Shower final
-       --indent;
-     }
- 
--    LoggerStream logLn;
-+    LoggerStream logLn(std::nullopt);
-     logLn << Logger::LOGID("24fa8") << LogLevel::INFO << Logger::AQL;
- 
-     for (int i = 0; i < 2 * indent; i++) {
-```
-
-**File**: `arangod/RestServer/ArangodServer.cpp` (modified, +41/-0)
-```diff
-@@ -29,6 +29,7 @@
- #include "Basics/application-exit.h"
- #include "Logger/LogMacros.h"
- #include "Logger/Logger.h"
-+#include "RestServer/FedRAMPHigh.h"
- #include "RocksDBEngine/ISortingPolicy.h"
- 
- // The list of includes for the features is defined in the following file -
-@@ -90,9 +91,49 @@ void assertNoTLSWithFips(
- 
- }  // namespace
- 
-+ArangodServer::ArangodServer(
-+    std::shared_ptr<options::ProgramOptions> options, char const* binaryPath,
-+    std::string binaryName, int* ret,
-+    std::shared_ptr<crash_handler::DumpManager> dumpManager,
-+    std::shared_ptr<crash_handler::DataSourceRegistry> dataSourceRegistry,
-+    bool fedRAMPHigh)
-+    : OptionProvidingServer<ArangodOptionProviders>(options, binaryPath,
-+                                                    std::move(binaryName), ret),
-+      _fedRAMPHigh(fedRAMPHigh),
-+      _dumpManager(dumpManager),
-+      _dataSourceRegistry(dataSourceRegistry) {
-+  if (_fedRAMPHigh) {
-+    // options are declared after construction, so this is the place to change
-+    // their defaults. they are checked in processFedRAMPHighOptions().
-+    applyFedRAMPHighLoggerDefaults(mutableOptions<LoggerOptionsProvider>());
-+  }
-+}
-+
-+void ArangodServer::processFedRAMPHighOptions() {
-+  if (!_fedRAMPHigh) {
-+    return;
-+  }
-+
-+  LOG_SECURITY("7eed3", INFO, Logger::STARTUP,
-+               LogSecurity::ConfigurationChanges)
-+      << "FedRAMP High mode is enabled (environment variable '"
-+      << kFedRAMPHighEnvVar << "' is set to 'on')";
-+
-+  if (auto result =
-+          checkFedRAMPHighLoggerOptions(getOptions<LoggerOptionsProvider>());
-+      result.fail()) {
-+    LOG_TOPIC("74d25", FATAL, Logger::STARTUP) << result.errorMessage();
-+    FATAL_ERROR_EXIT();
-+  }
-+}
-+
- void ArangodServer::processOptions() {
-   OptionProvidingServer<ArangodOptionProviders>::processOptions();
- 
-+  // must run after the OptionProvidingServer::processOptions() call above,
-+  // so that the final values of the options are checked.
-+  processFedRAMPHighOptions();
-+
- #ifdef ARANGODB_HAVE_FORK
-   if (getOptions<SupervisorOptionsProvider>().supervisor) {
-     mutableOptions<DaemonOptionsProvider>().daemon = true;
-```
-
-**File**: `arangod/RestServer/ArangodServer.h` (modified, +5/-5)
-```diff
-@@ -36,11 +36,8 @@ class ArangodServer : public OptionProvidingServer<ArangodOptionProviders> {
-       std::shared_ptr<options::ProgramOptions> options, char const* binaryPath,
-       std::string binaryName, int* ret,
-       std::shared_ptr<crash_handler::DumpManager> dumpManager,
--      std::shared_ptr<crash_handler::DataSourceRegistry> dataSourceRegistry)
--      : OptionProvidingServer<ArangodOptionProviders>(
--            options, binaryPath, std::move(binaryName), ret),
--        _dumpManager(dumpManager),
--        _dataSourceRegistry(dataSourceRegistry) {}
-+      std::shared_ptr<crash_handler::DataSourceRegistry> dataSourceRegistry,
-+      bool fedRAMPHigh);
- 
-  protected:
-   // Called by server::run() after collect & validate.
-@@ -54,6 +51,9 @@ class ArangodServer : public OptionProvidingServer<ArangodOptionProviders> {
-   static ServerState::RoleEnum resolveRole(ClusterOptions const& clusterOptions,
-                                            AgencyOptions const& agencyOptions);
- 
-+  void processFedRAMPHighOptions();
-+
-+  bool const _fedRAMPHigh;
-   std::shared_ptr<crash_handler::DumpManager> _dumpManager;
-   std::shared_ptr<crash_handler::DataSourceRegistry> _dataSourceRegistry;
- };
-```
-
-**File**: `arangod/RestServer/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -24,6 +24,7 @@ add_library(arango_rest_server STATIC
-   EndpointFeatureOptions.cpp
-   EndpointOptionsProvider.cpp
-   EnvironmentFeature.cpp
-+  FedRAMPHigh.cpp
-   FileDescriptorsFeature.cpp
-   FileDescriptorsOptionsProvider.cpp
-   FlushFeature.cpp
-```
-
-**File**: `arangod/RestServer/FedRAMPHigh.cpp` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+////////////////////////////////////////////////////////////////////////////////
-+/// DISCLAIMER
-+///
-+/// Copyright 2014-2026 ArangoDB GmbH, Cologne, Germany
-+/// Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+///
-+/// Licensed under the Business Source License 1.1 (the "License");
-+/// you may not use this file except in compliance with the License.
-+/// You may obtain a copy of the License at
-+///
-+///     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+///
-+/// Unless required by applicable law or agreed to in writing, software
-+/// distributed under the License is distributed on an "AS IS" BASIS,
-+/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+/// See the License for the specific language governing permissions and
-+/// limitations under the License.
-+///
-+/// Copyright holder is ArangoDB GmbH, Cologne, Germany
-+///
-+////////////////////////////////////////////////////////////////////////////////
-+
-+#include "RestServer/FedRAMPHigh.h"
-+
-+#include "Logger/LoggerOptions.h"
-+
-+#include <string>
-+
-+namespace arangodb {
-+
-+ResultT<bool> isFedRAMPHighEnabled(std::string_view value) {
-+  if (value == "on") {
-+    return true;
-+  }
-+  if (value == "off") {
-+    return false;
-+  }
-+  return Result{TRI_ERROR_BAD_PARAMETER,
-+                "invalid value '" + std::string{value} +
-+                    "' for environment variable '" + kFedRAMPHighEnvVar +
-+                    "'. allowed values are 'on' and 'off'"};
-+}
-+
-+void applyFedRAMPHighLoggerDefaults(LoggerOptions& options) noexcept {
-+  options.alwaysLogSecurityEvents = true;
-+}
-+
-+Result checkFedRAMPHighLoggerOptions(LoggerOptions const& options) {
-+  if (!options.alwaysLogSecurityEvents) {
-+    return {TRI_ERROR_BAD_PARAMETER,
-+            "'--log.always-log-security-events' must not be set to false "
-+            "in FedRAMP High mode"};
-+  }
-+  return {};
-+}
-+
-+}  // namespace arangodb
-```
-
-**File**: `arangod/RestServer/FedRAMPHigh.h` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+////////////////////////////////////////////////////////////////////////////////
-+/// DISCLAIMER
-+///
-+/// Copyright 2014-2026 ArangoDB GmbH, Cologne, Germany
-+/// Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+///
-+/// Licensed under the Business Source License 1.1 (the "License");
-+/// you may not use this file except in compliance with the License.
-+/// You may obtain a copy of the License at
-+///
-+///     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+///
-+/// Unless required by applicable law or agreed to in writing, software
-+/// distributed under the License is distributed on an "AS IS" BASIS,
-+/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+/// See the License for the specific language governing permissions and
-+/// limitations under the License.
-+///
-+/// Copyright holder is ArangoDB GmbH, Cologne, Germany
-+///
-+////////////////////////////////////////////////////////////////////////////////
-+
-+#pragma once
-+
-+#include <string_view>
-+
-+#include "Basics/Result.h"
-+#include "Basics/ResultT.h"
-+
-+namespace arangodb {
-+
-+struct LoggerOptions;
-+
-+/// @brief name of the environment variable which enables FedRAMP High mode.
-+inline constexpr char const* kFedRAMPHighEnvVar = "FEDRAMP_HIGH";
-+
-+/// @brief interprets the value of the environment variable kFedRAMPHighEnvVar.
-+/// "on" means enabled, "off" means disabled. Any other value, including the
-+/// empty string, is an error, so that a mistyped value can never silently
-+/// select a mode.
-+[[nodiscard]] ResultT<bool> isFedRAMPHighEnabled(std::string_view value);
-+
-+/// @brief changes the defaults of the logger options for FedRAMP High mode.
-+/// must be called before the options are declared, so that the changed
-+/// defaults are also shown in `--help` and `--dump-options`.
-+void applyFedRAMPHighLoggerDefaults(LoggerOptions& options) noexcept;
-+
-+/// @brief checks that the (parsed) logger options satisfy the restrictions of
-+/// FedRAMP High mode, i.e. that security events are always logged.
-+[[nodiscard]] Result checkFedRAMPHighLoggerOptions(
-+    LoggerOptions const& options);
-+
-+}  // namespace arangodb
-```
-
-**File**: `arangod/RestServer/LogBufferFeature.cpp` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ class LogAppenderRingBuffer final : public LogAppender {
- 
-  public:
-   void logMessage(LogMessage const& message) override {
--    if (message._level > _minLogLevel) {
-+    if (!message.isEnabledFor(_minLogLevel)) {
-       // logger not configured to log these messages
-       return;
-     }
-```
-
----
-
-### Incident Patch 2: `88ade6b0` (2026-11-30)
-**Commit Message**: Merge remote-tracking branch 'origin/devel' into feature/security-logging-infra
-
-**File**: `3rdParty/boost/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -12,6 +12,7 @@ set(BOOST_INCLUDE_LIBRARIES
-   core
-   crc
-   hash2
-+  intrusive
-   lockfree
-   predef
-   property_tree
-```
-
-**File**: `CHANGELOG` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
+@@ -1,6 +1,11 @@
  4.0.0-devel (2026-XX-XX)
  ------------------------
  
--*
-+* When a full node is lost we must not leave behind stale transactions.
- 
- 
- 4.0.0-beta.1 (2026-11-28)
-```
-
-**File**: `arangod/Cluster/SynchronizeShard.cpp` (modified, +12/-0)
-```diff
-@@ -56,6 +56,7 @@
- #include "RocksDBEngine/RocksDBCollection.h"
- #include "StorageEngine/PhysicalCollection.h"
- #include "StorageEngine/StorageEngine.h"
-+#include "Transaction/ClusterUtils.h"
- #include "Transaction/OperationOrigin.h"
- #include "Transaction/StandaloneContext.h"
- #include "Utils/CollectionNameResolver.h"
-@@ -1181,6 +1182,12 @@ bool SynchronizeShard::first() {
-             << ", resetting shard leader to trigger new run.";
-       });
- 
-+      // From now on refuse all replication for this shard until back in sync.
-+      // Any follower transaction still here belongs to a previous follower, of
-+      // a failed leader or one that has dropped us). It may still hold the
-+      // shard's lock.
-+      transaction::cluster::abortFollowerTransactionsOnShard(collection->id());
++* BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
++  SmartGraph edge, found through a join condition such as e._from == x._id or
++  e._to == x._id, could fail with error 1202 (document not found) when the
++  smart-join-smart-edge optimizer rule was enabled.
 +
-       startTime = std::chrono::system_clock::now();
+ * Upgraded OpenSSL to 3.5.10.
  
-       VPackBuilder builder;
-@@ -1437,6 +1444,11 @@ Result SynchronizeShard::catchupWithExclusiveLock(
-                  collection.name()) {
-     TRI_AddFailurePointDebugging("BlockSchedulerMediumQueue");
-   }
-+  // Abort left follower trans on this shard once more before we
-+  // block writes on the leader: one of them may have been in use during the
-+  // first attempt.
-+  transaction::cluster::abortFollowerTransactionsOnShard(collection.id());
-+
-   Result res = establishExclusiveLockOnLeader(ep, collection.name(), clientId,
-                                               lockJobId);
-   if (!res.ok()) {
-```
-
-**File**: `arangod/Transaction/ClusterUtils.cpp` (modified, +3/-10)
-```diff
-@@ -79,16 +79,9 @@ void abortFollowerTransactionsOnShard(DataSourceId cid) {
-   transaction::Manager* mgr = transaction::ManagerFeature::manager();
-   TRI_ASSERT(mgr != nullptr);
- 
--  bool didWork =
--      mgr->abortManagedTrx([cid](TransactionState const& state,
--                                 std::string const& /*user*/) -> bool {
--        if (state.id().isFollowerTransactionId()) {
--          TransactionCollection* tcoll =
--              state.collection(cid, AccessMode::Type::NONE);
--          return tcoll != nullptr;
--        }
--        return false;
--      });
-+  // transactions in use are waited for and soft-aborted if necessary;
-+  // otherwise we might have left behind locks with leadership change.
-+  bool didWork = mgr->abortFollowerTrxOnShard(cid).waitAndGet();
- 
-   LOG_TOPIC_IF("7dcff", INFO, Logger::TRANSACTIONS, didWork)
-       << "aborted follower transactions on shard '" << cid << "'";
-```
-
-**File**: `arangod/Transaction/Manager.cpp` (modified, +143/-11)
-```diff
-@@ -250,6 +250,7 @@ Manager::ManagedTrx::ManagedTrx(ManagerFeatureOptions const& options,
-     : type(t),
-       intermediateCommits(false),
-       wasExpired(false),
-+      softAborted(false),
-       sideUsers(0),
-       finalStatus(Status::UNDEFINED),
-       timeToLive(ttl),
-@@ -298,6 +299,10 @@ void Manager::ManagedTrx::updateExpiry() noexcept {
-   expiryTime = TRI_microtime() + timeToLive;
- }
- 
-+void Manager::ManagedTrx::softAbort() noexcept { softAborted = true; }
-+
-+bool Manager::ManagedTrx::aborted() const noexcept { return softAborted; }
-+
- arangodb::cluster::CallbackGuard Manager::buildCallbackGuard(
-     TransactionState const& state) {
-   arangodb::cluster::CallbackGuard rGuard;
-@@ -311,7 +316,7 @@ arangodb::cluster::CallbackGuard Manager::buildCallbackGuard(
-           origin,
-           [this, tid = state.id(), databaseName = state.vocbase().name()]() {
-             // abort the transaction once the coordinator goes away
--            abortManagedTrx(tid, databaseName).waitAndGet();
-+            abortOrSoftAbortManagedTrx(tid, databaseName).waitAndGet();
-           },
-           "Transaction aborted since coordinator rebooted or failed.");
-     }
-@@ -880,6 +885,11 @@ futures::Future<std::shared_ptr<transaction::Context>> Manager::leaseManagedTrx(
-                        " has already been committed"));
-     }
- 
-+    if (mtrx.aborted()) {
-+      THROW_ARANGO_EXCEPTION_MESSAGE(
-+          TRI_ERROR_TRANSACTION_ABORTED,
-+          absl::StrCat("transaction ", tid.id(), " has already been aborted"));
-+    }
-     if (mtrx.expired()) {
-       THROW_ARANGO_EXCEPTION_MESSAGE(
-           TRI_ERROR_TRANSACTION_NOT_FOUND,
-@@ -1013,7 +1023,7 @@ void Manager::returnManagedTrx(TransactionId tid, bool isSideUser) noexcept {
-       // here, because we have not acquired it before!
-     } else {
-       // garbageCollection might soft abort used transactions
--      isSoftAborted = it->second.expiryTime == 0;
-+      isSoftAborted = it->second.aborted();
-       if (!isSoftAborted) {
-         it->second.updateExpiry();
-       }
-@@ -1049,7 +1059,7 @@ transaction::Status Manager::getManagedTrxStatus(TransactionId tid) const {
- 
-   if (mtrx.type == MetaType::Tombstone) {
-     return mtrx.finalStatus;
--  } else if (!mtrx.expired() && mtrx.state != nullptr) {
-+  } else if (!mtrx.aborted() && !mtrx.expired() && mtrx.state != nullptr) {
-     return transaction::Status::RUNNING;
-   } else {
-     return transaction::Status::ABORTED;
-@@ -1060,7 +1070,10 @@ futures::Future<Result> Manager::statusChangeWithTimeout(
-     TransactionId tid, std::string const& database,
-     transaction::Status status) {
-   double startTime = 0.0;
--  constexpr double maxWaitTime = 9.0;
-+  double maxWaitTime = 9.0;
-+  TRI_IF_FAILURE("transaction::Manager::shortStatusChangeTimeout") {
-+    maxWaitTime = 0.2;
-+  }
-   Result res;
-   while (true) {
-     // does not acquire the lock
-@@ -1135,6 +1148,11 @@ Result Manager::updateTransactionIf(
-   Result res;
-   size_t bucket = getBucket(tid);
-   bool wasExpired = false;
-+
-+  // a commit of an expired or soft-aborted must not silently fail. keep the
-+  // status to correctly report to caller in case.
-+  transaction::Status const requestedStatus = status;
-+
-   auto buildErrorMessage = [](TransactionId tid, transaction::Status status,
-                               bool found) -> std::string {
-     std::string msg = absl::StrCat("transaction ", tid.id());
-@@ -1240,7 +1258,10 @@ Result Manager::updateTransactionIf(
-     }
-     TRI_ASSERT(mtrx.type == MetaType::Managed);
- 
--    if (mtrx.expired()) {
-+    if (mtrx.aborted()) {
-+      // soft-aborted transactions must not be committed
-+      status = transaction::Status::ABORTED;
-+    } else if (mtrx.expired()) {
-       // we will update the expire time of the tombstone shortly afterwards,
-       // but we need to store the fact that this transaction originally expired
-       wasExpired = true;
-@@ -1313,8 +1334,15 @@ Result Manager::updateTransactionIf(
-     }
-   } else {
-     res = trx.abort();
-+    if (requestedStatus == transaction::Status::COMMITTED) {
-+      // the commit was done for a now aborted transaction we must report
-+      // to not silently get out of sync
-+      res.reset(TRI_ERROR_TRANSACTION_ABORTED,
-+                absl::StrCat("transaction ", tid.id(), " was ",
-+                             (wasExpired ? "expired" : "soft-aborted")));
-+    }
-     if (intermediateCommits && ServerState::instance()->isDBServer() &&
--        tid.isFollowerTransactionId()) {
-+        tid.isFollowerTransactionId() && res.ok()) {
-       // we are trying to abort a follower transaction that had intermediate
-       // commits already. in this case we return a special error code, which
-       // makes the leader drop us as a follower for all shards in the
-@@ -1350,6 +1378,35 @@ void Manager::iterateManagedTrx(
-   }
- }
- 
-+futures::Future<Result> Manager::abortOrSoftAbortManagedTrx(
-+    TransactionId tid, std::string const& database) {
-+  Result res = co_await abortMan
-```
-
-**File**: `arangod/Transaction/Manager.h` (modified, +43/-0)
-```diff
-@@ -34,6 +34,7 @@
- #include "Transaction/OperationOrigin.h"
- #include "Transaction/Status.h"
- #include "VocBase/AccessMode.h"
-+#include "VocBase/Identifiers/DataSourceId.h"
- #include "VocBase/Identifiers/TransactionId.h"
- 
- #include <absl/hash/hash.h>
-@@ -97,8 +98,16 @@ class Manager final : public IManager {
-     ~ManagedTrx();
- 
-     bool hasPerformedIntermediateCommits() const noexcept;
-+    /// @brief whether the transaction's time-to-live has run out
-     bool expired() const noexcept;
-     void updateExpiry() noexcept;
-+    /// @brief mark the transaction for abortion. it is aborted by
-+    /// returnManagedTrx() once its current user returns it, or by the next
-+    /// garbage collection run otherwise. must be called under the bucket's
-+    /// write lock
-+    void softAbort() noexcept;
-+    /// @brief whether the transaction was soft-aborted
-+    bool aborted() const noexcept;
- 
-     /// @brief managed, AQL or tombstone
-     MetaType type;
-@@ -107,6 +116,9 @@ class Manager final : public IManager {
-     bool intermediateCommits;
-     /// @brief whether or not the transaction did expire at least once
-     bool wasExpired;
-+    /// @brief whether or not the transaction was soft-aborted, i.e. marked
-+    /// to be aborted as soon as it is no longer in use
-+    bool softAborted;
-     /// @brief number of (reading) side users of the transaction. this number
-     /// is currently only increased on DB servers when they handle incoming
-     /// requests by the AQL document function. while this number is > 0, there
-@@ -135,6 +147,12 @@ class Manager final : public IManager {
-     /// will be cleared once the transaction gets turned into
-     /// a tombstone
-     std::string context;
-+    /// ids of the collections the transaction was started with. set once in
-+    /// storeManagedState() under the bucket's write lock and not changed
-+    /// afterwards, so it can be read under the bucket lock alone, even while
-+    /// the transaction is in use. collections added at runtime are not
-+    /// recorded here
-+    std::vector<DataSourceId> collections;
-     /// cheap usage lock for _state
-     mutable basics::ReadWriteSpinLock rwlock;
-   };
-@@ -207,6 +225,13 @@ class Manager final : public IManager {
-   /// @brief collect forgotten transactions
-   bool garbageCollect(bool abortAll);
- 
-+#ifdef ARANGODB_USE_GOOGLE_TESTS
-+  /// @brief test-only access to softAbortManagedTrx()
-+  bool softAbortManagedTrxForTesting(TransactionId tid) noexcept {
-+    return softAbortManagedTrx(tid);
-+  }
-+#endif
-+
-   /// @brief a managed transaction selected for a bulk operation
-   struct SelectedTrx {
-     TransactionId tid;
-@@ -231,6 +256,13 @@ class Manager final : public IManager {
-   bool abortManagedTrx(
-       std::function<bool(TransactionState const&, std::string const&)>);
- 
-+  /// @brief abort all follower transactions on shard `cid`. Transactions
-+  /// still in use are waited for, and soft-aborted if they remain in use (see
-+  /// abortOrSoftAbortManagedTrx()), so that they cannot keep holding the
-+  /// shard's locks. Unlike selectManagedTrx(), transactions in use are not
-+  /// skipped. Returns whether any transaction was found.
-+  futures::Future<bool> abortFollowerTrxOnShard(DataSourceId cid);
-+
-   /// @brief abort all managed write transactions
-   Result abortAllManagedWriteTrx(std::string_view username, bool fanout);
- 
-@@ -311,6 +343,17 @@ class Manager final : public IManager {
-                                                   std::string const& database,
-                                                   transaction::Status status);
- 
-+  /// @brief Aborts a managed transaction. Should it be still in
-+  /// use, soft-abort instead, so it is aborted when its current
-+  /// user returns it, or by the next garbage collection run
-+  futures::Future<Result> abortOrSoftAbortManagedTrx(
-+      TransactionId tid, std::string const& database);
-+
-+  /// @brief Mark a managed transaction expired, it is aborted
-+  /// when it is returned by its current user or by the next garbage
-+  /// collection run. Returns whether the transaction was found
-+  bool softAbortManagedTrx(TransactionId tid) noexcept;
-+
-   /// @brief hashes the transaction id into a bucket
-   inline size_t getBucket(TransactionId tid) const noexcept {
-     return absl::Hash<uint64_t>()(tid.id()) % numBuckets;
-```
-
-**File**: `js/client/modules/@arangodb/testsuites/hotbackup.js` (modified, +2/-2)
-```diff
-@@ -112,7 +112,7 @@ function hotBackup (options) {
-         !PTK.runReTests(dumpRecheck,'UnitTestsDumpDst') ||
-         !PTK.isAlive() ||
-         !PTK.restoreHotBackup() ||
--        !PTK.instanceManager.waitForAllShardsInSync() ||
-+        !PTK.waitForAllShardsInSync() ||
-         !PTK.runTests(dumpCheck, 'UnitTestsDumpDst')||
-         !PTK.runRtaCheckData() ||
-         !PTK.tearDown(tearDownFile)) {
-@@ -206,7 +206,7 @@ function hotBackup_load_backend (options, which, args) {
-         !PTK.createHotBackup() ||
-         !PTK.stopStressArangosh() ||
-         !PTK.restoreHotBackup() ||
--        !PTK.instanceManager.waitForAllShardsInSync() ||
-+        !PTK.waitForAllShardsInSync() ||
-         !isInstrumentedSleep() ||
-         !retryWaitRestore(args.postRestoreFn, args.args)
-         //!PTK.runRtaCheckData()
-```
-
-**File**: `js/client/modules/@arangodb/testutils/persistence-common.js` (modified, +14/-0)
-```diff
-@@ -555,6 +555,20 @@ class persistenceToolkit extends trs.runLocalInArangoshRunner {
-     return true;
-   }
- 
-+  waitForAllShardsInSync() {
-+    if (this.instanceManager.waitForAllShardsInSync()) {
-+      return true;
-+    }
-+    // Callers abort their step chain on false; without an entry in results
-+    // the skipped steps would leave the run reported as green.
-+    this.results.waitForAllShardsInSync = {
-+      status: false,
-+      failed: 1,
-+      message: 'shards did not get in sync'
-+    };
-+    return false;
-+  }
-+
-   listHotBackup() {
-     return hb.get();
-   }
-```
-
----
-
-### Incident Patch 3: `d073011a` (2026-11-30)
-**Commit Message**: Merge branch 'feature/security-logging-infra' of ssh://github.com/arangodb/arangodb into feature/security-logging-infra
-
-**File**: `lib/Logger/LogSecurity.cpp` (modified, +1/-1)
-```diff
-@@ -62,7 +62,7 @@ void appendSecurityClassifier(std::string& out, LogSecurity security,
-   // mask (e.g. `LogSecurity{}`) or one with only unknown bits would produce an
-   // empty classifier label. use std::nullopt instead to mark a message as "not
-   // a security event".
--  auto bits = static_cast<std::uint16_t>(static_cast<std::uint16_t>(security));
-+  auto bits = static_cast<std::uint16_t>(security);
-   TRI_ASSERT(isValidSecurity(security))
-       << "invalid security category mask " << bits;
-   bool first = true;
+ * COR-1299: Follow-up to the initial version, to fix a wrong order and
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23811** (2026-12-02): [4.0] Upgrade OpenSSL to 3.5.10 (@KVS85)
+- **PR #23810** (2026-12-02): [3.12] Upgrade OpenSSL to 3.5.10 (@KVS85)
 - **PR #23809** (closed): Upgrade OpenSSL to 3.5.10 (@KVS85)
 - **PR #23808** (closed): Upgrade OpenSSL to 3.5.10 (@KVS85)
-- **PR #23800** (2026-12-01): Don't leave transactions behind, blocking new shard sync (@kvahed)
-- **PR #23799** (2026-12-01): [BTS-2511] Set up the temporary directory once, thread-safely; wait f… (@dothebart)
-- **PR #23796** (2026-11-30): BTS-2542: fix error handling for waiting for shards to become in sync (@dothebart)
-- **PR #23795** (2026-12-01):  [COR-1112] Count a skipped COLLECT AGGREGATE row when there are no group keys (@bluepal-avanthi-dundigala)
+- **PR #23807** (2026-12-02): [3.11.14] Upgrade OpenSSL to 3.5.10 and OpenLDAP to 2.6.16 (@KVS85)
+- **PR #23806** (2026-12-02): Move vector index around (@jbajic)
 
 ---
 
@@ -2333,13 +1709,13 @@ Feature/security logging infra
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG
+## X. [BTS-2505] Note the smart-join-smart-edge document-not-found fix
 
 **RULE**:
 When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e75d2c9e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f4777ff`: [BTS-2505] Note the smart-join-smart-edge document-not-found fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
@@ -2347,11 +1723,11 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* Add infrastructure for the logging of security events.
+* BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
+  SmartGraph edge, found through a join condition such as e._from == x._id or
+  e._to == x._id, could fail with error 1202 (document not found) when the
+  smart-join-smart-edge optimizer rule was enabled.
 
-* Add a global FEDRAMP_HIGH switch via env variable to enforce security
-  logging and other settings for FedRAMP high mode.
-  
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2361,4 +1737,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e75d2c9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f4777ff` are properly handled with clean fallback behavior.

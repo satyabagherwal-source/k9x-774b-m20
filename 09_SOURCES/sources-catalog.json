@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "5ad60d93",
+    "sourceVersion": "5f4777ff",
     "license": "NOASSERTION",
-    "contentHash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
-    "lastHarvestedAt": "2026-12-02T00:16:25.507Z",
+    "contentHash": "5c51e372fc4fd7a1d1e2b91760d72cb60281872ea85aa5de0877d3e93db0ebdc",
+    "lastHarvestedAt": "2026-12-02T20:48:23.020Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -8593,10 +8593,10 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-    "sourceVersion": "1596e0b5",
+    "sourceVersion": "7db7570b",
     "license": "AGPL-3.0",
-    "contentHash": "8c37a9bff060d8c0c67c6168ae2e82f2ea071edf3cb9b1693e299e7fc9d9b1c4",
-    "lastHarvestedAt": "2026-11-27T23:30:33.389Z",
+    "contentHash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
+    "lastHarvestedAt": "2026-12-02T20:48:17.214Z",
     "learningId": "learn-github-shifthackz-sdai-kmp"
   },
   "android-kotlin-multiplatform-samples": {

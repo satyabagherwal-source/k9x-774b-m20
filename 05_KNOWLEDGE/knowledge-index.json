@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T20:38:31.323Z",
+  "last_updated": "2026-12-02T20:48:31.279Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29242,
+  "total_items": 29246,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8effd37667e48f820229b22b8be2f0e3bd0a9b49cdb4719cc99989bd384ba3e",
+      "content_hash": "b951dd63b65d460012168cb2e1322017a76bd1e9e8333471f0b05721bcec6758",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T20:38:31.044Z"
+      "persisted_at": "2026-12-02T20:48:31.050Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "44ad496298aee4d3c8133421e73121b83114163363d7b05cdde603f7f9f0ebf0",
+      "content_hash": "e351d8112dc8fd01f9d6460cda80590353911c805fec2e3efe0095f5a6e18436",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:31.323Z"
+      "persisted_at": "2026-12-02T20:48:31.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -236669,8 +236669,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "5ad60d93",
-      "content_hash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
+      "source_version": "5f4777ff",
+      "content_hash": "5c51e372fc4fd7a1d1e2b91760d72cb60281872ea85aa5de0877d3e93db0ebdc",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -236748,6 +236748,11 @@
           "number": 11386,
           "title": "the timeout issue wouldn't properly make it to the report, thus it would be gree",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11837,
+          "title": "[BTS-2505] Note the smart-join-smart-edge document-not-found fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236755,7 +236760,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:16:25.165Z",
+      "verified_at": "2026-12-02T20:48:22.629Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236797,10 +236802,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "5ad60d93",
-      "content_hash": "177b13897ec0e6fe5dab10f9a48a77f03b278925034d8235c54c783313b3f35c",
+      "source_version": "5f4777ff",
+      "content_hash": "2cbd7edaf3e3d4345ea9b6998b053489b7a24345f95faaa385932f02d01ed320",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T00:16:26.187Z"
+      "persisted_at": "2026-12-02T20:48:23.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -236809,10 +236814,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "5ad60d93",
-      "content_hash": "ce3b26246e6f0c8a366b6ffa2cd6a21e9de6d51f3fe892bdfe380065bc3230bc",
+      "source_version": "5f4777ff",
+      "content_hash": "5b88d89895009c3f8e2e847af27f46e96228c06bba28703c9da9032137af7ffa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:16:26.478Z"
+      "persisted_at": "2026-12-02T20:48:23.931Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -236858,9 +236863,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "304b23ded8aa14451d1ea1904f474b2791e81a9a9c05207efa3e21e1564199cf",
+      "content_hash": "b0708a3892c91d54fb57b58db583378dcb0a6ac2cc555e1e03e8bff8fa685b8b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T15:29:23.120Z"
+      "persisted_at": "2026-12-02T20:48:29.077Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -236870,9 +236875,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b096852789a3987e96b6229e96b57b77d63ade7609001e65577d38ffc07777e8",
+      "content_hash": "d132d485c39a8f2b5f0c7f5fceba8cc5eff730f6919b19be755d49597c9ae574",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:29:23.429Z"
+      "persisted_at": "2026-12-02T20:48:29.327Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -245804,13 +245809,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "slug": "shifthackz-sdai-kmp",
+      "slug": "shifthackz-stable-diffusion-kmp",
       "platform": "github",
-      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
-      "source_version": "1596e0b5",
-      "content_hash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
-      "dossier_path": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
+      "source_version": "7db7570b",
+      "content_hash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
+      "dossier_path": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
       "promoted_rules": [
         {
           "number": 8552,
@@ -245841,6 +245846,11 @@
           "number": 10988,
           "title": "native reproducibility and prepare SDAI 1.3.1",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11836,
+          "title": "Expand Android unit and UI test coverage",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245848,7 +245858,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:14:31.979Z",
+      "verified_at": "2026-12-02T20:48:16.907Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245899,13 +245909,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/shifthackz-sdai-kmp-verification-protocol-empirical-defect-shield-for-shifthackz.md",
+      "relative_path": "08_VERIFICATION/shifthackz-stable-diffusion-kmp-verification-protocol-empirical-defect-shield-fo.md",
       "title": "Verification Protocol: Empirical Defect Shield for ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "source_version": "1596e0b5",
-      "content_hash": "10b0e556f27e42d45bdd846ad9c8a5acb69ed02373cef9de7be0f34edab28fe8",
+      "source_version": "7db7570b",
+      "content_hash": "e75e74d07dba8105489927d264a2829a03b6ecc8a8bc345bfdcb83aad83705c7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:14:32.921Z"
+      "persisted_at": "2026-12-02T20:48:18.217Z"
     },
     "learn-github-nolabs-ai-nono": {
       "learning_id": "learn-github-nolabs-ai-nono",
@@ -261573,13 +261583,13 @@
       "item_id": "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-shifthackz-sdai-kmp-quality-verification-intelligence-shifthackz-sdai-kmp-core-i.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-shifthackz-stable-diffusion-kmp-quality-verification-intelligence-shifthackz-sda.md",
       "title": "Quality & Verification Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "source_version": "30461ed9",
-      "content_hash": "7c3afbb8071f9b6eb0fad7e552ce0c8ba2d8f983b7ee63089a6ed2a0f7226abf",
+      "source_version": "7db7570b",
+      "content_hash": "1f60d856dcdd1eacbd7634920591aca6ebecd9475b441a3cc1677f8a4fa2905c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T03:33:30.837Z"
+      "persisted_at": "2026-12-02T20:48:17.902Z"
     },
     "learn-github-saltstack-salt": {
       "learning_id": "learn-github-saltstack-salt",
@@ -261716,9 +261726,9 @@
       "title": "Quality & Verification Intelligence: shifthackz-stable-diffusion-kmp-learnings Core Invariants",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "dab4e64868a46bdbb0d013ef74e4809d4bf776ee786a37e3cd4727a85d8c7636",
+      "content_hash": "46ab2eccc545f2108309ade3a7e47e4de531005ca6d8ec8f2625cde35fd5be5a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T07:18:40.381Z"
+      "persisted_at": "2026-12-02T20:48:27.727Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-stable-diffusion-km": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-stable-diffusion-km",
@@ -261728,9 +261738,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shifthackz-stable-diffusion-kmp-learnings",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "154a7af754027c391a0f9dd365b82055c08d059d78cb295f82d5972c7bd139d1",
+      "content_hash": "b933f75a330a71da5bb97cd5e92fdaf3df11dd126e4f98e42263b46f279cc883",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:30:45.320Z"
+      "persisted_at": "2026-12-02T20:48:27.977Z"
     },
     "domain_intelligence-architecture-intelligence-saltstack-salt-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-saltstack-salt-learnings-core-invariants",
@@ -399299,13 +399309,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8VLP-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LQM5-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "688bf67254e102ab44fe764b18d3ffd991a772f0441fba761e52eda701d58b51",
+      "content_hash": "5a91bfa5f7089113ac88c580936ecabb288b09a882e132da03bd8c7e733877d1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T20:38:30.404Z"
+      "persisted_at": "2026-12-02T20:48:30.467Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -399315,9 +399325,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb5f6546e110fe3f5a893a6d734a5e1a29ac0682978a34c1f995ec246ea0f938",
+      "content_hash": "e7f308d57212e55b30de2107343c198298cfa37af9e1ffd95b8c64e5328b1314",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T20:38:30.735Z"
+      "persisted_at": "2026-12-02T20:48:30.797Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -404143,6 +404153,58 @@
       "content_hash": "3cf3c855cfef8e2abd6bd3bea436293dc9af3cf24d576129fd38750390fcb322",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T20:38:26.563Z"
+    },
+    "rule-11836": {
+      "learning_id": "rule-11836",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11836,
+      "title": "Expand Android unit and UI test coverage",
+      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
+      "source_version": "7db7570b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T20:48:16.907Z"
+    },
+    "candidate_directive-expand-android-unit-and-ui-test-coverage": {
+      "item_id": "candidate_directive-expand-android-unit-and-ui-test-coverage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LO9Z-expand-android-unit-and-ui-test-coverage.md",
+      "title": "Expand Android unit and UI test coverage",
+      "repository": "shifthackz-stable-diffusion-kmp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1bb5888b8a829e3109f8472e2c73b2581d24f1649abe1249e0e07c89c4e94e57",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T20:48:27.437Z"
+    },
+    "rule-11837": {
+      "learning_id": "rule-11837",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11837,
+      "title": "[BTS-2505] Note the smart-join-smart-edge document-not-found fix",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "5f4777ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T20:48:22.629Z"
+    },
+    "candidate_directive-bts-2505-note-the-smart-join-smart-edge-document-not-found-fix": {
+      "item_id": "candidate_directive-bts-2505-note-the-smart-join-smart-edge-document-not-found-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LPA5-bts-2505-note-the-smart-join-smart-edge-document-not-found-fix.md",
+      "title": "[BTS-2505] Note the smart-join-smart-edge document-not-found fix",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e76cd0553c02245cdc2bbfc0a2aed57f7ab1bafb7876f8e9751d6e1b32d2a754",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T20:48:28.734Z"
     }
   },
   "ai-builder-brain": {

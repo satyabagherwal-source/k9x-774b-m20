@@ -15483,3 +15483,5 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `48d70ff9` | Multi-dimensional audit evidence | 2026-12-02T20:27:21.592Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `b459e4c2` | Multi-dimensional audit evidence | 2026-12-02T20:38:10.957Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `25d8e2c0` | Multi-dimensional audit evidence | 2026-12-02T20:38:21.656Z |
+| `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `7db7570b` | Multi-dimensional audit evidence | 2026-12-02T20:48:17.214Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `5f4777ff` | Multi-dimensional audit evidence | 2026-12-02T20:48:23.020Z |

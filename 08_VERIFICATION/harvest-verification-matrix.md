@@ -15450,3 +15450,5 @@
 | `CYCLE-20261202-UJJN` | `2026-12-02T20:27:21.587Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`334a6e8c...`) |
 | `CYCLE-20261202-8GLJ` | `2026-12-02T20:38:10.951Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11834` | Yes (`ce2b1693...`) |
 | `CYCLE-20261202-8OUQ` | `2026-12-02T20:38:21.651Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11835` | Yes (`15198e83...`) |
+| `CYCLE-20261202-LGE1` | `2026-12-02T20:48:17.209Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11836` | Yes (`4d89b47c...`) |
+| `CYCLE-20261202-LKVB` | `2026-12-02T20:48:23.015Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11837` | Yes (`5c51e372...`) |

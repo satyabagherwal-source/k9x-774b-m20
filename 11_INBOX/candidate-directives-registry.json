@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:38:30.404Z",
+  "last_updated": "2026-12-02T20:48:30.467Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92814,11 +92814,11 @@
       "domain_letter": "L"
     },
     {
-      "id": "CD-8VLP",
+      "id": "CD-LQM5",
       "directive_title": "index): stop failing a file for records that name nothing",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8VLP-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LQM5-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -96252,6 +96252,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B2969B-index-stop-failing-a-file-for-records-th.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-LO9Z",
+      "directive_title": "Expand Android unit and UI test coverage",
+      "source_repo": "shifthackz-stable-diffusion-kmp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LO9Z-expand-android-unit-and-ui-test-coverage.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-LPA5",
+      "directive_title": "[BTS-2505] Note the smart-join-smart-edge document-not-found fix",
+      "source_repo": "arangodb-arangodb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LPA5-bts-2505-note-the-smart-join-smart-edge-document-not-found-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-51D206",
+      "directive_title": "[BTS-2505] Note the smart-join-smart-edge document-not-found fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "arangodb-arangodb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-51D206--bts-2505-note-the-smart-join-smart-edge.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-267833",
+      "directive_title": "index): stop failing a file for records that name nothing",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-267833-index-stop-failing-a-file-for-records-th.md",
       "staged_date": "2026-12-02"
     }
   ]

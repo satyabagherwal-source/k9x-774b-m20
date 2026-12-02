@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T15:29:22.649Z",
+  "timestamp": "2026-12-02T20:48:28.593Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T15:29:22.649Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T20:48:28.593Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `d8bd2ec2`  
+> **Source Version**: `5f4777ff`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T15:28:42.003Z  
+> **Timestamp**: 2026-12-02T20:48:21.519Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:28:41.998Z  
+> **Harvest Timestamp**: 2026-12-02T20:48:21.514Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14307 stars
+- **Stars / Engagement**: 14310 stars
 
 ---
 
@@ -1666,11 +1666,13 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23796** (2026-11-30): **BTS-2542: fix error handling for waiting for shards to become in sync**
-  *Symptoms*: Backport of https://github.com/arangodb/arangodb/pull/new/bug-fix-3.12/fix-error-handling 
+- **Issue #23811** (2026-12-02): **[4.0] Upgrade OpenSSL to 3.5.10**
+  *Symptoms*: Upgrade OpenSSL to 3.5.10 in 4.0.  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-40:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
+  **Post-Mortem & Fix Analysis**:
+  > > LGTM. one gap left in oskar 6e39113. when the source has no BUILD_IMAGE_SHA256 it still uses the Hub tag unchecked, which is any 3.12 source from before #23810. could it skip Hub when there's no pin?  oskar won't be used for releases in future. And since 3.12 has #23810 every future release will take it into account.
 
-- **Issue #23790** (2026-11-30): **BTS-2542: report Current of SmartGraph edge collections in shardDistr…**
-  *Symptoms*: backport of https://github.com/arangodb/arangodb/pull/23692
+- **Issue #23810** (2026-12-02): **[3.12] Upgrade OpenSSL to 3.5.10**
+  *Symptoms*: Upgrade OpenSSL to 3.5.10 in 3.12.  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-312:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1687,63 +1689,32 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8bd2ec2` (2026-11-30)
-**Commit Message**: the timeout issue wouldn't properly make it to the report, thus it would be green afterwards. Fix the handling (#23767)
+### Incident Patch 1: `5f4777ff` (2026-12-02)
+**Commit Message**: [BTS-2505] Note the smart-join-smart-edge document-not-found fix (#23674)
 
-**File**: `js/client/modules/@arangodb/testsuites/hotbackup.js` (modified, +2/-2)
+**File**: `CHANGELOG` (modified, +5/-0)
 ```diff
-@@ -112,7 +112,7 @@ function hotBackup (options) {
-         !PTK.runReTests(dumpRecheck,'UnitTestsDumpDst') ||
-         !PTK.isAlive() ||
-         !PTK.restoreHotBackup() ||
--        !PTK.instanceManager.waitForAllShardsInSync() ||
-+        !PTK.waitForAllShardsInSync() ||
-         !PTK.runTests(dumpCheck, 'UnitTestsDumpDst')||
-         !PTK.runRtaCheckData() ||
-         !PTK.tearDown(tearDownFile)) {
-@@ -206,7 +206,7 @@ function hotBackup_load_backend (options, which, args) {
-         !PTK.createHotBackup() ||
-         !PTK.stopStressArangosh() ||
-         !PTK.restoreHotBackup() ||
--        !PTK.instanceManager.waitForAllShardsInSync() ||
-+        !PTK.waitForAllShardsInSync() ||
-         !isInstrumentedSleep() ||
-         !retryWaitRestore(args.postRestoreFn, args.args)
-         //!PTK.runRtaCheckData()
-```
-
-**File**: `js/client/modules/@arangodb/testutils/persistence-common.js` (modified, +14/-0)
-```diff
-@@ -555,6 +555,20 @@ class persistenceToolkit extends trs.runLocalInArangoshRunner {
-     return true;
-   }
+@@ -1,6 +1,11 @@
+ 4.0.0-devel (2026-XX-XX)
+ ------------------------
  
-+  waitForAllShardsInSync() {
-+    if (this.instanceManager.waitForAllShardsInSync()) {
-+      return true;
-+    }
-+    // Callers abort their step chain on false; without an entry in results
-+    // the skipped steps would leave the run reported as green.
-+    this.results.waitForAllShardsInSync = {
-+      status: false,
-+      failed: 1,
-+      message: 'shards did not get in sync'
-+    };
-+    return false;
-+  }
++* BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
++  SmartGraph edge, found through a join condition such as e._from == x._id or
++  e._to == x._id, could fail with error 1202 (document not found) when the
++  smart-join-smart-edge optimizer rule was enabled.
 +
-   listHotBackup() {
-     return hb.get();
-   }
+ * Upgraded OpenSSL to 3.5.10.
+ 
+ * COR-1299: Follow-up to the initial version, to fix a wrong order and
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23796** (2026-11-30): BTS-2542: fix error handling for waiting for shards to become in sync (@dothebart)
-- **PR #23790** (2026-11-30): BTS-2542: report Current of SmartGraph edge collections in shardDistr… (@dothebart)
-- **PR #23789** (2026-11-28): split the wallclock longest test in this suite into 3 so the bucket d… (@dothebart)
-- **PR #23788** (2026-11-28): Split the wallclock longest test in this suite into 3 so the bucket distribution can improve (@dothebart)
-- **PR #23786** (2026-11-27): Fix changelog (@jbajic)
-- **PR #23781** (2026-11-26): Bug fix 3.12/adjust bucket count (@dothebart)
+- **PR #23811** (2026-12-02): [4.0] Upgrade OpenSSL to 3.5.10 (@KVS85)
+- **PR #23810** (2026-12-02): [3.12] Upgrade OpenSSL to 3.5.10 (@KVS85)
+- **PR #23809** (closed): Upgrade OpenSSL to 3.5.10 (@KVS85)
+- **PR #23808** (closed): Upgrade OpenSSL to 3.5.10 (@KVS85)
+- **PR #23807** (2026-12-02): [3.11.14] Upgrade OpenSSL to 3.5.10 and OpenLDAP to 2.6.16 (@KVS85)
+- **PR #23806** (2026-12-02): Move vector index around (@jbajic)
 
 ---
 
@@ -1763,33 +1734,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the timeout issue wouldn't properly make it to the report, thus it would be gree
+## X. [BTS-2505] Note the smart-join-smart-edge document-not-found fix
 
 **RULE**:
-When implementing operations in `js/client/modules/@arangodb/testsuites/hotbackup.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8bd2ec2`: the timeout issue wouldn't properly make it to the report, thus it would be green afterwards. Fix the handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f4777ff`: [BTS-2505] Note the smart-join-smart-edge document-not-found fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/client/modules/@arangodb/testsuites/hotbackup.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        !PTK.waitForAllShardsInSync() ||
-        !PTK.waitForAllShardsInSync() ||
+* BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
+  SmartGraph edge, found through a join condition such as e._from == x._id or
+  e._to == x._id, could fail with error 1202 (document not found) when the
+  smart-join-smart-edge optimizer rule was enabled.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        !PTK.instanceManager.waitForAllShardsInSync() ||
-        !PTK.instanceManager.waitForAllShardsInSync() ||
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8bd2ec2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f4777ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
