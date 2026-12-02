@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T01:50:49.854Z",
+  "last_updated": "2026-12-02T02:00:11.243Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -15918,8 +15918,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "249f8b2793ec718e8a60d5e3d6fff791c9b6a115799d7f6e1aa0fb632594ddbb",
-      "created_at": "2026-12-01T22:52:48.684Z"
+      "content_hash": "4a2e1de3a43c43d3edfc8a6977bf738bfd866414e2b4efe2ff32709c8ed920d2",
+      "created_at": "2026-12-02T02:00:11.243Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -16284,8 +16284,8 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-research-knowledge-intelligence-nomic-ai-nomic.md",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "content_hash": "acb37a0a5f5022cd4ba45e8b9bcbbe004b07cee77abe4f997ab272d073954535",
-      "created_at": "2026-11-30T16:58:24.978Z"
+      "content_hash": "d322e9a1d5bb8bc7f2b82c85aafc5ebf5685dc5b86089f0954f8b949bfac0ed1",
+      "created_at": "2026-12-02T01:59:56.689Z"
     },
     "DOM-D-BFA5A06D": {
       "record_id": "DOM-D-BFA5A06D",
@@ -16335,8 +16335,8 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nomic-ai-nomic-embed-text-v1-5-learnings-research-knowledge-intelligence-hf-n.md",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
-      "content_hash": "1d48f883994394b3be8e5be4b59d58c422e0a7dc5fad50aebedc4036d5534214",
-      "created_at": "2026-11-30T16:58:36.984Z"
+      "content_hash": "c9eabbd8785b58d835881eede26c1c614c23459d0a43e09b9505fa1fb3e701b5",
+      "created_at": "2026-12-02T02:00:08.625Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-26b-a4b-it-core-invariants",
@@ -18777,8 +18777,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "a0ce6d99609811e8350f148bcc496da66738af3d8e2e75c44dc3a2c6738f6a84",
-      "created_at": "2026-12-02T00:36:27.211Z"
+      "content_hash": "6a033c425466d5cd9b87371b5d1e89309840774f98fc996ebb354b31f6eacf17",
+      "created_at": "2026-12-02T02:00:10.247Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

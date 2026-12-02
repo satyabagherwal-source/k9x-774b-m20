@@ -15227,3 +15227,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-fb0e7299` | `project://nezhahq-nezha` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md` | 2026-12-02T01:41:18.169Z |
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T01:50:35.640Z |
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `93bf83c8` | Multi-dimensional audit evidence | 2026-12-02T01:50:37.643Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-02T01:59:56.428Z |

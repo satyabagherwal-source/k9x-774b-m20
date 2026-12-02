@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T01:50:37.649Z",
-  "total_cycles_completed": 14396,
-  "total_learnings_persisted": 14396,
+  "last_updated": "2026-12-02T01:59:56.434Z",
+  "total_cycles_completed": 14397,
+  "total_learnings_persisted": 14397,
   "total_rules_promoted": 12649,
   "history": [
-    {
-      "timestamp": "2026-12-01T13:03:31.640Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T13:03:35.002Z",
       "repository": "freenet/freenet-core",
@@ -1403,6 +1396,13 @@
       "repository": "u-root/u-root",
       "learningId": "learn-github-u-root-u-root",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T01:59:56.434Z",
+      "repository": "nomic-ai/nomic-embed-text-v1.5",
+      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

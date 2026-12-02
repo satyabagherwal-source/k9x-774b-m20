@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T01:50:50.095Z",
+  "last_updated": "2026-12-02T02:00:11.461Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -231546,9 +231546,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "249f8b2793ec718e8a60d5e3d6fff791c9b6a115799d7f6e1aa0fb632594ddbb",
+      "content_hash": "4a2e1de3a43c43d3edfc8a6977bf738bfd866414e2b4efe2ff32709c8ed920d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T22:52:48.684Z"
+      "persisted_at": "2026-12-02T02:00:11.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231558,9 +231558,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "888778b651583e7f9a39942c612ac56547127264c5e6680bdcefce406e62468c",
+      "content_hash": "73317fe053217d2bc6f61c2dc98d1482b23efd06090915aa67b3d6f2b42628f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:52:48.974Z"
+      "persisted_at": "2026-12-02T02:00:11.461Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -233260,7 +233260,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
       "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
-      "content_hash": "91fb13a6daea9a231cd9419b82e2250ecb1d63ea2b0c40ddb6aa4e2a0d198721",
+      "content_hash": "67c0dba86d79f7f28d6e15e2122943fa9146398d192f812b60d0323e3e173297",
       "dossier_path": "07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
       "promoted_rules": [],
@@ -233269,7 +233269,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:58:24.461Z",
+      "verified_at": "2026-12-02T01:59:56.121Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233286,9 +233286,9 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
       "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
-      "content_hash": "acb37a0a5f5022cd4ba45e8b9bcbbe004b07cee77abe4f997ab272d073954535",
+      "content_hash": "d322e9a1d5bb8bc7f2b82c85aafc5ebf5685dc5b86089f0954f8b949bfac0ed1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:58:24.978Z"
+      "persisted_at": "2026-12-02T01:59:56.689Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core",
@@ -233298,9 +233298,9 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d48f883994394b3be8e5be4b59d58c422e0a7dc5fad50aebedc4036d5534214",
+      "content_hash": "c9eabbd8785b58d835881eede26c1c614c23459d0a43e09b9505fa1fb3e701b5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:58:36.984Z"
+      "persisted_at": "2026-12-02T02:00:08.625Z"
     },
     "learn-huggingface-google-gemma-4-26b-a4b-it": {
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
@@ -241811,9 +241811,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0ce6d99609811e8350f148bcc496da66738af3d8e2e75c44dc3a2c6738f6a84",
+      "content_hash": "6a033c425466d5cd9b87371b5d1e89309840774f98fc996ebb354b31f6eacf17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T00:36:27.211Z"
+      "persisted_at": "2026-12-02T02:00:10.247Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -354005,13 +354005,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E9MX-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-APE5-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "92cc9ee6d869d0db36a7dc41385bc29f536beb52a83a19dcb0e85d9cb47cfb53",
+      "content_hash": "b2c45ed07e86be3b622f3a89d54bffe5dc6774d8285f08f8567f1925c2e650aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T01:06:57.994Z"
+      "persisted_at": "2026-12-02T02:00:11.021Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

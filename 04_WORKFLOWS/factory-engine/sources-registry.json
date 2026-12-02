@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T01:50:47.343Z",
-    "lastVerified": "2026-12-02T01:50:47.343Z",
+    "lastChecked": "2026-12-02T02:00:08.166Z",
+    "lastVerified": "2026-12-02T02:00:08.166Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T01:16:17.567Z",
-    "lastVerified": "2026-12-02T01:16:17.567Z",
+    "lastChecked": "2026-12-02T02:00:08.159Z",
+    "lastVerified": "2026-12-02T02:00:08.159Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -644,9 +644,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-01T21:24:29.685Z",
+    "lastChecked": "2026-12-02T02:00:03.204Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-01T21:24:29.685Z"
+    "lastVerified": "2026-12-02T02:00:03.204Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -5522,5 +5522,50 @@
     "lastChecked": "2026-12-02T01:50:44.847Z",
     "revisionIdentifier": "2046b05e",
     "lastVerified": "2026-12-02T01:50:44.847Z"
+  },
+  "kubearmor-kubearmor": {
+    "name": "KubeArmor",
+    "officialUrl": "https://github.com/kubearmor/KubeArmor",
+    "lastChecked": "2026-12-02T01:59:53.123Z",
+    "revisionIdentifier": "e0318232",
+    "lastVerified": "2026-12-02T01:59:53.123Z"
+  },
+  "hf-nomic-ai-nomic-embed-text-v1.5": {
+    "name": "nomic-ai/nomic-embed-text-v1.5",
+    "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T01:59:55.656Z",
+    "lastVerified": "2026-12-02T01:59:55.656Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "67c0dba86d79f7f28d6e15e2122943fa9146398d192f812b60d0323e3e173297",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hungps-flutter_pokedex": {
+    "name": "flutter_pokedex",
+    "officialUrl": "https://github.com/hungps/flutter_pokedex",
+    "lastChecked": "2026-12-02T01:59:58.243Z",
+    "revisionIdentifier": "7e2b6d49",
+    "lastVerified": "2026-12-02T01:59:58.243Z"
+  },
+  "cycloidio-terracognita": {
+    "name": "terracognita",
+    "officialUrl": "https://github.com/cycloidio/terracognita",
+    "lastChecked": "2026-12-02T02:00:00.613Z",
+    "revisionIdentifier": "802bd4b5",
+    "lastVerified": "2026-12-02T02:00:00.613Z"
+  },
+  "olric-data-olric": {
+    "name": "olric",
+    "officialUrl": "https://github.com/olric-data/olric",
+    "lastChecked": "2026-12-02T02:00:05.619Z",
+    "revisionIdentifier": "9092df94",
+    "lastVerified": "2026-12-02T02:00:05.619Z"
   }
 }

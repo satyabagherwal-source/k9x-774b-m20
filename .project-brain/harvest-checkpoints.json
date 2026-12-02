@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T01:50:37.652Z",
+  "last_updated": "2026-12-02T01:59:56.437Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1550,14 +1550,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "content_hash": "91fb13a6daea9a231cd9419b82e2250ecb1d63ea2b0c40ddb6aa4e2a0d198721",
-      "verified_at": "2026-11-30T16:58:24.734Z",
+      "content_hash": "67c0dba86d79f7f28d6e15e2122943fa9146398d192f812b60d0323e3e173297",
+      "verified_at": "2026-12-02T01:59:56.436Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:58:24.734Z"
+      "last_updated": "2026-12-02T01:59:56.436Z"
     },
     "google/gemma-4-26B-A4B-it": {
       "repository": "google/gemma-4-26B-A4B-it",

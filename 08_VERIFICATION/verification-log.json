@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-UF7E",
-    "timestamp": "2026-11-30T15:43:59.354Z",
-    "repository": "openai/clip-vit-base-patch32",
-    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-    "contentHash": "171843be6fba95f7c88821498f822502af071fc6cfe7b13d5750b4a6dd7640e4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-UJ3S",
     "timestamp": "2026-11-30T15:44:04.408Z",
     "repository": "nezhahq/nezha",
@@ -7492,6 +7477,21 @@
     "contentHash": "b5fe07ecebf5e83ad93a3fbe96f6970844296c3e2cc34e1ed04458a2dc1db9b0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-AE4N",
+    "timestamp": "2026-12-02T01:59:56.423Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "67c0dba86d79f7f28d6e15e2122943fa9146398d192f812b60d0323e3e173297",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
