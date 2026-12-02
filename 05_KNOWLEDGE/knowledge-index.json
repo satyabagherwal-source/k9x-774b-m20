@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T09:28:51.278Z",
+  "last_updated": "2026-12-02T09:39:14.726Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28976,
+  "total_items": 28978,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "65ba5cff4b1455a40fc2cd6a3a0497b36d46f30ee9afced3bf843999baf34d43",
+      "content_hash": "3ece8a5386e8142ebe1ab8364a0a4041a0aec108fcf9dda186fdc70bc58219ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T05:24:33.513Z"
+      "persisted_at": "2026-12-02T09:39:14.460Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba8fc0955fd03b4c7f8e0cec68514190f7666f5033f27442b14583c21562ba30",
+      "content_hash": "1147191bb987e62adfd14d477d0ccbc94a8b7c74e071bcf42f60a585bde4c884",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:24:33.785Z"
+      "persisted_at": "2026-12-02T09:39:14.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238493,8 +238493,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "c2f08ef0",
-      "content_hash": "b36176a80691b9c84facc754c8ae5597769af2411f50339b80af4476e2526476",
+      "source_version": "47f5c59c",
+      "content_hash": "3b77de07c8061a841420f431d8966e542034992133efb08851672e00caedb408",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -238542,6 +238542,11 @@
           "number": 11463,
           "title": "Prefer the longest matching URL prefix in the credential cache",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11748,
+          "title": "Render venv activator templates correctly even when using unusual substitutions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238549,7 +238554,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:54:16.387Z",
+      "verified_at": "2026-12-02T09:38:51.317Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238591,10 +238596,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "c2f08ef0",
-      "content_hash": "72f703e3519aa4b1e27430410d9f9ebcdb7b7a437b095220ec3bbd8a990b42d6",
+      "source_version": "47f5c59c",
+      "content_hash": "b3a2379157314fd60d6cf2c03a64f9e146d81ea14d4ba94f19e4720deb50cdbe",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T23:54:17.150Z"
+      "persisted_at": "2026-12-02T09:38:52.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -238603,10 +238608,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "c2f08ef0",
-      "content_hash": "54fdd924196c9704fa42abe34a78ff52eb4558ec436a2631f70d9c75d67a399a",
+      "source_version": "47f5c59c",
+      "content_hash": "060f4d599e5e1adf4779007b8028215dbdf81804373563522f25829ca223bca7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:54:17.360Z"
+      "persisted_at": "2026-12-02T09:38:52.574Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -238899,9 +238904,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f3e406e5e65802204c765fac0e2e4106b294e13b7c7e9e3e441990dc653acd9",
+      "content_hash": "dccb7379d92bdd40ce04e2e4d4823824e4044b37a9effe2d56ff6e4ba530f0a5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T23:54:31.942Z"
+      "persisted_at": "2026-12-02T09:39:12.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -238911,9 +238916,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a8bc680db10b32c96e180fd293d49c81ac5471472065731d1a8844bb8603da3",
+      "content_hash": "3d015afc313a0d15598d55406d753300849724da67de60e092abc47f32788783",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:54:32.167Z"
+      "persisted_at": "2026-12-02T09:39:12.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -247423,7 +247428,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "source_version": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
-      "content_hash": "154a5a6238b78ae436d0f5bb4407b1c63a74e549881b5ca6cfe0589b8e87a32f",
+      "content_hash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
       "dossier_path": "07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md",
       "promoted_rules": [],
@@ -247432,7 +247437,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:15:03.630Z",
+      "verified_at": "2026-12-02T09:39:07.999Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247509,9 +247514,9 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa1510294ac2f67550e297388e92213d16977b02e91f43544e4b7e2298ead9b",
+      "content_hash": "688022466def5ac3fb9b9b07bd325cefd124df1ff4411963e0236ab4ff3770fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T00:15:17.525Z"
+      "persisted_at": "2026-12-02T09:39:13.407Z"
     },
     "learn-huggingface-vllm-sr-d3": {
       "learning_id": "learn-huggingface-vllm-sr-d3",
@@ -306173,9 +306178,9 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "source_version": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
-      "content_hash": "9cb40592461f74f00c61213676666ad426020c4c69bf5e212f8e29ecebfc924e",
+      "content_hash": "04b0651c3ed9ae452f6c339642569836842e4b41ce1099648c7ffefe951d1baa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T00:15:04.155Z"
+      "persisted_at": "2026-12-02T09:39:08.672Z"
     },
     "rule-9401": {
       "learning_id": "rule-9401",
@@ -365308,13 +365313,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LIY1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P1T0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f0511d001785a235a2290547725833f8db5e01b03c8eb2f3c329791db482045",
+      "content_hash": "917399a0a9e3ba94836cad8488db56d7d0c795902dde3547ccddf9662c3a484e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T05:24:33.199Z"
+      "persisted_at": "2026-12-02T09:39:14.154Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -400231,6 +400236,32 @@
       "content_hash": "fa1ae285506d572ff0ab75e2645a2be40128d3607182b26df65e23981c9ef12e",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T09:28:50.846Z"
+    },
+    "rule-11748": {
+      "learning_id": "rule-11748",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11748,
+      "title": "Render venv activator templates correctly even when using unusual substitutions",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "47f5c59c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T09:38:51.317Z"
+    },
+    "candidate_directive-render-venv-activator-templates-correctly-even-when-using-unusual-substitutions": {
+      "item_id": "candidate_directive-render-venv-activator-templates-correctly-even-when-using-unusual-substitutions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P0AQ-render-venv-activator-templates-correctly-even-when-using-unusual-substitutions.md",
+      "title": "Render venv activator templates correctly even when using unusual substitutions",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "08217ce1de0229a0935a70377fb4d889398c621d450647340f455cfd0000ae61",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T09:39:12.201Z"
     }
   },
   "ai-builder-brain": {

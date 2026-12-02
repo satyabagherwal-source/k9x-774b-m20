@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T09:28:45.018Z",
-  "total_cycles_completed": 14519,
-  "total_learnings_persisted": 14519,
-  "total_rules_promoted": 12727,
+  "last_updated": "2026-12-02T09:39:08.371Z",
+  "total_cycles_completed": 14521,
+  "total_learnings_persisted": 14521,
+  "total_rules_promoted": 12728,
   "history": [
-    {
-      "timestamp": "2026-12-01T20:44:27.774Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T20:53:57.699Z",
-      "repository": "black-forest-labs/FLUX.1-schnell",
-      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T20:54:14.328Z",
       "repository": "HelixDB/helix-db",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T09:28:45.018Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T09:38:51.672Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T09:39:08.371Z",
+      "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

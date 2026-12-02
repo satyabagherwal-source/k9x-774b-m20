@@ -15352,3 +15352,5 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `4fef7d96` | Multi-dimensional audit evidence | 2026-12-02T09:28:31.952Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `e121fe24` | Multi-dimensional audit evidence | 2026-12-02T09:28:40.857Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f69d5cd6` | Multi-dimensional audit evidence | 2026-12-02T09:28:44.970Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `47f5c59c` | Multi-dimensional audit evidence | 2026-12-02T09:38:51.666Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-02T09:39:08.365Z |

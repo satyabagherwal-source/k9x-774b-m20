@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T09:28:51.074Z",
+  "last_updated": "2026-12-02T09:39:14.460Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -9877,8 +9877,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65ba5cff4b1455a40fc2cd6a3a0497b36d46f30ee9afced3bf843999baf34d43",
-      "created_at": "2026-12-02T05:24:33.513Z"
+      "content_hash": "3ece8a5386e8142ebe1ab8364a0a4041a0aec108fcf9dda186fdc70bc58219ec",
+      "created_at": "2026-12-02T09:39:14.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17921,8 +17921,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "72f703e3519aa4b1e27430410d9f9ebcdb7b7a437b095220ec3bbd8a990b42d6",
-      "created_at": "2026-11-30T23:54:17.150Z"
+      "content_hash": "b3a2379157314fd60d6cf2c03a64f9e146d81ea14d4ba94f19e4720deb50cdbe",
+      "created_at": "2026-12-02T09:38:52.276Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -17948,8 +17948,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "6f3e406e5e65802204c765fac0e2e4106b294e13b7c7e9e3e441990dc653acd9",
-      "created_at": "2026-11-30T23:54:31.942Z"
+      "content_hash": "dccb7379d92bdd40ce04e2e4d4823824e4044b37a9effe2d56ff6e4ba530f0a5",
+      "created_at": "2026-12-02T09:39:12.525Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -20169,8 +20169,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-learnings-research-knowledge-int.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
-      "content_hash": "aaa1510294ac2f67550e297388e92213d16977b02e91f43544e4b7e2298ead9b",
-      "created_at": "2026-12-01T00:15:17.525Z"
+      "content_hash": "688022466def5ac3fb9b9b07bd325cefd124df1ff4411963e0236ab4ff3770fd",
+      "created_at": "2026-12-02T09:39:13.407Z"
     },
     "DOM-D-F32FC521": {
       "record_id": "DOM-D-F32FC521",
@@ -34538,8 +34538,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-research-knowledge-intelligence-.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "content_hash": "9cb40592461f74f00c61213676666ad426020c4c69bf5e212f8e29ecebfc924e",
-      "created_at": "2026-12-01T00:15:04.155Z"
+      "content_hash": "04b0651c3ed9ae452f6c339642569836842e4b41ce1099648c7ffefe951d1baa",
+      "created_at": "2026-12-02T09:39:08.672Z"
     },
     "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants",

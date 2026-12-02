@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-76EF",
-    "timestamp": "2026-11-30T22:53:48.711Z",
-    "repository": "speridlabs/iris-3b",
-    "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-783L",
-    "timestamp": "2026-11-30T22:53:50.913Z",
-    "repository": "zed-industries/zed",
-    "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-KSEL",
     "timestamp": "2026-11-30T23:04:23.757Z",
     "repository": "ibm-granite/granite-docling-v2-2b",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-OKGD",
+    "timestamp": "2026-12-02T09:38:51.661Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "3b77de07c8061a841420f431d8966e542034992133efb08851672e00caedb408",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-OXC9",
+    "timestamp": "2026-12-02T09:39:08.361Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+    "contentHash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

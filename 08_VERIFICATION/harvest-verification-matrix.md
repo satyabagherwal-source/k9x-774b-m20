@@ -15319,3 +15319,5 @@
 | `CYCLE-20261202-BAA2` | `2026-12-02T09:28:31.946Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11746` | Yes (`145172db...`) |
 | `CYCLE-20261202-BH5G` | `2026-12-02T09:28:40.852Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11747` | Yes (`d5d7355b...`) |
 | `CYCLE-20261202-BKBP` | `2026-12-02T09:28:44.965Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`77198c6c...`) |
+| `CYCLE-20261202-OKGD` | `2026-12-02T09:38:51.661Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11748` | Yes (`3b77de07...`) |
+| `CYCLE-20261202-OXC9` | `2026-12-02T09:39:08.361Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`17595651...`) |

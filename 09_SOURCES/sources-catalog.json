@@ -1465,8 +1465,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "154a5a6238b78ae436d0f5bb4407b1c63a74e549881b5ca6cfe0589b8e87a32f",
-    "lastHarvestedAt": "2026-12-01T00:15:03.915Z",
+    "contentHash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
+    "lastHarvestedAt": "2026-12-02T09:39:08.365Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8"
   },
   "amplifthq-opentag": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "c2f08ef0",
+    "sourceVersion": "47f5c59c",
     "license": "Apache-2.0",
-    "contentHash": "b36176a80691b9c84facc754c8ae5597769af2411f50339b80af4476e2526476",
-    "lastHarvestedAt": "2026-11-30T23:54:16.650Z",
+    "contentHash": "3b77de07c8061a841420f431d8966e542034992133efb08851672e00caedb408",
+    "lastHarvestedAt": "2026-12-02T09:38:51.666Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {

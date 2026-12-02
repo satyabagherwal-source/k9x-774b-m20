@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T08:45:59.090Z",
+    "lastChecked": "2026-12-02T09:39:01.013Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T08:45:59.090Z"
+    "lastVerified": "2026-12-02T09:39:01.013Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T09:28:48.440Z",
-    "lastVerified": "2026-12-02T09:28:48.440Z",
+    "lastChecked": "2026-12-02T09:39:11.453Z",
+    "lastVerified": "2026-12-02T09:39:11.453Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1388,9 +1388,9 @@
   "seaql-sea-orm": {
     "name": "sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
-    "lastChecked": "2026-12-01T13:42:12.196Z",
+    "lastChecked": "2026-12-02T09:38:58.512Z",
     "revisionIdentifier": "bc259b89",
-    "lastVerified": "2026-12-01T13:42:12.196Z"
+    "lastVerified": "2026-12-02T09:38:58.512Z"
   },
   "cachix-devenv": {
     "name": "cachix/devenv",
@@ -1858,8 +1858,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T04:33:38.720Z",
-    "lastVerified": "2026-12-02T04:33:38.720Z",
+    "lastChecked": "2026-12-02T09:38:56.005Z",
+    "lastVerified": "2026-12-02T09:38:56.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2006,9 +2006,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-01T15:10:58.326Z",
+    "lastChecked": "2026-12-02T09:38:53.645Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-01T15:10:58.326Z"
+    "lastVerified": "2026-12-02T09:38:53.645Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -7737,5 +7737,46 @@
     "lastChecked": "2026-12-02T09:28:29.717Z",
     "revisionIdentifier": "b5c3bd0a",
     "lastVerified": "2026-12-02T09:28:29.717Z"
+  },
+  "astral-sh-uv": {
+    "name": "astral-sh/uv",
+    "officialUrl": "https://github.com/astral-sh/uv",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T09:38:50.123Z",
+    "lastVerified": "2026-12-02T09:38:50.123Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "3b77de07c8061a841420f431d8966e542034992133efb08851672e00caedb408",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {
+    "name": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "officialUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T09:38:48.540Z",
+    "lastVerified": "2026-12-02T09:38:48.540Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+    "contentHash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ronitsingh10-finetune": {
+    "name": "FineTune",
+    "officialUrl": "https://github.com/ronitsingh10/FineTune",
+    "lastChecked": "2026-12-02T09:38:51.026Z",
+    "revisionIdentifier": "2285279d",
+    "lastVerified": "2026-12-02T09:38:51.026Z"
   }
 }
