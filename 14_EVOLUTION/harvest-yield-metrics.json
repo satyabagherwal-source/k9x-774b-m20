@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:48:23.027Z",
-  "total_cycles_completed": 14643,
-  "total_learnings_persisted": 14643,
-  "total_rules_promoted": 12826,
+  "last_updated": "2026-12-02T20:57:33.628Z",
+  "total_cycles_completed": 14646,
+  "total_learnings_persisted": 14646,
+  "total_rules_promoted": 12829,
   "history": [
-    {
-      "timestamp": "2026-12-02T04:43:25.184Z",
-      "repository": "google/embeddinggemma-2",
-      "learningId": "learn-huggingface-google-embeddinggemma-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T04:43:27.068Z",
-      "repository": "medialab/xan",
-      "learningId": "learn-github-medialab-xan",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T04:43:34.560Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T04:52:51.394Z",
       "repository": "canberkkkkkk/ema-lightning",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T20:48:23.027Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T20:57:22.610Z",
+      "repository": "CrawlCove/robots-txt-tester",
+      "learningId": "learn-github-crawlcove-robots-txt-tester",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T20:57:26.034Z",
+      "repository": "SimonSchubert/Kai",
+      "learningId": "learn-github-simonschubert-kai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T20:57:33.628Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

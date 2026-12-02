@@ -15452,3 +15452,6 @@
 | `CYCLE-20261202-8OUQ` | `2026-12-02T20:38:21.651Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11835` | Yes (`15198e83...`) |
 | `CYCLE-20261202-LGE1` | `2026-12-02T20:48:17.209Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11836` | Yes (`4d89b47c...`) |
 | `CYCLE-20261202-LKVB` | `2026-12-02T20:48:23.015Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11837` | Yes (`5c51e372...`) |
+| `CYCLE-20261202-X57S` | `2026-12-02T20:57:22.600Z` | `CrawlCove/robots-txt-tester` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11544` | Yes (`0ab1f2cf...`) |
+| `CYCLE-20261202-X7UY` | `2026-12-02T20:57:26.026Z` | `SimonSchubert/Kai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3545` | Yes (`58ee1c2a...`) |
+| `CYCLE-20261202-XDPW` | `2026-12-02T20:57:33.620Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2047` | Yes (`ea645a86...`) |

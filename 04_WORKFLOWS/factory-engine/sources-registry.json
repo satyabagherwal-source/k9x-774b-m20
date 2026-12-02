@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T20:48:26.731Z",
-    "lastVerified": "2026-12-02T20:48:26.731Z",
+    "lastChecked": "2026-12-02T20:57:37.066Z",
+    "lastVerified": "2026-12-02T20:57:37.066Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T20:16:47.074Z",
+    "lastChecked": "2026-12-02T20:57:28.145Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T20:16:47.074Z"
+    "lastVerified": "2026-12-02T20:57:28.145Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -430,9 +430,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-02T16:14:39.564Z",
+    "lastChecked": "2026-12-02T20:57:23.272Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-02T16:14:39.564Z"
+    "lastVerified": "2026-12-02T20:57:23.272Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -3179,9 +3179,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-01T18:32:27.271Z",
+    "lastChecked": "2026-12-02T20:57:12.989Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-01T18:32:27.271Z"
+    "lastVerified": "2026-12-02T20:57:12.989Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -5268,14 +5268,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-02T00:26:04.973Z",
-    "lastVerified": "2026-12-02T00:26:04.973Z",
+    "lastChecked": "2026-12-02T20:57:32.759Z",
+    "lastVerified": "2026-12-02T20:57:32.759Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
+    "contentHash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5749,9 +5749,9 @@
   "kcl-lang-kcl": {
     "name": "kcl",
     "officialUrl": "https://github.com/kcl-lang/kcl",
-    "lastChecked": "2026-12-02T01:50:40.036Z",
+    "lastChecked": "2026-12-02T20:57:20.591Z",
     "revisionIdentifier": "05194abb",
-    "lastVerified": "2026-12-02T01:50:40.036Z"
+    "lastVerified": "2026-12-02T20:57:20.591Z"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -9385,6 +9385,40 @@
     "contentHash": "4d89b47c97c92feed5e13e37cdd6c1dce3e0a239773603419375323d6ac9c57b",
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crawlcove-crawlcove-robots-txt-tester": {
+    "name": "CrawlCove/robots-txt-tester",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-02T20:57:21.565Z",
+    "lastVerified": "2026-12-02T20:57:21.565Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crawlcove-robots-txt-tester",
+    "contentHash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simonschubert-kai": {
+    "name": "SimonSchubert/Kai",
+    "officialUrl": "https://github.com/SimonSchubert/Kai",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-02T20:57:25.183Z",
+    "lastVerified": "2026-12-02T20:57:25.183Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-simonschubert-kai",
+    "contentHash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

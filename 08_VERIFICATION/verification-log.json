@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-SKMP",
-    "timestamp": "2026-12-01T08:30:19.249Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "b62c63d06deef605c1283340958d00c684b25ab604d0421fe77ef84da7522a9a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-U5AD",
-    "timestamp": "2026-12-01T08:31:32.677Z",
-    "repository": "bridgecrewio/checkov",
-    "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-BJI5",
-    "timestamp": "2026-12-01T08:45:04.253Z",
-    "repository": "EhPanda-Team/EhPanda",
-    "learningId": "learn-github-ehpanda-team-ehpanda",
-    "contentHash": "051201e110e98076278224984678ce8ad27a217167904c914bfb6b958d3582a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-BPFO",
     "timestamp": "2026-12-01T08:45:11.940Z",
     "repository": "slatedb/slatedb",
@@ -7490,6 +7445,51 @@
     "repository": "arangodb/arangodb",
     "learningId": "learn-github-arangodb-arangodb",
     "contentHash": "5c51e372fc4fd7a1d1e2b91760d72cb60281872ea85aa5de0877d3e93db0ebdc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-X57S",
+    "timestamp": "2026-12-02T20:57:22.600Z",
+    "repository": "CrawlCove/robots-txt-tester",
+    "learningId": "learn-github-crawlcove-robots-txt-tester",
+    "contentHash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-X7UY",
+    "timestamp": "2026-12-02T20:57:26.026Z",
+    "repository": "SimonSchubert/Kai",
+    "learningId": "learn-github-simonschubert-kai",
+    "contentHash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-XDPW",
+    "timestamp": "2026-12-02T20:57:33.620Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

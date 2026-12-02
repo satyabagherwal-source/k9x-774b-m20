@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T20:48:31.279Z",
+  "last_updated": "2026-12-02T20:57:41.090Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -39014,13 +39014,13 @@
       "rule_number": 2047,
       "title": "Bump the web-ui-dependencies group",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "47745104",
+      "source_version": "ba4357fd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-19T00:31:36.734Z"
+      "verified_at": "2026-12-02T20:57:33.330Z"
     },
     "rule-2048": {
       "learning_id": "rule-2048",
@@ -59944,13 +59944,13 @@
       "rule_number": 3545,
       "title": "Upgrade dependencies",
       "source_url": "https://github.com/SimonSchubert/Kai",
-      "source_version": "dc4cc9b5",
+      "source_version": "ca2fee59",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-23T07:28:47.022Z"
+      "verified_at": "2026-12-02T20:57:25.759Z"
     },
     "rule-3546": {
       "learning_id": "rule-3546",
@@ -237202,8 +237202,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "e3516145",
-      "content_hash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
+      "source_version": "ba4357fd",
+      "content_hash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -237308,7 +237308,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:26:06.030Z",
+      "verified_at": "2026-12-02T20:57:33.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237350,10 +237350,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "e3516145",
-      "content_hash": "b5914dc9f0e205c85482ff1432574a5b9518bfcf35146898b065280eccf120ee",
+      "source_version": "ba4357fd",
+      "content_hash": "f83a44db117c12801ee7a6d5c956de3647d4f48ab73b5f82017b2a076a9bd326",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T00:26:07.202Z"
+      "persisted_at": "2026-12-02T20:57:34.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -237362,10 +237362,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "e3516145",
-      "content_hash": "07a63ea67836f5c163d82ddbd753d9a2d0c9d17e5f3658e82920139ff5f8d980",
+      "source_version": "ba4357fd",
+      "content_hash": "f0de29eaa1ce6f80de8651c6d140f7eb8648d9aded9ed4524fbdd31ec1614dde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:26:07.449Z"
+      "persisted_at": "2026-12-02T20:57:34.318Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -260617,9 +260617,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "270ed207b7082cb41e81656a3f72e9593fbf3be609d31ddb394152f02fc77c16",
+      "content_hash": "14488acf2cd8c8a499174e581e1f8582be4855698a5a3c141dc87768d2da1b79",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T00:26:47.328Z"
+      "persisted_at": "2026-12-02T20:57:40.902Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -260629,9 +260629,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "14e478e01681ff09348453fc3efdb9ef9e6e457bbac5c57233431abd7c1e5b90",
+      "content_hash": "2dbed98111248492fc68c149009f5216fd8de23ace953fe53fb28e971bb083dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:26:47.603Z"
+      "persisted_at": "2026-12-02T20:57:41.090Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -262060,8 +262060,8 @@
       "slug": "crawlcove-crawlcove-robots-txt-tester",
       "platform": "github",
       "source_url": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
-      "source_version": "cf5ba27f",
-      "content_hash": "a50b2573e550bb6b5bf5e4dd83e47d43001d78f0e76725ea448de220271c9e52",
+      "source_version": "01567811",
+      "content_hash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
       "dossier_path": "07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md",
       "promoted_rules": [
@@ -262084,6 +262084,11 @@
           "number": 9523,
           "title": "Non-Text Catch-All Route Detection on Default HTTP 200 Responses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11544,
+          "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262091,7 +262096,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T05:53:04.696Z",
+      "verified_at": "2026-12-02T20:57:22.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262107,10 +262112,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-search-distribution-intelligence-crawlcove.md",
       "title": "Search & Distribution Intelligence: CrawlCove/robots-txt-tester Core Invariants",
       "repository": "CrawlCove/robots-txt-tester",
-      "source_version": "baafccbf",
-      "content_hash": "062b7e2befe250fa1c5273597feb1aace994f7df291d2afe6009db103dfe3a3f",
+      "source_version": "01567811",
+      "content_hash": "51c0b1bf7a049c6004d0a17c3b2150aae15edd450d09d63e0bd8ca6f710f394b",
       "domain_letter": "J",
-      "persisted_at": "2026-11-16T03:23:18.376Z"
+      "persisted_at": "2026-12-02T20:57:23.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-robots-txt-tester": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-robots-txt-tester",
@@ -262119,10 +262124,10 @@
       "relative_path": "08_VERIFICATION/crawlcove-crawlcove-robots-txt-tester-verification-protocol-empirical-defect-shi.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrawlCove/robots-txt-tester",
       "repository": "CrawlCove/robots-txt-tester",
-      "source_version": "cf5ba27f",
-      "content_hash": "429cdab5968ae0d79d13de1302c70baeed8dd90ea0bd707a37d7be97bd6a6236",
+      "source_version": "01567811",
+      "content_hash": "d964450937f35c494136bc834ddfd3dd4386f3109b8c1fd59cc8c3a17fe69a75",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T05:53:06.277Z"
+      "persisted_at": "2026-12-02T20:57:23.348Z"
     },
     "learn-github-crossplane-crossplane": {
       "learning_id": "learn-github-crossplane-crossplane",
@@ -262207,9 +262212,9 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-robots-txt-tester-learnings Core Invariants",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e8500a4b5a5d5feae591ca9ac9818b5261817171abac8b1e75b8eff4589093f",
+      "content_hash": "a3a5402941407e4bc96540d50b4ea415b550d166b5e81782cbe912f9ab0b8add",
       "domain_letter": "J",
-      "persisted_at": "2026-11-16T03:23:26.717Z"
+      "persisted_at": "2026-12-02T20:57:38.067Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-crawlcove-robots-txt": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-crawlcove-robots-txt",
@@ -262219,9 +262224,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlcove-crawlcove-robots-txt-tester-learnings",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
       "source_version": "HEAD",
-      "content_hash": "9864f1bd382cb7279b3e34b711db77bf381729904e4292fdbb213cb1a9f4aac0",
+      "content_hash": "2c728e4a6dc74b0b9c78428fd55711ab356fe77df436099c1a80ee1873aa5c9f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T05:54:27.989Z"
+      "persisted_at": "2026-12-02T20:57:38.264Z"
     },
     "candidate_directive-deps-update-vulnerable-dependencies-security": {
       "item_id": "candidate_directive-deps-update-vulnerable-dependencies-security",
@@ -302378,13 +302383,13 @@
       "item_id": "candidate_directive-bump-the-web-ui-dependencies-group",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EU3U-bump-the-web-ui-dependencies-group.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XJ4U-bump-the-web-ui-dependencies-group.md",
       "title": "Bump the web-ui-dependencies group",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "1eb75406d536316b751326fc336e5c9e1199d4a43a9f2453f8bfafe9992af1f7",
+      "content_hash": "b0afd6681f55b84a21c75687927166cf1df34f4ed5a5652b0cba6d33dadc1461",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T00:31:41.805Z"
+      "persisted_at": "2026-12-02T20:57:40.643Z"
     },
     "candidate_directive-use-after-free-when-a-native-runtime-s-notifier-drops-the-runtime-during-local-t": {
       "item_id": "candidate_directive-use-after-free-when-a-native-runtime-s-notifier-drops-the-runtime-during-local-t",
@@ -311869,8 +311874,8 @@
       "slug": "simonschubert-kai",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/Kai",
-      "source_version": "dc4cc9b5",
-      "content_hash": "545e9dab3bafa3fa9e00d02188cf24e3c5d2dfbd3fff828b572cc1558bb0a593",
+      "source_version": "ca2fee59",
+      "content_hash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-kai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-kai-learnings.md",
       "promoted_rules": [
@@ -311885,7 +311890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T07:28:47.022Z",
+      "verified_at": "2026-12-02T20:57:25.759Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311898,13 +311903,13 @@
       "item_id": "candidate_directive-upgrade-dependencies",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2S2T-upgrade-dependencies.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XHQT-upgrade-dependencies.md",
       "title": "Upgrade dependencies",
       "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d442f2f2ccf4bd566fed0d3a0c2b082af5c7f13c15c33f74b8160bb84940f01",
+      "content_hash": "d2c4371aa8a1a6c97cab2eac0e4673598805625100b8b7221735eb15108d5f8e",
       "domain_letter": "F",
-      "persisted_at": "2026-11-23T07:28:54.437Z"
+      "persisted_at": "2026-12-02T20:57:38.837Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants",
@@ -311913,10 +311918,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-design-intelligence-simonschubert-kai-core-invariants.md",
       "title": "Design Intelligence: SimonSchubert/Kai Core Invariants",
       "repository": "SimonSchubert/Kai",
-      "source_version": "dc4cc9b5",
-      "content_hash": "fc3412bf77c81a0b618021e6036be63e108c2139dc48a24eeadaf4717ec8f5ea",
+      "source_version": "ca2fee59",
+      "content_hash": "5188f094a1963c1fd338672b393fb87c8c49d2314e1ffad760c4dea30093c014",
       "domain_letter": "F",
-      "persisted_at": "2026-11-23T07:28:47.781Z"
+      "persisted_at": "2026-12-02T20:57:26.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai",
@@ -311925,10 +311930,10 @@
       "relative_path": "08_VERIFICATION/simonschubert-kai-verification-protocol-empirical-defect-shield-for-simonschuber.md",
       "title": "Verification Protocol: Empirical Defect Shield for SimonSchubert/Kai",
       "repository": "SimonSchubert/Kai",
-      "source_version": "dc4cc9b5",
-      "content_hash": "2ab4c73bdef9b4f3fbe1e5e46cf42eab50cc750356aa95370dd24c8828f08494",
+      "source_version": "ca2fee59",
+      "content_hash": "6a344225a1aeb1bb3ab60e465287257532e2b0d329cf55fc5cdea9dce2d17a30",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T07:28:48.001Z"
+      "persisted_at": "2026-12-02T20:57:26.701Z"
     },
     "rule-9527": {
       "learning_id": "rule-9527",
@@ -311964,9 +311969,9 @@
       "title": "Design Intelligence: simonschubert-kai-learnings Core Invariants",
       "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb6c3da4a85ff7923bd67b48b62fb23075405428266d6d8e994ccbe5b58a3fb5",
+      "content_hash": "8c7eabffe53c1e4858f5c58c7cd37463b5a8f6c47ad3027889d40ec910992b8a",
       "domain_letter": "F",
-      "persisted_at": "2026-11-23T07:28:54.656Z"
+      "persisted_at": "2026-12-02T20:57:39.065Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai-learnings",
@@ -311976,9 +311981,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for simonschubert-kai-learnings",
       "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d85681edbe69925bd01456e68a465c4f9c236ae21e346cf6e84814abb425d7c",
+      "content_hash": "c7b90d78d840cb5196b0423d13cc4b2e421138a2629e23c7aac011790c34545a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T07:28:54.888Z"
+      "persisted_at": "2026-12-02T20:57:39.286Z"
     },
     "learn-github-tmolavi-siteprobe": {
       "learning_id": "learn-github-tmolavi-siteprobe",
@@ -393229,26 +393234,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11544,
       "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
-      "source_url": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
-      "source_version": "a836b0c9",
+      "source_url": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
+      "source_version": "01567811",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T09:43:32.787Z"
+      "verified_at": "2026-12-02T20:57:22.290Z"
     },
     "candidate_directive-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign": {
       "item_id": "candidate_directive-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F0GE-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XGZG-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
       "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
-      "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
+      "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9516d7ca910225e84ffc7a22c513f2f151e442f686bf1bd74e09b986c27437f",
+      "content_hash": "8eec532c2f001f0952feac13903c04fd9945fa5478f5d714f46614c49b49f3cb",
       "domain_letter": "J",
-      "persisted_at": "2026-12-01T09:43:45.423Z"
+      "persisted_at": "2026-12-02T20:57:37.852Z"
     },
     "rule-11545": {
       "learning_id": "rule-11545",

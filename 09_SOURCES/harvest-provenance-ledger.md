@@ -15485,3 +15485,6 @@ Every entry in this ledger must capture:
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `25d8e2c0` | Multi-dimensional audit evidence | 2026-12-02T20:38:21.656Z |
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `7db7570b` | Multi-dimensional audit evidence | 2026-12-02T20:48:17.214Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `5f4777ff` | Multi-dimensional audit evidence | 2026-12-02T20:48:23.020Z |
+| `learn-github-crawlcove-robots-txt-tester` | `https://github.com/CrawlCove/crawlcove-robots-txt-tester` | `01567811` | Multi-dimensional audit evidence | 2026-12-02T20:57:22.604Z |
+| `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `ca2fee59` | Multi-dimensional audit evidence | 2026-12-02T20:57:26.029Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `ba4357fd` | Multi-dimensional audit evidence | 2026-12-02T20:57:33.623Z |

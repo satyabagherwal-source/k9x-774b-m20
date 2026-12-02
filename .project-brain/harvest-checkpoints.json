@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T20:48:23.031Z",
+  "last_updated": "2026-12-02T20:57:33.632Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2931,14 +2931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
-      "content_hash": "a50b2573e550bb6b5bf5e4dd83e47d43001d78f0e76725ea448de220271c9e52",
-      "verified_at": "2026-11-20T05:53:04.945Z",
+      "content_hash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
+      "verified_at": "2026-12-02T20:57:22.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-20T05:53:04.945Z"
+      "last_updated": "2026-12-02T20:57:22.613Z"
     },
     "CrawlCove/hreflang-checker": {
       "repository": "CrawlCove/hreflang-checker",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
-      "verified_at": "2026-12-02T00:26:06.648Z",
+      "content_hash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
+      "verified_at": "2026-12-02T20:57:33.631Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:26:06.648Z"
+      "last_updated": "2026-12-02T20:57:33.631Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -13011,14 +13011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-kai",
-      "content_hash": "545e9dab3bafa3fa9e00d02188cf24e3c5d2dfbd3fff828b572cc1558bb0a593",
-      "verified_at": "2026-11-23T07:28:47.289Z",
+      "content_hash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
+      "verified_at": "2026-12-02T20:57:26.037Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T07:28:47.289Z"
+      "last_updated": "2026-12-02T20:57:26.037Z"
     },
     "a4csi/schema-org-validate": {
       "repository": "a4csi/schema-org-validate",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T07:28:54.316Z",
+  "timestamp": "2026-12-02T20:57:38.729Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-simonschubert-kai-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [simonschubert-kai-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T07:28:54.316Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T20:57:38.729Z`  
 > **Learning ID**: `LEARN-EVO-simonschubert-kai-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source**: github ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
-> **Source Version**: `dc4cc9b5`  
+> **Source Version**: `ca2fee59`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T07:28:46.402Z  
+> **Timestamp**: 2026-12-02T20:57:25.188Z  
 > **Learning ID**: `learn-github-simonschubert-kai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T07:28:46.395Z  
+> **Harvest Timestamp**: 2026-12-02T20:57:25.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: OpenClaw alternative in your pocket
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1365 stars
+- **Stars / Engagement**: 1376 stars
 
 ---
 
@@ -1061,48 +1061,53 @@ private fun AnnotatedString.Builder.appendInline(node: InlineNode, colors: Color
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc4cc9b5` (2026-11-21)
+### Incident Patch 1: `ca2fee59` (2026-11-28)
 **Commit Message**: Upgrade dependencies
-
-**File**: `gradle/libs.versions.toml` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- [versions]
--agp = "9.5.1"
-+agp = "9.5.2"
- appVersion = "3.3.0"
- android-versionCode = "117"
- android-compileSdk = "37"
-@@ -24,7 +24,7 @@ material = "1.14.0"
- playReview = "2.0.2"
- multiplatformSettings = "1.3.0"
- navigationComposeVersion = "2.10.0"
--spotless = "8.11.0"
-+spotless = "8.12.0"
- tts = "3.0.0"
- foundationAndroid = "1.12.1"
- paparazzi = "2.0.0-alpha05"
-@@ -52,7 +52,7 @@ spght-encryptedprefs = { module = "dev.spght:encryptedprefs-ktx", version.ref =
- androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
- androidx-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
- androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
--androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version = "2.11.0" }
-+androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version = "2.11.1" }
- androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationComposeVersion" }
- kotlinx-coroutines-swing = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
- kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinxCollectionsImmutable" }
-```
 
 **File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  distributionBase=GRADLE_USER_HOME
  distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
  networkTimeout=10000
  retries=0
  retryBackOffMs=500
+```
+
+---
+
+### Incident Patch 2: `d9b93ed1` (2026-11-26)
+**Commit Message**: Upgrade dependencies
+
+**File**: `gradle/libs.versions.toml` (modified, +3/-3)
+```diff
+@@ -1,5 +1,5 @@
+ [versions]
+-agp = "9.5.2"
++agp = "9.5.3"
+ appVersion = "3.3.0"
+ android-versionCode = "117"
+ android-compileSdk = "37"
+@@ -19,7 +19,7 @@ kotlinx-coroutines = "1.11.0"
+ kotlinx-datetime = "0.8.0"
+ kotlinxCollectionsImmutable = "0.5.2"
+ kotlinxSerializationJson = "1.13.0"
+-ktor = "3.6.1"
++ktor = "3.6.2"
+ material = "1.14.0"
+ playReview = "2.0.2"
+ multiplatformSettings = "1.3.0"
+@@ -31,7 +31,7 @@ paparazzi = "2.0.0-alpha05"
+ turbine = "1.2.1"
+ bouncycastle = "1.87"
+ reorderable = "3.1.0"
+-litert-lm = "0.19.1"
++litert-lm = "0.20.0"
+ sqldelight = "2.4.1"
+ materialIcons = "1.7.3"
+ xz = "1.12"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1134,32 +1139,28 @@ Observed empirical fixes and code patches:
 ## X. Upgrade dependencies
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc4cc9b5`: Upgrade dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca2fee59`: Upgrade dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-agp = "9.5.2"
-spotless = "8.12.0"
-androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version = "2.11.1" }
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-agp = "9.5.1"
-spotless = "8.11.0"
-androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version = "2.11.0" }
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc4cc9b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca2fee59` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

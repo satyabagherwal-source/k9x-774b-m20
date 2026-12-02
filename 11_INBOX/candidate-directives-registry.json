@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:48:30.467Z",
+  "last_updated": "2026-12-02T20:57:40.643Z",
   "directives": [
     {
       "id": "CD-001",
@@ -7226,14 +7226,14 @@
       "staged_date": "2026-11-12"
     },
     {
-      "id": "CD-2S2T",
+      "id": "CD-XHQT",
       "directive_title": "Upgrade dependencies",
       "source_repo": "simonschubert-kai-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2S2T-upgrade-dependencies.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XHQT-upgrade-dependencies.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-23",
+      "date_staged": "2026-12-02",
       "domain_letter": "F"
     },
     {
@@ -31438,14 +31438,14 @@
       "staged_date": "2026-11-19"
     },
     {
-      "id": "CD-EU3U",
+      "id": "CD-XJ4U",
       "directive_title": "Bump the web-ui-dependencies group",
       "source_repo": "trinodb-trino-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EU3U-bump-the-web-ui-dependencies-group.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XJ4U-bump-the-web-ui-dependencies-group.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-19",
+      "date_staged": "2026-12-02",
       "domain_letter": "G"
     },
     {
@@ -88749,14 +88749,14 @@
       "staged_date": "2026-12-01"
     },
     {
-      "id": "CD-F0GE",
+      "id": "CD-XGZG",
       "directive_title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
-      "source_repo": "crawlcove-crawlcove-hreflang-checker-learnings",
+      "source_repo": "crawlcove-crawlcove-robots-txt-tester-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F0GE-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XGZG-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-02",
       "domain_letter": "J"
     },
     {
@@ -96292,6 +96292,33 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-267833-index-stop-failing-a-file-for-records-th.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-FBC2DB",
+      "directive_title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crawlcove-crawlcove-robots-txt-tester",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FBC2DB-links-to-crawlcove-com-utm-medium-referr.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-7E7A4B",
+      "directive_title": "Upgrade dependencies",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "simonschubert-kai",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7E7A4B-upgrade-dependencies.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-501770",
+      "directive_title": "Bump the web-ui-dependencies group",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trinodb-trino",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-501770-bump-the-web-ui-dependencies-group.md",
       "staged_date": "2026-12-02"
     }
   ]

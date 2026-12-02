@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T20:27:25.852Z",
+  "updated_at": "2026-12-02T20:57:40.363Z",
   "stats": {
-    "total_discovered": 13111,
-    "approved_pending_harvest": 12448,
+    "total_discovered": 13121,
+    "approved_pending_harvest": 12458,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12493,
+      "COMMUNITY_AND_EXPERT": 12503,
       "OFFICIAL_DOCUMENTATION": 347,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -283831,6 +283831,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
         "fileName": "rqlite-rqlite-learnings.md"
+      }
+    },
+    "SRC-CCF1A4425FF7": {
+      "id": "SRC-CCF1A4425FF7",
+      "url": "https://crawlcove.com/tools/robots-txt-generator",
+      "title": "https://crawlcove.com/tools/robots-txt-generator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:37.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md",
+        "fileName": "crawlcove-crawlcove-robots-txt-tester-learnings.md"
+      }
+    },
+    "SRC-3038DE17D6A4": {
+      "id": "SRC-3038DE17D6A4",
+      "url": "https://github.com/CrawlCove/robots-txt-tester.git",
+      "title": "https://github.com/CrawlCove/robots-txt-tester.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:37.554Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md",
+        "fileName": "crawlcove-crawlcove-robots-txt-tester-learnings.md"
+      }
+    },
+    "SRC-A865105174A6": {
+      "id": "SRC-A865105174A6",
+      "url": "https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom",
+      "title": "https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:39.785Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-71E7E9EB4566": {
+      "id": "SRC-71E7E9EB4566",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react",
+      "title": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:39.899Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-E0969F6569B6": {
+      "id": "SRC-E0969F6569B6",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/d3-selection",
+      "title": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/d3-selection",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:39.991Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-A8119D8999CA": {
+      "id": "SRC-A8119D8999CA",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/estree",
+      "title": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/estree",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:40.063Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-AEB0406D8B96": {
+      "id": "SRC-AEB0406D8B96",
+      "url": "https://github.com/remix-run/react-router/tree/HEAD/packages/react-router",
+      "title": "https://github.com/remix-run/react-router/tree/HEAD/packages/react-router",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:40.140Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-0E3C2A809262": {
+      "id": "SRC-0E3C2A809262",
+      "url": "https://github.com/remix-run/react-router/releases",
+      "title": "https://github.com/remix-run/react-router/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:40.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-45608DD4253B": {
+      "id": "SRC-45608DD4253B",
+      "url": "https://github.com/remix-run/react-router/blob/react-router-dom@7.18.7/packages/react-router-dom/CHANGELOG.md",
+      "title": "https://github.com/remix-run/react-router/blob/react-router-dom@7.18.7/packages/react-router-dom/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:40.287Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
+      }
+    },
+    "SRC-F9D7189926F2": {
+      "id": "SRC-F9D7189926F2",
+      "url": "https://github.com/remix-run/react-router/commits/react-router-dom@7.18.7/packages/react-r",
+      "title": "https://github.com/remix-run/react-router/commits/react-router-dom@7.18.7/packages/react-r",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:57:40.363Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
       }
     }
   }

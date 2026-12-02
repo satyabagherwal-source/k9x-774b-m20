@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T20:48:30.797Z",
+  "last_updated": "2026-12-02T20:57:40.902Z",
   "total_records": 3179,
   "domains": {
     "A": {
@@ -17437,8 +17437,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "b5914dc9f0e205c85482ff1432574a5b9518bfcf35146898b065280eccf120ee",
-      "created_at": "2026-12-02T00:26:07.202Z"
+      "content_hash": "f83a44db117c12801ee7a6d5c956de3647d4f48ab73b5f82017b2a076a9bd326",
+      "created_at": "2026-12-02T20:57:34.097Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24119,8 +24119,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "270ed207b7082cb41e81656a3f72e9593fbf3be609d31ddb394152f02fc77c16",
-      "created_at": "2026-12-02T00:26:47.328Z"
+      "content_hash": "14488acf2cd8c8a499174e581e1f8582be4855698a5a3c141dc87768d2da1b79",
+      "created_at": "2026-12-02T20:57:40.902Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -24411,8 +24411,8 @@
       "title": "Search & Distribution Intelligence: CrawlCove/robots-txt-tester Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-search-distribution-intelligence-crawlcove.md",
       "repository": "CrawlCove/robots-txt-tester",
-      "content_hash": "062b7e2befe250fa1c5273597feb1aace994f7df291d2afe6009db103dfe3a3f",
-      "created_at": "2026-11-16T03:23:18.376Z"
+      "content_hash": "51c0b1bf7a049c6004d0a17c3b2150aae15edd450d09d63e0bd8ca6f710f394b",
+      "created_at": "2026-12-02T20:57:23.138Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings",
@@ -24420,8 +24420,8 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-robots-txt-tester-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-learnings-search-distribution-intelligence.md",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
-      "content_hash": "4e8500a4b5a5d5feae591ca9ac9818b5261817171abac8b1e75b8eff4589093f",
-      "created_at": "2026-11-16T03:23:26.717Z"
+      "content_hash": "a3a5402941407e4bc96540d50b4ea415b550d166b5e81782cbe912f9ab0b8add",
+      "created_at": "2026-12-02T20:57:38.067Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
@@ -36273,8 +36273,8 @@
       "title": "Design Intelligence: SimonSchubert/Kai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-design-intelligence-simonschubert-kai-core-invariants.md",
       "repository": "SimonSchubert/Kai",
-      "content_hash": "fc3412bf77c81a0b618021e6036be63e108c2139dc48a24eeadaf4717ec8f5ea",
-      "created_at": "2026-11-23T07:28:47.781Z"
+      "content_hash": "5188f094a1963c1fd338672b393fb87c8c49d2314e1ffad760c4dea30093c014",
+      "created_at": "2026-12-02T20:57:26.498Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-simonschubert-kai-learnings-core-invariants",
@@ -36282,8 +36282,8 @@
       "title": "Design Intelligence: simonschubert-kai-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-learnings-design-intelligence-simonschubert-kai-learnings-core.md",
       "repository": "simonschubert-kai-learnings",
-      "content_hash": "cb6c3da4a85ff7923bd67b48b62fb23075405428266d6d8e994ccbe5b58a3fb5",
-      "created_at": "2026-11-23T07:28:54.656Z"
+      "content_hash": "8c7eabffe53c1e4858f5c58c7cd37463b5a8f6c47ad3027889d40ec910992b8a",
+      "created_at": "2026-12-02T20:57:39.065Z"
     },
     "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-core-invariants",

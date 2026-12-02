@@ -1863,10 +1863,10 @@
     "repository": "CrawlCove/robots-txt-tester",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
-    "sourceVersion": "cf5ba27f",
+    "sourceVersion": "01567811",
     "license": "MIT",
-    "contentHash": "a50b2573e550bb6b5bf5e4dd83e47d43001d78f0e76725ea448de220271c9e52",
-    "lastHarvestedAt": "2026-11-20T05:53:04.935Z",
+    "contentHash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
+    "lastHarvestedAt": "2026-12-02T20:57:22.604Z",
     "learningId": "learn-github-crawlcove-robots-txt-tester"
   },
   "crawlcove-crawlcove-hreflang-checker": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "e3516145",
+    "sourceVersion": "ba4357fd",
     "license": "Apache-2.0",
-    "contentHash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
-    "lastHarvestedAt": "2026-12-02T00:26:06.639Z",
+    "contentHash": "ea645a86682a97fe69d14ff9c5ccd9c4c6a3cabfa104b948d252233904122089",
+    "lastHarvestedAt": "2026-12-02T20:57:33.623Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -8643,10 +8643,10 @@
     "repository": "SimonSchubert/Kai",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/Kai",
-    "sourceVersion": "dc4cc9b5",
+    "sourceVersion": "ca2fee59",
     "license": "Apache-2.0",
-    "contentHash": "545e9dab3bafa3fa9e00d02188cf24e3c5d2dfbd3fff828b572cc1558bb0a593",
-    "lastHarvestedAt": "2026-11-23T07:28:47.279Z",
+    "contentHash": "58ee1c2a904163a1c0df41b891a3312f3d1fb6d3b979af75223d6821fa5d5e45",
+    "lastHarvestedAt": "2026-12-02T20:57:26.029Z",
     "learningId": "learn-github-simonschubert-kai"
   },
   "a4csi-schema-org-validate": {

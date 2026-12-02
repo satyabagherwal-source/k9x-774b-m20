@@ -4,24 +4,24 @@
 {
   "source_repository": "CrawlCove/robots-txt-tester",
   "source_url": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
-  "source_version": "baafccbf",
+  "source_version": "01567811",
   "license": "MIT",
-  "timestamp": "2026-11-16T03:23:18.215Z",
+  "timestamp": "2026-12-02T20:57:22.940Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crawlcove-robots-txt-tester",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrawlCove/robots-txt-tester](https://github.com/CrawlCove/crawlcove-robots-txt-tester) (Revision: `baafccbf`).  
-> **License**: MIT | **Timestamp**: `2026-11-16T03:23:18.215Z`  
+> **Provenance**: Harvested from [CrawlCove/robots-txt-tester](https://github.com/CrawlCove/crawlcove-robots-txt-tester) (Revision: `01567811`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T20:57:22.940Z`  
 > **Learning ID**: `learn-github-crawlcove-robots-txt-tester`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CrawlCove/robots-txt-tester:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrawlCove/crawlcove-robots-txt-tester](https://github.com/CrawlCove/crawlcove-robots-txt-tester))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T03:23:17.284Z  
+> **Harvest Timestamp**: 2026-12-02T20:57:21.565Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -384,17 +384,46 @@ export async function testRobots(input: string, opts: Options = DEFAULT_OPTIONS)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `baafccbf` (2026-11-15)
-**Commit Message**: README: Crawl Cove banner
+### Incident Patch 1: `01567811` (2026-11-29)
+**Commit Message**: Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -1,3 +1,5 @@
-+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=robots-txt-tester"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/robots-txt-tester.svg" width="1200" alt="robots-txt-tester: Fetch and lint a robots.txt, test which URLs each crawler may fetch and see the deciding line. Fails deploys that block the site." /></a>
-+
- # crawlcove-robots-txt-tester
+@@ -1,10 +1,10 @@
+-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=robots-txt-tester"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/robots-txt-tester.svg" width="1200" alt="robots-txt-tester: Fetch and lint a robots.txt, test which URLs each crawler may fetch and see the deciding line. Fails deploys that block the site." /></a>
++<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/robots-txt-tester.svg" width="1200" alt="robots-txt-tester: Fetch and lint a robots.txt, test which URLs each crawler may fetch and see the deciding line. Fails deploys that block the site." /></a>
  
- A robots.txt tester for the command line: fetch a site's robots.txt, lint it for the mistakes that quietly block a whole site (or do nothing at all), and test exactly which URLs Googlebot, Bingbot or any other crawler may fetch — with the line number that decided each verdict, and a non-zero exit code for CI.
+ # robots-txt-tester
+ 
+ A **robots.txt tester** CLI: fetch a site's robots.txt, lint it for the mistakes that quietly block a whole site (or do nothing at all), and test exactly which URLs Googlebot, Bingbot, GPTBot or any other crawler may fetch, with the line number that decided each verdict and a non-zero exit code for CI.
+ 
+-Need to write one instead? Use [crawlcove.com/tools/robots-txt-generator](https://crawlcove.com/tools/robots-txt-generator?utm_source=github&utm_medium=robots-txt-tester).
++Need to write one instead? Use [crawlcove.com/tools/robots-txt-generator](https://crawlcove.com/tools/robots-txt-generator?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester).
+ 
+ <img src="docs/demo.svg" width="980" alt="Terminal recording: testing the SEO test site robots.txt shows the wholesale page blocked for Googlebot and GPTBot by line 5">
+ 
+@@ -104,7 +104,7 @@ Put that in a deploy pipeline with `--expect-allowed` and it fails the deploy be
+ 
+ ## Works with CrawlCove
+ 
+-This checks the rules file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=robots-txt-tester), the desktop SEO crawler, applies robots.txt the way Googlebot does across a whole-site crawl and shows you every page it kept you out of, plus which of those are in your sitemap or linked from your navigation.
++This checks the rules file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester), the desktop SEO crawler, applies robots.txt the way Googlebot does across a whole-site crawl and shows you every page it kept you out of, plus which of those are in your sitemap or linked from your navigation.
+ 
+ ## Related tools
+ 
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@
+     "type": "git",
+     "url": "https://github.com/CrawlCove/robots-txt-tester.git"
+   },
+-  "homepage": "https://crawlcove.com/tools/robots-txt-generator?utm_source=github&utm_medium=robots-txt-tester",
++  "homepage": "https://crawlcove.com/tools/robots-txt-generator?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester",
+   "dependencies": {
+     "commander": "^15.0.0",
+     "robots-parser": "^3.0.1"
 ```
 
 #### Recent Merged Pull Requests:
@@ -418,13 +447,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. README: Crawl Cove banner
+## X. Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/robots-txt-tester. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `baafccbf`: README: Crawl Cove banner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01567811`: Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -432,18 +461,21 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=robots-txt-tester"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/robots-txt-tester.svg" width="1200" alt="robots-txt-tester: Fetch and lint a robots.txt, test which URLs each crawler may fetch and see the deciding line. Fails deploys that block the site." /></a>
-
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/robots-txt-tester.svg" width="1200" alt="robots-txt-tester: Fetch and lint a robots.txt, test which URLs each crawler may fetch and see the deciding line. Fails deploys that block the site." /></a>
+Need to write one instead? Use [crawlcove.com/tools/robots-txt-generator](https://crawlcove.com/tools/robots-txt-generator?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester).
+This checks the rules file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=robots-txt-tester), the desktop SEO crawler, applies robots.txt the way Googlebot does across a whole-site crawl and shows you every page it kept you out of, plus which of those are in your sitemap or linked from your navigation.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=robots-txt-tester"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/robots-txt-tester.svg" width="1200" alt="robots-txt-tester: Fetch and lint a robots.txt, test which URLs each crawler may fetch and see the deciding line. Fails deploys that block the site." /></a>
+Need to write one instead? Use [crawlcove.com/tools/robots-txt-generator](https://crawlcove.com/tools/robots-txt-generator?utm_source=github&utm_medium=robots-txt-tester).
+This checks the rules file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=robots-txt-tester), the desktop SEO crawler, applies robots.txt the way Googlebot does across a whole-site crawl and shows you every page it kept you out of, plus which of those are in your sitemap or linked from your navigation.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `baafccbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01567811` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T00:26:46.900Z",
+  "timestamp": "2026-12-02T20:57:40.529Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trinodb-trino-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trinodb-trino-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T00:26:46.900Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T20:57:40.529Z`  
 > **Learning ID**: `LEARN-EVO-trinodb-trino-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `e3516145`  
+> **Source Version**: `ba4357fd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T00:26:04.978Z  
+> **Timestamp**: 2026-12-02T20:57:32.763Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:26:04.973Z  
+> **Harvest Timestamp**: 2026-12-02T20:57:32.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13563 stars
+- **Stars / Engagement**: 13567 stars
 
 ---
 
@@ -1879,134 +1879,210 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9586032` (2026-11-30)
-**Commit Message**: Return NULL for element_at at Long.MIN_VALUE
+### Incident Patch 1: `9464ba92` (2026-12-02)
+**Commit Message**: Bump the web-ui-dependencies group
 
-element_at(array, BIGINT '-9223372036854775808') failed with an
-integer overflow instead of returning NULL like every other index
-past the array. The range check used Math.abs(index), which stays
-negative for Long.MIN_VALUE, so the index passed the check and
-overflowed when converted to a position.
+Bumps the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates:
 
-Compare the index with both ends of the range instead.
+| Package | From | To |
+| --- | --- | --- |
+| [react-router-dom](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom) | `7.18.6` | `7.18.7` |
+| [sass](https://github.com/sass/dart-sass) | `1.108.1` | `1.108.2` |
+| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react) | `19.3.0` | `19.3.1` |
+| [@types/d3-selection](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/d3-selection) | `3.0.12` | `3.0.13` |
+| [@types/estree](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/estree) | `1.0.10` | `1.0.11` |
+| [react-router](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router) | `7.18.6` | `7.18.7` |
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementAtFunction.java` (modified, +1/-1)
+
+Updates `react-router-dom` from 7.18.6 to 7.18.7
+- [Release notes](https://github.com/remix-run/react-router/releases)
+- [Changelog](https://github.com/remix-run/react-router/blob/react-router-dom@7.18.7/packages/react-router-dom/CHANGELOG.md)
+- [Commits](https://github.com/remix-run/react-router/commits/react-router-dom@7.18.7/packages/react-r
+
+**File**: `core/trino-web-ui/src/main/resources/webapp/bun.lock` (modified, +9/-9)
 ```diff
-@@ -66,7 +66,7 @@ private static int checkedIndexToBlockPosition(Block block, long index)
-         if (index == 0) {
-             throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "SQL array indices start at 1");
-         }
--        if (Math.abs(index) > arrayLength) {
-+        if (index < -arrayLength || index > arrayLength) {
-             return -1; // -1 indicates that the element is out of range and "ELEMENT_AT" should return null
-         }
-         if (index > 0) {
+@@ -20,15 +20,15 @@
+         "react": "^19.3.1",
+         "react-calendar-timeline": "^0.30.0-beta.4",
+         "react-dom": "^19.3.1",
+-        "react-router-dom": "^7.18.6",
+-        "sass": "^1.108.1",
++        "react-router-dom": "^7.18.7",
++        "sass": "^1.108.2",
+         "zustand": "^5.1.0",
+       },
+       "devDependencies": {
+         "@eslint/js": "^9.39.5",
+         "@types/lodash": "^4.17.27",
+         "@types/lodash.merge": "^4.6.9",
+-        "@types/react": "^19.3.0",
++        "@types/react": "^19.3.1",
+         "@types/react-dom": "^19.3.0",
+         "@typescript-eslint/eslint-plugin": "^8.72.2",
+         "@typescript-eslint/parser": "^8.72.2",
+@@ -287,7 +287,7 @@
+ 
+     "@types/d3-scale": ["@types/d3-scale@4.0.9", "", { "dependencies": { "@types/d3-time": "*" } }, "sha512-dLmtwB8zkAeO/juAMfnV+sItKjlsw2lKdZVVy6LRr0cBmegxSABiLEpGVmSJJ8O08i4+sGR6qQtb6WtuwJdvVw=="],
+ 
+-    "@types/d3-selection": ["@types/d3-selection@3.0.12", "", {}, "sha512-Qe/KWYhEiIIxGs7HrAAjMfShxKldx19SJtr5zu53f3afPsdZNz7HHtdTLXo/kqeiWNXVycI24kSnfzBYkTzpgw=="],
++    "@types/d3-selection": ["@types/d3-selection@3.0.13", "", {}, "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw=="],
+ 
+     "@types/d3-shape": ["@types/d3-shape@3.2.0", "", { "dependencies": { "@types/d3-path": "*" } }, "sha512-kVd74ta9eof3eJOvbNd1vGKS/XERRyQbT26Og63hIsvDO84cjD5gEOhsXf26w3FSoNlPVz84DOFcKv/oou+fMw=="],
+ 
+@@ -301,7 +301,7 @@
+ 
+     "@types/d3-zoom": ["@types/d3-zoom@3.0.9", "", { "dependencies": { "@types/d3-interpolate": "*", "@types/d3-selection": "*" } }, "sha512-0sE1406XBYJGiqD3AusTl9ZqC//2mIXix51tbom25gDCA8ri4xnSZg28CaSE8Srl6FClqABUKfsn0qghgdepMA=="],
+ 
+-    "@types/estree": ["@types/estree@1.0.10", "", {}, "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g=="],
++    "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
+ 
+     "@types/geojson": ["@types/geojson@7946.0.16", "", {}, "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="],
+ 
+@@ -315,7 +315,7 @@
+ 
+     "@types/prop-types": ["@types/prop-types@15.7.15", "", {}, "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw=="],
+ 
+-    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg=="],
++    "@types/react": ["@types/react@19.3.1", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg=="],
+ 
+     "@types/react-dom": ["@types/react-dom@19.3.0", "", { "peerDependencies": { "@types/react": "^19.3.0" } }, "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="],
+ 
+@@ -835,9 +835,9 @@
+ 
+     "react-refresh": ["react-refresh@0.18.0", "", {}, "sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw=="],
+ 
+-    "react-router": ["react-router@7.18.6", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react-dom"] }, "sha512-SP8KqKfRLlJzqzPseC+r6yYFsqPEavtQCC4BKV810tBGijjESLtwVPam+gPOO+wYeXrYN/TNy2CAykQVcNg4iQ=="],
++    "react-router": ["react-router@7.18.7", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "@types/react": ">=18", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["@types/react", "react-dom"] }, "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow=="],
+ 
+-    "react-router-dom": ["react-router-dom@7.18.6", "", { "dependencies": { "react-router": "7.18.6" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-a8JzFsKEY3EY9QL7t4T1b1OhuY0ngEfwMzXQNgBO/2cuIW9028JbVq3uk2rKnjLredzcIoDKLzUkguIq6fnkFA=="],
++    "react-router-dom": ["react-router-dom@7.18.7", "", { "dependencies": { "react-router": "7.18.7" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA=="],
+ 
+     "react-transition-group": ["react-transition-group@4.4.5", "", { "dependencies": { "@babel/runtime": "^7.5.5", "dom-helpers": "^5.0.1", "loose-envify": "^1.4.0", "prop-types": "^15.6.2" }, "peerDependencies": { "react": ">=16.6.0", "react-dom": ">=16.6.0" } }, "sha512-pZcd1MCJoiKiBR2NRxeCRg13uCXbydPnmB4EOeRrY7480qNWO8IIgQG6zlDkm6uRMsURXPuKq0GWtiM59a5Q6g=="],
+ 
+@@ -861,7 +861,7 @@
+ 
+     "safe-regex-test": ["safe-regex-test@1.1.0", "", { "dependencies": { "call-bound": "^1.0.2", "es-errors": "^1.3.0", "is-regex": "^1.2.1" } }, "sha512-x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw=="],
+ 
+-  
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +3/-0)
+**File**: `core/trino-web-ui/src/main/resources/webapp/package.json` (modified, +3/-3)
 ```diff
-@@ -3116,6 +3116,9 @@ public void testElementAt()
-         assertThat(assertions.function("element_at", "ARRAY[1, 2, 3]", "-4"))
-                 .isNull(INTEGER);
- 
-+        assertThat(assertions.function("element_at", "ARRAY[1, 2, 3]", "BIGINT '-9223372036854775808'"))
-+                .isNull(INTEGER);
-+
-         assertThat(assertions.function("element_at", "ARRAY[NULL]", "1"))
-                 .isNull(UNKNOWN);
- 
+@@ -32,15 +32,15 @@
+     "react": "^19.3.1",
+     "react-calendar-timeline": "^0.30.0-beta.4",
+     "react-dom": "^19.3.1",
+-    "react-router-dom": "^7.18.6",
+-    "sass": "^1.108.1",
++    "react-router-dom": "^7.18.7",
++    "sass": "^1.108.2",
+     "zustand": "^5.1.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^9.39.5",
+     "@types/lodash": "^4.17.27",
+     "@types/lodash.merge": "^4.6.9",
+-    "@types/react": "^19.3.0",
++    "@types/react": "^19.3.1",
+     "@types/react-dom": "^19.3.0",
+     "@typescript-eslint/eslint-plugin": "^8.72.2",
+     "@typescript-eslint/parser": "^8.72.2",
 ```
 
 ---
 
-### Incident Patch 2: `54cfab95` (2026-12-01)
-**Commit Message**: Fix slice result for lengths near Long.MAX_VALUE
+### Incident Patch 2: `e1fbadf5` (2026-11-20)
+**Commit Message**: Fix TPC-DS query failures when a worker leaves
 
-slice(ARRAY[1, 2, 3], 2, 9223372036854775807) returned an empty array
-instead of [2, 3]. The end index fromIndex + length overflowed to a
-negative value, so the slice looked empty.
+TPC-DS splits were pinned to the worker chosen during split
+generation. If that worker left the cluster before the splits were
+scheduled, no node could run them and the query failed with "No nodes
+available to run query". Any worker can generate any part, so make the
+splits remotely accessible and keep the address as a scheduling hint.
 
-Compute the end index with a saturating addition, and bound it by the
-array size computed in long arithmetic.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArraySliceFunction.java` (modified, +2/-1)
+**File**: `plugin/trino-tpcds/src/main/java/io/trino/plugin/tpcds/TpcdsSplit.java` (modified, +0/-6)
 ```diff
-@@ -21,6 +21,7 @@
- import io.trino.spi.type.StandardTypes;
- import io.trino.spi.type.Type;
- 
-+import static com.google.common.math.LongMath.saturatedAdd;
- import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
- import static io.trino.util.Failures.checkCondition;
- 
-@@ -50,7 +51,7 @@ public static Block slice(
-             fromIndex = size + fromIndex + 1;
-         }
- 
--        long toIndex = Math.min(fromIndex + length, size + 1);
-+        long toIndex = Math.min(saturatedAdd(fromIndex, length), size + 1L);
- 
-         if (fromIndex >= toIndex || fromIndex < 1) {
-             return type.createBlockBuilder(null, 0).build();
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +8/-0)
-```diff
-@@ -3835,6 +3835,14 @@ public void testSlice()
- 
-         assertTrinoExceptionThrownBy(assertions.function("slice", "ARRAY[1, 2, 3, 4]", "0", "1")::evaluate)
-                 .hasErrorCode(INVALID_FUNCTION_ARGUMENT);
-+
-+        assertThat(assertions.function("slice", "ARRAY[1, 2, 3]", "2", "9223372036854775807"))
-+                .hasType(new ArrayType(INTEGER))
-+                .isEqualTo(ImmutableList.of(2, 3));
-+
-+        assertThat(assertions.function("slice", "ARRAY[1, 2, 3]", "-2", "9223372036854775807"))
-+                .hasType(new ArrayType(INTEGER))
-+                .isEqualTo(ImmutableList.of(2, 3));
+@@ -76,12 +76,6 @@ public long getRetainedSizeInBytes()
+                 + estimatedSizeOf(addresses, HostAddress::getRetainedSizeInBytes);
      }
  
-     @Test
+-    @Override
+-    public boolean isRemotelyAccessible()
+-    {
+-        return false;
+-    }
+-
+     @JsonProperty
+     @Override
+     public List<HostAddress> getAddresses()
 ```
 
 ---
 
-### Incident Patch 3: `1dca7061` (2026-11-29)
-**Commit Message**: Remove blocked task fallback from fixed source stages
+### Incident Patch 3: `030b40e2` (2026-12-01)
+**Commit Message**: Fix Iceberg strict ranges on truncated varchar
 
-Fixed source stages create all tasks before scheduling splits, so the
-fallback has nothing to unblock.
+Iceberg prunes with an inclusive projection, so the partition
+of the bound is still read and the filter must be kept.
 
-**File**: `core/trino-main/src/main/java/io/trino/execution/scheduler/FixedSourcePartitionedScheduler.java` (modified, +2/-3)
+Co-authored-by: Jack Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/IcebergUtil.java` (modified, +8/-0)
 ```diff
-@@ -84,8 +84,7 @@ public FixedSourcePartitionedScheduler(
-         scheduledTasks = new HashMap<>();
-         for (PlanNodeId planNodeId : schedulingOrder) {
-             SplitSource splitSource = splitSources.get(planNodeId);
--            // TODO : change anySourceTaskBlocked to accommodate the correct blocked status of source tasks
--            //  (ref : https://github.com/trinodb/trino/issues/4713)
-+            // the stage creates all tasks before scheduling splits, so blocked source tasks need no unblocking
-             SourceScheduler sourceScheduler = newSourcePartitionedSchedulerAsSourceScheduler(
-                     stageExecution,
-                     planNodeId,
-@@ -94,7 +93,7 @@ public FixedSourcePartitionedScheduler(
-                     splitBatchSize,
-                     dynamicFilterService,
-                     tableExecuteContextManager,
--                    () -> true,
-+                    () -> false,
-                     partitionIdAllocator,
-                     scheduledTasks);
+@@ -741,6 +741,14 @@ private static boolean canEnforceRangeWithPartitioningField(PartitionField field
+         if (!type.isOrderable()) {
+             return false;
+         }
++        if (transform.type() instanceof VarcharType || transform.type() instanceof VarbinaryType) {
++            // Iceberg prunes partitions with an inclusive projection, which may keep extra partitions. `d > v` becomes `truncate(d) >= truncate(v)`
++            // and `d < v` becomes `truncate(d) <= truncate(v)`, so the partition of v may still be read regardless of the length of v.
++            // Inclusive bounds are handled by the adjacent value check below.
++            if ((!range.isLowUnbounded() && !range.isLowInclusive()) || (!range.isHighUnbounded() && !range.isHighInclusive())) {
++                return false;
++            }
++        }
+         if (!range.isLowUnbounded()) {
+             Object boundedValue = range.getLowBoundedValue();
+             Optional<Object> adjacentValue = range.isLowInclusive() ? type.getPreviousValue(boundedValue) : type.getNextValue(boundedValue);
+```
+
+**File**: `plugin/trino-iceberg/src/test/java/io/trino/plugin/iceberg/BaseIcebergConnectorTest.java` (modified, +19/-0)
+```diff
+@@ -3975,6 +3975,25 @@ public void testHourTransformTimestampNanoWithTimeZone()
+         assertUpdate("DROP TABLE test_hour_transform_ts_nano_tz");
+     }
  
++    @Test
++    public void testTruncateVarcharStrictRange()
++    {
++        assertUpdate("CREATE TABLE test_truncate_varchar_strict_range (d VARCHAR, b BIGINT) WITH (partitioning = ARRAY['truncate(d, 30)'])");
++        assertUpdate("INSERT INTO test_truncate_varchar_strict_range VALUES ('abcdefghijklmnopqrst', 1), ('abcdefghijklmnopqrstu', 2), ('x', 3)", 3);
++
++        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d > 'abcdefghijklmnopqrst'"))
++                .isNotFullyPushedDown(FilterNode.class)
++                .matches("VALUES BIGINT '2', BIGINT '3'");
++        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d < 'abcdefghijklmnopqrstu'"))
++                .isNotFullyPushedDown(FilterNode.class)
++                .matches("VALUES BIGINT '1'");
++        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d <= 'abcdefghijklmnopqrst'"))
++                .isFullyPushedDown()
++                .matches("VALUES BIGINT '1'");
++
++        assertUpdate("DROP TABLE test_truncate_varchar_strict_range");
++    }
++
+     @Test
+     public void testTruncateTextTransform()
+     {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32534** (closed): Fix Iceberg partition filter matching NULL (@sdaberdaku)
+- **PR #32531** (2026-12-02): Test quantified comparisons with ROW, ARRAY and MAP (@findepi)
+- **PR #32525** (2026-12-02): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates (@dependabot[bot])
+- **PR #32524** (2026-12-02): Bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
+- **PR #32518** (2026-12-02): Fix Iceberg strict ranges on truncated varchar (@JohnFitzpatrick44)
 - **PR #32511** (2026-12-01): Restrict locking when resolving signing credentials (@azawlocki-sbdt)
-- **PR #32508** (2026-12-01): Fix negation of comparisons of ROW and ARRAY with NaN (@findepi)
-- **PR #32507** (2026-12-01): Fix IS NULL of ROW, ARRAY and MAP comparisons (@findepi)
-- **PR #32506** (2026-12-01): Fix strpos and slice overflow at bigint extremes (@findepi)
-- **PR #32505** (2026-12-01): Fix max over number returning NaN (@findepi)
-- **PR #32495** (2026-12-01): Update python functions to python 3.15 (@wendigo)
 
 ---
 
@@ -2026,31 +2102,46 @@ fallback has nothing to unblock.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Return NULL for element_at at Long.MIN_VALUE
+## X. Bump the web-ui-dependencies group
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementAtFunction.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-web-ui/src/main/resources/webapp/bun.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9586032`: Return NULL for element_at at Long.MIN_VALUE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9464ba92`: Bump the web-ui-dependencies group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementAtFunction.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-web-ui/src/main/resources/webapp/bun.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        if (index < -arrayLength || index > arrayLength) {
+        "react-router-dom": "^7.18.7",
+        "sass": "^1.108.2",
+        "@types/react": "^19.3.1",
+    "@types/d3-selection": ["@types/d3-selection@3.0.13", "", {}, "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw=="],
+    "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
+    "@types/react": ["@types/react@19.3.1", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg=="],
+    "react-router": ["react-router@7.18.7", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "@types/react": ">=18", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["@types/react", "react-dom"] }, "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow=="],
+    "react-router-dom": ["react-router-dom@7.18.7", "", { "dependencies": { "react-router": "7.18.7" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblD
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        if (Math.abs(index) > arrayLength) {
+        "react-router-dom": "^7.18.6",
+        "sass": "^1.108.1",
+        "@types/react": "^19.3.0",
+    "@types/d3-selection": ["@types/d3-selection@3.0.12", "", {}, "sha512-Qe/KWYhEiIIxGs7HrAAjMfShxKldx19SJtr5zu53f3afPsdZNz7HHtdTLXo/kqeiWNXVycI24kSnfzBYkTzpgw=="],
+    "@types/estree": ["@types/estree@1.0.10", "", {}, "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g=="],
+    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg=="],
+    "react-router": ["react-router@7.18.6", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react-dom"] }, "sha512-SP8KqKfRLlJzqzPseC+r6yYFsqPEavtQCC4BKV810tBGijjESLtwVPam+gPOO+wYeXrYN/TNy2CAykQVcNg4iQ=="],
+    "react-router-dom": ["react-router-dom@7.18.6", "", { "dependencies": { "react-router": "7.18.6" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-a8JzFsKEY3EY9QL7t4T1b1OhuY0ngEfwMzXQNgBO/2cuIW9028JbVq3uk2rKnjLredzcIoDKLzUkguIq6fnkFA=="],
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9586032` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9464ba92` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

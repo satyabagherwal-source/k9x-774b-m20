@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:48:31.529Z",
+  "last_updated": "2026-12-02T20:57:41.261Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T16:55:02.370Z",
@@ -758,7 +758,7 @@
       "staged_for_review": 1
     },
     "trinodb-trino-learnings.md": {
-      "processed_at": "2026-12-02T00:26:46.216Z",
+      "processed_at": "2026-12-02T20:57:39.488Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1233,7 +1233,7 @@
       "staged_for_review": 0
     },
     "simonschubert-kai-learnings.md": {
-      "processed_at": "2026-11-23T07:28:54.080Z",
+      "processed_at": "2026-12-02T20:57:38.470Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3138,9 +3138,9 @@
       "staged_for_review": 1
     },
     "crawlcove-crawlcove-robots-txt-tester-learnings.md": {
-      "processed_at": "2026-11-20T05:54:25.812Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2026-12-02T20:57:37.222Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "crawlcove-crawlcove-sitemap-validator-learnings.md": {
       "processed_at": "2026-11-20T06:03:02.865Z",
@@ -4273,7 +4273,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7017,
+  "total_dossiers_evaluated": 7020,
   "total_canonical_promoted": 683,
-  "total_staged_for_review": 5259
+  "total_staged_for_review": 5262
 }
