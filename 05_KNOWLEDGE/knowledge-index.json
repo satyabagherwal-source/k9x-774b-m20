@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T03:06:18.664Z",
+  "last_updated": "2026-12-02T03:15:49.610Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "77d5189b8ec3555fb7fa575b18be66c9563cc438a4c28c64a24d5e98b0b62643",
+      "content_hash": "e10befe9e8738913ce4ddf7a819ae84ca12181eccde7f3048bd5b0b77c3ad45f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:09:35.130Z"
+      "persisted_at": "2026-12-02T03:15:49.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "15a38b6b98567909b227a91fb6540159f7e781495dab63230dbb36a397a2cab8",
+      "content_hash": "275e8df71b99f58d26e8f3f802c6167812ad71a9dbd564b56350b7b5339daf5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:09:35.376Z"
+      "persisted_at": "2026-12-02T03:15:49.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f18b6107ff29e9730996f998304b85020b0d8fddeb4d84e9938de1d3e68d260a",
+      "content_hash": "3b533099a68410afbaed1328bd0517e62cdd965772372b49cb420b191371b7ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T01:50:49.854Z"
+      "persisted_at": "2026-12-02T03:15:47.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "576c00f971c6e45b3a329e8c614bd2185352d4551ee1d446503913e945124a61",
+      "content_hash": "a357c0e234e6036bb8fbbf33e23f0adabb043d5c45aebd09def11894eb98f6d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:50:50.095Z"
+      "persisted_at": "2026-12-02T03:15:48.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216265,13 +216265,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2592ed6aed2bab57761d74d1232f3daa37d32bdd3bc57fd94bfc09916662c57",
+      "content_hash": "8135f6f3d1a0582e40783007a31e0d951ffaa6e5c138b6304f61740a450ccdf8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:43:20.348Z"
+      "persisted_at": "2026-12-02T03:15:46.800Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -235058,7 +235058,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "acf6afd302c4eeaa7c1196d983db435e59d2edde0e9f73365c99ce496f0ee0ca",
+      "content_hash": "ce54f800e979cfca1c25092642b01e2bfdc59eaf33faaa1cae817a24232e81b6",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md",
       "promoted_rules": [],
@@ -235067,7 +235067,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:16:02.582Z",
+      "verified_at": "2026-12-02T03:15:34.789Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235084,9 +235084,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "0221ef9613170cb3b22318dca87d944a8eaab04d609312828c73eaa07b7e80fe",
+      "content_hash": "05dd8ad26167ee8d6096f95af250f99fedea4584ea4c794d216221410d307a6a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:16:03.134Z"
+      "persisted_at": "2026-12-02T03:15:35.462Z"
     },
     "learn-github-codewhale-hq-codewhale": {
       "learning_id": "learn-github-codewhale-hq-codewhale",
@@ -365003,13 +365003,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YO7O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZXS8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ea2f3798031d91e9f1e4e7afc72be75fed37cecc8cb38bb2ea1f161f3ad76f1",
+      "content_hash": "2424c3383e9c10ee9f4eba70af3eb1dbd022de689621ff3f6aa43c5d38033c63",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T01:50:49.624Z"
+      "persisted_at": "2026-12-02T03:15:47.534Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -393830,13 +393830,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MSH8-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZYYT-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "659421a27e03ce0cb2a4ead19e7d0783dc92845e23c8c27abf0ad2bcc62fb607",
+      "content_hash": "b38e1cc325bc68c4f4f6520336f184d23f51e80dc5582545b1d0290fe680ce21",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:09:34.893Z"
+      "persisted_at": "2026-12-02T03:15:49.062Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",

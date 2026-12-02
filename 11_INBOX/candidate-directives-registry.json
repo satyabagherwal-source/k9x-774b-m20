@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T03:06:18.199Z",
+  "last_updated": "2026-12-02T03:15:49.062Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-YO7O",
+      "id": "CD-ZXS8",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YO7O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZXS8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -89543,11 +89543,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-MSH8",
+      "id": "CD-ZYYT",
       "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MSH8-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZYYT-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -92237,6 +92237,33 @@
       "source_repo": "open-policy-agent-opa",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A864B9-storage-disk-release-locks-when-a-commit.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-BDB704",
+      "directive_title": "Forensic Learning Record (Deep Inspection): sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BDB704-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-90483D",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-90483D-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-210B66",
+      "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-210B66-send-custom-email-fix-crash-when-sending.md",
       "staged_date": "2026-12-02"
     }
   ]

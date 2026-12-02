@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T03:06:14.283Z",
-    "lastVerified": "2026-12-02T03:06:14.283Z",
+    "lastChecked": "2026-12-02T03:15:46.240Z",
+    "lastVerified": "2026-12-02T03:15:46.240Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T02:38:18.417Z",
-    "lastVerified": "2026-12-02T02:38:18.417Z",
+    "lastChecked": "2026-12-02T03:15:46.231Z",
+    "lastVerified": "2026-12-02T03:15:46.231Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1224,8 +1224,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T22:42:03.442Z",
-    "lastVerified": "2026-12-01T22:42:03.442Z",
+    "lastChecked": "2026-12-02T03:15:41.149Z",
+    "lastVerified": "2026-12-02T03:15:41.149Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -5993,5 +5993,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "graphprotocol-graph-node": {
+    "name": "graph-node",
+    "officialUrl": "https://github.com/graphprotocol/graph-node",
+    "lastChecked": "2026-12-02T03:15:31.241Z",
+    "revisionIdentifier": "b87b4c0c",
+    "lastVerified": "2026-12-02T03:15:31.241Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T03:15:34.164Z",
+    "lastVerified": "2026-12-02T03:15:34.164Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "ce54f800e979cfca1c25092642b01e2bfdc59eaf33faaa1cae817a24232e81b6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "futurice-pepperoni-app-kit": {
+    "name": "pepperoni-app-kit",
+    "officialUrl": "https://github.com/futurice/pepperoni-app-kit",
+    "lastChecked": "2026-12-02T03:15:36.412Z",
+    "revisionIdentifier": "f58c1410",
+    "lastVerified": "2026-12-02T03:15:36.412Z"
+  },
+  "kubeshark-kubeshark": {
+    "name": "kubeshark",
+    "officialUrl": "https://github.com/kubeshark/kubeshark",
+    "lastChecked": "2026-12-02T03:15:38.696Z",
+    "revisionIdentifier": "b79aa01a",
+    "lastVerified": "2026-12-02T03:15:38.696Z"
+  },
+  "postgresml-postgresml": {
+    "name": "postgresml",
+    "officialUrl": "https://github.com/postgresml/postgresml",
+    "lastChecked": "2026-12-02T03:15:43.707Z",
+    "revisionIdentifier": "caf2b6cc",
+    "lastVerified": "2026-12-02T03:15:43.707Z"
   }
 }

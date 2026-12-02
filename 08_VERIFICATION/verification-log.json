@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-6D47",
-    "timestamp": "2026-11-30T16:49:15.751Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "95c6ed8c38ad4e613ed13a63c476619c946d202612352218b433e8350bc40701",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-I4PE",
     "timestamp": "2026-11-30T16:58:24.722Z",
     "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -7492,6 +7477,21 @@
     "contentHash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-ZO8J",
+    "timestamp": "2026-12-02T03:15:35.155Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "ce54f800e979cfca1c25092642b01e2bfdc59eaf33faaa1cae817a24232e81b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

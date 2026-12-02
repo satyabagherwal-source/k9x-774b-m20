@@ -15248,3 +15248,4 @@ Every entry in this ledger must capture:
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `834bcc3c` | Multi-dimensional audit evidence | 2026-12-02T03:06:01.211Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `04e5c985` | Multi-dimensional audit evidence | 2026-12-02T03:06:04.665Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `3b5e8ff9` | Multi-dimensional audit evidence | 2026-12-02T03:06:10.616Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-02T03:15:35.160Z |
