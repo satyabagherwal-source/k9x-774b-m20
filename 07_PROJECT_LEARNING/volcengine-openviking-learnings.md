@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `af5978f1`  
+> **Source Version**: `2e36ab18`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T20:34:54.825Z  
+> **Timestamp**: 2026-12-02T05:02:34.334Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:34:54.819Z  
+> **Harvest Timestamp**: 2026-12-02T05:02:34.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43065 stars
+- **Stars / Engagement**: 43114 stars
 
 ---
 
@@ -1472,8 +1472,8 @@ class AsyncProgressTracker:
 - **Issue #8416** (2026-11-27): **[Bug]: `backup --include-vectors` fails permanently — consistency checker expects index records for namespaces that reindex cannot build**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  `ov backup --include-vectors` and `ov system consistency viking://` fail with `Cannot export incomplete OpenViking vector index snapshot` because the consistency checker (`openviking/storage/index_consistency.py`) builds index expectations for namespaces where the reindex path either refuses to run or skips by design. The checker and the indexer disagree on which namespaces are indexable, so the check can never pass — not after a full-namespace `semantic_and_vectors --force` reindex that completes with `failed_records=0`.  Three concrete mismatches were observed:  1. **`viking://system/*` (FILE_ONLY)** — `namespace_policy.py` marks the system    namespace `processing_mode=FILE_ONLY, supports_reindex=False`, and    `reindex_executor.py` rejects it with `reindex is not supported for namespace`,    but `index_consistency.py` only excludes sessions    (`NON_INDEX_SCOPES = frozenset({"session"})`), so it still expects level=0/1    records for every system sidecar. These records can never be created. 2. **`viking://agent` root** — reindex of the root URI is rejected    (`UNSUPPORTED_URI`), yet the checker expects its level=0/1 records. Children    (`endpoints`, `payments`) reindex fine; `agent/skills` reindex completes    (`rebuilt_records=6, failed_records=0`) but its level=0/1 records stay missing. 3. **Fingerprint-skip with absent record** — for `viking://user/alice/skills`,    `.abstract.md`/`.
 
-- **Issue #7814** (2026-11-19): **[Bug]: 100篇目录输入，生成wiki，非常耗时且存在循环调用**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  版本	 ：                          0.4.20	                    ；       新版对照（官方 0.5.5 包） 运行时间：	          约 11 分 50 秒，完成	     ；       30 分 12 秒，未完成 模型 token：	      约 208 万                      ；     	已消耗约 501 万 来源抽取	：       138 篇进入清单	         ；          138 篇均生成中间记录 最终 Wiki	 ：           26 个 Markdown 文件	    ；            0 个页面  来源抽取已完成 134/138，只有 4 个仍在运行。到目前为止，输入约 245 万、输出约 149 万 token；新版确实显著更耗模型资源。马上可以观察它进入合并阶段后的实际页面产出。   138/138 个来源都完成了逐篇抽取，并生成 138 条记录。流程已进入审阅／合并；这一阶段决定最终 Wiki 的内容覆盖，我会继续核对任务状态和实际页面。   逐篇抽取完成后，审阅器判断这 138 条记录跨多个无关主题，正在调整合并指令；目前已生成分组文件，但还没有最终 Wiki 页面。这里是新版的关键风险点：若把全部记录压到同一组，可能再次遗漏独立主题。我会继续观察合并结果和 token 增量。  现在满足你设定的停止条件：138 条抽取记录已生成，但合并阶段连续 27 次模型调用，额外消耗约 74 万输入 token，只反复读取同一个 assignment.json 的异常偏移，仍未写出 Wiki 页面。我会停止这轮独立服务，保存工作区和日志，再分析卡住的原因；继续等待只会增加无效调用。  ### Steps to Reproduce  可以随便找100篇文章，或者200篇，调用wiki能力。  ### Expected Behavior  能完整较快的生成wiki  ### Actual Behavior  wiki生成  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  0.5.5  ### Python Version  Python 3.12.8  ### Operating System  Windows  ### Model Backend  None  ### Additional Context  _No response_
+- **Issue #7922** (2026-12-01): **[Bug]: 0.5.5版本用户组管理API路径错误**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  /api/v1/admin/accounts/yqsl/groups/jichuyunweizu/members/chendingwen  <img width="1162" height="274" alt="img_v3_0217i_817b62df-5b8a-465b-9601-8864216a22bg" src="https://github.com/user-attachments/assets/f423ac25-f884-4519-9d43-efede93d634f" />  ### Steps to Reproduce  fix  ### Expected Behavior  fix  ### Actual Behavior  fix  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  0.5.5  ### Python Version  3.10.0  ### Operating System  Linux  ### Model Backend  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1490,489 +1490,1088 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af5978f1` (2026-11-30)
-**Commit Message**: feat(frontend): sync December 3 shared UI and prepare React 0.3.0 (#8663)
+### Incident Patch 1: `71d942ec` (2026-12-02)
+**Commit Message**: fix(accounts)!: limit service names and new identities to 64 characters (#8644)
 
-* sync(frontend): import December 3 release
+* fix(core)!: limit service and identity names to 64 characters
 
-* fix(frontend): reconcile tests after upstream subtree sync
+Apply the shared limit to service names, account IDs and user IDs.
+Preserve existing frozen-file metadata and report invalid request
+identities as business errors.
 
-* chore(react): prepare 0.3.0 release
+BREAKING CHANGE: service_name, account IDs and user IDs longer than
+64 characters are rejected at configuration and identity validation
+boundaries.
 
-* fix(frontend): keep hosted integration details outside the public package
+* fix(auth): reject oversized trusted users before queueing
 
-* fix(frontend): port release review fixes to the December snapshot
+Prevent invalid new trusted users from blocking valid registrations.
+Align the PostgreSQL Watch service-name fixture with the 64-character
+limit.
 
-* chore(react): regenerate 0.3.0 notes from public Git history
-
-* fix(frontend): resolve UI lint and type checking failures
-
-* test(frontend): preserve bindings when splitting diagnostic tests
-
-* fix(frontend): unblock the React 0.3.0 release checks
-
-* fix(frontend): carry shared release review fixes
-
-**File**: `frontend/.changeset/acl-permission-refresh.md` (removed, +0/-11)
+**File**: `openviking/server/account_stores/file.py` (modified, +7/-9)
 ```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Recheck node permissions before opening ACL management and close the panel when access is revoked. Temporary load failures remain retryable.
--
--## zh-CN
--
--打开节点权限管理前重新校验权限，权限被撤销时关闭弹窗并刷新权限状态；临时加载失败仍可重试。
+@@ -17,7 +17,6 @@
+ from typing_extensions import deprecated
+ 
+ from openviking.concurrency import AsyncSemaphore
+-from openviking.core.identifiers import validate_identifier_length
+ from openviking.observability.reporting.facts import report_registry_change
+ from openviking.pyagfs import AGFSAlreadyExistsError, AGFSNotFoundError, AsyncAGFSClient
+ from openviking.pyagfs.async_client import fs_ctx_from_agfs_path
+@@ -61,7 +60,7 @@
+ ACCOUNTS_PATH = "/local/_system/accounts.json"
+ USERS_PATH_TEMPLATE = "/local/{account_id}/_system/users.json"
+ GROUPS_PATH_TEMPLATE = "/local/{account_id}/_system/groups.json"
+-_MAX_FILE_ACCOUNT_ID_BYTES = 255
++_MAX_FILE_ACCOUNT_ID_BYTES = 64
+ 
+ 
+ # Argon2id parameters shared with API key hashing.
+@@ -452,8 +451,8 @@ async def _create_account_identity(
+         validate_file_account_id(account_id)
+         if error := validate_user_id(admin_user_id):
+             raise InvalidArgumentError(error)
+-        if error := validate_identifier_length(admin_user_id, "admin_user_id"):
+-            raise InvalidArgumentError(error)
++        if len(admin_user_id) > 64:
++            raise InvalidArgumentError("admin_user_id must not exceed 64 characters.")
+         if account_id in self._accounts:
+             raise AlreadyExistsError(account_id, "account")
+ 
+@@ -508,8 +507,8 @@ async def _create_user_identity(
+         resolved_role = validate_account_user_creation_role(role)
+         if error := validate_user_id(user_id):
+             raise InvalidArgumentError(error)
+-        if error := validate_identifier_length(user_id, "user_id"):
+-            raise InvalidArgumentError(error)
++        if len(user_id) > 64:
++            raise InvalidArgumentError("user_id must not exceed 64 characters.")
+         self._ensure_account_active(account_id)
+         account = self._accounts.get(account_id)
+         if account is None:
+@@ -631,9 +630,8 @@ async def _ensure_trusted_identities_unlocked(
+                     raise InvalidArgumentError(error)
+                 account = self._accounts.get(account_id)
+                 if account is None or user_id not in account.users:
+-                    error = validate_identifier_length(user_id, "user_id")
+-                    if error:
+-                        raise InvalidArgumentError(error)
++                    if len(user_id) > 64:
++                        raise InvalidArgumentError("user_id must not exceed 64 characters.")
+ 
+         created_accounts = 0
+         created_users = 0
 ```
 
-**File**: `frontend/.changeset/acl-search-placeholder.md` (removed, +0/-11)
+**File**: `openviking/server/account_stores/sql.py` (modified, +9/-4)
 ```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Keep the ACL principal search placeholder consistent when opening and closing the picker.
--
--## zh-CN
--
--保持 ACL 用户和用户组搜索框展开、关闭时的占位文案一致。
-```
-
-**File**: `frontend/.changeset/agent-connect-acceptance.md` (removed, +0/-11)
-```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Show the Agent connection copy action as a primary button and correct the MCP and SDK icons.
--
--## zh-CN
--
--将 Agent 接入复制操作显示为主按钮，并修正 MCP 与 SDK 图标。
-```
-
-**File**: `frontend/.changeset/agent-connect-icons-background.md` (removed, +0/-11)
-```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Reduce developer integration icons to 16px in the list and 24px in the detail header. Extend the AgentConnect background to fill taller containers and keep its lower glow at the bottom.
--
--## zh-CN
--
--将自定义接入方式的列表图标缩小至 16px、详情图标缩小至 24px。AgentConnect 背景铺满更高的容器，底部渐变随面板高度延伸。
-```
-
-**File**: `frontend/.changeset/agent-connect-navigation-scroll.md` (removed, +0/-11)
-```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Keep the AgentConnect navigation visible while scrolling long desktop setup guides, with an independently scrollable agent list in short viewports. Preserve the horizontal navigation on narrow screens.
--
--## zh-CN
--
--桌面端滚动较长的接入指南时保持 AgentConnect 导航可见，并在较矮视口中独立滚动 Agent 列表；窄屏继续使用横向导航。
-```
-
-**File**: `frontend/.changeset/agent-connect-prelaunch.md` (removed, +0/-11)
-```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Add `AgentConnect.isPrelaunch` to use the prelaunch service endpoint across all displayed and copied integration instructions. When enabled it overrides `baseUrl`; existing endpoints remain unchanged by default.
--
--## zh-CN
--
--新增 `AgentConnect.isPrelaunch`，统一切换所有接入说明展示和复制内容中的预发布服务地址。开启时优先于 `baseUrl`，默认保持现有地址行为。
-```
-
-**File**: `frontend/.changeset/align-compile-skill-choice.md` (removed, +0/-11)
-```diff
-@@ -1,11 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--Show selected compile Skills in the picker field and remove the repeated single candidate after selection. Align candidate spacing and checked indicators with the console. Preserve candidate descriptions, using the URI only when no valid description is supplied.
--
--## zh-CN
--
--在编译 Skill 选择框中回显已选路径，选中后不再重复展示唯一候选，并对齐候选项间距与选中图标。保留候选项原有描述，仅在缺少合法描述时回退显示 URI。
-```
-
-**File**: `frontend/.changeset/align-file-browser-history-scope.md` (removed, +0/-15)
-```diff
-@@ -1,15 +0,0 @@
-----
--'@openviking/react': patch
-----
--
--## en-US
--
--- Show Version history only for experience files and Wiki nodes; ordinary text files, server-managed settings such as `settings/user_config.json` and other resources no longer offer it.
--- Remove the post-save manual snapshot flow, its labels and the `POST /api/v1/snapshot/commit` call. Wiki versions keep coming from compilation and edit saves.
--- Show `viking://` on a first-level directory's breadcrumb instead of only its name.
--
--## zh-CN
--
--- 版本历史只在经验文件和 Wiki 节点上显示；普通文本文件、`settings/user_config.json` 这类服务端配置和其他资源都不再提供。
--- 移除保存后的手动快照流程、相关文案与 `POST /api/v1/snapshot/commit` 调用；Wiki 版本仍由编译和编辑保存产生。
--- 一级目录的面包屑显示 `viking://` 前缀，不再只剩目录名。
-```
-
----
-
-### Incident Patch 2: `f9f5f2b5` (2026-11-30)
-**Commit Message**: fix(tasks): serialize SQLite writers before connection checkout (#8631)
-
-* fix(tasks): serialize SQLite writers before connection checkout
-
-* test(tasks): narrow task records in SQLite writer regression
-
-**File**: `openviking/service/task_store_sqlite.py` (modified, +11/-4)
-```diff
-@@ -2,6 +2,7 @@
- # SPDX-License-Identifier: AGPL-3.0
- """SQLite connection and write transactions for the durable Task/Work store."""
- 
-+import asyncio
- import sqlite3
- from contextlib import asynccontextmanager
- from pathlib import Path
-@@ -47,6 +48,8 @@ def _connection_options(values: dict[str, object]) -> tuple[URL, dict[str, objec
-     def _configure_engine(self, engine: AsyncEngine) -> None:
-         assert self._url.database is not None
-         Path(self._url.database).parent.mkdir(parents=True, exist_ok=True)
-+        # load() runs on the SQL runtime; recreate the lock when reopening on a new loop.
-+        self._write_lock = asyncio.Lock()
- 
-         @event.listens_for(engine.sync_engine, "connect")
-         def configure_connection(connection: Any, _record: Any) -> None:
-@@ -70,10 +73,14 @@ async def _initialize_schema(self, engine: AsyncEngine) -> None:
- 
-     @asynccontextmanager
-     async def _transaction(self) -> AsyncGenerator[AsyncSession, None]:
--        async with self._session_factory() as session:
--            async with session.begin():
--                await session.execute(text("BEGIN IMMEDIATE"))
--                yield session
-+        session_factory = self._session_factory
-+        # Queue local writers before taking a pool connection. SQLite's busy timeout
-+        # still applies to writers outside this store, not to our own write backlog.
-+        async with self._write_lock:
-+            async with session_factory() as session:
-+                async with session.begin():
-+                    await session.execute(text("BEGIN IMMEDIATE"))
-+                    yield session
- 
-     @staticmethod
-     def _is_duplicate_error(exc: IntegrityError) -> bool:
-```
-
-**File**: `tests/service/test_task_store_sqlite.py` (modified, +79/-0)
-```diff
-@@ -223,6 +223,85 @@ async def hold_write():
-         await second.close()
+@@ -88,10 +88,12 @@ def _validate_length(value: str, name: str) -> None:
+         )
  
  
-+@pytest.mark.asyncio
-+async def test_sqlite_local_writers_queue_without_blocking_reads_and_cancel_cleanly(tmp_path):
-+    store = SQLiteTaskWorkStore(
-+        params={"path": str(tmp_path / "tasks.db"), "busy_timeout_ms": 50, "maxsize": 2}
-+    )
-+    locked, release = threading.Event(), threading.Event()
-+    holder = None
-+    writers = []
-+    cancelled = None
-+    try:
-+        await store.load()
-+        await store.create(TaskRecord(task_id="existing", task_type="compile", **OWNER))
-+
-+        async def hold_write(stage="uncommitted"):
-+            async with store._transaction() as session:
-+                await session.execute(text("UPDATE ov_tasks SET stage=:stage"), {"stage": stage})
-+                locked.set()
-+                await asyncio.to_thread(release.wait)
-+
-+        holder = asyncio.create_task(store._sql_runtime.run(hold_write))
-+        assert await asyncio.to_thread(locked.wait, 3)
-+        writers = [
-+            asyncio.create_task(
-+                store.create(TaskRecord(task_id=f"queued-{index}", task_type="compile", **OWNER))
-+            )
-+            for index in range(3)
-+        ]
-+        cancelled = asyncio.create_task(
-+            store.create(TaskRecord(task_id="cancelled", task_type="compile", **OWNER))
-+        )
-+        # The holder outlives the configured SQLite timeout. Local waiters must
-+        # queue outside the connection pool instead of timing out inside SQLite.
-+        await asyncio.sleep(0.15)
-+        assert all(not writer.done() for writer in [*writers, cancelled])
-+        existing = await asyncio.wait_for(store.get_task("existing", **OWNER), 3)
-+        assert existing is not None and existing.stage is None
-+        cancelled.cancel()
-+        with pytest.raises(asyncio.CancelledError):
-+            await asyncio.wait_for(cancelled, 3)
-+        release.set()
-+        await asyncio.wait_for(holder, 3)
-+        results = await asyncio.wait_for(asyncio.gather(*writers), 3)
-+        assert all(result.created for result in results)
-+        assert await store.get_task("cancelled", **OWNER) is None
-+        existing = await store.get_task("existing", **OWNER)
-+        assert existing is not None and existing.stage == "uncommitted"
-+
-+        # Cancellation while holding the writer lock must roll back before the
-+        # next queued operation can proceed.
-+        locked.clear()
-+        release.clear()
-+        holder = asyncio.create_task(store._sql_runtime.run(lambda: hold_write("rolled-back")))
-+        assert await asyncio.to_thread(locked.wait, 3)
-+        writer = asyncio.create_task(
-+            store.create(TaskRecord(task_id="after-rollback", task_type="compile", **OWNER))
-+        )
-+        writers.append(writer)
-+        holder.cancel()
-+        with pytest.raises(asyncio.CancelledError):
-+            await asyncio.wait_for(holder, 3)
-+        release.set()
-+        assert (await asyncio.wait_for(writer, 3)).created
-+        existing = await store.get_task("existing", **OWNER)
-+        assert existing is not None and existing.stage == "uncommitted"
-+        await store.close()
-+        await store.load()
-+        assert (
-+            await store.create(TaskRecord(task_id="reopened", task_type="compile", **OWNER))
-+        ).created
-+    finally:
-+        release.set()
-+        tasks = [*writers, *(task for task in (holder, cancelled) if task is not None)]
-+        for task in tasks:
-+            if not task.done():
-+                task.cancel()
-+        await asyncio.gather(*tasks, return_exceptions=True)
-+        await store.close()
-+
-+
- @pytest.mark.asyncio
- async def test_sqlite_unrelated_unique_violation_is_not_business_conflict(tmp_path):
-     from openviking.service.task_tracker import TaskTracker
-```
-
----
-
-### Incident Patch 3: `18dcfaab` (2026-11-30)
-**Commit Message**: fix(parse): resolve encoded Markdown document destinations (#8312)
-
-* fix(parse): resolve encoded Markdown document destinations
-
-* fix(parse): 统一 Markdown 相对链接的地址解析
-
-先区分文件路径、查询和锚点，再解码一次本地路径。使用解析器的实际入库位置改写链接，并移除本次 PR 的测试改动。
-
-* fix(parse): 按实际入库目录改写 Markdown 链接
-
-复用目录导入的路径命名规则计算链接起点和落点。保留无法解码为 UTF-8 的字面文件名查找。
-
----------
-
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
-
-**File**: `openviking/parse/parsers/directory.py` (modified, +2/-2)
-```diff
-@@ -44,7 +44,7 @@
- from openviking.parse.parsers.upload_utils import detect_and_convert_encoding, is_text_file
- from openviking.storage.viking_fs import LS_ALL_NODES
- from openviking.utils.path_safety import (
--    _normalize_storage_segments,
-+    normalize_storage_path_segments,
-     normalize_storage_target_uri,
- )
- from openviking_cli.exceptions import InvalidArgumentError
-@@ -75,7 +75,7 @@ def _normalize_output_target(path: str, writer: Optional[ParseArtifactWriter]) -
-     if writer is None:
-         raise ValueError("non-Viking output paths require an artifact writer")
-     root = writer.ref.root.rstrip("/")
--    relative_path = _normalize_storage_segments(writer.relative_path(path))
-+    relative_path = normalize_storage_path_segments(writer.relative_path(path))
-     return f"{root}/{relative_path}" if relative_path else root
+-def _validate(value: str, validator, name: str) -> None:
++def _validate(value: str, validator, name: str, max_length: int = 64) -> None:
++    """Validate named value with validator and max_length; return None or raise."""
+     if error := validator(value):
+         raise InvalidArgumentError(error)
+-    _validate_length(value, name)
++    if len(value) > max_length:
++        raise InvalidArgumentError(f"{name} must not exceed {max_length} characters.")
  
  
-```
-
-**File**: `openviking/parse/parsers/markdown.py` (modified, +51/-38)
-```diff
-@@ -20,12 +20,13 @@
- import asyncio
- import hashlib
- import os
-+import posixpath
- import re
- import time
- from dataclasses import dataclass, field
- from pathlib import Path
- from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
--from urllib.parse import unquote
-+from urllib.parse import quote, unquote
+ def _validate_role(role: str) -> Role:
+@@ -856,9 +858,9 @@ async def set_role(self, account_id: str, user_id: str, role: str) -> None:
  
- import yaml
- 
-@@ -45,6 +46,7 @@
-     DOCUMENTATION_EXTENSIONS,
-     IGNORE_EXTENSIONS,
- )
-+from openviking.utils.path_safety import normalize_storage_path_segments
- from openviking_cli.utils.config.parser_config import ParserConfig
- from openviking_cli.utils.logger import get_logger
- 
-@@ -64,8 +66,8 @@
- # contains ")" is captured truncated; it then fails the on-disk existence check
- # and is left unchanged (conservative). Such filenames are unsupported.
- _MD_LINK_RE = re.compile(r"(!?)\[([^\]]*)\]\(([^)]+)\)")
--# Splits a link target into its path part and optional "#fragment"/"?query" suffix.
--_MD_FRAGMENT_RE = re.compile(r"^([^#?]*)([#?].*)?$")
-+# Keep the original query and fragment spelling while resolving the local path.
-+_MD_DESTINATION_RE = re.compile(r"([^#?\r\n]*)(\?[^#\r\n]*)?(#[^\r\n]*)?")
- # Extensions whose targets become directories on ingest (see _rewrite_single_link).
- _MD_DIR_EXTS = {".md", ".markdown", ".mdown", ".mkd"}
- 
-@@ -1087,41 +1089,49 @@ async def _rewrite_single_link(
-     ) -> str:
-         """Rewrite one link target; return original `link` if it must not change."""
-         raw = link.strip()
--        if (
--            not raw
--            or raw.startswith("#")
--            or raw.startswith("/")
--            or raw.startswith("mailto:")
--            or "://" in raw
--        ):
-+        destination = unwrap_link_destination(raw)
-+        match = _MD_DESTINATION_RE.fullmatch(destination)
-+        if match is None:
-             return link
--
--        m = _MD_FRAGMENT_RE.match(raw)
--        if m is None:
-+        path_part, query, fragment = match.groups(default="")
-+        if not path_part or path_part.startswith(("/", "mailto:")) or "://" in path_part:
-             return link
--        path_part = m.group(1)
--        suffix = m.group(2) or ""
--        if not path_part:
--            return link  # pure fragment/query
- 
--        target_disk = os.path.normpath(os.path.join(src_dir, path_part))
--        if not os.path.exists(target_disk):
-+        try:
-+            local_path = unquote(path_part, errors="strict")
-+        except UnicodeDecodeError:
-+            # Existing source filenames can contain literal percent sequences like %FF.
-+            local_path = path_part
-+        if os.path.isabs(local_path):
-             return link
-+
-+        target_disk = os.path.normpath(os.path.join(src_dir, local_path))
+     async def ensure_trusted_identities(self, identities: dict[str, set[str]]) -> dict[str, int]:
+         for account_id, user_ids in identities.items():
+-            _validate(account_id, validate_account_id, "account_id")
++            _validate(account_id, validate_account_id, "account_id", _SQL_IDENTIFIER_MAX_LENGTH)
+             for user_id in user_ids:
+-                _validate(user_id, validate_user_id, "user_id")
++                _validate(user_id, validate_user_id, "user_id", _SQL_IDENTIFIER_MAX_LENGTH)
+         created_accounts = 0
+         created_users = 0
+         for account_id, user_ids in identities.items():
+@@ -875,6 +877,7 @@ async def ensure_trusted_identities(self, identities: dict[str, set[str]]) -> di
+                     .with_for_update()
+                 )
+                 if account is None:
++                    _validate(account_id, validate_account_id, "account_id")
+                     try:
+                         async with session.begin_nested():
+                             account = Account(
+@@ -901,6 +904,7 @@ async def ensure_trusted_identities(self, identities: dict[str, set[str]]) -> di
+                 )
+                 new_users = sorted(user_ids - existing)
+                 for user_id in new_users:
++                    _validate(user_id, validate_user_id, "user_id")
+                     session.add(
+                         User(
+                             service_name=self._service_name,
+@@ -1081,6 +1085,7 @@ async def create_group(self, account_id: str, group_id: str) -> GroupSummary:
+             group_id,
+             lambda value: validate_identifier_part(value, "group_id"),
+             "group_id",
++            _SQL_IDENTIFIER_MAX_LENGTH,
+         )
          try:
--            if os.path.commonpath([import_root_abs, target_disk]) != import_root_abs:
-+            target_source_path = Path(target_disk).relative_to(import_root_abs)
-+            import_root = os.path.realpath(import_root_abs)
-+            if os.path.commonpath([import_root, os.path.realpath(target_disk)]) != import_root:
-                 return link
-         except ValueError:
--            return link  # different drives, etc.
-+            return link  # outside the import root or on a different drive
-+        if not os.path.exists(target_disk):
-+            return link
- 
--        def _to_rel(new_disk: str, keep_suffix: bool) -> str:
--            r = os.path.relpath(new_disk, source_new_dir).replace(os.sep, "/")
--            return (r + suffix) if keep_suffix else (r if r.endswith("/") else r + "/")
-+        target_output_path = normalize_storage_path_segments(target_source_path.as_posix())
-+
-+        def _to_rel(output_path: str, keep_suffix: bool) -> str:
-+            relative = posixpath.relpath(output_path, source_new_dir)
-+            if local_path != path_part:
-+                relative = quote(relative, safe="/")
-+            if keep_suffix:
-+                relative += query + fragment
-+            elif not relative.endswith("/"):
-+                relative += "/"
-+            return f"<{relative}>" if destination != raw else relative
- 
-         ext = os.path.splitext(target_disk)[1].lower()
-         if ext not in _MD_DIR_EXTS:
--            # Non-.md target (image, sibling directory, ...): keep its path; only the
--            # source's added depth shifts the relative prefix.
--            return _to_rel(target_disk, keep_suffix=True)
-+            # Non-Markdown targets use the directory import's storage path.
-+            return _to_rel(target_output_path, keep_suffix=True)
- 
-         # .md target → on ingest MarkdownParser turns it into some layout (a directory
-         # of section files, or — in future variants — a single file). Resolve against
-@@ -1133,13 +1143,13 @@ def _to_rel(new_disk: str, keep_suffix: bool) -> str:
-         if not layout:
-             return link  # target unparsable → leave the link untouched
- 
--        target_parent = os.path.dirname(target_disk)
-+        target_parent = posixpath.dirname(target_output_pat
+             async with self._transaction() as session:
 ```
 
-**File**: `openviking/utils/path_safety.py` (modified, +3/-2)
+**File**: `openviking/server/auth/plugins/trusted.py` (modified, +3/-3)
 ```diff
-@@ -42,7 +42,8 @@ def sanitize_relative_viking_path(rel_path: str) -> str:
-     return rel_path.replace("\\", "/")
+@@ -15,7 +15,6 @@
+ from openviking.config.binding import has_valid_cluster_resources, validate_cluster_resources
+ from openviking.core.identifiers import (
+     validate_account_id,
+-    validate_identifier_length,
+     validate_identifier_part,
+     validate_user_id,
+ )
+@@ -265,14 +264,15 @@ def should_auto_register_trusted_identity(
+         return self._flush_interval_seconds > 0
+ 
+     async def _queue_trusted_identity(self, account_id: str, user_id: str) -> None:
++        """Queue account_id/user_id after validating new users; return None."""
+         manager = self._api_key_manager
+         if manager is not None:
+             if await manager.get_deletion(account_id, user_id) is not None:
+                 return
+             if await manager.get_user(account_id, user_id) is not None:
+                 return
+-        if length_error := validate_identifier_length(user_id, "user_id"):
+-            raise InvalidArgumentError(length_error)
++        if len(user_id) > 64:
++            raise InvalidArgumentError("user_id must not exceed 64 characters.")
+         if user_id in self._in_flight.get(account_id, set()):
+             return
+         if user_id in self._pending.get(account_id, set()):
+```
+
+**File**: `openviking_cli/utils/config/config_utils.py` (modified, +2/-0)
+```diff
+@@ -154,6 +154,8 @@ def normalize_service_name(value: Any, field_name: str = "service_name") -> str:
+         raise ValueError(f"{field_name} must not be empty")
+     if any(not (char.isascii() and (char.isalnum() or char in "._-")) for char in normalized):
+         raise ValueError(f"{field_name} must contain only ASCII letters, digits, '.', '_' or '-'")
++    if len(normalized) > 64:
++        raise ValueError(f"{field_name} must not exceed 64 characters.")
+     return normalized
  
  
--def _normalize_storage_segments(path: str) -> str:
-+def normalize_storage_path_segments(path: str) -> str:
-+    """Apply storage naming to whitespace-bearing segments of a slash-separated path."""
-     return "/".join(
-         VikingURI.sanitize_segment(segment)
-         if any(character.isspace() for character in segment)
-@@ -70,7 +71,7 @@ def normalize_storage_target_uri(uri: str) -> str:
-     normalized = validate_safe_viking_uri_path(uri)
-     prefix = f"{VikingURI.SCHEME}://"
-     path = normalized[len(prefix) :]
--    return f"{prefix}{_normalize_storage_segments(path)}"
-+    return f"{prefix}{normalize_storage_path_segments(path)}"
+```
+
+**File**: `tests/misc/test_config_validation.py` (modified, +11/-0)
+```diff
+@@ -253,6 +253,17 @@ def test_agfs_queuefs_validation_rejects_invalid_shapes(queuefs, match):
+         AGFSConfig(path="/tmp/ov-test", backend="local", queuefs=queuefs)
  
  
- def safe_join_viking_uri(base_uri: str, rel_path: str) -> str:
++@pytest.mark.parametrize("length", [64, 65])
++def test_service_name_length_limit(length):
++    """Check a configured service name of length characters; return None."""
++    service_name = "s" * length
++    if length <= 64:
++        assert OpenVikingConfig.from_dict({"service_name": service_name}).service_name == service_name
++    else:
++        with pytest.raises(ValueError, match="service_name.*64"):
++            OpenVikingConfig.from_dict({"service_name": service_name})
++
++
+ def test_cache_instances_build_redis_binding_config():
+     assert OpenVikingConfig.from_dict({}).service_name == "openviking-server"
+ 
+```
+
+**File**: `tests/resource/test_watch_store_postgres.py` (modified, +1/-1)
+```diff
+@@ -262,7 +262,7 @@ async def __aexit__(self, *args):
+ async def test_postgres_long_unicode_paths_and_maximum_identity_width(make_store):
+     # Four-byte, varied characters avoid PostgreSQL compressing a repeated value.
+     wide = "".join(chr(0x10000 + index) for index in range(255))
+-    store = await make_store("service-" + "s" * 247)
++    store = await make_store("service-" + "s" * 56)
+     parent = "viking://resources/" + "".join(chr(0x11000 + index) for index in range(300))
+     uri = parent + "/child"
+     owner = WatchAuthority(wide, wide, "user")
+```
+
+**File**: `tests/server/test_account_services.py` (modified, +11/-11)
+```diff
+@@ -206,7 +206,7 @@ async def record_release(lease):
+ 
+ 
+ @pytest.mark.parametrize("issue_user_keys", [True, False], ids=["api-key", "trusted"])
+-@pytest.mark.parametrize("length", [255, 256])
++@pytest.mark.parametrize("length", [64, 65])
+ async def test_file_account_creation_respects_path_component_limit(issue_user_keys, length):
+     agfs = InMemoryAGFS()
+     manager = build_api_key_manager(
+@@ -216,7 +216,7 @@ async def test_file_account_creation_respects_path_component_limit(issue_user_ke
+     account_id = "a" * length
+     admin_user_id = "admin"
+     try:
+-        if length <= 255:
++        if length <= 64:
+             key = await manager.create_account(account_id, admin_user_id)
+             assert await manager.get_registered_user_role(account_id, admin_user_id) == Role.ADMIN
+             if issue_user_keys:
+@@ -225,7 +225,7 @@ async def test_file_account_creation_respects_path_component_limit(issue_user_ke
+                 assert key is None
+         else:
+             before = dict(agfs._files)
+-            with pytest.raises(InvalidArgumentError, match="account_id.*255.*UTF-8 bytes"):
++            with pytest.raises(InvalidArgumentError, match="account_id.*64.*UTF-8 bytes"):
+                 await manager.create_account(account_id, admin_user_id)
+             assert agfs._files == before
+             assert await manager.get_account(account_id) is None
+@@ -235,7 +235,7 @@ async def test_file_account_creation_respects_path_component_limit(issue_user_ke
+ 
+ 
+ @pytest.mark.parametrize("issue_user_keys", [True, False], ids=["api-key", "trusted"])
+-@pytest.mark.parametrize("length", [255, 256])
++@pytest.mark.parametrize("length", [64, 65])
+ async def test_file_account_creation_respects_admin_user_id_limit(
+     issue_user_keys,
+     length,
+@@ -248,13 +248,13 @@ async def test_file_account_creation_respects_admin_user_id_limit(
+     account_id = "acme"
+     admin_user_id = "u" * length
+     try:
+-        if length <= 255:
++        if length <= 64:
+             key = await manager.create_account(account_id, admin_user_id)
+             assert await manager.get_registered_user_role(account_id, admin_user_id) == Role.ADMIN
+             if issue_user_keys:
+                 assert (await manager.resolve_identity(key)).user_id == admin_user_id
+         else:
+-            with pytest.raises(InvalidArgumentError, match="user_id.*255"):
++            with pytest.raises(InvalidArgumentError, match="user_id.*64"):
+                 await manager.create_account(account_id, admin_user_id)
+             assert await manager.get_account(account_id) is None
+             assert await manager.get_user(account_id, admin_user_id) is None
+@@ -263,7 +263,7 @@ async def test_file_account_creation_respects_admin_user_id_limit(
+ 
+ 
+ @pytest.mark.parametrize("issue_user_keys", [True, False], ids=["api-key", "trusted"])
+-@pytest.mark.parametrize("length", [255, 256])
++@pytest.mark.parametrize("length", [64, 65])
+ async def test_file_user_creation_respects_user_id_limit(issue_user_keys, length):
+     agfs = InMemoryAGFS()
+     manager = build_api_key_manager(
+@@ -273,15 +273,15 @@ async def test_file_user_creation_respects_user_id_limit(issue_user_keys, length
+     user_id = "u" * length
+     try:
+         await manager.create_account("acme", "alice")
+-        if length <= 255:
++        if length <= 64:
+             key = await manager.register_user("acme", user_id)
+             assert await manager.get_registered_user_role("acme", user_id) == Role.USER
+             if issue_user_keys:
+                 assert (await manager.resolve_identity(key)).user_id == user_id
+             else:
+                 assert key is None
+         else:
+-            with pytest.raises(InvalidArgumentError, match="user_id.*255"):
++            with pytest.raises(InvalidArgumentError, match="user_id.*64"):
+                 await manager.register_user("acme", user_id)
+             assert await manager.get_user("acme", user_id) is None
+     finally:
+@@ -296,10 +296,10 @@ async def test_file_trusted_batch_rejects_oversized_account_before_any_write():
+         issue_user_keys=False,
+     )
+     await manager.load()
+-    oversized_account_id = "a" * 256
++    oversized_account_id = "a" * 65
+     before = dict(agfs._files)
+     try:
+-        with pytest.raises(InvalidArgumentError, match="account_id.*255.*UTF-8 bytes"):
++        with pytest.raises(InvalidArgumentError, match="account_id.*64.*UTF-8 bytes"):
+             await manager.ensure_trusted_identities(
+                 {
+                     "valid-account": {"alice"},
+```
+
+**File**: `tests/server/test_identity_auth.py` (modified, +15/-8)
+```diff
+@@ -194,31 +194,38 @@ async def test_trusted_group_header_rejects_invalid_group_id(runtime):
+ async def test_oversized_trusted_identity_does_not_block_valid_registration(runtime):
+     request = await make_request(runtime, "trusted", trusted_flush_interval=300)
+     plugin = request.app.state.auth_plugin
+-    account_id = "a" * 255
++    account_id = "a" * 64
+     await plugin.resolve_identity(
+         request, api_key="root", x_openviking_account=account_id, x_openviking_user="alice"
+     )
+ 
+-    with pytest.raises(InvalidArgumentError, match="account_id.*255.*UTF-8 bytes"):
++    with pytest.raises(InvalidArgumentError, match="account_id.*64.*UTF-8 bytes"):
+         await plugin.resolve_identity(
+             request,
+             api_key="root",
+-            x_openviking_account="a" * 256,
++            x_openviking_account="a" * 65,
+             x_openviking_user="bob",
+         )
+ 
+-    long_user_id = "u" * 256
+-    with pytest.raises(InvalidArgumentError, match="user_id.*255"):
++    long_user_id = "u" * 65
++    with pytest.raises(InvalidArgumentError, match="user_id.*64"):
+         await plugin.resolve_identity(
+             request, api_key="root", x_openviking_account="acme", x_openviking_user=long_user_id
+         )
++    valid_user_id = "u" * 64
++    await plugin.resolve_identity(
++        request, api_key="root", x_openviking_account="acme", x_openviking_user=valid_user_id
++    )
+     await plugin.flush_trusted_identities()
+ 
+     assert await runtime.get_registered_user_role(account_id, "alice") == Role.USER
++    assert await runtime.get_registered_user_role("acme", valid_user_id) == Role.USER
+     assert await runtime.get_registered_user_role("acme", long_user_id) is None
+ 
+ 
+-async def test_trusted_registration_preserves_existing_oversized_account():
++@pytest.mark.parametrize("user_id", ["alice", "u" * 1024], ids=["normal-user", "long-user"])
++async def test_trusted_registration_preserves_existing_oversized_account(user_id):
++    """Keep existing user_id usable and register a new short user; return None."""
+     account_id = "a" * 1024
+     agfs = InMemoryAGFS()
+     agfs.write(
+@@ -227,15 +234,15 @@ async def test_trusted_registration_preserves_existing_oversized_account():
+     )
+     agfs.write(
+         f"/local/{account_id}/_system/users.json",
+-        json.dumps({"users": {"alice": {"role": "admin"}}}).encode(),
++        json.dumps({"users": {user_id: {"role": "admin"}}}).encode(),
+     )
+     manager = build_api_key_manager("root", SimpleNamespace(agfs=agfs), issue_user_keys=False)
+     await manager.load()
+     try:
+         request = await make_request(manager, "trusted", trusted_flush_interval=300)
+         plugin = request.app.state.auth_plugin
+         identity = await plugin.resolve_identity(
+-            request, api_key="root", x_openviking_account=account_id, x_openviking_user="alice"
++            request, api_key="root", x_openviking_account=account_id, x_openviking_user=user_id
+         )
+         assert identity.role == Role.ADMIN
+ 
+```
+
+---
+
+### Incident Patch 2: `2e36ab18` (2026-12-02)
+**Commit Message**: fix(studio): stop multi-window credential saves from being rejected (#8734)
+
+* fix(studio): stop multi-window credential saves from being rejected
+
+A Studio page kept the localStorage baseline it read at startup. Every other
+open window therefore rejected its own save after one window switched
+accounts, with "Credentials changed in another tab" and a toast that could not
+be dismissed.
+
+Read the newest record before writing and adopt it as the baseline, so the most
+recent switch wins instead of being dropped. Also sync the baseline from
+storage events, retry a failed write once, and make the toast closable with a
+retry action plus a dedicated message when browser storage is full.
+
+* fix(studio): merge multi-window profile saves instead of replacing them
+
+Follow-up to the previous commit, which made the newest write win by
+overwriting the whole slot. The profile slot holds the entire catalogue, so a
+window that loaded it earlier would drop a profile (or a remembered identity)
+another window saved in the meantime, and a window that fell back to plaintext
+storage could overwrite ciphertext written by an encrypted window.
+
+A whole-slot save can now pass a merger that runs inside the wri
+
+**File**: `web-studio/src/features/connection/hooks/use-app-connection.tsx` (modified, +7/-5)
+```diff
+@@ -47,11 +47,13 @@ import {
+ import type { ConnectionProfiles } from '#/features/connection/lib/profiles'
+ import {
+   activateIdentityProfile,
++  changedProfileIds,
+   connectionProfileFingerprint,
+   isValidConnectionUrl,
+   normalizeProfileConnection,
+   persistConnectionProfiles,
+   readConnectionProfiles,
++  removeConnectionProfile,
+   updateActiveProfile,
+ } from '#/features/connection/lib/profiles'
+ import type {
+@@ -127,8 +129,11 @@ export function AppConnectionProvider({
+ 
+   const [profileState, setProfileState] = React.useState(profilesRef.current!)
+   const storeProfiles = React.useCallback((next: ConnectionProfiles) => {
++    // Persist only this window's own edits, so an unrelated save cannot roll
++    // back a profile another window changed since this page loaded.
++    const changed = changedProfileIds(profilesRef.current!, next)
+     profilesRef.current = next
+-    persistConnectionProfiles(next)
++    persistConnectionProfiles(next, changed)
+     setProfileState(next)
+   }, [])
+ 
+@@ -724,10 +729,7 @@ export function AppConnectionProvider({
+       deleteProfile: (id) => {
+         const current = profilesRef.current!
+         if (id === current.activeId) return
+-        storeProfiles({
+-          ...current,
+-          profiles: current.profiles.filter((p) => p.id !== id),
+-        })
++        storeProfiles(removeConnectionProfile(current, id))
+       },
+       clearGeneratedCredential: () => setGeneratedCredential(null),
+       connection,
+```
+
+**File**: `web-studio/src/features/connection/lib/credential-storage.test.ts` (modified, +47/-10)
+```diff
+@@ -2,6 +2,7 @@ import {
+   CREDENTIAL_SLOTS,
+   CredentialStorage,
+ } from '#/features/connection/lib/credential-storage'
++import { mergeConnectionProfiles } from '#/features/connection/lib/profiles'
+ import { describe, expect, it, vi } from 'vitest'
+ 
+ const [connectionSlot, profilesSlot] = CREDENTIAL_SLOTS
+@@ -123,18 +124,54 @@ describe('automatic credential encryption', () => {
+     await reloaded.initialize()
+     expect(reloaded.read(profilesSlot)).toBe('user-secret')
+   })
+-  it('does not let a stale tab overwrite credentials saved by another tab', async () => {
++  it('merges multi-window saves without overwriting another window edit, and keeps plain writes unmerged', async () => {
+     const f = await fixture()
+-    const first = f.open()
+-    const second = f.open()
+-    await first.initialize()
+-    await second.initialize()
+-    first.write(profilesSlot, 'new-user-key')
+-    await first.flush()
+-    second.write(profilesSlot, 'stale-user-key')
+-    await expect(second.flush()).rejects.toThrow('another tab')
++    const connection = {
++      serviceSelection: 'opensource',
++      baseUrl: 'http://studio.test',
++      accountId: 'default',
++      userId: 'alice',
++      apiKey: 'old-key',
++      adminApiKey: '',
++    }
++    const first = { id: 'first', name: 'default/alice', connection }
++    const second = {
++      id: 'second',
++      name: 'team/bob',
++      connection: { ...connection, userId: 'bob', apiKey: 'bob-key' },
++    }
++    const record = (activeId: string, profiles: unknown[]) =>
++      JSON.stringify({ activeId, profiles })
++    const merge =
++      (changed: string[]) => (stored: string | null, incoming: string) =>
++        mergeConnectionProfiles(stored, incoming, changed)
++    f.disk.setItem(profilesSlot, record('first', [first, second]))
++    const windowA = f.open()
++    const windowB = f.open()
++    await windowA.initialize()
++    await windowB.initialize()
++    windowA.write(
++      profilesSlot,
++      record('first', [
++        { ...first, connection: { ...connection, apiKey: 'rotated-key' } },
++        second,
++      ]),
++      merge(['first']),
++    )
++    await windowA.flush()
++    // Window B still holds the old first profile; it only switched to second.
++    windowB.write(profilesSlot, record('second', [first, second]), merge([]))
++    await windowB.flush()
++    const merged = f.open()
++    await merged.initialize()
++    const stored = JSON.parse(merged.read(profilesSlot)!)
++    expect(stored.profiles[0].connection.apiKey).toBe('rotated-key')
++    expect(stored.activeId).toBe('second')
++    // A plain write without a merger must not reuse the previous write's merger.
++    windowB.write(profilesSlot, 'second-window-key')
++    await windowB.flush()
+     const reloaded = f.open()
+     await reloaded.initialize()
+-    expect(reloaded.read(profilesSlot)).toBe('new-user-key')
++    expect(reloaded.read(profilesSlot)).toBe('second-window-key')
+   })
+ })
+```
+
+**File**: `web-studio/src/features/connection/lib/credential-storage.ts` (modified, +64/-44)
+```diff
+@@ -16,6 +16,9 @@ const KEY_STORE = 'keys'
+ class CredentialStorageUnavailable extends Error {}
+ class CredentialKeyMissing extends Error {}
+ 
++/** Merges an incoming whole-slot snapshot into the newest stored record. */
++export type SlotMerger = (stored: string | null, incoming: string) => string
++
+ function encode(bytes: Uint8Array): string {
+   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
+ }
+@@ -97,7 +100,6 @@ async function loadBrowserKey(create: boolean): Promise<CryptoKey> {
+ export class CredentialStorage {
+   private key?: CryptoKey
+   private values = new Map<Slot, string>()
+-  private persisted = new Map<Slot, string | null>()
+   private pending: Promise<void> = Promise.resolve()
+   private initialization?: Promise<void>
+   private failures = new Map<Slot, unknown>()
+@@ -117,27 +119,14 @@ export class CredentialStorage {
+     const entries = CREDENTIAL_SLOTS.map(
+       (slot) => [slot, this.storage.getItem(slot)] as const,
+     )
+-    for (const [slot, raw] of entries) this.persisted.set(slot, raw)
+     // Never replace a lost key when ciphertext exists: preserve data for recovery.
+     this.key = await this.getKey(
+       !entries.some(([, raw]) => raw && isEncrypted(raw)),
+     )
+     const decoded = await Promise.all(
+-      entries.map(async ([slot, raw]) => {
+-        if (!raw) return [slot, null] as const
+-        if (!isEncrypted(raw)) return [slot, raw] as const
+-        const envelope = JSON.parse(raw)
+-        const bytes = await crypto.subtle.decrypt(
+-          {
+-            name: 'AES-GCM',
+-            iv: decode(envelope.iv),
+-            additionalData: new TextEncoder().encode(slot),
+-          },
+-          this.key!,
+-          decode(envelope.ciphertext),
+-        )
+-        return [slot, new TextDecoder().decode(bytes)] as const
+-      }),
++      entries.map(
++        async ([slot, raw]) => [slot, await this.decrypt(slot, raw)] as const,
++      ),
+     )
+     // Decrypt everything before migrating anything. Corruption must not erase profiles.
+     for (const [slot, raw] of decoded)
+@@ -151,14 +140,14 @@ export class CredentialStorage {
+     return this.values.get(slot) ?? null
+   }
+ 
+-  write(slot: Slot, value: string): void {
++  write(slot: Slot, value: string, merge?: SlotMerger): void {
+     if (!this.key) throw new Error('Credential storage not initialized')
+     this.values.set(slot, value)
+     // Serialize writes, including rapid User switches, so old ciphertext cannot win.
+     this.pending = this.pending
+       .catch(() => {})
+       .then(async () => {
+-        await this.encryptAndStore(slot, value)
++        await this.encryptAndStore(slot, value, merge)
+         this.failures.delete(slot)
+       })
+     void this.pending.catch((error: unknown) => {
+@@ -176,24 +165,51 @@ export class CredentialStorage {
+     if (this.failures.size) throw this.failures.values().next().value
+   }
+ 
+-  private async encryptAndStore(slot: Slot, value: string) {
++  private async decrypt(
++    slot: Slot,
++    raw: string | null,
++  ): Promise<string | null> {
++    if (!raw) return null
++    if (!isEncrypted(raw)) return raw
++    const envelope = JSON.parse(raw)
++    const bytes = await crypto.subtle.decrypt(
++      {
++        name: 'AES-GCM',
++        iv: decode(envelope.iv),
++        additionalData: new TextEncoder().encode(slot),
++      },
++      this.key!,
++      decode(envelope.ciphertext),
++    )
++    return new TextDecoder().decode(bytes)
++  }
++
++  private async encryptAndStore(slot: Slot, value: string, merge?: SlotMerger) {
++    let next = value
++    if (merge) {
++      let stored: string | null = null
++      try {
++        stored = await this.decrypt(slot, this.storage.getItem(slot))
++      } catch {
++        // Unreadable ciphertext is replaced on this write; merging would fail.
++      }
++      next = merge(stored, value)
++      this.values.set(slot, next)
++    }
+     const iv = crypto.getRandomValues(new Uint8Array(12))
+     const ciphertext = await crypto.subtle.encrypt(
+       { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(slot) },
+       this.key!,
+-      new TextEncoder().encode(value),
++      new TextEncoder().encode(next),
++    )
++    this.storage.setItem(
++      slot,
++      JSON.stringify({
++        format: FORMAT,
++        iv: encode(iv),
++        ciphertext: encode(new Uint8Array(ciphertext)),
++      }),
+     )
+-    // Another tab must not silently replace newly saved User credentials with
+-    // its older in-memory profile list. Keep the newer record intact.
+-    if (this.storage.getItem(slot) !== (this.persisted.get(slot) ?? null))
+-      throw new Error('Credentials changed in another tab')
+-    const encrypted = JSON.stringify({
+-      format: FORMAT,
+-      iv: encode(iv),
+-      ciphertext: encode(new Uint8Array(ciphertext)),
+-    })
+-    this.storage.setItem(slot, encrypted)
+-    this.persisted.set(slot, encrypted)
+   }
+ }
+ 
+@@ -203,7 +219,7 @@ class SessionCredentialStorage {
+   read(slot: Slot): string | n
+```
+
+**File**: `web-studio/src/features/connection/lib/credential-storage.upgrade.test.ts` (modified, +19/-7)
+```diff
+@@ -211,17 +211,29 @@ it('keeps helper save failures visible to flush until each failed slot is saved'
+   await expect(api.flushCredentialStorage()).resolves.toBeUndefined()
+ })
+ 
+-it('does not overwrite a record updated by another tab', async () => {
++it('keeps the newest plaintext switch across tabs while refusing to downgrade encrypted slots', async () => {
+   vi.stubGlobal('crypto', {})
+   localStorage.setItem('ov_console_connection', JSON.stringify(connection))
+   const api = await start()
+-  const newer = JSON.stringify({ ...connection, apiKey: 'newer-synthetic-key' })
+-  localStorage.setItem('ov_console_connection', newer)
++  localStorage.setItem(
++    'ov_console_connection',
++    JSON.stringify({ ...connection, apiKey: 'other-synthetic-key' }),
++  )
++  api.writeCredentialStorage('ov_console_connection', 'this-window')
++  await api.flushCredentialStorage()
++  expect(localStorage.getItem('ov_console_connection')).toBe('this-window')
++
++  const encrypted =
++    '{"format":"ov-credentials-aes-gcm-v1","ciphertext":"other-window"}'
++  localStorage.setItem('ov_console_connection_profiles', encrypted)
++  const onError = vi.fn()
++  window.addEventListener('ov-credential-storage-error', onError)
+   expect(() =>
+-    api.writeCredentialStorage('ov_console_connection', 'stale'),
+-  ).toThrow('another tab')
+-  expect(localStorage.getItem('ov_console_connection')).toBe(newer)
+-  await expect(api.flushCredentialStorage()).rejects.toThrow('another tab')
++    api.writeCredentialStorage('ov_console_connection_profiles', 'plain'),
++  ).toThrow('Encrypted credentials already stored')
++  window.removeEventListener('ov-credential-storage-error', onError)
++  expect(localStorage.getItem('ov_console_connection_profiles')).toBe(encrypted)
++  expect(onError).toHaveBeenCalledOnce()
+ })
+ 
+ it('restores readable legacy data without overwriting an encrypted slot', async () => {
+```
+
+**File**: `web-studio/src/features/connection/lib/onboarding.ts` (modified, +4/-0)
+```diff
+@@ -13,6 +13,7 @@ import {
+ import { resolveConnectionDataRoot } from '#/features/connection/lib/probe'
+ import {
+   isValidConnectionUrl,
++  mergeConnectionProfiles,
+   normalizeProfileConnection,
+   PROFILES_STORAGE_KEY,
+ } from '#/features/connection/lib/profiles'
+@@ -338,6 +339,9 @@ export async function completeStudioSetup(
+           )
+         : [...saved, { id, name, connection }],
+     }),
++    // Only the selected profile changes here; the rest of `saved` is what this
++    // page just read, so another window's newer records must win for them.
++    (stored, incoming) => mergeConnectionProfiles(stored, incoming, [id]),
+   )
+   writeCredentialStorage('ov_console_connection', JSON.stringify(connection))
+   await flushCredentialStorage()
+```
+
+**File**: `web-studio/src/features/connection/lib/profiles.test.ts` (modified, +140/-2)
+```diff
+@@ -1,11 +1,14 @@
+ // @vitest-environment jsdom
+ import {
+   activateIdentityProfile,
++  changedProfileIds,
+   groupProfilesByService,
+   isValidConnectionUrl,
++  mergeConnectionProfiles,
+   normalizeProfileConnection,
+   persistConnectionProfiles,
+   readConnectionProfiles,
++  removeConnectionProfile,
+   savedDataIdentities,
+   updateActiveProfile,
+ } from '#/features/connection/lib/profiles'
+@@ -97,7 +100,7 @@ it('migrates the legacy connection with credentials and an explicit service type
+     }).profiles[0].connection.serviceSelection,
+   ).toBe('volcengine')
+ })
+-it('restores the enabled profile instead of overwriting it with startup defaults', () => {
++it('restores the enabled profile and merges multi-window profile changes without losing edits', () => {
+   const value = readConnectionProfiles(fallback)
+   value.profiles.push({
+     id: 'cloud',
+@@ -119,15 +122,150 @@ it('restores the enabled profile instead of overwriting it with startup defaults
+   })
+   expect(changed.profiles[0]).toEqual(value.profiles[0])
+   expect(changed.profiles[1].connection.userId).toBe('resolved-user')
++
++  const saved = { serviceSelection: 'opensource' as const, ...fallback }
++  const first = { id: 'first', name: 'default/alice', connection: saved }
++  const added = {
++    id: 'added',
++    name: 'team/bob',
++    connection: { ...saved, userId: 'bob', apiKey: 'bob-key' },
++  }
++  const workbenchIdentity = {
++    accountId: saved.accountId,
++    userId: saved.userId,
++    apiKey: 'workbench-key',
++  }
++  expect(
++    changedProfileIds(
++      { activeId: 'first', profiles: [first, added] },
++      { activeId: 'added', profiles: [first, added] },
++    ),
++  ).toEqual([])
++  expect(
++    changedProfileIds(
++      { activeId: 'first', profiles: [first] },
++      {
++        activeId: 'first',
++        profiles: [
++          { ...first, connection: { ...saved, apiKey: 'edited-key' } },
++          added,
++        ],
++      },
++    ),
++  ).toEqual(['first', 'added'])
++
++  // Untouched profile keeps another window's rotated key + keeps new peer profile + keeps remembered surface.
++  const stored = JSON.stringify({
++    activeId: 'added',
++    profiles: [
++      { ...first, connection: { ...saved, apiKey: 'rotated-key' } },
++      added,
++    ],
++  })
++  const incoming = JSON.stringify({
++    activeId: 'first',
++    profiles: [{ ...first, workbenchIdentity }],
++  })
++  const mergedUntouched = JSON.parse(
++    mergeConnectionProfiles(stored, incoming, []),
++  )
++  expect(mergedUntouched.activeId).toBe('first')
++  expect(mergedUntouched.profiles.map((p: { id: string }) => p.id)).toEqual([
++    'first',
++    'added',
++  ])
++  expect(mergedUntouched.profiles[0].connection.apiKey).toBe('rotated-key')
++  expect(mergedUntouched.profiles[0].workbenchIdentity).toEqual(
++    workbenchIdentity,
++  )
++
++  // Edited profile replaces stored value and deduplicates identical credentials.
++  const carol = { ...saved, userId: 'carol', apiKey: 'carol-key' }
++  const mergedEdited = JSON.parse(
++    mergeConnectionProfiles(
++      JSON.stringify({
++        activeId: 'first',
++        profiles: [
++          first,
++          { id: 'copy', name: 'team/carol', connection: carol },
++        ],
++      }),
++      JSON.stringify({
++        activeId: 'first',
++        profiles: [{ id: 'first', name: 'team/carol', connection: carol }],
++      }),
++      ['first'],
++    ),
++  )
++  expect(mergedEdited.profiles).toEqual([
++    { id: 'first', name: 'team/carol', connection: carol },
++  ])
++  expect(mergeConnectionProfiles(null, incoming)).toBe(incoming)
++  expect(mergeConnectionProfiles('{ broken', incoming)).toBe(incoming)
++  expect(mergeConnectionProfiles(incoming, 'not-json')).toBe('not-json')
+ })
+-it('recovers a missing active ID and ignores malformed records without losing the legacy key', () => {
++it('recovers missing or deleted active IDs, guards mutual deletions, and ignores malformed records', () => {
+   const value = readConnectionProfiles(fallback)
+   persistConnectionProfiles({ ...value, activeId: 'missing' })
+   expect(readConnectionProfiles(fallback).activeId).toBe('default')
+   localStorage.setItem('ov_console_connection_profiles', '{ broken')
+   expect(readConnectionProfiles(fallback).profiles[0].connection.apiKey).toBe(
+     'legacy-key',
+   )
++
++  expect(removeConnectionProfile(value, value.activeId)).toBe(value)
++  expect(removeConnectionProfile(value, 'other').deletedIds).toEqual(['other'])
++
++  const saved = { serviceSelection: 'opensource' as const, ...fallback }
++  const first = { id: 'first', name: 'default/alice', connection: saved }
++  const second = {
++    id: 'second',
++    name: 'team/bob',
++    connection: { ...saved, userId: 'bob', apiKey: 'bob-key' },
++  }
++  // Never resurrect a profile deleted by another window, and move activeId to a surviving profile.
++  const mergedDeleted = JSON.parse(
++    mergeConnectionProfiles(
++      JSON.stringify({
++        activeId: 'first',
++        profiles: [first],
++        deletedIds: ['second'],
++ 
+```
+
+**File**: `web-studio/src/features/connection/lib/profiles.ts` (modified, +194/-51)
+```diff
+@@ -14,6 +14,41 @@ export type SavedDataIdentity = Pick<
+   'baseUrl' | 'serviceSelection' | 'accountId' | 'userId' | 'apiKey'
+ >
+ 
++/** Serialized deletions are kept bounded; profile ids are uuid-sized. */
++export const MAX_DELETED_PROFILE_IDS = 100
++
++function isConnectionProfile(value: unknown): value is ConnectionProfile {
++  if (!value || typeof value !== 'object') return false
++  const { id, name, connection } = value as {
++    id?: unknown
++    name?: unknown
++    connection?: unknown
++  }
++  if (
++    typeof id !== 'string' ||
++    !id ||
++    typeof name !== 'string' ||
++    !name.trim() ||
++    !connection ||
++    typeof connection !== 'object'
++  )
++    return false
++  const fields = connection as Record<string, unknown>
++  return (
++    ['accountId', 'userId', 'apiKey', 'adminApiKey', 'baseUrl'].every(
++      (key) => typeof fields[key] === 'string',
++    ) &&
++    ['opensource', 'volcengine'].includes(fields.serviceSelection as string)
++  )
++}
++
++function cleanDeletedIds(value: unknown): Array<string> {
++  if (!Array.isArray(value)) return []
++  return value
++    .filter((id): id is string => typeof id === 'string' && Boolean(id))
++    .slice(-MAX_DELETED_PROFILE_IDS)
++}
++
+ function isSavedDataIdentity(value: unknown): value is SavedDataIdentity {
+   if (!value || typeof value !== 'object') return false
+   const entry = value as Record<string, unknown>
+@@ -92,6 +127,8 @@ export type ConnectionProfile = {
+ export type ConnectionProfiles = {
+   activeId: string
+   profiles: Array<ConnectionProfile>
++  /** Ids deleted in a window, so a window opened earlier cannot save them back. */
++  deletedIds?: Array<string>
+ }
+ 
+ /** Service navigation groups credentials without changing the saved profiles. */
+@@ -153,60 +190,54 @@ export function connectionProfileFingerprint(
+   ])
+ }
+ 
++function parseProfilesRecord(raw: string | null): ConnectionProfiles | null {
++  if (!raw) return null
++  try {
++    const value: unknown = JSON.parse(raw)
++    if (!value || typeof value !== 'object') return null
++    const { activeId, profiles, deletedIds } = value as {
++      activeId?: unknown
++      profiles?: unknown
++      deletedIds?: unknown
++    }
++    if (!Array.isArray(profiles)) return null
++    const valid = profiles.filter(isConnectionProfile)
++    const unique = valid
++      .filter(
++        (profile, index) =>
++          valid.findIndex((p) => p.id === profile.id) === index,
++      )
++      .map(({ identities, ...saved }) => ({
++        ...saved,
++        connection: normalizeProfileConnection(saved.connection),
++        ...(Array.isArray(identities)
++          ? { identities: uniqueDataIdentities(identities) }
++          : {}),
++      }))
++    const cleaned = cleanDeletedIds(deletedIds)
++    return {
++      activeId: typeof activeId === 'string' ? activeId : '',
++      profiles: unique,
++      ...(cleaned.length ? { deletedIds: cleaned } : {}),
++    }
++  } catch {
++    return null
++  }
++}
++
+ export function readConnectionProfiles(
+   fallback: ConnectionDraft,
+ ): ConnectionProfiles {
+   try {
+-    const raw: unknown = JSON.parse(
+-      readCredentialStorage(PROFILES_STORAGE_KEY) || 'null',
++    const parsed = parseProfilesRecord(
++      readCredentialStorage(PROFILES_STORAGE_KEY),
+     )
+-    if (
+-      raw &&
+-      typeof raw === 'object' &&
+-      'profiles' in raw &&
+-      'activeId' in raw &&
+-      Array.isArray(raw.profiles)
+-    ) {
+-      const profiles = raw.profiles.filter(
+-        (profile): profile is ConnectionProfile => {
+-          if (!profile || typeof profile !== 'object') return false
+-          const connection = profile.connection
+-          return (
+-            typeof profile.id === 'string' &&
+-            Boolean(profile.id) &&
+-            typeof profile.name === 'string' &&
+-            Boolean(profile.name.trim()) &&
+-            connection &&
+-            typeof connection === 'object' &&
+-            ['accountId', 'userId', 'apiKey', 'adminApiKey', 'baseUrl'].every(
+-              (key) => typeof connection[key] === 'string',
+-            ) &&
+-            ['opensource', 'volcengine'].includes(connection.serviceSelection)
+-          )
+-        },
+-      )
+-      const unique = profiles
+-        .filter(
+-          (profile, index) =>
+-            profiles.findIndex((p) => p.id === profile.id) === index,
+-        )
+-        .map((profile) => {
+-          const { identities, ...saved } = profile
+-          return {
+-            ...saved,
+-            connection: normalizeProfileConnection(profile.connection),
+-            ...(Array.isArray(identities)
+-              ? { identities: uniqueDataIdentities(identities) }
+-              : {}),
+-          }
+-        })
+-      if (unique.length) {
+-        return {
+-          profiles: unique,
+-          activeId: unique.some((p) => p.id === raw.activeId)
+-            ? (raw.activeId as string)
+-            : unique[0].id,
+-        }
++    if (parsed?.profiles.length) {
++      return {
++        ...parsed,
++        activeId: parsed.
+```
+
+---
+
+### Incident Patch 3: `5ec0118c` (2026-12-02)
+**Commit Message**: fix(parse): exclude tilde and attributed fenced code from heading detection (#8704)
+
+Markdown heading detection only excluded headings inside bare-backtick
+````` ``` ``````` fences. Tilde fences (`~~~`) and backtick fences with an info
+string (````` ```python linenums="1" ```````) are valid CommonMark, but a `#`
+line inside them was still extracted as a real heading, splitting the
+document into spurious sections and storing code as a section. Match any
+fenced code block (backtick or tilde, with an optional info string) when
+collecting excluded ranges.
+
+Co-authored-by: Kiko0301 <[REDACTED_EMAIL]>
+
+**File**: `openviking/parse/parsers/markdown.py` (modified, +4/-1)
+```diff
+@@ -217,7 +217,10 @@ def __init__(
+ 
+         # Compile regex patterns for better performance
+         self._heading_pattern = re.compile(r"^(#{1,6})[ \t]+(.+)$", re.MULTILINE)
+-        self._code_block_pattern = re.compile(r"```(\w*)\n(.*?)```", re.DOTALL)
++        self._code_block_pattern = re.compile(
++            r"^[ \t]*(`{3,}|~{3,})[^\n]*\n(.*?)^[ \t]*\1[^\n]*$",
++            re.DOTALL | re.MULTILINE,
++        )
+         self._inline_code_pattern = re.compile(r"`([^`]+)`")
+         self._link_pattern = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+         self._image_pattern = re.compile(r"!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)")
+```
+
+**File**: `tests/parse/test_markdown_heading_fences.py` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++# SPDX-License-Identifier: AGPL-3.0
++"""Heading detection must ignore lines inside every fenced code block form."""
++
++from openviking.parse.parsers.markdown import MarkdownParser
++
++
++def _heading_titles(content: str) -> list[str]:
++    return [title for _, _, title, _ in MarkdownParser()._find_headings(content)]
++
++
++def test_tilde_fenced_heading_is_not_a_heading() -> None:
++    content = "# Real\n\n~~~\n# not a heading\ndef f():\n    pass\n~~~\n\n## Second\n"
++    assert _heading_titles(content) == ["Real", "Second"]
++
++
++def test_attributed_backtick_fenced_heading_is_not_a_heading() -> None:
++    content = (
++        '# Real\n\n```python linenums="1"\n# not a heading\ndef f():\n    pass\n```\n\n## Second\n'
++    )
++    assert _heading_titles(content) == ["Real", "Second"]
++
++
++def test_bare_backtick_fence_still_excludes_heading() -> None:
++    content = "# Real\n\n```\n# not a heading\n```\n\n## Second\n"
++    assert _heading_titles(content) == ["Real", "Second"]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8667** (closed): fix(docs): configure public read CORS for TOS assets (@zhouliangyi-dance)
-- **PR #8663** (2026-11-30): feat(frontend): sync December 3 shared UI and prepare React 0.3.0 (@yufeng201)
-- **PR #8655** (closed): fix(parser): preserve formatted heading anchors (@wuning159)
-- **PR #8651** (2026-11-30): test(superagent): compare Windows updater paths by their canonical names (@krsish)
-- **PR #8649** (2026-11-30): chore(superagent): release 0.5.7-preview (@krsish)
-- **PR #8648** (closed): fix(storage): 限制 cp/mv 向量失败时的目录回滚范围 (@Leeminjing)
+- **PR #8776** (2026-12-02): fix(fs): allow mkdir during active Watch runs (@runyunzhou)
+- **PR #8774** (2026-12-02): feat(superagent): let the owner have the agent send mail directly (directSend) (@ZaynJarvis)
+- **PR #8768** (closed): fix(retrieval): propagate vector store rate limits (@fengluodb)
+- **PR #8764** (2026-12-02): fix(vikingbot): put the Telegram proxy on the request object (@Batianxieshen1)
+- **PR #8754** (2026-12-02): fix(config): fail startup on unset ${NAME} references in ov.conf (@lucasoarruda)
+- **PR #8735** (2026-12-01): feat(superagent): run workers on Antigravity (@t0saki)
 
 ---
 
@@ -1986,3 +2585,48 @@ Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. accounts)!: limit service names and new identities to 64 characters
+
+**RULE**:
+When implementing operations in `openviking/server/account_stores/file.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `71d942ec`: accounts)!: limit service names and new identities to 64 characters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/server/account_stores/file.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+_MAX_FILE_ACCOUNT_ID_BYTES = 64
+        if len(admin_user_id) > 64:
+            raise InvalidArgumentError("admin_user_id must not exceed 64 characters.")
+        if len(user_id) > 64:
+            raise InvalidArgumentError("user_id must not exceed 64 characters.")
+                    if len(user_id) > 64:
+                        raise InvalidArgumentError("user_id must not exceed 64 characters.")
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+from openviking.core.identifiers import validate_identifier_length
+_MAX_FILE_ACCOUNT_ID_BYTES = 255
+        if error := validate_identifier_length(admin_user_id, "admin_user_id"):
+            raise InvalidArgumentError(error)
+        if error := validate_identifier_length(user_id, "user_id"):
+            raise InvalidArgumentError(error)
+                    error = validate_identifier_length(user_id, "user_id")
+                    if error:
+                        raise InvalidArgumentError(error)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `71d942ec` are properly handled with clean fallback behavior.

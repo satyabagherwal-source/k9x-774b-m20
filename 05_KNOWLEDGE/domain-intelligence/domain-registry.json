@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T04:53:07.131Z",
+  "last_updated": "2026-12-02T05:02:41.708Z",
   "total_records": 3132,
   "domains": {
     "A": {
@@ -9236,10 +9236,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "06c125f8ced6a43779717f79fe00f01b4054f4580ea03baa82bef04f9fd95a91",
-      "created_at": "2026-12-02T02:47:55.868Z"
+      "content_hash": "a922e103a4426718de2b010e678ae62eda96ceeb10b23a3d6bbdbbbb54ecef97",
+      "created_at": "2026-12-02T05:02:32.890Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -9709,8 +9709,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "1fc2a52ea944cdd777954dee56f98c23e1f0d8fad9225e834daad6cfdd39af26",
-      "created_at": "2026-11-30T20:34:55.998Z"
+      "content_hash": "1ad5271560a864dcbdc87dacea8d472c1757e3abb7d2f15d192442db7ecbc637",
+      "created_at": "2026-12-02T05:02:36.208Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -9778,8 +9778,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "0a95ac2334820c192773057dd2bf4d21f5f02b67cf4dde1c40febe4bd341b44c",
-      "created_at": "2026-11-30T20:35:40.001Z"
+      "content_hash": "68a427108a641dc6bc36850739e5829b22f4f184362cc1c9722635d4ea62ab0b",
+      "created_at": "2026-12-02T05:02:41.708Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -18101,8 +18101,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "e4d42640f1416fbc1744fc2fcb71044ea0b3110114e9c389b1d39d2f3b1cd5fb",
-      "created_at": "2026-11-30T20:14:15.917Z"
+      "content_hash": "0fa87a2002ae817b59e96c2578d873ff977078f7cf71d9ba85a938da4293b151",
+      "created_at": "2026-12-02T05:02:20.813Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -18179,8 +18179,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "a1041ac843ae57cef472495f77400933f9de52b01229c50f246b0bc27af529bb",
-      "created_at": "2026-11-30T20:14:36.065Z"
+      "content_hash": "3441ff7de2c695618598ac7da6f5dcf22fcf77113a7952a391fc5996ec978945",
+      "created_at": "2026-12-02T05:02:39.655Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -24654,8 +24654,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "f69d6c2d252f718d5cc974025d1f33424f6162d5363f4c57d54bb9449a459b15",
-      "created_at": "2026-12-02T00:36:25.316Z"
+      "content_hash": "7617138ad82c4adef55a4db302a0e0a2d6f76949ccfa97399dcf73a0308a713b",
+      "created_at": "2026-12-02T05:02:40.507Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",

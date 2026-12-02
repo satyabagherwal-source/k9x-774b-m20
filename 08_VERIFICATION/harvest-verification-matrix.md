@@ -15247,3 +15247,6 @@
 | `CYCLE-20261202-GRHZ` | `2026-12-02T04:52:51.383Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`e03a8025...`) |
 | `CYCLE-20261202-GTPG` | `2026-12-02T04:52:54.244Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11704` | Yes (`a4707966...`) |
 | `CYCLE-20261202-GXZE` | `2026-12-02T04:52:59.786Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11705` | Yes (`ef880545...`) |
+| `CYCLE-20261202-SYNZ` | `2026-12-02T05:02:20.543Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`1a3c9b22...`) |
+| `CYCLE-20261202-T7SH` | `2026-12-02T05:02:32.369Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11679` | Yes (`f61fddae...`) |
+| `CYCLE-20261202-TACP` | `2026-12-02T05:02:35.689Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11706` | Yes (`3c403c8e...`) |

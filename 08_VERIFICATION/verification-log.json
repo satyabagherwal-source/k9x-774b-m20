@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-P1HV",
-    "timestamp": "2026-11-30T18:55:45.619Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "9ac0c5a139c393a136db776f623daa5b5eb5e84b728d40790821d6970b93b733",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-P59B",
-    "timestamp": "2026-11-30T18:55:50.495Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "a5c168c539c1289c0325afb0f8a8f1f19875f5156205ee5bd3b0e15e1fa0cfb9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-1XKJ",
-    "timestamp": "2026-11-30T19:05:47.060Z",
-    "repository": "mudler/locate-anything.cpp-gguf",
-    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "8774e48ded9d45a0ca9f96a29654acf6abd46cc63ebfa345198a1bb2389ccc51",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-1ZP0",
     "timestamp": "2026-11-30T19:05:49.812Z",
     "repository": "restatedev/restate",
@@ -7490,6 +7445,51 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "learningId": "learn-github-tencent-tds-kuiklyui",
     "contentHash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-SYNZ",
+    "timestamp": "2026-12-02T05:02:20.543Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "1a3c9b229122c65241c1cdc0ad084d0f03ef6e829ca539dbdf64835baeae217b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-T7SH",
+    "timestamp": "2026-12-02T05:02:32.369Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "f61fddaeeaf9260fa06b262f14134fb047b433036541c035895bbfbd785a0d7d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-TACP",
+    "timestamp": "2026-12-02T05:02:35.689Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "3c403c8e064e1674f871738864cfb4ddae51ca1db0497bb0b02891696b638718",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

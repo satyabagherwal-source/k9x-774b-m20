@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T04:53:06.615Z",
+  "updated_at": "2026-12-02T05:02:41.167Z",
   "stats": {
-    "total_discovered": 12754,
-    "approved_pending_harvest": 12106,
+    "total_discovered": 12756,
+    "approved_pending_harvest": 12107,
     "harvested_count": 0,
-    "rejected_count": 648,
+    "rejected_count": 649,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12147,
+      "COMMUNITY_AND_EXPERT": 12149,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -276082,6 +276082,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
         "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-54E50C566E8F": {
+      "id": "SRC-54E50C566E8F",
+      "url": "https://github.com/user-attachments/assets/f423ac25-f884-4519-9d43-efede93d634f",
+      "title": "https://github.com/user-attachments/assets/f423ac25-f884-4519-9d43-efede93d634f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T05:02:41.074Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
+        "fileName": "volcengine-openviking-learnings.md"
+      }
+    },
+    "SRC-2F5C0CD0342C": {
+      "id": "SRC-2F5C0CD0342C",
+      "url": "http://studio.test/",
+      "title": "http://studio.test/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T05:02:41.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
+        "fileName": "volcengine-openviking-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T04:53:06.909Z",
+  "last_updated": "2026-12-02T05:02:41.476Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92116,11 +92116,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-087E",
+      "id": "CD-TDVO",
       "directive_title": "Empirical Invariant Guard in storage.rs",
-      "source_repo": "provablehq-snarkos-learnings",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-087E-empirical-invariant-guard-in-storage-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TDVO-empirical-invariant-guard-in-storage-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -92690,6 +92690,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-TAKP",
+      "directive_title": "!: limit service names and new identities to 64 characters",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "2e36ab18",
+      "staged_file": "11_INBOX/candidate-directives/CD-TAKP-limit-service-names-and-new-identities-to-64-characters.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9FC13F",
+      "directive_title": "Empirical Invariant Guard in storage.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9FC13F-empirical-invariant-guard-in-storage-rs.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-TETC",
+      "directive_title": "accounts)!: limit service names and new identities to 64 characters",
+      "source_repo": "volcengine-openviking-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TETC-accounts-limit-service-names-and-new-identities-to-64-characters.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }

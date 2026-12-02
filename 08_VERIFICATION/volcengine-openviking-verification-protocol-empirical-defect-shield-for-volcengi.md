@@ -4,22 +4,22 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "1e21e539",
+  "source_version": "2e36ab18",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-29T03:44:23.663Z",
+  "timestamp": "2026-12-02T05:02:35.980Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `1e21e539`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-29T03:44:23.663Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `2e36ab18`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T05:02:35.980Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `volcengine/OpenViking` (Commit: `1e21e539`)
+- **Target Repository**: `volcengine/OpenViking` (Commit: `2e36ab18`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T03:44:22.364Z  
+> **Harvest Timestamp**: 2026-12-02T05:02:34.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 42984 stars
+- **Stars / Engagement**: 43114 stars
 
 ---
 
@@ -1483,8 +1483,8 @@ class AsyncProgressTracker:
 - **Issue #8416** (2026-11-27): **[Bug]: `backup --include-vectors` fails permanently — consistency checker expects index records for namespaces that reindex cannot build**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  `ov backup --include-vectors` and `ov system consistency viking://` fail with `Cannot export incomplete OpenViking vector index snapshot` because the consistency checker (`openviking/storage/index_consistency.py`) builds index expectations for namespaces where the reindex path either refuses to run or skips by design. The checker and the indexer disagree on which namespaces are indexable, so the check can never pass — not after a full-namespace `semantic_and_vectors --force` reindex that completes with `failed_records=0`.  Three concrete mismatches were observed:  1. **`viking://system/*` (FILE_ONLY)** — `namespace_policy.py` marks the system    namespace `processing_mode=FILE_ONLY, supports_reindex=False`, and    `reindex_executor.py` rejects it with `reindex is not supported for namespace`,    but `index_consistency.py` only excludes sessions    (`NON_INDEX_SCOPES = frozenset({"session"})`), so it still expects level=0/1    records for every system sidecar. These records can never be created. 2. **`viking://agent` root** — reindex of the root URI is rejected    (`UNSUPPORTED_URI`), yet the checker expects its level=0/1 records. Children    (`endpoints`, `payments`) reindex fine; `agent/skills` reindex completes    (`rebuilt_records=6, failed_records=0`) but its level=0/1 records stay missing. 3. **Fingerprint-skip with absent record** — for `viking://user/alice/skills`,    `.abstract.md`/`.
 
-- **Issue #7814** (2026-11-19): **[Bug]: 100篇目录输入，生成wiki，非常耗时且存在循环调用**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  版本	 ：                          0.4.20	                    ；       新版对照（官方 0.5.5 包） 运行时间：	          约 11 分 50 秒，完成	     ；       30 分 12 秒，未完成 模型 token：	      约 208 万                      ；     	已消耗约 501 万 来源抽取	：       138 篇进入清单	         ；          138 篇均生成中间记录 最终 Wiki	 ：           26 个 Markdown 文件	    ；            0 个页面  来源抽取已完成 134/138，只有 4 个仍在运行。到目前为止，输入约 245 万、输出约 149 万 token；新版确实显著更耗模型资源。马上可以观察它进入合并阶段后的实际页面产出。   138/138 个来源都完成了逐篇抽取，并生成 138 条记录。流程已进入审阅／合并；这一阶段决定最终 Wiki 的内容覆盖，我会继续核对任务状态和实际页面。   逐篇抽取完成后，审阅器判断这 138 条记录跨多个无关主题，正在调整合并指令；目前已生成分组文件，但还没有最终 Wiki 页面。这里是新版的关键风险点：若把全部记录压到同一组，可能再次遗漏独立主题。我会继续观察合并结果和 token 增量。  现在满足你设定的停止条件：138 条抽取记录已生成，但合并阶段连续 27 次模型调用，额外消耗约 74 万输入 token，只反复读取同一个 assignment.json 的异常偏移，仍未写出 Wiki 页面。我会停止这轮独立服务，保存工作区和日志，再分析卡住的原因；继续等待只会增加无效调用。  ### Steps to Reproduce  可以随便找100篇文章，或者200篇，调用wiki能力。  ### Expected Behavior  能完整较快的生成wiki  ### Actual Behavior  wiki生成  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  0.5.5  ### Python Version  Python 3.12.8  ### Operating System  Windows  ### Model Backend  None  ### Additional Context  _No response_
+- **Issue #7922** (2026-12-01): **[Bug]: 0.5.5版本用户组管理API路径错误**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  /api/v1/admin/accounts/yqsl/groups/jichuyunweizu/members/chendingwen  <img width="1162" height="274" alt="img_v3_0217i_817b62df-5b8a-465b-9601-8864216a22bg" src="https://github.com/user-attachments/assets/f423ac25-f884-4519-9d43-efede93d634f" />  ### Steps to Reproduce  fix  ### Expected Behavior  fix  ### Actual Behavior  fix  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  0.5.5  ### Python Version  3.10.0  ### Operating System  Linux  ### Model Backend  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,359 +1501,1088 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e21e539` (2026-11-28)
-**Commit Message**: Refactor/compile state store (#8541)
+### Incident Patch 1: `71d942ec` (2026-12-02)
+**Commit Message**: fix(accounts)!: limit service names and new identities to 64 characters (#8644)
 
-* feat(compile): support SQL configuration and run storage
+* fix(core)!: limit service and identity names to 64 characters
 
-* refactor(compile): derive run history from task storage
+Apply the shared limit to service names, account IDs and user IDs.
+Preserve existing frozen-file metadata and report invalid request
+identities as business errors.
 
-* fix(compile): restore baseline after cancellation
+BREAKING CHANGE: service_name, account IDs and user IDs longer than
+64 characters are rejected at configuration and identity validation
+boundaries.
 
-* test(compile): simplify recovery fault injection
+* fix(auth): reject oversized trusted users before queueing
 
-* fix(compile): preserve in-flight runs during storage upgrades
+Prevent invalid new trusted users from blocking valid registrations.
+Align the PostgreSQL Watch service-name fixture with the 64-character
+limit.
 
-Keep legacy Run files and private checkpoints until execution settlement. Upgrade SQLite lifecycle columns automatically and publish separate MySQL/PostgreSQL migration scripts. Document upgrade requirements and consolidate duplicate test coverage.
-
-* fix(compile): document protocol methods without ellipsis
-
-* fix(compile): clean up SQL configs on user deletion
-
-* fix(compile): restore independent run persistence
-
-Restore File and SQL Compile configuration and Run storage after reverting
-b186d96e4. Keep Task/Work storage independent, restore the Run schemas and
-history APIs, and remove the reverted Task lifecycle columns and migrations.
-
-Retain cancellation baseline compensation and SQL identity cleanup. Replay
-legacy finished Runs without changing their results or timestamps, distinguish
-new finalization awaiting a durable outcome, and settle terminal Tasks wh
-
-**File**: `docs/en/api/23-agent-runtime.md` (modified, +16/-23)
+**File**: `openviking/server/account_stores/file.py` (modified, +7/-9)
 ```diff
-@@ -12,7 +12,7 @@ Ordinary Compile validates normalized directory URIs when creating or updating c
- - A directory tagged `compile_target=true` at any strict ancestor or descendant of `to` causes rejection. The tag on `to` itself permits reuse.
- - `to` cannot be `viking://user/{user_id}/memories/experiences` or any of its descendants. The `~/` alias and trailing slashes do not bypass this restriction; similar names such as `experiences2` are not rejected by this rule.
+@@ -17,7 +17,6 @@
+ from typing_extensions import deprecated
  
--Creation acquires an account-isolated, Compile-only virtual tree lease before checking visible index tags. Strict parent/child targets are rejected while tagging is pending; identical targets share independent holders and retain serialized execution. Lock contention waits up to one second, without waiting for Compile or indexing. The lease covers no actual output files and is handed to the existing tagging queue until tags are searchable or the target disappears. Leases can expire during service outages, leaving an admission gap before recovery; they are not permanent reservations. Index checks respect the current request's tenant and permissions. The independent `skill="memory"` consolidation mode without `from` does not apply these directory constraints or target-tagging steps.
-+Compile can also reject nested targets while target tagging is pending. Requests for the same target are allowed, and their executions run in sequence. The independent `skill="memory"` consolidation mode without `from` does not use these directory constraints or target tags.
+ from openviking.concurrency import AsyncSemaphore
+-from openviking.core.identifiers import validate_identifier_length
+ from openviking.observability.reporting.facts import report_registry_change
+ from openviking.pyagfs import AGFSAlreadyExistsError, AGFSNotFoundError, AsyncAGFSClient
+ from openviking.pyagfs.async_client import fs_ctx_from_agfs_path
+@@ -61,7 +60,7 @@
+ ACCOUNTS_PATH = "/local/_system/accounts.json"
+ USERS_PATH_TEMPLATE = "/local/{account_id}/_system/users.json"
+ GROUPS_PATH_TEMPLATE = "/local/{account_id}/_system/groups.json"
+-_MAX_FILE_ACCOUNT_ID_BYTES = 255
++_MAX_FILE_ACCOUNT_ID_BYTES = 64
  
- ### Create configuration
  
-@@ -55,7 +55,7 @@ Missing or invalid `compile_name` is rejected; the server never generates a fall
+ # Argon2id parameters shared with API key hashing.
+@@ -452,8 +451,8 @@ async def _create_account_identity(
+         validate_file_account_id(account_id)
+         if error := validate_user_id(admin_user_id):
+             raise InvalidArgumentError(error)
+-        if error := validate_identifier_length(admin_user_id, "admin_user_id"):
+-            raise InvalidArgumentError(error)
++        if len(admin_user_id) > 64:
++            raise InvalidArgumentError("admin_user_id must not exceed 64 characters.")
+         if account_id in self._accounts:
+             raise AlreadyExistsError(account_id, "account")
  
- `args.owner_user_id` optionally selects the configuration owner within the current account; omission defaults to the authenticated user. Creation, updates, and named execution use this same parameter. It only selects configuration ownership or location: it does not change execution identity, grant data permissions, or enter saved Runtime arguments. `args.owner_id` does not select a configuration owner.
+@@ -508,8 +507,8 @@ async def _create_user_identity(
+         resolved_role = validate_account_user_creation_role(role)
+         if error := validate_user_id(user_id):
+             raise InvalidArgumentError(error)
+-        if error := validate_identifier_length(user_id, "user_id"):
+-            raise InvalidArgumentError(error)
++        if len(user_id) > 64:
++            raise InvalidArgumentError("user_id must not exceed 64 characters.")
+         self._ensure_account_active(account_id)
+         account = self._accounts.get(account_id)
+         if account is None:
+@@ -631,9 +630,8 @@ async def _ensure_trusted_identities_unlocked(
+                     raise InvalidArgumentError(error)
+                 account = self._accounts.get(account_id)
+                 if account is None or user_id not in account.users:
+-                    error = validate_identifier_length(user_id, "user_id")
+-                    if error:
+-                        raise InvalidArgumentError(error)
++                    if len(user_id) > 64:
++                        raise InvalidArgumentError("user_id must not exceed 64 characters.")
  
--Creation synchronously validates inputs, permissions and visible directory tags, creates `to` if needed, and durably enqueues an independent internal tagging Task. It does not wait for directory indexes, embeddings or tag visibility. A file at `to` or failure to durably enqueue the internal task returns an error. A QueueFS consumer prepares the root directory index and applies `compile_target=true`, retrying failures without recursively tagging descendants or replacing existing content, summaries and other tags. If the target path no longer exists, tagging stops for that path without recreating it. Configuration creation does not execute Compile, create a run, or snapshot sources.
-+Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
- 
- Scheduling controls are stored separately from Runtime arguments. A non-null schedule enables updates unless `auto_update=false` is explicit. A schedule requires `frequency` (`daily` or `weekly`) and uses Beijing time (`Asia/Shanghai`).
- 
-@@ -93,9 +93,9 @@ Passing `compile_name` when executing Compile reuses the configuration's saved `
- 
- Submitting `from`, `to`, and a Skill URI directly is deprecated. Accepted requests include the deprecation date and migration guide in the `Deprecation` and `Link` response headers. Send the inputs and a `compile_name` to `POST /api/v1/compile/create` once, then send only `compile_name` to `POST /api/v1/compile` for each run.
- 
--A full-input request always performs a one-off full compile, including when the same output has saved configurations. It does not read or write saved configuration/run files and does not snapshot sources. Target start/finish snapshots, cancellation and recovery still apply. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
-+A full-input request always performs a one-off full compile, even if saved configurations use the same target. It does not change saved configurations or add to their run history. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
- 
--Both ordinary execution forms validate the target, create its directory when needed, and durably enqueue independent tagging before submitting the Compile execution task. Background index or tag delays do not block submission, output writes or Compile finalization, and tagging failures do not fail Compile. Acceptance does not mean the tag is searchable; the virtual lease protects pending targets as described above. Explicit start/finish snapshots, output `snapshot_id`, Outputs and rollback retain their existing semantics. The tag is a directory retrieval marker; task completion, failure or cancell
+         created_accounts = 0
+         created_users = 0
 ```
 
-**File**: `docs/en/getting-started/13-compile.md` (modified, +2/-0)
+**File**: `openviking/server/account_stores/sql.py` (modified, +9/-4)
 ```diff
-@@ -59,6 +59,8 @@ The first run is full. Subsequent runs use the last successful baseline. The nam
- 
- The direct `ov compile --from … --to … --skill …` form is deprecated and still performs a one-off full compile.
- 
-+To change the Compile storage backend, see the [server configuration guide](../guides/01-configuration.md#compile-store).
-+
- ## Open the body page
- 
- ```bash
-```
-
-**File**: `docs/en/guides/01-configuration.md` (modified, +37/-1)
-```diff
-@@ -1410,6 +1410,7 @@ Storage configuration for context data, including file storage (RAGFS) and vecto
- | `vectordb` | object | Vector database storage configuration | {} |
- | `task_store` | object | Durable Task/Work backend configuration | `{"provider":"file"}` |
- | `watch_store` | object | Watch store: `file` (single process), `sqlite` (one host), or `mysql` / `postgres` (shared) | `{"provider":"file"}` |
-+| `compile_store` | object | Compile configuration and run history storage | `{"provider":"file"}` |
+@@ -88,10 +88,12 @@ def _validate_length(value: str, name: str) -> None:
+         )
  
  
- ```json
-@@ -1431,7 +1432,7 @@ Storage configuration for context data, including file storage (RAGFS) and vecto
- 
- Task records use the local FileStore by default. To share Task/Work state across
- OpenViking processes, provision `openviking/service/sql/task_store_init.sql` in
--MySQL, apply the SQL changes under `openviking/service/sql/changes/`, configure
-+MySQL, apply the MySQL SQL changes under `openviking/service/sql/changes/`, configure
- a stable top-level `service_name`, and select the relational backend:
- 
- ```json
-@@ -1513,6 +1514,41 @@ deduplication, and service/owner isolation as MySQL. Keep `service_name` stable
- across processes sharing tasks. Changing providers does not migrate existing
- tasks; plan the data migration before switching a deployed store.
- 
-+Task schema changes are maintained as separate files under
-+`openviking/service/sql/changes/`; published init files remain unchanged.
-+Operators select the scripts for their backend and current schema and execute
-+them before upgrading. Replace `ov_tasks` when using a custom table prefix.
-+SQLite creates its tables automatically at startup.
-+
-+#### Compile store
-+
-+Configure `storage.compile_store` in `ov.conf`. This setting controls saved
-+Compile configurations and their run history; Task/Work storage is configured separately.
-+
-+The file provider retains the original configuration and Run paths. Named
-+executions persist their snapshots and outcomes in the selected Compile store;
-+one-off executions retain private recovery checkpoints in Task. Switching
-+providers does not migrate existing configurations or runs.
-+
-+| `provider` | Setup |
-+|------------|-------|
-+| `file` (default) | No extra configuration. |
-+| `mysql` | Install `openviking[mysql]` and run `openviking/service/sql/compile_store_init.sql` before startup. MySQL 5.7.44 requires InnoDB with 16 KiB pages, `DYNAMIC` row format, and large index prefixes enabled. |
-+| `postgres` | Install `openviking[postgres]` and run `openviking/service/sql/compile_store_postgres_init.sql` before startup. |
-+| `sqlite` | Install `openviking[sqlite]`. The server creates tables at startup. Set `params.path` for a custom location; the default is `<workspace>/compile_store/compile.db`. Use SQLite for local storage. |
-+
-+For MySQL and PostgreSQL, set `params.host`, `params.port`, `params.user`,
-+`params.password`, and `params.database` as appropriate. The default ports are
-+`3306` and `5432`, respectively. `params.table` sets the table prefix (default
-+`ov_compile`); use that same prefix when provisioning the tables. The prefix
-+must start with an ASCII letter, contain only ASCII letters, digits, or
-+underscores, and fit within 51 characters on MySQL or 47 on PostgreSQL. Instances
-+sharing Compile data must use the same database, table prefix, and `service_name`.
-+
-+Changing providers does not migrate existing configurations or history. Stop
-+Compile writes and migrate existing data before switching a deployment. The
-+initialization scripts and SQLite startup do not upgrade pre-existing SQL tables.
-+
- #### watch_store
- 
- For durable local Watch metadata, install `openviking[sqlite]` and select
-```
-
-**File**: `docs/zh/api/23-agent-runtime.md` (modified, +16/-23)
-```diff
-@@ -12,7 +12,7 @@ OpenViking 管理 Compile 配置、执行任务、快照和恢复。配置的 Ag
- - `to` 的任何严格祖先或后代目录带有 `compile_target=true` 时拒绝请求；`to` 自身已有该 tag 时允许复用。
- - `to` 不能是 `viking://user/{user_id}/memories/experiences` 或其任意层级子目录。`~/` 别名和末尾斜杠不能绕过限制；`experiences2` 等相似名称不被这条规则拒绝。
- 
--创建时先取得按账号隔离的 Compile 专用虚拟树锁，再检查可见索引标签。补标期间，严格父子目标拒绝创建；相同目标共享独立持有凭证，执行仍按现有流程串行处理。锁竞争最多等待 1 秒，不等待 Compile 或索引完成。锁不覆盖真实产物路径，由现有补标队列接管，直到 tag 可查询或目标路径消失。服务中断期间租约可能过期，恢复前仍可能出现受理空窗；租约不提供永久占位。索引检查遵循当前请求的租户和权限范围。不传 `from` 的独立 `skill="memory"` 就地整理模式不应用这些目录约束或目标打标流程。
-+目标标签尚未可查询时，Compile 也可能拒绝互为祖先或后代的目标。相同目标可以复用，任务依次执行。不传 `from` 的独立 `skill="memory"` 就地整理模式不使用这些目录约束和目标标签。
- 
- ### 创建配置
- 
-@@ -55,7 +55,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
- 
- `args.owner_user_id` 可选，用于选择当前 account 内的配置归属用户，省略时使用当前认证用户。创建、更新和按名称执行统一使用该参数；它只决定配置归属或定位，不改变执行身份、不授予数据访问权限，也不进入保存的 Runtime 参数。`args.owner_id` 不再用于选择配置归属用户。
- 
--创建接口同步校验输入、权限及可见的目录标签，必要时创建 `to`，并持久入队独立的内部补标 Task；不等待目录索引、embedding 或 tag 可见性。`to` 是文件或内部任务未能持久入队时返回错误。QueueFS 消费者负责根目录索引和 `compile_target=true` 补齐，失败后重试，不递归标记子目录，并保留已有内容、摘要和其他 tag。目标路径不存在时停止该路径的补标，不重建目录。创建配置本身不执行 Compile、不创建 run、不拍来源快照。
-+创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
- 
- 调度控制与 Runtime 参数分开保存。非空计划默认开启自动更新，除非显式指定 `auto_update=false`。计划必填 `frequency`（`daily` 或 `weekly`），使用北京时间（`Asia/Shanghai`）。
- 
-@@ -92,9 +92,9 @@ POST /api/v1/compile
- 
- 直接提交 `from`、`to` 和 Skill URI 的写法已弃用。受理时，`Deprecation` 和 `Link` 响应头提供弃用日期和迁移指南。请先将这些输入连同 `compile_name` 提交到 `POST /api/v1/compile/create`，再向 `POST /api/v1/compile` 仅提交 `compile_name`。
- 
--传完整输入时始终执行一次性全量编译，即使同一输出目录已有持久配置，也不查找、复用或更新配置。不读写 compile 配置和 run 文件、不拍来源快照；目标开始/结束快照、取消和失败恢复仍然执行。`skill="memory"` 保留不传 `from` 的独立就地整理行为，不支持通过创建接口保存配置或开启定时执行。
-+传完整输入时始终执行一次性全量编译，即使同一输出目录已有配置，也不会修改配置或写入该配置的运行历史。`skill="memory"` 保留不传 `from` 的独立就地整理行为，不支持通过创建接口保存配置或开启定时执行。
- 
--两种普通执行形式都先完成目标校验、必要的目录创建及独立补标任务持久入队，再提交 Compile 执行任务。后台索引或 tag 延迟不阻塞 Compile 提交、产物写入或收尾，也不使 Compile 因补标失败而失败。受理成功不代表 tag 已可查询，补标期间由上述虚拟树锁保护目标。Compile 的显式开始/结束快照、产物 `snapshot_id`、Outputs 和回滚流程保持原有语义。该 tag 是目录检索标记，任务完成、失败或取消不会自动移除它。
-+两种普通执行形式都会校验目标，必要时创建目录。受理成功不代表目标标签已经可查询。补标独立进行，失败不会使 Compile 失败。
- 
- 执行接口拒绝调度控制。`args.mode`、`last_compile_time`、`changes` 和 `operation_id` 不是公开执行参数；执行计划由 OpenViking 生成。
- 
-@@ -175,13 +175,19 @@ Python 示例使用 `SyncHTTPClient`；使用 `AsyncHTTPClient` 时添加 `await
- | `GET /api/v1/compile/runs/{task_id}?compile_name={compile_name}` | 本次执行冻结的 run |
- | `GET /api/v1/compile/runs/{task_id}/outputs?compile_name={compile_name}` | 由本次快照推导的变更产出，包含 `outputs` 和 `next_cursor` |
- 
--运行历史查询按当前账号和用户限定范围。runs 目录不存在时返回空列表；指定 run 不存在时，详情和产出接口返回 404。
-+配置列表默认使用 `scope=user`。账号管理员可以指定 `scope=account`，查看当前账号内各用户的配置。可传 `compile_name` 按名称筛选。
- 
--列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 固定为本次 run 的产出快照；`latest_snapshot_id` 为查询时该文件最近变更的 commit，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 404。仅查询本页产出的文件历史，查询失败直接报错。
-+运行历史按当前账号、用户和 `compile_name` 查询。没有匹配的运行记录时返回空列表；指定运行记录不存在时，详情和产出接口返回 `404`。
- 
--配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`，可选 `instruction`、`args` 替换已保存值。`to` 可选，省略或为 null 时沿用该配置已保存的目标目录；显式传入的 `to` 规范化后必须与已保存的目标目录一致，修改目标目录返回 `400 INVALID_ARGUMENT`，配置保持不变；`from`、`skill` 等其他参数仍可修改。顶层 `update_schedule` 省略或为 null 时保留已保存的计划。启用自动更新需要本次提供或已保存的计划；关闭时保留计划，清除执行凭据和下次触发时间，并取消调度注册，是否启用计划由 `auto_update` 决定。更新请求的 `args` 不接受调度控制。更新配置保留上次成功执行的 `progress`。执行时比较指令、Skill 及其快照、`model_name`，不一致时全量编译；已有源目录计算增量，新增源目录完整处理。更新同样校验目录约束并持久入队独立补标任务，不等待 tag 就绪。配置更新不执行编译、不重置调用时间。
-+列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 是本次运行的产出快照；`latest_snapshot_id` 为查询时该文件的最新变更版本，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 `404`。
- 
--创建配置时，`state.json` 的顶层字段 `updated_by` 记录配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by` 指定记录的值，省略时记录当前认证用户的 ID。
-+配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`。可选的 `instruction` 和 `args` 替换已保存的值。省略 `to` 或传 null 时沿用已保存的目标目录。传入不同的目录会返回 `400 INVALID_ARGUMENT`，配置保持不变。
-+
-+省略顶层 `update_schedule` 或传 null 时保留已有计划。开启自动更新需要本次提供或已保存的计划；关闭自动更新会保留计划并清除下次触发时间。更新时不要在 `args` 中传调度参数。
-+
-+更新配置不会启动 Compile、重置调用时间或丢弃上次成功的增量基线。指令、Skill、Skill 版本或 `model_name` 变化时，下一次运行需要全量编译。增量运行中新加入的来源目录会完整处理。
-+
-+配置列表返回 `updated_by`，初始值为配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by`，最多 255 个 Unicode 字符；省略时记录当前认证用户的 ID。
- 
- 嵌套 `args` 的私有字段在公开响应中脱敏并加密保存供执行使用：公开参数不变时保留私有值，修改含私有字段的嵌套子树时须重新传入这些私有字段，删除子树则同时删除其保存的私有值。
- 
-@@ -203,26 +209,13 @@ run 冻结保存 `task_id`、`actor`、`status`、`created_at`、`started_at`、
- | `finish_snapshot` | 发布或回滚完成后保留的目标快照；尚未提交时为 null |
- | `skill_snapshot_id` | Skill 快照；系统 Skill 为 null |
- 
--无变化时可复用开始快照。失败、取消不推进成功源基线。执行计划及必要恢复检查点保存在私有 Task 状态；公共配置、run 和 Task 不暴露执行凭据。
-+无变化时可复用开始快照。失败、取消不推进成功源基线。公开的配置、运行记录和任务响应不返回执行凭据。
- 
- VikingBot 在已知来源、worker 或写入失败仍未解决时返回 `result.completion_status: "partial"`。
- 已确认输出会保留，命名 Compile 保留原成功源基线，使遗漏且未再次变化的输入仍能进入下一轮。
- 其他结果省略该标记；没有标记不代表语义覆盖完整或索引成功。
- 
--Compile 业务文件仅有：
--
--```text
--/local/{account_id}/_system/compile/tasks/{user_id}/{configuration_directory}/state.json
--/loc
-```
-
-**File**: `docs/zh/getting-started/13-compile.md` (modified, +2/-0)
-```diff
-@@ -59,6 +59,8 @@ ov task status <cmp_task_id>
- 
- 直接传入 `ov compile --from … --to … --skill …` 的写法已弃用，仍可执行一次性全量编译。
- 
-+如需更换 Compile 的存储后端，参见[服务端配置](../guides/01-configuration.md#compile-store)。
-+
- ## 打开正文
- 
- ```bash
-```
-
-**File**: `docs/zh/guides/01-configuration.md` (modified, +31/-1)
-```diff
-@@ -1414,6 +1414,7 @@ Glob 引擎配置，用于路径模式匹配。这些设置为服务端配置，
- | `vectordb` | object | 向量库存储配置 | {} |
- | `task_store` | object | 持久化 Task/Work 后端配置 | `{"provider":"file"}` |
- | `watch_store` | object | Watch 存储：`file`（单进程）、`sqlite`（同机）或 `mysql` / `postgres`（多节点共享） | `{"provider":"file"}` |
-+| `compile_store` | object | Compile 配置和运行历史的存储后端 | `{"provider":"file"}` |
+-def _validate(value: str, validator, name: str) -> None:
++def _validate(value: str, validator, name: str, max_length: int = 64) -> None:
++    """Validate named value with validator and max_length; return None or raise."""
+     if error := validator(value):
+         raise InvalidArgumentError(error)
+-    _validate_length(value, name)
++    if len(value) > max_length:
++        raise InvalidArgumentError(f"{name} must not exceed {max_length} characters.")
  
  
- ```json
-@@ -1436,7 +1437,7 @@ Glob 引擎配置，用于路径模式匹配。这些设置为服务端配置，
- Task 记录默认使用本地 FileStore。需要多个 OpenViking 进程共享
- Task/Work 状态时，先在 MySQL 中执行
- `openviking/service/sql/task_store_init.sql`，再按顺序执行
--`openviking/service/sql/changes/` 下的变更脚本，配置稳定的顶层
-+`openviking/service/sql/changes/` 下适用于 MySQL 的变更脚本，配置稳定的顶层
- `service_name` 后选择关系型后端：
+ def _validate_role(role: str) -> Role:
+@@ -856,9 +858,9 @@ async def set_role(self, account_id: str, user_id: str, role: str) -> None:
  
- ```json
-@@ -1512,6 +1513,35 @@ Task/Work/Event 更新使用 READ COMMITTED 事务，先锁 Task 行，再修改
- 共享任务的进程应使用稳定且相同的 `service_name`。切换 provider 不会自动迁移
- 已有任务；生产部署切换前需安排数据迁移。
- 
-+Task 表结构变更通过 `openviking/service/sql/changes/` 下的独立文件维护，
-+已发布的 init 文件保持不变。运维根据后端和当前表结构选择增量脚本，在升级前执行。
-+自定义表名前缀需替换脚本中的 `ov_tasks`。SQLite 在启动时自动建表。
-+
-+#### Compile store
-+
-+在 `ov.conf` 中设置 `storage.compile_store`。这项配置只影响已保存的 Compile
-+配置和运行历史；Task/Work 存储独立配置。
-+
-+File 后端沿用原有配置和 Run 路径。命名执行的快照和结果保存在选定的
-+Compile 存储中，一次性执行在 Task 中保留私有恢复检查点。
-+切换 provider 不会自动迁移已有配置或运行记录。
-+
-+| `provider` | 部署方式 |
-+|------------|----------|
-+| `file`（默认） | 无需额外配置。 |
-+| `mysql` | 安装 `openviking[mysql]`，启动前执行 `openviking/service/sql/compile_store_init.sql`。MySQL 5.7.44 使用 InnoDB，需配置 16 KiB 页、`DYNAMIC` 行格式并启用大索引前缀。 |
-+| `postgres` | 安装 `openviking[postgres]`，启动前执行 `openviking/service/sql/compile_store_postgres_init.sql`。 |
-+| `sqlite` | 安装 `openviking[sqlite]`，服务启动时自动建表。可通过 `params.path` 指定本地数据库路径，默认是 `<workspace>/compile_store/compile.db`。 |
-+
-+MySQL 和 PostgreSQL 按需配置 `params.host`、`params.port`、`params.user`、
-+`params.password` 和 `params.database`，默认端口分别为 `3306` 和 `5432`。
-+`params.table` 设置表前缀（默认 `ov_compile`），建表时使用相同前缀。前缀须以
-+ASCII 字母开头，只含 ASCII 字母、数字或下划线；MySQL 最多 51 个字符，
-+PostgreSQL 最多 47 个字符。共享 Compile 数据的实例须使用相同的数据库、表前缀和 `service_name`。
-+
-+切换后端不会自动迁移已有配置或历史。已有部署切换前应先停止 Compile 写入并迁移数据。
-+初始化脚本和 SQLite 自动建表均不会升级已有 SQL 表。
-+
- #### watch_store
- 
- 需要本地持久化 Watch 元数据时，安装 `openviking[sqlite]` 并选择 `sqlite`。
-```
-
-**File**: `openviking/server/routers/tasks.py` (modified, +1/-1)
-```diff
-@@ -101,7 +101,7 @@ async def cancel_task(
-     ):
-         lifecycle = get_service().compile.lifecycle
-         if lifecycle is not None:
--            await lifecycle.store.cancel_queued_run(task)
-+            await lifecycle.cancel_queued_run(task)
-     return Response(status="ok", result=task.to_dict())
- 
- 
-```
-
-**File**: `openviking/service/compile_scheduler.py` (modified, +15/-14)
-```diff
-@@ -158,18 +158,17 @@ async def _run(self) -> None:
- 
-     async def scan_once(self, now: Optional[datetime] = None) -> None:
-         now = now or datetime.now(TZ)
--        for account_id in await self._store.list_accounts():
--            async for compile_name, record in self._store.iter_records(account_id):
--                try:
--                    owner_user_id = record["execution_context"]["owner_user_id"]
--                    if is_due(record, now):
--                        await self.trigger_if_due(account_id, owner_user_id, compile_name, now)
--                    elif record["auto_update"]:
--                        await self.reschedule(account_id, owner_user_id, compile_name, record)
--                except Exception:
--                    logger.debug(
--                        "compile schedule check failed name_hash=%s", short_hash(str(compile_name))
--                    )
-+        async for account_id, compile_name, record in self._store.list_configs():
-+            try:
-+                owner_user_id = record["execution_context"]["owner_user_id"]
-+                if is_due(record, now):
-+                    await self.trigger_if_due(account_id, owner_user_id, compile_name, now)
-+                elif record["auto_update"]:
-+                    await self.reschedule(account_id, owner_user_id, compile_name, record)
-+            except Exception:
-+                logger.debug(
-+                    "compile schedule check failed name_hash=%s", short_hash(str(compile_name))
-+                )
- 
-     async def reschedule(
-         self,
-@@ -230,7 +229,9 @@ async def trigger_if_due(
-         from openviking.service.compile_service import CompileRequest
- 
-         now = now or datetime.now(TZ)
--        async with self._store.edit(account_id, owner_user_id, compile_name) as record:
-+        async with self._compile._require_lifecycle().edit_config(
-+            account_id, owner_user_id, compile_name
-+        ) as record:
-             if not is_due(record, now):
-                 await self.reschedule(
-                     account_id, owner_user_id, compile_name, record, raise_on_error=True
-@@ -323,7 +324,7 @@ async def handle(self, request: Any) -> Any:
-             return CallbackResult(CallbackStatus.COMPLETED, "not_found")
-         try:
-             if (
--                await self._scheduler._store.get(
-+                await self._scheduler._compile._require_lifecycle().get_config(
-                     identity.account_id, identity.user_id, compile_name
+     async def ensure_trusted_identities(self, identities: dict[str, set[str]]) -> dict[str, int]:
+         for account_id, user_ids in identities.items():
+-            _validate(account_id, validate_account_id, "account_id")
++            _validate(account_id, validate_account_id, "account_id", _SQL_IDENTIFIER_MAX_LENGTH)
+             for user_id in user_ids:
+-                _validate(user_id, validate_user_id, "user_id")
++                _validate(user_id, validate_user_id, "user_id", _SQL_IDENTIFIER_MAX_LENGTH)
+         created_accounts = 0
+         created_users = 0
+         for account_id, user_ids in identities.items():
+@@ -875,6 +877,7 @@ async def ensure_trusted_identities(self, identities: dict[str, set[str]]) -> di
+                     .with_for_update()
                  )
-                 is None
+                 if account is None:
++                    _validate(account_id, validate_account_id, "account_id")
+                     try:
+                         async with session.begin_nested():
+                             account = Account(
+@@ -901,6 +904,7 @@ async def ensure_trusted_identities(self, identities: dict[str, set[str]]) -> di
+                 )
+                 new_users = sorted(user_ids - existing)
+                 for user_id in new_users:
++                    _validate(user_id, validate_user_id, "user_id")
+                     session.add(
+                         User(
+                             service_name=self._service_name,
+@@ -1081,6 +1085,7 @@ async def create_group(self, account_id: str, group_id: str) -> GroupSummary:
+             group_id,
+             lambda value: validate_identifier_part(value, "group_id"),
+             "group_id",
++            _SQL_IDENTIFIER_MAX_LENGTH,
+         )
+         try:
+             async with self._transaction() as session:
+```
+
+**File**: `openviking/server/auth/plugins/trusted.py` (modified, +3/-3)
+```diff
+@@ -15,7 +15,6 @@
+ from openviking.config.binding import has_valid_cluster_resources, validate_cluster_resources
+ from openviking.core.identifiers import (
+     validate_account_id,
+-    validate_identifier_length,
+     validate_identifier_part,
+     validate_user_id,
+ )
+@@ -265,14 +264,15 @@ def should_auto_register_trusted_identity(
+         return self._flush_interval_seconds > 0
+ 
+     async def _queue_trusted_identity(self, account_id: str, user_id: str) -> None:
++        """Queue account_id/user_id after validating new users; return None."""
+         manager = self._api_key_manager
+         if manager is not None:
+             if await manager.get_deletion(account_id, user_id) is not None:
+                 return
+             if await manager.get_user(account_id, user_id) is not None:
+                 return
+-        if length_error := validate_identifier_length(user_id, "user_id"):
+-            raise InvalidArgumentError(length_error)
++        if len(user_id) > 64:
++            raise InvalidArgumentError("user_id must not exceed 64 characters.")
+         if user_id in self._in_flight.get(account_id, set()):
+             return
+         if user_id in self._pending.get(account_id, set()):
+```
+
+**File**: `openviking_cli/utils/config/config_utils.py` (modified, +2/-0)
+```diff
+@@ -154,6 +154,8 @@ def normalize_service_name(value: Any, field_name: str = "service_name") -> str:
+         raise ValueError(f"{field_name} must not be empty")
+     if any(not (char.isascii() and (char.isalnum() or char in "._-")) for char in normalized):
+         raise ValueError(f"{field_name} must contain only ASCII letters, digits, '.', '_' or '-'")
++    if len(normalized) > 64:
++        raise ValueError(f"{field_name} must not exceed 64 characters.")
+     return normalized
+ 
+ 
+```
+
+**File**: `tests/misc/test_config_validation.py` (modified, +11/-0)
+```diff
+@@ -253,6 +253,17 @@ def test_agfs_queuefs_validation_rejects_invalid_shapes(queuefs, match):
+         AGFSConfig(path="/tmp/ov-test", backend="local", queuefs=queuefs)
+ 
+ 
++@pytest.mark.parametrize("length", [64, 65])
++def test_service_name_length_limit(length):
++    """Check a configured service name of length characters; return None."""
++    service_name = "s" * length
++    if length <= 64:
++        assert OpenVikingConfig.from_dict({"service_name": service_name}).service_name == service_name
++    else:
++        with pytest.raises(ValueError, match="service_name.*64"):
++            OpenVikingConfig.from_dict({"service_name": service_name})
++
++
+ def test_cache_instances_build_redis_binding_config():
+     assert OpenVikingConfig.from_dict({}).service_name == "openviking-server"
+ 
+```
+
+**File**: `tests/resource/test_watch_store_postgres.py` (modified, +1/-1)
+```diff
+@@ -262,7 +262,7 @@ async def __aexit__(self, *args):
+ async def test_postgres_long_unicode_paths_and_maximum_identity_width(make_store):
+     # Four-byte, varied characters avoid PostgreSQL compressing a repeated value.
+     wide = "".join(chr(0x10000 + index) for index in range(255))
+-    store = await make_store("service-" + "s" * 247)
++    store = await make_store("service-" + "s" * 56)
+     parent = "viking://resources/" + "".join(chr(0x11000 + index) for index in range(300))
+     uri = parent + "/child"
+     owner = WatchAuthority(wide, wide, "user")
+```
+
+**File**: `tests/server/test_account_services.py` (modified, +11/-11)
+```diff
+@@ -206,7 +206,7 @@ async def record_release(lease):
+ 
+ 
+ @pytest.mark.parametrize("issue_user_keys", [True, False], ids=["api-key", "trusted"])
+-@pytest.mark.parametrize("length", [255, 256])
++@pytest.mark.parametrize("length", [64, 65])
+ async def test_file_account_creation_respects_path_component_limit(issue_user_keys, length):
+     agfs = InMemoryAGFS()
+     manager = build_api_key_manager(
+@@ -216,7 +216,7 @@ async def test_file_account_creation_respects_path_component_limit(issue_user_ke
+     account_id = "a" * length
+     admin_user_id = "admin"
+     try:
+-        if length <= 255:
++        if length <= 64:
+             key = await manager.create_account(account_id, admin_user_id)
+             assert await manager.get_registered_user_role(account_id, admin_user_id) == Role.ADMIN
+             if issue_user_keys:
+@@ -225,7 +225,7 @@ async def test_file_account_creation_respects_path_component_limit(issue_user_ke
+                 assert key is None
+         else:
+             before = dict(agfs._files)
+-            with pytest.raises(InvalidArgumentError, match="account_id.*255.*UTF-8 bytes"):
++            with pytest.raises(InvalidArgumentError, match="account_id.*64.*UTF-8 bytes"):
+                 await manager.create_account(account_id, admin_user_id)
+             assert agfs._files == before
+             assert await manager.get_account(account_id) is None
+@@ -235,7 +235,7 @@ async def test_file_account_creation_respects_path_component_limit(issue_user_ke
+ 
+ 
+ @pytest.mark.parametrize("issue_user_keys", [True, False], ids=["api-key", "trusted"])
+-@pytest.mark.parametrize("length", [255, 256])
++@pytest.mark.parametrize("length", [64, 65])
+ async def test_file_account_creation_respects_admin_user_id_limit(
+     issue_user_keys,
+     length,
+@@ -248,13 +248,13 @@ async def test_file_account_creation_respects_admin_user_id_limit(
+     account_id = "acme"
+     admin_user_id = "u" * length
+     try:
+-        if length <= 255:
++        if length <= 64:
+             key = await manager.create_account(account_id, admin_user_id)
+             assert await manager.get_registered_user_role(account_id, admin_user_id) == Role.ADMIN
+             if issue_user_keys:
+                 assert (await manager.resolve_identity(key)).user_id == admin_user_id
+         else:
+-            with pytest.raises(InvalidArgumentError, match="user_id.*255"):
++            with pytest.raises(InvalidArgumentError, match="user_id.*64"):
+                 await manager.create_account(account_id, admin_user_id)
+             assert await manager.get_account(account_id) is None
+             assert await manager.get_user(account_id, admin_user_id) is None
+@@ -263,7 +263,7 @@ async def test_file_account_creation_respects_admin_user_id_limit(
+ 
+ 
+ @pytest.mark.parametrize("issue_user_keys", [True, False], ids=["api-key", "trusted"])
+-@pytest.mark.parametrize("length", [255, 256])
++@pytest.mark.parametrize("length", [64, 65])
+ async def test_file_user_creation_respects_user_id_limit(issue_user_keys, length):
+     agfs = InMemoryAGFS()
+     manager = build_api_key_manager(
+@@ -273,15 +273,15 @@ async def test_file_user_creation_respects_user_id_limit(issue_user_keys, length
+     user_id = "u" * length
+     try:
+         await manager.create_account("acme", "alice")
+-        if length <= 255:
++        if length <= 64:
+             key = await manager.register_user("acme", user_id)
+             assert await manager.get_registered_user_role("acme", user_id) == Role.USER
+             if issue_user_keys:
+                 assert (await manager.resolve_identity(key)).user_id == user_id
+             else:
+                 assert key is None
+         else:
+-            with pytest.raises(InvalidArgumentError, match="user_id.*255"):
++            with pytest.raises(InvalidArgumentError, match="user_id.*64"):
+                 await manager.register_user("acme", user_id)
+             assert await manager.get_user("acme", user_id) is None
+     finally:
+@@ -296,10 +296,10 @@ async def test_file_trusted_batch_rejects_oversized_account_before_any_write():
+         issue_user_keys=False,
+     )
+     await manager.load()
+-    oversized_account_id = "a" * 256
++    oversized_account_id = "a" * 65
+     before = dict(agfs._files)
+     try:
+-        with pytest.raises(InvalidArgumentError, match="account_id.*255.*UTF-8 bytes"):
++        with pytest.raises(InvalidArgumentError, match="account_id.*64.*UTF-8 bytes"):
+             await manager.ensure_trusted_identities(
+                 {
+                     "valid-account": {"alice"},
+```
+
+**File**: `tests/server/test_identity_auth.py` (modified, +15/-8)
+```diff
+@@ -194,31 +194,38 @@ async def test_trusted_group_header_rejects_invalid_group_id(runtime):
+ async def test_oversized_trusted_identity_does_not_block_valid_registration(runtime):
+     request = await make_request(runtime, "trusted", trusted_flush_interval=300)
+     plugin = request.app.state.auth_plugin
+-    account_id = "a" * 255
++    account_id = "a" * 64
+     await plugin.resolve_identity(
+         request, api_key="root", x_openviking_account=account_id, x_openviking_user="alice"
+     )
+ 
+-    with pytest.raises(InvalidArgumentError, match="account_id.*255.*UTF-8 bytes"):
++    with pytest.raises(InvalidArgumentError, match="account_id.*64.*UTF-8 bytes"):
+         await plugin.resolve_identity(
+             request,
+             api_key="root",
+-            x_openviking_account="a" * 256,
++            x_openviking_account="a" * 65,
+             x_openviking_user="bob",
+         )
+ 
+-    long_user_id = "u" * 256
+-    with pytest.raises(InvalidArgumentError, match="user_id.*255"):
++    long_user_id = "u" * 65
++    with pytest.raises(InvalidArgumentError, match="user_id.*64"):
+         await plugin.resolve_identity(
+             request, api_key="root", x_openviking_account="acme", x_openviking_user=long_user_id
+         )
++    valid_user_id = "u" * 64
++    await plugin.resolve_identity(
++        request, api_key="root", x_openviking_account="acme", x_openviking_user=valid_user_id
++    )
+     await plugin.flush_trusted_identities()
+ 
+     assert await runtime.get_registered_user_role(account_id, "alice") == Role.USER
++    assert await runtime.get_registered_user_role("acme", valid_user_id) == Role.USER
+     assert await runtime.get_registered_user_role("acme", long_user_id) is None
+ 
+ 
+-async def test_trusted_registration_preserves_existing_oversized_account():
++@pytest.mark.parametrize("user_id", ["alice", "u" * 1024], ids=["normal-user", "long-user"])
++async def test_trusted_registration_preserves_existing_oversized_account(user_id):
++    """Keep existing user_id usable and register a new short user; return None."""
+     account_id = "a" * 1024
+     agfs = InMemoryAGFS()
+     agfs.write(
+@@ -227,15 +234,15 @@ async def test_trusted_registration_preserves_existing_oversized_account():
+     )
+     agfs.write(
+         f"/local/{account_id}/_system/users.json",
+-        json.dumps({"users": {"alice": {"role": "admin"}}}).encode(),
++        json.dumps({"users": {user_id: {"role": "admin"}}}).encode(),
+     )
+     manager = build_api_key_manager("root", SimpleNamespace(agfs=agfs), issue_user_keys=False)
+     await manager.load()
+     try:
+         request = await make_request(manager, "trusted", trusted_flush_interval=300)
+         plugin = request.app.state.auth_plugin
+         identity = await plugin.resolve_identity(
+-            request, api_key="root", x_openviking_account=account_id, x_openviking_user="alice"
++            request, api_key="root", x_openviking_account=account_id, x_openviking_user=user_id
+         )
+         assert identity.role == Role.ADMIN
+ 
+```
+
+---
+
+### Incident Patch 2: `2e36ab18` (2026-12-02)
+**Commit Message**: fix(studio): stop multi-window credential saves from being rejected (#8734)
+
+* fix(studio): stop multi-window credential saves from being rejected
+
+A Studio page kept the localStorage baseline it read at startup. Every other
+open window therefore rejected its own save after one window switched
+accounts, with "Credentials changed in another tab" and a toast that could not
+be dismissed.
+
+Read the newest record before writing and adopt it as the baseline, so the most
+recent switch wins instead of being dropped. Also sync the baseline from
+storage events, retry a failed write once, and make the toast closable with a
+retry action plus a dedicated message when browser storage is full.
+
+* fix(studio): merge multi-window profile saves instead of replacing them
+
+Follow-up to the previous commit, which made the newest write win by
+overwriting the whole slot. The profile slot holds the entire catalogue, so a
+window that loaded it earlier would drop a profile (or a remembered identity)
+another window saved in the meantime, and a window that fell back to plaintext
+storage could overwrite ciphertext written by an encrypted window.
+
+A whole-slot save can now pass a merger that runs inside the wri
+
+**File**: `web-studio/src/features/connection/hooks/use-app-connection.tsx` (modified, +7/-5)
+```diff
+@@ -47,11 +47,13 @@ import {
+ import type { ConnectionProfiles } from '#/features/connection/lib/profiles'
+ import {
+   activateIdentityProfile,
++  changedProfileIds,
+   connectionProfileFingerprint,
+   isValidConnectionUrl,
+   normalizeProfileConnection,
+   persistConnectionProfiles,
+   readConnectionProfiles,
++  removeConnectionProfile,
+   updateActiveProfile,
+ } from '#/features/connection/lib/profiles'
+ import type {
+@@ -127,8 +129,11 @@ export function AppConnectionProvider({
+ 
+   const [profileState, setProfileState] = React.useState(profilesRef.current!)
+   const storeProfiles = React.useCallback((next: ConnectionProfiles) => {
++    // Persist only this window's own edits, so an unrelated save cannot roll
++    // back a profile another window changed since this page loaded.
++    const changed = changedProfileIds(profilesRef.current!, next)
+     profilesRef.current = next
+-    persistConnectionProfiles(next)
++    persistConnectionProfiles(next, changed)
+     setProfileState(next)
+   }, [])
+ 
+@@ -724,10 +729,7 @@ export function AppConnectionProvider({
+       deleteProfile: (id) => {
+         const current = profilesRef.current!
+         if (id === current.activeId) return
+-        storeProfiles({
+-          ...current,
+-          profiles: current.profiles.filter((p) => p.id !== id),
+-        })
++        storeProfiles(removeConnectionProfile(current, id))
+       },
+       clearGeneratedCredential: () => setGeneratedCredential(null),
+       connection,
+```
+
+**File**: `web-studio/src/features/connection/lib/credential-storage.test.ts` (modified, +47/-10)
+```diff
+@@ -2,6 +2,7 @@ import {
+   CREDENTIAL_SLOTS,
+   CredentialStorage,
+ } from '#/features/connection/lib/credential-storage'
++import { mergeConnectionProfiles } from '#/features/connection/lib/profiles'
+ import { describe, expect, it, vi } from 'vitest'
+ 
+ const [connectionSlot, profilesSlot] = CREDENTIAL_SLOTS
+@@ -123,18 +124,54 @@ describe('automatic credential encryption', () => {
+     await reloaded.initialize()
+     expect(reloaded.read(profilesSlot)).toBe('user-secret')
+   })
+-  it('does not let a stale tab overwrite credentials saved by another tab', async () => {
++  it('merges multi-window saves without overwriting another window edit, and keeps plain writes unmerged', async () => {
+     const f = await fixture()
+-    const first = f.open()
+-    const second = f.open()
+-    await first.initialize()
+-    await second.initialize()
+-    first.write(profilesSlot, 'new-user-key')
+-    await first.flush()
+-    second.write(profilesSlot, 'stale-user-key')
+-    await expect(second.flush()).rejects.toThrow('another tab')
++    const connection = {
++      serviceSelection: 'opensource',
++      baseUrl: 'http://studio.test',
++      accountId: 'default',
++      userId: 'alice',
++      apiKey: 'old-key',
++      adminApiKey: '',
++    }
++    const first = { id: 'first', name: 'default/alice', connection }
++    const second = {
++      id: 'second',
++      name: 'team/bob',
++      connection: { ...connection, userId: 'bob', apiKey: 'bob-key' },
++    }
++    const record = (activeId: string, profiles: unknown[]) =>
++      JSON.stringify({ activeId, profiles })
++    const merge =
++      (changed: string[]) => (stored: string | null, incoming: string) =>
++        mergeConnectionProfiles(stored, incoming, changed)
++    f.disk.setItem(profilesSlot, record('first', [first, second]))
++    const windowA = f.open()
++    const windowB = f.open()
++    await windowA.initialize()
++    await windowB.initialize()
++    windowA.write(
++      profilesSlot,
++      record('first', [
++        { ...first, connection: { ...connection, apiKey: 'rotated-key' } },
++        second,
++      ]),
++      merge(['first']),
++    )
++    await windowA.flush()
++    // Window B still holds the old first profile; it only switched to second.
++    windowB.write(profilesSlot, record('second', [first, second]), merge([]))
++    await windowB.flush()
++    const merged = f.open()
++    await merged.initialize()
++    const stored = JSON.parse(merged.read(profilesSlot)!)
++    expect(stored.profiles[0].connection.apiKey).toBe('rotated-key')
++    expect(stored.activeId).toBe('second')
++    // A plain write without a merger must not reuse the previous write's merger.
++    windowB.write(profilesSlot, 'second-window-key')
++    await windowB.flush()
+     const reloaded = f.open()
+     await reloaded.initialize()
+-    expect(reloaded.read(profilesSlot)).toBe('new-user-key')
++    expect(reloaded.read(profilesSlot)).toBe('second-window-key')
+   })
+ })
+```
+
+**File**: `web-studio/src/features/connection/lib/credential-storage.ts` (modified, +64/-44)
+```diff
+@@ -16,6 +16,9 @@ const KEY_STORE = 'keys'
+ class CredentialStorageUnavailable extends Error {}
+ class CredentialKeyMissing extends Error {}
+ 
++/** Merges an incoming whole-slot snapshot into the newest stored record. */
++export type SlotMerger = (stored: string | null, incoming: string) => string
++
+ function encode(bytes: Uint8Array): string {
+   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
+ }
+@@ -97,7 +100,6 @@ async function loadBrowserKey(create: boolean): Promise<CryptoKey> {
+ export class CredentialStorage {
+   private key?: CryptoKey
+   private values = new Map<Slot, string>()
+-  private persisted = new Map<Slot, string | null>()
+   private pending: Promise<void> = Promise.resolve()
+   private initialization?: Promise<void>
+   private failures = new Map<Slot, unknown>()
+@@ -117,27 +119,14 @@ export class CredentialStorage {
+     const entries = CREDENTIAL_SLOTS.map(
+       (slot) => [slot, this.storage.getItem(slot)] as const,
+     )
+-    for (const [slot, raw] of entries) this.persisted.set(slot, raw)
+     // Never replace a lost key when ciphertext exists: preserve data for recovery.
+     this.key = await this.getKey(
+       !entries.some(([, raw]) => raw && isEncrypted(raw)),
+     )
+     const decoded = await Promise.all(
+-      entries.map(async ([slot, raw]) => {
+-        if (!raw) return [slot, null] as const
+-        if (!isEncrypted(raw)) return [slot, raw] as const
+-        const envelope = JSON.parse(raw)
+-        const bytes = await crypto.subtle.decrypt(
+-          {
+-            name: 'AES-GCM',
+-            iv: decode(envelope.iv),
+-            additionalData: new TextEncoder().encode(slot),
+-          },
+-          this.key!,
+-          decode(envelope.ciphertext),
+-        )
+-        return [slot, new TextDecoder().decode(bytes)] as const
+-      }),
++      entries.map(
++        async ([slot, raw]) => [slot, await this.decrypt(slot, raw)] as const,
++      ),
+     )
+     // Decrypt everything before migrating anything. Corruption must not erase profiles.
+     for (const [slot, raw] of decoded)
+@@ -151,14 +140,14 @@ export class CredentialStorage {
+     return this.values.get(slot) ?? null
+   }
+ 
+-  write(slot: Slot, value: string): void {
++  write(slot: Slot, value: string, merge?: SlotMerger): void {
+     if (!this.key) throw new Error('Credential storage not initialized')
+     this.values.set(slot, value)
+     // Serialize writes, including rapid User switches, so old ciphertext cannot win.
+     this.pending = this.pending
+       .catch(() => {})
+       .then(async () => {
+-        await this.encryptAndStore(slot, value)
++        await this.encryptAndStore(slot, value, merge)
+         this.failures.delete(slot)
+       })
+     void this.pending.catch((error: unknown) => {
+@@ -176,24 +165,51 @@ export class CredentialStorage {
+     if (this.failures.size) throw this.failures.values().next().value
+   }
+ 
+-  private async encryptAndStore(slot: Slot, value: string) {
++  private async decrypt(
++    slot: Slot,
++    raw: string | null,
++  ): Promise<string | null> {
++    if (!raw) return null
++    if (!isEncrypted(raw)) return raw
++    const envelope = JSON.parse(raw)
++    const bytes = await crypto.subtle.decrypt(
++      {
++        name: 'AES-GCM',
++        iv: decode(envelope.iv),
++        additionalData: new TextEncoder().encode(slot),
++      },
++      this.key!,
++      decode(envelope.ciphertext),
++    )
++    return new TextDecoder().decode(bytes)
++  }
++
++  private async encryptAndStore(slot: Slot, value: string, merge?: SlotMerger) {
++    let next = value
++    if (merge) {
++      let stored: string | null = null
++      try {
++        stored = await this.decrypt(slot, this.storage.getItem(slot))
++      } catch {
++        // Unreadable ciphertext is replaced on this write; merging would fail.
++      }
++      next = merge(stored, value)
++      this.values.set(slot, next)
++    }
+     const iv = crypto.getRandomValues(new Uint8Array(12))
+     const ciphertext = await crypto.subtle.encrypt(
+       { name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(slot) },
+       this.key!,
+-      new TextEncoder().encode(value),
++      new TextEncoder().encode(next),
++    )
++    this.storage.setItem(
++      slot,
++      JSON.stringify({
++        format: FORMAT,
++        iv: encode(iv),
++        ciphertext: encode(new Uint8Array(ciphertext)),
++      }),
+     )
+-    // Another tab must not silently replace newly saved User credentials with
+-    // its older in-memory profile list. Keep the newer record intact.
+-    if (this.storage.getItem(slot) !== (this.persisted.get(slot) ?? null))
+-      throw new Error('Credentials changed in another tab')
+-    const encrypted = JSON.stringify({
+-      format: FORMAT,
+-      iv: encode(iv),
+-      ciphertext: encode(new Uint8Array(ciphertext)),
+-    })
+-    this.storage.setItem(slot, encrypted)
+-    this.persisted.set(slot, encrypted)
+   }
+ }
+ 
+@@ -203,7 +219,7 @@ class SessionCredentialStorage {
+   read(slot: Slot): string | n
+```
+
+**File**: `web-studio/src/features/connection/lib/credential-storage.upgrade.test.ts` (modified, +19/-7)
+```diff
+@@ -211,17 +211,29 @@ it('keeps helper save failures visible to flush until each failed slot is saved'
+   await expect(api.flushCredentialStorage()).resolves.toBeUndefined()
+ })
+ 
+-it('does not overwrite a record updated by another tab', async () => {
++it('keeps the newest plaintext switch across tabs while refusing to downgrade encrypted slots', async () => {
+   vi.stubGlobal('crypto', {})
+   localStorage.setItem('ov_console_connection', JSON.stringify(connection))
+   const api = await start()
+-  const newer = JSON.stringify({ ...connection, apiKey: 'newer-synthetic-key' })
+-  localStorage.setItem('ov_console_connection', newer)
++  localStorage.setItem(
++    'ov_console_connection',
++    JSON.stringify({ ...connection, apiKey: 'other-synthetic-key' }),
++  )
++  api.writeCredentialStorage('ov_console_connection', 'this-window')
++  await api.flushCredentialStorage()
++  expect(localStorage.getItem('ov_console_connection')).toBe('this-window')
++
++  const encrypted =
++    '{"format":"ov-credentials-aes-gcm-v1","ciphertext":"other-window"}'
++  localStorage.setItem('ov_console_connection_profiles', encrypted)
++  const onError = vi.fn()
++  window.addEventListener('ov-credential-storage-error', onError)
+   expect(() =>
+-    api.writeCredentialStorage('ov_console_connection', 'stale'),
+-  ).toThrow('another tab')
+-  expect(localStorage.getItem('ov_console_connection')).toBe(newer)
+-  await expect(api.flushCredentialStorage()).rejects.toThrow('another tab')
++    api.writeCredentialStorage('ov_console_connection_profiles', 'plain'),
++  ).toThrow('Encrypted credentials already stored')
++  window.removeEventListener('ov-credential-storage-error', onError)
++  expect(localStorage.getItem('ov_console_connection_profiles')).toBe(encrypted)
++  expect(onError).toHaveBeenCalledOnce()
+ })
+ 
+ it('restores readable legacy data without overwriting an encrypted slot', async () => {
+```
+
+**File**: `web-studio/src/features/connection/lib/onboarding.ts` (modified, +4/-0)
+```diff
+@@ -13,6 +13,7 @@ import {
+ import { resolveConnectionDataRoot } from '#/features/connection/lib/probe'
+ import {
+   isValidConnectionUrl,
++  mergeConnectionProfiles,
+   normalizeProfileConnection,
+   PROFILES_STORAGE_KEY,
+ } from '#/features/connection/lib/profiles'
+@@ -338,6 +339,9 @@ export async function completeStudioSetup(
+           )
+         : [...saved, { id, name, connection }],
+     }),
++    // Only the selected profile changes here; the rest of `saved` is what this
++    // page just read, so another window's newer records must win for them.
++    (stored, incoming) => mergeConnectionProfiles(stored, incoming, [id]),
+   )
+   writeCredentialStorage('ov_console_connection', JSON.stringify(connection))
+   await flushCredentialStorage()
+```
+
+**File**: `web-studio/src/features/connection/lib/profiles.test.ts` (modified, +140/-2)
+```diff
+@@ -1,11 +1,14 @@
+ // @vitest-environment jsdom
+ import {
+   activateIdentityProfile,
++  changedProfileIds,
+   groupProfilesByService,
+   isValidConnectionUrl,
++  mergeConnectionProfiles,
+   normalizeProfileConnection,
+   persistConnectionProfiles,
+   readConnectionProfiles,
++  removeConnectionProfile,
+   savedDataIdentities,
+   updateActiveProfile,
+ } from '#/features/connection/lib/profiles'
+@@ -97,7 +100,7 @@ it('migrates the legacy connection with credentials and an explicit service type
+     }).profiles[0].connection.serviceSelection,
+   ).toBe('volcengine')
+ })
+-it('restores the enabled profile instead of overwriting it with startup defaults', () => {
++it('restores the enabled profile and merges multi-window profile changes without losing edits', () => {
+   const value = readConnectionProfiles(fallback)
+   value.profiles.push({
+     id: 'cloud',
+@@ -119,15 +122,150 @@ it('restores the enabled profile instead of overwriting it with startup defaults
+   })
+   expect(changed.profiles[0]).toEqual(value.profiles[0])
+   expect(changed.profiles[1].connection.userId).toBe('resolved-user')
++
++  const saved = { serviceSelection: 'opensource' as const, ...fallback }
++  const first = { id: 'first', name: 'default/alice', connection: saved }
++  const added = {
++    id: 'added',
++    name: 'team/bob',
++    connection: { ...saved, userId: 'bob', apiKey: 'bob-key' },
++  }
++  const workbenchIdentity = {
++    accountId: saved.accountId,
++    userId: saved.userId,
++    apiKey: 'workbench-key',
++  }
++  expect(
++    changedProfileIds(
++      { activeId: 'first', profiles: [first, added] },
++      { activeId: 'added', profiles: [first, added] },
++    ),
++  ).toEqual([])
++  expect(
++    changedProfileIds(
++      { activeId: 'first', profiles: [first] },
++      {
++        activeId: 'first',
++        profiles: [
++          { ...first, connection: { ...saved, apiKey: 'edited-key' } },
++          added,
++        ],
++      },
++    ),
++  ).toEqual(['first', 'added'])
++
++  // Untouched profile keeps another window's rotated key + keeps new peer profile + keeps remembered surface.
++  const stored = JSON.stringify({
++    activeId: 'added',
++    profiles: [
++      { ...first, connection: { ...saved, apiKey: 'rotated-key' } },
++      added,
++    ],
++  })
++  const incoming = JSON.stringify({
++    activeId: 'first',
++    profiles: [{ ...first, workbenchIdentity }],
++  })
++  const mergedUntouched = JSON.parse(
++    mergeConnectionProfiles(stored, incoming, []),
++  )
++  expect(mergedUntouched.activeId).toBe('first')
++  expect(mergedUntouched.profiles.map((p: { id: string }) => p.id)).toEqual([
++    'first',
++    'added',
++  ])
++  expect(mergedUntouched.profiles[0].connection.apiKey).toBe('rotated-key')
++  expect(mergedUntouched.profiles[0].workbenchIdentity).toEqual(
++    workbenchIdentity,
++  )
++
++  // Edited profile replaces stored value and deduplicates identical credentials.
++  const carol = { ...saved, userId: 'carol', apiKey: 'carol-key' }
++  const mergedEdited = JSON.parse(
++    mergeConnectionProfiles(
++      JSON.stringify({
++        activeId: 'first',
++        profiles: [
++          first,
++          { id: 'copy', name: 'team/carol', connection: carol },
++        ],
++      }),
++      JSON.stringify({
++        activeId: 'first',
++        profiles: [{ id: 'first', name: 'team/carol', connection: carol }],
++      }),
++      ['first'],
++    ),
++  )
++  expect(mergedEdited.profiles).toEqual([
++    { id: 'first', name: 'team/carol', connection: carol },
++  ])
++  expect(mergeConnectionProfiles(null, incoming)).toBe(incoming)
++  expect(mergeConnectionProfiles('{ broken', incoming)).toBe(incoming)
++  expect(mergeConnectionProfiles(incoming, 'not-json')).toBe('not-json')
+ })
+-it('recovers a missing active ID and ignores malformed records without losing the legacy key', () => {
++it('recovers missing or deleted active IDs, guards mutual deletions, and ignores malformed records', () => {
+   const value = readConnectionProfiles(fallback)
+   persistConnectionProfiles({ ...value, activeId: 'missing' })
+   expect(readConnectionProfiles(fallback).activeId).toBe('default')
+   localStorage.setItem('ov_console_connection_profiles', '{ broken')
+   expect(readConnectionProfiles(fallback).profiles[0].connection.apiKey).toBe(
+     'legacy-key',
+   )
++
++  expect(removeConnectionProfile(value, value.activeId)).toBe(value)
++  expect(removeConnectionProfile(value, 'other').deletedIds).toEqual(['other'])
++
++  const saved = { serviceSelection: 'opensource' as const, ...fallback }
++  const first = { id: 'first', name: 'default/alice', connection: saved }
++  const second = {
++    id: 'second',
++    name: 'team/bob',
++    connection: { ...saved, userId: 'bob', apiKey: 'bob-key' },
++  }
++  // Never resurrect a profile deleted by another window, and move activeId to a surviving profile.
++  const mergedDeleted = JSON.parse(
++    mergeConnectionProfiles(
++      JSON.stringify({
++        activeId: 'first',
++        profiles: [first],
++        deletedIds: ['second'],
++ 
+```
+
+**File**: `web-studio/src/features/connection/lib/profiles.ts` (modified, +194/-51)
+```diff
+@@ -14,6 +14,41 @@ export type SavedDataIdentity = Pick<
+   'baseUrl' | 'serviceSelection' | 'accountId' | 'userId' | 'apiKey'
+ >
+ 
++/** Serialized deletions are kept bounded; profile ids are uuid-sized. */
++export const MAX_DELETED_PROFILE_IDS = 100
++
++function isConnectionProfile(value: unknown): value is ConnectionProfile {
++  if (!value || typeof value !== 'object') return false
++  const { id, name, connection } = value as {
++    id?: unknown
++    name?: unknown
++    connection?: unknown
++  }
++  if (
++    typeof id !== 'string' ||
++    !id ||
++    typeof name !== 'string' ||
++    !name.trim() ||
++    !connection ||
++    typeof connection !== 'object'
++  )
++    return false
++  const fields = connection as Record<string, unknown>
++  return (
++    ['accountId', 'userId', 'apiKey', 'adminApiKey', 'baseUrl'].every(
++      (key) => typeof fields[key] === 'string',
++    ) &&
++    ['opensource', 'volcengine'].includes(fields.serviceSelection as string)
++  )
++}
++
++function cleanDeletedIds(value: unknown): Array<string> {
++  if (!Array.isArray(value)) return []
++  return value
++    .filter((id): id is string => typeof id === 'string' && Boolean(id))
++    .slice(-MAX_DELETED_PROFILE_IDS)
++}
++
+ function isSavedDataIdentity(value: unknown): value is SavedDataIdentity {
+   if (!value || typeof value !== 'object') return false
+   const entry = value as Record<string, unknown>
+@@ -92,6 +127,8 @@ export type ConnectionProfile = {
+ export type ConnectionProfiles = {
+   activeId: string
+   profiles: Array<ConnectionProfile>
++  /** Ids deleted in a window, so a window opened earlier cannot save them back. */
++  deletedIds?: Array<string>
+ }
+ 
+ /** Service navigation groups credentials without changing the saved profiles. */
+@@ -153,60 +190,54 @@ export function connectionProfileFingerprint(
+   ])
+ }
+ 
++function parseProfilesRecord(raw: string | null): ConnectionProfiles | null {
++  if (!raw) return null
++  try {
++    const value: unknown = JSON.parse(raw)
++    if (!value || typeof value !== 'object') return null
++    const { activeId, profiles, deletedIds } = value as {
++      activeId?: unknown
++      profiles?: unknown
++      deletedIds?: unknown
++    }
++    if (!Array.isArray(profiles)) return null
++    const valid = profiles.filter(isConnectionProfile)
++    const unique = valid
++      .filter(
++        (profile, index) =>
++          valid.findIndex((p) => p.id === profile.id) === index,
++      )
++      .map(({ identities, ...saved }) => ({
++        ...saved,
++        connection: normalizeProfileConnection(saved.connection),
++        ...(Array.isArray(identities)
++          ? { identities: uniqueDataIdentities(identities) }
++          : {}),
++      }))
++    const cleaned = cleanDeletedIds(deletedIds)
++    return {
++      activeId: typeof activeId === 'string' ? activeId : '',
++      profiles: unique,
++      ...(cleaned.length ? { deletedIds: cleaned } : {}),
++    }
++  } catch {
++    return null
++  }
++}
++
+ export function readConnectionProfiles(
+   fallback: ConnectionDraft,
+ ): ConnectionProfiles {
+   try {
+-    const raw: unknown = JSON.parse(
+-      readCredentialStorage(PROFILES_STORAGE_KEY) || 'null',
++    const parsed = parseProfilesRecord(
++      readCredentialStorage(PROFILES_STORAGE_KEY),
+     )
+-    if (
+-      raw &&
+-      typeof raw === 'object' &&
+-      'profiles' in raw &&
+-      'activeId' in raw &&
+-      Array.isArray(raw.profiles)
+-    ) {
+-      const profiles = raw.profiles.filter(
+-        (profile): profile is ConnectionProfile => {
+-          if (!profile || typeof profile !== 'object') return false
+-          const connection = profile.connection
+-          return (
+-            typeof profile.id === 'string' &&
+-            Boolean(profile.id) &&
+-            typeof profile.name === 'string' &&
+-            Boolean(profile.name.trim()) &&
+-            connection &&
+-            typeof connection === 'object' &&
+-            ['accountId', 'userId', 'apiKey', 'adminApiKey', 'baseUrl'].every(
+-              (key) => typeof connection[key] === 'string',
+-            ) &&
+-            ['opensource', 'volcengine'].includes(connection.serviceSelection)
+-          )
+-        },
+-      )
+-      const unique = profiles
+-        .filter(
+-          (profile, index) =>
+-            profiles.findIndex((p) => p.id === profile.id) === index,
+-        )
+-        .map((profile) => {
+-          const { identities, ...saved } = profile
+-          return {
+-            ...saved,
+-            connection: normalizeProfileConnection(profile.connection),
+-            ...(Array.isArray(identities)
+-              ? { identities: uniqueDataIdentities(identities) }
+-              : {}),
+-          }
+-        })
+-      if (unique.length) {
+-        return {
+-          profiles: unique,
+-          activeId: unique.some((p) => p.id === raw.activeId)
+-            ? (raw.activeId as string)
+-            : unique[0].id,
+-        }
++    if (parsed?.profiles.length) {
++      return {
++        ...parsed,
++        activeId: parsed.
+```
+
+---
+
+### Incident Patch 3: `5ec0118c` (2026-12-02)
+**Commit Message**: fix(parse): exclude tilde and attributed fenced code from heading detection (#8704)
+
+Markdown heading detection only excluded headings inside bare-backtick
+````` ``` ``````` fences. Tilde fences (`~~~`) and backtick fences with an info
+string (````` ```python linenums="1" ```````) are valid CommonMark, but a `#`
+line inside them was still extracted as a real heading, splitting the
+document into spurious sections and storing code as a section. Match any
+fenced code block (backtick or tilde, with an optional info string) when
+collecting excluded ranges.
+
+Co-authored-by: Kiko0301 <[REDACTED_EMAIL]>
+
+**File**: `openviking/parse/parsers/markdown.py` (modified, +4/-1)
+```diff
+@@ -217,7 +217,10 @@ def __init__(
+ 
+         # Compile regex patterns for better performance
+         self._heading_pattern = re.compile(r"^(#{1,6})[ \t]+(.+)$", re.MULTILINE)
+-        self._code_block_pattern = re.compile(r"```(\w*)\n(.*?)```", re.DOTALL)
++        self._code_block_pattern = re.compile(
++            r"^[ \t]*(`{3,}|~{3,})[^\n]*\n(.*?)^[ \t]*\1[^\n]*$",
++            re.DOTALL | re.MULTILINE,
++        )
+         self._inline_code_pattern = re.compile(r"`([^`]+)`")
+         self._link_pattern = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+         self._image_pattern = re.compile(r"!\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)")
+```
+
+**File**: `tests/parse/test_markdown_heading_fences.py` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++# SPDX-License-Identifier: AGPL-3.0
++"""Heading detection must ignore lines inside every fenced code block form."""
++
++from openviking.parse.parsers.markdown import MarkdownParser
++
++
++def _heading_titles(content: str) -> list[str]:
++    return [title for _, _, title, _ in MarkdownParser()._find_headings(content)]
++
++
++def test_tilde_fenced_heading_is_not_a_heading() -> None:
++    content = "# Real\n\n~~~\n# not a heading\ndef f():\n    pass\n~~~\n\n## Second\n"
++    assert _heading_titles(content) == ["Real", "Second"]
++
++
++def test_attributed_backtick_fenced_heading_is_not_a_heading() -> None:
++    content = (
++        '# Real\n\n```python linenums="1"\n# not a heading\ndef f():\n    pass\n```\n\n## Second\n'
++    )
++    assert _heading_titles(content) == ["Real", "Second"]
++
++
++def test_bare_backtick_fence_still_excludes_heading() -> None:
++    content = "# Real\n\n```\n# not a heading\n```\n\n## Second\n"
++    assert _heading_titles(content) == ["Real", "Second"]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8619** (2026-11-28): docs(superagent): sync architecture diagram, add use-case visuals, and polish README (@ZaynJarvis)
-- **PR #8618** (2026-11-28): feat(superagent): adopt halftone dither fade setup banner (@ZaynJarvis)
-- **PR #8612** (closed): feat(superagent): give the Core OpenViking's skill management and recall (@openviking-superagent)
-- **PR #8603** (closed): fix(privacy): replace registered values typed right next to non-ASCII text (@t0saki)
-- **PR #8602** (2026-11-27): fix(privacy): match values next to non-ASCII text, simplify the Betterleaks import (@t0saki)
-- **PR #8597** (2026-11-27): fix(superagent): keep card images named by img_key or i18n_img_key (@ZaynJarvis)
+- **PR #8776** (2026-12-02): fix(fs): allow mkdir during active Watch runs (@runyunzhou)
+- **PR #8774** (2026-12-02): feat(superagent): let the owner have the agent send mail directly (directSend) (@ZaynJarvis)
+- **PR #8768** (closed): fix(retrieval): propagate vector store rate limits (@fengluodb)
+- **PR #8764** (2026-12-02): fix(vikingbot): put the Telegram proxy on the request object (@Batianxieshen1)
+- **PR #8754** (2026-12-02): fix(config): fail startup on unset ${NAME} references in ov.conf (@lucasoarruda)
+- **PR #8735** (2026-12-01): feat(superagent): run workers on Antigravity (@t0saki)
 
 ---
 
@@ -1873,34 +2602,45 @@ new finalization awaiting a durable outcome, and settle terminal Tasks wh
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Refactor/compile state store
+## X. accounts)!: limit service names and new identities to 64 characters
 
 **RULE**:
-When implementing operations in `docs/en/api/23-agent-runtime.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/server/account_stores/file.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e21e539`: Refactor/compile state store. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71d942ec`: accounts)!: limit service names and new identities to 64 characters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/api/23-agent-runtime.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/server/account_stores/file.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Compile can also reject nested targets while target tagging is pending. Requests for the same target are allowed, and their executions run in sequence. The independent `skill="memory"` consolidation mode without `from` does not use these directory constraints or target tags.
-Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
-A full-input request always performs a one-off full compile, even if saved configurations use the same target. It does not change saved configurations or add to their run history. `skill="memory"` remains an independent in-place consolidation mode without `from`; it cannot be saved or scheduled through the creation endpoint.
+_MAX_FILE_ACCOUNT_ID_BYTES = 64
+        if len(admin_user_id) > 64:
+            raise InvalidArgumentError("admin_user_id must not exceed 64 characters.")
+        if len(user_id) > 64:
+            raise InvalidArgumentError("user_id must not exceed 64 characters.")
+                    if len(user_id) > 64:
+                        raise InvalidArgumentError("user_id must not exceed 64 characters.")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-Creation acquires an account-isolated, Compile-only virtual tree lease before checking visible index tags. Strict parent/child targets are rejected while tagging is pending; identical targets share independent holders and retain serialized execution. Lock contention waits up to one second, without waiting for Compile or indexing. The lease covers no actual output files and is handed to the existing tagging queue until tags are searchable or the target disappears. Leases can expire during service outages, leaving an admission gap before recovery; they are not permanent reservations. Index checks respect the current request's tenant and permissions. The independent `skill="memory"` consolidation mode without `from` does not apply these directory constraints or target-tagging steps.
-Creation synchronously validates inputs, permissions and visible directory tags, creates `to` if needed, and durably enqueues an independent internal tagging Task. It does not wait for directory indexes, embeddings or tag visibility. A file at `to` or failure to durably enqueue the internal task returns an error. A QueueFS consumer prepares the root directory index and applies `compile_target=true`, retryi
+from openviking.core.identifiers import validate_identifier_length
+_MAX_FILE_ACCOUNT_ID_BYTES = 255
+        if error := validate_identifier_length(admin_user_id, "admin_user_id"):
+            raise InvalidArgumentError(error)
+        if error := validate_identifier_length(user_id, "user_id"):
+            raise InvalidArgumentError(error)
+                    error = validate_identifier_length(user_id, "user_id")
+                    if error:
+                        raise InvalidArgumentError(error)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e21e539` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71d942ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

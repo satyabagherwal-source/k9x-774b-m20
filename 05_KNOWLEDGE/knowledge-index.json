@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T04:53:07.362Z",
+  "last_updated": "2026-12-02T05:02:41.950Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28858,
+  "total_items": 28861,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "f3b8e4eb",
-      "content_hash": "06c125f8ced6a43779717f79fe00f01b4054f4580ea03baa82bef04f9fd95a91",
+      "source_version": "03f9d2a6",
+      "content_hash": "a922e103a4426718de2b010e678ae62eda96ceeb10b23a3d6bbdbbbb54ecef97",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:47:55.868Z"
+      "persisted_at": "2026-12-02T05:02:32.890Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "f3b8e4eb",
-      "content_hash": "5bae41b9cc39db035f255ecb059481822b41d1496f3c466b9ed3484c674864f3",
+      "source_version": "03f9d2a6",
+      "content_hash": "7ad45d2914ec445d0c2172728b4bce5b1d995dc4cbe07a83c37754e6879573ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:47:56.092Z"
+      "persisted_at": "2026-12-02T05:02:33.116Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113541,10 +113541,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "af5978f1",
-      "content_hash": "1fc2a52ea944cdd777954dee56f98c23e1f0d8fad9225e834daad6cfdd39af26",
+      "source_version": "2e36ab18",
+      "content_hash": "1ad5271560a864dcbdc87dacea8d472c1757e3abb7d2f15d192442db7ecbc637",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T20:34:55.998Z"
+      "persisted_at": "2026-12-02T05:02:36.208Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113553,10 +113553,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "1e21e539",
-      "content_hash": "16fe9904e5bae3a47568741467fdf208f13e69c38d63e8aa89f3735a02ef1d37",
+      "source_version": "2e36ab18",
+      "content_hash": "2b83d8a85cfc0ad786facbc543afed98270725197baeba7c0587b0db81ec093e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:44:24.025Z"
+      "persisted_at": "2026-12-02T05:02:36.434Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113602,9 +113602,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a95ac2334820c192773057dd2bf4d21f5f02b67cf4dde1c40febe4bd341b44c",
+      "content_hash": "68a427108a641dc6bc36850739e5829b22f4f184362cc1c9722635d4ea62ab0b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T20:35:40.001Z"
+      "persisted_at": "2026-12-02T05:02:41.708Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113614,9 +113614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ab5ce29cb3c827e99a1004a6c174f137a5b6b6ef09a50ea1c53ed7871e68304",
+      "content_hash": "29c8135d9c98f78151880404772c81752d0d4ba301f48b4ab189fe3f1b834282",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:44:28.146Z"
+      "persisted_at": "2026-12-02T05:02:41.950Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -216658,13 +216658,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "f3b8e4eb",
-      "content_hash": "223ec8d9012b6c83a284dc7cfa20e6b043065c922b7e93244d75a8db2777376c",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "03f9d2a6",
+      "content_hash": "f61fddaeeaf9260fa06b262f14134fb047b433036541c035895bbfbd785a0d7d",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216824,7 +216824,7 @@
         {
           "number": 11679,
           "title": "Empirical Invariant Guard in storage.rs",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216832,7 +216832,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:47:55.076Z",
+      "verified_at": "2026-12-02T05:02:32.078Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239298,7 +239298,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "3d39efbd093b83ab6a730065c9c1eeeb0417f74f97113fc59395cc6b21462ee8",
+      "content_hash": "1a3c9b229122c65241c1cdc0ad084d0f03ef6e829ca539dbdf64835baeae217b",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "promoted_rules": [],
@@ -239307,7 +239307,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T20:14:15.151Z",
+      "verified_at": "2026-12-02T05:02:20.236Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239324,9 +239324,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "repository": "unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "e4d42640f1416fbc1744fc2fcb71044ea0b3110114e9c389b1d39d2f3b1cd5fb",
+      "content_hash": "0fa87a2002ae817b59e96c2578d873ff977078f7cf71d9ba85a938da4293b151",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T20:14:15.917Z"
+      "persisted_at": "2026-12-02T05:02:20.813Z"
     },
     "learn-github-apache-arrow": {
       "learning_id": "learn-github-apache-arrow",
@@ -239663,9 +239663,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1041ac843ae57cef472495f77400933f9de52b01229c50f246b0bc27af529bb",
+      "content_hash": "3441ff7de2c695618598ac7da6f5dcf22fcf77113a7952a391fc5996ec978945",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T20:14:36.065Z"
+      "persisted_at": "2026-12-02T05:02:39.655Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -246061,8 +246061,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "af5978f1",
-      "content_hash": "7a96beeeecc17a37b53aebc7388815c4866c243cdb15b859b9303142f7792d1d",
+      "source_version": "2e36ab18",
+      "content_hash": "3c403c8e064e1674f871738864cfb4ddae51ca1db0497bb0b02891696b638718",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -246120,6 +246120,11 @@
           "number": 11198,
           "title": "Refactor/compile state store",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11706,
+          "title": "!: limit service names and new identities to 64 characters",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246127,7 +246132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T20:34:55.290Z",
+      "verified_at": "2026-12-02T05:02:35.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262939,9 +262944,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f69d6c2d252f718d5cc974025d1f33424f6162d5363f4c57d54bb9449a459b15",
+      "content_hash": "7617138ad82c4adef55a4db302a0e0a2d6f76949ccfa97399dcf73a0308a713b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T00:36:25.316Z"
+      "persisted_at": "2026-12-02T05:02:40.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -262951,9 +262956,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe659545349964b06fade496b0f85b196bae691ee8f85ce61da9220575f58941",
+      "content_hash": "7293a5cf7893af825130a3ef0052f804279a87534d35e7d12b2e7eba770e1108",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:36:25.567Z"
+      "persisted_at": "2026-12-02T05:02:40.735Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -397620,26 +397625,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11679,
       "title": "Empirical Invariant Guard in storage.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "f3b8e4eb",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "03f9d2a6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T02:47:55.076Z"
+      "verified_at": "2026-12-02T05:02:32.078Z"
     },
     "candidate_directive-empirical-invariant-guard-in-storage-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-storage-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-087E-empirical-invariant-guard-in-storage-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TDVO-empirical-invariant-guard-in-storage-rs.md",
       "title": "Empirical Invariant Guard in storage.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9c97e098285a4fbed55ca143cf6681040168757b769064ce9a306986643534e",
+      "content_hash": "da969bb7e49c6d96aeff5cd338c691377e27501010e3051d7e2c38d5746940ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T02:48:01.420Z"
+      "persisted_at": "2026-12-02T05:02:40.263Z"
     },
     "rule-11680": {
       "learning_id": "rule-11680",
@@ -398484,6 +398489,44 @@
       "content_hash": "d229410a4b6c814d6e270ad529e3226f081d455a993cff045f31c3e9ac850f7d",
       "domain_letter": "I",
       "persisted_at": "2026-12-02T04:53:07.131Z"
+    },
+    "rule-11706": {
+      "learning_id": "rule-11706",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11706,
+      "title": "!: limit service names and new identities to 64 characters",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "2e36ab18",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T05:02:35.407Z"
+    },
+    "candidate_directive-limit-service-names-and-new-identities-to-64-characters": {
+      "item_id": "candidate_directive-limit-service-names-and-new-identities-to-64-characters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAKP-limit-service-names-and-new-identities-to-64-characters.md",
+      "title": "!: limit service names and new identities to 64 characters",
+      "repository": "volcengine/OpenViking",
+      "source_version": "2e36ab18",
+      "content_hash": "b5680c56af16c6634dc6c2727696302ecd71dafabce9f8d7bca631a79458b31a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T05:02:35.981Z"
+    },
+    "candidate_directive-accounts-limit-service-names-and-new-identities-to-64-characters": {
+      "item_id": "candidate_directive-accounts-limit-service-names-and-new-identities-to-64-characters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TETC-accounts-limit-service-names-and-new-identities-to-64-characters.md",
+      "title": "accounts)!: limit service names and new identities to 64 characters",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "84136d02b8acc2af26cec5756a24bd82e8d42c2c033039264f01d386dc663ca8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T05:02:41.476Z"
     }
   },
   "ai-builder-brain": {

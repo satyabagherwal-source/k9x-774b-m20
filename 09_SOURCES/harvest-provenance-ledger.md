@@ -15280,3 +15280,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-02T04:52:51.389Z |
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `faf55ab1` | Multi-dimensional audit evidence | 2026-12-02T04:52:54.248Z |
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `562458c7` | Multi-dimensional audit evidence | 2026-12-02T04:52:59.791Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-02T05:02:20.549Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `03f9d2a6` | Multi-dimensional audit evidence | 2026-12-02T05:02:32.374Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `2e36ab18` | Multi-dimensional audit evidence | 2026-12-02T05:02:35.694Z |
