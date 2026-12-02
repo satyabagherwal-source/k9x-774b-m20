@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T00:56:44.042Z",
-  "total_cycles_completed": 14384,
-  "total_learnings_persisted": 14384,
-  "total_rules_promoted": 12643,
+  "last_updated": "2026-12-02T01:06:46.988Z",
+  "total_cycles_completed": 14386,
+  "total_learnings_persisted": 14386,
+  "total_rules_promoted": 12644,
   "history": [
-    {
-      "timestamp": "2026-12-01T12:14:19.846Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T12:23:51.518Z",
-      "repository": "moonshotai/Kimi-K3",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T12:23:53.127Z",
       "repository": "max-sixty/worktrunk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T00:56:44.042Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T01:06:43.978Z",
+      "repository": "BAAI/bge-reranker-v2-m3",
+      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T01:06:46.988Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

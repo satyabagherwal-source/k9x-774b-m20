@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T00:56:44.045Z",
+  "last_updated": "2026-12-02T01:06:46.992Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "e12c3f97865f2875bc04e7d0bd3bd4355670b33c5acab81085190f85f7c0a383",
-      "verified_at": "2026-11-30T16:02:49.359Z",
+      "content_hash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
+      "verified_at": "2026-12-02T01:06:43.981Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:02:49.359Z"
+      "last_updated": "2026-12-02T01:06:43.981Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "18808faeb75b7c8714752ad3e70c51810e0e416a98ddfceb89b8b05f0f4849e7",
-      "verified_at": "2026-11-30T15:09:21.576Z",
+      "content_hash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
+      "verified_at": "2026-12-02T01:06:46.991Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:09:21.576Z"
+      "last_updated": "2026-12-02T01:06:46.991Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",

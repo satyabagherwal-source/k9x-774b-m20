@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-8VHW",
-    "timestamp": "2026-11-30T14:59:14.420Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "85e4b5abb878a25abfbd48ac1e21e678e0336c282285320b0ca779a819cc5ace",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-8YSH",
-    "timestamp": "2026-11-30T14:59:18.689Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "4e36d0e7f6d6105b197cc6d0f661a1bb9b7648bd5954623afff1ca9cf978c82c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-90BB",
     "timestamp": "2026-11-30T14:59:20.663Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "342162f61b51a0c2b03778644a0d6814898909af632807624c0f53f0bed130af",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-DYTA",
+    "timestamp": "2026-12-02T01:06:43.966Z",
+    "repository": "BAAI/bge-reranker-v2-m3",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-E14X",
+    "timestamp": "2026-12-02T01:06:46.977Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

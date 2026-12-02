@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T00:57:16.976Z",
+  "last_updated": "2026-12-02T01:06:58.509Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28758,
+  "total_items": 28760,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218378,8 +218378,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "ed233d9b",
-      "content_hash": "18808faeb75b7c8714752ad3e70c51810e0e416a98ddfceb89b8b05f0f4849e7",
+      "source_version": "1c20d9ef",
+      "content_hash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -218407,6 +218407,11 @@
           "number": "EXISTING",
           "title": "Spec complience",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11668,
+          "title": "Do not panic inside thread local destructor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218414,7 +218419,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:09:21.216Z",
+      "verified_at": "2026-12-02T01:06:46.642Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218456,10 +218461,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "ed233d9b",
-      "content_hash": "9967ac2fbd17c6875470047bf348064ef46e95f8a1634f0c4701c44f421c52f7",
+      "source_version": "1c20d9ef",
+      "content_hash": "41a7e4846f82c2a8bea9a282a700f8075284861174774e24ea80fd6a5a642d71",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:09:22.237Z"
+      "persisted_at": "2026-12-02T01:06:47.606Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -218468,10 +218473,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "ed233d9b",
-      "content_hash": "a6eb21caffd8764cdead03cfb13abef7c423a72a5a5cac98f752d9c82a08a73d",
+      "source_version": "1c20d9ef",
+      "content_hash": "b88bea59086fbbf0e8e607927ddad73f3fa48347d81efc77c0324a7cb279bc1b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:09:22.521Z"
+      "persisted_at": "2026-12-02T01:06:47.866Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -218803,9 +218808,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc3f152297cdcc569293160282a739deabbd4b1d87c3e1501b3f4700d416ad28",
+      "content_hash": "946ac04cee0b34564b04b7f913ee45f084b85c7c647893a26f322d5e323a4362",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:09:38.624Z"
+      "persisted_at": "2026-12-02T01:06:56.387Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -218815,9 +218820,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4a03e7857d918279ce5cdf7fd986d0d11190cd318c87480f9d5908805847a9d",
+      "content_hash": "ab19d8e748da98ca962599ff3785c5d36783a626d65d867ca74cc6d587264d44",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:09:38.909Z"
+      "persisted_at": "2026-12-02T01:06:56.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -220237,9 +220242,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4acc9b76207969d88e773a2bbea44ffd643b8208dfd29894f78d34accfd2ed94",
+      "content_hash": "66983689ccd2c539c7f98b46907b640211068feb48a0111e60c5049985cd557a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T00:06:01.003Z"
+      "persisted_at": "2026-12-02T01:06:58.261Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220249,9 +220254,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab7ae193d4e5688d06bbf978f6c4b3c5d807d21f18bc87d2ff0b9153d509fa23",
+      "content_hash": "32c275fef742aa5744b876f0e7289abafffd08acef9fbd13b3691e085e588298",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:06:01.291Z"
+      "persisted_at": "2026-12-02T01:06:58.509Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -231017,7 +231022,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
       "source_version": "hf-baai-bge-reranker-v2-m3",
-      "content_hash": "e12c3f97865f2875bc04e7d0bd3bd4355670b33c5acab81085190f85f7c0a383",
+      "content_hash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md",
       "promoted_rules": [
@@ -231037,7 +231042,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:02:49.042Z",
+      "verified_at": "2026-12-02T01:06:43.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301739,9 +301744,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "repository": "BAAI/bge-reranker-v2-m3",
       "source_version": "hf-baai-bge-reranker-v2-m3",
-      "content_hash": "143d3f23261bc385db4525d4078681ba31297aad1567f6b0fd91d6dbbe2e8616",
+      "content_hash": "41fdbff72b8a70659b954a04077b53606c6f319f720b536ef998911bdca98349",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:02:49.609Z"
+      "persisted_at": "2026-12-02T01:06:44.277Z"
     },
     "rule-9310": {
       "learning_id": "rule-9310",
@@ -301946,9 +301951,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "04019909a324f2ab107ff5e96a5c7ab43116f94f111847d79f9e261a78789264",
+      "content_hash": "266b4c2b6864a5796beb7d5fb6bd3f05e96eb11b994d36cb7a090fceda59d893",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:03:10.037Z"
+      "persisted_at": "2026-12-02T01:06:57.228Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-callstack-agent-device-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-callstack-agent-device-learnings",
@@ -353980,13 +353985,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7VN8-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E9MX-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "49d44553437c1d71431fc4eb81d2b87a536a4bab19a805c5b41e644c5f7559f4",
+      "content_hash": "92cc9ee6d869d0db36a7dc41385bc29f536beb52a83a19dcb0e85d9cb47cfb53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T00:06:00.693Z"
+      "persisted_at": "2026-12-02T01:06:57.994Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -397018,6 +397023,32 @@
       "content_hash": "84bdceccc361e88dae429f45b61c5d1c89cddf73add5c46a02bfe6b6689d2a76",
       "domain_letter": "D",
       "persisted_at": "2026-12-02T00:57:14.931Z"
+    },
+    "rule-11668": {
+      "learning_id": "rule-11668",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11668,
+      "title": "Do not panic inside thread local destructor",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "1c20d9ef",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T01:06:46.642Z"
+    },
+    "candidate_directive-do-not-panic-inside-thread-local-destructor": {
+      "item_id": "candidate_directive-do-not-panic-inside-thread-local-destructor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E858-do-not-panic-inside-thread-local-destructor.md",
+      "title": "Do not panic inside thread local destructor",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12ae4f9d62a4255bb56a5785aebafcbf5a7f7fc8529090343e0a6c39a3002367",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T01:06:56.066Z"
     }
   },
   "ai-builder-brain": {

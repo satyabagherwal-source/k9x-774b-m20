@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T00:26:01.539Z",
+    "lastChecked": "2026-12-02T01:06:55.252Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T00:26:01.539Z"
+    "lastVerified": "2026-12-02T01:06:55.252Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T00:56:47.418Z",
-    "lastVerified": "2026-12-02T00:56:47.418Z",
+    "lastChecked": "2026-12-02T01:06:55.263Z",
+    "lastVerified": "2026-12-02T01:06:55.263Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,8 +247,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-01T20:33:47.741Z",
-    "lastVerified": "2026-12-01T20:33:47.741Z",
+    "lastChecked": "2026-12-02T01:06:50.350Z",
+    "lastVerified": "2026-12-02T01:06:50.350Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -5238,5 +5238,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ntex-rs-ntex": {
+    "name": "ntex-rs/ntex",
+    "officialUrl": "https://github.com/ntex-rs/ntex",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T01:06:45.532Z",
+    "lastVerified": "2026-12-02T01:06:45.532Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baai-bge-reranker-v2-m3": {
+    "name": "BAAI/bge-reranker-v2-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T01:06:43.027Z",
+    "lastVerified": "2026-12-02T01:06:43.027Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gitpoint-git-point": {
+    "name": "git-point",
+    "officialUrl": "https://github.com/gitpoint/git-point",
+    "lastChecked": "2026-12-02T01:06:45.405Z",
+    "revisionIdentifier": "3f015344",
+    "lastVerified": "2026-12-02T01:06:45.405Z"
+  },
+  "checkmarx-kics": {
+    "name": "kics",
+    "officialUrl": "https://github.com/Checkmarx/kics",
+    "lastChecked": "2026-12-02T01:06:48.053Z",
+    "revisionIdentifier": "39fc33be",
+    "lastVerified": "2026-12-02T01:06:48.053Z"
+  },
+  "pingcap-talent-plan": {
+    "name": "talent-plan",
+    "officialUrl": "https://github.com/pingcap/talent-plan",
+    "lastChecked": "2026-12-02T01:06:52.729Z",
+    "revisionIdentifier": "8e91311a",
+    "lastVerified": "2026-12-02T01:06:52.729Z"
   }
 }

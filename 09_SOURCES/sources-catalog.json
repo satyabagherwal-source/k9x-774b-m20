@@ -1115,8 +1115,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "sourceVersion": "hf-baai-bge-reranker-v2-m3",
     "license": "Open-Source",
-    "contentHash": "e12c3f97865f2875bc04e7d0bd3bd4355670b33c5acab81085190f85f7c0a383",
-    "lastHarvestedAt": "2026-11-30T16:02:49.350Z",
+    "contentHash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
+    "lastHarvestedAt": "2026-12-02T01:06:43.971Z",
     "learningId": "learn-huggingface-baai-bge-reranker-v2-m3"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "ed233d9b",
+    "sourceVersion": "1c20d9ef",
     "license": "Apache-2.0",
-    "contentHash": "18808faeb75b7c8714752ad3e70c51810e0e416a98ddfceb89b8b05f0f4849e7",
-    "lastHarvestedAt": "2026-11-30T15:09:21.564Z",
+    "contentHash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
+    "lastHarvestedAt": "2026-12-02T01:06:46.982Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {

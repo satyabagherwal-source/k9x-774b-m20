@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T00:57:16.746Z",
+  "last_updated": "2026-12-02T01:06:58.261Z",
   "total_records": 3124,
   "domains": {
     "A": {
@@ -12095,8 +12095,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "9967ac2fbd17c6875470047bf348064ef46e95f8a1634f0c4701c44f421c52f7",
-      "created_at": "2026-11-30T15:09:22.237Z"
+      "content_hash": "41a7e4846f82c2a8bea9a282a700f8075284861174774e24ea80fd6a5a642d71",
+      "created_at": "2026-12-02T01:06:47.606Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -12131,8 +12131,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "cc3f152297cdcc569293160282a739deabbd4b1d87c3e1501b3f4700d416ad28",
-      "created_at": "2026-11-30T15:09:38.624Z"
+      "content_hash": "946ac04cee0b34564b04b7f913ee45f084b85c7c647893a26f322d5e323a4362",
+      "created_at": "2026-12-02T01:06:56.387Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -12515,8 +12515,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "4acc9b76207969d88e773a2bbea44ffd643b8208dfd29894f78d34accfd2ed94",
-      "created_at": "2026-12-02T00:06:01.003Z"
+      "content_hash": "66983689ccd2c539c7f98b46907b640211068feb48a0111e60c5049985cd557a",
+      "created_at": "2026-12-02T01:06:58.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -33462,8 +33462,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "143d3f23261bc385db4525d4078681ba31297aad1567f6b0fd91d6dbbe2e8616",
-      "created_at": "2026-11-30T16:02:49.609Z"
+      "content_hash": "41fdbff72b8a70659b954a04077b53606c6f319f720b536ef998911bdca98349",
+      "created_at": "2026-12-02T01:06:44.277Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -33522,8 +33522,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "04019909a324f2ab107ff5e96a5c7ab43116f94f111847d79f9e261a78789264",
-      "created_at": "2026-11-30T16:03:10.037Z"
+      "content_hash": "266b4c2b6864a5796beb7d5fb6bd3f05e96eb11b994d36cb7a090fceda59d893",
+      "created_at": "2026-12-02T01:06:57.228Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",

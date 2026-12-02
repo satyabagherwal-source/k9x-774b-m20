@@ -15214,3 +15214,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-02T00:56:28.093Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `f2f07521` | Multi-dimensional audit evidence | 2026-12-02T00:56:44.037Z |
 | `learn-dom-d-0c2c90f0` | `project://hf-oracomputing-inkling-2-mini-ora-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | 2026-12-02T00:57:14.581Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-02T01:06:43.971Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `1c20d9ef` | Multi-dimensional audit evidence | 2026-12-02T01:06:46.982Z |
