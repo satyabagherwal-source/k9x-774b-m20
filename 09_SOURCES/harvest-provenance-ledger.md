@@ -15472,3 +15472,8 @@ Every entry in this ledger must capture:
 | `learn-dom-h-feef566b` | `project://rainbow-me-rainbow` | `69fb4d0a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md` | 2026-12-02T19:25:27.723Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `122c692c` | Multi-dimensional audit evidence | 2026-12-02T19:35:20.217Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `e3ddebe5` | Multi-dimensional audit evidence | 2026-12-02T19:46:09.164Z |
+| `learn-huggingface-lumineresearch-lumine2` | `https://huggingface.co/LumineResearch/Lumine2` | `hf-luminer` | Multi-dimensional audit evidence | 2026-12-02T19:56:42.396Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-02T19:56:44.951Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `cef607e1` | Multi-dimensional audit evidence | 2026-12-02T19:56:56.731Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `a9875975` | Multi-dimensional audit evidence | 2026-12-02T19:56:59.309Z |
+| `learn-dom-d-886e13f0` | `project://hf-lumineresearch-lumine2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md` | 2026-12-02T19:57:40.035Z |

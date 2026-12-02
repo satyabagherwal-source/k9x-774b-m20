@@ -22954,5 +22954,17 @@
     "qualityScore": 11767,
     "verifiedOrg": true,
     "discoveredAt": "2026-12-02T18:48:46.663Z"
+  },
+  {
+    "name": "LumineResearch/Lumine2",
+    "fullName": "LumineResearch/Lumine2",
+    "url": "https://huggingface.co/LumineResearch/Lumine2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: LumineResearch/Lumine2 (173 likes, 39 downloads)",
+    "likes": 173,
+    "downloads": 39,
+    "qualityScore": 1769,
+    "discoveredAt": "2026-12-02T19:54:26.729Z"
   }
 ]

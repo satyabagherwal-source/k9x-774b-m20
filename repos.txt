@@ -5608,3 +5608,7 @@ https://github.com/LibreChat-AI/LibreChat
 # --- Automatically Discovered by AI Scout Engine [2026-12-02T18:52:05.918Z] ---
 # [AI-AGENTS] microsoft/SkillOpt (11767 score [VERIFIED ORG]) - SkillOpt is a text-space optimizer that trains reusable natural-language skills 
 https://github.com/microsoft/SkillOpt
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T19:56:35.272Z] ---
+# [HUGGINGFACE-AI-MODELS] LumineResearch/Lumine2 (1769 score) - Verified Hugging Face Model: LumineResearch/Lumine2 (173 likes, 39 downloads)
+https://huggingface.co/LumineResearch/Lumine2

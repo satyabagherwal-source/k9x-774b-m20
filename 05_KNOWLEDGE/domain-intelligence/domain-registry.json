@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T19:46:18.951Z",
-  "total_records": 3175,
+  "last_updated": "2026-12-02T19:57:44.466Z",
+  "total_records": 3178,
   "domains": {
     "A": {
       "total": 30,
@@ -84,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1164,
+      "total": 1167,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1249,7 +1249,10 @@
         "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria",
         "DOM-D-1CB3441D",
         "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants",
+        "DOM-D-886E13F0",
+        "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria"
       ]
     },
     "E": {
@@ -29852,8 +29855,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "580cbb70e68c563f00e2173f431dd2d67ec2d19f2db219a832974eeadd88cfd0",
-      "created_at": "2026-12-01T10:43:31.008Z"
+      "content_hash": "c88b43251e055720a6dee50c052b046d512abbe814d2298f0e9d864edd036f95",
+      "created_at": "2026-12-02T19:56:45.322Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -29879,8 +29882,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "6ad31f9ca8caa7d33c2de0b0934509072faa9fe1abdebc93c67107ebefb7afb4",
-      "created_at": "2026-12-01T10:43:52.816Z"
+      "content_hash": "8e069590e5f15b8ddf28c23de5da1d46f30a69c32cbe8f9c71950f898ddef0c2",
+      "created_at": "2026-12-02T19:57:41.333Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",
@@ -31098,8 +31101,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "1631e181c30daecc8ef5c3f1f023c7bd0deae159f479fab4b0ae197292f6686e",
-      "created_at": "2026-12-01T23:24:54.019Z"
+      "content_hash": "5cf066d83cc0608aa2a64e07b2b1bc526a75383256ecba303c5c64d9b234cd6f",
+      "created_at": "2026-12-02T19:57:00.025Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -31840,8 +31843,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "3dd8ecc895dd2e66e1f0548eb0134d146190b06862d2d77eb089bcd5b466ddac",
-      "created_at": "2026-12-02T00:47:06.681Z"
+      "content_hash": "05262a47ddc46c80c93c062192b8efeb2077c060f2fd109c26f825cdb6e673a5",
+      "created_at": "2026-12-02T19:56:57.404Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -31849,8 +31852,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "7a37a90cb639bb02c9f7ff15a158f8df1f7e69463b8015e3dfc5cd6c9be69871",
-      "created_at": "2026-12-02T00:47:20.736Z"
+      "content_hash": "cb58ae04272085b5c1de853ffbd4d1fe53681aa238600244287fa69ad66a73c6",
+      "created_at": "2026-12-02T19:57:44.466Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",
@@ -54624,6 +54627,66 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-02T19:25:27.668Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: LumineResearch/Lumine2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-research-knowledge-intelligence-lumineresearch-lumine2.md",
+      "repository": "LumineResearch/Lumine2",
+      "content_hash": "e42b2b25df2138bcefa9532f6cd60526ad700a784d570cfa4dbebea8105c863d",
+      "created_at": "2026-12-02T19:56:42.752Z"
+    },
+    "DOM-D-886E13F0": {
+      "record_id": "DOM-D-886E13F0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): LumineResearch/Lumine2",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/LumineResearch/Lumine2](https://huggingface.co/LumineResearch/Lumine2))  \n> **Source Version**: `hf-lumineres`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "3870d66f0c0dca2d54bfea5b0ac3192d90ed1faf96788fee8fc3b494773e9420",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-lumineresearch-lumine2/hf-lumineresearch-lumine2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T19:57:03.323Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-lumineresearch-lumine2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-lumineresearch-lumine2"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T19:57:39.977Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-lumineresearch-lumine2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-learnings-research-knowledge-intelligence-hf-lumineres.md",
+      "repository": "hf-lumineresearch-lumine2-learnings",
+      "content_hash": "b858b7d599c5d1c157aac37cfa7c77484137d0cccb23115d75d3899589f8a3a8",
+      "created_at": "2026-12-02T19:57:40.574Z"
     }
   }
 }

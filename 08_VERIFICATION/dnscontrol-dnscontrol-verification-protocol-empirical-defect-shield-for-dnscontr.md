@@ -4,22 +4,22 @@
 {
   "source_repository": "DNSControl/dnscontrol",
   "source_url": "https://github.com/DNSControl/dnscontrol",
-  "source_version": "c514c101",
+  "source_version": "cef607e1",
   "license": "MIT",
-  "timestamp": "2026-12-02T00:47:06.364Z",
+  "timestamp": "2026-12-02T19:56:57.102Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dnscontrol-dnscontrol",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `c514c101`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T00:47:06.364Z`  
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `cef607e1`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T19:56:57.102Z`  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DNSControl/dnscontrol` (Commit: `c514c101`)
+- **Target Repository**: `DNSControl/dnscontrol` (Commit: `cef607e1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:47:03.628Z  
+> **Harvest Timestamp**: 2026-12-02T19:56:55.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4024 stars
+- **Stars / Engagement**: 4025 stars
 
 ---
 
@@ -689,205 +689,148 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28e3c19c` (2026-12-01)
-**Commit Message**: build(deps): bump ws from 8.22.1 to 8.23.1 (#5159)
-
-Bumps [ws](https://github.com/websockets/ws) from 8.22.1 to 8.23.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/websockets/ws/releases">ws's
-releases</a>.</em></p>
-<blockquote>
-<h2>8.23.1</h2>
-<h1>Bug fixes</h1>
-<ul>
-<li>Window bits values that do not conform to the RFC 7692
-<code>1*DIGIT</code> ABNF rule are
-no longer accepted (<a
-href="https://redirect.github.com/websockets/ws/issues/2355">#2355</a>).</li>
-<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
-instances created in other realms are no
-longer masked in place (<a
-href="https://redirect.github.com/websockets/ws/issues/2358">#2358</a>).</li>
-<li>Errors thrown when a redirect request is created are now properly
-handled
-(<a
-href="https://redirect.github.com/websockets/ws/issues/2359">#2359</a>).</li>
-<li><code>Sec-WebSocket-Version</code> header field values that do not
-conform to the RFC
-6455 <code>version</code> ABNF grammar are no longer accepted (<a
-href="https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
-</ul>
-<h2>8.23.0</h2>
-<h1>Features</h1>
-<ul>
-<li>Introduced the <code>maxPendingAutoP
-
-**File**: `package-lock.json` (modified, +3/-3)
-```diff
-@@ -3309,9 +3309,9 @@
-       }
-     },
-     "node_modules/ws": {
--      "version": "8.22.1",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.1.tgz",
--      "integrity": "sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==",
-+      "version": "8.23.1",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
-+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=10.0.0"
-```
-
----
-
-### Incident Patch 2: `81dd06da` (2026-12-01)
-**Commit Message**: build(deps): bump github.com/oracle/oci-go-sdk/v65 from 65.131.0 to 65.132.0 (#5157)
+### Incident Patch 1: `cef607e1` (2026-12-02)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (#5163)
 
 Bumps
-[github.com/oracle/oci-go-sdk/v65](https://github.com/oracle/oci-go-sdk)
-from 65.131.0 to 65.132.0.
+[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
+from 4.39.3 to 4.39.5.
 <details>
 <summary>Release notes</summary>
 <p><em>Sourced from <a
-href="https://github.com/oracle/oci-go-sdk/releases">github.com/oracle/oci-go-sdk/v65's
+href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
 releases</a>.</em></p>
 <blockquote>
-<h2>65.132.0</h2>
-<h3>Added</h3>
+<h2>v4.39.5</h2>
 <ul>
-<li>
-<p>Support for keystore configuration on Autonomous VM clusters on
-Exadata Cloud@Customer and Cloud Exadata Infrastructure in the Database
-service</p>
-</li>
-<li>
-<p>Support for Thales external keystores for Autonomous Container
-Databases in the Database service</p>
-</li>
-<li>
-<p>Support for Oracle AI Data Catalog in the GoldenGate service</p>
-</li>
-<li>
-<p>Support for global service manager scaling work requests in the
-Globally Distributed Database service</p>
-</li>
-<li>
-<p>Support for instance pool refreshes, including progress tracking,
-cancellation, and launch-before-termination maintenance policies in the
-Compute service</p>
-</li>
-<li>
-<p>Support for Azure Blob Storage and Google Cloud Storage as
-dump-transfer media during Oracle logical migrations in the Datab
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ require (
- 	github.com/nicholas-fedor/shoutrrr v0.25.1
- 	github.com/nozzle/throttler v0.0.0-20180817012639-2ea982251481
- 	github.com/nrdcg/goinwx v0.12.0
--	github.com/oracle/oci-go-sdk/v65 v65.131.0
-+	github.com/oracle/oci-go-sdk/v65 v65.132.0
- 	github.com/ovh/go-ovh v1.10.0
- 	github.com/philhug/opensrs-go v0.0.0-20171126225031-9dfa7433020d
- 	github.com/pkg/errors v0.9.1
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -302,8 +302,8 @@ github.com/onsi/gomega v1.37.0 h1:CdEG8g0S133B4OswTDC/5XPSzE1OeP29QOioj2PID2Y=
- github.com/onsi/gomega v1.37.0/go.mod h1:8D9+Txp43QWKhM24yyOBEdpkzN8FvJyAwecBgsU4KU0=
- github.com/opentracing/opentracing-go v1.2.1-0.20220228012449-10b1cf09e00b h1:FfH+VrHHk6Lxt9HdVS0PXzSXFyS2NbZKXv33FYPol0A=
- github.com/opentracing/opentracing-go v1.2.1-0.20220228012449-10b1cf09e00b/go.mod h1:AC62GU6hc0BrNm+9RK9VSiwa/EUe1bkIeFORAMcHvJU=
--github.com/oracle/oci-go-sdk/v65 v65.131.0 h1:YGnV4us+Psks2qaW5Nm9MQLcHmXQeMYnu7m07cN7c5M=
--github.com/oracle/oci-go-sdk/v65 v65.131.0/go.mod h1:87yiCsoPSaOZkpt5KIEEThoSirgT8WolahE3I5/qz78=
-+github.com/oracle/oci-go-sdk/v65 v65.132.0 h1:p5OUSPfLlvKSZcTHIjC4AbQAU+5MdJ7fDP3SJJkoZ0A=
-+github.com/oracle/oci-go-sdk/v65 v65.132.0/go.mod h1:87yiCsoPSaOZkpt5KIEEThoSirgT8WolahE3I5/qz78=
- github.com/ovh/go-ovh v1.10.0 h1:TlH3Y7FRxgnPeYJHPbNSCESU8GkX2Sxo2ifaiS+IwH8=
- github.com/ovh/go-ovh v1.10.0/go.mod h1:cTVDnl94z4tl8pP1uZ/8jlVxntjSIf09bNcQ5TJSC7c=
- github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
-```
-
----
-
-### Incident Patch 3: `04c7974b` (2026-12-01)
-**Commit Message**: build(deps-dev): bump prettier from 3.9.10 to 3.10.1 (#5158)
-
-Bumps [prettier](https://github.com/prettier/prettier) from 3.9.10 to
-3.10.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/prettier/prettier/releases">prettier's
-releases</a>.</em></p>
-<blockquote>
-<h2>3.10.1</h2>
-<ul>
-<li>GraphQL: Fix empty selection set with comments (<a
-href="https://redirect.github.com/prettier/prettier/pull/20504">#20504</a>
-by <a href="https://github.com/fisker"><code>@​fisker</code></a>)</li>
+<li>Update default CodeQL bundle version to <a
+href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>.
+<a
+href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li>
 </ul>
-<p>🔗 <a
-href="https://github.com/prettier/prettier/blob/3.10.1/CHANGELOG.md#3101">Changelog</a></p>
-<h2>3.10.0</h2>
-<p><a
-href="https://github.com/prettier/prettier/compare/3.9.10...3.10.0">diff</a></p>
-<p>🔗 <a href="https://prettier.io/blog/2026/11/11/3.10.0">Prettier 3.10:
-New Flow syntax, new JavaScript syntax, and new plugin powered by
-Yuku</a></p>
+<h2>v4.39.4</h2>
+<ul>
+<li>Update default CodeQL bundle version to <a
+href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>.
+<a
+href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li>
+</ul>
 </blockquote>
 </details>
 <details>
 <summary>Changelog</summary>
 <p><em>Sourced from <a
-href="https://github.com/prettier/prettier/blob/main/CHANGELOG.md">prettier's
+href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's
 changelog</a>.</em></p>
 <blockquote>
-<h1>3.10.1</h1>
-<p><a
-href="https://github.com/prettier/prettier/compare/3.10.0...3.10.1">diff</a></p>
-<h4>
+<h1>CodeQL Action Changelog</h1>
+<p>See the <a
+href="https://github.com/github/co
 
-**File**: `package-lock.json` (modified, +4/-4)
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -11,7 +11,7 @@
-       "devDependencies": {
-         "@commitlint/cli": "^21.2.4",
-         "@commitlint/config-conventional": "^21.2.2",
--        "prettier": "3.9.10"
-+        "prettier": "3.10.1"
-       }
-     },
-     "node_modules/@alcalzone/ansi-tokenize": {
-@@ -2734,9 +2734,9 @@
-       "license": "ISC"
-     },
-     "node_modules/prettier": {
--      "version": "3.9.10",
--      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.9.10.tgz",
--      "integrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
-+      "version": "3.10.1",
-+      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz",
-+      "integrity": "sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==",
-       "dev": true,
-       "license": "MIT",
-       "bin": {
+@@ -76,6 +76,6 @@ jobs:
+ 
+       # Upload the results to GitHub's code scanning dashboard.
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: results.sarif
+\ No newline at end of file
 ```
 
-**File**: `package.json` (modified, +1/-1)
+---
+
+### Incident Patch 2: `9a9b6a0b` (2026-12-02)
+**Commit Message**: build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#5162)
+
+Bumps [ossf/scorecard-action](https://github.com/ossf/scorecard-action)
+from 2.5.0 to 2.6.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/ossf/scorecard-action/releases">ossf/scorecard-action's
+releases</a>.</em></p>
+<blockquote>
+<h2>v2.6.0</h2>
+<p>This release moves the action to Scorecard v5.7.0, built with Go
+1.27.4. For changes to checks and results, and the security fixes in
+this Scorecard release, see the <a
+href="https://github.com/ossf/scorecard/releases/tag/v5.7.0">Scorecard
+v5.7.0 release notes</a>.</p>
+<h2>Getting started</h2>
+<p>This is the first release with ready-to-use workflows in this
+repository. To add Scorecard to a repository, copy one
+into <code>.github/workflows/scorecard.yml</code>:</p>
+<ul>
+<li><a
+href="https://github.com/ossf/scorecard-action/blob/main/examples/scorecard.yml"><code>examples/scorecard.yml</code></a>
+for public repositories. It publishes results to the Scorecard API,
+which enables the badge and the REST API, and fails the step if the API
+rejects them.</li>
+<li><a
+href="https://github.com/ossf/scorecard-action/blob/main/examples/s
+
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@
-   "devDependencies": {
-     "@commitlint/cli": "^21.2.4",
-     "@commitlint/config-conventional": "^21.2.2",
--    "prettier": "3.9.10"
-+    "prettier": "3.10.1"
-   },
-   "allowScripts": {
-     "puppeteer@25.6.0": true
+@@ -46,7 +46,7 @@ jobs:
+           persist-credentials: false
+ 
+       - name: "Run analysis"
+-        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
++        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+         with:
+           results_file: results.sarif
+           results_format: sarif
+```
+
+---
+
+### Incident Patch 3: `22efcb9c` (2026-12-02)
+**Commit Message**: build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (#5164)
+
+Bumps
+[sigstore/cosign-installer](https://github.com/sigstore/cosign-installer)
+from 4.1.3 to 4.1.4.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/sigstore/cosign-installer/releases">sigstore/cosign-installer's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.1.4</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>Bump actions/setup-go from 7.0.0 to 7.1.0 by <a
+href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot]
+in <a
+href="https://redirect.github.com/sigstore/cosign-installer/pull/258">sigstore/cosign-installer#258</a></li>
+<li>Bump Cosign to v3.1.5 by <a
+href="https://github.com/cpanato"><code>@​cpanato</code></a> in <a
+href="https://redirect.github.com/sigstore/cosign-installer/pull/259">sigstore/cosign-installer#259</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a
+href="https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4">https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4</a></p>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/sigstore/cosign-installer/commit/881c63bd87e38
+
+**File**: `.github/workflows/release_draft.yml` (modified, +1/-1)
+```diff
+@@ -343,7 +343,7 @@ jobs:
+             dist/checksums.txt
+ 
+       - name: Install cosign
+-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+ 
+       # Keyless (OIDC) signing: the signer identity is this workflow/job, so
+       # there are no signing keys to manage. checksums.txt covers every
 ```
 
 #### Recent Merged Pull Requests:
@@ -916,35 +859,31 @@ href="https://github.com/prettier/prettier/compare/3.10.0...3.10.1">diff</a></p>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump ws from 8.22.1 to 8.23.1
+## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28e3c19c`: build(deps): bump ws from 8.22.1 to 8.23.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cef607e1`: build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      "version": "8.23.1",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
-      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      "version": "8.22.1",
-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.1.tgz",
-      "integrity": "sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==",
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28e3c19c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cef607e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

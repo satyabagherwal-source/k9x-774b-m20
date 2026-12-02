@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-RV83",
-    "timestamp": "2026-12-01T07:05:47.475Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "41a215ced2e875b16e2ae22e77652bf5a2ab5ecde5735aab1fd85fe870dab1b4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-S1ZY",
-    "timestamp": "2026-12-01T07:05:56.254Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-S4LK",
-    "timestamp": "2026-12-01T07:05:59.624Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "7ea0a2500e78de39e50320b909c7399d733d0770322f51d0d62c418aa79ba52a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-52N3",
-    "timestamp": "2026-12-01T07:16:03.615Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "01aea2d397cde948eeda108cff80d9f1567fa3d9fba5bb8290eb1d69d281e2bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-I1IX",
     "timestamp": "2026-12-01T07:26:08.697Z",
     "repository": "flox/flox",
@@ -7490,6 +7430,66 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "4beb7da0656c6f22059d0a9b6f1b0ecbd5ceed6aebc39a0b86cdffd8871bee3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-R4EU",
+    "timestamp": "2026-12-02T19:56:42.390Z",
+    "repository": "LumineResearch/Lumine2",
+    "learningId": "learn-huggingface-lumineresearch-lumine2",
+    "contentHash": "31f77d5d4cbf7f4beb8ee03bfbcabe4eb151dbfe7ea926a26127f5baf6c70410",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-R6DU",
+    "timestamp": "2026-12-02T19:56:44.946Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-RFH2",
+    "timestamp": "2026-12-02T19:56:56.726Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-RHGO",
+    "timestamp": "2026-12-02T19:56:59.304Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

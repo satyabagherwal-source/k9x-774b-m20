@@ -115,8 +115,8 @@
     "sourceUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceVersion": "hf-convaiinnovations-laya",
     "license": "Open-Source",
-    "contentHash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
-    "lastHarvestedAt": "2026-12-01T10:43:30.760Z",
+    "contentHash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
+    "lastHarvestedAt": "2026-12-02T19:56:44.951Z",
     "learningId": "learn-huggingface-convaiinnovations-laya"
   },
   "hf-edge0-audio8-asr-infinite": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "1a8aa900",
+    "sourceVersion": "a9875975",
     "license": "MIT",
-    "contentHash": "9eb8e4ebacad4dc78a711f7032ee05e2121665f672f441f0c655944e2db90f2d",
-    "lastHarvestedAt": "2026-12-01T23:24:53.314Z",
+    "contentHash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
+    "lastHarvestedAt": "2026-12-02T19:56:59.309Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "c514c101",
+    "sourceVersion": "cef607e1",
     "license": "MIT",
-    "contentHash": "18c3bb055b0965bf1d3c22d58501bb2b4c6fced25f4530530af19798b0fe9b04",
-    "lastHarvestedAt": "2026-12-02T00:47:05.949Z",
+    "contentHash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
+    "lastHarvestedAt": "2026-12-02T19:56:56.731Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -13958,5 +13958,15 @@
     "contentHash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
     "lastHarvestedAt": "2026-12-02T18:52:14.259Z",
     "learningId": "learn-github-microsoft-skillopt"
+  },
+  "hf-lumineresearch-lumine2": {
+    "repository": "LumineResearch/Lumine2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/LumineResearch/Lumine2",
+    "sourceVersion": "hf-lumineresearch-lumine2",
+    "license": "Open-Source",
+    "contentHash": "31f77d5d4cbf7f4beb8ee03bfbcabe4eb151dbfe7ea926a26127f5baf6c70410",
+    "lastHarvestedAt": "2026-12-02T19:56:42.396Z",
+    "learningId": "learn-huggingface-lumineresearch-lumine2"
   }
 }

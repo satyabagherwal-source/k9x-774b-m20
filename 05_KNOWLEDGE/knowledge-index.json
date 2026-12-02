@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T19:46:18.951Z",
-  "total_verified_learnings": 9192,
+  "last_updated": "2026-12-02T19:57:44.793Z",
+  "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29227,
+  "total_items": 29234,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245524,8 +245524,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "c514c101",
-      "content_hash": "18c3bb055b0965bf1d3c22d58501bb2b4c6fced25f4530530af19798b0fe9b04",
+      "source_version": "cef607e1",
+      "content_hash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -245573,6 +245573,11 @@
           "number": 11665,
           "title": "build(deps): bump ws from 8.22.1 to 8.23.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11831,
+          "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245580,7 +245585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:47:05.559Z",
+      "verified_at": "2026-12-02T19:56:56.377Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245634,10 +245639,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "c514c101",
-      "content_hash": "292f3290bdabc22f75f099c977953725a02fe550ead3e143b0b0608e4a0a01fa",
+      "source_version": "cef607e1",
+      "content_hash": "85af35bba2abb60ee528a76b5a6b2d07b298cf411555eeb16d71a508830d0d75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:47:07.032Z"
+      "persisted_at": "2026-12-02T19:56:57.696Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -245683,9 +245688,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "981b53bda12a26dc955caebb0f4244f252040fe4914679611eac4d8f1813395e",
+      "content_hash": "4d5ababc3cc8edcfe94cbb8e55e4a7d15e6ee0aea546d06f9f9d2b571076a3b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:47:21.039Z"
+      "persisted_at": "2026-12-02T19:57:44.793Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -288761,7 +288766,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
+      "content_hash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
       "dossier_path": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "promoted_rules": [
@@ -288786,7 +288791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T10:43:30.469Z",
+      "verified_at": "2026-12-02T19:56:44.573Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288803,9 +288808,9 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "repository": "convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "580cbb70e68c563f00e2173f431dd2d67ec2d19f2db219a832974eeadd88cfd0",
+      "content_hash": "c88b43251e055720a6dee50c052b046d512abbe814d2298f0e9d864edd036f95",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T10:43:31.008Z"
+      "persisted_at": "2026-12-02T19:56:45.322Z"
     },
     "rule-9054": {
       "learning_id": "rule-9054",
@@ -288929,9 +288934,9 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "repository": "hf-convaiinnovations-laya-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ad31f9ca8caa7d33c2de0b0934509072faa9fe1abdebc93c67107ebefb7afb4",
+      "content_hash": "8e069590e5f15b8ddf28c23de5da1d46f30a69c32cbe8f9c71950f898ddef0c2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T10:43:52.816Z"
+      "persisted_at": "2026-12-02T19:57:41.333Z"
     },
     "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case": {
       "item_id": "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case",
@@ -294525,8 +294530,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "1a8aa900",
-      "content_hash": "9eb8e4ebacad4dc78a711f7032ee05e2121665f672f441f0c655944e2db90f2d",
+      "source_version": "a9875975",
+      "content_hash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -294584,6 +294589,11 @@
           "number": 11653,
           "title": "Test browser behavior and audit SQL fixtures with axe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11832,
+          "title": "Make OIDC logs quieter and safer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294591,7 +294601,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:24:52.930Z",
+      "verified_at": "2026-12-02T19:56:58.957Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294633,10 +294643,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "1a8aa900",
-      "content_hash": "1631e181c30daecc8ef5c3f1f023c7bd0deae159f479fab4b0ae197292f6686e",
+      "source_version": "a9875975",
+      "content_hash": "5cf066d83cc0608aa2a64e07b2b1bc526a75383256ecba303c5c64d9b234cd6f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T23:24:54.019Z"
+      "persisted_at": "2026-12-02T19:57:00.025Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -294645,10 +294655,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "1a8aa900",
-      "content_hash": "ce8f721a0912f0c3e359222e2c05a6d4cf44bb16af477dffdb6198ad419068cc",
+      "source_version": "a9875975",
+      "content_hash": "51cb38cbff03cd220b85b6d9a2598f44477a11376bf3debd3ebbc2b74d5d9299",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:24:54.339Z"
+      "persisted_at": "2026-12-02T19:57:00.321Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -296575,10 +296585,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "c514c101",
-      "content_hash": "3dd8ecc895dd2e66e1f0548eb0134d146190b06862d2d77eb089bcd5b466ddac",
+      "source_version": "cef607e1",
+      "content_hash": "05262a47ddc46c80c93c062192b8efeb2077c060f2fd109c26f825cdb6e673a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T00:47:06.681Z"
+      "persisted_at": "2026-12-02T19:56:57.404Z"
     },
     "rule-9185": {
       "learning_id": "rule-9185",
@@ -296626,9 +296636,9 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a37a90cb639bb02c9f7ff15a158f8df1f7e69463b8015e3dfc5cd6c9be69871",
+      "content_hash": "cb58ae04272085b5c1de853ffbd4d1fe53681aa238600244287fa69ad66a73c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T00:47:20.736Z"
+      "persisted_at": "2026-12-02T19:57:44.466Z"
     },
     "rule-9186": {
       "learning_id": "rule-9186",
@@ -403913,6 +403923,109 @@
       "content_hash": "38eea37b2a8dbe3230f9926dbbabb81746135c42edca1240ecd2d49b4142cdeb",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T19:46:13.878Z"
+    },
+    "learn-huggingface-lumineresearch-lumine2": {
+      "learning_id": "learn-huggingface-lumineresearch-lumine2",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "LumineResearch/Lumine2",
+      "repository": "LumineResearch/Lumine2",
+      "slug": "hf-lumineresearch-lumine2",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/LumineResearch/Lumine2",
+      "source_version": "hf-lumineresearch-lumine2",
+      "content_hash": "31f77d5d4cbf7f4beb8ee03bfbcabe4eb151dbfe7ea926a26127f5baf6c70410",
+      "dossier_path": "07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T19:56:42.022Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-lumineresearch-lumine2-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-research-knowledge-intelligence-lumineresearch-lumine2.md",
+      "title": "Research & Knowledge Intelligence: LumineResearch/Lumine2 Core Invariants",
+      "repository": "LumineResearch/Lumine2",
+      "source_version": "hf-lumineresearch-lumine2",
+      "content_hash": "e42b2b25df2138bcefa9532f6cd60526ad700a784d570cfa4dbebea8105c863d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T19:56:42.752Z"
+    },
+    "rule-11831": {
+      "learning_id": "rule-11831",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11831,
+      "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "cef607e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:56:56.377Z"
+    },
+    "candidate_directive-build-deps-bump-github-codeql-action-upload-sarif-from-4-39-3-to-4-39-5": {
+      "item_id": "candidate_directive-build-deps-bump-github-codeql-action-upload-sarif-from-4-39-3-to-4-39-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SG26-build-deps-bump-github-codeql-action-upload-sarif-from-4-39-3-to-4-39-5.md",
+      "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2e9dd3882caf8b11c9a6fec39b05745d5d68b0692147d9e0064737083e9f7ac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T19:57:44.142Z"
+    },
+    "rule-11832": {
+      "learning_id": "rule-11832",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11832,
+      "title": "Make OIDC logs quieter and safer",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "a9875975",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:56:58.957Z"
+    },
+    "candidate_directive-make-oidc-logs-quieter-and-safer": {
+      "item_id": "candidate_directive-make-oidc-logs-quieter-and-safer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RHR1-make-oidc-logs-quieter-and-safer.md",
+      "title": "Make OIDC logs quieter and safer",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "a9875975",
+      "content_hash": "b6598bfba129b14821fff46872c092f5cebf9f386d84d815ba287dfe7ce16671",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T19:56:59.678Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-learnings-research-knowledge-intelligence-hf-lumineres.md",
+      "title": "Research & Knowledge Intelligence: hf-lumineresearch-lumine2-learnings Core Invariants",
+      "repository": "hf-lumineresearch-lumine2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b858b7d599c5d1c157aac37cfa7c77484137d0cccb23115d75d3899589f8a3a8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T19:57:40.574Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T19:46:09.177Z",
+  "last_updated": "2026-12-02T19:56:59.320Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -37,14 +37,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-convaiinnovations-laya",
-      "content_hash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
-      "verified_at": "2026-12-01T10:43:30.768Z",
+      "content_hash": "4096f4ccfe751496f8ad8f7e3084946cbf6f3077a167e7b76ac281bae047b430",
+      "verified_at": "2026-12-02T19:56:44.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T10:43:30.768Z"
+      "last_updated": "2026-12-02T19:56:44.962Z"
     },
     "Edge0/Audio8-ASR-Infinite": {
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "9eb8e4ebacad4dc78a711f7032ee05e2121665f672f441f0c655944e2db90f2d",
-      "verified_at": "2026-12-01T23:24:53.325Z",
+      "content_hash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
+      "verified_at": "2026-12-02T19:56:59.319Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:24:53.325Z"
+      "last_updated": "2026-12-02T19:56:59.319Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "18c3bb055b0965bf1d3c22d58501bb2b4c6fced25f4530530af19798b0fe9b04",
-      "verified_at": "2026-12-02T00:47:05.960Z",
+      "content_hash": "8894dcf8245227b6c7b4b5a75b740d01431684321de98737be22071f55ea0d34",
+      "verified_at": "2026-12-02T19:56:56.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:47:05.960Z"
+      "last_updated": "2026-12-02T19:56:56.741Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -21104,6 +21104,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-02T18:52:14.268Z"
+    },
+    "LumineResearch/Lumine2": {
+      "repository": "LumineResearch/Lumine2",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-lumineresearch-lumine2",
+      "content_hash": "31f77d5d4cbf7f4beb8ee03bfbcabe4eb151dbfe7ea926a26127f5baf6c70410",
+      "verified_at": "2026-12-02T19:56:42.407Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-02T19:56:42.407Z"
     }
   },
   "repos": {

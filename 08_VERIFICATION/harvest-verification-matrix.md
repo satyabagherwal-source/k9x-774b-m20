@@ -15439,3 +15439,8 @@
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:25:27.723Z` | `rainbow-me-rainbow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FEEF566B` [Domain H] | Yes (`ee82d5d0...`) |
 | `CYCLE-20261202-ZN2R` | `2026-12-02T19:35:20.211Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11829` | Yes (`cad5abc6...`) |
 | `CYCLE-20261202-DJT3` | `2026-12-02T19:46:09.159Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11830` | Yes (`4beb7da0...`) |
+| `CYCLE-20261202-R4EU` | `2026-12-02T19:56:42.390Z` | `LumineResearch/Lumine2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md` | Yes (`31f77d5d...`) |
+| `CYCLE-20261202-R6DU` | `2026-12-02T19:56:44.946Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`4096f4cc...`) |
+| `CYCLE-20261202-RFH2` | `2026-12-02T19:56:56.726Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11831` | Yes (`8894dcf8...`) |
+| `CYCLE-20261202-RHGO` | `2026-12-02T19:56:59.304Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11832` | Yes (`e40ed9a1...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:57:40.035Z` | `hf-lumineresearch-lumine2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-886E13F0` [Domain D] | Yes (`3870d66f...`) |
