@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T11:45:47.030Z",
+  "updated_at": "2026-12-02T12:22:28.663Z",
   "stats": {
-    "total_discovered": 12912,
-    "approved_pending_harvest": 12256,
+    "total_discovered": 12915,
+    "approved_pending_harvest": 12259,
     "harvested_count": 0,
     "rejected_count": 656,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12300,
+      "COMMUNITY_AND_EXPERT": 12303,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -279502,6 +279502,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
         "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-48CE44ADDA37": {
+      "id": "SRC-48CE44ADDA37",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/process.rs",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/process.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:22:25.885Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-06FA684A3721": {
+      "id": "SRC-06FA684A3721",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/from_tests.rs",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/from_tests.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:22:26.044Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-5A6251648E99": {
+      "id": "SRC-5A6251648E99",
+      "url": "https://github.com/crate/crate/issues/20722",
+      "title": "https://github.com/crate/crate/issues/20722",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:22:28.663Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
       }
     }
   }

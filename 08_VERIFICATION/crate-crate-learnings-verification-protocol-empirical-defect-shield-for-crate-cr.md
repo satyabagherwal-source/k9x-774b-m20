@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T16:08:17.299Z",
+  "timestamp": "2026-12-02T12:22:28.921Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crate-crate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crate-crate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T16:08:17.299Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T12:22:28.921Z`  
 > **Learning ID**: `LEARN-EVO-crate-crate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `c5ab2bca`  
+> **Source Version**: `8df6d56c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T16:08:11.297Z  
+> **Timestamp**: 2026-12-02T12:22:19.768Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T16:08:11.292Z  
+> **Harvest Timestamp**: 2026-12-02T12:22:19.761Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -562,8 +562,8 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 - **Issue #20723** (2026-12-01): **`COPY FROM` with a JSON-text `OBJECT` value takes the primary-key child from the raw text**
   *Symptoms*: ### CrateDB version  commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `COPY FROM` accepts an `OBJECT` value written as JSON text and stores the parsed object correctly. CSV input always passes objects this way, and a JSON line can as well. When a child of that object is the primary key, `COPY FROM` reads the child from the unparsed text, so the whole JSON string becomes the key. In the example, both lines have `o['a'] = 'x'`. Both are stored, with `_id` set to the full JSON text, and `WHERE o['a'] = 'x'` returns nothing.  `INSERT INTO cj228 SELECT id, o::OBJECT FROM cj228_src` gives `_id = 'x'` and rejects the second row as a duplicate. The same happens for a `CLUSTERED BY` child and for a partition child: the partition value, and so `o['a']`, becomes the full JSON text. With an `INTEGER` key child, every line fails with `For input string: "{"a": 1, "b": 1}"`.  The reproduction creates its input file with `COPY TO` from a `TEXT` column. That writes lines such as `{"id":1,"o":"{\"a\": \"x\", \"b\": 1}"}` to `/tmp/cj228_src_0_.json`.  ### Steps to Reproduce  ```sql CREATE TABLE cj228_src (id INTEGER, o TEXT) CLUSTERED INTO 1 SHARDS; INSERT INTO cj228_src (id, o) VALUES (1, '{"a": "x", "b": 1}'), (2, '{"a": "x", "b": 2}'); REFRESH TABLE cj228_src; COPY cj228_src TO DIRECTORY '/tmp'; CREATE TABLE cj228 (id INTEGER, o OBJE
 
-- **Issue #20721** (2026-11-30): **Array of scalar `OBJECT(IGNORED)` child values over the PostgreSQL protocol raises `ClassCastException` or returns elements that are not JSON**
-  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  An array built from children of an `OBJECT(IGNORED)` column, such as `[o['i']]`, has the type `ARRAY(UNDEFINED)`. CrateDB announces it as `json[]` (OID 199) and encodes every element as a JSON object. An integer element makes the query fail with `ClassCastException` (`Integer` cannot be cast to `Map`). A string element is sent as its raw text `t`, which is not a valid `json` value. An object element works, and so does the same integer array cast to `ARRAY(TEXT)`.  ### Steps to Reproduce  ```sql CREATE TABLE t (id INT, o OBJECT(IGNORED)); INSERT INTO t (id, o) VALUES (1, {i=5, s='t', m={z=1}}); REFRESH TABLE t; SELECT [o['m']] AS m, [o['i']]::ARRAY(TEXT) AS i_text FROM t; SELECT [o['s']] AS s FROM t; SELECT [o['i']] AS i FROM t; ```  ### Actual Result  | m | i_text | | --- | --- | | `{"{\"z\":1}"}` | `{"5"}` |  | s | | --- | | `{"t"}` |  `SELECT [o['i']] AS i FROM t`:  ```text ERROR:  class java.lang.Integer cannot be cast to class java.util.Map (java.lang.Integer and java.util.Map are in module java.base of loader 'bootstrap') io.crate.protocols.postgres.types.JsonType.encodeAsUTF8Text(JsonType.java:99) io.crate.protocols.postgres.types.PGArray.encodeAsUTF8Text(PGArray.java:214) ```  ### Expected Result  The third query should return the arra
+- **Issue #20722** (2026-12-02): **`UPDATE` that assigns an `OBJECT` with a new dynamic key changes only the first row of each shard**
+  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o` is a dynamic `OBJECT` column holding JSON documents, written here as JSON text. `UPDATE cj117 SET o = '{"x": 10, "y": 10}'` matches three rows of a one-shard table and reports `UPDATE 3`, but only the first row receives the new document. Rows 2 and 3 keep their old documents, because the new document adds the not yet mapped key `y`. The same happens with an object literal (`{x = 10, y = 10}`). The same statement run again after `y` exists updates all three rows. `INSERT ... ON CONFLICT (id) DO UPDATE SET o = excluded.o` behaves the same way when the value adds a new key (`z`): only the first conflicting row is updated, and the statement reports `INSERT 0 2`. The same loss also occurs with the default shard count (here, 3 of 8 rows updated, one per shard that holds rows), for a new nested key (`{x = 3, n = {a = 1}}`), for an `ARRAY(OBJECT)` column, in a partitioned table, with `INSERT ... SELECT ... ON CONFLICT`, and with `UPDATE ... SET new_top_level_column = 5` on a dynamic table. `UPDATE ... RETURNING` returns the old values for the rows that are skipped. A child assignment such as `SET o['y'] = 5` updates every row.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj117; CREATE TABLE cj117 (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -580,395 +580,21 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0dd88010` (2026-11-30)
-**Commit Message**: Fix hash-join for outer joins with conditions on one side only
+### Incident Patch 1: `c748def3` (2026-12-02)
+**Commit Message**: Fix UPDATE statements not updating all rows if first update added column
 
-Conditions of an outer join referring only to relations of the preserved
-side can't be pushed down, so they remain in the join condition. Their
-operands were added as hash symbols of the same side, resulting in an
-`IndexOutOfBoundsException` when building the execution plan.
+If updating an object and adding a new sub-column as part of it, the
+`columns` references in `UpdateToInsert` changed to include the new
+innerType within the `ObjectType`. But it's `updateColumns` did not
+change. That broke `updateColumns.indexOf(ref)` lookups on subsequent
+rows and caused it to not properly use the `updateAssignments` but
+instead retain the currently indexed data.
 
-Skip such conditions when creating the hash symbols, and only rewrite
-to a hash-join if at least one EQ condition refers to both sides.
+Solution: Change `updateColumns` to a list of column idents, we don't
+need the `Reference` info anywhere. The column ident is stable within a
+bulk update operation.
 
-Fixes: #20716
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +10/-0)
-```diff
-@@ -46,6 +46,16 @@ series.
- Fixes
- =====
- 
-+- Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
-+  ``Index out of bounds`` error, if the join condition contained an equality
-+  condition between columns of relations which are both on the same side of the
-+  join, e.g.::
-+
-+      SELECT t1.a
-+      FROM t1
-+      LEFT JOIN t2 ON t1.a = t2.a
-+      LEFT JOIN t3 ON t2.a = t3.a AND t2.b = t1.a
-+
- - Fixed an issue where ``COPY FROM`` read the wrong primary key values from the
-   file if the primary key column is a nested object and if the JSON file being
-   read contained JSON literal strings instead of already decoded JSON.
-```
-
-**File**: `server/src/main/java/io/crate/planner/operators/EquiJoinDetector.java` (modified, +47/-8)
-```diff
-@@ -21,10 +21,13 @@
- 
- package io.crate.planner.operators;
- 
-+import java.util.Collection;
- import java.util.HashSet;
- import java.util.List;
- import java.util.Set;
- 
-+import org.jspecify.annotations.Nullable;
-+
- import io.crate.expression.operator.AndOperator;
- import io.crate.expression.operator.EqOperator;
- import io.crate.expression.operator.OrOperator;
-@@ -60,7 +63,23 @@ public static boolean isEquiJoin(Symbol joinCondition) {
-         if (joinCondition == null) {
-             return false;
-         }
--        Context context = new Context();
-+        Context context = new Context(null, null);
-+        joinCondition.accept(VISITOR, context);
-+        return context.isHashJoinPossible;
-+    }
-+
-+    /**
-+     * Like {@link #isEquiJoin(Symbol)}, but additionally requires that the operands of at least one
-+     * EQ condition refer to relations of different sides of the join, so they can be used to build
-+     * the hashes of a hash join.
-+     */
-+    public static boolean containsHashJoinSymbols(Collection<RelationName> lhsRelations,
-+                                                  Collection<RelationName> rhsRelations,
-+                                                  Symbol joinCondition) {
-+        if (joinCondition == null) {
-+            return false;
-+        }
-+        Context context = new Context(lhsRelations, rhsRelations);
-         joinCondition.accept(VISITOR, context);
-         return context.isHashJoinPossible;
-     }
-@@ -77,10 +96,28 @@ public static boolean isTopLevelEquiJoin(Symbol joinCondition) {
-      *
-      */
-     private static class Context {
--        boolean exit = false;
--        boolean isHashJoinPossible = false;
--        boolean insideEqualOperand = false;
--        Set<RelationName> relations = new HashSet<>();
-+        private boolean exit = false;
-+        private boolean isHashJoinPossible = false;
-+        private boolean insideEqualOperand = false;
-+        private final Set<RelationName> relations = new HashSet<>();
-+        /**
-+         * Relations of each side of the join, or null if the join sides are unknown.
-+         */
-+        @Nullable
-+        private final Collection<RelationName> lhsRelations;
-+        @Nullable
-+        private final Collection<RelationName> rhsRelations;
-+
-+        Context(@Nullable Collection<RelationName> lhsRelations, @Nullable Collection<RelationName> rhsRelations) {
-+            this.lhsRelations = lhsRelations;
-+            this.rhsRelations = rhsRelations;
-+        }
-+
-+        boolean refersToBothSides(Set<RelationName> leftOperandRelations, Set<RelationName> rightOperandRelations) {
-+            assert lhsRelations != null && rhsRelations != null : "Join sides must be known";
-+            return (lhsRelations.containsAll(leftOperandRelations) && rhsRelations.containsAll(rightOperandRelations))
-+                || (rhsRelations.containsAll(leftOperandRelations) && lhsRelations.containsAll(rightOperandRelations));
-+        }
-     }
- 
-     private static class Visitor extends SymbolVisitor<Context, Void> {
-@@ -135,17 +172,19 @@ public Void visitFunction(Function function, Context context) {
-                         // Top level EQ operator of the JOIN condition.
-                         // There can be nested EQ operators but this is top level equal.
-                         // Start collecting relations for both sides.
--                        var leftContext = new Context();
-+                        var leftContext = new Context(null, null);
-                         leftContext.insideEqualOperand = true;
-                         left.accept(this, leftContext);
- 
--                        var rightContext = new Context();
-+                        var rightContext = new Context(null, null);
-                         rightContext.insideEqualOperand = true;
-                         right.accept(this, rightContext);
- 
-                         if (leftContext.relations.size() == 1 &&
-                             rightContext.relations.size() == 1 &&
--                            !leftContext.relations.equals(rightContext.relations)) {
-+                            !leftContext.relations.equals(rightContext.relations) &&
-+                            (context.lhsRelations == null && context.rhsRelations == null ||
-+                             context.refersToBothSides(leftContext.relations, rightContext.relations))) {
-                             context.isHashJoinPossible = true;
-                         }
-                     }
-```
-
-**File**: `server/src/main/java/io/crate/planner/operators/HashJoin.java` (modified, +17/-9)
-```diff
-@@ -35,10 +35,10 @@
- import java.util.Set;
- 
- import org.jspecify.annotations.Nullable;
--import io.crate.common.annotations.VisibleForTesting;
- 
- import io.crate.analyze.OrderBy;
- import io.crate.analyze.relations.QuerySplitter;
-+import io.crate.common.annotations.VisibleForTesting;
- import io.crate.common.collections.Lists;
- import io.crate.data.Row;
- import io.crate.execution.dsl.phases.HashJoinPhase;
-@@ -330,19 +330,27 @@ static HashSymbols createHashSymbols(List<RelationName> lhsRelationNames,
-         var lhsHashSymbols = new ArrayList<Symbol>();
-         var rhsHashSymbols = new ArrayList<Symbol>();
-         for (var condition : QuerySplitter.split(symbol).entrySet()) {
--            for (var entry : JoinConditionSymbolsExtractor.extract(condition.getValue()).entrySet()) {
--                var relationName = entry.getKey();
--                var symbols = entry.getValue();
--                if (symbols != null) {
--                    if (rhsRelationNames.contains(relationName)) {
--                        rhsHashSymbols.addAll(symbols);
--                    } else if (lhsRelationNames.contains(relationName)) {
--                        lhsHashSymbols.addAll(symbols);
-+            Set<RelationName> relations = condition.getKey();
-+            // Conditions referring to relations of only one side of the join (either lhs or rhs) can't be
-+            // used as hash symbols. E.g. for an outer join, conditions on the preserved side can't be
-+            // pushed down, so they remain in the join condition. They are still evaluated as part of the
-+            // join condition, so they must not be turned into a filter either.
-+            if (lhsRelationNames.containsAll(relations) == false && rhsRelationNames.containsAll(relations) == false) {
-+                for (var entry : JoinConditionSymbolsExtractor.extract(condition.getValue()).entrySet()) {
-+                    var relationName = entry.getKey();
-+                    var symbols = entry.getValue();
-+                    if (symbols != null) {
-+                        if (rhsRelationNames.contains(relationName)) {
-+                            rhsHashSymbols.addAll(symbols);
-+                        } else if (lhsRelationNames.contains(relationName)) {
-+                            lhsHashSymbols.addAll(symbols);
-+                        }
-                     }
-                 }
-             }
-         }
-         assert rhsHashSymbols.size() == lhsHashSymbols.size() : "Number of hash values for left and right hand side of a hash-join must be equal";
-+        assert lhsHashSymbols.isEmpty() == false : "A hash-join requires at least one EQ condition referring to both sides of the join";
-         castToCommonType(lhsHashSymbols, rhsHashSymbols);
-         return new HashSymbols(lhsHashSymbols, rhsHashSymbols);
-     }
-```
-
-**File**: `server/src/main/java/io/crate/planner/optimizer/rule/RewriteJoinPlan.java` (modified, +2/-1)
-```diff
-@@ -55,7 +55,8 @@ public LogicalPlan apply(JoinPlan join,
-                              Rule.Context context) {
-         if (context.txnCtx().sessionSettings().hashJoinsEnabled() &&
-             join.joinType() == JoinType.INNER &&
--            EquiJoinDetector.isEquiJoin(join.joinCondition())) {
-+            EquiJoinDetector.containsHashJoinSymbols(
-+                join.lhs().relationNames(), join.rhs().relationNames(), join.joinCondition())) {
-             return new HashJoin(
-                 join.lhs(),
-                 join.rhs(),
-```
-
-**File**: `server/src/main/java/io/crate/planner/optimizer/rule/RewriteLeftOuterJoinToHashJoin.java` (modified, +4/-1)
-```diff
-@@ -37,7 +37,10 @@ public class RewriteLeftOuterJoinToHashJoin implements Rule<JoinPlan> {
-     private final Pattern<JoinPlan> pattern =
-         typeOf(JoinPlan.class)
-             .with(j -> j.joinType() == JoinType.LEFT &&
--                EquiJoinDetector.isEquiJoin(j.joinCondition()));
-+                EquiJoinDetector.containsHashJoinSymbols(
-+                    j.lhs().relationNames(),
-+                    j.rhs().relationNames(),
-+                    j.joinCondition()));
- 
-     @Override
-     public Pattern<JoinPlan> pattern() {
-```
-
-**File**: `server/src/main/java/io/crate/planner/optimizer/rule/RewriteRightOuterJoinToHashJoin.java` (modified, +4/-1)
-```diff
-@@ -38,7 +38,10 @@ public class RewriteRightOuterJoinToHashJoin implements Rule<JoinPlan> {
-     private final Pattern<JoinPlan> pattern =
-         typeOf(JoinPlan.class)
-             .with(j -> j.joinType() == JoinType.RIGHT &&
--                EquiJoinDetector.isEquiJoin(j.joinCondition()));
-+                EquiJoinDetector.containsHashJoinSymbols(
-+                    j.lhs().relationNames(),
-+                    j.rhs().relationNames(),
-+                    j.joinCondition()));
- 
-     @Override
-     public Pattern<JoinPlan> pattern() {
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/OuterJoinIntegrationTest.java` (modified, +19/-0)
-```diff
-@@ -28,6 +28,8 @@
- import org.junit.Before;
- import org.junit.Test;
- 
-+import io.crate.testing.UseHashJoins;
-+
- public class OuterJoinIntegrationTest extends IntegTestCase {
- 
-     @Before
-@@ -166,6 +168,23 @@ insert into t2 (id, t1_id) values
-             "NULL| NULL| 36| 1");
-     }
- 
-+    // https://github.com/crate/crate/issues/20716
-+    @Test
-+    @UseHashJoins(1)
-+    public void test_chained_left_join_with_condition_on_preserved_side_only_on_empty_tables() {
-+        execute("create table c_t0 (a int, b int)");
-+        execute("create table c_t1 (a int, b int)");
-+        execute("create table c_t2 (a int, b int)");
-+
-+        execute("""
-+            SELECT c_t0.a
-+            FROM c_t0
-+            LEFT JOIN c_t1 ON c_t0.a = c_t1.a
-+            LEFT JOIN c_t2 ON c_t1.a = c_t2.a AND c_t1.b = c_t0.a
-+            """);
-+        assertThat(response).hasRowCount(0);
-+    }
-+
-     @Test
-     public void testOuterJoinWithFunctionsInOrderBy() {
-         execute("select coalesce(persons.name, ''), coalesce(offices.name, '') from" +
-```
-
-**File**: `server/src/test/java/io/crate/planner/operators/EquiJoinDetectorTest.java` (modified, +25/-0)
-```diff
-@@ -23,6 +23,8 @@
- 
- import static org.assertj.core.api.Assertions.assertThat;
- 
-+import java.util.List;
-+
- import org.junit.Before;
- import org.junit.Test;
- 
-@@ -184,4 +186,27 @@ public void test_detect_pure_equi_join() {
-         assertThat(EquiJoinDetector.isEquiJoin(joinCondition)).isTrue();
-         assertThat(EquiJoinDetector.isTopLevelEquiJoin(joinCondition)).isFalse();
-     }
-+
-+    @Test
-+    public void test_eq_condition_must_refer_to_both_sides_of_the_join() {
-+        var lhs = List.of(T3.T1, T3.T2);
-+        var rhs = List.of(T3.T3);
-+
-+        Symbol joinCondition = sqlExpressions.asSymbol("t2.b = t3.c");
-+        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isTrue();
-+
-+        joinCondition = sqlExpressions.asSymbol("t3.c = t1.a");
-+        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isTrue();
-+
-+        // Both operands refer to relations of the lhs
-+        joinCondition = sqlExpressions.asSymbol("t2.b = t1.a");
-+        assertThat(EquiJoinDetector.isEquiJoin(joinCondition)).isTrue();
-+        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isFalse();
-+
-+        joinCondition = sqlExpressions.asSymbol("t2.b = t1.a AND t3.z > 0");
-+        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isFalse();
-+
-+        joinCondition = sqlExpressions.asSymbol("t2.b = t1.a AND t1.a = t3.c");
-+        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isTrue();
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `c5ab2bca` (2026-11-30)
-**Commit Message**: Fix subscript on ARRAY(OBJECT) containing NULL elements error
-
-Fixes https://github.com/crate/crate/issues/20666
-
-Previously, subscripting on an `ARRAY(OBJECT)` that contained a null
-element, e.g. [{x=10}, NULL, {x=2}]['x'], failed with "Base argument
-to subscript must be an object or array-of-objects, not null",
-because NULL elements were not handled when recursing
-into the array.
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +8/-0)
-```diff
-@@ -127,3 +127,11 @@ Fixes
- 
- - Fixed an issue that incorrectly allowed dropping subscribed tables by
-   ``DROP SCHEMA CASCADE``.
-+
-+- Fixed an issue that caused a subscript on an ``ARRAY(OBJECT)`` containing
-+  ``NULL`` elements to fail with a ``Base argument to subscript must be an
-+  object or array-of-objects, not null`` error when the ``ARRAY(OBJECT)`` is
-+  returned from a subquery e.g.::
-+
-+      SELECT a['x'] FROM (SELECT [{x=1}, NULL, {x=3}] AS a) t
-+
-```
-
-**File**: `server/src/main/java/io/crate/expression/scalar/SubscriptFunction.java` (modified, +3/-1)
-```diff
-@@ -213,7 +213,9 @@ static Object lookupByNumericIndex(List<DataType<?>> argTypes, Object base, Obje
- 
-     static Object lookupByName(List<DataType<?>> argTypes, Object base, Object name, boolean errorOnUnknownObjectKey) {
-         DataType<?> baseType = argTypes.getFirst();
--        if (base instanceof List<?> list) {
-+        if (base == null) {
-+            return null;
-+        } else if (base instanceof List<?> list) {
-             List<Object> result = new ArrayList<>(list.size());
-             for (Object item : list) {
-                 ArrayList<DataType<?>> unnestedArgTypes = new ArrayList<>();
-```
-
-**File**: `server/src/test/java/io/crate/expression/scalar/SubscriptFunctionTest.java` (modified, +5/-0)
-```diff
-@@ -173,4 +173,9 @@ public void test_return_type_of_subscript_on_expressions() {
-         Symbol symbol = sqlExpressions.asSymbol("(obj_typed || {c=1})['a']['b']");
-         assertThat(symbol).isFunction("subscript_obj", DataTypes.INTEGER);
-     }
-+
-+    @Test
-+    public void test_subscript_on_object_array_with_null_element() {
-+        assertEvaluate("[{x=10}, NULL, {x=2}]['x']", Arrays.asList(10, null, 2));
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `a65e8451` (2026-12-01)
-**Commit Message**: Fix COPY FROM with nested primary key and JSON string literals in source
-
-Closes https://github.com/crate/crate/issues/20723
-
-`ColumnIdent.get(map, column)` used the first non-map value. That could
-silently result in data being read incorrectly:
-
-    create table tbl (o object as (id int primary key))
-    copy tbl from ?
-
-With a file that contains a JSON string opposed to an object:
-
-    {"o": "{\"id\": 2}"}
-
-Resulted in `o['id']` being read as `{"id": 2}` string.
-
-Now strings are decoded on the fly if doing subscript lookups as part of
-line-reading, or if there is an unexpected value it causes an error
-(visible via RETURN SUMMARY of copy from)
+Closes https://github.com/crate/crate/issues/20722
 
 **File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
 ```diff
@@ -976,159 +602,173 @@ line-reading, or if there is an unexpected value it causes an error
  Fixes
  =====
  
-+- Fixed an issue where ``COPY FROM`` read the wrong primary key values from the
-+  file if the primary key column is a nested object and if the JSON file being
-+  read contained JSON literal strings instead of already decoded JSON.
++- Fixed an issue that caused ``UPDATE`` statements changing object columns and
++  adding a new subcolumn as part of the update to only affect the first row
++  instead of all matching rows.
 +
- - Fixed an issue where inserting into a table that is partitioned by a
-   sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
-   put the row into the partition of the default value instead of the partition
+ - Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
+   ``Index out of bounds`` error, if the join condition contained an equality
+   condition between columns of relations which are both on the same side of the
 ```
 
-**File**: `server/src/main/java/io/crate/metadata/ColumnIdent.java` (modified, +25/-15)
+**File**: `server/src/main/java/io/crate/execution/dml/Indexer.java` (modified, +5/-4)
 ```diff
-@@ -36,13 +36,15 @@
- import org.elasticsearch.common.io.stream.StreamInput;
- import org.elasticsearch.common.io.stream.StreamOutput;
- import org.elasticsearch.common.io.stream.Writeable;
-+import org.elasticsearch.common.xcontent.json.JsonXContent;
- import org.jspecify.annotations.Nullable;
+@@ -48,6 +48,7 @@
  
- import io.crate.common.StringUtils;
- import io.crate.common.collections.LexicographicalOrdering;
- import io.crate.common.collections.Lists;
- import io.crate.exceptions.InvalidColumnNameException;
- import io.crate.metadata.doc.SysColumns;
-+import io.crate.server.xcontent.XContentHelper;
- import io.crate.sql.Identifiers;
- import io.crate.sql.tree.Expression;
- import io.crate.sql.tree.Literal;
-@@ -282,24 +284,32 @@ public static ColumnIdent fromPath(@Nullable String path) {
- 
-     public abstract ColumnIdent getChild(String childName);
- 
--    /**
--     * Get the first non-map value from a map by traversing the name/path of the column
--     */
-+    /// Get the value in the map using the given column's name and path
-+    /// If an intermediate value is a JSON string it is parsed.
-     public static Object get(Map<?, ?> map, ColumnIdent column) {
--        Object obj = map.get(column.name());
--        if (obj instanceof Map<?, ?> m) {
--            Object element = null;
--            for (int i = 0; i < column.path().size(); i++) {
--                element = m.get(column.path().get(i));
--                if (element instanceof Map<?, ?> innerMap) {
--                    m = innerMap;
--                } else {
--                    return element;
--                }
-+        Object element = map.get(column.name());
-+        List<String> path = column.path();
-+        for (int i = 0; i < path.size(); i++) {
-+            String key = path.get(i);
-+            if (element instanceof Map<?, ?> m) {
-+                element = m.get(key);
-+            } else if (element instanceof String str) {
-+                Map<String, Object> m = XContentHelper.convertToMap(JsonXContent.JSON_XCONTENT, str, false);
-+                element = m.get(key);
-+            } else if (element == null) {
-+                return null;
-+            } else {
-+                throw new IllegalArgumentException(String.format(
-+                    Locale.ENGLISH,
-+                    "Cannot lookup %s from %s in %s got %s instead of map",
-+                    key,
-+                    column,
-+                    map,
-+                    element
-+                ));
-             }
--            return element;
+ import io.crate.analyze.SymbolEvaluator;
+ import io.crate.common.annotations.VisibleForTesting;
++import io.crate.common.collections.Lists;
+ import io.crate.common.collections.Maps;
+ import io.crate.data.Input;
+ import io.crate.data.Row;
+@@ -474,7 +475,7 @@ public Indexer(List<String> partitionValues,
+                    @Nullable Symbol[] returnValues,
+                    boolean isOnConflictIndexer) {
+         // assignedColumns are columns explicitly assigned by users; updateColumns for UPDATE and targetColumns for INSERT
+-        List<Reference> assignedColumns;
++        List<ColumnIdent> assignedColumns;
+         // insert-on-conflict: an indexer (used to index un-conflicted rows) with a child onConflictIndexer(used to index conflicted rows)
+         if (updateColumns != null && updateColumns.length > 0 && !targetColumns.isEmpty() && !isOnConflictIndexer) {
+             this.onConflictIndexer = new Indexer(
+@@ -490,7 +491,7 @@ public Indexer(List<String> partitionValues,
+             );
+             this.updateToInsert = null;
+             this.columns = targetColumns;
+-            assignedColumns = targetColumns;
++            assignedColumns = Lists.map(targetColumns, Reference::column);
+         } else if (updateColumns != null && updateColumns.length > 0) { // update
+             this.onConflictIndexer = null;
+             this.updateToInsert = new UpdateToInsert(
+@@ -506,7 +507,7 @@ public Indexer(List<String> partitionValues,
+             this.onConflictIndexer = null;
+             this.updateToInsert = null;
+             this.columns = targetColumns;
+-            assignedColumns = targetColumns;
++            assignedColumns = Lists.map(targetColumns, Reference::column);
          }
--        return obj;
-+        return element;
-     }
+         this.indexOrder = table.rootColumns();
+         this.synthetics = new HashMap<>();
+@@ -594,7 +595,7 @@ public Indexer(List<String> partitionValues,
+             }
  
-     /**
+             // never generate generated columns if assigned
+-            if (assignedColumns.contains(ref)) {
++            if (assignedColumns.contains(ref.column())) {
+                 continue;
+             }
+ 
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/CopyIntegrationTest.java` (modified, +21/-0)
+**File**: `server/src/main/java/io/crate/execution/dml/UpdateToInsert.java` (modified, +9/-10)
 ```diff
-@@ -27,6 +27,7 @@
- import static io.crate.testing.Asserts.assertThat;
- import static io.crate.testing.TestingHelpers.printedTable;
- import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
-+import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
+@@ -142,7 +142,7 @@ public final class UpdateToInsert {
  
- import java.io.File;
-@@ -1256,4 +1257,24 @@ b int generated always as round(random() * 10),
-         execute("select a, o['a'], o['o']['a'], i, o['i'], o['o']['i'], b>=0, o['b']>=0, o['o']['b']>=0, c from t");
-         assertThat(response).hasRows("1| 1| 1| 1| 2| 3| true| true| true| 0");
+     private final DocTableInfo table;
+     private final Evaluator eval;
+-    private final List<Reference> updateColumns;
++    private final List<ColumnIdent> updateColumns;
+     private final ArrayList<Reference> columns;
+ 
+ 
+@@ -214,7 +214,7 @@ public UpdateToInsert(NodeContext nodeCtx,
+                 Reference reference = table.getDynamic(column, true, errorOnUnknownObjectKey);
+                 if (column.isRoot()) {
+                     columns.add(reference);
+-                    this.updateColumns.add(reference);
++                    this.updateColumns.add(reference.column());
+                 } else {
+                     ColumnIdent root = column.getRoot();
+                     Reference rootReference = table.getReference(root);
+@@ -225,11 +225,11 @@ public UpdateToInsert(NodeContext nodeCtx,
+                             column
+                         ));
+                     } else {
+-                        this.updateColumns.add(reference);
++                        this.updateColumns.add(reference.column());
+                     }
+                 }
+             } else {
+-                this.updateColumns.add(existingRef);
++                this.updateColumns.add(existingRef.column());
+             }
+         }
      }
-+
-+    @Test
-+    public void test_can_read_subscript_from_jsonstring() throws Exception {
-+        var lines = List.of(
-+            """
-+            {"o": "{\\"id\\": 2}"}
-+            """
-+        );
-+        File file = folder.newFile(UUID.randomUUID().toString());
-+        Files.write(file.toPath(), lines, StandardCharsets.UTF_8);
-+        String filepath = Paths.get(file.toURI()).toUri().toString();
-+
-+        execute("create table tbl (o object as (id int primary key))");
-+        execute("copy tbl from ? with (shared = true)", new Object[] { filepath });
-+        execute("refresh table tbl");
-+        execute("select _id, o from tbl");
-+        assertThat(response).hasRows(
-+            "2| {id=2}"
-+        );
-+    }
+@@ -241,7 +241,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+         Iterator<Reference> it = columns.iterator();
+         for (int i = 0; it.hasNext(); i++) {
+             Reference ref = it.next();
+-            int updateIdx = updateColumns.indexOf(ref);
++            int updateIdx = updateColumns.indexOf(ref.column());
+             if (updateIdx >= 0) {
+                 Symbol symbol = updateAssignments[updateIdx];
+                 Object value = symbol.accept(eval, values).value();
+@@ -262,12 +262,12 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+                         if (!genRef.isDeterministic() ||
+                                 // deterministic generated sub-columns must be re-generated if its referenced-reference is updated
+                                 genRef.referencedReferences().stream().anyMatch(referencedRef -> {
+-                                    if (updateColumns.contains(referencedRef)) {
++                                    if (updateColumns.contains(referencedRef.column())) {
+                                         return true;
+                                     }
+                                     // a referenced-ref can be a child of another object, and it can be updated indirectly by an update to the parent.
+                                     for (ColumnIdent parent : referencedRef.column().parents()) {
+-                                        if (updateColumns.contains(table.getReference(parent))) {
++                                        if (updateColumns.contains(parent)) {
+                                             return true;
+                                         }
+                                     }
+@@ -281,8 +281,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+             }
+         }
+         for (int i = 0; i < updateColumns.size(); i++) {
+-            Reference updateColumn = updateColumns.get(i);
+-            ColumnIdent column = updateColumn.column();
++            ColumnIdent column = updateColumns.get(i);
+             if (column.isRoot()) {
+                 // Handled in previous loop over the columns
+                 continue;
+@@ -313,7 +312,7 @@ public List<Reference> columns() {
+         return columns;
+     }
+ 
+-    public List<Reference> updateColumns() {
++    public List<ColumnIdent> updateColumns() {
+         return updateColumns;
+     }
  }
 ```
 
-**File**: `server/src/test/java/io/crate/metadata/ColumnIdentTest.java` (modified, +16/-0)
+**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +15/-0)
 ```diff
-@@ -27,6 +27,7 @@
- import java.util.Arrays;
- import java.util.Collections;
- import java.util.List;
-+import java.util.Map;
- 
- import org.junit.Test;
- 
-@@ -192,4 +193,19 @@ public void test_extract_path_from_parent() {
-         assertThat(ooox.getRelativePath(oo)).containsExactly("ooo","ooox");
-         assertThat(ooox.getRelativePath(ooo)).containsExactly("ooox");
+@@ -1628,4 +1628,19 @@ public void test_setting_object_to_null_raises_error_if_object_has_not_null_cons
+         assertSQLError(() -> execute("update tbl set o = null"))
+             .hasMessageContaining("\"o['x']\" must not be null");
      }
 +
 +    @Test
-+    public void test_get_by_column_decodes_json_string_literals() throws Exception {
-+        Object result = ColumnIdent.get(Map.of("o", "{\"id\": 1}"), ColumnIdent.of("o", "id"));
-+        assertThat(result).isEqualTo(1);
-+    }
-+
-+    @Test
-+    public void test_get_by_column_raises_error_on_path_not_matching_value() throws Exception {
-+        ColumnIdent column = ColumnIdent.of("o", List.of("x", "z"));
-+        Map<?, ?> value = Map.of("o", Map.of("x", 10));
-+        assertThatThrownBy(() -> ColumnIdent.get(value, column))
-+            .isExactlyInstanceOf(IllegalArgumentException.class)
-+            .hasMessage("Cannot lookup z from o['x']['z'] in {o={x=10}} got 10 instead of map");
++    public void test_update_dynamic_object_adding_column_updates_all_rows() throws Exception {
++        execute("CREATE TABLE tbl (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC))");
++        execute("INSERT INTO tbl (id, o) VALUES (1, {x=1}), (2, {x=2}), (3, {x=3})");
++        execute("REFRESH TABLE tbl");
++        execute("UPDATE tbl SET o = {x=10, y=10}");
++        execute("REFRESH TABLE tbl");
++        execute("SELECT id, o FROM tbl ORDER BY id");
++        assertThat(response).hasRows(
++            "1| {x=10, y=10}",
++            "2| {x=10, y=10}",
++            "3| {x=10, y=10}"
++        );
 +    }
  }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20751** (2026-12-02): Convert DocIdAndVersion and DocIdAndSeqNo to records (@mfussenegger)
+- **PR #20750** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (backport #20748) (@mergify[bot])
+- **PR #20748** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (@mfussenegger)
 - **PR #20747** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (backport #20741) (@mergify[bot])
 - **PR #20745** (2026-12-01): Add parquet_metadata table function (@mfussenegger)
 - **PR #20744** (2026-12-01): Fix hash-join for outer joins with conditions on one side only (backport #20740) (@mergify[bot])
-- **PR #20743** (2026-12-01): Fix COPY FROM with nested primary key and JSON string literals in source (backport #20742) (@mergify[bot])
-- **PR #20742** (2026-12-01): Fix COPY FROM with nested primary key and JSON string literals in source (@mfussenegger)
-- **PR #20741** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (@bodowd)
 
 ---
 
@@ -1148,13 +788,13 @@ line-reading, or if there is an unexpected value it causes an error
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hash-join for outer joins with conditions on one side only
+## X. UPDATE statements not updating all rows if first update added column
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0dd88010`: hash-join for outer joins with conditions on one side only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c748def3`: UPDATE statements not updating all rows if first update added column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
@@ -1162,15 +802,9 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
-  ``Index out of bounds`` error, if the join condition contained an equality
-  condition between columns of relations which are both on the same side of the
-  join, e.g.::
-
-      SELECT t1.a
-      FROM t1
-      LEFT JOIN t2 ON t1.a = t2.a
-      LEFT JOIN t3 ON t2.a = t3.a AND t2.b = t1.a
+- Fixed an issue that caused ``UPDATE`` statements changing object columns and
+  adding a new subcolumn as part of the update to only affect the first row
+  instead of all matching rows.
 
 ```
 
@@ -1181,7 +815,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0dd88010` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c748def3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

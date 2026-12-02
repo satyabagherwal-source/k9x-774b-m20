@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:11:03.380Z",
+  "last_updated": "2026-12-02T12:22:29.098Z",
   "directives": [
     {
       "id": "CD-001",
@@ -94187,6 +94187,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-ACFFE6-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-IL8M",
+      "directive_title": "keep the recording lock out of git status",
+      "source_repo": "erkamyaman/rust-anything",
+      "source_commit": "440f8535",
+      "staged_file": "11_INBOX/candidate-directives/CD-IL8M-keep-the-recording-lock-out-of-git-status.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IZMX",
+      "directive_title": "UPDATE statements not updating all rows if first update added column",
+      "source_repo": "crate-crate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IZMX-update-statements-not-updating-all-rows-if-first-update-added-column.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IXNK",
+      "directive_title": "app): keep the recording lock out of git status",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IXNK-app-keep-the-recording-lock-out-of-git-status.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3DDF84",
+      "directive_title": "UPDATE statements not updating all rows if first update added column",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crate-crate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3DDF84-update-statements-not-updating-all-rows-.md",
       "staged_date": "2026-12-02"
     }
   ]

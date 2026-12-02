@@ -15391,3 +15391,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-39e6f80b` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-02T11:56:05.468Z |
 | `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-02T12:10:48.726Z |
 | `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `9c959a13` | Multi-dimensional audit evidence | 2026-12-02T12:10:51.881Z |
+| `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-02T12:22:06.526Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `440f8535` | Multi-dimensional audit evidence | 2026-12-02T12:22:10.012Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `8df6d56c` | Multi-dimensional audit evidence | 2026-12-02T12:22:21.520Z |

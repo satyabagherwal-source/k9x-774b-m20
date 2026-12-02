@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "f449913d",
+  "source_version": "440f8535",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T02:02:04.225Z",
+  "timestamp": "2026-12-02T12:22:10.439Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `f449913d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:02:04.225Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `440f8535`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T12:22:10.439Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/rust-anything` (Commit: `f449913d`)
+- **Target Repository**: `erkamyaman/rust-anything` (Commit: `440f8535`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:02:02.712Z  
+> **Harvest Timestamp**: 2026-12-02T12:22:08.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12085 stars
+- **Stars / Engagement**: 12914 stars
 
 ---
 
@@ -1930,11 +1930,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1093** (2026-11-30): **Python shadow misses wrong paths, Decimals and dates: its enc is an old copy of the driver's**
-  *Symptoms*: `shadow` writes its own copy of `enc` into the Python shadow module ([shadow.rs#L611-L651](https://github.com/erkamyaman/rust-anything/blob/main/src/shadow.rs#L611-L651)). The comment calls it the driver's, but the driver's `enc` ([harness_py.rs#L255](https://github.com/erkamyaman/rust-anything/blob/main/src/harness_py.rs#L255)) has moved on: it records paths, `Decimal`, `datetime`, `date`, `time`, `timedelta`, `Fraction`, `UUID`, `complex`, `range` and NumPy values by value (`standard_value`, [#L320](https://github.com/erkamyaman/rust-anything/blob/main/src/harness_py.rs#L320)), strings with lone surrogates as `$utf16` (`enc_str`, [#L311](https://github.com/erkamyaman/rust-anything/blob/main/src/harness_py.rs#L311)), and it encodes dict keys. The shadow's copy has none of that. Those types have no `__dict__`, so each becomes `{"$repr": "<type>"}` and any two values of the same type compare equal.  So a port that `diff` and `gate` reject passes in shadow mode with no mismatch.  ### Repro ```python # places.py import pathlib  def where(name: str) -> pathlib.Path:     return pathlib.Path("/srv") / name ``` Wrong port: `Ok(std::path::PathBuf::from("/tmp").join(name))`. On main (9fdcd3e): ``` $ rust-anything diff . 0/211 cases match - where("  padded  "): expected {"ok":{"$path":"/srv/  padded  "}}, got {"ok":{"$path":"/tmp/  padded  "}} $ rust-anything shadow . && cd shadow $ python3 -c "import places_shadow as s; print(s.where('a'), s.stats)" /srv/a {'calls': 1, 'mismatches': 0
+- **Issue #1120** (2026-12-02): **Drain: a reader blocked on a silent pipe never sees the stop flag**
+  *Symptoms*: `Drain` reads a child's stdout or stderr on a thread ([process.rs#L291-L320](https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/process.rs#L291-L320)). Since #1110, taking or dropping a `Drain` sets a stop flag, so a reader stops at its next read and releases the pipe. But if a descendant leaves the process group and keeps the pipe open **without writing**, the reader stays blocked inside `read()` and never sees the flag. In the MCP server each such call can leave one thread and one pipe behind for as long as that descendant lives.  Found by CodeRabbit on #1110.  ### What to do - Make the blocked read wake up on shutdown. On unix, for example: set the pipe non-blocking and `poll` it together with a self-pipe or eventfd that shutdown writes to. On Windows, `CancelIoEx` on the pipe handle, or read with overlapped I/O. - Keep complete capture on a normal end of stream, and a bounded return when a descendant escaped.  ### Done when - [ ] A test with a descendant that holds the pipe open and never writes shows the reader thread exiting soon after the `Drain` is dropped - [ ] `a_taken_drain_lets_go_of_a_stream_that_never_ends` and the app timeout tests still pass 
 
-- **Issue #1091** (2026-11-30): **bridge --name: a PyO3 crate named like one of its functions fails cargo test with E0659**
-  *Symptoms*: `#[pyfunction] fn slug` also defines a hidden module named `slug`, and the generated registration is `wrap_pyfunction!(slug, m)` ([codegen_py.rs#L467](https://github.com/erkamyaman/rust-anything/blob/main/src/codegen_py.rs#L467), [#L508](https://github.com/erkamyaman/rust-anything/blob/main/src/codegen_py.rs#L508)). When the crate's library is called `slug` too, rustdoc builds the doctests with `--extern slug=...` and the name is ambiguous. `cargo build` and `cargo test --lib` pass, so it first shows up as a failed `tests` check in `gate`.  The default name (`<unit>-rs`, library `<unit>_rs`) does not hit it. `bridge --name` equal to an export does, and so does a unit with a function called `<unit>_rs`.  ### Repro ```sh mkdir e0659 && cd e0659 printf 'def slug(s: str) -> str:\n    return s.lower()\n' > slug.py rust-anything bridge . slug.py --name slug cargo test --manifest-path rust/slug/Cargo.toml ``` ```    Doc-tests slug error[E0659]: `slug` is ambiguous    --> src/lib.rs:106:37     | 106 |     m.add_function(wrap_pyfunction!(slug, m)?)?;     |                                     ^^^^ ambiguous name     = note: `slug` could refer to a crate passed with `--extern` note: `slug` could also refer to the module defined here    --> src/lib.rs:84:1 ```  ### What to do - Emit `wrap_pyfunction!(crate::<name>, m)` at both registration sites, the way rustc suggests. - Check whether `m.add_class::<Name>()` ([#L607](https://github.com/erkamyaman/rust-anything/blob/main/src/codegen_py.r
+- **Issue #1119** (2026-12-01): **record --from-tests: concurrent captures of one crate share test-calls.raw.jsonl**
+  *Symptoms*: `record --from-tests` writes the captured calls to a fixed path, `<crate>/test-calls.raw.jsonl`, and removes it before starting ([from_tests.rs#L48-L49](https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/from_tests.rs#L49-L50)). Two captures of one crate at the same time (CLI and MCP, or two MCP calls) share that file: one can delete the other's calls, or both append into one file and each records the other's cases.  Found by CodeRabbit on #1110.  ### What to do - Make the raw path unique per run (pid + a sequence number), pass it through `RUST_ANYTHING_CAPTURE` as today (the JS and Python hooks already read it), and remove it after it is read. - Keep the `src/main.rs` and `src/mcp.rs` callers using the path of their own run.  ### Done when - [ ] Two concurrent captures of one crate each record only their own calls - [ ] No raw file is left behind after a capture 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1951,847 +1951,300 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43a0e130` (2026-11-30)
-**Commit Message**: fix(batch): check custom batch Index::run and rank against recording (#1086)
+### Incident Patch 1: `456a93d9` (2026-12-02)
+**Commit Message**: fix(app): keep the recording lock out of git status (#1176)
 
-* fix(batch): check custom batch Index::run and rank against recording
-
-* fix(batch): harden custom batch checks and address review feedback
-
-- Match known-diffs with kwargs/shown_args and handle ok<->error flips
-- Guard tests/rust_anything_batch.rs ownership via generated header and isolate JSON reports via temp dir
-- Align float tolerance with exact whole-number (<2^52) and -0.0 rules; use next_up/next_down for large rank bounds
-- Include fixed args in rank mismatches and redact BatchDiff.error
-- Keep per-item diff results on batch errors; wire batch failures into MCP verdict, go stage, library replay, gate cleanup, and selftest
-- Select serde_json recursion-limit helper based on crate unbounded_depth feature
-
-* fix(batch): address maintainer review on typed errors, crate lock, partial reports, and diagnostics
-
-* fix(batch): unwrap plain $object markers, track batch known-diffs, and polish diagnostics
-
-* fix(batch): tie known-diff errors to their text and keep undecodable cases from aborting a report
-
-- A known-diffs.jsonl entry that lists an error now accepts only that error (text, and class when
-  it 
-
-**File**: `CHANGELOG.md` (modified, +9/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -2,6 +2,15 @@
- 
- ## Unreleased
- 
-+- `diff`, `gate`, `enable`, `go` and `library replay` now check custom batch indexes
-+  (`port::<Fn>Index`) against the crate's recorded cases instead of testing only the per-item
-+  exports. When a crate defines a custom `<Fn>Index`, `rust-anything` groups the recorded cases by
-+  the fixed parameters, generates `tests/rust_anything_batch.rs` atomically under a per-crate lock
-+  (`.rust-anything/batch.lock`), and runs it with `cargo test` to verify `Index::run` (including
-+  typed recorded errors, Go sentinel errors and `known-diffs.jsonl`) and custom `rank` ordering.
-+  Valid reports from completed indexes are kept when another index aborts, handwritten tests at
-+  that path are preserved rather than overwritten, and execution errors report the check failure
-+  directly instead of pointing at `src/port.rs`.
- - A `{"$utf16": [...]}` list whose items are not all code units (70000, -1, `true`, a nested
-   value) stays a plain dict in a PyO3 port, as the Python driver already read it, instead of
-   raising `ValueError: invalid $utf16 code unit` on every case (#1090, #1099 by @ege-arhan).
+@@ -53,6 +53,8 @@
+   unit imports (`pytest-cov`, `setuptools`, `wheel`, `coverage`, `tox`, `ruff`... from a dev
+   `requirements.txt`): the crate table marks the tooling row with `tooling = true`, and such a
+   dependency is still listed. jmespath.py went from five dependency decisions to one (#1136).
++- `app record` keeps its lock under `rust/.app-record/`, ignored by Git. Recording a Node,
++  Python or Go app no longer creates a top-level `target/` folder in the original (#1165).
+ - `app record` on a lifted app rewrites `rust/app/tests/app_cases.rs` with the skips the new
+   recording needs: the list `app lift` chose stayed as it was, so cases recorded after the lift
+   that trycmd cannot check failed `cargo test` while `app replay` passed them (#1145).
 ```
 
-**File**: `docs/STATUS.md` (modified, +1/-1)
+**File**: `src/app.rs` (modified, +84/-1)
 ```diff
-@@ -51,7 +51,7 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
- | `record --from-tests` | Verified (TS/JS), Tested (Python) | vercel/ms's Jest suite. Calls whose arguments include a function, symbol, cycle, RegExp, Error, URL, ArrayBuffer, boxed primitive or `toJSON` object are left out, and the count of those is not reported |
- | `record --sandbox`, `app record --sandbox`, `fuzz --sandbox` | Tested (macOS) | `tests/sandbox.rs` on macOS 27.3 with sandbox-exec: a Python unit and a Python CLI that connect to a local port and write into their own folder do both without the flag and neither with it; a Python unit that writes into its own folder does so under `fuzz` and not under `fuzz --sandbox` (macOS 27.3); a Python server still answers on loopback, and a CLI's effect sinks were checked by hand. There is no memory limit on macOS (sandbox-exec does not enforce one), so a recorded case that allocates gigabytes is stopped only by the watchdog. The Linux path (bubblewrap, `--unshare-net`, read-only root, memory limit) is written but not run yet: the tests skip without a working `bwrap`, and on Linux `--http` and effects do not combine with the flag. Not on Windows |
- | Coverage of the original in `record` and `gate` | Verified (TS/JS) | Fuse.js: cases run 81% of the lines it imports; other languages do not measure it yet |
--| `--batch` | Verified (TS/JS only) | Fuse.js, vercel/ms, x18n search. Python and Ruby batches are fixtures only, and the Go and Java speedups first published were withdrawn (the Java original was faster under JMH). `diff` and `gate` check the single-call functions: the batch class and a hand-written `<Fn>Index` are not recorded or diffed, so a batch is checked by running the app, not by `diff`, `gate` or `bench` (`bench` times only the single-call exports and classes) |
-+| `--batch` | Verified (TS/JS only) | Fuse.js, vercel/ms, x18n search. Python and Ruby batches are fixtures only, and the Go and Java speedups first published were withdrawn (the Java original was faster under JMH). `diff`, `gate`, `enable`, `go` and `library replay` check a hand-written `<Fn>Index` (`run`, typed errors, `known-diffs.jsonl` and custom `rank`) against the recorded cases through a generated integration test (end-to-end tests in `tests/loop.rs` cover TS/JS; non-TS error-matching rules are unit-tested in `src/batch_check.rs`; not yet re-run on the real projects above). The generated `*Batch` wrapper class itself is still checked by running the app, and `bench` times only the single-call exports and classes |
- | wasm bridge (`--kind wasm`) | Verified | x18n search |
- | `shadow` | Verified (TS/JS only) | x18n's `packages/core`. It is offered for Python, C, Go, Ruby, Java and Kotlin on fixtures only: no real run |
- | `profile` | Tested | Child-process waits checked by hand on macOS arm64, 2026-11-23: a Node script running `execSync('sleep 0.2')` 10 times shows 99% of 2120 ms in `sleep` from `run.js:12`, and `go` stops with that advice; a Python script with five `subprocess.run(["sleep", "0.1"])` and one `os.system("sleep 0.1")` shows 83% of 787 ms with Xcode's Python 3.9, and 84% of 794 ms from a venv of it. `go` passes over a hot function whose own `child_pct` is 50% or more and stops when the run's is; hand-built profiles in `profile::tests` and `go::tests`. An async `spawn`/`exec` waits while the thread is idle and is not listed. Java: `tests/profile.rs` profiles a workload that starts a second JVM and fails unless that JVM's stdout holds only what it printed, as Gradle's JDK probe does (Windows 11, Temurin 21) |
-```
-
-**File**: `src/codegen.rs` (modified, +2/-2)
-```diff
-@@ -740,13 +740,13 @@ fn flatten_union(s: &Shape, types: &[LocalType], depth: usize, out: &mut Vec<Sha
-     }
- }
+@@ -2367,9 +2367,15 @@ thread_local! {
  
--fn mentions_json_value(source: &str) -> bool {
-+pub(crate) fn mentions_json_value(source: &str) -> bool {
-     source
-         .split(|c: char| !c.is_alphanumeric() && c != '_')
-         .any(|word| word == "serde_json" || word == "Value")
- }
- 
--fn uses_json_value(api: &PortApi, ty: &str) -> bool {
-+pub(crate) fn uses_json_value(api: &PortApi, ty: &str) -> bool {
-     api.uses_json_value || mentions_json_value(ty)
- }
- 
-```
-
-**File**: `src/codegen_go.rs` (modified, +4/-0)
-```diff
-@@ -151,6 +151,10 @@ pub fn package_name(m: &Manifest) -> String {
-         .unwrap_or_else(|| "port".into())
- }
- 
-+pub(crate) fn sentinel_errors_for(m: &Manifest) -> Vec<crate::lang::go::SentinelError> {
-+    crate::lang::go::sentinel_errors(&sentinel_sources(m))
-+}
-+
- /// The Go sources of the unit selected for the active Go build target (excludes other-OS/arch
- /// files such as `errors_windows.go` on Linux so generated sentinel references always compile).
- fn sentinel_sources(m: &Manifest) -> Vec<String> {
-```
-
-**File**: `src/enable.rs` (modified, +14/-0)
-```diff
-@@ -352,6 +352,20 @@ pub fn select_matching(
-     only: &[String],
- ) -> Result<(Vec<String>, Vec<String>)> {
-     let status = |name: &str| -> (bool, String) {
-+        let is_batched = manifest.batches.iter().any(|b| b.function == name);
-+        if let Some(batch) = outcome
-+            .batches
-+            .iter()
-+            .find(|b| !b.ok() && (b.function == name || (b.function == "*" && is_batched)))
-+        {
-+            return (
-+                false,
-+                format!(
-+                    "{name}: {}, kept in the original",
-+                    crate::batch_check::diff_line(batch)
-+                ),
-+            );
-+        }
-         if outcome.missing.iter().any(|m| m == name) {
-             return (
-                 false,
-```
-
-**File**: `src/gate.rs` (modified, +154/-2)
-```diff
-@@ -44,6 +44,39 @@ fn spawn_fix(err: &anyhow::Error) -> Option<String> {
-     })
- }
- 
-+/// The fix for a failed `batch` check, distinguishing execution errors from mismatches.
-+fn batch_fix(batches: &[crate::batch_check::BatchDiff], crate_dir: &Path) -> Option<String> {
-+    let failed: Vec<_> = batches.iter().filter(|b| !b.ok()).collect();
-+    if failed.is_empty() {
-+        return None;
-+    }
-+    let c = crate_dir.display();
-+    let has_error = failed.iter().any(|b| b.error.is_some());
-+    let has_mismatch = failed
-+        .iter()
-+        .any(|b| b.error.is_none() && (b.failed > 0 || b.rank_failed > 0));
-+    let has_collision = failed.iter().any(|b| {
-+        b.error
-+            .as_deref()
-+            .is_some_and(|e| e.contains("not generated by rust-anything"))
-+    });
-+    Some(match (has_error, has_mismatch) {
-+        (true, false) if has_collision => format!(
-+            "move or rename {c}/{} so custom batch index checks can run, then `rust-anything gate {c}` again",
-+            crate::batch_check::TEST_FILE
-+        ),
-+        (true, false) => {
-+            format!("resolve the batch check error above, then `rust-anything gate {c}` again")
-+        }
-+        (true, true) => format!(
-+            "resolve the batch check error above and run `rust-anything diff {c}` to see each batch index mismatch"
-+        ),
-+        (false, _) => format!(
-+            "rust-anything diff {c} to see each batch index mismatch; fix the `Index` in src/port.rs"
-+        ),
-+    })
-+}
-+
- /// The fix for a failed check, by its name.
- fn fix_for(check: &Check, crate_dir: &Path) -> Option<String> {
-     let c = crate_dir.display();
-@@ -87,6 +120,19 @@ fn fix_for(check: &Check, crate_dir: &Path) -> Option<String> {
-             "rust-anything diff {c} to see each mismatch; fix the port, or list an intended difference in {}",
-             crate::recording::KNOWN_DIFFS
-         ),
-+        "batch" if check.detail.contains("not generated by rust-anything") => format!(
-+            "move or rename {c}/{} so custom batch index checks can run, then `rust-anything gate {c}` again",
-+            crate::batch_check::TEST_FILE
-+        ),
-+        "batch"
-+            if check.detail.contains("failed to run:")
-+                || check.detail.contains("Batch check failed:") =>
-+        {
-+            format!("resolve the batch check error above, then `rust-anything gate {c}` again")
-+        }
-+        "batch" => format!(
-+            "rust-anything diff {c} to see each batch index mismatch; fix the `Index` in src/port.rs"
-+        ),
-         "known diffs" => format!(
-             "remove the entries that no longer happen from {c}/{}",
-             crate::recording::KNOWN_DIFFS
-@@ -1205,7 +1251,11 @@ pub fn test_counts(crate_dir: &Path) -> TestCounts {
-     let tests = crate_dir.join("tests");
-     let mut files = port_files(crate_dir);
-     if tests.is_dir() {
--        files.extend(walk_rs(&tests));
-+        files.extend(
-+            walk_rs(&tests)
-+                .into_iter()
-+                .filter(|p| !crate::batch_check::is_generated_test(crate_dir, p)),
+ impl AppRecordLock {
+     fn take(repo: &Path) -> Result<Self> {
+-        let lock_dir = repo.join("target").join("rust-anything");
++        // Keep one lock even when two recorders have different temporary directories.
++        let lock_dir = repo.join("rust/.app-record");
+         std::fs::create_dir_all(&lock_dir)
+             .with_context(|| format!("creating {}", lock_dir.display()))?;
++        ensure!(
++            std::fs::symlink_metadata(&lock_dir)?.is_dir(),
++            "{} must be a directory",
++            lock_dir.display()
 +        );
-     }
-     let mut n = [0usize; 4];
-     for file in files {
-@@ -1783,6 +1833,7 @@ fn recording_check(
- }
- 
- fn lifted_checks(crate_dir: &Path, app: &str) -> Result<GateOutcome> {
-+    crate::batch_check::cleanup_generated_test(crate_dir);
-     let mut checks = rust_checks(crate_dir, &crate::cache::target_for(crate_dir)?.dir);
-     checks.extend(lockfile_check(crate_dir));
-     checks.extend(advisories_check(crate_dir));
-@@ -1842,6 +1893,7 @@ fn run(crate_dir: &Path, node_args: &[String], opts: &GateOptions) -> Result<Gat
-         return lifted_checks(crate_dir, &app);
-     }
-     let manifest = Manifest::load(crate_dir)?;
-+    crate::batch_check::cleanup_generated_test(crate_dir);
-     let lockfile = lockfile_check(crate_dir);
-     let mut cases = None;
-     let mut notes = Vec::new();
-@@ -1924,6 +1976,17 @@ fn run(crate_dir: &Path, node_args: &[String], opts: &GateOptions) -> Result<Gat
-                     passed: d.failed == 0,
-                     detail: behavior_detail(d.passed, d.total, d.accepted),
-                 });
-+                if !d.batches.is_empty() {
-+                    let passed = d.batches.iter().all(crate::batch_check::BatchDiff::ok);
-+                    checks.push(Check {
-+                        fix: (!passed)
-+                            .then(|| batch_fix(&d.batches, crate_dir))
-+                            .flatten(),
-+                        name: "batch",
-+                        passed,
-+                        detail: crate::batch_check::gate_detail(&d.batches),
-+                    });
-+                }
-                 if let Some(c) = accepted_diffs_check(crate_dir, d.accepted, d.total, opts) {
-                     accepted_known = Some(
-                         opts.accept_known_diffs.unwrap_or(0).max(
-@@ -1939,7 +2002,10 @@ fn run(crate_dir: &Path, node_args: &[String], opts: &GateOptions) -> Resul
-```
-
-**File**: `src/go.rs` (modified, +323/-54)
-```diff
-@@ -567,31 +567,36 @@ pub fn go(opts: &Options) -> Result<Outcome> {
+         let path = lock_dir.join("app-record.lock");
+         if APP_RECORD_HELD.with(|held| held.borrow().iter().any(|p| p == &path)) {
+             return Ok(Self(None));
+@@ -2392,9 +2398,50 @@ impl AppRecordLock {
+                 Err(std::fs::TryLockError::Error(e)) => return Err(e.into()),
              }
          }
- 
--        let (cases, matched, problems) = check(&crate_dir, &mut steps)?;
--        if problems.is_empty() {
--            break (cases, matched);
-+        let checked = check(&crate_dir, &mut steps)?;
-+        if checked.problems.is_empty() {
-+            break (checked.cases, checked.matched);
-         }
--        if round >= rounds {
--            let stage = if matched < cases {
--                Stage::Mismatch
--            } else {
--                Stage::GateFailed
--            };
--            return Ok(outcome(
--                stage,
--                steps,
--                Some(cases),
--                Some(matched),
--                problems,
-+        if round >= rounds || checked.stop {
-+            let stage = checked
-+                .failed_stage
-+                .unwrap_or(if checked.matched < checked.cases {
-+                    Stage::Mismatch
-+                } else {
-+                    Stage::GateFailed
-+                });
-+            let next = checked.next.unwrap_or_else(|| {
-                 format!(
-                     "Fix the port ({}), then run the same `rust-anything go` again. The unit stays off.",
-                     task_path.display()
--                ),
-+                )
-+            });
-+            return Ok(outcome(
-+                stage,
-+                steps,
-+                Some(checked.cases),
-+                Some(checked.matched),
-+                checked.problems,
-+                next,
-             ));
-         }
-         prompt = format!(
-             "{task}\n\nYour last port does not pass yet. Fix it:\n\n{}\n",
--            problems.join("\n\n")
-+            checked.problems.join("\n\n")
-         );
-         need_port = true;
-     };
-@@ -703,17 +708,77 @@ pub fn slower_advice(pick: &Pick, speedup: f64) -> String {
++        Self::ignore_files(&lock_dir.join(".gitignore"))?;
+         APP_RECORD_HELD.with(|held| held.borrow_mut().push(path.clone()));
+         Ok(Self(Some((file, path))))
      }
- }
- 
-+struct CheckResult {
-+    cases: usize,
-+    matched: usize,
-+    problems: Vec<String>,
-+    failed_stage: Option<Stage>,
-+    next: Option<String>,
-+    stop: bool,
-+}
 +
-+fn diff_failure(diff: &crate::harness::DiffOutcome, crate_dir: &Path) -> Option<CheckResult> {
-+    let has_batch_failure = diff.batches.iter().any(|b| !b.ok());
-+    if diff.failed > 0 || has_batch_failure || !diff.missing.is_empty() || diff.total == 0 {
-+        let has_collision = diff.batches.iter().any(|b| {
-+            b.error
-+                .as_deref()
-+                .is_some_and(|e| e.contains("not generated by rust-anything"))
-+        });
-+        let batch_exec_error_only = diff.failed == 0
-+            && diff.missing.is_empty()
-+            && diff.total > 0
-+            && has_batch_failure
-+            && diff.batches.iter().all(|b| b.ok() || b.error.is_some());
-+        let (failed_stage, next, stop) = if has_collision {
-+            let advice = format!(
-+                "Move or rename `{}` so custom batch index checks can run, then run the same `rust-anything go` again. The unit stays off.",
-+                crate_dir.join(crate::batch_check::TEST_FILE).display()
-+            );
-+            (Some(Stage::GateFailed), Some(advice), true)
-+        } else if batch_exec_error_only {
-+            let advice = "Resolve the batch index check error above, then run the same `rust-anything go` again. The unit stays off.".into();
-+            (Some(Stage::GateFailed), Some(advice), false)
-+        } else {
-+            (Some(Stage::Mismatch), None, false)
-+        };
-+        return Some(CheckResult {
-+            cases: diff.total,
-+            matched: diff.passed,
-+            problems: vec![differences(diff)],
-+            failed_stage,
-+            next,
-+            stop,
-+        });
-+    }
-+    None
-+}
-+
- /// Build, diff and gate: the cases, how many match, and what still fails.
--fn check(crate_dir: &Path, steps: &mut Vec<String>) -> Result<(usize, usize, Vec<String>)> {
-+fn check(crate_dir: &Path, steps: &mut Vec<String>) -> Result<CheckResult> {
-     if !Manifest::load(crate_dir)?.batches.is_empty()
-         && let Err(e) = crate::bridge::refresh(crate_dir)
-     {
-         say(steps, "refresh failed".into());
--        return Ok((0, 0, vec![format!("`rust-anything refresh` fails:\n{e:#}")]));
-+        return Ok(CheckResult {
-+            cases: 0,
-+            matched: 0,
-+            problems: vec![format!("`rust-anything refresh` fails:\n{e:#}")],
-+            failed_stage: Some(Stage::GateFailed),
-+            next: None,
-+            stop: false,
-+        });
-     }
-     if let Err(e) = crate::harness::build(crate_dir) {
-         say(steps, "the build failed".into());
--        return Ok((0, 0, vec![format!("The build fails:\n{e:#}")]));
-+        return Ok(CheckResult {
-+            cases: 0,
-+            matched: 0,
-+            problems: vec![format!("The build fails:\n{e:#}")],
-+            failed_stage: Some(Stage::GateFailed),
-+            next: None,
-+            stop: false,
-+        });
-     }
-     let diff = crate::harness::diff(&crate
-```
-
-**File**: `src/harness.rs` (modified, +39/-0)
-```diff
-@@ -143,6 +143,9 @@ pub struct DiffOutcome {
-     /// The port version it ran on ([`crate::state::port_version`]).
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub port: Option<String>,
-+    /// Custom batch index checks (`port::<Fn>Index::run` and `rank`).
-+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-+    pub batches: Vec<crate::batch_check::BatchDiff>,
- }
- 
- /// Stamps a diff of the crate's own port and saves it as `.rust-anything/last-diff.json`, with
-@@ -156,6 +159,13 @@ fn keep_last(crate_dir: &Path, outcome: &mut DiffOutcome) {
-         if let Some(m) = saved["mismatches"].as_array_mut() {
-             m.truncate(SHOWN_MISMATCHES);
-         }
-+        if let Some(batches) = saved.get_mut("batches").and_then(Value::as_array_mut) {
-+            for b in batches {
-+                if let Some(m) = b.get_mut("mismatches").and_then(Value::as_array_mut) {
-+                    m.truncate(SHOWN_MISMATCHES);
-+                }
++    // The recording lock serializes repairs if a previous write stopped halfway.
++    fn ignore_files(path: &Path) -> Result<()> {
++        // replace_bytes stages the repair beside .gitignore using its process ID and sequence.
++        const RULES: &str =
++            "/.gitignore\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n";
++        match std::fs::File::create_new(path) {
++            Ok(mut file) => {
++                return file
++                    .write_all(RULES.as_bytes())
++                    .with_context(|| format!("writing {}", path.display()));
 +            }
++            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
++            Err(e) => return Err(e).with_context(|| format!("creating {}", path.display())),
 +        }
-         crate::state::save(crate_dir, crate::state::LAST_DIFF, &saved);
-     }
- }
-@@ -1610,6 +1620,9 @@ pub fn diff(opts: &DiffOptions) -> Result<DiffOutcome> {
-     }
-     let mut outcome = diff_full(opts)?;
-     outcome.mismatches.truncate(SHOWN_MISMATCHES);
-+    for b in &mut outcome.batches {
-+        b.mismatches.truncate(SHOWN_MISMATCHES);
-+    }
-     Ok(outcome)
- }
- 
-@@ -1621,6 +1634,32 @@ pub fn diff_full(opts: &DiffOptions) -> Result<DiffOutcome> {
-         "no recorded cases to compare; run `rust-anything record` first"
-     );
-     if opts.module.is_none() {
-+        outcome.batches = crate::batch_check::run_or_report(
-+            opts.crate_dir,
-+            opts.float_tolerance,
-+            opts.ignore_key_order,
++        ensure!(
++            std::fs::symlink_metadata(path)?.is_file(),
++            "{} must be a regular file",
++            path.display()
 +        );
-+        let batch_used: std::collections::HashSet<usize> = outcome
-+            .batches
-+            .iter()
-+            .flat_map(|b| b.used_known_diffs.iter().copied())
-+            .collect();
-+        if !batch_used.is_empty()
-+            && let Ok(known_entries) = crate::recording::known_diffs(opts.crate_dir)
-+        {
-+            for idx in batch_used {
-+                if let Some(e) = known_entries.get(idx) {
-+                    let needle = serde_json::json!({
-+                        "fn": e["fn"],
-+                        "args": e["args"],
-+                        "reason": e["reason"],
-+                    });
-+                    if let Some(pos) = outcome.stale_known.iter().position(|s| s == &needle) {
-+                        outcome.stale_known.remove(pos);
-+                    }
-+                }
++        let mut content = std::fs::read(path)?;
++        let original_len = content.len();
++        for rule in RULES.lines().map(str::as_bytes) {
++            if content
++                .split(|&b| b == b'\n')
++                .any(|line| line.strip_suffix(b"\r").unwrap_or(line) == rule)
++            {
++                continue;
 +            }
-+        }
-         outcome.trend = crate::recording::track(opts.crate_dir, outcome.passed, outcome.total);
-         keep_last(opts.crate_dir, &mut outcome);
-     }
-```
-
----
-
-### Incident Patch 2: `a72263ac` (2026-11-29)
-**Commit Message**: fix: harden sandbox isolation, codegen FFI safety, path checks, and gate scanning (#1063)
-
-* fix: harden sandbox isolation, codegen FFI safety, path checks, and gate scanning
-
-Addresses Critical and High findings from end-to-end repository audit:
-- Isolate sandboxed record/Swift driver I/O into per-attempt temp dirs, add startup timeouts and checked progress indexing, fix /usr/bin/env -u ordering and '=' program guard, canonicalize bwrap --chdir, sink HTTPS_PROXY, and cap HTTP effect bodies.
-- Escape TOML/Rust/XML/PowerShell/ADB-shell interpolations, enforce canonical repo/cases containment on file reads/removes/writes, harden copy_tree against symlinks, add proxy timeouts/size caps/header sanitization, and use atomic 0o600 temp files in setup.
-- Guard generated C/Go/Java/Python/PowerShell/C# FFI and wire code against NULL derefs, len > isize::MAX slices, concurrent batch UAF/double-free, JNI pending-exception UB, arbitrary Python module imports, cyclic containers, and i64/Obj wire bounds.
-- Fix anti-cheating gate filename-only filter and top-of-file #[cfg(test)] bypasses, analyzer path traversal/cycles/filters, CI permissions, SECURITY.md supported version, Swift test fixture isol
-
-**File**: `.github/workflows/ci.yml` (modified, +3/-0)
-```diff
-@@ -1,5 +1,8 @@
- name: CI
- 
-+permissions:
-+  contents: read
-+
- on:
-   push:
-     branches: [main]
-```
-
-**File**: `src/analyze.rs` (modified, +6/-6)
-```diff
-@@ -617,11 +617,11 @@ fn build(
-             .or_insert_with(|| crate::ts::tsconfig::PathAliases::nearest(root, dir))
-             .clone();
-         let candidates = aliases.candidates(spec);
--        if !candidates.is_empty() {
--            return candidates
--                .iter()
--                .find_map(|base| resolve_base(base, &file_index))
--                .map_or(Target::Unresolved, Target::File);
-+        if let Some(file) = candidates
-+            .iter()
-+            .find_map(|base| resolve_base(base, &file_index))
-+        {
-+            return Target::File(file);
-         }
-         if spec.starts_with('#')
-             || spec.starts_with('~')
-@@ -856,7 +856,7 @@ fn build(
-             && Lang::detect_optional(root).is_none()
-         {
-             warnings.push(format!(
--                "no source files of a supported language (TS/JS, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell) under {}",
-+                "no source files of a supported language (TS/JS, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell, Swift) under {}",
-                 root.display()
-             ));
-         }
-```
-
-**File**: `src/android_device.rs` (modified, +20/-7)
-```diff
-@@ -93,20 +93,24 @@ impl Device {
-         mode: &str,
-         args: &[&str],
-     ) -> Result<()> {
-+        let q = |s: &str| format!("'{}'", s.replace('\'', "'\\''"));
-         // The env assignment must come first: `CLASSPATH=x app_process -D... /system/bin ...`.
--        let mut parts = vec![format!("CLASSPATH={jar}"), "app_process".to_string()];
--        parts.push("-Dfile.encoding=UTF-8".to_string());
-+        let mut parts = vec![
-+            format!("CLASSPATH={}", q(jar)),
-+            "app_process".to_string(),
-+            "-Dfile.encoding=UTF-8".to_string(),
-+        ];
-         parts.extend(
-             properties
-                 .iter()
--                .map(|(key, value)| format!("-D{key}={value}")),
-+                .map(|(key, value)| q(&format!("-D{key}={value}"))),
-         );
-         parts.extend(
-             ["/system/bin", "rustanything.RustAnythingDriver", mode]
-                 .iter()
--                .map(|s| s.to_string()),
-+                .map(|s| q(s)),
-         );
--        parts.extend(args.iter().map(|s| s.to_string()));
-+        parts.extend(args.iter().map(|s| q(s)));
-         let script = format!("{} 2>&1; echo RA_EXIT=$?", parts.join(" "));
-         let out = adb(
-             Some(&self.serial),
-@@ -342,11 +346,20 @@ pub fn diff(
-         );
-     }
-     let device = Device::connect(device)?;
--    let abi = device.abi()?;
-+    let raw_abi = device.abi()?;
-+    let abi = crate::android::Abi::parse(&raw_abi)?.name();
-+    let lib_name = m.lib_name();
-+    anyhow::ensure!(
-+        !lib_name.is_empty()
-+            && lib_name
-+                .bytes()
-+                .all(|b| b.is_ascii_alphanumeric() || b == b'_'),
-+        "invalid library name `{lib_name}`"
-+    );
-     let base = jni_libs
-         .map(Path::to_path_buf)
-         .unwrap_or_else(|| crate_dir.join("jniLibs"));
--    let lib = base.join(&abi).join(format!("lib{}.so", m.lib_name()));
-+    let lib = base.join(abi).join(format!("lib{lib_name}.so"));
-     if !lib.is_file() {
-         bail!(
-             "no {} for the device ABI {abi}; run `rust-anything build {crate} --profile android --abi {abi}` first",
-```
-
-**File**: `src/app.rs` (modified, +37/-7)
-```diff
-@@ -1882,6 +1882,9 @@ pub(crate) fn drop_stale(outcome: &mut RecordOutcome, previous: &[String]) -> Re
-     let read = bases_read(&outcome.dir, &ours);
-     let mut stale = Vec::new();
-     for name in &ours {
-+        if name.is_empty() || *name == "." || *name == ".." || name.contains(['/', '\\', '\0']) {
-+            continue;
-+        }
-         if outcome.dir.join(format!("{name}.toml")).is_file() {
-             stale.push((*name).to_string());
-         }
-@@ -2836,12 +2839,31 @@ fn load_spec(dir: &Path, path: &Path) -> Result<Spec> {
-                 .collect();
-         }
-     }
--    let base = doc
-+    let base = if let Some(b) = doc
-         .get("fs")
-         .and_then(|f| f.get("base"))
-         .and_then(Item::as_str)
--        .map(|b| dir.join(b))
--        .unwrap_or_else(|| dir.join(format!("{name}.in")));
-+    {
-+        let joined = dir.join(b);
-+        let dir_canon = dir.canonical().unwrap_or_else(|_| dir.to_path_buf());
-+        if let Ok(base_canon) = joined.canonical() {
-+            ensure!(
-+                base_canon.starts_with(&dir_canon),
-+                "{}: `fs.base` `{b}` escapes the cases folder",
-+                path.display()
-+            );
-+            base_canon
-+        } else {
-+            ensure!(
-+                safe_relative(b),
-+                "{}: `fs.base` `{b}` must be a relative path inside the cases folder",
-+                path.display()
-+            );
-+            joined
-+        }
-+    } else {
-+        dir.join(format!("{name}.in"))
-+    };
-     if base.is_dir() {
-         case.files = read_files(&base);
-     }
-@@ -2850,10 +2872,18 @@ fn load_spec(dir: &Path, path: &Path) -> Result<Spec> {
-         .and_then(|f| f.get("remove"))
-         .and_then(Item::as_array)
-     {
--        case.remove = remove
--            .iter()
--            .filter_map(|v| v.as_str().map(PathBuf::from))
--            .collect();
-+        let mut paths = Vec::new();
-+        for item in remove {
-+            if let Some(s) = item.as_str() {
-+                ensure!(
-+                    safe_relative(s),
-+                    "{}: `fs.remove` `{s}` must be a relative path inside the case directory",
-+                    path.display()
-+                );
-+                paths.push(PathBuf::from(s));
++            if !content.is_empty() && !content.ends_with(b"\n") {
++                content.push(b'\n');
 +            }
++            content.extend_from_slice(rule);
++            content.push(b'\n');
 +        }
-+        case.remove = paths;
-     }
-     let status = match doc.get("status") {
-         None => Expect::Code(0),
-```
-
-**File**: `src/codegen_batch_native.rs` (modified, +42/-29)
-```diff
-@@ -424,10 +424,10 @@ unsafe fn batch_in<'a, T>(ptr: *const T, len: usize) -> &'a [T] {
- unsafe fn batch_strings(bytes: *const u8, bytes_len: usize, lens: *const usize, count: usize) -> Vec<String> {
-     // SAFETY: as documented above.
-     let (bytes, lens) = unsafe { (batch_in(bytes, bytes_len), batch_in(lens, count)) };
--    let mut at = 0;
-+    let mut at = 0usize;
-     lens.iter()
-         .map(|&n| {
--            let end = (at + n).min(bytes.len());
-+            let end = at.saturating_add(n).min(bytes.len());
-             let s = String::from_utf8_lossy(&bytes[at.min(end)..end]).into_owned();
-             at = end;
-             s
-@@ -537,11 +537,12 @@ pub fn go_rs(m: &Manifest, api: &PortApi) -> Result<String, String> {
-              // SAFETY: exported unmangled under a name only rust-anything defines.\n#[unsafe(no_mangle)]\n\
-              // SAFETY: callers uphold the contract under `# Safety`.\n\
-              pub unsafe extern \"C\" fn rust_anything_b_{name}_free(h: *mut {index}) {{\n    if !h.is_null() {{\n        \
--             // SAFETY: `h` was boxed by `_new` and is freed once.\n        drop(unsafe {{ Box::from_raw(h) }});\n    }}\n}}\n\n\
-+             // SAFETY: `h` was boxed by `_new` and is freed once.\n        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| drop(unsafe {{ Box::from_raw(h) }})));\n    }}\n}}\n\n\
-              /// `{name}` over every item: 0, or 1 with the error in `err`.\n///\n/// # Safety\n///\n/// Called by the generated Go wrapper with a live handle and valid pointers.\n\
-              // SAFETY: exported unmangled under a name only rust-anything defines.\n#[unsafe(no_mangle)]\n\
-              // SAFETY: callers uphold the contract under `# Safety`.\n\
--             pub unsafe extern \"C\" fn rust_anything_b_{name}_run(h: *const {index}{pre}, {outs}, err: *mut *mut c_char) -> i32 {{\n{convert}    \
-+             pub unsafe extern \"C\" fn rust_anything_b_{name}_run(h: *const {index}{pre}, {outs}, err: *mut *mut c_char) -> i32 {{\n    \
-+             if h.is_null() {{\n        // SAFETY: Go passes a valid `err`.\n        return unsafe {{ fail(err, \"{class} is closed\".into()) }};\n    }}\n{convert}    \
-              // SAFETY: Go keeps the batch alive during the call.\n    let index = unsafe {{ &*h }};\n    \
-              match run(|| index.run({args})) {{\n        Ok(values) => {{\n{write}\n            0\n        }}\n        \
-              // SAFETY: Go passes a valid `err`.\n        Err(message) => unsafe {{ fail(err, message) }},\n    }}\n}}\n",
-@@ -556,12 +557,14 @@ pub fn go_rs(m: &Manifest, api: &PortApi) -> Result<String, String> {
-                  /// Called by the generated Go wrapper with a live handle and valid pointers.\n\
-                  // SAFETY: exported unmangled under a name only rust-anything defines.\n#[unsafe(no_mangle)]\n\
-                  // SAFETY: callers uphold the contract under `# Safety`.\n\
--                 pub unsafe extern \"C\" fn rust_anything_b_{name}_rank(h: *const {index}{pre}, min: f64, order_out: *mut u32, cap: usize, n: *mut usize, err: *mut *mut c_char) -> i32 {{\n{convert}    \
-+                 pub unsafe extern \"C\" fn rust_anything_b_{name}_rank(h: *const {index}{pre}, min: f64, order_out: *mut u32, cap: usize, n: *mut usize, err: *mut *mut c_char) -> i32 {{\n    \
-+                 if h.is_null() {{\n        // SAFETY: Go passes a valid `err`.\n        return unsafe {{ fail(err, \"{class} is closed\".into()) }};\n    }}\n{convert}    \
-                  // SAFETY: Go keeps the batch alive during the call.\n    let index = unsafe {{ &*h }};\n    \
-                  match run(|| index.run({args})) {{\n        Ok(out) => {{\n            {rank}\n            \
-                  // SAFETY: Go passes `order_out` of `cap` values and a valid `n`.\n            unsafe {{\n                \
-                  batch_out(order_out, cap, &order);\n                *n = order.len().min(cap);\n            }}\n            0\n        }}\n        \
-                  // SAFETY: Go passes a valid `err`.\n        Err(message) => unsafe {{ fail(err, message) }},\n    }}\n}}\n",
-+                class = s.class,
-                 args = names.join(", "),
-             );
-             use_custom_rank(&mut out, from, s, &names);
-@@ -634,7 +637,8 @@ pub fn go_wrapper(m: &Manifest, api: &PortApi) -> Result<String, String> {
-         let result = &g.result;
-         let run_body = match g.result_c {
-             "string" => format!(
--                "\tvar errp *C.char\n\tvar res unsafe.Pointer\n\tvar total C.size_t\n\
-+                "\tb.mu.RLock()\n\tdefer b.mu.RUnlock()\n\tif b.h == nil {{\n\t\tpanic(\"rust-anything: {class} is closed\")\n\t}}\n\
-+                 \tvar errp *C.char\n\tvar res unsafe.Pointer\n\tvar total C.size_t\n\
-                  \tstatus := C.rust_anything_b_{name}_run(b.h{args}, &res, &total, &errp)\n\
-                  \truntime.KeepAlive(b)\n{fail}\
-                  \t// Rust writes the results s
-```
-
-**File**: `src/codegen_c.rs` (modified, +6/-6)
-```diff
-@@ -482,12 +482,12 @@ pub fn lib_rs(m: &Manifest, port: &str) -> String {
-                 r#"
-     /// A `const` byte pointer and its length as a slice; empty for `NULL` or a zero length.
-     pub(super) fn bytes<'a>(ptr: *const u8, len: usize) -> &'a [u8] {
--        if ptr.is_null() || len == 0 {
-+        if ptr.is_null() || len == 0 || len > isize::MAX as usize {
-             return &[];
-         }
- 
-         // SAFETY: the C API passes `len` readable bytes at `ptr` that stay valid for the call;
--        // NULL is handled above.
-+        // NULL and lengths above `isize::MAX` are handled above.
-         unsafe { std::slice::from_raw_parts(ptr, len) }
-     }
- "#,
-@@ -498,12 +498,12 @@ pub fn lib_rs(m: &Manifest, port: &str) -> String {
-                 r#"
-     /// A writable byte pointer and its size as a slice; empty for `NULL` or a zero size.
-     pub(super) fn bytes_mut<'a>(ptr: *mut u8, len: usize) -> &'a mut [u8] {
--        if ptr.is_null() || len == 0 {
-+        if ptr.is_null() || len == 0 || len > isize::MAX as usize {
-             return &mut [];
-         }
- 
-         // SAFETY: the C API passes `len` writable bytes at `ptr`, used by nothing else during the
--        // call; NULL is handled above.
-+        // call; NULL and lengths above `isize::MAX` are handled above.
-         unsafe { std::slice::from_raw_parts_mut(ptr, len) }
-     }
- "#,
-@@ -763,13 +763,13 @@ pub fn shadow_c(m: &Manifest) -> String {
-                     let len = c_len_of(f, i);
-                     let _ = writeln!(
-                         before,
--                        "    size_t len_{n} = {len};\n    unsigned char *copy_{n} = len_{n} ? malloc(len_{n}) : NULL;\n    \
-+                        "    size_t len_{n} = {len};\n    unsigned char *copy_{n} = ({n} && len_{n}) ? malloc(len_{n}) : NULL;\n    \
-                          if (copy_{n}) memcpy(copy_{n}, {n}, len_{n});",
-                         n = p.name
-                     );
-                     let _ = writeln!(
-                         after,
--                        "    if (copy_{n} && memcmp(copy_{n}, {n}, len_{n}) != 0) differ = 1;\n    free(copy_{n});",
-+                        "    if ({n} && copy_{n} && memcmp(copy_{n}, {n}, len_{n}) != 0) differ = 1;\n    free(copy_{n});",
-                         n = p.name
-                     );
-                     rust_args.push(format!("({})copy_{}", native(p), p.name));
-```
-
-**File**: `src/codegen_csharp.rs` (modified, +15/-6)
-```diff
-@@ -233,25 +233,34 @@ pub fn project(
-             let _ = writeln!(items, "    {tag}");
-         }
-     }
-+    let safe_nullable = match setting("Nullable", "disable").as_str() {
-+        s if s.eq_ignore_ascii_case("enable") => "enable",
-+        s if s.eq_ignore_ascii_case("warnings") => "warnings",
-+        s if s.eq_ignore_ascii_case("annotations") => "annotations",
-+        _ => "disable",
-+    };
-+    let safe_implicit = match setting("ImplicitUsings", "disable").as_str() {
-+        s if s.eq_ignore_ascii_case("enable") || s.eq_ignore_ascii_case("true") => "enable",
-+        _ => "disable",
-+    };
-+    let safe_framework = xml_escape(framework);
-     format!(
-         "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    \
-          <OutputType>Exe</OutputType>\n    \
--         <TargetFramework>{framework}</TargetFramework>\n    \
-+         <TargetFramework>{safe_framework}</TargetFramework>\n    \
-          <AssemblyName>RustAnythingDriver</AssemblyName>\n    \
-          <RootNamespace>RustAnything.Driver</RootNamespace>\n    \
-          <StartupObject>RustAnything.Driver.Program</StartupObject>\n    \
-          <EnableDefaultCompileItems>false</EnableDefaultCompileItems>\n    \
--         <Nullable>{nullable}</Nullable>\n    \
--         <ImplicitUsings>{implicit}</ImplicitUsings>\n    \
-+         <Nullable>{safe_nullable}</Nullable>\n    \
-+         <ImplicitUsings>{safe_implicit}</ImplicitUsings>\n    \
-          <LangVersion>latest</LangVersion>\n    \
-          <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n    \
-          <WarningLevel>0</WarningLevel>\n    \
-          <TreatWarningsAsErrors>false</TreatWarningsAsErrors>\n    \
-          <RollForward>Major</RollForward>\n    \
-          <SatelliteResourceLanguages>en</SatelliteResourceLanguages>\n  \
--         </PropertyGroup>\n  <ItemGroup>\n{items}    <Compile Include=\"Driver.cs\" />\n  </ItemGroup>\n</Project>\n",
--        nullable = setting("Nullable", "disable"),
--        implicit = setting("ImplicitUsings", "disable"),
-+         </PropertyGroup>\n  <ItemGroup>\n{items}    <Compile Include=\"Driver.cs\" />\n  </ItemGroup>\n</Project>\n"
-     )
++        if content.len() != original_len {
++            crate::setup::replace_bytes(path, &content)?;
++        }
++        Ok(())
++    }
  }
  
+ impl Drop for AppRecordLock {
+@@ -4201,6 +4248,42 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[test]
++    fn recording_lock_repairs_missing_ignore_rules_on_retry() {
++        let repo = temp_dir("record-lock-ignore").unwrap();
++        let ignore = repo.join("rust/.app-record/.gitignore");
++        let rules = b"/.gitignore\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n";
++        drop(AppRecordLock::take(&repo).unwrap());
++        assert_eq!(std::fs::read(&ignore).unwrap(), rules);
++        for (before, after) in [
++            (&b""[..], &rules[..]),
++            (b"/app-record.lock", b"/app-record.lock\n/.gitignore\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n"),
++            (
++                b"# mine\r\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\r\n/app-record.lock\r\n/.gitignore",
++                b"# mine\r\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\r\n/app-record.lock\r\n/.gitignore",
++            ),
++        ] {
++            std::fs::write(&ignore, before).unwrap();
++            drop(AppRecordLock::take(&repo).unwrap());
++            assert_eq!(std::fs::read(&ignore).unwrap(), after);
++        }
++        std::fs::remove_dir_all(repo).unwrap();
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn recording_lock_leaves_a_symlinked_ignore_file_alone() {
++        let repo = temp_dir("record-lock-symlink").unwrap();
++        let dir = repo.join("rust/.app-record");
++        std::fs::create_dir_all(&dir).unwrap();
++        let target = repo.join("custom");
++        std::fs::write(&target, "custom\n").unwrap();
++        std::os::unix::fs::symlink(&target, dir.join(".gitignore")).unwrap();
++        assert!(AppRecordLock::take(&repo).is_err());
++        assert_eq!(std::fs::read(&target).unwrap(), b"custom\n");
++        std::fs::remove_dir_all(repo).unwrap();
++    }
++
+     #[test]
+     fn a_snapshot_that_cannot_be_put_in_place_keeps_the_last_one() {
+         let dir = temp_dir("snapshot-commit").unwrap();
 ```
 
-**File**: `src/codegen_go.rs` (modified, +6/-3)
+**File**: `src/setup.rs` (modified, +6/-1)
 ```diff
-@@ -464,7 +464,7 @@ pub fn wrapper(m: &Manifest, api: &crate::codegen::PortApi) -> String {
-          #include <stdbool.h>\n#include <stdint.h>\n#include <stdlib.h>\n\
-          char *rust_anything_call(const char *name, const char *args);\n\
-          void rust_anything_free(char *ptr);\n{typed_c}*/\nimport \"C\"\n\n\
--         import (\n\t\"encoding/binary\"\n\t\"encoding/json\"\n\t\"errors\"\n{extra_imports}\t\"math\"\n\t\"runtime\"\n\t\"unsafe\"\n)\n\nvar _ = binary.LittleEndian\nvar _ = runtime.KeepAlive\n",
-+         import (\n\t\"encoding/binary\"\n\t\"encoding/json\"\n\t\"errors\"\n{extra_imports}\t\"math\"\n\t\"runtime\"\n\t\"sync\"\n\t\"unsafe\"\n)\n\nvar _ = binary.LittleEndian\nvar _ = runtime.KeepAlive\nvar _ sync.RWMutex\n",
-         pkg = package_name(m),
-         unit = m.unit,
-         typed_c = typed_prototypes(m, api),
-@@ -495,6 +495,9 @@ func rustAnythingCall(name string, args ...any) (json.RawMessage, error) {
- 	cArgs := C.CString(string(encoded))
- 	defer C.free(unsafe.Pointer(cArgs))
- 	answer := C.rust_anything_call(cName, cArgs)
-+	if answer == nil {
-+		panic("rust-anything: no answer from " + name)
-+	}
- 	defer C.rust_anything_free(answer)
- 	var a rustAnythingAnswer
- 	if err := json.Unmarshal([]byte(C.GoString(answer)), &a); err != nil {
-@@ -825,7 +828,7 @@ fn typed_go(e: &ExportedFn) -> String {
-             );
-             let _ = writeln!(
-                 body,
--                "\tif status == 2 {{\n\t\tbuf = make([]byte, int(n))\n\t\tstatus = {}\n\t}}",
-+                "\tfor status == 2 {{\n\t\tbuf = make([]byte, int(n))\n\t\tstatus = {}\n\t}}",
-                 call("buf")
-             );
-             fail(&mut body);
-@@ -1217,7 +1220,7 @@ fn wire_go(e: &ExportedFn, params: &[(String, Ty)], result: Option<&Ty>) -> Stri
-     let _ = writeln!(
-         body,
-         "\tvar cwStack [512]byte\n\tcwOut := cwStack[:]\n\tvar n C.size_t\n\tvar errp *C.char\n\tstatus := {}\n\
--         \tif status == 2 {{\n\t\tcwOut = make([]byte, int(n))\n\t\tstatus = {}\n\t}}",
-+         \tfor status == 2 {{\n\t\tcwOut = make([]byte, int(n))\n\t\tstatus = {}\n\t}}",
-         call("cwOut"),
-         call("cwOut")
-     );
+@@ -302,8 +302,13 @@ pub(crate) fn write(path: &Path, text: &str) -> Result<()> {
+ 
+ /// [`write`] for bytes that need not be text.
+ pub(crate) fn write_bytes(path: &Path, text: &[u8]) -> Result<()> {
++    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
++    replace_bytes(&path, text)
++}
++
++/// Atomically replace the directory entry without resolving a symlink at `path`.
++pub(crate) fn replace_bytes(path: &Path, text: &[u8]) -> Result<()> {
+     static NEXT_TMP: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+-    let path = &std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+     if let Some(dir) = path.parent() {
+         std::fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
+     }
+```
+
+**File**: `tests/app_fresh.rs` (modified, +94/-31)
+```diff
+@@ -6,7 +6,6 @@
+ mod common;
+ 
+ use std::path::{Path, PathBuf};
+-#[cfg(unix)]
+ use std::process::Command;
+ 
+ use rust_anything::app::{self, RecordOptions, ReplayOptions};
+@@ -271,6 +270,7 @@ fn concurrent_fresh_records_of_one_repo_succeed_and_leave_no_pending_folder() {
+     std::fs::write(
+         repo.join("tool.mjs"),
+         "import fs from 'node:fs';\n\
++         fs.appendFileSync(new URL('runs.txt', import.meta.url), process.ppid + '\\n');\n\
+          const text = fs.readFileSync('config.txt', 'utf8');\n\
+          setTimeout(() => {\n\
+            fs.writeFileSync('out.txt', text);\n\
+@@ -284,38 +284,101 @@ fn concurrent_fresh_records_of_one_repo_succeed_and_leave_no_pending_folder() {
+     )
+     .unwrap();
+ 
+-    let run_once = |r: PathBuf| {
+-        let inputs = r.join("inputs.jsonl");
+-        app::record(&RecordOptions {
+-            repo: &r,
+-            run: &["node".to_string(), "tool.mjs".to_string()],
+-            inputs: Some(&inputs),
+-            normalize: &[],
+-            name: Some("tool"),
+-            traps: false,
+-            timeout_secs: None,
+-            http: None,
+-            server_args: None,
+-            fresh: Some(&["fixtures/project/".to_string()]),
+-            pace_ms: None,
+-            port: None,
+-            float_tolerance: None,
+-            float_files: &[],
+-            effects: None,
+-            ready_secs: None,
+-            ready_request: None,
+-            sandbox: false,
+-        })
++    let start = |path: &Path, temp: &str| {
++        let temp = repo.join(temp);
++        std::fs::create_dir(&temp).unwrap();
++        common::cli()
++            .args(["app", "record"])
++            .arg(path)
++            .args([
++                "--no-traps",
++                "--fresh",
++                "fixtures/project/",
++                "--name",
++                "tool",
++                "--inputs",
++            ])
++            .arg(repo.join("inputs.jsonl"))
++            .args(["--json", "--", "node", "tool.mjs"])
++            .env("TMPDIR", &temp)
++            .env("TMP", &temp)
++            .env("TEMP", &temp)
++            .stdout(std::process::Stdio::piped())
++            .stderr(std::process::Stdio::piped())
++            .spawn()
++            .unwrap()
+     };
+ 
+-    let r1 = repo.clone();
+-    let r2 = repo.clone();
+-    let t1 = std::thread::spawn(move || run_once(r1));
+-    let t2 = std::thread::spawn(move || run_once(r2));
+-    let out1 = t1.join().unwrap().unwrap();
+-    let out2 = t2.join().unwrap().unwrap();
+-    assert_eq!(out1.cases, 1, "{out1:?}");
+-    assert_eq!(out2.cases, 1, "{out2:?}");
++    let lock_dir = repo.join("rust/.app-record");
++    std::fs::create_dir_all(&lock_dir).unwrap();
++    let ignore = lock_dir.join(".gitignore");
++    // A previous recorder stopped halfway through the second rule. Keep custom rules,
++    // including bytes which need not be UTF-8, and recognize an existing CRLF rule.
++    let partial = b"/cache-\xff\r\n/.gitignore\r\n/app-rec";
++    std::fs::write(&ignore, partial).unwrap();
++    std::fs::write(lock_dir.join(".gitignore.rust-anything.321.0.tmp"), partial).unwrap();
++    std::fs::write(
++        lock_dir.join(".gitignore.rust-anything.user.notes.tmp"),
++        "user notes",
++    )
++    .unwrap();
++    let first = start(&repo, "tmp1");
++    let second = start(&repo.join("fixtures/.."), "tmp2");
++    for child in [first, second] {
++        let output = child.wait_with_output().unwrap();
++        assert!(
++            output.status.success(),
++            "{}",
++            String::from_utf8_lossy(&output.stderr)
++        );
++        let outcome: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
++        assert_eq!(outcome["cases"], 1, "{outcome}");
++    }
++    let log = std::fs::read_to_string(repo.join("runs.txt")).unwrap();
++    let runs: Vec<_> = log.lines().collect();
++    assert_eq!(runs.len(), 4, "{runs:?}");
++    assert_eq!(runs[0], runs[1], "recordings overlapped: {runs:?}");
++    assert_eq!(runs[2], runs[3], "recordings overlapped: {runs:?}");
++    assert!(!repo.join("target").exists(), "record created target/");
++    assert_eq!(
++        std::fs::read(&ignore).unwrap(),
++        [
++            partial.as_slice(),
++            b"\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n"
++        ]
++        .concat()
++    );
++    if common::have("git") {
++        let git = |args: &[&str]| {
++            let out = Command::new("git")
++                .current_dir(&repo)
++                .args(args)
++                .output()
++                .unwrap();
++            assert!(
++                out.status.success(),
++                "{}",
++                String::from_utf8_lossy(&out.stderr)
++            );
++            String::from_utf8(out.stdout).unwrap()
++        };
++        git(&["init", "-q"]);
++        let visible = git(&[
++            "ls-files",
++            "--others",
++            "--exclude-per-directory=.gitignore",
++            "--",
++            "rust",
++       
 ```
 
 ---
 
-### Incident Patch 3: `4face545` (2026-11-30)
-**Commit Message**: fix(fuzz): put cases.jsonl back after an interrupted fuzz round (#1084)
-
-* Restore cases.jsonl after an interrupted fuzz round
-
-* Guard interrupted fuzz recovery writes
-
-Signed-off-by: jay23606 <[REDACTED_EMAIL]>
-
-* Fix fuzz test import formatting
-
-Signed-off-by: jay23606 <[REDACTED_EMAIL]>
-
-* Test interrupted fuzz recovery and child cleanup
-
-Signed-off-by: jay23606 <[REDACTED_EMAIL]>
-
-* test(fuzz): remove the temp repo after the Ctrl-C test, and a changelog entry
-
----------
-
-Signed-off-by: jay23606 <[REDACTED_EMAIL]>
-Co-authored-by: erKam <[REDACTED_EMAIL]>
+### Incident Patch 2: `440f8535` (2026-12-02)
+**Commit Message**: fix(cli): limit --lang in profile/go help and use caller name in errors (#1216)
 
 **File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
@@ -2799,349 +2252,272 @@ Co-authored-by: erKam <[REDACTED_EMAIL]>
  
  ## Unreleased
  
-+- An interrupted `fuzz` round (Ctrl-C, a killed process) no longer leaves its cases in
-+  `cases.jsonl`: the next `record`, `diff`, `fuzz` or `gate` puts the recording back and says so
-+  (#1053, #1084 by @jay23606).
- - Swift `UInt` and `UInt64` parameters and results are bridged as `u64` instead of refused, so
-   values above `Int64.max` keep their range in the port (#1085 by @XiaoBinGan, part of #1045).
- - `fuzz --sandbox` (and `sandbox` in the MCP `fuzz` tool) runs the original in every round as
++- `profile --help` and `go --help` list only the languages they run (`ts`, `python`, `go`, `java`,
++  `ruby`) for `--lang`, not all eleven. `--lang php` and the other five still stop with the profiler
++  to use instead, and `go` names itself in that message, not `profile` (#1216 by @bala-zx).
+ - The MCP `prompts/list` description of `port_unit`'s `language` argument now names every
+   language file the skill ships (Swift was missing), and `prompts/get` with a misspelled prompt
+   name says so and lists the two prompts, instead of reporting a missing `path` argument first
 ```
 
-**File**: `docs/pitfalls.md` (modified, +6/-0)
+**File**: `src/go.rs` (modified, +1/-1)
 ```diff
-@@ -164,6 +164,12 @@ a front door with `cargo`.
- on every POST, so the second recording run started from the first one's writes. Record servers
- that write files with `--fresh <path>`, and `--pace` when they do work after answering.
+@@ -387,7 +387,7 @@ pub fn go(opts: &Options) -> Result<Outcome> {
+     let lang = opts.lang.unwrap_or_else(|| Lang::detect(&root));
+     let mut steps = Vec::new();
  
-+**Ctrl-C during `fuzz` left the recording holding one round's cases.** `fuzz` writes each round's
-+fresh cases over `cases.jsonl` and puts the recording back in a `Drop`, which a SIGINT or SIGTERM
-+skips. A copy of the recording and its two lists now sits in `.rust-anything/fuzz-restore/` for the
-+run; `recording::verify`, `diff`, `record`, `fuzz` and `held-out` put it back first and say so. A
-+new file a round writes goes in `round_files` (and the copy), or an interrupted run leaves it.
-+
- **Mail cases timed out on macOS CI.** Python's `smtplib` looks up the machine's full host name
- for its greeting, and on GitHub's macOS runners that lookup outlasted the 30-second case limit.
- Test apps that send mail pass `local_hostname="localhost"`; an app under test that hangs the same
+-    let report = crate::profile::profile(&root, opts.command, Some(lang))?;
++    let report = crate::profile::profile_for("go", &root, opts.command, Some(lang))?;
+     let pick = pick(&report, opts.function)?;
+     say(
+         &mut steps,
 ```
 
-**File**: `src/fuzz.rs` (modified, +167/-10)
+**File**: `src/main.rs` (modified, +6/-4)
 ```diff
-@@ -71,6 +71,10 @@ fn is_zero(n: &usize) -> bool {
+@@ -327,8 +327,9 @@ enum Cmd {
+         /// Print the machine-readable report as JSON.
+         #[arg(long)]
+         json: bool,
+-        /// Source language; detected from the repository when omitted.
+-        #[arg(long, value_enum)]
++        /// Source language: ts, python, go, java or ruby; detected from the repository when
++        /// omitted. Any other language stops with the profiler to use instead.
++        #[arg(long, value_enum, hide_possible_values = true)]
+         lang: Option<rust_anything::lang::Lang>,
+         /// The workload, after `--`.
+         #[arg(last = true, required = true)]
+@@ -351,8 +352,9 @@ enum Cmd {
+         /// Port this function instead of the profile's pick.
+         #[arg(long)]
+         function: Option<String>,
+-        /// Source language; detected from the repository when omitted.
+-        #[arg(long, value_enum)]
++        /// Source language: ts, python, go, java or ruby; detected from the repository when
++        /// omitted. Any other language stops with the profiler to use instead.
++        #[arg(long, value_enum, hide_possible_values = true)]
+         lang: Option<rust_anything::lang::Lang>,
+         /// Generated cases per function, on top of the calls the workload makes.
+         #[arg(long, default_value_t = 200)]
+```
+
+**File**: `src/profile.rs` (modified, +17/-8)
+```diff
+@@ -356,12 +356,21 @@ struct Acc {
+ type Key = (String, String, u32);
  
- const SHOWN: usize = 20;
- 
-+/// The copy of the round's files, under `.rust-anything/`, and the list of which were present.
-+const RESTORE_DIR: &str = "fuzz-restore";
-+const RESTORE_LIST: &str = "present.txt";
+ pub fn profile(root: &Path, command: &[String], lang: Option<Lang>) -> Result<Report> {
++    profile_for("profile", root, command, lang)
++}
 +
- /// Puts `cases.jsonl` and the timed-out list back as they were, also on an error.
- struct Restore(Vec<(PathBuf, Option<Vec<u8>>)>);
- 
-@@ -96,6 +100,104 @@ impl Drop for Restore {
++pub fn profile_for(
++    caller: &str,
++    root: &Path,
++    command: &[String],
++    lang: Option<Lang>,
++) -> Result<Report> {
+     if command.is_empty() {
+         bail!(
+-            "give the workload to run after `--`, e.g. `rust-anything profile . -- node bench.mjs`"
++            "give the workload to run after `--`, e.g. `rust-anything {caller} . -- node bench.mjs`"
+         );
      }
+-    let root = crate::walk::resolve_workload_root(root, "profile")?;
++    let root = crate::walk::resolve_workload_root(root, caller)?;
+     let lang = lang.unwrap_or_else(|| Lang::detect(&root));
+     let work = work_dir()?;
+     let no_waits = |(functions, total_ms)| (functions, 0.0, total_ms);
+@@ -371,31 +380,31 @@ pub fn profile(root: &Path, command: &[String], lang: Option<Lang>) -> Result<Re
+         Lang::Go => no_waits(go(&root, command, work.path())?),
+         Lang::Java => no_waits(java(&root, command, work.path())?),
+         Lang::Kotlin => bail!(
+-            "`profile` does not run Kotlin workloads yet; use JFR (`jfr print --stack-depth 256`) \
++            "`{caller}` does not run Kotlin workloads yet; use JFR (`jfr print --stack-depth 256`) \
+              and port the hot loops it shows"
+         ),
+         Lang::Ruby => no_waits(ruby(&root, command, work.path())?),
+         Lang::C => bail!(
+-            "`profile` runs TS/JS, Python, Go, Java and Ruby workloads; for C, use `perf record -g` \
++            "`{caller}` runs TS/JS, Python, Go, Java and Ruby workloads; for C, use `perf record -g` \
+              and port the hot loops it shows"
+         ),
+         Lang::Php => bail!(
+-            "`profile` does not run PHP workloads yet; use SPX or Xdebug's profiler and port the \
++            "`{caller}` does not run PHP workloads yet; use SPX or Xdebug's profiler and port the \
+              hot loops it shows"
+         ),
+         Lang::Csharp => bail!(
+-            "`profile` does not run C# workloads yet; use `dotnet-trace` or your IDE's profiler and \
++            "`{caller}` does not run C# workloads yet; use `dotnet-trace` or your IDE's profiler and \
+              port the hot loops it shows"
+         ),
+         Lang::Powershell => bail!(
+-            "`profile` does not run PowerShell workloads yet. Time one `pwsh` start first \
++            "`{caller}` does not run PowerShell workloads yet. Time one `pwsh` start first \
+              (`Measure-Command {{ pwsh -NoProfile -c 1 }}`): when a tool starts a shell per \
+              command, start-up is the slow part and no port fixes it; keep one shell open. For a \
+              script whose own logic is slow, time its functions with `Measure-Command` and port \
+              those"
+         ),
+         Lang::Swift => bail!(
+-            "`profile` does not run Swift workloads yet; use Instruments' Time Profiler (or \
++            "`{caller}` does not run Swift workloads yet; use Instruments' Time Profiler (or \
+              `perf record -g` on Linux) and port the hot functions it shows"
+         ),
+     };
+```
+
+**File**: `tests/profile.rs` (modified, +67/-0)
+```diff
+@@ -328,3 +328,70 @@ public class Main {
+             )
+         });
  }
- 
-+/// The files a round writes into and puts back: the recording and the two lists the drivers write.
-+fn round_files(crate_dir: &Path) -> Vec<PathBuf> {
-+    let work = crate_dir.join(WORK_DIR);
-+    vec![
-+        crate_dir.join(CASES),
-+        work.join(harness::TIMED_OUT),
-+        work.join(harness::DROPPED),
-+    ]
-+}
 +
-+fn restore_dir(crate_dir: &Path) -> PathBuf {
-+    crate_dir.join(WORK_DIR).join(RESTORE_DIR)
-+}
-+
-+/// A copy of the files a round writes, kept in `.rust-anything/fuzz-restore/` while `fuzz` and
-+/// `held-out` run. `Restore` puts them back when the run returns, but a run that is killed
-+/// (SIGINT, SIGTERM, a CI timeout) runs no `Drop`: the copy stays, and the next command that
-+/// reads the recording puts it back ([`put_back_locked`]). The list of present files is written
-+/// last, so a copy without one was still being made and the recording was never touched.
-+struct RestorePoint(PathBuf);
-+
-+impl RestorePoint {
-+    fn save(crate_dir: &Path) -> Result<Self> {
-+        let dir = restore_dir(crate_dir);
-+        let _ = std::fs::remove_dir_all(&dir);
-+        std::fs::create_dir_all(&dir)?;
-+        let mut present = Vec::new();
-+        for path in round_files(crate_dir) {
-+            if path.is_file() {
-+                let name = file_name(&path);
-+                std::fs::copy(&path, dir.join(&name))?;
-+                present.push(name);
-+            }
-+        }
-+        let list_tmp = dir.join(format!("{RESTORE_LIST}.tmp"));
-+        std::fs::write(&list_tmp, present.join("\n"))?;
-+        std::fs::rename(list_tmp, dir.join(RESTORE_LIST))?;
-+        Ok(Self(dir))
-+    }
-+}
-+
-+impl Drop for RestorePoint {
-+    fn drop(&mut self) {
-+        let _ = std::fs::remove_dir_all(&self.0);
-+    }
-+}
-+
-+fn file_name(path: &Path) -> String {
-+    path.file_name()
-+        .unwrap_or_default()
-+        .to_string_lossy()
-+        .into_owned()
-+}
-+
-+/// Puts the files of an interrupted round back from its copy, and says so. Caller holds the
-+/// recording lock.
-+fn put_back_locked(crate_dir: &Path) -> Result<Option<String>> {
-+    let dir = restore_dir(crate_dir);
-+    if !dir.exists() {
-+        return Ok(None);
-+    }
-+    let Ok(list) = std::fs::read_to_string(dir.join(RESTORE_LIST)) else {
-+        // The copy was still being made, so the recording was not touched yet.
-+        std::fs::remove_dir_all(&dir)?;
-+        return Ok(None);
-+    };
-+    for path in round_files(crate_dir) {
-+        let name = file_name(&path);
-+        if list.lines().any(|l| l == name) {
-+            std::fs::copy(dir.join(&name), &path)?;
-+        } else {
-+            match std::fs::remove_file(&path) {
-+                Ok(()) => {}
-+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-+                Err(e) => return Err(e.into()),
-+            }
-+        }
-+    }
-+    std::fs::remove_dir_all(&dir)?;
-+    Ok(Some(format!(
-+        "restored {CASES} and its lists from the copy an interrupted `fuzz` or `held-out` left in {}",
-+        dir.display()
-+    )))
-+}
-+
-+/// Puts back what an interrupted `fuzz` or `held-out` left in the recording. Does nothing while
-+/// a run holds the recording lock (a live run is not interrupted). Called by every command that
-+/// reads the recording before it reads it.
-+pub fn recover_interrupted(crate_dir: &Path) -> Result<Option<String>> {
-+    if !restore_dir(crate_dir).exists() {
-+        return Ok(None);
-+    }
-+    let Some(_lock) = RecordingLock::try_take(crate_dir)? else {
-+        return Ok(None);
-+    };
-+    put_back_locked(crate_dir)
-+}
-+
- /// Removes the driver's scratch files (the inputs it was given, what it recorded so far, the
- /// diff it wrote) when dropped, also on an error, so inputs the recording does not hold are not
- /// left in `.rust-anything/`. Each run writes them again, and nothing reads them in between.
-@@ -146,6 +248,22 @@ impl RecordingLock {
-         file.lock()?;
-         Ok(Self(file))
-     }
-+
-+    /// [`RecordingLock::take`] without waiting: `None` when another run holds the lock.
-+    fn try_take(crate_dir: &Path) -> Result<Option<Self>> {
-+        let work = crate_dir.join(WORK_DIR);
-+        std::fs::create_dir_all(&work)?;
-+        let file = std::fs::OpenOptions::new()
-+            .create(true)
-+            .truncate(false)
-+            .write(true)
-+            .open(work.join("recording.lock"))?;
-+        match file.try_lock() {
-+            Ok(()) => Ok(Some(Self(file))),
-+            Err(std::fs::TryLockError::WouldBlock) => Ok(None),
-+            Err(st
-```
-
-**File**: `src/harness.rs` (modified, +8/-0)
-```diff
-@@ -577,6 +577,11 @@ fn refuse_recorded_secrets(cases_path: &Path) -> Result<()> {
- pub fn record(opts: &RecordOptions) -> Result<RecordOutcome> {
-     check_count(opts)?;
-     let crate_dir = std::path::absolute(opts.crate_dir)?;
-+    // Before recording: a copy left by an interrupted `fuzz` must not be put back over the new
-+    // recording later.
-+    if let Some(msg) = crate::fuzz::recover_interrupted(&crate_dir)? {
-+        eprintln!("{msg}");
-+    }
-     let opts = &RecordOptions {
-         crate_dir: &crate_dir,
-         ..*opts
-@@ -1600,6 +1605,9 @@ fn ignores_key_order(opts: &DiffOptions) -> bool {
- const SHOWN_MISMATCHES: usize = 20;
- 
- pub fn diff(opts: &DiffOptions) -> Result<DiffOutcome> {
-+    if let Some(msg) = crate::fuzz::recover_interrupted(&std::path::absolute(opts.crate_dir)?)? {
-+        eprintln!("{msg}");
-+    }
-     let mut outcome = diff_full(opts)?;
-     outcome.mismatches.truncate(SHOWN_MISMATCHES);
-     Ok(outcome)
-```
-
-**File**: `src/recording.rs` (modified, +12/-0)
-```diff
-@@ -414,6 +414,18 @@ fn legacy_marked(crate_dir: &Path) -> bool {
- /// `cases.jsonl` at all; the caller reports "no recorded cases" itself.
- pub fn verify(crate_dir: &Path, m: &Manifest, opts: VerifyOptions) -> Verification {
-     let mut v = Verification::default();
-+    // A `fuzz` or `held-out` run that was killed left its fresh cases in `cases.jsonl`; put the
-+    // recording back before it is read.
-+    match crate::fuzz::recover_interrupted(crate_dir) {
-+        Ok(Some(msg)) => eprintln!("{msg}"),
-+        Ok(None) => {}
-+        Err(e) => {
-+            v.problems.push(format!(
-+                "the recording could not be restored from the copy an interrupted `fuzz` left: {e:#}"
-+            ));
-+            return v;
-+        }
-+    }
-     let text = match std::fs::read_to_string(crate_dir.join(crate::harness::CASES)) {
-         Ok(text) => text,
-         // A recording that was made and whose cases are gone is not "nothing recorded": deleting
-```
-
-**File**: `tests/fuzz.rs` (modified, +102/-0)
-```diff
-@@ -5,6 +5,8 @@ mod common;
- 
- use std::path::{Path, PathBuf};
- use std::process::Command;
-+#[cfg(unix)]
-+use std::process::{Child, ExitStatus};
- 
- use rust_anything::bridge::{self, Kind};
- use rust_anything::harness::{self, DiffOptions, RecordOptions};
-@@ -58,6 +60,45 @@ fn record(dir: &Path, count: usize) -> harness::RecordOutcome {
-     .unwrap()
- }
- 
-+#[cfg(unix)]
-+struct ChildGuard(Option<Child>);
-+
-+#[cfg(unix)]
-+impl ChildGuard {
-+    fn child(&mut self) -> &mut Child {
-+        self.0.as_mut().unwrap()
-+    }
-+
-+    fn wait(mut self) -> std::io::Result<ExitStatus> {
-+        let status = self.child().wait();
-+        if status.is_ok() {
-+            drop(self.0.take());
-+        }
-+        status
-+    }
-+}
-+
-+#[cfg(unix)]
-+impl Drop for ChildGuard {
-+    fn drop(&mut self) {
-+        if let Some(mut child) = self.0.take() {
-+            let _ = child.kill();
-+            let _ = child.wait();
-+        }
-+    }
-+}
-+
-+#[cfg(unix)]
 +#[test]
-+fn child_guard_kills_and_reaps_child_on_drop() {
-+    let child = Command::new("sleep").arg("30").spawn().unwrap();
-+    let pid = child.id().to_string();
-+    drop(ChildGuard(Some(child)));
-+
-+    let status = Command::new("kill").args(["-0", &pid]).status().unwrap();
-+    assert!(!status.success(), "child process {pid} survived guard drop");
++fn profile_and_go_help_only_list_the_five_profiled_languages() {
++    let bin = env!("CARGO_BIN_EXE_rust-anything");
++    for sub in ["profile", "go"] {
++        let out = std::process::Command::new(bin)
++            .args([sub, "--help"])
++            .output()
++            .unwrap();
++        assert!(out.status.success(), "{sub} --help failed");
++        let stdout = String::from_utf8_lossy(&out.stdout);
++        for lang in ["ts", "python", "go", "java", "ruby"] {
++            assert!(
++                stdout.contains(lang),
++                "{sub} --help missing `{lang}`:\n{stdout}"
++            );
++        }
++        for lang in ["csharp", "php", "kotlin", "powershell", "swift"] {
++            assert!(
++                !stdout.contains(lang),
++                "{sub} --help should not list `{lang}`:\n{stdout}"
++            );
++        }
++    }
 +}
 +
- fn diff(dir: &Path) -> harness::DiffOutcome {
-     harness::diff(&DiffOptions {
-         crate_dir: dir,
-@@ -659,3 +700,64 @@ fn record_and_fuzz_vary_a_date_inside_a_base64url_json_argument() {
-     );
-     std::fs::remove_dir_all(&repo).unwrap();
- }
-+
-+/// Ctrl-C (SIGINT) in the middle of a round: no `Drop` runs, so the round's fresh cases stay in
-+/// `cases.jsonl` unless the next command puts the recording back.
-+#[cfg(unix)]
 +#[test]
-+fn ctrl_c_during_fuzz_leaves_the_recording_as_it_was() {
-+    use std::time::{Duration, Instant};
++fn go_names_itself_when_the_language_is_not_profiled() {
++    let tmp = TempDir::new("go-unsupported-swift");
++    std::fs::write(
++        tmp.path().join("Package.swift"),
++        "// swift-tools-version:5.9\n",
++    )
++    .unwrap();
++    std::fs::write(tmp.path().join("main.swift"), "print(1)\n").unwrap();
 +
-+    if !common::have("node") {
-+        return;
-+    }
-+    let (repo, dir) = bridged(
-+        "fuzzint",
-+        "calc.ts",
-+        "export function sum3(a: number, b: number, c: number): number {\n  return a + b + c\n}\n",
-+        "pub fn sum3(a: f64, b: f64, c: f64) -> Result<f64, String> {\n    Ok(a + b + c)\n}\n",
-+    );
-+    record(&dir, 2);
-+    harness::build(&dir).unwrap();
-+    let before = std::fs::read(dir.join(harness::CASES)).unwrap();
-+
-+    let mut child = ChildGuard(Some(
-+        Command::new(CLI)
-+            .args(["fuzz", "--time", "600", "--cases", "100", "--seed", "7"])
-+            .arg(&dir)
-+            .stdout(std::process::Stdio::null())
-+            .stderr(std::process::Stdio::null())
-+            .spawn()
-+            .unwrap(),
-+    ));
-+    let started = Instant::now();
-+    // Wait until a round has written its fresh cases over the recording.
-+    while std::fs::read(dir.join(harness::CASES)).unwrap() == before {
-+        assert!(
-+            child.child().try_wait().unwrap().is_none(),
-+            "fuzz ended before a round wrote its cases"
-+        );
-+        assert!(
-+            started.elapsed() < Duration::from_secs(240),
-+            "no round wrote its cases"
-+        );
-+        std::thread::sleep(Duration::from_millis(20));
-+    }
-+    let status = Command::new("kill")
-+        .args(["-INT", &child.child().id().to_string()])
-+        .status()
++    let out = std::process::Command::new(env!("CARGO_BIN_EXE_rust-anything"))
++        .args(["go", "--root"])
++        .arg(tmp.path())
++        .args(["--", "swift", "main.swift"])
++        .output()
 +        .unwrap();
-+    assert!(status.success());
-+    child.wait().unwrap();
-+
-+    // The next command that reads the recording puts it back, and says so.
-+    let out = Command::new(CLI).arg("diff").arg(&dir).output().unwrap();
++    assert!(!out.status.success());
 +    let stderr = String::from_utf8_lossy(&out.stderr);
-+    assert_eq!(
-+        std::fs::read(dir.join(harness::CASES)).unwrap(),
-+        before,
-+        "cases.jsonl was not put back after an interrupted fuzz round: {stderr}"
++    assert!(
++        stderr.contains("`go` does not run Swift workloads yet"),
++        "{stderr}"
 +    );
-+    assert!(stderr.contains("restored"), "{stderr}");
-+    std::fs::remove_dir_all(&repo).unwrap();
++    assert!(!stderr.contains("`profile` does not run"), "{stderr}");
 +}
++
++#[test]
++fn profile_lang_php_still_names_the_profiler_to_use() {
++    let tmp = TempDir::new("profile-lang-php");
++    let out = Command::new(env!("CARGO_BIN_EXE_rust-anything"))
++        .arg("profile")
++        .arg(tmp.path())
++        .args(["--lang", "php", "--", "php", "x.php"])
++        .output()
++        .unwrap();
++    assert!(!out.status.success());
++    let stderr = String::from_utf8_lossy(&out.stderr);
++    assert!(
++        stderr.contains("`profile` does not run PHP workloads yet; use SPX"),
++        "{stderr}"
++    );
++}
+```
+
+---
+
+### Incident Patch 3: `7a48b30c` (2026-12-02)
+**Commit Message**: fix(mcp): answer initialize with a supported protocolVersion (#1215)
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -2,6 +2,10 @@
+ 
+ ## Unreleased
+ 
++- The MCP server's `initialize` answers with the client's `protocolVersion` only when it speaks
++  it (`2025-06-18`, `2025-03-26` or `2024-11-05`), and with `2025-06-18` otherwise. Before, it
++  echoed any string, so a client asking for `1999-01-01` or a newer revision was told the server
++  spoke it (#1215 by @brixtonpham).
+ - `rust-anything obligations <repo>` lists what the original offers (exports, commands, flags,
+   routes, environment variables, error paths) and the places it could not enumerate, and writes
+   `rust/OBLIGATIONS.json` with `--write`. `--evidence` links each item to the recorded cases that
+```
+
+**File**: `src/mcp.rs` (modified, +23/-1)
+```diff
+@@ -24,6 +24,7 @@ use serde_json::{Value, json};
+ use crate::{analyze, app, bridge, front_door, gate, harness, lift, obligations, shadow};
+ 
+ const PROTOCOL_VERSION: &str = "2025-06-18";
++const SUPPORTED_PROTOCOL_VERSIONS: &[&str] = &[PROTOCOL_VERSION, "2025-03-26", "2024-11-05"];
+ 
+ pub fn serve() -> Result<()> {
+     serve_io(std::io::stdin().lock(), std::io::stdout())
+@@ -342,7 +343,10 @@ pub fn handle(request: &Value) -> Option<Value> {
+     let id = id?;
+     let result = match method {
+         "initialize" => json!({
+-            "protocolVersion": request["params"]["protocolVersion"].as_str().unwrap_or(PROTOCOL_VERSION),
++            "protocolVersion": request["params"]["protocolVersion"]
++                .as_str()
++                .filter(|v| SUPPORTED_PROTOCOL_VERSIONS.contains(v))
++                .unwrap_or(PROTOCOL_VERSION),
+             "capabilities": {
+                 "tools": {},
+                 "prompts": {},
+@@ -2494,6 +2498,24 @@ mod tests {
+         assert_eq!(unknown["error"]["code"], -32601);
+     }
+ 
++    #[test]
++    fn initialize_negotiates_protocol_version() {
++        let init = |params: Value| {
++            handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": params }))
++                .unwrap()["result"]["protocolVersion"]
++                .clone()
++        };
++        for version in ["2025-06-18", "2025-03-26", "2024-11-05"] {
++            assert_eq!(init(json!({ "protocolVersion": version })), version);
++        }
++        assert_eq!(
++            init(json!({ "protocolVersion": "1999-01-01" })),
++            PROTOCOL_VERSION
++        );
++        assert_eq!(init(json!({})), PROTOCOL_VERSION);
++        assert_eq!(init(json!({ "protocolVersion": 42 })), PROTOCOL_VERSION);
++    }
++
+     #[test]
+     fn tools_carry_annotations() {
+         let list = handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" })).unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1111** (closed): Add Starwish to the README sponsors (@c-nemo-y)
-- **PR #1103** (2026-11-30): feat(go): bridge fixed-size array parameters and results like slices (@Harsh28-raj)
-- **PR #1102** (2026-11-30): fix(codegen): make the $object marker escaper linear in nesting depth (@orshih6)
-- **PR #1101** (2026-11-30): fix(shadow): build Python shadow enc from DRIVER_PY (@m3lonxd)
-- **PR #1100** (2026-11-30): fix(java): follow a call into another unit's helper for the state it reads (@XiaoBinGan)
-- **PR #1099** (2026-11-30): fix(pyconv): keep a non-code-unit $utf16 list a plain dict (@ege-arhan)
+- **PR #1216** (2026-12-02): fix(cli): limit --lang in profile/go help and use caller name in errors (@bala-zx)
+- **PR #1215** (2026-12-02): fix(mcp): answer initialize with a supported protocolVersion (@brixtonpham)
+- **PR #1214** (2026-12-02): mcp prompts: list every language file, report an unknown prompt name first (@qwist1233-cpu)
+- **PR #1212** (2026-12-02): fix(app): skip from cargo test only the cases a line-spanning normalizer folded across lines (@og-orca)
+- **PR #1191** (2026-12-02): fix(gate): count a known-diffs entry the held-out draws use as used (@erkamyaman)
+- **PR #1190** (2026-12-02): fix(known-diffs): accept every Python int beyond i64 with one entry (@og-orca)
 
 ---
 
@@ -3161,13 +2537,13 @@ Co-authored-by: erKam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. batch): check custom batch Index::run and rank against recording
+## X. app): keep the recording lock out of git status
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43a0e130`: batch): check custom batch Index::run and rank against recording. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `456a93d9`: app): keep the recording lock out of git status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3175,15 +2551,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `diff`, `gate`, `enable`, `go` and `library replay` now check custom batch indexes
-  (`port::<Fn>Index`) against the crate's recorded cases instead of testing only the per-item
-  exports. When a crate defines a custom `<Fn>Index`, `rust-anything` groups the recorded cases by
-  the fixed parameters, generates `tests/rust_anything_batch.rs` atomically under a per-crate lock
-  (`.rust-anything/batch.lock`), and runs it with `cargo test` to verify `Index::run` (including
-  typed recorded errors, Go sentinel errors and `known-diffs.jsonl`) and custom `rank` ordering.
-  Valid reports from completed indexes are kept when another index aborts, handwritten tests at
-  that path are preserved rather than overwritten, and execution errors report the check failure
-  directly instead of pointing at `src/port.rs`.
+- `app record` keeps its lock under `rust/.app-record/`, ignored by Git. Recording a Node,
+  Python or Go app no longer creates a top-level `target/` folder in the original (#1165).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3193,7 +2562,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43a0e130` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `456a93d9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

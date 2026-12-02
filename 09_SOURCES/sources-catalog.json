@@ -1745,8 +1745,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
     "sourceVersion": "hf-tencent-hy-memory-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "d996b1dd317a1835963d353d12766f2b4365870ff9aaf14d171dc6a959b6c160",
-    "lastHarvestedAt": "2026-12-01T02:21:21.589Z",
+    "contentHash": "9701cab93c3cb03530dbb6df74a0e5d1c672da9d8de42703272d79c346ffcc2d",
+    "lastHarvestedAt": "2026-12-02T12:22:06.526Z",
     "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b"
   },
   "addy0-com-free-open-technical-seo-crawler": {
@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "c5ab2bca",
+    "sourceVersion": "8df6d56c",
     "license": "Apache-2.0",
-    "contentHash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
-    "lastHarvestedAt": "2026-12-01T16:08:12.620Z",
+    "contentHash": "05ccc04153387657dacec9d42da4f02b50b99a623a9d77c62f106acbaf61fe07",
+    "lastHarvestedAt": "2026-12-02T12:22:21.520Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "f449913d",
+    "sourceVersion": "440f8535",
     "license": "Apache-2.0",
-    "contentHash": "ae121b3b94f2df60787b7eef15519b8f378ec52ac6729389e0a723f8b2a0df9f",
-    "lastHarvestedAt": "2026-12-01T02:02:03.967Z",
+    "contentHash": "760c974d1a8e09ee3c4007179d342379ff704d9452d13b7c61c2e6d09dc75ce6",
+    "lastHarvestedAt": "2026-12-02T12:22:10.012Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

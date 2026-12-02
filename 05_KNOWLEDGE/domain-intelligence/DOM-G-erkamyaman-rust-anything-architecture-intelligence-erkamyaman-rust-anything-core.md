@@ -4,24 +4,24 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "7f35f4d7",
-  "license": "MIT",
-  "timestamp": "2026-11-25T13:49:22.172Z",
+  "source_version": "440f8535",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-02T12:22:10.438Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `7f35f4d7`).  
-> **License**: MIT | **Timestamp**: `2026-11-25T13:49:22.172Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `440f8535`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T12:22:10.438Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman/rust-anything:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T13:49:20.289Z  
+> **Harvest Timestamp**: 2026-12-02T12:22:08.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `erkamyaman/rust-anything`
-- **Description**: Rewrite your whole app in Rust, one piece at a time, checked against the original's recorded behavior at every step. CLIs, HTTP servers and libraries in TypeScript, Python, C, Go, Ruby and Java.
+- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9461 stars
+- **Stars / Engagement**: 12914 stars
 
 ---
 
@@ -1933,13 +1933,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #503** (2026-11-25): **gate and go print "1 lines" and "1 hot functions"**
-  *Symptoms*: #261 fixed the plural in `analyze`'s plan with the `count(n, word)` helper in `src/report.rs:284`. Two more messages still hard-code the plural:  - `src/gate.rs:190`, the `size` check: `"{rust} lines of Rust for {source} lines of {}"` - `src/go.rs:124`: `"none of the {} hot functions is exported by a portable unit"`  ## Repro  ```sh mkdir -p /tmp/ra-demo/src && cd /tmp/ra-demo echo '{"name":"demo","version":"1.0.0"}' > package.json echo 'export function add(a: number, b: number): number { return a + b; }' > src/add.ts ```  ```sh rust-anything bridge . src/add.ts --kind napi # port add in rust/add-rs/src/port.rs (return Ok(a + b)), then: rust-anything record rust/add-rs && rust-anything gate rust/add-rs | grep size # pass  size       4 lines of Rust for 1 lines of TypeScript/JavaScript (4.0x) ```  **Expected:** `4 lines of Rust for 1 line of TypeScript/JavaScript (4.0x)`.  ## Done when  - [ ] Both messages say `1 line` / `1 hot function` for one and the plural otherwise (reuse `count`, or move it somewhere both modules can call) - [ ] A test asserts the `size` detail for a one-line source  ## How to check  ```sh cargo test cargo run -- gate /tmp/ra-demo/rust/add-rs | grep size ``` 
+- **Issue #1120** (2026-12-02): **Drain: a reader blocked on a silent pipe never sees the stop flag**
+  *Symptoms*: `Drain` reads a child's stdout or stderr on a thread ([process.rs#L291-L320](https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/process.rs#L291-L320)). Since #1110, taking or dropping a `Drain` sets a stop flag, so a reader stops at its next read and releases the pipe. But if a descendant leaves the process group and keeps the pipe open **without writing**, the reader stays blocked inside `read()` and never sees the flag. In the MCP server each such call can leave one thread and one pipe behind for as long as that descendant lives.  Found by CodeRabbit on #1110.  ### What to do - Make the blocked read wake up on shutdown. On unix, for example: set the pipe non-blocking and `poll` it together with a self-pipe or eventfd that shutdown writes to. On Windows, `CancelIoEx` on the pipe handle, or read with overlapped I/O. - Keep complete capture on a normal end of stream, and a bounded return when a descendant escaped.  ### Done when - [ ] A test with a descendant that holds the pipe open and never writes shows the reader thread exiting soon after the `Drain` is dropped - [ ] `a_taken_drain_lets_go_of_a_stream_that_never_ends` and the app timeout tests still pass 
 
-- **Issue #502** (2026-11-25): **package --version accepts any text, including empty and spaces**
-  *Symptoms*: `package --name` is checked against npm's rules (`validate_npm_name`, `src/package.rs:320`), but `--version` is copied as is (`src/package.rs:195-197`). An empty or malformed version goes into the generated package and only fails later at `npm publish` or the PyPI upload.  ## Repro  ```sh mkdir -p /tmp/ra-demo/src && cd /tmp/ra-demo echo '{"name":"demo","version":"1.0.0"}' > package.json echo 'export function add(a: number, b: number): number { return a + b; }' > src/add.ts ```  ```sh rust-anything bridge . src/add.ts --kind napi rust-anything package rust/add-rs --dry-run --version bogus # Would write 12 add-rs@bogus in .../rust/add-rs/package: rust-anything package rust/add-rs --dry-run --version '' # Would write 12 add-rs@ in .../rust/add-rs/package: rust-anything package rust/add-rs --dry-run --version ' 1.0.0' # Would write 12 add-rs@ 1.0.0 in .../rust/add-rs/package: ```  **Expected:** an error before anything is written, e.g. ``error: `bogus` is not a valid package version (MAJOR.MINOR.PATCH, e.g. 1.2.0); pass --version``.  ## Done when  - [ ] `--version` is refused when empty, when it has whitespace, or when it is not `MAJOR.MINOR.PATCH` with an optional `-prerelease` (npm's semver; also valid for PyPI) - [ ] The check also runs in `--dry-run`, and the MCP `package` tool gets it for free (same `src/package.rs` path) - [ ] Unit tests next to the `validate_npm_name` tests: `1.2.3` and `1.2.3-beta.1` pass; `''`, `bogus`, `1.0`, `' 1.0.0'` fail  ## How to check  ```sh car
-  **Post-Mortem & Fix Analysis**:
-  > I will take this one. I will validate --version in the package command so empty, whitespace-only and malformed values are rejected with a clear message, and add a test for each case.
+- **Issue #1119** (2026-12-01): **record --from-tests: concurrent captures of one crate share test-calls.raw.jsonl**
+  *Symptoms*: `record --from-tests` writes the captured calls to a fixed path, `<crate>/test-calls.raw.jsonl`, and removes it before starting ([from_tests.rs#L48-L49](https://github.com/erkamyaman/rust-anything/blob/4ab0d5b1/src/from_tests.rs#L49-L50)). Two captures of one crate at the same time (CLI and MCP, or two MCP calls) share that file: one can delete the other's calls, or both append into one file and each records the other's cases.  Found by CodeRabbit on #1110.  ### What to do - Make the raw path unique per run (pid + a sequence number), pass it through `RUST_ANYTHING_CAPTURE` as today (the JS and Python hooks already read it), and remove it after it is read. - Keep the `src/main.rs` and `src/mcp.rs` callers using the path of their own run.  ### Done when - [ ] Two concurrent captures of one crate each record only their own calls - [ ] No raw file is left behind after a capture 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1956,604 +1954,573 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `652f322a` (2026-11-25)
-**Commit Message**: fix(app): reject zero timeout in app record and replay (#514)
+### Incident Patch 1: `456a93d9` (2026-12-02)
+**Commit Message**: fix(app): keep the recording lock out of git status (#1176)
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `app record --timeout 0` and `app replay --timeout 0` (and MCP `app_record` / `app_replay` with
-+  `timeout: 0`) are refused before anything runs, instead of killing every run at once; a saved
-+  `timeout_secs` of 0 is refused too, with a hint to pass `--timeout` (#497, #514 by @aloneangel45).
- - `app record --ready-timeout SECS` (and MCP `app_record`'s `ready_timeout`) sets how long a server
-   start waits for its port instead of a fixed 60 seconds. It is saved with the cases and used by
-   replay and the front door; 0 restores the default (#332, #478 by @XiaoBinGan).
+@@ -53,6 +53,8 @@
+   unit imports (`pytest-cov`, `setuptools`, `wheel`, `coverage`, `tox`, `ruff`... from a dev
+   `requirements.txt`): the crate table marks the tooling row with `tooling = true`, and such a
+   dependency is still listed. jmespath.py went from five dependency decisions to one (#1136).
++- `app record` keeps its lock under `rust/.app-record/`, ignored by Git. Recording a Node,
++  Python or Go app no longer creates a top-level `target/` folder in the original (#1165).
+ - `app record` on a lifted app rewrites `rust/app/tests/app_cases.rs` with the skips the new
+   recording needs: the list `app lift` chose stayed as it was, so cases recorded after the lift
+   that trycmd cannot check failed `cargo test` while `app replay` passed them (#1145).
 ```
 
-**File**: `src/app.rs` (modified, +102/-5)
+**File**: `src/app.rs` (modified, +84/-1)
 ```diff
-@@ -121,6 +121,14 @@ pub(crate) fn default_timeout() -> u64 {
-     30
- }
+@@ -2367,9 +2367,15 @@ thread_local! {
  
-+pub(crate) fn check_timeout(timeout_secs: Option<u64>) -> Result<()> {
-+    ensure!(
-+        timeout_secs != Some(0),
-+        "--timeout must be at least 1 second"
-+    );
-+    Ok(())
-+}
-+
- impl Config {
-     pub fn load(repo: &Path) -> Result<Option<Config>> {
-         let path = cases_dir(repo).join(CONFIG_FILE);
-@@ -1923,6 +1931,7 @@ pub(crate) fn reserve_case_name(
- }
- 
- pub fn record(opts: &RecordOptions) -> Result<RecordOutcome> {
-+    check_timeout(opts.timeout_secs)?;
-     let repo = opts
-         .repo
-         .canonical()
-@@ -1963,6 +1972,14 @@ pub fn record(opts: &RecordOptions) -> Result<RecordOutcome> {
-         .map(str::to_string)
-         .or_else(|| existing.as_ref().map(|c| c.name.clone()));
-     let names = app_names(&repo, &run, explicit.as_deref());
-+    let timeout_secs = opts
-+        .timeout_secs
-+        .or(existing.as_ref().map(|c| c.timeout_secs))
-+        .unwrap_or_else(default_timeout);
-+    ensure!(
-+        timeout_secs >= 1,
-+        "--timeout must be at least 1 second (saved timeout_secs in {CONFIG_FILE} is 0; pass --timeout 1 or higher)"
-+    );
-     let mut config = Config {
-         schema: SCHEMA.to_string(),
-         name: explicit
-@@ -1971,10 +1988,7 @@ pub fn record(opts: &RecordOptions) -> Result<RecordOutcome> {
-         run,
-         normalize,
-         normalizers,
--        timeout_secs: opts
--            .timeout_secs
--            .or(existing.as_ref().map(|c| c.timeout_secs))
--            .unwrap_or_else(default_timeout),
-+        timeout_secs,
-         http: crate::http::merge_config(existing.as_ref().and_then(|c| c.http.clone()), opts),
-         float_tolerance: match opts.float_tolerance {
-             Some(t) => (crate::tolerance::check(t)? > 0.0).then_some(t),
-@@ -2642,6 +2656,7 @@ pub(crate) fn recorded_args(repo: &Path) -> Result<Vec<(Vec<String>, bool)>> {
- }
- 
- pub fn replay(opts: &ReplayOptions) -> Result<ReplayOutcome> {
-+    check_timeout(opts.timeout_secs)?;
-     let repo = opts
-         .repo
-         .canonical()
-@@ -2685,7 +2700,12 @@ pub fn replay(opts: &ReplayOptions) -> Result<ReplayOutcome> {
-         recorded: Vec::new(),
-     });
-     let norm = Normalizers::new(&config)?;
--    let timeout = Duration::from_secs(opts.timeout_secs.unwrap_or(config.timeout_secs));
-+    let timeout_secs = opts.timeout_secs.unwrap_or(config.timeout_secs);
-+    ensure!(
-+        timeout_secs >= 1,
-+        "--timeout must be at least 1 second (saved timeout_secs in {CONFIG_FILE} is 0; pass --timeout 1 or higher)"
-+    );
-+    let timeout = Duration::from_secs(timeout_secs);
-     if config.http.is_some() {
-         return crate::http::replay(
-             &repo, &config, &norm, &command, opts.port, opts.case, timeout,
-@@ -3310,4 +3330,81 @@ mod tests {
-         );
-         assert_eq!(shell_split(r"echo one\\two").unwrap(), ["echo", r"one\two"]);
-     }
-+
-+    #[test]
-+    fn record_and_replay_reject_zero_timeout_and_leave_cases_untouched() {
-+        let repo = temp_dir("zero-timeout").unwrap();
-+        let dir = cases_dir(&repo);
-+        std::fs::create_dir_all(&dir).unwrap();
-+        let sentinel_cfg = format!(
-+            r#"{{"schema":"{SCHEMA}","name":"app","run":["echo","ok"],"timeout_secs":30,"recorded":["no-args"]}}"#
+ impl AppRecordLock {
+     fn take(repo: &Path) -> Result<Self> {
+-        let lock_dir = repo.join("target").join("rust-anything");
++        // Keep one lock even when two recorders have different temporary directories.
++        let lock_dir = repo.join("rust/.app-record");
+         std::fs::create_dir_all(&lock_dir)
+             .with_context(|| format!("creating {}", lock_dir.display()))?;
++        ensure!(
++            std::fs::symlink_metadata(&lock_dir)?.is_dir(),
++            "{} must be a directory",
++            lock_dir.display()
 +        );
-+        let cfg_path = dir.join(CONFIG_FILE);
-+        let case_path = dir.join("no-args.toml");
-+        std::fs::write(&cfg_path, &sentinel_cfg).unwrap();
-+        std::fs::write(&case_path, "stdout = \"ok\\n\"\n").unwrap();
-+
-+        let rec_err = record(&RecordOptions {
-+            repo: &repo,
-+            run: &["definitely-not-run".to_string()],
-+            inputs: None,
-+            normalize: &[],
-+            name: None,
-+            traps: false,
-+            timeout_secs: Some(0),
-+            http: false,
-+            server_args: &[],
-+            fresh: &[],
-+            pace_ms: None,
-+            port: None,
-+            float_tolerance: None,
-+            float_files: &[],
-+            effects: None,
-+            ready_secs: None,
-+        })
-+        .unwrap_err();
-+        let rec_msg = format!("{rec_err:#}");
-+        assert!(
-+            rec_msg.contains("--timeout") && rec_msg.contains("1 second"),
-+            "{rec_msg}"
-+        );
-+
-+        let rep_err = replay(&ReplayOptions {
-+            repo: &repo,
-+            build: None,
-+            timeout_secs: Some(0),
-+            port: None,
-+            case: None,
-+        })
-+        .unwrap_err();
-+        let rep_msg = format!("{rep_err:#}");
-+        assert!(
-+            rep_msg.contains("--timeout") && rep_msg.contains("1 second"),
-+            "{rep_msg}"
-+        );
-+
-+        assert_eq!(std::fs::read_to_string(&cfg_path).unwrap(), sentinel_cfg);
-+        assert_eq!(
-+            std::fs::read_to_string(&case_path).unwrap(),
-+            "stdout = \"ok\\n\"\n"
-+        );
-+
-+        let zero_cfg = sentinel_cfg.replace(r#""timeout_secs":30"#, r#""timeout_se
-```
-
-**File**: `src/mcp.rs` (modified, +38/-2)
-```diff
-@@ -686,6 +686,18 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-             })
-             .unwrap_or_default()
-     };
-+    let opt_timeout = || -> Result<Option<u64>> {
-+        match args.get("timeout") {
-+            None | Some(Value::Null) => Ok(None),
-+            Some(v) => {
-+                let secs = v
-+                    .as_u64()
-+                    .ok_or_else(|| anyhow::anyhow!("--timeout must be at least 1 second"))?;
-+                app::check_timeout(Some(secs))?;
-+                Ok(Some(secs))
-+            }
-+        }
-+    };
-     Ok(match name {
-         "analyze" => {
-             let root = path("root")?;
-@@ -1020,6 +1032,7 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-         )?)?,
-         "app_record" => {
-             let repo = path("repo")?;
-+            let timeout_secs = opt_timeout()?;
-             let inputs = opt_path("inputs");
-             let effect_response = match args.get("effect_response") {
-                 None | Some(Value::Null) => Vec::new(),
-@@ -1048,7 +1061,7 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-                 normalize: &strings("normalize"),
-                 name: args["name"].as_str(),
-                 traps: args["traps"].as_bool().unwrap_or(true),
--                timeout_secs: args["timeout"].as_u64(),
-+                timeout_secs,
-                 http: args["http"].as_bool().unwrap_or(false),
-                 port: args["port"].as_u64().and_then(|p| u16::try_from(p).ok()),
-                 server_args: &strings("args"),
-@@ -1062,10 +1075,11 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-         }
-         "app_replay" => {
-             let repo = path("repo")?;
-+            let timeout_secs = opt_timeout()?;
-             serde_json::to_value(app::replay(&app::ReplayOptions {
-                 repo: &repo,
-                 build: args["build"].as_str(),
--                timeout_secs: args["timeout"].as_u64(),
-+                timeout_secs,
-                 port: args["port"].as_u64().and_then(|p| u16::try_from(p).ok()),
-                 case: args["case"].as_str(),
-             })?)?
-@@ -1427,4 +1441,26 @@ mod tests {
-         );
-         assert!(bad_mixed.is_err());
-     }
-+
-+    #[test]
-+    fn app_record_and_app_replay_reject_zero_or_negative_timeout() {
-+        let dir = std::env::temp_dir().join(format!("ra-mcp-timeout-{}", std::process::id()));
-+        let _ = std::fs::remove_dir_all(&dir);
-+        std::fs::create_dir_all(&dir).unwrap();
-+        for tool in ["app_record", "app_replay"] {
-+            for timeout in [json!(0), json!(-1)] {
-+                let err = call(tool, &json!({ "repo": dir, "timeout": timeout })).unwrap_err();
-+                let msg = format!("{err:#}");
-+                assert!(
-+                    msg.contains("--timeout") && msg.contains("1 second"),
-+                    "{tool} with {timeout}: {msg}"
-+                );
-+            }
-+        }
-+        assert!(
-+            !dir.join("rust").exists(),
-+            "rejected timeout must not create rust/app-cases"
-+        );
-+        let _ = std::fs::remove_dir_all(&dir);
-+    }
- }
-```
-
-**File**: `tests/app.rs` (modified, +49/-0)
-```diff
-@@ -1067,3 +1067,52 @@ fn a_library_front_door_prints_one_export_in_the_singular() {
-         "{printed}"
-     );
- }
-+
-+#[test]
-+fn app_record_and_replay_cli_reject_zero_timeout_without_touching_cases() {
-+    let repo = one_off("zero-timeout-cli", &[("cli.py", "print('hi')\n")]);
-+    let cases_dir = repo.join("rust/app-cases");
-+    std::fs::create_dir_all(&cases_dir).unwrap();
-+    let cfg_path = cases_dir.join("rust-anything.json");
-+    let case_path = cases_dir.join("no-args.toml");
-+    let original_cfg = "{\"schema\":\"rust-anything/app@1\",\"name\":\"app\",\"run\":[\"python3\",\"cli.py\"],\"timeout_secs\":30,\"recorded\":[\"no-args\"]}\n";
-+    let original_case = "stdout = \"hi\\n\"\n";
-+    std::fs::write(&cfg_path, original_cfg).unwrap();
-+    std::fs::write(&case_path, original_case).unwrap();
-+
-+    let rec = Command::new(env!("CARGO_BIN_EXE_rust-anything"))
-+        .args([
-+            "app",
-+            "record",
-+            ".",
-+            "--timeout",
-+            "0",
-+            "--",
-+            "missing-command",
-+        ])
-+        .current_dir(&repo)
-+        .output()
-+        .unwrap();
-+    assert!(!rec.status.success(), "{rec:?}");
-+    let rec_err = String::from_utf8_lossy(&rec.stderr);
-+    assert!(
-+        rec_err.contains("--timeout") && rec_err.contains("1 second"),
-+        "{rec_err}"
-+    );
-+
-+    let rep = Command::new(env!("CARGO_BIN_EXE_rust-anything"))
-+        .args(["app", "replay", ".", "--timeout", "0"])
-+        .current_dir(&repo)
-+        .output()
-+        .unwrap();
-+    assert!(!rep.status.success(), "{rep:?}");
-+    let rep_err = String::from_utf8_lossy(&rep.stderr);
-+    assert!(
-+        rep_err.contains("--timeout") && rep_err.contains("1 second"),
-+        "{rep_err}"
-+    );
-+
-+    assert_eq!(std::fs::read_to_string(&cfg_path).unwrap(), original_cfg);
-+    assert_eq!(std::fs::read_to_string(&case_path).unwrap(), original_case);
-+    std::fs::remove_dir_all(&repo).unwrap();
-+}
-```
-
----
-
-### Incident Patch 2: `7f35f4d7` (2026-11-25)
-**Commit Message**: fix(mcp): reject invalid kind, profile and keep values instead of defaulting (#530)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- MCP `bridge` refuses a `kind` other than `"napi"` or `"wasm"`, `record`, `build` and `diff` refuse a
-+  non-string `profile`, and `fuzz` refuses a non-string `keep`, instead of silently falling back to
-+  the default (#530 by @Lewandox).
- - `bridge --name` (and MCP `bridge`'s `name`) is refused before any folder is written when it is
-   not a valid Cargo crate name: empty, padded, a path such as `../escape`, a leading digit, a Rust
-   keyword or a reserved Windows file name. A unit whose file name starts with a digit or has no
-```
-
-**File**: `src/mcp.rs` (modified, +128/-27)
-```diff
-@@ -657,6 +657,45 @@ fn tool_schemas() -> Value {
-     ])
- }
- 
-+/// `bridge`'s `kind`: `None` (the plan's choice) when omitted or null, an error for any other
-+/// value than `"napi"` or `"wasm"`, so a mistyped argument never bridges with a different kind.
-+fn kind_arg(args: &Value) -> Result<Option<bridge::Kind>> {
-+    Ok(match args.get("kind") {
-+        None | Some(Value::Null) => None,
-+        Some(Value::String(s)) if s == "napi" => Some(bridge::Kind::Napi),
-+        Some(Value::String(s)) if s == "wasm" => Some(bridge::Kind::Wasm),
-+        Some(other) => anyhow::bail!("`kind` is \"napi\" or \"wasm\", not {other}"),
-+    })
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum Profile {
-+    Host,
-+    Android,
-+}
-+
-+/// `record`/`build`/`diff`'s `profile`: `Host` when omitted or null, an error for any other
-+/// value than `"host"` or `"android"`.
-+fn profile_arg(args: &Value) -> Result<Profile> {
-+    Ok(match args.get("profile") {
-+        None | Some(Value::Null) => Profile::Host,
-+        Some(Value::String(s)) if s == "host" => Profile::Host,
-+        Some(Value::String(s)) if s == "android" => Profile::Android,
-+        Some(other) => anyhow::bail!("`profile` is \"host\" or \"android\", not {other}"),
-+    })
-+}
-+
-+/// `fuzz`'s `keep`: `None` when omitted or null, an error for any other value than `"mismatches"`
-+/// or `"all"`.
-+fn keep_arg(args: &Value) -> Result<Option<crate::fuzz::Keep>> {
-+    Ok(match args.get("keep") {
-+        None | Some(Value::Null) => None,
-+        Some(Value::String(s)) if s == "mismatches" => Some(crate::fuzz::Keep::Mismatches),
-+        Some(Value::String(s)) if s == "all" => Some(crate::fuzz::Keep::All),
-+        Some(other) => anyhow::bail!("`keep` is \"mismatches\" or \"all\", not {other}"),
-+    })
-+}
-+
- /// `bridge`'s `allocator`: the default when omitted (or null), an error for any other value
- /// than the two names, so a mistyped argument never bridges with an allocator nobody chose.
- fn allocator_arg(args: &Value) -> Result<bridge::Allocator> {
-@@ -728,11 +767,7 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-             serde_json::to_value(report)?
-         }
-         "bridge" => {
--            let kind = match args["kind"].as_str() {
--                Some("napi") => Some(bridge::Kind::Napi),
--                Some("wasm") => Some(bridge::Kind::Wasm),
--                _ => None,
--            };
-+            let kind = kind_arg(args)?;
-             let root = path("root")?;
-             let allocator = allocator_arg(args)?;
-             serde_json::to_value(bridge::bridge(&bridge::Options {
-@@ -751,13 +786,10 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-         }
-         "record" => {
-             let crate_dir = path("crate")?;
--            let profile = args["profile"].as_str().unwrap_or("host");
--            if profile == "host" && !args["device"].is_null() {
-+            let profile = profile_arg(args)?;
-+            if profile == Profile::Host && !args["device"].is_null() {
-                 anyhow::bail!("`device` needs profile `android`");
+         let path = lock_dir.join("app-record.lock");
+         if APP_RECORD_HELD.with(|held| held.borrow().iter().any(|p| p == &path)) {
+             return Ok(Self(None));
+@@ -2392,9 +2398,50 @@ impl AppRecordLock {
+                 Err(std::fs::TryLockError::Error(e)) => return Err(e.into()),
              }
--            if !matches!(profile, "host" | "android") {
--                anyhow::bail!("unknown record profile `{profile}`: use host or android");
--            }
-             let mut inputs = opt_path("inputs");
-             let test_command = strings("test_command");
-             let captured = if test_command.is_empty() {
-@@ -803,9 +835,8 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-             };
-             let device = args["device"].as_str();
-             let mut out = serde_json::to_value(match profile {
--                "host" => harness::record(&opts)?,
--                "android" => harness::record_android(&opts, device)?,
--                other => anyhow::bail!("unknown record profile `{other}`: use host or android"),
-+                Profile::Host => harness::record(&opts)?,
-+                Profile::Android => harness::record_android(&opts, device)?,
-             })?;
-             if let Some(c) = captured {
-                 out["from_tests"] = c;
-@@ -837,8 +868,8 @@ fn call(name: &str, args: &Value) -> Result<Value> {
          }
-         "build" => {
-             let crate_dir = path("crate")?;
--            match args["profile"].as_str().unwrap_or("host") {
--                "android" => {
-+            match profile_arg(args)? {
-+                Profile::Android => {
-                     if !args["abi"].is_null() && !args["abi"].is_array() {
-                         anyhow::bail!("`abi` must be an array of Android ABI names");
-                     }
-@@ -860,7 +891,7 @@ fn call(name: &str, args: &Value) -> Result<Value> {
-                         },
-                     )?)?
-                 }
--                "host" => {
-+                Profile::Host => {
-                     if !args["abi"].is_null()
-                         || !args["api"].is_null()
-                         || !args["ndk"].is_null()
-@@ -870,7 +901,6 @@ fn call(name: &str, args
-```
-
----
-
-### Incident Patch 3: `5fe6bfad` (2026-11-25)
-**Commit Message**: fix(bridge): validate --name and ensure derived crate names are Cargo-valid (#529)
-
-**File**: `CHANGELOG.md` (modified, +5/-1)
-```diff
-@@ -2,7 +2,11 @@
- 
- ## Unreleased
- 
--- `build`, `gate` and the other steps that run an outside tool say ``` `cargo` not found on PATH ```
-+- `bridge --name` (and MCP `bridge`'s `name`) is refused before any folder is written when it is
-+  not a valid Cargo crate name: empty, padded, a path such as `../escape`, a leading digit, a Rust
-+  keyword or a reserved Windows file name. A unit whose file name starts with a digit or has no
-+  letters gets a valid default name (`unit-123-rs`, `unit-rs`) (#529 by @Lewandox).
-+- `build`, `gate` and the other steps that run an outside tool say `` `cargo` not found on PATH ``
-   with `doctor`'s install command when the program is missing, instead of the raw `No such file or
-   directory (os error 2)`; `gate` no longer tells you to fix a compile error when the build never
-   started (#498, #525 by @Lewandox).
-```
-
-**File**: `src/bridge.rs` (modified, +142/-13)
-```diff
-@@ -1092,7 +1092,66 @@ pub(crate) const DYNAMIC_LOOKUP_BUILD_RS: &str = r#"fn main() {
- }
- "#;
- 
-+/// Rejects Cargo package names that would produce invalid `Cargo.toml` / Rust library names or
-+/// write outside `<root>/rust/` via path separators.
-+fn validate_crate_name(name: &str) -> Result<&str> {
-+    const RUST_KEYWORDS: &[&str] = &[
-+        "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum",
-+        "extern", "false", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "match", "mod",
-+        "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super",
-+        "trait", "true", "type", "unsafe", "use", "where", "while", "abstract", "become", "box",
-+        "do", "final", "macro", "override", "priv", "try", "typeof", "unsized", "virtual", "yield",
-+    ];
-+    const WINDOWS_RESERVED: &[&str] = &[
-+        "con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8",
-+        "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9",
-+    ];
-+    let first = name.bytes().next();
-+    let valid_chars = first.is_some_and(|b| b.is_ascii_alphabetic() || b == b'_')
-+        && name
-+            .bytes()
-+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_');
-+    if !valid_chars {
-+        bail!(
-+            "invalid crate name `{name}`: must be non-empty, start with an ASCII letter or `_`, \
-+             and use only ASCII letters, digits, `-` and `_`"
-+        );
-+    }
-+    let lib = name.replace('-', "_");
-+    if lib == "_" || RUST_KEYWORDS.contains(&lib.as_str()) {
-+        bail!("invalid crate name `{name}`: `{lib}` is a reserved Rust keyword");
-+    }
-+    let lower = name.to_ascii_lowercase();
-+    if WINDOWS_RESERVED.contains(&lower.as_str()) {
-+        bail!("invalid crate name `{name}`: `{name}` is a reserved filename on Windows");
-+    }
-+    Ok(name)
-+}
-+
-+/// Derives a valid Cargo crate name from a unit's file/folder stem.
-+fn default_crate_name(stem: &str) -> String {
-+    let clean: String = stem
-+        .chars()
-+        .map(|c| {
-+            if c.is_ascii_alphanumeric() {
-+                c.to_ascii_lowercase()
-+            } else {
-+                '-'
-+            }
-+        })
-+        .collect();
-+    let trimmed = clean.trim_matches('-');
-+    if trimmed.is_empty() {
-+        "unit-rs".to_string()
-+    } else if trimmed.as_bytes()[0].is_ascii_digit() {
-+        format!("unit-{trimmed}-rs")
-+    } else {
-+        format!("{trimmed}-rs")
-+    }
-+}
-+
- pub fn bridge(opts: &Options) -> Result<Outcome> {
-+    let explicit_name = opts.name.as_deref().map(validate_crate_name).transpose()?;
-     let root = opts
-         .root
-         .canonical()
-@@ -1299,19 +1358,9 @@ pub fn bridge(opts: &Options) -> Result<Outcome> {
-         .split('.')
-         .next()
-         .unwrap_or("unit");
--    let crate_name = opts.name.clone().unwrap_or_else(|| {
--        let clean: String = stem
--            .chars()
--            .map(|c| {
--                if c.is_ascii_alphanumeric() {
--                    c.to_ascii_lowercase()
--                } else {
--                    '-'
--                }
--            })
--            .collect();
--        format!("{}-rs", clean.trim_matches('-'))
--    });
-+    let crate_name = explicit_name
-+        .map(str::to_string)
-+        .unwrap_or_else(|| default_crate_name(stem));
-     let crate_dir = opts
-         .out
-         .clone()
-@@ -2055,4 +2104,84 @@ mod tests {
-         assert_eq!(snake_case("self"), "self_");
-         assert_eq!(snake_case("Super"), "super_");
++        Self::ignore_files(&lock_dir.join(".gitignore"))?;
+         APP_RECORD_HELD.with(|held| held.borrow_mut().push(path.clone()));
+         Ok(Self(Some((file, path))))
      }
 +
++    // The recording lock serializes repairs if a previous write stopped halfway.
++    fn ignore_files(path: &Path) -> Result<()> {
++        // replace_bytes stages the repair beside .gitignore using its process ID and sequence.
++        const RULES: &str =
++            "/.gitignore\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n";
++        match std::fs::File::create_new(path) {
++            Ok(mut file) => {
++                return file
++                    .write_all(RULES.as_bytes())
++                    .with_context(|| format!("writing {}", path.display()));
++            }
++            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
++            Err(e) => return Err(e).with_context(|| format!("creating {}", path.display())),
++        }
++        ensure!(
++            std::fs::symlink_metadata(path)?.is_file(),
++            "{} must be a regular file",
++            path.display()
++        );
++        let mut content = std::fs::read(path)?;
++        let original_len = content.len();
++        for rule in RULES.lines().map(str::as_bytes) {
++            if content
++                .split(|&b| b == b'\n')
++                .any(|line| line.strip_suffix(b"\r").unwrap_or(line) == rule)
++            {
++                continue;
++            }
++            if !content.is_empty() && !content.ends_with(b"\n") {
++                content.push(b'\n');
++            }
++            content.extend_from_slice(rule);
++            content.push(b'\n');
++        }
++        if content.len() != original_len {
++            crate::setup::replace_bytes(path, &content)?;
++        }
++        Ok(())
++    }
+ }
+ 
+ impl Drop for AppRecordLock {
+@@ -4201,6 +4248,42 @@ mod tests {
+ 
+     use super::*;
+ 
 +    #[test]
-+    fn validates_crate_names() {
-+        for good in ["add-rs", "my_crate", "_helper", "Foo2", "a-1_b"] {
-+            assert_eq!(validate_crate_name(good).unwrap(), good, "{good}");
-+        }
-+        for bad in [
-+            "",
-+            " ",
-+            " add-rs ",
-+            "foo bar",
-+            "123-rs",
-+            "-foo",
-+            "../escape",
-+            "a/b",
-+            "a\\b",
-+            "a\"b",
-+            "café",
-+            "_",
-+            "fn",
-+            "type",
-+            "self",
-+            "Self",
-+            "gen",
-+            "con",
-+            "NUL",
++    fn recording_lock_repairs_missing_ignore_rules_on_retry() {
++        let repo = temp_dir("record-lock-ignore").unwrap();
++        let ignore = repo.join("rust/.app-record/.gitignore");
++        let rules = b"/.gitignore\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n";
++        drop(AppRecordLock::take(&repo).unwrap());
++        assert_eq!(std::fs::read(&ignore).unwrap(), rules);
++        for (before, after) in [
++            (&b""[..], &rules[..]),
++            (b"/app-record.lock", b"/app-record.lock\n/.gitignore\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n"),
++            (
++                b"# mine\r\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\r\n/app-record.lock\r\n/.gitignore",
++                b"# mine\r\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\r\n/app-record.lock\r\n/.gitignore",
++            ),
 +        ] {
-+            assert!(
-+                validate_crate_name(bad).is_err(),
-+                "expected error for {bad:?}"
-+            );
++            std::fs::write(&ignore, before).unwrap();
++            drop(AppRecordLock::take(&repo).unwrap());
++            assert_eq!(std::fs::read(&ignore).unwrap(), after);
 +        }
++        std::fs::remove_dir_all(repo).unwrap();
 +    }
 +
++    #[cfg(unix)]
 +    #[test]
-+    fn default_crate_name_is_always_valid_for_cargo() {
-+        assert_eq!(default_crate_name("add"), "add-rs");
-+        assert_eq!(default_crate_name("my_util"), "my-util-rs");
-+        assert_eq!(default_crate_name("123"), "unit-123-rs");
-+        assert_eq!(default_crate_name("---"), "unit-rs");
-+        assert_eq!(default_crate_name(""), "unit-rs");
-+        for stem in ["add", "my_util", "123", "---", "", "00-index", "café"] {
-+            let name = default_crate_name(stem);
++    fn recording_lock_leaves_a_symlinked_ignore_file_alone() {
++        let repo = temp_dir("record-lock-symlink").unwrap();
++        let dir = repo.join("rust/.app-record");
++        std::fs::create_dir_all(&dir).unwrap();
++        let target = repo.join("custom");
++        std::fs::write(&target, "custom\n").unwrap();
++        std::os::unix::fs::symlink(&target, dir.join(".gitignore")).unwrap();
++        assert!(AppRecordLock::take(&repo).is_err());
++        assert_eq!(std::fs::read(&target).unwrap(), b"custom\n");
++        std::fs::remove_dir_all(repo).unwrap();
++    }
++
+     #[test]
+     fn a_snapshot_that_cannot_be_put_in_place_keeps_the_last_one() {
+         let dir = temp_dir("snapshot-commit").unwrap();
+```
+
+**File**: `src/setup.rs` (modified, +6/-1)
+```diff
+@@ -302,8 +302,13 @@ pub(crate) fn write(path: &Path, text: &str) -> Result<()> {
+ 
+ /// [`write`] for bytes that need not be text.
+ pub(crate) fn write_bytes(path: &Path, text: &[u8]) -> Result<()> {
++    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
++    replace_bytes(&path, text)
++}
++
++/// Atomically replace the directory entry without resolving a symlink at `path`.
++pub(crate) fn replace_bytes(path: &Path, text: &[u8]) -> Result<()> {
+     static NEXT_TMP: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+-    let path = &std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+     if let Some(dir) = path.parent() {
+         std::fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
+     }
+```
+
+**File**: `tests/app_fresh.rs` (modified, +94/-31)
+```diff
+@@ -6,7 +6,6 @@
+ mod common;
+ 
+ use std::path::{Path, PathBuf};
+-#[cfg(unix)]
+ use std::process::Command;
+ 
+ use rust_anything::app::{self, RecordOptions, ReplayOptions};
+@@ -271,6 +270,7 @@ fn concurrent_fresh_records_of_one_repo_succeed_and_leave_no_pending_folder() {
+     std::fs::write(
+         repo.join("tool.mjs"),
+         "import fs from 'node:fs';\n\
++         fs.appendFileSync(new URL('runs.txt', import.meta.url), process.ppid + '\\n');\n\
+          const text = fs.readFileSync('config.txt', 'utf8');\n\
+          setTimeout(() => {\n\
+            fs.writeFileSync('out.txt', text);\n\
+@@ -284,38 +284,101 @@ fn concurrent_fresh_records_of_one_repo_succeed_and_leave_no_pending_folder() {
+     )
+     .unwrap();
+ 
+-    let run_once = |r: PathBuf| {
+-        let inputs = r.join("inputs.jsonl");
+-        app::record(&RecordOptions {
+-            repo: &r,
+-            run: &["node".to_string(), "tool.mjs".to_string()],
+-            inputs: Some(&inputs),
+-            normalize: &[],
+-            name: Some("tool"),
+-            traps: false,
+-            timeout_secs: None,
+-            http: None,
+-            server_args: None,
+-            fresh: Some(&["fixtures/project/".to_string()]),
+-            pace_ms: None,
+-            port: None,
+-            float_tolerance: None,
+-            float_files: &[],
+-            effects: None,
+-            ready_secs: None,
+-            ready_request: None,
+-            sandbox: false,
+-        })
++    let start = |path: &Path, temp: &str| {
++        let temp = repo.join(temp);
++        std::fs::create_dir(&temp).unwrap();
++        common::cli()
++            .args(["app", "record"])
++            .arg(path)
++            .args([
++                "--no-traps",
++                "--fresh",
++                "fixtures/project/",
++                "--name",
++                "tool",
++                "--inputs",
++            ])
++            .arg(repo.join("inputs.jsonl"))
++            .args(["--json", "--", "node", "tool.mjs"])
++            .env("TMPDIR", &temp)
++            .env("TMP", &temp)
++            .env("TEMP", &temp)
++            .stdout(std::process::Stdio::piped())
++            .stderr(std::process::Stdio::piped())
++            .spawn()
++            .unwrap()
+     };
+ 
+-    let r1 = repo.clone();
+-    let r2 = repo.clone();
+-    let t1 = std::thread::spawn(move || run_once(r1));
+-    let t2 = std::thread::spawn(move || run_once(r2));
+-    let out1 = t1.join().unwrap().unwrap();
+-    let out2 = t2.join().unwrap().unwrap();
+-    assert_eq!(out1.cases, 1, "{out1:?}");
+-    assert_eq!(out2.cases, 1, "{out2:?}");
++    let lock_dir = repo.join("rust/.app-record");
++    std::fs::create_dir_all(&lock_dir).unwrap();
++    let ignore = lock_dir.join(".gitignore");
++    // A previous recorder stopped halfway through the second rule. Keep custom rules,
++    // including bytes which need not be UTF-8, and recognize an existing CRLF rule.
++    let partial = b"/cache-\xff\r\n/.gitignore\r\n/app-rec";
++    std::fs::write(&ignore, partial).unwrap();
++    std::fs::write(lock_dir.join(".gitignore.rust-anything.321.0.tmp"), partial).unwrap();
++    std::fs::write(
++        lock_dir.join(".gitignore.rust-anything.user.notes.tmp"),
++        "user notes",
++    )
++    .unwrap();
++    let first = start(&repo, "tmp1");
++    let second = start(&repo.join("fixtures/.."), "tmp2");
++    for child in [first, second] {
++        let output = child.wait_with_output().unwrap();
++        assert!(
++            output.status.success(),
++            "{}",
++            String::from_utf8_lossy(&output.stderr)
++        );
++        let outcome: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
++        assert_eq!(outcome["cases"], 1, "{outcome}");
++    }
++    let log = std::fs::read_to_string(repo.join("runs.txt")).unwrap();
++    let runs: Vec<_> = log.lines().collect();
++    assert_eq!(runs.len(), 4, "{runs:?}");
++    assert_eq!(runs[0], runs[1], "recordings overlapped: {runs:?}");
++    assert_eq!(runs[2], runs[3], "recordings overlapped: {runs:?}");
++    assert!(!repo.join("target").exists(), "record created target/");
++    assert_eq!(
++        std::fs::read(&ignore).unwrap(),
++        [
++            partial.as_slice(),
++            b"\n/app-record.lock\n/.gitignore.rust-anything.[0-9]*.[0-9]*.tmp\n"
++        ]
++        .concat()
++    );
++    if common::have("git") {
++        let git = |args: &[&str]| {
++            let out = Command::new("git")
++                .current_dir(&repo)
++                .args(args)
++                .output()
++                .unwrap();
 +            assert!(
-+                validate_crate_name(&name).is_ok(),
++                out.status.success(),
++                "{}",
++                String::from_utf8_lossy(&out.stderr)
++            );
++            String::from_utf8(out.stdout).unwrap()
++        };
++        git(&["init", "-q"]);
++        let visible = git(&[
++            "ls-files",
++            "--others",
++            "--exclude-per-directory=.gitignore",
++            "--",
++            "rust",
 +       
 ```
 
+---
+
+### Incident Patch 2: `440f8535` (2026-12-02)
+**Commit Message**: fix(cli): limit --lang in profile/go help and use caller name in errors (#1216)
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -2,6 +2,9 @@
+ 
+ ## Unreleased
+ 
++- `profile --help` and `go --help` list only the languages they run (`ts`, `python`, `go`, `java`,
++  `ruby`) for `--lang`, not all eleven. `--lang php` and the other five still stop with the profiler
++  to use instead, and `go` names itself in that message, not `profile` (#1216 by @bala-zx).
+ - The MCP `prompts/list` description of `port_unit`'s `language` argument now names every
+   language file the skill ships (Swift was missing), and `prompts/get` with a misspelled prompt
+   name says so and lists the two prompts, instead of reporting a missing `path` argument first
+```
+
+**File**: `src/go.rs` (modified, +1/-1)
+```diff
+@@ -387,7 +387,7 @@ pub fn go(opts: &Options) -> Result<Outcome> {
+     let lang = opts.lang.unwrap_or_else(|| Lang::detect(&root));
+     let mut steps = Vec::new();
+ 
+-    let report = crate::profile::profile(&root, opts.command, Some(lang))?;
++    let report = crate::profile::profile_for("go", &root, opts.command, Some(lang))?;
+     let pick = pick(&report, opts.function)?;
+     say(
+         &mut steps,
+```
+
+**File**: `src/main.rs` (modified, +6/-4)
+```diff
+@@ -327,8 +327,9 @@ enum Cmd {
+         /// Print the machine-readable report as JSON.
+         #[arg(long)]
+         json: bool,
+-        /// Source language; detected from the repository when omitted.
+-        #[arg(long, value_enum)]
++        /// Source language: ts, python, go, java or ruby; detected from the repository when
++        /// omitted. Any other language stops with the profiler to use instead.
++        #[arg(long, value_enum, hide_possible_values = true)]
+         lang: Option<rust_anything::lang::Lang>,
+         /// The workload, after `--`.
+         #[arg(last = true, required = true)]
+@@ -351,8 +352,9 @@ enum Cmd {
+         /// Port this function instead of the profile's pick.
+         #[arg(long)]
+         function: Option<String>,
+-        /// Source language; detected from the repository when omitted.
+-        #[arg(long, value_enum)]
++        /// Source language: ts, python, go, java or ruby; detected from the repository when
++        /// omitted. Any other language stops with the profiler to use instead.
++        #[arg(long, value_enum, hide_possible_values = true)]
+         lang: Option<rust_anything::lang::Lang>,
+         /// Generated cases per function, on top of the calls the workload makes.
+         #[arg(long, default_value_t = 200)]
+```
+
+**File**: `src/profile.rs` (modified, +17/-8)
+```diff
+@@ -356,12 +356,21 @@ struct Acc {
+ type Key = (String, String, u32);
+ 
+ pub fn profile(root: &Path, command: &[String], lang: Option<Lang>) -> Result<Report> {
++    profile_for("profile", root, command, lang)
++}
++
++pub fn profile_for(
++    caller: &str,
++    root: &Path,
++    command: &[String],
++    lang: Option<Lang>,
++) -> Result<Report> {
+     if command.is_empty() {
+         bail!(
+-            "give the workload to run after `--`, e.g. `rust-anything profile . -- node bench.mjs`"
++            "give the workload to run after `--`, e.g. `rust-anything {caller} . -- node bench.mjs`"
+         );
+     }
+-    let root = crate::walk::resolve_workload_root(root, "profile")?;
++    let root = crate::walk::resolve_workload_root(root, caller)?;
+     let lang = lang.unwrap_or_else(|| Lang::detect(&root));
+     let work = work_dir()?;
+     let no_waits = |(functions, total_ms)| (functions, 0.0, total_ms);
+@@ -371,31 +380,31 @@ pub fn profile(root: &Path, command: &[String], lang: Option<Lang>) -> Result<Re
+         Lang::Go => no_waits(go(&root, command, work.path())?),
+         Lang::Java => no_waits(java(&root, command, work.path())?),
+         Lang::Kotlin => bail!(
+-            "`profile` does not run Kotlin workloads yet; use JFR (`jfr print --stack-depth 256`) \
++            "`{caller}` does not run Kotlin workloads yet; use JFR (`jfr print --stack-depth 256`) \
+              and port the hot loops it shows"
+         ),
+         Lang::Ruby => no_waits(ruby(&root, command, work.path())?),
+         Lang::C => bail!(
+-            "`profile` runs TS/JS, Python, Go, Java and Ruby workloads; for C, use `perf record -g` \
++            "`{caller}` runs TS/JS, Python, Go, Java and Ruby workloads; for C, use `perf record -g` \
+              and port the hot loops it shows"
+         ),
+         Lang::Php => bail!(
+-            "`profile` does not run PHP workloads yet; use SPX or Xdebug's profiler and port the \
++            "`{caller}` does not run PHP workloads yet; use SPX or Xdebug's profiler and port the \
+              hot loops it shows"
+         ),
+         Lang::Csharp => bail!(
+-            "`profile` does not run C# workloads yet; use `dotnet-trace` or your IDE's profiler and \
++            "`{caller}` does not run C# workloads yet; use `dotnet-trace` or your IDE's profiler and \
+              port the hot loops it shows"
+         ),
+         Lang::Powershell => bail!(
+-            "`profile` does not run PowerShell workloads yet. Time one `pwsh` start first \
++            "`{caller}` does not run PowerShell workloads yet. Time one `pwsh` start first \
+              (`Measure-Command {{ pwsh -NoProfile -c 1 }}`): when a tool starts a shell per \
+              command, start-up is the slow part and no port fixes it; keep one shell open. For a \
+              script whose own logic is slow, time its functions with `Measure-Command` and port \
+              those"
+         ),
+         Lang::Swift => bail!(
+-            "`profile` does not run Swift workloads yet; use Instruments' Time Profiler (or \
++            "`{caller}` does not run Swift workloads yet; use Instruments' Time Profiler (or \
+              `perf record -g` on Linux) and port the hot functions it shows"
+         ),
+     };
+```
+
+**File**: `tests/profile.rs` (modified, +67/-0)
+```diff
+@@ -328,3 +328,70 @@ public class Main {
+             )
+         });
+ }
++
++#[test]
++fn profile_and_go_help_only_list_the_five_profiled_languages() {
++    let bin = env!("CARGO_BIN_EXE_rust-anything");
++    for sub in ["profile", "go"] {
++        let out = std::process::Command::new(bin)
++            .args([sub, "--help"])
++            .output()
++            .unwrap();
++        assert!(out.status.success(), "{sub} --help failed");
++        let stdout = String::from_utf8_lossy(&out.stdout);
++        for lang in ["ts", "python", "go", "java", "ruby"] {
++            assert!(
++                stdout.contains(lang),
++                "{sub} --help missing `{lang}`:\n{stdout}"
++            );
++        }
++        for lang in ["csharp", "php", "kotlin", "powershell", "swift"] {
++            assert!(
++                !stdout.contains(lang),
++                "{sub} --help should not list `{lang}`:\n{stdout}"
++            );
++        }
++    }
++}
++
++#[test]
++fn go_names_itself_when_the_language_is_not_profiled() {
++    let tmp = TempDir::new("go-unsupported-swift");
++    std::fs::write(
++        tmp.path().join("Package.swift"),
++        "// swift-tools-version:5.9\n",
++    )
++    .unwrap();
++    std::fs::write(tmp.path().join("main.swift"), "print(1)\n").unwrap();
++
++    let out = std::process::Command::new(env!("CARGO_BIN_EXE_rust-anything"))
++        .args(["go", "--root"])
++        .arg(tmp.path())
++        .args(["--", "swift", "main.swift"])
++        .output()
++        .unwrap();
++    assert!(!out.status.success());
++    let stderr = String::from_utf8_lossy(&out.stderr);
++    assert!(
++        stderr.contains("`go` does not run Swift workloads yet"),
++        "{stderr}"
++    );
++    assert!(!stderr.contains("`profile` does not run"), "{stderr}");
++}
++
++#[test]
++fn profile_lang_php_still_names_the_profiler_to_use() {
++    let tmp = TempDir::new("profile-lang-php");
++    let out = Command::new(env!("CARGO_BIN_EXE_rust-anything"))
++        .arg("profile")
++        .arg(tmp.path())
++        .args(["--lang", "php", "--", "php", "x.php"])
++        .output()
++        .unwrap();
++    assert!(!out.status.success());
++    let stderr = String::from_utf8_lossy(&out.stderr);
++    assert!(
++        stderr.contains("`profile` does not run PHP workloads yet; use SPX"),
++        "{stderr}"
++    );
++}
+```
+
+---
+
+### Incident Patch 3: `7a48b30c` (2026-12-02)
+**Commit Message**: fix(mcp): answer initialize with a supported protocolVersion (#1215)
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -2,6 +2,10 @@
+ 
+ ## Unreleased
+ 
++- The MCP server's `initialize` answers with the client's `protocolVersion` only when it speaks
++  it (`2025-06-18`, `2025-03-26` or `2024-11-05`), and with `2025-06-18` otherwise. Before, it
++  echoed any string, so a client asking for `1999-01-01` or a newer revision was told the server
++  spoke it (#1215 by @brixtonpham).
+ - `rust-anything obligations <repo>` lists what the original offers (exports, commands, flags,
+   routes, environment variables, error paths) and the places it could not enumerate, and writes
+   `rust/OBLIGATIONS.json` with `--write`. `--evidence` links each item to the recorded cases that
+```
+
+**File**: `src/mcp.rs` (modified, +23/-1)
+```diff
+@@ -24,6 +24,7 @@ use serde_json::{Value, json};
+ use crate::{analyze, app, bridge, front_door, gate, harness, lift, obligations, shadow};
+ 
+ const PROTOCOL_VERSION: &str = "2025-06-18";
++const SUPPORTED_PROTOCOL_VERSIONS: &[&str] = &[PROTOCOL_VERSION, "2025-03-26", "2024-11-05"];
+ 
+ pub fn serve() -> Result<()> {
+     serve_io(std::io::stdin().lock(), std::io::stdout())
+@@ -342,7 +343,10 @@ pub fn handle(request: &Value) -> Option<Value> {
+     let id = id?;
+     let result = match method {
+         "initialize" => json!({
+-            "protocolVersion": request["params"]["protocolVersion"].as_str().unwrap_or(PROTOCOL_VERSION),
++            "protocolVersion": request["params"]["protocolVersion"]
++                .as_str()
++                .filter(|v| SUPPORTED_PROTOCOL_VERSIONS.contains(v))
++                .unwrap_or(PROTOCOL_VERSION),
+             "capabilities": {
+                 "tools": {},
+                 "prompts": {},
+@@ -2494,6 +2498,24 @@ mod tests {
+         assert_eq!(unknown["error"]["code"], -32601);
+     }
+ 
++    #[test]
++    fn initialize_negotiates_protocol_version() {
++        let init = |params: Value| {
++            handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": params }))
++                .unwrap()["result"]["protocolVersion"]
++                .clone()
++        };
++        for version in ["2025-06-18", "2025-03-26", "2024-11-05"] {
++            assert_eq!(init(json!({ "protocolVersion": version })), version);
++        }
++        assert_eq!(
++            init(json!({ "protocolVersion": "1999-01-01" })),
++            PROTOCOL_VERSION
++        );
++        assert_eq!(init(json!({})), PROTOCOL_VERSION);
++        assert_eq!(init(json!({ "protocolVersion": 42 })), PROTOCOL_VERSION);
++    }
++
+     #[test]
+     fn tools_carry_annotations() {
+         let list = handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" })).unwrap();
+```
+
 #### Recent Merged Pull Requests:
-- **PR #530** (2026-11-25): fix(mcp): reject invalid kind, profile and keep values instead of defaulting (@Lewandox)
-- **PR #529** (2026-11-25): fix(bridge): validate --name and ensure derived crate names are Cargo-valid (@Lewandox)
-- **PR #528** (closed): fix(harness, gate): report missing cargo and runtimes with doctor guidance on spawn not found (@Papito084)
-- **PR #527** (closed): fix(package): validate --version before writing any files (#502) (@P-r-e-m-i-u-m)
-- **PR #526** (closed): fix(batch): list available functions and parameters on batch error (@Papito084)
-- **PR #525** (2026-11-25): fix(build,gate): report missing tools on PATH with doctor install guidance (@Lewandox)
+- **PR #1216** (2026-12-02): fix(cli): limit --lang in profile/go help and use caller name in errors (@bala-zx)
+- **PR #1215** (2026-12-02): fix(mcp): answer initialize with a supported protocolVersion (@brixtonpham)
+- **PR #1214** (2026-12-02): mcp prompts: list every language file, report an unknown prompt name first (@qwist1233-cpu)
+- **PR #1212** (2026-12-02): fix(app): skip from cargo test only the cases a line-spanning normalizer folded across lines (@og-orca)
+- **PR #1191** (2026-12-02): fix(gate): count a known-diffs entry the held-out draws use as used (@erkamyaman)
+- **PR #1190** (2026-12-02): fix(known-diffs): accept every Python int beyond i64 with one entry (@og-orca)
 
 ---
 
@@ -2573,13 +2540,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. app): reject zero timeout in app record and replay
+## X. app): keep the recording lock out of git status
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `652f322a`: app): reject zero timeout in app record and replay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `456a93d9`: app): keep the recording lock out of git status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2587,9 +2554,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `app record --timeout 0` and `app replay --timeout 0` (and MCP `app_record` / `app_replay` with
-  `timeout: 0`) are refused before anything runs, instead of killing every run at once; a saved
-  `timeout_secs` of 0 is refused too, with a hint to pass `--timeout` (#497, #514 by @aloneangel45).
+- `app record` keeps its lock under `rust/.app-record/`, ignored by Git. Recording a Node,
+  Python or Go app no longer creates a top-level `target/` folder in the original (#1165).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2599,7 +2565,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `652f322a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `456a93d9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

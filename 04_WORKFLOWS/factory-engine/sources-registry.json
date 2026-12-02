@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T12:10:59.943Z",
-    "lastVerified": "2026-12-02T12:10:59.943Z",
+    "lastChecked": "2026-12-02T12:22:25.455Z",
+    "lastVerified": "2026-12-02T12:22:25.455Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T11:34:40.311Z",
-    "lastVerified": "2026-12-02T11:34:40.311Z",
+    "lastChecked": "2026-12-02T12:22:17.647Z",
+    "lastVerified": "2026-12-02T12:22:17.647Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -803,9 +803,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-02T06:44:44.265Z",
+    "lastChecked": "2026-12-02T12:22:12.744Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-02T06:44:44.265Z"
+    "lastVerified": "2026-12-02T12:22:12.744Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2367,14 +2367,14 @@
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-01T16:08:11.292Z",
-    "lastVerified": "2026-12-01T16:08:11.292Z",
+    "lastChecked": "2026-12-02T12:22:19.761Z",
+    "lastVerified": "2026-12-02T12:22:19.761Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
-    "contentHash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
+    "contentHash": "05ccc04153387657dacec9d42da4f02b50b99a623a9d77c62f106acbaf61fe07",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2798,9 +2798,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-01T17:31:54.618Z",
+    "lastChecked": "2026-12-02T12:22:10.101Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-01T17:31:54.618Z"
+    "lastVerified": "2026-12-02T12:22:10.101Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -8293,5 +8293,46 @@
     "lastChecked": "2026-12-02T12:10:50.014Z",
     "revisionIdentifier": "9eca97b8",
     "lastVerified": "2026-12-02T12:10:50.014Z"
+  },
+  "erkamyaman-rust-anything": {
+    "name": "erkamyaman/rust-anything",
+    "officialUrl": "https://github.com/erkamyaman/rust-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T12:22:08.153Z",
+    "lastVerified": "2026-12-02T12:22:08.153Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "760c974d1a8e09ee3c4007179d342379ff704d9452d13b7c61c2e6d09dc75ce6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy-memory-30b-a3b": {
+    "name": "tencent/Hy-Memory-30B-A3B",
+    "officialUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T12:22:05.351Z",
+    "lastVerified": "2026-12-02T12:22:05.351Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "9701cab93c3cb03530dbb6df74a0e5d1c672da9d8de42703272d79c346ffcc2d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "siteline-swiftui-introspect": {
+    "name": "swiftui-introspect",
+    "officialUrl": "https://github.com/siteline/swiftui-introspect",
+    "lastChecked": "2026-12-02T12:22:08.001Z",
+    "revisionIdentifier": "ddf68494",
+    "lastVerified": "2026-12-02T12:22:08.001Z"
   }
 }

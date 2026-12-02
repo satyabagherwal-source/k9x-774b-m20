@@ -15358,3 +15358,6 @@
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T11:56:05.468Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-39E6F80B` [Domain D] | Yes (`969e898f...`) |
 | `CYCLE-20261202-3Z81` | `2026-12-02T12:10:48.721Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`85c8db34...`) |
 | `CYCLE-20261202-41NP` | `2026-12-02T12:10:51.877Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11773` | Yes (`f688cac6...`) |
+| `CYCLE-20261202-II7R` | `2026-12-02T12:22:06.519Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`9701cab9...`) |
+| `CYCLE-20261202-IKWM` | `2026-12-02T12:22:10.006Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11774` | Yes (`760c974d...`) |
+| `CYCLE-20261202-ITSA` | `2026-12-02T12:22:21.514Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11775` | Yes (`05ccc041...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "f5942749",
+  "source_version": "8df6d56c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T15:36:47.038Z",
+  "timestamp": "2026-12-02T12:22:21.906Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `f5942749`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T15:36:47.038Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `8df6d56c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T12:22:21.906Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crate/crate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:36:45.479Z  
+> **Harvest Timestamp**: 2026-12-02T12:22:19.761Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -548,14 +548,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20683** (2026-11-26): **generate_series(3, 4294967295) returns no rows, and generate_series(4294967294, 3) never ends**
-  *Symptoms*: ### CrateDB version  6.5.2 (also the nightly 6.6.0 of 2026-11-25, build 364278b19f, the current master)  ### CrateDB setup information   ``` Number of nodes: 1 (Docker image crate/crate:6.5.2, started with -Cdiscovery.type=single-node) CRATE_HEAP_SIZE: 2g CRATE_JAVA_OPTS: not set  crate.yml contents: the default of the image ```  Queries sent over the HTTP endpoint (`/_sql`).  ### Problem description and reproduction steps   `generate_series(start, stop)` goes wrong when the series would have more than 2147483647 values. Some such series return no rows: `generate_series(3, 4294967295)`, `generate_series(3, 2147483650)` and `generate_series(-2147483646, 3)`, while `generate_series(3, 4294967301)` works. And some series whose start is above the stop, which should be empty like `generate_series(4, 3)`, instead count upwards from the start without end: `generate_series(4294967294, 3)` and `generate_series(2147483653, 3)`.  Used in the select list, such an endless series is not stopped by `statement_timeout`: with a time limit of 5 seconds, set in the same session (`SHOW statement_timeout` returns `5s`), the statement below was still running on the server (in `sys.jobs`) 100 seconds after it started. `KILL ALL` stopped it, after 20 to 30 seconds. The same series in `FROM` is stopped by the time limit after 5 seconds.  ```sql SELECT * FROM generate_series(3, 4294967295) LIMIT 3; SELECT * FROM generate_series(3, 2147483650) LIMIT 3; SELECT * FROM generate_series(3, 4294967301) LIMIT
-  **Post-Mortem & Fix Analysis**:
-  > @hanke580 Thank you for reporting this issue! It has multiple parts, so I'll address each separately.  The part of it where `generate_series` doesn't return any rows or becomes endless will be fixed in https://github.com/crate/crate/pull/20692. The fix for `generate_series` not being stopped by `KILL` is in https://github.com/crate/crate/pull/20694. Both will land in 6.5.3.  As for the statement timeout issue, I've opened a separate item for it: https://github.com/crate/crate/issues/20702. With that, I think it's fine to close this one?  cc @matriv 
-  > > [@hanke580](https://github.com/hanke580) Thank you for reporting this issue! It has multiple parts, so I'll address each separately. >  > The part of it where `generate_series` doesn't return any rows or becomes endless will be fixed in [#20692](https://github.com/crate/crate/pull/20692). The fix for `generate_series` not being stopped by `KILL` is in [#20694](https://github.com/crate/crate/pull/20694). Both will land in 6.5.3. >  > As for the statement timeout issue, I've opened a separate item for it: [#20702](https://github.com/crate/crate/issues/20702). With that, I think it's fine to close this one? >  > cc [@matriv](https://github.com/matriv)  Yep, let's close it since the remaining issue is tracked on that one, thx!
+- **Issue #20723** (2026-12-01): **`COPY FROM` with a JSON-text `OBJECT` value takes the primary-key child from the raw text**
+  *Symptoms*: ### CrateDB version  commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `COPY FROM` accepts an `OBJECT` value written as JSON text and stores the parsed object correctly. CSV input always passes objects this way, and a JSON line can as well. When a child of that object is the primary key, `COPY FROM` reads the child from the unparsed text, so the whole JSON string becomes the key. In the example, both lines have `o['a'] = 'x'`. Both are stored, with `_id` set to the full JSON text, and `WHERE o['a'] = 'x'` returns nothing.  `INSERT INTO cj228 SELECT id, o::OBJECT FROM cj228_src` gives `_id = 'x'` and rejects the second row as a duplicate. The same happens for a `CLUSTERED BY` child and for a partition child: the partition value, and so `o['a']`, becomes the full JSON text. With an `INTEGER` key child, every line fails with `For input string: "{"a": 1, "b": 1}"`.  The reproduction creates its input file with `COPY TO` from a `TEXT` column. That writes lines such as `{"id":1,"o":"{\"a\": \"x\", \"b\": 1}"}` to `/tmp/cj228_src_0_.json`.  ### Steps to Reproduce  ```sql CREATE TABLE cj228_src (id INTEGER, o TEXT) CLUSTERED INTO 1 SHARDS; INSERT INTO cj228_src (id, o) VALUES (1, '{"a": "x", "b": 1}'), (2, '{"a": "x", "b": 2}'); REFRESH TABLE cj228_src; COPY cj228_src TO DIRECTORY '/tmp'; CREATE TABLE cj228 (id INTEGER, o OBJE
 
-- **Issue #20665** (2026-11-25): **`OBJECT` equality with a JSON-null key is asymmetric**
-  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  ### Problem description  Reversing the operands of OBJECT equality changes the result from TRUE to FALSE. These objects differ in both key and value, so both comparisons should be FALSE.  ### Steps to Reproduce  ```sql SELECT '{"a":null}'::OBJECT = '{"b":1}'::OBJECT AS left_to_right,        '{"b":1}'::OBJECT = '{"a":null}'::OBJECT AS right_to_left; ```    ### Actual Result   | left_to_right | right_to_left | | --- | --- | | `TRUE` | `FALSE` |    ### Expected Result   | left_to_right | right_to_left | | --- | --- | | `FALSE` | `FALSE` | 
+- **Issue #20722** (2026-12-02): **`UPDATE` that assigns an `OBJECT` with a new dynamic key changes only the first row of each shard**
+  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o` is a dynamic `OBJECT` column holding JSON documents, written here as JSON text. `UPDATE cj117 SET o = '{"x": 10, "y": 10}'` matches three rows of a one-shard table and reports `UPDATE 3`, but only the first row receives the new document. Rows 2 and 3 keep their old documents, because the new document adds the not yet mapped key `y`. The same happens with an object literal (`{x = 10, y = 10}`). The same statement run again after `y` exists updates all three rows. `INSERT ... ON CONFLICT (id) DO UPDATE SET o = excluded.o` behaves the same way when the value adds a new key (`z`): only the first conflicting row is updated, and the statement reports `INSERT 0 2`. The same loss also occurs with the default shard count (here, 3 of 8 rows updated, one per shard that holds rows), for a new nested key (`{x = 3, n = {a = 1}}`), for an `ARRAY(OBJECT)` column, in a partitioned table, with `INSERT ... SELECT ... ON CONFLICT`, and with `UPDATE ... SET new_top_level_column = 5` on a dynamic table. `UPDATE ... RETURNING` returns the old values for the rows that are skipped. A child assignment such as `SET o['y'] = 5` updates every row.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj117; CREATE TABLE cj117 (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -572,33 +569,195 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5942749` (2026-11-27)
-**Commit Message**: Add rel note for security fix
+### Incident Patch 1: `c748def3` (2026-12-02)
+**Commit Message**: Fix UPDATE statements not updating all rows if first update added column
 
-**File**: `docs/appendices/release-notes/6.5.2.rst` (modified, +6/-0)
+If updating an object and adding a new sub-column as part of it, the
+`columns` references in `UpdateToInsert` changed to include the new
+innerType within the `ObjectType`. But it's `updateColumns` did not
+change. That broke `updateColumns.indexOf(ref)` lookups on subsequent
+rows and caused it to not properly use the `updateAssignments` but
+instead retain the currently indexed data.
+
+Solution: Change `updateColumns` to a list of column idents, we don't
+need the `Reference` info anywhere. The column ident is stable within a
+bulk update operation.
+
+Closes https://github.com/crate/crate/issues/20722
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
 ```diff
-@@ -43,6 +43,12 @@ Security Fixes
- - Mitigation for CVE-2026-114938 by disabling the ``UseBASE64Intrinsics`` JVM
-   option.
- 
-+- Fixed a missing privilege check on the
-+  :ref:`pg_catalog.pg_index <postgres-pg_catalog>` table, which allowed users
-+  to see index metadata of tables they have no privileges on. For more details
-+  see the `security advisory
-+  <https://github.com/crate/crate/security/advisories/GHSA-hr4h-p68x-58j7>`__.
-+
+@@ -46,6 +46,10 @@ series.
  Fixes
  =====
  
++- Fixed an issue that caused ``UPDATE`` statements changing object columns and
++  adding a new subcolumn as part of the update to only affect the first row
++  instead of all matching rows.
++
+ - Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
+   ``Index out of bounds`` error, if the join condition contained an equality
+   condition between columns of relations which are both on the same side of the
+```
+
+**File**: `server/src/main/java/io/crate/execution/dml/Indexer.java` (modified, +5/-4)
+```diff
+@@ -48,6 +48,7 @@
+ 
+ import io.crate.analyze.SymbolEvaluator;
+ import io.crate.common.annotations.VisibleForTesting;
++import io.crate.common.collections.Lists;
+ import io.crate.common.collections.Maps;
+ import io.crate.data.Input;
+ import io.crate.data.Row;
+@@ -474,7 +475,7 @@ public Indexer(List<String> partitionValues,
+                    @Nullable Symbol[] returnValues,
+                    boolean isOnConflictIndexer) {
+         // assignedColumns are columns explicitly assigned by users; updateColumns for UPDATE and targetColumns for INSERT
+-        List<Reference> assignedColumns;
++        List<ColumnIdent> assignedColumns;
+         // insert-on-conflict: an indexer (used to index un-conflicted rows) with a child onConflictIndexer(used to index conflicted rows)
+         if (updateColumns != null && updateColumns.length > 0 && !targetColumns.isEmpty() && !isOnConflictIndexer) {
+             this.onConflictIndexer = new Indexer(
+@@ -490,7 +491,7 @@ public Indexer(List<String> partitionValues,
+             );
+             this.updateToInsert = null;
+             this.columns = targetColumns;
+-            assignedColumns = targetColumns;
++            assignedColumns = Lists.map(targetColumns, Reference::column);
+         } else if (updateColumns != null && updateColumns.length > 0) { // update
+             this.onConflictIndexer = null;
+             this.updateToInsert = new UpdateToInsert(
+@@ -506,7 +507,7 @@ public Indexer(List<String> partitionValues,
+             this.onConflictIndexer = null;
+             this.updateToInsert = null;
+             this.columns = targetColumns;
+-            assignedColumns = targetColumns;
++            assignedColumns = Lists.map(targetColumns, Reference::column);
+         }
+         this.indexOrder = table.rootColumns();
+         this.synthetics = new HashMap<>();
+@@ -594,7 +595,7 @@ public Indexer(List<String> partitionValues,
+             }
+ 
+             // never generate generated columns if assigned
+-            if (assignedColumns.contains(ref)) {
++            if (assignedColumns.contains(ref.column())) {
+                 continue;
+             }
+ 
+```
+
+**File**: `server/src/main/java/io/crate/execution/dml/UpdateToInsert.java` (modified, +9/-10)
+```diff
+@@ -142,7 +142,7 @@ public final class UpdateToInsert {
+ 
+     private final DocTableInfo table;
+     private final Evaluator eval;
+-    private final List<Reference> updateColumns;
++    private final List<ColumnIdent> updateColumns;
+     private final ArrayList<Reference> columns;
+ 
+ 
+@@ -214,7 +214,7 @@ public UpdateToInsert(NodeContext nodeCtx,
+                 Reference reference = table.getDynamic(column, true, errorOnUnknownObjectKey);
+                 if (column.isRoot()) {
+                     columns.add(reference);
+-                    this.updateColumns.add(reference);
++                    this.updateColumns.add(reference.column());
+                 } else {
+                     ColumnIdent root = column.getRoot();
+                     Reference rootReference = table.getReference(root);
+@@ -225,11 +225,11 @@ public UpdateToInsert(NodeContext nodeCtx,
+                             column
+                         ));
+                     } else {
+-                        this.updateColumns.add(reference);
++                        this.updateColumns.add(reference.column());
+                     }
+                 }
+             } else {
+-                this.updateColumns.add(existingRef);
++                this.updateColumns.add(existingRef.column());
+             }
+         }
+     }
+@@ -241,7 +241,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+         Iterator<Reference> it = columns.iterator();
+         for (int i = 0; it.hasNext(); i++) {
+             Reference ref = it.next();
+-            int updateIdx = updateColumns.indexOf(ref);
++            int updateIdx = updateColumns.indexOf(ref.column());
+             if (updateIdx >= 0) {
+                 Symbol symbol = updateAssignments[updateIdx];
+                 Object value = symbol.accept(eval, values).value();
+@@ -262,12 +262,12 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+                         if (!genRef.isDeterministic() ||
+                                 // deterministic generated sub-columns must be re-generated if its referenced-reference is updated
+                                 genRef.referencedReferences().stream().anyMatch(referencedRef -> {
+-                                    if (updateColumns.contains(referencedRef)) {
++                                    if (updateColumns.contains(referencedRef.column())) {
+                                         return true;
+                                     }
+                                     // a referenced-ref can be a child of another object, and it can be updated indirectly by an update to the parent.
+                                     for (ColumnIdent parent : referencedRef.column().parents()) {
+-                                        if (updateColumns.contains(table.getReference(parent))) {
++                                        if (updateColumns.contains(parent)) {
+                                             return true;
+                                         }
+                                     }
+@@ -281,8 +281,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
+             }
+         }
+         for (int i = 0; i < updateColumns.size(); i++) {
+-            Reference updateColumn = updateColumns.get(i);
+-            ColumnIdent column = updateColumn.column();
++            ColumnIdent column = updateColumns.get(i);
+             if (column.isRoot()) {
+                 // Handled in previous loop over the columns
+                 continue;
+@@ -313,7 +312,7 @@ public List<Reference> columns() {
+         return columns;
+     }
+ 
+-    public List<Reference> updateColumns() {
++    public List<ColumnIdent> updateColumns() {
+         return updateColumns;
+     }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +15/-0)
+```diff
+@@ -1628,4 +1628,19 @@ public void test_setting_object_to_null_raises_error_if_object_has_not_null_cons
+         assertSQLError(() -> execute("update tbl set o = null"))
+             .hasMessageContaining("\"o['x']\" must not be null");
+     }
++
++    @Test
++    public void test_update_dynamic_object_adding_column_updates_all_rows() throws Exception {
++        execute("CREATE TABLE tbl (id INTEGER PRIMARY KEY, o OBJECT(DYNAMIC))");
++        execute("INSERT INTO tbl (id, o) VALUES (1, {x=1}), (2, {x=2}), (3, {x=3})");
++        execute("REFRESH TABLE tbl");
++        execute("UPDATE tbl SET o = {x=10, y=10}");
++        execute("REFRESH TABLE tbl");
++        execute("SELECT id, o FROM tbl ORDER BY id");
++        assertThat(response).hasRows(
++            "1| {x=10, y=10}",
++            "2| {x=10, y=10}",
++            "3| {x=10, y=10}"
++        );
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20713** (2026-11-27): Add rel note for security fix (backport #20712) (@mergify[bot])
-- **PR #20712** (2026-11-27): Add rel note for security fix (@matriv)
-- **PR #20710** (closed): Design doc: Possibility to exclude DELETE operations from a publication/logical replication (@hariso)
-- **PR #20708** (2026-11-27): Support up to 65535 parameters in pgwire Parse/Bind messages (backport #20625) (@mergify[bot])
-- **PR #20707** (2026-11-26): Fix ClassCastException on object array subscript through view (backport #20663) (@mergify[bot])
-- **PR #20706** (2026-11-26): Prevent DROP SCHEMA CASCADE from deleting subscribed tables (backport #20680) (@mergify[bot])
+- **PR #20751** (2026-12-02): Convert DocIdAndVersion and DocIdAndSeqNo to records (@mfussenegger)
+- **PR #20750** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (backport #20748) (@mergify[bot])
+- **PR #20748** (2026-12-02): Fix UPDATE statements not updating all rows if first update added column (@mfussenegger)
+- **PR #20747** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (backport #20741) (@mergify[bot])
+- **PR #20745** (2026-12-01): Add parquet_metadata table function (@mfussenegger)
+- **PR #20744** (2026-12-01): Fix hash-join for outer joins with conditions on one side only (backport #20740) (@mergify[bot])
 
 ---
 
@@ -618,25 +777,23 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add rel note for security fix
+## X. UPDATE statements not updating all rows if first update added column
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.2.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5942749`: Add rel note for security fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c748def3`: UPDATE statements not updating all rows if first update added column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.2.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed a missing privilege check on the
-  :ref:`pg_catalog.pg_index <postgres-pg_catalog>` table, which allowed users
-  to see index metadata of tables they have no privileges on. For more details
-  see the `security advisory
-  <https://github.com/crate/crate/security/advisories/GHSA-hr4h-p68x-58j7>`__.
+- Fixed an issue that caused ``UPDATE`` statements changing object columns and
+  adding a new subcolumn as part of the update to only affect the first row
+  instead of all matching rows.
 
 ```
 
@@ -647,7 +804,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5942749` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c748def3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

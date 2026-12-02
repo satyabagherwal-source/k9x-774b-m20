@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T12:11:03.634Z",
+  "last_updated": "2026-12-02T12:22:29.443Z",
   "total_records": 3147,
   "domains": {
     "A": {
@@ -12574,8 +12574,8 @@
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "3f54e45a7196afe6cd8799c53880d93e2ddf727748ba44974d659b3a745fbc31",
-      "created_at": "2026-11-27T15:36:47.256Z"
+      "content_hash": "8ea56d3b277eeba2c1eb152847a13a9083999113d1077619534d39f14fbc97dd",
+      "created_at": "2026-12-02T12:22:22.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants",
@@ -21243,8 +21243,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-research-knowledge-intelligence-tencent-hy-memory-3.md",
       "repository": "tencent/Hy-Memory-30B-A3B",
-      "content_hash": "0c612bc7a125b7c00d5c527dc339034efb14ea75ceecd9982dd717ffd675de6a",
-      "created_at": "2026-12-01T02:21:21.888Z"
+      "content_hash": "dfaf38c10aba22623bf7da597e32657ef6b24375b2cc77415b3be9e3e972a89e",
+      "created_at": "2026-12-02T12:22:06.920Z"
     },
     "DOM-H-8C16206C": {
       "record_id": "DOM-H-8C16206C",
@@ -21300,8 +21300,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-learnings-research-knowledge-intelligence-hf-tencen.md",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
-      "content_hash": "5de0ec50ce42a4f1a2ef24db5e62c06b5dc68aae41f0c4ef570eb5f1b8d646eb",
-      "created_at": "2026-12-01T02:21:34.930Z"
+      "content_hash": "d51aa8569d5ec8217bbb20a67c17501c0e1e4fb5490a8caa992738ac86e35a84",
+      "created_at": "2026-12-02T12:22:28.020Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants",
@@ -34919,8 +34919,8 @@
       "title": "Architecture Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-learnings-architecture-intelligence-crate-crate-learnings-core-invar.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "ab3ebcbdac11c3ad8c5ce0a17ec0214b4784830cf2775cc5fe4b5524d593d4d8",
-      "created_at": "2026-11-27T15:36:52.373Z"
+      "content_hash": "b5d0760c7df58ae6c23b1f1a50f3b7171c48c8c43f7877286f7057f252e26252",
+      "created_at": "2026-12-02T12:22:29.443Z"
     },
     "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -41028,8 +41028,8 @@
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "ae1b5fb8aade6f41bd30ff71368d8db5983dde4b68044834dbbb9d16b7679dff",
-      "created_at": "2026-11-25T13:49:22.417Z"
+      "content_hash": "7d0c37fe951e4ab07afdfcf72ade5cf60420eb29a1a677108496b31723b9778e",
+      "created_at": "2026-12-02T12:22:10.765Z"
     },
     "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants",
@@ -41037,8 +41037,8 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-learnings-architecture-intelligence-erkamyaman-rust-any.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "ca3804119ecccebc4e6dc92bbc7399b8b5cfdf887c167afe95fad5a3dae82946",
-      "created_at": "2026-11-25T13:49:39.028Z"
+      "content_hash": "849f4d05b3842a24f10364dfe3425f4fea28a1e75a6f6dfca9d7538cf266025d",
+      "created_at": "2026-12-02T12:22:26.903Z"
     },
     "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants",
