@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T05:11:16.662Z",
-  "total_cycles_completed": 14455,
-  "total_learnings_persisted": 14455,
-  "total_rules_promoted": 12686,
+  "last_updated": "2026-12-02T05:24:26.112Z",
+  "total_cycles_completed": 14457,
+  "total_learnings_persisted": 14457,
+  "total_rules_promoted": 12687,
   "history": [
-    {
-      "timestamp": "2026-12-01T16:08:12.626Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T16:19:48.369Z",
-      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T16:20:05.753Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T05:11:16.662Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T05:24:16.737Z",
+      "repository": "LiquidAI/d1-3B",
+      "learningId": "learn-huggingface-liquidai-d1-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T05:24:26.112Z",
+      "repository": "nginx/kubernetes-ingress",
+      "learningId": "learn-github-nginx-kubernetes-ingress",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

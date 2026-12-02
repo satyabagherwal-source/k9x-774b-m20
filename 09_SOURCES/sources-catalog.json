@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "e652f569dd0221634c5f9397010da0a5b92855a67e8cac4f75ad8646fc2e6d0a",
-    "lastHarvestedAt": "2026-11-30T20:34:41.247Z",
+    "contentHash": "77015873117a043f56bf6e8e5af17ee770350a2db7494ad300c3500f0adeccbb",
+    "lastHarvestedAt": "2026-12-02T05:24:16.731Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "c3d6774a",
+    "sourceVersion": "1a0ae63b",
     "license": "Apache-2.0",
-    "contentHash": "c748c3ba28f7a0cce788120cd0b8935dae1c243045c4519f32056f14ed8164a8",
-    "lastHarvestedAt": "2026-11-30T20:44:59.400Z",
+    "contentHash": "ee2e6ab4ce5e13af8d911fc4e65572ad7b1467dc25f2ec15aec637ac426bca78",
+    "lastHarvestedAt": "2026-12-02T05:24:26.106Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {

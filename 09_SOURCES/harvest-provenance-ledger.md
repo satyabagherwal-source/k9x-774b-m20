@@ -15286,3 +15286,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T05:11:01.884Z |
 | `learn-github-crate-ci-typos` | `https://github.com/crate-ci/typos` | `080a4670` | Multi-dimensional audit evidence | 2026-12-02T05:11:03.947Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `2f8fd729` | Multi-dimensional audit evidence | 2026-12-02T05:11:16.657Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-02T05:24:16.731Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `1a0ae63b` | Multi-dimensional audit evidence | 2026-12-02T05:24:26.106Z |

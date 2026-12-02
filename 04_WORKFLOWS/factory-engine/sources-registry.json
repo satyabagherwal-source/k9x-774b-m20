@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T05:11:20.109Z",
-    "lastVerified": "2026-12-02T05:11:20.109Z",
+    "lastChecked": "2026-12-02T05:24:29.863Z",
+    "lastVerified": "2026-12-02T05:24:29.863Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -176,9 +176,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-02T00:56:34.398Z",
+    "lastChecked": "2026-12-02T05:24:23.238Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-02T00:56:34.398Z"
+    "lastVerified": "2026-12-02T05:24:23.238Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T04:43:36.868Z",
+    "lastChecked": "2026-12-02T05:24:28.378Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T04:43:36.868Z"
+    "lastVerified": "2026-12-02T05:24:28.378Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -317,11 +317,21 @@
     "lastVerified": "2026-12-01T11:19:51.218Z"
   },
   "nginx-kubernetes-ingress": {
-    "name": "kubernetes-ingress",
+    "name": "nginx/kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-01T11:19:53.732Z",
-    "revisionIdentifier": "c3d6774a",
-    "lastVerified": "2026-12-01T11:19:53.732Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T05:24:24.667Z",
+    "lastVerified": "2026-12-02T05:24:24.667Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nginx-kubernetes-ingress",
+    "contentHash": "ee2e6ab4ce5e13af8d911fc4e65572ad7b1467dc25f2ec15aec637ac426bca78",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -6789,5 +6799,43 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "arxanas-git-branchless": {
+    "name": "git-branchless",
+    "officialUrl": "https://github.com/arxanas/git-branchless",
+    "lastChecked": "2026-12-02T05:24:13.236Z",
+    "revisionIdentifier": "425e7c52",
+    "lastVerified": "2026-12-02T05:24:13.236Z"
+  },
+  "hf-liquidai-d1-3b": {
+    "name": "LiquidAI/d1-3B",
+    "officialUrl": "https://huggingface.co/LiquidAI/d1-3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T05:24:15.804Z",
+    "lastVerified": "2026-12-02T05:24:15.804Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "77015873117a043f56bf6e8e5af17ee770350a2db7494ad300c3500f0adeccbb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kosi-libs-kodein": {
+    "name": "Kodein",
+    "officialUrl": "https://github.com/kosi-libs/Kodein",
+    "lastChecked": "2026-12-02T05:24:18.381Z",
+    "revisionIdentifier": "8ef0da27",
+    "lastVerified": "2026-12-02T05:24:18.381Z"
+  },
+  "vcaesar-riot": {
+    "name": "riot",
+    "officialUrl": "https://github.com/vcaesar/riot",
+    "lastChecked": "2026-12-02T05:24:25.723Z",
+    "revisionIdentifier": "6493e166",
+    "lastVerified": "2026-12-02T05:24:25.723Z"
   }
 }

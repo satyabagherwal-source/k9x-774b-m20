@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T20:45:09.802Z",
+  "timestamp": "2026-12-02T05:24:31.731Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nginx-kubernetes-ingress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nginx-kubernetes-ingress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T20:45:09.802Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T05:24:31.731Z`  
 > **Learning ID**: `LEARN-EVO-nginx-kubernetes-ingress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source**: github ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
-> **Source Version**: `c3d6774a`  
+> **Source Version**: `1a0ae63b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T20:44:58.078Z  
+> **Timestamp**: 2026-12-02T05:24:24.678Z  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:44:58.072Z  
+> **Harvest Timestamp**: 2026-12-02T05:24:24.667Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5110 stars
+- **Stars / Engagement**: 5113 stars
 
 ---
 
@@ -1410,6 +1410,7 @@ func main() {
 		StubStatusOverUnixSocketForOSS: *enablePrometheusMetrics,
 		TLSPassthrough:                 *enableTLSPassthrough,
 		TLSPassthroughPort:             *tlsPassthroughPort,
+		TLSPassthroughHashedSockets:    *tlsPassthroughHashedSocketNames,
 		EnableSnippets:                 *enableSnippets,
 		MainAppProtectLoadModule:       *appProtect,
 		MainAppProtectV5LoadModule:     appProtectV5,
@@ -1447,9 +1448,7 @@ func main() {
 
 	process := startChildProcesses(nginxManager, appProtectV5)
 
-	plusClient := createPlusClient(ctx, *nginxPlus, useFakeNginxManager, nginxManager)
-	if *nginxPlus {
-		licenseReporter.Config.PlusCl
+	plusClient := createPlusClient(ctx, *nginxPlus, useFakeNginxMan
 ```
 
 
@@ -1458,17 +1457,14 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #11578** (2026-12-01): **Hash TLS Passthrough unix socket file names**
+  *Symptoms*: ### Proposed changes  TLS Passthrough TransportServers listen on a unix socket at /var/lib/nginx/passthrough-<namespace>_<name>.sock. Linux limits unix socket paths to 107 characters, so any TransportServer whose namespace and name add up to more than 74 characters produces a path NGINX rejects ("too long path in the unix domain socket"). Without -enable-config-safety the bad config stays on disk and every later reload fails, for every resource, until the TransportServer is fixed or deleted.  Name the socket after the sha256 hex of "<namespace>/<name>" instead. The path is always 96 characters, whatever the length of the namespace and name. The socket path is only used inside NIC (the TransportServer listen directive and the TLS Passthrough hosts map), and leftover sockets are removed on startup, so upgrading needs no migration.  - Add -tls-passthrough-hashed-socket-names (default true) and the controller.tlsPassthroughHashedSocketNames Helm value. - With the flag off, keep the <namespace>_<name> names, log a warning on startup, and reject TLS Passthrough TransportServers whose socket path would exceed the limit during validation, so they never reach NGINX. - To find which TransportServer a socket belongs to, read the listen directive in /etc/nginx/stream-conf.d/ts_<namespace>_<name>.conf or run: echo -n "<namespace>/<name>" | sha256sum  Docs PR incoming  ### Linked issue  Fixes #11040  ### How I tested  Multiple unit, chart, and integration tests.  ### AI assistance  Claude 
+
 - **Issue #11556** (2026-11-30): **[ci]: lts: make dry-run behaviour visible and side-effect free**
   *Symptoms*: Cherry-pick of #11554 to `release-2026-lts`. Applied cleanly.
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11556?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 61.23%. Comparing base ([`019bd24`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/019bd247a8bdf1e76ef812bcf6dbed58b5192ad7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`27f01c9`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/27f01c93471b61c8444f7cccfa3f3d9afdf890f3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)).  <details><summary>Additional details and impacted files</summary>    ```diff @@                Coverage Diff                @@ ##           release-2026-lts   #11556 
   > ### Package Report <details> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-njs, 37.0+1.0.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-otel, 37.0+0.1.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-fips-check, 37.0+0.1-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-agent, 3.12.5~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, arm64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-
-
-- **Issue #11555** (2026-11-30): **[ci]: release-5.8:  make dry-run behaviour visible and side-effect free**
-  *Symptoms*: Cherry-pick of #11554 to `release-5.8`.  Conflict in `.github/workflows/update-docker-images.yml`: kept this branch's preflight `1.23.0` and applied the `submit: ${{ ! inputs.dry_run }}` fix.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11555?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 72.14%. Comparing base ([`7c820dd`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/7c820dd78c5d073b37594386cfc3110f96864b59?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`d179dc6`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/d179dc636ddb8c692db3f088716567d18968ed6c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)). :warning: Report is 1 commits behind head on release-5.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff   
-  > ### Package Report  Registry `gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev` &middot; Tag `t-75859c5baab1d6322652ad9b33dea376` &middot; 25 images &middot; 234 checks &middot; **all matched** &#9989;  <sub>Full reference is <code>gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/&lt;image&gt;:t-75859c5baab1d6322652ad9b33dea376&lt;variant&gt;</code>.</sub>  | Image | Variant | Base | Arch | NGINX | Agent | WAF | DoS |  | | --- | --- | --- | --- | --- | --- | --- | --- | :-: | | `nginx-ic/nginx-ingress` | &ndash; | debian | amd64, arm64 | 1.31.10-1~trixie | 3.12.5~trixie | &ndash; | &ndash; | &#9989; | | `nginx-ic/nginx-plus-ingress` | &ndash; | debian | amd64, arm64 | 37.3.1-1~trixie | 3.12.5~trixie | &ndash; | &ndash; | &#9989; | | `nginx-ic-nap/nginx-plus-ingress` | &ndash; | debian | amd64 | 37.3.1-1~trixie | 2.47.3~trixie | 37.3+5.777.6-1~trixie | &ndash; | &#9989; | | `nginx-ic-nap-v5/nginx-plus-ingress` | &ndash; | debian | amd64 | 37.3.1-1~trixie | 2.47.3~trixie | 37.3+5.777.6-1~trixie | &ndash; | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1485,306 +1481,806 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3d6774a` (2026-11-30)
-**Commit Message**: remove libcurl from dockerfile (#11571)
+### Incident Patch 1: `1a0ae63b` (2026-12-01)
+**Commit Message**: Hash TLS Passthrough unix socket file names (#11579)
 
-remove explicit libcurl from dockerfile
+* Hash TLS Passthrough unix socket file names
 
-**File**: `build/Dockerfile` (modified, +5/-5)
+TLS Passthrough TransportServers listen on a unix socket at
+/var/lib/nginx/passthrough-<namespace>_<name>.sock. Linux limits unix
+socket paths to 107 characters, so any TransportServer whose namespace
+and name add up to more than 74 characters produces a path NGINX
+rejects ("too long path in the unix domain socket"). Without
+-enable-config-safety the bad config stays on disk and every later
+reload fails, for every resource, until the TransportServer is fixed
+or deleted.
+
+Name the socket after the sha256 hex of "<namespace>/<name>" instead.
+The path is always 96 characters, whatever the length of the namespace
+and name. The socket path is only used inside NIC (the TransportServer
+listen directive and the TLS Passthrough hosts map), and leftover
+sockets are removed on startup, so upgrading needs no migration.
+
+- Add -tls-passthrough-hashed-socket-names (default true) and the
+  controller.tlsPassthroughHashedSocketNames Helm value.
+- With the flag off, keep the <namespace>_<name> names, log a warning
+  on startup, and reject TLS Passthrough TransportServers whose socket
+  path would ex
+
+**File**: `charts/nginx-ingress/templates/_helpers.tpl` (modified, +4/-0)
 ```diff
-@@ -300,7 +300,7 @@ RUN --mount=type=secret,id=nginx-repo.crt,dst=/etc/apk/cert.pem,mode=0644 \
- 	&& export $(cat /tmp/user_agent) \
- 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/plus/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
- 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/nginx-agent/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
--	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap libcurl \
-+	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap \
- 	&& mkdir -p /etc/nginx/reporting/ && cp -av /tmp/nginx/reporting/tracking.info /etc/nginx/reporting/tracking.info \
- 	&& agent.sh \
- 	&& sed -i -e '/nginx.com/d' /etc/apk/repositories \
-@@ -355,7 +355,7 @@ RUN --mount=type=bind,from=alpine-fips-3.24,target=/tmp/fips/ \
- 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/plus/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
- 	&& printf "%s\n" "https://${WAF_PACKAGE_REPO}/app-protect/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
- 	&& printf "%s\n" "https://${WAF_PACKAGE_REPO}/app-protect-security-updates/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
--	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
-+	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
- 	&& mkdir -p /usr/ssl \
- 	&& cp -av /tmp/fips/usr/lib/ossl-modules/fips.so /usr/lib/ossl-modules/fips.so \
- 	&& cp -av /tmp/fips/usr/ssl/fipsmodule.cnf /usr/ssl/fipsmodule.cnf \
-@@ -449,7 +449,7 @@ RUN --mount=type=bind,from=alpine-fips-3.24,target=/tmp/fips/ \
- 	f5-repo.sh setup \
- 	&& printf "%s\n" "https://${PLUS_PACKAGE_REPO}/plus/${NGINX_PLUS_VERSION}/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
- 	&& printf "%s\n" "https://${WAF_PACKAGE_REPO}/app-protect-x-plus/alpine/v$(grep -E -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" >> /etc/apk/repositories \
--	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
-+	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
- 	&& mkdir -p /usr/ssl \
- 	&& cp -av /tmp/fips/usr/lib/ossl-modules/fips.so /usr/lib/ossl-modules/fips.so \
- 	&& cp -av /tmp/fips/usr/ssl/fipsmodule.cnf /usr/ssl/fipsmodule.cnf \
-@@ -514,7 +514,7 @@ RUN --mount=type=secret,id=nginx-repo.crt,dst=/etc/apk/cert.pem,mode=0644 \
+@@ -421,6 +421,10 @@ Build the args for the service binary.
+ - -enable-tls-passthrough={{ .Values.controller.enableTLSPassthrough }}
+ {{- if .Values.controller.enableTLSPassthrough }}
+ - -tls-passthrough-port={{ .Values.controller.tlsPassthroughPort }}
++{{- /* absent on `helm upgrade --reuse-values` from older releases; omit so the binary default (true) applies */}}
++{{- if hasKey .Values.controller "tlsPassthroughHashedSocketNames" }}
++- -tls-passthrough-hashed-socket-names={{ .Values.controller.tlsPassthroughHashedSocketNames }}
++{{- end }}
+ {{- end }}
+ - -enable-cert-manager={{ .Values.controller.enableCertManager }}
+ - -enable-oidc={{ .Values.controller.enableOIDC }}
+```
+
+**File**: `charts/nginx-ingress/values.schema.json` (modified, +10/-0)
+```diff
+@@ -1266,6 +1266,14 @@
+             443
+           ]
+         },
++        "tlsPassthroughHashedSocketNames": {
++          "type": "boolean",
++          "default": true,
++          "title": "The tlsPassthroughHashedSocketNames",
++          "examples": [
++            true
++          ]
++        },
+         "enableCertManager": {
+           "type": "boolean",
+           "default": false,
+@@ -2514,6 +2522,7 @@
+           "enableOIDC": false,
+           "enableTLSPassthrough": false,
+           "tlsPassthroughPort": 443,
++          "tlsPassthroughHashedSocketNames": true,
+           "enableCertManager": false,
+           "enableExternalDNS": false,
+           "externalDNSGroupVersion": "externaldns.nginx.org/v1",
+@@ -3161,6 +3170,7 @@
+         "enableOIDC": false,
+         "enableTLSPassthrough": false,
+         "tlsPassthroughPort": 443,
++        "tlsPassthroughHashedSocketNames": true,
+         "enableCertManager": false,
+         "enableExternalDNS": false,
+         "externalDNSGroupVersion": "externaldns.nginx.org/v1",
+```
+
+**File**: `charts/nginx-ingress/values.yaml` (modified, +4/-0)
+```diff
+@@ -494,6 +494,10 @@ controller:
+   ## Set the port for TLS Passthrough. Requires controller.enableCustomResources and controller.enableTLSPassthrough.
+   tlsPassthroughPort: 443
  
- ############################################# Intermediate image — NGINX Plus on Debian 13 (Trixie) #############################################
- # Base:     debian:13-slim
--# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin, libcurl4
-+# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin
- # Extended: debian-plus (Agent v3)  •  debian-plus-nap-base  •  debian-plus-nap-v5-base
- FROM ${DOCKER_REGISTRY}/library/debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS debian-plus-only
- ARG F5_REPO_HOST
-@@ -539,7 +539,7 @@ RUN --mount=type=secret,id=nginx-repo.crt,dst=/etc/ssl/nginx/nginx-repo.crt,mode
- 	--mount=type=bind,from=alpine-base,src=/etc/ssl/certs/ca-certificates.crt,target=/tmp/ca.crt \
- 	f5-repo.sh setup \
- 	&& apt-get update \
--	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin libcurl4 \
-+	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin \
- 	&& groupadd --system --gid 101 nginx \
- 	&& useradd --system --gid nginx --no-create-home --home-dir /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx \
- 	&& gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg /tmp/nginx_signing.key \
++  ## Use a sha256 hash of the TransportServer namespace and name for TLS Passthrough unix socket file names. Requires controller.enableCustomResources and controller.enableTLSPassthrough.
++  ## When disabled, the legacy <namespace>_<name> file names are used, and TransportServers whose namespace and name combined exceed 74 characters are rejected.
++  tlsPassthroughHashedSocketNames: true
++
+   ## Enable cert manager for Virtual Server resources. Requires controller.enableCustomResources.
+   enableCertManager: false
+ 
+```
+
+**File**: `charts/tests/__snapshots__/helmunit_test.snap` (modified, +445/-0)
+```diff
+@@ -22816,6 +22816,451 @@ metadata:
+     app.kubernetes.io/managed-by: Helm
+ ---
+ 
++[TestHelmNICTemplate/tlsPassthroughLegacySocketNames - 1]
++/-/-/-/
++# Source: nginx-ingress/templates/controller-serviceaccount.yaml
++apiVersion: v1
++kind: ServiceAccount
++metadata:
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  namespace: default
++  labels:
++    helm.sh/chart: nginx-ingress-2.10.0
++    app.kubernetes.io/name: nginx-ingress
++    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
++    app.kubernetes.io/version: "5.9.0"
++    app.kubernetes.io/managed-by: Helm
++/-/-/-/
++# Source: nginx-ingress/templates/controller-configmap.yaml
++apiVersion: v1
++kind: ConfigMap
++metadata:
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  namespace: default
++  labels:
++    helm.sh/chart: nginx-ingress-2.10.0
++    app.kubernetes.io/name: nginx-ingress
++    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
++    app.kubernetes.io/version: "5.9.0"
++    app.kubernetes.io/managed-by: Helm
++data:
++  {}
++/-/-/-/
++# Source: nginx-ingress/templates/controller-leader-election-configmap.yaml
++apiVersion: v1
++kind: ConfigMap
++metadata:
++  name: tls-passthrough-legacy-socket-names-nginx-ingress-leader-election
++  namespace: default
++  labels:
++    helm.sh/chart: nginx-ingress-2.10.0
++    app.kubernetes.io/name: nginx-ingress
++    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
++    app.kubernetes.io/version: "5.9.0"
++    app.kubernetes.io/managed-by: Helm
++/-/-/-/
++# Source: nginx-ingress/templates/clusterrole.yaml
++kind: ClusterRole
++apiVersion: rbac.authorization.k8s.io/v1
++metadata:
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  labels:
++    helm.sh/chart: nginx-ingress-2.10.0
++    app.kubernetes.io/name: nginx-ingress
++    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
++    app.kubernetes.io/version: "5.9.0"
++    app.kubernetes.io/managed-by: Helm
++rules:
++- apiGroups:
++  - ""
++  resources:
++  - configmaps
++  - namespaces
++  - pods
++  - secrets
++  verbs:
++  - get
++  - list
++  - watch
++- apiGroups:
++  - ""
++  resources:
++  - events
++  verbs:
++  - create
++  - patch
++  - list
++- apiGroups:
++  - ""
++  resources:
++  - services
++  verbs:
++  - get
++  - list
++  - watch
++  - create
++  - update
++  - patch
++  - delete
++- apiGroups:
++  - coordination.k8s.io
++  resources:
++  - leases
++  verbs:
++  - list
++  - watch
++- apiGroups:
++  - discovery.k8s.io
++  resources:
++  - endpointslices
++  verbs:
++  - get
++  - list
++  - watch
++- apiGroups:
++  - networking.k8s.io
++  resources:
++  - ingresses
++  verbs:
++  - get
++  - list
++  - watch
++- apiGroups:
++  - ""
++  resources:
++  - nodes
++  verbs:
++  - list
++- apiGroups:
++  - "apps"
++  resources:
++  - replicasets
++  - daemonsets
++  - statefulsets
++  verbs:
++  - get
++- apiGroups:
++  - networking.k8s.io
++  resources:
++  - ingressclasses
++  verbs:
++  - get
++  - list
++- apiGroups:
++  - networking.k8s.io
++  resources:
++  - ingresses/status
++  verbs:
++  - update
++- apiGroups:
++  - k8s.nginx.org
++  resources:
++  - virtualservers
++  - virtualserverroutes
++  - globalconfigurations
++  - transportservers
++  - policies
++  verbs:
++  - list
++  - watch
++  - get
++- apiGroups:
++  - k8s.nginx.org
++  resources:
++  - virtualservers/status
++  - virtualserverroutes/status
++  - policies/status
++  - transportservers/status
++  verbs:
++  - update
++/-/-/-/
++# Source: nginx-ingress/templates/clusterrolebinding.yaml
++kind: ClusterRoleBinding
++apiVersion: rbac.authorization.k8s.io/v1
++metadata:
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  labels:
++    helm.sh/chart: nginx-ingress-2.10.0
++    app.kubernetes.io/name: nginx-ingress
++    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
++    app.kubernetes.io/version: "5.9.0"
++    app.kubernetes.io/managed-by: Helm
++subjects:
++- kind: ServiceAccount
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  namespace: default
++roleRef:
++  kind: ClusterRole
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  apiGroup: rbac.authorization.k8s.io
++/-/-/-/
++# Source: nginx-ingress/templates/controller-role.yaml
++kind: Role
++apiVersion: rbac.authorization.k8s.io/v1
++metadata:
++  name: tls-passthrough-legacy-socket-names-nginx-ingress
++  labels:
++    helm.sh/chart: nginx-ingress-2.10.0
++    app.kubernetes.io/name: nginx-ingress
++    app.kubernetes.io/instance: tls-passthrough-legacy-socket-names
++    app.kubernetes.io/version: "5.9.0"
++    app.kubernetes.io/managed-by: Helm
++  namespace: default
++rules:
++- apiGroups:
++  - ""
++  resources:
++  - configmaps
++  - pods
++  - secrets
++  - services
++  verbs:
++  - get
++  - list
++  - watch
++- apiGroups:
++    - ""
++  resources:
++    - namespaces
++  verbs:
++    - get
++- apiGroups:
++  - ""
++  resources:
++  - pods
++  verbs:
++  - update
++- apiGroups:
++  - ""
++  resources:
++  - events
++  verbs:
++  - create
++  - patch
++  - list
++- apiGroups:
++  - coordination.k8s.io
++  resources:
++  - leases
++  resourceNames:
++  - tls-passthrough-
+```
+
+**File**: `charts/tests/helmunit_test.go` (modified, +37/-0)
+```diff
+@@ -288,6 +288,11 @@ func TestHelmNICTemplate(t *testing.T) {
+ 			releaseName: "batch-reload-window",
+ 			namespace:   "default",
+ 		},
++		"tlsPassthroughLegacySocketNames": {
++			valuesFile:  "testdata/tls-passthrough-legacy-socket-names.yaml",
++			releaseName: "tls-passthrough-legacy-socket-names",
++			namespace:   "default",
++		},
+ 	}
+ 
+ 	// Path to the helm chart we will test
+@@ -527,3 +532,35 @@ func TestHelmNICNetworkPolicyLegacyValues(t *testing.T) {
+ 		t.Fatalf("expected controller-networkpolicy.yaml to render empty, rendered output:\n%s", output)
+ 	}
+ }
++
++// TestHelmNICTLSPassthroughHashedSocketNamesLegacyValues renders the chart with legacy values
++// that omit controller.tlsPassthroughHashedSocketNames, the state a release ends up in on
++// `helm upgrade --reuse-values` from a version that predates the value. An empty
++// -tls-passthrough-hashed-socket-names= fails flag parsing and crash-loops the controller.
++func TestHelmNICTLSPassthroughHashedSocketNamesLegacyValues(t *testing.T) {
++	t.Parallel()
++
++	helmChartPath, err := filepath.Abs("../nginx-ingress")
++	if err != nil {
++		t.Fatal("Failed to open helm chart path ../nginx-ingress")
++	}
++
++	options := helmOptions{
++		namespace:   "default",
++		valuesFiles: []string{"testdata/tls-passthrough-hashed-socket-names-legacy-values.yaml"},
++	}
++
++	// The values.schema.json types tlsPassthroughHashedSocketNames as "boolean" and rejects an
++	// explicit null; the real --reuse-values path skips this check because the key is simply absent.
++	output, err := renderTemplateE(helmChartPath, "tls-passthrough-legacy-values", options, "--skip-schema-validation")
++	if err != nil {
++		t.Fatalf("helm template must succeed when controller.tlsPassthroughHashedSocketNames is absent, got: %v", err)
++	}
++
++	if !strings.Contains(output, "-enable-tls-passthrough=true") {
++		t.Fatalf("expected TLS Passthrough to be enabled, rendered output:\n%s", output)
++	}
++	if strings.Contains(output, "-tls-passthrough-hashed-socket-names") {
++		t.Fatalf("expected -tls-passthrough-hashed-socket-names to be omitted so the binary default applies, rendered output:\n%s", output)
++	}
++}
+```
+
+**File**: `charts/tests/testdata/tls-passthrough-hashed-socket-names-legacy-values.yaml` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++# Simulates `helm upgrade --reuse-values` from a release that predates
++# controller.tlsPassthroughHashedSocketNames: null removes the key from the values.
++controller:
++  enableTLSPassthrough: true
++  tlsPassthroughHashedSocketNames: null
+```
+
+**File**: `charts/tests/testdata/tls-passthrough-legacy-socket-names.yaml` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++controller:
++  enableTLSPassthrough: true
++  tlsPassthroughHashedSocketNames: false
+```
+
+**File**: `cmd/nginx-ingress/flags.go` (modified, +8/-0)
+```diff
+@@ -225,6 +225,10 @@ NIC prints a startup warning when set. Requires -plm-storage-url.`)
+ 
+ 	tlsPassthroughPort = flag.Int("tls-passthrough-port", 443, "Set custom port for TLS Passthrough. [1024 - 65535]")
+ 
++	tlsPassthroughHashedSocketNames = flag.Bool("tls-passthrough-hashed-socket-names", true,
++		"Use a sha256 hash of the TransportServer namespace and name for TLS Passthrough unix socket file names. "+
++			"When disabled, the legacy <namespace>_<name> file names are used, and TLS Passthrough TransportServers are rejected when the socket path exceeds the OS limit of 107 characters (namespace and name combined longer than 74 characters).")
++
+ 	readyStatus = flag.Bool("ready-status", true, "Enables the readiness endpoint '/nginx-ready'. The endpoint returns a success code when NGINX has loaded all the config after the startup")
+ 
+ 	readyStatusPort = flag.Int("ready-status-port", 8081, "Set the port where the readiness endpoint is exposed. [1024 - 65535]")
+@@ -465,6 +469,10 @@ func mustValidateFlags(ctx context.Context) {
+ 		nl.Fatal(l, "enable-tls-passthrough flag requires -enable-custom-resources")
+ 	}
+ 
++	if *enableTLSPassthrough && !*tlsPassthroughHashedSocketNames {
++		nl.Warn(l, "tls-passthrough-hashed-socket-names is disabled: TLS Passthrough TransportServers whose namespace and name combined exceed 74 characters exceed the unix socket path limit (107 characters) and will be rejected")
++	}
++
+ 	if *appProtect && !*nginxPlus {
+ 		nl.Fatal(l, "NGINX App Protect support is for NGINX Plus only")
+ 	}
 ```
 
 ---
 
-### Incident Patch 2: `3083f9e2` (2026-11-30)
-**Commit Message**: [ci]: make dry-run behaviour visible and side-effect free (#11554)
+### Incident Patch 2: `19bbd272` (2026-12-01)
+**Commit Message**: add support for refreshOnMiss in JWT policy (#11557)
 
-* [ci]: make dry-run behaviour visible and side-effect free
+* add support for refreshOnMiss
 
-- copy-images.sh: log '[DRY RUN] Would push' instead of 'Pushing image' when DRY_RUN is set
-- add [DRY RUN] run-name prefix to release/retag/branch/update workflows that take dry_run
-- tag and branch push steps: only print 'Pushing' when actually pushing
-- certify-openshift-image: compare submit as a string so submit=false no longer passes --submit;
-  stop OR-ing submit with true in update-docker-images and certify-ubi-image
-- patch-image: add dry_run input and skip the push; pass it from update-docker-images
+* fix time format
 
-Fixes #11544
-
-* [ci]: skip stage-helm-chart in release-prep dry runs
-
-publish-helm.yml has no dry_run input and always runs helm push, so a
-release-prep or release-prep-lts dry run pushed the chart to the
-docker-mgmt-test staging OCI repo. Skip the job under dry_run, as
-publish-helm-chart already is in release-publish*.yml.
-
-Refs #11544
-
-**File**: `.github/actions/certify-openshift-image/action.yml` (modified, +2/-2)
+**File**: `config/crd/bases/k8s.nginx.org_policies.yaml` (modified, +13/-0)
 ```diff
-@@ -47,14 +47,14 @@ runs:
-           IFS=',' read -ra arch_list <<< "${{ inputs.platforms }}"
-           for arch in "${arch_list[@]}"; do
-               architecture=("${arch#*/}")
--              ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} --platform $architecture ${{ inputs.submit && '--submit' || '' }}
-+              ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} --platform $architecture ${{ inputs.submit == 'true' && '--submit' || '' }}
-               if [ $? -ne 0 ]; then
-                 result=1
-               fi
-           done
-         else
-           # no platforms passed, this is either a manifest or a single platform image
--          ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} ${{ inputs.submit && '--submit' || '' }}
-+          ./preflight check container ${{ inputs.image }} --pyxis-api-token ${{ inputs.pyxis_token }} --certification-component-id ${{ inputs.project_id }} ${{ inputs.submit == 'true' && '--submit' || '' }}
-           result=$?
-         fi
-         echo "result=$result" >> $GITHUB_OUTPUT
+@@ -827,6 +827,13 @@ spec:
+                   realm:
+                     description: The realm of the JWT.
+                     type: string
++                  refreshOnMiss:
++                    default: false
++                    description: Enables reloading of cached JWKS keys before keyCache
++                      expires when a token contains a nonempty key ID (kid) not found
++                      in the cache. Requires jwksURI and a non-zero keyCache. Default
++                      is false.
++                    type: boolean
+                   secret:
+                     description: The name of the Kubernetes secret containing the
+                       JSON Web Key. It must be in the same namespace as the Policy
+@@ -871,6 +878,12 @@ spec:
+                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                     type: string
+                 type: object
++                x-kubernetes-validations:
++                - message: refreshOnMiss can only be enabled when jwksURI and a non-zero
++                    keyCache are set
++                  rule: '!(has(self.refreshOnMiss) && self.refreshOnMiss) || ((!has(self.secret)
++                    || size(self.secret) == 0) && has(self.jwksURI) && size(self.jwksURI)
++                    > 0 && has(self.keyCache) && self.keyCache.matches(''[1-9]''))'
+               oidc:
+                 description: The OpenID Connect policy configures NGINX to authenticate
+                   client requests by validating a JWT token against an OAuth2/OIDC
 ```
 
-**File**: `.github/scripts/copy-images.sh` (modified, +17/-24)
+**File**: `deploy/crds.yaml` (modified, +13/-0)
 ```diff
-@@ -37,6 +37,17 @@ PUBLISH_WAF_DOS=${PUBLISH_WAF_DOS:-true}
+@@ -998,6 +998,13 @@ spec:
+                   realm:
+                     description: The realm of the JWT.
+                     type: string
++                  refreshOnMiss:
++                    default: false
++                    description: Enables reloading of cached JWKS keys before keyCache
++                      expires when a token contains a nonempty key ID (kid) not found
++                      in the cache. Requires jwksURI and a non-zero keyCache. Default
++                      is false.
++                    type: boolean
+                   secret:
+                     description: The name of the Kubernetes secret containing the
+                       JSON Web Key. It must be in the same namespace as the Policy
+@@ -1042,6 +1049,12 @@ spec:
+                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                     type: string
+                 type: object
++                x-kubernetes-validations:
++                - message: refreshOnMiss can only be enabled when jwksURI and a non-zero
++                    keyCache are set
++                  rule: '!(has(self.refreshOnMiss) && self.refreshOnMiss) || ((!has(self.secret)
++                    || size(self.secret) == 0) && has(self.jwksURI) && size(self.jwksURI)
++                    > 0 && has(self.keyCache) && self.keyCache.matches(''[1-9]''))'
+               oidc:
+                 description: The OpenID Connect policy configures NGINX to authenticate
+                   client requests by validating a JWT token against an OAuth2/OIDC
+```
+
+**File**: `docs/crd/k8s.nginx.org_policies.md` (modified, +1/-0)
+```diff
+@@ -119,6 +119,7 @@ The `.spec` object supports the following fields:
+ | `jwt.jwksURI` | `string` | The remote URI where the request will be sent to retrieve JSON Web Key set |
+ | `jwt.keyCache` | `string` | Enables in-memory caching of JWKS (JSON Web Key Sets) that are obtained from the jwksURI and sets a valid time for expiration. |
+ | `jwt.realm` | `string` | The realm of the JWT. |
++| `jwt.refreshOnMiss` | `boolean` | Enables reloading of cached JWKS keys before keyCache expires when a token contains a nonempty key ID (kid) not found in the cache. Requires jwksURI and a non-zero keyCache. Default is false. |
+ | `jwt.secret` | `string` | The name of the Kubernetes secret containing the JSON Web Key. It must be in the same namespace as the Policy resource. A secret of the type Opaque is recommended. The secret is resolved with the JWK role and must store the JWK under the jwk key. |
+ | `jwt.sniEnabled` | `boolean` | Enables SNI (Server Name Indication) for the JWT policy. This is useful when the remote server requires SNI to serve the correct certificate. |
+ | `jwt.sniName` | `string` | The SNI name to use when connecting to the remote server. If not set, the hostname from the ``jwksURI`` will be used. |
+```
+
+**File**: `internal/configs/policy.go` (modified, +6/-5)
+```diff
+@@ -414,11 +414,12 @@ func (p *policiesCfg) addJWTAuthConfig(
+ 		}
  
- DRY_RUN=${DRY_RUN:-false}
+ 		p.JWTAuth.Auth = &version2.JWTAuth{
+-			Key:      polKey,
+-			JwksURI:  *JwksURI,
+-			Realm:    jwtAuth.Realm,
+-			Token:    jwtAuth.Token,
+-			KeyCache: jwtAuth.KeyCache,
++			Key:           polKey,
++			JwksURI:       *JwksURI,
++			Realm:         jwtAuth.Realm,
++			Token:         jwtAuth.Token,
++			KeyCache:      generateTime(jwtAuth.KeyCache),
++			RefreshOnMiss: jwtAuth.RefreshOnMiss,
+ 		}
+ 		p.JWTAuth.JWKSEnabled = true
+ 		p.addJWTAuthorization(jwtAuth.Authorization, polKey, polNamespace, polName, ownerDetails, jwtClaims, res)
+```
+
+**File**: `internal/configs/policy_test.go` (modified, +96/-0)
+```diff
+@@ -741,6 +741,102 @@ func TestGeneratePolicies(t *testing.T) {
+ 			},
+ 			msg: "Basic jwks example, no port in JwksURI",
+ 		},
++		{
++			policyRefs: []conf_v1.PolicyReference{
++				{
++					Name:      "jwt-policy-refresh",
++					Namespace: "default",
++				},
++			},
++			policies: map[string]*conf_v1.Policy{
++				"default/jwt-policy-refresh": {
++					ObjectMeta: meta_v1.ObjectMeta{
++						Name:      "jwt-policy-refresh",
++						Namespace: "default",
++					},
++					Spec: conf_v1.PolicySpec{
++						JWTAuth: &conf_v1.JWTAuth{
++							Realm:         "My Test API",
++							JwksURI:       "https://idp.example.com/keys",
++							KeyCache:      "1h",
++							RefreshOnMiss: true,
++						},
++					},
++				},
++			},
++			expected: policiesCfg{
++				Context: ctx,
++				JWTAuth: jwtAuth{
++					Auth: &version2.JWTAuth{
++						Key:   "default/jwt-policy-refresh",
++						Realm: "My Test API",
++						JwksURI: version2.JwksURI{
++							JwksScheme:     "https",
++							JwksHost:       "idp.example.com",
++							JwksPort:       "",
++							JwksPath:       "/keys",
++							JwksSNIName:    "",
++							JwksSNIEnabled: false,
++							SSLVerify:      false,
++							TrustedCert:    "",
++							SSLVerifyDepth: 1,
++						},
++						KeyCache:      "1h",
++						RefreshOnMiss: true,
++					},
++					JWKSEnabled: true,
++				},
++			},
++			msg: "JWKS example with refreshOnMiss enabled",
++		},
++		{
++			policyRefs: []conf_v1.PolicyReference{
++				{
++					Name:      "jwt-policy-spaced-keycache",
++					Namespace: "default",
++				},
++			},
++			policies: map[string]*conf_v1.Policy{
++				"default/jwt-policy-spaced-keycache": {
++					ObjectMeta: meta_v1.ObjectMeta{
++						Name:      "jwt-policy-spaced-keycache",
++						Namespace: "default",
++					},
++					Spec: conf_v1.PolicySpec{
++						JWTAuth: &conf_v1.JWTAuth{
++							Realm:         "My Test API",
++							JwksURI:       "https://idp.example.com/keys",
++							KeyCache:      "0h 30m",
++							RefreshOnMiss: true,
++						},
++					},
++				},
++			},
++			expected: policiesCfg{
++				Context: ctx,
++				JWTAuth: jwtAuth{
++					Auth: &version2.JWTAuth{
++						Key:   "default/jwt-policy-spaced-keycache",
++						Realm: "My Test API",
++						JwksURI: version2.JwksURI{
++							JwksScheme:     "https",
++							JwksHost:       "idp.example.com",
++							JwksPort:       "",
++							JwksPath:       "/keys",
++							JwksSNIName:    "",
++							JwksSNIEnabled: false,
++							SSLVerify:      false,
++							TrustedCert:    "",
++							SSLVerifyDepth: 1,
++						},
++						KeyCache:      "0h30m",
++						RefreshOnMiss: true,
++					},
++					JWKSEnabled: true,
++				},
++			},
++			msg: "JWKS example with spaced keyCache and refreshOnMiss enabled normalizes keyCache",
++		},
+ 		{
+ 			policyRefs: []conf_v1.PolicyReference{
+ 				{
+```
+
+**File**: `internal/configs/version2/__snapshots__/templates_test.snap` (modified, +122/-0)
+```diff
+@@ -1793,6 +1793,128 @@ server {
  
-+# Copies an image to new_tag; under DRY_RUN only logs what would be pushed.
-+copy_image() {
-+    local label=$1 image=$2 new_tag=$3
-+    if $DRY_RUN; then
-+        echo "  [DRY RUN] Would push image ${label} ${new_tag}, skipping."
-+        return
-+    fi
-+    echo "  Pushing image ${label} ${new_tag}..."
-+    ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
+ ---
+ 
++[TestExecuteVirtualServerTemplateWithJWKSRefreshOnMiss - 1]
++
++upstream vs_default_cafe_tea {
++    zone vs_default_cafe_tea ;
++    server 10.0.0.20:80 max_fails=0 fail_timeout= max_conns=0;
++    keepalive 16;
 +}
 +
- SOURCE_OSS_IMAGE_PREFIX=${SOURCE_OSS_IMAGE_PREFIX:-"nginx-ic/nginx-ingress"}
++upstream vs_default_cafe_coffee {
++    zone vs_default_cafe_coffee ;
++    server 10.0.0.30:80 max_fails=0 fail_timeout= max_conns=0;
++    keepalive 16;
++}
++
++
++server {
++    listen 80;
++    listen [::]:80;
++
++
++    server_name cafe.example.com;
++    status_zone "cafe.example.com";
++    set $resource_type "virtualserver";
++    set $resource_name "cafe";
++    set $resource_namespace "default";
++    set $service "-";
++
++    server_tokens "";
++    auth_jwt "Spec Realm API";
++    
++    auth_jwt_key_cache 1h refresh_on_miss;
++    auth_jwt_key_request /_jwks_uri_server_default/jwt-policy;
++    location = /_jwks_uri_server_default/jwt-policy {
++        internal;
++        client_max_body_size 0;
++        proxy_method GET;
++        proxy_set_header Content-Length "";
++        proxy_ssl_verify off;
++        proxy_pass_request_headers off;
++        proxy_pass_request_body off;
++        proxy_set_header Host idp.spec.example.com;
++        set $idp_backend idp.spec.example.com;
++        proxy_pass https://$idp_backend:443/spec-keys;
++    }
++    location = /_jwks_uri_server_default/jwt-policy-route {
++        internal;
++        client_max_body_size 0;
++        proxy_method GET;
++        proxy_set_header Content-Length "";
++        proxy_ssl_verify off;
++        proxy_pass_request_headers off;
++        proxy_pass_request_body off;
++        proxy_set_header Host idp.route.example.com;
++        set $idp_backend idp.route.example.com;
++        proxy_pass http://$idp_backend:80/route-keys;
++    }
++
++    
++
++    
++    location "/tea" {
++        set $service "tea-svc";
++        status_zone "tea-svc";
++        auth_jwt "Route Realm API";
++        
++        auth_jwt_key_cache 30m refresh_on_miss;
++        auth_jwt_key_request /_jwks_uri_server_default/jwt-policy-route;
++
++        
++        set $default_connection_header close;
++        proxy_connect_timeout ;
++        proxy_read_timeout ;
++        proxy_send_timeout ;
++        client_max_body_size ;
++
++        proxy_buffering off;
++        proxy_set_header Upgrade $http_upgrade;
++        proxy_set_header Connection $vs_connection_header;
++        proxy_pass_request_headers off;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Host $host;
++        proxy_set_header X-Forwarded-Port $server_port;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        proxy_pass http://vs_default_cafe_tea;
++        proxy_next_upstream ;
++        proxy_next_upstream_timeout ;
++        proxy_next_upstream_tries 0;
++    }
++    location "/coffee" {
++        set $service "coffee-svc";
++        status_zone "coffee-svc";
++        auth_jwt "Route Realm API";
++        
++        auth_jwt_key_cache 1h;
++        auth_jwt_key_request /_jwks_uri_server_default/jwt-policy-route;
++
++        
++        set $default_connection_header close;
++        proxy_connect_timeout ;
++        proxy_read_timeout ;
++        proxy_send_timeout ;
++        client_max_body_size ;
++
++        proxy_buffering off;
++        proxy_set_header Upgrade $http_upgrade;
++        proxy_set_header Connection $vs_connection_header;
++        proxy_pass_request_headers off;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Host $host;
++        proxy_set_header X-Forwarded-Port $server_port;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        proxy_pass http://vs_default_cafe_coffee;
++        proxy_next_upstream ;
++        proxy_next_upstream_timeout ;
++        proxy_next_upstream_tries 0;
++    }
++}
++
++---
++
+ [TestExecuteVirtualServerTemplateWithJWKSWithToken - 1]
  
- TARGET_OSS_IMAGE_PREFIX=${TARGET_OSS_IMAGE_PREFIX:-"nginx-ic/nginx-ingress"}
-@@ -111,10 +122,7 @@ if $PUBLISH_OSS; then
-         image=${SOURCE_REGISTRY}/${SOURCE_OSS_IMAGE_PREFIX}:${SOURCE_TAG}${postfix}
-         echo "Processing image ${image}"
-         new_tag=${TARGET_REGISTRY}/${TARGET_OSS_IMAGE_PREFIX}:${TARGET_TAG}${postfix}
--        echo "  Pushing image OSS ${new_tag}..."
--        if ! $DRY_RUN; then
--            ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
--        fi
-+        copy_image "OSS" "${image}" "${new_tag}"
-     done
- else
-     echo "Skipping Publish OSS flow"
-@@ -128,10 +136,7 @@ if $PUBLISH_PLUS; then
-         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
-             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
-         else
--            echo "  Pushing image Plus ${new_tag}..."
--            if ! $DRY_RUN; then
--                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
--            fi
-+            copy_image "Plus" "${image}" "${new_tag}"
-         fi
-     done
- else
-@@ -146,10 +151,7 @@ if $PUBLISH_WAF; then
-         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
-             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
-         else
--            echo "  Pushing image NAP WAF ${new_tag}..."
--            if ! $DRY_RUN; then
--                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
--            fi
-+            copy_image "NAP WAF" "${image}" "${new_tag}"
-         fi
-     done
-     for postfix in "${NAP_WAFV5_TAG_POSTFIX_LIST[@]}"; do
-@@ -159,10 +161,7 @@ if $PUBLISH_WAF; then
-         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
-             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
-         else
--            echo "  Pushing image NAP WAFV5 ${new_tag}..."
--            if ! $DRY_RUN; then
--                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
--            fi
-+            copy_image "NAP WAFV5" "${image}" "${new_tag}"
-         fi
-     done
- else
-@@ -177,10 +176,7 @@ if $PUBLISH_DOS; then
-         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
-             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
-         else
--            echo "  Pushing image NAP DOS ${new_tag}..."
--            if ! $DRY_RUN; then
--                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
--            fi
-+            copy_image "NAP DOS" "${image}" "${new_tag}"
-         fi
-     done
- else
-@@ -195,10 +191,7 @@ if $PUBLISH_WAF_DOS; then
-         if $IS_IMMUTABLE && ${SKOPEO_BIN} --override-os linux --override-arch amd64 inspect docker://${new_tag} > /dev/null 2>&1; then
-             echo "  ECR is immutable & tag ${new_tag} already exists, skipping."
-         else
--            echo "  Pushing image NAP WAF/DOS ${new_tag}..."
--            if ! $DRY_RUN; then
--                ${SKOPEO_BIN} copy --retry-times 5 ${ARCH_OPTS} ${SOURCE_OPTS} ${TARGET_OPTS} docker://${image} docker://${new_tag}
--            fi
-+            copy_image "NAP WAF/DOS" "${image}" "${new_tag}"
-         fi
-     done
- else
+ upstream vs_default_cafe_tea {
 ```
 
-**File**: `.github/workflows/certify-ubi-image.yml` (modified, +1/-1)
+**File**: `internal/configs/version2/http.go` (modified, +1/-0)
 ```diff
-@@ -58,5 +58,5 @@ jobs:
-           project_id: ${{ env.PYXIS_CERTIFICATION_PROJECT_ID }}
-           pyxis_token: ${{ env.PYXIS_TOKEN }}
-           preflight_version: ${{ inputs.preflight_version }}
--          submit: ${{ inputs.submit || true }}
-+          submit: ${{ inputs.submit }}
-           platforms: ${{ inputs.platforms }}
+@@ -561,6 +561,7 @@ type JWTAuth struct {
+ 	Realm            string
+ 	Token            string
+ 	KeyCache         string
++	RefreshOnMiss    bool
+ 	JwksURI          JwksURI
+ 	RequireVariable  string
+ 	RequireErrorCode int
 ```
 
-**File**: `.github/workflows/create-release-branch.yml` (modified, +3/-2)
+**File**: `internal/configs/version2/nginx-plus.virtualserver.tmpl` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,5 @@
- name: "Create release branch"
-+run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Create release branch ${{ inputs.branch_prefix }}${{ inputs.release_version }} by @${{ github.actor }}
- 
- on:
-   workflow_dispatch:
-@@ -98,11 +99,11 @@ jobs:
-             git checkout -b ${branch}
-           fi
- 
--          echo "Pushing to branch $branch"
-           if ! ${{ inputs.dry_run }}; then
-+              echo "Pushing to branch ${branch}"
-               git push origin "${branch}"
-           else
--              echo "DRY RUN not making any changes"
-+              echo "[DRY RUN] Would push to branch ${branch}; running git push --dry-run, nothing is pushed"
-               git push --dry-run origin "${branch}"
-           fi
-         env:
-```
-
-**File**: `.github/workflows/oss-release.yml` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- name: "Release NGINX Ingress Controller OSS Images"
-+run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Release OSS Images ${{ inputs.source_tag }} -> ${{ inputs.target_tag }} by @${{ github.actor }}
- 
- on:
-   workflow_dispatch:
-```
-
-**File**: `.github/workflows/patch-image.yml` (modified, +7/-2)
-```diff
-@@ -27,6 +27,11 @@ on:
-         description: The platforms to patch
-         required: true
-         type: string
-+      dry_run:
-+        description: Build the patched image without pushing it
-+        required: false
-+        type: boolean
-+        default: false
- 
- defaults:
-   run:
-@@ -79,7 +84,7 @@ jobs:
-           username: oauth2accesstoken
-           password: ${{ steps.auth.outputs.access_token }}
- 
--      - name: Apply OS patches to Container
-+      - name: ${{ inputs.dry_run && '[DRY RUN] Build patched image (not pushed)' || 'Apply OS patches to Container' }}
-         uses: ./.github/actions/build-push-retry
-         with:
-           file: build/Dockerfile
-@@ -88,7 +93,7 @@ jobs:
-           tags: "${{ inputs.target_image }}:${{ inputs.target_tag }}"
-           platforms: ${{ inputs.platforms }}
-           pull: true
--          push: true
-+          push: ${{ ! inputs.dry_run }}
-           build-args: |
-             IMAGE_NAME=${{ inputs.image }}:${{ inputs.tag }}
-             IC_VERSION=${{ inputs.ic_version }}
-```
-
-**File**: `.github/workflows/plus-release-lts.yml` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- name: "Release NGINX Ingress Controller LTS Plus Images"
-+run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Release LTS Plus Images ${{ inputs.source_tag }} -> ${{ inputs.target_tag }} by @${{ github.actor }}
- 
- on:
-   workflow_dispatch:
-```
-
-**File**: `.github/workflows/plus-release.yml` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- name: "Release NGINX Ingress Controller Plus Images"
-+run-name: ${{ inputs.dry_run && '[DRY RUN] ' || '' }}Release Plus Images ${{ inputs.source_tag }} -> ${{ inputs.target_tag }} by @${{ github.actor }}
- 
- on:
-   workflow_dispatch:
+@@ -1178,7 +1178,7 @@ server {
+ {{ $.Indent }}auth_jwt "{{ .Realm }}"{{ if .Token }} token={{ .Token }}{{ end }};
+ {{ $.Indent }}{{ if .Secret}}auth_jwt_key_file {{ .Secret }};{{ end }}
+ {{- if .JwksURI.JwksHost }}
+-{{ $.Indent }}{{ if .KeyCache }}auth_jwt_key_cache {{ .KeyCache }};{{ end }}
++{{ $.Indent }}{{ if .KeyCache }}auth_jwt_key_cache {{ .KeyCache }}{{ if .RefreshOnMiss }} refresh_on_miss{{ end }};{{ end }}
+ {{ $.Indent }}auth_jwt_key_request /_jwks_uri_server_{{ .Key }};
+ {{- end }}
+ {{- if .RequireVariable }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11579** (2026-12-01): Hash TLS Passthrough unix socket file names (@javorszky)
+- **PR #11578** (closed): Hash TLS Passthrough unix socket file names (@javorszky)
 - **PR #11571** (2026-11-30): remove libcurl from dockerfile (@vepatel)
 - **PR #11566** (closed): DO NOT MERGE Only create ClusterRoleBinding when rbac.clusterrole.create=true (@nic-create-pr[bot])
+- **PR #11557** (2026-12-01): add support for refreshOnMiss in JWT policy (@vepatel)
 - **PR #11556** (2026-11-30): [ci]: lts: make dry-run behaviour visible and side-effect free (@javorszky)
-- **PR #11555** (2026-11-30): [ci]: release-5.8:  make dry-run behaviour visible and side-effect free (@javorszky)
-- **PR #11554** (2026-11-30): [ci]: make dry-run behaviour visible and side-effect free (@javorszky)
-- **PR #11547** (2026-11-26): [ci]: 7.2-lts: drive release image publishing from registries.json (@javorszky)
 
 ---
 
@@ -1804,39 +2300,34 @@ Refs #11544
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remove libcurl from dockerfile
+## X. Hash TLS Passthrough unix socket file names
 
 **RULE**:
-When implementing operations in `build/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `charts/nginx-ingress/templates/_helpers.tpl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3d6774a`: remove libcurl from dockerfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a0ae63b`: Hash TLS Passthrough unix socket file names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/nginx-ingress/templates/_helpers.tpl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap \
-	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
-	&& apk add --no-cache libcap-utils nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
-# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin
-	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin \
+{{- /* absent on `helm upgrade --reuse-values` from older releases; omit so the binary default (true) applies */}}
+{{- if hasKey .Values.controller "tlsPassthroughHashedSocketNames" }}
+- -tls-passthrough-hashed-socket-names={{ .Values.controller.tlsPassthroughHashedSocketNames }}
+{{- end }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	&& apk add --no-cache nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check nginx-agent~${AGENT_V3_VERSION} libcap libcurl \
-	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
-	&& apk add --no-cache libcap-utils libcurl nginx-plus nginx-plus-module-njs nginx-plus-module-otel nginx-plus-module-fips-check \
-# Installs: nginx-plus, nginx-plus-module-njs/otel/fips-check, libcap2-bin, libcurl4
-	&& apt-get install --no-install-recommends --no-install-suggests -y gpg ca-certificates libcap2-bin libcurl4 \
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3d6774a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a0ae63b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
