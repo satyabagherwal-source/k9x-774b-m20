@@ -15173,3 +15173,7 @@
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T00:26:45.345Z` | `hf-ekam-libra-tts` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C90033D3` [Domain D] | Yes (`1d6b4907...`) |
 | `CYCLE-20261202-AMFR` | `2026-12-02T00:36:08.343Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`d0e7237b...`) |
 | `CYCLE-20261202-AVM5` | `2026-12-02T00:36:20.237Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11645` | Yes (`c9619a74...`) |
+| `CYCLE-20261202-ONV0` | `2026-12-02T00:47:03.372Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11664` | Yes (`626144b4...`) |
+| `CYCLE-20261202-OP1L` | `2026-12-02T00:47:04.905Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`b2ff63a4...`) |
+| `CYCLE-20261202-OPUG` | `2026-12-02T00:47:05.944Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11665` | Yes (`18c3bb05...`) |
+| `CYCLE-20261202-OSYZ` | `2026-12-02T00:47:09.995Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11666` | Yes (`6aa0c2a6...`) |

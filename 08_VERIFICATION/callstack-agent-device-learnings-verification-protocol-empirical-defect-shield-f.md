@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T15:53:50.582Z",
+  "timestamp": "2026-12-02T00:47:15.552Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T15:53:50.582Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T00:47:15.552Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `34810b99`  
+> **Source Version**: `59a640c0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T15:53:41.626Z  
+> **Timestamp**: 2026-12-02T00:47:01.645Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:53:41.621Z  
+> **Harvest Timestamp**: 2026-12-02T00:47:01.455Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5566 stars
+- **Stars / Engagement**: 5588 stars
 
 ---
 
@@ -1768,13 +1768,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5227** (2026-11-30): **Recording draws a swipe for a scroll that sent no gesture (passes: 0)**
-  *Symptoms*: ## Purpose  A recording draws a swipe for a scroll that sent no gesture. A pass-counted scroll (`scroll --until <selector>`, `scroll top`, `scroll bottom`) that finds its target or edge on the first capture reports `passes: 0` and dispatches nothing. `augmentScrollVisualizationResult` in `packages/daemon/src/core/recording-gestures.ts` still synthesizes a gesture path for it, so the recorded video overlay shows a swipe that never happened.  ## Required behavior  - A scroll result with `passes: 0` records no touch visualization event. - A scroll that dispatched at least one pass records as today. - Use the same predicate as `dispatchedGesture` in `packages/daemon/src/execution/request-generic-dispatch.ts` (added in #5225), so one rule decides "no gesture went out" for both the deferred outcome and the recording.  ## Done when  - A recording test with `scroll down --until <visible selector>` shows no scroll gesture event, and a test with a scroll that moved still shows one.  Blocked by: #5225 (introduces the predicate). 
-  **Post-Mortem & Fix Analysis**:
-  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  The issue reports incorrect existing behavior where a recording overlay synthesizes a swipe for a scroll that dispatched no gesture, and it specifies affected code, required predicate behavior, and test criteria.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
+- **Issue #5286** (2026-12-01): **Settle waits 3.5 s when a gesture returns the screen to its starting state**
+  *Symptoms*: ## Problem  `scroll refresh --settle` takes about 6 s after a pull to refresh that works. About 3.5 s of that is the post-gesture stale-snapshot guard waiting, although the screen is already final.  After a successful refresh the accessibility tree returns to exactly the pre-pull state. The stale-snapshot guard reads that match as "the capture may predate the gesture". It then keeps capturing (12–13 reads, 3.53–3.61 s) before settle confirms the tree. Any action whose correct result looks like the starting screen pays the same cost: pull to refresh, a toggle flipped back, or a reload.  ## Measurements  iPhone 17 Pro simulator, iOS 27.0, `main` at 4228173958. React Native shop app with a pull-to-refresh list. Five verified pulls per row; the values are medians, with the range in brackets.  | Command | Refresh that never ends (spinner stays) | Refresh that works | |---|---:|---:| | `scroll refresh --settle` | 3.19 s (3.13–3.34) | **6.09 s (6.03–6.19)** | | `scroll refresh` | 2.10 s (2.08–2.18) | 2.11 s (2.09–2.17) | | `gesture pan 190 170 0 350 600` | 1.14 s (1.13–1.15) | 1.16 s (1.15–1.17) |  The never-ending spinner settles fast: its label and geometry stay stable. Only the working refresh is slow.  Relevant code: - `packages/capture-kit/src/post-gesture-stability.ts` (the stale-snapshot guard, around line 275) - `packages/command-runtime/src/commands/interaction/runtime/stable-capture-signal.ts`  ## Expected  When the post-gesture tree equals the pre-gesture tree and the gua
 
-- **Issue #5223** (2026-11-30): **Android fill verification: share one node-to-target identity match**
-  *Symptoms*: ## Purpose  `packages/platform-android/src/fill-verification.ts` matches a hierarchy node to a resolved fill target in three places, and they use different rules:  1. `checkResolvedAndroidFillTarget` (fill pre-read, added in #5218): resource id + package + `androidRawClassMatchesPublishedType(node.className, target.type)`. 2. `readAndroidTextAtPointInHierarchy` (read path): resource id + package + strict `node.className === target.type`. A Compose role-folded node (raw container class, published role type) never matches by identity here, so the read falls through to the point read. 3. `uniqueAndroidFillTarget` (fresh-capture uniqueness): resource id + package between two nodes, with no class check.  ## Required behavior  - One exported helper, such as `androidNodeMatchesFillTarget(node, target)`, owns the identity match: resource id, optional package, and the class compared through `androidRawClassMatchesPublishedType`. - Sites 1 and 2 call it. Site 2 then matches a Compose role-folded node by identity, like the fill pre-read does. This is a behaviour change for reads. - Site 3 either uses the same helper (build the target from the node) or documents why it compares node to node without a class. - Optional, same area: when several visible nodes share the identity (recycled lists), the fill pre-read compares rect or text/hint, or refuses when the match at the point is not unique.  ## Completion conditions  - `fill-verification.ts` has one identity-match helper. No inline resou
+- **Issue #5275** (2026-12-01): **Batch gesture steps are refused for readinessTimeoutMs**
+  *Symptoms*: ## What happens  A batch `gesture` step is always refused, even when it doesn't pass `readinessTimeoutMs`:  `Batch step 1 gesture input is invalid: readinessTimeoutMs was removed; add an explicit wait for the target before the interaction`  A direct `gesture` call with the same input works. Only the batch path fails. A `gesture` (fling, swipe, pinch, etc.) can't run as a batch step. Batch fling steps in the new opt-in dp coordinate mode (#5284) are blocked.  ## Reproduction  Reproduces on `main` at `a4b31e34d` with the Node client:  ```ts await client.batch.run({   steps: [{ command: 'gesture', input: { kind: 'fling', direction: 'up' } }], }); ```  ## Cause  1. Step input is read with `readInput` and `readCommonInput` (`packages/command-surface/src/common-input-fields.ts`). Every common row's read result is assigned, so `readinessTimeoutMs` becomes an own `undefined` key. 2. In the `gesture` daemon writer (`packages/command-surface/src/interaction/gesture.ts`), that input is read again with `readGestureInput`. `readCommonInput` runs again. 3. For the retired `readinessTimeoutMs` row, `Object.hasOwn(record, key)` is checked in `refuseRetiredInput` (`packages/command-surface/src/input-audience.ts`). The own `undefined` key passes, so the step is refused.  ## Possible fix  Either fix works:  - Skip keys in `readCommonInput` when the read result is `undefined`. - Refuse in `refuseRetiredInput` only when `record[key] !== undefined`.  Add a regression test: a batch `gesture` step i
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1791,1076 +1789,843 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `153479e2` (2026-11-30)
-**Commit Message**: fix(tv-cdp): reserve TVs until retiring leases drain (#5221)
+### Incident Patch 1: `af601582` (2026-12-01)
+**Commit Message**: fix(release): make the local iOS runner xctestrun portable (#5290)
 
-* fix(tv-cdp): reserve TVs until retiring leases drain
+* fix(release): make the local iOS runner xctestrun portable
 
-* fix(tv-cdp): drain admitted operations before lease handoff
+Xcode 27.1 writes CodeCoverageBuildableInfos with a host-absolute
+SourceFilesCommonPathPrefix, and inserts the Main Thread Checker from the
+build host's simulator runtime mount. The release packager refused both,
+which failed the v0.21.45 "Publish iOS Simulator Runner" job. Drop both
+from the staged xctestrun and keep refusing any other absolute path.
 
-* fix(tv-cdp): retain failed tunnel cleanup until release succeeds
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(tv-cdp): track tunnel removals independently
+* fix(release): ship the validated local runner xctestrun
 
-* fix(tv-cdp): retry failed removals on teardown waits
+Build the portable plist once: normalize the /private TESTROOT prefix,
+drop only SourceFilesCommonPathPrefix from each coverage entry, drop the
+Main Thread Checker only from its simulator runtime layout, validate that
+object and write it as the staged xctestrun. Split packageLocalRunner so
+the Fallow audit passes.
 
-**File**: `packages/provider-tizen/src/runtime.ts` (modified, +2/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(release): keep untouched xctestrun values byte for byte
+
+Parse the plutil xml1 output into a plist tree whose scalars keep their
+source text, edit only the deliberate strings, validate that tree and
+write it once. The JSON route 
+
+**File**: `scripts/__tests__/ios-local-runner-xctestrun.test.ts` (added, +132/-0)
 ```diff
-@@ -44,7 +44,8 @@ export function createTizenRuntime(options: TizenOptions, host: TizenRuntimeHost
-     return {
-       id: tv.serial,
-       name: requested ?? tv.serial,
--      launch: async (appId, { signal }) => await tv.launch(appId, { signal }),
-+      launch: (appId, { signal, retainFailedRemoval }) =>
-+        tv.launch(appId, { signal, retainFailedRemoval }),
-       close: (appId, options) => tv.kill(appId, options?.signal),
-       listApps: (options) => tv.listApps(options?.signal),
-     };
-```
-
-**File**: `packages/provider-tizen/src/sdb.test.ts` (modified, +12/-7)
-```diff
-@@ -44,9 +44,10 @@ afterEach(() => {
- function fakeTv(env: Record<string, string> = {}) {
-   const log = path.join(mkdtempForTestSync('sdb-calls-'), 'calls');
-   writeFileSync(log, '');
--  const sdb = createSdb(() => SDB, { ...process.env, SDB_CALLS: log, ...env });
-+  const hostEnv: Record<string, string | undefined> = { ...process.env, SDB_CALLS: log, ...env };
-+  const sdb = createSdb(() => SDB, hostEnv);
-   const calls = () => readFileSync(log, 'utf8').trim().split('\n').filter(Boolean);
--  return { sdb, tv: sdb.forDevice(SERIAL), calls };
-+  return { sdb, tv: sdb.forDevice(SERIAL), calls, hostEnv };
- }
- 
- const forwardedPort = (calls: readonly string[]) =>
-@@ -80,26 +81,30 @@ async function servePageOnForward(calls: () => string[]) {
-   cleanups.push(() => void server.close());
- }
- 
--test('launch kills the app, forwards the debug port it prints and returns the page; close removes the forward', async () => {
--  const { tv, calls } = fakeTv({ SDB_DEBUG: 'port' });
-+test('close retries failed forward removal and joins concurrent calls', async () => {
-+  const { tv, calls, hostEnv } = fakeTv({ SDB_DEBUG: 'port', SDB_REMOVE_FAIL: 'remove failed' });
- 
-   const launching = tv.launch(APP_ID, { settleMs: 0 });
-   await servePageOnForward(calls);
-   const tunnel = await launching;
--  let notified = false;
-+  let notifications = 0;
-   tunnel.onClose(() => {
--    notified = true;
-+    notifications++;
-   });
-+  await assert.rejects(tunnel.close(), /remove failed/);
-+  delete hostEnv.SDB_REMOVE_FAIL;
-+  await Promise.all([tunnel.close(), tunnel.close()]);
-   await tunnel.close();
- 
-   assert.equal(tunnel.target.webSocketDebuggerUrl, 'ws://localhost/devtools/page/1');
--  assert.equal(notified, true);
-+  assert.equal(notifications, 1);
-   const localPort = forwardedPort(calls());
-   assert.deepEqual(calls(), [
-     `-s ${SERIAL} shell 0 was_kill ${APP_ID}`,
-     `-s ${SERIAL} shell 0 debug ${APP_ID}`,
-     `-s ${SERIAL} forward tcp:${localPort} tcp:${DEBUG_PORT}`,
-     `-s ${SERIAL} forward --remove tcp:${localPort}`,
-+    `-s ${SERIAL} forward --remove tcp:${localPort}`,
-   ]);
- });
- 
-```
-
-**File**: `packages/provider-tizen/src/sdb.ts` (modified, +34/-9)
-```diff
-@@ -72,13 +72,23 @@ async function freeLocalPort(): Promise<number> {
-   return port;
- }
- 
--type LaunchOptions = Readonly<{ signal?: AbortSignal; timeoutMs?: number; settleMs?: number }>;
-+type LaunchOptions = Readonly<{
-+  signal?: AbortSignal;
-+  timeoutMs?: number;
-+  settleMs?: number;
-+  retainFailedRemoval?: (remove: () => Promise<void>, error: unknown) => void;
-+}>;
- 
- /** Removes the forward, then rethrows the error that ended the launch, naming a failed removal. */
--async function failAfter(remove: () => Promise<void>, launchError: unknown): Promise<never> {
-+async function failAfter(
-+  remove: () => Promise<void>,
-+  launchError: unknown,
-+  retainFailedRemoval: LaunchOptions['retainFailedRemoval'],
-+): Promise<never> {
-   try {
-     await remove();
-   } catch (error) {
-+    retainFailedRemoval?.(remove, error);
-     throw withTunnelRemoval(launchError, error);
-   }
-   throw launchError;
-@@ -146,7 +156,11 @@ export function createSdb(bin: () => string, env: HostEnv) {
- 
-     // A forward lives in the sdb server, not in a child process, so it ends only when removed; a TV
-     // that drops off the network shows up as the page socket closing.
--    async function forward(remotePort: number, signal: AbortSignal | undefined) {
-+    async function forward(
-+      remotePort: number,
-+      signal: AbortSignal | undefined,
-+      retainFailedRemoval: LaunchOptions['retainFailedRemoval'],
-+    ) {
-       const localPort = await freeLocalPort();
-       // Removal also runs after a cancel, so it has its own short deadline instead of the request's.
-       const remove = async () => {
-@@ -160,14 +174,17 @@ export function createSdb(bin: () => string, env: HostEnv) {
-         // sdb refused the forward when it exited with a failure; a cancel or timeout may have
-         // stopped it after the server made one.
-         if (asAppError(error).details?.processExitError === true) throw error;
--        return await failAfter(remove, error);
-+        return await failAfter(remove, error, retainFailedRemoval);
-       }
-       const listeners: (() => void)[] = [];
-       let removal: Promise<void> | undefined;
-       const close = () => {
-         if (removal) return removal;
--        removal = remove();
--        for (const listener of listeners) listener();
-+        removal = remove().catch((error: unknown) => {
-+          removal = undefined;
-+          throw error;
-+        });
-+        for (const listener of listeners.splice(0)) listener();
-         return removal;
-       };
-       return {
-@@ -186,22 +203,29 @@ export function createSdb(bin: () => string, env: HostEnv) {
- 
-       // A stale forward answers for a dead port, so every launch opens a fresh one.
-       async launch(appId: string, options: LaunchOptions = {}): Promise<PageTunnel> {
--        const { signal, timeoutMs = 60_000, settleMs = KILL_SETTLE_MS } = options;
-+        const {
-+          signal,
-+          timeoutMs = 60_000,
-+          settleMs = KILL_SETTLE_MS,
-+          retainFailedRemoval,
-+        } = options;
-         await shell0(['was_kill', appId], signal).catch((error: unknown) => {
-           if (isRequestCanceledError(error)) throw error;
-         });
-         await sleep(settleMs, signal);
-         // sleep resolves early on abort; a cancel there must not start the debug launch.
-         if (signal?.aborted) throw createRequestCanceledError();
-         const remotePort = await debugLaunch(appId, signal, timeoutMs);
--        const tunnel = await forward(remotePort, signal);
-+        const tunnel = await forward(remotePort, signal, retainFailedRemoval);
-         const { value: target } = await pollUntilSettled({
-           deadline: Deadline.fromTimeoutMs(timeoutMs),
-           intervalMs: 500,
-           signal,
-           settled: (found) => found !== undefined,
-           probe: async () => (await listTargets(tunnel.localPort, signal).catch(() => []))[0],
--        }).catch(async (error: unknown) => await failAfter(tunnel.close, error));
-+        }).catch(
-+          async (error: unknown) => await failAfter(tunnel.close, error, retainFailedRemoval),
-+        );
-         if (target) return { target, onClose: tunnel.onClose, close: tunnel.close };
-         return await failAfter(
-           tunnel.close,
-@@ -210,6 +234,7 @@ export function createSdb(bin: () => string, env: HostEnv) {
-             `${appId} opened debug port ${remotePort} but showed no page within ${timeoutMs}ms`,
-             { hint: `Retry open ${appId}.` },
-           ),
-+          retainFailedRemoval,
-         );
-       },
- 
-```
-
-**File**: `packages/provider-webos/src/ares.ts` (modified, +33/-20)
-```diff
-@@ -3,7 +3,7 @@ import path from 'node:path';
- import { runCmd, runCmdBackground } from '@agent-device/host-kit/command';
- import { Deadline, pollUntilSettled } from '@agent-device/host-kit/retry';
- import { AppError, asAppError, errorMessage } from '@agent-device/kernel/errors';
--import { listTargets, type PageTunnel } from '@agent-device/tv-cdp';
-+import { listTargets, withTunnelRemoval, type PageTunnel } from '@agent-device/tv-cdp';
- 
- export type AresDevice = Readonly<{
-   name: string;
-@@ -50,7 +50,12 @@ export function createAres(bin: string | undefined, hostEnv: HostEnv) {
- 
-     // ares-inspect is a long-lived ssh tunnel that prints its local inspector port once it is up.
-     // The page target only appears once the app has loaded, so the port alone is not enough.
--    async inspect(appId: string, signal?: AbortSignal, timeoutMs = 30_000): Promise<PageTunnel> {
-+    async inspect(
-+      appId: string,
-+      signal?: AbortSignal,
-+      timeoutMs = 30_000,
-+      retainFailedRemoval?: (remove: () => Promise<void>, error: unknown) => void,
-+    ): Promise<PageTunnel> {
-       // The tunnel outlives this request, so the signal only cancels the wait for the page.
-       const { child, wait } = runCmdBackground(
-         command('ares-inspect'),
-@@ -72,23 +77,33 @@ export function createAres(bin: string | undefined, hostEnv: HostEnv) {
-       });
-       child.stdout?.on('data', collect);
-       child.stderr?.on('data', collect);
--      const exited = new Promise<void>((resolve) => {
--        if (child.exitCode !== null || child.signalCode !== null) resolve();
--        else {
--          child.once('exit', () => resolve());
--          child.once('error', () => resolve());
--        }
--      });
-       const close = async () => {
--        child.kill('SIGTERM');
-+        if (child.pid === undefined || child.exitCode !== null || child.signalCode !== null) return;
-+        const { promise, resolve, reject } = Promise.withResolvers<void>();
-+        const failed = (error: Error) => reject(aresError('stop ares-inspect', error));
-+        const exited = () => resolve();
-+        child.once('exit', exited);
-+        child.once('error', failed);
-         const forceKill = setTimeout(() => child.kill('SIGKILL'), 5_000);
-         forceKill.unref();
-         try {
--          await exited;
-+          child.kill('SIGTERM');
-+          await promise;
-         } finally {
-           clearTimeout(forceKill);
-+          child.off('exit', exited);
-+          child.off('error', failed);
-         }
-       };
-+      const failAfterClose = async (primary: unknown): Promise<never> => {
-+        try {
-+          await close();
-+        } catch (error) {
-+          retainFailedRemoval?.(close, error);
-+          throw withTunnelRemoval(primary, error);
-+        }
-+        throw primary;
-+      };
-       const appTarget = async (port: number) => {
-         try {
-           const targets = await listTargets(port);
-@@ -114,22 +129,20 @@ export function createAres(bin: string | undefined, hostEnv: HostEnv) {
-           const port = Number(output.match(/localhost:(\d+)/)?.[1]);
-           return port ? await appTarget(port) : undefined;
-         },
--      }).catch(async (error: unknown) => {
--        await close();
--        throw error;
--      });
-+      }).catch(failAfterClose);
-       if (target) {
-         collecting = false;
-         return { target, close, onClose: (listener) => child.once('exit', listener) };
-       }
--      await close();
-       const lastError = inspectorError
-         ? `; the inspector last failed with: ${errorMessage(inspectorError)}`
-         : '';
--      throw new AppError(
--        'COMMAND_FAILED',
--        `ares-inspect found no page for ${appId} on ${device} within ${timeoutMs}ms${lastError}`,
--        { output: output.trim(), hint: `Check that ${appId} is installed and starts on the TV.` },
-+      return await failAfterClose(
-+        new AppError(
-+          'COMMAND_FAILED',
-+          `ares-inspect found no page for ${appId} on ${device} within ${timeoutMs}ms${lastError}`,
-+          { output: output.trim(), hint: `Check that ${appId} is installed and starts on the TV.` },
-+        ),
-       );
-     },
-   });
-```
-
-**File**: `packages/provider-webos/src/runtime.ts` (modified, +2/-2)
-```diff
-@@ -29,10 +29,10 @@ export function createWebosRuntime(options: WebosOptions, host: WebosRuntimeHost
-     return {
-       id: device.endpoint,
-       name: device.name,
--      launch: async (appId, { relaunch, signal }) => {
-+      launch: async (appId, { relaunch, signal, retainFailedRemoval }) => {
-         if (relaunch) await tv.close(appId, signal).catch(() => {});
-         await tv.launch(appId, signal);
--        return await tv.inspect(appId, signal);
-+        return await tv.inspect(appId, signal, undefined, retainFailedRemoval);
-       },
-       close: (appId, options) => tv.close(appId, options?.signal),
-       listApps: (options) => tv.listApps(options?.signal),
-```
-
-**File**: `packages/tv-cdp/src/page-interactor.ts` (modified, +184/-151)
-```diff
-@@ -11,15 +11,22 @@ import type { Interactor } from '@agent-device/contracts/interactor-types';
- import type { ScrollDirection } from '@agent-device/contracts/scroll-gesture';
- import type { TvRemoteButton } from '@agent-device/contracts/tv-remote';
- import { Deadline, pollUntilSettled } from '@agent-device/host-kit/retry';
--import { AppError } from '@agent-device/kernel/errors';
-+import { AppError, createRequestCanceledError } from '@agent-device/kernel/errors';
- import { snapshotCaptureScaleFrom, snapshotViewportSizeFrom } from '@agent-device/kernel/rect';
- import type { RawSnapshotNode } from '@agent-device/kernel/snapshot';
- 
- import { connectCdp, listTargets, withTunnelRemoval } from './cdp.ts';
- import { keyEvents, supportedRemoteButtons, type KeyDefinition, type RemoteKeys } from './keys.ts';
- import { createPageLog, type PageLog } from './page-log.ts';
- import { SNAPSHOT_EXPRESSION, type SnapshotCapture } from './snapshot.ts';
--import type { PageTunnel, TvSession } from './tv.ts';
-+import {
-+  runTvOperation,
-+  tvLeaseEnded,
-+  type PageTunnel,
-+  type TunnelRemoval,
-+  type TunnelRemovalResult,
-+  type TvSession,
-+} from './tv.ts';
- 
- const TARGET_WATCH_INTERVAL_MS = 1000;
- 
-@@ -42,10 +49,14 @@ async function attachPage(
-   signal: AbortSignal | undefined,
-   timeoutMs = 30_000,
- ) {
--  if (session.released) {
-+  if (session.retirementAbort.signal.aborted) {
-     session.tunnel = tunnel;
-     detachPage(session);
--    return await failAfterTeardown(session, interruptedOpen(session, appId), signal);
-+    return await failAfterTeardown(
-+      settleTeardown(session),
-+      interruptedOpen(session, appId),
-+      signal,
-+    );
-   }
-   // Teardown closes only what the session holds, so the tunnel goes on it before the first await.
-   session.tunnel = tunnel;
-@@ -85,7 +96,7 @@ async function attachPage(
-     const interrupted = !attached();
-     if (!interrupted) detachPage(session);
-     return await failAfterTeardown(
--      session,
-+      settleTeardown(session),
-       interrupted ? interruptedOpen(session, appId) : error,
-       signal,
-     );
-@@ -96,7 +107,7 @@ async function attachPage(
- function interruptedOpen(session: TvSession, appId: string) {
-   return new AppError(
-     'COMMAND_FAILED',
--    session.released
-+    session.retirementAbort.signal.aborted
-       ? `The ${session.label} TV lease ended while ${appId} was opening`
-       : `The ${session.label} page closed while ${appId} was opening`,
-   );
-@@ -108,8 +119,10 @@ function watchTarget(session: TvSession, tunnel: PageTunnel) {
-   const { page } = session;
-   const port = Number(new URL(tunnel.target.webSocketDebuggerUrl).port);
-   const check = async () => {
--    if (session.page !== page) return;
--    const targets = await listTargets(port).catch(() => undefined);
-+    if (session.retirementAbort.signal.aborted || session.page !== page) return;
-+    const targets = await runTvOperation(session, () =>
-+      listTargets(port, session.retirementAbort.signal),
-+    ).catch(() => undefined);
-     if (session.page !== page) return;
-     const gone =
-       targets &&
-@@ -128,65 +141,67 @@ function appLog(session: TvSession, appId: string): PageLog {
-   return created;
- }
- 
--// A page can drop with no request to report a failed tunnel removal to, so the session keeps the
--// first failure until a close or release can.
- export function detachPage(session: TvSession) {
-   const { page, tunnel } = session;
-   session.page = undefined;
-   session.tunnel = undefined;
-   session.appId = undefined;
-   page?.close();
--  if (!tunnel) return;
--  const previous = session.teardown;
--  const removal = tunnel.close().then(
--    () => undefined,
--    (error: unknown) => error,
--  );
--  session.teardown = Promise.all([previous, removal]).then(
--    ([earlier, latest]) => earlier ?? latest,
-+  if (tunnel) startRemoval(session, () => tunnel.close());
+@@ -0,0 +1,132 @@
++import assert from 'node:assert/strict';
++import { test } from 'vitest';
++import { portableXctestrunXml } from '../ios-local-runner-xctestrun.mjs';
++
++const mainThreadChecker =
++  '/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.3hK1Gb/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib';
++
++const header = `<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++`;
++
++// The layout `plutil -convert xml1` writes for the runner's Xcode 27.1 build-for-testing.
++function xcode27Xml({
++  sourceFile = 'AgentDeviceRunnerApp.m',
++  testingEnvironment = '',
++}: {
++  sourceFile?: string;
++  testingEnvironment?: string;
++}) {
++  return `${header}	<key>CodeCoverageBuildableInfos</key>
++	<array>
++		<dict>
++			<key>Name</key>
++			<string>AgentDeviceRunner.app</string>
++			<key>SourceFiles</key>
++			<array>
++				<string>${sourceFile}</string>
++			</array>
++			<key>SourceFilesCommonPathPrefix</key>
++			<string>/Users/runner/_work/agent-device/agent-device/apple/runner/AgentDeviceRunner/AgentDeviceRunner/</string>
++		</dict>
++	</array>
++	<key>TestConfigurations</key>
++	<array>
++		<dict>
++			<key>TestTargets</key>
++			<array>
++				<dict>
++					<key>DefaultTestExecutionTimeAllowance</key>
++					<integer>9007199254740993</integer>
++					<key>EnvironmentVariables</key>
++					<dict>
++						<key>DYLD_INSERT_LIBRARIES</key>
++						<string>/usr/lib/libRPAC.dylib</string>
++					</dict>
++					<key>IsUITestBundle</key>
++					<true/>
++					<key>TestHostPath</key>
++					<string>__TESTROOT__/Debug-iphonesimulator/AgentDeviceRunnerUITests-Runner.app</string>
++					<key>TestTimeout</key>
++					<real>30</real>
++					<key>TestingEnvironmentVariables</key>
++					<dict>
++						<key>DYLD_FRAMEWORK_PATH</key>
++						<string>/private__TESTROOT__/Debug-iphonesimulator</string>
++${testingEnvironment}					</dict>
++				</dict>
++			</array>
++		</dict>
++	</array>
++</dict>
++</plist>
++`;
 +}
 +
-+function startRemoval(session: TvSession, remove: TunnelRemoval) {
-+  const pending: Promise<TunnelRemovalResult> = Promise.resolve()
-+    .then(remove)
-+    .then(
-+      () => {
-+        if (session.removals.get(remove) === entry) session.removals.delete(remove);
-+        return undefined;
-+      },
-+      (error: unknown) => {
-+        const failure = { error };
-+        if (session.removals.get(remove) === entry) session.removals.set(remove, failure);
-+        return failure;
-+      },
-+    );
-+  const entry = { pending };
-+  session.removals.set(remove, entry);
-+  return pending;
++function insertedLibraries(value: string) {
++  return `						<key>DYLD_INSERT_LIBRARIES</key>
++						<string>${value}</string>
++`;
 +}
 +
-+function settleTeardown(session: TvSession) {
-+  const attempts = Array.from(session.removals, ([remove, entry]) =>
-+    'pending' in entry ? entry.pending : startRemoval(session, remove),
-   );
-+  return Promise.all(attempts).then((results) => results.find((failure) => failure !== undefined));
- }
- 
--/**
-- * Waits for every tunnel the session closed and resolves true, or resolves false as soon as the
-- * request is cancelled; a removal still running keeps its outcome for a later close or release.
-- */
--async f
-```
-
-**File**: `packages/tv-cdp/src/runtime.test.ts` (modified, +237/-34)
-```diff
-@@ -184,6 +184,7 @@ type FakeTvOptions = Readonly<{
-   onLaunch?: () => Promise<unknown>;
-   removal?: () => Promise<void>;
-   appClose?: () => Promise<void>;
-+  appList?: () => Promise<void>;
- }>;
- 
- // One physical TV that answers to any requested name, as an IP and IP:port reach the same Tizen TV.
-@@ -193,6 +194,7 @@ async function tvRuntime(options: FakeTvOptions = {}) {
-     onLaunch = async () => undefined,
-     removal = async () => undefined,
-     appClose = async () => undefined,
-+    appList = async () => undefined,
-   } = options;
-   const page = await fakePage();
-   const tunnel = { closed: 0, onClose: [] as (() => void)[] };
-@@ -220,6 +222,7 @@ async function tvRuntime(options: FakeTvOptions = {}) {
-     },
-     listApps: async (listOptions) => {
-       signals.listApps.push(listOptions?.signal);
-+      await appList();
-       return [{ id: APP_ID, name: 'Example' }];
-     },
-   });
-@@ -241,8 +244,8 @@ async function tvRuntime(options: FakeTvOptions = {}) {
-   return { runtime, platformModule, device: allocated.device, page, tunnel, signals };
- }
- 
--async function openedTv() {
--  const opened = await tvRuntime();
-+async function openedTv(options?: FakeTvOptions) {
-+  const opened = await tvRuntime(options);
-   await opened.runtime.getInteractor(opened.device)!.open(APP_ID);
-   return opened;
- }
-@@ -318,21 +321,50 @@ test('a close that fails with its tunnel removal keeps its own error and names t
-   });
- });
- 
--test('a cancelled open stops waiting for the previous tunnel removal', async () => {
--  const pending: (() => void)[] = [];
--  const { runtime, device } = await tvRuntime({
--    removal: () => new Promise((resolve) => pending.push(() => resolve())),
--  });
--  await runtime.getInteractor(device)!.open(APP_ID);
--  const cancel = new AbortController();
--  cancel.abort();
-+test.each(['open', 'close'] as const)(
-+  'a later %s retries a failed removal after a cancelled open',
-+  async (operation) => {
-+    const removalStarted = Promise.withResolvers<void>();
-+    const removal = Promise.withResolvers<void>();
-+    const removalError = new AppError('COMMAND_FAILED', 'forward --remove failed');
-+    let attempts = 0;
-+    let removalWorks = false;
-+    const { runtime, device } = await tvRuntime({
-+      removal: async () => {
-+        if (++attempts !== 1) {
-+          if (!removalWorks) throw removalError;
-+          return;
-+        }
-+        removalStarted.resolve();
-+        await removal.promise;
-+      },
-+    });
-+    const interactor = runtime.getInteractor(device)!;
-+    await interactor.open(APP_ID);
-+    const cancel = new AbortController();
-+    const reopening = runtime.getInteractor(device, cancel.signal)!.open(APP_ID);
-+    const cancelled = assert.rejects(reopening, isRequestCanceledError);
++test('ships Xcode 27 xctestrun without the source prefix or Main Thread Checker, other values intact', () => {
++  const expected = xcode27Xml({})
++    .replace(/\t\t\t<key>SourceFilesCommonPathPrefix<\/key>\n.*\n/, '')
++    .replace('/private__TESTROOT__/', '__TESTROOT__/');
++  assert.equal(
++    portableXctestrunXml(xcode27Xml({ testingEnvironment: insertedLibraries(mainThreadChecker) })),
++    expected,
++  );
++  assert.match(expected, /<integer>9007199254740993<\/integer>/);
++  assert.match(expected, /<real>30<\/real>/);
++});
 +
-+    try {
-+      await removalStarted.promise;
-+      cancel.abort();
-+      await cancelled;
-+    } finally {
-+      removal.reject(removalError);
-+    }
- 
--  const reopening = runtime.getInteractor(device, cancel.signal)!.open(APP_ID);
-+    const retry = () => interactor[operation]!(APP_ID);
-+    await assert.rejects(retry(), removalError);
- 
--  await assert.rejects(reopening, isRequestCanceledError);
--  assert.ok(pending.length > 0);
--  for (const finish of pending) finish();
--});
-+    const failedAttempts = attempts;
-+    await assert.rejects(retry(), removalError);
-+    assert.equal(attempts, failedAttempts + 1);
++test('keeps other inserted libraries without their /private TESTROOT prefix', () => {
++  const portable = portableXctestrunXml(
++    xcode27Xml({
++      testingEnvironment: insertedLibraries(
++        `/private__TESTROOT__/Debug-iphonesimulator/libProbe.dylib:${mainThreadChecker}`,
++      ),
++    }),
++  );
++  assert.ok(
++    portable.includes(
++      `${insertedLibraries('__TESTROOT__/Debug-iphonesimulator/libProbe.dylib')}\t\t\t\t\t</dict>`,
++    ),
++  );
++});
 +
-+    removalWorks = true;
-+    await retry();
-+    assert.equal(attempts, failedAttempts + 2);
-+  },
-+);
- 
- test('a runtime that is shutting down refuses new leases', async () => {
-   const { runtime } = await tvRuntime();
-@@ -367,18 +399,46 @@ test('a lease whose TV connects after shutdown starts is refused and never liste
-   );
- });
- 
--test('a tunnel lost in the background that cannot be removed fails the lease release', async () => {
--  const { runtime, device, tunnel } = await tvRuntime({
-+test('a failed removal reserves the TV until concurrent release retries finish', async () => {
-+  let attempts = 0;
-+  const retryStarted = Promise.withResolvers<void>();
-+  const retry = Promise.withResolvers<void>();
-+  const { runtime, device, tunnel } = await openedTv({
-     removal: async () => {
--      throw new AppError('COMMAND_FAILED', 'forward --remove failed');
-+      if (++attempts <= 2) throw new AppError('COMMAND_FAILED', 'forward --remove failed');
-+      retryStarted.resolve();
-+      await retry.promise;
-     },
-   });
--  await runtime.getInteractor(device)!.open(APP_ID);
--  for (const listener of tunnel.onClose) listener();
-+  const interactor = runtime.getInteractor(device)!;
-+  await assert.rejects(interactor.close!(APP_ID), { message: 'forward --remove failed' });
- 
-   await assert.rejects(runtime.leaseLifecycle.release(lease('lease-a')), {
-     message: 'forward --remove failed',
-   });
-+  assert.equal(tunnel.closed, 2);
-+  assert.equal(runtime.getInteractor(device), undefined);
-+  await assert.rejects(interactor.open(APP_ID), /lease ended/);
-+  await assert.re
-```
-
-**File**: `packages/tv-cdp/src/runtime.ts` (modified, +83/-35)
-```diff
-@@ -68,7 +68,7 @@ import { AppError } from '@agent-device/kernel/errors';
- import { appLogDescriptorCodec } from './app-log-descriptor.ts';
- import { supportedRemoteButtons } from './keys.ts';
- import { createPageInteractor, detachPage, finishTeardown } from './page-interactor.ts';
--import type { TvPlatform, TvSession } from './tv.ts';
-+import { runTvOperation, type TvPlatform, type TvSession } from './tv.ts';
- 
- const INSTANCE = 'local';
- /** The interactor families a TV admits an operation of; every other family stays refused. */
-@@ -192,12 +192,15 @@ export function createTvRuntime(platform: TvPlatform, host: TvRuntimeHost) {
-   const devicePrefix = `${provider}:`;
-   const sessions = new Map<string, TvSession>();
-   const leases = new Map<string, LeasedTv>();
-+  const allocations = new Map<string, Promise<{ device: DeviceInfo }>>();
-   const owner = providerRuntimeOwner(provider, INSTANCE);
- 
-   const ownsDevice = (device: DeviceInfo) => device.id.startsWith(devicePrefix);
-   const tvId = (device: DeviceInfo) => device.id.slice(devicePrefix.length);
--  const sessionFor = (device: DeviceInfo) =>
--    ownsDevice(device) ? sessions.get(tvId(device)) : undefined;
-+  const sessionFor = (device: DeviceInfo) => {
-+    const session = ownsDevice(device) ? sessions.get(tvId(device)) : undefined;
-+    return session?.retirementAbort.signal.aborted ? undefined : session;
-+  };
-   const getInteractor = (device: DeviceInfo, signal?: AbortSignal): Interactor | undefined => {
-     const session = sessionFor(device);
-     return session && createPageInteractor(session, platform.remoteKeys, signal);
-@@ -213,36 +216,67 @@ export function createTvRuntime(platform: TvPlatform, host: TvRuntimeHost) {
-   async function allocate(lease: DeviceLease, context?: LeaseLifecycleContext) {
-     if (lease.leaseProvider !== provider) return undefined;
-     refuseWhileShuttingDown();
--    const leased = leases.get(lease.leaseId);
--    if (leased) return { device: tvDevice(platform, leased) };
-+    const { leaseId } = lease;
-+    const leased = leases.get(leaseId);
-+    if (leased && !sessions.get(leased.id)?.retirementAbort.signal.aborted) {
-+      return { device: tvDevice(platform, leased) };
-+    }
-+    const existing = allocations.get(leaseId);
-+    if (existing) return await existing;
-     const flagDevice = context?.flags?.device;
--    const tv = await platform.connectTv(typeof flagDevice === 'string' ? flagDevice : undefined);
--    refuseWhileShuttingDown();
--    const holder = [...leases].find(
--      ([leaseId, held]) => held.id === tv.id && leaseId !== lease.leaseId,
--    );
--    if (holder) {
--      throw host.createError('DEVICE_IN_USE', `${label} TV ${tv.id} is held by another lease`, {
--        hint: 'Disconnect the session that holds the TV, or wait for its lease to expire.',
-+    const pending: Promise<{ device: DeviceInfo }> = Promise.resolve().then(async () => {
-+      const tv = await platform.connectTv(typeof flagDevice === 'string' ? flagDevice : undefined);
-+      refuseWhileShuttingDown();
-+      if (allocations.get(leaseId) !== pending) {
-+        throw host.createError('COMMAND_FAILED', `The ${label} TV lease ended during allocation`);
-+      }
-+      if (sessions.has(tv.id) || leases.has(leaseId)) {
-+        throw host.createError('DEVICE_IN_USE', `${label} TV ${tv.id} is held by another lease`, {
-+          hint: 'Disconnect the session that holds the TV, or wait for its lease to expire.',
-+        });
-+      }
-+      sessions.set(tv.id, {
-+        tv,
-+        label,
-+        logs: new Map(),
-+        operations: new Set(),
-+        removals: new Map(),
-+        retirementAbort: new AbortController(),
-       });
-+      const entry = { id: tv.id, name: tv.name };
-+      leases.set(leaseId, entry);
-+      return { device: tvDevice(platform, entry) };
-+    });
-+    allocations.set(leaseId, pending);
-+    try {
-+      return await pending;
-+    } finally {
-+      if (allocations.get(leaseId) === pending) allocations.delete(leaseId);
-     }
--    if (!sessions.has(tv.id)) sessions.set(tv.id, { tv, label, logs: new Map() });
--    const entry = { id: tv.id, name: tv.name };
--    leases.set(lease.leaseId, entry);
--    return { device: tvDevice(platform, entry) };
-   }
- 
-   async function releaseLease(leaseId: string) {
-+    const cancelledAllocation = allocations.delete(leaseId);
-     const leased = leases.get(leaseId);
--    if (!leased) return false;
--    leases.delete(leaseId);
--    const session = sessions.get(leased.id);
--    if (session && ![...leases.values()].some((held) => held.id === leased.id)) {
--      session.released = true;
--      detachPage(session);
--      sessions.delete(leased.id);
--      await finishTeardown(session);
-+    if (!leased) return cancelledAllocation;
-+    const session = sessions.get(leased.id)!;
-+    if (!session.releaseAttempt) {
-+      session.releaseAttempt = Promise.resolve().then(async () => {
-+        try {
-+          // CDP disconnect rejects pending replies. Vendor commands an
-```
-
----
-
-### Incident Patch 2: `f59bf602` (2026-11-30)
-**Commit Message**: fix(kernel): honor waiter cancellation on shared keyed holds (#5248)
-
-* fix(kernel): honor waiter cancellation on shared keyed holds
-
-* fix(kernel): share lock wait cancellation without eager dependencies
-
-**File**: `packages/kernel/src/keyed-lock.test.ts` (modified, +40/-0)
-```diff
-@@ -348,12 +348,52 @@ test('a scope waiting on its holder for a key fails with the hold when the hold
- 
-   await withKeyedLockHolder(async (holder) => {
-     const taking = holder.hold(locks, 'device:app', controller.signal);
-+    const repeated = holder.hold(locks, 'device:app');
-     const step = withKeyedLock(locks, 'device:app', async () => 'ran');
-     controller.abort(reason);
-     await expect(taking).rejects.toBe(reason);
-     await expect(step).rejects.toBe(reason);
-+    await expect(repeated).rejects.toBe(reason);
-   });
-   releaseOwner();
-   await owner;
-   expect(locks.size).toBe(0);
- });
++test('refuses a host-absolute coverage source file', () => {
++  assert.throws(
++    () => portableXctestrunXml(xcode27Xml({ sourceFile: '/Users/runner/Secret.m' })),
++    /Absolute path in xctestrun: SourceFiles/,
++  );
++});
 +
-+test('canceling waiters on a shared hold leaves its acquisition live', async () => {
-+  const locks = new Map<string, Promise<unknown>>();
-+  const gate = Promise.withResolvers<void>();
-+  const owner = withKeyedLock(locks, 'device', async () => await gate.promise);
-+  const controller = new AbortController();
-+  const reason = new Error('waiter canceled');
-+  const ran: string[] = [];
-+
-+  const holding = withKeyedLockHolder(async (holder) => {
-+    const taking = holder.hold(locks, 'device');
-+    const waiters = [
-+      withKeyedLock(locks, 'device', async () => ran.push('step'), controller.signal),
-+      holder.hold(locks, 'device', controller.signal),
-+      withKeyedLockHolder(async (nested) => await nested.hold(locks, 'device', controller.signal)),
-+    ];
-+    const cancellations: unknown[] = [];
-+    const settled = Promise.all(
-+      waiters.map((waiter) =>
-+        waiter.catch((error: unknown) => {
-+          cancellations.push(error);
++test('refuses a Main Thread Checker outside a simulator runtime', () => {
++  assert.throws(
++    () =>
++      portableXctestrunXml(
++        xcode27Xml({
++          testingEnvironment: insertedLibraries('/tmp/probe/usr/lib/libMainThreadChecker.dylib'),
 +        }),
 +      ),
-+    );
-+    controller.abort(reason);
-+    await new Promise<void>((resolve) => setImmediate(resolve));
-+    const beforeRelease = [...cancellations];
-+    gate.resolve();
-+    await Promise.all([taking, settled]);
-+    expect(beforeRelease).toEqual([reason, reason, reason]);
-+    await new Promise<void>((resolve) => setImmediate(resolve));
-+    expect(ran).toEqual([]);
-+  });
-+  const live = withKeyedLock(locks, 'device', async () => ran.push('live'));
-+  await Promise.all([owner, holding, live]);
-+  expect(ran).toEqual(['live']);
-+  expect(locks.size).toBe(0);
++    /Absolute path in xctestrun: DYLD_INSERT_LIBRARIES/,
++  );
++});
++
++test('refuses a numeric character reference that could hide an absolute path', () => {
++  assert.throws(
++    () =>
++      portableXctestrunXml(
++        xcode27Xml({
++          testingEnvironment: `						<key>DYLD_LIBRARY_PATH</key>
++						<string>&#47;Users/runner/lib</string>
++`,
++        }),
++      ),
++    /Unsupported xctestrun XML entity: &/,
++  );
 +});
 ```
 
-**File**: `packages/kernel/src/keyed-lock.ts` (modified, +28/-22)
+**File**: `scripts/ios-local-runner-xctestrun.d.mts` (added, +5/-0)
 ```diff
-@@ -36,15 +36,20 @@ function findPendingHold(
-   return undefined;
- }
- 
--/**
-- * The frame an enclosing holder is still taking for `key`, once it lands. Queueing behind that hold
-- * instead would wait on the holder's own request. Only this rare path awaits: with no pending hold,
-- * callers reach `locks` synchronously, so a check made just before cannot go stale. A hold that
-- * fails (it was cancelled) fails the caller too, rather than letting it queue unchecked.
-- */
--async function pendingFrameOnceTaken(pending: PendingHold): Promise<LockFrame | undefined> {
--  await pending.acquired;
--  return findHeldFrame(pending.locks, pending.key);
-+async function waitForLock<T>(
-+  completion: Promise<T>,
-+  signal?: AbortSignal,
-+  canCancel = () => true,
-+): Promise<T> {
-+  if (!signal) return await completion;
-+  return await new Promise<T>((resolve, reject) => {
-+    const onAbort = () => {
-+      if (canCancel()) reject(signal.reason);
-+    };
-+    signal.addEventListener('abort', onAbort, { once: true });
-+    completion.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
-+    if (signal.aborted) onAbort();
-+  });
- }
- 
- const keyedLockStorage = new AsyncLocalStorage<LockScope>();
-@@ -135,15 +140,7 @@ async function acquireKeyedLock<T>(
-       locks.delete(key);
-     }
-   });
--  if (!signal) return await completion;
--  return await new Promise<T>((resolve, reject) => {
--    const onAbort = () => {
--      if (!entered) reject(signal.reason);
--    };
--    signal.addEventListener('abort', onAbort, { once: true });
--    completion.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
--    if (signal.aborted) onAbort();
--  });
-+  return await waitForLock(completion, signal, () => !entered);
- }
- 
- export async function withKeyedLock<T>(
-@@ -156,8 +153,12 @@ export async function withKeyedLock<T>(
-   const held = findHeldFrame(locks, key);
-   if (held) return await runInHeldFrame(held, task);
-   const pending = findPendingHold(locks, key);
--  const landed = pending ? await pendingFrameOnceTaken(pending) : undefined;
--  if (landed) return await runInHeldFrame(landed, task);
-+  if (pending) {
-+    await waitForLock(pending.acquired, signal);
-+    signal?.throwIfAborted();
-+    const landed = findHeldFrame(locks, key);
-+    if (landed) return await runInHeldFrame(landed, task);
+@@ -0,0 +1,5 @@
++// Type surface for the plain-Node local runner packager helpers (they must stay runnable by bare
++// `node`). Keep it in step with the exports of `./ios-local-runner-xctestrun.mjs`.
++export function requireSafeRelativePath(relativePath: unknown): string;
++
++export function portableXctestrunXml(xml: string): string;
+```
+
+**File**: `scripts/ios-local-runner-xctestrun.mjs` (added, +229/-0)
+```diff
+@@ -0,0 +1,229 @@
++export function requireSafeRelativePath(relativePath) {
++  if (
++    typeof relativePath !== 'string' ||
++    relativePath.split('/').some((part) => !part || part === '.' || part === '..') ||
++    relativePath.includes('\\') ||
++    Array.from(relativePath).some((char) => char.charCodeAt(0) < 32)
++  ) {
++    throw new Error(`Unsafe local runner path: ${relativePath}`);
 +  }
-   const parent = liveScope(keyedLockStorage.getStore());
-   return await acquireKeyedLock(
-     locks,
-@@ -211,10 +212,15 @@ export async function withKeyedLockHolder<T>(
-       signal?.throwIfAborted();
-       if (!state.open) throw new Error('A keyed lock holder cannot take a lock after it ends.');
-       const existing = holds.find((hold) => hold.locks === locks && hold.key === key);
--      if (existing) return await existing.acquired;
-+      if (existing) return await waitForLock(existing.acquired, signal);
-       if (findHeldFrame(locks, key)) return;
-       const enclosing = findPendingHold(locks, key);
--      if (enclosing && (await pendingFrameOnceTaken(enclosing))) return;
-+      if (enclosing) {
-+        await waitForLock(enclosing.acquired, signal);
-+        signal?.throwIfAborted();
-+        if (findHeldFrame(locks, key)) return;
-+        if (!state.open) throw new Error('A keyed lock holder cannot take a lock after it ends.');
-+      }
-       const hold = takeHold(scope, locks, key, signal);
-       const pending: PendingHold = { locks, key, acquired: hold.acquired };
-       state.pending.add(pending);
++  return relativePath;
++}
++
++const productKeys = new Set([
++  'ProductPaths',
++  'DependentProductPaths',
++  'TestHostPath',
++  'TestBundlePath',
++  'UITargetAppPath',
++]);
++
++const environmentKeys = [
++  'EnvironmentVariables',
++  'TestingEnvironmentVariables',
++  'UITargetAppEnvironmentVariables',
++];
++
++// Xcode inserts the Main Thread Checker from the build host's mounted simulator runtime.
++const mainThreadChecker =
++  /^\/.*\.simruntime\/Contents\/Resources\/RuntimeRoot\/usr\/lib\/libMainThreadChecker\.dylib$/;
++
++/**
++ * Returns the xctestrun XML to ship in the local runner archive, given `plutil -convert xml1`
++ * output. Xcode's coverage metadata names the build host's source directory, the Main Thread
++ * Checker path names its simulator runtime mount, and a TESTROOT on the canonical macOS path
++ * carries a `/private` prefix. Every other value keeps its plist type and source text. Throws
++ * if the returned plist still names a host-absolute or unsafe path.
++ */
++export function portableXctestrunXml(xml) {
++  const root = parsePlistXml(xml);
++  normalizeTestRoot(root);
++  for (const info of dictValue(root, 'CodeCoverageBuildableInfos')?.items ?? []) {
++    deleteDictValue(info, 'SourceFilesCommonPathPrefix');
++  }
++  for (const configuration of dictValue(root, 'TestConfigurations')?.items ?? []) {
++    for (const target of dictValue(configuration, 'TestTargets')?.items ?? []) {
++      dropMainThreadChecker(target);
++    }
++  }
++  validateXctestrunPaths(root);
++  return serializePlistXml(root);
++}
++
++function normalizeTestRoot(node) {
++  for (const child of node.items ?? node.entries?.map((entry) => entry.value) ?? []) {
++    normalizeTestRoot(child);
++  }
++  if (node.tag === 'string')
++    node.raw = node.raw.replaceAll('/private__TESTROOT__/', '__TESTROOT__/');
++}
++
++function dropMainThreadChecker(target) {
++  for (const environmentKey of environmentKeys) {
++    const environment = dictValue(target, environmentKey);
++    const libraries = dictValue(environment, 'DYLD_INSERT_LIBRARIES');
++    if (libraries?.tag !== 'string') continue;
++    const kept = decodeXmlText(libraries.raw)
++      .split(':')
++      .filter((item) => !mainThreadChecker.test(item));
++    if (kept.length) libraries.raw = escapeXmlText(kept.join(':'));
++    else deleteDictValue(environment, 'DYLD_INSERT_LIBRARIES');
++  }
++}
++
++function validateXctestrunPaths(node, key) {
++  for (const item of node.items ?? []) validateXctestrunPaths(item, key);
++  for (const entry of node.entries ?? []) validateXctestrunPaths(entry.value, entry.key);
++  if (node.tag === 'string') validateXctestrunPathValue(decodeXmlText(node.raw), key);
++}
++
++function validateXctestrunPathValue(value, key) {
++  if (productKeys.has(key)) {
++    const reference = /^__(?:TESTROOT|TESTHOST)__\/([^:]+)$/.exec(value);
++    if (!reference) throw new Error(`Non-relocatable xctestrun product reference: ${key}`);
++    requireSafeRelativePath(reference[1]);
++    return;
++  }
++  for (const item of value.split(':')) {
++    if (
++      item.startsWith('/') &&
++      !(key === 'DYLD_INSERT_LIBRARIES' && item === '/usr/lib/libRPAC.dylib')
++    ) {
++      throw new Error(`Absolute path in xctestrun: ${key}`);
++    }
++    const reference = /^__[A-Z_]+__\/(.*)$/.exec(item);
++    if (reference) requireSafeRelativePath(reference[1]);
++  }
++}
++
++function dictValue(dict, key) {
++  return dict?.entries?.find((entry) => entry.key === key)?.value;
++}
++
++function deleteDictValue(dict, key) {
++  if (dict?.entries) dict.entries = dict.entries.filter((entry) => entry.key !== key);
++}
++
++// A plist tree over the XML that `plutil -convert xml1` writes. Scalars keep their source text,
++// so an untouched integer, real, date or data value is written back byte for byte.
++const xmlHeader = [
++  '<?xml version="1.0" encoding="UTF-8"?>',
++  '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
++  '<plist version="1.0">',
++];
++const scalarTags = new Set(['string', 'integer', 'real', 'date', 'data']);
++const xmlEntities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
++
++class PlistXmlCursor {
++  constructor(xml) {
++    this.tokens = xml.match(/<[^>]*>|[^<]+/g) ?? [];
++    this.index = 0;
++  }
++
++  peek() {
++    while (/^\s+$/.test(this.tokens[this.index] ?? '')) this.index += 1;
++    return this.tokens[this.index];
++  }
++
++  next() {
++    const token = this.peek();
++    this.index += 1;
++    return token;
++  }
++
++  expect(token) {
++    if (this.next() !== token) throw new Error(`Unsupported xctestrun XML: expected ${token}`);
++  }
++
++  // Scalar text 
+```
+
+**File**: `scripts/package-ios-local-runner.mjs` (modified, +82/-112)
+```diff
+@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
+ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
++import { portableXctestrunXml, requireSafeRelativePath } from './ios-local-runner-xctestrun.mjs';
+ import { isReleaseVersion } from './release-version.mjs';
+ import { computeRunnerSourceFingerprint } from '../packages/apple-runner/src/runner-source.ts';
+ 
+@@ -16,57 +17,6 @@ function plist(file) {
+   );
+ }
+ 
+-function requireSafeRelativePath(relativePath) {
+-  if (
+-    typeof relativePath !== 'string' ||
+-    relativePath.split('/').some((part) => !part || part === '.' || part === '..') ||
+-    relativePath.includes('\\') ||
+-    Array.from(relativePath).some((char) => char.charCodeAt(0) < 32)
+-  ) {
+-    throw new Error(`Unsafe local runner path: ${relativePath}`);
+-  }
+-  return relativePath;
+-}
+-
+-const productKeys = new Set([
+-  'ProductPaths',
+-  'DependentProductPaths',
+-  'TestHostPath',
+-  'TestBundlePath',
+-  'UITargetAppPath',
+-]);
+-
+-function validateXctestrunPaths(value, key) {
+-  if (Array.isArray(value)) {
+-    for (const item of value) validateXctestrunPaths(item, key);
+-  } else if (value && typeof value === 'object') {
+-    for (const [name, item] of Object.entries(value)) validateXctestrunPaths(item, name);
+-  } else if (typeof value === 'string') {
+-    validateXctestrunPathValue(value, key);
+-  }
+-}
+-
+-function validateXctestrunPathValue(value, key) {
+-  if (productKeys.has(key)) {
+-    const reference = /^__(?:TESTROOT|TESTHOST)__\/([^:]+)$/.exec(value);
+-    if (!reference) throw new Error(`Non-relocatable xctestrun product reference: ${key}`);
+-    requireSafeRelativePath(reference[1]);
+-    return;
+-  }
+-  for (const item of value.split(':')) {
+-    // Xcode emits a /private prefix for a TESTROOT on the canonical macOS path.
+-    const portable = item.replace(/^\/private(?=__TESTROOT__\/)/, '');
+-    if (
+-      portable.startsWith('/') &&
+-      !(key === 'DYLD_INSERT_LIBRARIES' && portable === '/usr/lib/libRPAC.dylib')
+-    ) {
+-      throw new Error(`Absolute path in xctestrun: ${key}`);
+-    }
+-    const reference = /^__[A-Z_]+__\/(.*)$/.exec(portable);
+-    if (reference) requireSafeRelativePath(reference[1]);
+-  }
+-}
+-
+ function requireArm64Bundle(bundle) {
+   const info = plist(path.join(bundle, 'Info.plist'));
+   if (info.DTPlatformName !== 'iphonesimulator') {
+@@ -105,22 +55,16 @@ function resolveReleaseSourceFingerprint(builtSourceFingerprint) {
+   return computeRunnerSourceFingerprint(process.cwd(), 'packaged');
+ }
+ 
+-function packageLocalRunner(version, derivedPath, xctestrunPath, outputDir) {
+-  const derived = path.resolve(derivedPath);
++function readCertifiedBuild(derived, sourceXctestrun) {
+   const products = path.join(derived, 'Build', 'Products');
+   const realProducts = path.join(fs.realpathSync(derived), 'Build', 'Products');
+-  const sourceXctestrun = path.resolve(xctestrunPath);
+   const xctestrun = requireSafeRelativePath(path.basename(sourceXctestrun));
+   // The build script writes this after checking the build log and certifying the on-disk products.
+-  const {
+-    artifacts,
+-    xcodeVersion,
+-    xcodeBuildVersion,
+-    sdkName,
+-    sdkVersion,
+-    sdkBuildVersion,
+-    runnerSourceFingerprint: builtSourceFingerprint,
+-  } = JSON.parse(fs.readFileSync(path.join(derived, '.agent-device-runner-cache.json'), 'utf8'));
++  const build = JSON.parse(
++    fs.readFileSync(path.join(derived, '.agent-device-runner-cache.json'), 'utf8'),
++  );
++  const { artifacts, xcodeVersion, xcodeBuildVersion, sdkName, sdkVersion, sdkBuildVersion } =
++    build;
+   if (
+     sdkName !== 'iphonesimulator' ||
+     ![xcodeVersion, xcodeBuildVersion, sdkVersion, sdkBuildVersion].every(
+@@ -136,69 +80,95 @@ function packageLocalRunner(version, derivedPath, xctestrunPath, outputDir) {
+   ) {
+     throw new Error('Local runner requires a certified iOS simulator build');
+   }
+-  validateXctestrunPaths(plist(sourceXctestrun));
+-  const runnerSourceFingerprint = resolveReleaseSourceFingerprint(builtSourceFingerprint);
++  return { build, products, realProducts, xctestrun };
++}
+ 
++function resolveAppPaths(productPaths, products) {
+   const appPaths = new Set();
+-  for (const product of artifacts.productPaths) {
++  for (const product of productPaths) {
+     const relative = requireSafeRelativePath(path.relative(products, product));
+     const parts = relative.split('/');
+     const appIndex = parts.findIndex((part) => part.endsWith('.app'));
+     if (appIndex < 0) throw new Error(`Expected an app product: ${relative}`);
+     appPaths.add(parts.slice(0, appIndex + 1).join('/'));
+   }
+   if (!appPaths.size) throw new Error('No iOS simulator app products');
++  return appPaths;
++}
+ 
+-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-device-ios-local-runner-'));
+-  try {
+-    const stagedXctestrun = path.join(stage, xctestrun);
+-    execFileSync('plutil', ['-convert', 'xml1', '-o', stagedXctestrun, sourceXctestrun]);
+-    fs.writeFileSync(
+
+```
+
+**File**: `vitest.config.ts` (modified, +2/-0)
+```diff
+@@ -202,6 +202,8 @@ export default defineConfig({
+             // helper families are rebuilt through the shared release/size-report owner.
+             'scripts/__tests__/prepare-publish-assets.test.ts',
+             'scripts/__tests__/build-package-xcuitest.test.ts',
++            // The release local runner's xctestrun portability rule, over the plist shape Xcode writes.
++            'scripts/__tests__/ios-local-runner-xctestrun.test.ts',
+             // The packager's Swift comment scanner: pure string transform, and the only place a
+             // literal that looks like a comment (a URL, a raw or multi-line literal) is proven
+             // to survive packaging before the npm package ships unbuildable Swift.
 ```
 
 ---
 
-### Incident Patch 3: `e3094d90` (2026-11-29)
-**Commit Message**: fix(android): refuse a fill whose resolved field left the point (#5218)
+### Incident Patch 2: `59a640c0` (2026-12-01)
+**Commit Message**: docs(security): design remote web network confinement (#5306)
 
-* fix(android): refuse a fill whose resolved field left the point
+* docs(security): design remote web network confinement
 
-A selector or @ref fill on Android typed into whichever field held the
-resolved point at input time. When the target moved between resolution
-and input, the other field received the text and verification confirmed
-it, because it checks the field at the point.
+* docs(security): phase remote web confinement
 
-fillCommand now passes the resolved node's identifier and package through
-the fill handoff. The Android pre-read refuses with
-android_fill_target_moved (dispatched: no) before any input when every
-visible node with that identity lies away from the point. Point fills
-carry no identity and are unchanged.
+* docs(security): correct Chromium proxy bypass
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* docs(security): require isolated confined browser sessions
 
-* fix(android): refuse a fill when no visible node with the resolved identity covers the point
+* docs(security): bind remote web confinement to session state
 
-A gone or reclassed resolved node now refuses too. The check matches the
-resolved class, runs only on fresh captures, and a failed or stale pre-read
-reports targetIdentity: 'unverified' instead of passing silently.
+* docs(security): cover DNS64 in remote web confinement design
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* docs(security): close remote web confinement design gaps
 
-* fix(android): match a Compose role fold against its raw container in the fil
+* docs(security): state remote web confinement prerequisites
 
-**File**: `packages/command-runtime/src/commands/interaction/runtime/interactions.ts` (modified, +14/-0)
+**File**: `docs/experiments/remote-web-public-network-confinement.md` (added, +236/-0)
 ```diff
-@@ -12,6 +12,7 @@ import { SELECTOR_PIPELINE_POLICIES } from '@agent-device/selectors/selector-pip
- import type { Point } from '@agent-device/kernel/snapshot';
- import type { AgentDeviceRuntime, CommandContext } from '@agent-device/contracts/runtime-contract';
- import { isFillableType } from '@agent-device/contracts/snapshot';
-+import type { ElementTextTarget } from '@agent-device/contracts/element-text-runtime';
- import { attachResolvedInteractionTarget } from '@agent-device/host-kit/interaction-outcome';
- import { sleep, toBackendContext } from '../../runtime-common.ts';
- import { toBackendResult, type RuntimeCommand } from '../../runtime-types.ts';
-@@ -124,6 +125,7 @@ export const fillCommand: RuntimeCommand<FillCommandOptions, FillCommandResult>
-     {
-       delayMs: options.delayMs,
-       allowNonHittableCoordinateFallback: useMaestroNonHittableCoordinateFallback,
-+      ...resolvedFillTarget(resolved),
-     },
+@@ -0,0 +1,236 @@
++# Remote web public-network confinement
++
++## Status
++
++Design proposal. [#5243](https://github.com/callstack/agent-device/pull/5243) introduces
++`remote_web_public_network_unenforced` for remote tenant web commands.
++The refusal is absent from the `main` revision that this proposal targets.
++Land #5243 before landing the confinement implementation. Keep its refusal until the final phase.
++
++## Security invariant
++
++A browser that belongs to a request with `internal.publicNetworkOnly` must not create an external
++network connection to an address that is not globally reachable. The authenticated, daemon-owned
++proxy hop is the sole local exception. This rule applies to every browser-created connection for
++the session, not only the URL supplied to `open`.
++
++The enforcement point must select and connect the destination IP address. A URL check, a DNS check
++followed by a browser connection, or inspection after a request cannot enforce the invariant.
++
++## Required boundary
++
++Use one daemon-owned explicit forward proxy for confined web sessions. Start the proxy before the
++first browser process for a confined session. Keep it alive until that browser is closed. Configure
++the browser with a fixed proxy and no direct fallback.
++
++The proxy must apply these rules:
++
++1. Accept connections only on a loopback listener. Authenticate the browser to a per-session proxy
++   endpoint or use an equivalent OS-protected socket. Apply global and per-session connection limits.
++   Proxy loss revokes the confinement lease and terminates the browser before any replacement proxy
++   can accept its connections. Another local user can discover and replace an unprotected listener.
++2. Accept only HTTP proxy requests and HTTP `CONNECT` requests.
++3. Parse the authority once. Reject user information, malformed ports, IP zone identifiers, and
++   non-canonical or ambiguous IP address forms.
++4. Permit only absolute-form `http` and `ws` requests. A `CONNECT` tunnel is opaque after admission:
++   enforce its destination address at the proxy and restrict browser transports at launch. Treat any
++   external transport that can bypass the proxy as denied until its enforcement path is proven.
++5. Resolve a hostname for each new upstream connection. Never reuse a browser-supplied resolution.
++6. Classify every resolved address. Reject the request when any answer is unspecified, loopback,
++   link-local, private, carrier-grade NAT, documentation, benchmarking, multicast, reserved, or
++   otherwise non-unicast. Deny `2001::/23` by default. Admit a more-specific assignment only when
++   the current [IANA IPv6 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv6-special-registry)
++   marks it globally reachable and no other exclusion applies. Also reject every address assigned
++   to a current daemon-host network interface, including a publicly routed address. Apply IPv4
++   classification and local-interface comparison to IPv4-mapped IPv6 addresses. Reject
++   IPv4-embedded IPv6 answers, including DNS64
++   synthesis under a network-specific Pref64, unless the proxy can prove the embedded IPv4
++   destination is public and the translated peer is not on a local interface. If the prefix cannot
++   be identified and checked, refuse the answer set.
++7. Connect to one admitted numeric address from that resolution result. Do not resolve the hostname
++   again in the connection API. Preserve the original hostname only for the HTTP `Host` field and
++   TLS server name that pass through the tunnel.
++8. Apply the same resolution and connection rule to an absolute-form HTTP request and to `CONNECT`.
++9. Re-resolve on a new connection, including after redirects, connection failure, proxy retry, and
++   keep-alive expiry. A previously admitted address does not admit a different address.
++10. Bound request headers, connection count, DNS time, connect time, idle time, and bytes buffered
++    before either side applies backpressure.
++11. Require absolute-form targets for ordinary HTTP. Treat the parsed target as the only authority,
++    and overwrite `Host` from that authority after admission.
++12. Reject conflicting or ambiguous `Content-Length`, `Transfer-Encoding`, and upgrade framing.
++    Remove proxy credentials and hop-by-hop headers before forwarding. Preserve only the one valid
++    WebSocket upgrade shape.
++13. Emit typed refusal details without returning resolved private addresses to the remote caller.
++
++The browser launch must use the fixed proxy as its only network route. It must set
++`--proxy-bypass-list="<-loopback>"`; an empty bypass list retains Chromium's implicit direct rules
++for localhost, link-local, and unspecified addresses. Chromium documents `<-loopback>` as the
++subtractive rule for those implicit bypasses in
++[Proxy support in Chrome](https://chromium.googlesource.com/chromium/src/+/master/net/docs/proxy.md#proxy-config-url-patterns_subtract-implicit-rules).
++The launch must also disable
+```
+
+---
+
+### Incident Patch 3: `0c22a408` (2026-11-30)
+**Commit Message**: fix(capture): preserve native profiler and log process ownership (#5254)
+
+* fix(capture): preserve native profiler and log process ownership
+
+* fix(capture): retain failed handoffs and distinguish log write failures
+
+* refactor(capture): share retryable app-log cleanup steps
+
+* fix(capture): keep finish-derived app-log handles internal
+
+* fix(perf): use local admission when xctrace identity is unavailable
+
+* test(smoke): exercise native Android profiler and simulator log stops
+
+* test(android): run native profiler smoke on a root-capable emulator
+
+* fix(android): use supported Simpleperf report options
+
+**File**: `.github/actions/smoke-ios-run/action.yml` (modified, +3/-0)
+```diff
+@@ -82,6 +82,9 @@ runs:
+         '
+         node bin/agent-device.mjs prepare ios-runner --platform ios --udid "${{ inputs.simulator-udid }}" --timeout "$AGENT_DEVICE_IOS_PREPARE_TIMEOUT_MS" --json
+       shell: bash
++    - name: Verify simulator app log capture and stop
++      shell: bash
++      run: bash scripts/smoke/ios-simulator-logs.sh "${{ inputs.simulator-udid }}"
+     - name: Run iOS Settings replay smoke test
+       run: |
+         node bin/agent-device.mjs test test/integration/replays/ios/simulator/01-settings.ad --udid "${{ inputs.simulator-udid }}" --retries 2 --debug --artifacts-dir test/artifacts/replays-ios-simulator-smoke --report-junit test/artifacts/replays-ios-simulator-smoke.junit.xml
+```
+
+**File**: `.github/workflows/android.yml` (modified, +13/-0)
+```diff
+@@ -84,6 +84,19 @@ jobs:
+         if: steps.impact.outputs.run != 'false'
+         run: node --experimental-strip-types scripts/node-test-tmpdir.ts --test test/integration/smoke-android-emulator-coverage.test.ts
+ 
++      - name: Run native profiler smoke on a root-capable emulator
++        if: steps.impact.outputs.run != 'false'
++        uses: reactivecircus/android-emulator-runner@b530d96654c385303d652368551fb075bc2f0b6b # v2.35.0
++        with:
++          api-level: 36
++          arch: x86_64
++          profile: pixel_7
++          target: google_apis
++          avd-name: native-perf
++          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
++          script: |
++            bash scripts/smoke/android-native-perf.sh "$(adb get-serialno)" "${{ steps.fixture-app.outputs.apk-path }}" "${{ steps.fixture-app.outputs.app-id }}"
++
+       - name: Setup Android system image
+         if: steps.impact.outputs.run != 'false'
+         uses: ./.github/actions/setup-android-system-image
+```
+
+**File**: `packages/capture-kit/src/app-log-live-handle.ts` (modified, +16/-0)
+```diff
+@@ -64,3 +64,19 @@ function assertConfirmedCleanup(outcome: CleanupOutcome, cause?: unknown): void
+     cause,
    );
-   const formattedBackendResult = toBackendResult(backendResult);
-@@ -422,3 +424,15 @@ function formatTargetForWarning(result: {
-   if (result.target?.kind === 'selector') return result.target.selector;
-   return 'point';
  }
 +
-+/**
-+ * The identity a backend can match against the node at the fill point just before input. A point
-+ * fill has no resolved node, and a node without an identifier has nothing the match could prove.
-+ */
-+function resolvedFillTarget(
-+  resolved: ResolvedInteractionTarget,
-+): { target: ElementTextTarget } | Record<string, never> {
-+  const node = resolved.kind === 'point' ? undefined : resolved.node;
-+  if (!node?.identifier) return {};
-+  return { target: { identifier: node.identifier, bundleId: node.bundleId, type: node.type } };
++/** Runs cleanup in order and retains failed steps for retry. */
++export async function settleAppLogCleanupSteps(
++  steps: Set<() => Promise<void>>,
++): Promise<unknown[]> {
++  const failures: unknown[] = [];
++  for (const step of steps) {
++    try {
++      await step();
++      steps.delete(step);
++    } catch (error) {
++      failures.push(error);
++    }
++  }
++  return failures;
 +}
 ```
 
-**File**: `packages/contracts/src/backend.ts` (modified, +3/-0)
+**File**: `packages/capture-kit/src/app-log-pid-process.ts` (modified, +6/-16)
 ```diff
-@@ -23,6 +23,7 @@ import type {
-   PublicPlatform,
- } from '@agent-device/kernel/device';
- import type { Point, Rect, SnapshotNode } from '@agent-device/kernel/snapshot';
-+import type { ElementTextTarget } from './element-text-target.ts';
- import type { SnapshotState } from '@agent-device/contracts/snapshot-model';
+@@ -8,7 +8,10 @@ import type {
+   AppLogProcessCommand,
+   AppLogRuntimeHost,
+ } from '@agent-device/contracts/app-log-runtime';
+-import { createAppLogLiveHandleFromFinish } from './app-log-live-handle.ts';
++import {
++  createAppLogLiveHandleFromFinish,
++  settleAppLogCleanupSteps,
++} from './app-log-live-handle.ts';
+ import { monitorPidScopedProcess } from './app-log-pid-monitor.ts';
  
- // The backend's public leaf platform (approach b): backends distinguish iOS from
-@@ -151,6 +152,8 @@ export type BackendFillOptions = {
-   delayMs?: number;
-   /** Maestro replay compatibility: permit the runner's non-hittable coordinate path. */
-   allowNonHittableCoordinateFallback?: boolean;
-+  /** The resolved node's identity. A backend that reads the point first refuses a different node. */
-+  target?: ElementTextTarget;
- };
- 
- export type BackendLongPressOptions = {
-```
-
-**File**: `packages/contracts/src/element-text-target.ts` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
- import type { SnapshotNode } from '@agent-device/kernel/snapshot';
- 
--/** Identity carried from a resolved node into its live text read. */
-+/** Identity carried from a resolved node into a live text read or fill at its point. */
- export type ElementTextTarget = Pick<SnapshotNode, 'identifier' | 'bundleId' | 'type'>;
-```
-
-**File**: `packages/contracts/src/fill-evidence.ts` (modified, +7/-0)
-```diff
-@@ -29,3 +29,10 @@ export type FillUnconfirmedVerification = {
-   after: string | null;
-   target: FillVerificationTarget;
- };
-+
-+/**
-+ * Set when a fill carried the resolved node's identity but its pre-read could not check that the
-+ * node still covered the point (the capture failed or was not fresh). The fill ran unchecked, so
-+ * its target is not reported as verified.
-+ */
-+export type FillTargetIdentityEvidence = { targetIdentity?: 'unverified' };
-```
-
-**File**: `packages/contracts/src/interaction.ts` (modified, +12/-11)
-```diff
-@@ -7,7 +7,7 @@ import type {
- } from '@agent-device/kernel/snapshot';
- import type { ResponseCost } from '@agent-device/kernel/contracts';
- import type { ClickButton } from './click-button.ts';
--import type { FillUnconfirmedVerification } from './fill-evidence.ts';
-+import type { FillTargetIdentityEvidence, FillUnconfirmedVerification } from './fill-evidence.ts';
- 
- export type InteractionSelectorTarget = {
-   kind: 'selector';
-@@ -441,16 +441,17 @@ export type ClickCommandResponseData = PressCommandResponseData;
- type TouchFillExtras = {
-   text: string;
-   delayMs?: number;
--} & (
--  | {
--      verification?: never;
--      requested?: never;
--      before?: never;
--      after?: never;
--      target?: never;
+ export type PidScopedAppLogProcessOptions = Readonly<{
+@@ -56,7 +59,7 @@ export async function createPidScopedAppLogProcess(
+       state = 'active';
+     }
+   } catch (error) {
+-    await settleCleanupSteps(
++    await settleAppLogCleanupSteps(
+       new Set([
+         async () => await active?.terminate(),
+         async () => {
+@@ -122,7 +125,7 @@ async function finishPidScopedProcess(
+     setState(state: AppLogLiveSnapshot['state']): void;
+   }>,
+ ) {
+-  const failures = await settleCleanupSteps(input.cleanupSteps);
++  const failures = await settleAppLogCleanupSteps(input.cleanupSteps);
+   if (failures.length > 0) {
+     input.setState('failed');
+     return {
+@@ -141,16 +144,3 @@ async function finishPidScopedProcess(
+     },
+   } as const;
+ }
+-
+-async function settleCleanupSteps(steps: Set<() => Promise<void>>): Promise<unknown[]> {
+-  const failures: unknown[] = [];
+-  for (const step of steps) {
+-    try {
+-      await step();
+-      steps.delete(step);
+-    } catch (error) {
+-      failures.push(error);
 -    }
--  | FillUnconfirmedVerification
--);
-+} & FillTargetIdentityEvidence &
-+  (
-+    | {
-+        verification?: never;
-+        requested?: never;
-+        before?: never;
-+        after?: never;
-+        target?: never;
-+      }
-+    | FillUnconfirmedVerification
-+  );
+-  }
+-  return failures;
+-}
+```
+
+**File**: `packages/capture-kit/src/capture-admission/perf-capture-session-resource.ts` (modified, +41/-0)
+```diff
+@@ -13,6 +13,11 @@ import type { DurableCaptureSessionBinding } from '../durable-capture/index.ts';
+ import { createDurableCaptureResource } from './durable-capture-resource.ts';
+ import type { DurableCaptureFinishIntent } from './durable-capture-resource.ts';
+ import type { PerfCaptureAdmissionLedger } from './perf-capture-admission-ledger.ts';
++import type { AppError } from '@agent-device/kernel/errors';
++import {
++  decodeEncodedDescriptor,
++  createOpenResourceEnvelope,
++} from '../durable-resource-envelope.ts';
+ import { perfCaptureResourceStore } from './perf-capture-resource-store.ts';
  
- export type FillCommandResponseData =
-   | (TouchResponsePoint & TouchFillExtras)
-```
-
-**File**: `packages/contracts/src/interactor-types.ts` (modified, +10/-8)
-```diff
-@@ -5,7 +5,7 @@ import type { ElementTextTarget } from './element-text-target.ts';
- import type { BackMode } from './back-mode.ts';
- import type { IosSystemSurfaceProvenance } from './ios-system-surface.ts';
- import type { DeviceRotation } from './device-rotation.ts';
--import type { FillUnconfirmedVerification } from './fill-evidence.ts';
-+import type { FillTargetIdentityEvidence, FillUnconfirmedVerification } from './fill-evidence.ts';
- import type { ScrollDirection } from './scroll-gesture.ts';
- import type { ScrollExecutionOptions } from './scroll-command.ts';
- import type { TvRemoteButton } from './tv-remote.ts';
-@@ -174,12 +174,14 @@ export type CloudTextEntryReadiness = (typeof CLOUD_TEXT_ENTRY_READINESS)[number
-  * an accessibility value that does not echo the entry). The Apple runner
-  * carries its own readiness equivalent in Swift.
-  */
--export type FillBackendResult =
--  | {
--      textEntryReadiness?: CloudTextEntryReadiness;
--      verification?: never;
--    }
--  | ({ textEntryReadiness?: CloudTextEntryReadiness } & FillUnconfirmedVerification);
-+export type FillBackendResult = FillTargetIdentityEvidence &
-+  (
-+    | {
-+        textEntryReadiness?: CloudTextEntryReadiness;
-+        verification?: never;
-+      }
-+    | ({ textEntryReadiness?: CloudTextEntryReadiness } & FillUnconfirmedVerification)
-+  );
- 
- export type SnapshotOptions = BaseSnapshotOptions & {
-   appBundleId?: string;
-@@ -380,7 +382,7 @@ export type Interactor = {
-     y: number,
-     text: string,
-     delayMs?: number,
--    options?: { allowNonHittableCoordinateFallback?: boolean },
-+    options?: { allowNonHittableCoordinateFallback?: boolean; target?: ElementTextTarget },
-   ): Promise<Record<string, unknown> | void>;
-   fillRef?(ref: string, text: string, delayMs?: number): Promise<Record<string, unknown> | void>;
-   scroll(
-```
-
-**File**: `packages/contracts/src/touch-runtime.ts` (modified, +3/-0)
-```diff
-@@ -1,6 +1,7 @@
- import type { DeviceInfo } from '@agent-device/kernel/device';
- import { AppError, discloseDispatchAfterSteps } from '@agent-device/kernel/errors';
- import type { Point } from '@agent-device/kernel/snapshot';
-+import type { ElementTextTarget } from './element-text-target.ts';
- import {
-   localInteractorSource,
-   providerInteractorSource,
-@@ -43,6 +44,7 @@ export type FillPointInput = TouchExecutionInput &
-     text: string;
-     delayMs: number;
-     allowNonHittableCoordinateFallback: boolean;
-+    target?: ElementTextTarget;
-   }>;
- export type FillRefInput = TouchExecutionInput &
-   Readonly<{ ref: string; text: string; delayMs: number }>;
-@@ -160,6 +162,7 @@ function bindTouch(
-     const interactor = await interactorFor(input);
-     return await interactor.fill(input.point.x, input.point.y, input.text, input.delayMs, {
-       allowNonHittableCoordinateFallback: input.allowNonHittableCoordinateFallback,
-+      ...(input.target ? { target: input.target } : {}),
-     });
-   };
-   return Object.freeze({
-```
-
-**File**: `packages/daemon/src/core/fill-backend-result.ts` (modified, +5/-1)
-```diff
-@@ -16,8 +16,12 @@ export function readFillBackendResult(result: Record<string, unknown> | void): F
-   const textEntryReadiness = isCloudTextEntryReadiness(readiness)
-     ? { textEntryReadiness: readiness }
-     : {};
-+  const evidence = {
-+    ...textEntryReadiness,
-+    ...(result?.targetIdentity === 'unverified' ? { targetIdentity: 'unverified' as const } : {}),
-+  };
-   const unconfirmed = readFillUnconfirmedVerification(result);
--  return unconfirmed ? { ...textEntryReadiness, ...unconfirmed } : textEntryReadiness;
-+  return unconfirmed ? { ...evidence, ...unconfirmed } : evidence;
+ export const perfCaptureDurableResource = createDurableCaptureResource<
+@@ -51,6 +56,42 @@ export function adoptStartedPerfCapture(params: {
+   return perfCaptureDurableResource.adoptStarted(params);
  }
  
- function readFillUnconfirmedVerification(
++export function retainFailedPerfCaptureStart(
++  params: Pick<
++    Parameters<typeof adoptStartedPerfCapture>[0],
++    'admissionLedger' | 'binding' | 'device' | 'owner' | 'fence'
++  > & { resourcePath: string; failure: AppError },
++): void {
++  const { binding, device, owner, fence, failure, resourcePath, admissionLedger } = params;
++  const descriptor = decodeEncodedDescriptor(failure.details?.descriptor);
++  if (binding.canPersist() && descriptor) {
++    try {
++      const prior = perfCaptureResourceStore.read(resourcePath);
++      if (
++        prior.status === 'missing' ||
++        (prior.status === 'decoded' &&
++          prior.envelope.lifecycle === 'completed' &&
++          prior.envelope.fence.generation < fence.generation)
++      ) {
++        const envelope = createOpenResourceEnvelope('perf-capture', {
++          device,
++          owner,
++          input: { sessionId: binding.address, fence },
++          descriptor,
++        });
++        perfCaptureResourceStore.write(resourcePath, {
++          ...envelope,
++          metadata: { phase: 'cleanup-pending', cleanupStatus: 'cleanup-pending' },
++        });
++        return;
++      }
++    } catch {
++      // A failed publication still requires the process-local admission block.
++    }
++  }
++  admissionLedger.blockUndurableCleanup(device, failure.message);
++}
++
+ export function finishLivePerfCapture(params: {
+   binding: DurableCaptureSessionBinding<'perf-capture', PerfNativeCaptureLiveHandle>;
+   intent: DurableCaptureFinishIntent;
+```
+
+**File**: `packages/capture-kit/src/durable-resource-envelope.ts` (modified, +1/-1)
+```diff
+@@ -165,7 +165,7 @@ function decodeFence(value: unknown): ResourceOwnershipFence | null {
+   return Object.freeze({ token: value.token, generation: value.generation });
+ }
+ 
+-function decodeEncodedDescriptor(value: unknown): EncodedDurableDescriptor | null {
++export function decodeEncodedDescriptor(value: unknown): EncodedDurableDescriptor | null {
+   if (
+     !isObject(value) ||
+     !isNonNegativeInteger(value.version) ||
+```
+
+**File**: `packages/capture-kit/src/index.ts` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ export {
+   createAppLogStartResult,
+   decodeAppLogProcessMarker,
+ } from './app-log-runtime.ts';
+-export { createAppLogLiveHandle, createAppLogLiveHandleFromFinish } from './app-log-live-handle.ts';
++export { createAppLogLiveHandle, settleAppLogCleanupSteps } from './app-log-live-handle.ts';
+ export { createHostAudioProbeCaptureOperations } from './audio-probe-runtime.ts';
+ export { decodeDurableDescriptor } from './durable-descriptor-codec.ts';
+ export { createRetryableCleanup } from '@agent-device/contracts/durable-resource';
+```
+
+**File**: `packages/daemon/src/resources/__tests__/app-log-session-resource.test.ts` (modified, +7/-15)
+```diff
+@@ -4,11 +4,7 @@ import path from 'node:path';
+ import { expect, test, vi } from 'vitest';
+ import type { CleanupOutcome } from '@agent-device/contracts/durable-resource';
+ import { localRuntimeOwner } from '@agent-device/contracts/platform-runtime';
+-import {
+-  createAppLogLiveHandleFromFinish,
+-  createAppLogStartResult,
+-  createDurableResourceEnvelope,
+-} from '@agent-device/capture-kit';
++import { createAppLogStartResult, createDurableResourceEnvelope } from '@agent-device/capture-kit';
+ import { PendingTransferGuard } from '@agent-device/contracts/async-lifecycle';
+ import { createTestAppLogLiveHandle, mkdtempForTestSync } from '@agent-device/test-kit';
+ import { AppError } from '@agent-device/kernel/errors';
+@@ -281,23 +277,19 @@ test('lost durable record during failed adoption installs a same-device process
+   ).toThrow(/process-local/);
+ });
+ 
+-test('app-log disposes on a failed finish because its retry is that same finish and the log file survives it', async () => {
++test('app-log disposes after a failed finish and preserves the captured log', async () => {
+   const directory = mkdtempForTestSync('app-log-failed-finish-');
+   const logPath = path.join(directory, 'app.log');
+   fs.writeFileSync(logPath, 'launch\n');
+   const context = makeContext();
+   const finishError = new Error('logcat stream stop could not be confirmed');
+-  let finishAttempts = 0;
+-  const handle = createAppLogLiveHandleFromFinish({
++  const forceCleanup = vi.fn(async () => ({ status: 'cleaned' }) as const);
++  const handle = createTestAppLogLiveHandle({
+     inspect: () => ({ backend: 'android', state: 'active', startedAt: 1 }),
+     finish: async () => {
+-      finishAttempts += 1;
+-      if (finishAttempts === 1) throw finishError;
+-      return {
+-        status: 'completed',
+-        result: { backend: 'android', outputPath: logPath, completedAt: 2 },
+-      };
++      throw finishError;
+     },
++    forceCleanup,
+   });
+   const envelope = createDurableResourceEnvelope({
+     resourceKind: 'app-log',
+@@ -322,7 +314,7 @@ test('app-log disposes on a failed finish because its retry is that same finish
+     }),
+   ).rejects.toBe(finishError);
+ 
+-  expect(finishAttempts).toBe(2);
++  expect(forceCleanup).toHaveBeenCalledOnce();
+   expect(fs.readFileSync(logPath, 'utf8')).toBe('launch\n');
+   expect(appLogResourceStore.read(context.resourcePath)).toMatchObject({
+     status: 'decoded',
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5257** (2026-11-30): fix(website): render later canvases on the page after worker failure (@thymikee)
-- **PR #5256** (2026-11-30): fix(provision): keep late app lookups out of the invalidated cache (@thymikee)
-- **PR #5253** (2026-11-30): fix: preserve browser and debugger ownership across close and reconnect (@thymikee)
-- **PR #5252** (2026-11-30): fix(replay-test): keep attempt teardown independent of timing writes (@thymikee)
-- **PR #5248** (2026-11-30): fix(kernel): honor waiter cancellation on shared keyed holds (@thymikee)
-- **PR #5247** (2026-11-30): fix(daemon-client): skip attach recovery after request cancellation (@thymikee)
+- **PR #5319** (2026-12-01): feat(cli)!: drive cloud sessions through installed plugin packages (@thymikee)
+- **PR #5318** (2026-12-01): feat(revyl): drive booked sessions through hostedAttachment (@thymikee)
+- **PR #5312** (closed): feat: show cloud device offers in catalog (@thymikee)
+- **PR #5311** (2026-12-01): ci: use the Blacksmith checkout on Linux Blacksmith jobs (@thymikee)
+- **PR #5310** (2026-12-01): ci: run the remaining pull request jobs on Blacksmith (@thymikee)
+- **PR #5306** (2026-12-01): docs(security): design remote web network confinement (@thymikee)
 
 ---
 
@@ -2880,32 +2645,62 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tv-cdp): reserve TVs until retiring leases drain
+## X. release): make the local iOS runner xctestrun portable
 
 **RULE**:
-When implementing operations in `packages/provider-tizen/src/runtime.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/__tests__/ios-local-runner-xctestrun.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `153479e2`: tv-cdp): reserve TVs until retiring leases drain. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af601582`: release): make the local iOS runner xctestrun portable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/provider-tizen/src/runtime.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/__tests__/ios-local-runner-xctestrun.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      launch: (appId, { signal, retainFailedRemoval }) =>
-        tv.launch(appId, { signal, retainFailedRemoval }),
+import assert from 'node:assert/strict';
+import { test } from 'vitest';
+import { portableXctestrunXml } from '../ios-local-runner-xctestrun.mjs';
+
+const mainThreadChecker =
+  '/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.3hK1Gb/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib';
+
+const header = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+`;
+
+// The layout `plutil -convert xml1` writes for the runner's Xcode 27.1 build-for-testing.
+function xcode27Xml({
+  sourceFile = 'AgentDeviceRunnerApp.m',
+  testingEnvironment = '',
+}: {
+  sourceFile?: string;
+  testingEnvironment?: string;
+}) {
+  return `${header}	<key>CodeCoverageBuildableInfos</key>
+	<array>
+		<dict>
+			<key>Name</key>
+			<string>AgentDeviceRunner.app</string>
+			<key>SourceFiles</key>
+			<array>
+				<string>${sourceFile}</string>
+			</array>
+			<key>SourceFilesCommonPathPrefix</key>
+			<string>/Users/runner/_work/agent-device/agent-device/apple/runner/AgentDeviceRunner/Ag
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      launch: async (appId, { signal }) => await tv.launch(appId, { signal }),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `153479e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af601582` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

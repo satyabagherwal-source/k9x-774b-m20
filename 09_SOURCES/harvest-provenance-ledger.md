@@ -15206,3 +15206,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-c90033d3` | `project://hf-ekam-libra-tts` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | 2026-12-02T00:26:45.345Z |
 | `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-02T00:36:08.348Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `f3b8e4eb` | Multi-dimensional audit evidence | 2026-12-02T00:36:20.241Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `59a640c0` | Multi-dimensional audit evidence | 2026-12-02T00:47:03.377Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-02T00:47:04.912Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `c514c101` | Multi-dimensional audit evidence | 2026-12-02T00:47:05.949Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `c6d3c3b5` | Multi-dimensional audit evidence | 2026-12-02T00:47:10.000Z |

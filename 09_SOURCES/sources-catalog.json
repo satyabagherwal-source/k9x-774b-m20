@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "171843be6fba95f7c88821498f822502af071fc6cfe7b13d5750b4a6dd7640e4",
-    "lastHarvestedAt": "2026-11-30T15:43:59.359Z",
+    "contentHash": "b2ff63a48119ff25eb436976eafdaff4ba93358745d722518d645b63b7dc6242",
+    "lastHarvestedAt": "2026-12-02T00:47:04.912Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "ba1d0eb6",
+    "sourceVersion": "c6d3c3b5",
     "license": "AGPL-3.0",
-    "contentHash": "d1ae528fcaec19192ddd0152ca713e61a21d626110da38987abd8274dad8396a",
-    "lastHarvestedAt": "2026-11-30T16:03:05.588Z",
+    "contentHash": "6aa0c2a6e4adae0c36e93e4992ecc347bdae97d454e6968f9bc8b6cd3798c6b6",
+    "lastHarvestedAt": "2026-12-02T00:47:10.000Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "cbd0c1d1",
+    "sourceVersion": "c514c101",
     "license": "MIT",
-    "contentHash": "3428ede5a399659fde44de540f72d408829e8138db33b1ddab0aa73dbe2c5e6c",
-    "lastHarvestedAt": "2026-11-30T15:53:46.428Z",
+    "contentHash": "18c3bb055b0965bf1d3c22d58501bb2b4c6fced25f4530530af19798b0fe9b04",
+    "lastHarvestedAt": "2026-12-02T00:47:05.949Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "34810b99",
+    "sourceVersion": "59a640c0",
     "license": "MIT",
-    "contentHash": "435fea2f3803a3bd1262c5b3e6c38a44446483d757726f86a167ddbc72e82aab",
-    "lastHarvestedAt": "2026-11-30T15:53:42.833Z",
+    "contentHash": "626144b431bf8cba01a2a11a4e3a69ea433f70c8d24e5cee428dcfdf63d43beb",
+    "lastHarvestedAt": "2026-12-02T00:47:03.377Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {

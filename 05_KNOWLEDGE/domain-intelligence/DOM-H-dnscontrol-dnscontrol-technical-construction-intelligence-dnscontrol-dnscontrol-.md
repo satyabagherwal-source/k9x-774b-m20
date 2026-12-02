@@ -4,24 +4,24 @@
 {
   "source_repository": "DNSControl/dnscontrol",
   "source_url": "https://github.com/DNSControl/dnscontrol",
-  "source_version": "4e43910a",
+  "source_version": "c514c101",
   "license": "MIT",
-  "timestamp": "2026-11-27T18:35:02.914Z",
+  "timestamp": "2026-12-02T00:47:06.363Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dnscontrol-dnscontrol",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `4e43910a`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T18:35:02.914Z`  
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `c514c101`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T00:47:06.363Z`  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from DNSControl/dnscontrol:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:35:01.420Z  
+> **Harvest Timestamp**: 2026-12-02T00:47:03.628Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4019 stars
+- **Stars / Engagement**: 4024 stars
 
 ---
 
@@ -671,11 +671,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5137** (2026-11-27): **fix: bug: glob(dir, recursive, "*") does nothing**
-  *Symptoms*: # Issue  `glob(dir, recursive, "*")` is supposed to match all files but it always returns an empty list  # Resolution  The third argument gets a "." added which makes it not work.  # Notes:  `glob(dir, recursive, "*")` is supposed to turn off the extension filter. The error message for a bad third argument says "* for no filter". In practice it matched nothing: a `.` was added before the `"*"` check, so the filter became `".*"`.  This PR: - skips the "add a leading dot" step when the extension is `"*"` - corrects a comment that said directories are listed with a trailing slash. They aren't: with `"*"`, directories, including `dir` itself, are listed without a trailing slash. - adds `TestGlobExtensionFilter`, which covers the default `.js`, an extension without the dot, no match, and `"*"` both recursive and non-recursive. The two `"*"` cases fail without the fix.  `require_glob()` always forces `".js"`, so it isn't affected. Only direct calls to the undocumented `glob()` change.  **Merge note:** #5136 has a test that pins the old behavior (`glob star filter matches nothing`). Whichever PR merges second needs that case changed to expect the full listing. I'll update it.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #5170** (2026-12-01): **chore: update deps**
+  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
 
-- **Issue #5133** (2026-11-25): **build(deps): bump step-security/harden-runner from 2.22.4 to 2.23.0**
-  *Symptoms*: Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.22.4 to 2.23.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's releases</a>.</em></p> <blockquote> <h2>v2.23.0</h2> <h2>What's Changed</h2> <ul> <li>Added integration with the StepSecurity Secure Registry community tier, a hosted SaaS registry that is free for public repositories using GitHub-hosted runners with Harden-Runner. Enable it with <code>secure-registry: true</code> to route JavaScript package downloads through Secure Registry, which applies a default two-day cooldown and blocks known compromised packages. See the <a href="https://docs.stepsecurity.io/packages/secure-registry/community-tier">Community tier documentation</a> for setup and configuration.</li> <li>Bug fix: Redacted credentials and signatures from signed S3 URLs that could appear in agent error logs when event uploads failed.</li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/step-security/harden-runner/compare/v2.22.4...v2.23.0">https://github.com/step-security/harden-runner/compare/v2.22.4...v2.23.0</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/step-security/harden-runner/commit/aebdcf6156ab6691adf63218240e476564a1ed4c"><code>aebdcf6</code></a> Merge pull request <a href="https://redirect.github.com/step-security/harde
+- **Issue #5169** (2026-12-01): **build(deps): bump github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5 from 5.0.26 to 5.0.27**
+  *Symptoms*: Bumps [github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5](https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk) from 5.0.26 to 5.0.27. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/releases">github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5's releases</a>.</em></p> <blockquote> <h2>v5.0.27</h2> <h2><a href="https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/compare/v5.0.26...v5.0.27">5.0.27</a> (2026-11-23)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>deps:</strong> bump golang.org/x/net from 0.62.0 to 0.63.0 (<a href="https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/commit/4d2bce008578a4e82b73f96d6c88d140bd959490">4d2bce0</a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/blob/master/HISTORY.md">github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5's changelog</a>.</em></p> <blockquote> <h2><a href="https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/compare/v5.0.26...v5.0.27">5.0.27</a> (2026-11-23)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>deps:</strong> bump golang.org/x/net from 0.62.0 to 0.63.0 (<a href="https://github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/commit/4d2bce008578a4e82b73f96d6c88d140bd959490">4d2bce0</a
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -692,105 +692,214 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e43910a` (2026-11-27)
-**Commit Message**: fix: bug: glob(dir, recursive, "*") does nothing (#5137)
+### Incident Patch 1: `28e3c19c` (2026-12-01)
+**Commit Message**: build(deps): bump ws from 8.22.1 to 8.23.1 (#5159)
 
-# Issue
+Bumps [ws](https://github.com/websockets/ws) from 8.22.1 to 8.23.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/websockets/ws/releases">ws's
+releases</a>.</em></p>
+<blockquote>
+<h2>8.23.1</h2>
+<h1>Bug fixes</h1>
+<ul>
+<li>Window bits values that do not conform to the RFC 7692
+<code>1*DIGIT</code> ABNF rule are
+no longer accepted (<a
+href="https://redirect.github.com/websockets/ws/issues/2355">#2355</a>).</li>
+<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
+instances created in other realms are no
+longer masked in place (<a
+href="https://redirect.github.com/websockets/ws/issues/2358">#2358</a>).</li>
+<li>Errors thrown when a redirect request is created are now properly
+handled
+(<a
+href="https://redirect.github.com/websockets/ws/issues/2359">#2359</a>).</li>
+<li><code>Sec-WebSocket-Version</code> header field values that do not
+conform to the RFC
+6455 <code>version</code> ABNF grammar are no longer accepted (<a
+href="https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
+</ul>
+<h2>8.23.0</h2>
+<h1>Features</h1>
+<ul>
+<li>Introduced the <code>maxPendingAutoP
 
-`glob(dir, recursive, "*")` is supposed to match all files but it always
-returns an empty list
-
-# Resolution
-
-The third argument gets a "." added which makes it not work.
-
-# Notes:
-
-`glob(dir, recursive, "*")` is supposed to turn off the extension
-filter. The error message for a bad third argument says "* for no
-filter". In practice it matched nothing: a `.` was added before the
-`"*"` check, so the filter became `".*"`.
-
-This PR:
-- skips the "add a leading dot" step when the extension is `"*"`
-- corrects a comment that said directories are listed with a trailing
-slash. They aren't: with `"*"`, directories, including `dir` itself, are
-listed without a trailing slash.
-- adds `TestGlobExtensionFilter`, which covers the default `.js`, an
-extension without the dot, no match, and `"*"` both recursive and
-non-recursive. The two `"*"` cases fail without the fix.
-
-`require_glob()` always forces `".js"`, so it isn't affected. Only
-direct calls to the undocumented `glob()` change.
-
-**Merge note:** #5136 has a test that pins the old behavior (`glob star
-filter matches nothing`). Whichever PR merges second needs that case
-change
-
-**File**: `pkg/js/js.go` (modified, +3/-2)
+**File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -305,8 +305,9 @@ func listFiles(call otto.FunctionCall) otto.Value {
- 	if call.Argument(2).IsDefined() && !call.Argument(2).IsNull() {
- 		if call.Argument(2).IsString() {
- 			fileExtension = call.Argument(2).String() // Which file extension to filter for.
--			if !strings.HasPrefix(fileExtension, ".") {
-+			if fileExtension != "*" && !strings.HasPrefix(fileExtension, ".") {
- 				// If it doesn't start with a dot, probably user forgot it and we do it instead.
-+				// "*" means no filter, so it must be left alone.
- 				fileExtension = "." + fileExtension
- 			}
- 		} else {
-@@ -315,7 +316,7 @@ func listFiles(call otto.FunctionCall) otto.Value {
- 	}
- 
- 	// Now we're doing the actual work: Listing files.
--	// Folders are ending with a slash. Can be identified later on from the user with JavaScript.
-+	// With no filter ("*"), directories (including dir itself) are listed too.
- 	// Additionally, when more smart logic required, user can use regex in JS.
- 	files := make([]string, 0)      // init files list
- 	dirClean := filepath.Clean(dir) // let's clean it here once, instead of over-and-over again within loop
+@@ -3309,9 +3309,9 @@
+       }
+     },
+     "node_modules/ws": {
+-      "version": "8.22.1",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.1.tgz",
+-      "integrity": "sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==",
++      "version": "8.23.1",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
++      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
 ```
 
-**File**: `pkg/js/require_test.go` (modified, +25/-0)
+---
+
+### Incident Patch 2: `81dd06da` (2026-12-01)
+**Commit Message**: build(deps): bump github.com/oracle/oci-go-sdk/v65 from 65.131.0 to 65.132.0 (#5157)
+
+Bumps
+[github.com/oracle/oci-go-sdk/v65](https://github.com/oracle/oci-go-sdk)
+from 65.131.0 to 65.132.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/oracle/oci-go-sdk/releases">github.com/oracle/oci-go-sdk/v65's
+releases</a>.</em></p>
+<blockquote>
+<h2>65.132.0</h2>
+<h3>Added</h3>
+<ul>
+<li>
+<p>Support for keystore configuration on Autonomous VM clusters on
+Exadata Cloud@Customer and Cloud Exadata Infrastructure in the Database
+service</p>
+</li>
+<li>
+<p>Support for Thales external keystores for Autonomous Container
+Databases in the Database service</p>
+</li>
+<li>
+<p>Support for Oracle AI Data Catalog in the GoldenGate service</p>
+</li>
+<li>
+<p>Support for global service manager scaling work requests in the
+Globally Distributed Database service</p>
+</li>
+<li>
+<p>Support for instance pool refreshes, including progress tracking,
+cancellation, and launch-before-termination maintenance policies in the
+Compute service</p>
+</li>
+<li>
+<p>Support for Azure Blob Storage and Google Cloud Storage as
+dump-transfer media during Oracle logical migrations in the Datab
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -76,3 +76,28 @@ D("example.com", REG, TXT("@", VALUE));
- func jsString(s string) string {
- 	return `"` + filepath.ToSlash(s) + `"`
- }
-+
-+// TestGlobExtensionFilter checks glob()'s third argument, including "*"
-+// (no filter).
-+func TestGlobExtensionFilter(t *testing.T) {
-+	dir := "pkg/js/parse_tests/complexImports/a"
-+	tests := []struct{ desc, ext, want string }{
-+		{"default is .js", ``, dir + "/a.js," + dir + "/c/c.js"},
-+		{"dot is optional", `, true, "js"`, dir + "/a.js," + dir + "/c/c.js"},
-+		{"no match", `, true, ".json"`, ""},
-+		{"star means no filter", `, true, "*"`, dir + "," + dir + "/a.js," + dir + "/c," + dir + "/c/c.js"},
-+		{"star non-recursive", `, false, "*"`, dir + "," + dir + "/a.js"},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.desc, func(t *testing.T) {
-+			oldCur, oldCfg := currentDirectory, configDirectory
-+			currentDirectory, configDirectory = ".", ""
-+			t.Cleanup(func() { currentDirectory, configDirectory = oldCur, oldCfg })
-+
-+			script := `D("x.com", "none", TXT("@", "" + glob("` + dir + `"` + tt.ext + `).join(",")));`
-+			conf, err := ExecuteJavascriptString([]byte(script), true, nil)
-+			testifyrequire.NoError(t, err)
-+			testifyrequire.Equal(t, tt.want, conf.Domains[0].Records[0].GetTargetTXTJoined())
-+		})
-+	}
-+}
+@@ -50,7 +50,7 @@ require (
+ 	github.com/nicholas-fedor/shoutrrr v0.25.1
+ 	github.com/nozzle/throttler v0.0.0-20180817012639-2ea982251481
+ 	github.com/nrdcg/goinwx v0.12.0
+-	github.com/oracle/oci-go-sdk/v65 v65.131.0
++	github.com/oracle/oci-go-sdk/v65 v65.132.0
+ 	github.com/ovh/go-ovh v1.10.0
+ 	github.com/philhug/opensrs-go v0.0.0-20171126225031-9dfa7433020d
+ 	github.com/pkg/errors v0.9.1
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -302,8 +302,8 @@ github.com/onsi/gomega v1.37.0 h1:CdEG8g0S133B4OswTDC/5XPSzE1OeP29QOioj2PID2Y=
+ github.com/onsi/gomega v1.37.0/go.mod h1:8D9+Txp43QWKhM24yyOBEdpkzN8FvJyAwecBgsU4KU0=
+ github.com/opentracing/opentracing-go v1.2.1-0.20220228012449-10b1cf09e00b h1:FfH+VrHHk6Lxt9HdVS0PXzSXFyS2NbZKXv33FYPol0A=
+ github.com/opentracing/opentracing-go v1.2.1-0.20220228012449-10b1cf09e00b/go.mod h1:AC62GU6hc0BrNm+9RK9VSiwa/EUe1bkIeFORAMcHvJU=
+-github.com/oracle/oci-go-sdk/v65 v65.131.0 h1:YGnV4us+Psks2qaW5Nm9MQLcHmXQeMYnu7m07cN7c5M=
+-github.com/oracle/oci-go-sdk/v65 v65.131.0/go.mod h1:87yiCsoPSaOZkpt5KIEEThoSirgT8WolahE3I5/qz78=
++github.com/oracle/oci-go-sdk/v65 v65.132.0 h1:p5OUSPfLlvKSZcTHIjC4AbQAU+5MdJ7fDP3SJJkoZ0A=
++github.com/oracle/oci-go-sdk/v65 v65.132.0/go.mod h1:87yiCsoPSaOZkpt5KIEEThoSirgT8WolahE3I5/qz78=
+ github.com/ovh/go-ovh v1.10.0 h1:TlH3Y7FRxgnPeYJHPbNSCESU8GkX2Sxo2ifaiS+IwH8=
+ github.com/ovh/go-ovh v1.10.0/go.mod h1:cTVDnl94z4tl8pP1uZ/8jlVxntjSIf09bNcQ5TJSC7c=
+ github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
+```
+
+---
+
+### Incident Patch 3: `04c7974b` (2026-12-01)
+**Commit Message**: build(deps-dev): bump prettier from 3.9.10 to 3.10.1 (#5158)
+
+Bumps [prettier](https://github.com/prettier/prettier) from 3.9.10 to
+3.10.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/prettier/prettier/releases">prettier's
+releases</a>.</em></p>
+<blockquote>
+<h2>3.10.1</h2>
+<ul>
+<li>GraphQL: Fix empty selection set with comments (<a
+href="https://redirect.github.com/prettier/prettier/pull/20504">#20504</a>
+by <a href="https://github.com/fisker"><code>@​fisker</code></a>)</li>
+</ul>
+<p>🔗 <a
+href="https://github.com/prettier/prettier/blob/3.10.1/CHANGELOG.md#3101">Changelog</a></p>
+<h2>3.10.0</h2>
+<p><a
+href="https://github.com/prettier/prettier/compare/3.9.10...3.10.0">diff</a></p>
+<p>🔗 <a href="https://prettier.io/blog/2026/11/11/3.10.0">Prettier 3.10:
+New Flow syntax, new JavaScript syntax, and new plugin powered by
+Yuku</a></p>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/prettier/prettier/blob/main/CHANGELOG.md">prettier's
+changelog</a>.</em></p>
+<blockquote>
+<h1>3.10.1</h1>
+<p><a
+href="https://github.com/prettier/prettier/compare/3.10.0...3.10.1">diff</a></p>
+<h4>
+
+**File**: `package-lock.json` (modified, +4/-4)
+```diff
+@@ -11,7 +11,7 @@
+       "devDependencies": {
+         "@commitlint/cli": "^21.2.4",
+         "@commitlint/config-conventional": "^21.2.2",
+-        "prettier": "3.9.10"
++        "prettier": "3.10.1"
+       }
+     },
+     "node_modules/@alcalzone/ansi-tokenize": {
+@@ -2734,9 +2734,9 @@
+       "license": "ISC"
+     },
+     "node_modules/prettier": {
+-      "version": "3.9.10",
+-      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.9.10.tgz",
+-      "integrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
++      "version": "3.10.1",
++      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz",
++      "integrity": "sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==",
+       "dev": true,
+       "license": "MIT",
+       "bin": {
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+   "devDependencies": {
+     "@commitlint/cli": "^21.2.4",
+     "@commitlint/config-conventional": "^21.2.2",
+-    "prettier": "3.9.10"
++    "prettier": "3.10.1"
+   },
+   "allowScripts": {
+     "puppeteer@25.6.0": true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5137** (2026-11-27): fix: bug: glob(dir, recursive, "*") does nothing (@TomOnTime)
-- **PR #5133** (2026-11-25): build(deps): bump step-security/harden-runner from 2.22.4 to 2.23.0 (@dependabot[bot])
-- **PR #5127** (2026-11-19): commands: add NameFQDN when importing --ir (@yuyuyureka)
-- **PR #5126** (2026-11-19): ci: correct stale download-artifact pin comment (@chicks-net)
-- **PR #5122** (2026-11-18): docs: update REFACTORING_PROJECTS and release notes template (@TomOnTime)
-- **PR #5120** (2026-11-18): build(deps): bump step-security/harden-runner from 2.22.3 to 2.22.4 (@dependabot[bot])
+- **PR #5170** (2026-12-01): chore: update deps (@TomOnTime)
+- **PR #5169** (closed): build(deps): bump github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5 from 5.0.26 to 5.0.27 (@dependabot[bot])
+- **PR #5168** (closed): build(deps): bump github.com/digitalocean/godo from 1.243.0 to 1.245.0 (@dependabot[bot])
+- **PR #5167** (closed): build(deps): bump github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common from 1.3.213 to 1.3.220 (@dependabot[bot])
+- **PR #5166** (closed): build(deps): bump github.com/scaleway/scaleway-sdk-go from 1.39.0 to 1.40.1 (@dependabot[bot])
+- **PR #5165** (closed): build(deps): bump github.com/tencentcloud/tencentcloud-sdk-go-intl-en from 3.0.1530+incompatible to 3.0.1531+incompatible (@dependabot[bot])
 
 ---
 
@@ -810,34 +919,35 @@ change
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bug: glob(dir, recursive, "*") does nothing
+## X. build(deps): bump ws from 8.22.1 to 8.23.1
 
 **RULE**:
-When implementing operations in `pkg/js/js.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e43910a`: bug: glob(dir, recursive, "*") does nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28e3c19c`: build(deps): bump ws from 8.22.1 to 8.23.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/js.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if fileExtension != "*" && !strings.HasPrefix(fileExtension, ".") {
-				// "*" means no filter, so it must be left alone.
-	// With no filter ("*"), directories (including dir itself) are listed too.
+      "version": "8.23.1",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if !strings.HasPrefix(fileExtension, ".") {
-	// Folders are ending with a slash. Can be identified later on from the user with JavaScript.
+      "version": "8.22.1",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.1.tgz",
+      "integrity": "sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e43910a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28e3c19c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

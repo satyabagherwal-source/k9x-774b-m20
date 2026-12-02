@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T00:36:27.211Z",
+  "last_updated": "2026-12-02T00:47:20.736Z",
   "total_records": 3121,
   "domains": {
     "A": {
@@ -15496,8 +15496,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-base-patch32 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-research-knowledge-intelligence-openai-clip-vit-.md",
       "repository": "openai/clip-vit-base-patch32",
-      "content_hash": "2e2f026367857a211c8dca97d19ab8955747b6ccea7a9cfb75cda97b67433155",
-      "created_at": "2026-11-30T15:43:59.653Z"
+      "content_hash": "37742484b10314b10d289fd3d82803005b135ae2d2c96b5ed82258d1e0b49a7b",
+      "created_at": "2026-12-02T00:47:05.432Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants",
@@ -15556,8 +15556,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
-      "content_hash": "1af43e5b8b2deab4f8282629266b389a52ee0c31e9469e1c34f2f12ae8064147",
-      "created_at": "2026-11-30T15:44:23.881Z"
+      "content_hash": "d9fe82c2f6ad683156c7c03b4a92c613fc290883469a75fc16b451fa91b6277c",
+      "created_at": "2026-12-02T00:47:14.526Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants",
@@ -17907,8 +17907,8 @@
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "repository": "callstack/agent-device",
-      "content_hash": "226b7f8708c68ba10f366277f8a536c78eb90bc623c4d3ed545cfeb79e53990e",
-      "created_at": "2026-11-30T15:53:43.286Z"
+      "content_hash": "f352fa0bf1da2b32e687a047df57f11f1f4ff2aa0c0e60dfd4a5ddf2651d1661",
+      "created_at": "2026-12-02T00:47:04.301Z"
     },
     "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants",
@@ -17985,8 +17985,8 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-learnings-technical-construction-intelligence-callstack-a.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "13f3252f10e38aa805a9355b2acec113168883753664f42329f28ede5478bce0",
-      "created_at": "2026-11-30T15:53:50.917Z"
+      "content_hash": "b9b46c0e8f5d8233653b88fa556a9d40498d02f6e21bfc1b06267e8592e0d654",
+      "created_at": "2026-12-02T00:47:16.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -28002,8 +28002,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "55137f7ca759d2b64c56249a7be0b7412c79c81acae5e13c997583a18c5da0df",
-      "created_at": "2026-11-30T16:03:06.117Z"
+      "content_hash": "e1983badd93a88c616f131bb82a1a82145caf583e3e95fcf3e2b72895720dc19",
+      "created_at": "2026-12-02T00:47:10.705Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -31786,8 +31786,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "cd615e93810d9964ad67a60956229c20121c1753b63d0f170ab284650309187d",
-      "created_at": "2026-11-27T18:35:03.128Z"
+      "content_hash": "3dd8ecc895dd2e66e1f0548eb0134d146190b06862d2d77eb089bcd5b466ddac",
+      "created_at": "2026-12-02T00:47:06.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -31795,8 +31795,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "cdebb72d0d409834250abc8099302990bfcc3b9a425f5ae5bb88b362d7c2c373",
-      "created_at": "2026-11-27T18:35:10.774Z"
+      "content_hash": "7a37a90cb639bb02c9f7ff15a158f8df1f7e69463b8015e3dfc5cd6c9be69871",
+      "created_at": "2026-12-02T00:47:20.736Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",

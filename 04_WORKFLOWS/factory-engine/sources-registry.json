@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T00:36:23.728Z",
-    "lastVerified": "2026-12-02T00:36:23.728Z",
+    "lastChecked": "2026-12-02T00:47:13.867Z",
+    "lastVerified": "2026-12-02T00:47:13.867Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-01T20:09:43.307Z",
+    "lastChecked": "2026-12-02T00:47:01.287Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-01T20:09:43.307Z"
+    "lastVerified": "2026-12-02T00:47:01.287Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T00:05:50.833Z",
+    "lastChecked": "2026-12-02T00:47:06.571Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T00:05:50.833Z"
+    "lastVerified": "2026-12-02T00:47:06.571Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -5098,5 +5098,80 @@
     "lastChecked": "2026-12-02T00:36:17.172Z",
     "revisionIdentifier": "2b86687b",
     "lastVerified": "2026-12-02T00:36:17.172Z"
+  },
+  "cloudwego-volo": {
+    "name": "volo",
+    "officialUrl": "https://github.com/cloudwego/volo",
+    "lastChecked": "2026-12-02T00:46:51.241Z",
+    "revisionIdentifier": "ac6adcc6",
+    "lastVerified": "2026-12-02T00:46:51.241Z"
+  },
+  "hf-openai-clip-vit-base-patch32": {
+    "name": "openai/clip-vit-base-patch32",
+    "officialUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T00:46:53.860Z",
+    "lastVerified": "2026-12-02T00:46:53.860Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "b2ff63a48119ff25eb436976eafdaff4ba93358745d722518d645b63b7dc6242",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "callstack-agent-device": {
+    "name": "callstack/agent-device",
+    "officialUrl": "https://github.com/callstack/agent-device",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-02T00:47:01.455Z",
+    "lastVerified": "2026-12-02T00:47:01.455Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "626144b431bf8cba01a2a11a4e3a69ea433f70c8d24e5cee428dcfdf63d43beb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dnscontrol-dnscontrol": {
+    "name": "DNSControl/dnscontrol",
+    "officialUrl": "https://github.com/DNSControl/dnscontrol",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T00:47:03.628Z",
+    "lastVerified": "2026-12-02T00:47:03.628Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "18c3bb055b0965bf1d3c22d58501bb2b4c6fced25f4530530af19798b0fe9b04",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "citusdata-citus": {
+    "name": "citusdata/citus",
+    "officialUrl": "https://github.com/citusdata/citus",
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-02T00:47:08.237Z",
+    "lastVerified": "2026-12-02T00:47:08.237Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-citusdata-citus",
+    "contentHash": "6aa0c2a6e4adae0c36e93e4992ecc347bdae97d454e6968f9bc8b6cd3798c6b6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T00:36:20.250Z",
+  "last_updated": "2026-12-02T00:47:10.012Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1445,14 +1445,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-base-patch32",
-      "content_hash": "171843be6fba95f7c88821498f822502af071fc6cfe7b13d5750b4a6dd7640e4",
-      "verified_at": "2026-11-30T15:43:59.368Z",
+      "content_hash": "b2ff63a48119ff25eb436976eafdaff4ba93358745d722518d645b63b7dc6242",
+      "verified_at": "2026-12-02T00:47:04.928Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:43:59.368Z"
+      "last_updated": "2026-12-02T00:47:04.928Z"
     },
     "sentence-transformers/all-mpnet-base-v2": {
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "d1ae528fcaec19192ddd0152ca713e61a21d626110da38987abd8274dad8396a",
-      "verified_at": "2026-11-30T16:03:05.597Z",
+      "content_hash": "6aa0c2a6e4adae0c36e93e4992ecc347bdae97d454e6968f9bc8b6cd3798c6b6",
+      "verified_at": "2026-12-02T00:47:10.011Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:03:05.597Z"
+      "last_updated": "2026-12-02T00:47:10.011Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "3428ede5a399659fde44de540f72d408829e8138db33b1ddab0aa73dbe2c5e6c",
-      "verified_at": "2026-11-30T15:53:46.435Z",
+      "content_hash": "18c3bb055b0965bf1d3c22d58501bb2b4c6fced25f4530530af19798b0fe9b04",
+      "verified_at": "2026-12-02T00:47:05.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:53:46.435Z"
+      "last_updated": "2026-12-02T00:47:05.960Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "435fea2f3803a3bd1262c5b3e6c38a44446483d757726f86a167ddbc72e82aab",
-      "verified_at": "2026-11-30T15:53:42.840Z",
+      "content_hash": "626144b431bf8cba01a2a11a4e3a69ea433f70c8d24e5cee428dcfdf63d43beb",
+      "verified_at": "2026-12-02T00:47:03.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:53:42.840Z"
+      "last_updated": "2026-12-02T00:47:03.391Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T00:36:25.800Z",
+  "last_updated": "2026-12-02T00:47:20.412Z",
   "directives": [
     {
       "id": "CD-001",
@@ -91714,6 +91714,59 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C20EAD-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-OO81",
+      "directive_title": "make the local iOS runner xctestrun portable",
+      "source_repo": "callstack/agent-device",
+      "source_commit": "59a640c0",
+      "staged_file": "11_INBOX/candidate-directives/CD-OO81-make-the-local-ios-runner-xctestrun-portable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path)",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-P10B",
+      "directive_title": "build(deps): bump ws from 8.22.1 to 8.23.1",
+      "source_repo": "dnscontrol-dnscontrol-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P10B-build-deps-bump-ws-from-8-22-1-to-8-23-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OT9X",
+      "directive_title": "Update main PostgreSQL versions and test dependencies",
+      "source_repo": "citusdata/citus",
+      "source_commit": "c6d3c3b5",
+      "staged_file": "11_INBOX/candidate-directives/CD-OT9X-update-main-postgresql-versions-and-test-dependencies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-OXED",
+      "directive_title": "release): make the local iOS runner xctestrun portable",
+      "source_repo": "callstack-agent-device-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OXED-release-make-the-local-ios-runner-xctestrun-portable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CAF2BF",
+      "directive_title": "build(deps): bump ws from 8.22.1 to 8.23.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dnscontrol-dnscontrol",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CAF2BF-build-deps-bump-ws-from-8-22-1-to-8-23-1.md",
       "staged_date": "2026-12-02"
     }
   ]
