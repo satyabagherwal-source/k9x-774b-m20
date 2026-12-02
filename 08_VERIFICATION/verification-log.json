@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-AQT7",
-    "timestamp": "2026-12-01T05:56:29.371Z",
-    "repository": "zarf-dev/zarf",
-    "learningId": "learn-github-zarf-dev-zarf",
-    "contentHash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-N98D",
-    "timestamp": "2026-12-01T06:06:13.117Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-0W5Y",
     "timestamp": "2026-12-01T06:16:49.366Z",
     "repository": "pixeltable/pixeltable",
@@ -7490,6 +7460,36 @@
     "repository": "bridgecrewio/checkov",
     "learningId": "learn-github-bridgecrewio-checkov",
     "contentHash": "aa4a8a7d0b18773979036b68e0be958553659233da8dbcee52f04831dd2cf11c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-G7QM",
+    "timestamp": "2026-12-02T18:52:14.254Z",
+    "repository": "microsoft/SkillOpt",
+    "learningId": "learn-github-microsoft-skillopt",
+    "contentHash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GHO3",
+    "timestamp": "2026-12-02T18:52:27.123Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

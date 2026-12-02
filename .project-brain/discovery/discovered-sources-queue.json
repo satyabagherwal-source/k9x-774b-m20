@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T17:58:38.704Z",
+  "updated_at": "2026-12-02T18:52:30.773Z",
   "stats": {
-    "total_discovered": 13072,
-    "approved_pending_harvest": 12411,
+    "total_discovered": 13073,
+    "approved_pending_harvest": 12412,
     "harvested_count": 0,
     "rejected_count": 661,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12456,
+      "COMMUNITY_AND_EXPERT": 12457,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -282987,6 +282987,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md",
         "fileName": "infracost-infracost-learnings.md"
+      }
+    },
+    "SRC-3757DE6ABC6B": {
+      "id": "SRC-3757DE6ABC6B",
+      "url": "https://github.com/microsoft/SkillOpt",
+      "title": "https://github.com/microsoft/SkillOpt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T18:52:30.773Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-skillopt-learnings.md",
+        "fileName": "microsoft-skillopt-learnings.md"
       }
     }
   }

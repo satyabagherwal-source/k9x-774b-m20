@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:03:22.133Z",
+  "timestamp": "2026-12-02T18:52:31.960Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:03:22.133Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T18:52:31.960Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai-tfhe-rs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `f602a968`  
+> **Source Version**: `f4484811`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:03:16.945Z  
+> **Timestamp**: 2026-12-02T18:52:25.822Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:03:16.788Z  
+> **Harvest Timestamp**: 2026-12-02T18:52:25.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1966,622 +1966,118 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f602a968` (2026-12-02)
-**Commit Message**: fix(gpu): overflow flag of overflowing scalar add/sub for out-of-range scalars (#4221)
+### Incident Patch 1: `f4484811` (2026-12-02)
+**Commit Message**: fix(gpu): set the memory pool setup flag only after the setup is complete (#4290)
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_add.rs` (modified, +95/-66)
+* fix(gpu): set the memory pool setup flag only after the setup is complete
+
+* chore(gpu): add a test for concurrent first calls to the device setup
+
+* chore(ci): run the GPU workflows when tfhe-cuda-common changes
+
+**File**: `.github/workflows/gpu_core_hlapi_h100_2gpu_par.yml` (modified, +1/-0)
 ```diff
-@@ -12,11 +12,35 @@ use crate::integer::gpu::{
-     cuda_backend_get_propagate_single_carry_assign_size_on_gpu,
-     cuda_backend_scalar_addition_assign,
- };
-+use crate::integer::server_key::radix_parallel::scalar_add::ScalarOverflowFlagSource;
- use crate::integer::server_key::radix_parallel::OutputFlag;
- use crate::prelude::CastInto;
- use crate::shortint::ciphertext::NoiseLevel;
- 
- impl CudaServerKey {
-+    /// Turns the overflow flag computed by an overflowing scalar addition or subtraction, on the
-+    /// scalar truncated to the radix width, into the final one (see [`ScalarOverflowFlagSource`]).
-+    pub(crate) fn scalar_overflow_flag(
-+        &self,
-+        flag_source: ScalarOverflowFlagSource,
-+        fhe_flag: CudaBooleanBlock,
-+        streams: &CudaStreams,
-+    ) -> CudaBooleanBlock {
-+        match flag_source {
-+            ScalarOverflowFlagSource::TriviallyTrue => {
-+                let trivial_one: CudaUnsignedRadixCiphertext =
-+                    self.create_trivial_radix(1, 1, streams);
-+                CudaBooleanBlock::from_cuda_radix_ciphertext(trivial_one.ciphertext)
-+            }
-+            ScalarOverflowFlagSource::InvertedFhe => {
-+                let mut flag = fhe_flag;
-+                self.boolean_bitnot_assign(&mut flag, streams);
-+                flag
-+            }
-+            ScalarOverflowFlagSource::Fhe => fhe_flag,
-+        }
-+    }
-+
-     #[cfg(test)]
-     /// Computes homomorphically an addition between a scalar and a ciphertext.
-     ///
-@@ -49,31 +73,44 @@ impl CudaServerKey {
-         T: CudaIntegerRadixCiphertext,
-     {
-         if scalar != Scalar::ZERO {
--            let bits_in_message = self.message_modulus.0.ilog2();
--            let mut d_decomposed_scalar = unsafe {
--                CudaVec::<u64>::new_async(ct.as_ref().d_blocks.lwe_ciphertext_count().0, streams, 0)
--            };
-             let decomposed_scalar =
--                BlockDecomposer::with_early_stop_at_zero(scalar, bits_in_message)
-+                BlockDecomposer::with_early_stop_at_zero(scalar, self.message_modulus.0.ilog2())
-                     .iter_as::<u64>()
--                    .take(d_decomposed_scalar.len())
-+                    .take(ct.as_ref().d_blocks.lwe_ciphertext_count().0)
-                     .collect::<Vec<_>>();
--            unsafe {
--                d_decomposed_scalar.copy_from_cpu_async(decomposed_scalar.as_slice(), streams, 0);
--            }
-             // If the scalar is decomposed using less than the number of blocks our ciphertext
-             // has, we just don't touch ciphertext's last blocks
--            unsafe {
--                cuda_backend_scalar_addition_assign(
--                    streams,
--                    ct.as_mut(),
--                    &d_decomposed_scalar,
--                    &decomposed_scalar,
--                    decomposed_scalar.len() as u32,
--                    self.message_modulus.0 as u32,
--                    self.carry_modulus.0 as u32,
--                );
--            }
-+            self.unchecked_scalar_blocks_add_assign(ct, &decomposed_scalar, streams);
-+        }
-+    }
-+
-+    /// Adds the blocks of an already decomposed scalar to the first blocks of `ct`.
-+    fn unchecked_scalar_blocks_add_assign<T>(
-+        &self,
-+        ct: &mut T,
-+        decomposed_scalar: &[u64],
-+        streams: &CudaStreams,
-+    ) where
-+        T: CudaIntegerRadixCiphertext,
-+    {
-+        let num_blocks = ct.as_ref().d_blocks.lwe_ciphertext_count().0;
-+        assert!(
-+            decomposed_scalar.len() <= num_blocks,
-+            "the scalar has {} blocks, the radix only {num_blocks}",
-+            decomposed_scalar.len()
-+        );
-+        let mut d_decomposed_scalar = unsafe { CudaVec::<u64>::new_async(num_blocks, streams, 0) };
-+        unsafe {
-+            d_decomposed_scalar.copy_from_cpu_async(decomposed_scalar, streams, 0);
-+            cuda_backend_scalar_addition_assign(
-+                streams,
-+                ct.as_mut(),
-+                &d_decomposed_scalar,
-+                decomposed_scalar,
-+                decomposed_scalar.len() as u32,
-+                self.message_modulus.0 as u32,
-+                self.carry_modulus.0 as u32,
-+            );
-         }
-     }
- 
-@@ -209,8 +246,7 @@ impl CudaServerKey {
-     where
-         Scalar: DecomposableInto<u8> + CastInto<u64>,
-     {
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        if !ct_left.block_carries_are_empty() {
-+        if !ct_left.is_clean() {
-             self.full_propagate_assign(ct_left, stream);
-         }
-         self.unchecked_unsigned_overflowing_scalar_add_assign(ct_left, scalar, stream)
-@@ -225,24 +261,36 @@ impl CudaServerKey {
-     where
-         Scalar: DecomposableInto<u8> + CastInto<u64>,
-     {
--        self.unchecked_scalar_add_assign(ct_left, scalar, stream);
-+        let num_blocks = ct_left.ciphertext.d_blocks.lwe_ciphertext_count().0;
-+        let flag_source =
-+          
+@@ -46,6 +46,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/gpu/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_sub.rs` (modified, +14/-31)
+**File**: `.github/workflows/gpu_fast_tests.yml` (modified, +1/-0)
 ```diff
-@@ -1,13 +1,14 @@
- use crate::core_crypto::gpu::CudaStreams;
- use crate::core_crypto::prelude::{Numeric, SignedNumeric};
--use crate::integer::block_decomposition::{BlockDecomposer, DecomposableInto};
-+use crate::integer::block_decomposition::DecomposableInto;
- use crate::integer::gpu::ciphertext::boolean_value::CudaBooleanBlock;
- use crate::integer::gpu::ciphertext::{CudaIntegerRadixCiphertext, CudaSignedRadixCiphertext};
- use crate::integer::gpu::server_key::{CudaDynamicKeyswitchingKey, CudaServerKey};
- use crate::integer::gpu::{
-     cuda_backend_get_full_propagate_assign_size_on_gpu,
-     cuda_backend_get_propagate_single_carry_assign_size_on_gpu,
- };
-+use crate::integer::server_key::radix_parallel::scalar_add::ScalarOverflowFlagSource;
- use crate::integer::server_key::radix_parallel::OutputFlag;
- use crate::integer::server_key::TwosComplementNegation;
- use crate::prelude::CastInto;
-@@ -199,43 +200,25 @@ impl CudaServerKey {
-         streams: &CudaStreams,
-     ) -> (CudaSignedRadixCiphertext, CudaBooleanBlock)
-     where
--        Scalar: SignedNumeric + DecomposableInto<u64> + CastInto<u64>,
-+        Scalar: SignedNumeric + DecomposableInto<u64> + DecomposableInto<u8> + CastInto<u64>,
-     {
-         let mut tmp_lhs;
-         tmp_lhs = ct_left.duplicate(streams);
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        if !tmp_lhs.block_carries_are_empty() {
-+        if !tmp_lhs.is_clean() {
-             self.full_propagate_assign(&mut tmp_lhs, streams);
-         }
- 
--        let trivial: CudaSignedRadixCiphertext = self.create_trivial_radix(
--            scalar,
--            ct_left.ciphertext.d_blocks.lwe_ciphertext_count().0,
--            streams,
--        );
-+        // The scalar is truncated (or sign extended) to the radix width: the result is exact,
-+        // but the overflow flag is only exact for scalars in the radix range
-+        let num_blocks = ct_left.ciphertext.d_blocks.lwe_ciphertext_count().0;
-+        let trivial: CudaSignedRadixCiphertext =
-+            self.create_trivial_radix(scalar, num_blocks, streams);
-         let (result, overflowed) = self.signed_overflowing_sub(&tmp_lhs, &trivial, streams);
- 
--        let mut extra_scalar_block_iter =
--            BlockDecomposer::new(scalar, self.message_modulus.0.ilog2())
--                .iter_as::<u64>()
--                .skip(ct_left.ciphertext.d_blocks.lwe_ciphertext_count().0);
--
--        // FIXME(gpu): use `ScalarOverflowFlagSource`
--        let extra_blocks_have_correct_value = if scalar < Scalar::ZERO {
--            extra_scalar_block_iter.all(|block| block == (self.message_modulus.0 - 1))
--        } else {
--            extra_scalar_block_iter.all(|block| block == 0)
--        };
--
--        if extra_blocks_have_correct_value {
--            (result, overflowed)
--        } else {
--            let trivial_one: CudaSignedRadixCiphertext = self.create_trivial_radix(1, 1, streams);
--            // Scalar has more blocks so addition counts as overflowing
--            (
--                result,
--                CudaBooleanBlock::from_cuda_radix_ciphertext(trivial_one.ciphertext),
--            )
--        }
-+        // Decided on the scalar itself, the subtraction works on the scalar, not on its negation
-+        let flag_source =
-+            ScalarOverflowFlagSource::for_signed_radix(scalar, num_blocks, self.message_modulus);
-+        let overflowed = self.scalar_overflow_flag(flag_source, overflowed, streams);
-+        (result, overflowed)
-     }
- }
+@@ -50,6 +50,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs` (modified, +5/-377)
+**File**: `.github/workflows/gpu_full_multi_gpu_tests.yml` (modified, +1/-0)
 ```diff
-@@ -2,30 +2,23 @@
- //!
- //! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
- //! (see `radix_parallel::tests_signed::test_scalar_shift`, `test_scalar_rotate`,
--//! `test_shift`, `test_rotate`, `test_scalar_add`, `test_scalar_sub`, `test_neg`,
--//! `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`), which also exercises
--//! inputs at the maximum degree and noise level. The GPU
--//! full propagation cannot take blocks at the maximum degree yet. The overflowing scalar tests also
--//! cover scalars that fit the radix blocks but not the signed range, for which the GPU
--//! implementations return the opposite overflow flag: the CPU fix is `ScalarOverflowFlagSource` in
--//! `radix_parallel::scalar_add`, which the GPU can reuse.
-+//! `test_shift`, `test_rotate`, `test_neg`, `test_comparison`, `test_bitwise_op` and
-+//! `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise level.
- //!
- //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
- //! number of bits (see `unchecked_rotate_bits_assign` in `radix_parallel::rotate`), the GPU
- //! only reads its low ⌈log₂(num_bits)⌉ bits, i.e. reduces it modulo the next power of two,
- //! which the rotate tests of this file (unchecked ones included) still model.
- //!
--//! Once all are addressed point the GPU wrappers at the harness tests and the CPU unchecked
--//! tests, and delete this file.
-+//! Once the rotations are aligned, point the GPU wrappers at the harness tests and the CPU
-+//! unchecked tests, fixing the GPU operations the harness catches, and delete this file.
- use crate::core_crypto::prelude::SignedNumeric;
- use crate::integer::block_decomposition::{DecomposableInto, RecomposableSignedInteger};
- use crate::integer::keycache::KEY_CACHE;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::server_key::radix_parallel::tests_signed::{
-     random_non_zero_value, rotate_left_helper, rotate_right_helper, signed_add_under_modulus,
--    signed_left_shift_under_modulus, signed_neg_under_modulus,
--    signed_overflowing_add_under_modulus, signed_overflowing_sub_under_modulus,
--    signed_right_shift_under_modulus,
-+    signed_left_shift_under_modulus, signed_neg_under_modulus, signed_right_shift_under_modulus,
- };
- use crate::integer::server_key::radix_parallel::tests_unsigned::{
-     nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
-@@ -304,371 +297,6 @@ where
-     }
- }
- 
--pub(crate) fn legacy_signed_default_overflowing_scalar_sub_test<P, T>(param: P, mut executor: T)
--where
--    P: Into<TestParameters>,
--    T: for<'a> FunctionExecutor<
--        (&'a SignedRadixCiphertext, i64),
--        (SignedRadixCiphertext, BooleanBlock),
--    >,
--{
--    let param = param.into();
--    let nb_tests_smaller = nb_tests_smaller_for_params(param);
--    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
--    let cks = RadixClientKey::from((cks, NB_CTXT));
--    sks.set_deterministic_pbs_execution(true);
--    let sks = Arc::new(sks);
--
--    let mut rng = rand::thread_rng();
--
--    // message_modulus^vec_length
--    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
--
--    executor.setup(&cks, sks.clone());
--
--    let hardcoded_values = [
--        (-modulus, 1),
--        (modulus - 1, -1),
--        (1, -modulus),
--        (-1, modulus - 1),
--    ];
--    for (clear_0, clear_1) in hardcoded_values {
--        let ctxt_0 = cks.encrypt_signed(clear_0);
--
--        let (ct_res, result_overflowed) = executor.execute((&ctxt_0, clear_1));
--        let (expected_result, expected_overflowed) =
--            signed_overflowing_sub_under_modulus(clear_0, clear_1, modulus);
--
--        let decrypted_result: i64 = cks.decrypt_signed(&ct_res);
--        let decrypted_overflowed = cks.decrypt_bool(&result_overflowed);
--        assert_eq!(
--            decrypted_result, expected_result,
--            "Invalid result for overflowing_sub, for ({clear_0} - {clear_1}) % {modulus} \
--             expected {expected_result}, got {decrypted_result}"
--        );
--        assert_eq!(
--            decrypted_overflowed,
--            expected_overflowed,
--            "Invalid overflow flag result for overflowing_sub for ({clear_0} - {clear_1}) % {modulus} \
--             expected overflow flag {expected_overflowed}, got {decrypted_overflowed}"
--        );
--        assert_eq!(result_overflowed.0.degree.get(), 1);
--        assert_eq!(result_overflowed.0.noise_level(), NoiseLevel::NOMINAL);
--    }
--
--    for _ in 0..nb_tests_smaller {
--        let clear_0 = rng.gen::<i64>() % modulus;
--        let clear_1 = rng.gen::<i64>() % modulus;
--
--        let ctxt_0 = cks.encrypt_signed(clear_0);
--
--        let (ct_res, result_overflowed) = executor.execute((&ctxt_0, clear_1));
--        let (tmp_ct, tmp_o) = executor.execute((&ctxt_0, clear_1));
--        assert!(ct_res.block_carr
+@@ -51,6 +51,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/mod.rs` (modified, +37/-0)
+**File**: `.github/workflows/gpu_h100_long_run_tests.yml` (modified, +1/-0)
 ```diff
-@@ -561,6 +561,43 @@ where
-     }
- }
- 
-+/// For signed overflowing scalar operations with a scalar narrower than the radix
-+/// (the radix test harness checks the scalar is correctly sign extended to the radix width)
-+impl<'a, F> FunctionExecutor<(&'a SignedRadixCiphertext, i8), (SignedRadixCiphertext, BooleanBlock)>
-+    for GpuFunctionExecutor<F>
-+where
-+    F: Fn(
-+        &CudaServerKey,
-+        &CudaSignedRadixCiphertext,
-+        i8,
-+        &CudaStreams,
-+    ) -> (CudaSignedRadixCiphertext, CudaBooleanBlock),
-+{
-+    fn setup(&mut self, cks: &RadixClientKey, sks: Arc<ServerKey>) {
-+        self.setup_from_keys(cks, &sks);
-+    }
-+
-+    fn execute(
-+        &mut self,
-+        input: (&'a SignedRadixCiphertext, i8),
-+    ) -> (SignedRadixCiphertext, BooleanBlock) {
-+        let context = self
-+            .context
-+            .as_ref()
-+            .expect("setup was not properly called");
-+
-+        let d_ctxt_1: CudaSignedRadixCiphertext =
-+            CudaSignedRadixCiphertext::from_signed_radix_ciphertext(input.0, &context.streams);
-+
-+        let (d_res, d_res_bool) = (self.func)(&context.sks, &d_ctxt_1, input.1, &context.streams);
-+
-+        (
-+            d_res.to_signed_radix_ciphertext(&context.streams),
-+            d_res_bool.to_boolean_block(&context.streams),
-+        )
-+    }
-+}
-+
- // for signed overflowing scalar ops
- impl<'a, F>
-     FunctionExecutor<(&'a SignedRadixCiphertext, i64), (SignedRadixCiphertext, BooleanBlock)>
+@@ -47,6 +47,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/gpu/**
+               - tfhe/src/shortint/parameters/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_scalar_add.rs` (modified, +18/-3)
+**File**: `.github/workflows/gpu_integer_classic_tests_h100_2gpu_par.yml` (modified, +1/-0)
 ```diff
-@@ -1,9 +1,10 @@
--use super::legacy_default_tests::legacy_signed_default_overflowing_scalar_add_test;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_signed::test_scalar_add::{
-+    default_overflowing_scalar_add_test, narrow_scalar_overflowing_scalar_add_test,
-     signed_default_scalar_add_test, signed_unchecked_scalar_add_test,
- };
- use crate::shortint::parameters::test_params::*;
-@@ -12,6 +13,7 @@ use crate::shortint::parameters::*;
- create_gpu_parameterized_test!(integer_signed_unchecked_scalar_add);
- create_gpu_parameterized_test!(integer_signed_scalar_add);
- create_gpu_parameterized_test!(integer_signed_overflowing_scalar_add);
-+create_gpu_parameterized_test!(integer_signed_overflowing_scalar_add_i8);
- 
- fn integer_signed_unchecked_scalar_add<P>(param: P)
- where
-@@ -33,6 +35,19 @@ fn integer_signed_overflowing_scalar_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::signed_overflowing_scalar_add);
--    legacy_signed_default_overflowing_scalar_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::signed_overflowing_scalar_add);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_overflowing_scalar_add_test(&ctx, executor);
-+}
-+
-+fn integer_signed_overflowing_scalar_add_i8<P>(param: P)
-+where
-+    P: Into<TestParameters>,
-+{
-+    let ctx = TestContext::from_env(param);
-+    let mut executor =
-+        GpuFunctionExecutor::new(&CudaServerKey::signed_overflowing_scalar_add::<i8>);
-+    executor.setup_with_client_key(ctx.client_key());
-+    narrow_scalar_overflowing_scalar_add_test(&ctx, executor);
- }
+@@ -51,6 +51,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_scalar_sub.rs` (modified, +21/-4)
+**File**: `.github/workflows/gpu_integer_long_run_tests.yml` (modified, +1/-0)
 ```diff
-@@ -1,14 +1,18 @@
--use super::legacy_default_tests::legacy_signed_default_overflowing_scalar_sub_test;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
--use crate::integer::server_key::radix_parallel::tests_signed::test_scalar_sub::signed_unchecked_scalar_sub_test;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
-+use crate::integer::server_key::radix_parallel::tests_signed::test_scalar_sub::{
-+    default_overflowing_scalar_sub_test, narrow_scalar_overflowing_scalar_sub_test,
-+    signed_unchecked_scalar_sub_test,
-+};
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
- 
- create_gpu_parameterized_test!(integer_signed_unchecked_scalar_sub);
- create_gpu_parameterized_test!(integer_signed_overflowing_scalar_sub);
-+create_gpu_parameterized_test!(integer_signed_overflowing_scalar_sub_i8);
- 
- fn integer_signed_unchecked_scalar_sub<P>(param: P)
- where
-@@ -22,6 +26,19 @@ fn integer_signed_overflowing_scalar_sub<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::signed_overflowing_scalar_sub);
--    legacy_signed_default_overflowing_scalar_sub_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::signed_overflowing_scalar_sub);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_overflowing_scalar_sub_test(&ctx, executor);
-+}
-+
-+fn integer_signed_overflowing_scalar_sub_i8<P>(param: P)
-+where
-+    P: Into<TestParameters>,
-+{
-+    let ctx = TestContext::from_env(param);
-+    let mut executor =
-+        GpuFunctionExecutor::new(&CudaServerKey::signed_overflowing_scalar_sub::<i8>);
-+    executor.setup_with_client_key(ctx.client_key());
-+    narrow_scalar_overflowing_scalar_sub_test(&ctx, executor);
- }
+@@ -49,6 +49,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/gpu/**
+               - tfhe/src/shortint/parameters/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/mod.rs` (modified, +79/-2)
+**File**: `.github/workflows/gpu_integer_multibit_tests_h100_2gpu_par.yml` (modified, +1/-0)
 ```diff
-@@ -38,7 +38,7 @@ use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
- use crate::integer::gpu::{CudaOprfServerKey, CudaServerKey};
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::*;
- pub use crate::integer::server_key::radix_parallel::MatchValues;
--use crate::integer::{BooleanBlock, RadixCiphertext, RadixClientKey, ServerKey, U256};
-+use crate::integer::{BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey, ServerKey, U256};
- use std::sync::Arc;
- // Macro to generate tests for all parameter sets
- macro_rules! create_gpu_parameterized_test{
-@@ -102,9 +102,18 @@ impl<F> GpuFunctionExecutor<F> {
- 
- impl<F> GpuFunctionExecutor<F> {
-     pub(crate) fn setup_from_keys(&mut self, cks: &RadixClientKey, _sks: &Arc<ServerKey>) {
-+        self.setup_with_client_key(cks.as_ref());
-+    }
-+
-+    /// Setup for the tests written with the radix test harness, from the context's client key
-+    /// (`TestContext::client_key`).
-+    ///
-+    /// The GPU server key is generated from the client key, the CPU server key of the context
-+    /// is not used.
-+    pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
-         let streams = CudaStreams::new_multi_gpu();
- 
--        let sks = CudaServerKey::new(cks.as_ref(), &streams);
-+        let sks = CudaServerKey::new(cks, &streams);
-         streams.synchronize();
-         let context = GpuContext {
-             streams,
-@@ -594,6 +603,74 @@ where
-     }
- }
- 
-+/// For unsigned overflowing scalar operations with a signed scalar
-+/// (the radix test harness checks the overflow flag of negative and out of range scalars)
-+impl<'a, F> FunctionExecutor<(&'a RadixCiphertext, i64), (RadixCiphertext, BooleanBlock)>
-+    for GpuFunctionExecutor<F>
-+where
-+    F: Fn(
-+        &CudaServerKey,
-+        &CudaUnsignedRadixCiphertext,
-+        i64,
-+        &CudaStreams,
-+    ) -> (CudaUnsignedRadixCiphertext, CudaBooleanBlock),
-+{
-+    fn setup(&mut self, cks: &RadixClientKey, sks: Arc<ServerKey>) {
-+        self.setup_from_keys(cks, &sks);
-+    }
-+
-+    fn execute(&mut self, input: (&'a RadixCiphertext, i64)) -> (RadixCiphertext, BooleanBlock) {
-+        let context = self
-+            .context
-+            .as_ref()
-+            .expect("setup was not properly called");
-+
-+        let d_ctxt_1: CudaUnsignedRadixCiphertext =
-+            CudaUnsignedRadixCiphertext::from_radix_ciphertext(input.0, &context.streams);
-+
-+        let d_res = (self.func)(&context.sks, &d_ctxt_1, input.1, &context.streams);
-+
-+        (
-+            d_res.0.to_radix_ciphertext(&context.streams),
-+            d_res.1.to_boolean_block(&context.streams),
-+        )
-+    }
-+}
-+
-+/// For unsigned overflowing scalar operations with a scalar narrower than the radix
-+/// (the radix test harness checks the scalar is correctly extended to the radix width)
-+impl<'a, F> FunctionExecutor<(&'a RadixCiphertext, u8), (RadixCiphertext, BooleanBlock)>
-+    for GpuFunctionExecutor<F>
-+where
-+    F: Fn(
-+        &CudaServerKey,
-+        &CudaUnsignedRadixCiphertext,
-+        u8,
-+        &CudaStreams,
-+    ) -> (CudaUnsignedRadixCiphertext, CudaBooleanBlock),
-+{
-+    fn setup(&mut self, cks: &RadixClientKey, sks: Arc<ServerKey>) {
-+        self.setup_from_keys(cks, &sks);
-+    }
-+
-+    fn execute(&mut self, input: (&'a RadixCiphertext, u8)) -> (RadixCiphertext, BooleanBlock) {
-+        let context = self
-+            .context
-+            .as_ref()
-+            .expect("setup was not properly called");
-+
-+        let d_ctxt_1: CudaUnsignedRadixCiphertext =
-+            CudaUnsignedRadixCiphertext::from_radix_ciphertext(input.0, &context.streams);
-+
-+        let d_res = (self.func)(&context.sks, &d_ctxt_1, input.1, &context.streams);
-+
-+        (
-+            d_res.0.to_radix_ciphertext(&context.streams),
-+            d_res.1.to_boolean_block(&context.streams),
-+        )
-+    }
-+}
-+
- /// For unchecked/default unsigned overflowing scalar operations
- impl<'a, F> FunctionExecutor<(&'a RadixCiphertext, u64), (RadixCiphertext, BooleanBlock)>
-     for GpuFunctionExecutor<F>
+@@ -47,6 +47,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
+               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_add.rs` (modified, +29/-0)
+**File**: `.github/workflows/gpu_memory_sanitizer.yml` (modified, +1/-0)
 ```diff
-@@ -3,15 +3,21 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
-     default_overflowing_scalar_add_test, unchecked_scalar_add_test,
- };
-+use crate::integer::server_key::radix_parallel::tests_unsigned::test_scalar_add::{
-+    default_overflowing_scalar_add_signed_scalar_test, narrow_scalar_overflowing_scalar_add_test,
-+};
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
- 
- create_gpu_parameterized_test!(integer_unchecked_scalar_add);
- create_gpu_parameterized_test!(integer_scalar_add);
- create_gpu_parameterized_test!(integer_default_overflowing_scalar_add);
-+create_gpu_parameterized_test!(integer_default_overflowing_scalar_add_u8);
-+create_gpu_parameterized_test!(integer_default_overflowing_scalar_add_signed_scalar);
- fn integer_unchecked_scalar_add<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
-@@ -35,3 +41,26 @@ where
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_scalar_add);
-     default_overflowing_scalar_add_test(param, executor);
- }
-+
-+fn integer_default_overflowing_scalar_add_u8<P>(param: P)
-+where
-+    P: Into<TestParameters>,
-+{
-+    let ctx = TestContext::from_env(param);
-+    let mut executor =
-+        GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_scalar_add::<u8>);
-+    executor.setup_with_client_key(ctx.client_key());
-+    narrow_scalar_overflowing_scalar_add_test(&ctx, executor);
-+}
-+
-+/// The unsigned overflowing scalar add also accepts a signed scalar on an unsigned radix.
-+fn integer_default_overflowing_scalar_add_signed_scalar<P>(param: P)
-+where
-+    P: Into<TestParameters>,
-+{
-+    let ctx = TestContext::from_env(param);
-+    let mut executor =
-+        GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_scalar_add::<i64>);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_overflowing_scalar_add_signed_scalar_test(&ctx, executor);
-+}
+@@ -45,6 +45,7 @@ jobs:
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - tfhe/src/core_crypto/gpu/**
+               - tfhe/src/integer/gpu/**
+               - tfhe/src/shortint/parameters/**
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4291** (2026-12-02): chore: remove redundant round in packing keyswitch decomp (@IceTDrinker)
+- **PR #4290** (2026-12-02): fix(gpu): set the memory pool setup flag only after the setup is complete (@pdroalves)
 - **PR #4287** (2026-11-30): chore: add ci dir for npm to dependabot coverage (@IceTDrinker)
 - **PR #4286** (2026-11-30): chore: bump rand from 0.8.6 to 0.8.8 in data generation crates (@IceTDrinker)
 - **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
 - **PR #4284** (2026-11-30): chore: bump tree-sitter in /scripts (@dependabot[bot])
-- **PR #4283** (2026-11-30): chore: bump semgrep in /scripts (@dependabot[bot])
-- **PR #4282** (2026-11-30): chore: bump pyyaml in /ci (@dependabot[bot])
 
 ---
 
@@ -2601,78 +2097,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): overflow flag of overflowing scalar add/sub for out-of-range scalars
+## X. gpu): set the memory pool setup flag only after the setup is complete
 
 **RULE**:
-When implementing operations in `tfhe/src/integer/gpu/server_key/radix/scalar_add.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/gpu_core_hlapi_h100_2gpu_par.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f602a968`: gpu): overflow flag of overflowing scalar add/sub for out-of-range scalars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4484811`: gpu): set the memory pool setup flag only after the setup is complete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/gpu/server_key/radix/scalar_add.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/gpu_core_hlapi_h100_2gpu_par.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::integer::server_key::radix_parallel::scalar_add::ScalarOverflowFlagSource;
-    /// Turns the overflow flag computed by an overflowing scalar addition or subtraction, on the
-    /// scalar truncated to the radix width, into the final one (see [`ScalarOverflowFlagSource`]).
-    pub(crate) fn scalar_overflow_flag(
-        &self,
-        flag_source: ScalarOverflowFlagSource,
-        fhe_flag: CudaBooleanBlock,
-        streams: &CudaStreams,
-    ) -> CudaBooleanBlock {
-        match flag_source {
-            ScalarOverflowFlagSource::TriviallyTrue => {
-                let trivial_one: CudaUnsignedRadixCiphertext =
-                    self.create_trivial_radix(1, 1, streams);
-                CudaBooleanBlock::from_cuda_radix_ciphertext(trivial_one.ciphertext)
-            }
-            ScalarOverflowFlagSource::InvertedFhe => {
-                let mut flag = fhe_flag;
-                self.boolean_bitnot_assign(&mut flag, streams);
-                flag
-            }
-            ScalarOverflowFlagSource::Fhe => fhe_flag,
-        }
-    }
-
-                BlockDecomposer::with_early_stop_at_zero(scalar, self.message_modulus.0.ilog2())
-                    .take(ct.as_ref().d_blocks
+              - backends/tfhe-cuda-common/**
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let bits_in_message = self.message_modulus.0.ilog2();
-            let mut d_decomposed_scalar = unsafe {
-                CudaVec::<u64>::new_async(ct.as_ref().d_blocks.lwe_ciphertext_count().0, streams, 0)
-            };
-                BlockDecomposer::with_early_stop_at_zero(scalar, bits_in_message)
-                    .take(d_decomposed_scalar.len())
-            unsafe {
-                d_decomposed_scalar.copy_from_cpu_async(decomposed_scalar.as_slice(), streams, 0);
-            }
-            unsafe {
-                cuda_backend_scalar_addition_assign(
-                    streams,
-                    ct.as_mut(),
-                    &d_decomposed_scalar,
-                    &decomposed_scalar,
-                    decomposed_scalar.len() as u32,
-                    self.message_modulus.0 as u32,
-                    self.carry_modulus.0 as u32,
-                );
-            }
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        if !ct_left.block_carries_are_empty() {
-        self.unchecked_scalar_add_assign(ct_left, scalar, stream);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f602a968` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4484811` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

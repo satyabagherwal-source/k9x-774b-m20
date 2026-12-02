@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T18:42:49.484Z",
-    "lastVerified": "2026-12-02T18:42:49.484Z",
+    "lastChecked": "2026-12-02T18:52:30.539Z",
+    "lastVerified": "2026-12-02T18:52:30.539Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T18:08:09.984Z",
+    "lastChecked": "2026-12-02T18:52:26.438Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T18:08:09.984Z"
+    "lastVerified": "2026-12-02T18:52:26.438Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1581,12 +1581,12 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T14:03:16.788Z",
-    "lastVerified": "2026-12-02T14:03:16.788Z",
+    "lastChecked": "2026-12-02T18:52:25.817Z",
+    "lastVerified": "2026-12-02T18:52:25.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
+    "contentHash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -4536,9 +4536,9 @@
   "slatedb-slatedb": {
     "name": "slatedb",
     "officialUrl": "https://github.com/slatedb/slatedb",
-    "lastChecked": "2026-12-01T22:22:13.700Z",
+    "lastChecked": "2026-12-02T18:52:23.923Z",
     "revisionIdentifier": "a4ef070b",
-    "lastVerified": "2026-12-01T22:22:13.700Z"
+    "lastVerified": "2026-12-02T18:52:23.923Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -5009,9 +5009,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-01T23:44:36.066Z",
+    "lastChecked": "2026-12-02T18:52:18.902Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-01T23:44:36.066Z"
+    "lastVerified": "2026-12-02T18:52:18.902Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -9153,5 +9153,36 @@
     "lastChecked": "2026-12-02T18:42:35.369Z",
     "revisionIdentifier": "525cd241",
     "lastVerified": "2026-12-02T18:42:35.369Z"
+  },
+  "melbahja-seo": {
+    "name": "seo",
+    "officialUrl": "https://github.com/melbahja/seo",
+    "lastChecked": "2026-12-02T18:52:13.926Z",
+    "revisionIdentifier": "cd4e4122",
+    "lastVerified": "2026-12-02T18:52:13.926Z"
+  },
+  "microsoft-skillopt": {
+    "name": "microsoft/SkillOpt",
+    "officialUrl": "https://github.com/microsoft/SkillOpt",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-02T18:52:12.837Z",
+    "lastVerified": "2026-12-02T18:52:12.837Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-skillopt",
+    "contentHash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 23,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ehpanda-team-ehpanda": {
+    "name": "EhPanda",
+    "officialUrl": "https://github.com/EhPanda-Team/EhPanda",
+    "lastChecked": "2026-12-02T18:52:16.523Z",
+    "revisionIdentifier": "3b2ab842",
+    "lastVerified": "2026-12-02T18:52:16.523Z"
   }
 }

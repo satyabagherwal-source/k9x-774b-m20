@@ -5604,3 +5604,7 @@ https://huggingface.co/caveman-so/caveling-2-mini
 # --- Automatically Discovered by AI Scout Engine [2026-12-02T14:34:39.806Z] ---
 # [AI-AGENTS] LibreChat-AI/LibreChat (27287 score) - The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemi
 https://github.com/LibreChat-AI/LibreChat
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T18:52:05.918Z] ---
+# [AI-AGENTS] microsoft/SkillOpt (11767 score [VERIFIED ORG]) - SkillOpt is a text-space optimizer that trains reusable natural-language skills 
+https://github.com/microsoft/SkillOpt

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T18:42:54.109Z",
-  "total_verified_learnings": 9191,
+  "last_updated": "2026-12-02T18:52:34.023Z",
+  "total_verified_learnings": 9192,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29200,
+  "total_items": 29211,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213706,8 +213706,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "f602a968",
-      "content_hash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
+      "source_version": "f4484811",
+      "content_hash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213845,6 +213845,11 @@
           "number": 11788,
           "title": "overflow flag of overflowing scalar add/sub for out-of-range scalars",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11823,
+          "title": "set the memory pool setup flag only after the setup is complete",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213852,7 +213857,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T14:03:17.975Z",
+      "verified_at": "2026-12-02T18:52:26.866Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213894,10 +213899,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "f602a968",
-      "content_hash": "a6e1b28b75acc64807a61797ab4670f5cc2093e31d796a3136d2abf094946076",
+      "source_version": "f4484811",
+      "content_hash": "18880e3c87c7bbde5bc5c04e74ea96fa3c0bc465432ca0b7d0e20a3ddc058535",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T14:03:18.773Z"
+      "persisted_at": "2026-12-02T18:52:27.608Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213906,10 +213911,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "f602a968",
-      "content_hash": "7dada5d1979b0557ea8b9fc2949b5ed5a53a0c04eea5215ce7e4ef62298a26af",
+      "source_version": "f4484811",
+      "content_hash": "777d11a816668dc8577090fa275ab1780684b1d49945d5da6f8e08db1e9ecfd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:03:18.985Z"
+      "persisted_at": "2026-12-02T18:52:27.816Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -242201,9 +242206,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd2234d06ce30246a22c5a3a3aa44f01dc55884f71e36a8fd81226a5b3932751",
+      "content_hash": "795bf78d3dac8820d4af332dd74d971dbfcadb4ef611d762be7003eefca8607c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:28:02.984Z"
+      "persisted_at": "2026-12-02T18:52:34.023Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -281719,9 +281724,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5f237bfb699863705d4a4bb12887f53141f05f4a8d10448390f365b10da7d50",
+      "content_hash": "01a8554bafd0ad98e9014307ead1b7fdee7a1cb95004dd51b193de55d8006af3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T14:03:22.509Z"
+      "persisted_at": "2026-12-02T18:52:32.316Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -281731,9 +281736,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffb1dcfb792a1162c3671bd38dc46d9fbb673bf0fb65fea703dd1f9fe19cebbb",
+      "content_hash": "72a633b333272226e0a49979bfc6994ac5ad473cd4cb8762fa148d963042d990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:03:22.743Z"
+      "persisted_at": "2026-12-02T18:52:32.534Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -403510,6 +403515,163 @@
       "content_hash": "6cdd7bcb9c4295c10b0aba18d188fabfafc5481aa09ce05026f75d36f3b639c4",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T18:42:50.501Z"
+    },
+    "learn-github-microsoft-skillopt": {
+      "learning_id": "learn-github-microsoft-skillopt",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "microsoft/SkillOpt",
+      "repository": "microsoft/SkillOpt",
+      "slug": "microsoft-skillopt",
+      "platform": "github",
+      "source_url": "https://github.com/microsoft/SkillOpt",
+      "source_version": "f8e606bb",
+      "content_hash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
+      "dossier_path": "07_PROJECT_LEARNING/microsoft-skillopt-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/microsoft-skillopt-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11822,
+          "title": "don't write the same learned item twice on replace",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T18:52:13.991Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11822": {
+      "learning_id": "rule-11822",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11822,
+      "title": "don't write the same learned item twice on replace",
+      "source_url": "https://github.com/microsoft/SkillOpt",
+      "source_version": "f8e606bb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T18:52:13.991Z"
+    },
+    "candidate_directive-don-t-write-the-same-learned-item-twice-on-replace": {
+      "item_id": "candidate_directive-don-t-write-the-same-learned-item-twice-on-replace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G7Y1-don-t-write-the-same-learned-item-twice-on-replace.md",
+      "title": "don't write the same learned item twice on replace",
+      "repository": "microsoft/SkillOpt",
+      "source_version": "f8e606bb",
+      "content_hash": "7ba0925726aa93cb01fa743b521b788635896cee499070b7bfd2b946a0d828b2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T18:52:14.525Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-microsoft-skillopt-research-knowledge-intelligence-microsoft-skillopt-core-invar.md",
+      "title": "Research & Knowledge Intelligence: microsoft/SkillOpt Core Invariants",
+      "repository": "microsoft/SkillOpt",
+      "source_version": "f8e606bb",
+      "content_hash": "975fe8278688ac00e293f686cfd157f5b5a807aca5da049f8eaab762774694d8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T18:52:14.743Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-skillopt": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-skillopt",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/microsoft-skillopt-verification-protocol-empirical-defect-shield-for-microsoft-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for microsoft/SkillOpt",
+      "repository": "microsoft/SkillOpt",
+      "source_version": "f8e606bb",
+      "content_hash": "2cd76df5a103519b4d9012562b188b1d592ddddeb31807aa2d1a0285e9b87bcf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T18:52:14.958Z"
+    },
+    "rule-11823": {
+      "learning_id": "rule-11823",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11823,
+      "title": "set the memory pool setup flag only after the setup is complete",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "f4484811",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T18:52:26.866Z"
+    },
+    "candidate_directive-set-the-memory-pool-setup-flag-only-after-the-setup-is-complete": {
+      "item_id": "candidate_directive-set-the-memory-pool-setup-flag-only-after-the-setup-is-complete",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GHVI-set-the-memory-pool-setup-flag-only-after-the-setup-is-complete.md",
+      "title": "set the memory pool setup flag only after the setup is complete",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "f4484811",
+      "content_hash": "8be45cbeb39cf4d69e6ecfa6f1fa616691dd57adfe372b4c69f878e994d7b388",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T18:52:27.393Z"
+    },
+    "candidate_directive-sleep-don-t-write-the-same-learned-item-twice-on-replace": {
+      "item_id": "candidate_directive-sleep-don-t-write-the-same-learned-item-twice-on-replace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GKPV-sleep-don-t-write-the-same-learned-item-twice-on-replace.md",
+      "title": "sleep): don't write the same learned item twice on replace",
+      "repository": "microsoft-skillopt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3750664754ae7cf4b7fd888926af6398ce3ed0cc687ef710fe6e0bd91a50a0cb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T18:52:31.080Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-microsoft-skillopt-learnings-research-knowledge-intelligence-microsoft-skillopt-.md",
+      "title": "Research & Knowledge Intelligence: microsoft-skillopt-learnings Core Invariants",
+      "repository": "microsoft-skillopt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50e56a389ba7d510dcdbd0c7d5e980c7108287c53948b5a351689c3d30e7c8be",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T18:52:31.306Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-skillopt-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-skillopt-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/microsoft-skillopt-learnings-verification-protocol-empirical-defect-shield-for-m.md",
+      "title": "Verification Protocol: Empirical Defect Shield for microsoft-skillopt-learnings",
+      "repository": "microsoft-skillopt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa73d1874d1069a69aac2de9a4a8bf6beb2d323e4a5f270e56fa67d346b62af6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T18:52:31.515Z"
+    },
+    "candidate_directive-gpu-set-the-memory-pool-setup-flag-only-after-the-setup-is-complete": {
+      "item_id": "candidate_directive-gpu-set-the-memory-pool-setup-flag-only-after-the-setup-is-complete",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GLIC-gpu-set-the-memory-pool-setup-flag-only-after-the-setup-is-complete.md",
+      "title": "gpu): set the memory pool setup flag only after the setup is complete",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db9138fee0a5c3abc8d96b7f4ccae7ddd7390def86cb928a23b71df2041eecc9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T18:52:32.104Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T18:42:54.335Z",
+  "last_updated": "2026-12-02T18:52:34.228Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T16:55:02.370Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-02T18:28:01.706Z",
+      "processed_at": "2026-12-02T18:52:32.748Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -73,7 +73,7 @@
       "staged_for_review": 1
     },
     "zama-ai-tfhe-rs-learnings.md": {
-      "processed_at": "2026-12-02T14:03:21.878Z",
+      "processed_at": "2026-12-02T18:52:31.729Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4261,9 +4261,14 @@
       "processed_at": "2026-12-02T14:58:43.108Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "microsoft-skillopt-learnings.md": {
+      "processed_at": "2026-12-02T18:52:30.727Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6981,
+  "total_dossiers_evaluated": 6984,
   "total_canonical_promoted": 679,
-  "total_staged_for_review": 5229
+  "total_staged_for_review": 5232
 }

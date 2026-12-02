@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "f602a968",
+    "sourceVersion": "f4484811",
     "license": "NOASSERTION",
-    "contentHash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
-    "lastHarvestedAt": "2026-12-02T14:03:18.256Z",
+    "contentHash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
+    "lastHarvestedAt": "2026-12-02T18:52:27.128Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -13948,5 +13948,15 @@
     "contentHash": "77bf64505cb8c4aef89a3bcfbbe4aeda67f7bbdb4cc290321e6ace7cf6881042",
     "lastHarvestedAt": "2026-12-02T14:38:46.669Z",
     "learningId": "learn-github-librechat-ai-librechat"
+  },
+  "microsoft-skillopt": {
+    "repository": "microsoft/SkillOpt",
+    "platform": "github",
+    "sourceUrl": "https://github.com/microsoft/SkillOpt",
+    "sourceVersion": "f8e606bb",
+    "license": "MIT",
+    "contentHash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
+    "lastHarvestedAt": "2026-12-02T18:52:14.259Z",
+    "learningId": "learn-github-microsoft-skillopt"
   }
 }

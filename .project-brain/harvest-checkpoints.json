@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T18:42:45.618Z",
+  "last_updated": "2026-12-02T18:52:27.137Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
-      "verified_at": "2026-12-02T14:03:18.264Z",
+      "content_hash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
+      "verified_at": "2026-12-02T18:52:27.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T14:03:18.264Z"
+      "last_updated": "2026-12-02T18:52:27.136Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -21089,6 +21089,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-02T14:38:46.680Z"
+    },
+    "microsoft/SkillOpt": {
+      "repository": "microsoft/SkillOpt",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-microsoft-skillopt",
+      "content_hash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
+      "verified_at": "2026-12-02T18:52:14.268Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-02T18:52:14.268Z"
     }
   },
   "repos": {

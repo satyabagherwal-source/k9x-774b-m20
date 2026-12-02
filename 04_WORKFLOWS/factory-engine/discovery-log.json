@@ -22939,5 +22939,20 @@
     "qualityScore": 27287,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-02T14:30:57.842Z"
+  },
+  {
+    "name": "SkillOpt",
+    "fullName": "microsoft/SkillOpt",
+    "url": "https://github.com/microsoft/SkillOpt",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gated updates, and deployable best_skill.md artifacts.",
+    "stars": 19517,
+    "forks": 1860,
+    "openIssues": 105,
+    "language": "Python",
+    "qualityScore": 11767,
+    "verifiedOrg": true,
+    "discoveredAt": "2026-12-02T18:48:46.663Z"
   }
 ]

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T18:42:45.615Z",
-  "total_cycles_completed": 14623,
-  "total_learnings_persisted": 14623,
-  "total_rules_promoted": 12808,
+  "last_updated": "2026-12-02T18:52:27.134Z",
+  "total_cycles_completed": 14625,
+  "total_learnings_persisted": 14625,
+  "total_rules_promoted": 12810,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:34:57.118Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T03:43:21.305Z",
-      "repository": "BAAI/bge-large-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:43:23.268Z",
       "repository": "dalance/procs",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T18:42:45.615Z",
       "repository": "bridgecrewio/checkov",
       "learningId": "learn-github-bridgecrewio-checkov",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T18:52:14.265Z",
+      "repository": "microsoft/SkillOpt",
+      "learningId": "learn-github-microsoft-skillopt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T18:52:27.134Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

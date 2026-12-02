@@ -15428,3 +15428,5 @@
 | `CYCLE-20261202-8C83` | `2026-12-02T18:18:07.203Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`70adef45...`) |
 | `CYCLE-20261202-KZEW` | `2026-12-02T18:27:57.128Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11820` | Yes (`46c9610f...`) |
 | `CYCLE-20261202-40YS` | `2026-12-02T18:42:45.604Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11821` | Yes (`aa4a8a7d...`) |
+| `CYCLE-20261202-G7QM` | `2026-12-02T18:52:14.254Z` | `microsoft/SkillOpt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11822` | Yes (`b173cacd...`) |
+| `CYCLE-20261202-GHO3` | `2026-12-02T18:52:27.123Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11823` | Yes (`87982ad7...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T18:42:53.840Z",
-  "total_records": 3171,
+  "last_updated": "2026-12-02T18:52:34.023Z",
+  "total_records": 3173,
   "domains": {
     "A": {
       "total": 30,
@@ -84,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1162,
+      "total": 1164,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1247,7 +1247,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria",
-        "DOM-D-1CB3441D"
+        "DOM-D-1CB3441D",
+        "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants"
       ]
     },
     "E": {
@@ -11020,8 +11022,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "a6e1b28b75acc64807a61797ab4670f5cc2093e31d796a3136d2abf094946076",
-      "created_at": "2026-12-02T14:03:18.773Z"
+      "content_hash": "18880e3c87c7bbde5bc5c04e74ea96fa3c0bc465432ca0b7d0e20a3ddc058535",
+      "created_at": "2026-12-02T18:52:27.608Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -18821,8 +18823,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "bd2234d06ce30246a22c5a3a3aa44f01dc55884f71e36a8fd81226a5b3932751",
-      "created_at": "2026-12-02T18:28:02.984Z"
+      "content_hash": "795bf78d3dac8820d4af332dd74d971dbfcadb4ef611d762be7003eefca8607c",
+      "created_at": "2026-12-02T18:52:34.023Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -28167,8 +28169,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "b5f237bfb699863705d4a4bb12887f53141f05f4a8d10448390f365b10da7d50",
-      "created_at": "2026-12-02T14:03:22.509Z"
+      "content_hash": "01a8554bafd0ad98e9014307ead1b7fdee7a1cb95004dd51b193de55d8006af3",
+      "created_at": "2026-12-02T18:52:32.316Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -54518,6 +54520,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-02T17:37:30.583Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: microsoft/SkillOpt Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-microsoft-skillopt-research-knowledge-intelligence-microsoft-skillopt-core-invar.md",
+      "repository": "microsoft/SkillOpt",
+      "content_hash": "975fe8278688ac00e293f686cfd157f5b5a807aca5da049f8eaab762774694d8",
+      "created_at": "2026-12-02T18:52:14.743Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-skillopt-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: microsoft-skillopt-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-microsoft-skillopt-learnings-research-knowledge-intelligence-microsoft-skillopt-.md",
+      "repository": "microsoft-skillopt-learnings",
+      "content_hash": "50e56a389ba7d510dcdbd0c7d5e980c7108287c53948b5a351689c3d30e7c8be",
+      "created_at": "2026-12-02T18:52:31.306Z"
     }
   }
 }
