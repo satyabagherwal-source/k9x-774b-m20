@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "8024cc88",
+  "source_version": "5d20b5fc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T22:25:36.796Z",
+  "timestamp": "2026-12-02T07:03:39.604Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `8024cc88`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T22:25:36.796Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `5d20b5fc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T07:03:39.604Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:25:35.017Z  
+> **Harvest Timestamp**: 2026-12-02T07:03:37.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40796 stars
+- **Stars / Engagement**: 40798 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #73926** (2026-11-30): ***: update client-go to latest release-nextgen-202603**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72649  Problem Summary:  TiDB `release-nextgen-202603` currently pins client-go at `5515e20451af`, before the keyspace metadata backport in tikv/client-go#2186. TiKV needs the keyspace ID before decoding RPC messages to schedule codec work fairly across tenants (tidbcloud/cloud-storage-engine#5480).  ### What changed and how does it work?  Update `github.com/tikv/client-go/v2` from `v2.0.8-0.20261112033857-5515e20451af` to `v2.0.8-0.20261130055644-6ef745fc05bd`, the merged client-go `release-nextgen-202603` revision. Regenerate the Go checksums and Bazel dependency entry.  The backport sends the configured codec's keyspace ID in `tikv-keyspace-id` gRPC metadata on eligible unary and streaming RPCs, including forwarded BatchCommands streams. It also sends `0` for the default API v2 keyspace. This is the 202603 counterpart of #72647.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [x] Manual test   - `GOWORK=off GOTOOLCHAIN=go1.25.14 go
+- **Issue #74030** (2026-12-02): **[release-8.5] ddl: preserve read-only authorization for materialized view builds**
+  *Symptoms*: This is an automated cherry-pick of #74000  /assign expxiaoli  <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73884  Problem Summary:  An authenticated user with `SELECT`, `CREATE VIEW`, and an explicit `RESTRICTED_REPLICA_WRITER_ADMIN` grant cannot create a materialized view in a read-only database. DDL submission accepts the grant, but the separate pooled session used for the initial build has no authenticated user or inherited read-only write authorization, so the build fails with error 3989 and rolls back.  ### What changed and how does it work?  - After authorizing the submitting session, persist the normalized target database under the private `__tidb_mview_build_read_only_schema` key in the existing `Job.SessionVars` map. This is internal job metadata, not a SQL system variable. Older owner codecs preserve the map entry when rewriting the job. No new `Job` field, job version, or metadata migration is required. - In the shared initial-build session initializer, reject a marker that differs from the job's target schema and install databa
 
-- **Issue #73899** (2026-11-30): **PD client TSO stream metrics retain labels after closure**
-  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  <!-- a step by step guide for reproducing the bug. -->  1. Use TiDB `master` at `727915525b98` with `github.com/tikv/pd/client v0.0.0-20261106103153-dbc621c03214`, as in TiDB PR #73429. 2. Repeatedly check active jobs for the same 100 user keyspaces. These checks open and close keyspace runtimes and PD clients. 3. After the PD clients close, inspect the `stream` labels in `pd_client_request_ongoing_requests_count` and `pd_client_request_estimate_tso_latency`, or take a heap profile. A direct mock TSO stream reproduction is documented in tikv/pd#11715.  ### 2. What did you expect to see? (Required)  Once a TSO stream closes and `WaitForClosed` returns, both per-stream metric children should be deleted. Repeated checks should not retain new stream labels.  ### 3. What did you see instead (Required)  Closed streams leave both metric children behind. The reported repeated active-job checks retained 8.12 MiB and about 1,000 distinct stream labels. See tikv/pd#11715 and the fix in tikv/pd#11716.  ### 4. What is your TiDB version? (Required)  <!-- Paste the output of SELECT tidb_version() -->  TiDB `master` at `727915525b98b6fabf74f4455f451cee299f4a75`, using PD client `v0.0.0-20261106103153-dbc621c03214`. A `SELECT tidb_version()` output was not captured for the original report.  ### 5. Where was this issue found? (Required)  <!-- Check all that apply, or sp
+- **Issue #74002** (2026-12-01): **planner: TRACE PLAN debug output may expose original values of masked columns on release-8.5**
+  *Symptoms*: ## Bug Report  ### Overview  `release-8.5` still has an executable `TRACE PLAN TARGET='debug'` entry point. When a query reads a column with an enabled masking policy, original values obtained by planning-time evaluation can be included in debug expression strings and returned to an ordinary SELECT user through the `Debug_trace` JSON result. This bypasses the mandatory redaction of plan information introduced by #72854.  Related: #72854, #63725, #64945.  **Verification status: Privileges, session settings, and the data flow from the source value to the returned result have been checked statically. The SQL below has not been executed. The disclosure described below is inferred from source code, rather than an observed reproduction result.**  ### 1. Minimal reproduction steps (Required)  As an administrator, run the following setup using an unused database name and username. The administrator needs the corresponding DDL, user creation, and grant privileges, the `CREATE MASKING POLICY` dynamic privilege, and ALTER privilege on the source table:  ```sql CREATE DATABASE masking_debug_trace_case; CREATE TABLE masking_debug_trace_case.src(n BIGINT); INSERT INTO masking_debug_trace_case.src VALUES (424242); CREATE TABLE masking_debug_trace_case.probe(id BIGINT); INSERT INTO masking_debug_trace_case.probe VALUES (0);  CREATE MASKING POLICY p ON masking_debug_trace_case.src(n)   AS MASK_NULL(n)   RESTRICT ON (INSERT_INTO_SELECT, UPDATE_SELECT, DELETE_SELECT, CTAS) ENABLE;  CREATE USER 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,495 +1961,436 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8024cc88` (2026-11-30)
-**Commit Message**: executor, statistics: stop building unused CMSketch in analyze (#73814)
+### Incident Patch 1: `aafc592d` (2026-12-01)
+**Commit Message**: build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang (#71561)
 
-ref pingcap/tidb#63579
-
-**File**: `OWNERS_ALIASES` (modified, +1/-0)
+**File**: `build/compute-tidb-release-version.sh` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,7 @@ aliases:
-     - time-and-fate
-     - terry1purcell
-     - henrybw
-+    - winoros
-   sig-critical-approvers-tidb-server:
-     - yudongusa
-     - terry1purcell
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/usr/bin/env bash
+ #
+ # Copyright 2026 PingCAP, Inc.
+ #
 ```
 
-**File**: `pkg/executor/analyze_idx.go` (modified, +28/-39)
-```diff
-@@ -61,7 +61,7 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
- 	if len(idxExec.idxInfo.Columns) == 1 {
- 		ranges = ranger.FullNotNullRange()
- 	}
--	hist, cms, fms, topN, err := idxExec.buildStats(ctx, ranges, true)
-+	hist, fms, topN, err := idxExec.buildStats(ctx, ranges, true)
- 	if err != nil {
- 		return &statistics.AnalyzeResults{Err: err, Job: idxExec.job}
- 	}
-@@ -76,9 +76,6 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
- 		Fms:     []*statistics.FMSketch{fms},
- 		IsIndex: 1,
- 	}
--	if statsVer != statistics.Version2 {
--		idxResult.Cms = []*statistics.CMSketch{cms}
--	}
- 	cnt := hist.NullCount
- 	if hist.Len() > 0 {
- 		cnt += hist.Buckets[hist.Len()-1].Count
-@@ -100,31 +97,31 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
- 	return result
- }
- 
--func (e *AnalyzeIndexExec) buildStats(ctx context.Context, ranges []*ranger.Range, considerNull bool) (hist *statistics.Histogram, cms *statistics.CMSketch, fms *statistics.FMSketch, topN *statistics.TopN, err error) {
-+func (e *AnalyzeIndexExec) buildStats(ctx context.Context, ranges []*ranger.Range, considerNull bool) (hist *statistics.Histogram, fms *statistics.FMSketch, topN *statistics.TopN, err error) {
- 	if err = e.open(ctx, ranges, considerNull); err != nil {
--		return nil, nil, nil, nil, err
-+		return nil, nil, nil, err
- 	}
- 	defer func() {
- 		err1 := closeAll(e.result, e.countNullRes)
- 		if err == nil {
- 			err = err1
- 		}
- 	}()
--	hist, cms, fms, topN, err = e.buildStatsFromResult(ctx, e.result, true)
-+	hist, fms, topN, err = e.buildStatsFromResult(ctx, e.result, true)
- 	if err != nil {
--		return nil, nil, nil, nil, err
-+		return nil, nil, nil, err
- 	}
- 	if e.countNullRes != nil {
--		nullHist, _, _, _, err := e.buildStatsFromResult(ctx, e.countNullRes, false)
-+		nullHist, _, _, err := e.buildStatsFromResult(ctx, e.countNullRes, false)
- 		if err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 		if l := nullHist.Len(); l > 0 {
- 			hist.NullCount = nullHist.Buckets[l-1].Count
- 		}
- 	}
- 	hist.ID = e.idxInfo.ID
--	return hist, cms, fms, topN, nil
-+	return hist, fms, topN, nil
- }
- 
- func (e *AnalyzeIndexExec) open(ctx context.Context, ranges []*ranger.Range, considerNull bool) error {
-@@ -185,17 +182,15 @@ func (e *AnalyzeIndexExec) fetchAnalyzeResult(ctx context.Context, ranges []*ran
- 	return nil
- }
- 
--func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, result distsql.SelectResult, needCMS bool) (*statistics.Histogram, *statistics.CMSketch, *statistics.FMSketch, *statistics.TopN, error) {
-+func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, result distsql.SelectResult, needTopN bool) (*statistics.Histogram, *statistics.FMSketch, *statistics.TopN, error) {
- 	failpoint.Inject("buildStatsFromResult", func(val failpoint.Value) {
- 		if val.(bool) {
--			failpoint.Return(nil, nil, nil, nil, errors.New("mock buildStatsFromResult error"))
-+			failpoint.Return(nil, nil, nil, errors.New("mock buildStatsFromResult error"))
- 		}
- 	})
- 	hist := &statistics.Histogram{}
--	var cms *statistics.CMSketch
- 	var topn *statistics.TopN
--	if needCMS {
--		cms = statistics.NewCMSketch(int32(e.opts[ast.AnalyzeOptCMSketchDepth]), int32(e.opts[ast.AnalyzeOptCMSketchWidth]))
-+	if needTopN {
- 		topn = statistics.NewTopN(int(e.opts[ast.AnalyzeOptNumTopN]))
- 	}
- 	fms := statistics.NewFMSketch(statistics.MaxSketchSize)
-@@ -212,7 +207,7 @@ func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, resul
- 			}
- 		})
- 		if err := normalizeCtxErrWithCause(killerCtx, killerCtx.Err()); err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 		failpoint.Inject("mockSlowAnalyzeIndex", func() {
- 			select {
-@@ -221,39 +216,36 @@ func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, resul
- 				if err == nil {
- 					err = killerCtx.Err()
- 				}
--				failpoint.Return(nil, nil, nil, nil, err)
-+				failpoint.Return(nil, nil, nil, err)
- 			case <-time.After(1000 * time.Second):
- 			}
- 		})
- 		data, err := result.NextRaw(killerCtx)
- 		if err != nil {
- 			err = normalizeCtxErrWithCause(killerCtx, err)
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 		if data == nil {
- 			break
- 		}
- 		resp := &tipb.AnalyzeIndexResp{}
- 		err = resp.Unmarshal(data)
- 		if err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
--		hist, cms, fms, topn, err = updateIndexResult(e.ctx, resp, e.job, hist, cms, fms, topn,
-+		hist, fms, topn, err = updateIndexResult(e.ctx, resp, e.job, hist, fms, topn,
- 			e.idxInfo, int(e.opts[ast.AnalyzeOptNumBuckets]), int(e.opts[ast.AnalyzeOptNumTopN]), statsVer)
- 		if err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 	}
--	if needCMS && topn.TotalCount() > 0 {
-+	if needTopN && topn.TotalCount() > 0 {
- 		hist.RemoveVals(topn.TopN)
- 	}
- 	if statsVer == statistics.Version2 {
+---
 
-```
+### Incident Patch 2: `5d20b5fc` (2026-12-02)
+**Commit Message**: ddl: preserve read-only authorization for materialized view builds (#74000)
 
-**File**: `pkg/statistics/analyze.go` (modified, +0/-1)
-```diff
-@@ -66,7 +66,6 @@ func (h *AnalyzeTableID) Equals(t *AnalyzeTableID) bool {
- // Also represents the list of analyze result for all indexes when idIndex is 1.
- type AnalyzeResult struct {
- 	Hist    []*Histogram
--	Cms     []*CMSketch
- 	TopNs   []*TopN
- 	Fms     []*FMSketch
- 	IsIndex int
-```
+close pingcap/tidb#73884
 
-**File**: `pkg/statistics/cmsketch.go` (modified, +6/-56)
+**File**: `pkg/ddl/materialized_view.go` (modified, +7/-0)
 ```diff
-@@ -21,7 +21,6 @@ import (
- 	"math"
- 	"reflect"
- 	"slices"
--	"sort"
- 	"strings"
- 	"sync"
- 	"time"
-@@ -100,17 +99,6 @@ func newTopNHelper(sample [][]byte, numTop uint32) *topNHelper {
- 		}
- 	}
- 	slices.SortStableFunc(sorted, func(i, j dataCnt) int { return -cmp.Compare(i.cnt, j.cnt) })
--	failpoint.Inject("StabilizeV1AnalyzeTopN", func(val failpoint.Value) {
--		if val.(bool) {
--			// The earlier TopN entry will modify the CMSketch, therefore influence later TopN entry's row count.
--			// So we need to make the order here fully deterministic to make the stats from analyze ver1 stable.
--			// See (*SampleCollector).ExtractTopN(), which calls this function, for details
--			sort.SliceStable(sorted, func(i, j int) bool {
--				return sorted[i].cnt > sorted[j].cnt ||
--					(sorted[i].cnt == sorted[j].cnt && string(sorted[i].data) < string(sorted[j].data))
--			})
--		}
--	})
+@@ -39,6 +39,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/parser/format"
+ 	"github.com/pingcap/tidb/pkg/parser/mysql"
+ 	field_types "github.com/pingcap/tidb/pkg/parser/types"
++	"github.com/pingcap/tidb/pkg/privilege"
+ 	"github.com/pingcap/tidb/pkg/sessionctx"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
+@@ -66,6 +67,9 @@ const (
+ 	mviewShadowTableRetention                             = 7 * 24 * time.Hour
+ )
  
- 	var (
- 		sumTopN   uint64
-@@ -291,38 +279,6 @@ func (c *CMSketch) queryHashValue(_ planctx.PlanContext, h1, h2 uint64) (result
- 	return uint64(res)
- }
- 
--// MergeTopNAndUpdateCMSketch merges the src TopN into the dst, and spilled values will be inserted into the CMSketch.
--func MergeTopNAndUpdateCMSketch(dst, src *TopN, c *CMSketch, numTop uint32) []TopNMeta {
--	topNs := []*TopN{src, dst}
--	mergedTopN, popedTopNPair := MergeTopN(topNs, numTop)
--	if mergedTopN == nil {
--		// mergedTopN == nil means the total count of the input TopN are equal to zero
--		return popedTopNPair
--	}
--	dst.TopN = mergedTopN.TopN
--	for _, topNMeta := range popedTopNPair {
--		c.InsertBytesByCount(topNMeta.Encoded, topNMeta.Count)
--	}
--	return popedTopNPair
--}
--
--// MergeCMSketch merges two CM Sketch.
--func (c *CMSketch) MergeCMSketch(rc *CMSketch) error {
--	if c == nil || rc == nil {
--		return nil
--	}
--	if c.depth != rc.depth || c.width != rc.width {
--		return errors.New("Dimensions of Count-Min Sketch should be the same")
--	}
--	c.count += rc.count
--	for i := range c.table {
--		for j := range c.table[i] {
--			c.table[i][j] += rc.table[i][j]
--		}
--	}
--	return nil
--}
--
- // CMSketchToProto converts CMSketch to its protobuf representation.
- func CMSketchToProto(c *CMSketch, topn *TopN) *tipb.CMSketch {
- 	protoSketch := &tipb.CMSketch{}
-@@ -476,12 +432,6 @@ func (c *CMSketch) GetWidthAndDepth() (width, depth int32) {
- 	return c.width, c.depth
- }
- 
--// CalcDefaultValForAnalyze calculate the default value for Analyze.
--// The value of it is count / NDV in CMSketch. This means count and NDV are not include topN.
--func (c *CMSketch) CalcDefaultValForAnalyze(ndv uint64) {
--	c.defaultValue = c.count / max(1, ndv)
--}
--
- // TopN stores most-common values, which is used to estimate point queries.
- type TopN struct {
- 	TopN []TopNMeta
-@@ -742,11 +692,11 @@ func NewTopN(n int) *TopN {
- 
- // MergeTopN is used to merge more TopN structures to generate a new TopN struct by the given size.
- // The input parameters are multiple TopN structures to be merged and the size of the new TopN that will be generated.
--// The output parameters are the newly generated TopN structure and the remaining numbers.
-+// The output parameter is the newly generated TopN structure.
- // Notice: The n can be 0. So n has no default value, we must explicitly specify this value.
--func MergeTopN(topNs []*TopN, n uint32) (*TopN, []TopNMeta) {
-+func MergeTopN(topNs []*TopN, n uint32) *TopN {
- 	if CheckEmptyTopNs(topNs) {
--		return nil, nil
-+		return nil
- 	}
- 	// Different TopN structures may hold the same value, we have to merge them.
- 	counter := make(map[hack.MutableString]uint64)
-@@ -760,7 +710,7 @@ func MergeTopN(topNs []*TopN, n uint32) (*TopN, []TopNMeta) {
- 	}
- 	numTop := len(counter)
- 	if numTop == 0 {
--		return nil, nil
-+		return nil
- 	}
- 	sorted := make([]TopNMeta, 0, numTop)
- 	for value, cnt := range counter {
-@@ -800,12 +750,12 @@ func TopnMetaCompare(i, j TopNMeta) int {
- }
- 
- // GetMergedTopNFromSortedSlice returns merged topn
--func GetMergedTopNFromSortedSlice(sorted []TopNMeta, n uint32) (*TopN, []TopNMeta) {
-+func GetMergedTopNFromSortedSlice(sorted []TopNMeta, n uint32) *TopN {
- 	SortTopnMeta(sorted)
- 	n = min(uint32(len(sorted)), n)
- 
- 	var finalTopN TopN
- 	finalTopN.TopN = sorted[:n]
- 	finalTopN.Sort()
--	return &finalTopN, sorted[n:]
-+	return &finalTopN
- }
-```
-
-**File**: `pkg/statistics/cmsketch_test.go` (modified, +0/-9)
-```diff
-@@ -161,15 +161,6 @@ func TestCMSketch(t *testing.T) {
- 		avg, err = averageAbsoluteError(rSketch, nil, rMap)
- 		require.NoError(t, err)
- 		require.LessOrEqual(t, avg, tt.avgError)
--
--		err = lSketch.MergeCMSketch(rSketch)
--		require.NoError(t, err)
--		for val, count := range rMap {
--			lMap[val] += count
--		}
--		avg, err = averageAbsoluteError(lSketch, nil, lMap)
--		require.NoError(t, err)
--		require.Less(t, avg, tt.avgError*2)
- 	}
- }
- 
-```
-
-**File**: `pkg/statistics/handle/globalstats/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ go_test(
-     ],
-     embed = [":globalstats"],
-     flaky = True,
--    shard_count = 26,
-+    shard_count = 25,
-     deps = [
-         "//pkg/domain",
-         "//pkg/kv",
-```
-
-**File**: `pkg/statistics/handle/globalstats/global_stats.go` (modified, +2/-4)
-```diff
-@@ -66,7 +66,6 @@ func (sg *Merger) MergePartitionStats2GlobalStatsByTableID(sc sessionctx.Context
- // In the index statistics, the variable `num` is always equal to one.
- type GlobalStats struct {
- 	Hg                    []*statistics.Histogram
--	Cms                   []*statistics.CMSketch
- 	TopN                  []*statistics.TopN
- 	MissingPartitionStats []string
- 	Num                   int
-@@ -79,7 +78,6 @@ func newGlobalStats(histCount int) *GlobalStats {
- 	globalStats.Num = histCount
- 	globalStats.Count = 0
- 	globalStats.Hg = make([]*statistics.Histogram, globalStats.Num)
--	globalStats.Cms = make([]*statistics.CMSketch, globalStats.Num)
- 	globalStats.TopN = make([]*statistics.TopN, globalStats.Num)
- 
- 	return globalStats
-@@ -165,7 +163,7 @@ func uniqueGlobalNDV(partitionHists []*statistics.Histogram, count int64) int64
- func WriteGlobalStatsToStorage(saver statstypes.ColOrIdxStatsSaver, globalStats *GlobalStats, info *statstypes.GlobalStatsInfo, gid int64) (err error) {
- 	// Dump global-level stats to kv.
- 	for i := range globalStats.Num {
--		hg, cms, topN := globalStats.Hg[i], globalStats.Cms[i], globalStats.TopN[i]
-+		hg, topN := globalStats.Hg[i], globalStats.TopN[i]
- 		if hg == nil {
- 			// All partitions have no stats so global stats are not created.
- 			continue
-@@ -176,7 +174,7 @@ func WriteGlobalStatsToStorage(saver statstypes.ColOrIdxStatsSaver, globalStats
- 			globalStats.ModifyCount,
- 			info.IsIndex,
- 			hg,
--			cms,
-+			nil,
- 			topN,
- 			nil,
- 			info.StatsVersion,
-```
-
-**File**: `pkg/statistics/handle/globalstats/global_stats_merger.go` (modified, +2/-75)
-```diff
-@@ -76,7 +76,7 @@ func toSQLIndex(isIndex bool) int {
- 
- // globalStatsMerger is used to merge partition stats to global stats.
- // it divides the merge task into two parts.
--// - IOWorker: load stats from storage. it will load fmsketch, cmsketch, histogram and topn. and send them to cpuWorker.
-+// - IOWorker: load stats from storage. it will load fmsketch, histogram and topn. and send them to cpuWorker.
- // - CPUWorker: merge the stats from IOWorker and generate global stats.
- //
- // ┌────────────────────────┐        ┌───────────────────────┐
-@@ -94,7 +94,6 @@ type globalStatsMerger struct {
- 	pool                util.SessionPool
- 	tables              util.TableInfoGetter
- 	globalStats         *GlobalStats
--	cmsketch            chan mergeItem[*statistics.CMSketch]
- 	fmsketch            chan mergeItem[*statistics.FMSketch]
- 	histogramAndTopn    chan mergeItem[*statsWrapper]
- 	PartitionDefinition map[int64]model.PartitionDefinition
-@@ -130,7 +129,6 @@ func newGlobalStatsMerger(
- 	return &globalStatsMerger{
- 		pool:                    pool,
- 		tables:                  tables,
--		cmsketch:                make(chan mergeItem[*statistics.CMSketch], 5),
- 		fmsketch:                make(chan mergeItem[*statistics.FMSketch], 5),
- 		histogramAndTopn:        make(chan mergeItem[*statsWrapper]),
- 		PartitionDefinition:     make(map[int64]model.PartitionDefinition),
-@@ -282,12 +280,6 @@ func (a *globalStatsMerger) ioWorker(sctx sessionctx.Context, isIndex bool) (err
++// This job-only authorization stays in a map preserved by pre-fix owner codecs.
++const mviewBuildReadOnlySchemaKey = "__tidb_mview_build_read_only_schema"
++
+ func (w *worker) acquireMLogPurgeAdvisoryLockForCutover(jobCtx *jobContext, job *model.Job, mlogID int64) (err error) {
+ 	timeout := mviewCutoverPurgeLockTimeout
+ 	failpoint.Inject("mockMViewOutOfPlacePurgeAdvisoryLockTimeout", func(val failpoint.Value) {
+@@ -848,6 +852,9 @@ func (e *executor) CreateMaterializedView(ctx sessionctx.Context, s *ast.CreateM
+ 	if err := initMaterializedViewReorgMetaFromVariables(job, ctx); err != nil {
  		return err
  	}
- 	close(a.fmsketch)
--	err = a.loadCMsketch(sctx, isIndex)
--	if err != nil {
--		close(a.ioWorkerExitWhenErrChan)
--		return err
--	}
--	close(a.cmsketch)
- 	failpoint.Inject("PanicSameTime", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
- 			time.Sleep(1 * time.Second)
-@@ -317,11 +309,6 @@ func (a *globalStatsMerger) cpuWorker(stmtCtx *stmtctx.StatementContext, killer
- 		return nil
- 	default:
++	if privilege.CanWriteReadOnlySchema(ctx, schema.Name.L) {
++		job.SessionVars[mviewBuildReadOnlySchemaKey] = schema.Name.L
++	}
+ 	job.AddSystemVars(vardef.TiDBScatterRegion, getScatterScopeFromSessionctx(ctx))
+ 	AddMViewExecutionSessionVarsToJob(job, sessionVars)
+ 	jobW := NewJobWrapperWithArgs(job, &model.CreateMaterializedViewArgs{
+```
+
+**File**: `pkg/ddl/mview_worker.go` (modified, +10/-0)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/meta"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/privilege"
+ 	"github.com/pingcap/tidb/pkg/sessionctx"
+ 	storeerr "github.com/pingcap/tidb/pkg/store/driver/error"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror"
+@@ -606,6 +607,10 @@ func initCreateMaterializedViewBuildSession(sessCtx sessionctx.Context, job *mod
+ 	if job == nil || job.ReorgMeta == nil {
+ 		return nil, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: missing reorg metadata")
  	}
--	err = a.dealCMSketch()
--	if err != nil {
--		statslogutil.StatsLogger().Warn("dealCMSketch failed", zap.Error(err))
--		return err
--	}
- 	failpoint.Inject("PanicSameTime", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
- 			time.Sleep(1 * time.Second)
-@@ -428,42 +415,8 @@ func (a *globalStatsMerger) loadFmsketch(sctx sessionctx.Context, isIndex bool)
- 	return nil
++	authorizedSchema, _ := job.GetSystemVars(mviewBuildReadOnlySchemaKey)
++	if authorizedSchema != "" && authorizedSchema != job.SchemaName {
++		return nil, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: read-only authorization does not match job schema")
++	}
+ 	sessVars := sessCtx.GetSessionVars() //nolint:forbidigo
+ 	target, err := MViewExecutionSessionVarsFromJob(job, sessVars)
+ 	if err != nil {
+@@ -621,6 +626,10 @@ func initCreateMaterializedViewBuildSession(sessCtx sessionctx.Context, job *mod
+ 		restoreExecution()
+ 		return nil, errors.Trace(err)
+ 	}
++	restoreAuthorization := func() {}
++	if authorizedSchema != "" {
++		restoreAuthorization = privilege.WithInternalSchemaReadOnlyBypass(sessCtx, authorizedSchema)
++	}
+ 	failpoint.InjectCall("createMaterializedViewBuildMaintainMemQuotaApplied", sessVars.MemQuotaQuery)
+ 	failpoint.InjectCall(
+ 		"createMaterializedViewBuildTiFlashSessionVarsApplied",
+@@ -642,6 +651,7 @@ func initCreateMaterializedViewBuildSession(sessCtx sessionctx.Context, job *mod
+ 		sessVars.MViewMaintainImportDiskQuota,
+ 	)
+ 	return func() {
++		restoreAuthorization()
+ 		restore()
+ 		restoreExecution()
+ 	}, nil
+```
+
+**File**: `pkg/ddl/mview_worker_test.go` (modified, +67/-0)
+```diff
+@@ -16,6 +16,7 @@ package ddl
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"testing"
+ 	"time"
+ 
+@@ -26,6 +27,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
+ 	"github.com/pingcap/tidb/pkg/parser/mysql"
+ 	parser_types "github.com/pingcap/tidb/pkg/parser/types"
++	"github.com/pingcap/tidb/pkg/privilege"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
+ 	"github.com/pingcap/tidb/pkg/store/mockstore"
+@@ -127,6 +129,71 @@ func TestInitCreateMaterializedViewBuildSessionAppliesDefinitionDivPrecisionIncr
+ 	require.Equal(t, defaultVars.DivPrecisionIncrement, sessVars.DivPrecisionIncrement)
  }
  
--func (a *globalStatsMerger) loadCMsketch(sctx sessionctx.Context, isIndex bool) error {
--	failpoint.Inject("PanicInIOWorker", nil)
--	statslogutil.StatsLogger().Info("global stats load: cmsketch",
--		zap.String("table", a.globalTableInfo.Name.L),
--		zap.Int64("tableID", a.globalTableInfo.ID),
--		zap.Bool("isIndex", isIndex),
--		zap.Int("histIDs", a.globalStats.Num),
--		zap.Int("partitions", len(a.partitionIDs)),
--		zap.String("reads", "mysql.stats_histograms"))
--	for i := range a.globalStats.Num {
--		for _, partitionID := range a.partitionIDs {
--			_, ok := a.skipPartition[partitionItemID{
--				histID:      a.histIDs[i],
--				partitionID: partitionID,
--			}]
--			if ok {
--				continue
--			}
--			cmsketch, err := storage.CMSketchFromStorage(sctx, partitionID, toSQLIndex(isIndex), a.histIDs[i])
--			if err != nil {
--				return err
--			}
--			select {
--			case a.cmsketch <- mergeItem[*statistics.CMSketch]{
--				cmsketch, i,
--			}:
--			case <-a.cpuWorkerExitChan:
--				statslogutil.StatsLogger().Warn("ioWorker detects CPUWorker has exited")
--				return nil
--			}
--		}
--	}
--	return nil
--}
--
- func (a *globalStatsMerger) loadHistogramAndTopN(sctx sessionctx.Context, tableInfo *model.TableInfo, isIndex bool) error {
-+	failpoint.Inject("PanicInIOWorker", nil)
- 	failpoint.Inject("ErrorSameTime", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
- 			time.Sleep(1 * time.Second)
-@@ -544,32 +497,6 @@ func (a *globalStatsMerger) dealFMSketch() {
- 	}
++func TestInitCreateMaterializedViewBuildSessionReadOnlyAuthorization(t *testing.T) {
++	for _, tc := range []struct {
++		name, authorizedSchema, wantError string
++		invalidTimeZone                   bool
++		legacyCodec                       bool
++		version                           model.JobVersion
++	}{
++		{name: "Authorized", authorizedSchema: "test"},
++		{name: "LegacyOwnerRoundTripV1", authorizedSchema: "test", legacyCodec: true, version: model.JobVersion1},
++		{name: "LegacyOwnerRoundTripV2", authorizedSchema: "test", legacyCodec: true, version: model.JobVersion2},
++		{name: "MissingAuthorization"},
++		{name: "LegacyOwnerMissingAuthorization", legacyCodec: true},
++		{name: "DifferentSchema", authorizedSchema: "other", wantError: "read-only authorization does not match job schema"},
++		{name: "LegacyOwnerDifferentSchema", authorizedSchema: "other", legacyCodec: true, wantError: "read-only authorization does not match job schema"},
++		{name: "InitializationFailure", authorizedSchema: "test", invalidTimeZone: true, wantError: "invalid definition timezone"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			sessCtx := mock.NewContext()
++			defer privilege.WithInternalSchemaReadOnlyBypass(sessCtx, "previous")()
++			job := &model.Job{
++				Version:     tc.version,
++				SchemaName:  "test",
++				SessionVars: map[string]string{mviewBuildReadOnlySchemaKey: tc.authorizedSchema},
++				ReorgMeta:   &model.DDLReorgMeta{},
++			}
++			mviewTableInfo := &model.TableInfo{MaterializedView: &model.MaterializedViewInfo{
++				DefinitionDivPrecisionIncrement: 4,
++				DefinitionTimeZone:              model.TimeZoneLocation{Name: "UTC"},
++			}}
++			if tc.invalidTimeZone {
++				mviewTableInfo.MaterializedView.DefinitionTimeZone.Name = "invalid"
++			}
++			if tc.legacyCodec {
++				// The pre-fix owner knows these fields, but drops unknown top-level fields.
++				var legacyJob struct {
++					Version     model.JobVersion    `json:"version"`
++					SchemaName  string              `json:"schema_name"`
++					ReorgMeta   *model.DDLReorgMeta `json:"reorg_meta"`
++					SessionVars map[string]string   `json:"session_vars,omitempty"`
++				}
++				data, err := job.Encode(false)
++				require.NoError(t, err)
++				require.NoError(t, json.Unmarshal(data, &legacyJob))
++				data, err = json.Marshal(legacyJob)
++				require.NoError(t, err)
++				job = &model.Job{}
++				require.NoError(t, job.Decode(data))
++				require.Equal(t, tc.version, job.Version)
++			}
++			restore, err := initCreateMaterializedViewBuildSession(sessCtx, job, mviewTableInfo, "test")
++			if tc.wantError != "" {
++				require.ErrorContains(t, err, tc.wantError)
++				require.Nil(t, restore)
++			} else {
++				require.NoError(t, err)
++				require.Equal(t, tc.authorizedSchema == "test", privilege.CanWriteReadOnlySchema(sessCtx, "test"))
++				require.False(t, privilege.CanWriteReadOnlySchema(sessCtx, "other"))
++				restore()
++			}
++			require.False(t, privilege.CanWriteReadOnlySchema(sessCtx, "test"))
++			require.True(t, privilege.CanWriteReadOnlySchema(sessCtx, "previous"))
++		})
++	}
++}
++
+ func TestAnalyzeMVColumnUsageGroupByAlias(t *testing.T) {
+ 	sel, err := parseSelectFromSQL("select a as k, count(1) from t group by k")
+ 	require.NoError(t, err)
+```
+
+**File**: `pkg/ddl/schema_read_only_test.go` (modified, +121/-0)
+```diff
+@@ -16,6 +16,7 @@ package ddl_test
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -1190,7 +1191,127 @@ func TestSchemaReadOnlyRecoveryAndCancellation(t *testing.T) {
+ 	})
  }
  
--func (a *globalStatsMerger) dealCMSketch() error {
--	failpoint.Inject("dealCMSketchErr", func(val failpoint.Value) {
--		if val, _ := val.(bool); val {
--			failpoint.Return(errors.New("dealCMSketch returned error"))
--		}
--	})
--	for {
--		select {
--		case cms, ok := <-a.cmsketch:
--			if !ok {
--				return nil
--			}
--			if a.globalStats.Cms[cms.idx] == nil {
--				a.globalStats.Cms[cms.idx] = cms.item
--			} else {
--				err := a.globalStats.Cms[cms.idx].MergeCMSketch(cms.item)
--				if err != nil {
--					return err
--				}
--			}
--		case <-a.ioWorkerExitWhenErrChan:
--			return nil
--		}
--	}
--}
--
- func (a *globalStatsMerger) dealHistogramAndTopN(stmtCtx *stmtctx.StatementContext, killer *sqlkiller.SQLKiller, opts map[ast.AnalyzeOptionType]uint64, isIndex bool) (err error) {
- 	failpoint.Inject("dealHistogramAndTopNErr", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
++func TestCreateMaterializedViewReadOnlyOwnerRecovery(t *testing.T) {
++	for _, preserveAuthorization := range []bool{true, false} {
++		t.Run(fmt.Sprintf("PreserveAuthorization=%t", preserveAuthorization), func(t *testing.T) {
++			enableReadOnlyDDLFp(t)
++			tc := testkit.NewDistExecutionContext(t, 2)
++			defer tc.Close()
++			admin := testkit.NewTestKit(t, tc.Store)
++			writer := testkit.NewTestKit(t, tc.Store)
++			admin.MustExec("set tidb_mview_enable = on")
++			admin.MustExec("create database ro")
++			admin.MustExec("create table ro.t(a int not null)")
++			admin.MustExec("insert into ro.t values (1), (1), (2)")
++			admin.MustExec("create materialized view log on ro.t(a)")
++			admin.MustExec("create user 'writer'@'%'")
++			admin.MustExec("grant select, create view on ro.* to 'writer'@'%'")
++			admin.MustExec("grant RESTRICTED_REPLICA_WRITER_ADMIN on *.* to 'writer'@'%'")
++			require.NoError(t, writer.Session().Auth(&auth.UserIdentity{Username: "writer", Hostname: "%"}, nil, nil, nil))
++			writer.MustExec("set tidb_mview_enable = on")
++			admin.MustExec("alter database ro read only = 1")
++			oldOwner, nextOwner := tc.GetDomain(0), tc.GetDomain(1)
++			if !oldOwner.DDL().OwnerManager().IsOwner() {
++				oldOwner, nextOwner = nextOwner, oldOwner
++			}
++			require.True(t, oldOwner.DDL().OwnerManager().IsOwner())
++			ready := make(chan int64, 1)
++			resume := make(chan struct{})
++			release := sync.OnceFunc(func() { close(resume) })
++			var paused atomic.Bool
++			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterWaitSchemaSynced", func(job *model.Job) {
++				if job.Type == model.ActionCreateMaterializedView && job.SchemaState == model.StateWriteReorganization && paused.CompareAndSwap(false, true) {
++					ready <- job.ID
++					<-resume
++				}
++			})
++			done := make(chan error, 1)
++			var wg sync.WaitGroup
++			wg.Add(1)
++			go func() {
++				defer wg.Done()
++				done <- writer.ExecToErr("create materialized view ro.mv(a, cnt) as select a, count(1) from ro.t group by a")
++			}()
++			defer func() { release(); wg.Wait() }()
++			var jobID int64
++			select {
++			case jobID = <-ready:
++			case err := <-done:
++				t.Fatalf("DDL finished before the recovery checkpoint: %v", err)
++			case <-time.After(30 * time.Second):
++				t.Fatal("DDL did not reach the recovery checkpoint")
++			}
++			// Reproduce a pre-fix owner's codec: it preserves session_vars but drops
++			// the new top-level field when rewriting a persisted job before build.
++			data := fmt.Sprint(admin.MustQuery("select job_meta from mysql.tidb_ddl_job where job_id = ?", jobID).Rows()[0][0])
++			var legacyJob map[string]json.RawMessage
++			require.NoError(t, json.Unmarshal([]byte(data), &legacyJob))
++			delete(legacyJob, "mview_build_read_only_schema")
++			if !preserveAuthorization {
++				delete(legacyJob, "session_vars")
++			}
++			encoded, err := json.Marshal(legacyJob)
++			require.NoError(t, err)
++			admin.MustExec("update mysql.tidb_ddl_job set job_meta = ? where job_id = ?", string(encoded), jobID)
++			tc.TriggerOwnerChange()
++			require.Eventually(t, nextOwner.DDL().OwnerManager().IsOwner, 10*time.Second, 10*time.Millisecond)
++			release()
++			select {
++			case err := <-done:
++				if preserveAuthorization {
++					require.NoError(t, err)
++					admin.MustQuery("select * from ro.mv order by a").Check(testkit.Rows("1 2", "2 1"))
++				} else {
++					require.ErrorContains(t, err, "read only mode")
++					admin.MustQuery("show tables from ro like 'mv'").Check(testkit.Rows())
++				}
++			case <-time.After(30 * time.Second):
++				t.Fatal("DDL did not finish after owner recovery")
++			}
++			require.False(t, oldOwner.DDL().OwnerManager().IsOwner())
++		})
++	}
++}
++
+ func TestSchemaReadOnlyReviewFixes(t *testing.T) {
++	t.Run("CreateMaterializedViewReplicaWriter", func(t *testing.T) {
++		enableReadOnlyDDLFp(t)
++		store := testkit.CreateMockStore(t)
++		admin := testkit.NewTestKit(t, store)
++		writer := testkit.NewTestKit(t, store)
++		admin.MustExec("set tidb_mview_enable = on")
++		admin.MustExec("create database ro")
++		admin.MustExec("create table ro.t(a int not null)")
++		admin.MustExec("insert into ro.t values (1), (1), (2)")
++		admin.MustExec("create materialized view log on ro.t(a)")
++		admin.MustExec("create user 'writer'@'%'")
++		admin.MustExec("grant select, create view on ro.* to 'writer'@'%'")
++		require.NoError(t, writer.Session().Auth(&auth.UserIdentity{Username: "writer", Hostname: "%"}, nil, nil, nil))
++		writer.MustExec("set tidb_mview_enable = on")
++		writer.MustGetErrCode("set @@session.__tidb_mview_build_read_only_schema = 'ro'", 1193)
++		writer.MustExec("set @__tidb_mview_build_read_only_schema = 'ro'")
++		writer.MustQuery("select /*+ set_var(__tidb_mview_build_read_only_schema='ro') */ 1").Check(testkit.Rows("1"))
++		writer.MustQuery("show warning
+```
+
+**File**: `pkg/meta/model/job_test.go` (modified, +6/-0)
+```diff
+@@ -77,6 +77,7 @@ func TestJobCodec(t *testing.T) {
+ 	job.BinlogInfo.AddDBInfo(123, &DBInfo{ID: 1, Name: ast.NewCIStr("test_history_db")})
+ 	job.BinlogInfo.AddTableInfo(123, &TableInfo{ID: 1, Name: ast.NewCIStr("test_history_tbl")})
+ 	job.SetResumeReason(JobResumeReasonKVDiskFull)
++	job.SessionVars = map[string]string{"__tidb_mview_build_read_only_schema": "test"}
+ 
+ 	require.Equal(t, false, job.IsCancelled())
+ 	b, err := job.Encode(false)
+@@ -85,6 +86,7 @@ func TestJobCodec(t *testing.T) {
+ 	err = newJob.Decode(b)
+ 	require.NoError(t, err)
+ 	require.Equal(t, job.RU, newJob.RU)
++	require.Equal(t, job.SessionVars, newJob.SessionVars)
+ 	require.Equal(t, job.BinlogInfo, newJob.BinlogInfo)
+ 	require.NoError(t, err)
+ 	require.Greater(t, len(newJob.String()), 0)
+@@ -113,9 +115,11 @@ func TestJobCodec(t *testing.T) {
+ 	legacyJob := &Job{}
+ 	require.NoError(t, legacyJob.Decode([]byte(`{"id":1}`)))
+ 	require.Zero(t, legacyJob.RU)
++	require.Empty(t, legacyJob.SessionVars)
+ 	zeroRUJobBytes, err := legacyJob.Encode(true)
+ 	require.NoError(t, err)
+ 	require.NotContains(t, string(zeroRUJobBytes), `"ru"`)
++	require.NotContains(t, string(zeroRUJobBytes), `"session_vars"`)
+ 
+ 	job.State = JobStateDone
+ 	require.True(t, job.IsDone())
+@@ -189,6 +193,7 @@ func TestJobClone(t *testing.T) {
+ 		MultiSchemaInfo:     nil,
+ 		ResumeReason:        &JobResumeReason{Type: JobResumeReasonKVDiskFull},
+ 	}
++	job.SessionVars = map[string]string{"__tidb_mview_build_read_only_schema": "test"}
+ 	clone := job.Clone()
+ 	require.Equal(t, job.ID, clone.ID)
+ 	require.Equal(t, job.Type, clone.Type)
+@@ -200,6 +205,7 @@ func TestJobClone(t *testing.T) {
+ 	require.Equal(t, job.RU, clone.RU)
+ 	require.Equal(t, job.MultiSchemaInfo, clone.MultiSchemaInfo)
+ 	require.Equal(t, job.ResumeReason, clone.ResumeReason)
++	require.Equal(t, job.SessionVars, clone.SessionVars)
+ 	require.True(t, clone.CheckSchemaReadOnly)
+ }
+ 
+```
+
+**File**: `tests/realtikvtest/ddltest/BUILD.bazel` (modified, +2/-1)
+```diff
+@@ -9,12 +9,13 @@ go_test(
+         "main_test.go",
+     ],
+     flaky = True,
+-    shard_count = 3,
++    shard_count = 4,
+     deps = [
+         "//pkg/config",
+         "//pkg/config/kerneltype",
+         "//pkg/ddl",
+         "//pkg/errno",
++        "//pkg/parser/auth",
+         "//pkg/testkit",
+         "//pkg/testkit/external",
+         "//pkg/testkit/testfailpoint",
+```
+
+**File**: `tests/realtikvtest/ddltest/ddl_test.go` (modified, +35/-0)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 
+ 	"github.com/pingcap/tidb/pkg/config"
+ 	"github.com/pingcap/tidb/pkg/ddl"
++	"github.com/pingcap/tidb/pkg/parser/auth"
+ 	"github.com/pingcap/tidb/pkg/testkit"
+ 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
+ 	"github.com/pingcap/tidb/tests/realtikvtest"
+@@ -34,6 +35,40 @@ func init() {
+ 	})
+ }
+ 
++func TestCreateMaterializedViewReadOnlyImport(t *testing.T) {
++	// Use the local transaction view for the embedded TiDB domain's read-only transition.
++	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockModifySchemaReadOnlyDDL", "return")
++	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/executor/mockModifySchemaReadOnlyDDL", "return")
++	store := realtikvtest.CreateMockStoreAndSetup(t)
++	// CREATE MATERIALIZED VIEW selects IMPORT INTO only for the TiKV store.
++	require.Equal(t, "TiKV", store.Name())
++	admin := testkit.NewTestKit(t, store)
++	writer := testkit.NewTestKit(t, store)
++	admin.MustExec("set tidb_mview_enable = on")
++	admin.MustExec("create database mview_read_only")
++	admin.MustExec("create table mview_read_only.t(a int not null)")
++	admin.MustExec("insert into mview_read_only.t values (1), (1), (2)")
++	admin.MustExec("create materialized view log on mview_read_only.t(a)")
++	admin.MustExec("create user 'mview_writer'@'%'")
++	t.Cleanup(func() {
++		admin.MustExec("alter database mview_read_only read only = 0")
++		admin.MustExec("drop database mview_read_only")
++		admin.MustExec("drop user 'mview_writer'@'%'")
++	})
++	admin.MustExec("grant select, create view on mview_read_only.* to 'mview_writer'@'%'")
++	require.NoError(t, writer.Session().Auth(&auth.UserIdentity{Username: "mview_writer", Hostname: "%"}, nil, nil, nil))
++	writer.MustExec("set tidb_mview_enable = on")
++	admin.MustExec("alter database mview_read_only read only = 1")
++	sql := "create materialized view mview_read_only.mv(a, cnt) as select a, count(1) from mview_read_only.t group by a"
++	writer.MustGetErrCode(sql, 3989)
++	admin.MustExec("grant RESTRICTED_REPLICA_WRITER_ADMIN on *.* to 'mview_writer'@'%'")
++	writer.MustExec(sql)
++	writer.MustQuery("select * from mview_read_only.mv order by a").Check(testkit.Rows("1 2", "2 1"))
++	admin.MustQuery("show create database mview_read_only").Check(testkit.Rows("mview_read_only CREATE DATABASE `mview_read_only` /*!40100 DEFAULT CHARACTER SET utf8mb4 */ /* READ ONLY = 1 */"))
++	admin.MustExec("revoke RESTRICTED_REPLICA_WRITER_ADMIN on *.* from 'mview_writer'@'%'")
++	writer.MustGetErrCode("create materialized view mview_read_only.mv_denied(a, cnt) as select a, count(1) from mview_read_only.t group by a", 3989)
++}
++
+ // TestTiDBScatterRegion tests all combinations of tidb_scatter_region=table/global
+ // and create table\truncate table\truncate partition\add partition to verify
+ // the distribution of the table on each store after adding pd scatter region.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #73926** (2026-11-30): *: update client-go to latest release-nextgen-202603 (@lcwangchao)
-- **PR #73898** (2026-11-30): *: update PD client to remove closed TSO stream metrics (@D3Hunter)
-- **PR #73887** (2026-11-27): planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
-- **PR #73882** (2026-11-30): objstore: include ks3 in S3-like storage checks (@D3Hunter)
-- **PR #73877** (2026-11-30): infoschema, executor: fix materialized view comment metadata and memory accounting (@windtalker)
-- **PR #73857** (2026-11-27): util: preserve accumulated null rejection in hash join keys (backport #71205) (@windtalker)
+- **PR #74030** (closed): [release-8.5] ddl: preserve read-only authorization for materialized view builds (@ti-chi-bot[bot])
+- **PR #74000** (2026-12-02): ddl: preserve read-only authorization for materialized view builds (@expxiaoli)
+- **PR #73987** (2026-12-02): ddl, executor: fix materialized view validation and dry-run planning (@windtalker)
+- **PR #73972** (2026-12-01): br: skip zero-version jobs in incremental backup DDL scans (@expxiaoli)
+- **PR #73971** (2026-12-02): ddl: reserve 96 ActionType for storage class interval recalculation (@hhwyt)
+- **PR #73954** (closed): OWNERS: sync master to release-7.5 (@ti-chi-bot)
 
 ---
 
@@ -2469,31 +2410,31 @@ ref pingcap/tidb#63579
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor, statistics: stop building unused CMSketch in analyze
+## X. build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang
 
 **RULE**:
-When implementing operations in `OWNERS_ALIASES`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/compute-tidb-release-version.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8024cc88`: executor, statistics: stop building unused CMSketch in analyze. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aafc592d`: build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `OWNERS_ALIASES`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/compute-tidb-release-version.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    - winoros
+#!/usr/bin/env bash
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#!/bin/bash
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8024cc88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aafc592d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T06:54:32.701Z",
+  "updated_at": "2026-12-02T07:03:43.086Z",
   "stats": {
-    "total_discovered": 12827,
-    "approved_pending_harvest": 12175,
+    "total_discovered": 12828,
+    "approved_pending_harvest": 12176,
     "harvested_count": 0,
     "rejected_count": 652,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12217,
+      "COMMUNITY_AND_EXPERT": 12218,
       "OFFICIAL_DOCUMENTATION": 344,
       "STANDARDS_AND_SPECIFICATIONS": 174,
       "ENGINEERING_BLOGS": 7,
@@ -277660,6 +277660,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
         "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-82BB9C013FA0": {
+      "id": "SRC-82BB9C013FA0",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/46495571061/job/142119692836",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/46495571061/job/142119692836",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T07:03:43.086Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
       }
     }
   }

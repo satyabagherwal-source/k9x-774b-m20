@@ -15316,3 +15316,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-02T06:54:14.358Z |
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `45e97c36` | Multi-dimensional audit evidence | 2026-12-02T06:54:15.898Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f0a643dc` | Multi-dimensional audit evidence | 2026-12-02T06:54:26.376Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-02T07:03:28.408Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `8c0587a8` | Multi-dimensional audit evidence | 2026-12-02T07:03:31.504Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `5d20b5fc` | Multi-dimensional audit evidence | 2026-12-02T07:03:39.326Z |

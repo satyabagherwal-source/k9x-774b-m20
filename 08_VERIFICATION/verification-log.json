@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-ZTYX",
-    "timestamp": "2026-11-30T20:56:07.545Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-00AY",
-    "timestamp": "2026-11-30T20:56:15.754Z",
-    "repository": "kubernetes-sigs/aws-load-balancer-controller",
-    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-    "contentHash": "87592b6ecacbc575683ebdaaf556539100e3d820c5600163530b1a158fff72a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-0158",
-    "timestamp": "2026-11-30T20:56:16.844Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "9b16b372128cc9268d3e1dd42943c64c810dc852a42c274950c42e14bf69735f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-CR7W",
     "timestamp": "2026-11-30T21:06:10.508Z",
     "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -7490,6 +7445,51 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-4QKY",
+    "timestamp": "2026-12-02T07:03:28.402Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-4SYZ",
+    "timestamp": "2026-12-02T07:03:31.499Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "17a167ce9b7a61b44e33a49c85f6cc29ca6ea5d937ee65b446e0477b4d0320e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-4Z08",
+    "timestamp": "2026-12-02T07:03:39.320Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T21:26:27.599Z",
+  "timestamp": "2026-12-02T07:03:43.304Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T21:26:27.599Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T07:03:43.304Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires-agent-of-empires-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `3cb011f0`  
+> **Source Version**: `8c0587a8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T21:26:11.297Z  
+> **Timestamp**: 2026-12-02T07:03:30.047Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:26:11.158Z  
+> **Harvest Timestamp**: 2026-12-02T07:03:30.042Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5206 stars
+- **Stars / Engagement**: 5286 stars
 
 ---
 
@@ -1296,6 +1296,16 @@ pub struct WorkerStart {
     pub started_at: Timestamp,
 }
 
+fn report_exit(
+    status: std::io::Result<std::process::ExitStatus>,
+    exited: &tokio::sync::watch::Sender<Option<String>>,
+) {
+    let _ = exited.send(Some(match status {
+        Ok(status) => status.to_string(),
+        Err(error) => format!("wait failed: {error}"),
+    }));
+}
+
 /// Authority token for one epoch of one session.
 #[derive(Debug, Clone)]
 pub struct Lease {
@@ -1448,16 +1458,7 @@ impl Lease {
         !self
             .construction
             .retirement_authorized
-            .load(std::sync::atomic::Ordering::Acquire)
-    }
-
-    pub(crate) fn claim_runner_ownership(&self) {
-        self.construction
-            .retirement_authorized
-            .store(true, std::sync::atomic::Ordering::Release);
-    }
-
-    pub(crate) fn retirement(&self) -> &cr
+  
 ```
 
 ### Core Architecture Module: `src/acp/state.rs`
@@ -1776,11 +1777,13 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6297** (2026-11-30): **Build fails to link on glibc < 2.27: undefined reference to memfd_create (v1.26.0)**
-  *Symptoms*: ### What happened?  `cargo build` of v1.26.0 fails at link time on a host with glibc 2.26:  ``` undefined reference to `memfd_create' collect2: error: ld returned 1 exit status ```  The reference is in `staging_socket_filter` in `src/process/linux.rs` (line 916 at v1.26.0 and on `main`):  ```rust let raw = unsafe { libc::memfd_create(c"staging-seccomp".as_ptr(), libc::MFD_CLOEXEC) }; ```  glibc added the `memfd_create` wrapper in 2.27. Hosts with an older glibc cannot link the binary. Amazon Linux 2 has glibc 2.26. The call came in with #5759. v1.25.0 builds on the same host.  Steps:  1. Use a Linux host with glibc older than 2.27, for example Amazon Linux 2. 2. Check out v1.26.0. 3. Run `cargo build --profile dev-release --features web`.  Expected: the build links.  Actual: the link fails with the error above.  The kernel has the system call (Linux 3.17 and later). Only the libc wrapper is missing. This change builds and runs on the same host:  ```rust // The raw syscall, because glibc before 2.27 has no memfd_create wrapper. let raw = unsafe {     libc::syscall(libc::SYS_memfd_create, c"staging-seccomp".as_ptr(), libc::MFD_CLOEXEC) } as libc::c_int; ```  With this change, the binary does not import `memfd_create`, and its highest glibc symbol version is `GLIBC_2.25`. I did not run the sandbox staging path, so this check covers the link only.  Another option is to state the minimum glibc version for source builds, if 2.27 or later is intended.  ### aoe version and OS  aoe v1
+- **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
+  *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
 
-- **Issue #6282** (2026-11-30): **Flaky test: tmux::tests::timed_out_agent_probes_release_waiters_and_invalidation**
-  *Symptoms*: Found by the test-health scan of the last 72h of CI. Nothing in that window changed the test (`src/tmux/mod.rs`).  `tmux::tests::timed_out_agent_probes_release_waiters_and_invalidation` failed in 5 push runs on main, each on a different commit: - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46210779203 (edab19d9) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46260787951 (ed04f740) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46262281476 (a32a0f45) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46264585096 (286f68b0) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46303908511 (fafcce0f)  Classification: flaky. Failures are intermittent across unrelated commits on main. A fix should wait on an observable predicate or channel with a deadline, per the aoe-maintainer deflake rule, not add retries, skips or sleeps.
+- **Issue #6328** (2026-12-01): **ci: flaky a_pane_read_takes_that_panes_title (tmux new-session: server exited unexpectedly)**
+  *Symptoms*: ### What happened?  `session::instance::status_update::tests::a_pane_read_takes_that_panes_title` failed once on `Cargo Test (linux, core-rest)` (1 of 7801 failed, 0.44s) on a PR that does not touch `src/session`.  Panic at `src/session/instance/status_update.rs:1970`:  ``` tmux new-session failed: server exited unexpectedly ```  The test's own `tmux new-session` call fails, so the failure is in test setup, not in the pane-title assertion. A rerun of the failed job is expected to pass.  Failed job: https://github.com/agent-of-empires/agent-of-empires/actions/runs/46495571061/job/142119692836  ### Expected  The test creates its tmux session reliably under CI load, or waits on an observable predicate before using the server.  ### Context  Same symptom class as the closed #4428 (flaky linux tests including tmux server exit), which listed different tests. No open issue tracks this one. Per `docs/development/debugging-ci-flakes.md`, a fix needs a stress repro (`cargo nextest run -E 'test(=a_pane_read_takes_that_panes_title)' --stress-count N` under load) showing the failure before the fix and a pass after it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1797,1078 +1800,1286 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af4d3dec` (2026-11-30)
-**Commit Message**: fix(server): hold the profile namespace through settings saves (#6097)
+### Incident Patch 1: `7e24439e` (2026-12-01)
+**Commit Message**: fix(test): restore fixture permissions and reap the fake daemon on panic (#6404)
 
-* fix(server): hold the profile namespace from a settings save's check to its write
+* fix(test): restore fixture permissions and reap the fake daemon on panic
 
-PATCH /api/profiles/{name}/settings took only the settings write gate, so a
-profile rename or delete could commit between its profile check and its write,
-and update_profile_config then recreated the old profile directory.
-PATCH /api/settings held the namespace as a borrowed guard, which a cancelled
-request dropped while its write ran on.
+A panic in the plugin install tests left 0o555 directories behind in the
+temp dir, so TempDir cleanup failed and the fixtures leaked. The
+lease_funnel_port test spawned a `cat` blocked on a FIFO and unwrapped
+before killing it, so a panic orphaned the process.
 
-Both now take the namespace read owned, then the write gate, and each blocking
-write carries them and records its own stamp, as the Agent default model PUT
-does (#5969).
+Restore modes through a Drop guard created before the chmod, and wrap the
+child in a kill-and-wait guard.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Refs #6400
 
-* fix(server): refuse every body-taking write in read-only mode before its body
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Sixty-five write routes checked read-only inside the handler, after their
-extractor had read the body. They now carry the route's read_only layer, so a
-read-only Daemon refuses them at once whatever the body. The 10 suggestions
-writes and the settings routes are among them.
+* fix(test): restore permissions on the installed copy too
 
-The read-only audit now requires the layer, or an ElevatedMutationGuard, on
-every audited route whose handler takes a bod
+The installed plugin tree is also 0o555 until uninstall, so a panic
+before uninstall left it unremovable in the isolated app dir.
 
-**File**: `src/plugin/host.rs` (modified, +5/-0)
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(test): arm the restore guard before install and cover the backup tree
+
+Addresses review comments from CodeRabbit on #6404.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(test): arm the installed-tree guard before the failed-install branch
+
+Addresses review comment from CodeRabbit on #6404.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL
+
+**File**: `src/cli/serve.rs` (modified, +27/-15)
 ```diff
-@@ -502,6 +502,11 @@ impl PluginHost {
-         }
-     }
+@@ -4290,6 +4290,16 @@ mod tests {
+     async fn lease_funnel_port_fails_when_the_daemon_exits_before_resolution() {
+         use std::os::unix::process::CommandExt;
  
-+    #[cfg(test)]
-+    pub(crate) fn settings_revision_for_test(&self) -> u64 {
-+        self.api.settings_revision()
-+    }
-+
-     /// Emit `plugin.settings.changed` to each plugin whose settings a write
-     /// just changed (#2897). Bumps the shared settings revision once, then
-     /// sends `{revision, changed_keys}` to each plugin's live worker; a
-```
-
-**File**: `src/plugin/host_api.rs` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@ impl HostApiState {
-             + 1
-     }
- 
--    fn settings_revision(&self) -> u64 {
-+    pub(super) fn settings_revision(&self) -> u64 {
-         self.settings_revision
-             .load(std::sync::atomic::Ordering::Acquire)
-     }
-```
-
-**File**: `src/server/api/mod.rs` (modified, +341/-0)
-```diff
-@@ -961,6 +961,45 @@ mod tests {
-         ),
-     ];
- 
-+    // Audited writes that take a body but can't refuse read-only before it.
-+    const BODY_LAYER_EXEMPTIONS: &[(&str, &str, &str, &str)] = &[(
-+        "POST",
-+        "/api/sessions/{id}/ensure",
-+        "api::ensure_session",
-+        "Read-only Ensure answers the existing agent target, so it isn't refused.",
-+    )];
-+
-+    /// Whether a handler argument extracts the request body.
-+    fn body_extractor(ty: &syn::Type) -> bool {
-+        let syn::Type::Path(path) = ty else {
-+            return false;
-+        };
-+        let Some(segment) = path.path.segments.last() else {
-+            return false;
-+        };
-+        if [
-+            "Json",
-+            "Bytes",
-+            "String",
-+            "Body",
-+            "Multipart",
-+            "Request",
-+            "Form",
-+        ]
-+        .iter()
-+        .any(|name| segment.ident == name)
-+        {
-+            return true;
-+        }
-+        if segment.ident != "Option" && segment.ident != "Result" {
-+            return false;
-+        }
-+        let syn::PathArguments::AngleBracketed(arguments) = &segment.arguments else {
-+            return false;
-+        };
-+        matches!(arguments.args.first(), Some(syn::GenericArgument::Type(ty)) if body_extractor(ty))
-+    }
-+
-     fn audited_handler(identity: &str, audited: &[&str]) -> bool {
-         audited.iter().any(|name| {
-             if name.contains("::") {
-@@ -1906,6 +1945,45 @@ mod tests {
-                         "{file}: `{name}` can reject deferred JSON before its read-only guard"
-                     ));
-                 }
-+                // A handler guard runs only once the body is read, so a body-taking write
-+                // refuses read-only through the route layer or an `ElevatedMutationGuard`.
-+                let takes_body = syn::parse_str::<syn::Signature>(signature)
-+                    .expect("audited function signature")
-+                    .inputs
-+                    .iter()
-+                    .any(|argument| {
-+                        matches!(argument, syn::FnArg::Typed(argument) if body_extractor(&argument.ty))
-+                    });
-+                if takes_body && parts_guard.is_none() {
-+                    for route in routes
-+                        .iter()
-+                        .filter(|route| audited_handler(route.handler, &[*name]))
-+                    {
-+                        let exempt =
-+                            BODY_LAYER_EXEMPTIONS
-+                                .iter()
-+                                .any(|(method, path, handler, _)| {
-+                                    (route.method, route.path, route.handler)
-+                                        == (*method, *path, *handler)
-+                                });
-+                        if !route.read_only_layer && !exempt {
-+                            failures.push(format!(
-+                                "{file}: {} {} reads `{name}`'s body before refusing read-only",
-+                                route.method, route.path
-+                            ));
-+                        }
-+                    }
++        struct ChildGuard(std::process::Child);
++        impl Drop for ChildGuard {
++            fn drop(&mut self) {
++                if matches!(self.0.try_wait(), Ok(None)) {
++                    let _ = self.0.kill();
 +                }
++                let _ = self.0.wait();
 +            }
 +        }
-+        for (method, path, handler, _) in BODY_LAYER_EXEMPTIONS {
-+            if !routes.iter().any(|route| {
-+                (route.method, route.path, route.handler) == (*method, *path, *handler)
-+                    && !route.read_only_layer
-+            }) {
-+                failures.push(format!(
-+                    "stale body-layer exemption: {method} {path} {handler}"
-+                ));
-             }
-         }
++
+         let _home = crate::session::test_support::isolate_app_dir();
+         crate::session::get_profile_dir("work").unwrap();
+         let config = crate::session::config::config_path().unwrap();
+@@ -4301,18 +4311,20 @@ mod tests {
+             nix::sys::stat::Mode::S_IRUSR | nix::sys::stat::Mode::S_IWUSR,
+         )
+         .unwrap();
+-        let mut child = std::process::Command::new("cat")
+-            .arg0("aoe")
+-            .arg("serve")
+-            .env(SERVE_INSTANCE_ENV, "lease-owner")
+-            .current_dir(fixture.path())
+-            .stdin(std::process::Stdio::null())
+-            .stdout(std::process::Stdio::null())
+-            .stderr(std::process::Stdio::null())
+-            .spawn()
+-            .unwrap();
++        let mut child = ChildGuard(
++            std::process::Command::new("cat")
++                .arg0("aoe")
++                .arg("serve")
++                .env(SERVE_INSTANCE_ENV, "lease-owner")
++                .current_dir(fixture.path())
++                .stdin(std::process::Stdio::null())
++                .stdout(std::process::Stdio::null())
++                .stderr(std::process::Stdio::null())
++                .spawn()
++                .unwrap(),
++        );
+         let mut launch = sample_launch();
+-        launch.pid = child.id();
++        launch.pid = child.0.id();
+         launch.birth = crate::process::process_birth_identity(launch.pid).unwrap();
+         launch.instance_id = Some("lease-owner".to_owned());
+         launch.remote = true;
+@@ -4322,14 +4334,14 @@ mod tests {
+         write_serve_launch(&launch).unwrap();
+         std::fs::write(
+             crate::session::get_app_dir().unwrap().join("serve.pid"),
+-            child.id().to_string(),
++            child.0.id().to_string(),
+         )
+         .unwrap();
+-        let target = wait_for_test_daemon(&mut child);
++        let target = wait_for_test_daemon(&mut child.0);
+         let cancel = tokio_util::sync::CancellationToken::new();
+         let lease = TuiControlLease::prepare(target, &cancel).await.unwrap();
+-        child.kill().unwrap();
+-        child.wait().unwrap();
++        child.0.kill().unwrap();
++        child.0.wait().unwrap();
+         let port = lease.funnel_port();
          assert!(
-@@ -1915,6 +1993,269 @@ mod tests {
+             port.is_err(),
+```
+
+**File**: `src/plugin/install.rs` (modified, +28/-7)
+```diff
+@@ -3797,13 +3797,24 @@ mod tests {
+         assert_eq!(std::fs::read(&outside_file).unwrap(), b"outside");
+     }
+ 
++    struct RestoreMode(Vec<std::path::PathBuf>);
++    impl Drop for RestoreMode {
++        fn drop(&mut self) {
++            use std::os::unix::fs::PermissionsExt;
++            for path in &self.0 {
++                let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700));
++            }
++        }
++    }
++
+     #[test]
+     fn owned_cleanup_unlinks_legacy_and_internal_links_without_changing_targets() {
+         use std::os::unix::fs::{symlink, MetadataExt, PermissionsExt};
+         let fixture = tempfile::tempdir().unwrap();
+         let outside = fixture.path().join("user-source");
+         std::fs::create_dir(&outside).unwrap();
+         std::fs::write(outside.join("retained"), b"user bytes").unwrap();
++        let mut restore = RestoreMode(vec![outside.clone()]);
+         std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o555)).unwrap();
+         let before = std::fs::metadata(&outside).unwrap();
+         let legacy = fixture.path().join("legacy-dev");
+@@ -3814,6 +3825,8 @@ mod tests {
+         std::fs::create_dir(&owned).unwrap();
+         std::fs::create_dir(owned.join("nested")).unwrap();
+         std::fs::write(owned.join("nested/payload"), b"owned bytes").unwrap();
++        restore.0.push(owned.clone());
++        restore.0.push(owned.join("nested"));
+         std::fs::set_permissions(owned.join("nested"), std::fs::Permissions::from_mode(0o555))
+             .unwrap();
+         symlink(&outside, owned.join("outside")).unwrap();
+@@ -3828,7 +3841,6 @@ mod tests {
+             std::fs::read(outside.join("retained")).unwrap(),
+             b"user bytes"
          );
+-        std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o700)).unwrap();
      }
  
-+    /// A read-only Daemon refuses every body-taking write before reading its body. The other
-+    /// methods on those routes keep their own answers, and a route's own body limit still holds.
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn read_only_writes_refuse_before_reading_the_body() {
-+        use axum::body::{Body, Bytes};
-+        use axum::http::{Method, Request};
-+        use axum::response::IntoResponse as _;
-+        use tower::ServiceExt;
-+
-+        const WRITES: &[(&str, &str)] = &[
-+            ("POST", "/api/sessions"),
-+            ("PUT", "/api/workspace-ordering"),
-+            ("PATCH", "/api/sidebar-view"),
-+            ("POST", "/api/mcp/servers/work/resolve"),
-+            ("POST", "/api/mcp/servers/work/keep"),
-+            ("POST", "/api/mcp/servers/work/drop"),
-+            ("PATCH", "/api/sessions/missing/group"),
-+            ("PUT", "/api/sessions/missing/file"),
-+            ("POST", "/api/sessions/missing/send"),
-+            ("POST", "/api/sessions/missing/paste-image"),
-+            ("PATCH", "/api/sessions/missing/notifications"),
-+            ("PATCH", "/api/sessions/missing/diff-base"),
-+            ("PATCH", "/api/sessions/missing/worktree-name"),
-+            ("POST", "/api/sessions/missing/projects"),
-+        
-```
-
-**File**: `src/server/api/system.rs` (modified, +550/-47)
-```diff
-@@ -681,6 +681,8 @@ fn apply_profile_patch(
- ) -> anyhow::Result<crate::session::ProfileConfig> {
-     // A settings save cannot create a profile.
-     crate::session::require_known_profile(name)?;
-+    #[cfg(test)]
-+    settings_write_pause(&PROFILE_PATCH_CHECKED, name);
-     crate::session::update_profile_config(name, |config| {
-         let mut current = serde_json::to_value(&*config)?;
-         if let Some(update_obj) = patch.as_object() {
-@@ -741,7 +743,8 @@ pub async fn update_settings(
-         Ok(b) => b,
-         Err(rej) => return rej.into_response(),
-     };
--    let _namespace = state.profile_namespace.read().await;
-+    // Before the served name is read, so a rename it waits for can't leave it saving to the old name.
-+    let namespace = state.profile_namespace.clone().read_owned().await;
-     let target = match SettingsLayer::resolve(&query, &state.served_profile()) {
-         Ok(layer) => layer,
-         Err(message) => return bad_request(message),
-@@ -753,7 +756,7 @@ pub async fn update_settings(
-     // profile-overridable field sets the inherited value on purpose. A save
-     // addressed at a profile splits, and each leaf lands where a plain read of
-     // the same layer would find it.
--    let (machine, profile_patch) = match target {
-+    let patch = match target {
-         SettingsLayer::Profile(_) => split_patch_by_layer(&runtime_schema(), &body),
-         SettingsLayer::Machine => (body, serde_json::json!({})),
-     };
-@@ -763,9 +766,9 @@ pub async fn update_settings(
-     };
-     save_settings_patch(
-         state.clone(),
-+        namespace,
-         profile,
--        machine,
--        profile_patch,
-+        patch,
-         session,
-         loopback,
-         WriteStamp::from_headers(&headers),
-@@ -785,13 +788,13 @@ fn take_telemetry_consent(machine: &mut serde_json::Value) -> Option<bool> {
-     Some(enabled.as_bool().unwrap_or(false))
- }
- 
--/// Write the two halves of a split settings patch and answer with the
--/// effective config of the layer written.
-+/// Write the two halves of a split settings patch, `(machine, profile)`, and
-+/// answer with the effective config of the layer written.
- async fn save_settings_patch(
-     state: Arc<AppState>,
-+    namespace: tokio::sync::OwnedRwLockReadGuard<()>,
-     profile: Option<String>,
--    mut machine: serde_json::Value,
--    mut profile_patch: serde_json::Value,
-+    (mut machine, mut profile_patch): (serde_json::Value, serde_json::Value),
-     session: Option<Extension<AuthenticatedBrowserSession>>,
-     loopback: Option<Extension<Principal>>,
-     stamp: Option<WriteStamp>,
-@@ -830,10 +833,10 @@ async fn save_settings_patch(
+     async fn readonly_installation_cleanup(case: &str) {
+@@ -3852,12 +3864,26 @@ mod tests {
+             source.path().join("assets"),
+             source.path().join("assets/nested"),
+         ];
++        let _restore = RestoreMode(directories.to_vec());
+         for directory in &directories {
+             std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o555)).unwrap();
          }
-     }
- 
--    let mut applied = write_gate().await;
--    let stale = drop_stale_leaves(&applied, stamp.as_ref(), "", &mut machine)
-+    let mut write = SettingsWrite::holding(namespace).await;
-+    let stale = drop_stale_leaves(&write.applied, stamp.as_ref(), "", &mut machine)
-         | drop_stale_leaves(
--            &applied,
-+            &write.applied,
-             stamp.as_ref(),
-             profile.as_deref().unwrap_or(""),
-             &mut profile_patch,
-@@ -847,11 +850,19 @@ async fn save_settings_patch(
-     if let Some(name) = profile.clone().filter(|_| write_profile) {
-         let patch = profile_patch.clone();
-         let label = name.clone();
--        match tokio::task::spawn_blocking(move || apply_profile_patch(&name, &patch)).await {
--            Ok(Ok(_)) => {
--                record_applied(&mut applied, stamp.as_ref(), &label, &profile_patch);
--            }
--            Ok(Err(e)) => {
-+        let stamp = stamp.clone();
-+        match write
-+            .run(move |applied| {
-+                let result = apply_profile_patch(&name, &patch);
-+                if result.is_ok() {
-+                    record_applied(applied, stamp.as_ref(), &name, &patch);
-+                }
-+                result
-+            })
-+            .await
-+        {
-+            Ok((Ok(_), held)) => write = held,
-+            Ok((Err(e), _)) => {
-                 tracing::warn!(target: "http.api.system", "Profile settings update failed: {e}");
-                 return bad_request(format!(
-                     "Failed to save profile settings for '{label}': {e}"
-@@ -866,16 +877,24 @@ async fn save_settings_patch(
- 
-     // Consent goes through its single writer, which rotates the install id on opt-in.
-     if let Some(enabled) = take_telemetry_consent(&mut machine) {
--        match tokio::task::spawn_blocking(move || crate::telemetry::consent::set_consent(enabled))
-+        let stamp = stamp.clone();
-+        match write
-+            .run(move |applied| {
-+                let result = crate::telemetry::consent::set_consent(enabled);
-+                if result.is_ok() {
-+                    record_applied(
-+                        applied,
-+                        stamp.as_ref(),
-+                        "",
-+                        &serde_json::json!({"telemetry": {"enabled": enabled}}),
-+           
-```
-
-**File**: `src/server/router.rs` (modified, +192/-69)
-```diff
-@@ -30,7 +30,9 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
-         // Sessions
-         .route(
-             "/api/sessions",
--            get(api::list_sessions).post(api::create_session),
-+            get(api::list_sessions)
-+                .post(api::create_session)
-+                .layer(read_only.clone()),
-         )
-         .route(
-             "/api/sessions/creation-trust",
-@@ -50,9 +52,12 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
-         .route("/api/recent-projects", get(api::get_recent_projects))
-         .route(
-             "/api/workspace-ordering",
--            put(api::update_workspace_ordering),
-+            put(api::update_workspace_ordering).layer(read_only.clone()),
-+        )
-+        .route(
-+            "/api/sidebar-view",
-+            patch(api::update_sidebar_view).layer(read_only.clone()),
-         )
--        .route("/api/sidebar-view", patch(api::update_sidebar_view))
-         // Atomic multi-session workspace delete.
-         .route(
-             "/api/workspaces",
-@@ -69,10 +74,16 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
-         )
-         .route(
-             "/api/mcp/servers/{name}/resolve",
--            post(api::resolve_mcp_conflict),
-+            post(api::resolve_mcp_conflict).layer(read_only.clone()),
-+        )
-+        .route(
-+            "/api/mcp/servers/{name}/keep",
-+            post(api::keep_mcp_server).layer(read_only.clone()),
-+        )
-+        .route(
-+            "/api/mcp/servers/{name}/drop",
-+            post(api::drop_mcp_server).layer(read_only.clone()),
-         )
--        .route("/api/mcp/servers/{name}/keep", post(api::keep_mcp_server))
--        .route("/api/mcp/servers/{name}/drop", post(api::drop_mcp_server))
-         // Unified skills management surface (#3050).
-         .route("/api/skills", get(api::list_skills).post(api::create_skill))
-         // Static, so it wins over `/api/skills/{directory}` and a managed skill
-@@ -97,7 +108,10 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
-                 .delete(api::delete_session)
-                 .layer(read_only.clone()),
-         )
--        .route("/api/sessions/{id}/group", patch(api::update_session_group))
-+        .route(
-+            "/api/sessions/{id}/group",
-+            patch(api::update_session_group).layer(read_only.clone()),
-+        )
-         .route(
-             "/api/sessions/{id}/diff/files",
-             get(api::session_diff_files),
-@@ -111,7 +125,8 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
-             "/api/sessions/{id}/file",
-             get(api::session_file)
-                 .put(api::save_session_file)
--                .layer(axum::extract::DefaultBodyLimit::max(32 * 1024 * 1024)),
-+                .layer(axum::extract::DefaultBodyLimit::max(32 * 1024 * 1024))
-+                .layer(read_only.clone()),
-         )
-         .route("/api/sessions/{id}/file/raw", get(api::session_file_raw))
-         // Read-only runtime read: one Hello, one Snapshot, one clean close.
-@@ -125,30 +140,38 @@ pub(super) fn build_router(state: Arc<AppState>) -> Router {
-             get(api::serve_session_artifact),
-         )
-         .route("/api/sessions/{id}/ensure", post(api::ensure_session))
--        .route("/api/sessions/{id}/send", post(api::send_message))
-+        .route(
-+            "/api/sessions/{id}/send",
-+            post(api::send_message).layer(read_only.clone()),
-+        )
-         .route(
-             "/api/sessions/{id}/paste-image",
-             // A base64 screenshot blows past the global 1 MiB cap.
--            post(api::paste_image).layer(axum::extract::DefaultBodyLimit::max(8 * 1024 * 1024)),
-+            post(api::paste_image)
-+                .layer(axum::extract::DefaultBodyLimit::max(8 * 1024 * 1024))
-+                .layer(read_only.clone()),
-         )
-         .route("/api/sessions/{id}/output", get(api::read_output))
-         .route(
-             "/api/sessions/{id}/notifications",
--            patch(api::update_session_notifications),
-+            patch(api::update_session_notifications).layer(read_only.clone()),
-         )
-         .route(
-             "/api/sessions/{id}/diff-base",
--            patch(api::update_session_diff_base),
-+            patch(api::update_session_diff_base).layer(read_only.clone()),
-         )
-         .route(
-             "/api/sessions/{id}/worktree-name",
--            patch(api::set_worktree_name),
-+            patch(api::set_worktree_name).layer(read_only.clone()),
-         )
-         .route(
-             "/api/sessions/{id}/projects",
--            post(api::attach_session_project),
-+            post(api::attach_session_project).layer(read_only.clone()),
-+        )
-+        .route(
-+            "/api/sessions/{id}/pin",
-+            patch(api::update_session_pin).layer(read_only.clone()),
-         )
--        .route("/api/sessions/{id}/pin", patch(api::update_session_pin))
-         .route(
-             "/api/sessions/{id
-```
-
----
-
-### Incident Patch 2: `119fb715` (2026-11-30)
-**Commit Message**: fix(tui): fence VT rearm after native access revocation (#6026)
-
-* fix(tui): fence VT rearm after native revocation
-
-- Serialize VT acquisition with native lease revocation and reject stale pending or active leases.
-- Cover same-pane process replacement across disconnect and explicit reconnect with an isolated E2E test.
-- Preserve output-only clipboard observation and document disconnected preview behavior.
-
-* fix(tui): revoke VT authority without blocking
-
-- Split preview input authority from cancellable native preparations and recheck it after tmux effects.
-- Preserve output-only clipboard capture and strengthen pending plus active-channel revocation coverage.
-- Run the VT regression with verified tmux 3.8 in required Linux CI.
-
-* test(tui): wait for VT adoption before revocation
-
-* test(tmux): move VT capability helper out of exports
-
-* test(tui): simplify VT arm settlement markers
-
-* test(tui): isolate tmux 3.8 to the VT regression
-
-- Keep the packaged tmux for the rest of the E2E lane.
-- Disable the clipboard observer in the fixture so pane_pipe measures VT.
-- Document the preview fallback when native access is unavailable.
-
-* test(tui): isolate VT arm test hooks
-
-* test(tui):
-
-**File**: `.github/workflows/tests.yml` (modified, +22/-1)
-```diff
-@@ -154,7 +154,28 @@ jobs:
-         env:
-           AOE_REQUIRE_LOCAL_NETWORK_TESTS: '1'
-           E2E_THREADS: ${{ (github.event.pull_request.head.repo.fork || vars.RUNS_ON_DISABLED == 'true') && '3' || '6' }}
--        run: cargo test --features web,e2e-tests --test e2e -- --test-threads="$E2E_THREADS"
-+        run: |
-+          cargo test --features web,e2e-tests --test e2e -- \
-+            --test-threads="$E2E_THREADS" --skip live_vt_revocation_e2e::stale_pending_vt_arm_is_fenced_after_disconnect
-+      - name: Install tmux 3.8 for VT revocation
-+        if: matrix.leg == 'web-e2e'
-+        run: |
-+          sudo apt-get install -y build-essential bison libevent-dev libncurses-dev pkg-config
-+          cd "$RUNNER_TEMP"
-+          curl -fsSLO https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz
-+          echo 'e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e  tmux-3.8.tar.gz' | sha256sum -c -
-+          tar -xzf tmux-3.8.tar.gz
-+          cd tmux-3.8
-+          ./configure --prefix="$RUNNER_TEMP/tmux-vt"
-+          make -j2
-+          make install
-+      - name: Test VT revocation with tmux 3.8
-+        if: matrix.leg == 'web-e2e'
-+        run: |
-+          export PATH="$RUNNER_TEMP/tmux-vt/bin:$PATH"
-+          test "$(tmux -V)" = 'tmux 3.8'
-+          cargo test --features web,e2e-tests --test e2e -- \
-+            live_vt_revocation_e2e::stale_pending_vt_arm_is_fenced_after_disconnect --exact
-       # Run Web-only regressions omitted by core-rest. Keep e2e-tests to reuse
-       # this leg's artifacts, and filter library tests instead of rerunning
-       # the full suite.
-```
-
-**File**: `docs/guides/live-mode.md` (modified, +6/-0)
-```diff
-@@ -67,6 +67,12 @@ The channel needs tmux 3.4 or newer. A pane that cannot arm one, a grid that cou
- 
- To rule the transport in or out while troubleshooting, toggle **Live terminal stream** under Settings (Tmux tab, Advanced) or set `[tmux] vt_live = false`. The TUI applies a change on its next capture cycle; web connections pick it up when they reconnect.
- 
-+Without native access, the TUI agent preview falls back to `capture-pane` and
-+does not re-arm pane input. This also applies to output-only VT channels on
-+tmux 3.4 through 3.7. After a disconnect, press `r` to reconnect. If the Daemon
-+grants native access again, the TUI can arm a fresh channel. It never resumes
-+a pending arm from the old connection.
-+
- ## Configuration
- 
- Both chords are editable under Settings (Interaction) and in `config.toml`:
-```
-
-**File**: `src/tmux/mod.rs` (modified, +14/-0)
-```diff
-@@ -34,6 +34,20 @@ pub use utils::{attach_return_hint, first_pane_id, tmux_prefix_display};
- 
- pub(crate) use session_kind::{append_session_kind_args, SessionKind};
- 
-+#[doc(hidden)]
-+#[cfg(feature = "e2e-tests")]
-+pub fn tmux_pipe_input_version_supported(version: &str) -> bool {
-+    #[cfg(unix)]
-+    {
-+        vt::parse_tmux_pipe_input_support(version) == Some(true)
-+    }
-+    #[cfg(not(unix))]
-+    {
-+        let _ = version;
-+        false
-+    }
-+}
-+
- #[cfg(any(test, debug_assertions))]
- #[doc(hidden)]
- pub mod test_support {
-```
-
-**File**: `src/tmux/vt.rs` (modified, +11/-9)
-```diff
-@@ -1821,7 +1821,7 @@ fn parse_tmux_pipe_support(version: &str) -> Option<bool> {
-     parse_tmux_version(version).map(|v| v >= (3, 4))
- }
- 
--fn parse_tmux_pipe_input_support(version: &str) -> Option<bool> {
-+pub(super) fn parse_tmux_pipe_input_support(version: &str) -> Option<bool> {
-     parse_tmux_version(version).map(|v| v >= (3, 8))
- }
- 
-@@ -2662,14 +2662,12 @@ impl VtChannel {
-         session: &str,
-         deadline: &crate::tmux::TmuxCommandDeadline,
-     ) -> Result<Arc<VtChannel>, VtUnavailable> {
--        Self::arm(session, deadline).map(|channel| {
--            let channel = Arc::new(channel);
--            REGISTRY
--                .lock()
--                .unwrap()
--                .insert(session.to_string(), Arc::downgrade(&channel));
--            channel
--        })
-+        let channel = Arc::new(Self::arm(session, deadline)?);
-+        REGISTRY
-+            .lock()
-+            .unwrap()
-+            .insert(session.to_string(), Arc::downgrade(&channel));
-+        Ok(channel)
-     }
- 
-     fn arm(name: &str, deadline: &crate::tmux::TmuxCommandDeadline) -> Result<Self, VtUnavailable> {
-@@ -3405,6 +3403,10 @@ impl VtChannel {
-     pub(crate) fn lifecycle(&self) -> VtLifecycle {
-         VtLifecycle::load(&self.lifecycle)
-     }
-+    #[cfg(feature = "e2e-tests")]
-+    pub(crate) fn e2e_arm_result(&self) -> (bool, &str) {
-+        (self.input, &self.owner_id)
-+    }
- 
-     /// Take the newest OSC 52 clipboard write the pane has emitted since the
-     /// last call, if any. Consuming and single-slot (a newer copy overwrites
-```
-
-**File**: `src/tui/home/live_send.rs` (modified, +171/-37)
-```diff
-@@ -42,6 +42,8 @@ static LIVE_SEND_WORKER_COUNTER: std::sync::atomic::AtomicU64 =
- #[cfg(test)]
- static LIVE_CAPTURE_WORKER_TEST_COUNTER: std::sync::atomic::AtomicU64 =
-     std::sync::atomic::AtomicU64::new(0);
-+#[cfg(all(unix, feature = "e2e-tests"))]
-+mod vt_arm_test_support;
- 
- /// Default exit chord set: `C-q` alone, which works on mobile and restrictive SSH
- /// clients, is reachable on every shipped keyboard layout, and reads as "quit". Users who
-@@ -831,6 +833,7 @@ fn channel_arm_due(
- #[cfg(unix)]
- struct PendingArm<T> {
-     generation: u64,
-+    authority: Option<crate::tui::session_feed::NativeInputLease>,
-     result: std::sync::mpsc::Receiver<Option<std::sync::Arc<T>>>,
- }
- 
-@@ -840,18 +843,26 @@ impl<T: Send + Sync + 'static> PendingArm<T> {
-         name: String,
-         generation: u64,
-         nudge: CaptureWake,
--        arm: impl FnOnce(&str, &crate::tmux::TmuxCommandDeadline) -> Option<std::sync::Arc<T>>
--            + Send
--            + 'static,
-+        authority: Option<crate::tui::session_feed::NativeInputLease>,
-+        arm: impl FnOnce(&str) -> Option<std::sync::Arc<T>> + Send + 'static,
-     ) -> Self {
-         let (sender, result) = std::sync::mpsc::channel();
-+        #[cfg(feature = "e2e-tests")]
-+        let native_arm = authority.is_some();
-         std::thread::spawn(move || {
--            let deadline = crate::tmux::TmuxCommandDeadline::new();
-             // A send to a stopped worker fails and drops the channel here.
--            let _ = sender.send(arm(&name, &deadline));
-+            let _undelivered = sender.send(arm(&name)).is_err();
-+            #[cfg(feature = "e2e-tests")]
-+            if native_arm && _undelivered {
-+                vt_arm_test_support::settled();
-+            }
-             signal_capture_wake(&nudge);
-         });
--        Self { generation, result }
-+        Self {
-+            generation,
-+            authority,
-+            result,
-+        }
-     }
- 
-     /// The channel a finished arm produced for `generation`. `None` while the arm is
-@@ -860,14 +871,22 @@ impl<T: Send + Sync + 'static> PendingArm<T> {
-         pending: &mut Option<Self>,
-         generation: u64,
-         stale: &mut Vec<std::sync::Arc<T>>,
--    ) -> Option<std::sync::Arc<T>> {
-+    ) -> Option<(
-+        std::sync::Arc<T>,
-+        Option<crate::tui::session_feed::NativeInputLease>,
-+    )> {
-         let done = match pending.as_ref()?.result.try_recv() {
-             Ok(done) => done,
-             Err(std::sync::mpsc::TryRecvError::Empty) => return None,
-             Err(std::sync::mpsc::TryRecvError::Disconnected) => None,
-         };
--        if pending.take().is_some_and(|p| p.generation == generation) {
--            done
-+        let pending = pending.take().expect("completed arm must still be pending");
-+        let authorized = pending
-+            .authority
-+            .as_ref()
-+            .is_none_or(crate::tui::session_feed::NativeInputLease::is_valid);
-+        if pending.generation == generation && authorized {
-+            done.map(|channel| (channel, pending.authority))
-         } else {
-             stale.extend(done);
-             None
-@@ -1014,6 +1033,9 @@ pub(in crate::tui) struct LiveCaptureWorker {
-     /// the render reconcile at spawn and on config refresh, and read each cycle, so
-     /// toggling off tears down an armed channel and falls back in place.
-     vt_enabled: std::sync::Arc<std::sync::atomic::AtomicBool>,
-+    /// Native runtime grant captured for the next VT arm. Existing and queued channels
-+    /// revalidate the same generation before they can install pane input.
-+    vt_lease: std::sync::Arc<std::sync::Mutex<Option<crate::tui::session_feed::NativeInputLease>>>,
-     /// Whether the raw OSC 52 observer may run when terminal rendering uses capture-pane.
-     /// Mirrors the Clipboard Pass-through setting, so disabling it closes the second
-     /// pipe-pane connection.
-@@ -1272,6 +1294,7 @@ impl LiveCaptureWorker {
-         // Spawned enabled; the render reconcile pushes the real `[tmux] vt_live` value
-         // right after spawn and on every config refresh, so the worker never reads config.
-         let vt_enabled = Arc::new(AtomicBool::new(true));
-+        let vt_lease = Arc::new(Mutex::new(None));
-         // Start disabled until the render reconcile publishes the Clipboard Pass-through
-         // setting, so a new worker never runs an observer before it is configured.
-         let clipboard_capture_enabled = Arc::new(AtomicBool::new(false));
-@@ -1290,6 +1313,8 @@ impl LiveCaptureWorker {
-         #[cfg(unix)]
-         let vt_enabled_cell = vt_enabled.clone();
-         #[cfg(unix)]
-+        let vt_lease_cell = vt_lease.clone();
-+        #[cfg(unix)]
-         let clipboard_capture_enabled_cell = clipboard_capture_enabled.clone();
-         let thread = std::thread::spawn(move || {
-             let mut last_target = String::new();
-@@ -1318,6 +1343,10 @@ impl LiveCaptureWorker {
-             // pane that cannot arm a channe
-```
-
-**File**: `src/tui/home/live_send/vt_arm_test_support.rs` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+use std::path::{Path, PathBuf};
-+use std::sync::atomic::{AtomicU64, Ordering};
-+use std::time::{Duration, Instant};
-+
-+use crate::tmux::vt::VtChannel;
-+
-+static ARM_COUNTER: AtomicU64 = AtomicU64::new(0);
-+
-+fn gate() -> Option<PathBuf> {
-+    let runtime_state = PathBuf::from(std::env::var_os("AOE_E2E_RUNTIME_STATE")?);
-+    let gate = runtime_state.parent()?.join("vt-arm-gate");
-+    gate.is_dir().then_some(gate)
-+}
-+
-+fn publish(gate: &Path, name: &str, value: impl AsRef<[u8]>) -> Option<()> {
-+    let tmp = gate.join(format!(".{name}.tmp"));
-+    std::fs::write(&tmp, value).ok()?;
-+    std::fs::rename(tmp, gate.join(name)).ok()
-+}
-+
-+pub(super) fn hold(name: &str) -> Option<(PathBuf, u64)> {
-+    let gate = gate()?;
-+    let attempt = ARM_COUNTER.fetch_add(1, Ordering::Relaxed) + 1;
-+    publish(&gate, &format!("attempt-{attempt}-target"), name)?;
-+    if attempt == 1 {
-+        publish(&gate, "attempt-1-held", b"held")?;
-+        let release = gate.join("attempt-1-release");
-+        let deadline = Instant::now() + Duration::from_secs(30);
-+        while !release.exists() {
-+            if Instant::now() >= deadline {
-+                return None;
-+            }
-+            std::thread::sleep(Duration::from_millis(10));
-+        }
-+    }
-+    Some((gate, attempt))
-+}
-+
-+pub(super) fn report(observation: Option<(PathBuf, u64)>, channel: Option<&VtChannel>) {
-+    let Some((gate, attempt)) = observation else {
-+        return;
-+    };
-+    let result = channel.map_or_else(
-+        || "none".to_string(),
-+        |channel| {
-+            let (input, owner) = channel.e2e_arm_result();
-+            format!("{} {owner}", if input { "input" } else { "output" })
-+        },
-+    );
-+    let _ = publish(&gate, &format!("attempt-{attempt}-result"), result);
-+}
-+
-+pub(super) fn settled() {
-+    if let Some(gate) = gate() {
-+        let attempt = ARM_COUNTER.load(Ordering::Relaxed);
-+        let _ = publish(&gate, &format!("attempt-{attempt}-settled"), b"");
-+    }
-+}
-+
-+pub(super) fn adopted(channel: &VtChannel) {
-+    if let Some(gate) = gate() {
-+        let (_, owner) = channel.e2e_arm_result();
-+        let _ = publish(&gate, "adopted-owner", owner);
-+    }
-+}
-```
-
-**File**: `src/tui/home/live_send_prep.rs` (modified, +3/-3)
-```diff
-@@ -190,9 +190,9 @@ impl HomeView {
-         // render), but it is already running whenever a session was previewed before entry;
-         // spawning now closes the rare cold gap.
-         if self.preview_capture_worker.is_none() {
--            self.preview_capture_worker = Some(live_send::LiveCaptureWorker::spawn(
--                self.preview_wake.clone(),
--            ));
-+            let worker = live_send::LiveCaptureWorker::spawn(self.preview_wake.clone());
-+            worker.set_native_input_lease(self.session_feed.native_input_lease());
-+            self.preview_capture_worker = Some(worker);
-         }
-         // Nudge the capture worker after each dispatched batch so typed echo is captured
-         // immediately rather than a full fast-cadence cycle later.
-```
-
-**File**: `src/tui/home/render.rs` (modified, +3/-0)
-```diff
-@@ -2757,6 +2757,9 @@ impl HomeView {
-             worker.set_clipboard_capture_enabled(self.agent_clipboard_forward);
-             self.preview_capture_worker = Some(worker);
-         }
-+        if let Some(worker) = self.preview_capture_worker.as_ref() {
-+            worker.set_native_input_lease(self.session_feed.native_input_lease());
-+        }
-         if self.preview_capture_target != desired {
-             if let Some(worker) = self.preview_capture_worker.as_ref() {
-                 worker.set_target(desired.clone().unwrap_or_default());
-```
-
----
-
-### Incident Patch 3: `05494489` (2026-11-30)
-**Commit Message**: fix(tui): keep the composed text when a send is refused before delivery (#6245)
-
-Submitting the send dialog closes it, and a refusal before the keys were
-typed showed "Send Failed" and dropped the text, so the sender typed it
-again. Route those refusals through refuse_send, as #6016 does for
-deliver_to_live_pane's, so dismissing the refusal reopens the dialog for
-the same session with the same text:
-
-- finish_send: an archived or trashed row, a row that disappeared (the
-  dialog is labelled with the session id, the only name left), and a
-  failed lock_for_input.
-- prepare_send_target at submit: its local refusal, such as for a
-  trashed row. The caller only clears the revive toast.
-- take_native_attachment: the Daemon's refusal of the pane preparation,
-  which is how a send or retry to an archived row is refused.
-
-refuse_send now sizes its dialog to the refusal, as the preparation
-error arm did, since a refusal can carry a Daemon or tmux error.
-
-a_refused_send_keeps_its_text is now a table over the delivery refusal
-and these five.
-
-Fixes #6087
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/tui/app.rs` (modified, +2/-5)
-```diff
-@@ -3268,15 +3268,12 @@ impl App {
-                 // Boot the pane at the size it will be shown at, so entering
-                 // live send does not immediately reflow it.
-                 let boot_size = self.home.live_send_boot_size();
--                if let Err(error) = self
-+                if self
-                     .home
-                     .prepare_send_target(&id, target, message, boot_size)
-+                    .is_err()
-                 {
-                     self.update_status = None;
--                    self.home.info_dialog = Some(crate::tui::dialogs::InfoDialog::new(
--                        "Send Failed",
--                        &error.to_string(),
--                    ));
-                 }
+         let source_identity = std::fs::metadata(source.path()).unwrap();
+         let input = source.path().to_str().unwrap();
+         let final_dir = super::super::plugins_dir().unwrap().join(id);
++        let backup = final_dir.with_file_name(format!("{id}.bak"));
++        let _installed = RestoreMode(
++            [&final_dir, &backup]
++                .iter()
++                .flat_map(|tree| {
++                    [
++                        tree.to_path_buf(),
++                        tree.join("assets"),
++                        tree.join("assets/nested"),
++                    ]
++                })
++                .collect(),
++        );
+         if case == "failed-install" {
+             std::fs::write(
+                 &manifest,
+@@ -3876,8 +3902,6 @@ mod tests {
+                     std::fs::metadata(directory).unwrap().permissions().mode() & 0o777,
+                     0o555
+                 );
+-                std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700))
+-                    .unwrap();
              }
-             Action::EnterLiveSend(id) => {
-```
-
-**File**: `src/tui/home/panes.rs` (modified, +18/-4)
-```diff
-@@ -234,7 +234,8 @@ impl HomeView {
-         self.prepare_native_attachment(id, pane, size, PaneIntent::LiveSend(target))
+             return;
+         }
+@@ -3946,9 +3970,6 @@ mod tests {
+             b"retained"
+         );
+         assert!(begin_operation().is_ok());
+-        for directory in &directories {
+-            std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700)).unwrap();
+-        }
      }
  
--    /// Prepare the pane a message is addressed to and remember the delivery.
-+    /// Prepare the pane a message is addressed to and remember the delivery. A refusal is shown
-+    /// as a refused send, so the dialog reopens with the text.
-     pub(in crate::tui) fn prepare_send_target(
-         &mut self,
-         id: &str,
-@@ -243,7 +244,16 @@ impl HomeView {
+     #[tokio::test]
+@@ -4090,6 +4111,7 @@ mod tests {
+         let readonly = source.path().join("readonly");
+         std::fs::create_dir(&readonly).unwrap();
+         std::fs::write(readonly.join("payload"), b"approved").unwrap();
++        let _restore = RestoreMode(vec![readonly.clone()]);
+         std::fs::set_permissions(&readonly, std::fs::Permissions::from_mode(0o555)).unwrap();
+         let operation = begin_operation().unwrap();
+         let prepared = prepare_install(
+@@ -4182,7 +4204,6 @@ mod tests {
+             std::fs::read(readonly.join("payload")).unwrap(),
+             b"approved"
+         );
+-        std::fs::set_permissions(&readonly, std::fs::Permissions::from_mode(0o700)).unwrap();
+         drop(operation);
+         assert!(begin_operation().is_ok());
+     }
+```
+
+---
+
+### Incident Patch 2: `415f32f7` (2026-12-02)
+**Commit Message**: fix(tui): keep a send's text when native interaction drops or it's superseded (#6355)
+
+* fix(tui): keep a send's text when native interaction drops or the send is superseded
+
+A submitted send carries its text in the pane preparation until delivery.
+Dropping that preparation before the receipt lost the text without a word:
+when native interaction ended or the Daemon disconnected, when the row was
+trashed or removed, when an unrelated dialog came up, and when the person
+moved on to another row, view, mode, profile or action.
+
+Every drop now goes through one place, and a send keeps its text there.
+A drop the person didn't cause is a refusal: "Send Failed" says why, and
+dismissing it reopens the dialog with the text. A dialog already on screen
+stays, and dismissing it reopens the send. A send the person's own action
+superseded becomes that session's draft for its target, with nothing
+shown. The next send dialog for it opens with the draft, and a paste
+that opens it goes on the next line. A dialog already open for it
+receives the text, on the line above anything typed there, with the
+cursor left in place. The next submitted send takes the draft, and it
+goes when the row is trashed or pu
+
+**File**: `src/tui/dialogs/send_message.rs` (modified, +21/-0)
+```diff
+@@ -139,6 +139,27 @@ impl SendMessageDialog {
+         self.text_area.insert_str(text);
+     }
+ 
++    /// True while the dialog holds no text.
++    pub fn is_empty(&self) -> bool {
++        self.text_area.lines().iter().all(String::is_empty)
++    }
++
++    /// Puts `text` on its own line above what the dialog holds, keeping the cursor on the
++    /// character it was on.
++    pub fn prepend_line(&mut self, text: &str) {
++        self.restore_armed = false;
++        let ratatui_textarea::DataCursor(row, col) = self.text_area.cursor();
++        let before = self.text_area.lines().len();
++        self.text_area
++            .move_cursor(ratatui_textarea::CursorMove::Jump(0, 0));
++        self.text_area.insert_str(text);
++        self.text_area.insert_newline();
++        let row = row + self.text_area.lines().len() - before;
++        let jump = |n: usize| u16::try_from(n).unwrap_or(u16::MAX);
++        self.text_area
++            .move_cursor(ratatui_textarea::CursorMove::Jump(jump(row), jump(col)));
++    }
++
+     pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
+         // 2 for borders + 1 per content line, min 3 (single line), max 12,
+         // capped to viewport so the popover never paints under the iOS soft
+```
+
+**File**: `src/tui/home/input.rs` (modified, +7/-25)
+```diff
+@@ -22,8 +22,8 @@ use crate::tui::dialogs::{
+     DeleteDialogConfig, DialogResult, GroupDeleteOptions, GroupDeleteOptionsDialog,
+     HooksInstallDialog, InfoDialog, IntroOutcome, NewSessionData, NewSessionDialog, NoAgentsAction,
+     PaletteAction, PaletteCommand, PaletteGroup, Pick, ProfilePickerAction, ProjectsDialog,
+-    RenameDialog, RenameMode, RepoTrustAction, RestartDialog, SendMessageDialog, TipsDialog,
+-    TipsOutcome, UnifiedDeleteDialog, WorktreeNameDialog,
++    RenameDialog, RenameMode, RepoTrustAction, RestartDialog, TipsDialog, TipsOutcome,
++    UnifiedDeleteDialog, WorktreeNameDialog,
+ };
+ use crate::tui::dialogs::{DashboardLaunch, ServeAction, ServeView};
+ use crate::tui::diff::{DiffAction, DiffView};
+@@ -644,7 +644,7 @@ impl HomeView {
+             return;
+         }
+         self.exit_live_send_if_active();
+-        self.cancel_native_attachment();
++        self.drop_native_attachment(super::send::Dropped::Refused(super::send::TRASH_READ_ONLY));
+         if self.preview_capture_target.is_some() {
+             self.sync_preview_capture_worker(None);
+         }
+@@ -7280,12 +7280,7 @@ impl HomeView {
+         // session is runnable, else stash it in pending_paste for the next dialog open.
+         // Losing dictation is worse than silently catching it.
+         if let Some((id, title, target)) = self.resolve_send_target() {
+-            let label = live_send::format_target_label(&title, &target);
+-            self.pending_send_session = Some(id);
+-            self.pending_send_target = target;
+-            let mut dialog = SendMessageDialog::new(&label);
+-            dialog.handle_paste(text);
+-            self.send_message_dialog = Some(dialog);
++            self.open_send_dialog_for(id, &title, target, Some(text));
+             return;
+         }
+ 
+@@ -7994,16 +7989,8 @@ impl HomeView {
+         let Some((id, title, target)) = self.resolve_send_target() else {
+             return;
+         };
+-        let label = live_send::format_target_label(&title, &target);
+-        self.pending_send_session = Some(id);
+-        self.pending_send_target = target;
+-        let mut dialog = SendMessageDialog::new(&label);
+-        if let Some(buf) = self.pending_paste.take() {
+-            if !buf.is_empty() {
+-                dialog.handle_paste(&buf);
+-            }
+-        }
+-        self.send_message_dialog = Some(dialog);
++        let paste = self.pending_paste.take();
++        self.open_send_dialog_for(id, &title, target, paste.as_deref());
+     }
+ 
+     /// Compose target for the current view: agent in Structured view, the paired
+@@ -8091,12 +8078,7 @@ impl HomeView {
+         }
+ 
+         if let Some((id, title, target)) = self.resolve_send_target() {
+-            let label = live_send::format_target_label(&title, &target);
+-            self.pending_send_session = Some(id);
+-            self.pending_send_target = target;
+-            let mut dialog = SendMessageDialog::new(&label);
+-            dialog.handle_paste(&s);
+-            self.send_message_dialog = Some(dialog);
++            self.open_send_dialog_for(id, &title, target, Some(&s));
+             return;
+         }
+ 
+```
+
+**File**: `src/tui/home/lifecycle.rs` (modified, +12/-0)
+```diff
+@@ -245,6 +245,7 @@ impl HomeView {
+             pending_paste_for_structured_view: HashMap::new(),
+             pending_attach_after_warning: None,
+             refused_send: None,
++            send_drafts: HashMap::new(),
+             pending_stop_session: None,
+             pending_stop_auxiliary: None,
+             pending_legacy_tool_preparation: None,
+@@ -681,6 +682,17 @@ impl HomeView {
+                 .is_some_and(|d| d.title() == RELOAD_FAILED_TITLE)
+         {
+             self.info_dialog = None;
++            // A refusal waiting under this dialog was never shown. Without a draft holding its
++            // text, such as for a trashed row, the refusal itself is shown.
++            if let Some((session_id, target, title, _, refusal)) = self.refused_send.take() {
++                if self.send_drafts.contains_key(&(session_id, target)) {
++                    self.flash_status(format!(
++                        "Your message to {title} wasn't sent; it's kept as a draft."
++                    ));
++                } else {
++                    self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", &refusal));
++                }
++            }
+             true
+         } else {
+             false
+```
+
+**File**: `src/tui/home/live_send.rs` (modified, +1/-1)
+```diff
+@@ -360,7 +360,7 @@ impl LiveTakeover {
+ 
+ /// Which paired tmux pane a live-send dispatch targets: the agent pane is the historical
+ /// default, and the host and container terminal panes reuse the same machinery.
+-#[derive(Debug, Clone, PartialEq, Eq, Default)]
++#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+ pub(in crate::tui) enum LiveSendTarget {
+     /// The agent's tmux pane (default, pre-existing behavior).
+     #[default]
+```
+
+**File**: `src/tui/home/mod.rs` (modified, +4/-1)
+```diff
+@@ -474,7 +474,10 @@ pub struct HomeView {
+     pub(super) pending_attach_after_warning: Option<String>,
+     /// A send refused at delivery, reopened with its text once its refusal is dismissed:
+     /// the session, target, title and message.
+-    pub(super) refused_send: Option<(String, live_send::LiveSendTarget, String, String)>,
++    pub(super) refused_send: Option<(String, live_send::LiveSendTarget, String, String, String)>,
++    /// Text of a send the person's own action superseded, by session and target, until the
++    /// next send for it is submitted or the row is gone or trashed.
++    pub(super) send_drafts: HashMap<(String, live_send::LiveSendTarget), String>,
+     pub(super) pending_stop_session: Option<String>,
+     /// Target captured when the auxiliary stop confirmation opens.
+     pub(super) pending_stop_auxiliary: Option<(String, crate::daemon::StopAuxiliaryBody)>,
+```
+
+**File**: `src/tui/home/panes.rs` (modified, +57/-20)
+```diff
+@@ -244,6 +244,8 @@ impl HomeView {
          size: Option<(u16, u16)>,
      ) -> anyhow::Result<()> {
          let pane = NativePane::for_live_send(&target);
--        self.prepare_native_attachment(id, pane, size, PaneIntent::Send { message, target })
-+        let intent = PaneIntent::Send {
-+            message: message.clone(),
-+            target: target.clone(),
-+        };
-+        let Err(error) = self.prepare_native_attachment(id, pane, size, intent) else {
-+            return Ok(());
-+        };
-+        let title = self.send_title(id);
-+        self.refuse_send(id, target, &title, &message, &error.to_string());
-+        Err(error)
++        // The submitted text carries the draft it was pre-filled with; a superseded send puts it back.
++        self.send_drafts.remove(&(id.to_owned(), target.clone()));
+         let intent = PaneIntent::Send {
+             message: message.clone(),
+             target: target.clone(),
+@@ -256,34 +258,61 @@ impl HomeView {
+         Err(error)
      }
  
++    /// Drops the pending preparation as superseded by the person's own action.
      pub(super) fn cancel_native_attachment(&mut self) {
-@@ -304,11 +314,15 @@ impl HomeView {
-             Err(_) => "Runtime preparation interrupted".into(),
-         };
-         pending.preparation.lease.cancel_continuation();
--        let title = match &pending.intent {
-+        let title = match pending.intent {
-             PaneIntent::Preview => "Tool preview failed",
-             PaneIntent::Attach => "Attachment failed",
-             PaneIntent::LiveSend(_) => "Live send failed",
--            PaneIntent::Send { .. } => "Send Failed",
-+            PaneIntent::Send { message, target } => {
-+                let title = self.send_title(&pending.id);
-+                self.refuse_send(&pending.id, target, &title, &message, &error);
-+                return None;
-+            }
-         };
-         self.info_dialog = Some(InfoDialog::sized_to_fit(title, &error));
-         None
-```
-
-**File**: `src/tui/home/send.rs` (modified, +20/-7)
-```diff
-@@ -77,7 +77,14 @@ impl HomeView {
-         )
-     }
- 
--    /// Shows why a send was refused at delivery, keeping its text for the dialog that reopens.
-+    /// The name a reopened send dialog shows: the row's title, or the id once the row is gone.
-+    pub(super) fn send_title(&self, session_id: &str) -> String {
-+        self.get_instance(session_id)
-+            .map_or_else(|| session_id.to_owned(), |inst| inst.title.clone())
++        self.drop_native_attachment(send::Dropped::Superseded);
 +    }
 +
-+    /// Shows why a send was refused before or at delivery, keeping its text for the dialog that
-+    /// reopens.
++    /// Drops the pending preparation; a send among them keeps its text as `why` says.
++    pub(super) fn drop_native_attachment(&mut self, why: send::Dropped) {
+         self.pending_legacy_tool_preparation = None;
+         if let Some(pending) = self.pending_native_attachment.take() {
+-            pending.preparation.lease.cancel_continuation();
++            self.drop_pending(pending, why);
++        }
++    }
++
++    fn drop_pending(&mut self, pending: PendingNativeAttachment, why: send::Dropped) {
++        pending.preparation.lease.cancel_continuation();
++        if let PaneIntent::Send { message, target } = pending.intent {
++            self.keep_unsent(&pending.id, target, &message, why);
+         }
+     }
+ 
++    /// Why the pending preparation no longer fits the view, if it doesn't. Causes the person
++    /// didn't choose are checked first, so they show as refusals.
++    fn stale_native_attachment(&self, pending: &PendingNativeAttachment) -> Option<send::Dropped> {
++        use send::Dropped::{Refused, Superseded};
++        if pending.preparation.lease.revoked() {
++            return Some(Refused(send::NATIVE_UNAVAILABLE));
++        }
++        match self.get_instance(&pending.id) {
++            None => return Some(Refused(send::SESSION_GONE)),
++            Some(inst) if inst.is_trashed() => return Some(Refused(send::TRASH_READ_ONLY)),
++            Some(_) => {}
++        }
++        if self.info_dialog.is_some() {
++            return Some(Refused(send::SEND_INTERRUPTED));
++        }
++        let superseded = !pending.preparation.lease.is_valid()
++            || self.selected_session.as_deref() != Some(&pending.id)
++            || self.active_profile != pending.profile_filter
++            || self.view_mode != pending.view_mode
++            || self.get_terminal_mode(&pending.id) != pending.terminal_mode
++            || self.has_non_live_send_overlay()
++            || self
++                .session_feed
++                .applied_session(&pending.id)
++                .is_none_or(|row| row.profile != pending.source_profile);
++        superseded.then_some(Superseded)
++    }
++
+     pub(in crate::tui) fn reconcile_native_attachment(&mut self) {
+-        if self
++        let why = self
+             .pending_native_attachment
+             .as_ref()
+-            .is_some_and(|pending| {
+-                !pending.preparation.lease.is_valid()
+-                    || self.selected_session.as_deref() != Some(&pending.id)
+-                    || self.active_profile != pending.profile_filter
+-                    || self.view_mode != pending.view_mode
+-                    || self.get_terminal_mode(&pending.id) != pending.terminal_mode
+-                    || self.has_non_live_send_overlay()
+-                    || self
+-                        .get_instance(&pending.id)
+-                        .is_none_or(|inst| inst.is_trashed())
+-                    || self
+-                        .session_feed
+-                        .applied_session(&pending.id)
+-                        .is_none_or(|row| row.profile != pending.source_profile)
+-            })
+-        {
+-            self.cancel_native_attachment();
++            .and_then(|pending| self.stale_native_attachment(pending));
++        if let Some(why) = why {
++            self.drop_native_attachment(why);
+         }
+     }
+ 
+@@ -309,7 +338,15 @@ impl HomeView {
+                     intent: pending.intent,
+                 });
+             }
+-            Ok(Ok(_)) => return None,
++            Ok(Ok(_)) => {
++                let why = if pending.preparation.lease.revoked() {
++                    send::Dropped::Refused(send::NATIVE_UNAVAILABLE)
++                } else {
++                    send::Dropped::Superseded
++                };
++                self.drop_pending(pending, why);
++                return None;
++            }
+             Ok(Err(error)) => error,
+             Err(_) => "Runtime preparation interrupted".into(),
+         };
+```
+
+**File**: `src/tui/home/send.rs` (modified, +135/-19)
+```diff
+@@ -2,6 +2,25 @@
+ 
+ use super::*;
+ 
++/// Why a send is refused when native interaction ends before delivery.
++pub(super) const NATIVE_UNAVAILABLE: &str = "Native interaction is unavailable.";
++/// Why a send is refused when its row is gone before delivery.
++pub(super) const SESSION_GONE: &str = "Session disappeared before the message could be sent.";
++/// Why a send is refused when its row is trashed before delivery.
++pub(super) const TRASH_READ_ONLY: &str = "Trash sessions are read-only";
++/// Why a send is refused when a dialog the person didn't open takes the screen. That dialog
++/// stays, so this only shows if it was already gone.
++pub(super) const SEND_INTERRUPTED: &str = "The send was interrupted before delivery.";
++
++/// Why a pending native preparation is dropped. A send that the person's own action superseded
++/// (another row, view, mode, profile or dialog, Esc, or another action) keeps its text as that
++/// session's draft, which the next send dialog for it pre-fills, and nothing is shown. Only a
++/// refusal reopens the send dialog.
++pub(super) enum Dropped {
++    Superseded,
++    Refused(&'static str),
++}
++
+ /// Map a decision to its agent-defined keystroke sequence. Pure and
+ /// tmux-free so the choice-to-field mapping is unit-testable without a
+ /// real pane; `execute_permission_response` is the only caller.
+@@ -87,7 +106,8 @@ impl HomeView {
+     }
+ 
+     /// Shows why a send was refused before or at delivery, keeping its text for the dialog that
+-    /// reopens.
++    /// reopens, in a send dialog already open for the session, and as the session's draft. A
++    /// dialog already on screen stays, and dismissing it reopens the send.
      pub(super) fn refuse_send(
          &mut self,
          session_id: &str,
-@@ -86,7 +93,7 @@ impl HomeView {
+@@ -96,19 +116,122 @@ impl HomeView {
          message: &str,
          refusal: &str,
      ) {
--        self.info_dialog = Some(InfoDialog::new("Send Failed", refusal));
-+        self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
+-        self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
++        if self.info_dialog.is_none() {
++            self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
++        }
++        // The draft keeps the text if this refusal is never dismissed or another replaces it. A
++        // trashed row keeps none, nor does one purged since; the snapshot holds a live row the
++        // profile filter hides.
++        let live = match self.get_instance(session_id) {
++            Some(inst) => !inst.is_trashed(),
++            None => self
++                .session_feed
++                .applied_session(session_id)
++                .is_some_and(|row| row.trashed_at.is_none()),
++        };
++        if live {
++            self.merge_into_open_send_dialog(session_id, &target, message);
++            self.send_drafts
++                .insert((session_id.to_owned(), target.clone()), message.to_owned());
++        }
          self.refused_send = Some((
              session_id.to_owned(),
              target,
-@@ -133,15 +140,20 @@ impl HomeView {
-         // reads is the runtime's committed snapshot.
-         if matches!(target, live_send::LiveSendTarget::Agent) {
-             if let Some(blocked) = self.start_blocked(session_id) {
--                self.info_dialog = Some(InfoDialog::new("Send Failed", &blocked.to_string()));
-+                let title = self.send_title(session_id);
-+                self.refuse_send(session_id, target, &title, message, &blocked.to_string());
-                 return;
-             }
-         }
-         let Some(inst) = self.get_instance(session_id).cloned() else {
--            self.info_dialog = Some(InfoDialog::new(
--                "Send Failed",
-+            let title = self.send_title(session_id);
-+            self.refuse_send(
-+                session_id,
-+                target,
-+                &title,
-+                message,
-                 "Session disappeared before the message could be sent.",
--            ));
-+            );
-             return;
-         };
-         // The receipt named the pane the daemon confirmed, so nothing is
-@@ -161,7 +173,8 @@ impl HomeView {
-             live_send::LiveSendTarget::Agent => match inst.lock_for_input() {
-                 Ok(lock) => Some(lock),
-                 Err(e) => {
--                    self.info_dialog = Some(InfoDialog::new("Send Failed", &e.to_string()));
-+                    let target = live_send::LiveSendTarget::Agent;
-+                    self.refuse_send(session_id, target, &inst.title, message, &e.to_string());
-                     return;
-                 }
-             },
-```
-
-**File**: `src/tui/home/tests/live_send_mode.rs` (modified, +127/-29)
-```diff
-@@ -1468,37 +1468,135 @@ fn tab_on_a_structured_row_dismisses_the_system_health_panel() {
-     );
- }
+             title.to_owned(),
+             message.to_owned(),
++            refusal.to_owned(),
+         ));
+     }
  
--/// A send refused at delivery, such as for a person's draft, keeps its text: once the refusal
--/// is dismissed, the send dialog reopens for the same session with that text.
-+/// A send refused before or at delivery keeps its text: once the refusal is dismissed, the send
-+/// dialog reopens for the same session with that text, and Enter sends it again.
- #[test]
- #[serial]
- fn a_refused_send_keeps_its_text() {
--    let mut env = create_test_env_empty();
--    let inst = Instance::new("session-one", "/tmp/test");
--    let id = inst.id.clone();
--    env.view.add_instance(inst);
--    env.view.refuse_send(
--        &id,
--        crate::tui::home::live_send::LiveSendTarget::Agent,
--        "session-one",
--        "hello",
--        "The agent's input box holds text someone typed",
--    );
--    assert!(env.view.info_dialog.is_some(), "the refusal shows");
--    assert!(
--        env.view.send_message_dialog.is_none(),
--        "the send dialog waits under the refusal"
--    );
-+    use crate::tui::home::live_send::LiveSendTarget;
-+    #[derive(Clone, Copy)]
-+    enum Refused {
-+        /// `deliver_to_live_pane` refused, such as for a person's draft.
-+        AtDelivery,
-+        /// The row is archived when the receipt arrives.
-+        StartBlocked,
-+        /// The row is gone when the receipt arrives.
-+        SessionGone,
-+        /// The stored row is gone, so the input lock refuses.
-+        InputLock,
-+        /// The pane preparation at submit refuses a trashed row.
-+        Prepare,
-+        /// The Daemon refuses the agent preparation for an archived row.
-+        Daemon,
+-    /// Closes the info dialog, then reopens a send it refused at delivery with the same text.
++    /// Keeps the text of a send dropped before delivery: a refusal reopens its dialog, and a
++    /// superseded send becomes the session's draft for that target, and also goes into the send
++    /// dialog already open for it. An open dialog that already holds typed text gets the old
++    /// text on the line above it, so neither is lost and the cursor stays put.
++    pub(super) fn keep_unsent(
++        &mut self,
++        session_id: &str,
++        target: live_send::LiveSendTarget,
++        message: &str,
++        why: Dropped,
++    ) {
++        match why {
++            Dropped::Refused(refusal) => {
++                let title = self.send_title(session_id);
++                self.refuse_send(session_id, target, &title, message, refusal);
++            }
++            Dropped::Superseded => {
++                self.merge_into_open_send_dialog(session_id, &target, message);
++                // The draft outlives the open dialog, so closing it with Esc keeps the text.
++                self.send_drafts
++                    .insert((session_id.to_owned(), target), message.to_owned());
++            }
++        }
 +    }
-+    for (case, refused, refusal) in [
-+        (
-+            "at-delivery",
-+            Refused::AtDelivery,
-+            "The agent's input box holds text someone typed",
-+        ),
-+        (
-+            "start-blocked",
-+            Refused::StartBlocked,
-+            &*crate::session::StartBlocked::Archived.to_string(),
-+        ),
-+        (
-+            "session-gone",
-+            Refused::SessionGone,
-+            "Session disappeared before the message could be sent.",
-+        ),
-+        ("input-lock", Refused::InputLock, "session no longer exists"),
-+        ("prepare", Refused::Prepare, "Trash sessions are read-only"),
-+        (
-+            "daemon",
-+            Refused::Daemon,
-+            &*crate::session::StartBlocked::Archived.to_string(),
-+        ),
-+    ] {
-+        // The Daemon's refusal needs a stored row its snapshot can carry.
-+        let mut env = match refused {
-+            Refused::Daemon => create_test_env_with_sessions(1),
-+            _ => create_test_env_empty(),
-+        };
-+        // Keeps the command channel open, so native interaction is available.
-+        let mut native = env.view.session_feed.engagement_native_driver_for_test();
-+        let mut inst = Instance::new("session-one", "/tmp/test");
-+        let id = match refused {
-+            Refused::Daemon => env.view.instance_at(0).id.clone(),
-+            _ => inst.id.clone(),
-+        };
-+        match refused {
-+            Refused::StartBlocked => inst.archived_at = Some(crate::time::Timestamp::now()),
-+            Refused::Prepare => inst.trashed_at = Some(crate::time::Timestamp::now()),
++
++    /// Puts `message` into the send dialog open for this session and target, if any. An empty
++    /// dialog takes it; typed text gets it on the line above, with the cursor kept.
++    fn merge_into_open_send_dialog(
++        &mut self,
++        session_id: &str,
++        target: &live_send::LiveSendTarget,
++        message: &str,
++    ) {
++        let open_for_it = self.pending_send_session.as_deref() == Some(session_id)
++            && &self.pending_send_target == target;
++        match self.send_message_dialog.as_mut() {
++            Some(dialog) if open_for_it && dialog.is_empty() => dialog.handle_paste(message),
++            Some(dialog) if open_for_it => dialog.prepend_line(message),
 +            _ => {}
 +        }
-+        if !matches!(refused, Refused::SessionGone | Refused::Daemon) {
-+            env.view.add_instance(inst);
++    }
++
++  
+```
+
+**File**: `src/tui/home/status.rs` (modified, +21/-2)
+```diff
+@@ -259,7 +259,7 @@ impl HomeView {
+         self.sidebar_source = source;
+         if source != SidebarSource::Daemon {
+             self.pending_created_attach = None;
+-            self.cancel_native_attachment();
++            self.drop_native_attachment(send::Dropped::Refused(send::NATIVE_UNAVAILABLE));
+             self.teardown_live_send();
+             self.close_structured_preview();
+             self.preview_capture_worker = None;
+@@ -894,6 +894,25 @@ impl HomeView {
+                                     self.instances.keys().map(String::as_str).collect();
+                                 self.structured_pending_approvals
+                                     .retain(|id, _| ids.contains(id.as_str()));
++                                // Every profile's rows, not just the shown ones: a draft
++                                // goes only with its row.
++                                let live: std::collections::HashSet<_> = snapshot
++                                    .contents
++                                    .sessions
++                                    .iter()
++                                    .filter(|row| row.trashed_at.is_none())
++                                    .map(|row| row.id.as_str())
++                                    .collect();
++                                self.send_drafts
++                                    .retain(|(id, _), _| live.contains(id.as_str()));
++                                // Nor does a refusal reopen its text once the row is gone.
++                                if self
++                                    .refused_send
++                                    .as_ref()
++                                    .is_some_and(|(id, ..)| !live.contains(id.as_str()))
++                                {
++                                    self.refused_send = None;
++                                }
+                                 self.repository_order
+                                     .clone_from(&snapshot.contents.repository_order);
+                                 self.refresh_projection_presentation();
+@@ -932,7 +951,7 @@ impl HomeView {
+             Err(TryRecvError::Disconnected) => false,
+         };
+         if !self.session_feed.native_interaction_available() {
+-            self.cancel_native_attachment();
++            self.drop_native_attachment(send::Dropped::Refused(send::NATIVE_UNAVAILABLE));
+             if snapshot_applied || self.live_send.is_some() {
+                 self.teardown_live_send();
+             }
+```
+
+---
+
+### Incident Patch 3: `3c16606f` (2026-12-02)
+**Commit Message**: fix(server): show Starting while a Structured view Retry starts the Agent (#5921)
+
+* fix(server): show Starting while a Structured view Retry starts the Agent
+
+A Retry from an Error or Stopped Structured view row now moves the
+sidebar to Starting before the launch runs, instead of leaving the error
+glyph until the new worker's first event.
+
+The write records the session's latest event seq. While the row stays
+Starting, a status projected at or below that seq belongs to the retired
+worker and is ignored, whether it arrives as a frame, from lag recovery
+or from the reconciler's seed. AcpSessionAssigned now heals Starting.
+
+A drop guard holds the write until the launch succeeds. An error return,
+a panic or a dropped request restores the prior status unless a newer
+event has already moved the row. Outside a runtime the guard does
+nothing; boot re-projects every row.
+
+Both handlers write Starting just before the launch, past every refusal,
+so a refused Retry never shows it. On restart that is also after
+resume_structured_stop, which reads the row's Stopped to decide whether
+to consume the observed stop.
+
+Push treats an Error that follows a Retry's Starting as the earlier error
+resuming:
+
+**File**: `src/acp/supervisor/launch.rs` (modified, +50/-45)
+```diff
+@@ -36,20 +36,10 @@ impl<S: BroadcastSink> Supervisor<S> {
+         req: SpawnRequest,
+         authority: crate::process::worker_registry::ResumeAuthority,
+     ) -> Result<(), SupervisorError> {
+-        self.spawn_with_restart_claim(req, authority, None, None)
+-            .await
+-    }
+-
+-    /// Start the replacement worker under the restart claim that excludes
+-    /// concurrent ordinary starts for this session.
+-    pub(crate) async fn spawn_for_restart(
+-        &self,
+-        req: SpawnRequest,
+-        authority: crate::process::worker_registry::ResumeAuthority,
+-        restart: &RestartRequestGuard,
+-    ) -> Result<(), SupervisorError> {
+-        self.spawn_with_restart_claim(req, authority, Some(restart), None)
+-            .await
++        let reservation = self
++            .reserve_spawn(&req.session_id, req.resume_kind(), authority)
++            .await?;
++        self.spawn_inner(req, reservation).await
+     }
+ 
+     /// Reserve a worker slot for callers that perform the launch body
+@@ -61,40 +51,35 @@ impl<S: BroadcastSink> Supervisor<S> {
+         kind: ResumeKind,
+         authority: crate::process::worker_registry::ResumeAuthority,
+     ) -> Result<ResumeReservation, SupervisorError> {
+-        match self.begin_resume(session_id, kind, authority).await? {
+-            ResumeReservationOutcome::Reserved(reservation) => Ok(reservation),
+-            ResumeReservationOutcome::AlreadyPresent => {
+-                Err(SupervisorError::AlreadyRunning(session_id.to_owned()))
+-            }
+-        }
++        Self::reserved(
++            session_id,
++            self.begin_resume(session_id, kind, authority).await?,
++        )
+     }
+ 
+-    async fn spawn_with_restart_claim(
++    /// [`Self::reserve_spawn`] under the restart claim that excludes concurrent ordinary starts,
++    /// so a restart is refused at capacity before it shows anything.
++    pub(crate) async fn reserve_for_restart(
+         &self,
+-        req: SpawnRequest,
++        session_id: &str,
++        kind: ResumeKind,
+         authority: crate::process::worker_registry::ResumeAuthority,
+-        restart: Option<&RestartRequestGuard>,
+-        cancellation: Option<CancellationToken>,
+-    ) -> Result<(), SupervisorError> {
+-        let kind = if req.stored_acp_session_id.is_some() {
+-            ResumeKind::Spawn
+-        } else {
+-            ResumeKind::SpawnFirst
+-        };
+-        match self
+-            .begin_resume_with_restart_claim(
+-                &req.session_id,
+-                kind,
+-                authority,
+-                restart,
+-                cancellation,
+-                None,
+-            )
+-            .await?
+-        {
+-            ResumeReservationOutcome::Reserved(r) => self.spawn_inner(req, r).await,
++        restart: &RestartRequestGuard,
++    ) -> Result<ResumeReservation, SupervisorError> {
++        let outcome = self
++            .begin_resume_with_restart_claim(session_id, kind, authority, Some(restart), None, None)
++            .await?;
++        Self::reserved(session_id, outcome)
++    }
++
++    fn reserved(
++        session_id: &str,
++        outcome: ResumeReservationOutcome,
++    ) -> Result<ResumeReservation, SupervisorError> {
++        match outcome {
++            ResumeReservationOutcome::Reserved(reservation) => Ok(reservation),
+             ResumeReservationOutcome::AlreadyPresent => {
+-                Err(SupervisorError::AlreadyRunning(req.session_id))
++                Err(SupervisorError::AlreadyRunning(session_id.to_owned()))
+             }
+         }
+     }
+@@ -456,6 +441,11 @@ impl<S: BroadcastSink> Supervisor<S> {
+         }
+ 
+         if req.acp_mode_id.is_some() || req.yolo_mode {
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::RevertGate::wait(&format!(
++                "{session_id}#mode"
++            ))
++            .await;
+             let mode_id = req
+                 .acp_mode_id
+                 .as_deref()
+@@ -745,6 +735,11 @@ impl<S: BroadcastSink> Supervisor<S> {
+         // alive and whatever still has a transcript resumes instead (#4001).
+         // Only the queries and their publishes belong before the drain; the
+         // resume send is a real await, so it runs after `workers` is dropped.
++        // Fence the frames published below until their final cutoff is known.
++        // Nothing between the two inserts awaits outside tests; an await there
++        // would need a guard that writes the final cutoff on drop.
++        lock_recover(&self.retired_through)
++            .insert(session_id.to_string(), (lease.epoch(), u64::MAX));
+         self.cancel_orphaned_requests(session_id);
+         // Tasks follow the same split: an attached worker's tasks may still be
+         // running, so their tailers resume; a replaced worker's are finished
+@@ -762,6 +757,15 @@ impl<S: BroadcastSink> Supervisor<S> {
+             self.detach_orphaned_background_agents(session_id);
+             (Vec::new(), Vec::new())
+         };
++        
+```
+
+**File**: `src/acp/supervisor/mod.rs` (modified, +81/-6)
+```diff
+@@ -64,7 +64,31 @@ pub(crate) type Launcher = Arc<
+ type Workers = Arc<Mutex<HashMap<String, WorkerHandle>>>;
+ /// Per-session seq counter; outlives workers so every publisher shares one sequence.
+ /// Each session's last allocated seq, under its own lock so sessions publish independently.
+-type SeqMap = std::sync::Mutex<HashMap<String, Arc<std::sync::Mutex<u64>>>>;
++type SeqMap = std::sync::Mutex<HashMap<String, Arc<SeqCounter>>>;
++
++/// A session's seq counter. Allocation and publication are serialised by `next`, held through
++/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O.
++#[derive(Default, Debug)]
++struct SeqCounter {
++    next: std::sync::Mutex<u64>,
++    last: std::sync::atomic::AtomicU64,
++}
++
++impl SeqCounter {
++    fn starting_at(seq: u64) -> Self {
++        Self {
++            next: std::sync::Mutex::new(seq),
++            last: std::sync::atomic::AtomicU64::new(seq),
 +        }
-+        let lease = crate::tui::session_feed::NativeLease::valid_for_test();
-+        match refused {
-+            Refused::AtDelivery => {
-+                env.view
-+                    .refuse_send(&id, LiveSendTarget::Agent, "session-one", "hello", refusal)
-+            }
-+            Refused::Prepare => {
-+                let prepared =
-+                    env.view
-+                        .prepare_send_target(&id, LiveSendTarget::Agent, "hello".into(), None);
-+                assert!(prepared.is_err(), "{case}: prepared");
-+            }
-+            Refused::Daemon => {
-+                // Expanded, so the archived row can be selected.
-+                env.view.archived_section_collapsed = false;
-+                let snapshot = super::session_feed_tests::archived_daemon_snapshot(&env.view, &id);
-+                env.view.session_feed.publish_for_test(snapshot);
-+                env.view.apply_session_feed();
-+                assert!(env
-+                    .view
-+                    .get_instance(&id)
-+                    .is_some_and(|row| row.is_archived()));
-+                env.view.select_session_by_id(&id);
-+                env.view
-+                    .prepare_send_target(&id, LiveSendTarget::Agent, "hello".into(), None)
-+                    .expect("an archived row passes the local checks");
-+                assert!(env.view.info_dialog.is_none(), "{case}: refused locally");
-+                let target = crate::daemon::TerminalTarget {
-+                    tmux_sessio
++    }
++
++    /// Allocates the next seq; the caller holds `next` (`last` is that guard).
++    fn allocate(&self, last: &mut u64) -> u64 {
++        *last = last.saturating_add(1);
++        self.last.store(*last, std::sync::atomic::Ordering::Release);
++        *last
++    }
++}
+ type SharedSet = Arc<std::sync::Mutex<HashSet<String>>>;
+ 
+ type RestartRequests = Arc<std::sync::Mutex<HashMap<String, (u64, CancellationToken)>>>;
+@@ -238,6 +262,9 @@ pub struct Supervisor<S: BroadcastSink> {
+     registry: Arc<Mutex<AgentRegistry>>,
+     workers: Workers,
+     next_seqs: Arc<SeqMap>,
++    /// Per session, the epoch last installed and the seq its install published through for the
++    /// worker it replaced, before the new worker's own events.
++    retired_through: std::sync::Mutex<HashMap<String, (u64, u64)>>,
+     /// Owner of every runner epoch. Lock order: `workers` before `lifecycle`.
+     lifecycle: Arc<std::sync::Mutex<LifecycleTable>>,
+     /// Explicit restart requests currently operating on each session.
+@@ -508,6 +535,17 @@ pub struct SpawnRequest {
+     pub proxy: Option<crate::acp::acp_client::ProxySpec>,
+ }
+ 
++impl SpawnRequest {
++    /// `Spawn` resumes a stored conversation; `SpawnFirst` starts one.
++    pub(crate) fn resume_kind(&self) -> ResumeKind {
++        if self.stored_acp_session_id.is_some() {
++            ResumeKind::Spawn
++        } else {
++            ResumeKind::SpawnFirst
++        }
++    }
++}
++
+ #[derive(Clone)]
+ pub(crate) struct LaunchAdmission {
+     pub store: Arc<dyn crate::session::SessionStore>,
+@@ -535,6 +573,7 @@ impl<S: BroadcastSink> Supervisor<S> {
+             registry: Arc::new(Mutex::new(AgentRegistry::with_defaults())),
+             workers: Arc::default(),
+             next_seqs: Arc::default(),
++            retired_through: std::sync::Mutex::default(),
+             lifecycle: Arc::new(std::sync::Mutex::new(LifecycleTable::new(
+                 crate::time::Timestamp::now().as_millis().max(1) as u64,
+             ))),
+@@ -672,6 +711,7 @@ impl<S: BroadcastSink> Supervisor<S> {
+         }
+         lock_recover(&self.startup_failures).remove(session_id);
+         lock_recover(&self.respawned_in_place).remove(session_id);
++        lock_recover(&self.retired_through).remove(session_id);
+         Ok(())
+     }
+ 
+@@ -681,11 +721,23 @@ impl<S: BroadcastSink> Supervisor<S> {
+             guard.extend(
+                 pairs
+                     .into_iter()
+-                    .map(|(id, seq)| (id, Arc::new(std::sync::Mutex::new(seq)))),
++                    .map(|(id, seq)| (id, Arc::new(SeqCounter::starting_at(seq)))),
+             );
+         }
+     }
+ 
++    /// The last seq allocated for the session, 0 before any. Never waits on a publish in
++    /// progress, so it is safe under other locks.
++    pub(crate) fn latest_seq(&self, session_id: &str) -> u64 {
++        latest_seq_in(&self.next_seqs, session_id)
++    }
++
++    /// The `(epoch, seq)` the session's last install published through for the worker it
++    /// replaced. Takes only its own lock, so it is safe under other locks.
++    pub(crate) fn retired_through(&self, session_id: &str) -> Option<(u64, u64)> {
++        lock_recover(&self.retired_through).get(session_id).copied()
++    }
++
+     /// The running epoch, for a caller that must stop only that epoch.
+     pub(crate) fn running_lease(&self, session_id: &str) -> Option<Lease> {
+         lock_recover(&self.lifecycle)
+@@ -976,7 +1028,13 @@ impl<S: BroadcastSink> Supervisor<S> {
+     }
+ }
+ 
+-fn session_seq(next_seqs: &SeqMap, session_id: &str) -> Arc<std::sync::Mutex<u64>> {
++fn latest_seq_in(next_seqs: &SeqMap, session_id: &str) -> u64 {
++    session_seq(next_seqs, session_id)
++        .last
++        .load(std::sync::atomic::Ordering::Acquire)
++}
++
++fn session_seq(next_seqs: &SeqMap, session_id: &str) -> Arc<SeqCounter> {
+     Arc::clone(
+         lock_recover(next_seqs)
+             .entry(session_id.to_string())
+@@ -995,9 +1053,9 @@ fn publish_with_next_seq<R>(
+     let counter = session_seq(next_seqs, session_id);
+     // A holder blocks 
+```
+
+**File**: `src/acp/supervisor/publish.rs` (modified, +7/-4)
+```diff
+@@ -85,12 +85,12 @@ impl<S: BroadcastSink> Supervisor<S> {
+     pub fn publish_if_seq(&self, session_id: &str, event: &Event, expected_seq: u64) -> bool {
+         let counter = super::session_seq(&self.next_seqs, session_id);
+         let persisted = super::sink::blocking_io(|| {
+-            let mut last = super::lock_recover(&counter);
++            let mut last = super::lock_recover(&counter.next);
+             if *last != expected_seq {
+                 return None;
+             }
+-            *last = last.saturating_add(1);
+-            Some(self.sink.queue_persisted(session_id, *last, event))
++            let seq = counter.allocate(&mut last);
++            Some(self.sink.queue_persisted(session_id, seq, event))
+         });
+         let Some(persisted) = persisted else {
+             return false;
+@@ -1090,7 +1090,10 @@ inherits-claude = "claude"
+     impl BroadcastSink for LockProbeSink {
+         fn publish(&self, session_id: &str, seq: u64, _event: &Event) {
+             let counter = super::super::session_seq(self.seqs.get().unwrap(), session_id);
+-            let held = matches!(counter.try_lock(), Err(std::sync::TryLockError::WouldBlock));
++            let held = matches!(
++                counter.next.try_lock(),
++                Err(std::sync::TryLockError::WouldBlock)
++            );
+             self.held.lock().unwrap().push((seq, held));
+         }
+     }
+```
+
+**File**: `src/acp/supervisor/sink.rs` (modified, +1/-1)
+```diff
+@@ -642,7 +642,7 @@ mod tests {
+             };
+             let counter = super::super::session_seq(&sup.next_seqs, "stalled");
+             let deadline = Instant::now() + Duration::from_secs(5);
+-            while !counter.try_lock().is_ok_and(|seq| *seq == 1) {
++            while !counter.next.try_lock().is_ok_and(|seq| *seq == 1) {
+                 assert!(
+                     Instant::now() < deadline,
+                     "{name}: the seq lock stayed held while the publisher waited for the writer"
+```
+
+**File**: `src/plugin/host.rs` (modified, +1/-0)
+```diff
+@@ -1752,6 +1752,7 @@ mod tests {
+             old,
+             new,
+             at: crate::time::Timestamp::parse_rfc3339("2026-10-03T12:00:00Z").unwrap(),
++            restores_prior: false,
+         }
+     }
+ 
+```
+
+**File**: `src/server/acp_events.rs` (modified, +1008/-20)
+```diff
+@@ -150,6 +150,7 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
+                     &state.instance_locks,
+                     state.file_watch.clone(),
+                     &state.status_tx,
++                    &state.retry_starting,
+                 )
+                 .await;
+                 if recovered > 0 {
+@@ -493,10 +494,8 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
+         // #4127: the worker's own store is the only observation of the route
+         // this launch applied. Read it for the id the worker just assigned, and
+         // read it before the save so the durable row and the in-memory mirror
+-        // attest the same thing. Awaited before `instances` is taken: the
+-        // supervisor's worker map must never be reached under that lock.
+-        // A reattach answers nothing, so such a session stays unattested until
+-        // its next spawn.
++        // attest the same thing. A reattach answers nothing, so such a session
++        // stays unattested until its next spawn.
+         let observed = match acp_change.as_ref() {
+             Some(AcpSessionChange::Assigned(new_id)) => {
+                 state
+@@ -549,8 +548,25 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
+             // between. A future refactor that makes `apply_status_intent`
+             // assign `status` more than once has to revisit this.
+             let old_status = inst.status;
+-            if let Some((policy, projected)) = status_update.filter(|_| live_worker) {
++            let retired = state.acp_supervisor.retired_through(&inst.id);
++            let rolled_back_failure = live_worker
++                && status_update.is_some_and(|(_, projected)| {
++                    take_rolled_back_retry(
++                        &state.retry_starting,
++                        &inst.id,
++                        frame.seq,
++                        projected,
++                        retired,
++                    )
++                });
++            if rolled_back_failure {
++                report_failure_after_rollback(inst, &state.status_tx);
++            } else if let Some((policy, projected)) = status_update.filter(|_| {
++                live_worker
++                    && !retired_before_retry(&state.retry_starting, inst, frame.seq, retired)
++            }) {
+                 apply_status_intent(inst, policy, projected, &state.status_tx);
++                settle_retry_starting(&state.retry_starting, inst, old_status);
+             }
+             canonical_changed |= old_status != inst.status;
+             let unread_profile =
+@@ -566,9 +582,7 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
+             (profile_to_save, unread_profile, attested_profile)
+         };
+         if canonical_changed {
+-            state
+-                .mutation_epoch
+-                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++            state.note_row_mutation();
+         }
+         // Turn-end helpers acquire the same per-session lock.
+         if unread_profile.is_some() {
+@@ -768,6 +782,303 @@ fn revival_pending_clears_on(status: Status) -> bool {
+     )
+ }
+ 
++/// The Retry attempt that owns a row's `Starting`, by session id. Never held across an await.
++/// Order: `instances`, then the supervisor's `workers`, then this map; `retired_through` is read
++/// before this map is locked.
++pub(crate) type RetryStarting = std::sync::Mutex<std::collections::HashMap<String, RetryAttempt>>;
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) struct RetryAttempt {
++    attempt: u64,
++    /// The latest event seq when the attempt began: frames at or below it are a retired worker's.
++    watermark: u64,
++    /// The launch's epoch: once its worker is installed, the attempt can no longer roll back.
++    epoch: u64,
++    /// The attempt's launch failed and its rollback restored the Error. Kept until the new worker
++    /// reports past its cutoff, since its startup error can arrive after the rollback.
++    rolled_back: bool,
++}
++
++#[cfg(test)]
++impl RetryAttempt {
++    pub(crate) fn is_rolled_back(&self) -> bool {
++        self.rolled_back
++    }
++
++    /// Marks `id`'s attempt rolled back, keeping its epoch and watermark.
++    pub(crate) fn mark_rolled_back_for_test(retry_starting: &RetryStarting, id: &str) {
++        retry_starting
++            .lock()
++            .unwrap()
++            .get_mut(id)
++            .expect("a Retry owns the row")
++            .rolled_back = true;
++    }
++
++    pub(crate) fn rolled_back_for_test() -> Self {
++        Self {
++            attempt: 0,
++            watermark: 0,
++            epoch: 0,
++            rolled_back: true,
++        }
++    }
++}
++
++static NEXT_RETRY_ATTEMPT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
++
++/// Whether a status projected at `seq` predates a Retry, so it is the retired worker's and must
++/// not move the row: neither its `Starting` nor the status a rollback put bac
+```
+
+**File**: `src/server/acp_reconciler/mod.rs` (modified, +38/-0)
+```diff
+@@ -4,6 +4,8 @@ mod idle;
+ mod rate_limit;
+ mod resume;
+ #[cfg(test)]
++pub(crate) use resume::seed_in_flight_status;
++#[cfg(test)]
+ mod test_fixtures;
+ 
+ use std::collections::{HashMap, HashSet};
+@@ -278,6 +280,13 @@ pub async fn reconcile_acp_workers(
+         HashSet<String>,
+     ) = {
+         let instances = state.instances.read().await;
++        // A rolled-back Retry's owner waits for its new worker's next frame, which a deleted row
++        // never sends. Every row counts here, not only `targets`: a triaged row can still be one.
++        state
++            .retry_starting
++            .lock()
++            .unwrap_or_else(|e| e.into_inner())
++            .retain(|id, _| instances.iter().any(|i| i.id == *id));
+         (
+             instances
+                 .iter()
+@@ -778,6 +787,35 @@ mod tests {
+     use super::test_fixtures::{capacity_startup_errors, startup_errors, test_state, Tick};
+     use super::*;
+ 
++    /// #5921: a tick drops the Retry owner of a row that's gone, and keeps one whose row is
++    /// still there, even archived and so not a resume target.
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn a_tick_drops_the_retry_owner_of_a_deleted_row() {
++        let (_home, state, _project) = test_state("s-retry-kept");
++        state.instances.write().await[0].archive();
++        state.retry_starting.lock().unwrap().extend([
++            (
++                "s-retry-kept".to_string(),
++                crate::server::acp_events::RetryAttempt::rolled_back_for_test(),
++            ),
++            (
++                "s-retry-deleted".to_string(),
++                crate::server::acp_events::RetryAttempt::rolled_back_for_test(),
++            ),
++        ]);
++        Tick::default().run(&state).await;
++        let mut owners: Vec<String> = state
++            .retry_starting
++            .lock()
++            .unwrap()
++            .keys()
++            .cloned()
++            .collect();
++        owners.sort();
++        assert_eq!(owners, ["s-retry-kept"]);
++    }
++
+     #[test]
+     #[serial_test::serial]
+     fn orphan_claim_survives_cancellation_until_blocking_cleanup_finishes() {
+```
+
+**File**: `src/server/acp_reconciler/resume.rs` (modified, +59/-4)
+```diff
+@@ -383,15 +383,41 @@ pub(super) async fn resume_one(state: Arc<AppState>, target: ResumeTarget) -> Re
+     ResumeOutcome::SpawnFinished
+ }
+ 
+-async fn seed_in_flight_status(state: &AppState, id: &str) {
+-    let Some(projected) =
+-        crate::server::acp_events::folded_sidebar_status(&state.session_service, id).await
++pub(crate) async fn seed_in_flight_status(state: &AppState, id: &str) {
++    let fold = state.session_service.fold_control_state(id).await;
++    if fold.last_seq == 0 {
++        return;
++    }
++    let Some(newest) = crate::server::acp_events::status_evidence_seq(
++        &state.retry_starting,
++        &state.session_service,
++        id,
++        fold.last_seq,
++    )
++    .await
+     else {
+         return;
+     };
+     let mut instances = state.instances.write().await;
+     if let Some(inst) = instances.iter_mut().find(|i| i.id == id) {
+-        crate::server::acp_events::apply_status_seed(inst, projected, &state.status_tx);
++        if !crate::server::acp_events::retired_before_retry(
++            &state.retry_starting,
++            inst,
++            newest,
++            state.acp_supervisor.retired_through(&inst.id),
++        ) {
++            let old_status = inst.status;
++            crate::server::acp_events::apply_status_seed(
++                inst,
++                fold.sidebar_status(),
++                &state.status_tx,
++            );
++            crate::server::acp_events::settle_retry_starting(
++                &state.retry_starting,
++                inst,
++                old_status,
++            );
++        }
+     }
+ }
+ 
+@@ -738,6 +764,35 @@ mod tests {
+     use super::super::test_fixtures::{structured_instance, test_state};
+     use super::*;
+ 
++    /// #5921: the resume seed that moves a Retry's row out of `Starting` forgets its owner, as
++    /// the listener does, so no stale watermark is left behind.
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn a_seed_that_leaves_starting_settles_the_retry() {
++        let _app_dir = crate::session::test_support::isolate_app_dir();
++        let mut inst = Instance::new("seed", "/tmp/aoe-5921-seed");
++        inst.view = crate::session::View::Structured;
++        inst.status = crate::session::Status::Error;
++        let id = inst.id.clone();
++        let state = crate::server::test_support::build_test_app_state(vec![inst]);
++        let stopped = || crate::acp::Event::Stopped {
++            reason: "end_turn".into(),
++        };
++        state.acp_event_store.record(&id, 1, &stopped()).unwrap();
++        state.acp_supervisor.hydrate_seqs([(id.clone(), 1)]);
++        crate::server::acp_events::RetryStartingGuard::begin(&state, &id, 0)
++            .await
++            .expect("an Error row starts")
++            .disarm();
++        state.acp_event_store.record(&id, 2, &stopped()).unwrap();
++        seed_in_flight_status(&state, &id).await;
++        assert_ne!(
++            state.instances.read().await[0].status,
++            crate::session::Status::Starting
++        );
++        assert!(!state.retry_starting.lock().unwrap().contains_key(&id));
++    }
++
+     #[tokio::test]
+     #[serial_test::serial]
+     async fn build_spawn_request_reads_live_session_fields() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6324** (2026-11-30): test(server): reach the profile race checkpoints with a deadline (@klubrake)
-- **PR #6313** (2026-11-30): fix(web): give each coverage-matrix surface its own id, and reject repeats (@klubrake)
-- **PR #6309** (2026-11-30): fix(daemon): recapture the pane after a status rule install (#6228) (@Seluj78)
-- **PR #6304** (2026-11-30): feat(serve): watch the --tailnet route and flag Funnel-on or route-lost (@Seluj78)
-- **PR #6303** (2026-11-30): fix(tui): offer the link's prompt when a first prompt is not delivered (@athal7)
-- **PR #6300** (2026-11-30): feat(tui): show a status glyph on each suggested session (@athal7)
+- **PR #6424** (2026-12-02): ci: gate Clippy and MSRV on code, skip push test runs (@Seluj78)
+- **PR #6417** (2026-12-02): feat(web): count settings search results and show a no-results state (@klubrake)
+- **PR #6416** (2026-12-02): fix(tui): keep an opted-out Yolo when the form picks the agent (@klubrake)
+- **PR #6414** (2026-12-02): test(tmux): bound each settle probe by the settle deadline (@klubrake)
+- **PR #6409** (closed): test: keep the tmux server alive across the remedy test's panes (@njbrake)
+- **PR #6407** (2026-12-01): feat(web): search every settings page, with synonyms and where each hit lives (@klubrake)
 
 ---
 
@@ -2888,35 +3099,71 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): hold the profile namespace through settings saves
+## X. test): restore fixture permissions and reap the fake daemon on panic
 
 **RULE**:
-When implementing operations in `src/plugin/host.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli/serve.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af4d3dec`: server): hold the profile namespace through settings saves. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e24439e`: test): restore fixture permissions and reap the fake daemon on panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/plugin/host.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/serve.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[cfg(test)]
-    pub(crate) fn settings_revision_for_test(&self) -> u64 {
-        self.api.settings_revision()
-    }
+        struct ChildGuard(std::process::Child);
+        impl Drop for ChildGuard {
+            fn drop(&mut self) {
+                if matches!(self.0.try_wait(), Ok(None)) {
+                    let _ = self.0.kill();
+                }
+                let _ = self.0.wait();
+            }
+        }
 
+        let mut child = ChildGuard(
+            std::process::Command::new("cat")
+                .arg0("aoe")
+                .arg("serve")
+                .env(SERVE_INSTANCE_ENV, "lease-owner")
+                .current_dir(fixture.path())
+                .stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .spawn()
+                .unwrap(),
+        );
+        launch.pid = child.0.id();
+            child.0.id().to_string(),
+        let target = wait_for_test_daemon(&mut child.0);
+        child.0.kill().unwrap();
+        child.0.wait().unwrap();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let mut child = std::process::Command::new("cat")
+            .arg0("aoe")
+            .arg("serve")
+            .env(SERVE_INSTANCE_ENV, "lease-owner")
+            .current_dir(fixture.path())
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        launch.pid = child.id();
+            child.id().to_string(),
+        let target = wait_for_test_daemon(&mut child);
+        child.kill().unwrap();
+        child.wait().unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af4d3dec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e24439e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

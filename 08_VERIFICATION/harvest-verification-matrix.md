@@ -15283,3 +15283,6 @@
 | `CYCLE-20261202-SV2O` | `2026-12-02T06:54:14.352Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`66f02339...`) |
 | `CYCLE-20261202-SW9H` | `2026-12-02T06:54:15.893Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11725` | Yes (`b332001b...`) |
 | `CYCLE-20261202-T4CJ` | `2026-12-02T06:54:26.371Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11726` | Yes (`a3722297...`) |
+| `CYCLE-20261202-4QKY` | `2026-12-02T07:03:28.402Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`ad2175ff...`) |
+| `CYCLE-20261202-4SYZ` | `2026-12-02T07:03:31.499Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11727` | Yes (`17a167ce...`) |
+| `CYCLE-20261202-4Z08` | `2026-12-02T07:03:39.320Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11728` | Yes (`6541fa0c...`) |

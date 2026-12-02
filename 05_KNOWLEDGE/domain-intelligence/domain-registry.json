@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T06:54:33.237Z",
+  "last_updated": "2026-12-02T07:03:45.665Z",
   "total_records": 3141,
   "domains": {
     "A": {
@@ -13189,8 +13189,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "a6fe4349a235efb0ddd1c1d59cb58bd8c0dd1aa07a7f4f963638b833e6d1b481",
-      "created_at": "2026-11-30T22:25:37.072Z"
+      "content_hash": "d95eb5f896bf276ba9deca6f26447eeba07a49ee54b3f1e033a8ee2f6ceeff9b",
+      "created_at": "2026-12-02T07:03:39.858Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13258,8 +13258,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "b503ab7349587237838ba18204a47d3aef47bcb10d22c3336c907e7d44825993",
-      "created_at": "2026-11-30T22:25:45.077Z"
+      "content_hash": "9d021a58f9d74ea7fcc115be6e2628ad6c4a59460d29390f551f5b9bce936edb",
+      "created_at": "2026-12-02T07:03:45.665Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -16472,8 +16472,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "4d12219a05382a1f8a209b011440938267a4e5c8739f9c0eccbe13416c385a85",
-      "created_at": "2026-11-30T21:26:13.141Z"
+      "content_hash": "11fdde2e0da2186720fdc4f1e229d50df14e895f12f26b862caac182714020fd",
+      "created_at": "2026-12-02T07:03:32.049Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -16499,8 +16499,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "86f8797509e159c886f99a0667d205026c4ef69625c7a24d988f8ab912a503a9",
-      "created_at": "2026-11-30T21:26:27.982Z"
+      "content_hash": "86663b5106546879ad4eaec4650b5ecf684647f154179307f538b9b369596bbe",
+      "created_at": "2026-12-02T07:03:43.775Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -19167,8 +19167,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "538871bf5220d21d77862e66b8db644b4899d44196d78bb52cd19cf27e546d0b",
-      "created_at": "2026-11-30T22:16:00.096Z"
+      "content_hash": "42b3a313cfb5d8948e6e9c4d312806f3e4843bf980bd8b09468c677b6eaa29e8",
+      "created_at": "2026-12-02T07:03:28.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -19227,8 +19227,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "bc82719e6406887f7ddf0fa755ec22a88a5770ae8a4c6a8cc27598a46398fc6f",
-      "created_at": "2026-11-30T22:16:16.232Z"
+      "content_hash": "b4ae3ba613985cfe37e8101e4433e8348414cbb5addedbf57ded5bb10d7c397c",
+      "created_at": "2026-12-02T07:03:44.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",

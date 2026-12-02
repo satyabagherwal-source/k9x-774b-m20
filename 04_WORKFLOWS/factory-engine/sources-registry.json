@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T06:24:43.705Z",
+    "lastChecked": "2026-12-02T07:03:40.067Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T06:24:43.705Z"
+    "lastVerified": "2026-12-02T07:03:40.067Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T06:54:29.851Z",
-    "lastVerified": "2026-12-02T06:54:29.851Z",
+    "lastChecked": "2026-12-02T07:03:42.794Z",
+    "lastVerified": "2026-12-02T07:03:42.794Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -537,9 +537,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-01T11:54:01.260Z",
+    "lastChecked": "2026-12-02T07:03:37.455Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-01T11:54:01.260Z"
+    "lastVerified": "2026-12-02T07:03:37.455Z"
   },
   "hf-qwen-qwen3.8-27b": {
     "name": "Qwen/Qwen3.8-27B",
@@ -946,9 +946,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-02T02:38:13.209Z",
+    "lastChecked": "2026-12-02T07:03:35.081Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-02T02:38:13.209Z"
+    "lastVerified": "2026-12-02T07:03:35.081Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1075,14 +1075,14 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T13:03:30.220Z",
-    "lastVerified": "2026-12-01T13:03:30.220Z",
+    "lastChecked": "2026-12-02T07:03:37.923Z",
+    "lastVerified": "2026-12-02T07:03:37.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
+    "contentHash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7252,5 +7252,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "agent-of-empires-agent-of-empires": {
+    "name": "agent-of-empires/agent-of-empires",
+    "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T07:03:30.042Z",
+    "lastVerified": "2026-12-02T07:03:30.042Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "17a167ce9b7a61b44e33a49c85f6cc29ca6ea5d937ee65b446e0477b4d0320e8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-francisring-prism": {
+    "name": "FrancisRing/Prism",
+    "officialUrl": "https://huggingface.co/FrancisRing/Prism",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T07:03:27.526Z",
+    "lastVerified": "2026-12-02T07:03:27.526Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "touchlab-kampkit": {
+    "name": "KaMPKit",
+    "officialUrl": "https://github.com/touchlab/KaMPKit",
+    "lastChecked": "2026-12-02T07:03:30.075Z",
+    "revisionIdentifier": "4af02006",
+    "lastVerified": "2026-12-02T07:03:30.075Z"
   }
 }

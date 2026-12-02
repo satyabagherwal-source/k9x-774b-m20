@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T06:54:26.385Z",
+  "last_updated": "2026-12-02T07:03:39.337Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1865,14 +1865,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-francisring-prism",
-      "content_hash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
-      "verified_at": "2026-11-30T22:15:59.855Z",
+      "content_hash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
+      "verified_at": "2026-12-02T07:03:28.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:15:59.855Z"
+      "last_updated": "2026-12-02T07:03:28.416Z"
     },
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
-      "verified_at": "2026-12-01T13:03:31.643Z",
+      "content_hash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
+      "verified_at": "2026-12-02T07:03:39.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:03:31.643Z"
+      "last_updated": "2026-12-02T07:03:39.336Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "65f87e41e21d286670962f727f58cc834d17a883f2bb800cac765de8f8b2f079",
-      "verified_at": "2026-11-30T21:26:12.638Z",
+      "content_hash": "17a167ce9b7a61b44e33a49c85f6cc29ca6ea5d937ee65b446e0477b4d0320e8",
+      "verified_at": "2026-12-02T07:03:31.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:26:12.638Z"
+      "last_updated": "2026-12-02T07:03:31.513Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",

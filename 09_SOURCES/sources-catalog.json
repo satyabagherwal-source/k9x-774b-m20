@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
-    "lastHarvestedAt": "2026-11-30T22:15:59.847Z",
+    "contentHash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
+    "lastHarvestedAt": "2026-12-02T07:03:28.408Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "566e7a88",
+    "sourceVersion": "5d20b5fc",
     "license": "Apache-2.0",
-    "contentHash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
-    "lastHarvestedAt": "2026-12-01T13:03:31.634Z",
+    "contentHash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
+    "lastHarvestedAt": "2026-12-02T07:03:39.326Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "3cb011f0",
+    "sourceVersion": "8c0587a8",
     "license": "MIT",
-    "contentHash": "65f87e41e21d286670962f727f58cc834d17a883f2bb800cac765de8f8b2f079",
-    "lastHarvestedAt": "2026-11-30T21:26:12.630Z",
+    "contentHash": "17a167ce9b7a61b44e33a49c85f6cc29ca6ea5d937ee65b446e0477b4d0320e8",
+    "lastHarvestedAt": "2026-12-02T07:03:31.504Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

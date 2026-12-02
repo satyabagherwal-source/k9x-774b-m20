@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T06:54:33.475Z",
+  "last_updated": "2026-12-02T07:03:45.880Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28921,
+  "total_items": 28926,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222849,8 +222849,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "566e7a88",
-      "content_hash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
+      "source_version": "5d20b5fc",
+      "content_hash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -222938,6 +222938,11 @@
           "number": 11572,
           "title": "ddl/schematracker: support ALTER TABLE affinity changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11728,
+          "title": "build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222945,7 +222950,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:03:31.337Z",
+      "verified_at": "2026-12-02T07:03:39.011Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222987,10 +222992,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "8024cc88",
-      "content_hash": "a6fe4349a235efb0ddd1c1d59cb58bd8c0dd1aa07a7f4f963638b833e6d1b481",
+      "source_version": "5d20b5fc",
+      "content_hash": "d95eb5f896bf276ba9deca6f26447eeba07a49ee54b3f1e033a8ee2f6ceeff9b",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T22:25:37.072Z"
+      "persisted_at": "2026-12-02T07:03:39.858Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -222999,10 +223004,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "566e7a88",
-      "content_hash": "fa9ef5e0f604753e6ff5ab75978eb3631d003e54081e5091b362a7a6b1afb6cf",
+      "source_version": "5d20b5fc",
+      "content_hash": "2a80c78e31738ab9aae8eccb33160eb1009d34f6c99467a897c9d6c792af04dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:03:32.533Z"
+      "persisted_at": "2026-12-02T07:03:40.082Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -223074,9 +223079,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b503ab7349587237838ba18204a47d3aef47bcb10d22c3336c907e7d44825993",
+      "content_hash": "9d021a58f9d74ea7fcc115be6e2628ad6c4a59460d29390f551f5b9bce936edb",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T22:25:45.077Z"
+      "persisted_at": "2026-12-02T07:03:45.665Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -223086,9 +223091,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee7cc0aa3cbc393f4ac8553a50569cb57a7015f57b69e793fe549d3105543b0f",
+      "content_hash": "a6a0b66da4c26cbc179a5a249db83da60587c9a0c6e93a7be145f8799980e04b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:04:16.700Z"
+      "persisted_at": "2026-12-02T07:03:45.880Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -233912,8 +233917,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "3cb011f0",
-      "content_hash": "65f87e41e21d286670962f727f58cc834d17a883f2bb800cac765de8f8b2f079",
+      "source_version": "8c0587a8",
+      "content_hash": "17a167ce9b7a61b44e33a49c85f6cc29ca6ea5d937ee65b446e0477b4d0320e8",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -233976,6 +233981,11 @@
           "number": 11440,
           "title": "hold the profile namespace through settings saves",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11727,
+          "title": "restore fixture permissions and reap the fake daemon on panic",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233983,7 +233993,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:26:12.346Z",
+      "verified_at": "2026-12-02T07:03:31.130Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234025,10 +234035,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "3cb011f0",
-      "content_hash": "4d12219a05382a1f8a209b011440938267a4e5c8739f9c0eccbe13416c385a85",
+      "source_version": "8c0587a8",
+      "content_hash": "11fdde2e0da2186720fdc4f1e229d50df14e895f12f26b862caac182714020fd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T21:26:13.141Z"
+      "persisted_at": "2026-12-02T07:03:32.049Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -234038,9 +234048,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "079fec3d8cf11ac5e952128355f1e7f7441d4576bb7341753b5a29cde2e89e47",
+      "content_hash": "4f1587524aa797d286009827e5c74b8372692c2b8d057426b291e40128353522",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:26:28.221Z"
+      "persisted_at": "2026-12-02T07:03:44.071Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -234395,9 +234405,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "86f8797509e159c886f99a0667d205026c4ef69625c7a24d988f8ab912a503a9",
+      "content_hash": "86663b5106546879ad4eaec4650b5ecf684647f154179307f538b9b369596bbe",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T21:26:27.982Z"
+      "persisted_at": "2026-12-02T07:03:43.775Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -243662,7 +243672,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
+      "content_hash": "ad2175ff0eccbb43e0a5cc55edff5159df8711e6e4fe234a294442bfcf117a08",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "promoted_rules": [],
@@ -243671,7 +243681,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:15:59.551Z",
+      "verified_at": "2026-12-02T07:03:28.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243688,9 +243698,9 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "repository": "FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "538871bf5220d21d77862e66b8db644b4899d44196d78bb52cd19cf27e546d0b",
+      "content_hash": "42b3a313cfb5d8948e6e9c4d312806f3e4843bf980bd8b09468c677b6eaa29e8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:16:00.096Z"
+      "persisted_at": "2026-12-02T07:03:28.681Z"
     },
     "learn-github-gocd-gocd": {
       "learning_id": "learn-github-gocd-gocd",
@@ -244006,9 +244016,9 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "repository": "hf-francisring-prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc82719e6406887f7ddf0fa755ec22a88a5770ae8a4c6a8cc27598a46398fc6f",
+      "content_hash": "b4ae3ba613985cfe37e8101e4433e8348414cbb5addedbf57ded5bb10d7c397c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:16:16.232Z"
+      "persisted_at": "2026-12-02T07:03:44.571Z"
     },
     "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails": {
       "item_id": "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails",
@@ -399424,6 +399434,70 @@
       "content_hash": "0ae6714a1222e46e8e14376956e34ad28ae29628f7dc4898105fff1458c14a07",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T06:54:31.012Z"
+    },
+    "rule-11727": {
+      "learning_id": "rule-11727",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11727,
+      "title": "restore fixture permissions and reap the fake daemon on panic",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "8c0587a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T07:03:31.130Z"
+    },
+    "candidate_directive-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic": {
+      "item_id": "candidate_directive-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4T6Z-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic.md",
+      "title": "restore fixture permissions and reap the fake daemon on panic",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "8c0587a8",
+      "content_hash": "7f4af88dc855aa79bd9af1793fa7d8a4babf74e1f70829234a5b92e8c2810510",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T07:03:31.791Z"
+    },
+    "rule-11728": {
+      "learning_id": "rule-11728",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11728,
+      "title": "build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "5d20b5fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T07:03:39.011Z"
+    },
+    "candidate_directive-build-compute-tidb-release-version-sh-change-to-freebsd-compatible-shebang": {
+      "item_id": "candidate_directive-build-compute-tidb-release-version-sh-change-to-freebsd-compatible-shebang",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-53O5-build-compute-tidb-release-version-sh-change-to-freebsd-compatible-shebang.md",
+      "title": "build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69a6361318a5215e3b4e1cb9aa7c2658f10d8e983e2cd274aa8d282a349cb6dd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T07:03:45.369Z"
+    },
+    "candidate_directive-test-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic": {
+      "item_id": "candidate_directive-test-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-527F-test-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic.md",
+      "title": "test): restore fixture permissions and reap the fake daemon on panic",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9bff7485b90caa45303fa186fd39f478c0aeba5fa117e4f46168f2d099a9f9c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T07:03:43.472Z"
     }
   },
   "ai-builder-brain": {

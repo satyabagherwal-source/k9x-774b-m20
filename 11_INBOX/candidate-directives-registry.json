@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T06:54:33.007Z",
+  "last_updated": "2026-12-02T07:03:45.369Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93166,6 +93166,48 @@
       "source_repo": "rustls-rustls",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A40C61-drop-log-level-of-sni-warnings-to-debug-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-4T6Z",
+      "directive_title": "restore fixture permissions and reap the fake daemon on panic",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "8c0587a8",
+      "staged_file": "11_INBOX/candidate-directives/CD-4T6Z-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-53O5",
+      "directive_title": "build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-53O5-build-compute-tidb-release-version-sh-change-to-freebsd-compatible-shebang.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-527F",
+      "directive_title": "test): restore fixture permissions and reap the fake daemon on panic",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-527F-test-restore-fixture-permissions-and-reap-the-fake-daemon-on-panic.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-2920D1",
+      "directive_title": "build/compute-tidb-release-version.sh: Change to FreeBSD compatible shebang",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pingcap-tidb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2920D1-build-compute-tidb-release-version-sh-ch.md",
       "staged_date": "2026-12-02"
     }
   ]
