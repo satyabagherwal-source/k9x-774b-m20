@@ -1853,10 +1853,10 @@
     "repository": "CrawlCove/xml-sitemap-validator",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
-    "sourceVersion": "97bda8e7",
+    "sourceVersion": "34a27c6f",
     "license": "MIT",
-    "contentHash": "6c509ebf85fd0421289182b2d9d320cb231c797e9da84606d13150d6d6ec70a6",
-    "lastHarvestedAt": "2026-11-20T06:02:26.374Z",
+    "contentHash": "b6dba40a6d5327b0b3506375d215caf54d2dbe25ae9421c46f71f5c4889fcb4d",
+    "lastHarvestedAt": "2026-12-02T21:08:18.690Z",
     "learningId": "learn-github-crawlcove-xml-sitemap-validator"
   },
   "crawlcove-crawlcove-robots-txt-tester": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4fe41338",
+    "sourceVersion": "2187cd4b",
     "license": "Apache-2.0",
-    "contentHash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
-    "lastHarvestedAt": "2026-12-02T12:42:02.033Z",
+    "contentHash": "c353359e7dd3f2ee9d96536f55503ef387af5e37149306cdf4ad27b2e927cbed",
+    "lastHarvestedAt": "2026-12-02T21:08:31.356Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

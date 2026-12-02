@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T20:57:41.090Z",
+  "last_updated": "2026-12-02T21:08:40.604Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -60098,13 +60098,13 @@
       "rule_number": 3556,
       "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "6e57e554",
+      "source_version": "2187cd4b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T12:35:56.842Z"
+      "verified_at": "2026-12-02T21:08:30.992Z"
     },
     "rule-3557": {
       "learning_id": "rule-3557",
@@ -220377,9 +220377,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "12ccecc5bde9d8c3d22e8100d8514ec3744fa5384679559938c4a1f711e369e4",
+      "content_hash": "6e3b7a37ccc8afe627383e1194378827a438d81da07643cc58c405b8b2cc237b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T20:27:28.676Z"
+      "persisted_at": "2026-12-02T21:08:40.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220389,9 +220389,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "21e1adb3f74361a7506171c011d110f8e727aff075233175f9a9db9f8a8afd67",
+      "content_hash": "b1917515b7477762f594881ca811bc607f852b504e8a8dd2a80bc6ce8f6cd2d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:27:28.906Z"
+      "persisted_at": "2026-12-02T21:08:40.604Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -232946,8 +232946,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4fe41338",
-      "content_hash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
+      "source_version": "2187cd4b",
+      "content_hash": "c353359e7dd3f2ee9d96536f55503ef387af5e37149306cdf4ad27b2e927cbed",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233432,7 +233432,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:42:01.772Z",
+      "verified_at": "2026-12-02T21:08:30.992Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233486,10 +233486,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4fe41338",
-      "content_hash": "c0eb0b6017efdb25d7e3441f0967ab364c68233c2f3ff6a588de4da24ce4f493",
+      "source_version": "2187cd4b",
+      "content_hash": "aee5436e45d7d92345156a6fd7724ebc2d871bafa3b683f2c0527b9035d7953c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:42:02.735Z"
+      "persisted_at": "2026-12-02T21:08:32.354Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234734,13 +234734,13 @@
       "item_id": "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-91SO-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BMP6-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
       "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "134ae3ad336efbc9098a7345351e89ff9f39d811bdfbff755374c60d764a24b9",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-28T12:36:04.060Z"
+      "content_hash": "252d6c960c9f48b616fc981a362d2d63bb028843c964d2fd1ba55e007fdfc463",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-02T21:08:38.449Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-argmaxinc-whisperkit-coreml-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-argmaxinc-whisperkit-coreml-learnings-core-in",
@@ -234774,9 +234774,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a75b373238d64e2cb204cca9a82547ad2b662a747edb2d0227d2a114d1198935",
+      "content_hash": "0aa906d722426822301701df7d6078c8ba892b10d8f0c5febe1d9a8ab3c297a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:42:10.276Z"
+      "persisted_at": "2026-12-02T21:08:39.083Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -262493,8 +262493,8 @@
       "slug": "crawlcove-crawlcove-sitemap-validator",
       "platform": "github",
       "source_url": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
-      "source_version": "97bda8e7",
-      "content_hash": "6c509ebf85fd0421289182b2d9d320cb231c797e9da84606d13150d6d6ec70a6",
+      "source_version": "34a27c6f",
+      "content_hash": "b6dba40a6d5327b0b3506375d215caf54d2dbe25ae9421c46f71f5c4889fcb4d",
       "dossier_path": "07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md",
       "promoted_rules": [
@@ -262512,6 +262512,11 @@
           "number": 8706,
           "title": "Strict RFC Canonical Host Normalization for Cross-Origin Ingestion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11544,
+          "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262519,7 +262524,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T06:02:26.153Z",
+      "verified_at": "2026-12-02T21:08:18.331Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262625,10 +262630,10 @@
       "relative_path": "08_VERIFICATION/crawlcove-crawlcove-sitemap-validator-verification-protocol-empirical-defect-shi.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrawlCove/xml-sitemap-validator",
       "repository": "CrawlCove/xml-sitemap-validator",
-      "source_version": "97bda8e7",
-      "content_hash": "16a88d1b3ba4c67260549eef6a2d73df407e30bc9ad08a3d9ca46e43d889a863",
+      "source_version": "34a27c6f",
+      "content_hash": "a60102c779996dd627e370a3d56cace572492970d7592cb06e138bb38b624a03",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T06:02:26.896Z"
+      "persisted_at": "2026-12-02T21:08:19.678Z"
     },
     "domain_intelligence-technical-construction-intelligence-crawlcove-crawlcove-sitemap-validator-learni": {
       "item_id": "domain_intelligence-technical-construction-intelligence-crawlcove-crawlcove-sitemap-validator-learni",
@@ -262650,9 +262655,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlcove-crawlcove-sitemap-validator-learnings",
       "repository": "crawlcove-crawlcove-sitemap-validator-learnings",
       "source_version": "HEAD",
-      "content_hash": "af341f27f52798c56eafa7bed6da2006fc3666ea3e9117209cdec5e8f3772a13",
+      "content_hash": "6a2760f27a57bb6f528a5c902e2cdd715076fca7878a57b2488d3bcd350dd21c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T06:03:03.796Z"
+      "persisted_at": "2026-12-02T21:08:37.114Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-cilium-cilium-learnings-core-invariants",
@@ -311747,10 +311752,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-sitemap-validator-search-distribution-intelligence-crawlcove.md",
       "title": "Search & Distribution Intelligence: CrawlCove/xml-sitemap-validator Core Invariants",
       "repository": "CrawlCove/xml-sitemap-validator",
-      "source_version": "97bda8e7",
-      "content_hash": "d26c8e76fe0ea9ca639cb52718dd5e8d6550ae92ab42dddf2e8a0b6025f4b1be",
+      "source_version": "34a27c6f",
+      "content_hash": "a103ff41c9a8fd8de431c3f0f37136b88ccd75156b0c20992a799a1385747741",
       "domain_letter": "J",
-      "persisted_at": "2026-11-20T06:02:26.753Z"
+      "persisted_at": "2026-12-02T21:08:19.371Z"
     },
     "rule-9524": {
       "learning_id": "rule-9524",
@@ -311786,9 +311791,9 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-sitemap-validator-learnings Core Invariants",
       "repository": "crawlcove-crawlcove-sitemap-validator-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c758fe6b8124f75fe3dd25ad3f5392b7dd63e6f5b9f1a41c0c27710f74f43d8",
+      "content_hash": "3a7892d38eb62d41e02064bbd43924d7f1b3a1458a02aa88b52a75cbb83c9b32",
       "domain_letter": "J",
-      "persisted_at": "2026-11-20T06:03:03.638Z"
+      "persisted_at": "2026-12-02T21:08:36.789Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -344270,10 +344275,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "341e54b8",
-      "content_hash": "41a4d21a020e7b988746bb8b6ddf78e5db735cacbb398d8a3ea6b85191b53447",
+      "source_version": "2187cd4b",
+      "content_hash": "ef8597acbb7589236834225780752651bc5ada3149ce2f4b950d18b2b2c4a6a5",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T20:05:45.994Z"
+      "persisted_at": "2026-12-02T21:08:32.054Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -344283,9 +344288,9 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d7930b54c40fd0ff02b361390c9ef551f9daa1c262310a10c1b9cf5f6e35874",
+      "content_hash": "3aac75c25295b6c4fe9ef4e5bfc448fdbfa247b7c03b17976d7b4ace0ebb7349",
       "domain_letter": "F",
-      "persisted_at": "2026-11-24T14:24:26.740Z"
+      "persisted_at": "2026-12-02T21:08:38.758Z"
     },
     "learn-github-nihildigit-piko": {
       "learning_id": "learn-github-nihildigit-piko",
@@ -354800,13 +354805,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UOUC-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNVG-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a99acc131aaba76512da4307bbe6ade7d01fc9aeb3904d2727804289686a93f",
+      "content_hash": "7b3e52dacbd6e56357a13ebf694853f7e5825d92887f66c5239d7e01d090eeaa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T20:27:28.452Z"
+      "persisted_at": "2026-12-02T21:08:39.965Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -393234,26 +393239,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11544,
       "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
-      "source_url": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
-      "source_version": "01567811",
+      "source_url": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
+      "source_version": "34a27c6f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T20:57:22.290Z"
+      "verified_at": "2026-12-02T21:08:18.331Z"
     },
     "candidate_directive-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign": {
       "item_id": "candidate_directive-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XGZG-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BL6D-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
       "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
-      "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
+      "repository": "crawlcove-crawlcove-sitemap-validator-learnings",
       "source_version": "HEAD",
-      "content_hash": "8eec532c2f001f0952feac13903c04fd9945fa5478f5d714f46614c49b49f3cb",
+      "content_hash": "545128916984933ac365ca3ccf66d02548cf284f1da358fb049ed34223f62956",
       "domain_letter": "J",
-      "persisted_at": "2026-12-02T20:57:37.852Z"
+      "persisted_at": "2026-12-02T21:08:36.470Z"
     },
     "rule-11545": {
       "learning_id": "rule-11545",

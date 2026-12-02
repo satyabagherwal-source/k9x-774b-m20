@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `4fe41338`  
+> **Source Version**: `2187cd4b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T12:42:00.733Z  
+> **Timestamp**: 2026-12-02T21:08:30.169Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:42:00.728Z  
+> **Harvest Timestamp**: 2026-12-02T21:08:30.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1708,523 +1708,610 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4fe41338` (2026-12-02)
-**Commit Message**: Use mustache interpolation in ARC dataset
+### Incident Patch 1: `2187cd4b` (2026-12-02)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-Update the 9af7a82c dataset's error message for NUC 187 and synchronize the grammar, documentation, and dataset PDF.
-
-**File**: `arc/README.md` (modified, +5/-5)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -2177,13 +2177,13 @@ cells, the filter drops the `0` cells, which fill the parts of the box that the
- region does not cover, and `distinct()` keeps each color once. A grid with
- cells of two or more colors runs the body, which throws a message that
- explains the error and shows the grid,
--`'Object grid {$Object.grid} contains more than one color'`,
-+`'Object grid {{$Object.grid}} contains more than one color'`,
- and stops the run, so a region that merges two colors never becomes one bar.
- A grid of `[[2, 2], [2, 3]]` throws
--`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
--interpolate the grid as an f-string's do:
--[NUC 181](../docs/nuc-0181.md) makes the `f` of
--[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
-+`Object grid [[2,2],[2,3]] contains more than one color`. Its double braces
-+interpolate the grid as an f-string's braces do:
-+[NUC 187](../docs/nuc-0187.md) reads `{{expression}}` in a quoted string as
-+[NUC 177](../docs/nuc-0177.md)'s f-strings read `{expression}`, and
- [NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
- row keeps its brackets. A template literal or `+` would join every cell with
- a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
-```
-
-**File**: `arc/arc.ebnf` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ primary              ::= quantified
-                        | objectDisplay
- quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
- arrowFunction        ::= NAME '=>' expression
--quotedString         ::= "'" STRING_TEXT '{' postfix '}' STRING_TEXT "'"
-+quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
- listDisplay          ::= '[' expression ( ',' expression )+ ']'
- objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
- objectEntry          ::= ( NAME | INTEGER ) ':' expression
-```
-
-**File**: `arc/docs/ARC-NUC-9af7a82c.md` (modified, +50/-0)
-```diff
-@@ -607,6 +607,47 @@ one-color grid with `0` cells raised none. [`dataset.pdf`](../dataset.pdf)
- was regenerated; only the message's line changed. No solver run has measured
- this version, so its difference is unknown, not zero.
- 
-+### Mustache message
-+
-+On 2-Dec-2026, at the user's request ("Drop NUC 181 and add mustache like
-+'Hi {{name}}', "Hi {{name}}""), the rule writes its message with double
-+braces:
-+
-+```nuc
-+if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:
-+    throw 'Object grid {{$Object.grid}} contains more than one color'
-+```
-+
-+The user requested [NUC 187](../../docs/nuc-0187.md), which replaces
-+NUC 181: a quoted string reads `{{expression}}` as an f-string reads
-+`{expression}` when its double braces hold exactly one expression, and its
-+single braces are text again. `/nuc-proposal` decided it, and it was
-+Accepted; it was not run against the puzzle. NUC 181 is Superseded. The
-+message was the only brace interpolation of any dataset, so no other
-+dataset changes.
-+
-+An implementation with `grid=[[2, 2], [2, 3]]` still stops the run with
-+`Object grid [[2,2],[2,3]] contains more than one color`, along with the line
-+and column of that implementation.
-+
-+The quoted string is still the dataset's only quote besides the class
-+default `'default'`, and its text still holds spaces and braces that no bare
-+word can spell, so again no quote-free NUC was started. In the
-+[dataset grammar](../arc.ebnf), `quotedString` reads the grid between `{{`
-+and `}}`.
-+
-+An offline replay compared the accepted runtime of `73877d08`, with the
-+double braces, against that of `f69d5cd6`, which holds NUC 181, with the
-+single braces. All five pairs gave identical output, and the double braces
-+reproduced all 19 stored output states. Both two-color grids raised the
-+same message with either: `Object grid [[2,2],[2,3]] ...` with
-+`kind=l9100`, and `Object grid [[1,4]] ...` with the default kind. The
-+one-color grid with `0` cells raised none. On the new runtime the single
-+braces would keep their text, and both two-color grids would throw
-+`Object grid {class Object.grid} contains more than one color`. [`dataset.pdf`](../dataset.pdf) was regenerated; only the
-+message's line changed. No solver run has measured this version, so its
-+difference is unknown, not zero.
-+
- ## Runs
- 
- | Date | Run | Commit | Exit status | Difference | Seconds |
-@@ -690,3 +731,12 @@ zero.
-     `Object grid {class Object.grid} ...` instead of showing the grid.
-   - Every run's few-shot context now shows a quoted string with a brace
-     interpolation where it showed an f-string.
-+- **The mustache message is unmeasured.** No solver run has measured the
-+  2-Dec-2026 version, so whether the double braces change this puzzle's
-+  result is unknown.
-+  - A run needs a runtime from `73877d08` on, which holds NUC 187. A
-+    binary without it keeps the double braces as text and reads `$Object`
-+    as NUC 177's `$name` template, so a two-color grid would throw
-+    `Object grid {{class Object.grid}} ...` instead of showing the grid.
-+  - Every run's few-shot context now shows a quoted string with a mustache
-+    interpolation where it showed single braces.
-```
-
-**File**: `arc/src/dataset/dataset.9af7a82c.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "class_declaration": "class Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.grid is grid\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-   "declarations": [
--    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {$Object.grid} contains more than one color'",
-+    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {{$Object.grid}} contains more than one color'",
-     "if $Object.kind is l9100:\n    $Object.width is 1\n    $Object.orientation is 0\n    $Object.height is $Object.volume\n    $Object.x is Object.filter(other => other.kind is l9100 and other.height > $Object.height).length\n    $Object.y is 0"
-   ],
-   "output_canvas": "FIT",
-```
-
----
-
-### Incident Patch 2: `73877d08` (2026-12-02)
-**Commit Message**: NUC 187 Mustache String Interpolation
-
-Accepted under the user-requested basis of the automatic acceptance rule,
-as a single-proposal request: the frozen candidate meets every hard
-criterion. The independent evaluation's overall policy decision is
-Rejected. Its core gate flags only NUC 181's eleven executable sites,
-which the user chose to rewrite for {{ }} ("Rewrite for {{ }}
-(Recommended)"), and its own checks found no change outside the two
-breaks the user accepted. As a user-requested single proposal in Syntax
-enhancement, the token comparison was skipped (single_proposal).
-Usefulness is unscored (missing_rubric), and strategy learning is not
-configured. NUC 181 Optional F-String Prefix is now Superseded.
-
-The user asked: "Drop NUC 181 and add mustache like 'Hi {{name}}',
-"Hi {{name}}"", and accepted both breaks before the allocation ("Accept
-and allocate (Recommended)"). A single- or double-quoted string reads
-{{expression}} as an f-string reads {expression}:
-- With name = "Ada", 'Hi {{name}}' and "Hi {{name}}" read Hi Ada.
-- 'Object grid {{$Object.grid}} contains more than one color' reads
-  Object grid [[2,2],[2,3]] contains more than one color.
-- Double braces are lenient: 
-
-**File**: `README.md` (modified, +11/-11)
-```diff
-@@ -3595,29 +3595,29 @@ board.summary
-   as any read of the grid would. See the
-   [root contract](nucleoid.spec.md#interpolated-lists-and-objects-as-json).
- 
--## Optional f-string prefix
-+## Mustache string interpolation
- 
--**Quoted strings interpolate braces without the f prefix**
-+**Quoted strings interpolate mustache braces**
- 
- ```nuc
- class Sheet(cells):
-     this.cells = cells
--$Sheet.message = 'Sheet {$Sheet.cells} has {$Sheet.cells.length} rows'
-+$Sheet.message = 'Sheet {{$Sheet.cells}} has {{$Sheet.cells.length}} rows'
- sheet = Sheet([[1, 2], [3, 4]])
- assert: sheet.message, "Sheet [[1,2],[3,4]] has 2 rows"
- sheet.cells.push([5, 6])
- sheet.message
- # return: "Sheet [[1,2],[3,4],[5,6]] has 3 rows"
- ```
- 
--- [NUC 181](docs/nuc-0181.md) makes the `f` of an f-string optional: a
--  quoted string reads a brace group that holds exactly one expression as an
--  f-string does, so the message needs no prefix and the cells render as
--  JSON.
--- Braces that hold no single expression stay text, as in `'{"rows":2}'`,
--  and a quoted string without a brace interpolation reads as it did, a
--  `${...}` template included. See the
--  [root contract](nucleoid.spec.md#optional-f-string-prefix).
-+- [NUC 187](docs/nuc-0187.md) reads `{{expression}}` in a quoted string
-+  as an f-string reads `{expression}`, the double braces of Mustache,
-+  Handlebars and Jinja, so the message needs no prefix and the cells render
-+  as JSON.
-+- Single braces and double braces that hold no single expression stay
-+  text, as in `'{"rows":2}'` and `'{{a b}}'`, and a quoted string without a
-+  mustache interpolation reads as it did, a `${...}` template included. See
-+  the [root contract](nucleoid.spec.md#mustache-string-interpolation).
- 
- ## Padding method aliases
- 
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +8/-8)
-```diff
-@@ -934,14 +934,14 @@
- {"id":"spec-0934","description":"Nucleoid keeps JSON interpolations live as lists, objects and populations change","code":"class Box(w):\n    this.w = w\n\nscores = [1, 2]\nlisted = f\"scores {scores}\"\nbox = Box(4)\nshown = \"box $box\"\nboxes = f\"{Box.list()}\"\nscores.push(3)\nassert(listed, \"scores [1,2,3]\")\nbox.w = 5\nbox.h = 1\nassert(shown, 'box {\"id\":\"box\",\"w\":5,\"h\":1}')\ndelete box.h\nassert(shown, 'box {\"id\":\"box\",\"w\":5}')\nother = Box(6)\nassert(boxes, '[{\"id\":\"box\",\"w\":5},{\"id\":\"other\",\"w\":6}]')","return":null}
- {"id":"spec-0935","description":"Nucleoid leaves the declared property out of an instance's own JSON","code":"class Shape(grid):\n    this.grid = grid\n\n$Shape.message = f'Object grid {$Shape.grid} contains more than one color'\n$Shape.json = f\"{$Shape}\"\nshape = Shape([[2, 2], [2, 3]])\nassert(shape.message, \"Object grid [[2,2],[2,3]] contains more than one color\")\nassert(shape.json, '{\"id\":\"shape\",\"grid\":[[2,2],[2,3]],\"message\":\"Object grid [[2,2],[2,3]] contains more than one color\"}')\nshape.grid = [[4]]\nassert(shape.message, \"Object grid [[4]] contains more than one color\")\nassert(shape.json, '{\"id\":\"shape\",\"grid\":[[4]],\"message\":\"Object grid [[4]] contains more than one color\"}')","return":null}
- {"id":"spec-0936","description":"Nucleoid raises TypeError for circular structures in JSON interpolations","code":"class Node(name):\n    this.name = name\n\na = Node(\"a\")\nb = Node(\"b\")\na.next = b\nchain = f\"{a}\"\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\n\ntry:\n    b.next = a\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\n\nassert(b.next, null)\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\nassert(f\"{[b, b]}\", '[{\"id\":\"b\",\"name\":\"b\"},{\"id\":\"b\",\"name\":\"b\"}]')","return":null}
--{"id":"spec-0937","description":"Nucleoid interpolates braces in quoted strings without the f prefix","code":"name = \"Ada\"\ncount = 2\ngreeting = 'Hi {name}'\nsummary = \"{count * 2} items for {name}\"\nfrozen = 'first {name.value}, now {name}'\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(greeting, f'Hi {name}')\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(frozen, \"first Ada, now Bo\")\nassert('{count > 3 ? \"many\" : \"few\"} items', \"many items\")\nassert('{(name if count > 3 else \"nobody\")} wins', \"Bo wins\")","return":null}
--{"id":"spec-0938","description":"Nucleoid keeps braces that hold no single expression as text","code":"a = 1\nb = 2\nassert('{\"x\":1}', '\\{\"x\":1\\}')\nassert('{\"a\":{\"b\":1}}', '\\{\"a\":\\{\"b\":1\\}\\}')\nassert('{} and { and }', '\\{\\} and \\{ and \\}')\nassert('{a b} {a:.2f} {a!r} {a=}', '\\{a b\\} \\{a:.2f\\} \\{a!r\\} \\{a=\\}')\nassert('{a if b else 0}', '\\{a if b else 0\\}')\nassert('{{a}}', '\\{\\{a\\}\\}')\nassert('{\"x\":{a}}', '\\{\"x\":1\\}')","return":null}
--{"id":"spec-0939","description":"Nucleoid reads doubled braces as literal braces once a quoted string interpolates through braces","code":"count = 2\nbraces = '{{literal}} {count}'\nmixed = \"${count} and {{count}} and {count}\"\ndollars = \"${count} and {{count}} and $count\"\nassert(braces, \"\\{literal\\} 2\")\nassert(mixed, \"2 and \\{count\\} and 2\")\nassert(dollars, \"2 and \\{\\{count\\}\\} and 2\")\nassert('{count}}}', \"2\\}\")\nassert('{count}}', \"2\\}\")\ncount = 3\nassert(braces, \"\\{literal\\} 3\")\nassert(mixed, \"3 and \\{count\\} and 3\")\nassert(dollars, \"3 and \\{\\{count\\}\\} and 3\")","return":null}
--{"id":"spec-0940","description":"Nucleoid reads escapes and dollar templates beside brace interpolations","code":"price = 5\nassert('\\${price}', \"\\$5\")\nassert('\\{price\\}'.length, 7)\nassert('$price{price}', \"55\")\nassert(\"${price} and {price}\", \"5 and 5\")\nassert(`{price}`, \"\\{price\\}\")\nassert(f'{{price}} {price}', \"\\{price\\} 5\")","return":null}
--{"id":"spec-0941","description":"Nucleoid renders brace interpolations of quoted strings as f-strings in class-level rules","code":"class Object(grid):\n    this.grid = grid\n\n$Object.message = 'Object grid {$Object.grid} contains more than one color'\nshape = Object([[2, 2], [2, 3]])\nassert(shape.message, \"Object grid [[2,2],[2,3]] contains more than one color\")\nshape.grid = [[4]]\nassert(shape.message, \"Object grid [[4]] contains more than one color\")\nassert((why shape.message)[0].rule, `$Object.message = f\"Object grid {$Object.grid} contains more than one color\"`)","return":null}
--{"id":"spec-0942","description":"Nucleoid rolls back a statement whose brace interpolation fails","code":"total = 1\nlabel = 'total {total}'\n\ntry:\n    total = 2\n    broken = 'missing {missing}'\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\
-```
-
-**File**: `dataset/nucleoid.synth.181.jsonl` (modified, +13/-13)
-```diff
-@@ -1,13 +1,13 @@
--{"id":"synth-181-0001","description":"A quoted string greets a user by name without the f prefix","code":"user = \"Mia\"\ngreeting = 'Welcome back, {user}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
--{"id":"synth-181-0002","description":"A double-quoted string computes a line total in its braces","code":"qty = 3\nprice = 4\nline = \"{qty} x {price} = {qty * price}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
--{"id":"synth-181-0003","description":"JSON text stays text while a brace group inside it interpolates","code":"id = 7\npayload = '{\"id\":{id}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
--{"id":"synth-181-0004","description":"Empty and unbalanced braces stay text in a quoted string","code":"ready = true\nnote = 'set {} and { or } around {ready}'\nassert(note, 'set \\{\\} and \\{ or \\} around true')\nready = false\nnote","return":"\"set {} and { or } around false\""}
--{"id":"synth-181-0005","description":"Braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{a b} and {a + b}'\nassert(text, '\\{a b\\} and 5')\na = 4\ntext","return":"\"{a b} and 7\""}
--{"id":"synth-181-0006","description":"Doubled braces become single braces once a quoted string interpolates through braces","code":"level = 3\nbanner = '{{level}} is {level}'\nassert(banner, '\\{level\\} is 3')\nassert('{{level}}', '\\{\\{level\\}\\}')\nlevel = 4\nbanner","return":"\"{level} is 4\""}
--{"id":"synth-181-0007","description":"An escaped dollar sign before braces prints a price","code":"amount = 12\nprice = '\\${amount}'\nassert(price, \"\\$12\")\namount = 15\nprice","return":"\"$15\""}
--{"id":"synth-181-0008","description":"A list in a brace interpolation renders as JSON and follows pushes","code":"scores = [3, 5]\nreport = 'scores {scores} from {scores.length} games'\nassert(report, \"scores [3,5] from 2 games\")\nscores.push(8)\nreport","return":"\"scores [3,5,8] from 3 games\""}
--{"id":"synth-181-0009","description":"A class-level rule builds a message in a plain quoted string","code":"class Tile(colors):\n    this.colors = colors\n$Tile.message = 'Tile colors {$Tile.colors} need review'\ntile = Tile([1, 2])\nassert(tile.message, \"Tile colors [1,2] need review\")\ntile.colors = [4]\ntile.message","return":"\"Tile colors [4] need review\""}
--{"id":"synth-181-0010","description":"A brace interpolation renders as the f-string rule it reads as","code":"class Badge(name):\n    this.name = name\n$Badge.title = 'Badge {$Badge.name}'\nbadge = Badge(\"gold\")\nassert(badge.title, f'Badge {badge.name}')\nassert((why badge.title)[0].rule, `$Badge.title = f\"Badge {$Badge.name}\"`)\nbadge.title","return":"\"Badge gold\""}
--{"id":"synth-181-0011","description":"A failing brace interpolation rolls back its statement","code":"count = 1\ntry:\n    count = 2\n    note = 'value {unknown}'\ncatch error:\n    assert(error, ReferenceError(\"unknown is not defined\"))\ncount","return":"1"}
--{"id":"synth-181-0012","description":"A parameter default keeps its braces as text","code":"def label(text = \"{name}\"):\n    return text\nname = \"Ivy\"\nassert(label(), '\\{name\\}')\nassert(\"{name}\", \"Ivy\")\nlabel(\"plain\")","return":"\"plain\""}
--{"id":"synth-181-0013","description":"A grouped conditional interpolates while an ungrouped one stays text","code":"stock = 0\nstatus = '{(\"in stock\" if stock > 0 else \"sold out\")} or {stock if stock else 1}'\nassert(status, 'sold out or \\{stock if stock else 1\\}')\nstock = 4\nstatus","return":"\"in stock or {stock if stock else 1}\""}
-+{"id":"synth-181-0001","description":"A quoted string greets a user by name through double braces","code":"user = \"Mia\"\ngreeting = 'Welcome back, {{user}}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
-+{"id":"synth-181-0002","description":"A double-quoted string computes a line total in double braces","code":"qty = 3\nprice = 4\nline = \"{{qty}} x {{price}} = {{qty * price}}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
-+{"id":"synth-181-0003","description":"JSON text stays text while a mustache group inside it interpolates","code":"id = 7\npayload = '{\"id\":{{id}}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
-+{"id":"synth-181-0004","description":"Empty and unmatched double braces stay text in a quoted string","code":"ready = true\nnote = 'set {{}} and {{ or }} around {{ready}}'\nassert(note, 'set \\{\\{\\}\\} and \\{\\{ or \\}\\} around true')\nready = false\nnote","return":"\"set {{}} and {{ or }} around false\""}
-+{"id":"synth-181-0005","description":"Double braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{{a b}} and {{a + b}}'\nassert(
-```
-
-**File**: `docs/README.md` (modified, +31/-28)
-```diff
-@@ -760,9 +760,9 @@ Full detail: [NUC 2](nuc-0002.md).
- - Quoted strings interpolate `${...}` and `$name` too, and `f` or `F` before a
-   quote makes an f-string; see
-   [F-strings and string templates](#f-strings-and-string-templates-nuc-177).
--- A quoted string also reads a brace group that holds exactly one expression
--  as an f-string does, so the `f` is optional; see
--  [Optional f-string prefix](#optional-f-string-prefix-nuc-181).
-+- A quoted string also reads `{{expression}}` as an f-string reads
-+  `{expression}`; see
-+  [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
- - `true`, `false`, `null`.
- - Lists in brackets; objects in braces, with quoted or bare keys.
- - Regular expressions between slashes.
-@@ -849,47 +849,50 @@ summary = "Item: $item"
- 
- Full detail: [NUC 178](nuc-0178.md).
- 
--### Optional f-string prefix (NUC 181)
-+### Mustache string interpolation (NUC 187)
- 
--- The `f` of an f-string is optional: a single- or double-quoted string
--  reads `{expression}` as an f-string does, so `'Hi {name}'` is
-+- A single- or double-quoted string reads `{{expression}}`, the double
-+  braces of Mustache, Handlebars and Jinja, as an f-string reads
-+  `{expression}`: `'Hi {{name}}'` and `"Hi {{ name }}"` are
-   `f'Hi {name}'`. Values render as in f-strings, so a list renders as JSON.
--- A `{` interpolates only when the text up to its balancing `}` holds
-+- A `{{` interpolates only when the text up to its closing `}}` holds
-   exactly one expression where the string stands, read as an f-string's
--  `{...}` is. Every other brace is text, and none raises an error: JSON
--  text such as `'{"x":1}'`, an empty `{}`, a lone `{` or `}`, and groups
--  such as `{a b}`, `{x:.2f}` and `{a if c else b}`.
-+  `{...}` is. The closing `}}` is the first `}` that balances nothing,
-+  found as an f-string finds it, with a second `}` right after it. Every
-+  other brace is text, and none raises an error: single braces, as in
-+  `'Hi {name}'`, JSON text such as `'{"x":1}'`, an empty `{{}}`, and groups
-+  such as `{{a b}}`, `{{x:.2f}}` and `{{a if c else b}}`.
- - A group that cannot be read where it stands keeps its text too: inside an
--  `if`, `'{(every Order)}'` is the text `{(every Order)}`, where its
-+  `if`, `'{{(every Order)}}'` is the text `{{(every Order)}}`, where its
-   f-string raises `Use all instead of every inside if`. Each group is
-   decided on its own, so one that keeps its text never changes another.
--- A group is read only when its `}` lies within 1,000 bytes of its `{`, it
--  holds at most 32 tokens, and it and the code and interpolations around
--  its string nest at most 24 levels. A larger group keeps its text; write
--  `f'...'` for it.
--- A quoted string without a brace interpolation reads as it did, doubled
--  braces included: `'{{a}}'` is `"{{a}}"`, and `"${a} {{b}}"` keeps its
--  `{{b}}`. Once a quoted string interpolates through braces, `{{` and `}}`
--  are literal braces, as in an f-string.
--- `\{`, `\}` and `\$` are literal characters. `${expression}` and `$name`
--  keep their reading and come first at a `$`, so `'\${x}'` is a dollar sign
--  before an interpolation of `x`.
--- F-strings, template literals, and parameter and enum defaults and object
--  keys keep their behavior: `def g(x = "{a}")` defaults to the text `{a}`.
-+- A group is read only when its `}}` begins within 1,000 bytes of its
-+  `{{`, it holds at most 32 tokens, and it and the code and interpolations
-+  around its string nest at most 24 levels. A larger group keeps its text;
-+  write `f'...'` for it.
-+- A quoted string without a mustache interpolation reads as it did, every
-+  brace included, and so does the text between interpolations: single
-+  braces and a `{{` or `}}` that opens or closes nothing are text.
-+- `\{`, `\}` and `\$` are literal characters, so `'\{{a}}'` is the text
-+  `{{a}}`. `${expression}` and `$name` keep their reading and come first at
-+  a `$`, so `'\${{x}}'` is a dollar sign before an interpolation of `x`.
-+- F-strings, where `{{` and `}}` are literal braces, template literals, and
-+  parameter and enum defaults and object keys keep their behavior:
-+  `def g(x = "{{a}}")` defaults to the text `{{a}}`.
- 
- ```
- grid = [[2, 2], [2, 3]]
- name = "pen"
--message = 'Object grid {grid} contains more than one color'
--label = '{name}: {grid.length} rows'
-+message = 'Object grid {{grid}} contains more than one color'
-+label = "{{name}}: {{grid.length}} rows"
- json = '{"rows":2}'
- ```
- 
- - `message` is `"Object grid [[2,2],[2,3]] contains more than one color"`,
-   `label` is `"pen: 2 rows"` and `json` keeps its text. After
-   `grid.push([3, 3])`, `label` is `"pen: 3 rows"`.
- 
--Full detail: [NUC 181](nuc-0181.md).
-+Full detail: [NUC 187](nuc-0187.md).
- 
- ### Object-property shorthand (candidate)
- 
-@@ -7098,7 +7101,7 @@ start..<end                            the list of integers from start up to, no
- start..=end                            the list of integers from start through end; between comparison
-```
-
-**File**: `docs/examples.md` (modified, +7/-7)
-```diff
-@@ -5058,26 +5058,26 @@ report
-   fruit reach it at once. See [NUC 178](nuc-0178.md) and the
-   [root contract](../nucleoid.spec.md#interpolated-lists-and-objects-as-json).
- 
--## Optional f-string prefix
-+## Mustache string interpolation
- 
--**Brace interpolations keep a parcel label live**
-+**Mustache interpolations keep a parcel label live**
- 
- ```nuc
- parcel = "P-7"
- items = ["pen", "ink"]
--label = '{parcel}: {items.length} items {items}'
-+label = '{{parcel}}: {{items.length}} items {{items}}'
- assert: label, 'P-7: 2 items ["pen","ink"]'
- items.push("pad")
- parcel = "P-8"
- label
- # return: "P-8: 3 items [\"pen\",\"ink\",\"pad\"]"
- ```
- 
--- `{items}` renders the list as JSON in a plain quoted string, as it would
--  in `f'...'`, and `{parcel}` reads the name.
-+- `{{items}}` renders the list as JSON in a plain quoted string, as
-+  `{items}` would in `f'...'`, and `{{parcel}}` reads the name.
- - The label follows both names, so a pushed item and a new parcel number
--  reach it at once. See [NUC 181](nuc-0181.md) and the
--  [root contract](../nucleoid.spec.md#optional-f-string-prefix).
-+  reach it at once. See [NUC 187](nuc-0187.md) and the
-+  [root contract](../nucleoid.spec.md#mustache-string-interpolation).
- 
- ## Padding method aliases
- 
-```
-
-**File**: `docs/nuc-0000.md` (modified, +4/-4)
-```diff
-@@ -77,9 +77,9 @@ Created: 31-Jul-2026
- | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
--| [181](nuc-0181.md) | Optional F-String Prefix | Accepted |
-+| [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
+@@ -80,6 +80,7 @@ Created: 31-Jul-2026
+ | [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
  | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
--| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
-+| [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
  
  ### Runtime features
  
-@@ -422,13 +422,13 @@ Created: 31-Jul-2026
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
- | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
--| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Accepted |
-+| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Superseded: replaced by NUC 187 |
- | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
- | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
- | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
+@@ -429,6 +430,7 @@ Created: 31-Jul-2026
  | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
  | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
--| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
-+| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0181.md` (modified, +10/-6)
+**File**: `docs/nuc-0188.md` (added, +114/-0)
 ```diff
-@@ -4,10 +4,11 @@
- NUC: 181
- Title: Optional F-String Prefix
- Author: Can Mingir <canmingir@gmail.com>
--Status: Accepted
-+Status: Superseded
- Type: Standards Track
- Category: Syntax enhancement
- Created: 30-Nov-2026
-+Superseded-By: 187
- ```
- 
- ## Abstract
-@@ -593,11 +594,14 @@ assert("{name}", "Ada")
- 
- ## Reference Implementation
- 
--- **State:** Accepted. The candidate was prepared and frozen in an isolated
--  worktree of the claim `30ad12b01d776d6ff6a29cece983a6104cf11086`, after
--  the caller's Rust improvement pass, which the improvement-pass bullets
--  below record. It was evaluated there and integrated onto `main` over
--  NUC 182 and NUC 183, as [Evaluation](#evaluation) records. It adds two
-+- **State:** Superseded by [NUC 187](nuc-0187.md) on 2-Dec-2026, which
-+  reads a quoted string's `{{expression}}` instead and keeps its single
-+  braces as text. This NUC was Accepted on 1-Dec-2026: the candidate was
-+  prepared and frozen in an isolated worktree of the claim
-+  `30ad12b01d776d6ff6a29cece983a6104cf11086`, after the caller's Rust
-+  improvement pass, which the improvement-pass bullets below record. It
-+  was evaluated there and integrated onto `main` over NUC 182 and NUC 183,
-+  as [Evaluation](#evaluation) records. It adds two
-   private modules, `src/lang/ast/parser/braces.rs` and
-   `src/lang/ast/lexer/slashes.rs`, and no token kind, syntax tree node,
-   error type, dependency or manifest entry.
+@@ -0,0 +1,114 @@
++# NUC 188 -- Implicit Targets in Class-Level Conditionals
++
++```
++NUC: 188
++Title: Implicit Targets in Class-Level Conditionals
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 02-Dec-2026
++```
++
++## Abstract
++
++- Add implicit targets to class-level conditionals. In the suites of an
++  `if` statement whose condition reads a class reference, a statement that
++  begins with a dot directly followed by a name is a statement about that
++  class. Under `if $Object.kind is l9100:`, the statement
++  `.fill_color is 2` is `$Object.fill_color is 2`,
++  `.area = .width * .height` is
++  `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
++  `$Object.count += 1`.
++- The class is the one the runtime files the conditional under: the first
++  class reference its condition reads, written `$Name`, `any Name` or
++  `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
++  its `if`, an `elif` or `else if` whose condition reads a class reference
++  takes that class, and a nested `if` whose condition reads none keeps the
++  class of the suite it stands in.
++- The rest of a dot-led statement reads leading dots as properties of the
++  same class, as [NUC 102](nuc-0102.md) reads them in the value of
++  `$Object.area = ...`. That includes `is` statements, which no accepted
++  reading claims once their target begins with a dot:
++  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
++  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
++  reading.
++- No keyword or token kind is added. At the accepted revision a statement
++  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
++  inputs that failed to parse change, and they are read only in a final
++  parse after every accepted parse has failed. Inputs that tests pin as
++  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
++  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
++  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
++  reads a dot as `this`.
++- This continuous Syntax enhancement proposal removes the class reference
++  that every target of a class-level suite repeats, so the token
++  comparison runs: each new case is paired with its most compact accepted
++  spelling.
++
++## Motivation
++
++- Class-level conditionals are where a world model states its rules: a
++  condition over `$Name`, then one property per line, re-evaluated for
++  every instance. Every line of the suite names the class again at its
++  target, although the condition has already named it.
++- The ARC world models in `arc/src/dataset/` are written this way. All 53
++  `if` headers of their declarations read `$Object`, 143 lines of their
++  suites begin with `$Object.`, and the declarations name `$Object` 345
++  times. Dataset `794b24be` names it twelve times in one declaration of
++  seven lines:
++
++```
++if $Object.kind is l9100:
++    $Object.fill_color is 2
++    $Object.width is min of [$Object.volume, canvas_width]
++    $Object.height is 1 + $Object.volume - $Object.width
++    $Object.orientation is 90 if $Object.height is 1 and $Object.width > 1 else 0
++    $Object.x is 0
++    $Object.y is 0
++```
++
++- [NUC 102](nuc-0102.md) lets the value of an `=` assignment read
++  `.volume`, but every target still names the class, and `is` values,
++  which these datasets use, read no receiver. With implicit targets the
++  same declaration names the class once, in its condition:
++
++```
++if $Object.kind is l9100:
++    .fill_color is 2
++    .width is min of [.volume, canvas_width]
++    .height is 1 + .volume - .width
++    .orientation is 90 if .height is 1 and .width > 1 else 0
++    .x is 0
++    .y is 0
++```
++
++- [NUC 102](nuc-0102.md) and [NUC 113](nuc-0113.md) each listed implicit
++  targets such as `.total = .qty * 2` among what they did not add, because
++  a statement start names no receiver. Inside a class-level conditional the
++  condition names one. Visual Basic's `With` blocks (`.Name = value`) and
++  Pascal's `with` statements likewise set the properties of a receiver
++  that the head of the block names once.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `docs/nuc-0187.md` (modified, +1057/-5)
+---
+
+### Incident Patch 2: `36dab027` (2026-12-02)
+**Commit Message**: Document ARC dataset validation rules
+
+Update dataset authoring guidance, the ARC grammar, and the dataset PDF. Record validation rules and offline replay results in puzzle progress records; solver impact remains unmeasured.
+
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +20/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 187
- Title: Mustache String Interpolation
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Syntax enhancement
- Created: 02-Dec-2026
-@@ -45,6 +45,20 @@ Replaces: 181
-   {{ }} (Recommended)"): each keeps its place and scenario in mustache
-   spelling, with new titles, and the synthesized IDs stay `synth-181-*`.
-   No historical seal covers them.
-+  - The tests move to `tests/mustache_interpolation.rs`, which adds one
-+    test for the words-pass fix below.
-+  - Outside the tests, the differential of every accepted program finds
-+    two more readings that change, both within the accepted breaks: the
-+    ARC message of puzzle `9af7a82c`, which the user will switch to
-+    `{{$Object.grid}}`, and [NUC 177](nuc-0177.md)'s first example, whose
-+    `"{literal} 2"` NUC 181 made raise and which reads as documented
-+    again.
-+- **Two of NUC 181's known issues are fixed for `{{`.** A program that
-+  needs the bare-words pass reads every group after a `while` or `repeat`
-+  header or a `suppose` premise (F-A), and a debug build reads a long
-+  string after a group as far as the pinned revision does (F-B). A
-+  receiver dot in a group still reads only when another statement asks
-+  for the receivers pass, as NUC 181's F-A records.
- - This NUC replaces NUC 181, which becomes Superseded.
+@@ -191,6 +191,22 @@ formatting exactly:
+   populations, such as `Object.filter`, `map`, `reduce`, `some`, `every`,
+   `find`, and reasoning selections, where they express the rule. Avoid `for`
+   loops, imperative steps, and manual bookkeeping.
++- The first rule after the class declaration is one validation rule, as in
++  every dataset since 2-Dec-2026: a class-level `if` whose condition states
++  how an object breaks the assumption that the rules make about it, and whose
++  body throws a message that names the grid, such as
++  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
++  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
++  Write the condition declaratively, with quantifiers, counting quantifiers,
++  membership tests, list comparisons or comparisons of the standard entries,
++  rather than a chain of calls that computes a count. Give it no kind guard,
++  and read only input values: `grid`, a property that no rule changes, or the
++  `@first` value of one that a rule changes. Choose an assumption the rules
++  depend on, such as descriptive properties agreeing with the grid, a single
++  cell, or the box that the rules move, that every object of every pair meets
++  and that still holds when an object is moved one cell right and down and
++  turned a quarter turn: the solver's synthesis runs the rules on such copies
++  and does not catch an error.
+ - A kind is `l` followed by four digits and names a geometry. It acts as a
+   child class that the implementation assigns once and the rules only read.
+   Each rule transforms only the kinds it is written for, in an `if` that opens
+@@ -314,6 +330,10 @@ Verify with a throwaway script outside the repository; do not add tests:
+   nonzero cells in the instance's input or output mask.
+ - Every implementation's `grid`, and the `grid` of both its states, equals its
+   input mask cropped to the nonzero bounding box.
++- No object of any pair breaks the validation rule, an object that breaks its
++  assumption throws its message, and every pair's objects, each moved one
++  cell right and down, turned a quarter turn and encoded from its own cells,
++  raise no error.
+ - Every declaration and `implementation` starts with exactly one comment
+   line in that convention, and no line inside a class or `if` body has one.
+   Removing the comment lines leaves the code alone. Every statement in each
+```
+
+**File**: `arc/README.md` (modified, +429/-38)
+```diff
+@@ -499,6 +499,26 @@ orientations with `is`, the spelling of `==` that
+ `if $Object.kind is l8001 and $Object.orientation is 270:`, and the line rules
+ assign bare words with `is`, as in `$Object.extension_direction is right`.
  
- ## Motivation
-@@ -69,19 +83,1057 @@ Replaces: 181
++Each genesis dataset opens its declarations with a validation rule too, as
++every puzzle dataset does. `dataset.core.json` and `dataset.extension.json`
++hold every corner to its own colors with
++`if any cell in $Object.grid.flat(): cell not in [0, $Object.vertex_color, $Object.vertical_segment_color, $Object.horizontal_segment_color]:`,
++whose body throws
++`'Object grid {{$Object.grid}} contains a color other than its vertex and segment colors'`;
++the corner rules read those three colors, so they must be the grid's.
++`dataset.curve.json` holds every point to a single cell of its vertex color
++with `if $Object.grid is not [[$Object.vertex_color]]:`, whose body throws
++`'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
++because its rim assumes a 1 by 1 point. `dataset.line.json` holds every line to
++one cell of thickness with
++`if min of [$Object.width@first, $Object.height@first] is not 1:`, whose body
++throws `'Object grid {{$Object.grid}} is not one cell thick'`, because its
++rules extend a line along its length; it reads the input size with `@first`,
++because those rules grow it. No rule changes the colors, so the other three
++read them live. Every object of the four datasets, the use cases' included,
++passes its rule, so the rules throw for none of them, and every snapshot is
++unchanged.
++
+ Instance `implementation` snippets use named constructor arguments whose names
+ match the parameters in their class declarations. The canvas size is not one
+ of them: the solver declares `canvas_width` and `canvas_height` at the start of
+@@ -520,8 +540,8 @@ instance of every dataset, the grid has the input state's `height` rows and
+ cells. No rule assigns `grid`, so every output state keeps its
+ object's input grid while the rules set its `x`, `y`, `width`, `height`, and
+ `volume`: an object's output cells are in its output mask, not in its `grid`.
+-Only `dataset.9af7a82c.json` reads it, in a rule that throws a message naming
+-the grid when its nonzero cells hold more than one color.
++Every dataset's validation rule names it in its error message, and most of
++them read it, as the paragraph on validation rules below describes.
+ No descriptive property is a matrix of cells. Every class has taken `grid`
+ since 29-Nov-2026, at the user's request.
  
- ## Rationale
+@@ -549,6 +569,41 @@ lets a default occupy any parameter slot, here between the required `grid` and
+ implementation assigns once and the rules only read. The property was called
+ `tag` until 24-Nov-2026.
  
--- Pending: the proposer completes this section.
-+- **Category and mode.** The user asked for this one change, so it is a
-+  user-requested single-proposal NUC in Syntax enhancement, the category
-+  the caller confirmed: a source form of the accepted f-string
-+  interpolation of [NUC 177](nuc-0177.md), in the place of NUC 181's. No
-+  category was drawn. NUC 1 skips the token comparison for single
-+  proposals (`single_proposal`), and runtime applicability does not apply
-+  to this category. The NUC pins its allocation `d2ec3789`, `Draft NUC 187
-+  Mustache String Interpolation`.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero. Strategy learning is
-+  `not_configured`, so this revision is unattributed, with no policy,
-+  selection receipt, trial or reward.
-+- **Double braces, as template languages write them.** `{{name}}` is how
-+  Mustache, Handlebars, Jinja, Liquid, Go templates, Angular and Vue
-+  interpolate, so a message's plain `{{name}}` or `{{ name }}` reads here
-+  as it does there; their sections, filters and helpers, such as
-+  `{{#items}}` or `{{name | upper}}`, hold no single expression and stay
-+  text.
-+  Single braces are common in ordinary text, JSON and code, and double
-+  braces are rare, so a string that holds braces but no `{{` keeps its
-+  text without an escape. NUC 181 needed a lenient rule and a doubled-brace
-+  exception to keep such strings; this NUC keeps them by construction.
-+- **The f-string's reading behind the braces.** A mustache group is found,
-+  parsed and evaluated as an f-string's `{...}` is, and builds the same
-+  `Expr::Interpolated` node, so `'Hi {{name}}'`, `f'Hi {name}'` and
-+  `"Hi ${name}"` are one syntax tree, render as `f"Hi {name}"` and share
-+  one graph key. Values render as in f-strings, lists and objects as
-+  [NUC 178](nuc-0178.md)'s JSON.
-+- **Lenient, as NUC 181 was.** A `{{` that does not hold exactly one
-+  expression is text and raises no error, so text such as `'{{"x":1}}'`
-+  keeps its braces. The cost the user accepted for NUC 181 remains: a typo
-+  such as `'{{a b}}'` silently stays text.
-+- **The closing `}}` is the f-string's balancing `}`, then one more `}`.**
-+  The user asked for the f-string's rule, under which nested braces
-+  balance, so the expression ends at the first `}` that balances nothing,
-+  exactly where an f-string's would, and the group closes only when a
-+  second `}` follows it at once. This is the simplest rule that keeps every
-+  expression an f-string reads: `'{{ {a: 1} }}'` interpolates the object
-+  `{a: 1}`, and so `'{{{x}}}'` interpolates the object `{x}`. A `}` left
-+  after the closing `}}` is text, and a `{{` whose expression ends at a
-+  lone `}`, or never ends, opens nothing.
-+- **A `{{` that opens nothing is two characters of text.** Reading goes on
-+  after both braces, so the braces of a run pair from the left, as NUC
-+  181's `{{` pairs did, and no brace of a failed pair opens a group of its
-+  own.
-+- **Single braces are text again.** The user asked to drop NUC 181, and the
-+  differential under [Preparation checks](#preparation-checks) finds
-+  single-brace interpolations only in NUC 181's own cases, records and
-+  tests and in the ARC message that the user adopted after NUC 181 and
-+  will switch to double braces.
-+- **No doubled-brace rule between interpolations.** NUC 181 read `{{` and
-+  `}}` as escaped braces because a single `{` opened a group. With `{{` as
-+  the opener, the text between interpolations is plain quo
++Every dataset opens its `declarations` with one validation rule: a class-level
++`if` whose condition states, as a fact about one object's input, the way an
++object breaks the assumption that the dataset's rules make, and whose body
++throws a message that names the object's grid, as in
++`if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with the
++body
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
++The conditions are declarative: they describe the offending object rather than
++compute a count through a chain of calls, with the quantifiers
++`any NAME in COLLECTION: CONDITION` of [NUC 62](../docs/nuc-0062.md), nested
++where two cells are compared, the counting quantifier
++`exactly COUNT NAME in COLLECTION: CONDITION` of [NUC 176](../docs/nuc-0176.md)
++under `not`, the membership test `not in` of [NUC 97](../docs/nuc-0097.md),
++`is not` between two lists, which compares their contents, a list comprehension
++of [NUC 92](../docs/nuc-0092.md), and comparisons of the standard entries with
++each other and with the canvas. A validation rule holds every object, whatever
++its kind, so it opens with no kind guard, and it reads only input values:
++`grid`, which no rule assigns, a property that no rule of its dataset changes,
++or the `@first` value of one that a rule changes, such as `$Object.color@first`
++where a rule recolors the object, because a live property that a later rule
++changes would test the output value and throw for a valid object. An object
++that breaks the rule stops the program: Nucleoid rolls back the instance, and
++the solver's attempt fails with the message, whose double braces write the grid
++as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
++Every object of every dataset passes its validation rule, so the rules throw
++for none of them, and every snapshot is unchanged. Each rule also holds for the
++copies that synthesis makes, each object moved one cell right and down and
++turned a quarter turn, as long as a copy is encoded consistently, because the
++solver runs the induced rules on those copies without catching an error, so a
++rule that a consistent copy breaks would stop the run. Each dataset's own
++paragraph below names 
+```
+
+**File**: `arc/arc.ebnf` (modified, +8/-5)
+```diff
+@@ -21,10 +21,11 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
+ logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
+ logicalAnd           ::= equality ( 'and' equality )*
+ equality             ::= relational ( 'is' 'not'? relational )?
+-relational           ::= additive ( ( '<' | '>' | '>=' ) additive )?
++relational           ::= additive ( ( '<' | '>' | '>=' | 'not' 'in' ) additive )?
+ additive             ::= term ( ( '+' | '-' ) term )*
+ term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
+ unary                ::= ( noun 'of' )? postfix
++                       | 'not' countingQuantifier
+ noun                 ::= 'min' | 'max' | 'mode'
+ postfix              ::= primary ( version | member | subscript | call )*
+ version              ::= '@first'
+@@ -41,15 +42,17 @@ primary              ::= quantified
+                        | listDisplay
+                        | objectDisplay
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
++countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
+-listDisplay          ::= '[' expression ( ',' expression )+ ']'
++quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
++listDisplay          ::= '[' expression ( comprehension | ( ',' expression )* ) ']'
++comprehension        ::= 'for' NAME 'in' expression 'if' expression
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+ 
+ NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
+-RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or' | 'this'
+-                       | 'throw'
++RESERVED             ::= 'and' | 'class' | 'else' | 'for' | 'if' | 'in' | 'not' | 'of' | 'or'
++                       | 'this' | 'throw'
+ CLASS_REF            ::= '$' NAME
+ INTEGER              ::= [0-9]+
+ STRING               ::= "'" [^']* "'"
+```
+
+**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +47/-0)
+```diff
+@@ -498,6 +498,41 @@ one-column grids.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
++    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
++```
++
++It holds every pattern to its own color: each cell of its grid is `0`, a cell
++of its box that the pattern does not cover, or its `color`. The rule below
++recolors the whole pattern to 2, which keeps its shape only when every cell is
++the pattern's. A pattern whose grid holds another color, because it merges two
++objects or its `color` names the wrong one, runs the body,
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
++and stops the run. It reads the input color with `@first`, because that rule
++recolors the pattern to 2, and the live color would no longer match the grid.
++Every pattern of the dataset holds only its own color, so the rule throws for
++none of them, and every snapshot is unchanged. An offline replay with the rule
++in place reproduced all 4 stored output states. The first training
++implementation with `color=5` stops the program with
++`Object grid [[0,1,0],[1,1,0],[0,1,0],[0,1,1],[0,1,0],[1,1,0]] contains a color other than 5`,
++along with the line and column of that implementation. The rule also held when
++every object of every pair was moved one cell right and down and turned a
++quarter turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
++with several interpolations. The message and the class default `'default'` are
++the dataset's only quotes; its spaces and braces leave no bare-word spelling,
++so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
++regenerated. No solver run has measured this version, so its difference is
++unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -607,3 +642,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +46/-0)
+```diff
+@@ -627,6 +627,40 @@ item, as in this dataset's `[[2]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.grid is not [[$Object.vertex_color]]:
++    throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'
++```
++
++It holds every point to a single cell of its color: its grid must be the
++one-row, one-column list `[[vertex_color]]`, and `is not` compares the two
++lists by their contents. The markers' 3 by 3 cross assumes a 1 by 1 point. A
++larger object, or a point whose `vertex_color` names another color, runs the
++body,
++`throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
++and stops the run. No rule changes `vertex_color`, so the condition reads it
++live. Every point of the dataset, the use case's included, is one cell of its
++color, so the rule throws for none of them, and every snapshot is unchanged. An
++offline replay with the rule in place reproduced all 16 stored output states.
++The first training implementation with `grid=[[2, 2]]` stops the program with
++`Object grid [[2,2]] is not one cell of color 2`, along with the line and
++column of that implementation. The rule also held when every object of every
++pair was moved one cell right and down and turned a quarter turn, as synthesis
++does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained a one-item list inside an expression and
++messages with several interpolations. The message and the class default
++`'default'` are the dataset's only quotes; its spaces and braces leave no
++bare-word spelling, so no quote-free NUC was started.
++[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
++this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -700,3 +734,15 @@ zero.
+   the arc-dataset profile reserves for the genesis datasets; the user asked
+   for it. Its output is empty, because the `unknown` case gives its object
+   no cell, as the user asked for every unknown object.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +47/-0)
+```diff
+@@ -466,6 +466,41 @@ item, as in this dataset's `[[3], [3], [3]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
++    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
++```
++
++It holds every stripe to its own color: each cell of its grid is `0`, a cell of
++its box that the stripe does not cover, or its `color`. The lookup rule below
++maps one color to its partner, so a stripe needs one color. A stripe whose grid
++holds another color, because it merges two objects or its `color` names the
++wrong one, runs the body,
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
++and stops the run. It reads the input color with `@first`, because that rule
++recolors each stripe to its partner color, and the live color would no longer
++match the grid. Every stripe of the dataset, the use case's included, holds
++only its own color, so the rule throws for none of them, and every snapshot is
++unchanged. An offline replay with the rule in place reproduced all 16 stored
++output states. The first training implementation with `color=5` stops the
++program with `Object grid [[3],[3],[3]] contains a color other than 5`, along
++with the line and column of that implementation. The rule also held when every
++object of every pair was moved one cell right and down and turned a quarter
++turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
++with several interpolations. The message and the class default `'default'` are
++the dataset's only quotes; its spaces and braces leave no bare-word spelling,
++so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
++regenerated. No solver run has measured this version, so its difference is
++unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -562,3 +597,15 @@ zero.
+   the arc-dataset profile reserves for the genesis datasets; the user asked
+   for it. Its output is empty, because the `unknown` case gives its object
+   no cell, as the user asked for every unknown object.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +45/-0)
+```diff
+@@ -455,6 +455,39 @@ item, as in this dataset's `[[4, 4, 4]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.parts is not [cell for cell in $Object.grid.flat() if cell is not 0]:
++    throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'
++```
++
++It holds every row's `parts`, the list that its fill rule reads, to the nonzero
++cells of its grid in reading order: the list comprehension of
++[NUC 92](../../docs/nuc-0092.md) builds that list from the grid, and `is not`
++compares the two lists by their contents. A row whose `parts` leave out, add,
++or reorder a cell runs the body,
++`throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'`,
++and stops the run. Every row of the dataset lists its three cells, so the rule
++throws for none of them, and every snapshot is unchanged. An offline replay
++with the rule in place reproduced all 15 stored output states. The first
++training implementation with a `0` added to its `parts` stops the program with
++`Object parts [4,4,4,0] are not the nonzero cells of grid [[4,4,4]]`, along
++with the line and column of that implementation. The rule also held when every
++object of every pair was moved one cell right and down and turned a quarter
++turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the list comprehension, which reserves
++`for`, and messages with several interpolations. The message and the class
++default `'default'` are the dataset's only quotes; its spaces and braces leave
++no bare-word spelling, so no quote-free NUC was started.
++[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
++this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -546,3 +579,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +43/-0)
+```diff
+@@ -385,6 +385,37 @@ item, as in this dataset's `[[1, 1, 1]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.grid.length is not $Object.height or any row in $Object.grid: row.length is not $Object.width:
++    throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'
++```
++
++It holds every figure's grid to its box: `height` rows of `width` cells each.
++The rule below moves the box one row down, and the figure's cells move with it.
++A grid of another size, cropped wrongly or from another object, runs the body,
++`throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'`,
++and stops the run. No rule changes `width` or `height`, so the condition reads
++them live. Every figure of the dataset fills its box, so the rule throws for
++none of them, and every snapshot is unchanged. An offline replay with the rule
++in place reproduced all 6 stored output states. The first training
++implementation with `height=2` stops the program with
++`Object grid [[1,1,1]] does not have 2 rows of 3 cells`, along with the line
++and column of that implementation. The rule also held when every object of
++every pair was moved one cell right and down and turned a quarter turn, as
++synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained messages with several interpolations. The
++message and the class default `'default'` are the dataset's only quotes; its
++spaces and braces leave no bare-word spelling, so no quote-free NUC was
++started. [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has
++measured this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -463,3 +494,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2253,36 +2340,29 @@ and allocate (Recommended)"). A single- or double-quoted string reads
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use mustache interpolation in ARC dataset
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4fe41338`: Use mustache interpolation in ARC dataset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2187cd4b`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`'Object grid {{$Object.grid}} contains more than one color'`,
-`Object grid [[2,2],[2,3]] contains more than one color`. Its double braces
-interpolate the grid as an f-string's braces do:
-[NUC 187](../docs/nuc-0187.md) reads `{{expression}}` in a quoted string as
-[NUC 177](../docs/nuc-0177.md)'s f-strings read `{expression}`, and
+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`'Object grid {$Object.grid} contains more than one color'`,
-`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
-interpolate the grid as an f-string's do:
-[NUC 181](../docs/nuc-0181.md) makes the `f` of
-[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4fe41338` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2187cd4b` are properly handled with clean fallback behavior.

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:57:33.628Z",
-  "total_cycles_completed": 14646,
-  "total_learnings_persisted": 14646,
-  "total_rules_promoted": 12829,
+  "last_updated": "2026-12-02T21:08:31.364Z",
+  "total_cycles_completed": 14648,
+  "total_learnings_persisted": 14648,
+  "total_rules_promoted": 12831,
   "history": [
-    {
-      "timestamp": "2026-12-02T04:52:51.394Z",
-      "repository": "canberkkkkkk/ema-lightning",
-      "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T04:52:54.254Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T04:52:59.797Z",
       "repository": "Tencent-TDS/KuiklyUI",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T20:57:33.628Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T21:08:18.697Z",
+      "repository": "CrawlCove/xml-sitemap-validator",
+      "learningId": "learn-github-crawlcove-xml-sitemap-validator",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T21:08:31.364Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

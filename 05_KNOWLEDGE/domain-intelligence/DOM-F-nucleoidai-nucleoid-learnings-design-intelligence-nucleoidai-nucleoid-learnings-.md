@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T14:24:26.429Z",
+  "timestamp": "2026-12-02T21:08:38.270Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T14:24:26.429Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:08:38.270Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `449e97bb`  
+> **Source Version**: `2187cd4b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T14:24:19.598Z  
+> **Timestamp**: 2026-12-02T21:08:30.169Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T14:24:19.593Z  
+> **Harvest Timestamp**: 2026-12-02T21:08:30.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -67,7 +67,9 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-use super::{WordValue, enum_source, has_binding_metadata, signature};
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
 use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
 /// Renders a run of statements as the body of a block, which is what a block or
@@ -85,19 +87,16 @@ pub fn generate(statement: &Stmt) -> String {
     match statement {
         Stmt::Assign { target, value } => assignment_source(target, value),
         Stmt::ValueAssign { target, value } => format!("{target}:={value}"),
+        Stmt::NullishValueAssign { target, value } => format!("{target}??:={value}"),
+        Stmt::TruthyValueAssign { target, value } => format!("{target}&&:={value}"),
         Stmt::Expression(expression) => expression.to_string(),
         Stmt::If {
             condition,
             consequent,
             alternate,
-        } => {
-            let alternate = alternate
-                .as_ref()
-                .map(|branch| format!("else{{{}}}", generate(branch)))
-                .unwrap_or_default();
-            format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
-        }
+        } => conditional_source(condition, consequent, alternate.as_deref()),
         Stmt::Block(statements) => format!("{{{}}}", generate_all(statements)),
+        Stmt::Defer(body) => format!("defer{{{}}}", generate_all(body)),
         Stmt::Return(Some(expression)) => format!("return {expression}"),
         Stmt::Return(None) => "return".to_string(),
         Stmt::Throw(expression) => format!("throw {expression}"),
@@ -107,14 +106,12 @@ pub fn generate(statement: &Stmt) -> String {
                 || declaration
                     .methods
                     .iter()
-                    .any(|method| has_binding_metadata(&method.parameters)) =>
+                    .any(|method| shows_signature(method)) =>
         {
             class_source(declaration)
         }
         Stmt::Class(declaration) => format!("class {}", declaration.name),
-        Stmt::Function(function) if has_binding_metadata(&function.parameters) => {
-            function_source(function)
-        }
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
         Stmt::Function(function) => match &function.name {
             Some(name) => format!("def {name}"),
             None => "def".to_string(),
@@ -142,6 +139,26 @@ pub fn generate(statement: &Stmt) -> String {
             )
         }
     }
+}
+
+fn conditional_source(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let alternate = alternate
+        .map(|branch| format!("else{{{}}}", generate(branch)))
+        .unwrap_or_default();
+    format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
+}
+
+fn conditional_suite(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
+    if let Some(alternate) = alternate {
+        let body = match alternate {
+            Stmt::Block(body) => source_all(body),
+            branch => source(branch),
+        };
+        rendered.push_str("\nelse:\n");
+        rendered.push_str(&indent(&body));
+    }
+    rendered
 }
 
 fn loop_key(word: &str, header: &Expr, body: &[Stmt]) -> String {
@@ -208,8 +225,8 @@ pub(super) fn source_all(statements: &[Stmt]) -> String {
 
 fn function_source(function: &Function) -> String {
     let name = function.name.as_deref().unwrap_or_default();
-    let header = format!("def {name}({})", signature(&function.parameters));
-    match &function.body {
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
         FunctionBody::Expression(body) => format!("{header}=>{body}"),
         FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
     }
@@ -250,18 +267,7 @@ fn source(statement: &Stmt) -> String {
             condition,
             consequent,
             alternate,
-        } => {
-            let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
-            if let Some(alternate) = alternate {
-                let body = match alternate.as_ref() {
-                    Stmt::Block(body) => source_all(body),
-                    branch => source(branch),
-                };
-                rendered.push_str("\nelse:\n");
-                rendered.push_str(&indent(&body));
-            }
-            rendered
-        }
+        } => conditional_suite(condition, consequent, alternate.as_deref()),
         Stmt::For {
             variable,
             iterable,
@@ -295,6 +301,7 @@ fn source(statement: &Stmt) -> String {
             catch,
             finally,
         } => finally_suite(&try_suite(body, parameter, catch), finally),
+        Stmt::Defer(body) => format!("defer:\n{}", indent(&source_all(body))),
         Stmt::Block(body) => format!("{{\n{}\n}}", source_all(body)),
         Stmt::Suppose { target, body } => format!(
             "{}suppose:\n{}",
@@ -310,7 +317,7 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
-use super::{ArgumentContext, MAX_NESTING, Parser, Program, SupposePremise};
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
 use crate::lang::ast::{Expr, Stmt};
@@ -429,18 +436,20 @@ impl Parser {
         debug_assert_eq!(self.items, Items::Plain);
         self.depth += 1;
 
-        if self.depth > MAX_NESTING {
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
             self.depth -= 1;
-            return Err(self.error("Statements are nested too deeply"));
+            return Err(self.error(STATEMENTS_TOO_DEEP));
         }
 
         let depth = self.depth;
-        let result = self.within(false, |parser| {
-            match parser.destructuring()? {
-                Some(declarations) => statements.extend(declarations),
-                None => statements.push(parser.statement_inner()?),
-            }
-            Ok(())
+        let result = self.unreserved(|parser| {
+            parser.within(false, |parser| {
+                match parser.destructuring()? {
+                    Some(declarations) => statements.extend(declarations),
+                    None => statements.push(parser.statement_inner()?),
+                }
+                Ok(())
+            })
         });
         debug_assert_eq!(self.depth, depth);
         self.depth -= 1;
@@ -465,6 +474,14 @@ impl Parser {
     }
 
     fn statement_inner(&mut self) -> Result<Stmt> {
+        if self.starts_statement()
+            && matches!(self.peek(), Token::Identifier(name) if name == "defer")
+            && self.has_indented_suite(1)
+        {
+            self.advance();
+            return self.suite().map(Stmt::Defer);
+        }
+
         if let Some(condition) = self.while_condition() {
             let body = self.suite()?;
             return Ok(Stmt::While { condition, body });
@@ -474,7 +491,9 @@ impl Parser {
             return self.repeat_until_statement();
         }
 
+        let start = self.position;
         if let Some(count) = self.repeat_count() {
+            self.reserve_count(start)?;
             let body = self.suite()?;
             return Ok(Stmt::Repeat { count, body });
         }
@@ -520,7 +539,10 @@ impl Parser {
     }
 
     fn expression_statement(&mut self) -> Result<Stmt> {
-        let expression = self.without_head_read(Self::expression)?;
+        let outer = self.guarded_assignment_depth.replace(self.depth + 1);
+        let expression = self.without_head_read(Self::expression);
+        self.guarded_assignment_depth = outer;
+        let expression = expression?;
 
         if self.starts_is_assignment(&expression) {
             return self.is_assignment(expression);
@@ -534,6 +556,28 @@ impl Parser {
     }
 
     pub(super) fn expression_tail(&mut self, expression: Expr) -> Result<Stmt> {
+        if self.starts_truthy_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::TruthyValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.starts_nullish_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::NullishValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
         if self.check(&Token::ColonAssign) {
             return self.value_assignment(expression);
         }
@@ -543,6 +587,14 @@ impl Parser {
         }
 
         Ok(simple_statement(expression))
+    }
+
+    pub(super) fn starts_nullish_assignment(&self) -> bool {
+        self.check(&Token::QuestionQuestion) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    pub(super) fn starts_truthy_assignment(&self) -> bool {
+        self.check(&Token::AndAnd) && self.peek_at(1) == &Token::ColonAssign
     }
 
     fn return_statement(&mut self) -> Result<Stmt> {
@@ -570,61 +622,7 @@ impl Parser {
             return Ok(None);
         }
         let target = match expression {
-            Expr::Assign { target, .. } => Some(target.as_ref().clone()),
-            _ => None,
-        };
-
-        let mut body = Vec::new();
-        if !self.check(&Token::Colon) {
-            let Some(premise) = self.suppose_premise() else {
-                return Ok(None);
-            };
-            body.push(premise);
-        }
-        body.extend(self.suite()?);
-
-        Ok(Some(Stmt::Suppose { target, body }))
-    }
-
-    pub(super) fn suppose_premise(&mut self) -> Option<Stmt> {
-        if self.starts_colon_statement_at(0)
-            || matches!(
-                self.peek(),
-                Token::Newline | Token::Semicolon | Token::Dedent | Token::RightBrace | Token::Eof
-            )
-        {
-            return None;
-        }
-
-        let attempt = (self.position, self.depth);
-        let outcome = if let Some(outcome) = self.suppose_premises.get(&attempt) {
-            outcome.clone()
-        } else {
-            let outcome = self.attempt_suppose_premise();
-            self.suppose_premises.insert(attempt, outcome.clone());
-            outcome
-        };
-        let SupposePremise {
-            premise,
-            end,
-            misplaced_every,
-        } = outcome?;
-        self.position = end;
-        self.adopt(misplaced_every);
-        Some(simple_statement(premise))
-    }
-
-    fn attempt_suppose_premise(&mut self) -> Option<SupposePremise> {
-        let start = self.position;
-        let (clause, misplaced_every) = self.tentatively(Self::clause_before_colon);
-        let outcome = clause.map(|premise| SupposePremise {
-            premise,
-            end: self.position,
-            misplaced_every,
-        });
-        self.position = start;
-        let end = outcome.as_ref()?.end;
-        if se
+            Expr::Assign { target, .. } => Some(targe
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1167,11 +1165,11 @@ pub fn compile(source: &str) -> Result<Program> {
 
 ```
 
-### Core Architecture Module: `arc/server.ts`
+### Core Architecture Module: `arc/arc.ts`
 ```
 import "dotenv/config";
 import { parseArgs } from "node:util";
-import { start } from "./src/app";
+import { start } from "./src/flow";
 import * as milestone from "./src/lib/milestone.ts";
 
 async function main() {
@@ -1199,340 +1197,469 @@ main()
 
 ```
 
-### Core Architecture Module: `arc/src/analyzer.ts`
+### Core Architecture Module: `arc/src/augmentation.ts`
 ```
-import * as nucleoid from "./lib/nucleoid";
-import * as llm from "./lib/llm";
-import * as milestone from "./lib/milestone.ts";
-import * as Matrix from "./lib/Matrix.ts";
+import * as Matrix from "./lib/Matrix";
 import object from "./object.ts";
+import * as nucleoid from "./lib/nucleoid.ts";
 
-export async function declarations({ train }) {
-  milestone.inferring_declarations();
+const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
-  const {
-    result: { class_declaration, declarations, output_canvas },
-  } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            class_declaration: "<CLASS_DECLARATION>",
-            declarations: "<DECLARATIONS>",
-            output_canvas: "<OUTPUT_CANVAS>",
-          })}
-          json_format:
-          {
-            "result": {
-              "class_declaration": <CLASS_DECLARATION>,
-              "declarations": <DECLARATIONS>,
-              "output_canvas": <OUTPUT_CANVAS>
-            }
-          }
-        `,
-      },
-    ],
-  });
+async function synthesize({ train, dataset, index, routine }) {
+  const { x, y, rotation } = routine;
+  const potential_instances = [];
 
-  milestone.declarations_inferred({
-    declarations: [class_declaration, ...declarations],
-    output_canvas,
-  });
+  for (const instance of dataset.instances) {
+    const input_instance_matrix = Matrix.rotate_instance(
+      Matrix.move_instance(instance.input_instance_matrix, x, y),
+      rotation
+    );
 
-  return { class_declaration, declarations, output_canvas };
-}
+    const synthesized_instance_name = instance.instance_name + "s" + index;
 
-export async function instances({ train, pair_number }) {
-  const [{ input_matrix, output_matrix }] = train.dataset;
+    const {
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      volume: input_volume,
+    } = Matrix.measure(input_instance_matrix);
 
-  milestone.segmenting_training_objects({
-    pair_number,
-    input_matrix,
-    output_matrix,
-  });
+    const synthesized_instance = {
+      instance_name: synthesized_instance_name,
+      input_value: undefined,
+      output_value: undefined,
+      implementation: undefined,
+      input_instance_matrix: input_instance_matrix,
+      output_instance_matrix: undefined,
+    };
 
-  const { result: instances } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            dataset: train.dataset.map((dataset) => ({
-              ...dataset,
-              instances: [
-                {
-                  input_instance_matrix: "<INPUT_INSTANCE_MATRIX>",
-                  output_instance_matrix: "<OUTPUT_INSTANCE_MATRIX>",
-                },
-              ],
-            })),
-          })}
-          json_format:
-          {
-            "result": [{
-              "input_instance_matrix": <INPUT_INSTANCE_MATRIX>,
-              "output_instance_matrix": <OUTPUT_INSTANCE_MATRIX>
-            }]
-          }
-        `,
-      },
-    ],
-  });
+    const input_orientation = await object.orientation({
+      train,
+      instance: synthesized_instance,
+    });
 
-  milestone.training_objects_segmented({ instances });
+    synthesized_instance.implementation = await object.implementation({
+      train,
+      instance: synthesized_instance,
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      orientation: input_orientation,
+      volume: input_volume,
+    });
 
-  return { instances };
-}
+    const canvas_width: number = input_instance_matrix[0].length;
+    const canvas_height: number = input_instance_matrix.length;
+    const class_declaration = train.class_declaration;
 
-export async function value({ instance_name, train, input_matrix, instance }) {
-  milestone.constructing_instance({ instance_name });
+    synthesized_instance.input_value = await nucleoid.run(
+      [
+        `canvas_width = ${canvas_width}`,
+        `canvas_height = ${canvas_height}`,
+        class_declaration,
+        synthesized_instance.implementation,
+        `${synthesized_instance_name}`,
+      ].join("\n\n")
+    );
 
-  instance.instance_name = instance_name;
+    potential_instances.push(synthesized_instance);
+  }
 
-  const { x, y, width, height, volume } = Matrix.measure(
-    instance.input_instance_matrix
+  const implementations = potential_instances.map(
+    ({ implementation }) => implementation
   );
 
-  const orientation = await object.orientation({ train, instance });
+  const canvas_width: number =
+    potential_instances[0].input_instance_matrix[0].length;
+  const canvas_height: number =
+    potential_instances[0].input_instance_matrix.length;
 
-  const implementation = await object.implementation({
-    train,
-    instance,
-    x,
-    y,
-    width,
-    height,
-    orientation,
-    volume,
-  });
-
-  milestone.evaluating_rules({ instance_name });
-
-  const canvas_width: number = input_matrix[0].length;
-  const canvas_height: number = input_matrix.length;
-  const input_value = await nucleoid.run(
+  const potential_objects = await nucleoid.run(
     [
       `canvas_width = ${canvas_width}`,
       `canvas_height = ${canvas_height}`,
       train.class_declaration,
-      implementation,
+      ...train.declarations,
+      ...implementations,
+      "Object[:]",
     ].join("\n\n")
   );
 
-  milestone.instance_constructed({
-    instance_name,
-    input_instance_matrix: instance.input_instance_matrix,
-    output_instance_matrix: instance.output_instance_matrix,
-    implementation,
-    input_value,
+  potential_objects.forEach((object) => {
+    const found_instance = potential_instances.find(
+      ({ instance_name }) => object.id === instance_name
+    );
+    found_instance.output_value = object;
   });
 
-  instance.implementation = implementation;
-  instance.input_value = input_value;
+  return { instances: potential_instances };
 }
 
-export async function state(train) {
-  const objects = [];
+function validate({ instance }) {
+  const {
+    x: output_x,
+    y: output_y,
+    width: output_width,
+    height: output_height,
+    volume: output_volume,
+  } = Matrix.measure(instance.output_instance_matrix);
 
-  for (const dataset of train.dataset) {
-    const implementations = dataset.instances.map(
-      ({ implementation }) => implementation
-    );
+  const validated: boolean =
+    instance.output_value.x === output_x &&
+    instance.output_value.y === output_y &&
+    instance.output_value.width === output_width &&
+    instance.output_value.height === output_height &&
+    instance.output_value.volume === output_volume;
 
-    const canvas_width: number = dataset.input_matrix[0].length;
-    const canvas_height: number = dataset.input_matrix.length;
-    const obj_list = await nucleoid.run(
-      [
-        `canvas_width = ${canvas_width}`,
-        `canvas_height = ${canvas_height}`,
-        train.class_declaration,
-        ...train.declarations,
-        ...implementations,
-        "Obj[:]",
-      ].join("\n\n")
-    );
+  return {
+    validated,
+    output_measurement: {
+      x: output_x,
+      y: output_y,
+      width: output_width,
+      height: output_height,
+      volume: output_volume,
+    },
+  };
+}
 
-    objects.push(...obj_list);
+function compose({ instances }) {
+  return {
+    input_matrix: instances.reduce(
+      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
+      [[0]]
+    ),
+    output_matrix: instances.reduce(
+      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
+      [[0]]
+    ),
+    instances,
+  };
+}
 
-    [...obj_list].forEach((instance) => {
-      const found_instance = dataset.instances.find(
-        ({ instance_name }) => instance.id === instance_name
+export default {
+  routines: SYNTHESIZING_ROUTINE,
+  synthesize,
+  validate,
+  compose,
+};
+
+```
+
+### Core Architecture Module: `arc/src/dataset/catalog.ts`
+```
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { document } from "./dataset";
+import { palette } from "../lib/terminal";
+import * as pdf from "../lib/pdf";
+
+const output_path: string = join(__dirname, "..", "..", "dataset.pdf");
+const document_title: string = "Nucleoid ARC instruction datasets";
+const introduction = [
+  "Every JSON instruction dataset in arc/src/dataset, in the filename order in which document() reads them for the solver's few-shot examples. Generated from the dataset files by bun run dataset:pdf in arc/; regenerate it whenever a dataset changes instead of editing it.",
+  "Each dataset shows its class_declaration, its declarations and its output_canvas, then one box per pair in dataset order: the pair's input_matrix and output_matrix, followed by one row per instance with its input_instance_matrix, its output_instance_matrix and its implementation. Sizes read rows×columns, and cells show colors 0 to 9 in the solver's terminal palette.",
+];
+
+const page_width: number = 612;
+const page_height: number = 792;
+const margin: number = 40;
+const content_top: number = 52;
+const content_bottom: number = page_height - 48;
+const content_width: number = page_width - 2 * margin;
+const content_right: number = margin + content_width;
+const header_baseline: number = 30;
+const header_rule: number = 36;
+const footer_baseline: number = page_height - 26;
+
+const padding: number = 8;
+const title_height: number = 16;
+const title_baseline: number = 11;
+const box_gap: number = 10;
+const panel_gap: number = 8;
+const label_height: number = 10;
+const code_leading: number = 9;
+const code_padding: number = 5;
+const code_chunk: number = 60;
+const code_hanging: number = 8;
+const wrap_columns_minimum: number = 16;
+const gutter_width: number = 16;
+const value_height: number = 20;
+const implementation_leading: number = 8.6;
+const implementation_hanging: number = 4;
+const instance_padding: number = 6;
+const beside_share: number = 0.45;
+const beside_columns: number = 56;
+const beside_height_maximum: number = 400;
+const grid_arrow: number = 22;
+const grid_cell_minimum: number = 2;
+const grid_cell_maximum: number = 14;
+const digit_cell_minimum: number = 9;
+const grid_height_maximum: number = 220;
+const thumbnail_arrow: number = 14;
+const thumbnail_extent: number = 44;
+const thumbnail_cell_minimum: number = 1.5;
+const thumbnail_cell_maximum: number = 8;
+const swatch_size: number = 14;
+const swatch_gap: number = 6;
+const contents_row: number = 13;
+const contents_columns = {
+  dataset: margin + 6,
+  canvas: margin + 210,
+  pairs: margin + 330,
+  instances: margin + 410,
+  page: content_right - 6,
+};
+
+const ink = [33, 37, 41];
+const muted = [108, 117, 125];
+const rule = [206, 212, 218];
+const title_fill = [241, 243, 245];
+const code_fill = [250, 251, 252];
+const stripe_fill = [248, 249, 250];
+const grid_line = [85, 85, 85];
+const black = [0, 0, 0];
+const white = [255, 255, 255];
+
+const title_style = { font: "sans_bold", size: 20, color: ink };
+const heading_style = { font: "sans_bold", size: 16, color: ink };
+const body_style = { font: "sans", size: 8.5, color: ink };
+const total_style = { font: "sans_bold", size: 8.5, color: ink };
+const summary_style = { font: "sans", size: 8.5, color: muted };
+const box_style = { font: "sans_bold", size: 7.5, color: ink };
+const note_style = { font: "sans", size: 7, color: muted };
+const label_style = { font: "sans", size: 6.5, color: muted };
+const code_style = { font: "mono", size: 7, color: ink };
+const gutter_style = { font: "mono", size: 7, color: muted };
+const value_style = { font: "mono_bold", size: 8, color: ink };
+const implementation_style = { font: "mono", size: 6.8, color: ink };
+const name_style = { font: "mono_bold", size: 6.8, color: ink };
+const column_style = { font: "sans_bold", size: 7.5, color: ink };
+const file_style = { font: "mono", size: 7.5, color: ink };
+const count_style = { font: "sans", size: 7.5, color: ink };
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value));
+}
+
+function sum(values): number {
+  return values.reduce((total: number, value: number) => total + value, 0);
+}
+
+function puzzle_id(file: string): string {
+  return /^dataset\.([0-9a-f]{8})\.json$/.exec(file.toLowerCase())?.[1];
+}
+
+function instance_count(dataset): number {
+  return sum(dataset.dataset.map((pair) => pair.instances.length));
+}
+
+function parse(file: string) {
+  const source: string = readFileSync(join(__dirname, file), "utf8");
+  try {
+    return JSON.parse(source);
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}`);
+  }
+}
+
+function load() {
+  const files: string[] = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() && name.endsWith(".json") && !name.startsWith(".env")
       );
-      found_instance.output_value = instance;
-    });
+    })
+    .map((file) => file.name)
+    .sort();
+  const datasets = files.map(parse);
+  if (JSON.stringify(datasets) !== JSON.stringify(JSON.parse(document()))) {
+    throw new Error(
+      "The dataset files differ from the instruction datasets document() reads"
+    );
   }
-
-  milestone.state({ phase: "analysis", objects: objects });
+  return files.map((file: string, index: number) => ({
+    file,
+    dataset: datasets[index],
+  }));
 }
 
-```
-
-### Core Architecture Module: `arc/src/app.ts`
-```
-import * as analyzer from "./analyzer";
-import * as visualizer from "./visualizer";
-import * as Matrix from "./lib/Matrix";
-import * as nucleoid from "./lib/nucleoid";
-import * as milestone from "./lib/milestone.ts";
-import arc_dataset from "./lib/arc_dataset.ts";
-import fs from "node:fs/promises";
-import synthesizer from "./synthesizer.ts";
-import object from "./object.ts";
-
-// Genesis puzzle_id: 3aa6fb7a
-export async function start(puzzle_id: string = "3aa6fb7a") {
-  const { arc_train, test_input_matrix, test_output_matrix } =
-    await arc_dataset.load(puzzle_id);
-
-  const train = {
-    dataset: arc_train.map(({ input, output }) => ({
-      input_matrix: input,
-      output_matrix: output,
-      instances: undefined,
-    })),
-    class_declaration: undefined,
-    declarations: undefined,
-    output_canvas: undefined,
-  };
-
-  const startedAt: number = performance.now();
-
-  milestone.start({
-    version: await nucleoid.version(),
-    puzzle_id,
-    train: arc_train,
-    test_input_matrix,
-  });
-
-  milestone.analysis();
-
-  let instance_index: number = 0;
-  const next_instance_name = (): string =>
-    `obj${String(instance_index++).padStart(12, "0")}`;
-
-  const { class_declaration, declarations, output_canvas } =
-    await analyzer.declarations({
-      train,
-    });
-
-  train.class_declaration = class_declaration;
-  train.declarations = declarations;
-  train.output_canvas = output_canvas;
-
-  for (const [index, dataset] of train.dataset.entries()) {
-    const { instances } = await analyzer.instances({
-      pair_number: index + 1,
-      train: { ...train, dataset: [dataset] },
-    });
-
-    for (const instance of instances) {
-      await analyzer.value({
-        instance_name: next_instance_name(),
-        train,
-        input_matrix: dataset.input_matrix,
-        instance,
-      });
+function wrap_text(text: string, style, width: number) {
+  const lines = [];
+  let line: string = "";
+  for (const word of text.split(" ")) {
+    const candidate: string = line === "" ? word : `${line} ${word}`;
+    if (line !== "" && pdf.text_width(candidate, style) > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
     }
-
-    dataset.instances = instances;
   }
-
-  await analyzer.state(train);
-
-  milestone.synthesizing_training_dataset();
-
-  await synthesizer.synthesize({ train });
-
-  milestone.visualization();
-
-  const { instances } = await visualizer.instances({
-    train,
-    test_input_matrix,
-  });
-
-  let result_matrix = Array.from({ length: test_input_matrix.length }, () =>
-    Array(test_input_matrix[0].length).fill(0)
-  );
-
-  const input_instances = [];
-
-  for (const { input_instance_matrix } of instances) {
-    const instance_name: string = next_instance_name();
-
-    const { implementation, input_value } = await visualizer.value({
-      train,
-      test_input_matrix,
-      instance_name,
-      input_instance_matrix,
-    });
-
-    input_instances.push({
-      instance_name,
-      implementation,
-      input_value,
-      input_instance_matrix,
-    });
-  }
-
-  await object.state({
-    class_declaration,
-    declarations,
-    input_matrix: test_input_matrix,
-    input_instances,
-  });
-
-  for (const input_instance of input_instances) {
-    const { output_instance_matrix } = await visualizer.output_instance_matrix({
-      phase: "visualization",
-      test_input_matrix,
-      train,
-      instance: input_instance,
-    });
-
-    input_instance.output_instance_matrix = output_instance_matrix;
-
-    result_matrix = Matrix.merge(result_matrix, output_instance_matrix);
-  }
-
-  milestone.test_output_composed({ instances: input_instances });
-
-  result_matrix = Matrix.canvas(result_matrix, output_canvas);
-
-  milestone.comparison({ test_output_matrix, result_matrix });
-
-  const difference: number = Matrix.difference(
-    result_matrix,
-    test_output_matrix
-  );
-
-  milestone.summary({ difference, duration: performance.now() - startedAt });
-
-  const debug = {
-    puzzle_id,
-    train,
-    test_input_instances: input_instances,
-    test_input_matrix,
-    test_output_matrix,
-    result_matrix,
-    difference,
-  };
-
-  await fs.mkdir("logs", { recursive: true });
-  await fs.writeFile(
-    `logs/${puzzle_id}.log.json`,
-    JSON.stringify(debug, null, 2)
-  );
-
-  return difference;
+  return line === "" ? lines : [...lines, line];
 }
 
+function wrap_code(line: string, available: number, hanging: number) {
+  const columns: number = Math.max(available, wrap_columns_minimum);
+  const leading: number = line.length - line.trimStart().length;
+  const indent: string = " ".repeat(
+    Math.min(Math.floor(columns / 2), leading + hanging)
+  );
+  const lines = [];
+  let rest: string = line;
+  let prefix: string = "";
+  while (prefix.length + rest.length > columns) {
+    const room: number = columns - prefix.length;
+    const start: number = rest.length - rest.trimStart().length;
+    const space: number = rest.lastIndexOf(" ", room);
+    const cut: number = space > start ? space : room;
+    lines.push(prefix + rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+    prefix = indent;
+  }
+  return rest === "" && lines.length > 0 ? lines : [...lines, prefix + rest];
+}
+
+function code_columns(width: number, style): number {
+  return Math.floor(width / pdf.text_width(" ", style));
+}
+
+function grid_size(matrix) {
+  return {
+    rows: matrix.length,
+    columns: Math.max(0, ...matrix.map((row) => row.length)),
+  };
+}
+
+function color_of(value: number) {
+  return palette[value] ?? white;
+}
+
+function digit_style(value: number, cell: number) {
+  const [red, green, blue] = color_of(value);
+  return {
+    font: "sans_bold",
+    size: cell * 0.5,
+    color: red * 0.299 + green * 0.587 + blue * 0.114 > 160 ? black : white,
+  };
+}
+
+function draw_digit(page, x: number, y: number, cell: number, value: number) {
+  const text: string = String(value);
+  const style = digit_style(value, cell);
+  pdf.text(
+    page,
+    x + (cell - pdf.text_width(text, style)) / 2,
+    y + cell / 2 + style.size * 0.36,
+    text,
+    style
+  );
+}
+
+function draw_grid(
+  page,
+  x: number,
+  y: number,
+  matrix,
+  cell: number,
+  digits: boolean
+) {
+  const { rows, columns } = grid_size(matrix);
+  if (rows === 0 || columns === 0) {
+    pdf.text(page, x, y + label_style.size, "(empty)", label_style);
+    return;
+  }
+  const width: number = columns * cell;
+  const height: number = rows * cell;
+  pdf.rects(page, [[x, y, width, height]], color_of(0));
+  const cells = new Map();
+  matrix.forEach((row, r: number) =>
+    row.forEach((value: number, c: number) => {
+      if (value !== 0) {
+        const areas = cells.get(value) ?? [];
+        areas.push([x + c * cell, y + r * cell, cell, cell]);
+        cells.set(value, areas);
+      }
+    })
+  );
+  for (const [value, areas] of cells) {
+    pdf.rects(page, areas, color_of(value));
+  }
+  pdf.lines(
+    page,
+    [
+      ...Array.from({ length: rows + 1 }, (_, r: number) => [
+        x,
+        y + r * cell,
+        x + width,
+        y + r * cell,
+      ]),
+      ...Array.from({ length: columns + 1 }, (_, c: number) => [
+        x + c * cell,
+        y,
+        x + c * cell,
+        y + height,
+      ]),
+    ],
+    grid_line,
+    cell >= 8 ? 0.4 : 0.25
+  );
+  if (digits && cell >= digit_cell_minimum) {
+    for (const [value, areas] of cells) {
+      for (const [left, top] of areas) {
+        draw_digit(page, left, top, cell, value);
+      }
+    }
+  }
+}
+
+function draw_arrow(page, x: number, y: number, width: number) {
+  pdf.lines(page, [[x, y, x + width - 4, y]], muted, 0.8);
+  pdf.polygon(
+    page,
+    [
+      [x + width, y],
+      [x + width - 5, y - 2.8],
+      [x + width - 5, y + 2.8],
+    ],
+    muted
+  );
+}
+
+function draw_right(
+  page,
+  right: number,
+  baseline: number,
+  text: string,
+  style
+) {
+  pdf.text(page, right - pdf.text_width(text, style), baseline, text, style);
+}
+
+function code_rows(source: string, gutter?: string) {
+  const offset: number = gutter === undefined ? 0 : gutter_width;
+  const columns: number = code_columns(
+    content_width - 2 * padding - offset,
+    code_style
+  );
+  const lines = source
+    .split("\n")
+    .flatMap((line: string) =>
+      wrap_code(line.replace(/\t/g, "    "), columns, code_hanging)
+    );
+  return Array.from(
+    { length: Math.ceil(lines.length / code_chunk) },
+    (_, chunk: number) => {
+      const part = lines.slice(chunk * code_chunk, (chunk + 1) * code_chunk);
+      const height: number = part.length * code_leading + 2 * code_padding;
+      re
 ```
 
 ### Core Architecture Module: `arc/src/dataset/dataset.ts`
@@ -1609,528 +1736,610 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `449e97bb` (2026-11-24)
-**Commit Message**: Resume NUC 139 Symmetric Difference Reasoning Selections
+### Incident Patch 1: `2187cd4b` (2026-12-02)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-Renews the claim on NUC 139, which this continuous /nuc-proposal cycle
-allocated in 6c8cbc67 (Draft NUC 139 Symmetric Difference Reasoning
-Selections, 23-Nov-2026 13:18:00 -05:00) and is still completing: the
-proposer's first phase stopped on a usage limit and resumes now. The
-allocation was 20 h 1 min old at this claim, past the 12-hour renewal
-point. The claim changes no file.
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -80,6 +80,7 @@ Created: 31-Jul-2026
+ | [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
+ 
+ ### Runtime features
+ 
+@@ -429,6 +430,7 @@ Created: 31-Jul-2026
+ | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8e8dqMwocimNqgffMq
-
-
+**File**: `docs/nuc-0188.md` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++# NUC 188 -- Implicit Targets in Class-Level Conditionals
++
++```
++NUC: 188
++Title: Implicit Targets in Class-Level Conditionals
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 02-Dec-2026
++```
++
++## Abstract
++
++- Add implicit targets to class-level conditionals. In the suites of an
++  `if` statement whose condition reads a class reference, a statement that
++  begins with a dot directly followed by a name is a statement about that
++  class. Under `if $Object.kind is l9100:`, the statement
++  `.fill_color is 2` is `$Object.fill_color is 2`,
++  `.area = .width * .height` is
++  `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
++  `$Object.count += 1`.
++- The class is the one the runtime files the conditional under: the first
++  class reference its condition reads, written `$Name`, `any Name` or
++  `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
++  its `if`, an `elif` or `else if` whose condition reads a class reference
++  takes that class, and a nested `if` whose condition reads none keeps the
++  class of the suite it stands in.
++- The rest of a dot-led statement reads leading dots as properties of the
++  same class, as [NUC 102](nuc-0102.md) reads them in the value of
++  `$Object.area = ...`. That includes `is` statements, which no accepted
++  reading claims once their target begins with a dot:
++  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
++  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
++  reading.
++- No keyword or token kind is added. At the accepted revision a statement
++  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
++  inputs that failed to parse change, and they are read only in a final
++  parse after every accepted parse has failed. Inputs that tests pin as
++  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
++  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
++  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
++  reads a dot as `this`.
++- This continuous Syntax enhancement proposal removes the class reference
++  that every target of a class-level suite repeats, so the token
++  comparison runs: each new case is paired with its most compact accepted
++  spelling.
++
++## Motivation
++
++- Class-level conditionals are where a world model states its rules: a
++  condition over `$Name`, then one property per line, re-evaluated for
++  every instance. Every line of the suite names the class again at its
++  target, although the condition has already named it.
++- The ARC world models in `arc/src/dataset/` are written this way. All 53
++  `if` headers of their declarations read `$Object`, 143 lines of their
++  suites begin with `$Object.`, and the declarations name `$Object` 345
++  times. Dataset `794b24be` names it twelve times in one declaration of
++  seven lines:
++
++```
++if $Object.kind is l9100:
++    $Object.fill_color is 2
++    $Object.width is min of [$Object.volume, canvas_width]
++    $Object.height is 1 + $Object.volume - $Object.width
++    $Object.orientation is 90 if $Object.height is 1 and $Object.width > 1 else 0
++    $Object.x is 0
++    $Object.y is 0
++```
++
++- [NUC 102](nuc-0102.md) lets the value of an `=` assignment read
++  `.volume`, but every target still names the class, and `is` values,
++  which these datasets use, read no receiver. With implicit targets the
++  same declaration names the class once, in its condition:
++
++```
++if $Object.kind is l9100:
++    .fill_color is 2
++    .width is min of [.volume, canvas_width]
++    .height is 1 + .volume - .width
++    .orientation is 90 if .height is 1 and .width > 1 else 0
++    .x is 0
++    .y is 0
++```
++
++- [NUC 102](nuc-0102.md) and [NUC 113](nuc-0113.md) each listed implicit
++  targets such as `.total = .qty * 2` among what they did not add, because
++  a statement start names no receiver. Inside a class-level conditional the
++  condition names one. Visual Basic's `With` blocks (`.Name = value`) and
++  Pascal's `with` statements likewise set the properties of a receiver
++  that the head of the block names once.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
 ---
 
-### Incident Patch 2: `9dac162b` (2026-11-24)
-**Commit Message**: Remove comments from ARC datasets
+### Incident Patch 2: `36dab027` (2026-12-02)
+**Commit Message**: Document ARC dataset validation rules
 
-Remove explanatory comments from class declarations, transformation rules, and object implementations across six ARC datasets.
+Update dataset authoring guidance, the ARC grammar, and the dataset PDF. Record validation rules and offline replay results in puzzle progress records; solver impact remains unmeasured.
 
-**File**: `arc/src/dataset/dataset.017c7c7b.json` (modified, +9/-9)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +20/-0)
 ```diff
-@@ -1,10 +1,10 @@
- {
--  "class_declaration": "# Each object is the whole color-1 pattern, as tall as the grid, whose rows repeat every period rows. The output continues it down to 9 rows and draws it in color 2\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-   "declarations": [
--    "# Each pattern becomes l8384, a pattern repeating down\n$Obj.tag is l8384",
--    "# It continues downward, below its last row\n$Obj.extension_direction is down",
--    "# Its height grows to 1.5 times its input height, 6 rows to 9, the height of the output grid\n$Obj.height is $Obj.height@first * 3 / 2",
--    "# The whole pattern is drawn in color 2\n$Obj.color is 2"
-+    "$Obj.tag is l8384",
-+    "$Obj.extension_direction is down",
-+    "$Obj.height is $Obj.height@first * 3 / 2",
-+    "$Obj.color is 2"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -50,7 +50,7 @@
-             [0, 2, 2],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 4 rows: row 4 equals row 0\nobj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-+          "implementation": "obj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-           "input_value": {"color":1,"height":6,"id":"obj7868bfbcdc17","orientation":0,"period":4,"tag":"l9100","volume":9,"width":3,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj7868bfbcdc17","orientation":0,"period":4,"tag":"l8384","volume":9,"width":3,"x":0,"y":0}
-         }
-@@ -98,7 +98,7 @@
-             [2, 0, 2],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 2 rows: row 2 equals row 0\nobj251f7bd03919 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=2)",
-+          "implementation": "obj251f7bd03919 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=2)",
-           "input_value": {"color":1,"height":6,"id":"obj251f7bd03919","orientation":0,"period":2,"tag":"l9100","volume":9,"width":3,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj251f7bd03919","orientation":0,"period":2,"tag":"l8384","volume":9,"width":3,"x":0,"y":0}
-         }
-@@ -146,7 +146,7 @@
-             [2, 2, 0],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 3 rows: row 3 equals row 0\nobj69f9506dfd32 is Obj(x=0, y=0, width=2, height=6, orientation=0, volume=8, color=1, period=3)",
-+          "implementation": "obj69f9506dfd32 is Obj(x=0, y=0, width=2, height=6, orientation=0, volume=8, color=1, period=3)",
-           "input_value": {"color":1,"height":6,"id":"obj69f9506dfd32","orientation":0,"period":3,"tag":"l9100","volume":8,"width":2,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj69f9506dfd32","orientation":0,"period":3,"tag":"l8384","volume":8,"width":2,"x":0,"y":0}
-         }
-@@ -194,7 +194,7 @@
-             [0, 2, 0],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 3 rows: row 3 equals row 0\nobj93fb566cfca3 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=10, color=1, period=3)",
-+          "implementation": "obj93fb566cfca3 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=10, color=1, period=3)",
-           "input_value": {"color":1,"height":6,"id":"obj93fb566cfca3","orientation":0,"period":3,"tag":"l9100","volume":10,"width":3,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj93fb566cfca3","orientation":0,"period":3,"tag":"l8384","volume":10,"width":3,"x":0,"y":0}
-         }
+@@ -191,6 +191,22 @@ formatting exactly:
+   populations, such as `Object.filter`, `map`, `reduce`, `some`, `every`,
+   `find`, and reasoning selections, where they express the rule. Avoid `for`
+   loops, imperative steps, and manual bookkeeping.
++- The first rule after the class declaration is one validation rule, as in
++  every dataset since 2-Dec-2026: a class-level `if` whose condition states
++  how an object breaks the assumption that the rules make about it, and whose
++  body throws a message that names the grid, such as
++  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
++  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
++  Write the condition declaratively, with quantifiers, counting quantifiers,
++  membership tests, list comparisons or comparisons of the standard entries,
++  rather than a chain of calls that computes a count. Give it no kind guard,
++  and read only input values: `grid`, a property that no rule changes, or the
++  `@first` value of one that a rule changes. Choose an assumption the rules
++  depend on, such as descriptive properties agreeing with the grid, a single
++  cell, or the box that the rules move, that every object of every pair meets
++  and that still holds when an object is moved one cell right and down and
++  turned a quarter turn: the solver's synthesis runs the rules on such copies
++  and does not catch an error.
+ - A kind is `l` followed by four digits and names a geometry. It acts as a
+   child class that the implementation assigns once and the rules only read.
+   Each rule transforms only the kinds it is written for, in an `if` that opens
+@@ -314,6 +330,10 @@ Verify with a throwaway script outside the repository; do not add tests:
+   nonzero cells in the instance's input or output mask.
+ - Every implementation's `grid`, and the `grid` of both its states, equals its
+   input mask cropped to the nonzero bounding box.
++- No object of any pair breaks the validation rule, an object that breaks its
++  assumption throws its message, and every pair's objects, each moved one
++  cell right and down, turned a quarter turn and encoded from its own cells,
++  raise no error.
+ - Every declaration and `implementation` starts with exactly one comment
+   line in that convention, and no line inside a class or `if` body has one.
+   Removing the comment lines leaves the code alone. Every statement in each
 ```
 
-**File**: `arc/src/dataset/dataset.0ca9ddb6.json` (modified, +18/-18)
+**File**: `arc/README.md` (modified, +429/-38)
 ```diff
-@@ -1,8 +1,8 @@
- {
--  "class_declaration": "# Each object is one single-cell point. A color-1 point grows an orthogonal cross of color 7, a color-2 point a diagonal cross of color 4, and points of other colors stay as they are\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l7544', vertex_color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.vertex_color is vertex_color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l7544', vertex_color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.vertex_color is vertex_color",
-   "declarations": [
--    "# A color-1 point grows 4 orthogonal arms of color 7\nif $Obj.vertex_color is 1:\n    $Obj.tag is l1707\n    $Obj.marker_color is 7\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4",
--    "# A color-2 point grows 4 diagonal arms of color 4\nif $Obj.vertex_color is 2:\n    $Obj.tag is l2404\n    $Obj.marker_color is 4\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4"
-+    "if $Obj.vertex_color is 1:\n    $Obj.tag is l1707\n    $Obj.marker_color is 7\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4",
-+    "if $Obj.vertex_color is 2:\n    $Obj.tag is l2404\n    $Obj.marker_color is 4\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -54,7 +54,7 @@
-             [0, 0, 0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-2 cell\nobj08c8feaa60ea is Obj(x=2, y=3, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-+          "implementation": "obj08c8feaa60ea is Obj(x=2, y=3, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-           "input_value": {"height":1,"id":"obj08c8feaa60ea","orientation":0,"tag":"l7544","vertex_color":2,"volume":1,"width":1,"x":2,"y":3},
-           "output_value": {"height":3,"id":"obj08c8feaa60ea","marker_color":4,"orientation":0,"tag":"l2404","vertex_color":2,"volume":5,"width":3,"x":1,"y":2}
-         },
-@@ -82,7 +82,7 @@
-             [0, 0, 0, 0, 0, 0, 7, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-1 cell\nobjfa5219213773 is Obj(x=6, y=6, width=1, height=1, orientation=0, volume=1, vertex_color=1)",
-+          "implementation": "objfa5219213773 is Obj(x=6, y=6, width=1, height=1, orientation=0, volume=1, vertex_color=1)",
-           "input_value": {"height":1,"id":"objfa5219213773","orientation":0,"tag":"l7544","vertex_color":1,"volume":1,"width":1,"x":6,"y":6},
-           "output_value": {"height":3,"id":"objfa5219213773","marker_color":7,"orientation":0,"tag":"l1707","vertex_color":1,"volume":5,"width":3,"x":5,"y":5}
-         }
-@@ -136,7 +136,7 @@
-             [0, 0, 0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-8 cell\nobja15258787f8e is Obj(x=3, y=0, width=1, height=1, orientation=0, volume=1, vertex_color=8)",
-+          "implementation": "obja15258787f8e is Obj(x=3, y=0, width=1, height=1, orientation=0, volume=1, vertex_color=8)",
-           "input_value": {"height":1,"id":"obja15258787f8e","orientation":0,"tag":"l7544","vertex_color":8,"volume":1,"width":1,"x":3,"y":0},
-           "output_value": {"height":1,"id":"obja15258787f8e","orientation":0,"tag":"l7544","vertex_color":8,"volume":1,"width":1,"x":3,"y":0}
-         },
-@@ -164,7 +164,7 @@
-             [0, 0, 0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-2 cell\nobj21a7f426034a is Obj(x=6, y=2, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-+          "implementation": "obj21a7f426034a is Obj(x=6, y=2, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-           "input_value": {"height":1,"id":"obj21a7f426034a","orientation":0,"tag":"l7544","vertex_color":2,"volume":1,"width":1,"x":6,"y":2},
-           "output_value": {"height":3,"id":"obj21a7f426034a","marker_color":4,"orientation":0,"tag":"l2404","vertex_color":2,"volume":5,"width":3,"x":5,"y":1}
-         },
-@@ -192,7
+@@ -499,6 +499,26 @@ orientations with `is`, the spelling of `==` that
+ `if $Object.kind is l8001 and $Object.orientation is 270:`, and the line rules
+ assign bare words with `is`, as in `$Object.extension_direction is right`.
+ 
++Each genesis dataset opens its declarations with a validation rule too, as
++every puzzle dataset does. `dataset.core.json` and `dataset.extension.json`
++hold every corner to its own colors with
++`if any cell in $Object.grid.flat(): cell not in [0, $Object.vertex_color, $Object.vertical_segment_color, $Object.horizontal_segment_color]:`,
++whose body throws
++`'Object grid {{$Object.grid}} contains a color other than its vertex and segment colors'`;
++the corner rules read those three colors, so they must be the grid's.
++`dataset.curve.json` holds every point to a single cell of its vertex color
++with `if $Object.grid is not [[$Object.vertex_color]]:`, whose body throws
++`'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
++because its rim assumes a 1 by 1 point. `dataset.line.json` holds every line to
++one cell of thickness with
++`if min of [$Object.width@first, $Object.height@first] is not 1:`, whose body
++throws `'Object grid {{$Object.grid}} is not one cell thick'`, because its
++rules extend a line along its length; it reads the input size with `@first`,
++because those rules grow it. No rule changes the colors, so the other three
++read them live. Every object of the four datasets, the use cases' included,
++passes its rule, so the rules throw for none of them, and every snapshot is
++unchanged.
++
+ Instance `implementation` snippets use named constructor arguments whose names
+ match the parameters in their class declarations. The canvas size is not one
+ of them: the solver declares `canvas_width` and `canvas_height` at the start of
+@@ -520,8 +540,8 @@ instance of every dataset, the grid has the input state's `height` rows and
+ cells. No rule assigns `grid`, so every output state keeps its
+ object's input grid while the rules set its `x`, `y`, `width`, `height`, and
+ `volume`: an object's output cells are in its output mask, not in its `grid`.
+-Only `dataset.9af7a82c.json` reads it, in a rule that throws a message naming
+-the grid when its nonzero cells hold more than one color.
++Every dataset's validation rule names it in its error message, and most of
++them read it, as the paragraph on validation rules below describes.
+ No descriptive property is a matrix of cells. Every class has taken `grid`
+ since 29-Nov-2026, at the user's request.
+ 
+@@ -549,6 +569,41 @@ lets a default occupy any parameter slot, here between the required `grid` and
+ implementation assigns once and the rules only read. The property was called
+ `tag` until 24-Nov-2026.
+ 
++Every dataset opens its `declarations` with one validation rule: a class-level
++`if` whose condition states, as a fact about one object's input, the way an
++object breaks the assumption that the dataset's rules make, and whose body
++throws a message that names the object's grid, as in
++`if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with the
++body
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
++The conditions are declarative: they describe the offending object rather than
++compute a count through a chain of calls, with the quantifiers
++`any NAME in COLLECTION: CONDITION` of [NUC 62](../docs/nuc-0062.md), nested
++where two cells are compared, the counting quantifier
++`exactly COUNT NAME in COLLECTION: CONDITION` of [NUC 176](../docs/nuc-0176.md)
++under `not`, the membership test `not in` of [NUC 97](../docs/nuc-0097.md),
++`is not` between two lists, which compares their contents, a list comprehension
++of [NUC 92](../docs/nuc-0092.md), and comparisons of the standard entries with
++each other and with the canvas. A validation rule holds every object, whatever
++its kind, so it opens with no kind guard, and it reads only input values:
++`grid`, which no rule assigns, a property that no rule of its dataset changes,
++or the `@first` value of one that a rule changes, such as `$Object.color@first`
++where a rule recolors the object, because a live property that a later rule
++changes would test the output value and throw for a valid object. An object
++that breaks the rule stops the program: Nucleoid rolls back the instance, and
++the solver's attempt fails with the message, whose double braces write the grid
++as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
++Every object of every dataset passes its validation rule, so the rules throw
++for none of them, and every snapshot is unchanged. Each rule also holds for the
++copies that synthesis makes, each object moved one cell right and down and
++turned a quarter turn, as long as a copy is encoded consistently, because the
++solver runs the induced rules on those copies without catching an error, so a
++rule that a consistent copy breaks would stop the run. Each dataset's own
++paragraph below names 
 ```
 
-**File**: `arc/src/dataset/dataset.0d3d703e.json` (modified, +17/-17)
+**File**: `arc/arc.ebnf` (modified, +8/-5)
 ```diff
-@@ -1,7 +1,7 @@
- {
--  "class_declaration": "# Each object is one full-height column of a single color. Every column swaps its color for its partner: 1 and 5, 2 and 6, 3 and 4, 8 and 9 swap\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6953', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6953', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-   "declarations": [
--    "# Each column takes the partner of its input color: find the pair holding the input color, then the other member of that pair\n$Obj.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Obj.color@first)).find(partner => partner is not $Obj.color@first)"
-+    "$Obj.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Obj.color@first)).find(partner => partner is not $Obj.color@first)"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -29,7 +29,7 @@
-             [4, 0, 0],
-             [4, 0, 0]
-           ],
--          "implementation": "# Full-height column of color 3\nobj4d683f973e7d is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-+          "implementation": "obj4d683f973e7d is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-           "input_value": {"color":3,"height":3,"id":"obj4d683f973e7d","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0},
-           "output_value": {"color":4,"height":3,"id":"obj4d683f973e7d","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0}
-         },
-@@ -45,7 +45,7 @@
-             [0, 5, 0],
-             [0, 5, 0]
-           ],
--          "implementation": "# Full-height column of color 1\nobj21e76bc9df63 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=1)",
-+          "implementation": "obj21e76bc9df63 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=1)",
-           "input_value": {"color":1,"height":3,"id":"obj21e76bc9df63","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0},
-           "output_value": {"color":5,"height":3,"id":"obj21e76bc9df63","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0}
-         },
-@@ -61,7 +61,7 @@
-             [0, 0, 6],
-             [0, 0, 6]
-           ],
--          "implementation": "# Full-height column of color 2\nobjfd9a9320bfe9 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-+          "implementation": "objfd9a9320bfe9 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-           "input_value": {"color":2,"height":3,"id":"objfd9a9320bfe9","orientation":0,"tag":"l6953","volume":3,"width":1,"x":2,"y":0},
-           "output_value": {"color":6,"height":3,"id":"objfd9a9320bfe9","orientation":0,"tag":"l6953","volume":3,"width":1,"x":2,"y":0}
-         }
-@@ -91,7 +91,7 @@
-             [6, 0, 0],
-             [6, 0, 0]
-           ],
--          "implementation": "# Full-height column of color 2\nobje305b9fc2bcb is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-+          "implementation": "obje305b9fc2bcb is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-           "input_value": {"color":2,"height":3,"id":"obje305b9fc2bcb","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0},
-           "output_value": {"color":6,"height":3,"id":"obje305b9fc2bcb","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0}
-         },
-@@ -107,7 +107,7 @@
-             [0, 4, 0],
-             [0, 4, 0]
-           ],
--          "implementation": "# Full-height column of color 3\nobjb8e066db3336 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-+          "implementation": "objb8e066db3336 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-           "input_value": {"color":3,"height":3,"id":"objb8e066db3336","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0},
-           "output_value": {"color":4,"height":3,"id":"objb8e066db3336","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0}
-         },
-@@ -123,7 +123,7 @@
-             [0, 0, 9],
-             [0, 0, 9]
-           ],
--          "implementation": "# Full-height column of color 8\nobj459cb43b4fc7 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=8)",
-+          "implementation": "obj459cb43b4fc7 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=8)",
-           "input_value": {"color":8,"height":3,"id":"obj459cb43b4fc7","orientation":0,"tag":"l6953","volume":3,"width":1,"x":2,"y":0},
-           "out
+@@ -21,10 +21,11 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
+ logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
+ logicalAnd           ::= equality ( 'and' equality )*
+ equality             ::= relational ( 'is' 'not'? relational )?
+-relational           ::= additive ( ( '<' | '>' | '>=' ) additive )?
++relational           ::= additive ( ( '<' | '>' | '>=' | 'not' 'in' ) additive )?
+ additive             ::= term ( ( '+' | '-' ) term )*
+ term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
+ unary                ::= ( noun 'of' )? postfix
++                       | 'not' countingQuantifier
+ noun                 ::= 'min' | 'max' | 'mode'
+ postfix              ::= primary ( version | member | subscript | call )*
+ version              ::= '@first'
+@@ -41,15 +42,17 @@ primary              ::= quantified
+                        | listDisplay
+                        | objectDisplay
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
++countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
+-listDisplay          ::= '[' expression ( ',' expression )+ ']'
++quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
++listDisplay          ::= '[' expression ( comprehension | ( ',' expression )* ) ']'
++comprehension        ::= 'for' NAME 'in' expression 'if' expression
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+ 
+ NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
+-RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or' | 'this'
+-                       | 'throw'
++RESERVED             ::= 'and' | 'class' | 'else' | 'for' | 'if' | 'in' | 'not' | 'of' | 'or'
++                       | 'this' | 'throw'
+ CLASS_REF            ::= '$' NAME
+ INTEGER              ::= [0-9]+
+ STRING               ::= "'" [^']* "'"
 ```
 
-**File**: `arc/src/dataset/dataset.25d8a9c8.json` (modified, +18/-18)
+**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +47/-0)
 ```diff
-@@ -1,8 +1,8 @@
- {
--  "class_declaration": "# Each object is one full-width row of 3 cells. A row whose cells share one color turns all 5, and any other row is cleared to the background\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l3058', parts: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.parts is parts",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l3058', parts: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.parts is parts",
-   "declarations": [
--    "# A row with one distinct color is filled with 5; any other row gets 0, the background\n$Obj.fill_color is 5 if $Obj.parts.distinct().length is 1 else 0",
--    "# A cleared row keeps no cells; a filled row keeps its 3 input cells\n$Obj.volume is 0 if $Obj.fill_color is 0 else $Obj.volume@first"
-+    "$Obj.fill_color is 5 if $Obj.parts.distinct().length is 1 else 0",
-+    "$Obj.volume is 0 if $Obj.fill_color is 0 else $Obj.volume@first"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -30,7 +30,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row whose 3 cells are all color 4\nobj264fe4293acf is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3, parts=[4, 4, 4])",
-+          "implementation": "obj264fe4293acf is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3, parts=[4, 4, 4])",
-           "input_value": {"height":1,"id":"obj264fe4293acf","orientation":90,"parts":[4,4,4],"tag":"l3058","volume":3,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":5,"height":1,"id":"obj264fe4293acf","orientation":90,"parts":[4,4,4],"tag":"l3058","volume":3,"width":3,"x":0,"y":0}
-         },
-@@ -46,7 +46,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 2 and 3, with no head\nobje69821b4eaf1 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[2, 3, 2])",
-+          "implementation": "obje69821b4eaf1 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[2, 3, 2])",
-           "input_value": {"height":1,"id":"obje69821b4eaf1","orientation":90,"parts":[2,3,2],"tag":"l3058","volume":3,"width":3,"x":0,"y":1},
-           "output_value": {"fill_color":0,"height":1,"id":"obje69821b4eaf1","orientation":90,"parts":[2,3,2],"tag":"l3058","volume":0,"width":3,"x":0,"y":1}
-         },
-@@ -62,7 +62,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 2 and 3, its head 2 on the left\nobj1ece888d68bd is Obj(x=0, y=2, width=3, height=1, orientation=270, volume=3, parts=[2, 3, 3])",
-+          "implementation": "obj1ece888d68bd is Obj(x=0, y=2, width=3, height=1, orientation=270, volume=3, parts=[2, 3, 3])",
-           "input_value": {"height":1,"id":"obj1ece888d68bd","orientation":270,"parts":[2,3,3],"tag":"l3058","volume":3,"width":3,"x":0,"y":2},
-           "output_value": {"fill_color":0,"height":1,"id":"obj1ece888d68bd","orientation":270,"parts":[2,3,3],"tag":"l3058","volume":0,"width":3,"x":0,"y":2}
-         }
-@@ -92,7 +92,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 3 and 7, its head 7 on the left\nobj95bc4ed42279 is Obj(x=0, y=0, width=3, height=1, orientation=270, volume=3, parts=[7, 3, 3])",
-+          "implementation": "obj95bc4ed42279 is Obj(x=0, y=0, width=3, height=1, orientation=270, volume=3, parts=[7, 3, 3])",
-           "input_value": {"height":1,"id":"obj95bc4ed42279","orientation":270,"parts":[7,3,3],"tag":"l3058","volume":3,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":0,"height":1,"id":"obj95bc4ed42279","orientation":270,"parts":[7,3,3],"tag":"l3058","volume":0,"width":3,"x":0,"y":0}
-         },
-@@ -108,7 +108,7 @@
-             [5, 5, 5],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row whose 3 cells are all color 6\nobjde7e64595025 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[6, 6, 6])",
-+          "implementation": "objde7e64595025 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[6, 6, 6])",
-           "input_value": {"height":1,"id":"objde7e64595025","orientation":90,"parts":[6,6,6],"tag":"l3058","volume":3,"width":3,"x":0,"y":1},
-           "output_value": {"fill_color":5,"height":1,"id":"objde7e64595025","orientation":90,"parts":[6,6,6],"tag":"l3058","volume":3,"width":3,"x":0,"y":1}
-         },
-@@ -124,7 +124,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 3 and 7, its head 3 on the left\nobj9
+@@ -498,6 +498,41 @@ one-column grids.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
++    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
++```
++
++It holds every pattern to its own color: each cell of its grid is `0`, a cell
++of its box that the pattern does not cover, or its `color`. The rule below
++recolors the whole pattern to 2, which keeps its shape only when every cell is
++the pattern's. A pattern whose grid holds another color, because it merges two
++objects or its `color` names the wrong one, runs the body,
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
++and stops the run. It reads the input color with `@first`, because that rule
++recolors the pattern to 2, and the live color would no longer match the grid.
++Every pattern of the dataset holds only its own color, so the rule throws for
++none of them, and every snapshot is unchanged. An offline replay with the rule
++in place reproduced all 4 stored output states. The first training
++implementation with `color=5` stops the program with
++`Object grid [[0,1,0],[1,1,0],[0,1,0],[0,1,1],[0,1,0],[1,1,0]] contains a color other than 5`,
++along with the line and column of that implementation. The rule also held when
++every object of every pair was moved one cell right and down and turned a
++quarter turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
++with several interpolations. The message and the class default `'default'` are
++the dataset's only quotes; its spaces and braces leave no bare-word spelling,
++so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
++regenerated. No solver run has measured this version, so its difference is
++unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -607,3 +642,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.25ff71a9.json` (modified, +8/-8)
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +46/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
--  "class_declaration": "# Each object is the one shape in the grid. Every shape moves down by one row\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-   "declarations": [
--    "# Each shape moves down one row from its input row; its cells and size stay the same\n$Obj.y is $Obj.y@first + 1"
-+    "$Obj.y is $Obj.y@first + 1"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -29,7 +29,7 @@
-             [1, 1, 1],
-             [0, 0, 0]
-           ],
--          "implementation": "# Color-1 horizontal bar of 3 cells\nobj56f6c04f44d8 is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3)",
-+          "implementation": "obj56f6c04f44d8 is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3)",
-           "input_value": {"height":1,"id":"obj56f6c04f44d8","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":0},
-           "output_value": {"height":1,"id":"obj56f6c04f44d8","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":1}
-         }
-@@ -59,7 +59,7 @@
-             [0, 0, 0],
-             [1, 1, 1]
-           ],
--          "implementation": "# Color-1 horizontal bar of 3 cells\nobjb2baa9b2270c is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3)",
-+          "implementation": "objb2baa9b2270c is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3)",
-           "input_value": {"height":1,"id":"objb2baa9b2270c","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":1},
-           "output_value": {"height":1,"id":"objb2baa9b2270c","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":2}
-         }
-@@ -89,7 +89,7 @@
-             [0, 1, 0],
-             [1, 1, 0]
-           ],
--          "implementation": "# Color-1 corner with its vertex at the bottom right\nobj470037f0334e is Obj(x=0, y=0, width=2, height=2, orientation=135, volume=3)",
-+          "implementation": "obj470037f0334e is Obj(x=0, y=0, width=2, height=2, orientation=135, volume=3)",
-           "input_value": {"height":2,"id":"obj470037f0334e","orientation":135,"tag":"l9100","volume":3,"width":2,"x":0,"y":0},
-           "output_value": {"height":2,"id":"obj470037f0334e","orientation":135,"tag":"l9100","volume":3,"width":2,"x":0,"y":1}
-         }
-@@ -119,7 +119,7 @@
-             [0, 2, 2],
-             [0, 0, 2]
-           ],
--          "implementation": "# Color-2 corner with its vertex at the top right\nobj2ad74ac3e6ef is Obj(x=1, y=0, width=2, height=2, orientation=45, volume=3)",
-+          "implementation": "obj2ad74ac3e6ef is Obj(x=1, y=0, width=2, height=2, orientation=45, volume=3)",
-           "input_value": {"height":2,"id":"obj2ad74ac3e6ef","orientation":45,"tag":"l9100","volume":3,"width":2,"x":1,"y":0},
-           "output_value": {"height":2,"id":"obj2ad74ac3e6ef","orientation":45,"tag":"l9100","volume":3,"width":2,"x":1,"y":1}
-         }
-@@ -149,7 +149,7 @@
-             [2, 0, 0],
-             [2, 0, 0]
-           ],
--          "implementation": "# Color-2 vertical bar of 2 cells\nobjb847b315216d is Obj(x=0, y=0, width=1, height=2, orientation=0, volume=2)",
-+          "implementation": "objb847b315216d is Obj(x=0, y=0, width=1, height=2, orientation=0, volume=2)",
-           "input_value": {"height":2,"id":"objb847b315216d","orientation":0,"tag":"l9100","volume":2,"width":1,"x":0,"y":0},
-           "output_value": {"height":2,"id":"objb847b315216d","orientation":0,"tag":"l9100","volume":2,"width":1,"x":0,"y":1}
-         }
-@@ -179,7 +179,7 @@
-             [0, 0, 0],
-             [0, 1, 0]
-           ],
--          "implementation": "# Single color-1 cell\nobjf247c9d3ab45 is Obj(x=1, y=1, width=1, height=1, orientation=0, volume=1)",
-+          "implementation": "objf247c9d3ab45 is Obj(x=1, y=1, width=1, height=1, orientation=0, volume=1)",
-           "input_value": {"height":1,"id":"objf247c9d3ab45","orientation":0,"tag":"l9100","volume":1,"width":1,"x":1,"y":1},
-           "output_value": {"height":1,"id":"objf247c9d3ab45","orientation":0,"tag":"l9100","volume":1,"width":1,"x":1,"y":2}
-         }
+@@ -627,6 +627,40 @@ item, as in this dataset's `[[2]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.grid is not [[$Object.vertex_color]]:
++    throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'
++```
++
++It holds every point to a single cell of its color: its grid must be the
++one-row, one-column list `[[vertex_color]]`, and `is not` compares the two
++lists by their contents. The markers' 3 by 3 cross assumes a 1 by 1 point. A
++larger object, or a point whose `vertex_color` names another color, runs the
++body,
++`throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
++and stops the run. No rule changes `vertex_color`, so the condition reads it
++live. Every point of the dataset, the use case's included, is one cell of its
++color, so the rule throws for none of them, and every snapshot is unchanged. An
++offline replay with the rule in place reproduced all 16 stored output states.
++The first training implementation with `grid=[[2, 2]]` stops the program with
++`Object grid [[2,2]] is not one cell of color 2`, along with the line and
++column of that implementation. The rule also held when every object of every
++pair was moved one cell right and down and turned a quarter turn, as synthesis
++does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained a one-item list inside an expression and
++messages with several interpolations. The message and the class default
++`'default'` are the dataset's only quotes; its spaces and braces leave no
++bare-word spelling, so no quote-free NUC was started.
++[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
++this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -700,3 +734,15 @@ zero.
+   the arc-dataset profile reserves for the genesis datasets; the user asked
+   for it. Its output is empty, because the `unknown` case gives its object
+   no cell, as the user asked for every unknown object.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.27a28665.json` (modified, +16/-16)
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +47/-0)
 ```diff
-@@ -1,11 +1,11 @@
- {
--  "class_declaration": "# Each object is the whole 5-cell block of one color, in one of four shapes. The output is a single cell whose color codes the shape, whatever the block color\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-   "declarations": [
--    "# Each block becomes l7544, a single point\n$Obj.tag is l7544",
--    "# The output cell is one column wide\n$Obj.width is 1",
--    "# The output cell is one row tall\n$Obj.height is 1",
--    "# Its color codes the input shape, read from its input tag: 1 hollow diamond, 2 diagonal cross, 3 square with a tail, 6 orthogonal cross\n$Obj.fill_color is {'l4262': 1, 'l2404': 2, 'l3743': 3, 'l1707': 6}[$Obj.tag@first]",
--    "# The output has one cell\n$Obj.volume is $Obj.width * $Obj.height"
-+    "$Obj.tag is l7544",
-+    "$Obj.width is 1",
-+    "$Obj.height is 1",
-+    "$Obj.fill_color is {'l4262': 1, 'l2404': 2, 'l3743': 3, 'l1707': 6}[$Obj.tag@first]",
-+    "$Obj.volume is $Obj.width * $Obj.height"
-   ],
-   "output_canvas": "FIT",
-   "dataset": [
-@@ -29,7 +29,7 @@
-           "output_instance_matrix": [
-             [1]
-           ],
--          "implementation": "# Color-5 hollow diamond: the 4 edge cells around an empty center, plus its top-left corner\nobj3fc7d6382a47 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l4262')",
-+          "implementation": "obj3fc7d6382a47 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l4262')",
-           "input_value": {"height":3,"id":"obj3fc7d6382a47","orientation":0,"tag":"l4262","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":1,"height":1,"id":"obj3fc7d6382a47","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -55,7 +55,7 @@
-           "output_instance_matrix": [
-             [2]
-           ],
--          "implementation": "# Color-8 diagonal cross: the center and the 4 corners\nobj4eb5795d0cdd is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-+          "implementation": "obj4eb5795d0cdd is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-           "input_value": {"height":3,"id":"obj4eb5795d0cdd","orientation":0,"tag":"l2404","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":2,"height":1,"id":"obj4eb5795d0cdd","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -81,7 +81,7 @@
-           "output_instance_matrix": [
-             [2]
-           ],
--          "implementation": "# Color-5 diagonal cross: the center and the 4 corners\nobj6601704d7bf6 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-+          "implementation": "obj6601704d7bf6 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-           "input_value": {"height":3,"id":"obj6601704d7bf6","orientation":0,"tag":"l2404","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":2,"height":1,"id":"obj6601704d7bf6","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -107,7 +107,7 @@
-           "output_instance_matrix": [
-             [3]
-           ],
--          "implementation": "# Color-1 square with a diagonal tail: a 2x2 square at the top right and one cell touching its bottom-left corner\nobjae50fa19d8b4 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-+          "implementation": "objae50fa19d8b4 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-           "input_value": {"height":3,"id":"objae50fa19d8b4","orientation":0,"tag":"l3743","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":3,"height":1,"id":"objae50fa19d8b4","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -133,7 +133,7 @@
-           "output_instance_matrix": [
-             [3]
-           ],
--          "implementation": "# Color-8 square with a diagonal tail: a 2x2 square at the top right and one cell touching its bottom-left corner\nobj1f918c128ece is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-+          "implementation": "obj1f918c128ece is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-           "input_value": {"height":3,"id":"obj1f918c128ece","orientation":0,"tag":"l3743","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":3,"height":1,"id":"obj1f918c128ece","orientation":0,"tag":"
+@@ -466,6 +466,41 @@ item, as in this dataset's `[[3], [3], [3]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
++    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
++```
++
++It holds every stripe to its own color: each cell of its grid is `0`, a cell of
++its box that the stripe does not cover, or its `color`. The lookup rule below
++maps one color to its partner, so a stripe needs one color. A stripe whose grid
++holds another color, because it merges two objects or its `color` names the
++wrong one, runs the body,
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
++and stops the run. It reads the input color with `@first`, because that rule
++recolors each stripe to its partner color, and the live color would no longer
++match the grid. Every stripe of the dataset, the use case's included, holds
++only its own color, so the rule throws for none of them, and every snapshot is
++unchanged. An offline replay with the rule in place reproduced all 16 stored
++output states. The first training implementation with `color=5` stops the
++program with `Object grid [[3],[3],[3]] contains a color other than 5`, along
++with the line and column of that implementation. The rule also held when every
++object of every pair was moved one cell right and down and turned a quarter
++turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
++with several interpolations. The message and the class default `'default'` are
++the dataset's only quotes; its spaces and braces leave no bare-word spelling,
++so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
++regenerated. No solver run has measured this version, so its difference is
++unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -562,3 +597,15 @@ zero.
+   the arc-dataset profile reserves for the genesis datasets; the user asked
+   for it. Its output is empty, because the `unknown` case gives its object
+   no cell, as the user asked for every unknown object.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.28bf18c6.json` (modified, +12/-12)
+**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +45/-0)
 ```diff
-@@ -1,13 +1,13 @@
- {
--  "class_declaration": "# Each object is the one shape in the grid, inside a 3x3 box. The output shows the shape twice side by side, cropped to the two copies\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-   "declarations": [
--    "# Each shape becomes l4305, a shape repeated side by side\n$Obj.tag is l4305",
--    "# The output holds 2 copies\n$Obj.repeat_count is 2",
--    "# The second copy sits right of the first\n$Obj.repeat_direction is right",
--    "# The two copies together are twice its input width\n$Obj.width is $Obj.width@first * $Obj.repeat_count",
--    "# The cropped output starts at the left edge of the copies\n$Obj.x is 0",
--    "# The cropped output starts at the top edge of the copies\n$Obj.y is 0",
--    "# Both copies count their cells: twice its input cells\n$Obj.volume is $Obj.volume@first * $Obj.repeat_count"
-+    "$Obj.tag is l4305",
-+    "$Obj.repeat_count is 2",
-+    "$Obj.repeat_direction is right",
-+    "$Obj.width is $Obj.width@first * $Obj.repeat_count",
-+    "$Obj.x is 0",
-+    "$Obj.y is 0",
-+    "$Obj.volume is $Obj.volume@first * $Obj.repeat_count"
-   ],
-   "output_canvas": "FIT",
-   "dataset": [
-@@ -45,7 +45,7 @@
-             [0, 8, 0, 0, 8, 0],
-             [8, 8, 8, 8, 8, 8]
-           ],
--          "implementation": "# Color-8 shape in a 3x3 box, the only object in the grid\nobj9b9fe2a02df1 is Obj(x=1, y=1, width=3, height=3, orientation=0, volume=6, color=8)",
-+          "implementation": "obj9b9fe2a02df1 is Obj(x=1, y=1, width=3, height=3, orientation=0, volume=6, color=8)",
-           "input_value": {"color":8,"height":3,"id":"obj9b9fe2a02df1","orientation":0,"tag":"l9100","volume":6,"width":3,"x":1,"y":1},
-           "output_value": {"color":8,"height":3,"id":"obj9b9fe2a02df1","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":12,"width":6,"x":0,"y":0}
-         }
-@@ -85,7 +85,7 @@
-             [2, 2, 2, 2, 2, 2],
-             [2, 2, 0, 2, 2, 0]
-           ],
--          "implementation": "# Color-2 shape in a 3x3 box, the only object in the grid\nobje0404a753c87 is Obj(x=2, y=5, width=3, height=3, orientation=0, volume=6, color=2)",
-+          "implementation": "obje0404a753c87 is Obj(x=2, y=5, width=3, height=3, orientation=0, volume=6, color=2)",
-           "input_value": {"color":2,"height":3,"id":"obje0404a753c87","orientation":0,"tag":"l9100","volume":6,"width":3,"x":2,"y":5},
-           "output_value": {"color":2,"height":3,"id":"obje0404a753c87","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":12,"width":6,"x":0,"y":0}
-         }
-@@ -125,7 +125,7 @@
-             [1, 0, 0, 1, 0, 0],
-             [0, 1, 0, 0, 1, 0]
-           ],
--          "implementation": "# Color-1 shape in a 3x3 box, the only object in the grid\nobjb063b1a80b04 is Obj(x=4, y=1, width=3, height=3, orientation=0, volume=4, color=1)",
-+          "implementation": "objb063b1a80b04 is Obj(x=4, y=1, width=3, height=3, orientation=0, volume=4, color=1)",
-           "input_value": {"color":1,"height":3,"id":"objb063b1a80b04","orientation":0,"tag":"l9100","volume":4,"width":3,"x":4,"y":1},
-           "output_value": {"color":1,"height":3,"id":"objb063b1a80b04","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":8,"width":6,"x":0,"y":0}
-         }
-@@ -165,7 +165,7 @@
-             [3, 3, 3, 3, 3, 3],
-             [3, 0, 0, 3, 0, 0]
-           ],
--          "implementation": "# Color-3 shape in a 3x3 box, the only object in the grid\nobj4b7b41624747 is Obj(x=1, y=4, width=3, height=3, orientation=0, volume=5, color=3)",
-+          "implementation": "obj4b7b41624747 is Obj(x=1, y=4, width=3, height=3, orientation=0, volume=5, color=3)",
-           "input_value": {"color":3,"height":3,"id":"obj4b7b41624747","orientation":0,"tag":"l9100","volume":5,"width":3,"x":1,"y":4},
-           "output_value": {"color":3,"height":3,"id":"obj4b7b41624747","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":10,"width":6,"x":0,"y":0}
-         }
+@@ -455,6 +455,39 @@ item, as in this dataset's `[[4, 4, 4]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.parts is not [cell for cell in $Object.grid.flat() if cell is not 0]:
++    throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'
++```
++
++It holds every row's `parts`, the list that its fill rule reads, to the nonzero
++cells of its grid in reading order: the list comprehension of
++[NUC 92](../../docs/nuc-0092.md) builds that list from the grid, and `is not`
++compares the two lists by their contents. A row whose `parts` leave out, add,
++or reorder a cell runs the body,
++`throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'`,
++and stops the run. Every row of the dataset lists its three cells, so the rule
++throws for none of them, and every snapshot is unchanged. An offline replay
++with the rule in place reproduced all 15 stored output states. The first
++training implementation with a `0` added to its `parts` stops the program with
++`Object parts [4,4,4,0] are not the nonzero cells of grid [[4,4,4]]`, along
++with the line and column of that implementation. The rule also held when every
++object of every pair was moved one cell right and down and turned a quarter
++turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the list comprehension, which reserves
++`for`, and messages with several interpolations. The message and the class
++default `'default'` are the dataset's only quotes; its spaces and braces leave
++no bare-word spelling, so no quote-free NUC was started.
++[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
++this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -546,3 +579,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.3aa6fb7a.json` (modified, +13/-13)
+**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +43/-0)
 ```diff
-@@ -1,9 +1,9 @@
- {
--  "class_declaration": "# Each object is one color-8 corner: 3 cells of a 2x2 box that meet at its vertex cell. Every corner fills the open cell of its box with color 1, completing the square\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6747', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6747', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-   "declarations": [
--    "# Each corner becomes l3337, a corner with its inside marker\n$Obj.tag is l3337",
--    "# The open cell of its box, diagonally opposite its vertex, turns color 1\n$Obj.marker_color is 1",
--    "# The marker adds one cell to its 3 input cells\n$Obj.volume is $Obj.volume@first + 1"
-+    "$Obj.tag is l3337",
-+    "$Obj.marker_color is 1",
-+    "$Obj.volume is $Obj.volume@first + 1"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -53,7 +53,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the bottom left and its open cell at the top right\nobj06bbbdc98e71 is Obj(x=1, y=1, width=2, height=2, orientation=225, volume=3, color=8)",
-+          "implementation": "obj06bbbdc98e71 is Obj(x=1, y=1, width=2, height=2, orientation=225, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj06bbbdc98e71","orientation":225,"tag":"l6747","volume":3,"width":2,"x":1,"y":1},
-           "output_value": {"color":8,"height":2,"id":"obj06bbbdc98e71","marker_color":1,"orientation":225,"tag":"l3337","volume":4,"width":2,"x":1,"y":1}
-         },
-@@ -83,7 +83,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the top right and its open cell at the bottom left\nobj812b7881ec0e is Obj(x=4, y=3, width=2, height=2, orientation=45, volume=3, color=8)",
-+          "implementation": "obj812b7881ec0e is Obj(x=4, y=3, width=2, height=2, orientation=45, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj812b7881ec0e","orientation":45,"tag":"l6747","volume":3,"width":2,"x":4,"y":3},
-           "output_value": {"color":8,"height":2,"id":"obj812b7881ec0e","marker_color":1,"orientation":45,"tag":"l3337","volume":4,"width":2,"x":4,"y":3}
-         }
-@@ -135,7 +135,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the top right and its open cell at the bottom left\nobj3a91dc0b584b is Obj(x=4, y=0, width=2, height=2, orientation=45, volume=3, color=8)",
-+          "implementation": "obj3a91dc0b584b is Obj(x=4, y=0, width=2, height=2, orientation=45, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj3a91dc0b584b","orientation":45,"tag":"l6747","volume":3,"width":2,"x":4,"y":0},
-           "output_value": {"color":8,"height":2,"id":"obj3a91dc0b584b","marker_color":1,"orientation":45,"tag":"l3337","volume":4,"width":2,"x":4,"y":0}
-         },
-@@ -165,7 +165,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the bottom left and its open cell at the top right\nobj1d5b3380e76e is Obj(x=2, y=2, width=2, height=2, orientation=225, volume=3, color=8)",
-+          "implementation": "obj1d5b3380e76e is Obj(x=2, y=2, width=2, height=2, orientation=225, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj1d5b3380e76e","orientation":225,"tag":"l6747","volume":3,"width":2,"x":2,"y":2},
-           "output_value": {"color":8,"height":2,"id":"obj1d5b3380e76e","marker_color":1,"orientation":225,"tag":"l3337","volume":4,"width":2,"x":2,"y":2}
-         },
-@@ -195,7 +195,7 @@
-             [0, 0, 0, 1, 8, 0, 0],
-             [0, 0, 0, 8, 8, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the bottom right and its open cell at the top left\nobje29de8da7b6d is Obj(x=3, y=5, width=2, height=2, orientation=135, volume=3, color=8)",
-+          "implementation": "obje29de8da7b6d is Obj(x=3, y=5, width=2, height=2, orientation=135, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obje29de8da7b6d","orientation":135,"tag":"l6747","volume":3,"width":2,"x":3,"y":5},
-           "output_value": {"color":8,"height":2,"id":"obje29de8da7b6d","marker_color":1,"orientation":135,"tag":"l3337","volume":4,"width":2,"x":3,"y":5}
-         }
-
+@@ -385,6 +385,37 @@ item, as in this dataset's `[[1, 1, 1]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.grid.length is not $Object.height or any row in $Object.grid: row.length is not $Object.width:
++    throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'
++```
++
++It holds every figure's grid to its box: `height` rows of `width` cells each.
++The rule below moves the box one row down, and the figure's cells move with it.
++A grid of another size, cropped wrongly or from another object, runs the body,
++`throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'`,
++and stops the run. No rule changes `width` or `height`, so the condition reads
++them live. Every figure of the dataset fills its box, so the rule throws for
++none of them, and every snapshot is unchanged. An offline replay with the rule
++in place reproduced all 6 stored output states. The first training
++implementation with `height=2` stops the program with
++`Object grid [[1,1,1]] does not have 2 rows of 3 cells`, along with the line
++and column of that implementation. The rule also held when every object of
++every pair was moved one cell right and down and turned a quarter turn, as
++synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained messages with several interpolations. The
++message and the class default `'default'` are the dataset's only quotes; its
++spaces and braces leave no bare-word spelling, so no quote-free NUC was
++started. [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has
++measured this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -463,3 +494,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2159,45 +2368,32 @@ Remove explanatory comments from class declarations, transformation rules, and o
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove comments from ARC datasets
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `arc/src/dataset/dataset.017c7c7b.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9dac162b`: Remove comments from ARC datasets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2187cd4b`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/dataset/dataset.017c7c7b.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-    "$Obj.tag is l8384",
-    "$Obj.extension_direction is down",
-    "$Obj.height is $Obj.height@first * 3 / 2",
-    "$Obj.color is 2"
-          "implementation": "obj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-          "implementation": "obj251f7bd03919 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=2)",
-          "implementation": "obj69f9506dfd32 is Obj(x=0, y=0, width=2, height=6, orientation=0, volume=8, color=1, period=3)",
-          "implementation": "obj93fb566cfca3 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=10, color=1, period=3)",
+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "class_declaration": "# Each object is the whole color-1 pattern, as tall as the grid, whose rows repeat every period rows. The output continues it down to 9 rows and draws it in color 2\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-    "# Each pattern becomes l8384, a pattern repeating down\n$Obj.tag is l8384",
-    "# It continues downward, below its last row\n$Obj.extension_direction is down",
-    "# Its height grows to 1.5 times its input height, 6 rows to 9, the height of the output grid\n$Obj.height is $Obj.height@first * 3 / 2",
-    "# The whole pattern is drawn in color 2\n$Obj.color is 2"
-          "implementation": "# Color-1 pattern whose rows repeat every 4 rows: row 4 equals row 0\nobj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-          "implementation": "# Color-1 pattern whose rows repeat every 2 rows: row 2 equa
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9dac162b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2187cd4b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

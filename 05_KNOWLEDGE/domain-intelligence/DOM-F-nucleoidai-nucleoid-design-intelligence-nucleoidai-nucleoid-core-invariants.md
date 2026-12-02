@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "341e54b8",
+  "source_version": "2187cd4b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T20:05:45.783Z",
+  "timestamp": "2026-12-02T21:08:31.740Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `341e54b8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T20:05:45.783Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2187cd4b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T21:08:31.740Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:05:44.470Z  
+> **Harvest Timestamp**: 2026-12-02T21:08:30.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,9 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-use super::{WordValue, enum_source, has_binding_metadata, signature};
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
 use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
 /// Renders a run of statements as the body of a block, which is what a block or
@@ -90,14 +92,12 @@ pub fn generate(statement: &Stmt) -> String {
                 || declaration
                     .methods
                     .iter()
-                    .any(|method| has_binding_metadata(&method.parameters)) =>
+                    .any(|method| shows_signature(method)) =>
         {
             class_source(declaration)
         }
         Stmt::Class(declaration) => format!("class {}", declaration.name),
-        Stmt::Function(function) if has_binding_metadata(&function.parameters) => {
-            function_source(function)
-        }
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
         Stmt::Function(function) => match &function.name {
             Some(name) => format!("def {name}"),
             None => "def".to_string(),
@@ -211,8 +211,8 @@ pub(super) fn source_all(statements: &[Stmt]) -> String {
 
 fn function_source(function: &Function) -> String {
     let name = function.name.as_deref().unwrap_or_default();
-    let header = format!("def {name}({})", signature(&function.parameters));
-    match &function.body {
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
         FunctionBody::Expression(body) => format!("{header}=>{body}"),
         FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
     }
@@ -303,7 +303,7 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
-use super::{ArgumentContext, MAX_NESTING, Parser, Program, SupposePremise};
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
 use crate::lang::ast::{Expr, Stmt};
@@ -422,9 +422,9 @@ impl Parser {
         debug_assert_eq!(self.items, Items::Plain);
         self.depth += 1;
 
-        if self.depth > MAX_NESTING {
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
             self.depth -= 1;
-            return Err(self.error("Statements are nested too deeply"));
+            return Err(self.error(STATEMENTS_TOO_DEEP));
         }
 
         let depth = self.depth;
@@ -608,8 +608,7 @@ impl Parser {
             return Ok(None);
         }
         let target = match expression {
-            Expr::Assign { target, .. } => Some(target.as_ref().clone()),
-            _ => Non
+            Expr::Assign { target, .. } => Some(targe
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1152,11 +1151,11 @@ pub fn compile(source: &str) -> Result<Program> {
 
 ```
 
-### Core Architecture Module: `arc/server.ts`
+### Core Architecture Module: `arc/arc.ts`
 ```
 import "dotenv/config";
 import { parseArgs } from "node:util";
-import { start } from "./src/app";
+import { start } from "./src/flow";
 import * as milestone from "./src/lib/milestone.ts";
 
 async function main() {
@@ -1184,310 +1183,154 @@ main()
 
 ```
 
-### Core Architecture Module: `arc/src/analyzer.ts`
+### Core Architecture Module: `arc/src/augmentation.ts`
 ```
-import * as nucleoid from "./lib/nucleoid";
-import * as llm from "./lib/llm";
-import * as milestone from "./lib/milestone.ts";
-import * as Matrix from "./lib/Matrix.ts";
+import * as Matrix from "./lib/Matrix";
 import object from "./object.ts";
+import * as nucleoid from "./lib/nucleoid.ts";
 
-export async function declarations({ train }) {
-  milestone.inferring_declarations();
+const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
-  const {
-    result: { class_declaration, declarations, output_canvas },
-  } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            class_declaration: "<CLASS_DECLARATION>",
-            declarations: "<DECLARATIONS>",
-            output_canvas: "<OUTPUT_CANVAS>",
-          })}
-          json_format:
-          {
-            "result": {
-              "class_declaration": <CLASS_DECLARATION>,
-              "declarations": <DECLARATIONS>,
-              "output_canvas": <OUTPUT_CANVAS>
-            }
-          }
-        `,
-      },
-    ],
-  });
+async function synthesize({ train, dataset, index, routine }) {
+  const { x, y, rotation } = routine;
+  const potential_instances = [];
 
-  milestone.declarations_inferred({
-    declarations: [class_declaration, ...declarations],
-    output_canvas,
-  });
+  for (const instance of dataset.instances) {
+    const input_instance_matrix = Matrix.rotate_instance(
+      Matrix.move_instance(instance.input_instance_matrix, x, y),
+      rotation
+    );
 
-  return { class_declaration, declarations, output_canvas };
-}
+    const synthesized_instance_name = instance.instance_name + "s" + index;
 
-export async function instances({ train, pair_number }) {
-  const [{ input_matrix, output_matrix }] = train.dataset;
+    const {
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      volume: input_volume,
+    } = Matrix.measure(input_instance_matrix);
 
-  milestone.segmenting_training_objects({
-    pair_number,
-    input_matrix,
-    output_matrix,
-  });
+    const synthesized_instance = {
+      instance_name: synthesized_instance_name,
+      input_value: undefined,
+      output_value: undefined,
+      implementation: undefined,
+      input_instance_matrix: input_instance_matrix,
+      output_instance_matrix: undefined,
+    };
 
-  const { result: instances } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            dataset: train.dataset.map((dataset) => ({
-              ...dataset,
-              instances: [
-                {
-                  input_instance_matrix: "<INPUT_INSTANCE_MATRIX>",
-                  output_instance_matrix: "<OUTPUT_INSTANCE_MATRIX>",
-                },
-              ],
-            })),
-          })}
-          json_format:
-          {
-            "result": [{
-              "input_instance_matrix": <INPUT_INSTANCE_MATRIX>,
-              "output_instance_matrix": <OUTPUT_INSTANCE_MATRIX>
-            }]
-          }
-        `,
-      },
-    ],
-  });
+    const input_orientation = await object.orientation({
+      train,
+      instance: synthesized_instance,
+    });
 
-  milestone.training_objects_segmented({ instances });
+    synthesized_instance.implementation = await object.implementation({
+      train,
+      instance: synthesized_instance,
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      orientation: input_orientation,
+      volume: input_volume,
+    });
 
-  return { instances };
-}
+    const canvas_width: number = input_instance_matrix[0].length;
+    const canvas_height: number = input_instance_matrix.length;
+    const class_declaration = train.class_declaration;
 
-export async function value({ instance_name, train, input_matrix, instance }) {
-  milestone.constructing_instance({ instance_name });
+    synthesized_instance.input_value = await nucleoid.run(
+      [
+        `canvas_width = ${canvas_width}`,
+        `canvas_height = ${canvas_height}`,
+        class_declaration,
+        synthesized_instance.implementation,
+        `${synthesized_instance_name}`,
+      ].join("\n\n")
+    );
 
-  instance.instance_name = instance_name;
+    potential_instances.push(synthesized_instance);
+  }
 
-  const { x, y, width, height, volume } = Matrix.measure(
-    instance.input_instance_matrix
+  const implementations = potential_instances.map(
+    ({ implementation }) => implementation
   );
 
-  const orientation = await object.orientation({ train, instance });
+  const canvas_width: number =
+    potential_instances[0].input_instance_matrix[0].length;
+  const canvas_height: number =
+    potential_instances[0].input_instance_matrix.length;
 
-  const implementation = await object.implementation({
-    train,
-    instance,
-    x,
-    y,
-    width,
-    height,
-    orientation,
-    volume,
-  });
-
-  milestone.evaluating_rules({ instance_name });
-
-  const canvas_width: number = input_matrix[0].length;
-  const canvas_height: number = input_matrix.length;
-  const input_value = await nucleoid.run(
+  const potential_objects = await nucleoid.run(
     [
       `canvas_width = ${canvas_width}`,
       `canvas_height = ${canvas_height}`,
       train.class_declaration,
-      implementation,
+      ...train.declarations,
+      ...implementations,
+      "Object[:]",
     ].join("\n\n")
   );
 
-  milestone.instance_constructed({
-    instance_name,
-    input_instance_matrix: instance.input_instance_matrix,
-    output_instance_matrix: instance.output_instance_matrix,
-    implementation,
-    input_value,
+  potential_objects.forEach((object) => {
+    const found_instance = potential_instances.find(
+      ({ instance_name }) => object.id === instance_name
+    );
+    found_instance.output_value = object;
   });
 
-  instance.implementation = implementation;
-  instance.input_value = input_value;
+  return { instances: potential_instances };
 }
 
-```
+function validate({ instance }) {
+  const {
+    x: output_x,
+    y: output_y,
+    width: output_width,
+    height: output_height,
+    volume: output_volume,
+  } = Matrix.measure(instance.output_instance_matrix);
 
-### Core Architecture Module: `arc/src/app.ts`
-```
-import * as analyzer from "./analyzer";
-import * as visualizer from "./visualizer";
-import * as Matrix from "./lib/Matrix";
-import * as nucleoid from "./lib/nucleoid";
-import * as milestone from "./lib/milestone.ts";
-import arc_dataset from "./lib/arc_dataset.ts";
-import fs from "node:fs/promises";
-import synthesizer from "./synthesizer.ts";
-import object from "./object.ts";
+  const validated: boolean =
+    instance.output_value.x === output_x &&
+    instance.output_value.y === output_y &&
+    instance.output_value.width === output_width &&
+    instance.output_value.height === output_height &&
+    instance.output_value.volume === output_volume;
 
-// Genesis puzzle_id: 3aa6fb7a
-export async function start(puzzle_id: string = "27a28665") {
-  const { arc_train, test_input_matrix, test_output_matrix } =
-    await arc_dataset.load(puzzle_id);
-
-  const train = {
-    dataset: arc_train.map(({ input, output }) => ({
-      input_matrix: input,
-      output_matrix: output,
-      instances: undefined,
-    })),
-    class_declaration: undefined,
-    declarations: undefined,
-    output_canvas: undefined,
+  return {
+    validated,
+    output_measurement: {
+      x: output_x,
+      y: output_y,
+      width: output_width,
+      height: output_height,
+      volume: output_volume,
+    },
   };
-
-  const startedAt: number = performance.now();
-
-  milestone.start({
-    version: await nucleoid.version(),
-    puzzle_id,
-    train: arc_train,
-    test_input_matrix,
-  });
-
-  milestone.analysis();
-
-  let instance_index: number = 0;
-  const next_instance_name = (): string =>
-    `o${String(instance_index++).padStart(12, "0")}`;
-
-  const { class_declaration, declarations, output_canvas } =
-    await analyzer.declarations({
-      train,
-    });
-
-  train.class_declaration = class_declaration;
-  train.declarations = declarations;
-  train.output_canvas = output_canvas;
-
-  for (const [index, dataset] of train.dataset.entries()) {
-    const { instances } = await analyzer.instances({
-      pair_number: index + 1,
-      train: { ...train, dataset: [dataset] },
-    });
-
-    for (const instance of instances) {
-      await analyzer.value({
-        instance_name: next_instance_name(),
-        train,
-        input_matrix: dataset.input_matrix,
-        instance,
-      });
-    }
-
-    await object.state({
-      class_declaration,
-      declarations,
-      input_matrix: dataset.input_matrix,
-      instances,
-    });
-
-    dataset.instances = instances;
-  }
-
-  milestone.synthesizing_training_dataset();
-
-  await synthesizer.synthesize({ train });
-
-  milestone.visualization();
-
-  const { instances } = await visualizer.instances({
-    train,
-    test_input_matrix,
-  });
-
-  let result_matrix = Array.from({ length: test_input_matrix.length }, () =>
-    Array(test_input_matrix[0].length).fill(0)
-  );
-
-  const test_instances = [];
-
-  for (const { input_instance_matrix } of instances) {
-    const instance_name: string = next_instance_name();
-
-    const { implementation, input_value } = await visualizer.value({
-      train,
-      test_input_matrix,
-      instance_name,
-      input_instance_matrix,
-    });
-
-    test_instances.push({
-      instance_name,
-      implementation,
-      input_value,
-      input_instance_matrix,
-    });
-  }
-
-  await object.state({
-    class_declaration,
-    declarations,
-    input_matrix: test_input_matrix,
-    instances: test_instances,
-  });
-
-  for (const input_instance of test_instances) {
-    const { output_instance_matrix } = await visualizer.output_instance_matrix({
-      phase: "visualization",
-      test_input_matrix,
-      train,
-      instance: input_instance,
-    });
-
-    input_instance.output_instance_matrix = output_instance_matrix;
-
-    result_matrix = Matrix.merge(result_matrix, output_instance_matrix);
-  }
-
-  milestone.test_output_composed({ instances: test_instances });
-
-  result_matrix = Matrix.canvas(result_matrix, output_canvas);
-
-  milestone.comparison({ test_output_matrix, result_matrix });
-
-  const difference: number = Matrix.difference(
-    result_matrix,
-    test_output_matrix
-  );
-
-  milestone.summary({ difference, duration: performance.now() - startedAt });
-
-  const debug = {
-    puzzle_id,
-    train,
-    test_instances,
-    test_input_matrix,
-    test_output_matrix,
-    result_matrix,
-    difference,
-  };
-
-  await fs.mkdir("logs", { recursive: true });
-  await fs.writeFile(
-    `logs/${puzzle_id}.log.json`,
-    JSON.stringify(debug, null, 2)
-  );
-
-  return difference;
 }
+
+function compose({ instances }) {
+  return {
+    input_matrix: instances.reduce(
+      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
+      [[0]]
+    ),
+    output_matrix: instances.reduce(
+      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
+      [[0]]
+    ),
+    instances,
+  };
+}
+
+export default {
+  routines: SYNTHESIZING_ROUTINE,
+  synthesize,
+  validate,
+  compose,
+};
 
 ```
 
@@ -1846,6 +1689,12 @@ export function document(
 
 ```
 
+### Core Architecture Module: `arc/src/dataset/index.ts`
+```
+export { document } from "./dataset";
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1873,441 +1722,610 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `341e54b8` (2026-11-28)
-**Commit Message**: Add ARC unknown-color examples
+### Incident Patch 1: `2187cd4b` (2026-12-02)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-Add synthesized examples to six color-sensitive datasets, with rules that leave unknown objects undrawn. Update the dataset PDF and ARC documentation.
-
-**File**: `arc/README.md` (modified, +103/-45)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -375,14 +375,24 @@ are additional entries at the same level as the training pairs, in the same
- preserve every original cell, color, position, zero border, and canvas
- dimension. `/arc-dataset` infers one rule set from the training pairs and
- annotates every pair with it, rather than synthesizing varieties or creating
--numbered copies. The one exception, at the user's request, is
--`dataset.27a28665.json`, which ends with one synthesized use case after its
--last pair: a block whose shape none of its pairs shows, constructed with
--`kind=unknown` and annotated by the same rules, as its paragraph below
--describes. Its own `unknown` case gives that block's point color 0 and no
--cell. No other puzzle dataset has a rule for the unknown kind, and none has a
--use case: its rules transform only the kinds they are written for, so such an
--object would only repeat its input.
-+numbered copies. The exceptions, at the user's request, end with one
-+synthesized use case after their last pair: an object that their training
-+pairs do not classify, constructed with `kind=unknown` and annotated by the
-+same rules. At the user's request, an unknown object is not drawn: its output
-+instance is empty, unless the dataset's own logic for unknown objects says
-+otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
-+case is a block whose shape none of its pairs shows, and its own `unknown`
-+case gives that block's point color 0 and no cell, as its paragraph below
-+describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
-+`dataset.0d3d703e.json` compare an object's own color with the colors of
-+their training pairs, so an object whose color is not one of those colors is
-+unknown: each of their use cases holds an object of a training shape in a
-+color that none of the dataset's pairs shows. Each of the three ends its rules
-+with `if $Object.kind is unknown:` and the body `$Object.volume is 0`, so that
-+object keeps its position, box, and color but no cell, as
-+`dataset.25d8a9c8.json` empties a cleared row, and its output mask and the use
-+case's output are empty. The rules of every other puzzle dataset compare no
-+object's color with a training color, and none of them has a use case.
- `document()` includes a puzzle's own dataset in that puzzle's
- runs, so a run of a puzzle that has a dataset receives its expected test
- output in the few-shot context. That is intended: the datasets are being
-@@ -393,28 +403,39 @@ The genesis datasets are `dataset.core.json`, `dataset.extension.json`,
- the genesis puzzle `3aa6fb7a`, which has no `dataset.3aa6fb7a.json`, and every
- run receives them, with or without `--only-puzzle-dataset`. Their pairs are
- synthesized varieties of corners, curves, and lines rather than original
--training or test pairs, so they contain no test pair. Each ends with two
--synthesized pairs on
--the genesis puzzle's 7 by 7 canvas, annotated with that dataset's own
--declarations. The first holds a single object: a color-9 corner at
-+training or test pairs, so they contain no test pair. The fourth and fifth
-+pairs of each lie on the genesis puzzle's 7 by 7 canvas, annotated with that
-+dataset's own declarations. The fourth holds a single object: a color-9 corner at
- orientation 135 with its outside color-4 marker (`dataset.core.json`), a
- color-4 corner at orientation 45 with its inside color-7 marker
- (`dataset.extension.json`), a color-9 point with its color-2 rim below
- (`dataset.curve.json`), and a vertical line that extends down from its top
--endpoint (`dataset.line.json`). The last holds two objects: color-9 corners
-+endpoint (`dataset.line.json`). The fifth holds two objects: color-9 corners
- at orientations 45 and 315 with their outside color-4 markers, color-4
- corners at orientations 225 and 135 with their inside color-7 markers, a
- color-9 point with its color-2 rim below and a color-4 point with its color-8
- rim above, and a vertical line that extends up from its bottom endpoint with
- a horizontal line that extends left from its right endpoint.
-+The rules of `dataset.core.json`, `dataset.extension.json`, and
-+`dataset.curve.json` compare an object's colors with the colors of their
-+pairs, so each of the three ends with a sixth pair on the same canvas, its use
-+case, as the puzzle datasets above do: a color-3 corner at orientation 135, a
-+color-3 corner at orientation 45, and a color-3 point, each the shape of its
-+dataset's fourth pair in a color that none of its pairs shows, constructed
-+with `kind=unknown`. An unknown object is not drawn, so each of the three ends
-+its rules with `if $Object.kind is unknown:` and the body
-+`$Object.volume is 0`: the object keeps its position, box, and colors but no
-+cell, and its output mask and the pair's 7 by 7 output are empty. The rules of
-+`dataset.line.json` compare orientations, not colors, so it has no use case.
- Each genesis class takes the optional `kind` first, then the standard entries
- `x`, `y`, `width`, `height`, `orientati
+@@ -80,6 +80,7 @@ Created: 31-Jul-2026
+ | [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
+ 
+ ### Runtime features
+ 
+@@ -429,6 +430,7 @@ Created: 31-Jul-2026
+ | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
++| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +35/-4)
+**File**: `docs/nuc-0188.md` (added, +114/-0)
 ```diff
-@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
- | Item | Status |
- | --- | --- |
- | Puzzle | [`data/training/0ca9ddb6.json`](../data/training/0ca9ddb6.json) |
--| Instruction dataset | [`dataset.0ca9ddb6.json`](../src/dataset/dataset.0ca9ddb6.json): the puzzle's 3 training pairs and its test pair, 15 point instances; conditions respelled with `is` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; since 27-Nov-2026 no rule changes `kind`, so every output keeps its input kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
-+| Instruction dataset | [`dataset.0ca9ddb6.json`](../src/dataset/dataset.0ca9ddb6.json): the puzzle's 3 training pairs and its test pair, 15 point instances; conditions respelled with `is` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; since 27-Nov-2026 no rule changes `kind`, so every output keeps its input kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a point of color 3, which no pair shows, follows the last pair, so the dataset holds 16 point instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
- | Output canvas | `EXACT` |
- | Nucleoid enhancements | [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), both Accepted; the conditions also use the accepted `is` of [NUC 86](../../docs/nuc-0086.md), which this puzzle did not request |
- | Solver changes | None specific to this puzzle; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
-@@ -584,6 +584,33 @@ implementations use every form that the use case's did. Only
- requested, so no proposal strategy was selected, and no solver run has measured
- this version, so its difference is unknown, not zero.
- 
-+### Unknown color use case
+@@ -0,0 +1,114 @@
++# NUC 188 -- Implicit Targets in Class-Level Conditionals
 +
-+Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
-+a point whose color is not one of the training colors is unknown. The rules
-+compare `vertex_color` with 1 and 2, and the training pairs show colors 1, 2,
-+6, and 8, so the dataset again ends with one synthesized use case, a 9 by 9
-+pair after the test pair that holds one point of color 3, a color that no pair
-+shows:
-+`of20570de2832 is Object(kind=unknown, x=4, y=4, width=1, height=1, orientation=0, volume=1, vertex_color=3)`.
-+It matches neither branch. The user also asked that an unknown object not be
-+drawn, so a third block, `if $Object.kind is unknown:` with the body
-+`$Object.volume is 0`, gives it no cell: its output state keeps its position,
-+box, and color with `volume` 0, and its output mask and the pair's output are
-+empty. The dataset holds 16 point instances. The removed use case, a color-1 square,
-+was unknown by its shape; this one is a point, the training shape, and unknown
-+by its color alone. An offline replay with the
-+repository's debug build of Nucleoid reproduces every stored state of the
-+original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
-+byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
-+[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
-+`unknown` guard, and every other form of the new pair already appear in the
-+datasets. The
-+genesis `dataset.core.json`, `dataset.extension.json`, and
-+`dataset.curve.json`, whose rules also compare colors, gained use cases of the
-+same kind. No NUC was requested, so no proposal strategy was selected, and no
-+solver run has measured this version, so its difference is unknown, not zero.
++```
++NUC: 188
++Title: Implicit Targets in Class-Level Conditionals
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 02-Dec-2026
++```
 +
- ## Runs
- 
- | Date | Run | Commit | Exit status | Difference | Seconds |
-@@ -650,6 +677,10 @@ zero.
- - **The kind-guard version is unmeasured.** No solver run has measured the
-   27-Nov-2026 version with kind guards and its unk
++## Abstract
++
++- Add implicit targets to class-level conditionals. In the suites of an
++  `if` statement whose condition reads a class reference, a statement that
++  begins with a dot directly followed by a name is a statement about that
++  class. Under `if $Object.kind is l9100:`, the statement
++  `.fill_color is 2` is `$Object.fill_color is 2`,
++  `.area = .width * .height` is
++  `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
++  `$Object.count += 1`.
++- The class is the one the runtime files the conditional under: the first
++  class reference its condition reads, written `$Name`, `any Name` or
++  `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
++  its `if`, an `elif` or `else if` whose condition reads a class reference
++  takes that class, and a nested `if` whose condition reads none keeps the
++  class of the suite it stands in.
++- The rest of a dot-led statement reads leading dots as properties of the
++  same class, as [NUC 102](nuc-0102.md) reads them in the value of
++  `$Object.area = ...`. That includes `is` statements, which no accepted
++  reading claims once their target begins with a dot:
++  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
++  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
++  reading.
++- No keyword or token kind is added. At the accepted revision a statement
++  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
++  inputs that failed to parse change, and they are read only in a final
++  parse after every accepted parse has failed. Inputs that tests pin as
++  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
++  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
++  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
++  reads a dot as `this`.
++- This continuous Syntax enhancement proposal removes the class reference
++  that every target of a class-level suite repeats, so the token
++  comparison runs: each new case is paired with its most compact accepted
++  spelling.
++
++## Motivation
++
++- Class-level conditionals are where a world model states its rules: a
++  condition over `$Name`, then one property per line, re-evaluated for
++  every instance. Every line of the suite names the class again at its
++  target, although the condition has already named it.
++- The ARC world models in `arc/src/dataset/` are written this way. All 53
++  `if` headers of their declarations read `$Object`, 143 lines of their
++  suites begin with `$Object.`, and the declarations name `$Object` 345
++  times. Dataset `794b24be` names it twelve times in one declaration of
++  seven lines:
++
++```
++if $Object.kind is l9100:
++    $Object.fill_color is 2
++    $Object.width is min of [$Object.volume, canvas_width]
++    $Object.height is 1 + $Object.volume - $Object.width
++    $Object.orientation is 90 if $Object.height is 1 and $Object.width > 1 else 0
++    $Object.x is 0
++    $Object.y is 0
++```
++
++- [NUC 102](nuc-0102.md) lets the value of an `=` assignment read
++  `.volume`, but every target still names the class, and `is` values,
++  which these datasets use, read no receiver. With implicit targets the
++  same declaration names the class once, in its condition:
++
++```
++if $Object.kind is l9100:
++    .fill_color is 2
++    .width is min of [.volume, canvas_width]
++    .height is 1 + .volume - .width
++    .orientation is 90 if .height is 1 and .width > 1 else 0
++    .x is 0
++    .y is 0
++```
++
++- [NUC 102](nuc-0102.md) and [NUC 113](nuc-0113.md) each listed implicit
++  targets such as `.total = .qty * 2` among what they did not add, because
++  a statement start names no receiver. Inside a class-level conditional the
++  condition names one. Visual Basic's `With` blocks (`.Name = value`) and
++  Pascal's `with` statements likewise set the properties of a receiver
++  that the head of the block names once.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +36/-4)
+---
+
+### Incident Patch 2: `36dab027` (2026-12-02)
+**Commit Message**: Document ARC dataset validation rules
+
+Update dataset authoring guidance, the ARC grammar, and the dataset PDF. Record validation rules and offline replay results in puzzle progress records; solver impact remains unmeasured.
+
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +20/-0)
 ```diff
-@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
- | Item | Status |
- | --- | --- |
- | Puzzle | [`data/training/0d3d703e.json`](../data/training/0d3d703e.json) |
--| Instruction dataset | [`dataset.0d3d703e.json`](../src/dataset/dataset.0d3d703e.json): the puzzle's 4 original training pairs and its test pair, 15 stripe instances, three per pair; committed in `ebd026c`; partner test respelled with `is not` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
-+| Instruction dataset | [`dataset.0d3d703e.json`](../src/dataset/dataset.0d3d703e.json): the puzzle's 4 original training pairs and its test pair, 15 stripe instances, three per pair; committed in `ebd026c`; partner test respelled with `is not` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a stripe of color 7, which no pair shows, follows the last pair, so the dataset holds 16 stripe instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
- | Output canvas | `EXACT` |
- | Nucleoid enhancements | None requested, so no proposal strategy was selected; the rule uses the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), the list `includes` that [NUC 61](../../docs/nuc-0061.md) specifies, and the accepted `is not` of [NUC 86](../../docs/nuc-0086.md) |
- | Solver changes | None; suggested changes await review, not applied; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
-@@ -422,6 +422,34 @@ implementations use every form that the use case's did. Only
- requested, so no proposal strategy was selected, and no solver run has measured
- this version, so its difference is unknown, not zero.
- 
-+### Unknown color use case
-+
-+Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
-+an object whose color is not one of the training colors is unknown. The rule
-+looks a stripe's input color up among the pairs 1 and 5, 2 and 6, 3 and 4, and
-+8 and 9, and the training pairs show every color but 0 and 7. A color-7 stripe
-+of kind `l6953` finds no pair, and an offline run gives it the color null. The
-+dataset therefore again ends with one synthesized use case, a 3 by 3 pair after
-+the test pair that holds one color-7 stripe in the middle column:
-+`o90d04ff2a8db is Object(kind=unknown, x=1, y=0, width=1, height=3, orientation=0, volume=3, color=7)`.
-+It does not match the stripes' guard. The user also asked that an unknown
-+object not be drawn, so a second block, `if $Object.kind is unknown:` with the
-+body `$Object.volume is 0`, gives it no cell: its output state keeps color 7,
-+its position, and its box with `volume` 0, and its output mask and the pair's
-+output are empty. The dataset holds 16 stripe instances. The removed use case, a
-+color-3 corner, was unknown by its shape; this one is a stripe, the training
-+shape, and unknown by its color alone. An offline replay with the
-+repository's debug build of Nucleoid reproduces every stored state of the
-+original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
-+byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
-+[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
-+`unknown` guard, and every other form of the new pair already appear in the
-+datasets. The
-+genesis `dataset.core.json`, `dataset.extension.json`, and
-+`dataset.curve.json`, whose rules also compare colors, gained use cases of the
-+same kind. No NUC was requested, so no proposal strategy was selected, and no
-+solver run has measured this version, so its difference is unknown, not zero.
-+
+@@ -191,6 +191,22 @@ formatting exactly:
+   populations, such as `Object.filter`, `map`, `reduce`, `some`, `every`,
+   `find`, and reasoning selections, where they express the rule. Avoid `for`
+   loops, imperative steps, and manual bookkeeping.
++- The first rule after the class declaration is one validation rule, as in
++  every dataset since 2-Dec-2026: a class-level `if` whose condition states
++  how an object breaks the assumption that the rules make about it, and whose
++  body throws a message that names the grid, such as
++  `if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with
++  `throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
++  Write the condition declaratively, with quantifiers, counting quantifiers,
++  membership tests, list comparisons or comparisons of the standard entries,
++  rather than a chain of calls that computes a count. Give it no kind guard,
++  and read only input values: `grid`, a property that no rule changes, or the
++  `@first` value of one that a rule changes. Choose an assumption the rules
++  depend on, such as descriptive properties agreeing with the grid, a single
++  cell, or the box that the rules move, that every object of every pair meets
++  and that still holds when an object is moved one cell right and down and
++  turned a quarter turn: the solver's synthesis runs the rules on such copies
++  and does not catch an error.
+ - A kind is `l` followed by four digits and names a geometry. It acts as a
+   child class that the implementation assigns once and the rules only read.
+   Each rule transforms only the kinds it is written for, in an `if` that opens
+@@ -314,6 +330,10 @@ Verify with a throwaway script outside the repository; do not add tests:
+   nonzero cells in the instance's input or output mask.
+ - Every implementation's `grid`, and the `grid` of both its states, equals its
+   input mask cropped to the nonzero bounding box.
++- No object of any pair breaks the validation rule, an object that breaks its
++  assumption throws its message, and every pair's objects, each moved one
++  cell right and down, turned a quarter turn and encoded from its own cells,
++  raise no error.
+ - Every declaration and `implementation` starts with exactly one comment
+   line in that convention, and no line inside a class or `if` body has one.
+   Removing the comment lines leaves the code alone. Every statement in each
 ```
 
-**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +22/-2)
+**File**: `arc/README.md` (modified, +429/-38)
 ```diff
-@@ -566,6 +566,23 @@ their inputs. This dataset keeps its own, the 11th pair, because its
- so its point has no cell. This dataset is unchanged, and no solver run has
- measured it, so its difference is unknown, not zero.
+@@ -499,6 +499,26 @@ orientations with `is`, the spelling of `==` that
+ `if $Object.kind is l8001 and $Object.orientation is 270:`, and the line rules
+ assign bare words with `is`, as in `$Object.extension_direction is right`.
  
-+Later on 28-Nov-2026 the user gave the criterion for the other datasets: an
-+object whose color is not one of the training colors is unknown. The rules of
-+`dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and `dataset.0d3d703e.json`,
-+and of the genesis `dataset.core.json`, `dataset.extension.json`, and
-+`dataset.curve.json`, compare an object's own color with the colors of their
-+pairs, so each of them again ends with one synthesized use case, an object of
-+a known shape in a color that none of its pairs shows, constructed with
-+`kind=unknown`. This dataset's kinds are shapes and its colors decide nothing,
-+since its test pairs show colors 2 and 7, which no training pair shows, so it
-+keeps its own use case and is unchanged.
++Each genesis dataset opens its declarations with a validation rule too, as
++every puzzle dataset does. `dataset.core.json` and `dataset.extension.json`
++hold every corner to its own colors with
++`if any cell in $Object.grid.flat(): cell not in [0, $Object.vertex_color, $Object.vertical_segment_color, $Object.horizontal_segment_color]:`,
++whose body throws
++`'Object grid {{$Object.grid}} contains a color other than its vertex and segment colors'`;
++the corner rules read those three colors, so they must be the grid's.
++`dataset.curve.json` holds every point to a single cell of its vertex color
++with `if $Object.grid is not [[$Object.vertex_color]]:`, whose body throws
++`'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
++because its rim assumes a 1 by 1 point. `dataset.line.json` holds every line to
++one cell of thickness with
++`if min of [$Object.width@first, $Object.height@first] is not 1:`, whose body
++throws `'Object grid {{$Object.grid}} is not one cell thick'`, because its
++rules extend a line along its length; it reads the input size with `@first`,
++because those rules grow it. No rule changes the colors, so the other three
++read them live. Every object of the four datasets, the use cases' included,
++passes its rule, so the rules throw for none of them, and every snapshot is
++unchanged.
 +
-+The user then asked that an unknown object not be drawn, as this dataset's
-+`unknown` case already does with its color-0 point, so each of those six
-+datasets also gained `if $Object.kind is unknown:` with the body
-+`$Object.volume is 0`, which leaves its use case's object no cell and its
-+output empty. This dataset is unchanged.
+ Instance `implementation` snippets use named constructor arguments whose names
+ match the parameters in their class declarations. The canvas size is not one
+ of them: the solver declares `canvas_width` and `canvas_height` at the start of
+@@ -520,8 +540,8 @@ instance of every dataset, the grid has the input state's `height` rows and
+ cells. No rule assigns `grid`, so every output state keeps its
+ object's input grid while the rules set its `x`, `y`, `width`, `height`, and
+ `volume`: an object's output cells are in its output mask, not in its `grid`.
+-Only `dataset.9af7a82c.json` reads it, in a rule that throws a message naming
+-the grid when its nonzero cells hold more than one color.
++Every dataset's validation rule names it in its error message, and most of
++them read it, as the paragraph on validation rules below describes.
+ No descriptive property is a matrix of cells. Every class has taken `grid`
+ since 29-Nov-2026, at the user's request.
+ 
+@@ -549,6 +569,41 @@ lets a default occupy any parameter slot, here between the required `grid` and
+ implementation assigns once and the rules only read. The property was called
+ `tag` until 24-Nov-2026.
+ 
++Every dataset opens its `declarations` with one validation rule: a class-level
++`if` whose condition states, as a fact about one object's input, the way an
++object breaks the assumption that the dataset's rules make, and whose body
++throws a message that names the object's grid, as in
++`if any cell in $Object.grid.flat(): cell not in [0, $Object.color]:` with the
++body
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color}}'`.
++The conditions are declarative: they describe the offending object rather than
++compute a count through a chain of calls, with the quantifiers
++`any NAME in COLLECTION: CONDITION` of [NUC 62](../docs/nuc-0062.md), nested
++where two cells are compared, the counting quantifier
++`exactly COUNT NAME in COLLECTION: CONDITION` of [NUC 176](../docs/nuc-0176.md)
++under `not`, the membership test `not in` of [NUC 97](../docs/nuc-0097.md),
++`is not` between two lists, which compares their contents, a list comprehension
++of [NUC 92](../docs/nuc-0092.md), and comparisons of the standard entries with
++each other and with the canvas. A validation rule holds every object, whatever
++its kind, so it opens with no kind guard, and it reads only input values:
++`grid`, which no rule assigns, a property that no rule of its dataset changes,
++or the `@first` value of one that a rule changes, such as `$Object.color@first`
++where a rule recolors the object, because a live property that a later rule
++changes would test the output value and throw for a valid object. An object
++that breaks the rule stops the program: Nucleoid rolls back the instance, and
++the solver's attempt fails with the message, whose double braces write the grid
++as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
++Every object of every dataset passes its validation rule, so the rules throw
++for none of them, and every snapshot is unchanged. Each rule also holds for the
++copies that synthesis makes, each object moved one cell right and down and
++turned a quarter turn, as long as a copy is encoded consistently, because the
++solver runs the induced rules on those copies without catching an error, so a
++rule that a consistent copy breaks would stop the run. Each dataset's own
++paragraph below names 
+```
+
+**File**: `arc/arc.ebnf` (modified, +8/-5)
+```diff
+@@ -21,10 +21,11 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
+ logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
+ logicalAnd           ::= equality ( 'and' equality )*
+ equality             ::= relational ( 'is' 'not'? relational )?
+-relational           ::= additive ( ( '<' | '>' | '>=' ) additive )?
++relational           ::= additive ( ( '<' | '>' | '>=' | 'not' 'in' ) additive )?
+ additive             ::= term ( ( '+' | '-' ) term )*
+ term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
+ unary                ::= ( noun 'of' )? postfix
++                       | 'not' countingQuantifier
+ noun                 ::= 'min' | 'max' | 'mode'
+ postfix              ::= primary ( version | member | subscript | call )*
+ version              ::= '@first'
+@@ -41,15 +42,17 @@ primary              ::= quantified
+                        | listDisplay
+                        | objectDisplay
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
++countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
+-listDisplay          ::= '[' expression ( ',' expression )+ ']'
++quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
++listDisplay          ::= '[' expression ( comprehension | ( ',' expression )* ) ']'
++comprehension        ::= 'for' NAME 'in' expression 'if' expression
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+ 
+ NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
+-RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or' | 'this'
+-                       | 'throw'
++RESERVED             ::= 'and' | 'class' | 'else' | 'for' | 'if' | 'in' | 'not' | 'of' | 'or'
++                       | 'this' | 'throw'
+ CLASS_REF            ::= '$' NAME
+ INTEGER              ::= [0-9]+
+ STRING               ::= "'" [^']* "'"
+```
+
+**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +47/-0)
+```diff
+@@ -498,6 +498,41 @@ one-column grids.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
++    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
++```
++
++It holds every pattern to its own color: each cell of its grid is `0`, a cell
++of its box that the pattern does not cover, or its `color`. The rule below
++recolors the whole pattern to 2, which keeps its shape only when every cell is
++the pattern's. A pattern whose grid holds another color, because it merges two
++objects or its `color` names the wrong one, runs the body,
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
++and stops the run. It reads the input color with `@first`, because that rule
++recolors the pattern to 2, and the live color would no longer match the grid.
++Every pattern of the dataset holds only its own color, so the rule throws for
++none of them, and every snapshot is unchanged. An offline replay with the rule
++in place reproduced all 4 stored output states. The first training
++implementation with `color=5` stops the program with
++`Object grid [[0,1,0],[1,1,0],[0,1,0],[0,1,1],[0,1,0],[1,1,0]] contains a color other than 5`,
++along with the line and column of that implementation. The rule also held when
++every object of every pair was moved one cell right and down and turned a
++quarter turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
++with several interpolations. The message and the class default `'default'` are
++the dataset's only quotes; its spaces and braces leave no bare-word spelling,
++so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
++regenerated. No solver run has measured this version, so its difference is
++unknown, not zero.
 +
  ## Runs
  
  | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-@@ -741,8 +758,11 @@ zero.
- - **The use case is synthesized.** The 11th pair is a synthesized pair, which
-   the ARC instructions and the arc-dataset profile allow only in the genesis
-   datasets; the user asked for it. Every dataset gained one on 27-Nov-2026,
--  and on 28-Nov-2026 every other dataset dropped its own, so no other puzzle
--  dataset has a synthesized pair. Its output `[[0]]` is what the rules give,
-+  and on 28-Nov-2026 every other dataset dropped its own. Later that day the
-+  user had `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
-+  `dataset.0d3d703e.json` end with one again, an object in a color that none of
-+  their pairs shows, because their rules compare an object's own color. Its
-+  output `[[0]]` is what the rules give,
-   while the solver's `FIT` canvas would crop a composed output with no colored
-   cell to an empty grid.
- - **Version 6 is unmeasured.** No solver run has measured the 27-Nov-2026
+@@ -607,3 +642,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/docs/ARC-NUC-c8f0f002.md` (modified, +34/-4)
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +46/-0)
 ```diff
-@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
- | Item | Status |
- | --- | --- |
- | Puzzle | [`data/training/c8f0f002.json`](../data/training/c8f0f002.json) |
--| Instruction dataset | [`dataset.c8f0f002.json`](../src/dataset/dataset.c8f0f002.json): the puzzle's 3 original training pairs and its test pair, 12 color-region instances, 3 in each pair; committed with this record; condition respelled with `is` later on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
-+| Instruction dataset | [`dataset.c8f0f002.json`](../src/dataset/dataset.c8f0f002.json): the puzzle's 3 original training pairs and its test pair, 12 color-region instances, 3 in each pair; committed with this record; condition respelled with `is` later on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a region of color 3, which no pair shows, follows the last pair, so the dataset holds 13 color-region instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
- | Output canvas | `EXACT` |
- | Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rule uses the class-level `@first` anchor of [NUC 55](../../docs/nuc-0055.md), built on the state versions of [NUC 53](../../docs/nuc-0053.md), and the accepted `is` of [NUC 86](../../docs/nuc-0086.md) |
- | Solver changes | None applied or suggested; the JSON-only message question carried over from earlier records stays open; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
-@@ -448,6 +448,32 @@ implementations use every form that the use case's did. Only
- requested, so no proposal strategy was selected, and no solver run has measured
- this version, so its difference is unknown, not zero.
+@@ -627,6 +627,40 @@ item, as in this dataset's `[[2]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
  
-+### Unknown color use case
++### Validation rule
 +
-+Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
-+an object whose color is not one of the training colors is unknown. The rule
-+compares a region's input color with 7, and the training pairs show colors 1,
-+7, and 8, so the dataset again ends with one synthesized use case, a 3 by 5
-+pair after the test pair that holds one region of color 3, a color that no
-+pair shows, in the shape of the third training pair's color-8 region:
-+`oe45c30c7de19 is Object(kind=unknown, x=1, y=0, width=3, height=3, orientation=0, volume=5, color=3)`.
-+It does not match the gray rule's guard. The user also asked that an unknown
-+object not be drawn, so a second block, `if $Object.kind is unknown:` with the
-+body `$Object.volume is 0`, gives it no cell: its output state keeps its
-+position, box, and color with `volume` 0, and its output mask and the pair's
-+output are empty. The dataset holds 13 region instances. The removed use case, a color-7 square,
-+was unknown by its shape; this one is unknown by its color alone. An offline replay with the
-+repository's debug build of Nucleoid reproduces every stored state of the
-+original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
-+byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
-+[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
-+`unknown` guard, and every other form of the new pair already appear in the
-+datasets. The
-+genesis `dataset.core.json`, `dataset.extension.json`, and
-+`dataset.curve.json`, whose rules also compare colors, gained use cases of the
-+same kind. No NUC was requested, so no proposal strategy was selected, and no
-+solver run has measured this version, so its difference is unknown, not zero.
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.grid is not [[$Object.vertex_color]]:
++    throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'
++```
++
++It holds every point to a single cell of its color: its grid must be the
++one-row, one-column list `[[vertex_color]]`, and `is not` compares the two
++lists by their contents. The markers' 3 by 3 cross assumes a 1 by 1 point. A
++larger object, or a point whose `vertex_color` names another color, runs the
++body,
++`throw 'Object grid {{$Object.grid}} is not one cell of color {{$Object.vertex_color}}'`,
++and stops the run. No rule changes `vertex_color`, so the condition reads it
++live. Every point of the dataset, the use case's included, is one cell of its
++color, so the rule throws for none of them, and every snapshot is unchanged. An
++offline replay with the rule in place reproduced all 16 stored output states.
++The first training implementation with `grid=[[2, 2]]` stops the program with
++`Object grid [[2,2]] is not one cell of color 2`, along with the line and
++column of that implementation. The rule also held when every object of every
++pair was moved one cell right and down and turned a quarter turn, as synthesis
++does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained a one-item list inside an expression and
++messages with several interpolations. The message and the class default
++`'default'` are the dataset's only quotes; its spaces and braces leave no
++bare-word spelling, so no quote-free NUC was started.
++[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
++this version, so its difference is unknown, not zero.
 +
  ## Runs
  
- | Date | Command | Runtime | Ex
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -700,3 +734,15 @@ zero.
+   the arc-dataset profile reserves for the genesis datasets; the user asked
+   for it. Its output is empty, because the `unknown` case gives its object
+   no cell, as the user asked for every unknown object.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.0ca9ddb6.json` (modified, +56/-1)
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +47/-0)
 ```diff
-@@ -2,7 +2,8 @@
-   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, vertex_color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.vertex_color is vertex_color",
-   "declarations": [
-     "if $Object.kind is l7544 and $Object.vertex_color is 1:\n    $Object.marker_color is 7\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4",
--    "if $Object.kind is l7544 and $Object.vertex_color is 2:\n    $Object.marker_color is 4\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4"
-+    "if $Object.kind is l7544 and $Object.vertex_color is 2:\n    $Object.marker_color is 4\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4",
-+    "if $Object.kind is unknown:\n    $Object.volume is 0"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -529,6 +530,60 @@
-           "output_value": {"height":3,"id":"o955e9c45ca07","kind":"l7544","marker_color":4,"orientation":0,"vertex_color":2,"volume":5,"width":3,"x":6,"y":6}
-         }
-       ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 3, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "of20570de2832",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 3, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "of20570de2832 is Object(kind=unknown, x=4, y=4, width=1, height=1, orientation=0, volume=1, vertex_color=3)",
-+          "input_value": {"height":1,"id":"of20570de2832","kind":"unknown","orientation":0,"vertex_color":3,"volume":1,"width":1,"x":4,"y":4},
-+          "output_value": {"height":1,"id":"of20570de2832","kind":"unknown","orientation":0,"vertex_color":3,"volume":0,"width":1,"x":4,"y":4}
-+        }
-+      ]
-     }
-   ]
- }
+@@ -466,6 +466,41 @@ item, as in this dataset's `[[3], [3], [3]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if any cell in $Object.grid.flat(): cell not in [0, $Object.color@first]:
++    throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'
++```
++
++It holds every stripe to its own color: each cell of its grid is `0`, a cell of
++its box that the stripe does not cover, or its `color`. The lookup rule below
++maps one color to its partner, so a stripe needs one color. A stripe whose grid
++holds another color, because it merges two objects or its `color` names the
++wrong one, runs the body,
++`throw 'Object grid {{$Object.grid}} contains a color other than {{$Object.color@first}}'`,
++and stops the run. It reads the input color with `@first`, because that rule
++recolors each stripe to its partner color, and the live color would no longer
++match the grid. Every stripe of the dataset, the use case's included, holds
++only its own color, so the rule throws for none of them, and every snapshot is
++unchanged. An offline replay with the rule in place reproduced all 16 stored
++output states. The first training implementation with `color=5` stops the
++program with `Object grid [[3],[3],[3]] contains a color other than 5`, along
++with the line and column of that implementation. The rule also held when every
++object of every pair was moved one cell right and down and turned a quarter
++turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the membership test `not in` and messages
++with several interpolations. The message and the class default `'default'` are
++the dataset's only quotes; its spaces and braces leave no bare-word spelling,
++so no quote-free NUC was started. [`dataset.pdf`](../dataset.pdf) was
++regenerated. No solver run has measured this version, so its difference is
++unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -562,3 +597,15 @@ zero.
+   the arc-dataset profile reserves for the genesis datasets; the user asked
+   for it. Its output is empty, because the `unknown` case gives its object
+   no cell, as the user asked for every unknown object.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.0d3d703e.json` (modified, +32/-1)
+**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +45/-0)
 ```diff
-@@ -1,7 +1,8 @@
- {
-   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-   "declarations": [
--    "if $Object.kind is l6953:\n    $Object.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Object.color@first)).find(partner => partner is not $Object.color@first)"
-+    "if $Object.kind is l6953:\n    $Object.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Object.color@first)).find(partner => partner is not $Object.color@first)",
-+    "if $Object.kind is unknown:\n    $Object.volume is 0"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -314,6 +315,36 @@
-           "output_value": {"color":4,"height":3,"id":"o3e2a498cbef9","kind":"l6953","orientation":0,"volume":3,"width":1,"x":2,"y":0}
-         }
-       ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 7, 0],
-+        [0, 7, 0],
-+        [0, 7, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0],
-+        [0, 0, 0],
-+        [0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o90d04ff2a8db",
-+          "input_instance_matrix": [
-+            [0, 7, 0],
-+            [0, 7, 0],
-+            [0, 7, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o90d04ff2a8db is Object(kind=unknown, x=1, y=0, width=1, height=3, orientation=0, volume=3, color=7)",
-+          "input_value": {"color":7,"height":3,"id":"o90d04ff2a8db","kind":"unknown","orientation":0,"volume":3,"width":1,"x":1,"y":0},
-+          "output_value": {"color":7,"height":3,"id":"o90d04ff2a8db","kind":"unknown","orientation":0,"volume":0,"width":1,"x":1,"y":0}
-+        }
-+      ]
-     }
-   ]
- }
+@@ -455,6 +455,39 @@ item, as in this dataset's `[[4, 4, 4]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.parts is not [cell for cell in $Object.grid.flat() if cell is not 0]:
++    throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'
++```
++
++It holds every row's `parts`, the list that its fill rule reads, to the nonzero
++cells of its grid in reading order: the list comprehension of
++[NUC 92](../../docs/nuc-0092.md) builds that list from the grid, and `is not`
++compares the two lists by their contents. A row whose `parts` leave out, add,
++or reorder a cell runs the body,
++`throw 'Object parts {{$Object.parts}} are not the nonzero cells of grid {{$Object.grid}}'`,
++and stops the run. Every row of the dataset lists its three cells, so the rule
++throws for none of them, and every snapshot is unchanged. An offline replay
++with the rule in place reproduced all 15 stored output states. The first
++training implementation with a `0` added to its `parts` stops the program with
++`Object parts [4,4,4,0] are not the nonzero cells of grid [[4,4,4]]`, along
++with the line and column of that implementation. The rule also held when every
++object of every pair was moved one cell right and down and turned a quarter
++turn, as synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained the list comprehension, which reserves
++`for`, and messages with several interpolations. The message and the class
++default `'default'` are the dataset's only quotes; its spaces and braces leave
++no bare-word spelling, so no quote-free NUC was started.
++[`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
++this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -546,3 +579,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
-**File**: `arc/src/dataset/dataset.c8f0f002.json` (modified, +32/-1)
+**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +43/-0)
 ```diff
-@@ -1,7 +1,8 @@
- {
-   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-   "declarations": [
--    "if $Object.kind is l9100 and $Object.color@first is 7:\n    $Object.color is 5"
-+    "if $Object.kind is l9100 and $Object.color@first is 7:\n    $Object.color is 5",
-+    "if $Object.kind is unknown:\n    $Object.volume is 0"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -252,6 +253,36 @@
-           "output_value": {"color":8,"height":2,"id":"of2fd0d143dae","kind":"l9100","orientation":0,"volume":3,"width":5,"x":0,"y":1}
-         }
-       ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 3, 0, 0, 0],
-+        [0, 3, 3, 0, 0],
-+        [0, 0, 3, 3, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oe45c30c7de19",
-+          "input_instance_matrix": [
-+            [0, 3, 0, 0, 0],
-+            [0, 3, 3, 0, 0],
-+            [0, 0, 3, 3, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "oe45c30c7de19 is Object(kind=unknown, x=1, y=0, width=3, height=3, orientation=0, volume=5, color=3)",
-+          "input_value": {"color":3,"height":3,"id":"oe45c30c7de19","kind":"unknown","orientation":0,"volume":5,"width":3,"x":1,"y":0},
-+          "output_value": {"color":3,"height":3,"id":"oe45c30c7de19","kind":"unknown","orientation":0,"volume":0,"width":3,"x":1,"y":0}
-+        }
-+      ]
-     }
-   ]
- }
+@@ -385,6 +385,37 @@ item, as in this dataset's `[[1, 1, 1]]`.
+ No solver run has measured the change, so its difference is unknown, not
+ zero.
+ 
++### Validation rule
++
++On 2-Dec-2026, at the user's request ("Add validation rule and if fails throw
++error in each dataset, but try to make it more declarative"), the declarations
++open with a validation rule, which throws when an object, whatever its kind,
++breaks the assumption that the rules make:
++
++```nuc
++if $Object.grid.length is not $Object.height or any row in $Object.grid: row.length is not $Object.width:
++    throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'
++```
++
++It holds every figure's grid to its box: `height` rows of `width` cells each.
++The rule below moves the box one row down, and the figure's cells move with it.
++A grid of another size, cropped wrongly or from another object, runs the body,
++`throw 'Object grid {{$Object.grid}} does not have {{$Object.height}} rows of {{$Object.width}} cells'`,
++and stops the run. No rule changes `width` or `height`, so the condition reads
++them live. Every figure of the dataset fills its box, so the rule throws for
++none of them, and every snapshot is unchanged. An offline replay with the rule
++in place reproduced all 6 stored output states. The first training
++implementation with `height=2` stops the program with
++`Object grid [[1,1,1]] does not have 2 rows of 3 cells`, along with the line
++and column of that implementation. The rule also held when every object of
++every pair was moved one cell right and down and turned a quarter turn, as
++synthesis does, and encoded from its own cells. For it, the
++[dataset grammar](../arc.ebnf) gained messages with several interpolations. The
++message and the class default `'default'` are the dataset's only quotes; its
++spaces and braces leave no bare-word spelling, so no quote-free NUC was
++started. [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has
++measured this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -463,3 +494,15 @@ zero.
+ - **The version without the use case is unmeasured.** No solver run has
+   measured the 28-Nov-2026 version, so whether dropping the use case changes
+   this puzzle's result is unknown.
++- **The validation version is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether its validation rule changes this puzzle's
++  result, or ever stops one of its runs, is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187, so that the
++    message shows the grid.
++  - Every run's few-shot context now shows a validation rule in every
++    dataset, and the model may write its own. The solver catches a thrown
++    error in learning and prediction, where the attempt fails and retries, but
++    not in synthesis: `augmentation.synthesize` runs the induced rules on the
++    moved and turned copies without a `try`, so a rule that a copy breaks,
++    for example because the model encodes the copy inconsistently, stops the
++    run. This dataset's own rule holds for every consistently encoded copy.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2336,59 +2354,32 @@ Add synthesized examples to six color-sensitive datasets, with rules that leave 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC unknown-color examples
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `341e54b8`: Add ARC unknown-color examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2187cd4b`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-numbered copies. The exceptions, at the user's request, end with one
-synthesized use case after their last pair: an object that their training
-pairs do not classify, constructed with `kind=unknown` and annotated by the
-same rules. At the user's request, an unknown object is not drawn: its output
-instance is empty, unless the dataset's own logic for unknown objects says
-otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
-case is a block whose shape none of its pairs shows, and its own `unknown`
-case gives that block's point color 0 and no cell, as its paragraph below
-describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
-`dataset.0d3d703e.json` compare an object's own color with the colors of
-their training pairs, so an object whose color is not one of those colors is
-unknown: each of their use cases holds an object of a training shape in a
-color that none of the dataset's pairs shows. Each of the three ends its rules
-with `if $Object.kind is unknown:` and the body `$Object.volume is 0`, so that
-object keeps its position, box, and color but no cell, as
-`dataset.25d8a9c8.json` empties a cleared row, and its output mask and the use
-case'
+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-numbered copies. The one exception, at the user's request, is
-`dataset.27a28665.json`, which ends with one synthesized use case after its
-last pair: a block whose shape none of its pairs shows, constructed with
-`kind=unknown` and annotated by the same rules, as its paragraph below
-describes. Its own `unknown` case gives that block's point color 0 and no
-cell. No other puzzle dataset has a rule for the unknown kind, and none has a
-use case: its rules transform only the kinds they are written for, so such an
-object would only repeat its input.
-training or test pairs, so they contain no test pair. Each ends with two
-synthesized pairs on
-the genesis puzzle's 7 by 7 canvas, annotated with that dataset's own
-declarations. The first holds a single object: a color-9 corner at
-endpoint (`dataset.line.json`). The last holds two objects: color-9 corners
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `341e54b8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2187cd4b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

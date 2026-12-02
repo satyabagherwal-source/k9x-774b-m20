@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:57:40.643Z",
+  "last_updated": "2026-12-02T21:08:39.965Z",
   "directives": [
     {
       "id": "CD-001",
@@ -12472,15 +12472,15 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-91SO",
+      "id": "CD-BMP6",
       "directive_title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "source_repo": "nucleoidai-nucleoid-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-91SO-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BMP6-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
-      "domain_letter": "H"
+      "date_staged": "2026-12-02",
+      "domain_letter": "F"
     },
     {
       "id": "CD-REV-3B1489",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-UOUC",
+      "id": "CD-BNVG",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UOUC-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BNVG-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -88749,11 +88749,11 @@
       "staged_date": "2026-12-01"
     },
     {
-      "id": "CD-XGZG",
+      "id": "CD-BL6D",
       "directive_title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
-      "source_repo": "crawlcove-crawlcove-robots-txt-tester-learnings",
+      "source_repo": "crawlcove-crawlcove-sitemap-validator-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-XGZG-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BL6D-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -96319,6 +96319,33 @@
       "source_repo": "trinodb-trino",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-501770-bump-the-web-ui-dependencies-group.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-095CAA",
+      "directive_title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crawlcove-crawlcove-sitemap-validator",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-095CAA-links-to-crawlcove-com-utm-medium-referr.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-0BBD28",
+      "directive_title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0BBD28-merge-branch-main-of-https-github-com-nu.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-72AE43",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-72AE43-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

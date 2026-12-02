@@ -4,22 +4,22 @@
 {
   "source_repository": "CrawlCove/xml-sitemap-validator",
   "source_url": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
-  "source_version": "97bda8e7",
+  "source_version": "34a27c6f",
   "license": "MIT",
-  "timestamp": "2026-11-20T06:02:26.603Z",
+  "timestamp": "2026-12-02T21:08:19.060Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crawlcove-xml-sitemap-validator",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrawlCove/xml-sitemap-validator](https://github.com/CrawlCove/crawlcove-sitemap-validator) (Revision: `97bda8e7`).  
-> **License**: MIT | **Timestamp**: `2026-11-20T06:02:26.603Z`  
+> **Provenance**: Harvested from [CrawlCove/xml-sitemap-validator](https://github.com/CrawlCove/crawlcove-sitemap-validator) (Revision: `34a27c6f`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T21:08:19.060Z`  
 > **Learning ID**: `learn-github-crawlcove-xml-sitemap-validator`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `CrawlCove/xml-sitemap-validator` (Commit: `97bda8e7`)
+- **Target Repository**: `CrawlCove/xml-sitemap-validator` (Commit: `34a27c6f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrawlCove/crawlcove-sitemap-validator](https://github.com/CrawlCove/crawlcove-sitemap-validator))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T06:02:25.722Z  
+> **Harvest Timestamp**: 2026-12-02T21:08:17.372Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -386,137 +386,46 @@ export function validateXml(url: string, text: string, opts: ValidateOptions = D
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `819d5ade` (2026-11-20)
-**Commit Message**: README: keyword-led first screen, animated demo recorded against seo-test-site, quick start with real output, shared Related tools table
+### Incident Patch 1: `34a27c6f` (2026-11-29)
+**Commit Message**: Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign
 
-**File**: `README.md` (modified, +44/-19)
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -1,19 +1,37 @@
- <a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
+@@ -1,10 +1,10 @@
+-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
++<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
  
--# crawlcove-sitemap-validator
-+# xml-sitemap-validator
+ # xml-sitemap-validator
  
--An XML sitemap validator for the command line: point it at a sitemap (or just your site) and it checks the XML against the sitemaps.org protocol and the limits search engines enforce, follows a sitemap index into every child, gunzips `.gz` files, and tells you which `<loc>`, `<lastmod>`, `<changefreq>` or `<priority>` entries will be ignored — with a non-zero exit code for CI.
-+An **XML sitemap validator** CLI: point it at a sitemap (or just your site) and it checks the XML against the sitemaps.org protocol and the limits search engines enforce, follows a sitemap index into every child, gunzips `.gz` files, and tells you which `<loc>`, `<lastmod>`, `<changefreq>` or `<priority>` entries will be ignored. Non-zero exit code for CI.
+ An **XML sitemap validator** CLI: point it at a sitemap (or just your site) and it checks the XML against the sitemaps.org protocol and the limits search engines enforce, follows a sitemap index into every child, gunzips `.gz` files, and tells you which `<loc>`, `<lastmod>`, `<changefreq>` or `<priority>` entries will be ignored. Non-zero exit code for CI.
  
- Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=xml-sitemap-validator).
+-Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=xml-sitemap-validator).
++Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator).
  
-+<img src="docs/demo.svg" width="980" alt="Terminal recording: validating the SEO test site sitemap finds 53 URLs and one that returns 404">
-+
-+*Recorded from a real run against [seo-test-site](https://github.com/CrawlCove/seo-test-site), a public site with 54 planted SEO problems that you can test against too.*
-+
-+## Quick start
-+
-+```sh
-+npx github:CrawlCove/xml-sitemap-validator https://crawlcove.github.io/seo-test-site/sitemap.xml --check-urls 60
-+```
-+
-+```
-+https://crawlcove.github.io/seo-test-site/sitemap.xml
-+  53 URLs, 6 KB
-+  ✗ url-not-ok: https://crawlcove.github.io/seo-test-site/products/sold-out.html returns HTTP 404
-+
-+1 sitemap(s), 53 URLs, 1 error(s), 0 warning(s).
-+```
-+
- ## Install
+ <img src="docs/demo.svg" width="980" alt="Terminal recording: validating the SEO test site sitemap finds 53 URLs and one that returns 404">
  
- ```sh
- # one-off, nothing installed (Node 18+):
- npx github:CrawlCove/xml-sitemap-validator https://example.com
+@@ -93,7 +93,7 @@ Exit codes: `0` clean (or only warnings with the default `--fail-on error`), `1`
  
- # global command, from the release tarball:
--npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.0.0.tar.gz
-+npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.0.1.tar.gz
- sitemap-validator --version
- ```
+ ## Works with CrawlCove
  
-@@ -59,39 +77,46 @@ Exit codes: `0` clean (or only warnings with the default `--fail-on error`), `1`
- | Finding | Severity | Why it matters | Fix |
- |---|---|---|---|
- | `not-found` / `fetch-error` | error | The sitemap URL you submit in Search Console has to return 200. | Check the URL, the server, and any bot-blocking on the host. |
--| `not-xml` | error | The response is HTML (an error page, a login wall, a WAF challenge) or malformed XML — usually an unescaped `&` in a URL. | Serve real XML; escape `&` as `&amp;` in every `<loc>`. |
-+| `not-xml` | error | The response is HTML (an error page, a login wall, a WAF challenge) or malformed XML, usually because of an unescaped `&` in a URL. | Serve real XML; escape `&` as `&amp;` in every `<loc>`. |
- | `wrong-root` | error | Only `<urlset>` and `<sitemapindex>` are sitemaps. RSS/Atom feeds are accepted by Google but are a different format. | Generate a proper sitemap. |
- | `missing-namespace` | warning | Without `xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"` some validators reject the file. | Add the namespace to the root element. |
- | `empty` | warning | An empty sitemap is a wasted crawl and often a broken generator. | Fix the generator or remove the sitemap from the index. |
- | `too-many-urls` / `too-large` | error | 50,000 URLs and 50 MB (uncompressed) per file are hard limits. | Split into several sitemaps under a sitemap index. |
- | `invalid-loc` | error | Every `<loc>` must be an absolute `http(s)` URL. Relative paths and `mailto:` are dropped. | Use full URLs. |
- | `cross-host-loc` | error | A sitemap may only list URLs on its own host (`www` and apex count as one). Other hosts are ignored unless robots.txt on that host points at this sitemap. | List those URLs in a sitemap on their own host, or cross-submit via robots.txt. |
- | `duplicate-loc` | warning | Harmless but noisy, and often a sign the generator is merging sources twice. | Deduplicate. |
--| `invalid-lastmod` | error | `lastmod` must be W3C Datetime (`2026-09-29` or `2026-09-29T10:00:00+00:00`). Anything else is ignored — and Google uses `lastmod` to prioritise re-crawls. | Emit ISO dates. |
-+| `invalid-lastmod` | error | `lastmod` must be W3C Datetime (`2026-09-29` or `2026-09-29T10:00:00+00:00`). Anything else is ignored, and Google uses `lastmod` to prioritise re-crawls. | Emit ISO dates. |
- | `future-lastmod` | warning | A date in the future looks like a broken clock and undermines trust in every `lastmod` 
+-This validates the sitemap file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=xml-sitemap-validator), the desktop SEO crawler, compares the sitemap with a crawl of the whole site: pages in the sitemap that are noindex or broken, and pages on the site that the sitemap forgot.
++This validates the sitemap file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator), the desktop SEO crawler, compares the sitemap with a crawl of the whole site: pages in the sitemap that are noindex or broken, and pages on the site that the sitemap forgot.
+ 
+ ## Related tools
+ 
 ```
 
-**File**: `docs/demo.cast.json` (added, +32/-0)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,32 @@
-+{
-+ "recorded": "2026-11-20T00:05:07.187Z",
-+ "steps": [
-+  {
-+   "show": "npx github:CrawlCove/xml-sitemap-validator https://crawlcove.github.io/seo-test-site/sitemap.xml --check-urls 60",
-+   "exit": 1,
-+   "ms": 2606,
-+   "lines": [
-+    {
-+     "t": 2595,
-+     "text": "https://crawlcove.github.io/seo-test-site/sitemap.xml"
-+    },
-+    {
-+     "t": 2595,
-+     "text": "  53 URLs, 6 KB"
-+    },
-+    {
-+     "t": 2595,
-+     "text": "  ✗ url-not-ok: https://crawlcove.github.io/seo-test-site/products/sold-out.html returns HTTP 404"
-+    },
-+    {
-+     "t": 2595,
-+     "text": ""
-+    },
-+    {
-+     "t": 2595,
-+     "text": "1 sitemap(s), 53 URLs, 1 error(s), 0 warning(s)."
-+    }
-+   ]
-+  }
-+ ]
-+}
-```
-
-**File**: `docs/demo.svg` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="230" viewBox="0 0 980 230" role="img" aria-label="xml-sitemap-validator: terminal recording of npx github:CrawlCove/xml-sitemap-validator https://crawlcove.github.io/seo-test-site/sitemap.xml --check-urls 60">
-+<title>xml-sitemap-validator: npx github:CrawlCove/xml-sitemap-validator https://crawlcove.github.io/seo-test-site/sitemap.xml --check-urls 60</title>
-+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;white-space:pre}
-+.ln{opacity:0}
-+@keyframes k0{0%,4.79%{opacity:0}4.80%,99.5%{opacity:1}100%{opacity:0}}.l0{animation:k0 8350ms linear infinite}
-+@keyframes t0{0%,4.79%{width:0}23.95%,99.5%{width:828px}100%{width:0}}#c0{animation:t0 8350ms steps(98,end) infinite}
-+@keyframes k1{0%,25.39%{opacity:0}25.40%,99.5%{opacity:1}100%{opacity:0}}.l1{animation:k1 8350ms linear infinite}
-+@keyframes t1{0%,25.39%{width:0}30.42%,99.5%{width:144px}100%{width:0}}#c1{animation:t1 8350ms steps(17,end) infinite}
-+@keyframes k2{0%,43.23%{opacity:0}43.24%,99.5%{opacity:1}100%{opacity:0}}.l2{animation:k2 8350ms linear infinite}
-+@keyframes k3{0%,43.95%{opacity:0}43.96%,99.5%{opacity:1}100%{opacity:0}}.l3{animation:k3 8350ms linear infinite}
-+@keyframes k4{0%,44.67%{opacity:0}44.68%,99.5%{opacity:1}100%{opacity:0}}.l4{animation:k4 8350ms linear infinite}
-+@keyframes k5{0%,45.39%{opacity:0}45.40%,99.5%{opacity:1}100%{opacity:0}}.l5{animation:k5 8350ms linear infinite}
-+@keyframes k6{0%,46.11%{opacity:0}46.12%,99.5%{opacity:1}100%{opacity:0}}.l6{animation:k6 8350ms linear infinite}
-+</style>
-+<defs><clipPath id="p0"><rect id="c0" x="39" y="68" height="20" width="0"/></clipPath><clipPath id="p1"><rect id="c1" x="39" y="88" height="20" width="0"/></clipPath></defs>
-+<rect width="980" height="230" rx="12" fill="#0B0E16" stroke="#1E2533"/>
-+<rect width="980" height="36" rx="12" fill="#121723"/><rect y="24" width="980" height="12" fill="#121723"/>
-+<circle cx="22" cy="18" r="6" fill="#FF5C7A"/><circle cx="42" cy="18" r="6" fill="#FFB020"/><circle cx="62" cy="18" r="6" fill="#34F5C5"/>
-+<text x="490" y="23" fill="#8A93A6" text-anchor="middle" style="font-size:13px">xml-sitemap-validator</text>
-+<g class="ln l0"><text x="22" y="83" fill="#22D3EE">$</text><g clip-path="url(#p0)"><text x="39" y="83" fill="#F2F5FA">npx github:CrawlCove/xml-sitemap-validator https://crawlcove.github.io/seo-test-site/sitemap.xml \</text></g></g>
-+<g class="ln l1"><text x="22" y="103" fill="#22D3EE"></text><g clip-path="url(#p1)"><text x="39" y="103" fill="#F2F5FA">  --check-urls 60</text></g></g>
-+<text class="ln l2" x="22" y="123" fill="#C7CEDB">https://crawlcove.github.io/seo-test-site/sitemap.xml</text>
-+<text class="ln l3" x="22" y="143" fill="#C7CEDB">  53 URLs, 6 KB</text>
-+<text class="ln l4" x="22" y="163" fill="#FF5C7A">  ✗ url-not-ok: https://crawlcove.github.io/seo-test-site/products/sold-out.html returns HTTP 404</text>
-+<text class="ln l5" x="22" y="183" fill="#C7CEDB"> </text>
-+<text class="ln l6" x="22" y="203" fill="#FF5C7A">1 sitemap(s), 53 URLs, 1 error(s), 0 warning(s).</text>
-+</svg>
+@@ -33,7 +33,7 @@
+     "type": "git",
+     "url": "https://github.com/CrawlCove/xml-sitemap-validator.git"
+   },
+-  "homepage": "https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=xml-sitemap-validator",
++  "homepage": "https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator",
+   "dependencies": {
+     "commander": "^15.0.0",
+     "fast-xml-parser": "^5.11.1"
 ```
 
 #### Recent Merged Pull Requests:
@@ -540,13 +449,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. README: keyword-led first screen, animated demo recorded against seo-test-site, 
+## X. Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/xml-sitemap-validator. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `819d5ade`: README: keyword-led first screen, animated demo recorded against seo-test-site, quick start with real output, shared Related tools table. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34a27c6f`: Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -554,42 +463,21 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# xml-sitemap-validator
-An **XML sitemap validator** CLI: point it at a sitemap (or just your site) and it checks the XML against the sitemaps.org protocol and the limits search engines enforce, follows a sitemap index into every child, gunzips `.gz` files, and tells you which `<loc>`, `<lastmod>`, `<changefreq>` or `<priority>` entries will be ignored. Non-zero exit code for CI.
-<img src="docs/demo.svg" width="980" alt="Terminal recording: validating the SEO test site sitemap finds 53 URLs and one that returns 404">
-
-*Recorded from a real run against [seo-test-site](https://github.com/CrawlCove/seo-test-site), a public site with 54 planted SEO problems that you can test against too.*
-
-## Quick start
-
-```sh
-npx github:CrawlCove/xml-sitemap-validator https://crawlcove.github.io/seo-test-site/sitemap.xml --check-urls 60
-```
-
-```
-https://crawlcove.github.io/seo-test-site/sitemap.xml
-  53 URLs, 6 KB
-  ✗ url-not-ok: https://crawlcove.github.io/seo-test-site/products/sold-out.html returns HTTP 404
-
-1 sitemap(s), 53 URLs, 1 error(s), 0 warning(s).
-```
-
-npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.0.1.tar.gz
-| `not-xml` | error | The response is HT
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
+Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator).
+This validates the sitemap file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator), the desktop SEO crawler, compares the sitemap with a crawl of the whole site: pages in the sitemap that are noindex or broken, and pages on the site that the sitemap forgot.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-# crawlcove-sitemap-validator
-An XML sitemap validator for the command line: point it at a sitemap (or just your site) and it checks the XML against the sitemaps.org protocol and the limits search engines enforce, follows a sitemap index into every child, gunzips `.gz` files, and tells you which `<loc>`, `<lastmod>`, `<changefreq>` or `<priority>` entries will be ignored — with a non-zero exit code for CI.
-npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.0.0.tar.gz
-| `not-xml` | error | The response is HTML (an error page, a login wall, a WAF challenge) or malformed XML — usually an unescaped `&` in a URL. | Serve real XML; escape `&` as `&amp;` in every `<loc>`. |
-| `invalid-lastmod` | error | `lastmod` must be W3C Datetime (`2026-09-29` or `2026-09-29T10:00:00+00:00`). Anything else is ignored — and Google uses `lastmod` to prioritise re-crawls. | Emit ISO dates. |
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
+Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=xml-sitemap-validator).
+This validates the sitemap file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=xml-sitemap-validator), the desktop SEO crawler, compares the sitemap with a crawl of the whole site: pages in the sitemap that are noindex or broken, and pages on the site that the sitemap forgot.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `819d5ade` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34a27c6f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

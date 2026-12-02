@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T20:57:37.066Z",
-    "lastVerified": "2026-12-02T20:57:37.066Z",
+    "lastChecked": "2026-12-02T21:08:35.200Z",
+    "lastVerified": "2026-12-02T21:08:35.200Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -279,22 +279,21 @@
     "lastVerified": "2026-12-02T06:24:41.137Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T20:27:17.524Z",
-    "lastVerified": "2026-12-02T20:27:17.524Z",
+    "lastChecked": "2026-12-02T21:08:30.162Z",
+    "lastVerified": "2026-12-02T21:08:30.162Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
+    "contentHash": "c353359e7dd3f2ee9d96536f55503ef387af5e37149306cdf4ad27b2e927cbed",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4fe41338"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -510,12 +509,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nolabs-ai-nono": {
-    "name": "nolabs-ai/nono",
+    "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T16:25:38.293Z",
-    "lastVerified": "2026-12-02T16:25:38.293Z",
+    "lastChecked": "2026-12-02T21:08:20.814Z",
+    "lastVerified": "2026-12-02T21:08:20.814Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -524,7 +523,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e2fa405d"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -3254,9 +3254,9 @@
   "sigoden-aichat": {
     "name": "aichat",
     "officialUrl": "https://github.com/sigoden/aichat",
-    "lastChecked": "2026-12-01T18:43:02.694Z",
+    "lastChecked": "2026-12-02T21:08:10.662Z",
     "revisionIdentifier": "82976d34",
-    "lastVerified": "2026-12-01T18:43:02.694Z"
+    "lastVerified": "2026-12-02T21:08:10.662Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -5321,9 +5321,9 @@
   "apache-zookeeper": {
     "name": "zookeeper",
     "officialUrl": "https://github.com/apache/zookeeper",
-    "lastChecked": "2026-12-02T00:36:17.172Z",
+    "lastChecked": "2026-12-02T21:08:23.147Z",
     "revisionIdentifier": "2b86687b",
-    "lastVerified": "2026-12-02T00:36:17.172Z"
+    "lastVerified": "2026-12-02T21:08:23.147Z"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -5794,9 +5794,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-02T02:00:00.613Z",
+    "lastChecked": "2026-12-02T21:08:18.138Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-02T02:00:00.613Z"
+    "lastVerified": "2026-12-02T21:08:18.138Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -9422,5 +9422,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crawlcove-crawlcove-sitemap-validator": {
+    "name": "CrawlCove/xml-sitemap-validator",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-02T21:08:17.372Z",
+    "lastVerified": "2026-12-02T21:08:17.372Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crawlcove-xml-sitemap-validator",
+    "contentHash": "b6dba40a6d5327b0b3506375d215caf54d2dbe25ae9421c46f71f5c4889fcb4d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "michaelbull-kotlin-result": {
+    "name": "kotlin-result",
+    "officialUrl": "https://github.com/michaelbull/kotlin-result",
+    "lastChecked": "2026-12-02T21:08:15.647Z",
+    "revisionIdentifier": "aed7438b",
+    "lastVerified": "2026-12-02T21:08:15.647Z"
   }
 }
