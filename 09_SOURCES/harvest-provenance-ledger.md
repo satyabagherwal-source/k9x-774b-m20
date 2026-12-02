@@ -15420,3 +15420,5 @@ Every entry in this ledger must capture:
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `e5702d5d` | Multi-dimensional audit evidence | 2026-12-02T14:23:44.789Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1b9f39d8` | Multi-dimensional audit evidence | 2026-12-02T14:23:56.582Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6a6e0645` | Multi-dimensional audit evidence | 2026-12-02T14:23:57.819Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `a0ffe6ef` | Multi-dimensional audit evidence | 2026-12-02T14:35:02.389Z |
+| `learn-github-librechat-ai-librechat` | `https://github.com/LibreChat-AI/LibreChat` | `bb99552a` | Multi-dimensional audit evidence | 2026-12-02T14:38:46.669Z |

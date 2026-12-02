@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T14:24:01.838Z",
+  "updated_at": "2026-12-02T14:38:51.145Z",
   "stats": {
-    "total_discovered": 12977,
-    "approved_pending_harvest": 12320,
+    "total_discovered": 12980,
+    "approved_pending_harvest": 12323,
     "harvested_count": 0,
     "rejected_count": 657,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12365,
+      "COMMUNITY_AND_EXPERT": 12368,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -280925,6 +280925,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
         "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-AFEF75D2FC43": {
+      "id": "SRC-AFEF75D2FC43",
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "title": "https://github.com/LibreChat-AI/LibreChat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:38:50.853Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/librechat-ai-librechat-learnings.md",
+        "fileName": "librechat-ai-librechat-learnings.md"
+      }
+    },
+    "SRC-C2E2DCF41C0B": {
+      "id": "SRC-C2E2DCF41C0B",
+      "url": "https://api.github.com/app/hook/deliveries/3857169343074795521/attempts",
+      "title": "https://api.github.com/app/hook/deliveries/3857169343074795521/attempts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:38:51.015Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/librechat-ai-librechat-learnings.md",
+        "fileName": "librechat-ai-librechat-learnings.md"
+      }
+    },
+    "SRC-526D17C4DD0C": {
+      "id": "SRC-526D17C4DD0C",
+      "url": "https://api.github.com/app/hook/deliveries/7001/attempts",
+      "title": "https://api.github.com/app/hook/deliveries/7001/attempts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:38:51.145Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/librechat-ai-librechat-learnings.md",
+        "fileName": "librechat-ai-librechat-learnings.md"
       }
     }
   }

@@ -22924,5 +22924,20 @@
     "downloads": 867,
     "qualityScore": 2067,
     "discoveredAt": "2026-12-02T12:58:54.334Z"
+  },
+  {
+    "name": "LibreChat",
+    "fullName": "LibreChat-AI/LibreChat",
+    "url": "https://github.com/LibreChat-AI/LibreChat",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+    "stars": 47758,
+    "forks": 9859,
+    "openIssues": 1111,
+    "language": "TypeScript",
+    "qualityScore": 27287,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-02T14:30:57.842Z"
   }
 ]

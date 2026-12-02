@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T14:24:05.300Z",
-  "total_records": 3158,
+  "last_updated": "2026-12-02T14:38:54.934Z",
+  "total_records": 3160,
   "domains": {
     "A": {
       "total": 30,
@@ -1923,7 +1923,7 @@
       ]
     },
     "H": {
-      "total": 768,
+      "total": 770,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2692,7 +2692,9 @@
         "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-core-invariants",
         "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in",
         "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari"
       ]
     },
     "I": {
@@ -12549,8 +12551,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "04e0b9462bdfcf5a73b94a9429d13f7352733f2dda4b5664ebbdc79372dfc6df",
-      "created_at": "2026-12-02T14:14:12.990Z"
+      "content_hash": "ff672b4daad3006b150379b452f7faef76ecf5c7a2b44b7c0e22125a9ef67394",
+      "created_at": "2026-12-02T14:38:54.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16507,8 +16509,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "3ae29c532c71dec3c82aed2793b4c2221397b087d62db0a0f034505faab1d9f3",
-      "created_at": "2026-12-02T09:28:41.343Z"
+      "content_hash": "4cf87d560823381f4536428c351cba7deca89cadcaa5ba50ee8b660052d9528b",
+      "created_at": "2026-12-02T14:35:03.108Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21056,8 +21058,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "dadafcc553ef362a065f5c902aad796783ddb1ecc90cc379779616a17b89e218",
-      "created_at": "2026-12-02T09:28:51.074Z"
+      "content_hash": "4196957fb3eb793f81b56ecc39a4da3cf6ce21697ee11f3020a7c12dcadc7a7c",
+      "created_at": "2026-12-02T14:38:53.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -54355,6 +54357,24 @@
       "repository": "el4cteo-fast-anything-learnings",
       "content_hash": "767e1bc63fb4f57bdccd80a9e3a4e1e8095bfdbd9f14d1ec450af39490241fa8",
       "created_at": "2026-12-02T13:14:54.406Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: LibreChat-AI/LibreChat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-librechat-ai-librechat-technical-construction-intelligence-librechat-ai-librecha.md",
+      "repository": "LibreChat-AI/LibreChat",
+      "content_hash": "8fc9c2a740da0a0efd317b9fa7526c6099b25a28a5318dbca2e59162e5b701d3",
+      "created_at": "2026-12-02T14:38:47.423Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: librechat-ai-librechat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-librechat-ai-librechat-learnings-technical-construction-intelligence-librechat-a.md",
+      "repository": "librechat-ai-librechat-learnings",
+      "content_hash": "c5a0254b9c56aab9819e42a979796854161d7818a3aeee3beb125e47ef16a0f3",
+      "created_at": "2026-12-02T14:38:51.920Z"
     }
   }
 }

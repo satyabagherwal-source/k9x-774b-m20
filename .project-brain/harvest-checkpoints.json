@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T14:23:57.828Z",
+  "last_updated": "2026-12-02T14:38:46.681Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "d5d7355b5df20050dcecf017e76ff7ca55cdd72f146177eca68046817812090d",
-      "verified_at": "2026-12-02T09:28:40.865Z",
+      "content_hash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
+      "verified_at": "2026-12-02T14:35:02.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:28:40.865Z"
+      "last_updated": "2026-12-02T14:35:02.400Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -21074,6 +21074,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-02T13:01:09.697Z"
+    },
+    "LibreChat-AI/LibreChat": {
+      "repository": "LibreChat-AI/LibreChat",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-librechat-ai-librechat",
+      "content_hash": "77bf64505cb8c4aef89a3bcfbbe4aeda67f7bbdb4cc290321e6ace7cf6881042",
+      "verified_at": "2026-12-02T14:38:46.680Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-02T14:38:46.680Z"
     }
   },
   "repos": {

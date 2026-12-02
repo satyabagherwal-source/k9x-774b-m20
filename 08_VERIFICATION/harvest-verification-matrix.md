@@ -15387,3 +15387,5 @@
 | `CYCLE-20261202-UXLB` | `2026-12-02T14:23:44.783Z` | `iii-hq/iii` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/iii-hq-iii-learnings.md` | Yes (`c05eb6c1...`) |
 | `CYCLE-20261202-V6OX` | `2026-12-02T14:23:56.577Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11789` | Yes (`e0bfa934...`) |
 | `CYCLE-20261202-V7NA` | `2026-12-02T14:23:57.814Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`21eca445...`) |
+| `CYCLE-20261202-9GFJ` | `2026-12-02T14:35:02.383Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11790` | Yes (`8416d302...`) |
+| `CYCLE-20261202-E9HJ` | `2026-12-02T14:38:46.663Z` | `LibreChat-AI/LibreChat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11791` | Yes (`77bf6450...`) |

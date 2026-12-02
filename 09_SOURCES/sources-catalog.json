@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "e121fe24",
+    "sourceVersion": "a0ffe6ef",
     "license": "MIT",
-    "contentHash": "d5d7355b5df20050dcecf017e76ff7ca55cdd72f146177eca68046817812090d",
-    "lastHarvestedAt": "2026-12-02T09:28:40.857Z",
+    "contentHash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
+    "lastHarvestedAt": "2026-12-02T14:35:02.389Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -13938,5 +13938,15 @@
     "contentHash": "2cbf5f43513e26d521522d88e3138fe60baee8109ad8c76746754aa38c2272ba",
     "lastHarvestedAt": "2026-12-02T13:01:09.688Z",
     "learningId": "learn-huggingface-caveman-so-caveling-2-mini"
+  },
+  "librechat-ai-librechat": {
+    "repository": "LibreChat-AI/LibreChat",
+    "platform": "github",
+    "sourceUrl": "https://github.com/LibreChat-AI/LibreChat",
+    "sourceVersion": "bb99552a",
+    "license": "MIT",
+    "contentHash": "77bf64505cb8c4aef89a3bcfbbe4aeda67f7bbdb4cc290321e6ace7cf6881042",
+    "lastHarvestedAt": "2026-12-02T14:38:46.669Z",
+    "learningId": "learn-github-librechat-ai-librechat"
   }
 }

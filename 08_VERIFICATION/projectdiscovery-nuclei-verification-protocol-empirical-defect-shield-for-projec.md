@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "e121fe24",
+  "source_version": "a0ffe6ef",
   "license": "MIT",
-  "timestamp": "2026-12-02T09:28:41.127Z",
+  "timestamp": "2026-12-02T14:35:02.797Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `e121fe24`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T09:28:41.127Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `a0ffe6ef`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T14:35:02.797Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `e121fe24`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `a0ffe6ef`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:28:39.546Z  
+> **Harvest Timestamp**: 2026-12-02T14:35:00.463Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33501 stars
+- **Stars / Engagement**: 33509 stars
 
 ---
 
@@ -1669,335 +1669,1027 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e121fe24` (2026-12-02)
-**Commit Message**: fix(splunk): send events with Content-Length and escape the query values
+### Incident Patch 1: `5884ed86` (2026-12-02)
+**Commit Message**: fix(js): make structs.Pack return errors instead of panicking
 
-**File**: `pkg/reporting/exporters/splunk/request_test.go` (added, +50/-0)
+**File**: `pkg/js/libs/structs/structs.go` (modified, +244/-15)
 ```diff
-@@ -0,0 +1,50 @@
-+package splunk
+@@ -2,6 +2,9 @@ package structs
+ 
+ import (
+ 	_ "embed"
++	"fmt"
++	"reflect"
++	"strconv"
+ 
+ 	"github.com/projectdiscovery/gostruct"
+ )
+@@ -29,28 +32,254 @@ func Unpack(format string, msg []byte) ([]interface{}, error) {
+ // const packed = structs.Pack('H', [0]);
+ // ```
+ func Pack(formatStr string, msg interface{}) ([]byte, error) {
+-	var args []interface{}
+-	switch v := msg.(type) {
+-	case []interface{}:
+-		args = v
+-	default:
+-		args = []interface{}{v}
+-	}
++	args := packArguments(msg)
+ 	format := buildFormatSliceFromStringFormat(formatStr)
+ 
++	// work on a copy so the caller's values are never modified
++	values := make([]interface{}, 0, len(args))
+ 	var idxMsg int
+ 	for _, f := range format {
+-		switch f {
++		code, width := formatCode(f)
++		switch code {
+ 		case "<", ">", "!":
+-		case "h", "H", "i", "I", "l", "L", "q", "Q", "b", "B":
+-			switch v := args[idxMsg].(type) {
+-			case int64:
+-				args[idxMsg] = int(v)
+-			}
+-			idxMsg++
++			continue
++		case "b", "B", "h", "H", "i", "I", "l", "L", "q", "Q", "f", "d", "?", "s":
++		default:
++			return nil, fmt.Errorf("unexpected format token: '%s'", f)
++		}
++		if code == "s" && width < 0 {
++			return nil, fmt.Errorf("format token 's' needs a width, for example '4s'")
++		}
++		if idxMsg >= len(args) {
++			return nil, fmt.Errorf("format %q needs more values than the %d given", formatStr, len(args))
++		}
++		v, err := normalizePackValue(code, args[idxMsg])
++		if err != nil {
++			return nil, fmt.Errorf("value %d for '%s': %w", idxMsg, f, err)
++		}
++		if str, ok := v.(string); ok && width >= 0 && len(str) > width {
++			// fixed width strings are truncated, like python's struct.pack
++			v = str[:width]
++		}
++		values = append(values, v)
++		idxMsg++
++	}
++	if idxMsg != len(args) {
++		return nil, fmt.Errorf("format %q takes %d values but %d were given", formatStr, idxMsg, len(args))
++	}
++	return gostruct.Pack(format, values)
++}
++
++// packArguments turns the msg argument into the list of values to pack. A
++// slice or array (of any element type, except a byte slice which is a single
++// string value) is expanded, anything else is a single value.
++func packArguments(msg interface{}) []interface{} {
++	switch v := msg.(type) {
++	case nil:
++		return nil
++	case []interface{}:
++		return v
++	case []byte:
++		return []interface{}{v}
++	}
++	rv := reflect.ValueOf(msg)
++	if rv.Kind() == reflect.Slice || rv.Kind() == reflect.Array {
++		args := make([]interface{}, rv.Len())
++		for i := range args {
++			args[i] = rv.Index(i).Interface()
++		}
++		return args
++	}
++	return []interface{}{msg}
++}
++
++// formatCode splits a format token such as "4s" into its code and count. The
++// count is -1 when the token has none.
++func formatCode(token string) (string, int) {
++	i := 0
++	for i < len(token) && token[i] >= '0' && token[i] <= '9' {
++		i++
++	}
++	if i == 0 || i == len(token) {
++		return token, -1
++	}
++	n, err := strconv.Atoi(token[:i])
++	if err != nil {
++		return token, -1
++	}
++	return token[i:], n
++}
++
++// packToInt64 converts the numeric values a javascript runtime hands over
++// (int64, float64, ...) into an int64 without narrowing, rejecting
++// non-integral floats and values that do not fit an int64.
++func packToInt64(v interface{}) (int64, bool) {
++	switch n := v.(type) {
++	case int:
++		return int64(n), true
++	case int8:
++		return int64(n), true
++	case int16:
++		return int64(n), true
++	case int32:
++		return int64(n), true
++	case int64:
++		return n, true
++	case uint:
++		if uint64(n) <= 9223372036854775807 {
++			return int64(n), true
++		}
++	case uint8:
++		return int64(n), true
++	case uint16:
++		return int64(n), true
++	case uint32:
++		return int64(n), true
++	case uint64:
++		if n <= 9223372036854775807 {
++			return int64(n), true
++		}
++	case float32:
++		return floatToInt64(float64(n))
++	case float64:
++		return floatToInt64(n)
++	}
++	return 0, false
++}
++
++// floatToInt64 converts an integral float to int64, rejecting fractional
++// and out-of-range values instead of letting the conversion wrap.
++func floatToInt64(f float64) (int64, bool) {
++	if f >= -9223372036854775808 && f < 9223372036854775808 && f == float64(int64(f)) {
++		return int64(f), true
++	}
++	return 0, false
++}
++
++// packIntBits returns the field width in bits of an integer format code.
++func packIntBits(code string) uint {
++	switch code {
++	case "b", "B":
++		return 8
++	case "h", "H":
++		return 16
++	case "i", "I", "l", "L":
++		return 32
++	default:
++		return 64
++	}
++}
++
++// fitsPackRange reports whether n fits the field width of an integer format
++// code, so gostruct never narrows a value silently (e.g. "H" wraps 65536 to
++// 0). Both the signed and the unsigned reading of the field are accepted for
++// signed and unsigned codes alike, so values returned by Unpack (which reads
++// "H" ff ff as -1) and unsigned literals such as 0xff for "b" pack back to the
++// same bytes. q and Q span the full int64 range and always fit.
++func fitsPackRange(code string, n int64) bool {
++	bits := packIntBits(code)
++	if bits >= 64 {
++		return true
++	}
++	ret
+```
+
+**File**: `pkg/js/libs/structs/structs_test.go` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++package structs
 +
 +import (
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strconv"
 +	"testing"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func TestExportSendsContentLengthAndEscapedQuery(t *testing.T) {
-+	var contentLength int64
-+	var chunked bool
-+	var body []byte
-+	var query map[string][]string
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		contentLength = r.ContentLength
-+		chunked = len(r.TransferEncoding) > 0
-+		body, _ = io.ReadAll(r.Body)
-+		query = r.URL.Query()
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer srv.Close()
-+	host, port, err := net.SplitHostPort(srv.Listener.Addr().String())
-+	require.NoError(t, err)
-+	p, err := strconv.Atoi(port)
-+	require.NoError(t, err)
-+
-+	opts := types.DefaultOptions()
-+	opts.SetExecutionID("splunk-request")
-+	require.NoError(t, protocolstate.Init(opts))
-+	defer protocolstate.Close(opts.ExecutionId)
-+
-+	e, err := New(&Options{Host: host, Port: p, Token: "tok", IndexName: "main&sourcetype=evil index", ExecutionId: opts.ExecutionId})
-+	require.NoError(t, err)
-+	require.NoError(t, e.Export(&output.ResultEvent{TemplateID: "t"}))
-+
-+	require.False(t, chunked, "the event was sent with chunked transfer encoding")
-+	require.Equal(t, int64(len(body)), contentLength)
-+	require.Positive(t, contentLength)
-+
-+	require.Equal(t, []string{"main&sourcetype=evil index"}, query["index"], "the index name must stay one query value")
-+	require.Equal(t, []string{"nuclei:splunk-hec:exporter:json"}, query["sourcetype"])
-+}
-```
-
-**File**: `pkg/reporting/exporters/splunk/splunkhec.go` (modified, +15/-10)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"io"
- 	"net"
- 	"net/http"
-+	"net/url"
- 	"time"
- 
- 	"github.com/pkg/errors"
-@@ -87,10 +88,14 @@ func New(option *Options) (*Exporter, error) {
- 	}
- 	base_url := fmt.Sprintf("%s%s", scheme, addr)
- 	sourcetype := "nuclei:splunk-hec:exporter:json"
--	url := fmt.Sprintf("%s/services/collector/event?index=%s&sourcetype=%s&source=%s", base_url, option.IndexName, sourcetype, base_url)
-+	query := url.Values{}
-+	query.Set("index", option.IndexName)
-+	query.Set("sourcetype", sourcetype)
-+	query.Set("source", base_url)
-+	eventURL := fmt.Sprintf("%s/services/collector/event?%s", base_url, query.Encode())
- 
- 	ei = &Exporter{
--		url:            url,
-+		url:            eventURL,
- 		authentication: authentication,
- 		splunk:         client,
- 	}
-@@ -100,7 +105,14 @@ func New(option *Options) (*Exporter, error) {
- // Export exports a passed result event to Splunk
- func (exporter *Exporter) Export(event *output.ResultEvent) error {
- 	// creating a request
--	req, err := http.NewRequest(http.MethodPost, exporter.url, nil)
-+	d := data{Event: event}
-+	b, err := json.Marshal(&d)
-+	if err != nil {
-+		return err
++func TestPack(t *testing.T) {
++	tests := []struct {
++		name   string
++		format string
++		msg    interface{}
++		want   []byte
++	}{
++		{"single int64", "H", int64(7), []byte{7, 0}},
++		{"big endian mix", ">HI", []interface{}{int64(1), int64(2)}, []byte{0, 1, 0, 0, 0, 2}},
++		{"typed int slice", ">HH", []int{1, 2}, []byte{0, 1, 0, 2}},
++		{"typed int64 slice", ">HH", []int64{1, 2}, []byte{0, 1, 0, 2}},
++		{"whole float64", "B", float64(5), []byte{5}},
++		{"fixed string padded", "4s", "ab", []byte{'a', 'b', 0, 0}},
++		{"fixed string truncated", "2s", "abcd", []byte{'a', 'b'}},
++		{"string from bytes", "2s", []byte("ab"), []byte{'a', 'b'}},
++		{"bool", "?", []interface{}{true}, []byte{1}},
++		{"float32 from float64", ">f", float64(1.5), []byte{0x3f, 0xc0, 0, 0}},
++		{"no values for no codes", ">", nil, []byte{}},
++		{"unsigned literal for b", "b", int64(0xff), []byte{0xff}},
++		{"signed value for B", "B", int64(-1), []byte{0xff}},
++		{"signed value for H", ">H", int64(-1), []byte{0xff, 0xff}},
++		{"unsigned literal for h", ">h", int64(0xffff), []byte{0xff, 0xff}},
++		{"high bit I", ">I", int64(0xffffffff), []byte{0xff, 0xff, 0xff, 0xff}},
++		{"signed value for I", ">I", int64(-1), []byte{0xff, 0xff, 0xff, 0xff}},
++		{"high bit L", ">L", float64(0x80000000), []byte{0x80, 0, 0, 0}},
++		{"unsigned literal for i", ">i", int64(0xffffffff), []byte{0xff, 0xff, 0xff, 0xff}},
++		{"signed value for Q", ">Q", int64(-1), []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
 +	}
-+
-+	// a bytes reader sets Content-Length and GetBody, so the event is not sent chunked
-+	req, err := http.NewRequest(http.MethodPost, exporter.url, bytes.NewReader(b))
- 	if err != nil {
- 		return errors.Wrap(err, "could not make request")
- 	}
-@@ -111,13 +123,6 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
- 	req.Header.Set("User-Agent", userAgent.Raw)
- 	req.Header.Add("Content-Type", "application/json")
- 
--	d := data{Event: event}
--	b, err := json.Marshal(&d)
--	if err != nil {
--		return err
--	}
--	req.Body = io.NopCloser(bytes.NewReader(b))
--
- 	res, err := exporter.splunk.Do(req)
- 	if err != nil {
- 		return err
-```
-
----
-
-### Incident Patch 2: `0e5b7520` (2026-12-02)
-**Commit Message**: fix(fuzz): keep analyzer cookie payloads byte-for-byte when merging live cookies
-
-**File**: `pkg/fuzz/analyzers/analyzers.go` (modified, +26/-19)
-```diff
-@@ -110,7 +110,7 @@ func SetValueAndRebuild(gr fuzz.GeneratedRequest, value string) (*retryablehttp.
- 			// Done outside the header loop because the live request may no
- 			// longer carry a Cookie header at all, and the rebuilt request must
- 			// not resurrect the cookies it had at parse time.
--			mergeRequestCookies(rebuilt, gr.Request, gr.Key)
-+			mergeRequestCookies(rebuilt, gr.Request, gr.Key, value)
- 		} else if !fuzzingCookieHeader(gr) {
- 			// Same absence problem for query/path/body/header probes: Rebuild
- 			// clones the parse-time request, so a Cookie header dropped after
-@@ -155,43 +155,50 @@ func syncLiveCookieHeader(rebuilt, current *retryablehttp.Request) {
- }
- 
- // mergeRequestCookies rebuilds the probe's Cookie header from the live request,
--// substituting the fuzzed value for the cookie under test. The live request is
-+// substituting the fuzzed pair for the cookie under test. The live request is
- // authoritative for every other cookie, including its order and any duplicate
- // names (Go allows repeated cookie names in a request), so cookies added after
- // the component was parsed survive and cookies removed since then are not
--// resurrected.
--func mergeRequestCookies(rebuilt, current *retryablehttp.Request, fuzzedKey string) {
--	var fuzzed *http.Cookie
--	for _, cookie := range rebuilt.Cookies() {
--		if cookie.Name == fuzzedKey {
--			fuzzed = cookie
--			break
--		}
--	}
-+// resurrected. Pairs are kept as raw name=value strings: serializing through
-+// http.Cookie would sanitize quote, semicolon, space and comma bytes that can
-+// be deliberate fuzzing payloads.
-+func mergeRequestCookies(rebuilt, current *retryablehttp.Request, fuzzedKey, fuzzedValue string) {
-+	fuzzed := fuzzedKey + "=" + fuzzedValue
- 
--	currentCookies := current.Cookies()
--	merged := make([]*http.Cookie, 0, len(currentCookies)+1)
-+	var merged []string
- 	var injected bool
--	for _, cookie := range currentCookies {
--		if fuzzed != nil && cookie.Name == fuzzedKey {
-+	for _, pair := range rawCookiePairs(current.Header.Values("Cookie")) {
-+		if name, _, _ := strings.Cut(pair, "="); strings.TrimSpace(name) == fuzzedKey {
- 			// servers disagree on which duplicate wins, so every occurrence of
- 			// the fuzzed name carries the payload to keep the probe meaningful
- 			merged = append(merged, fuzzed)
- 			injected = true
- 			continue
- 		}
--		merged = append(merged, cookie)
-+		merged = append(merged, pair)
- 	}
--	if fuzzed != nil && !injected {
-+	if !injected {
- 		// the live request dropped the fuzzed cookie; send the payload anyway,
- 		// otherwise the probe would be indistinguishable from the baseline
- 		merged = append(merged, fuzzed)
- 	}
- 
- 	rebuilt.Header.Del("Cookie")
--	for _, cookie := range merged {
--		rebuilt.AddCookie(cookie)
-+	if len(merged) > 0 {
-+		rebuilt.Header.Set("Cookie", strings.Join(merged, "; "))
-+	}
-+}
-+
-+func rawCookiePairs(headers []string) []string {
-+	var pairs []string
-+	for _, header := range headers {
-+		for _, pair := range strings.Split(header, ";") {
-+			if pair = strings.TrimSpace(pair); pair != "" {
-+				pairs = append(pairs, pair)
-+			}
-+		}
- 	}
-+	return pairs
- }
- 
- // MaxResponseBodyBytes bounds how much of a response body an analyzer reads so a
-```
-
-**File**: `pkg/fuzz/analyzers/analyzers_test.go` (modified, +40/-0)
-```diff
-@@ -223,3 +223,43 @@ func cookieValue(t *testing.T, req *retryablehttp.Request, name string) string {
- 	require.NoError(t, err)
- 	return cookie.Value
- }
-+
-+// TestSetValueAndRebuildKeepsFuzzedCookiePayloadRaw pins that analyzer probes
-+// carry the payload byte-for-byte: http.Cookie serialization sanitizes quote,
-+// semicolon, space and comma bytes that can be deliberate fuzzing payloads, so
-+// the merged Cookie header must be built from the raw key=value pair.
-+func TestSetValueAndRebuildKeepsFuzzedCookiePayloadRaw(t *testing.T) {
-+	for _, payload := range []string{`1' OR '1'='1`, `a"b`, `a;b`, `a b`, `a,b`} {
-+		t.Run(payload, func(t *testing.T) {
-+			raw, err := retryablehttp.NewRequest(http.MethodGet, "http://example.com/", nil)
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			var got []byte
++			var err error
++			require.NotPanics(t, func() { got, err = Pack(tt.format, tt.msg) })
 +			require.NoError(t, err)
-+			raw.Header.Set("Cookie", "session=abc123; theme=light")
-+
-+			cloned := parsedCookieComponent(t, raw)
-+
-+			rebuilt, err := SetValueAndRebuild(fuzz.GeneratedRequest{
-+				Request:   raw,
-+				Component: cloned,
-+				Key:       "session",
-+			}, payload)
-+			require.NoError(t, err)
-+			require.Equal(t, "session="+payload+"; theme=light", rebuilt.Header.Get("Cookie"))
++			require.Equal(t, tt.want, got)
 +		})
 +	}
 +}
 +
-+func TestSetValueAndRebuildReplacesPaddedCookieName(t *testing.T) {
-+	raw, err := retryablehttp.NewRequest(http.MethodGet, "http://example.com/", nil)
-+	require.NoError(t, err)
-+	raw.Header.Set("Cookie", "session =old; theme=light")
++func TestPackReturnsErrorsInsteadOfPanicking(t *testing.T) {
++	tests := []struct {
++		name   string
++		format string
++		msg    interface{}
++	}{
++		{"too few values", ">HI", []interface{}{int64(1)}},
++		{"no values", "H", []interface{}{}},
++		{"nil value list", "H", nil},
++		{"too many values", "H", []interface{}{int64(1), int64(2)}},
++		{"string for int", "H", "a"},
++		{"fractional float for int", "H", float64(1.5)},
++		{"int for string", "2s", int64(1)},
++		{"string without width", "s", "abc"},
++		{"unknown token", "z", int64(1)},
++		{"dangling count", "4", int64(1)},
++		{"b beyond width", "b", int64(256)},
++		{"B below width", "B", int64(-129)},
++		{"H beyond width", "H", int64(65536)},
++		{"h below width", "h", int64(-32769)},
++		{"I beyond width", "I", int64(1) << 32},
++		{"L below width", "L", int64(-2147483649)},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			require.NotPanics(t, func() {
++				_, err := Pack(tt.format, tt.msg)
++				require.Error(t, err)
++			})
++		})
++	}
++}
 +
-+	cloned := parsedCookieComponent(t, raw)
-+
-+	rebuilt, err := SetValueAndRebuild(fuzz.GeneratedRequest{
-+		Request:   raw,
-+		Component: cloned,
-+		Key:       "session",
-+	}, "new")
++func TestPackDoesNotModifyArguments(t *testing.T) {
++	args := []interface{}{int64(1), int64(2)}
++	_, err := Pack(">HH", args)
 +	require.NoError(t, err)
-+	require.Equal(t, "session=new; theme=light", rebuilt.Header.Get("Cookie"))
++	require.Equal(t, []interface{}{int64(1), int64(2)}, args)
++}
++
++func TestPackUnpackRoundTrip(t *testing.T) {
++	packed, err := Pack(">HIq", []interface{}{int64(513), int64(70000), int64(-2)})
++	require.NoError(t, err)
++	got, err := Unpack(">HIq", packed)
++	require.NoError(t, err)
++	require.Equal(t, []interface{}{int(513), int(70000), int(-2)}, got)
++}
++
++func TestPackUnpackRoundTripHighBits(t *testing.T) {
++	format := ">hHiIlLqQ"
++	size, err := StructsCalcSize(format)
++	require.NoError(t, err)
++	data := make([]byte, size)
++	for i := range data {
++		data[i] = 0xff
++	}
++	values, err := Unpack(format, data)
++	require.NoError(t, err)
++	packed, err := Pack(format, values)
++	require.NoError(t, err)
++	require.Equal(t, data, packed)
 +}
 ```
 
 ---
 
-### Incident Patch 3: `afdabc13` (2026-12-02)
-**Commit Message**: fix(dns): key the hashed client pool by the resolvers in use
+### Incident Patch 2: `a0ffe6ef` (2026-12-02)
+**Commit Message**: fix(flow): keep every offlinehttp request reachable as http() in flow
 
-**File**: `pkg/protocols/dns/dnsclientpool/clientpool.go` (modified, +7/-5)
+**File**: `pkg/protocols/offlinehttp/offlinehttp.go` (modified, +11/-1)
 ```diff
-@@ -96,17 +96,19 @@ func Get(options *types.Options, configuration *Configuration) (*Client, error)
- 	if len(options.InternalResolversList) == 0 && hasPolicyResolver(configuration.Resolvers) {
- 		return getPolicyClient(options, configuration)
- 	}
--	hash := configuration.Hash()
--	if client, ok := clientPool.Get(hash); ok {
--		return client, nil
--	}
--
- 	resolvers := defaultResolvers
- 	if len(options.InternalResolversList) > 0 {
- 		resolvers = options.InternalResolversList
- 	} else if len(configuration.Resolvers) > 0 {
- 		resolvers = configuration.Resolvers
- 	}
-+	// The resolvers that apply also depend on the scan's -r list, so they
-+	// are part of the key: scans with different lists must not share a client.
-+	hash := configuration.Hash() + "|" + strings.Join(resolvers, ",")
-+	if client, ok := clientPool.Get(hash); ok {
-+		return client, nil
-+	}
+@@ -9,6 +9,10 @@ import (
+ 
+ // Request is a offline http response processing request
+ type Request struct {
++	// Operators, when set, are compiled instead of options.Operators. A flow
++	// template gets one request per http step holding that step's operators.
++	Operators *operators.Operators
 +
- 	dnsClient, err := retryabledns.NewWithOptions(retryabledns.Options{
- 		BaseResolvers: resolvers,
- 		MaxRetries:    configuration.Retries,
+ 	options           *protocols.ExecutorOptions
+ 	compiledOperators []*operators.Operators
+ }
+@@ -42,7 +46,13 @@ func (request *Request) GetID() string {
+ 
+ // Compile compiles the protocol request for further execution.
+ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
+-	for _, operator := range options.Operators {
++	operatorsList := options.Operators
++	if request.Operators != nil {
++		operatorsList = []*operators.Operators{request.Operators}
++	}
++	// compiling again must not register the same operators twice
++	request.compiledOperators = nil
++	for _, operator := range operatorsList {
+ 		if err := operator.Compile(); err != nil {
+ 			return errors.Wrap(err, "could not compile operators")
+ 		}
 ```
 
-**File**: `pkg/protocols/dns/dnsclientpool/clientpool_test.go` (modified, +28/-0)
+**File**: `pkg/protocols/offlinehttp/operators_test.go` (modified, +20/-0)
 ```diff
-@@ -33,3 +33,31 @@ func TestClientsFollowResolverList(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Same(t, first, again)
+@@ -216,6 +216,26 @@ func TestHTTPMakeResult(t *testing.T) {
+ 	require.Equal(t, "1.1.1.1", finalEvent.Results[0].ExtractedResults[0], "could not get correct extracted results")
+ }
+ 
++func TestCompileTwiceKeepsOperatorsOnce(t *testing.T) {
++	options := testutils.DefaultOptions
++
++	testutils.Init(options)
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   "testing-http",
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
++	})
++	executerOpts.Operators = []*operators.Operators{{}, {}}
++
++	aggregate := &Request{}
++	step := &Request{Operators: &operators.Operators{}}
++	for i := 0; i < 2; i++ {
++		require.NoError(t, aggregate.Compile(executerOpts))
++		require.NoError(t, step.Compile(executerOpts))
++	}
++	require.Len(t, aggregate.GetCompiledOperators(), 2)
++	require.Len(t, step.GetCompiledOperators(), 1)
++}
++
+ const exampleRawRequest = `GET / HTTP/1.1
+ Host: example.com
+ Upgrade-Insecure-Requests: 1
+```
+
+**File**: `pkg/templates/compile.go` (modified, +10/-1)
+```diff
+@@ -682,8 +682,17 @@ mainLoop:
+ 	}
+ 	if len(operatorsList) > 0 {
+ 		options.Operators = operatorsList
++		requests := []protocols.Request{&offlinehttp.Request{}}
++		if options.Flow != "" {
++			// flow calls http(1), http(2), ... so every step needs its own
++			// request evaluating only that step's operators.
++			requests = make([]protocols.Request, 0, len(operatorsList))
++			for _, ops := range operatorsList {
++				requests = append(requests, &offlinehttp.Request{Operators: ops})
++			}
++		}
+ 		var err error
+-		template.Executer, err = tmplexec.NewTemplateExecuter([]protocols.Request{&offlinehttp.Request{}}, options)
++		template.Executer, err = tmplexec.NewTemplateExecuter(requests, options)
+ 		if err != nil {
+ 			// it seems like flow executor cannot be used for offline http matching (ex:http(1) && http(2))
+ 			return ErrIncompatibleWithOfflineMatching
+```
+
+**File**: `pkg/tmplexec/flow/flow_executor.go` (modified, +1/-1)
+```diff
+@@ -88,7 +88,7 @@ func NewFlowExecutor(requests []protocols.Request, ctx *scan.ScanContext, option
+ 			allprotos[templateTypes.JavascriptProtocol.String()] = append(allprotos[templateTypes.JavascriptProtocol.String()], req)
+ 		case templateTypes.OfflineHTTPProtocol:
+ 			// offlinehttp is run in passive mode but templates are same so instead of using offlinehttp() we use http() in flow
+-			allprotos[templateTypes.HTTPProtocol.String()] = append(allprotos[templateTypes.OfflineHTTPProtocol.String()], req)
++			allprotos[templateTypes.HTTPProtocol.String()] = append(allprotos[templateTypes.HTTPProtocol.String()], req)
+ 		default:
+ 			return nil, fmt.Errorf("invalid request type %s", req.Type().String())
+ 		}
+```
+
+**File**: `pkg/tmplexec/flow/offline_flow_test.go` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++package flow_test
++
++import (
++	"context"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec"
++)
++
++// parsePassive parses and compiles path with -passive enabled.
++func parsePassive(t *testing.T, path string) *templates.Template {
++	t.Helper()
++	setup()
++
++	previous := executerOpts.Options.OfflineHTTP
++	executerOpts.Options.OfflineHTTP = true
++	t.Cleanup(func() {
++		executerOpts.Options.OfflineHTTP = previous
++	})
++
++	template, err := templates.Parse(path, nil, executerOpts)
++	require.NoError(t, err, "could not parse template")
++	return template
++}
++
++// In passive mode every http step of a flow template is its own request, so
++// http(1) and http(2) each evaluate only their own operators.
++func TestOfflineFlowStepsEvaluateOwnOperators(t *testing.T) {
++	template := parsePassive(t, "testcases/offline-flow-steps.yaml")
++
++	requests := template.Executer.(*tmplexec.TemplateExecuter).ProtocolRequests()
++	require.Len(t, requests, 2)
++	for i, req := range requests {
++		ops := req.GetCompiledOperators()
++		require.Len(t, ops, 1, "request %d", i+1)
++		require.Equal(t, template.RequestsHTTP[i].Matchers[0].Words, ops[0].Matchers[0].Words, "request %d", i+1)
++	}
++
++	// each step reports its own match: http(2) only runs after http(1)
++	// matched, and only matches on its own marker.
++	cases := []struct {
++		name string
++		body string
++		want int
++	}{
++		{name: "both markers", body: "first-marker second-marker", want: 2},
++		{name: "first marker only", body: "first-marker", want: 1},
++		{name: "second marker only", body: "second-marker", want: 0},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			path := filepath.Join(t.TempDir(), "response.txt")
++			raw := "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\n" + tc.body + "\n"
++			require.NoError(t, os.WriteFile(path, []byte(raw), 0o600))
++
++			input := contextargs.NewWithInput(context.Background(), path)
++			ctx := scan.NewScanContext(context.Background(), input)
++			// results are collected on ctx, flow only needs a callback to call
++			ctx.OnResult = func(*output.InternalWrappedEvent) {}
++			got, err := template.Executer.ExecuteWithResults(ctx)
++			require.NoError(t, err)
++			require.Len(t, got, tc.want)
++		})
++	}
++}
++
++// Without a flow the passive request keeps every step's operators together.
++func TestOfflineNoFlowKeepsAggregateRequest(t *testing.T) {
++	template := parsePassive(t, "testcases/offline-noflow-steps.yaml")
++
++	requests := template.Executer.(*tmplexec.TemplateExecuter).ProtocolRequests()
++	require.Len(t, requests, 1)
++	require.Len(t, requests[0].GetCompiledOperators(), 2)
++}
+```
+
+**File**: `pkg/tmplexec/flow/offline_protocols_test.go` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++package flow
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++)
++
++type stubRequest struct {
++	protocols.Request
++	typ templateTypes.ProtocolType
++}
++
++func (s *stubRequest) Type() templateTypes.ProtocolType { return s.typ }
++
++// In passive mode the http requests of a flow template have the offlinehttp
++// type. All of them have to stay reachable as http(1), http(2), ...
++func TestNewFlowExecutorKeepsEveryOfflineHTTPRequest(t *testing.T) {
++	reqs := []protocols.Request{
++		&stubRequest{typ: templateTypes.OfflineHTTPProtocol},
++		&stubRequest{typ: templateTypes.OfflineHTTPProtocol},
++		&stubRequest{typ: templateTypes.OfflineHTTPProtocol},
++	}
++	f, err := NewFlowExecutor(reqs, nil, nil, nil, nil)
++	require.NoError(t, err)
++	require.Len(t, f.allProtocols[templateTypes.HTTPProtocol.String()], 3)
++}
+```
+
+**File**: `pkg/tmplexec/flow/testcases/offline-flow-steps.yaml` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++id: offline-flow-steps
++info:
++  name: Offline flow steps
++  author: pdteam
++  severity: info
++
++flow: http(1) && http(2)
++
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++
++    matchers:
++      - type: word
++        words:
++          - "first-marker"
++
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++
++    matchers:
++      - type: word
++        words:
++          - "second-marker"
+```
+
+**File**: `pkg/tmplexec/flow/testcases/offline-noflow-steps.yaml` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++id: offline-noflow-steps
++info:
++  name: Offline steps without flow
++  author: pdteam
++  severity: info
++
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++
++    matchers:
++      - type: word
++        words:
++          - "first-marker"
++
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++
++    matchers:
++      - type: word
++        words:
++          - "second-marker"
+```
+
+---
+
+### Incident Patch 3: `874a6fd9` (2026-12-02)
+**Commit Message**: fix: bound file and stream reads for cert/key, OpenAPI var dump and swagger input
+
+**File**: `cmd/tools/signer/main.go` (modified, +2/-1)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"crypto/sha256"
+ 	"encoding/hex"
+ 	"flag"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/boundedread"
+ 	"os"
+ 	"path/filepath"
+ 
+@@ -52,7 +53,7 @@ func main() {
+ 	if err != nil {
+ 		gologger.Fatal().Msgf("failed to create signer: %s", err)
+ 	}
+-	certData, err := os.ReadFile(cert)
++	certData, err := boundedread.ReadFile(cert, boundedread.MaxKeyFileSize)
+ 	if err != nil {
+ 		gologger.Fatal().Msgf("failed to read certificate file %s: %s", cert, err)
+ 	}
+```
+
+**File**: `pkg/input/formats/formats.go` (modified, +2/-1)
+```diff
+@@ -2,6 +2,7 @@ package formats
+ 
+ import (
+ 	"errors"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/boundedread"
+ 	"io"
+ 	"os"
+ 	"strings"
+@@ -81,7 +82,7 @@ func ReadOpenAPIVarDumpFile() (*OpenAPIParamsCfgFile, error) {
+ 	if !fileutil.FileExists(DefaultVarDumpFileName) {
+ 		return nil, ErrNoVarsDumpFile
+ 	}
+-	bin, err := os.ReadFile(DefaultVarDumpFileName)
++	bin, err := boundedread.ReadFile(DefaultVarDumpFileName, boundedread.MaxSpecFileSize)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+```
+
+**File**: `pkg/templates/signer/default.go` (modified, +24/-5)
+```diff
+@@ -1,6 +1,9 @@
+ package signer
+ 
+ import (
++	"errors"
++	"fmt"
++
+ 	"github.com/projectdiscovery/gologger"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
+@@ -21,14 +24,30 @@ func init() {
+ 	DefaultTemplateVerifiers = append(DefaultTemplateVerifiers, &TemplateSigner{handler: h})
+ 
+ 	// try to load default user cert
++	usr, err := readUserVerifier(config.DefaultConfig.GetKeysDir())
++	if err != nil {
++		gologger.Warning().Msgf("could not load user certificate: %s\n", err)
++	}
++	if usr != nil {
++		DefaultTemplateVerifiers = append(DefaultTemplateVerifiers, &TemplateSigner{handler: usr})
++	}
++}
++
++// readUserVerifier loads the user certificate. A missing certificate is not
++// an error; any other failure, such as an oversized file, is returned so the
++// caller can report it instead of dropping the cert silently.
++func readUserVerifier(dir string) (*KeyHandler, error) {
+ 	usr := &KeyHandler{}
+-	if err := usr.ReadCert(CertEnvVarName, config.DefaultConfig.GetKeysDir()); err == nil {
+-		if err := usr.ParseUserCert(); err != nil {
+-			gologger.Error().Msgf("malformed user cert found: %s\n", err)
+-			return
++	if err := usr.ReadCert(CertEnvVarName, dir); err != nil {
++		if errors.Is(err, ErrNoCertificate) {
++			return nil, nil
+ 		}
+-		DefaultTemplateVerifiers = append(DefaultTemplateVerifiers, &TemplateSigner{handler: usr})
++		return nil, err
++	}
++	if err := usr.ParseUserCert(); err != nil {
++		return nil, fmt.Errorf("malformed user cert found: %w", err)
+ 	}
++	return usr, nil
+ }
+ 
+ // AddSignerToDefault adds a signer to the default list of signers
+```
+
+**File**: `pkg/templates/signer/default_verifier_test.go` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++package signer
++
++import (
++	"errors"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/boundedread"
++	"github.com/stretchr/testify/require"
++)
++
++func TestReadUserVerifierReportsOversizedCert(t *testing.T) {
++	t.Setenv(CertEnvVarName, "")
++	dir := t.TempDir()
++
++	usr, err := readUserVerifier(dir)
++	require.NoError(t, err)
++	require.Nil(t, usr, "a missing cert is not an error")
++
++	big := make([]byte, boundedread.MaxKeyFileSize+1)
++	require.NoError(t, os.WriteFile(filepath.Join(dir, CertFilename), big, 0600))
++	usr, err = readUserVerifier(dir)
++	require.Nil(t, usr)
++	require.True(t, errors.Is(err, boundedread.ErrTooLarge), "got %v", err)
++}
+```
+
+**File**: `pkg/templates/signer/handler.go` (modified, +31/-9)
+```diff
+@@ -8,7 +8,9 @@ import (
+ 	"crypto/x509"
+ 	"crypto/x509/pkix"
+ 	"encoding/pem"
++	"errors"
+ 	"fmt"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/boundedread"
+ 	"math/big"
+ 	"os"
+ 	"path/filepath"
+@@ -49,30 +51,46 @@ type KeyHandler struct {
+ // ReadCert reads the user certificate from environment variable or given directory
+ func (k *KeyHandler) ReadCert(envName, dir string) error {
+ 	// read from env
+-	if cert := k.getEnvContent(envName); cert != nil {
++	cert, err := k.getEnvContent(envName)
++	if err != nil {
++		return err
++	}
++	if cert != nil {
+ 		k.UserCert = cert
+ 		return nil
+ 	}
+ 	// read from disk
+-	if cert, err := os.ReadFile(filepath.Join(dir, CertFilename)); err == nil {
++	cert, err = boundedread.ReadFile(filepath.Join(dir, CertFilename), boundedread.MaxKeyFileSize)
++	if err == nil {
+ 		k.UserCert = cert
+ 		return nil
+ 	}
++	if errors.Is(err, boundedread.ErrTooLarge) {
++		return err
++	}
+ 	return ErrNoCertificate
+ }
+ 
+ // ReadPrivateKey reads the private key from environment variable or given directory
+ func (k *KeyHandler) ReadPrivateKey(envName, dir string) error {
+ 	// read from env
+-	if privateKey := k.getEnvContent(envName); privateKey != nil {
++	privateKey, err := k.getEnvContent(envName)
++	if err != nil {
++		return err
++	}
++	if privateKey != nil {
+ 		k.PrivateKey = privateKey
+ 		return nil
+ 	}
+ 	// read from disk
+-	if privateKey, err := os.ReadFile(filepath.Join(dir, PrivateKeyFilename)); err == nil {
++	privateKey, err = boundedread.ReadFile(filepath.Join(dir, PrivateKeyFilename), boundedread.MaxKeyFileSize)
++	if err == nil {
+ 		k.PrivateKey = privateKey
+ 		return nil
+ 	}
++	if errors.Is(err, boundedread.ErrTooLarge) {
++		return err
++	}
+ 	return ErrNoPrivateKey
+ }
+ 
+@@ -183,19 +201,23 @@ func (k *KeyHandler) SaveToDisk(dir string) error {
+ 
+ // getEnvContent returns the content of the environment variable
+ // if it is a file then it loads its content
+-func (k *KeyHandler) getEnvContent(name string) []byte {
++func (k *KeyHandler) getEnvContent(name string) ([]byte, error) {
+ 	val := os.Getenv(name)
+ 	if val == "" {
+-		return nil
++		return nil, nil
+ 	}
+ 	if fileutil.FileExists(val) {
+-		data, err := os.ReadFile(val)
++		data, err := boundedread.ReadFile(val, boundedread.MaxKeyFileSize)
++		if errors.Is(err, boundedread.ErrTooLarge) {
++			// report an oversized file instead of ending the process
++			return nil, err
++		}
+ 		if err != nil {
+ 			gologger.Fatal().Msgf("failed to read file: %s", err)
+ 		}
+-		return data
++		return data, nil
+ 	}
+-	return []byte(val)
++	return []byte(val), nil
+ }
+ 
+ // generateCertWithKey creates a self-signed certificate with the given identifier and private key
+```
+
+**File**: `pkg/templates/signer/handler_bounded_test.go` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++package signer
++
++import (
++	"bytes"
++	"errors"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/boundedread"
++)
++
++func TestKeyHandlerRejectsOversizedFiles(t *testing.T) {
++	dir := t.TempDir()
++	big := bytes.Repeat([]byte("A"), int(boundedread.MaxKeyFileSize)+1)
++	if err := os.WriteFile(filepath.Join(dir, CertFilename), big, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(filepath.Join(dir, PrivateKeyFilename), big, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	k := &KeyHandler{}
++	if err := k.ReadCert("NUCLEI_TEST_UNSET_CERT", dir); !errors.Is(err, boundedread.ErrTooLarge) {
++		t.Fatalf("ReadCert: expected ErrTooLarge, got %v", err)
++	}
++	if err := k.ReadPrivateKey("NUCLEI_TEST_UNSET_KEY", dir); !errors.Is(err, boundedread.ErrTooLarge) {
++		t.Fatalf("ReadPrivateKey: expected ErrTooLarge, got %v", err)
++	}
++	if len(k.UserCert) != 0 || len(k.PrivateKey) != 0 {
++		t.Fatal("oversized content must not be loaded")
++	}
++}
++
++func TestShouldRegenerateKeys(t *testing.T) {
++	if shouldRegenerateKeys(boundedread.ErrTooLarge) {
++		t.Fatal("an oversized key file must not trigger key generation")
++	}
++	if !shouldRegenerateKeys(ErrNoCertificate) {
++		t.Fatal("a missing certificate should still trigger key generation")
++	}
++}
++
++func TestReadKeyFilesOversizedKeyWithMissingCert(t *testing.T) {
++	dir := t.TempDir()
++	big := bytes.Repeat([]byte("A"), int(boundedread.MaxKeyFileSize)+1)
++	if err := os.WriteFile(filepath.Join(dir, PrivateKeyFilename), big, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	err := readKeyFiles(&KeyHandler{}, dir)
++	if !errors.Is(err, boundedread.ErrTooLarge) {
++		t.Fatalf("expected ErrTooLarge, got %v", err)
++	}
++	if shouldRegenerateKeys(err) {
++		t.Fatal("an oversized private key must not be regenerated over")
++	}
++	if err := readKeyFiles(&KeyHandler{}, t.TempDir()); !errors.Is(err, ErrNoCertificate) {
++		t.Fatalf("missing files should still allow regeneration, got %v", err)
++	}
++}
++
++func TestKeyHandlerEnvFileOversizedReturnsError(t *testing.T) {
++	dir := t.TempDir()
++	big := bytes.Repeat([]byte("A"), int(boundedread.MaxKeyFileSize)+1)
++	file := filepath.Join(dir, "big.pem")
++	if err := os.WriteFile(file, big, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	t.Setenv("NUCLEI_TEST_BIG_CERT", file)
++	t.Setenv("NUCLEI_TEST_BIG_KEY", file)
++	k := &KeyHandler{}
++	if err := k.ReadCert("NUCLEI_TEST_BIG_CERT", dir); !errors.Is(err, boundedread.ErrTooLarge) {
++		t.Fatalf("ReadCert: expected ErrTooLarge, got %v", err)
++	}
++	if err := k.ReadPrivateKey("NUCLEI_TEST_BIG_KEY", dir); !errors.Is(err, boundedread.ErrTooLarge) {
++		t.Fatalf("ReadPrivateKey: expected ErrTooLarge, got %v", err)
++	}
++}
+```
+
+**File**: `pkg/templates/signer/tmpl_signer.go` (modified, +28/-6)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 	"encoding/hex"
+ 	"errors"
+ 	"fmt"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/boundedread"
+ 	"os"
+ 	"strings"
+ 	"sync"
+@@ -274,10 +275,12 @@ func NewTemplateSigner(cert, privateKey []byte) (*TemplateSigner, error) {
+ 		handler.UserCert = cert
+ 		handler.PrivateKey = privateKey
+ 	} else {
+-		err = handler.ReadCert(CertEnvVarName, config.DefaultConfig.GetKeysDir())
+-		if err == nil {
+-			err = handler.ReadPrivateKey(PrivateKeyEnvName, config.DefaultConfig.GetKeysDir())
+-		}
++		err = readKeyFiles(handler, config.DefaultConfig.GetKeysDir())
++	}
++
++	if err != nil && !SkipGeneratingKeys && !shouldRegenerateKeys(err) {
++		// an oversized key or cert file is not a missing one: never replace it
++		return nil, err
+ 	}
+ 
+ 	if err != nil && !SkipGeneratingKeys {
+@@ -312,12 +315,12 @@ func NewTemplateSigner(cert, privateKey []byte) (*TemplateSigner, error) {
+ 
+ // NewTemplateSignerFromFiles creates a new signer for signing templates
+ func NewTemplateSignerFromFiles(cert, privKey string) (*TemplateSigner, error) {
+-	certData, err := os.ReadFile(cert)
++	certData, err := boundedread.ReadFile(cert, boundedread.MaxKeyFileSize)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+-	privKeyData, err := os.ReadFile(privKey)
++	privKeyData, err := boundedread.ReadFile(privKey, boundedread.MaxKeyFileSize)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -344,3 +347,22 @@ func NewTemplateSigVerifier(cert []byte) (*TemplateSigner, error) {
+ 		handler: handler,
+ 	}, nil
  }
 +
-+// A template that sets retries above 1 (the default is 3) takes the hashed
-+// pool path. That client must follow the scan's -r resolver list as well.
-+func TestHashedClientsFollowResolverList(t *testing.T) {
-+	previousClient := normalClient
-+	previousPool := clientPool
-+	t.Cleanup(func() {
-+		normalClient = previousClient
-+		clientPool = previousPool
-+	})
-+	normalClient = nil
-+	clientPool = nil
++// shouldRegenerateKeys reports whether a failure to read the user key pair
++// should lead to generating new keys. An oversized file exists on disk, so
++// generating keys would overwrite it.
++// readKeyFiles reads the certificate and the private key. Both files are
++// always checked, so an oversized private key is reported even when the
++// certificate is missing and is never overwritten by key regeneration.
++func readKeyFiles(handler *KeyHandler, dir string) error {
++	err := handler.ReadCert(CertEnvVarName, dir)
++	keyErr := handler.ReadPrivateKey(PrivateKeyEnvName, dir)
++	if err == nil || !shouldRegenerateKeys(keyErr) {
++		return keyErr
++	}
++	return err
++}
 +
-+	firstOptions := &types.Options{InternalResolversList: []string{"192.0.2.1:53"}}
-+	secondOptions := &types.Options{InternalResolversList: []string{"192.0.2.2:53"}}
-+	require.NoError(t, Init(firstOptions))
++func shouldRegenerateKeys(err error) bool {
++	return !errors.Is(err, boundedread.ErrTooLarge)
++}
+```
+
+**File**: `pkg/utils/boundedread/boundedread.go` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++// Package boundedread reads local files and streams with a maximum size, so a
++// huge or hostile input fails with a clear error instead of being buffered
++// whole into memory.
++package boundedread
 +
-+	configuration := &Configuration{Retries: 3}
-+	first, err := Get(firstOptions, configuration)
-+	require.NoError(t, err)
-+	second, err := Get(secondOptions, configuration)
-+	require.NoError(t, err)
-+	require.NotSame(t, first, second)
++import (
++	"errors"
++	"fmt"
++	"io"
++	"os"
++)
 +
-+	again, err := Get(firstOptions, configuration)
-+	require.NoError(t, err)
-+	require.Same(t, first, again)
++const (
++	// MaxKeyFileSize is the largest certificate or private key file accepted.
++	MaxKeyFileSize int64 = 1 << 20 // 1 MiB
++	// MaxSpecFileSize is the largest OpenAPI/Swagger spec or variable dump
++	// file accepted. It matches the limit used when downloading specs.
++	MaxSpecFileSize int64 = 10 << 20 // 10 MiB
++)
++
++// ErrTooLarge is returned when the input is bigger than the allowed size.
++var ErrTooLarge = errors.New("input exceeds the maximum allowed size")
++
++// ReadAll reads r completely and fails with ErrTooLarge when it holds more
++// than max bytes.
++func ReadAll(r io.Reader, max int64) ([]byte, error) {
++	data, err := io.ReadAll(io.LimitReader(r, max+1))
++	if err != nil {
++		return nil, err
++	}
++	if int64(len(data)) > max {
++		return nil, fmt.Errorf("%w (limit %d bytes)", ErrTooLarge, max)
++	}
++	return data, nil
++}
++
++// ReadFile reads the named file and fails with ErrTooLarge when it holds more
++// than max bytes. The size is checked before reading, and the read itself is
++// capped for files that grow or report no size.
++func ReadFile(name string, max int64) ([]byte, error) {
++	f, err := os.Open(name)
++	if err != nil {
++		return nil, err
++	}
++	defer func() { _ = f.Close() }()
++
++	if info, err := f.Stat(); err == nil && info.Size() > max {
++		return nil, fmt.Errorf("%s: %w (limit %d bytes)", name, ErrTooLarge, max)
++	}
++	data, err := ReadAll(f, max)
++	if err != nil {
++		return nil, fmt.Errorf("%s: %w", name, err)
++	}
++	return data, nil
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8409** (2026-12-02): fix(authx): query auth params override existing values (@hakarrr)
+- **PR #8408** (2026-12-02): fix(flow): keep every offlinehttp request reachable as http() in flow (@hakarrr)
+- **PR #8407** (2026-12-02): fix(js): make structs.Pack return errors instead of panicking (@hakarrr)
+- **PR #8406** (2026-12-02): fix(file): match file extensions case-insensitively (@hakarrr)
+- **PR #8401** (2026-12-02): fix(http): ignore string literals when detecting request conditions (@hakarrr)
 - **PR #8400** (2026-12-02): fix(har): rebuild the request body from postData params (@hakarrr)
-- **PR #8398** (2026-12-02): fix(fuzz): validate batteringram rule against effective attack type (@hakarrr)
-- **PR #8397** (2026-12-02): fix(output): keep request and response on the event with -omit-raw (@hakarrr)
-- **PR #8396** (2026-12-02): fix(splunk): send events with Content-Length and escape the query values (@hakarrr)
-- **PR #8395** (2026-12-02): fix(es): bracket IPv6 hosts and send events with Content-Length (@hakarrr)
-- **PR #8394** (closed): fix(ldap): return an empty string from DecodeSID for short or truncated input (@hakarrr)
 
 ---
 
@@ -2017,71 +2709,80 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. splunk): send events with Content-Length and escape the query values
+## X. js): make structs.Pack return errors instead of panicking
 
 **RULE**:
-When implementing operations in `pkg/reporting/exporters/splunk/request_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/libs/structs/structs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e121fe24`: splunk): send events with Content-Length and escape the query values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5884ed86`: js): make structs.Pack return errors instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/splunk/request_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/libs/structs/structs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package splunk
-
-import (
-	"io"
-	"net"
-	"net/http"
-	"net/http/httptest"
+	"fmt"
+	"reflect"
 	"strconv"
-	"testing"
+	args := packArguments(msg)
+	// work on a copy so the caller's values are never modified
+	values := make([]interface{}, 0, len(args))
+		code, width := formatCode(f)
+		switch code {
+			continue
+		case "b", "B", "h", "H", "i", "I", "l", "L", "q", "Q", "f", "d", "?", "s":
+		default:
+			return nil, fmt.Errorf("unexpected format token: '%s'", f)
+		}
+		if code == "s" && width < 0 {
+			return nil, fmt.Errorf("format token 's' needs a width, for example '4s'")
+		}
+		if idxMsg >= len(args) {
+			return nil, fmt.Errorf("format %q needs more values than the %d given", formatStr, len(args))
+		}
+		v, err := normalizePackValue(code, args[idxMsg])
+		if err != nil {
+			return nil, fmt.Errorf("value %d for '%s': %w", idxMsg, f, err)
+		}
+		if str, ok := v.(string); ok && width >= 0 && len(str) > width {
+			// fixed width strings are truncated, like python's struct.pack
+			v = str[:width]
+		}
+		values = append(values, v)
+		idxMsg++
+	}
+	if idxMsg != len(args) {
+		return nil, fmt.Errorf("format %q takes %d values but %d were given", formatStr, idxMsg, len(args))
+	}
+	return gostruct.Pack(format, values)
+}
 
-	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-	"github.com/stretchr/testify/require"
-)
-
-func TestExportSendsContentLengthAndEscapedQuery(t *testing.T) {
-	var contentLength int64
-	var chunked bool
-	var body []byte
-	var query map[string][]string
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		contentLength = r.ContentLength
-		chunked = len(r.TransferEncoding) > 0
-		body, _ = io.ReadAll(r.Body)
-		query = r.URL.Query()
-		w.WriteHeader(http.StatusOK)
-	}))
-	defer srv.Close()
-	host, port, err := net.SplitHostPort(srv.Listener.Addr().String())
-	require.NoError(t, err)
-	p, err := strconv.Atoi(port)
-	require.NoError(t, err)
-
-	opts := types.DefaultOptions()
-	opts.SetExecutionID("splunk-request")
-	require.NoError(t, protocolstate.Init(opts))
-	defer protocolstate.Close(opts.ExecutionId)
-
-	e, err := New(&Options{Host: host, Port: p, Token: "tok", IndexName: "main&sourcetype=evil index", ExecutionId: opts.ExecutionId})
-	require.N
+// packArguments turns the msg argument into the list of values to pac
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	var args []interface{}
+	switch v := msg.(type) {
+	case []interface{}:
+		args = v
+	default:
+		args = []interface{}{v}
+	}
+		switch f {
+		case "h", "H", "i", "I", "l", "L", "q", "Q", "b", "B":
+			switch v := args[idxMsg].(type) {
+			case int64:
+				args[idxMsg] = int(v)
+			}
+			idxMsg++
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e121fe24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5884ed86` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T14:23:57.825Z",
-  "total_cycles_completed": 14583,
-  "total_learnings_persisted": 14583,
-  "total_rules_promoted": 12773,
+  "last_updated": "2026-12-02T14:38:46.676Z",
+  "total_cycles_completed": 14585,
+  "total_learnings_persisted": 14585,
+  "total_rules_promoted": 12775,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:56:44.042Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T01:06:43.978Z",
-      "repository": "BAAI/bge-reranker-v2-m3",
-      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T01:06:46.988Z",
       "repository": "ntex-rs/ntex",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T14:23:57.825Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:35:02.396Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:38:46.676Z",
+      "repository": "LibreChat-AI/LibreChat",
+      "learningId": "learn-github-librechat-ai-librechat",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

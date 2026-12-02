@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T14:24:05.552Z",
-  "total_verified_learnings": 9189,
+  "last_updated": "2026-12-02T14:38:55.236Z",
+  "total_verified_learnings": 9190,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29093,
+  "total_items": 29103,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220362,9 +220362,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "04e0b9462bdfcf5a73b94a9429d13f7352733f2dda4b5664ebbdc79372dfc6df",
+      "content_hash": "ff672b4daad3006b150379b452f7faef76ecf5c7a2b44b7c0e22125a9ef67394",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T14:14:12.990Z"
+      "persisted_at": "2026-12-02T14:38:54.934Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220374,9 +220374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9862743d62dd880bee71efa68b6caf4b9a0294c73dddc9ee1097dbd08e022a0e",
+      "content_hash": "fc3bb76c965df3ae8203097356c04c04d6b746fdca0d890d594e33a9712f8f10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:14:13.304Z"
+      "persisted_at": "2026-12-02T14:38:55.236Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -234330,8 +234330,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "e121fe24",
-      "content_hash": "d5d7355b5df20050dcecf017e76ff7ca55cdd72f146177eca68046817812090d",
+      "source_version": "a0ffe6ef",
+      "content_hash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -234454,6 +234454,11 @@
           "number": 11747,
           "title": "send events with Content-Length and escape the query values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11790,
+          "title": "make structs.Pack return errors instead of panicking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234461,7 +234466,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:28:40.590Z",
+      "verified_at": "2026-12-02T14:35:02.021Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234503,10 +234508,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "e121fe24",
-      "content_hash": "3ae29c532c71dec3c82aed2793b4c2221397b087d62db0a0f034505faab1d9f3",
+      "source_version": "a0ffe6ef",
+      "content_hash": "4cf87d560823381f4536428c351cba7deca89cadcaa5ba50ee8b660052d9528b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T09:28:41.343Z"
+      "persisted_at": "2026-12-02T14:35:03.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -234515,10 +234520,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "e121fe24",
-      "content_hash": "9e34a1d19b6e805a96937a8c2b931db41baf2ed117e24e4be32b1dcaef738bf2",
+      "source_version": "a0ffe6ef",
+      "content_hash": "bfb3659be9f3a4ad13d96eb148d6a792b420dbfe406780ce957e70e184355283",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:41.553Z"
+      "persisted_at": "2026-12-02T14:35:03.412Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -250405,9 +250410,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "dadafcc553ef362a065f5c902aad796783ddb1ecc90cc379779616a17b89e218",
+      "content_hash": "4196957fb3eb793f81b56ecc39a4da3cf6ce21697ee11f3020a7c12dcadc7a7c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T09:28:51.074Z"
+      "persisted_at": "2026-12-02T14:38:53.355Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -250417,9 +250422,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "9485a37e3a7b3f46e5c0493d114bbc34e2f645f1a920a111c6d1d94e4f8f7feb",
+      "content_hash": "7571c5d431d0d35fc4c4764d5debfb68174ae8b6654e494f74de67e148ffacfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:51.278Z"
+      "persisted_at": "2026-12-02T14:38:53.694Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -354565,13 +354570,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IO5M-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EFLX-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e0410453d648e0d713cd2e305a6b27d17eb5f180bc714569c10e0b468706004",
+      "content_hash": "5a29c9aefecaaef572002fdaaf3e7ddb45d5f083676a62ae2e86b5b54e6addfd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T14:14:12.683Z"
+      "persisted_at": "2026-12-02T14:38:54.598Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -401965,6 +401970,151 @@
       "content_hash": "2cdf12e26f0048173c90e5c27aca5e222704b38355d0ae29c7d517966c4727b3",
       "domain_letter": "B",
       "persisted_at": "2026-12-02T14:24:03.540Z"
+    },
+    "rule-11790": {
+      "learning_id": "rule-11790",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11790,
+      "title": "make structs.Pack return errors instead of panicking",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "a0ffe6ef",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:35:02.021Z"
+    },
+    "candidate_directive-make-structs-pack-return-errors-instead-of-panicking": {
+      "item_id": "candidate_directive-make-structs-pack-return-errors-instead-of-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9GQU-make-structs-pack-return-errors-instead-of-panicking.md",
+      "title": "make structs.Pack return errors instead of panicking",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "a0ffe6ef",
+      "content_hash": "e3fae98dc699da14ce526fc407717b55908b32ba39c62e4170a92f1d7dda0acb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:35:02.798Z"
+    },
+    "learn-github-librechat-ai-librechat": {
+      "learning_id": "learn-github-librechat-ai-librechat",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "LibreChat-AI/LibreChat",
+      "repository": "LibreChat-AI/LibreChat",
+      "slug": "librechat-ai-librechat",
+      "platform": "github",
+      "source_url": "https://github.com/LibreChat-AI/LibreChat",
+      "source_version": "bb99552a",
+      "content_hash": "77bf64505cb8c4aef89a3bcfbbe4aeda67f7bbdb4cc290321e6ace7cf6881042",
+      "dossier_path": "07_PROJECT_LEARNING/librechat-ai-librechat-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/librechat-ai-librechat-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11791,
+          "title": "🔢 fix: Keep GitHub Delivery Ids Exact So Failed Deliveries Are Redelivered",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T14:38:46.301Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11791": {
+      "learning_id": "rule-11791",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11791,
+      "title": "🔢 fix: Keep GitHub Delivery Ids Exact So Failed Deliveries Are Redelivered",
+      "source_url": "https://github.com/LibreChat-AI/LibreChat",
+      "source_version": "bb99552a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:38:46.302Z"
+    },
+    "candidate_directive-fix-keep-github-delivery-ids-exact-so-failed-deliveries-are-redelivered": {
+      "item_id": "candidate_directive-fix-keep-github-delivery-ids-exact-so-failed-deliveries-are-redelivered",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EDAG-fix-keep-github-delivery-ids-exact-so-failed-deliveries-are-redelivered.md",
+      "title": "🔢 fix: Keep GitHub Delivery Ids Exact So Failed Deliveries Are Redelivered",
+      "repository": "librechat-ai-librechat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb90471816ef3e70c5172fb4b747187af353ccf9eed0099ad7b68042aeaf4980",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:38:51.600Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-librechat-ai-librechat-technical-construction-intelligence-librechat-ai-librecha.md",
+      "title": "Technical Construction Intelligence: LibreChat-AI/LibreChat Core Invariants",
+      "repository": "LibreChat-AI/LibreChat",
+      "source_version": "bb99552a",
+      "content_hash": "8fc9c2a740da0a0efd317b9fa7526c6099b25a28a5318dbca2e59162e5b701d3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:38:47.423Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-librechat-ai-librechat": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-librechat-ai-librechat",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/librechat-ai-librechat-verification-protocol-empirical-defect-shield-for-librech.md",
+      "title": "Verification Protocol: Empirical Defect Shield for LibreChat-AI/LibreChat",
+      "repository": "LibreChat-AI/LibreChat",
+      "source_version": "bb99552a",
+      "content_hash": "3d6ba910583cca1a3ff6cd4bae6502c7a36eaac08d942287dd3dfa05c5e8ad1b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T14:38:47.725Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-librechat-ai-librechat-learnings-technical-construction-intelligence-librechat-a.md",
+      "title": "Technical Construction Intelligence: librechat-ai-librechat-learnings Core Invariants",
+      "repository": "librechat-ai-librechat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5a0254b9c56aab9819e42a979796854161d7818a3aeee3beb125e47ef16a0f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:38:51.920Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-librechat-ai-librechat-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-librechat-ai-librechat-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/librechat-ai-librechat-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for librechat-ai-librechat-learnings",
+      "repository": "librechat-ai-librechat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "054cbce707ccb3258964ffdfb01794cf81ae55a7772837c372314992d464d1cb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T14:38:52.221Z"
+    },
+    "candidate_directive-js-make-structs-pack-return-errors-instead-of-panicking": {
+      "item_id": "candidate_directive-js-make-structs-pack-return-errors-instead-of-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EEEP-js-make-structs-pack-return-errors-instead-of-panicking.md",
+      "title": "js): make structs.Pack return errors instead of panicking",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "473569e70aa12db402185d61dd7655be5f86d968d32a882a7aacdaeb9ed99c35",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:38:53.049Z"
     }
   },
   "ai-builder-brain": {
