@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:22:30.058Z",
+  "last_updated": "2026-12-02T12:32:05.815Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -163,7 +163,7 @@
       "staged_for_review": 1
     },
     "rustls-rustls-learnings.md": {
-      "processed_at": "2026-12-02T06:54:31.766Z",
+      "processed_at": "2026-12-02T12:32:04.008Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4236,9 +4236,19 @@
       "processed_at": "2026-12-02T06:54:30.055Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md": {
+      "processed_at": "2026-12-02T12:31:32.109Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
+    },
+    "github-copilotforxcode-learnings.md": {
+      "processed_at": "2026-12-02T12:32:01.960Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6873,
-  "total_canonical_promoted": 675,
-  "total_staged_for_review": 5125
+  "total_dossiers_evaluated": 6876,
+  "total_canonical_promoted": 677,
+  "total_staged_for_review": 5126
 }

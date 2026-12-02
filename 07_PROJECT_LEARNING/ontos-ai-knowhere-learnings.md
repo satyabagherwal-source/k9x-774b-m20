@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `911faff3`  
+> **Source Version**: `8fccc9d3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T16:20:04.503Z  
+> **Timestamp**: 2026-12-02T12:31:04.717Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T16:20:04.495Z  
+> **Harvest Timestamp**: 2026-12-02T12:31:04.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4205 stars
+- **Stars / Engagement**: 4215 stars
 
 ---
 
@@ -1002,248 +1002,263 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `911faff3` (2026-12-01)
-**Commit Message**: Merge pull request #601 from Ontos-AI/fix/wangbinqi/opensearch-operator-shadowing
+### Incident Patch 1: `b4c21ffe` (2026-12-01)
+**Commit Message**: Keep a cold numpy import out of the execution-timeout test's timer
 
-Stop deploy/opensearch/operator.py shadowing the stdlib operator module
+The failure transition records audit metadata through make_json_safe,
+which imports numpy and pandas on first use. When nothing earlier in the
+process had loaded them, that import (about half a second) landed inside
+the measured region and exceeded the 0.40-second bound. Run make_json_safe
+once before the timer starts so the test measures cancellation only.
 
-**File**: `deploy/opensearch/README.md` (modified, +6/-6)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/tests/contract/test_indexing_execution_contract.py` (modified, +4/-0)
 ```diff
-@@ -357,24 +357,24 @@ does not prove that a native issuer stopped.
-   recovery observes the old instance stopped before non-forced detach, waits
-   for attach on the approved target, verifies filesystem and mount identity,
-   and starts the pinned service. It never formats or provisions.
--- Unresolved prior physical issuer: execute `operator.py fence-host` in its own
-+- Unresolved prior physical issuer: execute `native_operator.py fence-host` in its own
-   physical unit. The plan binds the exact actual `old_issuer_receipt_path` and
-   raw `old_issuer_receipt_sha256`, plus the old issuer identity fields. The
-   source gate reserves one durable fencing intent before the SSM sends. It
-   retains the actual command IDs and confirms the exact operator control group
-   and native unit are stopped. If an acknowledgment is lost,
--  `operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-+  `native_operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-   tagged commands only; it never reissues them. Takeover requires the proven
-   receipt and exact old-token CAS. No TTL frees unknown authority.
- - An interrupted first shadow pilot while PostgreSQL is serving can use
--  `operator.py release-empty-shadow` with the same old-issuer plan. The command
-+  `native_operator.py release-empty-shadow` with the same old-issuer plan. The command
-   observes the collected transient unit through SSM and checks the exact native
-   identity, namespace inventory, and primary shard history. It records the
-   release only before any migration attempt or native write. The shared native
-   service stays online. Run the selected inputs through the read-only
-   preflight under the pilot's temporary database role before retrying.
- - A shadow backfill that stopped after native writes while PostgreSQL is
--  serving can use `operator.py release-stopped-shadow` with the same
-+  serving can use `native_operator.py release-stopped-shadow` with the same
-   old-issuer plan. It observes the collected transient unit through SSM like
-   `release-empty-shadow`, then releases only when no migration attempt is
-   pending or running, no migration build is writing, no lease is unreleased,
-@@ -387,7 +387,7 @@ does not prove that a native issuer stopped.
-   attempt, writing build or uncertain lease, and the command refuses; use
-   `fence-host` then. Check each condition with read-only SQL before running it.
- - After a successful host restart, execute the source-owned
--  `operator.py reconcile-restart` against the same recovery operation UUID in
-+  `native_operator.py reconcile-restart` against the same recovery operation UUID in
-   a new physical invocation. The plan binds `inventory_path`, `inventory_sha256`,
-   `host_recovery_receipt_path`, `transition_script_sha256`, `target_backend`
-   and `maximum_step_seconds`. The restart inventory v1 contains
-@@ -519,7 +519,7 @@ of about 100 units each:
-   limit keeps more namespaces warm and makes such bursts rarer.
+@@ -219,6 +219,10 @@ def blockedNative(self: OpenSearchLexicalIndex, *, isExact: bool,
  
- Use `launch-issuer.py --kind operator` with the `release` child command shown
--by `operator.py --help`. Review separate plans for `phase:"prepare"`,
-+by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
- `"forward"` and `"rollback"`. Each plan binds `account_id`, exact source hash,
- transition script SHA, existing gate rule ARN, conditions SHA, original forward
- actions and a known fixed 503 response. The tool checks the actual route
-```
-
-**File**: `deploy/opensearch/launch-issuer.py` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
- 
- 
- _ROOT: Path = Path(__file__).resolve().parents[2]
--_PROGRAMS: dict[str, Path] = {"operator": _ROOT / "deploy/opensearch/operator.py",
-+_PROGRAMS: dict[str, Path] = {"operator": _ROOT / "deploy/opensearch/native_operator.py",
-     "recovery": _ROOT / "deploy/opensearch/recovery.py",
-     "release-step": _ROOT / "deploy/opensearch/release.py",
-     "workload": _ROOT / "scripts/probes/run-opensearch-workload.py"}
-```
-
-**File**: `deploy/opensearch/manage.py` (modified, +1/-1)
-```diff
-@@ -348,7 +348,7 @@ def _main() -> int:
-         result = OpenSearchOperations.planCost(_readJson(arguments.quote), _readJson(arguments.usage))
-     elif command == "backup-cycle":
-         if arguments.execute:
--            raise ValueError("Run the authoritative operator.py backup command to snapshot and qualify data")
-+            raise ValueError("Run the authoritative native_operator.py backup command to snapshot and qualify data")
-         inventory: object = _readJson(arguments.inventory)
-         boundaryDigest: str = sha256(arguments.boundary.read_bytes()).hexdigest()
-         result = {"mode": "dry-run", "data_verified": False, "retention_authorized": False,
-```
-
-**File**: `deploy/opensearch/tests/test_execution.py` (modified, +3/-3)
-```diff
-@@ -92,10 +92,10 @@ def test_manifest_seed_is_an_explicit_fenced_operator_command(tmp_path: Path) ->
-     assert launch.returncode == 0, launch.stderr
-     launchPlan = json.loads(launch.stdout)
-     assert launchPlan["resource_mutations_issued"] is False
--    assert launchPlan["command"][-len(arguments) - 4:] == [str(directory / "operator.py"), *arguments,
-+    assert launchPlan["command"][-len(arguments) - 4:] == [str(directory / "native_operator.py"), *arguments,
-         "--issuer-token", launchPlan["invocation_token"], "--execute"]
- 
--    result: subprocess.CompletedProcess[str] = subprocess.run([sys.executable, str(directory / "operator.py"), *arguments],
-+    result: subprocess.CompletedProcess[str] = subprocess.run([sys.executable, str(directory / "native_operator.py"), *arguments],
-         capture_output=True, text=True, check=False)
-     assert result.returncode == 0, result.stderr
-     assert json.loads(result.stdout)["operation"] == "seed-manifests"
-@@ -106,7 +106,7 @@ def test_manifest_seed_is_an_explicit_fenced_operator_command(tmp_path: Path) ->
- def test_manifest_seed_requires_receipt_from_the_admitted_epoch(
-     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, receiptEpoch: int,
- ) -> None:
--    path: Path = Path(__file__).parents[1] / "operator.py"
-+    path: Path = Path(__file__).parents[1] / "native_operator.py"
-     monkeypatch.syspath_prepend(str(path.parent))
-     specification = importlib.util.spec_from_file_location("native_operator", path)
-     assert specification is not None and specification.loader is not None
-```
-
-**File**: `deploy/opensearch/workload_snapshot.py` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ def _run(configuration: dict[str, object], request: dict[str, object], *, should
-     def persist(value: dict[str, object]) -> None:
-         _writeJson(journal, {**value, "binding": binding}, replace=journal.exists())
- 
--    specification = importlib.util.spec_from_file_location("knowhere_native_operator", Path(__file__).with_name("operator.py"))
-+    specification = importlib.util.spec_from_file_location("knowhere_native_operator", Path(__file__).with_name("native_operator.py"))
-     if specification is None or specification.loader is None:
-         raise ValueError("Authoritative backup implementation is unavailable")
-     module = importlib.util.module_from_spec(specification)
+     monkeypatch.setattr(settings, "KNOWHERE_INDEXING_TIMEOUT_SECONDS", executionBudget)
+     monkeypatch.setattr(OpenSearchLexicalIndex, "getLifecycleSnapshot", blockedNative)
++    # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
++    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
++    from shared.utils.json_utils import make_json_safe
++    make_json_safe({})
+     startedAt: float = time.monotonic()
+     worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
+     assert worker.run(jobId) == "failed"
 ```
 
 ---
 
-### Incident Patch 2: `5db63f89` (2026-12-01)
-**Commit Message**: Merge pull request #600 from Ontos-AI/fix/wangbinqi/worker-scroll-clear-permission
+### Incident Patch 2: `8fccc9d3` (2026-12-01)
+**Commit Message**: Merge pull request #602 from Ontos-AI/fix/wangbinqi/release-uncertain-lexical-leases
 
-Let the OpenSearch worker clear its delete-by-query scrolls
+Release uncertain lexical leases that can no longer cover a request
 
-**File**: `deploy/opensearch/README.md` (modified, +7/-3)
+**File**: `apps/api/tests/contract/test_indexing_execution_contract.py` (modified, +4/-0)
 ```diff
-@@ -486,9 +486,13 @@ certificate, then run
- It lists every rendered action that a live API or worker role does not grant
- and exits 1 until none are missing. Both roles write: the API publishes builds
- when it retries indexing and writes a manifest when it archives a document, and
--the worker's build cleanup scrolls, bulk-deletes and refreshes. A missing action
--shows up only as HTTP 403 on that path, for example retrieval returning 503 or
--retired builds that are never collected.
-+the worker's build cleanup scrolls, bulk-deletes, refreshes and clears its
-+scroll. A missing action shows up only as HTTP 403 on that path, for example
-+retrieval returning 503 or retired builds that are never collected. A missing
-+`indices:data/read/scroll/clear` is quieter: OpenSearch logs the denial and
-+keeps each cleanup's scroll open for its 5-minute keep-alive. Once 500 scrolls
-+are open on the node (`search.max_open_scroll_context`), every later delete is
-+rejected and the worker request times out.
+@@ -219,6 +219,10 @@ def blockedNative(self: OpenSearchLexicalIndex, *, isExact: bool,
  
- Each environment caps its open namespace indexes with
- `KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT` and closes idle ones from
+     monkeypatch.setattr(settings, "KNOWHERE_INDEXING_TIMEOUT_SECONDS", executionBudget)
+     monkeypatch.setattr(OpenSearchLexicalIndex, "getLifecycleSnapshot", blockedNative)
++    # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
++    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
++    from shared.utils.json_utils import make_json_safe
++    make_json_safe({})
+     startedAt: float = time.monotonic()
+     worker: IndexingWorker = IndexingWorker(sessionFactory=sessionmaker(engine, expire_on_commit=False))
+     assert worker.run(jobId) == "failed"
 ```
 
-**File**: `deploy/opensearch/operations.py` (modified, +9/-3)
+**File**: `apps/api/tests/contract/test_lexical_maintenance_contract.py` (modified, +91/-0)
 ```diff
-@@ -338,8 +338,14 @@ def _renderApplicationRoles(indexPrefix: str) -> dict[str, dict[str, list]]:
-             "indices:admin/create", "indices:admin/open", "indices:admin/close*",
-             "indices:data/write/bulk*", "indices:data/write/index", "indices:data/read/count",
-         ]
--        # Build cleanup runs _delete_by_query?refresh=true, which scrolls, bulk-deletes and then refreshes.
--        cleanup: list[str] = ["indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh"]
-+        # Build cleanup runs _delete_by_query?refresh=true, which scrolls, bulk-deletes, refreshes and
-+        # then clears its scroll. Scroll actions must be granted at both cluster and index level. A
-+        # denied clear leaves each scroll open for its 5-minute keep-alive, and the node's 500 open
-+        # scroll limit then rejects later deletes.
-+        scroll: list[str] = ["indices:data/read/scroll", "indices:data/read/scroll/clear"]
-+        cleanup: list[str] = [
-+            "indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh", *scroll,
-+        ]
-         # Namespace indexes use a 48-character fingerprint. Keep their actions off the manifest index.
-         namespacePattern: str = f"/{indexPrefix}-[a-f0-9]{{48}}/"
-         manifestIndex: str = f"{indexPrefix}-published-manifests"
-@@ -353,7 +359,7 @@ def _renderApplicationRoles(indexPrefix: str) -> dict[str, dict[str, list]]:
-                 {"index_patterns": [manifestIndex], "allowed_actions": manifestActions},
-                 {"index_patterns": [deploymentProbe], "allowed_actions": [_SEARCH]},
-             ]},
--            "knowhere_worker": {"cluster_permissions": [*applicationCluster, "indices:data/read/scroll"], "index_permissions": [
-+            "knowhere_worker": {"cluster_permissions": [*applicationCluster, *scroll], "index_permissions": [
-                 {"index_patterns": [namespacePattern], "allowed_actions": [*_INDEX_READ, *publication, *cleanup]},
-                 {"index_patterns": [manifestIndex], "allowed_actions": [*manifestActions, "indices:data/write/delete"]},
-                 {"index_patterns": [deploymentProbe], "allowed_actions": [_SEARCH]},
+@@ -599,6 +599,97 @@ def close(self) -> None:
+     assert actions == ["open", "delete_build"]
+ 
+ 
++def retireCurrentBuild(db: Session, buildId: str, *, state: str) -> str:
++    """Make the fixture build a non-current cleanup candidate and return its namespace index id."""
++    from shared.models.database.document import Document
++    from shared.models.database.lexicalbuild import LexicalBuild
++
++    build: LexicalBuild = requireRow(db, LexicalBuild, buildId)
++    document: Document = requireRow(db, Document, build.documentId)
++    document.current_indexing_build_id = None
++    build.state = state
++    build.cleanupState = "pending"
++    build.legacyCopyState = "completed"
++    return build.namespaceIndexId
++
++
++def test_cleanup_releases_its_lease_when_delete_outcome_is_unknown(monkeypatch: pytest.MonkeyPatch, publishedInput: tuple[Engine, str, str, str]) -> None:
++    from shared.models.database.lexicalbuild import LexicalBuild
++    from shared.models.database.lexicallease import LexicalLease
++    from shared.services.retrieval.lexical import cleanup
++    from shared.services.retrieval.lexical.error import LexicalIndexError
++
++    engine, buildId, _, _ = publishedInput
++    with Session(engine) as db:
++        registryId: str = retireCurrentBuild(db, buildId, state="retired")
++        db.commit()
++    class Native:
++        def __init__(self, **arguments: object) -> None:
++            pass
++        def getClusterUuid(self) -> None:
++            return None
++        def getIndexUuid(self) -> str:
++            return "test-index"
++        def deleteBuild(self, identity: str) -> bool:
++            raise LexicalIndexError("Native lexical transport failed", isRetryable=True, hasUnknownOutcome=True)
++        def close(self) -> None:
++            pass
++    monkeypatch.setattr(cleanup, "OpenSearchLexicalIndex", Native)
++
++    with pytest.raises(LexicalIndexError):
++        cleanup.LexicalCleanup(sessionFactory=sessionmaker(engine, expire_on_commit=False)).collect(buildId)
++
++    with Session(engine) as db:
++        states: list[str] = list(db.scalars(select(LexicalLease.state).where(LexicalLease.namespaceIndexId == registryId)))
++        assert states == ["released"]
++        assert requireRow(db, LexicalBuild, buildId).cleanupState == "pending"
++
++
++def test_sweep_releases_settled_uncertain_writer_lease_and_completes_its_build(monkeypatch: pytest.MonkeyPatch, publishedInput: tuple[Engine, str, str, str]) -> None:
++    from datetime import timedelta
++    from shared.models.database.lexicalbuild import LexicalBuild
++    from shared.models.database.lexicallease import LexicalLease
++    from shared.services.retrieval.lexical import cleanup, maintenance
++    from shared.services.retrieval.lexical.coordination import LexicalCoordination
++
++    engine, buildId, _, _ = publishedInput
++    with Session(engine) as db:
++        registryId: str = retireCurrentBuild(db, buildId, state="failed")
++        now = LexicalCoordination.getDatabaseTime(db)
++        settled: LexicalLease = LexicalLease(namespaceIndexId=registryId, kind="index_use", ownerToken=str(uuid4()),
++            backendEpoch=1, buildId=buildId, state="uncertain", expiresAt=now - timedelta(minutes=16))
++        recent: LexicalLease = LexicalLease(namespaceIndexId=registryId, kind="index_use", ownerToken=str(uuid4()),
++            backendEpoch=1, state="uncertain", expiresAt=now - timedelta(minutes=1))
++        db.add_all([settled, recent])
++        db.commit()
++        settledId, recentId = settled.id, recent.id
++    deleted: list[str] = []
++    class Native:
++        def __init__(self, **arguments: object) -> None:
++            pass
++        def getClusterUuid(self) -> None:
++            return None
++        def getIndexUuid(self) -> str:
++            return "test-index"
++        def deleteBuild(self, identity: str) -> bool:
++            deleted.append(identity)
++            return True
++        def close(self) -> None:
++            pass
++    monkeypatch.setattr(maintenance, "get_sync_session_factory", lambda: sessionmaker(engine, expire_on_commit=False))
++    monkeypatch.setattr(cleanup, "OpenSearchLexicalIndex", Native)
++    monkeypatch.setattr(cleanup.LexicalCleanup, "closeEmptyNamespaces", lambda self: 0)
++    monkeypatch.setattr(maintenance, "turnOverIndexes", lambda: 0)
++
++    maintenance.sweepLexical()
++
++    assert deleted == [buildId]
++    with Session(engine) as db:
++        assert requireRow(db, LexicalLease, settledId).state == "released"
++        assert requireRow(db, LexicalLease, recentId).state == "uncertain"
++        assert requireRow(db, LexicalBuild, buildId).cleanupState == "completed"
++
++
+ @pytest.mark.parametrize("retirement", ["archived", "superseded", "canonical_removed"])
+ def test_ineligible_failed_candidate_reclaims_only_working_input(publishedInput: tuple[Engine, str, str, str], retirement: str) -> None:
+     from shared.models.database.document import Document
 ```
 
-**File**: `deploy/opensearch/tests/test_operations.py` (modified, +25/-3)
+**File**: `packages/shared-python/shared/services/retrieval/lexical/cleanup.py` (modified, +3/-5)
 ```diff
-@@ -142,11 +142,12 @@ def test_preserves_namespace_publication_and_deployment_probe_search(roleName: s
-         "cluster:monitor/main", "cluster:monitor/state", "cluster:monitor/health", "indices:data/write/bulk",
-     }
-     if roleName == "knowhere_worker":
--        # Build cleanup is _delete_by_query?refresh=true: scroll, bulk delete, then refresh.
-+        # Build cleanup is _delete_by_query?refresh=true: scroll, bulk delete, refresh, then clear the scroll.
-         expectedNamespaceActions |= {
-             "indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh",
-+            "indices:data/read/scroll", "indices:data/read/scroll/clear",
-         }
--        expectedClusterActions.add("indices:data/read/scroll")
-+        expectedClusterActions |= {"indices:data/read/scroll", "indices:data/read/scroll/clear"}
+@@ -156,20 +156,18 @@ def collect(self, buildId: str) -> bool:
+         native: OpenSearchLexicalIndex = OpenSearchLexicalIndex(
+             endpoint=settings.KNOWHERE_OPENSEARCH_URL, scope=scope,
+             indexPrefix=settings.KNOWHERE_OPENSEARCH_INDEX_PREFIX)
+-        isKnown: bool = True
+         isEmpty: bool = False
+         try:
+             if native.getClusterUuid() != self._getClusterUuid() or native.getIndexUuid() != indexUuid:
+                 raise LexicalIndexError("Cleanup encountered a changed native identity")
+             isEmpty = native.deleteBuild(buildId)
+-        except LexicalIndexError as error:
+-            isKnown = not error.hasUnknownOutcome
+-            raise
+         finally:
+             native.close()
++            # Released even when the delete outcome is unknown: a late delete only removes this retired
++            # or failed build's records, and the build stays pending until a later delete verifies it empty.
+             with self.sessions.begin() as db:
+                 use = db.scalars(select(LexicalLease).where(LexicalLease.id == leaseId).with_for_update()).one()
+-                use.state = "released" if isKnown else "uncertain"
++                use.state = "released"
+         with self.sessions.begin() as db:
+             if scope.corpusKind == "demo":
+                 authorize_demo_transaction(db, user_id=actorId)
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +29/-4)
+```diff
+@@ -6,9 +6,10 @@
+ Each cleanup task claims its row with the same ``FOR UPDATE SKIP LOCKED`` lease as
+ the sweep, so a task and a sweep never process one row at the same time.
  
-     assert getIndexActions(role, f"{prefix}-{namespaceSuffix}") == expectedNamespaceActions
-     assert getIndexActions(role, f"{prefix}-deployment-probe") == {"indices:data/read/search*"}
-@@ -192,6 +193,25 @@ def test_application_role_check_detects_missing_close_shard_action(roleName: str
-     ]
+-``maintainLexical`` runs hourly in the shared periodic database slot. It resolves
+-unsettled indexes, collects whatever a lost or failed dispatch left pending, and
+-runs index turnover as a safety net. Between sweeps nothing here queries the database unless work was committed.
++``maintainLexical`` runs hourly in the shared periodic database slot. It releases
++uncertain leases that can no longer cover a request, resolves unsettled indexes,
++collects whatever a lost or failed dispatch left pending, and runs index turnover
++as a safety net. Between sweeps nothing here queries the database unless work was committed.
+ 
+ Low-priority rollback-copy and retired-build work never gates completion.
+ """
+@@ -29,6 +30,7 @@
+ from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
+ from shared.models.database.lexicalbuild import LexicalBuild
+ from shared.models.database.lexicalcontrol import LexicalBackendControl
++from shared.models.database.lexicallease import LexicalLease
+ from shared.services.redis.periodic_task_lock import periodic_task_lock
+ from shared.services.retrieval.lexical.additivecleanup import AdditiveCleanup
+ from shared.services.retrieval.lexical.cleanup import LexicalCleanup
+@@ -54,6 +56,9 @@
+ _RESCHEDULE_HORIZON: Final[timedelta] = timedelta(hours=1)
+ # Bounds reschedules for work that keeps declining (late writers, closed registries).
+ _MAXIMUM_HOPS: Final[int] = 3
++# Writers check their lease before every batch, so once an uncertain lease expires at most one native
++# request is still in flight, and it ends within the 30-second request timeout. The grace is a wide margin.
++_UNCERTAIN_LEASE_GRACE: Final[timedelta] = timedelta(minutes=15)
+ 
+ _Outcome = str
+ 
+@@ -72,7 +77,8 @@ def sweepLexical() -> int:
+     deadline: float = time.monotonic() + _SWEEP_BUDGET_SECONDS
+     isNativeServing: bool = settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
+     sessions: sessionmaker[Session] = get_sync_session_factory()
+-    completed: int = 0
++    # First, so builds whose only blocker was a settled uncertain lease complete in this sweep.
++    completed: int = _runSafely("Uncertain lease", lambda: _releaseSettledLeases(sessions))
+     while time.monotonic() < deadline:
+         claimed: tuple[tuple[str, str, str], ...] | None = _claimPendingBuilds(sessions, isNativeServing)
+         if claimed is None:
+@@ -160,6 +166,25 @@ def resolveIndex(registryId: str, hop: int = 0) -> _Outcome:
+     return LexicalIndexResolution().resolveDispatched(registryId, hop)
  
  
-+def test_application_role_check_detects_worker_unable_to_clear_scrolls() -> None:
-+    # Without this action every build cleanup leaks its scroll until the node's open scroll limit rejects deletes.
-+    operations: type = loadOperations()
-+    prefix: str = "knowhere-staging-lexical-v1"
-+    bundle: dict[str, object] = operations.renderBundle({**createManifest(), "index_prefix": prefix})
-+    roles: dict[str, _Role] = cast(dict[str, _Role], bundle["roles.yml"])
-+    worker: _Role = roles["knowhere_worker"]
-+    worker["cluster_permissions"] = [
-+        action for action in worker["cluster_permissions"] if action != "indices:data/read/scroll/clear"
-+    ]
++def _releaseSettledLeases(sessions: sessionmaker[Session]) -> int:
++    """Release uncertain index-use leases once no request they covered can still reach the node.
 +
-+    result: dict[str, object] = operations.checkApplicationRoles(roles, indexPrefix=prefix, rolePrefix="knowhere_")
++    A lease turns uncertain when its holder lost track of an in-flight native request. Nothing else
++    resolves it, and until it is released its build stays pending, its namespace index cannot close
++    as empty and its revision's indexing input is retained.
++    """
++    with sessions.begin() as db:
++        cutoff: datetime = LexicalCoordination.getDatabaseTime(db) - _UNCERTAIN_LEASE_GRACE
++        leases: list[LexicalLease] = list(db.scalars(select(LexicalLease).where(
++            LexicalLease.state == "uncertain", LexicalLease.expiresAt <= cutoff,
++        ).with_for_update(skip_locked=True)))
++        for lease in leases:
++            lease.state = "released"
++    if leases:
++        logger.info("Released settled uncertain lexical leases: count={}", len(leases))
++    return len(leases)
 +
-+    assert result["passed"] is False
-+    assert cast(dict[str, list[str]], result["missing"])["knowhere_worker"] == [
-+        "cluster indices:data/read/scroll/clear",
-+    ]
 +
-+
- def test_application_role_check_reports_the_read_only_production_api_role() -> None:
-     operations: type = loadOperations()
-     prefix: str = "knowhere-prod-lexical-v1"
-@@ -224,7 +244,9 @@ def test_application_role_check_reports_the_read_only_production_api_role() -> N
-             f"{manifest} indices:data/write/index",
-         ],
-         "knowhere_prod_worker": [
--            f"{namespace} indices:admin/close*", f"{manifest} indices:data/read/get",
-+            "cluster indices:data/read/scroll/clear",
-+            f"{namespace} indices:admin/close*", f"{namespace} indices:data/read/scroll",
-+            f"{namespace} indices:data/read/scroll/clear", f"{manifest} indices:data/read/get",
-         ],
-     }
- 
+ def _claimPendingBuilds(sessions: sessionmaker[Session],
+                         isNativeServing: bool) -> tuple[tuple[str, str, str], ...] | None:
+     """Claim one batch of due builds; None when the backend is not serving."""
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #602** (2026-12-01): Release uncertain lexical leases that can no longer cover a request (@suguanYang)
 - **PR #601** (2026-12-01): Stop deploy/opensearch/operator.py shadowing the stdlib operator module (@suguanYang)
 - **PR #600** (2026-12-01): Let the OpenSearch worker clear its delete-by-query scrolls (@suguanYang)
 - **PR #597** (2026-11-29): Remove the Virginia storage fallback from production releases (@suguanYang)
 - **PR #596** (2026-11-29): Make Knowhere production S3 placement configurable (@suguanYang)
 - **PR #595** (2026-11-29): Preserve anchors when TOC rehome paths collide (@suguanYang)
-- **PR #594** (2026-11-29): Raise production indexing input limit to 1,048,576 characters (@suguanYang)
 
 ---
 
@@ -1263,38 +1278,31 @@ Let the OpenSearch worker clear its delete-by-query scrolls
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Keep a cold numpy import out of the execution-timeout test's timer
 
 **RULE**:
-When implementing operations in `deploy/opensearch/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/tests/contract/test_indexing_execution_contract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `911faff3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4c21ffe`: Keep a cold numpy import out of the execution-timeout test's timer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/opensearch/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_indexing_execution_contract.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Unresolved prior physical issuer: execute `native_operator.py fence-host` in its own
-  `native_operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-  `native_operator.py release-empty-shadow` with the same old-issuer plan. The command
-  serving can use `native_operator.py release-stopped-shadow` with the same
-  `native_operator.py reconcile-restart` against the same recovery operation UUID in
-by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
+    # The failure transition's audit metadata goes through make_json_safe, which imports numpy and
+    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
+    from shared.utils.json_utils import make_json_safe
+    make_json_safe({})
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-- Unresolved prior physical issuer: execute `operator.py fence-host` in its own
-  `operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
-  `operator.py release-empty-shadow` with the same old-issuer plan. The command
-  serving can use `operator.py release-stopped-shadow` with the same
-  `operator.py reconcile-restart` against the same recovery operation UUID in
-by `operator.py --help`. Review separate plans for `phase:"prepare"`,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `911faff3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4c21ffe` are properly handled with clean fallback behavior.

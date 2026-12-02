@@ -5592,3 +5592,7 @@ https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-02T06:54:05.516Z] ---
 # [MOBILE-CROSS-PLATFORM] erkamyaman/unslop-anything (1368 score) - Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds
 https://github.com/erkamyaman/unslop-anything
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T12:30:40.386Z] ---
+# [HUGGINGFACE-AI-MODELS] alesha-pro/Looped-Qwen3.8-Flash-Next (760 score) - Verified Hugging Face Model: alesha-pro/Looped-Qwen3.8-Flash-Next (76 likes, 0 d
+https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next

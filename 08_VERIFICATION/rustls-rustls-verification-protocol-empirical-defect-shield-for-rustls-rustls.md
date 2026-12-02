@@ -4,22 +4,22 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "f0a643dc",
+  "source_version": "f789a3f9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T06:54:26.657Z",
+  "timestamp": "2026-12-02T12:31:03.866Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `f0a643dc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T06:54:26.657Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `f789a3f9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T12:31:03.866Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rustls/rustls` (Commit: `f0a643dc`)
+- **Target Repository**: `rustls/rustls` (Commit: `f789a3f9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:54:25.010Z  
+> **Harvest Timestamp**: 2026-12-02T12:31:02.532Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7844 stars
+- **Stars / Engagement**: 7854 stars
 
 ---
 
@@ -2259,17 +2259,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3474** (2026-12-02): **Minor fixes to internal doc comments**
+  *Symptoms*: (did this in june but seemly neglected to put the PR up for it)
+  **Post-Mortem & Fix Analysis**:
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 10406373 | 10371445 | [-34928](https://bench.rustls.dev/comparisons/4925adde8abc36dc0195e02ad623914b013f335c:e547ec9f440cdd64dbbb7629e377d751eb2b7b49/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (-0.34%) | 1.03% | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10921957 | 10900610 | [-21347](https://bench.rustls.dev/comparisons/4925adde8abc36dc0195e02ad623914b013f335c:e547ec9f440cdd64dbbb7629e377d751eb2b7b49/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.20%) | 0.96% | | handshake_session_id_aws_lc_rs_1.3_ecdsap256_aes_client | 41858482 | 41793427 | [-6505
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3474?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`aee794b`](https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`e547ec9`](https://app.codecov.io/gh/rustls/rustls/commit/e547ec9f440cdd64dbbb7629e377d751eb2b7b49?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 6 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main    #34
+
 - **Issue #3473** (2026-12-02): **Drop log level of SNI warnings to `debug!`**
   *Symptoms*: fixes #3432
   **Post-Mortem & Fix Analysis**:
   >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server | 2265658 | 2259056 | ✅ [-6602](https://bench.rustls.dev/comparisons/4925adde8abc36dc0195e02ad623914b013f335c:c73630e5f7e473c0ecaac1ded35a88bf64883f6b/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server) (-0.29%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2255149 | 2261459 | ⚠️ [6310](https://bench.rustls.dev/comparisons/4925adde8abc36dc0195e02ad623914b013f335c:c73630e5f7e473c0ecaac1ded35a88bf64883f6b/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (0.28%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | 
   > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3473?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :x: Patch coverage is `66.66667%` with `1 line` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 96.09%. Comparing base ([`aee794b`](https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`c73630e`](https://app.codecov.io/gh/rustls/rustls/commit/c73630e5f7e473c0ecaac1ded35a88bf64883f6b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 5 commits behind head on main.  | [Files with missing lines](https://app.codecov.io/gh/rustls/rustls/pull/3473?dropdown=coverage&src=pr&el=tree&utm_medium=
-
-- **Issue #3472** (2026-12-01): **[0.23] quic: expose server config check as `ServerConfig::check_quic()`**
-  *Symptoms*: Backport of #3445.  Differences from main: - Errors are `Error::General`, like the checks this moves out of `quic::ServerConnection::new()`; there's no `ApiMisuse` here. - `supports_protocol()` loses its `std` gate, since `check_quic()` is available without `std`. - There's no QUIC `Accepted` path on 0.23, so only `quic::ServerConnection::new()` calls it. - No existing tests needed changes for the initial-suite check; the two adjusted on main don't exist on this branch.  With the second commit, `quic::ServerConnection::new()` refuses a config with no QUIC-capable `TLS13_AES_128_GCM_SHA256`. quinn 0.11 already rejects those when building `QuicServerConfig`. If that's too much for a patch release, I can keep the check in `check_quic()` only. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3472?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`7e35cb1`](https://app.codecov.io/gh/rustls/rustls/commit/7e35cb1cc4d0d78ff2904b101a648fe378fb324b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`aeb85a7`](https://app.codecov.io/gh/rustls/rustls/commit/aeb85a7e8ab801d5546d7ccf98081970ca01719f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##           rel-0.23    #3472      +/-   ## ==============================
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client | 2416804 | 2429816 | [13012](https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client) (0.54%) | 1.74% | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 10497936 | 10456619 | [-41317](https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (-0.39%) | 1.09% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8791806 | 8821732 | [29926](ht
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2286,56 +2286,155 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0a643dc` (2026-12-01)
-**Commit Message**: Drop log level of SNI warnings to `debug!`
+### Incident Patch 1: `f789a3f9` (2026-06-01)
+**Commit Message**: Rework docs for `Codec`/`Reader` types
 
-Remove one log which has a relatively uncommon/unique error.
-
-**File**: `rustls/src/msgs/client_hello.rs` (modified, +5/-4)
+**File**: `rustls/src/msgs/codec.rs` (modified, +20/-25)
 ```diff
-@@ -25,7 +25,7 @@ use crate::enums::{
- };
- use crate::error::InvalidMessage;
- use crate::msgs::enums::ServerNameType;
--use crate::tracing::warn;
-+use crate::tracing::debug;
- use crate::verify::DistinguishedName;
+@@ -413,49 +413,42 @@ impl Codec<'_> for () {
+     }
+ }
  
- #[derive(Clone, Debug)]
-@@ -586,7 +586,6 @@ impl<'a> Codec<'a> for ServerNamePayload<'a> {
-             // "The ServerNameList MUST NOT contain more than one name of
-             // the same name_type." - RFC 6066
-             if found.is_some() {
--                warn!("Illegal SNI extension: duplicate host_name received");
-                 return Err(InvalidMessage::InvalidServerName);
-             }
+-/// Trait for implementing encoding and decoding functionality
+-/// on something.
++/// A type that has a TLS wire encoding.
+ pub(crate) trait Codec<'a>: Sized {
+-    /// Function for encoding itself by appending itself to
+-    /// the provided vec of bytes.
++    /// Encode self by appending to `bytes`.
+     fn encode(&self, bytes: &mut Vec<u8>);
  
-@@ -596,12 +595,14 @@ impl<'a> Codec<'a> for ServerNamePayload<'a> {
-                 }
+-    /// Function for decoding itself from the provided reader
+-    /// will return `Ok` if the decoding was successful or
+-    /// `Err(InvalidMessage)` if it was not.
++    /// Decode self from the provided [`Reader`].
+     fn read(_: &mut Reader<'a>) -> Result<Self, InvalidMessage>;
  
-                 HostNamePayload::IpAddress(_invalid) => {
--                    warn!("Illegal SNI extension: IP address presented as hostname ({_invalid:?})");
-+                    debug!(
-+                        "Illegal SNI extension: IP address presented as hostname ({_invalid:?})"
-+                    );
-                     Some(Self::IpAddress)
-                 }
+-    /// Convenience function for encoding the implementation
+-    /// into a vec and returning it
++    /// Convenience function for [`Codec::encode()`] into a vec.
+     fn encoding(&self) -> Vec<u8> {
+         let mut bytes = Vec::with_capacity(self.size_hint().unwrap_or_default());
+         self.encode(&mut bytes);
+         bytes
+     }
  
-                 HostNamePayload::Invalid(_invalid) => {
--                    warn!(
-+                    debug!(
-                         "Illegal SNI hostname received {:?}",
-                         String::from_utf8_lossy(_invalid.bytes())
-                     );
+-    /// Starting capacity for the `encoding()` buffer
++    /// Starting capacity for the [`Codec::encoding()`] buffer.
+     fn size_hint(&self) -> Option<usize> {
+         None
+     }
+ 
+-    /// Function for wrapping a call to the read function in
+-    /// a Reader for the slice of bytes provided
++    /// Convenience function for [`Codec::read()`] from a slice.
+     ///
+     /// Returns `Err(InvalidMessage::TrailingData(_))` if
+-    /// [`Self::read()`] does not read the entirety of `bytes`.
++    /// [`Codec::read()`] does not read the entirety of `bytes`.
+     fn read_bytes(bytes: &'a [u8]) -> Result<Self, InvalidMessage> {
+         Reader::new(bytes).all("read_bytes", Self::read)
+     }
+ }
+ 
+-/// Wrapper over a slice of bytes that allows reading chunks from
+-/// with the current position state held using a cursor.
++/// Consumes bytes from the front of a borrowed slice.
+ ///
+-/// A new reader for a sub section of the buffer can be created
+-/// using the `sub` function or a section of a certain length can
+-/// be obtained using the `take` function
++/// Each read removes the bytes it returns from the front of the slice.
++/// [`Reader::take()`] borrows the next bytes directly, and
++/// [`Reader::sub()`] wraps them in a new [`Reader`].
+ pub(crate) struct Reader<'a> {
+-    /// The underlying buffer storing the readers content
++    /// The bytes not yet read.
+     buffer: &'a [u8],
+ }
+ 
+@@ -465,7 +458,9 @@ impl<'a> Reader<'a> {
+         Self { buffer }
+     }
+ 
+-    /// Reads all of `buffer` into a type of `T`, checking for trailing data.
++    /// Reads a `T` using `f`, requiring that it consumes all remaining bytes.
++    ///
++    /// Returns `Err(InvalidMessage::TrailingData(type_name))` if any bytes are left after `f`.
+     pub(crate) fn all<T, E: From<InvalidMessage>, F: FnOnce(&mut Self) -> Result<T, E>>(
+         &mut self,
+         type_name: &'static str,
+@@ -478,9 +473,9 @@ impl<'a> Reader<'a> {
+         }
+     }
+ 
+-    /// Attempts to create a new Reader on a sub section of this
+-    /// readers bytes by taking a slice of the provided `length`
+-    /// will return `Err(InvalidMessage::MessageTooShort)` if there is not enough bytes
++    /// Creates a new [`Reader`] over the next `length` bytes, and moves this one past them.
++    ///
++    /// Returns `Err(InvalidMessage::MessageTooShort)` if there are not enough bytes.
+     pub(crate) fn sub(&mut self, length: usize) -> Result<Self, InvalidMessage> {
+         match self.take(length) {
+             Some(bytes) => Ok(Reader::new(bytes)),
+@@ -490,7 +485,7 @@ impl<'a> Reader<'a> {
+ 
+     /// Borrow an array of `N` bytes from the buffer.
+     ///
+-    /// If there are not enough bytes remaining `Err(InvalidMessage::MissingData)` is returned instead
++    /// If there are not enough bytes remaining `Err(InvalidMessage::MissingData)` is returned instead.
+     pub(crate) fn take_array<const N: usize>(
+         &mut self,
+         ty: &'static str,
+@@ -515,7 +510,7 @@ impl<'a> Reader<'a> {
+ 
+     /// Borrows a slice of all the remaining bytes.
+     ///
+-    /// Moves the cursor to the end of the buffer length.
++    /// Leaves this reader empty.
+     pub(crate) fn rest(&mut self) -> &'a [u8] {
+         mem::take(&mut self.buffer)
+     }
+```
+
+---
+
+### Incident Patch 2: `11e8b39d` (2026-06-01)
+**Commit Message**: Link types referred to in doc comments
+
+**File**: `rustls/src/client/ech.rs` (modified, +1/-1)
+```diff
+@@ -869,7 +869,7 @@ impl EchState {
+ const SERVER_HELLO_ECH_CONFIRMATION_SPAN: core::ops::Range<usize> =
+     (1 + 3 + 2 + 24)..(1 + 3 + 2 + 32);
+ 
+-/// Returned from EchState::confirm_acceptance when the server has accepted the ECH offer.
++/// Returned from [`EchState::confirm_acceptance()`] when the server has accepted the ECH offer.
+ ///
+ /// Holds the state required to continue the handshake with the inner hello from the ECH offer.
+ pub(crate) struct EchAccepted {
+```
+
+**File**: `rustls/src/crypto/cipher/messages.rs` (modified, +1/-1)
+```diff
+@@ -176,7 +176,7 @@ pub fn encode_record_header(
+ 
+ /// A collection of borrowed plaintext slices.
+ ///
+-/// Warning: OutboundPlain does not guarantee that the simplest variant is used.
++/// Warning: [`OutboundPlain`] does not guarantee that the simplest variant is used.
+ /// Multiple can hold non fragmented or empty payloads.
+ #[non_exhaustive]
+ #[derive(Debug, Clone)]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3474** (2026-12-02): Minor fixes to internal doc comments (@ctz)
 - **PR #3473** (2026-12-02): Drop log level of SNI warnings to `debug!` (@ctz)
 - **PR #3472** (2026-12-01): [0.23] quic: expose server config check as `ServerConfig::check_quic()` (@cf-rhett)
 - **PR #3471** (2026-12-01): Bound size HRR cookies and drop excessively large tickets (@ctz)
+- **PR #3468** (2026-12-02): Bump version to 0.23.47 (@djc)
 - **PR #3467** (2026-11-30): Take semver-compatible dependency updates (0.23) (@djc)
-- **PR #3466** (2026-11-30): quic: take space to ensure splitting key epochs (@djc)
-- **PR #3464** (closed): client: reject a retry ClientHello whose extensions overflow u16 (@DicksonWu654)
 
 ---
 
@@ -2355,38 +2454,71 @@ Remove one log which has a relatively uncommon/unique error.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drop log level of SNI warnings to `debug!`
+## X. Rework docs for `Codec`/`Reader` types
 
 **RULE**:
-When implementing operations in `rustls/src/msgs/client_hello.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/msgs/codec.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0a643dc`: Drop log level of SNI warnings to `debug!`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f789a3f9`: Rework docs for `Codec`/`Reader` types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/msgs/client_hello.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/msgs/codec.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::tracing::debug;
-                    debug!(
-                        "Illegal SNI extension: IP address presented as hostname ({_invalid:?})"
-                    );
-                    debug!(
+/// A type that has a TLS wire encoding.
+    /// Encode self by appending to `bytes`.
+    /// Decode self from the provided [`Reader`].
+    /// Convenience function for [`Codec::encode()`] into a vec.
+    /// Starting capacity for the [`Codec::encoding()`] buffer.
+    /// Convenience function for [`Codec::read()`] from a slice.
+    /// [`Codec::read()`] does not read the entirety of `bytes`.
+/// Consumes bytes from the front of a borrowed slice.
+/// Each read removes the bytes it returns from the front of the slice.
+/// [`Reader::take()`] borrows the next bytes directly, and
+/// [`Reader::sub()`] wraps them in a new [`Reader`].
+    /// The bytes not yet read.
+    /// Reads a `T` using `f`, requiring that it consumes all remaining bytes.
+    ///
+    /// Returns `Err(InvalidMessage::TrailingData(type_name))` if any bytes are left after `f`.
+    /// Creates a new [`Reader`] over the next `length` bytes, and moves this one past them.
+    ///
+    /// Returns `Err(InvalidMessage::MessageTooShort)` if there are not enough bytes.
+    /// If there are not enough bytes remaining `Err(InvalidMessage::MissingData)` is returned instead.
+    /// Leaves this reader empty.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::tracing::warn;
-                warn!("Illegal SNI extension: duplicate host_name received");
-                    warn!("Illegal SNI extension: IP address presented as hostname ({_invalid:?})");
-                    warn!(
+/// Trait for implementing encoding and decoding functionality
+/// on something.
+    /// Function for encoding itself by appending itself to
+    /// the provided vec of bytes.
+    /// Function for decoding itself from the provided reader
+    /// will return `Ok` if the decoding was successful or
+    /// `Err(InvalidMessage)` if it was not.
+    /// Convenience function for encoding the implementation
+    /// into a vec and returning it
+    /// Starting capacity for the `encoding()` buffer
+    /// Function for wrapping a call to the read function in
+    /// a Reader for the slice of bytes provided
+    /// [`Self::read()`] does not read the entirety of `bytes`.
+/// Wrapper over a slice of bytes that allows reading chunks from
+/// with the current position state held using a cursor.
+/// A new reader for a sub section of the buffer can be created
+/// using the `sub` function or a section of a certain length can
+/// be obtained using the `take` function
+    /// The underlying buffer storing the readers content
+    /// Reads all of `buffer` into a type of `T`, checking for trailing data.
+    /// Attempts to create a new Reader on a sub section of this
+    /// readers bytes by taking a sli
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0a643dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f789a3f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

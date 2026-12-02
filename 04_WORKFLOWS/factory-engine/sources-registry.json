@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T12:22:25.455Z",
-    "lastVerified": "2026-12-02T12:22:25.455Z",
+    "lastChecked": "2026-12-02T12:31:09.189Z",
+    "lastVerified": "2026-12-02T12:31:09.189Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T11:45:46.393Z",
+    "lastChecked": "2026-12-02T12:31:01.021Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T11:45:46.393Z"
+    "lastVerified": "2026-12-02T12:31:01.021Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -877,14 +877,14 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T06:54:25.010Z",
-    "lastVerified": "2026-12-02T06:54:25.010Z",
+    "lastChecked": "2026-12-02T12:31:02.532Z",
+    "lastVerified": "2026-12-02T12:31:02.532Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
+    "contentHash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2422,12 +2422,12 @@
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-01T16:20:04.495Z",
-    "lastVerified": "2026-12-01T16:20:04.495Z",
+    "lastChecked": "2026-12-02T12:31:04.713Z",
+    "lastVerified": "2026-12-02T12:31:04.713Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
+    "contentHash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -2843,9 +2843,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-01T17:41:14.937Z",
+    "lastChecked": "2026-12-02T12:30:53.470Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-01T17:41:14.937Z"
+    "lastVerified": "2026-12-02T12:30:53.470Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -8334,5 +8334,46 @@
     "lastChecked": "2026-12-02T12:22:08.001Z",
     "revisionIdentifier": "ddf68494",
     "lastVerified": "2026-12-02T12:22:08.001Z"
+  },
+  "hf-alesha-pro-looped-qwen3.8-flash-next": {
+    "name": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "officialUrl": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T12:30:46.266Z",
+    "lastVerified": "2026-12-02T12:30:46.266Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+    "contentHash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "addy0-com-free-open-technical-seo-crawler": {
+    "name": "free-open-technical-SEO-crawler",
+    "officialUrl": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+    "lastChecked": "2026-12-02T12:30:48.617Z",
+    "revisionIdentifier": "7e5d3c5",
+    "lastVerified": "2026-12-02T12:30:48.617Z"
+  },
+  "github-copilotforxcode": {
+    "name": "github/CopilotForXcode",
+    "officialUrl": "https://github.com/github/CopilotForXcode",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-02T12:30:56.817Z",
+    "lastVerified": "2026-12-02T12:30:56.817Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-github-copilotforxcode",
+    "contentHash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

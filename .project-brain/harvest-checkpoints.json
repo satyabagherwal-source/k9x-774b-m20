@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T12:22:21.533Z",
+  "last_updated": "2026-12-02T12:31:05.830Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
-      "verified_at": "2026-12-01T16:20:05.757Z",
+      "content_hash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
+      "verified_at": "2026-12-02T12:31:05.830Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T16:20:05.757Z"
+      "last_updated": "2026-12-02T12:31:05.830Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
-      "verified_at": "2026-12-02T06:54:26.384Z",
+      "content_hash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
+      "verified_at": "2026-12-02T12:31:03.620Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:54:26.384Z"
+      "last_updated": "2026-12-02T12:31:03.620Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -12081,14 +12081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-github-copilotforxcode",
-      "content_hash": "beafcd8e069421b549a9913afb49fa235932b7a1c6f9de12d6f445206195281a",
-      "verified_at": "2026-10-19T12:53:23.797Z",
+      "content_hash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
+      "verified_at": "2026-12-02T12:30:57.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T12:53:23.797Z"
+      "last_updated": "2026-12-02T12:30:57.376Z"
     },
     "TableProApp/TablePro": {
       "repository": "TableProApp/TablePro",
@@ -21044,6 +21044,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-02T06:54:15.907Z"
+    },
+    "alesha-pro/Looped-Qwen3.8-Flash-Next": {
+      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+      "content_hash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+      "verified_at": "2026-12-02T12:30:46.955Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-02T12:30:46.955Z"
     }
   },
   "repos": {

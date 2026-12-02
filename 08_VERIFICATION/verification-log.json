@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-HUS8",
-    "timestamp": "2026-12-01T00:54:05.336Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "aeb9b5c4fd3a99a5749ad42ee5cfacefb4c0de86f39869a3b6be0303bda502e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-HWX1",
-    "timestamp": "2026-12-01T00:54:08.101Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "06932174f9ddb1d9ca29395b9d8a36510364f58e61031c9070c4701098382a54",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-UWPL",
-    "timestamp": "2026-12-01T01:04:14.361Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-    "contentHash": "cd74990a673bf8cab5cc0b3585026e5b0a8824a5ddf0f2c0379a483c567e38f4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-7726",
-    "timestamp": "2026-12-01T01:13:47.646Z",
-    "repository": "black-forest-labs/flux-3-image-klein-comfy",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-    "contentHash": "c283d1b97b3658d4731571f8a8914b837b79aae5ac37fa3580c0bada492d56dd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-77WK",
     "timestamp": "2026-12-01T01:13:48.740Z",
     "repository": "vercel-labs/agent-desktop",
@@ -7490,6 +7430,66 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "05ccc04153387657dacec9d42da4f02b50b99a623a9d77c62f106acbaf61fe07",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-TNRZ",
+    "timestamp": "2026-12-02T12:30:46.943Z",
+    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+    "contentHash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-TVTI",
+    "timestamp": "2026-12-02T12:30:57.366Z",
+    "repository": "github/CopilotForXcode",
+    "learningId": "learn-github-github-copilotforxcode",
+    "contentHash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-U0MY",
+    "timestamp": "2026-12-02T12:31:03.610Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-U2CB",
+    "timestamp": "2026-12-02T12:31:05.819Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T12:22:29.772Z",
-  "total_verified_learnings": 9186,
+  "last_updated": "2026-12-02T12:32:05.600Z",
+  "total_verified_learnings": 9188,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29041,
+  "total_items": 29051,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220885,8 +220885,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "911faff3",
-      "content_hash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
+      "source_version": "8fccc9d3",
+      "content_hash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -220944,6 +220944,11 @@
           "number": 11234,
           "title": "Empirical Invariant Guard in parser.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11777,
+          "title": "Keep a cold numpy import out of the execution-timeout test's timer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220951,7 +220956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:20:05.387Z",
+      "verified_at": "2026-12-02T12:31:05.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220993,10 +220998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "911faff3",
-      "content_hash": "2dab02a9207589fe5b72992103c88420b6a799c13e9ac722ada0ab44cab9553d",
+      "source_version": "8fccc9d3",
+      "content_hash": "760270fbfda7df50e77f13a94d0ecd9e076f55c3b5c0d8583f8814a6a1046859",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:20:06.408Z"
+      "persisted_at": "2026-12-02T12:31:06.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -221005,10 +221010,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "911faff3",
-      "content_hash": "3f9ec37512896c6dd5ad9e0809f6975283b44522827207f6da180b03ee18ce45",
+      "source_version": "8fccc9d3",
+      "content_hash": "32557406527cc1f3587c387c856868b9c8f83b498c1f93fabc665ee900ca7ea8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:20:06.695Z"
+      "persisted_at": "2026-12-02T12:31:06.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -267443,8 +267448,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "f0a643dc",
-      "content_hash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
+      "source_version": "f789a3f9",
+      "content_hash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -267522,6 +267527,11 @@
           "number": 11726,
           "title": "Drop log level of SNI warnings to `debug!`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11776,
+          "title": "Rework docs for `Codec`/`Reader` types",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267529,7 +267539,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:54:26.094Z",
+      "verified_at": "2026-12-02T12:31:03.368Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267571,10 +267581,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "f0a643dc",
-      "content_hash": "ad204bd368ec008ee17cf2c6aceb38302c5b4753bd1d511056a2e87b998c277c",
+      "source_version": "f789a3f9",
+      "content_hash": "6ada235d7aa1aa2175f312cb58f818297b41fb2796390fedbff3fbac8a70fb43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T06:54:26.888Z"
+      "persisted_at": "2026-12-02T12:31:04.126Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -267583,10 +267593,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "f0a643dc",
-      "content_hash": "5ef7e84f9efd2eea05f1cd4cf844812b60886439a5e5c6af5124f2b8fd2789c1",
+      "source_version": "f789a3f9",
+      "content_hash": "219775416cb0e08084c1e9972602b1416870fd86102e86b9a173eb194daa9e41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:54:27.113Z"
+      "persisted_at": "2026-12-02T12:31:04.315Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -267646,9 +267656,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "981c80905645d7ba47429c257126c3b50aedfc4ffe973773977a6608d47ea8f3",
+      "content_hash": "5bf3c116528788adf1a0683826ca0da78dc37f505b9bd7fff3252ce75a66ce72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T06:54:33.237Z"
+      "persisted_at": "2026-12-02T12:32:05.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -267658,9 +267668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd51ae3cd04abf9b33975ef6d38438d77e679a28b364e5635f9dd4aa7f40e645",
+      "content_hash": "1abf44fe968e4b281d126559ccf2ba1afdd76e0a8b4c496ce7d550b1d8f6c81f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:54:33.475Z"
+      "persisted_at": "2026-12-02T12:32:05.600Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -401193,6 +401203,160 @@
       "content_hash": "a4dfff54acc4823ac7fc4d6e6134d5ac2b11df4fbbbd03d4511330828cda5181",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T12:22:26.537Z"
+    },
+    "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next": {
+      "learning_id": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "slug": "hf-alesha-pro-looped-qwen3.8-flash-next",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
+      "content_hash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+      "dossier_path": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T12:30:46.705Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-alesha-pro-looped-qwen3-8-flash-next-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-alesha-pro-looped-qwen3-8-flash-next-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-research-knowledge-intelligence-alesha-p.md",
+      "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
+      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
+      "content_hash": "c2eea8823108e21577706df5c2311aaa25da4f1eb060cce9dac00cf0a4b47cc8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T12:30:47.179Z"
+    },
+    "learn-github-github-copilotforxcode": {
+      "learning_id": "learn-github-github-copilotforxcode",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "github/CopilotForXcode",
+      "repository": "github/CopilotForXcode",
+      "slug": "github-copilotforxcode",
+      "platform": "github",
+      "source_url": "https://github.com/github/CopilotForXcode",
+      "source_version": "748413c7",
+      "content_hash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
+      "dossier_path": "07_PROJECT_LEARNING/github-copilotforxcode-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/github-copilotforxcode-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T12:30:57.143Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-product-intelligence-github-copilotforxcode-core-invarian.md",
+      "title": "Product Intelligence: github/CopilotForXcode Core Invariants",
+      "repository": "github/CopilotForXcode",
+      "source_version": "748413c7",
+      "content_hash": "7b009bcf6c01eb26b0f69b2f42b82e9e3d1267708f5219f675f35d9eee579d1e",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T12:30:57.616Z"
+    },
+    "rule-11776": {
+      "learning_id": "rule-11776",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11776,
+      "title": "Rework docs for `Codec`/`Reader` types",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "f789a3f9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T12:31:03.368Z"
+    },
+    "candidate_directive-rework-docs-for-codec-reader-types": {
+      "item_id": "candidate_directive-rework-docs-for-codec-reader-types",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VC2B-rework-docs-for-codec-reader-types.md",
+      "title": "Rework docs for `Codec`/`Reader` types",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a714b60dc75ae79aecf924f51256db40467f1287b38bd90a537095e062ec2c37",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T12:32:05.093Z"
+    },
+    "rule-11777": {
+      "learning_id": "rule-11777",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11777,
+      "title": "Keep a cold numpy import out of the execution-timeout test's timer",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "8fccc9d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T12:31:05.570Z"
+    },
+    "candidate_directive-keep-a-cold-numpy-import-out-of-the-execution-timeout-test-s-timer": {
+      "item_id": "candidate_directive-keep-a-cold-numpy-import-out-of-the-execution-timeout-test-s-timer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U2J1-keep-a-cold-numpy-import-out-of-the-execution-timeout-test-s-timer.md",
+      "title": "Keep a cold numpy import out of the execution-timeout test's timer",
+      "repository": "Ontos-AI/knowhere",
+      "source_version": "8fccc9d3",
+      "content_hash": "9c0a75bfe2b982158595463c3b0288a0fa16979ac46963d4fcb1e98b2b299019",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T12:31:06.061Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-alesha-pro-looped-qwen3-8-flash-next-learning": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-alesha-pro-looped-qwen3-8-flash-next-learning",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-learnings-research-knowledge-intelligenc.md",
+      "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
+      "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9047bbaff3a3832852a7549b82f020cad8b6e40ea05d702f778718edbce0aa9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T12:31:32.495Z"
+    },
+    "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-learnings-product-intelligence-github-copilotforxcode-lea.md",
+      "title": "Product Intelligence: github-copilotforxcode-learnings Core Invariants",
+      "repository": "github-copilotforxcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52c3fbbee9d954e8dd9ec8062d03a756db23e65f8dd3b0aa861b6b7315274098",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T12:32:03.724Z"
     }
   },
   "ai-builder-brain": {

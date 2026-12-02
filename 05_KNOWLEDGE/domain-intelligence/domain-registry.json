@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T12:22:29.443Z",
-  "total_records": 3147,
+  "last_updated": "2026-12-02T12:32:05.369Z",
+  "total_records": 3153,
   "domains": {
     "A": {
       "total": 30,
@@ -40,7 +40,7 @@
       ]
     },
     "B": {
-      "total": 28,
+      "total": 30,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -69,7 +69,9 @@
         "domain_intelligence-product-intelligence-goodrain-rainbond-core-invariants",
         "DOM-B-67232C2A",
         "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-core-invariants",
-        "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
+        "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
+        "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants"
       ]
     },
     "C": {
@@ -82,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1152,
+      "total": 1156,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1235,7 +1237,11 @@
         "domain_intelligence-research-knowledge-intelligence-u-root-u-root-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-medialab-xan-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-medialab-xan-learnings-core-invariants",
-        "DOM-D-39E6F80B"
+        "DOM-D-39E6F80B",
+        "domain_intelligence-research-knowledge-intelligence-alesha-pro-looped-qwen3-8-flash-next-core-invari",
+        "DOM-D-A0C79471",
+        "domain_intelligence-research-knowledge-intelligence-hf-alesha-pro-looped-qwen3-8-flash-next-learning",
+        "DOM-D-6AE40BA9"
       ]
     },
     "E": {
@@ -12661,8 +12667,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "2dab02a9207589fe5b72992103c88420b6a799c13e9ac722ada0ab44cab9553d",
-      "created_at": "2026-12-01T16:20:06.408Z"
+      "content_hash": "760270fbfda7df50e77f13a94d0ecd9e076f55c3b5c0d8583f8814a6a1046859",
+      "created_at": "2026-12-02T12:31:06.249Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -25405,8 +25411,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "ad204bd368ec008ee17cf2c6aceb38302c5b4753bd1d511056a2e87b998c277c",
-      "created_at": "2026-12-02T06:54:26.888Z"
+      "content_hash": "6ada235d7aa1aa2175f312cb58f818297b41fb2796390fedbff3fbac8a70fb43",
+      "created_at": "2026-12-02T12:31:04.126Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25423,8 +25429,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "981c80905645d7ba47429c257126c3b50aedfc4ffe973773977a6608d47ea8f3",
-      "created_at": "2026-12-02T06:54:33.237Z"
+      "content_hash": "5bf3c116528788adf1a0683826ca0da78dc37f505b9bd7fff3252ce75a66ce72",
+      "created_at": "2026-12-02T12:32:05.369Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -54146,6 +54152,126 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-02T11:56:05.422Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-alesha-pro-looped-qwen3-8-flash-next-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-alesha-pro-looped-qwen3-8-flash-next-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-research-knowledge-intelligence-alesha-p.md",
+      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "content_hash": "c2eea8823108e21577706df5c2311aaa25da4f1eb060cce9dac00cf0a4b47cc8",
+      "created_at": "2026-12-02T12:30:47.179Z"
+    },
+    "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: github/CopilotForXcode Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-product-intelligence-github-copilotforxcode-core-invarian.md",
+      "repository": "github/CopilotForXcode",
+      "content_hash": "7b009bcf6c01eb26b0f69b2f42b82e9e3d1267708f5219f675f35d9eee579d1e",
+      "created_at": "2026-12-02T12:30:57.616Z"
+    },
+    "DOM-D-A0C79471": {
+      "record_id": "DOM-D-A0C79471",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next))  \n> **Source Version**: `hf-alesha-pr",
+      "content_hash": "2774b1c361a3e5bc7a133a2f3c0f6c24a90b20095814a7eebcb5ae971749d925",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md`  \n> **Source**: huggingface ([",
+      "provenance": {
+        "source_uri": "project://hf-alesha-pro-looped-qwen3.8-flash-next/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T12:31:09.316Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-alesha-pro-looped-qwen3.8-flash-next)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-alesha-pro-looped-qwen3.8-flash-next"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T12:31:32.069Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-alesha-pro-looped-qwen3-8-flash-next-learning": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-alesha-pro-looped-qwen3-8-flash-next-learning",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-learnings-research-knowledge-intelligenc.md",
+      "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
+      "content_hash": "b9047bbaff3a3832852a7549b82f020cad8b6e40ea05d702f778718edbce0aa9",
+      "created_at": "2026-12-02T12:31:32.495Z"
+    },
+    "DOM-D-6AE40BA9": {
+      "record_id": "DOM-D-6AE40BA9",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): github/CopilotForXcode",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md`  \n> **Source**: github ([https://github.com/github/CopilotForXcode](https://github.com/github/CopilotForXcode))  \n> **Source Version**: `748413c7`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-stru",
+      "content_hash": "560b9f7962d064ff2fd19ac29c243d2db24a1c32318529c9dccd8072f8bfe2f0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md`  \n> **Source**: github ([https://github.com/git -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md`  \n> **Source**: github ([https://github.com/git",
+      "provenance": {
+        "source_uri": "project://github-copilotforxcode/github-copilotforxcode-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T12:31:32.734Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (github-copilotforxcode)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of github-copilotforxcode"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T12:32:01.932Z"
+    },
+    "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: github-copilotforxcode-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-learnings-product-intelligence-github-copilotforxcode-lea.md",
+      "repository": "github-copilotforxcode-learnings",
+      "content_hash": "52c3fbbee9d954e8dd9ec8062d03a756db23e65f8dd3b0aa861b6b7315274098",
+      "created_at": "2026-12-02T12:32:03.724Z"
     }
   }
 }

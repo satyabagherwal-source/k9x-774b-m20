@@ -22900,5 +22900,17 @@
     "qualityScore": 1368,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-02T06:52:10.201Z"
+  },
+  {
+    "name": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "fullName": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: alesha-pro/Looped-Qwen3.8-Flash-Next (76 likes, 0 downloads)",
+    "likes": 76,
+    "downloads": 0,
+    "qualityScore": 760,
+    "discoveredAt": "2026-12-02T12:28:31.139Z"
   }
 ]

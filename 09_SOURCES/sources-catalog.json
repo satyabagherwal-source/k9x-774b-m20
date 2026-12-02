@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "911faff3",
+    "sourceVersion": "8fccc9d3",
     "license": "Apache-2.0",
-    "contentHash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
-    "lastHarvestedAt": "2026-12-01T16:20:05.746Z",
+    "contentHash": "bf908b03df6a190c8f771116937a7b47359052f93ddd91a511f454a976676ce7",
+    "lastHarvestedAt": "2026-12-02T12:31:05.823Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "f0a643dc",
+    "sourceVersion": "f789a3f9",
     "license": "NOASSERTION",
-    "contentHash": "a37222972b7f2e8795e5e528157db83507523e2e2b0a31b4a4d5e780e388abea",
-    "lastHarvestedAt": "2026-12-02T06:54:26.376Z",
+    "contentHash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
+    "lastHarvestedAt": "2026-12-02T12:31:03.613Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -8033,10 +8033,10 @@
     "repository": "github/CopilotForXcode",
     "platform": "github",
     "sourceUrl": "https://github.com/github/CopilotForXcode",
-    "sourceVersion": "258d4577",
+    "sourceVersion": "748413c7",
     "license": "MIT",
-    "contentHash": "beafcd8e069421b549a9913afb49fa235932b7a1c6f9de12d6f445206195281a",
-    "lastHarvestedAt": "2026-10-19T12:53:23.791Z",
+    "contentHash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
+    "lastHarvestedAt": "2026-12-02T12:30:57.370Z",
     "learningId": "learn-github-github-copilotforxcode"
   },
   "tableproapp-tablepro": {
@@ -13918,5 +13918,15 @@
     "contentHash": "b332001bc76a21ffe43349ee8873cd4f9c13886838379037a33192c06f151926",
     "lastHarvestedAt": "2026-12-02T06:54:15.898Z",
     "learningId": "learn-github-erkamyaman-unslop-anything"
+  },
+  "hf-alesha-pro-looped-qwen3.8-flash-next": {
+    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "sourceVersion": "hf-alesha-pro-looped-qwen3.8-flash-next",
+    "license": "Open-Source",
+    "contentHash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+    "lastHarvestedAt": "2026-12-02T12:30:46.948Z",
+    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next"
   }
 }

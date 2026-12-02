@@ -15361,3 +15361,9 @@
 | `CYCLE-20261202-II7R` | `2026-12-02T12:22:06.519Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`9701cab9...`) |
 | `CYCLE-20261202-IKWM` | `2026-12-02T12:22:10.006Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11774` | Yes (`760c974d...`) |
 | `CYCLE-20261202-ITSA` | `2026-12-02T12:22:21.514Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11775` | Yes (`05ccc041...`) |
+| `CYCLE-20261202-TNRZ` | `2026-12-02T12:30:46.943Z` | `alesha-pro/Looped-Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | Yes (`7c5fc4e3...`) |
+| `CYCLE-20261202-TVTI` | `2026-12-02T12:30:57.366Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md` | Yes (`1a7b3d3e...`) |
+| `CYCLE-20261202-U0MY` | `2026-12-02T12:31:03.610Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11776` | Yes (`5dbd2a4d...`) |
+| `CYCLE-20261202-U2CB` | `2026-12-02T12:31:05.819Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11777` | Yes (`bf908b03...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T12:31:32.109Z` | `hf-alesha-pro-looped-qwen3.8-flash-next` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A0C79471` [Domain D] | Yes (`2774b1c3...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T12:32:01.959Z` | `github-copilotforxcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6AE40BA9` [Domain D] | Yes (`560b9f79...`) |

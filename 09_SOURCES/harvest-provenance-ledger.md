@@ -15394,3 +15394,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-02T12:22:06.526Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `440f8535` | Multi-dimensional audit evidence | 2026-12-02T12:22:10.012Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `8df6d56c` | Multi-dimensional audit evidence | 2026-12-02T12:22:21.520Z |
+| `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2026-12-02T12:30:46.948Z |
+| `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `748413c7` | Multi-dimensional audit evidence | 2026-12-02T12:30:57.370Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `f789a3f9` | Multi-dimensional audit evidence | 2026-12-02T12:31:03.613Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `8fccc9d3` | Multi-dimensional audit evidence | 2026-12-02T12:31:05.823Z |
+| `learn-dom-d-a0c79471` | `project://hf-alesha-pro-looped-qwen3.8-flash-next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | 2026-12-02T12:31:32.109Z |
+| `learn-dom-d-6ae40ba9` | `project://github-copilotforxcode` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/github-copilotforxcode-learnings.md` | 2026-12-02T12:32:01.959Z |
