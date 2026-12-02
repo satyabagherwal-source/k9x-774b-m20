@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T02:09:35.376Z",
+  "last_updated": "2026-12-02T02:19:20.452Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28774,
+  "total_items": 28777,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233769,7 +233769,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "14101ffb111161c7606ce769964d409791fcd1e1af95ad7278fc4abd78522d63",
+      "content_hash": "a05e6582985984dce719ab0e4338fe6cdd508f08b420cf0ca62729c7092b63cb",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -233778,7 +233778,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T17:17:54.876Z",
+      "verified_at": "2026-12-02T02:18:53.243Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233795,9 +233795,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "06d1209810c480a03b90955695d4c587207e0f620bf20ed0b798561949f21e84",
+      "content_hash": "288469d7e179b3b70fe21218390f6f8cbbe4737d487e3227c92579c9db92b9d3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T17:17:55.420Z"
+      "persisted_at": "2026-12-02T02:18:53.807Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -234297,9 +234297,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7e00311eeb576b9ae5c617e82f8583bd3c2e8fe1eb1144885c83772e7d4cc4d",
+      "content_hash": "0da5009e629ce662c327902c254c16f84d0d6ca20987329825e7605f04567162",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T17:18:07.219Z"
+      "persisted_at": "2026-12-02T02:19:17.664Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -241261,8 +241261,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "b0af7dad",
-      "content_hash": "27f1d61ddcb90085d767505b16bd7e18aae056a325282f5183925ceeb7ebc095",
+      "source_version": "a1ebd4e3",
+      "content_hash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -241340,6 +241340,11 @@
           "number": 11404,
           "title": "signal handling in qtworker",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11674,
+          "title": "Fix crash on empty ExecuteQuery requests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241347,7 +241352,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T17:36:43.537Z",
+      "verified_at": "2026-12-02T02:19:13.493Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241401,10 +241406,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "b0af7dad",
-      "content_hash": "f60307343579d21a6d9ad5c1584c8deeb29e2e5bf48ed3ecbd72abcc64efd5dd",
+      "source_version": "a1ebd4e3",
+      "content_hash": "516044221e1f8f88340fe51281557d9bcb8d76d4c36d1788c46e782d8bb314c8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T17:36:44.652Z"
+      "persisted_at": "2026-12-02T02:19:14.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -241462,9 +241467,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ae5a5e56a5177dba34acfc7ccf943b1be6ad24493cc045993239f33142da49f",
+      "content_hash": "a131ed7ae146fd288d2dc5e5bdf9b35c0401d606bd891160d2df2b580966c111",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T17:36:52.358Z"
+      "persisted_at": "2026-12-02T02:19:18.926Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -241811,9 +241816,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a033c425466d5cd9b87371b5d1e89309840774f98fc996ebb354b31f6eacf17",
+      "content_hash": "11d6087692372bac7d12b1ce8923aa5dfc12f8d32e9abe2e4090d324a704b88d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:00:10.247Z"
+      "persisted_at": "2026-12-02T02:19:20.452Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -261704,10 +261709,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "6f193cbc",
-      "content_hash": "d6220673e3724986c7e16884aad13196da37f924f24b360efd5d8c28ab6c1e07",
+      "source_version": "a1ebd4e3",
+      "content_hash": "7765454a27a47fec7ca417e850f7489587b17913908e0e722ddd5982eaf5ce04",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T00:56:09.177Z"
+      "persisted_at": "2026-12-02T02:19:14.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -261729,9 +261734,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f190eb0151434f508594327e93bd433a1853699d563c372fefa94cdeba2f12f",
+      "content_hash": "57096c6e479b89ef75ed8c7da987fe1cdfa07dba5bca30bf07c312777a79fbd6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T00:56:14.008Z"
+      "persisted_at": "2026-12-02T02:19:18.705Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -397252,6 +397257,44 @@
       "content_hash": "6ed548340c6c341201a23a512083cfbea49950a22b42ec98f7138c474921bfbd",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T02:09:33.320Z"
+    },
+    "rule-11674": {
+      "learning_id": "rule-11674",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11674,
+      "title": "Fix crash on empty ExecuteQuery requests",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "a1ebd4e3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T02:19:13.493Z"
+    },
+    "candidate_directive-fix-crash-on-empty-executequery-requests": {
+      "item_id": "candidate_directive-fix-crash-on-empty-executequery-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z7CD-fix-crash-on-empty-executequery-requests.md",
+      "title": "Fix crash on empty ExecuteQuery requests",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "a1ebd4e3",
+      "content_hash": "a7f921ffc7a66274986ae58433645872d2c9b1b473687a4105642e6fa07a75a6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T02:19:14.030Z"
+    },
+    "candidate_directive-chyt-fix-crash-on-empty-executequery-requests": {
+      "item_id": "candidate_directive-chyt-fix-crash-on-empty-executequery-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAR9-chyt-fix-crash-on-empty-executequery-requests.md",
+      "title": "CHYT: Fix crash on empty ExecuteQuery requests",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "feada33b30d06a9ef675d9c3722fb9a3c565a93cdcb69f5baa4ed0e16b65e674",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T02:19:18.453Z"
     }
   },
   "ai-builder-brain": {

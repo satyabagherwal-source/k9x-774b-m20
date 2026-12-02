@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T02:09:31.740Z",
-    "lastVerified": "2026-12-02T02:09:31.740Z",
+    "lastChecked": "2026-12-02T02:19:17.203Z",
+    "lastVerified": "2026-12-02T02:19:17.203Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -268,12 +268,12 @@
     "lastVerified": "2026-12-01T11:07:00.548Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T01:40:38.780Z",
-    "lastVerified": "2026-12-02T01:40:38.780Z",
+    "lastChecked": "2026-12-02T02:19:04.696Z",
+    "lastVerified": "2026-12-02T02:19:04.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -282,7 +282,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "88f1747e"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -778,9 +779,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-01T21:42:55.824Z",
+    "lastChecked": "2026-12-02T02:18:59.753Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-01T21:42:55.824Z"
+    "lastVerified": "2026-12-02T02:18:59.753Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -5622,5 +5623,60 @@
     "lastChecked": "2026-12-02T02:09:29.319Z",
     "revisionIdentifier": "612070e1",
     "lastVerified": "2026-12-02T02:09:29.319Z"
+  },
+  "golutra-golutra": {
+    "name": "golutra",
+    "officialUrl": "https://github.com/golutra/golutra",
+    "lastChecked": "2026-12-02T02:18:49.722Z",
+    "revisionIdentifier": "52dbff2b",
+    "lastVerified": "2026-12-02T02:18:49.722Z"
+  },
+  "hf-intfloat-multilingual-e5-small": {
+    "name": "intfloat/multilingual-e5-small",
+    "officialUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T02:18:52.778Z",
+    "lastVerified": "2026-12-02T02:18:52.778Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+    "contentHash": "a05e6582985984dce719ab0e4338fe6cdd508f08b420cf0ca62729c7092b63cb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "amir1376-ab-download-manager": {
+    "name": "ab-download-manager",
+    "officialUrl": "https://github.com/amir1376/ab-download-manager",
+    "lastChecked": "2026-12-02T02:18:54.861Z",
+    "revisionIdentifier": "1b5bd27a",
+    "lastVerified": "2026-12-02T02:18:54.861Z"
+  },
+  "camptocamp-terraboard": {
+    "name": "terraboard",
+    "officialUrl": "https://github.com/camptocamp/terraboard",
+    "lastChecked": "2026-12-02T02:18:57.229Z",
+    "revisionIdentifier": "6f6b6b60",
+    "lastVerified": "2026-12-02T02:18:57.229Z"
+  },
+  "ytsaurus-ytsaurus": {
+    "name": "ytsaurus/ytsaurus",
+    "officialUrl": "https://github.com/ytsaurus/ytsaurus",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-02T02:19:12.456Z",
+    "lastVerified": "2026-12-02T02:19:12.456Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

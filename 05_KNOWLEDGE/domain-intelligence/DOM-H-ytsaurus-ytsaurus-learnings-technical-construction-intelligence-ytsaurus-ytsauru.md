@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:56:13.686Z",
+  "timestamp": "2026-12-02T02:19:18.311Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ytsaurus-ytsaurus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ytsaurus-ytsaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:56:13.686Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T02:19:18.311Z`  
 > **Learning ID**: `LEARN-EVO-ytsaurus-ytsaurus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus-ytsaurus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `6f193cbc`  
+> **Source Version**: `a1ebd4e3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:56:07.567Z  
+> **Timestamp**: 2026-12-02T02:19:12.461Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:56:07.562Z  
+> **Harvest Timestamp**: 2026-12-02T02:19:12.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1223,229 +1223,201 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e52691f3` (2026-11-28)
-**Commit Message**: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
+### Incident Patch 1: `58f0eba2` (2026-12-01)
+**Commit Message**: CHYT: Fix crash on empty ExecuteQuery requests
 
-Clang reports __is_trivially_relocatable as deprecated, which breaks consumers of abseil-cpp-tstring under -Werror. This is the dominant build error observed in https://nda.ya.ru/t/e1-TAEci7xce7e
+Reject requests that parse to zero statements before query cleanup. Skip query details in the crash handler if the CHYT host context is missing.
 
-Backport the type_traits.h changes from upstream https://github.com/abseil/abseil-cpp/commit/a4950fba03217d0ea102c98ce795c189bba50383 to the existing 20250127.0 import, adapting absl/ABSL names to y_absl/Y_ABSL. Prefer __builtin_is_cpp_trivially_relocatable when available and retain the existing Clang fallback otherwise. Record the source change in patches/builtin-trivially-relocatable.patch for reimport. The dependency version and license metadata are unchanged.
+* Changelog entry
+Type: fix
+Component: chyt
 
-The new builtin follows the C++ relocation rules; as documented upstream, [[clang::trivial_abi]] alone no longer makes the trait true in that branch.
+CHYT returns `Query is empty` for empty ExecuteQuery requests.
+commit_hash:ac04457e594d634c19fb0016eb0752e0186eaee5
 
-Validation:
-- The recorded patch applies with --fuzz=0 to the pre-change header and reproduces the updated header byte-for-byte.
-- ya style --check --smart-staged passed.
-- A standalone upstream 20250127.0 header with the same backport passed syntax compilation and scalar/nontrivial-destructor static asser
-
-**File**: `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h` (modified, +18/-9)
+**File**: `yt/chyt/server/host.cpp` (modified, +1/-1)
 ```diff
-@@ -460,11 +460,17 @@ using swap_internal::Swap;
+@@ -712,7 +712,7 @@ class THost::TImpl
+         if (DB::CurrentThread::isInitialized()) {
+             auto& status = DB::CurrentThread::get();
+             const auto& context = status.getQueryContext();
+-            if (context) {
++            if (context && context->getHostContext()) {
+                 const auto* queryContext = GetQueryContext(context);
+                 WriteToStderr("*** Current user: ");
+                 WriteToStderr(queryContext->User);
+```
+
+**File**: `yt/chyt/server/query_service.cpp` (modified, +3/-0)
+```diff
+@@ -315,6 +315,9 @@ class TExecuteQueryCall
+         if (!parseRes.second) {
+             THROW_ERROR_EXCEPTION("Cannot parse and execute query part %Qv", parseRes.first);
+         }
++        if (queries.empty()) {
++            THROW_ERROR_EXCEPTION("Query is empty");
++        }
  
- // y_absl::is_trivially_relocatable<T>
- //
-+// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
-+//
- // Detects whether a type is known to be "trivially relocatable" -- meaning it
- // can be relocated from one place to another as if by memcpy/memmove.
- // This implies that its object representation doesn't depend on its address,
- // and also none of its special member functions do anything strange.
- //
-+// Note that when relocating the caller code should ensure that if the object is
-+// polymorphic, the dynamic type is of the most derived type. Padding bytes
-+// should not be copied.
-+//
- // This trait is conservative. If it's true then the type is definitely
- // trivially relocatable, but if it's false then the type may or may not be. For
- // example, std::vector<int> is trivially relocatable on every known STL
-@@ -482,11 +488,7 @@ using swap_internal::Swap;
- //
- // Upstream documentation:
- //
--// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
--
--// If the compiler offers a builtin that tells us the answer, we can use that.
--// This covers all of the cases in the fallback below, plus types that opt in
--// using e.g. [[clang::trivial_abi]].
-+// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
- //
- // Clang on Windows has the builtin, but it falsely claims types with a
- // user-provided destructor are trivial (http://b/275003464). So we opt out
-@@ -511,15 +513,22 @@ using swap_internal::Swap;
- //
- // According to https://github.com/abseil/abseil-cpp/issues/1479, this does not
- // work with NVCC either.
--#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
--    (defined(__cpp_impl_trivially_relocatable) ||    \
--     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
-+#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
-+// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
-+// In the current implementation, __builtin_is_cpp_trivially_relocatable will
-+// only return true for types that are trivially relocatable according to the
-+// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
-+// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
- template <class T>
- struct is_trivially_relocatable
--    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
-+    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
-+};
- #elif Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && defined(__clang__) && \
-     !(defined(_WIN32) || defined(_WIN64)) && !defined(__APPLE__) &&          \
-     !defined(__NVCC__)
-+// https://github.com/llvm/llvm-project/pull/139061
-+//  __is_trivially_relocatable is deprecated.
-+// TODO(b/325479096): Remove this case.
- template <class T>
- struct is_trivially_relocatable
-     : std::integral_constant<
+         return queries;
+     }
+```
+
+**File**: `yt/chyt/tests/server/test_query_tracker.py` (modified, +9/-0)
+```diff
+@@ -238,6 +238,15 @@ def test_query_error(self, query_tracker):
+                 query.track()
+             assert query.get_state() == "failed"
+ 
++    @authors("buyval01")
++    def test_empty_query(self, query_tracker):
++        with Clique(1, alias="*ch_alias"):
++            settings = {"clique": "ch_alias", "cluster": "primary"}
++            query = start_query("chyt", "", settings=settings)
++            with raises_yt_error("Query is empty"):
++                query.track()
++            assert query.get_state() == "failed"
++
+     @authors("ivanzhukov", "gudqeit")
+     def test_types(self, query_tracker):
+         schema = [
 ```
 
 ---
 
-### Incident Patch 2: `42883191` (2026-11-28)
-**Commit Message**: Trivial: drop compat requireLegacyBehavior flag since it's always false now. Inline lambda
-commit_hash:fc916b74bafeb89e4235afbd3765aa6dbb499eb8
+### Incident Patch 2: `8ea1b447` (2026-12-01)
+**Commit Message**: YT-29193: Fix usage of THunkLockManager::OnDynamicConfigChanged
+commit_hash:0bb7c655f97e73efb84177d93c0a74a2b7c09508
 
-**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail-inl.h` (modified, +2/-18)
+**File**: `yt/yt/server/node/tablet_node/tablet.cpp` (modified, +2/-0)
 ```diff
-@@ -139,8 +139,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunCommi
- template <class TTransaction, class TSaveContext, class TLoadContext>
- void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbortTransactionActions(
-     TTransaction* transaction,
--    const TTransactionAbortOptions& options,
--    bool requireLegacyBehavior)
-+    const TTransactionAbortOptions& options)
- {
-     // See RunPrepareTransactionActions().
-     if (transaction->Actions().empty()) {
-@@ -149,7 +148,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
- 
-     TTransactionActionGuard transactionActionGuard;
- 
--    auto runAbort = [&] (int index) {
-+    for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
-         auto& action = transaction->Actions()[index];
-         try {
-             auto it = ActionDescriptorMap_.find(action.Type);
-@@ -169,21 +168,6 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
-         // After transaction is finished its side effects should become
-         // observable immediately.
-         action.State.reset();
--    };
--
--    // COMPAT(kvk1920)
--    if (!transaction->GetPreparedActionCount().has_value() && requireLegacyBehavior) {
--        // Previous versions treated |nullopt| as "run all abort actions".The
--        // target state is to run nothing (i.e. |nullopt| is semantically equal
--        // to 0). This optional<int> should be just int but it cannot be just
--        // changed to int due to compatibility reasons.
--        for (int index = 0; index < std::ssize(transaction->Actions()); ++index) {
--            runAbort(index);
--        }
--    } else {
--        for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
--            runAbort(index);
--        }
+@@ -3791,6 +3791,8 @@ void TTablet::OnDynamicConfigChanged(
+         store->OnDynamicConfigChanged(oldConfig, newConfig);
      }
+ 
++    HunkLockManager_->OnDynamicConfigChanged(oldConfig, newConfig);
++
+     if (Settings_.MountConfig->ProfilingMode == EDynamicTableProfilingMode::Tag &&
+         oldConfig->ProfilingTagExportMode != newConfig->ProfilingTagExportMode)
+     {
+```
+
+---
+
+### Incident Patch 3: `04ef00d5` (2026-12-01)
+**Commit Message**: Fix partial type checking of quoted code
+
+#### Fix partial type checking of quoted code ✎
+
+During partial type annotation, `QuoteCode` expressions are now rewritten to a universal type before application expansion and type checking. This prevents spurious type errors on quoted code whose validity depends on later code generation, while errors in unquoted code (e.g. wrong argument counts or incompatible types) are still reported as before.
+
+<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
+commit_hash:11827c0832a4cefd772bfe91f4eb7fef5ff0b118
+
+**File**: `yql/essentials/core/type_ann/type_ann_partial.cpp` (modified, +16/-0)
+```diff
+@@ -434,6 +434,22 @@ bool PartiallyAnnotateTypes(
+     auto callableTypeAnnTransformer = CreateExtCallableTypeAnnotationTransformer(typeCtx);
+     TVector<TTransformStage> transformers;
+ 
++    // Quoted expressions are code, not values. Hide them before expanding applications
++    // or annotating types: their validity may depend on later code generation.
++    transformers.push_back(TTransformStage(
++        CreateFunctorTransformer([&typeCtx](TExprNode::TPtr input, TExprNode::TPtr& output, TExprContext& ctx) {
++            TOptimizeExprSettings settings(&typeCtx);
++            return OptimizeExpr(input, output, [](const TExprNode::TPtr& node, TExprContext& ctx) {
++                if (node->IsCallable("QuoteCode")) {
++                    return ctx.NewCallable(node->Pos(), "InstanceOf", {ctx.NewCallable(node->Pos(), "UniversalType", {})});
++                }
++
++                return node;
++            }, ctx, settings);
++        }),
++        "RewriteQuotedCode",
++        TIssuesIds::CORE_PRE_TYPE_ANN));
++
+     transformers.push_back(TTransformStage(
+         CreateFunctorTransformer([&typeCtx](const TExprNode::TPtr& input, TExprNode::TPtr& output, TExprContext& ctx) {
+             return ExpandApply(input, output, ctx, typeCtx);
+```
+
+**File**: `yql/essentials/public/fastcheck/ut/linter_ut.cpp` (modified, +60/-0)
+```diff
+@@ -987,6 +987,66 @@ Y_UNIT_TEST(TypeCheckBasicOk) {
+     UNIT_ASSERT_C(res.Checks[0].Success, res.Checks[0].Issues.ToString());
  }
  
-```
-
-**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail.h` (modified, +1/-3)
-```diff
-@@ -45,9 +45,7 @@ class TTransactionManagerBase
-         TTransaction* transaction,
-         const TTransactionPrepareOptions& options);
-     void RunCommitTransactionActions(TTransaction* transaction, const TTransactionCommitOptions& options);
--    // COMPAT(kvk1920): drop #requireLegacyBehavior after both Chaos and tablet
--    // reigns |FixTransactionActionAbort| are removed.
--    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options, bool requireLegacyBehavior);
-+    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options);
-     void RunSerializeTransactionActions(TTransaction* transaction);
- 
- private:
-```
-
-**File**: `yt/yt/server/master/transaction_server/transaction_manager.cpp` (modified, +1/-1)
-```diff
-@@ -1372,7 +1372,7 @@ class TTransactionManager
- 
-         TTransactionContextGuard guard(Bootstrap_, transaction, /*commitTimestamp*/ std::nullopt);
-         TransactionAborted_.Fire(transaction);
--        RunAbortTransactionActions(transaction, options, /*requireLegacyBehavior*/ false);
-+        RunAbortTransactionActions(transaction, options);
- 
-         const auto& objectManager = Bootstrap_->GetObjectManager();
-         for (const auto& entry : transaction->ExportedObjects()) {
-```
-
-**File**: `yt/yt/server/node/chaos_node/transaction_manager.cpp` (modified, +1/-4)
-```diff
-@@ -271,10 +271,7 @@ class TTransactionManager
- 
-         transaction->SetPersistentState(ETransactionState::Aborted);
- 
--        RunAbortTransactionActions(
--            transaction,
--            options,
--            /*requireLegacyBehavior*/ false);
-+        RunAbortTransactionActions(transaction, options);
- 
-         YT_TLOG_DEBUG("Transaction aborted")
-             .With("TransactionId", transactionId)
-```
-
-**File**: `yt/yt/server/node/tablet_node/transaction_manager.cpp` (modified, +1/-5)
-```diff
-@@ -868,11 +868,7 @@ class TTransactionManager
-                 .With("TransactionId", transaction->GetId())
-                 .With("ActionCount", transaction->Actions().size());
-         } else {
--            // COMPAT(kvk1920)
--            RunAbortTransactionActions(
--                transaction,
--                options,
--                /*requireLegacyBehavior*/ false);
-+            RunAbortTransactionActions(transaction, options);
-         }
- 
-         YT_TLOG_DEBUG("Transaction aborted")
-```
-
----
-
-### Incident Patch 3: `7611b80d` (2026-11-28)
-**Commit Message**: Remove build support for the Logos Markdown registry
-
-## Что сделано
-
-Удалил скрипт генерации списка Markdown-схем и запись реестра в списке разрешений на расширенный glob.
-
-## Зачем
-
-Завершить удаление реестра Markdown-схем. Вливать после [PR 17426025](https://nda.ya.ru/t/64V0a7U27xZzVu, который убирает реестр из Logos. До этого реестр использует и скрипт, и разрешение на glob.
-commit_hash:ac4410770e12460e96212f3dfbc15ea43e3d262f
-
-**File**: `build/scripts/md_schema_names_resource.py` (removed, +0/-9)
-```diff
-@@ -1,9 +0,0 @@
--import os
--import sys
--
--sys.path.append(os.path.dirname(os.path.abspath(__file__)))
--
--import process_command_files
--
--
--sys.stdout.write(";".join(process_command_files.iter_args(sys.argv[1:])))
++Y_UNIT_TEST(TypeCheckQuotedCode) {
++    for (const TStringBuf program : {
++             "SELECT EvaluateCode(IF(TRUE, QuoteCode(0), QuoteCode(Unwrap(() -> (0)))));",
++             "SELECT EvaluateCode(IF(FALSE, QuoteCode(Unwrap(() -> (0))), QuoteCode(0)));",
++             "SELECT FormatCode(QuoteCode(() -> (0)));",
++             "SELECT FormatCode(QuoteCode(AsTuple()));",
++             "$function = ($value) -> ($value); SELECT FormatCode(QuoteCode($function()));",
++         }) {
++        TChecksRequest request;
++        request.Program = program;
++        request.ClusterMode = EClusterMode::Unknown;
++        request.Syntax = ESyntax::YQL;
++        request.Filters.ConstructInPlace();
++        request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
++
++        const auto result = RunChecks(request);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
++        UNIT_ASSERT_C(result.Checks[0].Success, result.Checks[0].Issues.ToString());
++        UNIT_ASSERT(result.Checks[0].Issues.Empty());
++    }
++}
++
++Y_UNIT_TEST(TypeCheckQuotedCodeDoesNotHideUnquotedErrors) {
++    for (const TStringBuf program : {
++             "SELECT Unwrap(() -> (0));",
++             "$value = Unwrap(() -> (0)); SELECT FormatCode(QuoteCode($value)), $value;",
++         }) {
++        TChecksRequest request;
++        request.Program = program;
++        request.ClusterMode = EClusterMode::Unknown;
++        request.Syntax = ESyntax::YQL;
++        request.Filters.ConstructInPlace();
++        request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
++
++        const auto result = RunChecks(request);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
++        UNIT_ASSERT(!result.Checks[0].Success);
++        const auto errors = result.Checks[0].Issues.ToString();
++        UNIT_ASSERT_C(errors.Contains("Expected computable data, but got lambda"), errors);
++    }
++}
++
++Y_UNIT_TEST(TypeCheckUnquotedApplyInFormatCode) {
++    TChecksRequest request;
++    request.Program = "$function = ($value) -> ($value); SELECT FormatCode($function());";
++    request.ClusterMode = EClusterMode::Unknown;
++    request.Syntax = ESyntax::YQL;
++    request.Filters.ConstructInPlace();
++    request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
++
++    const auto result = RunChecks(request);
++    UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
++    UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
++    UNIT_ASSERT(!result.Checks[0].Success);
++    const auto errors = result.Checks[0].Issues.ToString();
++    UNIT_ASSERT_C(errors.Contains("Minimum arguments count: 1, maximum arguments count: 1, but provided 0"), errors);
++}
++
+ Y_UNIT_TEST(TypeCheckSeqModeEvaluateIf) {
+     TChecksRequest request;
+     request.Program = R"sql(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
+- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
 - **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
 - **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1895** (closed): yt/chyt: remove hardcoded jaeger (@koct9i)
-- **PR #1892** (closed): Fix typo in chaos-dynamic-tables.md (@hsalkaline)
 
 ---
 
@@ -1465,56 +1437,31 @@ commit_hash:ac4410770e12460e96212f3dfbc15ea43e3d262f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
+## X. CHYT: Fix crash on empty ExecuteQuery requests
 
 **RULE**:
-When implementing operations in `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/chyt/server/host.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e52691f3`: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58f0eba2`: CHYT: Fix crash on empty ExecuteQuery requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/chyt/server/host.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
-//
-// Note that when relocating the caller code should ensure that if the object is
-// polymorphic, the dynamic type is of the most derived type. Padding bytes
-// should not be copied.
-//
-// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
-#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
-// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
-// In the current implementation, __builtin_is_cpp_trivially_relocatable will
-// only return true for types that are trivially relocatable according to the
-// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
-// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
-    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
-};
-// https://github.com/llvm/llvm-project/pull/139061
-//  __is_trivially_relocatable is deprecated.
-// TODO(b/325479096): Remove this case.
+            if (context && context->getHostContext()) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
-
-// If the compiler offers a builtin that tells us the answer, we can use that.
-// This covers all of the cases in the fallback below, plus types that opt in
-// using e.g. [[clang::trivial_abi]].
-#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
-    (defined(__cpp_impl_trivially_relocatable) ||    \
-     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
-    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
+            if (context) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e52691f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58f0eba2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

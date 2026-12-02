@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T02:09:23.730Z",
+  "last_updated": "2026-12-02T02:19:13.775Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1580,14 +1580,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
-      "content_hash": "14101ffb111161c7606ce769964d409791fcd1e1af95ad7278fc4abd78522d63",
-      "verified_at": "2026-11-30T17:17:55.179Z",
+      "content_hash": "a05e6582985984dce719ab0e4338fe6cdd508f08b420cf0ca62729c7092b63cb",
+      "verified_at": "2026-12-02T02:18:53.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:17:55.179Z"
+      "last_updated": "2026-12-02T02:18:53.560Z"
     },
     "argmaxinc/whisperkit-coreml": {
       "repository": "argmaxinc/whisperkit-coreml",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "27f1d61ddcb90085d767505b16bd7e18aae056a325282f5183925ceeb7ebc095",
-      "verified_at": "2026-11-30T17:36:43.873Z",
+      "content_hash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
+      "verified_at": "2026-12-02T02:19:13.774Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:36:43.873Z"
+      "last_updated": "2026-12-02T02:19:13.774Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `b0af7dad`  
+> **Source Version**: `a1ebd4e3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T17:36:42.488Z  
+> **Timestamp**: 2026-12-02T02:19:12.461Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T17:36:42.483Z  
+> **Harvest Timestamp**: 2026-12-02T02:19:12.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1195,482 +1195,201 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a74899ad` (2026-11-30)
-**Commit Message**: Fix signal handling in qtworker
+### Incident Patch 1: `58f0eba2` (2026-12-01)
+**Commit Message**: CHYT: Fix crash on empty ExecuteQuery requests
 
-#### Fix signal handling in qtworker ✎
+Reject requests that parse to zero statements before query cleanup. Skip query details in the crash handler if the CHYT host context is missing.
 
-- Signal initialization is now centralized in the main entry point before the process forks into its role, using a self-pipe for the forker role and standard handlers for all other roles, followed by blocking signals.
-- Each role function now unblocks signals explicitly after forking, rather than setting them up independently.
-- Forked task processes reinitialize signal handlers without the forker's self-pipe and reopen log files to ensure correct signal delivery and logging in child processes.
+* Changelog entry
+Type: fix
+Component: chyt
+
+CHYT returns `Query is empty` for empty ExecuteQuery requests.
+commit_hash:ac04457e594d634c19fb0016eb0752e0186eaee5
+
+**File**: `yt/chyt/server/host.cpp` (modified, +1/-1)
+```diff
+@@ -712,7 +712,7 @@ class THost::TImpl
+         if (DB::CurrentThread::isInitialized()) {
+             auto& status = DB::CurrentThread::get();
+             const auto& context = status.getQueryContext();
+-            if (context) {
++            if (context && context->getHostContext()) {
+                 const auto* queryContext = GetQueryContext(context);
+                 WriteToStderr("*** Current user: ");
+                 WriteToStderr(queryContext->User);
+```
+
+**File**: `yt/chyt/server/query_service.cpp` (modified, +3/-0)
+```diff
+@@ -315,6 +315,9 @@ class TExecuteQueryCall
+         if (!parseRes.second) {
+             THROW_ERROR_EXCEPTION("Cannot parse and execute query part %Qv", parseRes.first);
+         }
++        if (queries.empty()) {
++            THROW_ERROR_EXCEPTION("Query is empty");
++        }
+ 
+         return queries;
+     }
+```
+
+**File**: `yt/chyt/tests/server/test_query_tracker.py` (modified, +9/-0)
+```diff
+@@ -238,6 +238,15 @@ def test_query_error(self, query_tracker):
+                 query.track()
+             assert query.get_state() == "failed"
+ 
++    @authors("buyval01")
++    def test_empty_query(self, query_tracker):
++        with Clique(1, alias="*ch_alias"):
++            settings = {"clique": "ch_alias", "cluster": "primary"}
++            query = start_query("chyt", "", settings=settings)
++            with raises_yt_error("Query is empty"):
++                query.track()
++            assert query.get_state() == "failed"
++
+     @authors("ivanzhukov", "gudqeit")
+     def test_types(self, query_tracker):
+         schema = [
+```
+
+---
+
+### Incident Patch 2: `8ea1b447` (2026-12-01)
+**Commit Message**: YT-29193: Fix usage of THunkLockManager::OnDynamicConfigChanged
+commit_hash:0bb7c655f97e73efb84177d93c0a74a2b7c09508
+
+**File**: `yt/yt/server/node/tablet_node/tablet.cpp` (modified, +2/-0)
+```diff
+@@ -3791,6 +3791,8 @@ void TTablet::OnDynamicConfigChanged(
+         store->OnDynamicConfigChanged(oldConfig, newConfig);
+     }
+ 
++    HunkLockManager_->OnDynamicConfigChanged(oldConfig, newConfig);
++
+     if (Settings_.MountConfig->ProfilingMode == EDynamicTableProfilingMode::Tag &&
+         oldConfig->ProfilingTagExportMode != newConfig->ProfilingTagExportMode)
+     {
+```
+
+---
+
+### Incident Patch 3: `04ef00d5` (2026-12-01)
+**Commit Message**: Fix partial type checking of quoted code
+
+#### Fix partial type checking of quoted code ✎
+
+During partial type annotation, `QuoteCode` expressions are now rewritten to a universal type before application expansion and type checking. This prevents spurious type errors on quoted code whose validity depends on later code generation, while errors in unquoted code (e.g. wrong argument counts or incompatible types) are still reported as before.
 
 <a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
-commit_hash:d3eaf99d55ab16c888591492d73e6d8b77254262
+commit_hash:11827c0832a4cefd772bfe91f4eb7fef5ff0b118
 
-**File**: `yql/tools/yqlworker/executor/subproc/bottom_half.cpp` (modified, +3/-0)
+**File**: `yql/essentials/core/type_ann/type_ann_partial.cpp` (modified, +16/-0)
 ```diff
-@@ -469,8 +469,11 @@ struct TForkerProcess::TImpl: public IWorkerControlServerHandler
-         const ui32 memLimitMb = Config.Worker.GetExecutor().GetMemoryLimitMb();
-         const auto loggingConfig = Config.Worker.GetLogging();
-         ChildrenPool.Add(TASK, "TASK", 0, [this, logLimit, loggingConfig, memLimitMb](void* param) {
-+            // Reinitialize signal handlers without forker's self pipe
-+            InitSignals();
-             ExtLoggingBackends(loggingConfig);
-             NLog::YqlLogger().UpdateProcInfo("task");
-+            NLog::ReopenLog();
-             SetProcTitle("task process");
-             if (memLimitMb > 0) {
- #if defined(__SANITIZE_ADDRESS__) || __has_feature(address_sanitizer)
-```
-
-**File**: `yt/yql/tools/qtworker/main.cpp` (modified, +9/-5)
-```diff
-@@ -51,8 +51,6 @@ int RunQtMaster(TMainConfig& config) {
-     YQL_LOG(INFO) << "revision: " << GetProgramSvnRevision()
-                   << ", UDF ABI version: " << NUdf::CurrentAbiVersionStr();
+@@ -434,6 +434,22 @@ bool PartiallyAnnotateTypes(
+     auto callableTypeAnnTransformer = CreateExtCallableTypeAnnotationTransformer(typeCtx);
+     TVector<TTransformStage> transformers;
  
--    InitSignals();
--
-     TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
-     socketDir.MkDirs(0700);
- 
-@@ -101,15 +99,14 @@ int RunQtMaster(TMainConfig& config) {
- }
- 
- int RunQtCore(TMainConfig& config) {
-+    AllowAnySignals();
-     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
-     NLog::YqlLogger().UpdateProcInfo("core");
-     SetProcTitle("core process");
- 
-     YQL_LOG(DEBUG) << "core process starting";
- 
-     try {
--        InitSignals();
--        EnsureSignalsAreBlocked();
-         TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
- 
-         auto socketAddr = MakeLocalSocketAddress(socketDir / TFsPath(CoreSocketName));
-@@ -144,7 +141,6 @@ int RunQtCore(TMainConfig& config) {
- }
- 
- int RunQtForker(TMainConfig& config) {
--    InitSignalsWithSelfPipe();
-     AllowAnySignals();
-     NLog::YqlLogger().UpdateProcInfo("forker");
-     SetProcTitle("forker process");
-@@ -168,6 +164,7 @@ int RunQtForker(TMainConfig& config) {
- }
- 
- int RunQtDq(TMainConfig& config) {
-+    AllowAnySignals();
-     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
-     NLog::YqlLogger().UpdateProcInfo("dq");
-     SetProcTitle("dq process");
-@@ -201,6 +198,13 @@ int RunQtWorkerMain(int argc, const char* argv[]) {
-         TMainConfig config(/* forQt = */true);
-         config.ParseFromCommandLineArgs(argc, argv);
- 
-+        if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
-+            InitSignalsWithSelfPipe();
-+        } else {
-+            InitSignals();
-+        }
-+        EnsureSignalsAreBlocked();
++    // Quoted expressions are code, not values. Hide them before expanding applications
++    // or annotating types: their validity may depend on later code generation.
++    transformers.push_back(TTransformStage(
++        CreateFunctorTransformer([&typeCtx](TExprNode::TPtr input, TExprNode::TPtr& output, TExprContext& ctx) {
++            TOptimizeExprSettings settings(&typeCtx);
++            return OptimizeExpr(input, output, [](const TExprNode::TPtr& node, TExprContext& ctx) {
++                if (node->IsCallable("QuoteCode")) {
++                    return ctx.NewCallable(node->Pos(), "InstanceOf", {ctx.NewCallable(node->Pos(), "UniversalType", {})});
++                }
 +
-         if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
-             if (config.Worker.GetExecutor().HasUdfResolverUser()) {
-                 TurnOnBecomeUserAmbientCaps();
++                return node;
++            }, ctx, settings);
++        }),
++        "RewriteQuotedCode",
++        TIssuesIds::CORE_PRE_TYPE_ANN));
++
+     transformers.push_back(TTransformStage(
+         CreateFunctorTransformer([&typeCtx](const TExprNode::TPtr& input, TExprNode::TPtr& output, TExprContext& ctx) {
+             return ExpandApply(input, output, ctx, typeCtx);
 ```
 
----
-
-### Incident Patch 2: `7e352a05` (2026-11-30)
-**Commit Message**: Visit rows with null timestamps
-
-* Changelog entry
-Type: fix
-Component: flow
-
-Key visitors now include rows with a null state timestamp at any time-filter bound, including zero. Integer timestamps must still be strictly below the bound.
-commit_hash:6869611d748ded674c77fa501139e5e869383251
-
-**File**: `yt/docs/en/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
+**File**: `yql/essentials/public/fastcheck/ut/linter_ut.cpp` (modified, +60/-0)
 ```diff
-@@ -6,9 +6,9 @@ Source: [yt/yt/flow/library/cpp/common/spec.h]({{source-root}}/yt/yt/flow/librar
- #|
- || **Parameter** | **Description** ||
- || `time_filter` | **Type**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
--Visits only states whose timestamp is strictly below the selected watermark. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
-+Visits states whose timestamp is strictly below the selected watermark. Rows with a `null` timestamp match any bound, including zero. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
- The filter also applies to the final pass using the watermark available at each range read; completion does not wait for later watermark advances.
--Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type; null values do not match. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
-+Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
- Filtering internal states is not supported yet: listing them with this option returns an error from the state manager. Set `names = []` and select external sources with `external_names`.
- For example, `time_filter = {delay = "7d";}` selects states older than the minimum input event watermark minus seven days. ||
- || `names` | **Type**: `std::optional<THashSet<std::string>>`
-```
-
-**File**: `yt/docs/ru/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
-```diff
-@@ -6,9 +6,9 @@
- #|
- || **Параметр** | **Описание** ||
- || `time_filter` | **Тип**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
--Обходит только состояния, timestamp которых строго меньше выбранного watermark. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
-+Обходит состояния, timestamp которых строго меньше выбранного watermark. Строки с `null` в колонке timestamp проходят при любом пороге, в том числе нулевом. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
- Фильтр действует и во время финального прохода по watermark, доступному при чтении диапазона; завершение обхода не ждёт последующих сдвигов watermark.
--У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип; значения null не проходят фильтр. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
-+У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
- Фильтрация внутренних состояний пока не поддерживается: state manager возвращает ошибку при их обходе с этим параметром. Задайте `names = []` и перечислите внешние источники в `external_names`.
- Например, `time_filter = {delay = "7d";}` выбирает состояния старше минимального event watermark входов за вычетом семи дней. ||
- || `names` | **Тип**: `std::optional<THashSet<std::string>>`
-```
-
-**File**: `yt/yt/flow/library/cpp/common/timestamp_filter.cpp` (modified, +4/-5)
-```diff
-@@ -79,7 +79,7 @@ bool MatchesTimestampFilter(const TUnversionedValue& value, const TTimestampFilt
- {
-     switch (value.Type) {
-         case EValueType::Null:
--            return false;
-+            return true;
-         case EValueType::Int64:
-             return !filter.UpperBound || value.Data.Int64 < 0 || static_cast<ui64>(value.Data.Int64) < *filter.UpperBound;
-         case EValueType::Uint64:
-@@ -97,17 +97,16 @@ std::string BuildTimestampFilterPredicate(
-     TSelectPlaceholders* placeholders)
- {
-     auto type = ValidateTimestampFilterColumn(filter, schema);
--    auto column = NQueryClient::NAst::FormatId(filter.Column);
--    auto present = Format("not is_null(%v)", column);
-     if (!filter.UpperBound ||
-         (type == EValueType::Int64 && *filter.UpperBound > static_cast<ui64>(std::numeric_limits<i64>::max())))
-     {
--        return present;
-+        return "true";
-     }
-     auto value = type == EValueType::Int64
-         ? MakeUnversionedInt64Value(static_cast<i64>(*filter.UpperBound))
-         : MakeUnversionedUint64Value(*filter.UpperBound);
--    return Format("(%v and %v < %v)", present, column, placeholders->Bind("time_filter_bound", value));
-+    auto column = NQueryClient::NAst::FormatId(filter.Column);
-+    return Format("(is_null(%v) or %v < %v)", column, column, placeholders->Bind("time_filter_bound", value));
+@@ -987,6 +987,66 @@ Y_UNIT_TEST(TypeCheckBasicOk) {
+     UNIT_ASSERT_C(res.Checks[0].Success, res.Checks[0].Issues.ToString());
  }
  
- TFuture<TTableSchemaPtr> GetOrFetchListingSchema(
-```
-
-**File**: `yt/yt/flow/library/cpp/common/unittests/timestamp_filter_ut.cpp` (modified, +6/-5)
-```diff
-@@ -46,7 +46,7 @@ TEST(TTimestampFilterTest, StrictIntegerComparison)
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(9), filter));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(10), filter));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), filter));
--    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
-+    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
-     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedStringValue("1"), filter), std::exception);
-     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedDoubleValue(1.0), filter), std::exception);
- }
-@@ -55,6 +55,7 @@ TEST(TTimestampFilterTest, ZeroBound)
- {
-     TTimestampFilter zero{.Column = "timestamp", .UpperBound = 0};
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(-1), zero));
-+    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), zero));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedInt64Value(0), zero));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(0), zero));
- }
-@@ -67,7 +68,7 @@ TEST(TTimestampFilterTest, LargeBoundsDoNotWrap)
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(std::numeric_limits<i64>::max()), aboveSigned));
-     TTimestampFilter unbounded{.Column = "timestamp"};
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), unbounded));
--    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
-+    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
- }
- 
- TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
-@@ -83,7 +84,7 @@ TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
-         auto bound = values->GetChildOrThrow("time_filter_bound");
-         EXPECT_EQ(bound->GetType(), type == EValueType::Int64 ? NYTree::ENodeType::Int64 : NYTree::ENodeType::Uint64);
-         EXPECT_EQ(NYTree::ConvertTo<ui64>(bound), 2000u);
--        EXPECT_EQ(predicate, "(not is_null(`event-time`) and `event-time` < {time_filter_bound})");
-+        EXPECT_EQ(predicate, "(is_null(`event-time`) or `event-time` < {time_filter_bound})");
-     }
- }
- 
-@@ -101,9 +102,9 @@ TEST(TTimestampFilterTest, PredicateOmitsUnrepresentableUpperBound)
-     TSelectPlaceholders placeholders;
-     auto signedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Int64)});
-     TTimestampFilter beyondSigned{.Column = "timestamp", .UpperBound = static_cast<ui64>(std::numeric_limits<i64>::max()) + 1};
--    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "not is_null(timestamp)");
-+    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "true");
-     auto unsignedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Uint64)});
--    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "not is_null(timestamp)");
-+    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "true");
- }
- 
- ////////////////////////////////////////////////////////////////////////////////
-```
-
-**File**: `yt/yt/flow/library/cpp/computation/unittests/simple_external_state_manager_ut.cpp` (modified, +1/-1)
-```diff
-@@ -325,7 +325,7 @@ TEST_F(TSimpleExternalStateManagerTest, ListFiltersTimestampsAndCachesSchema)
-     });
-     EXPECT_CALL(*Client_, GetNode(NYPath::TYPath("//table/@schema"), _))
-         .WillOnce(testing::Return(MakeFuture(NYson::ConvertToYsonString(schema))));
--    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("not is_null(timestamp) and timestamp < {time_filter_bound}"), _))
-+    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("is_null(timestamp) or timestamp < {time_filter_bound}"), _))
-         .Times(2)
-         .WillRepeatedly([this] (const auto&, const auto&) {
-             return MakeFuture(NApi::TSelectRowsResult{
-```
-
-**File**: `yt/yt/flow/tests/key_visitor/cpp/completion/test_completion.py` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ def test_external_timestamp_filter_on_final_pass(self, timestamp_format):
-             pipeline_binary_args={"--config": path},
-         ):
-             self.wait_pipeline_state("completed", timeout=240)
--            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive"}
-+            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive", "missing"}
- 
-     @pytest.mark.authors(["mikari"])
-     def test_external_timestamp_filter_invalid_schema_fails_job(self):
-```
-
----
-
-### Incident Patch 3: `0b31e1ac` (2026-11-30)
-**Commit Message**: YTFLOW: Tie graceful partition moves to the source job
-
-* Changelog entry
-Type: fix
-Component: flow
-
-After a pipeline pause or worker loss, replacement jobs no longer inherit an interrupted graceful partition move.
-commit_hash:8a5910a4262a69ef53b89e7c523ad0ef8a8c6f91
-
-**File**: `yt/yt/flow/library/cpp/common/flow_view.cpp` (modified, +6/-0)
-```diff
-@@ -1418,6 +1418,12 @@ void TDynamicPartitionSpec::Register(TRegistrar registrar)
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+void TPartitionEphemeralState::ClearGracefulRebalance()
-+{
-+    PendingGracefulRebalanceWorkerAddress.reset();
-+    DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
++Y_UNIT_TEST(TypeCheckQuotedCode) {
++    for (const TStringBuf program : {
++             "SELECT EvaluateCode(IF(TRUE, QuoteCode(0), QuoteCode(Unwrap(() -> (0)))));",
++             "SELECT EvaluateCode(IF(FALSE, QuoteCode(Unwrap(() -> (0))), QuoteCode(0)));",
++             "SELECT FormatCode(QuoteCode(() -> (0)));",
++             "SELECT FormatCode(QuoteCode(AsTuple()));",
++             "$function = ($value) -> ($value); SELECT FormatCode(QuoteCode($function()));",
++         }) {
++        TChecksRequest request;
++        request.Program = program;
++        request.ClusterMode = EClusterMode::Unknown;
++        request.Syntax = ESyntax::YQL;
++        request.Filters.ConstructInPlace();
++        request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
++
++        const auto result = RunChecks(request);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
++        UNIT_ASSERT_C(result.Checks[0].Success, result.Checks[0].Issues.ToString());
++        UNIT_ASSERT(result.Checks[0].Issues.Empty());
++    }
 +}
 +
- void TPartitionEphemeralState::Register(TRegistrar registrar)
- {
-     registrar.Parameter("previous_job_finish_reason", &TThis::PreviousJobFinishReason)
-```
-
-**File**: `yt/yt/flow/library/cpp/common/flow_view.h` (modified, +4/-5)
-```diff
-@@ -879,8 +879,7 @@ DEFINE_REFCOUNTED_TYPE(TFlowFeedback);
- struct TDynamicPartitionSpec
-     : public NYTree::TYsonStruct
- {
--    //! Finish the job after its current epoch (graceful rebalance): set by the
--    //! job manager, cleared by it when the job is recreated on the target worker.
-+    //! Finish the current job after its epoch so the partition can move to another worker.
-     bool FinishAfterCurrentEpoch = false;
- 
-     //! Computation-type-specific parameters. Null until the computation
-@@ -911,11 +910,11 @@ struct TPartitionEphemeralState
- 
-     TDynamicPartitionSpecPtr DynamicPartitionSpec;
- 
--    //! If set, the partition is being gracefully migrated to this worker address.
--    //! The current job will finish after its current epoch, then a new job will be
--    //! created on this worker. Stored on the controller side only.
-+    //! Only the controller tracks the target worker for the current job's graceful rebalance.
-     std::optional<std::string> PendingGracefulRebalanceWorkerAddress;
- 
-+    void ClearGracefulRebalance();
++Y_UNIT_TEST(TypeCheckQuotedCodeDoesNotHideUnquotedErrors) {
++    for (const TStringBuf program : {
++             "SELECT Unwrap(() -> (0));",
++             "$value = Unwrap(() -> (0)); SELECT FormatCode(QuoteCode($value)), $value;",
++         }) {
++        TChecksRequest request;
++        request.Program = program;
++        request.ClusterMode = EClusterMode::Unknown;
++        request.Syntax = ESyntax::YQL;
++        request.Filters.ConstructInPlace();
++        request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
 +
-     REGISTER_YSON_STRUCT(TPartitionEphemeralState);
- 
-     static void Register(TRegistrar registrar);
-```
-
-**File**: `yt/yt/flow/library/cpp/controller/controller.cpp` (modified, +2/-4)
-```diff
-@@ -888,11 +888,9 @@ class TControllerLeader
- 
-                 strongLeader->MutationMetrics_.RemoveJobCounter.Increment();
- 
--                auto& state = EphemeralState_->Partitions[oldJob->PartitionId];
--                if (!state) {
--                    state = New<TPartitionEphemeralState>();
--                }
-+                const auto& state = EphemeralState_->GetPartitionState(oldJob->PartitionId);
-                 state->PreviousJobFinishReason = reason;
-+                state->ClearGracefulRebalance();
- 
-                 auto incarnationIt = EphemeralState_->WorkerIncarnationsJobs.find(oldJob->WorkerIncarnationId);
-                 if (incarnationIt != EphemeralState_->WorkerIncarnationsJobs.end()) {
-```
-
-**File**: `yt/yt/flow/library/cpp/controller/job_manager.cpp` (modified, +2/-4)
-```diff
-@@ -709,8 +709,7 @@ class TJobManager
-                     continue;
-                 }
- 
--                (*eph)->PendingGracefulRebalanceWorkerAddress = std::nullopt;
--                (*eph)->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
-+                (*eph)->ClearGracefulRebalance();
- 
-                 const auto& workerGroup = GetOrCrash(Spec_->Computations, partition->ComputationId)->WorkerGroup;
-                 auto balancerSpec = GetOrDefault(DynamicSpec_->JobManager->WorkerGroupOverride, workerGroup, DynamicSpec_->JobManager);
-@@ -1014,8 +1013,7 @@ class TJobManager
-                 .With("PartitionId", partitionId)
-                 .With("TargetWorkerAddress", *targetWorkerAddress);
- 
--            partitionState->PendingGracefulRebalanceWorkerAddress = std::nullopt;
--            partitionState->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
-+            partitionState->ClearGracefulRebalance();
-         }
-     }
- 
-```
-
-**File**: `yt/yt/flow/library/cpp/controller/unittests/controller_ut.cpp` (modified, +135/-1)
-```diff
-@@ -283,6 +283,7 @@ struct TPersistedStateManagerLocalState
-     }
- 
-     TSpinLock Lock;
-+    int RecoveryCount = 0;
-     TTestDatabase Database;
-     TIntrusivePtr<TStorageHandler> StorageHandler = New<TStorageHandler>(Database);
-     TPersistedStateControlPtr<std::string> PersistedMasterControl = New<TPersistedStateControl<std::string>>(StorageHandler);
-@@ -362,6 +363,7 @@ class TControllerTest
-             .WillRepeatedly(
-                 [state = PersistedStateManagerLocalState] () {
-                     auto guard = Guard(state->Lock);
-+                    ++state->RecoveryCount;
-                     auto flowState = CloneYsonStruct(state->FlowView->State);
-                     state->PersistedMasterControl = New<TPersistedStateControl<std::string>>(state->StorageHandler);
-                     flowState->AttachToControl(state->PersistedMasterControl);
-@@ -512,6 +514,11 @@ class TControllerTest
-     }
- 
-     void SetUp() override
-+    {
-+        SetUpController(/*ignoreSingletonsDynamicConfig*/ false);
++        const auto result = RunChecks(request);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
++        UNIT_ASSERT(!result.Checks[0].Success);
++        const auto errors = result.Checks[0].Issues.ToString();
++        UNIT_ASSERT_C(errors.Contains("Expected computable data, but got lambda"), errors);
 +    }
++}
 +
-+    void SetUpController(bool ignoreSingletonsDynamicConfig)
-     {
-         ControllerConfig = New<TControllerConfig>();
-         ControllerConfig->Postprocess();
-@@ -554,7 +561,7 @@ class TControllerTest
-             PersistedStateManager,
-             authenticator,
-             /*httpClient*/ nullptr,
--            /*ignoreSingletonsDynamicConfig*/ false,
-+            ignoreSingletonsDynamicConfig,
-             /*clockClusterTag*/ NObjectClient::InvalidCellTag,
-             RootStatusProfiler);
- 
-@@ -980,6 +987,133 @@ TEST_F(TControllerTest, KeyCountLatestStatusSurvivesPersistenceRetry)
-     });
- }
- 
-+class TGracefulMoveTest
-+    : public TControllerTest
-+{
-+    void SetUp() override
-+    {
-+        SetUpController(/*ignoreSingletonsDynamicConfig*/ true);
-+    }
-+};
++Y_UNIT_TEST(TypeCheckUnquotedApplyInFormatCode) {
++    TChecksRequest request;
++    request.Program = "$function = ($value) -> ($value); SELECT FormatCode($function());";
++    request.ClusterMode = EClusterMode::Unknown;
++    request.Syntax = ESyntax::YQL;
++    request.Filters.ConstructInPlace();
++    request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
 +
-+TEST_F(TGracefulMoveTest, ResumeSchedulesInNewWorkerGroupAfterInterruptedGracefulMove)
-+{
-+    ControllerConfig->WarmUpTime = TDuration::Zero();
-+    ControllerConfig->SchedulerPeriod = TDuration::MilliSeconds(10);
-+    auto spec = New<TPipelineSpec>();
-+    auto stream = New<TStreamSpec>();
-+    stream->Schema = New<NTableClient::TTableSchema>(std::vector{
-+        NTableClient::TColumnSchema("hash", NTableClient::EValueType::Uint64).SetRequired(true),
-+    });
-+    spec->Streams["output"] = stream;
-+    AddStreamProducer(spec, "output");
-+    const auto& local = PersistedStateManagerLocalState;
-+    local->Spec->TrySetValue(spec, TestStateVersionProvider);
-+    local->FlowView->State->ExecutionSpec->PipelineSpec = CloneYsonStruct(local->Spec);
-+    constexpr int PartitionCount = 3;
-+    SeedPersistedDynamicSpec(Format(R"({
-+        target_state=completed;
-+        job_manager={
-+            async_balancing=%%false;
-+            graceful_move=%%true;
-+            disable_even_load_gate=%%true;
-+            rebalance_sync_period="50ms";
-+            rebalance_action_min_time="0ms";
-+            rebalance_action_max_time="50ms";
-+        };
-+        computations={producer={source_streams={source={parameters={partition_count=%v;};};};};};
-+    })",
-+        PartitionCount));
-+    SetPersistedPipelineState(EPipelineState::Working);
-+    Prepare();
++    const auto result = RunChecks(request);
++    UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
++    UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
++    UNIT_ASSERT(!result.Checks[0].Success);
++    const auto errors = result.Checks[0].Issues.ToString();
++    UNIT_ASSERT_C(errors.Contains("Minimum arguments count: 1, maximum arguments count: 1, but provided 0"), errors);
++}
 +
-+    auto makeWorker = [] (const std::string& address) {
-+        TWorkerInfo worker;
-+        worker.RpcAddress = address;
-+        worker.IncarnationId = TIncarnationId(TGuid::Create());
-+        worker.State = EWorkerState::Registered;
-+        return worker;
-+    };
-+    auto source = makeWorker("source");
-+    auto target = makeWorker("target");
-+    auto replacement = makeWorker("replacement");
-+    replacement.Groups.emplace_back("new-group");
-+    auto registerTarget = std::make_shared<std::atomic<bool>>(false);
-+    EXPECT_CALL(*WorkerTracker, GetWorkers())
-+        .WillRepeatedly([=] {
-+            std::vector<TWorkerInfo> workers{source, replacement};
-+            if (registerTarget->load()) {
-+                workers.push_back(target);
-+            }
-+            return workers;
-+        });
-+    EXPECT_CALL(*Transaction, GetId()).WillRepeatedly(Return(TGuid::Create()));
-+    auto aborted = std::make_shared<ITransaction::TAbortedHandler>();
-+    EXPECT_CALL(*Transaction, SubscribeAborted(_)).WillRepeatedly(SaveArg<0>(aborted.get()));
-+    EXPECT_CALL(*Transaction, Abort(_)).WillRepeatedly([aborted] (const TTransactionAbortOptions&) {
-+        (*aborted)(TError("Lease aborted"));
-+        return OKFuture;
-+    });
-+
-+    ExecuteViaControlQueue([&] {
-+        StartLeadingAndWaitReady();
-+        auto stop = Finally([&] {
-+            StopLeading();
-+        });
-+        const auto keeper = Controller->GetFlowViewKeeper();
-+        ASSERT_TRUE(WaitForCondition([&] {
-+            return keeper->GetFlowView()->State->ExecutionSpec->Layout->Jobs.size() == PartitionCount;
-+        }));
-+        registerTarget->store(true);
-+        ASSERT_TRUE(WaitForCondition([&] {
-+            const auto view = keeper->GetFlowView();
-+            for (const auto& [_, state] : view->EphemeralS
+ Y_UNIT_TEST(TypeCheckSeqModeEvaluateIf) {
+     TChecksRequest request;
+     request.Program = R"sql(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
 - **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
 - **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
 - **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1895** (closed): yt/chyt: remove hardcoded jaeger (@koct9i)
 
 ---
 
@@ -1690,30 +1409,28 @@ commit_hash:8a5910a4262a69ef53b89e7c523ad0ef8a8c6f91
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. signal handling in qtworker
+## X. CHYT: Fix crash on empty ExecuteQuery requests
 
 **RULE**:
-When implementing operations in `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/chyt/server/host.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a74899ad`: signal handling in qtworker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58f0eba2`: CHYT: Fix crash on empty ExecuteQuery requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/chyt/server/host.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            // Reinitialize signal handlers without forker's self pipe
-            InitSignals();
-            NLog::ReopenLog();
+            if (context && context->getHostContext()) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            if (context) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a74899ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58f0eba2` are properly handled with clean fallback behavior.
