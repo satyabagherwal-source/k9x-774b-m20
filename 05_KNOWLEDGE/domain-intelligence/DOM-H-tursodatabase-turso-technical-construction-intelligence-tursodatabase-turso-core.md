@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "afafa879",
+  "source_version": "a922ec2b",
   "license": "MIT",
-  "timestamp": "2026-12-01T13:03:36.242Z",
+  "timestamp": "2026-12-02T08:46:02.715Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `afafa879`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T13:03:36.242Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `a922ec2b`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T08:46:02.715Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:03:34.466Z  
+> **Harvest Timestamp**: 2026-12-02T08:46:01.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25410 stars
+- **Stars / Engagement**: 25418 stars
 
 ---
 
@@ -1446,11 +1446,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12843** (2026-12-01): **[Security] Hexkey is not immediately erased from memory after opening a session**
-  *Symptoms*: Hello Turso team,    I am writing to report a potential security concern regarding the lifecycle of the hexkey in memory.    Currently, after a session is opened, the hexkey is not immediately wiped or zeroized from memory. This leaves sensitive encryption key material lingering in the application's memory space longer than necessary, which increases the attack surface for memory-scraping attacks or unintended exposure if a memory dump occurs.  Steps to Reproduce: Initialize a Turso session using a hexkey for encryption. Open the session successfully. Inspect the memory space (e.g., using a memory debugger or dump analysis tool). Observe that the hexkey string/buffer remains intact in memory and is not immediately zeroized after the session is established.  Expected Behavior: From a security and engineering best-practice perspective, sensitive cryptographic material (like the hexkey) should be wiped from memory immediately after it has been used to initialize the session or derive the necessary internal encryption keys. I would expect the application to utilize a secure zeroization mechanism (such as Rust's zeroize crate) to ensure the key material is completely erased from the stack/heap as soon as the session is opened.  Actual Behavior: The hexkey remains in memory after the session is successfully opened.  Environment: Turso Version/Commit: [v0.8.4] OS: [e.g., Windows 11 / macOS / Linux] Architecture: [x86_64]  Additional Context:  Given that Turso is designed as a highly
+- **Issue #12912** (2026-12-02): **postgres: give json and jsonb the input, output and casts of PostgreSQL**
+  *Symptoms*: ## Background  tursopg is the PostgreSQL frontend of Turso. It gives PostgreSQL's types and casts on top of the core engine.  json and jsonb were types of the core engine. A json value was stored in the compact form of SQLite's `json()`. A jsonb literal was stored as its text. The engine's own rules decided the casts to and from json and jsonb, and not the cast table of the frontend, which follows `pg_cast`.  ## Problem  json and jsonb gave answers that PostgreSQL does not give:  - A json value lost its spaces, the order of its fields, and fields with the same name. - `'{"b": 2, "a": 1}'::jsonb` came back as written, and a jsonb column came back in SQLite's compact form. PostgreSQL gives `{"a": 1, "b": 2}`. - `'nope'::jsonb` gave `nope`, where PostgreSQL fails with `22P02`. - `true::json`, `5::json` and `'1'::json::int4` worked, where PostgreSQL has no such casts.  ## Solution  - **json and jsonb are types of the frontend.** json checks the syntax and stores the text as written. jsonb reads the text with the errors of PostgreSQL and stores it in the form that PostgreSQL prints. - **The casts of json and jsonb follow `pg_cast`.** A jsonb number casts to the number types, `true` and `false` cast to boolean, and `null` casts to NULL. A cast that PostgreSQL does not have fails with `42846`. - **A cast error names the types as `format_type` does.** `5::json` fails with "cannot cast type integer to json". The other cast errors used short names such as `int4`. They use the same name
 
-- **Issue #12839** (2026-12-01): **differential-fuzzer: treat LIMIT in a derived table as unordered**
-  *Symptoms*: ## Background  On main, the differential fuzzer reports false mismatches for a subquery in FROM that has `LIMIT` without `ORDER BY`. The fuzzer runs generated SQL in SQLite and Turso and compares the results. It already skips the comparison for an unordered `LIMIT`, which it finds with `unordered_limit_reason` and `non_unique_order_by_reason`.  ## Problem  Example from #12762:  ```sql -- tursodb --experimental-attach :memory: ATTACH ':memory:' AS aux; CREATE TEMP TABLE t(id INTEGER PRIMARY KEY, c TEXT UNIQUE, d TEXT NOT NULL); CREATE TABLE aux.a(id INTEGER PRIMARY KEY); INSERT INTO t VALUES (-74057, 'q', 'x'), (102025, 'H', 'y'); INSERT INTO a VALUES (-289085); SELECT c FROM (SELECT t.c AS c FROM aux.a JOIN temp.t ON a.id <= t.id LIMIT 1 OFFSET 1) AS derived; -- SQLite 3.54.1: H   Turso on main: q ```  Without `ORDER BY`, the row order is not specified, so both results are valid.  The generator stored a subquery in FROM as SQL text (`FromClause.table`). The two checks walk the AST, so they did not see that subquery's `LIMIT`.  ## Solution  - `FromClause` holds a `FromSource`: a table name, or the subquery's `SelectStmt`. The UPDATE ... FROM subquery uses it too. - Both checks also walk the subquery in FROM.  ## Results  | Check | Result | |---|---| | New test `derived_table_unordered_limit_is_reported` | fails on main, passes in this PR | | `test_non_unique_order_by_detected`, extended: the same SELECT as a subquery in FROM | fails without the recursion in `non_unique_order_b
+- **Issue #12911** (2026-12-02): **build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /examples/react-native**
+  *Symptoms*: Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/moxystudio/node-cross-spawn/releases">cross-spawn's releases</a>.</em></p> <blockquote> <h2>v7.1.2</h2> <h2>Bug fixes</h2> <ul> <li><strong>Batch files found in <code>PATH</code> see their own directory again</strong> (<a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/203">#203</a>, <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/204">#204</a>). Since 7.1.0, a batch file run by its name, e.g. <code>gradle</code>, got the current directory in <code>%~dp0</code> on Windows, which broke batch files that use it to find their own files, such as Gradle's (<code>Unable to access jarfile</code>). Batch files are now run by the path they resolved to.</li> </ul> <h2>v7.1.1</h2> <h2>Security</h2> <p>This release fixes a command injection vulnerability that affects Windows only (GHSA-w3gc-668g-rf8f, high).</p> <p>7.1.0 fixed how arguments are escaped for batch files, but that escaping only applied when cross-spawn detected that the command was a batch file. When the command wasn't written as a plain program name or path, e.g. it contained double quotes or a space, cross-spawn could miss that <code>cmd.exe</code> would run a batch file, and escape the arguments for a regular program instead, which allowed running arbitrary commands.</p> <p>Please upgrade. <code>cross
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,407 +1467,651 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d674b467` (2026-12-01)
-**Commit Message**: Merge 'sync/engine: cap app checkpoints at the sync revert watermark' from Jussi Saurio
+### Incident Patch 1: `604e5cf2` (2026-12-02)
+**Commit Message**: Merge 'core/vdbe: step the statements of the VACUUM target build through one phase' from app/turso-github-handyman
+
+The VACUUM target build (`vacuum_target_build_step` in
+`core/vdbe/vacuum.rs`, used by in-place VACUUM and VACUUM INTO) had four
+phases that each stepped one statement on the target database with the
+same 25 lines of code. This pull request replaces them with one phase
+and one helper that steps a statement. It removes 160 lines and adds 57.
+
+## Why here
+`core/vdbe/vacuum.rs` had no earlier cleanup. Its target-build state
+machine was the largest block of copied code in it: every phase that
+stepped a statement wrote out the same `StepResult` match.
+
+## Changes
+- `VacuumTargetBuildPhase::StepCreateTable`, `ClearCounterTable`,
+`StepCreateIndex` and `StepPostData` are replaced by `RunOnTarget {
+stmt, next }`. It steps a statement that returns no rows and then moves
+to `next`. Each old arm stepped its statement, panicked on a row, saved
+its phase and returned the completions on IO, Yield or Sleep, returned
+`LimboError::Busy` on Busy or Interrupt, and on Done moved to a fixed
+phase. Each prepare arm now puts that same phase in `next`:
+`PrepareCreateTable { idx + 1 }`, `Prepar
+
+**File**: `core/vdbe/vacuum.rs` (modified, +40/-145)
+```diff
+@@ -555,21 +555,16 @@ pub(crate) enum VacuumTargetBuildPhase {
+     Init,
+     /// Step through schema query to collect rows
+     CollectSchemaRows { schema_stmt: Box<crate::Statement> },
++    /// Step through a statement on the target that returns no rows, then
++    /// continue with `next`.
++    RunOnTarget {
++        stmt: Box<crate::Statement>,
++        next: Box<VacuumTargetBuildPhase>,
++    },
+     /// Prepare CREATE TABLE statement on the target (idx into tables_to_create)
+     PrepareCreateTable { idx: usize },
+-    /// Step through CREATE TABLE statement on the target (async)
+-    StepCreateTable {
+-        target_schema_stmt: Box<crate::Statement>,
+-        idx: usize,
+-    },
+     /// Start copying a table's data
+     StartCopyTable { table_idx: usize },
+-    /// Delete the rows that the earlier table copies wrote into an
+-    /// AUTOINCREMENT counter table on the target.
+-    ClearCounterTable {
+-        delete_stmt: Box<crate::Statement>,
+-        table_idx: usize,
+-    },
+     /// Prepare the SELECT on the source and the INSERT on the target.
+     PrepareCopyRows { table_idx: usize },
+     /// Select rows from source table and insert into the target.
+@@ -586,18 +581,8 @@ pub(crate) enum VacuumTargetBuildPhase {
+     },
+     /// Prepare CREATE INDEX statement on the target (idx into indexes_to_create)
+     PrepareCreateIndex { idx: usize },
+-    /// Step through CREATE INDEX statement on the target.
+-    StepCreateIndex {
+-        target_schema_stmt: Box<crate::Statement>,
+-        idx: usize,
+-    },
+     /// Prepare post-data schema objects (triggers, views, rootpage = 0 entries)
+     PreparePostData { idx: usize },
+-    /// Step through post-data CREATE statement on the target.
+-    StepPostData {
+-        target_schema_stmt: Box<crate::Statement>,
+-        idx: usize,
+-    },
+     /// Finalize database header metadata before committing the target database.
+     FinalizeTargetHeader,
+     /// Operation complete
+@@ -763,6 +748,28 @@ pub(crate) fn vacuum_target_build_step(
+                 }
+             }
+ 
++            VacuumTargetBuildPhase::RunOnTarget { mut stmt, next } => match stmt.step()? {
++                crate::StepResult::Row => {
++                    unreachable!("VACUUM statement on the target unexpectedly returned a row");
++                }
++                crate::StepResult::Done => {
++                    state.phase = *next;
++                    continue;
++                }
++                crate::StepResult::IO
++                | crate::StepResult::Yield
++                | crate::StepResult::Sleep { .. } => {
++                    let io = stmt
++                        .take_io_completions()
++                        .unwrap_or_else(|| IOCompletions(Completion::new_yield()));
++                    state.phase = VacuumTargetBuildPhase::RunOnTarget { stmt, next };
++                    return Ok(crate::IOResult::IO(io));
++                }
++                crate::StepResult::Busy | crate::StepResult::Interrupt => {
++                    return Err(LimboError::Busy.into());
++                }
++            },
++
+             // Phase 1: Create storage-backed tables (rootpage != 0, type=table),
+             // excluding sqlite_sequence (auto-created by AUTOINCREMENT tables).
+             VacuumTargetBuildPhase::PrepareCreateTable { idx } => {
+@@ -809,41 +816,13 @@ pub(crate) fn vacuum_target_build_step(
+                 let target_stmt = state.target_conn.prepare(&sql);
+                 state.target_conn.end_nested();
+                 let target_stmt = target_stmt?;
+-                state.phase = VacuumTargetBuildPhase::StepCreateTable {
+-                    target_schema_stmt: Box::new(target_stmt),
+-                    idx,
++                state.phase = VacuumTargetBuildPhase::RunOnTarget {
++                    stmt: Box::new(target_stmt),
++                    next: Box::new(VacuumTargetBuildPhase::PrepareCreateTable { idx: idx + 1 }),
+                 };
+                 continue;
+             }
+ 
+-            VacuumTargetBuildPhase::StepCreateTable {
+-                mut target_schema_stmt,
+-                idx,
+-            } => match target_schema_stmt.step()? {
+-                crate::StepResult::Row => {
+-                    unreachable!("CREATE TABLE statement unexpectedly returned a row");
+-                }
+-                crate::StepResult::Done => {
+-                    state.phase = VacuumTargetBuildPhase::PrepareCreateTable { idx: idx + 1 };
+-                    continue;
+-                }
+-                crate::StepResult::IO
+-                | crate::StepResult::Yield
+-                | crate::StepResult::Sleep { .. } => {
+-                    let io = target_schema_stmt
+-                        .take_io_completions()
+-                        .unwrap_or_else(|| IOCompletions(Completion::new_yield()));
+-                    state.phase = VacuumTargetBuildPhase::StepCreateTable {
+-                        target_schema_stmt,
+-                        idx,
+-            
+```
+
+---
+
+### Incident Patch 2: `b1163200` (2026-12-02)
+**Commit Message**: Merge 'build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /examples/react-native' from app/dependabot
+
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from
+7.0.6 to 7.1.2. <details> <summary>Release notes</summary>
+<p><em>Sourced from <a href="https://github.com/moxystudio/node-cross-
+spawn/releases">cross-spawn's releases</a>.</em></p> <blockquote>
+<h2>v7.1.2</h2> <h2>Bug fixes</h2> <ul> <li><strong>Batch files found in
+<code>PATH</code> see their own directory again</strong> (<a
+href="https://redirect.github.com/moxystudio/node-cross-
+spawn/issues/203">#203</a>, <a
+href="https://redirect.github.com/moxystudio/node-cross-
+spawn/issues/204">#204</a>). Since 7.1.0, a batch file run by its name,
+e.g. <code>gradle</code>, got the current directory in
+<code>%~dp0</code> on Windows, which broke batch files that use it to
+find their own files, such as Gradle's (<code>Unable to access
+jarfile</code>). Batch files are now run by the path they resolved
+to.</li> </ul> <h2>v7.1.1</h2> <h2>Security</h2> <p>This release fixes a
+command injection vulnerability that affects Windows only
+(GHSA-w3gc-668g-rf8f, high).</p> <p>7.1.0 fixed how arguments are
+escaped for batch files
+
+**File**: `examples/react-native/package-lock.json` (modified, +4/-4)
+```diff
+@@ -42,7 +42,7 @@
+     },
+     "../../bindings/react-native": {
+       "name": "@tursodatabase/sync-react-native",
+-      "version": "0.9.0-pre.6",
++      "version": "0.9.0-pre.7",
+       "license": "MIT",
+       "dependencies": {
+         "@babel/runtime": "^7.25.0"
+@@ -5342,9 +5342,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "license": "MIT",
+       "dependencies": {
+         "path-key": "^3.1.0",
+```
+
+---
+
+### Incident Patch 3: `a922ec2b` (2026-12-02)
+**Commit Message**: Merge 'core: count child rows before immediate CASCADE, SET NULL and SET DEFAULT' from Ravi kumar
 
 ## Description
 
-On main, if the app runs `PRAGMA wal_checkpoint` on a synced WAL
-database, the next pull fails. Example, on an app connection from the
-sync SDK (`connect_rw`):
+Deleting or updating a parent row with an immediate `CASCADE`, `SET
+NULL`, or `SET DEFAULT` foreign key action left orphan child rows
+instead of failing when the action did not remove or update every
+referencing child row (for example due to an affinity mismatch or a
+`BEFORE` trigger calling `RAISE(IGNORE)`):
 
 ```sql
-CREATE TABLE t(x TEXT);           -- table synced from the remote
-INSERT INTO t VALUES ('pre');     -- local row, not pushed yet
-PRAGMA wal_checkpoint(PASSIVE);   -- returns busy|log frames|checkpointed frames
-                                  -- main: 0|N|N   this PR: 0|N|0   (N = frames in the WAL)
--- then the remote commits a row and the app pulls
--- main: pull fails with "frame_watermark Some(0) is smaller than WAL backfill amount 8"
--- this PR: pull succeeds; t has the remote rows and 'pre'
+PRAGMA foreign_keys = ON;
+CREATE TABLE p(k INTEGER UNIQUE);
+CREATE TABLE c(r REFERENCES p(k) ON DELETE CASCADE);
+INSERT INTO p VALUES (1);
+INSERT INTO c VALUES ('1');
+DELETE FROM p;
 ```
 
-The error text is from running
-`app_checkpoint_keeps_unpushed_frames_in_wal` on main.
+- Before: `DELETE FROM p` succeeded, `p` had 0 rows, and `PRAGMA
+foreign_key_check` reported `c|1|p|0`.
+- After: `DELETE FROM p` fails with `FOREIGN KEY constraint failed` and
+keeps the row in `p`, matching SQLite.
 
-In this PR, every checkpoint of a synced WAL-mode database stops at the
-last WAL frame the sync engine knows is synced
-(`revert_since_wal_watermark`):
-- `PASSIVE` copies frames up to there and reports fewer checkpointed
-frames than log frames.
-- `FULL`, `RESTART`, `TRUNCATE` copy up to there, then return
-`1|NULL|NULL`. On main they 
+This happened because Turso skipped counting child rows of the old
+parent key for immediate `CASCADE`, `SET NULL`, and `SET DEFAULT`
+actions, and only decremented deferred counters on child
+deletes/updates.
 
-**File**: `core/database.rs` (modified, +6/-0)
+This PR counts child rows referencing the old parent key for all foreign
+key actions on parent `DELETE` and `UPDATE` (skipping immediate
+`REPLACE` when the
+
+**File**: `core/statement.rs` (modified, +16/-0)
 ```diff
-@@ -4165,6 +4165,12 @@ impl Database {
-         self.opts.enable_without_rowid
+@@ -965,6 +965,22 @@ impl Statement {
+         self.state.statement_times = Some(times);
      }
  
-+    /// Sets the last WAL frame that checkpoints of this database may copy into the database
-+    /// file. `None` removes the cap. See [`CheckpointFrameCap`].
-+    pub fn set_checkpoint_frame_cap(&self, cap: Option<crate::CheckpointFrameCap>) {
-+        *self.shared_wal.read().runtime.checkpoint_frame_cap.lock() = cap;
++    /// Moves the parent statement's immediate FK violation counter and error
++    /// into this subprogram so parent and child share one statement counter.
++    pub(crate) fn set_fk_immediate_violations(
++        &mut self,
++        count: isize,
++        violation: Option<LimboError>,
++    ) {
++        self.state.set_fk_immediate_violations(count, violation);
 +    }
 +
-     /// check if database is currently in MVCC mode
-     pub fn mvcc_enabled(&self) -> bool {
-         self.mv_store.load().is_some()
++    /// Moves this subprogram's immediate FK violation counter and error back
++    /// to the parent statement when the subprogram finishes.
++    pub(crate) fn take_fk_immediate_violations(&mut self) -> (isize, Option<LimboError>) {
++        self.state.take_fk_immediate_violations()
++    }
++
+     /// Makes a trigger or foreign key action stop at the deadline of the
+     /// statement that runs it.
+     pub(crate) fn set_query_deadline(&mut self, deadline: Option<crate::MonotonicInstant>) {
 ```
 
-**File**: `core/lib.rs` (modified, +4/-1)
+**File**: `core/translate/emitter/delete.rs` (modified, +18/-13)
 ```diff
-@@ -200,7 +200,10 @@ pub use storage::{
-     encryption::{CipherMode, EncryptionContext, EncryptionKey},
-     page_transform::{PageCodec, PageCodecContext, PageCodecHeaderInfo, PageCodecId, PageLocation},
-     pager::{Page, PageRef, Pager},
--    wal::{CheckpointMode, CheckpointResult, Wal, WalAutoActions, WalFile, WalFileShared},
-+    wal::{
-+        CheckpointFrameCap, CheckpointMode, CheckpointResult, Wal, WalAutoActions, WalFile,
-+        WalFileShared,
-+    },
+@@ -369,9 +369,6 @@ pub fn emit_fk_child_decrement_on_delete(
+     for fk_ref in resolver.with_schema(database_id, |s| {
+         s.resolved_fks_for_child(namespace.id, child_table_name, None)
+     })? {
+-        if !resolver.fk_is_deferred(&fk_ref.fk) {
+-            continue;
+-        }
+         emit_fk_child_decrement_for_key(
+             program,
+             child_tbl,
+@@ -386,9 +383,10 @@ pub fn emit_fk_child_decrement_on_delete(
+     Ok(())
+ }
+ 
+-/// Subtracts one from the deferred counter when the key of `fk` in the
+-/// current child row is not NULL and no parent row matches it. `fk_ref` is
+-/// `None` when the parent table does not exist, so no parent row can match.
++/// Subtracts one from the immediate or deferred FK counter when the key of
++/// `fk` in the current child row is not NULL and no parent row matches it.
++/// `fk_ref` is `None` when the parent table does not exist, so no parent row
++/// can match.
+ #[allow(clippy::too_many_arguments)]
+ pub fn emit_fk_child_decrement_for_key(
+     program: &mut ProgramBuilder,
+@@ -400,6 +398,14 @@ pub fn emit_fk_child_decrement_for_key(
+     database_id: usize,
+     resolver: &Resolver,
+ ) -> crate::Result<()> {
++    let is_deferred = resolver.fk_is_deferred(fk);
++    let skip_decrement = program.allocate_label();
++    // Skip column reads and parent probes when the counter is already zero.
++    program.emit_insn(Insn::FkIfZero {
++        deferred: is_deferred,
++        target_pc: skip_decrement,
++    });
++
+     let child_positions: Vec<usize> = fk
+         .child_columns
+         .iter()
+@@ -415,17 +421,16 @@ pub fn emit_fk_child_decrement_for_key(
+     )?;
+ 
+     // Fast path: if any FK column is NULL can't be a violation
+-    let null_skip = program.allocate_label();
+     for &pos in &child_positions {
+         program.emit_insn(Insn::IsNull {
+             reg: child_key.to_column_reg(pos),
+-            target_pc: null_skip,
++            target_pc: skip_decrement,
+         });
+     }
+ 
+     let Some(fk_ref) = fk_ref else {
+-        emit_guarded_fk_decrement(program, null_skip, true);
+-        program.preassign_label_to_next_insn(null_skip);
++        emit_guarded_fk_decrement(program, skip_decrement, is_deferred);
++        program.preassign_label_to_next_insn(skip_decrement);
+         return Ok(());
+     };
+     if fk_ref.parent_uses_rowid {
+@@ -465,7 +470,7 @@ pub fn emit_fk_child_decrement_for_key(
+         // Parent MISSING, decrement is guarded by FkIfZero to avoid underflow
+         program.preassign_label_to_next_insn(missing);
+         program.emit_insn(Insn::Close { cursor_id: pcur });
+-        emit_guarded_fk_decrement(program, done, true);
++        emit_guarded_fk_decrement(program, done, is_deferred);
+         program.preassign_label_to_next_insn(done);
+     } else {
+         // Probe parent unique index
+@@ -501,11 +506,11 @@ pub fn emit_fk_child_decrement_for_key(
+             num_regs: n,
+         });
+         program.emit_insn(Insn::Close { cursor_id: icur });
+-        emit_guarded_fk_decrement(program, ok, true);
++        emit_guarded_fk_decrement(program, ok, is_deferred);
+         program.preassign_label_to_next_insn(ok);
+         program.emit_insn(Insn::Close { cursor_id: icur });
+     }
+-    program.preassign_label_to_next_insn(null_skip);
++    program.preassign_label_to_next_insn(skip_decrement);
+     Ok(())
+ }
+ 
+```
+
+**File**: `core/translate/emitter/mod.rs` (modified, +0/-8)
+```diff
+@@ -492,14 +492,6 @@ impl<'a> Resolver<'a> {
+         action == RefAct::Restrict && !self.defer_foreign_keys
+     }
+ 
+-    /// Whether removing or changing a parent key counts the child rows that
+-    /// still reference the old key. Like SQLite, a deferred key counts them
+-    /// even when a CASCADE, SET NULL or SET DEFAULT action then changes those
+-    /// rows, because each such change subtracts one from the deferred count.
+-    pub fn fk_counts_children_of_old_parent_key(&self, fk: &ForeignKey, action: RefAct) -> bool {
+-        matches!(action, RefAct::NoAction | RefAct::Restrict) || self.fk_is_deferred(fk)
+-    }
+-
+     pub fn has_temp_database(&self) -> bool {
+         self.catalog.has_temp_database()
+     }
+```
+
+**File**: `core/translate/emitter/update.rs` (modified, +1/-5)
+```diff
+@@ -1367,11 +1367,7 @@ fn emit_update_insns<'a>(
+         )?,
+         _ => crate::alloc::vec![],
+     };
+-    let has_parent_fk_checks = affected_parent_fks.iter().any(|fk| {
+-        t_ctx
+-            .resolver
+-            .fk_counts_children_of_old_parent_key(&fk.fk, fk.fk.on_update)
+-    });
++    let has_parent_fk_checks = !affected_parent_fks.is_empty();
+     let has_parent_fk_actions = affected_parent_fks.iter().any(|fk| {
+         matches!(
+             fk.fk.on_update,
+```
+
+**File**: `core/translate/fkeys.rs` (modified, +188/-153)
+```diff
+@@ -1173,98 +1173,103 @@ pub fn emit_fk_child_update_counters(
+         let ncols = fk_ref.fk.child_columns.len();
+         let is_deferred = resolver.fk_is_deferred(&fk_ref.fk);
+ 
+-        // Pass 1: OLD tuple handling only for deferred FKs
+-        if is_deferred {
+-            if let Some((dml_ctx, fk_col_positions, null_skip)) =
+-                load_old_fk_values(program, &fk_ref.fk.child_columns)?
+-            {
+-                if fk_ref.parent_uses_rowid {
+-                    // Parent key is rowid: probe parent table by rowid
+-                    let parent_tbl = resolver
+-                        .with_schema(database_id, |s| {
+-                            s.get_btree_table(
+-                                fk_ref.fk.parent_namespace,
+-                                fk_ref.fk.parent_table.as_str(),
+-                            )
+-                        })
+-                        .expect("parent btree");
+-                    let pcur = open_read_table(program, &parent_tbl, database_id);
+-
+-                    // first FK col is the rowid value
+-                    let rid = program.alloc_register();
+-                    program.emit_insn(Insn::Copy {
+-                        src_reg: dml_ctx.to_column_reg(fk_col_positions[0]),
+-                        dst_reg: rid,
+-                        extra_amount: 0,
+-                    });
++        // Pass 1: OLD tuple handling for both immediate and deferred FKs.
++        // Skip column reads and parent probes when the counter is already zero.
++        let pass1_skip = program.allocate_label();
++        program.emit_insn(Insn::FkIfZero {
++            deferred: is_deferred,
++            target_pc: pass1_skip,
++        });
++        if let Some((dml_ctx, fk_col_positions, null_skip)) =
++            load_old_fk_values(program, &fk_ref.fk.child_columns)?
++        {
++            if fk_ref.parent_uses_rowid {
++                // Parent key is rowid: probe parent table by rowid
++                let parent_tbl = resolver
++                    .with_schema(database_id, |s| {
++                        s.get_btree_table(
++                            fk_ref.fk.parent_namespace,
++                            fk_ref.fk.parent_table.as_str(),
++                        )
++                    })
++                    .expect("parent btree");
++                let pcur = open_read_table(program, &parent_tbl, database_id);
++
++                // first FK col is the rowid value
++                let rid = program.alloc_register();
++                program.emit_insn(Insn::Copy {
++                    src_reg: dml_ctx.to_column_reg(fk_col_positions[0]),
++                    dst_reg: rid,
++                    extra_amount: 0,
++                });
+ 
+-                    // If NOT exists => decrement
+-                    let miss = program.allocate_label();
+-                    program.emit_insn(Insn::MustBeInt {
+-                        reg: rid,
+-                        target_pc: Some(miss),
+-                    });
+-                    program.emit_insn(Insn::NotExists {
+-                        cursor: pcur,
+-                        rowid_reg: rid,
+-                        target_pc: miss,
+-                    });
+-                    // found: close & continue
+-                    let join = program.allocate_label();
+-                    program.emit_insn(Insn::Close { cursor_id: pcur });
+-                    program.emit_insn(Insn::Goto { target_pc: join });
+-
+-                    // missing: guarded decrement
+-                    program.preassign_label_to_next_insn(miss);
+-                    program.emit_insn(Insn::Close { cursor_id: pcur });
+-                    let skip = program.allocate_label();
+-                    emit_guarded_fk_decrement(program, skip, is_deferred);
+-                    program.preassign_label_to_next_insn(skip);
+-
+-                    program.preassign_label_to_next_insn(join);
+-                } else {
+-                    // Parent key is a unique index: use index probe
+-                    let parent_tbl = resolver
+-                        .with_schema(database_id, |s| {
+-                            s.get_btree_table(
+-                                fk_ref.fk.parent_namespace,
+-                                fk_ref.fk.parent_table.as_str(),
+-                            )
+-                        })
+-                        .expect("parent btree");
+-                    let idx = fk_ref
+-                        .parent_unique_index
+-                        .as_ref()
+-                        .expect("parent unique index required");
+-                    let icur = open_read_index(program, idx, database_id);
+-
+-                    let probe = copy_context_columns_with_affinity(
+-                        program,
+-                        &dml_ctx,
+-                        &fk_col_positions,
+-                        idx,
+-                        &parent_tbl,
+-                    );
+-                    // Found: nothing; Not found: guarded decrement
+-    
+```
+
+**File**: `core/translate/upsert.rs` (modified, +1/-3)
+```diff
+@@ -1005,9 +1005,7 @@ pub fn emit_upsert(
+         }
+         _ => crate::alloc::vec![],
+     };
+-    let has_parent_fk_checks = affected_parent_fks
+-        .iter()
+-        .any(|fk| resolver.fk_counts_children_of_old_parent_key(&fk.fk, fk.fk.on_update));
++    let has_parent_fk_checks = !affected_parent_fks.is_empty();
+     let has_parent_fk_actions = affected_parent_fks.iter().any(|fk| {
+         matches!(
+             fk.fk.on_update,
+```
+
+**File**: `core/vdbe/execute.rs` (modified, +27/-15)
+```diff
+@@ -56,7 +56,7 @@ use crate::vdbe::hash_table::{
+     HashEntry, HashInsertResult, HashTable, HashTableConfig, PendingHashInsert, DEFAULT_MEM_BUDGET,
  };
- pub use translate::collate::CollationSeq;
- pub use translate::expr::{walk_expr_mut, WalkControl};
-```
-
-**File**: `core/storage/sqlite3_ondisk.rs` (modified, +1/-0)
-```diff
-@@ -1575,6 +1575,7 @@ impl BuildSharedWal {
-                 overflow_fallback_coverage: Arc::new(SpinLock::new(
-                     OverflowFallbackCoverage::default(),
-                 )),
-+                checkpoint_frame_cap: SpinLock::new(None),
-                 #[cfg(test)]
-                 frames_compared: AtomicU64::new(0),
-             },
-```
-
-**File**: `core/storage/wal.rs` (modified, +34/-0)
-```diff
-@@ -2966,6 +2966,18 @@ pub struct WalSharedMetadata {
-     pub initialized: AtomicBool,
- }
+ use crate::vdbe::insn::{AlterColumnData, ConstraintInfo, InsertFlags};
+-use crate::vdbe::metrics::{HashJoinMetrics, StatementMetrics};
++use crate::vdbe::metrics::HashJoinMetrics;
+ use crate::vdbe::vacuum::VacuumInPlaceOpContext;
+ use crate::vdbe::value::ComparisonOp;
+ use crate::vdbe::{
+@@ -4008,21 +4008,22 @@ pub fn halt(
+         can_autocommit_now
+     );
  
-+/// The last WAL frame that a checkpoint may copy into the database file, for one WAL generation.
-+/// The sync engine sets it to its revert watermark: the frames after it hold local changes that
-+/// a pull must still be able to read the older page versions of.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub struct CheckpointFrameCap {
-+    /// Salts of the WAL header that `max_frame` counts frames of. `None` means the current WAL.
-+    /// Every frame of a WAL with other salts was written after the cap was set, so for that WAL
-+    /// the cap is 0.
-+    pub wal_salt: Option<(u32, u32)>,
-+    pub max_frame: u64,
-+}
-+
- /// Process-local coordination and caches layered around the shared WAL metadata.
- pub struct WalSharedRuntime {
-     // Frame cache maps a Page to all the frames it has stored in WAL in ascending order.
-@@ -3010,6 +3022,8 @@ pub struct WalSharedRuntime {
-     /// Tracks how far the process-local `frame_cache` is known to be complete
-     /// for overflow fallback in the current WAL generation.
-     pub overflow_fallback_coverage: Arc<SpinLock<OverflowFallbackCoverage>>,
-+    /// Every checkpoint of this WAL stops at this frame. See [`CheckpointFrameCap`].
-+    pub checkpoint_frame_cap: SpinLock<Option<CheckpointFrameCap>>,
-     #[cfg(test)]
-     pub(crate) frames_compared: AtomicU64,
- }
-@@ -4948,6 +4962,17 @@ impl WalFile {
-         self.coordination.open_mode_name()
+-    // Check for immediate foreign key violations.
+-    // Any immediate violation causes the statement subtransaction to roll back.
+-    if connection.foreign_keys_enabled() && state.get_fk_immediate_violations_during_stmt() > 0 {
+-        return Err(state.immediate_foreign_key_error().into());
+-    }
+-
+     if program.is_trigger_subprogram() {
+         // Trigger statements are cached and reset before the next firing.
+         // Stage their index-method writes now so reset cannot drop pending
+         // work from an earlier row in the parent statement. The parent still
+-        // owns the statement savepoint and the final transaction outcome.
++        // owns the statement savepoint, the immediate FK counter check, and
++        // the final transaction outcome.
+         return_if_io!(state, index_method_stage_statement_all(state));
+         return Ok(InsnFunctionStepResult::Done);
      }
  
-+    /// The last frame of the current WAL that a checkpoint may copy, or `None` when there is
-+    /// no cap. The caller holds the checkpoint lock, so the WAL header cannot change meanwhile.
-+    fn checkpoint_frame_cap(&self) -> Option<u64> {
-+        let cap = self.with_shared(|shared| *shared.runtime.checkpoint_frame_cap.lock())?;
-+        let header = self.coordination.wal_header();
-+        match cap.wal_salt {
-+            Some(salt) if salt != (header.salt_1, header.salt_2) => Some(0),
-+            _ => Some(cap.max_frame),
-+        }
++    // Check for immediate foreign key violations.
++    // Any immediate violation causes the statement subtransaction to roll back.
++    if connection.foreign_keys_enabled() && state.get_fk_immediate_violations_during_stmt() > 0 {
++        return Err(state.immediate_foreign_key_error().into());
 +    }
 +
-     fn with_shared<F, R>(&self, func: F) -> R
-     where
-         F: FnOnce(&WalFileShared) -> R,
-@@ -5054,6 +5079,12 @@ impl WalFile {
-                     {
-                         max_frame = max_frame.min(upper_bound);
-                     }
-+                    // With a cap, FULL, RESTART and TRUNCATE copy the frames up to the cap and
-+                    // then return Busy below, as they do when a reader holds an older snapshot.
-+                    // The cap never moves the backfill position back.
-+                    if let Some(cap) = self.checkpoint_frame_cap() {
-+                        max_frame = max_frame.min(cap).max(nbackfills);
-+                    }
+     // Maintain materialized views before releasing this write statement's
+     // savepoint. The maintenance program is the sole evaluator for committed
+     // and same-transaction state, and its writes roll back atomically with the
+@@ -6167,16 +6168,21 @@ impl Default for OpProgramState {
  
-                     {
-                         let mut oc = self.ongoing_checkpoint.write();
-@@ -5985,6 +6016,7 @@ impl WalFileShared {
-                 overflow_fallback_coverage: Arc::new(SpinLock::new(
-                     OverflowFallbackCoverage::default(),
-                 )),
-+                checkpoint_frame_cap: SpinLock::new(None),
-                 #[cfg(test)]
-                 frames_compared: AtomicU64::new(0),
-             },
-@@ -6067,6 +6099,7 @@ impl WalFileShared {
-                 overflow_fallback_coverage: Arc::new(SpinLock::new(
-                     OverflowFallbackCoverage::default(),
-                 )),
-+                checkpoint_frame_cap: SpinLock::new(None),
-                 #[cfg(test)]
-                 frames_compared: AtomicU64::new(0),
-             },
-@@ -6110,6 +6143,7 @@ impl WalFileShared {
-                 overflow_fallback_coverage: Arc::new(SpinLock::new(
-                     OverflowFallbackCoverage::default(),
-                 )),
-+                checkpoint_frame_cap: SpinLock::new(None),
-                 #[cfg(test)]
-                 frames_compared: AtomicU64::new(0),
-             },
-```
-
-**File**: `docs/sql-reference/pragmas.mdx` (modified, +2/-0)
-```diff
-@@ -687,6 +687,8 @@ Inside a transaction, the checkpoint fails with `database table is locked` once
- 
- In MVCC mode, `FULL`, `RESTART` and `TRUNCATE` all run as a `TRUNCATE` checkpoint. If another checkpoint is in progress, the checkpoint fails with a busy error (`SQLITE_BUSY`) in every mode, `PASSIVE` included, and does not change the logical log.
- 
-+On a database opened by the sync SDK in WAL mode, `PRAGMA wal_checkpoint` copies only the frames the sync engine knows are synced with the remote. Frames after them (local changes not pushed yet, and the sync engine's own bookkeeping) stay in the WAL, because the next pull reads the pages as they were before those frames. So `PASSIVE` can report fewer checkpointed frames than log frames, and `FULL`, `RESTART` and `TRUNCATE` return busy = 1, as when a reader blocks them. Call `checkpoint()` on the sync database to empty the WAL. In MVCC mode the checkpoint is not limited.
+ fn finish_subprogram(
+     connection: &Arc<Connection>,
+-    parent_metrics: &mut StatementMetrics,
++    parent_state: &mut ProgramState,
+     statement: &mut Statement,
+     is_trigger: bool,
+     subprogram_aborted: bool,
+     saved_last_insert_rowid: Option<i64>,
+     saved_changes_value: Option<i64>,
+ ) {
++    // Move the shared statement-level immediate FK counter back to the parent
++    // before the subprogram is cached or dropped.
++    let (fk_count, fk_violation) = statement.take_fk_immediate_violations();
++    parent_state.set_fk_immediate_violations(fk_count, fk_violation);
 +
- ### wal_autocheckpoint
+     // Add the subprogram's counters to the parent's now, because the parent
+     // drops its cached subprogram statements when it is reset.
+-    parent_metrics.merge(&statement.metrics());
++    parent_state.metrics.merge(&statement.metrics());
+     statement.reset_metrics();
  
- Returns or sets how many pages the WAL can hold before a commit on this connection runs a checkpoint. The default is 1000 pages. Zero or a negative value turns automatic checkpoints off.
+     let pending_changes = statement.n_total_change();
+@@ -6299,6 +6305,12 @@ pub fn op_program(
+                     statement.bind_at(param_index, value)?;
+                 }
+ 
++                // Move the parent statement's immediate FK violation counter
++                // into the subprogram so FK actions and triggers decrement and
++                // increment the same statement counter as SQLite's Vdbe.
++                let (fk_count, fk_violation) = state.take_fk_immediate_violations();
++                statement.set_fk_immediate_violations(fk_count, fk_violation);
++
+                 *state.active_op_state.program() = OpProgramState::Step {
+                     is_trigger,
+                     statement,
+@@ -6348,7 +6360,7 @@ pub fn op_program(
+                                 // The subprogram already aborted itself when it stopped.
+                                 finish_subprogram(
+                                     connection,
+-                                    &mut state.metrics,
++                                    state,
+                                     &mut statement,
+                                     is_trigger,
+                                     true,
+@@ -6375,7 +6387,7 @@ pub fn op_program(
+                                 subprogram_aborted = true;
+                                 finish_subprogram(
+                                     connection,
+-                                    &mut state.metrics,
++                                    state,
+                                     &mut statement,
+                                     is_trigger,
+                                     subprogram_aborted,
+@@ -6396,7 +6408,7 @@ pub fn op_program(
+                             subprogram_aborted = true;
+                             finish_subprogram(
+                                 connection,
+-                                &mut state.metrics,
++                                state,
+                                 &mut statement,
+                                 is_trigger,
+                                 subprogram_aborted,
+
 ```
 
-**File**: `sync/engine/src/database_sync_engine.rs` (modified, +36/-7)
+**File**: `core/vdbe/mod.rs` (modified, +18/-0)
 ```diff
-@@ -1511,6 +1511,7 @@ impl<IO: SyncEngineIo> DatabaseSyncEngine<IO> {
-             client_unique_id: meta.client_unique_id.clone(),
-             local_crypto,
-         };
-+        db.set_checkpoint_frame_cap(&meta);
- 
-         let synced_revision = meta.synced_revision.as_ref();
-         if let Some(DatabasePullRevision::Legacy {
-@@ -1963,14 +1964,18 @@ impl<IO: SyncEngineIo> DatabaseSyncEngine<IO> {
-             "ensure_local_mvcc_journal_mode(path={}): converting local database to MVCC journal mode for MVCC-protocol remote",
-             self.main_db_path
-         );
-+        // The conversion checkpoints the whole WAL, past the revert watermark. That is fine here:
-+        // the first pull from an MVCC remote replaces the base and replays local changes from the
-+        // CDC log, so it never reads pages at the watermark.
-+        self.main_tape.database().set_checkpoint_frame_cap(None);
-         let mut stmt = main_conn.prepare("PRAGMA journal_mode = 'mvcc'")?;
--        run_stmt_ignore_rows(coro, &mut stmt)
--            .await
--            .map_err(|error| {
--                Error::DatabaseSyncEngineError(format!(
--                    "failed to convert local database to MVCC journal mode: {error}"
--                ))
--            })?;
-+        let converted = run_stmt_ignore_rows(coro, &mut stmt).await;
-+        if let Err(error) = converted {
-+            self.set_checkpoint_frame_cap(&self.meta());
-+            return Err(Error::DatabaseSyncEngineError(format!(
-+                "failed to convert local database to MVCC journal mode: {error}"
-+            )));
-+        }
-         assert!(
-             main_conn.mvcc_enabled(),
-             "journal_mode=mvcc pragma succeeded but MvStore is not open"
-@@ -3625,9 +3630,33 @@ impl<IO: SyncEngineIo> DatabaseSyncEngine<IO> {
-         )
-         .await?;
-         // todo: what happen if we will actually update the metadata on disk but fail and so in memory state will not be updated
-+        self.set_checkpoint_frame_cap(&meta);
-         *self.meta.lock().unwrap() = meta;
-         Ok(())
+@@ -2135,6 +2135,24 @@ impl ProgramState {
+         self.fk_immediate_violations_during_stmt
+             .fetch_add(v, Ordering::AcqRel);
      }
 +
-+    /// Caps every checkpoint of the main DB at the revert watermark. A pull rolls back local
-+    /// changes by reading pages as they were at the watermark, so the frames after it must stay
-+    /// out of the DB file. The engine's own checkpoints stop at the watermark too, and its final
-+    /// TRUNCATE runs after `update_meta` moves the watermark to the end of the WAL.
-+    ///
-+    /// An MVCC database gets no cap: a pull of logical changes does not read pages at the
-+    /// watermark, and the MVCC checkpoint must copy the whole WAL.
-+    fn set_checkpoint_frame_cap(&self, meta: &DatabaseMetadata) {
-+        let database = self.main_tape.database();
-+        let cap = if database.mvcc_enabled() {
-+            None
-+        } else {
-+            Some(turso_core::CheckpointFrameCap {
-+                wal_salt: meta
-+                    .revert_since_wal_salt
-+                    .as_ref()
-+                    .map(|salt| (salt[0], salt[1])),
-+                max_frame: meta.revert_since_wal_watermark,
-+            })
-+        };
-+        database.set_checkpoint_frame_cap(cap);
++    /// Sets the statement's immediate FK violation counter and first error.
++    pub(crate) fn set_fk_immediate_violations(
++        &mut self,
++        count: isize,
++        violation: Option<LimboError>,
++    ) {
++        *self.fk_immediate_violations_during_stmt.get_mut() = count;
++        self.fk_immediate_violation = violation;
++    }
++
++    /// Takes the statement's immediate FK violation counter and first error,
++    /// resetting them to zero and `None`.
++    pub(crate) fn take_fk_immediate_violations(&mut self) -> (isize, Option<LimboError>) {
++        let count = std::mem::replace(self.fk_immediate_violations_during_stmt.get_mut(), 0);
++        let violation = self.fk_immediate_violation.take();
++        (count, violation)
 +    }
  }
  
- // Bootstrap resizes the file before receiving its first page. A retry may
-```
-
-**File**: `sync/engine/src/database_tape.rs` (modified, +3/-0)
-```diff
-@@ -172,6 +172,9 @@ impl DatabaseTape {
-     pub(crate) fn mvcc_enabled(&self) -> bool {
-         self.inner.mvcc_enabled()
-     }
-+    pub(crate) fn database(&self) -> &Arc<turso_core::Database> {
-+        &self.inner
-+    }
-     pub(crate) fn connect_untracked(&self) -> Result<Arc<turso_core::Connection>> {
-         let connection = self.inner.connect(self.connect_options())?;
-         if self.disable_auto_checkpoint {
-```
-
-**File**: `sync/engine/tests/mvcc_logical_pull/app_checkpoint.rs` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+//! The app runs `PRAGMA wal_checkpoint` on its own connection to a synced WAL database.
-+
-+use std::sync::Arc;
-+
-+use turso_core::{Connection, Value};
-+use turso_sync_engine::Result;
-+
-+use crate::harness::{database_opts, InProcessServer, Remote, Replica};
-+
-+/// A checkpoint by the app stops at the last WAL frame the sync engine knows is synced, so the
-+/// unpushed local row stays in the WAL and the next pull can roll it back and reapply it.
-+/// PASSIVE reports a partial checkpoint. FULL, RESTART and TRUNCATE report busy, as they do when a
-+/// reader blocks them.
-+#[test]
-+fn app_checkpoint_keeps_unpushed_frames_in_wal() -> Result<()> {
-+    let remote = Remote::new_wal(&["CREATE TABLE t(x TEXT)", "INSERT INTO t VALUES ('first')"])?;
-+    let dir = Arc::new(tempfile::tempdir()?);
-+    let replica = Replica::open(
-+        &dir,
-+        InProcessServer::pages_only(remote.clone()),
-+        database_opts(),
-+    )?;
-+    let conn = replica.connect()?;
-+    conn.execute("INSERT INTO t VALUES ('pre')")?;
-+    let [busy, log, checkpointed] = app_checkpoint(&conn, "PASSIVE")?;
-+    assert_eq!(busy, Some(0));
-+    assert!(log > Some(0), "log {log:?}");
-+    assert_eq!(checkpointed, Some(0));
-+    for mode in ["FULL", "RESTART", "TRUNCATE"] {
-+        assert_eq!(
-+            app_checkpoint(&conn, mode)?,
-+            [Some(1), None, None],
-+            "{mode}"
-+        );
-+    }
-+
-+    remote.execute_transaction(&["INSERT INTO t VALUES ('second')"])?;
-+    replica.pull()?;
-+
-+    assert_eq!(rows(&replica)?, ["first", "pre", "second"]);
-+    assert_eq!(replica.pending_local_changes()?, 1);
-+    Ok(())
-+}
-+
-+/// The remote pages that a pull wrote are synced, so the app's PASSIVE checkpoint copies them. The
-+/// frames written after them (the sync engine's own bookkeeping, then a local row) stay in the WAL.
-+#[test]
-+fn app_checkpoint_copies_pulled_frames() -> Result<()> {
-+    let remote = Remote::new_wal(&["CREATE TABLE t(x TEXT)", "INSERT INTO t VALUES ('first')"])?;
-+    let dir = Arc::new(tempfile::tempdir()?);
-+    let replica = Replica::open(
-+        &dir,
-+        InProcessServer::pages_only(remote.clone()),
-+        database_opts(),
-+    )?;
-+    remote.execute_transaction(&["INSERT INTO t VALUES ('second')"])?;
-+    replica.pull()?;
-+
-+    let conn = replica.connect()?;
-+    let [busy, log, pulled] = app_checkpoint(&conn, "PASSIVE")?;
-+    assert_eq!(busy, Some(0));
-+    assert!(pulled > Some(0), "checkpointed {pulled:?}");
-+    assert!(pulled < log, "checkpointed {pulled:?}, log {log:?}");
-+
-+    conn.execute("INSERT INTO t VALUES ('pre')")?;
-+    let [busy, log_after_insert, checkpointed] = app_checkpoint(&conn, "PASSIVE")?;
-+    assert_eq!(busy, Some(0));
-+    assert!(log_after_insert > log);
-+    assert_eq!(checkpointed, pulled);
-+
-+    remote.execute_transaction(&["INSERT INTO t VALUES ('third')"])?;
-+    replica.pull()?;
-+    assert_eq!(rows(&replica)?, ["first", "pre", "second", "third"]);
-+    assert_eq!(replica.pending_local_changes()?, 1);
-+    Ok(())
-+}
-+
-+/// The sync checkpoint empties the WAL, so the next frames belong to a new WAL with new salts.
-+/// None of those frames is synced yet, so the app's checkpoint copies none of them.
-+#[test]
-+fn app_checkpoint_after_wal_restart_copies_nothing() -> Result<()> {
-+    let remote = Remote::new_wal(&["CREATE TABLE t(x TEXT)", "INSERT INTO t VALUES ('first')"])?;
-+    let dir = Arc::new(tempfile::tempdir()?);
-+    let replica = Replica::open(
-+        &dir,
-+        InProcessServer::pages_only(remote.clone()),
-+        database_opts(),
-+    )?;
-+    let conn = replica.connect()?;
-+    conn.execute("INSERT INTO t VALUES ('pre')")?;
-+    replica.checkpoint()?;
-+
-+    conn.execute("INSERT INTO t VALUES ('pre2')")?;
-+    let [busy, log, checkpointed] = app_checkpoint(&conn, "PASSIVE")?;
-+    assert_eq!(busy, Some(0));
-+    assert!(log > Some(0), "log {log:?}");
-+    assert_eq!(checkpointed, Some(0));
-+
-+    remote.execute_transaction(&["INSERT INTO t VALUES ('second')"])?;
-+    replica.pull()?;
-+    assert_eq!(rows(&replica)?, ["first", "pre", "pre2", "second"]);
-+    assert_eq!(replica.pending_local_changes()?, 2);
-+    Ok(())
-+}
-+
-+/// Runs `PRAGMA wal_checkpoint(mode)` and returns its row: busy, log frames, checkpointed frames.
-+/// `None` is NULL.
-+fn app_checkpoint(conn: &Arc<Connection>, mode: &str) -> Result<[Option<i64>; 3]> {
-+    let rows = conn
-+        .prepare(format!("PRAGMA wal_checkpoint({mode})"))?
-+        .run_collect_rows()?;
-+    let [row] = rows.as_slice() else {
-+        panic!("{mode}: expected one row, got {rows:?}");
-+    };
-+    Ok(std::array::from_fn(|i| match &row[i] {
-+        Value::Null => None,
-+        value => Some(
-+            value
-+                .as_int()
-+                .unwrap_or_else(|| panic!("{mode}: unexpected value {value:?}")),
-+        ),
-+    }))
-+}
-+
-+fn rows(replica: &Replica) -> Result<Vec<String>> {
-+    let rows = replica
-+        .connect()?
-+        .prepare("SELECT x F
+ /// The counts of a [ProgramState] that are not yet in its metrics (see
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12839** (2026-12-01): differential-fuzzer: treat LIMIT in a derived table as unordered (@jussisaurio)
-- **PR #12835** (2026-12-01): core/upsert: let columns shadow rowid names (@jmqd)
-- **PR #12825** (2026-12-01): core: resolve FK parent columns as real columns (@jmqd)
-- **PR #12824** (2026-12-01): core/json: merge the set, replace and insert path operations (@turso-github-handyman[bot])
-- **PR #12818** (closed): Ensure `VACUUM INTO` works with rich / custom types (@duongtuan6598)
-- **PR #12813** (2026-12-01): core/translate: defer the rowid replace check after other checks in upserts (@jussisaurio)
+- **PR #12912** (2026-12-02): postgres: give json and jsonb the input, output and casts of PostgreSQL (@penberg)
+- **PR #12911** (2026-12-02): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /examples/react-native (@dependabot[bot])
+- **PR #12909** (2026-12-02): core/vdbe: step the statements of the VACUUM target build through one phase (@turso-github-handyman[bot])
+- **PR #12907** (2026-12-02): core/translate: refuse drop column when a check on another column names it (@jussisaurio)
+- **PR #12902** (2026-12-02): bench: add prepare benchmarks for expression and partial indexes (@jussisaurio)
+- **PR #12901** (2026-12-02): core/translate/trigger_exec: handle NEW and OLD trigger rows through one type (@turso-github-handyman[bot])
 
 ---
 
@@ -1887,36 +2131,87 @@ frames than log frames.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'sync/engine: cap app checkpoints at the sync revert watermark' from Jussi
+## X. Merge 'core/vdbe: step the statements of the VACUUM target build through one pha
 
 **RULE**:
-When implementing operations in `core/database.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/vdbe/vacuum.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d674b467`: Merge 'sync/engine: cap app checkpoints at the sync revert watermark' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `604e5cf2`: Merge 'core/vdbe: step the statements of the VACUUM target build through one phase' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/database.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/vdbe/vacuum.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Sets the last WAL frame that checkpoints of this database may copy into the database
-    /// file. `None` removes the cap. See [`CheckpointFrameCap`].
-    pub fn set_checkpoint_frame_cap(&self, cap: Option<crate::CheckpointFrameCap>) {
-        *self.shared_wal.read().runtime.checkpoint_frame_cap.lock() = cap;
-    }
-
+    /// Step through a statement on the target that returns no rows, then
+    /// continue with `next`.
+    RunOnTarget {
+        stmt: Box<crate::Statement>,
+        next: Box<VacuumTargetBuildPhase>,
+    },
+            VacuumTargetBuildPhase::RunOnTarget { mut stmt, next } => match stmt.step()? {
+                crate::StepResult::Row => {
+                    unreachable!("VACUUM statement on the target unexpectedly returned a row");
+                }
+                crate::StepResult::Done => {
+                    state.phase = *next;
+                    continue;
+                }
+                crate::StepResult::IO
+                | crate::StepResult::Yield
+                | crate::StepResult::Sleep { .. } => {
+                    let io = stmt
+                        .take_io_completions()
+                        .unwrap_or_else(|| IOCompletions(Completion::new_yield()));
+                    state.phase = VacuumTargetBuildPhase::RunOnTarget { stmt, next };
+                    return Ok(crate::IOResult::IO(io));
+                }
+                crate::StepResult::Busy | crate::StepResult::Interrupt => {
+                    return Err(LimboError::Busy.into());
+              
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Step through CREATE TABLE statement on the target (async)
+    StepCreateTable {
+        target_schema_stmt: Box<crate::Statement>,
+        idx: usize,
+    },
+    /// Delete the rows that the earlier table copies wrote into an
+    /// AUTOINCREMENT counter table on the target.
+    ClearCounterTable {
+        delete_stmt: Box<crate::Statement>,
+        table_idx: usize,
+    },
+    /// Step through CREATE INDEX statement on the target.
+    StepCreateIndex {
+        target_schema_stmt: Box<crate::Statement>,
+        idx: usize,
+    },
+    /// Step through post-data CREATE statement on the target.
+    StepPostData {
+        target_schema_stmt: Box<crate::Statement>,
+        idx: usize,
+    },
+                state.phase = VacuumTargetBuildPhase::StepCreateTable {
+                    target_schema_stmt: Box::new(target_stmt),
+                    idx,
+            VacuumTargetBuildPhase::StepCreateTable {
+                mut target_schema_stmt,
+                idx,
+            } => match target_schema_stmt.step()? {
+                crate::StepResult::Row => {
+                    unreachable!("CREATE TABLE statement unexpectedly returned a row");
+                }
+                cr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d674b467` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `604e5cf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

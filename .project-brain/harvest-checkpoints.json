@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T08:35:43.767Z",
+  "last_updated": "2026-12-02T08:46:02.448Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2141,14 +2141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "content_hash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
-      "verified_at": "2026-11-30T23:34:36.545Z",
+      "content_hash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
+      "verified_at": "2026-12-02T08:45:54.549Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:34:36.545Z"
+      "last_updated": "2026-12-02T08:45:54.549Z"
     },
     "ccfos/nightingale": {
       "repository": "ccfos/nightingale",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "01b5cc8b2a5e77d1f30cac595c5bb7a6e1a31c923c048c121aae65708ab7f731",
-      "verified_at": "2026-12-02T04:24:15.770Z",
+      "content_hash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
+      "verified_at": "2026-12-02T08:46:02.448Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:24:15.770Z"
+      "last_updated": "2026-12-02T08:46:02.448Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
-      "verified_at": "2026-11-30T22:53:50.927Z",
+      "content_hash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
+      "verified_at": "2026-12-02T08:45:50.388Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:53:50.927Z"
+      "last_updated": "2026-12-02T08:45:50.388Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",

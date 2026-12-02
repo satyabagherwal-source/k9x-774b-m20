@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-GMNS",
-    "timestamp": "2026-11-30T22:05:10.456Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "b0946c0cc7df0313cf297743a1c726d8ed93a90cf089b5fd78885dd492831800",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-UJQA",
-    "timestamp": "2026-11-30T22:15:59.842Z",
-    "repository": "FrancisRing/Prism",
-    "learningId": "learn-huggingface-francisring-prism",
-    "contentHash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-UTCU",
-    "timestamp": "2026-11-30T22:16:12.318Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "5bd1042c513c15f87e38d823f2c3842cbf044aacea46e8735166bf33b90588ca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-6MI5",
     "timestamp": "2026-11-30T22:25:23.309Z",
     "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -7490,6 +7445,51 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-SDRB",
+    "timestamp": "2026-12-02T08:45:50.375Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-SGYW",
+    "timestamp": "2026-12-02T08:45:54.536Z",
+    "repository": "openbmb/MiniCPM-V-4.7-1B",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-SN2B",
+    "timestamp": "2026-12-02T08:46:02.435Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

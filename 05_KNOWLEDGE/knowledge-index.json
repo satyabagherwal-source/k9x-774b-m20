@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T08:35:50.060Z",
+  "last_updated": "2026-12-02T08:46:09.278Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28953,
+  "total_items": 28958,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113010,25 +113010,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "453b59dc",
-      "content_hash": "b206faaaec2d70f1168b1e54ccf479fcfa5eb59aefb4697e0f36caf9cd84b0b1",
+      "source_version": "a922ec2b",
+      "content_hash": "aa22cbeb1dd955c823c2440f12338bf41bc6d7ab83ac338c7d70acd345fcefdd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T04:24:16.360Z"
+      "persisted_at": "2026-12-02T08:46:02.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "453b59dc",
-      "content_hash": "24269555d390e7fd74fd6d1cf4bbe51d52ff13ced6ba9597c977ec4b212f1d01",
+      "source_version": "a922ec2b",
+      "content_hash": "56294f267c8d90a4faa1c9948f21c9af8283f46119fd593a75a649e2e5de6123",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:24:16.588Z"
+      "persisted_at": "2026-12-02T08:46:03.167Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -213911,13 +213911,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "453b59dc",
-      "content_hash": "01b5cc8b2a5e77d1f30cac595c5bb7a6e1a31c923c048c121aae65708ab7f731",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "a922ec2b",
+      "content_hash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214028,6 +214028,11 @@
           "number": 11700,
           "title": "Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11740,
+          "title": "Merge 'core/vdbe: step the statements of the VACUUM target build through one pha",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214035,7 +214040,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:24:15.457Z",
+      "verified_at": "2026-12-02T08:46:02.161Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237298,8 +237303,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "6a55b1cc",
-      "content_hash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
+      "source_version": "2a1fed50",
+      "content_hash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -237372,6 +237377,11 @@
           "number": 11455,
           "title": "Show staged or unstaged diff in solo diff view",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11739,
+          "title": "Close output stream after idle timeout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237379,7 +237389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:53:50.625Z",
+      "verified_at": "2026-12-02T08:45:50.104Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237421,10 +237431,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "6a55b1cc",
-      "content_hash": "04bc6c43bea0022cd5df8a70a7477479ff126e6dbe8c9f52c300c26fa6b45218",
+      "source_version": "2a1fed50",
+      "content_hash": "32b582ba59aaff9fafffdf492da4a02d670074909369dda35e231cfed8a9c7f2",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T22:53:51.410Z"
+      "persisted_at": "2026-12-02T08:45:50.894Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -237433,10 +237443,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "6a55b1cc",
-      "content_hash": "b8d586553b86fad94c062fbe768ba36b2a75b5cf6dfdcc191bd0b3c7d5c3da37",
+      "source_version": "2a1fed50",
+      "content_hash": "8b2e3ef607bbd4bce2c5fb292eff3e2c234c1b87e462e896bd7b642a39ff2758",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:53:51.625Z"
+      "persisted_at": "2026-12-02T08:45:51.121Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -237458,9 +237468,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "e38490b628b55af8982f05c6aab3eabffcb72117e7e13fb48c27bb0d7ff7a007",
+      "content_hash": "0fcb253459e18c851a3a900e7e0a9e8ba6a7d96c81b8d0969e3539a55ca22b5e",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T22:54:01.638Z"
+      "persisted_at": "2026-12-02T08:46:06.772Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -237470,9 +237480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "98d3e71b28d78e322ba5f8772dd841e64011b7b03aec7b7f334069f66eb42fae",
+      "content_hash": "c68e754da0ecf03c8fac7b37f6ff2273d752c24674130e574fd7790b802c8b3a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:54:01.870Z"
+      "persisted_at": "2026-12-02T08:46:06.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -245867,7 +245877,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
+      "content_hash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -245876,7 +245886,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:34:36.224Z",
+      "verified_at": "2026-12-02T08:45:54.225Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245893,9 +245903,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "530224771ed200a0d880adacdd14f634c3e7cd279722e4f9b7a3c24033b44413",
+      "content_hash": "46148b24769ae5f4d3ffffec55972e92e167037cbea18747d78cfb5a5ebfb3a8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:34:36.825Z"
+      "persisted_at": "2026-12-02T08:45:54.798Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -246303,9 +246313,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7205362e9e181ea68f0f738c692d47409f8d6b4a349a61ad688bc0df24ad4d0",
+      "content_hash": "e9033f1c8716e5d55883c587ab582850da198b86c48b643d1a2c65fbd2bcc1da",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:35:28.783Z"
+      "persisted_at": "2026-12-02T08:46:07.489Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -267012,9 +267022,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "c21379cfc0b2c30e5989289a28847e40840f15940fd662e89101ccc19172137c",
+      "content_hash": "a5026eea3037c2cf017405db57e7d01ed3890ee4444b2047f2c52783808f9c1d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T23:45:00.107Z"
+      "persisted_at": "2026-12-02T08:46:09.028Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings",
@@ -267024,9 +267034,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-turso-learnings",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec51394c14d70b71e304c0ffae905dd160a086413a809eb520bdb0fbad846fe1",
+      "content_hash": "407ec64436ebdd0b5967b167fe913ede8ff9d9494e15d6c4c24891f21fa23eff",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:45:00.347Z"
+      "persisted_at": "2026-12-02T08:46:09.278Z"
     },
     "learn-huggingface-n4ze3m-tiny-voca": {
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -399892,6 +399902,70 @@
       "content_hash": "4021d2b66686661bf0d0fd2d4bb57e232712fd975146d807b32c0fc1ef547132",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T08:35:49.611Z"
+    },
+    "rule-11739": {
+      "learning_id": "rule-11739",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11739,
+      "title": "Close output stream after idle timeout",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "2a1fed50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:45:50.104Z"
+    },
+    "candidate_directive-close-output-stream-after-idle-timeout": {
+      "item_id": "candidate_directive-close-output-stream-after-idle-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SDZ0-close-output-stream-after-idle-timeout.md",
+      "title": "Close output stream after idle timeout",
+      "repository": "zed-industries/zed",
+      "source_version": "2a1fed50",
+      "content_hash": "384c226f3bdd99faca251be137225234faea4c5c6e23945db762b178dd24bda2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T08:45:50.656Z"
+    },
+    "rule-11740": {
+      "learning_id": "rule-11740",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11740,
+      "title": "Merge 'core/vdbe: step the statements of the VACUUM target build through one pha",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "a922ec2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:46:02.161Z"
+    },
+    "candidate_directive-merge-core-vdbe-step-the-statements-of-the-vacuum-target-build-through-one-pha": {
+      "item_id": "candidate_directive-merge-core-vdbe-step-the-statements-of-the-vacuum-target-build-through-one-pha",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRYN-merge-core-vdbe-step-the-statements-of-the-vacuum-target-build-through-one-pha.md",
+      "title": "Merge 'core/vdbe: step the statements of the VACUUM target build through one pha",
+      "repository": "tursodatabase-turso-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86cd2f4a3e6f17627b085eac324c60ee5f0b5ed0aaca05e06d9ca859374c0f98",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T08:46:08.787Z"
+    },
+    "candidate_directive-audio-close-output-stream-after-idle-timeout": {
+      "item_id": "candidate_directive-audio-close-output-stream-after-idle-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQ87-audio-close-output-stream-after-idle-timeout.md",
+      "title": "audio: Close output stream after idle timeout",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd223306dddc5f0980a1c7787a6ab42dd89089702a76eacb1090e9edd6ffe348",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T08:46:06.540Z"
     }
   },
   "ai-builder-brain": {

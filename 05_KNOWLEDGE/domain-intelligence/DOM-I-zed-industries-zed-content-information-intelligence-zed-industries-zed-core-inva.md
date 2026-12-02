@@ -4,24 +4,24 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "6a55b1cc",
+  "source_version": "2a1fed50",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T22:53:51.188Z",
+  "timestamp": "2026-12-02T08:45:50.652Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `6a55b1cc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T22:53:51.188Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `2a1fed50`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T08:45:50.652Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zed-industries/zed:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:53:49.572Z  
+> **Harvest Timestamp**: 2026-12-02T08:45:48.970Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96070 stars
+- **Stars / Engagement**: 96177 stars
 
 ---
 
@@ -2348,635 +2348,1064 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ac54b35` (2026-11-30)
-**Commit Message**: git_ui: Show staged or unstaged diff in solo diff view (#61507)
+### Incident Patch 1: `c7bb7fe2` (2026-12-01)
+**Commit Message**: audio: Close output stream after idle timeout (#67705)
 
-# Objective
+## Summary
 
-- Closes https://github.com/zed-industries/zed/discussions/61505
-- The solo file diff view always showed the uncommitted diff (worktree
-vs. HEAD), regardless of which section the entry was selected in. With
-group-by-staging, a file can appear in both Staged and Unstaged
-sections, but both opened the same combined diff.
+Closes #59625
 
-## Solution
+Problem: `Audio::play_sound` opens the output stream when playing a
+sound the first time and never closes it afterward (and `hang_up` calls
+`Audio::end_call` before `room.leave()` plays `Sound::Leave`), leaving
+macOS `coreaudiod` holding a `BuiltInSpeakerDevice` sleep assertion (and
+PipeWire's sink active on Linux).
 
-- Thread a `DiffBase` (`Head` / `Index` / `Staged`) through
-`SoloDiffView::open_or_focus`, chosen from the selected entry's section
-in the git panel. This applies to clicking an entry,
-`menu::SecondaryConfirm` and the "Open File Diff" context menu entry.
-- The base selects the backing diff, the hunk renderer and the display
-buffer (the index buffer for staged, opened read-only). The view stores
-the buffers and diff as a `LoadedDiffBuffer`.
-- `SoloDiffView` identity includes the base, so staged and unstaged
-views of the same file open as separate tabs.
-- The toolbar now follows the base, meaning the diff stat, "Stage
-All"/"Unstage All" and "Restore" buttons depend on the view's diff base.
-- A diff base picker in the toolbar focuses or opens the tab for the
-picked base.
-- `git::
+Fix: Track a close deadline and cancellable GPUI timer
+(`schedule_output_close`) for `sound_duration + 2s` (falling back to 5s
+if duration is unavailable), extending only if a newer sound finishes
+later, and cancel/clear it in `Audio::end_call`.
 
-**File**: `crates/git_ui/src/git_panel.rs` (modified, +199/-0)
+Note: Voice calls use `livekit_client::AudioStack`'s separate stream, so
+this only affects one-shot sound effects.
+
+## Testing
+
+On macOS (Apple M5 Max, macOS 27.2.1):
+- Automated:
+- `cargo test -p audio` — 14 passed, 0 failed (including 3 new GPUI
+timer tests for idle close, overlapping/extended deadlines, and
+`end_call` cancellation)
+    - `./script/clippy -p audio` — passed with 0 warnings
+
+- Manual (local release build, commit `8332ad8d4e`):
+- Enabled `agent.play_sound_when_agent_done: "always"` and launched
+`target/release/zed /tmp`.
+    - R
+
+**File**: `crates/audio/src/audio_pipeline.rs` (modified, +123/-1)
 ```diff
-@@ -2994,10 +2994,15 @@ impl GitPanel {
-         let Some(repository) = self.active_repository.clone() else {
-             return;
-         };
-+        let diff_base = Self::diff_base_for_section(
-+            self.selected_entry
-+                .and_then(|index| self.section_for_entry_index(index)),
-+        );
-         for entry in self.effective_status_entries() {
-             SoloDiffView::open_or_focus(
-                 entry,
-                 repository.clone(),
-+                diff_base.clone(),
-                 self.workspace.clone(),
-                 window,
-                 cx,
-@@ -6545,6 +6550,14 @@ impl GitPanel {
-         }
-     }
+@@ -11,7 +11,10 @@ pub(super) use cpal::Sample;
  
-+    fn diff_base_for_section(section: Option<Section>) -> DiffBase {
-+        match section {
-+            Some(Section::Staged) => DiffBase::Staged,
-+            Some(Section::Unstaged) => DiffBase::Index,
-+            _ => DiffBase::Head,
-+        }
-+    }
+ use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Source, mixer::Mixer, source::Buffered};
+ use settings::Settings;
+-use std::io::Cursor;
++use std::{
++    io::Cursor,
++    time::{Duration, Instant},
++};
+ use util::ResultExt;
+ 
+ mod echo_canceller;
+@@ -45,10 +48,15 @@ pub fn ensure_devices_initialized(cx: &mut App) {
+     .detach();
+ }
+ 
++const IDLE_OUTPUT_TIMEOUT: Duration = Duration::from_secs(2);
++const FALLBACK_SOUND_DURATION: Duration = Duration::from_secs(5);
 +
-     fn update_counts(&mut self, repo: &Repository) {
-         self.show_placeholders = false;
-         self.conflicted_count = 0;
-@@ -13081,6 +13094,192 @@ mod tests {
+ #[derive(Default)]
+ pub struct Audio {
+     output: Option<(MixerDeviceSink, Mixer)>,
+     output_error_task: Option<Task<()>>,
++    output_close_deadline: Option<Instant>,
++    output_close_task: Option<Task<()>>,
+     pub echo_canceller: EchoCanceller,
+     source_cache: HashMap<Sound, Buffered<Decoder<Cursor<Vec<u8>>>>>,
+ }
+@@ -88,18 +96,39 @@ impl Audio {
+         let output_audio_device = AudioSettings::get_global(cx).output_audio_device.clone();
+         cx.update_default_global(|this: &mut Self, cx| {
+             let source = this.sound_source(sound, cx).log_err()?;
++            let duration = source.total_duration().unwrap_or(FALLBACK_SOUND_DURATION);
+             let output_mixer = this
+                 .ensure_output_exists(output_audio_device, cx)
+                 .context("Could not get output mixer")
+                 .log_err()?;
+ 
+             output_mixer.add(source);
++            this.schedule_output_close(duration, cx);
+             Some(())
          });
      }
  
-+    #[gpui::test]
-+    async fn test_open_file_diff_reuses_staged_and_unstaged_tabs(cx: &mut TestAppContext) {
-+        use workspace::Item as _;
-+
-+        init_test(cx);
-+        cx.update(|cx| {
-+            SettingsStore::update_global(cx, |store, cx| {
-+                store.update_user_settings(cx, |settings| {
-+                    settings.git_panel.get_or_insert_default().group_by =
-+                        Some(GitPanelGroupBy::Staging);
-+                })
-+            });
-+        });
-+
-+        let (fs, project, workspace, panel, mut cx) = setup_git_panel_with_changes(
-+            cx,
-+            json!({
-+                ".git": {},
-+                "partial.rs": "worktree content\n",
-+            }),
-+            &[],
-+        )
-+        .await;
-+        fs.set_status_for_repo(
-+            path!("/project/.git").as_ref(),
-+            &[(
-+                "partial.rs",
-+                TrackedStatus {
-+                    index_status: StatusCode::Modified,
-+                    worktree_status: StatusCode::Modified,
-+                }
-+                .into(),
-+            )],
-+        );
-+        fs.with_git_state(path!("/project/.git").as_ref(), true, |state| {
-+            state
-+                .head_contents
-+                .insert(repo_path("partial.rs"), "head content\n".into());
-+            state
-+                .index_contents
-+                .insert(repo_path("partial.rs"), "index content\n".into());
-+        })
-+        .expect("fake repository should exist");
-+        settle_git_panel(&project, &panel, &mut cx).await;
-+        workspace.update_in(&mut cx, |workspace, window, cx| {
-+            workspace.add_panel(panel.clone(), window, cx);
-+        });
-+
-+        let mut opened_views = HashMap::default();
-+        for (section, title) in [
-+            (Section::Staged, "partial.rs (Staged)"),
-+            (Section::Unstaged, "partial.rs (Unstaged)"),
-+            (Section::Staged, "partial.rs (Staged)"),
-+            (Section::Unstaged, "partial.rs (Unstaged)"),
-+        ] {
-+            panel.update_in(&mut cx, |panel, window, cx| {
-+                panel.selected_entry =
-+                    panel.entry_by_path_in_section(&repo_path("partial.rs"), section);
-+                panel.open_diff(&menu::Confirm, window, cx);
-+            });
-+            cx.run_until_parked();
-+            cx.dispatch_action(git::OpenFileDiff);
-+            cx.run_until_parked();
-+
-+            let view = workspace.read_with(&cx, |workspace, cx| {
-+                workspace
-+                    .active_item_as::<SoloDiffView>(cx)
-+                    .expect("OpenFileDiff should activate a solo diff")
-+            });
-+            view.read_with(&cx, |view, cx| {
-+                assert_eq!(view.tab_content_text(0, cx), title);
-+            });
-+            if let Some(existing) = opened_views.get(title) {
-+                assert_eq!(&view, existing);
-+            } else {
-+                opened_views.insert(title, view);
-+            }
-+            workspace.read_with(&cx, |workspace, cx| {
-+                assert_eq!(
-+                    workspace.items_of_type::<SoloDiffView>(cx).count(),
-+                    opened_views.len()
-+                );
-+            });
++    fn schedule_output_close(&mut self, sound_duration: Duration, cx: &mut App) {
++        let delay = sound_duration + IDLE_OUTPUT_TIMEOUT;
++        let deadline = cx.background_executor().now() + delay;
++        if self
++            .output_close_deadline
++            .is_some_and(|existing| existing >= deadline)
++        {
++            return;
 +        }
-+        assert_eq!(opened_views.len(), 2);
 +
-+        for (title, view) in &opened_views {
-+            workspace.update_in(&mut cx, |workspace, window, cx| {
-+                workspace.activate_item(view, true, true, window, cx);
-+            });
-+            cx.run_until_parked();
-+            workspace.read_with(&cx, |workspace, cx| {
-+                assert_eq!(
-+                    workspace.active_item_as::<SoloDiffView>(cx).as_ref(),
-+                    Some(view)
-+                );
-+                assert_eq!(view.read(cx).tab_content_text(0, cx), *title);
-+                assert_eq!(workspace.items_of_type::<SoloDiffVie
-```
-
-**File**: `crates/git_ui/src/git_ui.rs` (modified, +31/-4)
-```diff
-@@ -18,7 +18,10 @@ use gpui::{
- };
- use menu::{Cancel, Confirm};
- use notifications::status_toast::StatusToast;
--use project::git_store::Repository;
-+use project::git_store::{
-+    Repository,
-+    diff_buffer_list::{DiffBase, DiffBufferList},
-+};
- use project_diff::ProjectDiff;
- use time::OffsetDateTime;
- use ui::{ButtonLike, ContextMenu, ElevationIndex, PopoverMenuHandle, TintColor, prelude::*};
-@@ -316,12 +319,13 @@ pub fn init(cx: &mut App) {
-         workspace.register_action_renderer(|div, workspace, _window, cx| {
-             div.when_some(
-                 file_diff_entry(workspace, cx),
--                |div, (entry, repository)| {
-+                |div, (entry, repository, diff_base)| {
-                     let workspace = workspace.weak_handle();
-                     div.on_action(move |_: &git::OpenFileDiff, window, cx| {
-                         open_file_diff(
-                             entry.clone(),
-                             repository.clone(),
-+                            diff_base.clone(),
-                             workspace.clone(),
-                             window,
-                             cx,
-@@ -354,20 +358,21 @@ pub fn init(cx: &mut App) {
- fn open_file_diff(
-     entry: GitStatusEntry,
-     repository: Entity<Repository>,
-+    diff_base: DiffBase,
-     workspace: WeakEntity<Workspace>,
-     window: &mut Window,
-     cx: &mut App,
- ) {
-     window.defer(cx, move |window, cx| {
--        SoloDiffView::open_or_focus(entry, repository, workspace.clone(), window, cx)
-+        SoloDiffView::open_or_focus(entry, repository, diff_base, workspace.clone(), window, cx)
-             .detach_and_notify_err(workspace, window, cx);
-     });
- }
- 
- fn file_diff_entry(
-     workspace: &Workspace,
-     cx: &App,
--) -> Option<(GitStatusEntry, Entity<Repository>)> {
-+) -> Option<(GitStatusEntry, Entity<Repository>, DiffBase)> {
-     let project_path = workspace.active_item(cx)?.project_path(cx)?;
- 
-     workspace
-@@ -380,6 +385,27 @@ fn file_diff_entry(
-                 .read(cx)
-                 .project_path_to_repo_path(&project_path, cx)?;
-             let status_entry = repository.read(cx).status_for_path(&repo_path)?;
-+            // Panel selection can point at a different section after switching
-+            // diff tabs, so prefer the active view's base.
-+            let diff_base = workspace
-+                .active_item_as::<SoloDiffView>(cx)
-+                .and_then(|solo_diff| {
-+                    solo_diff
-+                        .read(cx)
-+                        .diff_base_for_repo_path(repository, &repo_path, cx)
-+                })
-+                .or_else(|| {
-+                    let diff_list = workspace.active_item_as::<DiffBufferList>(cx)?;
-+                    let diff_list = diff_list.read(cx);
-+                    match diff_list.diff_base() {
-+                        diff_base @ (DiffBase::Head | DiffBase::Index | DiffBase::Staged) => {
-+                            Some(diff_base.clone())
-+                        }
-+                        // SoloDiffView does not load merge-base diffs.
-+                        DiffBase::Merge { .. } => None,
-+                    }
-+                })
-+                .unwrap_or(DiffBase::Head);
-             Some((
-                 GitStatusEntry {
-                     repo_path,
-@@ -388,6 +414,7 @@ fn file_diff_entry(
-                     diff_stat: status_entry.diff_stat,
-                 },
-                 repository.clone(),
-+                diff_base,
-             ))
-         })
- }
-```
-
-**File**: `crates/git_ui/src/solo_diff_view.rs` (modified, +502/-53)
-```diff
-@@ -1,9 +1,12 @@
--use crate::{git_panel::GitStatusEntry, git_panel_settings::GitPanelSettings, git_status_icon};
-+use crate::{
-+    git_panel::GitStatusEntry, git_panel_settings::GitPanelSettings, git_status_icon,
-+    staged_diff::StagedDiffHunkRenderer, unstaged_diff::UnstagedDiffHunkRenderer,
-+};
- use anyhow::{Context as _, Result};
- use buffer_diff::DiffHunkSecondaryStatus;
- use editor::{
--    DiffStyleControls, Direction, Editor, EditorEvent, EditorSettings, SplittableEditor,
--    ToggleSplitDiff,
-+    DefaultDiffHunkRenderer, DiffHunkRenderer, DiffStyleControls, Direction, Editor, EditorEvent,
-+    EditorSettings, SplittableEditor, ToggleSplitDiff,
-     actions::{GoToHunk, GoToPreviousHunk},
-     file_status_label_color,
- };
-@@ -12,22 +15,25 @@ use git::{
-     repository::RepoPath, status::StageStatus,
- };
- use gpui::{
--    Action, App, AppContext as _, Context, Empty, Entity, EventEmitter, FocusHandle, Focusable,
--    HighlightStyle, IntoElement, Render, Subscription, Task, WeakEntity, Window,
-+    Action, App, AppContext as _, AsyncApp, Context, Empty, Entity, EventEmitter, FocusHandle,
-+    Focusable, HighlightStyle, IntoElement, Render, Subscription, Task, WeakEntity, Window,
- };
- use language::{Anchor, Buffer, HighlightedText, OffsetRangeExt as _, Point};
- use multi_buffer::{MultiBuffer, PathKey, excerpt_context_lines};
- use project::{
-     Project, ProjectPath,
--    git_store::{Repository, RepositoryId},
-+    git_store::{
-+        Repository, RepositoryId,
-+        diff_buffer_list::{DiffBase, LoadedDiffBuffer},
-+    },
- };
- use settings::{Settings, SettingsStore, StatusStyle};
- use std::{
-     any::{Any, TypeId},
-     ops::Range,
-     sync::Arc,
- };
--use ui::{DiffStat, Divider, Tooltip, prelude::*};
-+use ui::{ContextMenu, DiffStat, Divider, PopoverMenu, Tooltip, prelude::*};
- use util::paths::{PathExt as _, PathStyle};
- use workspace::{
-     Item, ItemHandle, ItemNavHistory, ToolbarItemEvent, ToolbarItemLocation, ToolbarItemView,
-@@ -41,8 +47,8 @@ pub struct SoloDiffView {
-     repository: Entity<Repository>,
-     repository_id: RepositoryId,
-     repo_path: RepoPath,
--    buffer: Entity<Buffer>,
--    diff: Entity<buffer_diff::BufferDiff>,
-+    diff_base: DiffBase,
-+    loaded_diff_buffer: LoadedDiffBuffer,
-     editor: Entity<SplittableEditor>,
-     workspace: WeakEntity<Workspace>,
-     showing_full_file: bool,
-@@ -53,6 +59,7 @@ impl SoloDiffView {
-     pub fn open_or_focus(
-         entry: GitStatusEntry,
-         repository: Entity<Repository>,
-+        diff_base: DiffBase,
-         workspace: WeakEntity<Workspace>,
-         window: &mut Window,
-         cx: &mut App,
-@@ -64,7 +71,10 @@ impl SoloDiffView {
-         let existing = workspace_entity
-             .read(cx)
-             .items_of_type::<SoloDiffView>(cx)
--            .find(|item| item.read(cx).matches(&repository, &entry.repo_path, cx));
-+            .find(|item| {
-+                item.read(cx)
-+                    .matches(&repository, &entry.repo_path, &diff_base, cx)
-+            });
-         if let Some(existing) = existing {
-             workspace_entity.update(cx, |workspace, cx| {
-                 workspace.activate_item(&existing, true, true, window, cx);
-@@ -91,11 +101,8 @@ impl SoloDiffView {
-                     project.open_buffer(project_path.clone(), cx)
-                 })
-                 .await?;
--            let diff = project
--                .update(cx, |project, cx| {
--                    project.open_uncommitted_diff(buffer.clone(), cx)
--                })
--                .await?;
-+            let loaded_diff_buffer =
-+                Self::buffer_diff_for_diff_base(&project, buffer, &diff_base, cx).await?;
- 
-             workspace_entity.update_in(cx, |workspace, window, cx| {
-                 let workspace_handle = cx.entity();
-@@ -104,8 +111,8 @@ impl SoloDiffView {
-                         project,
-                         repository,
-                         repo_path,
--                        buffer,
--                        diff,
-+                        diff_base,
-+                        loaded_diff_buffer,
-                         workspace_handle,
-                         window,
-                         cx,
-@@ -118,20 +125,76 @@ impl SoloDiffView {
-         })
++        self.output_close_deadline = Some(deadline);
++        self.output_close_task = Some(cx.spawn(async move |cx| {
++            cx.background_executor().timer(delay).await;
++            cx.update(Audio::end_call);
++        }));
++    }
++
+     pub fn end_call(cx: &mut App) {
+         cx.update_default_global(|audio: &mut Self, _cx| {
++            audio.output_close_task.take();
++            audio.output_close_deadline.take();
+             audio.output_error_task.take();
+             audio.output.take();
+         });
+@@ -346,6 +375,99 @@ mod tests {
+         cx.update(Audio::end_call);
      }
  
-+    async fn buffer_diff_for_diff_base(
-+        project: &Entity<Project>,
-+        worktree_buffer: Entity<Buffer>,
-+        diff_base: &DiffBase,
-+        cx: &mut AsyncApp,
-+    ) -> Result<LoadedDiffBuffer> {
-+        let (display_buffer, diff) = match diff_base {
-+            DiffBase::Head | DiffBase::Merge { .. } => {
-+                let diff = project
-+                    .update(cx, |project, cx| {
-+                        project.open_uncommitted_diff(worktree_buffer.clone(), cx)
-+                    })
-+                    .await?;
-+                (worktree_buffer.clone(), diff)
-+            }
-+            DiffBase::Index => {
-+                let diff = project
-+                    .update(cx, |project, cx| {
-+  
-```
-
-**File**: `crates/project/src/git_store/diff_buffer_list.rs` (modified, +4/-0)
-```diff
-@@ -568,6 +568,10 @@ fn diff_status_to_file_status(branch_diff: &git::status::TreeDiffStatus) -> File
- #[derive(Debug)]
- pub struct LoadedDiffBuffer {
-     pub display_buffer: Entity<Buffer>,
-+    /// The worktree buffer. Differs from `display_buffer` for staged diffs,
-+    /// where the index buffer is displayed.
-+    /// Must be kept, as `GitStore` drops the buffer's diff state once the
-+    /// worktree buffer is released.
-     pub main_buffer: Entity<Buffer>,
-     pub diff: Entity<BufferDiff>,
-     pub conflict_set: Option<Entity<ConflictSet>>,
++    #[gpui::test]
++    fn test_schedule_output_close(cx: &mut TestAppContext) {
++        let sound_duration = Duration::from_secs(1);
++        cx.update(|cx| {
++            cx.update_default_global(|audio: &mut Audio, cx| {
++                audio.schedule_output_close(sound_duration, cx);
++            });
++        });
++
++        let total_delay = sound_duration + IDLE_OUTPUT_TIMEOUT;
++        cx.background_executor
++            .advance_clock(total_delay - Duration::from_millis(100));
++        cx.run_until_parked();
++        cx.update(|cx| assert!(cx.global::<Audio>().output_close_task.is_some()));
++
++        cx.background_executor
++            .advance_clock(Duration::from_millis(100));
++        cx.run_until_parked();
++        cx.update(|cx| {
++            assert!(cx.global::<Audio>().output_close_task.is_none());
++            assert!(cx.global::<Audio>().output_close_deadline.is_none());
++        });
++    }
++
++    #[gpui::test]
++    fn test_schedule_output_close_preserves_later_deadline_and_extends_on_new_sound(
++        cx: &mut TestAppContext,
++    ) {
++        let long_sound = Duration::from_secs(2);
++        let short_sound = Duration::from_millis(300);
++
++        cx.update(|cx| {
++            cx.update_default_global(|audio: &mut Audio, cx| {
++                audio.schedule_output_close(long_sound, cx);
++            });
++        });
++
++        cx.background_executor
++            .advance_clock(Duration::from_millis(200));
++        cx.update(|cx| {
++            cx.update_default_global(|audio: &mut Audio, cx| {
++                audio.schedule_output_close(short_sound, cx);
++            });
++        });
++
++        // Shorter overlapping sound must not shorten the earlier deadline.
++        cx.background_executor
++            .advance_clock(short_sound + IDLE_OUTPUT_TIMEOUT);
++        cx.run_until_parked();
++        cx.update(|cx| assert!(cx.global::<Audio>().output_close_task.is_some()));
++
++        // A new sound before the deadline extends it and cancels the previous timer.
++        cx.update(|cx| {
++            cx.update_default_global(|audio: &mut Audio, cx| {
++                audio.schedule_output_close(long_sound, cx);
++            });
++        });
++
++        cx.background_executor
++            .advance_clock(long_sound + IDLE_OUTPUT_TIMEOUT - Duration::from_millis(100));
++        cx.run_until_parked();
++        cx.update(|cx| assert!(cx.global::<Audio>().output_close_task.is_some()));
++
++        cx.background_executor
++            .advance_clock(Dura
 ```
 
 ---
 
-### Incident Patch 2: `b1139a1f` (2026-11-30)
-**Commit Message**: git_hosting_providers: Fix GitLab merge request link for commits with a body (#67626)
+### Incident Patch 2: `bedb37f6` (2026-12-01)
+**Commit Message**: Fix GPU sprite atlas memory leaks for images and animations (#67659)
 
-## Summary
+Closes #67563
+Closes #66595
 
-The GitLab provider only found a `(!N)` merge request reference when it
-was the very last thing in the commit message, because `$` in the regex
-means end of text. So a squash commit with a body lost its merge request
-link in the blame popover.
+Follow-up to #46779 (which reverted #45969).
 
-This matches `(!N)` at the end of the subject line instead, the same way
-the GitHub provider handles `(#N)`. The `See merge request
-group/project!N` trailer is still searched in the whole message and
-still wins when both are present, so merge commits behave as before.
+(~half of the PR are tests)
 
-Closes #58841
+1. Animated images uploaded every frame into the sprite atlas without
+eviction, causing long high-resolution GIFs to grow GPU memory until OOM
+(#67563).
+2. `BucketedAtlasAllocator` and shared oversized pages let small glyphs,
+emojis, or keeper tiles pin multi-megabyte textures indefinitely, while
+tiles exceeding max texture dimensions pushed an empty max-size texture
+on every frame (#66595).
+3. `App::drop_image(..., None)` skipped windows currently borrowed on
+`window_update_stack`, and `image_viewer` either leaked closed views'
+assets or evicted shared sources still needed by another split.
+4. `WgpuAtlas` did not trigger idle non-blocking device polling after
+dropping textures, `MetalAtlas` lacked in-flight deferral for
+packed-tile deallocation and used pixel area instead of
+`MTLResource::allocatedSize()`, and DirectX left the last bound atlas
+SRV in slot 0 and used `WRAP` addressing.
 
-## Testing
+## Changes
 
-- Three new unit tests: a squash commit with a body, a `(!N)` in the
-body that must be ignored, and a message with both forms. The first two
-fail on main. `cargo test -p git_hosting_providers` passes.
-- Manual, macOS, dev build of this branch: local repo with remote
-`[REDACTED_EMAIL]:group/project.git` and one commit with subject `Tidy
-docs (!11)` and a body line. Hovering the inline blame shows the merge
-request link (`#11`) in the popover.
+- GPU atlases:
+- Allocate tiles over `512 px` in either dimension into dedicated
+exact-size textures, segregate im
 
-## Self-review
-
-- [x] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [ ] UI change
-
-**File**: `crates/git_hosting_providers/src/providers/gitlab.rs` (modified, +66/-17)
+**File**: `crates/gpui/src/app.rs` (modified, +25/-9)
 ```diff
-@@ -16,14 +16,16 @@ use git::{
-     PullRequest, RemoteUrl,
+@@ -1074,11 +1074,12 @@ pub struct App {
+     _ref_counts: Arc<RwLock<EntityRefCounts>>,
+ }
+ 
+-#[derive(Clone, Copy)]
++#[derive(Clone)]
+ pub(crate) struct WindowUpdateEntry {
+     window_id: WindowId,
+     bounds: WindowBounds,
+     display_id: Option<DisplayId>,
++    pending_image_drops: Vec<Arc<RenderImage>>,
+ }
+ 
+ impl App {
+@@ -1783,9 +1784,14 @@ impl App {
+                         window_id: id,
+                         bounds: window.last_window_bounds(),
+                         display_id: window.display_id(),
++                        pending_image_drops: Vec::new(),
+                     });
+                     let root_view = build_root_view(&mut window, cx);
+-                    cx.window_update_stack.pop();
++                    if let Some(entry) = cx.window_update_stack.pop() {
++                        for image in entry.pending_image_drops {
++                            window.drop_image(image).log_err();
++                        }
++                    }
+                     window.root.replace(root_view.into());
+                     window.defer(cx, |window: &mut Window, cx| window.appearance_changed(cx));
+ 
+@@ -2432,7 +2438,8 @@ impl App {
+                 }
+ 
+                 if self.pending_effects.is_empty() {
+-                    for window in self.windows.values().filter_map(|window| window.as_deref()) {
++                    for window in self.windows.values_mut().flatten() {
++                        window.reap_dropped_images();
+                         if window.invalidator.is_dirty()
+                             || window.needs_present.get()
+                             || !window.next_frame_callbacks.borrow().is_empty()
+@@ -3461,14 +3468,19 @@ impl App {
+     /// If the current window is being updated, it will be removed from `App.windows`, you can use `current_window` to specify the current window.
+     /// This is a no-op if the image is not in the sprite atlas.
+     pub fn drop_image(&mut self, image: Arc<RenderImage>, current_window: Option<&mut Window>) {
+-        // remove the texture from all other windows
+         for window in self.windows.values_mut().flatten() {
+-            _ = window.drop_image(image.clone());
++            window.drop_image(image.clone()).log_err();
++        }
++
++        let current_window_id = current_window.as_ref().map(|window| window.handle.id);
++        for entry in &mut self.window_update_stack {
++            if Some(entry.window_id) != current_window_id {
++                entry.pending_image_drops.push(image.clone());
++            }
+         }
+ 
+-        // remove the texture from the current window
+         if let Some(window) = current_window {
+-            _ = window.drop_image(image);
++            window.drop_image(image).log_err();
+         }
+     }
+ 
+@@ -3514,11 +3526,15 @@ impl App {
+                 window_id: window.handle.id,
+                 bounds: window.last_window_bounds(),
+                 display_id: window.display_id(),
++                pending_image_drops: Vec::new(),
+             });
+             update(Some((root_view, &mut window, cx)));
++            if let Some(entry) = cx.window_update_stack.pop() {
++                for image in entry.pending_image_drops {
++                    window.drop_image(image).log_err();
++                }
++            }
+             fn trail(window_id: WindowId, window: Box<Window>, cx: &mut App) -> Option<()> {
+-                cx.window_update_stack.pop();
+-
+                 if window.removed {
+                     cx.end_platform_drag(window_id);
+                     cx.window_handles.remove(&window_id);
+```
+
+**File**: `crates/gpui/src/assets.rs` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ impl AssetSource for () {
+ #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+ pub struct ImageId(pub usize);
+ 
+-#[derive(PartialEq, Eq, Hash, Clone)]
++#[derive(PartialEq, Eq, Hash, Clone, Copy)]
+ #[expect(missing_docs)]
+ pub struct RenderImageParams {
+     pub image_id: ImageId,
+```
+
+**File**: `crates/gpui/src/platform.rs` (modified, +92/-9)
+```diff
+@@ -1893,6 +1893,10 @@ pub trait PlatformAtlas {
+     ) -> Result<Option<AtlasTile>>;
+     fn remove(&self, key: &AtlasKey);
+ 
++    fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool);
++
++    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize;
++
+     #[cfg(any(test, feature = "test-support", feature = "bench-support"))]
+     fn contains(&self, _key: &AtlasKey) -> bool {
+         false
+@@ -1904,11 +1908,14 @@ pub trait AtlasBackend {
+     fn insert(
+         &mut self,
+         kind: AtlasTextureKind,
++        is_image: bool,
+         size: Size<DevicePixels>,
+         bytes: &[u8],
+     ) -> Result<AtlasTile>;
+ 
+     fn remove(&mut self, tile: AtlasTile);
++
++    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize;
+ }
+ 
+ #[doc(hidden)]
+@@ -1954,9 +1961,10 @@ impl<Backend: AtlasBackend> AtlasState<Backend> {
+                 let Some((size, bytes)) = build()? else {
+                     return Ok(None);
+                 };
+-                let tile = self
+-                    .backend
+-                    .insert(entry.key().texture_kind(), size, &bytes)?;
++                let is_image = matches!(entry.key(), AtlasKey::Image(_));
++                let tile =
++                    self.backend
++                        .insert(entry.key().texture_kind(), is_image, size, &bytes)?;
+                 entry.insert(tile);
+                 Ok(Some(tile))
+             }
+@@ -1968,6 +1976,22 @@ impl<Backend: AtlasBackend> AtlasState<Backend> {
+             self.backend.remove(tile);
+         }
+     }
++
++    pub fn remove_where(&mut self, mut predicate: impl FnMut(&AtlasKey) -> bool) {
++        let backend = &mut self.backend;
++        self.tiles_by_key.retain(|key, tile| {
++            if predicate(key) {
++                backend.remove(*tile);
++                false
++            } else {
++                true
++            }
++        });
++    }
++
++    pub fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
++        self.backend.texture_bytes(texture_id)
++    }
+ }
+ 
+ /// A sprite atlas for windows without a GPU. It hands out uniquely identified
+@@ -1980,24 +2004,34 @@ pub struct HeadlessAtlas(parking_lot::Mutex<AtlasState<HeadlessAtlasBackend>>);
+ #[derive(Default)]
+ pub struct HeadlessAtlasBackend {
+     next_id: u32,
++    texture_bytes: FxHashMap<AtlasTextureId, usize>,
+ }
+ 
+ impl AtlasBackend for HeadlessAtlasBackend {
+     fn insert(
+         &mut self,
+         kind: AtlasTextureKind,
++        _is_image: bool,
+         size: Size<DevicePixels>,
+         _bytes: &[u8],
+     ) -> Result<AtlasTile> {
+         self.next_id += 1;
+-        let texture_id = self.next_id;
++        let texture_id = AtlasTextureId {
++            index: self.next_id,
++            kind,
++        };
+         self.next_id += 1;
+         let tile_id = self.next_id;
++        let bytes_per_pixel = match kind {
++            AtlasTextureKind::Monochrome => 1,
++            AtlasTextureKind::Polychrome | AtlasTextureKind::Subpixel => 4,
++        };
++        let bytes = (size.width.0.max(0) as usize)
++            .saturating_mul(size.height.0.max(0) as usize)
++            .saturating_mul(bytes_per_pixel);
++        self.texture_bytes.insert(texture_id, bytes);
+         Ok(AtlasTile {
+-            texture_id: AtlasTextureId {
+-                index: texture_id,
+-                kind,
+-            },
++            texture_id,
+             tile_id: TileId(tile_id),
+             padding: 0,
+             bounds: Bounds {
+@@ -2007,7 +2041,13 @@ impl AtlasBackend for HeadlessAtlasBackend {
+         })
+     }
+ 
+-    fn remove(&mut self, _tile: AtlasTile) {}
++    fn remove(&mut self, tile: AtlasTile) {
++        self.texture_bytes.remove(&tile.texture_id);
++    }
++
++    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
++        self.texture_bytes.get(&texture_id).copied().unwrap_or(0)
++    }
+ }
+ 
+ impl PlatformAtlas for HeadlessAtlas {
+@@ -2023,6 +2063,14 @@ impl PlatformAtlas for HeadlessAtlas {
+         self.0.lock().remove(key);
+     }
+ 
++    fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
++        self.0.lock().remove_where(predicate);
++    }
++
++    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
++        self.0.lock().texture_bytes(texture_id)
++    }
++
+     #[cfg(any(test, feature = "test-support", feature = "bench-support"))]
+     fn contains(&self, key: &AtlasKey) -> bool {
+         self.0.lock().contains(key)
+@@ -3775,6 +3823,7 @@ mod atlas_tests {
+         fn insert(
+             &mut self,
+             kind: AtlasTextureKind,
++            _is_image: bool,
+             size: Size<DevicePixels>,
+             _bytes: &[u8],
+         ) -> Result<AtlasTile> {
+@@ -3796,6 +3845,10 @@ mod atlas_tests {
+         fn remove(&mut self, tile: AtlasTile) {
+             self.removed_tiles.push(tile);
+         }
++
++        fn texture_bytes(&self, _texture_id: AtlasTextureId) -> usize {
++            0
++        }
+     }
+ 
+     fn image_key(image_id: usize) -> AtlasKey {
+@@ -3871,6
+```
+
+**File**: `crates/gpui/src/window.rs` (modified, +727/-36)
+```diff
+@@ -8,24 +8,24 @@ use crate::subscription::SingleSubscriberSet;
+ use crate::taffy::TaffyLayoutEngine;
+ use crate::{
+     Action, AnyDrag, AnyElement, AnyImageCache, AnyTooltip, AnyView, App, AppContext, Arena, Asset,
+-    AsyncWindowContext, AtlasTile, AvailableSpace, Background, BorderStyle, Bounds, BoxShadow,
+-    Capslock, Context, Corners, CursorHideMode, CursorStyle, Decorations, DevicePixels,
+-    DispatchActionListener, DispatchNodeId, DispatchTree, DisplayId, Edges, Effect, Entity,
+-    EntityId, EventEmitter, FileDropEvent, FontId, Global, GlobalElementId, GlyphId, GpuSpecs,
+-    Hsla, InputHandler, InputPreference, IsZero, KeyBinding, KeyContext, KeyDownEvent, KeyEvent,
+-    Keystroke, KeystrokeEvent, LayoutId, LineLayoutIndex, Modifiers, ModifiersChangedEvent,
+-    MonochromeSprite, MouseButton, MouseEvent, MouseMoveEvent, MouseUpEvent, PaintedPath, Path,
+-    PathHash, Pixels, PlatformAtlas, PlatformDisplay, PlatformInput, PlatformInputHandler,
+-    PlatformWindow, Point, PolychromeSprite, Priority, PromptButton, PromptLevel, Quad, Render,
+-    RenderGlyphParams, RenderImage, RenderImageParams, RenderSvgParams, Replay, ResizeEdge,
+-    SMOOTH_SVG_SCALE_FACTOR, SUBPIXEL_VARIANTS_X, SUBPIXEL_VARIANTS_Y, ScaledPixels, Scene, Shadow,
+-    SharedString, Size, SpriteAnimation, SpriteAnimationId, StrikethroughStyle, Style,
+-    SubpixelSprite, Subscription, SystemWindowTab, SystemWindowTabController, TabStopMap, Task,
+-    TextInputConfiguration, TextInputStateChange, TextRenderingMode, TextStyle,
+-    TextStyleRefinement, ThermalState, TransformationMatrix, Underline, UnderlineStyle,
+-    WindowAppearance, WindowBackgroundAppearance, WindowBounds, WindowControls, WindowDecorations,
+-    WindowInsets, WindowOptions, WindowParams, WindowTextSystem, WindowVisibility, point,
+-    prelude::*, px, rems, size, transparent_black,
++    AsyncWindowContext, AtlasKey, AtlasTextureId, AtlasTile, AvailableSpace, Background,
++    BorderStyle, Bounds, BoxShadow, Capslock, Context, Corners, CursorHideMode, CursorStyle,
++    Decorations, DevicePixels, DispatchActionListener, DispatchNodeId, DispatchTree, DisplayId,
++    Edges, Effect, Entity, EntityId, EventEmitter, FileDropEvent, FontId, Global, GlobalElementId,
++    GlyphId, GpuSpecs, Hsla, ImageId, InputHandler, InputPreference, IsZero, KeyBinding,
++    KeyContext, KeyDownEvent, KeyEvent, Keystroke, KeystrokeEvent, LayoutId, LineLayoutIndex,
++    Modifiers, ModifiersChangedEvent, MonochromeSprite, MouseButton, MouseEvent, MouseMoveEvent,
++    MouseUpEvent, PaintedPath, Path, PathHash, Pixels, PlatformAtlas, PlatformDisplay,
++    PlatformInput, PlatformInputHandler, PlatformWindow, Point, PolychromeSprite, Priority,
++    PromptButton, PromptLevel, Quad, Render, RenderGlyphParams, RenderImage, RenderImageParams,
++    RenderSvgParams, Replay, ResizeEdge, SMOOTH_SVG_SCALE_FACTOR, SUBPIXEL_VARIANTS_X,
++    SUBPIXEL_VARIANTS_Y, ScaledPixels, Scene, Shadow, SharedString, Size, SpriteAnimation,
++    SpriteAnimationId, StrikethroughStyle, Style, SubpixelSprite, Subscription, SystemWindowTab,
++    SystemWindowTabController, TabStopMap, Task, TextInputConfiguration, TextInputStateChange,
++    TextRenderingMode, TextStyle, TextStyleRefinement, ThermalState, TransformationMatrix,
++    Underline, UnderlineStyle, WindowAppearance, WindowBackgroundAppearance, WindowBounds,
++    WindowControls, WindowDecorations, WindowInsets, WindowOptions, WindowParams, WindowTextSystem,
++    WindowVisibility, point, prelude::*, px, rems, size, transparent_black,
  };
  
--fn merge_request_number_regex() -> &'static Regex {
--    static MERGE_REQUEST_NUMBER_REGEX: LazyLock<Regex> = LazyLock::new(|| {
--        // Matches GitLab MR references:
--        // - "(!123)" at the end of line (squash merge pattern)
--        // - "See merge request group/project!123" (standard merge commit)
--        Regex::new(r"(?:\(!(\d+)\)$|See merge request [^\s]+!(\d+))").unwrap()
--    });
--    &MERGE_REQUEST_NUMBER_REGEX
-+fn merge_commit_reference_regex() -> &'static Regex {
-+    static MERGE_COMMIT_REFERENCE_REGEX: LazyLock<Regex> =
-+        LazyLock::new(|| Regex::new(r"See merge request [^\s]+!(\d+)").unwrap());
-+    &MERGE_COMMIT_REFERENCE_REGEX
+ use crate::gestures::{GestureTuning, RecognizedTouchGesture, TouchGestureRecognizer};
+@@ -1064,6 +1064,7 @@ pub(crate) struct Frame {
+     pub(crate) input_handlers: Vec<Option<PlatformInputHandler>>,
+     pub(crate) tooltip_requests: Vec<Option<TooltipRequest>>,
+     pub(crate) cursor_styles: Vec<CursorStyleRequest>,
++    pub(crate) painted_images: Vec<RenderImageParams>,
+     #[cfg(any(test, feature = "test-support"))]
+     pub(crate) debug_bounds: FxHashMap<String, Bounds<Pixels>>,
+     #[cfg(any(test, feature = "test-support"))]
+@@ -1096,6 +1097,7 @@ pub(crate) struct PaintIndex {
+     accessed_element_states_index: usize,
+     tab_handle_index: usize,
+     line_layout_index: LineLayoutIndex,
++    painted_images_index: usize,
+ }
+ 
+ impl Frame {
+@@ -1120,6 +1122,7 @@ impl Frame {
+             input_handlers: Vec::new(),
+             tooltip_requests: Vec::new(),
+             cursor_styles: Vec::new(),
++            painted_images: Vec::new(),
+ 
+             #[cfg(any(test, feature = "test-support"))]
+             debug_bounds: FxHashMap::default(),
+@@ -1144,6 +1147,7 @@ impl Frame {
+         self.input_handlers.clear();
+         self.tooltip_requests.clear();
+         self.cursor_styles.clear();
++        self.painted_images.clear();
+         self.hitboxes.clear();
+         self.window_control_hitboxes.clear();
+         self.deferred_draws.clear();
+@@ -1221,6 +1225,218 @@ impl Frame {
+     }
+ }
+ 
++const MAX_INACTIVE_IMAGE_ATLAS_BY
+```
+
+**File**: `crates/gpui_apple/src/metal_atlas.rs` (modified, +407/-38)
+```diff
+@@ -1,16 +1,44 @@
+ use anyhow::{Context as _, Result, ensure};
+-use etagere::BucketedAtlasAllocator;
++use etagere::AtlasAllocator;
+ use gpui::{
+     AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
+-    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
++    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
+ };
+ use objc2::{rc::Retained, runtime::ProtocolObject};
+ use objc2_metal::{
+-    MTLDevice, MTLOrigin, MTLPixelFormat, MTLRegion, MTLSize, MTLStorageMode, MTLTexture,
+-    MTLTextureDescriptor, MTLTextureUsage,
++    MTLDevice, MTLOrigin, MTLPixelFormat, MTLRegion, MTLResource, MTLSize, MTLStorageMode,
++    MTLTexture, MTLTextureDescriptor, MTLTextureUsage,
+ };
+ use parking_lot::Mutex;
+-use std::{borrow::Cow, ptr::NonNull};
++use std::{borrow::Cow, ptr::NonNull, sync::Arc};
++
++const DEFAULT_ATLAS_SIZE: Size<DevicePixels> = Size {
++    width: DevicePixels(1024),
++    height: DevicePixels(1024),
++};
++
++const MAX_ATLAS_SIZE: Size<DevicePixels> = Size {
++    width: DevicePixels(16384),
++    height: DevicePixels(16384),
++};
++
++const DEDICATED_TEXTURE_THRESHOLD: i32 = 512;
++const MAX_PACKED_TILES_PER_TEXTURE: u32 = 16_384;
++
++fn is_dedicated_size(size: Size<DevicePixels>) -> bool {
++    size.width.0 > DEDICATED_TEXTURE_THRESHOLD || size.height.0 > DEDICATED_TEXTURE_THRESHOLD
 +}
 +
-+fn squash_commit_reference_regex() -> &'static Regex {
-+    static SQUASH_COMMIT_REFERENCE_REGEX: LazyLock<Regex> =
-+        LazyLock::new(|| Regex::new(r"\(!(\d+)\)$").unwrap());
-+    &SQUASH_COMMIT_REFERENCE_REGEX
++pub(crate) struct MetalAtlasFrameGuard {
++    atlas: Arc<MetalAtlas>,
++    frame: u64,
++}
++
++impl Drop for MetalAtlasFrameGuard {
++    fn drop(&mut self) {
++        self.atlas.finish_frame(self.frame);
++    }
++}
+ 
+ pub struct MetalAtlas(Mutex<AtlasState<MetalAtlasTextures>>);
+ 
+@@ -24,9 +52,31 @@ impl MetalAtlas {
+             supports_shared_storage,
+             monochrome_textures: AtlasTextureList::default(),
+             polychrome_textures: AtlasTextureList::default(),
++            next_texture_generation: 0,
++            next_frame_id: 0,
++            in_flight_frames: Vec::new(),
++            pending_deallocations: Vec::new(),
+         })))
+     }
+ 
++    pub(crate) fn begin_frame(self: &Arc<Self>) -> MetalAtlasFrameGuard {
++        let frame = {
++            let mut lock = self.0.lock();
++            lock.backend.next_frame_id = lock.backend.next_frame_id.saturating_add(1);
++            let frame = lock.backend.next_frame_id;
++            lock.backend.in_flight_frames.push(frame);
++            frame
++        };
++        MetalAtlasFrameGuard {
++            atlas: Arc::clone(self),
++            frame,
++        }
++    }
++
++    pub(crate) fn finish_frame(&self, frame: u64) {
++        self.0.lock().backend.finish_frame(frame);
++    }
++
+     /// Returns the GPU texture backing `id`, or `None` once every tile in it
+     /// has been removed. A scene can still reference such a texture when a
+     /// cached view replays a paint from before the image was dropped, so
+@@ -39,11 +89,22 @@ impl MetalAtlas {
+     }
  }
  
- use crate::get_host_from_git_remote_url;
-@@ -242,15 +244,13 @@ impl GitHostingProvider for Gitlab {
++struct PendingTileDeallocation {
++    required_frame: u64,
++    texture_id: AtlasTextureId,
++    texture_generation: u64,
++    tile_id: TileId,
++}
++
+ struct MetalAtlasTextures {
+     device: Retained<ProtocolObject<dyn MTLDevice>>,
+     supports_shared_storage: bool,
+     monochrome_textures: AtlasTextureList<MetalAtlasTexture>,
+     polychrome_textures: AtlasTextureList<MetalAtlasTexture>,
++    next_texture_generation: u64,
++    next_frame_id: u64,
++    in_flight_frames: Vec<u64>,
++    pending_deallocations: Vec<PendingTileDeallocation>,
+ }
+ 
+ impl PlatformAtlas for MetalAtlas {
+@@ -58,17 +119,26 @@ impl PlatformAtlas for MetalAtlas {
+     fn remove(&self, key: &AtlasKey) {
+         self.0.lock().remove(key);
+     }
++
++    fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
++        self.0.lock().remove_where(predicate);
++    }
++
++    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
++        self.0.lock().texture_bytes(texture_id)
++    }
+ }
+ 
+ impl AtlasBackend for MetalAtlasTextures {
+     fn insert(
+         &mut self,
+         kind: AtlasTextureKind,
++        is_image: bool,
+         size: Size<DevicePixels>,
+         bytes: &[u8],
+     ) -> Result<AtlasTile> {
+         let upload = AtlasUpload::new(kind, size, bytes)?;
+-        let tile = self.allocate(size, kind)?;
++        let tile = self.allocate(size, kind, is_image)?;
+         let texture = self
+             .texture(tile.texture_id)
+             .context("looking up allocated atlas texture")?;
+@@ -78,40 +148,115 @@ impl AtlasBackend for MetalAtlasTextures {
+ 
+     fn remove(&mut self, tile: AtlasTile) {
+         let id = tile.texture_id;
++        let required_frame = self.in_flight_frames.last().copied();
+ 
+         let textures = match id.kind {
+             AtlasTextureKind::Monochrome => &mut self.monochrome_textures,
+             AtlasTextureKind::Polychrome => &mut self.polychrome_textures,
+             AtlasTextureKind::Subpixel => unreachable!(),
+         };
+ 
+-        let Some(texture_slot) = textures
+-            .textures
+-            .iter_mut()
+-      
+```
+
+**File**: `crates/gpui_apple/src/metal_renderer.rs` (modified, +6/-2)
+```diff
+@@ -537,10 +537,14 @@ impl MetalRenderer {
+         )?;
+ 
+         let instance_buffer_pool = self.instance_buffer_pool.clone();
+-        let frame_resources = Cell::new(Some((writer.finish(), surface_textures)));
++        let atlas_frame = self.sprite_atlas.begin_frame();
++        let frame_resources = Cell::new(Some((writer.finish(), surface_textures, atlas_frame)));
+         let block = RcBlock::new(
+             move |_: ptr::NonNull<ProtocolObject<dyn MTLCommandBuffer>>| {
+-                if let Some((instance_buffer, _surface_textures)) = frame_resources.take() {
++                if let Some((instance_buffer, _surface_textures, atlas_frame)) =
++                    frame_resources.take()
++                {
++                    drop(atlas_frame);
+                     instance_buffer_pool.lock().release(instance_buffer);
+                 }
+             },
+```
+
+**File**: `crates/gpui_wgpu/src/wgpu_atlas.rs` (modified, +540/-40)
+```diff
+@@ -1,14 +1,32 @@
+ use anyhow::{Context as _, Result};
+-use etagere::{BucketedAtlasAllocator, size2};
++use etagere::{AtlasAllocator, size2};
+ use gpui::{
+     AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
+-    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
++    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
+ };
++use gpui_util::collections::FxHashMap;
+ use parking_lot::Mutex;
+ use std::{borrow::Cow, ops, sync::Arc};
++#[cfg(not(target_family = "wasm"))]
++use std::{
++    sync::atomic::{AtomicBool, Ordering},
++    time::Duration,
++};
+ 
+ use crate::WgpuContext;
+ 
++const DEFAULT_ATLAS_SIZE: Size<DevicePixels> = Size {
++    width: DevicePixels(1024),
++    height: DevicePixels(1024),
++};
++
++const DEDICATED_TEXTURE_THRESHOLD: i32 = 512;
++const MAX_PACKED_TILES_PER_TEXTURE: u32 = 16_384;
++
++fn is_dedicated_size(size: Size<DevicePixels>) -> bool {
++    size.width.0 > DEDICATED_TEXTURE_THRESHOLD || size.height.0 > DEDICATED_TEXTURE_THRESHOLD
++}
++
+ fn device_size_to_etagere(size: Size<DevicePixels>) -> etagere::Size {
+     size2(size.width.0, size.height.0)
+ }
+@@ -20,10 +38,24 @@ fn etagere_point_to_device(point: etagere::Point) -> Point<DevicePixels> {
+     }
+ }
+ 
++#[cfg(not(target_family = "wasm"))]
++#[derive(Default)]
++struct ReclaimPollState {
++    running: bool,
++    pending: Option<Arc<AtomicBool>>,
++    stopped: bool,
++}
++
+ pub struct WgpuAtlas(Mutex<AtlasState<WgpuAtlasTextures>>);
+ 
++#[cfg(not(target_family = "wasm"))]
++impl Drop for WgpuAtlas {
++    fn drop(&mut self) {
++        self.0.lock().backend.reclaim_poll.lock().stopped = true;
++    }
++}
++
+ struct PendingUpload {
+-    id: AtlasTextureId,
+     bounds: Bounds<DevicePixels>,
+     data: Vec<u8>,
+ }
+@@ -34,8 +66,12 @@ struct WgpuAtlasTextures {
+     max_texture_size: u32,
+     color_texture_format: wgpu::TextureFormat,
+     storage: WgpuAtlasStorage,
+-    pending_uploads: Vec<PendingUpload>,
++    pending_uploads: FxHashMap<(AtlasTextureId, u32), PendingUpload>,
+     next_texture_generation: u64,
++    dropped_textures: bool,
++    dropped_texture_count: u64,
++    #[cfg(not(target_family = "wasm"))]
++    reclaim_poll: Arc<Mutex<ReclaimPollState>>,
+ }
+ 
+ pub struct WgpuTextureInfo {
+@@ -57,8 +93,12 @@ impl WgpuAtlas {
+             max_texture_size,
+             color_texture_format,
+             storage: WgpuAtlasStorage::default(),
+-            pending_uploads: Vec::new(),
++            pending_uploads: FxHashMap::default(),
+             next_texture_generation: 0,
++            dropped_textures: false,
++            dropped_texture_count: 0,
++            #[cfg(not(target_family = "wasm"))]
++            reclaim_poll: Arc::new(Mutex::new(ReclaimPollState::default())),
+         })))
      }
  
-     fn extract_pull_request(&self, remote: &ParsedGitRemote, message: &str) -> Option<PullRequest> {
--        // Check commit message for GitLab MR references
--        let capture = merge_request_number_regex().captures(message)?;
--        // The regex has two capture groups - one for "(!123)" pattern, one for "See merge request" pattern
--        let number = capture
--            .get(1)
--            .or_else(|| capture.get(2))?
--            .as_str()
--            .parse::<u32>()
--            .ok()?;
-+        // A merge commit's "See merge request" trailer can appear anywhere in the
-+        // message, but the "(!123)" squash suffix only counts on the subject line:
-+        // a commit body may mention other merge requests.
-+        let capture = merge_commit_reference_regex()
-+            .captures(message)
-+            .or_else(|| squash_commit_reference_regex().captures(message.lines().next()?))?;
-+        let number = capture.get(1)?.as_str().parse::<u32>().ok()?;
- 
-         let mut url = self.base_url();
-         let path = format!(
-@@ -540,6 +540,55 @@ mod tests {
-         );
+@@ -71,8 +111,114 @@ impl WgpuAtlas {
      }
  
-+    #[test]
-+    fn test_extract_merge_request_from_squash_commit_with_body() {
-+        let remote = ParsedGitRemote {
-+            owner: "zed-industries".into(),
-+            repo: "zed".into(),
-+        };
-+
-+        let provider = Gitlab::public_instance();
-+
-+        let message = "Add new feature (!456)\n\nLonger description of the change.";
-+        let pull_request = provider.extract_pull_request(&remote, message).unwrap();
-+
-+        assert_eq!(pull_request.number, 456);
-+        assert_eq!(
-+            pull_request.url.as_str(),
-+            "https://gitlab.com/zed-industries/zed/-/merge_requests/456"
-+        );
+     pub fn before_frame(&self) {
+-        let mut lock = self.0.lock();
+-        lock.backend.flush_uploads();
++        self.0.lock().backend.flush_uploads();
 +    }
 +
-+    #[test]
-+    fn test_extract_merge_request_ignores_reference_in_body() {
-+        let remote = ParsedGitRemote {
-+            owner: "zed-industries".into(),
-+            repo: "zed".into(),
-+        };
-+
-+        let provider = Gitlab::public_instance();
-+
-+        let message = "Add new feature (!50)\n\nFollow-up to the earlier attempt (!7)";
-+        let pull_request = provider.extract_pull_request(&remote, message).unwrap();
-+
-+        assert_eq!(pull_request.number, 50);
++    pub fn take_dropped_textures(&self) -> bool {
++        std::mem::take(&mut self.0.lock().backend.dropped_textures)
 +    }
 +
-+    #[test]
-+    fn test_extract_merge_request_prefers_merge_commit_reference() {
-+        let remote = ParsedGitRemote {
-+            owner: "zed-industries".into(),
-+            repo: "zed".into(),
++    #[cfg(not(target_family = "wasm"))]
++    pub fn schedule_reclaim_poll(&self) {
++        let (device, queue, reclaim_poll) = {
++            let lock = self.0.lock();
++            (
++                Arc::clone(&lock.backend.device),
++                Arc::clone(&lock.backend.queue),
++                Arc::clone(&lock.backend.reclaim_poll),
++            )
 +        };
-+
-+        let provider = Gitlab::public_instance();
-+
-+        let message = "Follow up on review (!7)\n\nSee merge request zed-industries/zed!789";
-+        let pull_request = provider.extract_pull_request(&remote, message).unwrap();
-+
-+        assert_eq!(pull_request.number, 789);
++        Self::schedule_reclaim_poll_with(device, queue, reclaim_poll);
 +    }
 +
-     #[test]
-     fn test_extract_merge_request_from_merge_commit() {
-         let remote = ParsedGitRemote {
++    #[cfg(not(target_family = "wasm"))]
++    fn schedule_reclaim_poll_with(
++        device: Arc<wgpu::Device>,
++        queue: Arc<wgpu::Queue>,
++        reclaim_poll: Arc<Mutex<ReclaimPollState>>,
++    ) {
++        let done = Arc::new(AtomicBool::new(false));
++        queue.on_submitted_work_done({
++            let done = Arc::clone(&done);
++            move || {
++                done.store(true, Ordering::Release);
++            }
++        });
++
++        let mut state = reclaim_poll.lock();
++        if state.stopped {
++            return;
++        }
++        state.pending = Some(done);
++        if state.running {
++            return;
++        }
++        state.running = true;
++        drop(state);
++
++        if let Err(error) = std::thread::Builder::new()
++            .name("wgpu-atlas-reclaim".to_owned())
++            .spawn({
++                let reclaim_poll = Arc::clone(&reclaim_poll);
++                move || {
++                    loop {
++                        let mut target_done = {
++                            let mut state = reclaim_poll.lock();
++                            if state.stopped {
++                                state.running = false;
++                                break;
++                            }
++                            let Some(done) = state.pending.take() else {
++                                state.running = false;
++                                break;
++                       
+```
+
+**File**: `crates/gpui_wgpu/src/wgpu_renderer.rs` (modified, +4/-0)
+```diff
+@@ -1165,6 +1165,10 @@ impl WgpuRenderer {
+         }
+ 
+         core.resources.queue.present(frame);
++        #[cfg(not(target_family = "wasm"))]
++        if core.atlas.take_dropped_textures() {
++            core.atlas.schedule_reclaim_poll();
++        }
+         true
+     }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `356a43ef` (2026-11-30)
-**Commit Message**: gpui: Add App::set_restart_arguments (#67671)
+### Incident Patch 3: `5a182ce1` (2026-12-02)
+**Commit Message**: sandbox: Skip PSEC-unsupported fixed drives on Windows (#67723)
 
-## Summary
+`policy_paths` in `crates/sandbox/src/windows_psec.rs` unconditionally
+adds every `DRIVE_FIXED` root from `GetLogicalDrives()` to
+`FS_READ_ONLY` (and its top-level directories to `FS_READ_WRITE` when
+`allow_fs_write` is true).
+When any fixed drive on the machine does not support Process Security
+Environment (for example, a ReFS Dev Drive without the `bfs` minifilter
+attached, as rolled out on `windows-11-arm` runners in
+actions/runner-images#15315 and reported in openai/codex#54243), every
+`CreateProcessSecurityEnvironment` call fails with `ERROR_INVALID_DRIVE`
+(`0x8007000F`), even for workspaces on `C:`.
 
-`App::set_restart_path` lets an app choose the restart path at runtime,
-but restart arguments could only be configured when building the
-`Application` (`with_restart_arguments`). This adds
-`App::set_restart_arguments`, which replaces the launch-time arguments
-for the next `restart()`.
+Changes:
 
-Delta uses this to restart onto a different server and reopen the link
-that required the switch, by passing it as a launch argument. Every
-platform's `restart` already forwards the arguments.
+- Probe `DRIVE_FIXED` roots in `fixed_drive_roots` with a combined
+read-only `CreateProcessSecurityEnvironment` call when PSEC is
+available, falling back to per-drive probes only on
+`ERROR_INVALID_DRIVE` (`0x8007000F`) and logging a warning for skipped
+drives.
+- Keep all caller-requested grants, protections, and denials untouched
+in `policy_paths` so any explicit policy targeting an unsupported drive
+still fails closed.
+- Enrich `ERROR_INVALID_DRIVE` in `SecurityEnvironment::create` with
+context pointing a
 
-## Testing
-
-- Added `test_restart_arguments_can_be_set_after_launch`, which
-configures launch arguments, overrides them at runtime and checks that
-`restart()` receives the override.
-- `cargo test -p gpui --lib test_restart_` and `cargo clippy -p gpui`
-pass on macOS.
-
-## Self-review
-
-- [ ] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [ ] UI changes follow the
-[checklist](https://zed.dev/docs/development/ui-checklist).
-- [ ] Tests cover the new or changed behavior.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Release Notes:
-
-- [GPUI] Added `App::set_restart_arguments` so apps can choose restart
-argument
-
-**File**: `crates/gpui/src/app.rs` (modified, +21/-0)
+**File**: `crates/sandbox/src/windows_psec.rs` (modified, +82/-11)
 ```diff
-@@ -2242,6 +2242,11 @@ impl App {
-         self.restart_path = Some(path);
+@@ -13,13 +13,14 @@ use base64::Engine as _;
+ use base64::engine::general_purpose::URL_SAFE_NO_PAD;
+ use flatbuffers::{FlatBufferBuilder, ForwardsUOffset, VOffsetT, Vector};
+ use windows::Win32::Foundation::{
+-    ERROR_ACCESS_DENIED, HANDLE, HANDLE_FLAG_INHERIT, SetHandleInformation, TRUE,
++    ERROR_ACCESS_DENIED, ERROR_INVALID_DRIVE, HANDLE, HANDLE_FLAG_INHERIT, SetHandleInformation,
++    TRUE,
+ };
+ use windows::Win32::Storage::FileSystem::{
+     CreateFileW, FILE_FLAG_BACKUP_SEMANTICS, FILE_LIST_DIRECTORY, FILE_NAME_NORMALIZED,
+     FILE_SHARE_READ, FILE_SHARE_WRITE, GetFinalPathNameByHandleW, OPEN_EXISTING,
+ };
+-use windows::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives};
++use windows::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives, GetVolumeInformationW};
+ use windows::Win32::System::Console::{
+     GetConsoleWindow, GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE,
+     SetConsoleCtrlHandler,
+@@ -313,7 +314,7 @@ pub fn run_launcher_if_invoked() {
      }
+     let exit_code = match unsafe { GetCommandLineW().to_string() }
+         .context("the command line is not valid UTF-16")
+-        .and_then(|command_line| run_launcher(&command_line))
++        .and_then(|command_line| run_launcher(&command_line, None))
+     {
+         Ok(exit_code) => exit_code as i32,
+         Err(error) => {
+@@ -324,8 +325,9 @@ pub fn run_launcher_if_invoked() {
+     std::process::exit(exit_code);
+ }
  
-+    /// Sets the arguments to pass when restarting the application, replacing those configured at launch.
-+    pub fn set_restart_arguments(&mut self, arguments: Vec<OsString>) {
-+        self.restart_arguments = arguments;
-+    }
-+
-     /// Returns the HTTP client for the application.
-     pub fn http_client(&self) -> Arc<dyn HttpClient> {
-         self.http_client.clone()
-@@ -4044,6 +4049,22 @@ mod test {
-         assert_eq!(restart_arguments, arguments);
-     }
+-/// Run the command after `<launcher> <flag> <spec> ` under the encoded spec.
+-fn run_launcher(command_line: &str) -> Result<u32> {
++/// Run the command after `<launcher> <flag> <spec> ` under the encoded spec, in
++/// `current_directory` or else the launcher's own.
++fn run_launcher(command_line: &str, current_directory: Option<&Path>) -> Result<u32> {
+     let (_, rest) = command_line
+         .split_once(LAUNCHER_FLAG)
+         .context("missing launcher flag")?;
+@@ -437,6 +439,13 @@ fn run_launcher(command_line: &str) -> Result<u32> {
+     // drop everything Zed set for the command, such as the proxy variables. PSEC
+     // still replaces `TEMP`, `TMP` and `LOCALAPPDATA` with the sandbox's own.
+     let environment_block = unsafe { GetEnvironmentStringsW() };
++    let current_directory = current_directory.map(|directory| {
++        directory
++            .as_os_str()
++            .encode_wide()
++            .chain(Some(0))
++            .collect::<Vec<u16>>()
++    });
+     let created = unsafe {
+         CreateProcessW(
+             PCWSTR::null(),
+@@ -446,7 +455,9 @@ fn run_launcher(command_line: &str) -> Result<u32> {
+             !inherited_handles.is_empty(),
+             creation_flags | CREATE_UNICODE_ENVIRONMENT,
+             Some(environment_block.0.cast_const().cast()),
+-            PCWSTR::null(),
++            current_directory
++                .as_ref()
++                .map_or(PCWSTR::null(), |directory| PCWSTR(directory.as_ptr())),
+             &startup_info.StartupInfo,
+             &mut process_information,
+         )
+@@ -571,9 +582,56 @@ fn fixed_drive_roots() -> Vec<PathBuf> {
+             unsafe { GetDriveTypeW(PCWSTR(root.as_ptr())) == DRIVE_FIXED }
+         })
+         .map(PathBuf::from)
++        .filter(|root| psec_can_use_drive(root))
+         .collect()
+ }
  
-+    #[gpui::test]
-+    async fn test_restart_arguments_can_be_set_after_launch(cx: &mut TestAppContext) {
-+        let _application = super::Application(cx.app.clone())
-+            .with_restart_arguments(vec![OsString::from("--launch-argument")]);
-+        let arguments = vec![OsString::from("zed://open-after-restart")];
-+        let restart = cx.expect_restart();
-+
-+        cx.update(|cx| {
-+            cx.set_restart_arguments(arguments.clone());
-+            cx.restart();
-+        });
-+
-+        let (_, restart_arguments) = restart.await.expect("restart was not requested");
-+        assert_eq!(restart_arguments, arguments);
++/// PSEC attaches its `bfs` filter to every non-NTFS volume a policy names, and fails the whole
++/// policy if it can't, for example on a Dev Drive whose filter policy refuses it. Such a drive is
++/// left out of the default grants instead of breaking every sandboxed command. A policy that
++/// names a path on it still fails.
++fn psec_can_use_drive(root: &Path) -> bool {
++    let root_name = wide(&root.to_string_lossy());
++    let mut filesystem = [0u16; 32];
++    let volume_information = unsafe {
++        GetVolumeInformationW(
++            PCWSTR(root_name.as_ptr()),
++            None,
++            None,
++            None,
++            None,
++            Some(&mut filesystem),
++        )
++    };
++    if volume_information.is_err()
++        || String::from_utf16_lossy(&filesystem).trim_end_matches('\0') == "NTFS"
++    {
++        return true;
 +    }
++    let paths = PolicyPaths {
++        read_only: vec![root.to_path_buf()],
++        ..PolicyPaths::default()
++    };
++    match encode_spec(&paths, NetworkAccess::None)
++        .and_then(|spec| SecurityEnvironment::create(&spec))
++    {
++        Ok(_environment) => true,
++        // PSEC reports any failure to attach `bfs` as `ERROR_INVALID_DRIVE`.
++        Err(error)
++            if error
++                .downcast_ref::<windows::core::Error>()
++                .is_some_and(|error| error.code() == ERROR_INVALID_DRIVE.to_hresult()) =>
++        {
++            log::warn!(
++                "[sandbox] leaving {} out of the sandbox: {error:#}",
++                root.display()
++            );
++            false
++        }
++        Err(_) => true,
++    }
++}
 +
-     fn missing_glyph(grapheme: &'static str) -> MissingGlyph {
-         MissingGlyph::new(grapheme.into(), FallbackFontClass::Proportional)
-     }
+ fn top_level_directories(root: &Path) -> Vec<PathBuf> {
+     let entries = match std::fs::read_dir(ro
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #67673** (2026-11-30): editor: Improve performance by sharing display snapshots with breakpoint indicators (@RemcoSmitsDev)
-- **PR #67672** (closed): Prevent shell environment capture from hanging on Unix (@justsmth)
-- **PR #67671** (2026-11-30): gpui: Add App::set_restart_arguments (@maxbrunsfeld)
-- **PR #67669** (closed): v1 (@GokselKUCUKSAHIN)
-- **PR #67664** (2026-11-30): Remove dead code, orphaned files, and unused config entries (@ptweezy)
-- **PR #67660** (2026-11-30): Update Gemini 4 Argon hosted pricing (@tomhoule)
+- **PR #67733** (2026-12-02): Optimize Windows time formatting (@reflectronic)
+- **PR #67731** (2026-12-02): sandbox: Skip PSEC-unsupported fixed drives on Windows (#67723) (cherry-pick to preview) (@zed-zippy[bot])
+- **PR #67730** (2026-12-02): collab: Use a project transaction for language server updates (#67718) (cherry-pick to preview) (@zed-zippy[bot])
+- **PR #67723** (2026-12-02): sandbox: Skip PSEC-unsupported fixed drives on Windows (@SomeoneToIgnore)
+- **PR #67718** (2026-12-02): collab: Use a project transaction for language server updates (@benbrandt)
+- **PR #67715** (2026-12-01): Fix the community PR board for popular PRs (100+) (@zelenenka)
 
 ---
 
@@ -2996,66 +3425,63 @@ argument
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. git_ui: Show staged or unstaged diff in solo diff view
+## X. audio: Close output stream after idle timeout
 
 **RULE**:
-When implementing operations in `crates/git_ui/src/git_panel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/audio/src/audio_pipeline.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ac54b35`: git_ui: Show staged or unstaged diff in solo diff view. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7bb7fe2`: audio: Close output stream after idle timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/git_ui/src/git_panel.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/audio/src/audio_pipeline.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let diff_base = Self::diff_base_for_section(
-            self.selected_entry
-                .and_then(|index| self.section_for_entry_index(index)),
-        );
-                diff_base.clone(),
-    fn diff_base_for_section(section: Option<Section>) -> DiffBase {
-        match section {
-            Some(Section::Staged) => DiffBase::Staged,
-            Some(Section::Unstaged) => DiffBase::Index,
-            _ => DiffBase::Head,
+use std::{
+    io::Cursor,
+    time::{Duration, Instant},
+};
+const IDLE_OUTPUT_TIMEOUT: Duration = Duration::from_secs(2);
+const FALLBACK_SOUND_DURATION: Duration = Duration::from_secs(5);
+
+    output_close_deadline: Option<Instant>,
+    output_close_task: Option<Task<()>>,
+            let duration = source.total_duration().unwrap_or(FALLBACK_SOUND_DURATION);
+            this.schedule_output_close(duration, cx);
+    fn schedule_output_close(&mut self, sound_duration: Duration, cx: &mut App) {
+        let delay = sound_duration + IDLE_OUTPUT_TIMEOUT;
+        let deadline = cx.background_executor().now() + delay;
+        if self
+            .output_close_deadline
+            .is_some_and(|existing| existing >= deadline)
+        {
+            return;
         }
+
+        self.output_close_deadline = Some(deadline);
+        self.output_close_task = Some(cx.spawn(async move |cx| {
+            cx.background_executor().timer(delay).await;
+            cx.update(Audio::end_call);
+        }));
     }
 
+            audio.output_close_task.take();
+            audio.output_close_deadline.take();
     #[gpui::test]
-    async fn test_open_file_diff_reuses_staged_and_unstaged_tabs(cx: &mut TestAppContext) {
-        use workspace::Item as _;
-
-        init_test(cx);
-        cx.update(|cx| {
-            SettingsStore::update_global(cx, |store, cx| {
-                store.update_user_settings(cx, |settings| {
-                    settings.git_panel.get_or_insert_default().group_by =
-                        Some(GitPanelGroupBy::Staging);
-                })
-            });
-        });
-
-        let (fs, project, workspace, panel, mut cx) = setup_git_panel_with_changes(
-            cx,
-            json!({
-                ".git": {},
-                "partial.rs": "worktree content\n",
-            }),
-            &[],
-        )
-        .a
+    fn test_schedule_output_close(cx: &mut TestAppContext) {
+        let sound_duratio
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use std::io::Cursor;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ac54b35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7bb7fe2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

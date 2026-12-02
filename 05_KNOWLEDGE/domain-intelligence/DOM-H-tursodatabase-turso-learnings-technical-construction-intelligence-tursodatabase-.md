@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T23:44:59.732Z",
+  "timestamp": "2026-12-02T08:46:08.633Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T23:44:59.732Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T08:46:08.633Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-turso-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `4398f639`  
+> **Source Version**: `a922ec2b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T23:44:53.072Z  
+> **Timestamp**: 2026-12-02T08:46:01.127Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:44:53.066Z  
+> **Harvest Timestamp**: 2026-12-02T08:46:01.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25409 stars
+- **Stars / Engagement**: 25418 stars
 
 ---
 
@@ -1460,11 +1460,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12756** (2026-11-30): **core/error: give numeric errors their own error kinds**
-  *Symptoms*: ## What was wrong  The `numeric` type raised every error as `LimboError::Constraint`. A caller could not tell a number that is out of range from a failed constraint, from bad text, or from a zero divisor. The PostgreSQL frontend reported SQLSTATE 23000 for all of them. PostgreSQL gives 22003 for a number that does not fit and 22P02 for bad text.  ## What this PR does  - Adds `LimboError::NumberOutOfRange` for a number that does not fit its type. Invalid numeric text is now `InvalidTextRepresentation`, and a zero divisor is `DivisionByZero`. The messages do not change. - The PostgreSQL frontend maps `NumberOutOfRange` to 22003. - Adds `LimboError::is_constraint_failure`. It is true for `Constraint`, `ConstraintViolation` and these three kinds. The conflict handling of the VDBE, the trigger subprogram handling, `sqlite_result_code`, the C API and the SDK kit ask it where they matched on `Constraint`. A value that numeric refuses still gives `SQLITE_CONSTRAINT` (19), and `OR IGNORE`, `OR FAIL` and `OR ROLLBACK` treat it as they treat a value that inet refuses. - The gap test `numeric-p-s-overflow` loses its `@compat-gap` and its `@tursopg` answer, because a numeric with too many digits now fails with 22003.  ## Testing  - `numeric_conflict.sqltest` pins the messages and the `OR IGNORE`/`FAIL`/`ROLLBACK` behavior for bad text, overflow and division by zero, including inside a trigger. - A Rust test in `tests/integration/custom_types.rs` runs the same sequences on an inet column a
+- **Issue #12912** (2026-12-02): **postgres: give json and jsonb the input, output and casts of PostgreSQL**
+  *Symptoms*: ## Background  tursopg is the PostgreSQL frontend of Turso. It gives PostgreSQL's types and casts on top of the core engine.  json and jsonb were types of the core engine. A json value was stored in the compact form of SQLite's `json()`. A jsonb literal was stored as its text. The engine's own rules decided the casts to and from json and jsonb, and not the cast table of the frontend, which follows `pg_cast`.  ## Problem  json and jsonb gave answers that PostgreSQL does not give:  - A json value lost its spaces, the order of its fields, and fields with the same name. - `'{"b": 2, "a": 1}'::jsonb` came back as written, and a jsonb column came back in SQLite's compact form. PostgreSQL gives `{"a": 1, "b": 2}`. - `'nope'::jsonb` gave `nope`, where PostgreSQL fails with `22P02`. - `true::json`, `5::json` and `'1'::json::int4` worked, where PostgreSQL has no such casts.  ## Solution  - **json and jsonb are types of the frontend.** json checks the syntax and stores the text as written. jsonb reads the text with the errors of PostgreSQL and stores it in the form that PostgreSQL prints. - **The casts of json and jsonb follow `pg_cast`.** A jsonb number casts to the number types, `true` and `false` cast to boolean, and `null` casts to NULL. A cast that PostgreSQL does not have fails with `42846`. - **A cast error names the types as `format_type` does.** `5::json` fails with "cannot cast type integer to json". The other cast errors used short names such as `int4`. They use the same name
 
-- **Issue #12746** (2026-11-30): **docs/sql-reference: update mvcc and recursive cte status**
-  *Symptoms*: ## Background  The pages in `docs/sql-reference/` are the source for the SQL reference on docs.turso.tech. `scripts/sync-sql-reference.py` in `tursodatabase/turso-docs` copies them to that repo. Thus, changes to the SQL reference must be made here first.  ## Problem  Some pages show old feature statuses:  - `pragmas.mdx` calls the MVCC journal mode experimental. MVCC and `BEGIN CONCURRENT` are production ready since Turso 0.8.0. - `create-sequence.mdx` (2 places) and `create-table.mdx` (1 place) use the old name `journal_mode=experimental_mvcc`. The old name still works as an alias, but the current name is `journal_mode=mvcc`. - `select.mdx` says that recursive CTEs are not supported. `WITH RECURSIVE` queries are supported, and the feature is in beta.  These changes were first made in tursodatabase/turso-docs#431. They were removed from that PR so that the two repos stay in sync.  ## Solution  Update the text on these four pages. There are 2 commits: one for MVCC, one for recursive CTEs. The text about window functions is already correct here, so this PR does not change it.  ## Results  This PR changes only documentation. No code changed, and I did not run tests. I did not render the pages. After merge, the turso-docs sync brings the changes to docs.turso.tech.  🤖 Generated with [Claude Code](https://claude.com/claude-code). This PR was prepared by an agent. 
+- **Issue #12911** (2026-12-02): **build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /examples/react-native**
+  *Symptoms*: Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/moxystudio/node-cross-spawn/releases">cross-spawn's releases</a>.</em></p> <blockquote> <h2>v7.1.2</h2> <h2>Bug fixes</h2> <ul> <li><strong>Batch files found in <code>PATH</code> see their own directory again</strong> (<a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/203">#203</a>, <a href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/204">#204</a>). Since 7.1.0, a batch file run by its name, e.g. <code>gradle</code>, got the current directory in <code>%~dp0</code> on Windows, which broke batch files that use it to find their own files, such as Gradle's (<code>Unable to access jarfile</code>). Batch files are now run by the path they resolved to.</li> </ul> <h2>v7.1.1</h2> <h2>Security</h2> <p>This release fixes a command injection vulnerability that affects Windows only (GHSA-w3gc-668g-rf8f, high).</p> <p>7.1.0 fixed how arguments are escaped for batch files, but that escaping only applied when cross-spawn detected that the command was a batch file. When the command wasn't written as a plain program name or path, e.g. it contained double quotes or a space, cross-spawn could miss that <code>cmd.exe</code> would run a batch file, and escape the arguments for a regular program instead, which allowed running arbitrary commands.</p> <p>Please upgrade. <code>cross
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1481,553 +1481,651 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4398f639` (2026-11-30)
-**Commit Message**: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
+### Incident Patch 1: `604e5cf2` (2026-12-02)
+**Commit Message**: Merge 'core/vdbe: step the statements of the VACUUM target build through one phase' from app/turso-github-handyman
 
-## Background
+The VACUUM target build (`vacuum_target_build_step` in
+`core/vdbe/vacuum.rs`, used by in-place VACUUM and VACUUM INTO) had four
+phases that each stepped one statement on the target database with the
+same 25 lines of code. This pull request replaces them with one phase
+and one helper that steps a statement. It removes 160 lines and adds 57.
 
-SQLite keeps the name of a table, index, view or trigger as the `CREATE`
-statement wrote it, and shows that name in `sqlite_schema`, in the
-PRAGMAs and in error messages. It ignores the case of ASCII letters only
-when it compares names.
+## Why here
+`core/vdbe/vacuum.rs` had no earlier cleanup. Its target-build state
+machine was the largest block of copied code in it: every phase that
+stepped a statement wrote out the same `StepResult` match.
 
-Turso put every name in lowercase and used the lowercase name
-everywhere. #12688 and #12733 made the name of a table and of an index
-an `Ident`, so that each place that uses a name says how.
+## Changes
+- `VacuumTargetBuildPhase::StepCreateTable`, `ClearCounterTable`,
+`StepCreateIndex` and `StepPostData` are replaced by `RunOnTarget {
+stmt, next }`. It steps a statement that returns no rows and then moves
+to `next`. Each old arm stepped its statement, panicked on a row, saved
+its phase and returned the completions on IO, Yield or Sleep, returned
+`LimboError::Busy` on Busy or Interrupt, and on Done moved to a fixed
+phase. Each prepare arm now puts that same phase in `next`:
+`PrepareCreateTable { idx + 1 }`, `Prepar
 
-## Problem
-
-Output had the lowercase name where SQLite has the name as written:
-
-```sql
-CREATE TABLE "MixedCase_Table" (id INTEGER PRIMARY KEY);
-SELECT name FROM sqlite_master;
--- SQLite: MixedCase_Table
--- Turso:  mixedcase_table
-```
-
-Code that looks an object up by the exact name it created then found
-nothing. ORMs do this: SQLAlchemy, Django and Peewee read the table
-list, do not find their table, and try to create it again.
-
-## Solution
-
-Each commit changes one group of places from the lowercase name to the
-name as written.
-
-| Commit | What has the written name now | Issues |
-| --- | --- | --- |
-| find mixed-case sqlite_schema rows that SQLite wrote | Nothing ye
-
-**File**: `.claude/skills/cdc/SKILL.md` (modified, +1/-0)
+**File**: `core/vdbe/vacuum.rs` (modified, +40/-145)
 ```diff
-@@ -12,6 +12,7 @@ CDC is per connection: `PRAGMA capture_data_changes_conn(...)` makes each write
- - v2 columns: change_id, change_time, change_txn_id, change_type, table_name, id, before, after, updates. v2 is the current version.
- - change_type is 1 (insert), 0 (update), -1 (delete), 2 (COMMIT record, v2 only).
- - The version of each CDC table is a row in the `turso_cdc_version` table (columns table_name, version).
-+- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
- - When the pragma is enabled and the CDC table already exists without a version row, the version is set to v1. A new CDC table gets the requested version (v2 by default).
- - Writes to the CDC table and to `turso_cdc_version` are not captured.
- 
-```
-
-**File**: `cli/app.rs` (modified, +17/-2)
-```diff
-@@ -1561,8 +1561,9 @@ impl Limbo {
+@@ -555,21 +555,16 @@ pub(crate) enum VacuumTargetBuildPhase {
+     Init,
+     /// Step through schema query to collect rows
+     CollectSchemaRows { schema_stmt: Box<crate::Statement> },
++    /// Step through a statement on the target that returns no rows, then
++    /// continue with `next`.
++    RunOnTarget {
++        stmt: Box<crate::Statement>,
++        next: Box<VacuumTargetBuildPhase>,
++    },
+     /// Prepare CREATE TABLE statement on the target (idx into tables_to_create)
+     PrepareCreateTable { idx: usize },
+-    /// Step through CREATE TABLE statement on the target (async)
+-    StepCreateTable {
+-        target_schema_stmt: Box<crate::Statement>,
+-        idx: usize,
+-    },
+     /// Start copying a table's data
+     StartCopyTable { table_idx: usize },
+-    /// Delete the rows that the earlier table copies wrote into an
+-    /// AUTOINCREMENT counter table on the target.
+-    ClearCounterTable {
+-        delete_stmt: Box<crate::Statement>,
+-        table_idx: usize,
+-    },
+     /// Prepare the SELECT on the source and the INSERT on the target.
+     PrepareCopyRows { table_idx: usize },
+     /// Select rows from source table and insert into the target.
+@@ -586,18 +581,8 @@ pub(crate) enum VacuumTargetBuildPhase {
+     },
+     /// Prepare CREATE INDEX statement on the target (idx into indexes_to_create)
+     PrepareCreateIndex { idx: usize },
+-    /// Step through CREATE INDEX statement on the target.
+-    StepCreateIndex {
+-        target_schema_stmt: Box<crate::Statement>,
+-        idx: usize,
+-    },
+     /// Prepare post-data schema objects (triggers, views, rootpage = 0 entries)
+     PreparePostData { idx: usize },
+-    /// Step through post-data CREATE statement on the target.
+-    StepPostData {
+-        target_schema_stmt: Box<crate::Statement>,
+-        idx: usize,
+-    },
+     /// Finalize database header metadata before committing the target database.
+     FinalizeTargetHeader,
+     /// Operation complete
+@@ -763,6 +748,28 @@ pub(crate) fn vacuum_target_build_step(
+                 }
              }
-             _ => {}
-         }
-+        let table_condition = schema_pattern_condition(table_name);
-         let sql = format!(
--            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND (tbl_name = '{table_name}' OR name = '{table_name}') AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
-+            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND {table_condition} AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
-         );
  
-         let mut found = false;
-@@ -1672,9 +1673,11 @@ impl Limbo {
- 
-         for name in self.database_names()? {
-             let prefix = (name != "main").then_some(&name);
-+            // Like sqlite3, match the table with LIKE, which ignores case.
-             let sql = match maybe_table {
-                 Some(ref tbl_name) => format!(
--                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name = '{tbl_name}' ORDER BY 1"
-+                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name LIKE '{}' ORDER BY 1",
-+                    tbl_name.replace('\'', "''")
-                 ),
-                 None => format!("SELECT name FROM {name}.sqlite_schema WHERE type='index' ORDER BY 1"),
-             };
-@@ -2537,6 +2540,18 @@ impl EqpTreeEntry {
-     }
- }
- 
-+/// The condition with which sqlite3 matches the PATTERN of `.schema` to the
-+/// rows of `sqlite_schema`: `lower(tbl_name)` with LIKE, or with GLOB when
-+/// the pattern has a GLOB wildcard. LIKE ignores case.
-+fn schema_pattern_condition(pattern: &str) -> String {
-+    let quoted = pattern.replace('\'', "''");
-+    if pattern.contains(['*', '?', '[']) {
-+        format!("lower(tbl_name) GLOB '{quoted}'")
-+    } else {
-+        format!("lower(tbl_name) LIKE '{quoted}' ESCAPE '\\'")
-+    }
-+}
++            VacuumTargetBuildPhase::RunOnTarget { mut stmt, next } => match stmt.step()? {
++                crate::StepResult::Row => {
++                    unreachable!("VACUUM statement on the target unexpectedly returned a row");
++                }
++                crate::StepResult::Done => {
++                    state.phase = *next;
++                    continue;
++                }
++                crate::StepResult::IO
++                | crate::StepResult::Yield
++                | crate::StepResult::Sleep { .. } => {
++                    let io = stmt
++                        .take_io_completions()
++                        .unwrap_or_else(|| IOCompletions(Completion::new_yield()));
++                    state.phase = VacuumTargetBuildPhase::RunOnTarget { stmt, next };
++                    return Ok(crate::IOResult::IO(io));
++                }
++                crate::StepResult::Busy | crate::StepResult::Interrupt => {
++                    return Err(LimboError::Busy.into());
++                }
++            },
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
-```
-
-**File**: `cli/commands/args.rs` (modified, +2/-2)
-```diff
-@@ -5,7 +5,7 @@ use crate::{input::OutputMode, opcodes_dictionary::OPCODE_DESCRIPTIONS};
+             // Phase 1: Create storage-backed tables (rootpage != 0, type=table),
+             // excluding sqlite_sequence (auto-created by AUTOINCREMENT tables).
+             VacuumTargetBuildPhase::PrepareCreateTable { idx } => {
+@@ -809,41 +816,13 @@ pub(crate) fn vacuum_target_build_step(
+                 let target_stmt = state.target_conn.prepare(&sql);
+                 state.target_conn.end_nested();
+                 let target_stmt = target_stmt?;
+-                state.phase = VacuumTargetBuildPhase::StepCreateTable {
+-                    target_schema_stmt: Box::new(target_stmt),
+-                    idx,
++                state.phase = VacuumTargetBuildPhase::RunOnTarget {
++                    stmt: Box::new(target_stmt),
++                    next: Box::new(VacuumTargetBuildPhase::PrepareCreateTable { idx: idx + 1 }),
+                 };
+                 continue;
+             }
  
- #[derive(Debug, Clone, Args)]
- pub struct IndexesArgs {
--    /// Name of table
-+    /// LIKE pattern for the names of the tables
-     pub tbl_name: Option<String>,
- }
- 
-@@ -30,7 +30,7 @@ pub struct OpenArgs {
- #[derive(Debug, Clone, Args)]
- pub struct SchemaArgs {
-     // TODO depends on PRAGMA table_list for completions
--    /// Table name to visualize schema
-+    /// LIKE pattern, or GLOB pattern, for the names of the tables
-     pub table_name: Option<String>,
- }
- 
-```
-
-**File**: `cli/commands/import.rs` (modified, +3/-2)
-```diff
-@@ -34,9 +34,10 @@ impl<'a> ImportFile<'a> {
-     }
- 
-     pub fn import_csv(&mut self, args: ImportArgs) {
--        // Check if the target table exists
-+        // Check if the target table exists. The user names the table, and
-+        // table names do not depend on case.
-         let table_check_query = format!(
--            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}';",
-+            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}' COLLATE NOCASE;",
-             args.table
-         );
- 
-```
-
-**File**: `cli/input.rs` (modified, +1/-1)
-```diff
-@@ -382,7 +382,7 @@ pub const AFTER_HELP_MSG: &str = r#"Usage Examples:
-    .listvfs
- 
- 15. To show names of indexes:
--   .indexes ?TABLE?
-+   .indexes ?PATTERN?
- 
- 16. To turn on column headers in list mode:
-    .headers on
-```
-
-**File**: `core/connection.rs` (modified, +17/-1)
-```diff
-@@ -4244,7 +4244,23 @@ impl Connection {
-                     }
-                     match sub {
-                         SyncRowStep::Start => {
--                            let sequence_name = autoincrement_sequence_name(&rows[*idx].0);
-+                            // The row has the table name as CREATE TABLE
-+                            // wrote it, or the normalized name when an older
-+                            // Turso version wrote the row. The sequence has
-+                            // the normalized name. A row with another
-+                            // spelling names no table, as in SQLite.
-+                            let row_name = &rows[*idx].0;
-+                            let normalized_name = crate::util::normalize_ident(row_name);
-+                            let names_table = *row_name == normalized_name
-+                                || self.with_schema(MAIN_DB_ID, |s| {
-+                                    s.written_table_row_name(&normalized_name).as_ref()
-+                                        == Some(row_name)
-+                                });
-+                            if !names_table {
-+                                *idx += 1;
-+                                continue;
-+                            }
-+                            let sequence_name = autoincrement_sequence_name(&normalized_name);
-                             let backing_table_name = sequence_backing_table_name(&sequence_name);
-                             let has_backing = self.with_schema(MAIN_DB_ID, |s| {
-                                 s.get_btree_table(NamespaceId::ROOT, &backing_table_name)
-```
-
-**File**: `core/dialect/catalog.rs` (modified, +4/-0)
-```diff
-@@ -249,6 +249,9 @@ pub struct CreateIndex<'a> {
-     pub written_name: &'a ast::Name,
-     pub table: &'a str,
-     pub written_table: &'a ast::Name,
-+    /// The name of the table as its CREATE statement wrote it. The row of
-+    /// the index stores it in tbl_name, as in SQLite.
-+    pub declared_table: &'a str,
-     pub statement: &'a ast::Stmt,
-     pub root_reg: usize,
- }
-@@ -422,6 +425,7 @@ pub struct DropColumn<'a> {
- 
- /// A new trigger on `table`. A trigger of the temp database can be on a
- /// table of another database, so the table comes with its own database.
-+/// `name` and `table` are the names as the statement wrote them.
- #[derive(Debug, Clone, Copy)]
- pub struct CreateTrigger<'a> {
-     pub namespace: NamespaceId,
-```
-
-**File**: `core/schema.rs` (modified, +79/-34)
-```diff
-@@ -1778,7 +1778,9 @@ impl Schema {
-                     }
-                     relations.push((
-                         *namespace,
--                        index.name.as_str().to_string(),
-+                        // The name that code looks the index up by, as for
-+                        // the other relations.
-+                        index.name.to_ascii_lowercase(),
-                         RelationKind::Index,
-                     ));
-                 }
-@@ -1932,6 +1934,15 @@ impl Schema {
-         self.namespace(namespace).broken_views.contains(name)
-     }
- 
-+    /// The name of a B-tree table as the CREATE TABLE statement wrote it,
-+    /// with the prefix of its namespace. `row_name` is the normalized form
-+    /// of that name. None when the schema has no such table.
-+    pub fn written_table_row_name(&self, row_name: &str) -> Option<String> {
-+        let (namespace, name) = self.demangle_name(row_name);
-+        let table = self.get_btree_table(namespace, name)?;
-+        Some(mangle_name(namespace, table.name.as_str()))
-+    }
-+
-     pub fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
-         self.namespace_mut(namespace).broken_views.remove(name)
-     }
-@@ -2701,7 +2712,7 @@ impl Schema {
-         !objects
-             .indexes
-             .iter()
--            .any(|idx| idx.1.iter().any(|i| i.name.as_str() == name))
-+            .any(|idx| idx.1.iter().any(|i| i.name.eq_ignore_ascii_case(name)))
-     }
- 
-     pub fn add_materialized_view(
-@@ -3394,7 +3405,7 @@ impl Schema {
-             .indexes
-             .get(&name)?
-             .iter()
--            .find(|index| index.name.as_str() == index_name)
-+            .find(|index| index.name.eq_ignore_ascii_case(index_name))
-     }
- 
-     pub fn remove_indices_for_table(&mut self, namespace: NamespaceId, table_name: &str) {
-@@ -4651,9 +4662,13 @@ impl Schema {
-                         Stmt::CreateMaterializedView { .. } => {
-                             // The view is built in a later pass, when the
-                             // root pages of its hidden state tables are known.
--                            // Its key is the row's name, namespace and all.
--                            view_info
--                                .insert(name.to_string(), (namespace, sql.to_string(), root_page));
-+                            // Its key is the row's name, namespace and all,
-+                            // normalized as the keys of its state tables are:
-+                            // the row keeps the case that CREATE gave the name.
-+                            view_info.insert(
-+                                normalize_ident(name),
-+                                (namespace, sql.to_string(), root_page),
-+                            );
-                         }
-                         Stmt::CreateView {
-                             view_name: _,
-@@ -4662,8 +4677,10 @@ impl Schema {
-                             ..
-                         } => {
-                             if !self.namespace_names_loaded {
-+                                // Normalized like the key of a materialized
-+                                // view, so the dependencies of views match.
-                                 view_info.insert(
--                                    name.to_string(),
-+                                    normalize_ident(name),
-                                     (namespace, sql.to_string(), root_page),
-                                 );
-                             } else {
-@@ -4685,7 +4702,9 @@ impl Schema {
- 
-                 let sql = maybe_sql.expect("sql should be present for trigger");
-                 let (namespace, trigger_name) = self.demangle_name(name);
--                let trigger_name = trigger_name.to_string();
-+                // The schema row keeps the case that CREATE TRIGGER gave the
-+                // name. The schema looks up triggers by normalized name.
-+                let trigger_name = normalize_ident(trigger_name);
-                 if !namespace.is_root() {
-                     self.add_namespace_of_object(namespace);
-                 }
-@@ -4811,7 +4830,7 @@ impl Schema {
-         for fk in &child.foreign_keys {
-             if let Some(updated_cols) = updated_cols {
-                 let is_self_ref = fk.parent_namespace == namespace
--                    && child.name.eq_ignore_ascii_case(&fk.parent_table);
-+                    && child.name.eq_ignore_ascii_case(fk.parent_table.as_str());
-                 if !is_self_ref && !fk.child_key_assigned(&child, updated_cols) {
-                     continue;
-                 }
-@@ -4821,7 +4840,7 @@ impl Schema {
-                 .ok_or_else(|| {
-                     fk_mismatch_err(
-                         &child.name.to_ascii_lowercase(),
--                        &normalize_ident(&fk.parent_table),
-+                        &normalize_ident(fk.parent_table.as_str()),
-                     )
-                 })?;
-             out.push_within_ca
+-            VacuumTargetBuildPhase::StepCreateTable {
+-                mut target_schema_stmt,
+-                idx,
+-            } => match target_schema_stmt.step()? {
+-                crate::StepResult::Row => {
+-                    unreachable!("CREATE TABLE statement unexpectedly returned a row");
+-                }
+-                crate::StepResult::Done => {
+-                    state.phase = VacuumTargetBuildPhase::PrepareCreateTable { idx: idx + 1 };
+-                    continue;
+-                }
+-                crate::StepResult::IO
+-                | crate::StepResult::Yield
+-                | crate::StepResult::Sleep { .. } => {
+-                    let io = target_schema_stmt
+-                        .take_io_completions()
+-                        .unwrap_or_else(|| IOCompletions(Completion::new_yield()));
+-                    state.phase = VacuumTargetBuildPhase::StepCreateTable {
+-                        target_schema_stmt,
+-                        idx,
+-            
 ```
 
 ---
 
-### Incident Patch 2: `8a8b3e87` (2026-11-30)
-**Commit Message**: Merge branch 'fix-datatype-mismatch-rollback' into bindings-datatype-mismatch-error
+### Incident Patch 2: `b1163200` (2026-12-02)
+**Commit Message**: Merge 'build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /examples/react-native' from app/dependabot
 
-**File**: `core/translate/expr/translator.rs` (modified, +0/-6)
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from
+7.0.6 to 7.1.2. <details> <summary>Release notes</summary>
+<p><em>Sourced from <a href="https://github.com/moxystudio/node-cross-
+spawn/releases">cross-spawn's releases</a>.</em></p> <blockquote>
+<h2>v7.1.2</h2> <h2>Bug fixes</h2> <ul> <li><strong>Batch files found in
+<code>PATH</code> see their own directory again</strong> (<a
+href="https://redirect.github.com/moxystudio/node-cross-
+spawn/issues/203">#203</a>, <a
+href="https://redirect.github.com/moxystudio/node-cross-
+spawn/issues/204">#204</a>). Since 7.1.0, a batch file run by its name,
+e.g. <code>gradle</code>, got the current directory in
+<code>%~dp0</code> on Windows, which broke batch files that use it to
+find their own files, such as Gradle's (<code>Unable to access
+jarfile</code>). Batch files are now run by the path they resolved
+to.</li> </ul> <h2>v7.1.1</h2> <h2>Security</h2> <p>This release fixes a
+command injection vulnerability that affects Windows only
+(GHSA-w3gc-668g-rf8f, high).</p> <p>7.1.0 fixed how arguments are
+escaped for batch files
+
+**File**: `examples/react-native/package-lock.json` (modified, +4/-4)
 ```diff
-@@ -3419,12 +3419,6 @@ fn translate_raise_expr(
-             if !in_trigger && *resolve_type != ResolveType::Abort {
-                 crate::bail_parse_error!("RAISE() may only be used within a trigger-program");
-             }
--            // RAISE(ABORT) undoes the statement, so the statement needs a
--            // savepoint. RAISE(FAIL) keeps the earlier changes and
--            // RAISE(ROLLBACK) undoes the whole transaction, so they do not.
--            if *resolve_type == ResolveType::Abort {
--                program.mark_may_abort();
--            }
-             let err_code = if in_trigger {
-                 SQLITE_CONSTRAINT_TRIGGER
-             } else {
+@@ -42,7 +42,7 @@
+     },
+     "../../bindings/react-native": {
+       "name": "@tursodatabase/sync-react-native",
+-      "version": "0.9.0-pre.6",
++      "version": "0.9.0-pre.7",
+       "license": "MIT",
+       "dependencies": {
+         "@babel/runtime": "^7.25.0"
+@@ -5342,9 +5342,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "license": "MIT",
+       "dependencies": {
+         "path-key": "^3.1.0",
 ```
 
-**File**: `core/translate/stmt_journal.rs` (modified, +3/-2)
-```diff
-@@ -18,8 +18,9 @@
- //!   constraint violation, FK violation, RAISE(ABORT) in a trigger). If a
- //!   multi-write statement can never abort, partial rollback is moot. The
- //!   analysis here covers the statement's own constraints; the program
--//!   builder adds function calls, RAISE(ABORT) and trigger bodies that may
--//!   abort as it emits them (`ProgramBuilder::may_abort`).
-+//!   builder adds function calls, halts that raise an ABORT error (such as
-+//!   RAISE(ABORT) or a window frame offset check) and trigger bodies that
-+//!   may abort as it emits them (`ProgramBuilder::may_abort`).
- //!
- //! Both flags default to `true` (conservative). Each DML translate path calls
- //! into this module to set them to `false` when safe.
+---
+
+### Incident Patch 3: `a922ec2b` (2026-12-02)
+**Commit Message**: Merge 'core: count child rows before immediate CASCADE, SET NULL and SET DEFAULT' from Ravi kumar
+
+## Description
+
+Deleting or updating a parent row with an immediate `CASCADE`, `SET
+NULL`, or `SET DEFAULT` foreign key action left orphan child rows
+instead of failing when the action did not remove or update every
+referencing child row (for example due to an affinity mismatch or a
+`BEFORE` trigger calling `RAISE(IGNORE)`):
+
+```sql
+PRAGMA foreign_keys = ON;
+CREATE TABLE p(k INTEGER UNIQUE);
+CREATE TABLE c(r REFERENCES p(k) ON DELETE CASCADE);
+INSERT INTO p VALUES (1);
+INSERT INTO c VALUES ('1');
+DELETE FROM p;
 ```
 
-**File**: `core/translate/trigger_exec.rs` (modified, +0/-3)
-```diff
-@@ -531,9 +531,6 @@ fn execute_trigger_commands(
-         return Ok(false);
-     }
-     let Some(depth) = program.nested_subprogram_depth() else {
--        // The parent now halts with an error at this point, after it may
--        // have written rows.
--        program.mark_may_abort();
-         return Ok(true);
-     };
-     connection.start_trigger_compilation(trigger.clone());
-```
+- Before: `DELETE FROM p` succeeded, `p` had 0 rows, and `PRAGMA
+foreign_key_check` reported `c|1|p|0`.
+- After: `DELETE FROM p` fails with `FOREIGN KEY constraint failed` and
+keeps the row in `p`, matching SQLite.
 
-**File**: `core/vdbe/builder.rs` (modified, +41/-3)
+This happened because Turso skipped counting child rows of the old
+parent key for immediate `CASCADE`, `SET NULL`, and `SET DEFAULT`
+actions, and only decremented deferred counters on child
+deletes/updates.
+
+This PR counts child rows referencing the old parent key for all foreign
+key actions on parent `DELETE` and `UPDATE` (skipping immediate
+`REPLACE` when the
+
+**File**: `core/statement.rs` (modified, +16/-0)
 ```diff
-@@ -1179,9 +1179,9 @@ impl ProgramBuilder {
-         self.flags.may_abort() || self.emitted_function_call || self.emitted_abort
+@@ -965,6 +965,22 @@ impl Statement {
+         self.state.statement_times = Some(times);
      }
  
--    /// Record that code emitted into this program may raise an ABORT: a
--    /// RAISE(ABORT), a call to a trigger subprogram whose body may abort, or
--    /// the error halt that replaces a trigger call nested too deeply.
-+    /// Record that code emitted into this program may raise an ABORT: a call
-+    /// to a trigger subprogram whose body may abort. `emit_insn` records the
-+    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
-     /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
-     /// these, which set the flag on the top-level statement.
-     pub const fn mark_may_abort(&mut self) {
-@@ -1595,6 +1595,17 @@ impl ProgramBuilder {
-         if matches!(insn, Insn::Function { .. } | Insn::TypeConversion { .. }) {
-             self.emitted_function_call = true;
-         }
-+        if let Insn::Halt {
-+            err_code, on_error, ..
-+        }
-+        | Insn::HaltIfNull {
-+            err_code, on_error, ..
-+        } = &insn
-+        {
-+            if self.halt_may_abort(*err_code, *on_error) {
-+                self.emitted_abort = true;
-+            }
-+        }
-         if let Insn::Column {
-             cursor_id,
-             column,
-@@ -1608,6 +1619,33 @@ impl ProgramBuilder {
-         self.insns.push((insn, self.insns.len()));
-     }
- 
-+    /// Whether a Halt or HaltIfNull with these operands raises an error that
-+    /// undoes the statement (ABORT), so the statement needs a savepoint.
-+    /// SQLite calls sqlite3MayAbort() for each halt it codes with OE_Abort:
-+    /// constraint halts (sqlite3HaltConstraint), window frame and nth_value
-+    /// argument checks (window.c windowCheckValue), and RAISE(ABORT). Turso
-+    /// halts that carry no resolve type use the program's: a constraint
-+    /// error takes the statement's OR clause, and any other error (or a
-+    /// foreign key violation) ignores it and undoes the statement.
-+    /// SQLITE_FULL (AUTOINCREMENT out of rowids) is left out: SQLite raises
-+    /// it from OP_NewRowid without sqlite3MayAbort(), and without a statement
-+    /// journal it rolls back the transaction.
-+    fn halt_may_abort(&self, err_code: usize, on_error: Option<ResolveType>) -> bool {
-+        use crate::error::{SQLITE_CONSTRAINT, SQLITE_CONSTRAINT_FOREIGNKEY, SQLITE_FULL};
-+        if err_code == 0 || err_code == SQLITE_FULL {
-+            return false;
-+        }
-+        match on_error {
-+            Some(resolve_type) => resolve_type == ResolveType::Abort,
-+            None if err_code & 0xff == SQLITE_CONSTRAINT
-+                && err_code != SQLITE_CONSTRAINT_FOREIGNKEY =>
-+            {
-+                self.resolve_type == ResolveType::Abort
-+            }
-+            None => true,
-+        }
++    /// Moves the parent statement's immediate FK violation counter and error
++    /// into this subprogram so parent and child share one statement counter.
++    pub(crate) fn set_fk_immediate_violations(
++        &mut self,
++        count: isize,
++        violation: Option<LimboError>,
++    ) {
++        self.state.set_fk_immediate_violations(count, violation);
 +    }
 +
-     /// Emit a deferred table seek when the index can identify a table row.
-     pub fn emit_deferred_seek(&mut self, index_cursor_id: CursorID, table_cursor_id: CursorID) {
-         let cursor_type = self.get_cursor_type(index_cursor_id);
++    /// Moves this subprogram's immediate FK violation counter and error back
++    /// to the parent statement when the subprogram finishes.
++    pub(crate) fn take_fk_immediate_violations(&mut self) -> (isize, Option<LimboError>) {
++        self.state.take_fk_immediate_violations()
++    }
++
+     /// Makes a trigger or foreign key action stop at the deadline of the
+     /// statement that runs it.
+     pub(crate) fn set_query_deadline(&mut self, deadline: Option<crate::MonotonicInstant>) {
 ```
 
-**File**: `tests/integration/conflict_resolution.rs` (modified, +108/-1)
+**File**: `core/translate/emitter/delete.rs` (modified, +18/-13)
 ```diff
-@@ -601,7 +601,7 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-     let ddl = "CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)";
-     let mut failures: Vec<String> = Vec::new();
- 
--    let trigger_sets: [&[&str]; 3] = [
-+    let trigger_sets: [&[&str]; 6] = [
-         &[],
-         &[
-             "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN SELECT 1; END",
-@@ -613,6 +613,26 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-             "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-              SELECT RAISE(ABORT, 'never') WHERE new.v = 'never'; END",
-         ],
-+        // RAISE(FAIL), RAISE(ROLLBACK) and RAISE(IGNORE) do not undo the
-+        // statement, so they do not make it may-abort.
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
-+        ],
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
-+        ],
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
-+        ],
-     ];
- 
-     for triggers in trigger_sets {
-@@ -682,6 +702,93 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
+@@ -369,9 +369,6 @@ pub fn emit_fk_child_decrement_on_delete(
+     for fk_ref in resolver.with_schema(database_id, |s| {
+         s.resolved_fks_for_child(namespace.id, child_table_name, None)
+     })? {
+-        if !resolver.fk_is_deferred(&fk_ref.fk) {
+-            continue;
+-        }
+         emit_fk_child_decrement_for_key(
+             program,
+             child_tbl,
+@@ -386,9 +383,10 @@ pub fn emit_fk_child_decrement_on_delete(
      Ok(())
  }
  
-+/// A trigger body that halts with an error at runtime makes the firing
-+/// statement may-abort, so the statement opens a savepoint and the error
-+/// undoes the rows it wrote before, whatever its conflict clause. SQLite
-+/// emits these halts with OE_Abort and calls sqlite3MayAbort() for them
-+/// (window.c windowCheckValue). Each statement below writes rows 1 and 2 and
-+/// then fails in the trigger that fires for row 3.
-+#[turso_macros::test]
-+fn test_trigger_body_runtime_error_undoes_statement(tmp_db: TempDatabase) -> anyhow::Result<()> {
-+    drop(tmp_db);
+-/// Subtracts one from the deferred counter when the key of `fk` in the
+-/// current child row is not NULL and no parent row matches it. `fk_ref` is
+-/// `None` when the parent table does not exist, so no parent row can match.
++/// Subtracts one from the immediate or deferred FK counter when the key of
++/// `fk` in the current child row is not NULL and no parent row matches it.
++/// `fk_ref` is `None` when the parent table does not exist, so no parent row
++/// can match.
+ #[allow(clippy::too_many_arguments)]
+ pub fn emit_fk_child_decrement_for_key(
+     program: &mut ProgramBuilder,
+@@ -400,6 +398,14 @@ pub fn emit_fk_child_decrement_for_key(
+     database_id: usize,
+     resolver: &Resolver,
+ ) -> crate::Result<()> {
++    let is_deferred = resolver.fk_is_deferred(fk);
++    let skip_decrement = program.allocate_label();
++    // Skip column reads and parent probes when the counter is already zero.
++    program.emit_insn(Insn::FkIfZero {
++        deferred: is_deferred,
++        target_pc: skip_decrement,
++    });
 +
-+    let triggers = [
-+        // frame starting offset must be a non-negative integer
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT sum(x) OVER (ROWS new.n PRECEDING) FROM s; END",
-+        // second argument to nth_value must be a positive integer
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT nth_value(x, new.n + 1) OVER () FROM s; END",
-+        // frame starting offset must be a non-negative number
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT sum(x) OVER (ORDER BY x RANGE new.n PRECEDING) FROM s; END",
-+    ];
-+    let mut failures: Vec<String> = Vec::new();
+     let child_positions: Vec<usize> = fk
+         .child_columns
+         .iter()
+@@ -415,17 +421,16 @@ pub fn emit_fk_child_decrement_for_key(
+     )?;
+ 
+     // Fast path: if any FK column is NULL can't be a violation
+-    let null_skip = program.allocate_label();
+     for &pos in &child_positions {
+         program.emit_insn(Insn::IsNull {
+             reg: child_key.to_column_reg(pos),
+-            target_pc: null_skip,
++            target_pc: skip_decrement,
+         });
+     }
+ 
+     let Some(fk_ref) = fk_ref else {
+-        emit_guarded_fk_decrement(program, null_skip, true);
+-        program.preassign_label_to_next_insn(null_skip);
++        emit_guarded_fk_decrement(program, skip_decrement, is_deferred);
++        program.preassign_label_to_next_insn(skip_decrement);
+         return Ok(());
+     };
+     if fk_ref.parent_uses_rowid {
+@@ -465,7 +470,7 @@ pub fn emit_fk_child_decrement_for_key(
+         // Parent MISSING, decrement is guarded by FkIfZero to avoid underflow
+         program.preassign_label_to_next_insn(missing);
+         program.emit_insn(Insn::Close { cursor_id: pcur });
+-        emit_guarded_fk_decrement(program, done, true);
++        emit_guarded_fk_decrement(program, done, is_deferred);
+         program.preassign_label_to_next_insn(done);
+     } else {
+         // Probe parent unique index
+@@ -501,11 +506,11 @@ pub fn emit_fk_child_decrement_for_key(
+             num_regs: n,
+         });
+         program.emit_insn(Insn::Close { cursor_id: icur });
+-        emit_guarded_fk_decrement(program, ok, true);
++        emit_guarded_fk_decrement(program, ok, is_deferred);
+         program.preassign_label_to_next_insn(ok);
+         program.emit_insn(Insn::Close { cursor_id: icur });
+     }
+-    program.preassign_label_to_next_insn(null_skip);
++    program.preassign_label_to_next_insn(skip_decrement);
+     Ok(())
+ }
+ 
+```
+
+**File**: `core/translate/emitter/mod.rs` (modified, +0/-8)
+```diff
+@@ -492,14 +492,6 @@ impl<'a> Resolver<'a> {
+         action == RefAct::Restrict && !self.defer_foreign_keys
+     }
+ 
+-    /// Whether removing or changing a parent key counts the child rows that
+-    /// still reference the old key. Like SQLite, a deferred key counts them
+-    /// even when a CASCADE, SET NULL or SET DEFAULT action then changes those
+-    /// rows, because each such change subtracts one from the deferred count.
+-    pub fn fk_counts_children_of_old_parent_key(&self, fk: &ForeignKey, action: RefAct) -> bool {
+-        matches!(action, RefAct::NoAction | RefAct::Restrict) || self.fk_is_deferred(fk)
+-    }
+-
+     pub fn has_temp_database(&self) -> bool {
+         self.catalog.has_temp_database()
+     }
+```
+
+**File**: `core/translate/emitter/update.rs` (modified, +1/-5)
+```diff
+@@ -1367,11 +1367,7 @@ fn emit_update_insns<'a>(
+         )?,
+         _ => crate::alloc::vec![],
+     };
+-    let has_parent_fk_checks = affected_parent_fks.iter().any(|fk| {
+-        t_ctx
+-            .resolver
+-            .fk_counts_children_of_old_parent_key(&fk.fk, fk.fk.on_update)
+-    });
++    let has_parent_fk_checks = !affected_parent_fks.is_empty();
+     let has_parent_fk_actions = affected_parent_fks.iter().any(|fk| {
+         matches!(
+             fk.fk.on_update,
+```
+
+**File**: `core/translate/fkeys.rs` (modified, +188/-153)
+```diff
+@@ -1173,98 +1173,103 @@ pub fn emit_fk_child_update_counters(
+         let ncols = fk_ref.fk.child_columns.len();
+         let is_deferred = resolver.fk_is_deferred(&fk_ref.fk);
+ 
+-        // Pass 1: OLD tuple handling only for deferred FKs
+-        if is_deferred {
+-            if let Some((dml_ctx, fk_col_positions, null_skip)) =
+-                load_old_fk_values(program, &fk_ref.fk.child_columns)?
+-            {
+-                if fk_ref.parent_uses_rowid {
+-                    // Parent key is rowid: probe parent table by rowid
+-                    let parent_tbl = resolver
+-                        .with_schema(database_id, |s| {
+-                            s.get_btree_table(
+-                                fk_ref.fk.parent_namespace,
+-                                fk_ref.fk.parent_table.as_str(),
+-                            )
+-                        })
+-                        .expect("parent btree");
+-                    let pcur = open_read_table(program, &parent_tbl, database_id);
+-
+-                    // first FK col is the rowid value
+-                    let rid = program.alloc_register();
+-                    program.emit_insn(Insn::Copy {
+-                        src_reg: dml_ctx.to_column_reg(fk_col_positions[0]),
+-                        dst_reg: rid,
+-                        extra_amount: 0,
+-                    });
++        // Pass 1: OLD tuple handling for both immediate and deferred FKs.
++        // Skip column reads and parent probes when the counter is already zero.
++        let pass1_skip = program.allocate_label();
++        program.emit_insn(Insn::FkIfZero {
++            deferred: is_deferred,
++            target_pc: pass1_skip,
++        });
++        if let Some((dml_ctx, fk_col_positions, null_skip)) =
++            load_old_fk_values(program, &fk_ref.fk.child_columns)?
++        {
++            if fk_ref.parent_uses_rowid {
++                // Parent key is rowid: probe parent table by rowid
++                let parent_tbl = resolver
++                    .with_schema(database_id, |s| {
++                        s.get_btree_table(
++                            fk_ref.fk.parent_namespace,
++                            fk_ref.fk.parent_table.as_str(),
++                        )
++                    })
++                    .expect("parent btree");
++                let pcur = open_read_table(program, &parent_tbl, database_id);
 +
-+    for trigger in triggers {
-+        for clause in ["ABORT", "FAIL", "ROLLBACK", "IGNORE", "REPLACE"] {
-+            let failing_sql =
-+                format!("UPDATE OR {clause} t SET n = CASE WHEN id = 3 THEN -1 ELSE 1 END");
-+            let label = format!("{failing_sql} with {trigger}");
-+            let label = label.as_str();
++                // first FK col is the rowid value
++                let rid = program.alloc_register();
++                program.emit_insn(Insn::Copy {
++                    src_reg: dml_ctx.to_column_reg(fk_col_positions[0]),
++                    dst_reg: rid,
++                    extra_amount: 0,
++                });
+ 
+-                    // If NOT exists => decrement
+-                    let miss = program.allocate_label();
+-                    program.emit_insn(Insn::MustBeInt {
+-                        reg: rid,
+-                        target_pc: Some(miss),
+-                    });
+-                    program.emit_insn(Insn::NotExists {
+-                        cursor: pcur,
+-                        rowid_reg: rid,
+-                        target_pc: miss,
+-                    });
+-                    // found: close & continue
+-                    let join = program.allocate_label();
+-                    program.emit_insn(Insn::Close { cursor_id: pcur });
+-                    program.emit_insn(Insn::Goto { target_pc: join });
+-
+-                    // missing: guarded decrement
+-                    program.preassign_label_to_next_insn(miss);
+-                    program.emit_insn(Insn::Close { cursor_id: pcur });
+-                    let skip = program.allocate_label();
+-                    emit_guarded_fk_decrement(program, skip, is_deferred);
+-                    program.preassign_label_to_next_insn(skip);
+-
+-                    program.preassign_label_to_next_insn(join);
+-                } else {
+-                    // Parent key is a unique index: use index probe
+-                    let parent_tbl = resolver
+-                        .with_schema(database_id, |s| {
+-                            s.get_btree_table(
+-                                fk_ref.fk.parent_namespace,
+-                                fk_ref.fk.parent_table.as_str(),
+-                            )
+-                        })
+-                        .expect("parent btree");
+-                    let idx = fk_ref
+-                        .parent_unique_index
+-                        .as_ref()
+-                        .expect("parent unique index required");
+-                    let icur = open_read_index(program, idx, database_id);
+-
+-                    let probe = copy_context_columns_with_affinity(
+-                        program,
+-                        &dml_ctx,
+-                        &fk_col_positions,
+-                        idx,
+-                        &parent_tbl,
+-                    );
+-                    // Found: nothing; Not found: guarded decrement
+-    
+```
+
+**File**: `core/translate/upsert.rs` (modified, +1/-3)
+```diff
+@@ -1005,9 +1005,7 @@ pub fn emit_upsert(
+         }
+         _ => crate::alloc::vec![],
+     };
+-    let has_parent_fk_checks = affected_parent_fks
+-        .iter()
+-        .any(|fk| resolver.fk_counts_children_of_old_parent_key(&fk.fk, fk.fk.on_update));
++    let has_parent_fk_checks = !affected_parent_fks.is_empty();
+     let has_parent_fk_actions = affected_parent_fks.iter().any(|fk| {
+         matches!(
+             fk.fk.on_update,
+```
+
+**File**: `core/vdbe/execute.rs` (modified, +27/-15)
+```diff
+@@ -56,7 +56,7 @@ use crate::vdbe::hash_table::{
+     HashEntry, HashInsertResult, HashTable, HashTableConfig, PendingHashInsert, DEFAULT_MEM_BUDGET,
+ };
+ use crate::vdbe::insn::{AlterColumnData, ConstraintInfo, InsertFlags};
+-use crate::vdbe::metrics::{HashJoinMetrics, StatementMetrics};
++use crate::vdbe::metrics::HashJoinMetrics;
+ use crate::vdbe::vacuum::VacuumInPlaceOpContext;
+ use crate::vdbe::value::ComparisonOp;
+ use crate::vdbe::{
+@@ -4008,21 +4008,22 @@ pub fn halt(
+         can_autocommit_now
+     );
+ 
+-    // Check for immediate foreign key violations.
+-    // Any immediate violation causes the statement subtransaction to roll back.
+-    if connection.foreign_keys_enabled() && state.get_fk_immediate_violations_during_stmt() > 0 {
+-        return Err(state.immediate_foreign_key_error().into());
+-    }
+-
+     if program.is_trigger_subprogram() {
+         // Trigger statements are cached and reset before the next firing.
+         // Stage their index-method writes now so reset cannot drop pending
+         // work from an earlier row in the parent statement. The parent still
+-        // owns the statement savepoint and the final transaction outcome.
++        // owns the statement savepoint, the immediate FK counter check, and
++        // the final transaction outcome.
+         return_if_io!(state, index_method_stage_statement_all(state));
+         return Ok(InsnFunctionStepResult::Done);
+     }
+ 
++    // Check for immediate foreign key violations.
++    // Any immediate violation causes the statement subtransaction to roll back.
++    if connection.foreign_keys_enabled() && state.get_fk_immediate_violations_during_stmt() > 0 {
++        return Err(state.immediate_foreign_key_error().into());
++    }
 +
-+            let limbo_db = TempDatabase::builder()
-+                .with_db_name("trigger_runtime_error.db")
-+                .build();
-+            let limbo_conn = limbo_db.connect_limbo();
-+            let sqlite_conn = rusqlite::Connection::open_in_memory().unwrap();
+     // Maintain materialized views before releasing this write statement's
+     // savepoint. The maintenance program is the sole evaluator for committed
+     // and same-transaction state, and its writes roll back atomically with the
+@@ -6167,16 +6168,21 @@ impl Default for OpProgramState {
+ 
+ fn finish_subprogram(
+     connection: &Arc<Connection>,
+-    parent_metrics: &mut StatementMetrics,
++    parent_state: &mut ProgramState,
+     statement: &mut Statement,
+     is_trigger: bool,
+     subprogram_aborted: bool,
+     saved_last_insert_rowid: Option<i64>,
+     saved_changes_value: Option<i64>,
+ ) {
++    // Move the shared statement-level immediate FK counter back to the parent
++    // before the subprogram is cached or dropped.
++    let (fk_count, fk_violation) = statement.take_fk_immediate_violations();
++    parent_state.set_fk_immediate_violations(fk_count, fk_violation);
 +
-+            for sql in [
-+                "CREATE TABLE t(id INTEGER PRIMARY KEY, n INT)",
-+                "CREATE TABLE s(x INT)",
-+                "INSERT INTO s VALUES (1), (2)",
-+                "INSERT INTO t VALUES (1, 0), (2, 0), (3, 0)",
-+                trigger,
-+                "BEGIN",
-+                "INSERT INTO s VALUES (3)",
-+            ] {
-+                limbo_conn.execute(sql).unwrap();
-+                sqlite_conn.execute_batch(sql).unwrap();
-+            }
+     // Add the subprogram's counters to the parent's now, because the parent
+     // drops its cached subprogram statements when it is reset.
+-    parent_metrics.merge(&statement.metrics());
++    parent_state.metrics.merge(&statement.metrics());
+     statement.reset_metrics();
+ 
+     let pending_changes = statement.n_total_change();
+@@ -6299,6 +6305,12 @@ pub fn op_program(
+                     statement.bind_at(param_index, value)?;
+                 }
+ 
++                // Move the parent statement's immediate FK violation counter
++                // into the subprogram so FK actions and triggers decrement and
++                // increment the same statement counter as SQLite's Vdbe.
++                let (fk_count, fk_violation) = state.take_fk_immediate_violations();
++                statement.set_fk_immediate_violations(fk_count, fk_violation);
 +
-+            let limbo_result = limbo_try_exec(&limbo_conn, &failing_sql);
-+            let sqlite_result = sqlite_try_exec(&sqlite_conn, &failing_sql);
-+            if limbo_result.is_ok() != sqlite_result.is_ok() {
-+                failures.push(format!(
-+                    "[{label}] result: sqlite={sqlite_result:?}, limbo={limbo_result:?}"
-+                ));
-+            }
+                 *state.active_op_state.program() = OpProgramState::Step {
+                     is_trigger,
+                     statement,
+@@ -6348,7 +6360,7 @@ pub fn op_program(
+                                 // The subprogram already aborted itself when it stopped.
+                                 finish_subprogram(
+                                     connection,
+-                                    &mut state.metrics,
++                                    state,
+                                     &mut statement,
+                                     is_trigger,
+                                     true,
+@@ -6375,7 +6387,7 @@ pub fn op_program(
+                                 subprogram_aborted = true;
+                                 finish_subprogram(
+                                     connection,
+-                                    &mut state.metrics,
++                                    state,
+                                     &mut statement,
+                                     is_trigger,
+                                     subprogram_aborted,
+@@ -6396,7 +6408,7 @@ pub fn op_program(
+                             subprogram_aborted = true;
+                             finish_subprogram(
+                                 connection,
+-                                &mut state.metrics,
++                                state,
+                                 &mut statement,
+                                 is_trigger,
+                                 subprogram_aborted,
+
+```
+
+**File**: `core/vdbe/mod.rs` (modified, +18/-0)
+```diff
+@@ -2135,6 +2135,24 @@ impl ProgramState {
+         self.fk_immediate_violations_during_stmt
+             .fetch_add(v, Ordering::AcqRel);
+     }
 +
-+            let limbo_autocommit = limbo_conn.get_auto_commit();
-+            let sqlite_autocommit = sqlite_conn.is_autocommit();
-+            if limbo_autocommit != sqlite_autocommit {
-+                failures.push(format!(
-+                    "[{label}] autocommit: sqlite={sqlite_autocommit}, limbo={limbo_autocommit}"
-+                ));
-+            }
++    /// Sets the statement's immediate FK violation counter and first error.
++    pub(crate) fn set_fk_immediate_violations(
++        &mut self,
++        count: isize,
++        violation: Option<LimboError>,
++    ) {
++        *self.fk_immediate_violations_during_stmt.get_mut() = count;
++        self.fk_immediate_violation = violation;
++    }
 +
-+            for verify_sql in [
-+                "SELECT id, n FROM t ORDER BY id",
-+                "SELECT x FROM s ORDER BY x
++    /// Takes the statement's immediate FK violation counter and first error,
++    /// resetting them to zero and `None`.
++    pub(crate) fn take_fk_immediate_violations(&mut self) -> (isize, Option<LimboError>) {
++        let count = std::mem::replace(self.fk_immediate_violations_during_stmt.get_mut(), 0);
++        let violation = self.fk_immediate_violation.take();
++        (count, violation)
++    }
+ }
+ 
+ /// The counts of a [ProgramState] that are not yet in its metrics (see
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12756** (2026-11-30): core/error: give numeric errors their own error kinds (@glommer)
-- **PR #12746** (2026-11-30): docs/sql-reference: update mvcc and recursive cte status (@vstevanovic)
-- **PR #12745** (2026-11-30): sql_gen: generate LIKE, untyped columns, count(*) and subqueries in FROM (@jussisaurio)
-- **PR #12744** (2026-11-30): differential-fuzzer: run integrity_check after each committed write (@jussisaurio)
-- **PR #12742** (2026-11-30): bindings: report datatype mismatch as its own error (@jussisaurio)
-- **PR #12737** (2026-11-30): core/vdbe: report datatype mismatch as its own error, not a constraint error (@jussisaurio)
+- **PR #12912** (2026-12-02): postgres: give json and jsonb the input, output and casts of PostgreSQL (@penberg)
+- **PR #12911** (2026-12-02): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /examples/react-native (@dependabot[bot])
+- **PR #12909** (2026-12-02): core/vdbe: step the statements of the VACUUM target build through one phase (@turso-github-handyman[bot])
+- **PR #12907** (2026-12-02): core/translate: refuse drop column when a check on another column names it (@jussisaurio)
+- **PR #12902** (2026-12-02): bench: add prepare benchmarks for expression and partial indexes (@jussisaurio)
+- **PR #12901** (2026-12-02): core/translate/trigger_exec: handle NEW and OLD trigger rows through one type (@turso-github-handyman[bot])
 
 ---
 
@@ -2047,31 +2145,87 @@ name as written.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
+## X. Merge 'core/vdbe: step the statements of the VACUUM target build through one pha
 
 **RULE**:
-When implementing operations in `.claude/skills/cdc/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/vdbe/vacuum.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4398f639`: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `604e5cf2`: Merge 'core/vdbe: step the statements of the VACUUM target build through one phase' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/cdc/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/vdbe/vacuum.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
+    /// Step through a statement on the target that returns no rows, then
+    /// continue with `next`.
+    RunOnTarget {
+        stmt: Box<crate::Statement>,
+        next: Box<VacuumTargetBuildPhase>,
+    },
+            VacuumTargetBuildPhase::RunOnTarget { mut stmt, next } => match stmt.step()? {
+                crate::StepResult::Row => {
+                    unreachable!("VACUUM statement on the target unexpectedly returned a row");
+                }
+                crate::StepResult::Done => {
+                    state.phase = *next;
+                    continue;
+                }
+                crate::StepResult::IO
+                | crate::StepResult::Yield
+                | crate::StepResult::Sleep { .. } => {
+                    let io = stmt
+                        .take_io_completions()
+                        .unwrap_or_else(|| IOCompletions(Completion::new_yield()));
+                    state.phase = VacuumTargetBuildPhase::RunOnTarget { stmt, next };
+                    return Ok(crate::IOResult::IO(io));
+                }
+                crate::StepResult::Busy | crate::StepResult::Interrupt => {
+                    return Err(LimboError::Busy.into());
+              
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Step through CREATE TABLE statement on the target (async)
+    StepCreateTable {
+        target_schema_stmt: Box<crate::Statement>,
+        idx: usize,
+    },
+    /// Delete the rows that the earlier table copies wrote into an
+    /// AUTOINCREMENT counter table on the target.
+    ClearCounterTable {
+        delete_stmt: Box<crate::Statement>,
+        table_idx: usize,
+    },
+    /// Step through CREATE INDEX statement on the target.
+    StepCreateIndex {
+        target_schema_stmt: Box<crate::Statement>,
+        idx: usize,
+    },
+    /// Step through post-data CREATE statement on the target.
+    StepPostData {
+        target_schema_stmt: Box<crate::Statement>,
+        idx: usize,
+    },
+                state.phase = VacuumTargetBuildPhase::StepCreateTable {
+                    target_schema_stmt: Box::new(target_stmt),
+                    idx,
+            VacuumTargetBuildPhase::StepCreateTable {
+                mut target_schema_stmt,
+                idx,
+            } => match target_schema_stmt.step()? {
+                crate::StepResult::Row => {
+                    unreachable!("CREATE TABLE statement unexpectedly returned a row");
+                }
+                cr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4398f639` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `604e5cf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

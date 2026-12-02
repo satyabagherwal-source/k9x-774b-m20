@@ -1375,8 +1375,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-1b",
     "license": "Open-Source",
-    "contentHash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
-    "lastHarvestedAt": "2026-11-30T23:34:36.536Z",
+    "contentHash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
+    "lastHarvestedAt": "2026-12-02T08:45:54.541Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b"
   },
   "ccfos-nightingale": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "afafa879",
+    "sourceVersion": "a922ec2b",
     "license": "MIT",
-    "contentHash": "dce4182e1d6a99ae400604c970c600a6f3bcf01a912d5dd1066d4696f8271294",
-    "lastHarvestedAt": "2026-12-01T13:03:35.919Z",
+    "contentHash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
+    "lastHarvestedAt": "2026-12-02T08:46:02.440Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "6a55b1cc",
+    "sourceVersion": "2a1fed50",
     "license": "NOASSERTION",
-    "contentHash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
-    "lastHarvestedAt": "2026-11-30T22:53:50.918Z",
+    "contentHash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
+    "lastHarvestedAt": "2026-12-02T08:45:50.380Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

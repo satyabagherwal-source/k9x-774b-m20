@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T07:45:20.965Z",
+    "lastChecked": "2026-12-02T08:45:59.090Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T07:45:20.965Z"
+    "lastVerified": "2026-12-02T08:45:59.090Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T08:35:47.201Z",
-    "lastVerified": "2026-12-02T08:35:47.201Z",
+    "lastChecked": "2026-12-02T08:46:05.902Z",
+    "lastVerified": "2026-12-02T08:46:05.902Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1110,14 +1110,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T13:03:34.466Z",
-    "lastVerified": "2026-12-01T13:03:34.466Z",
+    "lastChecked": "2026-12-02T08:46:01.121Z",
+    "lastVerified": "2026-12-02T08:46:01.121Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "dce4182e1d6a99ae400604c970c600a6f3bcf01a912d5dd1066d4696f8271294",
+    "contentHash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1518,8 +1518,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T03:53:01.903Z",
-    "lastVerified": "2026-12-02T03:53:01.903Z",
+    "lastChecked": "2026-12-02T08:45:54.133Z",
+    "lastVerified": "2026-12-02T08:45:54.133Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -1685,9 +1685,9 @@
   "moby-buildkit": {
     "name": "buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
-    "lastChecked": "2026-12-01T14:24:38.232Z",
+    "lastChecked": "2026-12-02T08:45:51.878Z",
     "revisionIdentifier": "ad25d4b2",
-    "lastVerified": "2026-12-01T14:24:38.232Z"
+    "lastVerified": "2026-12-02T08:45:51.878Z"
   },
   "cilium-cilium": {
     "name": "cilium",
@@ -7553,5 +7553,46 @@
     "lastChecked": "2026-12-02T08:33:31.761Z",
     "revisionIdentifier": "53f8709f",
     "lastVerified": "2026-12-02T08:33:31.761Z"
+  },
+  "zed-industries-zed": {
+    "name": "zed-industries/zed",
+    "officialUrl": "https://github.com/zed-industries/zed",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T08:45:48.970Z",
+    "lastVerified": "2026-12-02T08:45:48.970Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-1b": {
+    "name": "openbmb/MiniCPM-V-4.7-1B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T08:45:46.618Z",
+    "lastVerified": "2026-12-02T08:45:46.618Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mohamedrejeb-compose-rich-editor": {
+    "name": "compose-rich-editor",
+    "officialUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
+    "lastChecked": "2026-12-02T08:45:49.099Z",
+    "revisionIdentifier": "3254ff75",
+    "lastVerified": "2026-12-02T08:45:49.099Z"
   }
 }

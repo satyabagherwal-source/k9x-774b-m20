@@ -15305,3 +15305,6 @@
 | `CYCLE-20261202-CU7Q` | `2026-12-02T08:33:45.206Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11737` | Yes (`a7bd9070...`) |
 | `CYCLE-20261202-CUJW` | `2026-12-02T08:33:45.644Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`3e3266c1...`) |
 | `CYCLE-20261202-FDOP` | `2026-12-02T08:35:43.753Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11738` | Yes (`073daaaf...`) |
+| `CYCLE-20261202-SDRB` | `2026-12-02T08:45:50.375Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11739` | Yes (`68489a21...`) |
+| `CYCLE-20261202-SGYW` | `2026-12-02T08:45:54.536Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`b40f6938...`) |
+| `CYCLE-20261202-SN2B` | `2026-12-02T08:46:02.435Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11740` | Yes (`c60843b1...`) |

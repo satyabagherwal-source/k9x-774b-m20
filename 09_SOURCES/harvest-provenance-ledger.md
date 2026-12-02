@@ -15338,3 +15338,6 @@ Every entry in this ledger must capture:
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `68321132` | Multi-dimensional audit evidence | 2026-12-02T08:33:45.211Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-02T08:33:45.650Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `c9a10def` | Multi-dimensional audit evidence | 2026-12-02T08:35:43.758Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `2a1fed50` | Multi-dimensional audit evidence | 2026-12-02T08:45:50.380Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-02T08:45:54.541Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `a922ec2b` | Multi-dimensional audit evidence | 2026-12-02T08:46:02.440Z |
