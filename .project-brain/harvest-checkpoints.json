@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T23:18:27.455Z",
+  "last_updated": "2026-12-02T23:37:47.325Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
-      "verified_at": "2026-12-02T18:52:27.136Z",
+      "content_hash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
+      "verified_at": "2026-12-02T23:37:47.325Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T18:52:27.136Z"
+      "last_updated": "2026-12-02T23:37:47.325Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "cd1d1f6ecb88b0bd76f44a1302d21809101f4d7d559ceb7e0da677d15cf89c72",
-      "verified_at": "2026-12-02T04:15:33.477Z",
+      "content_hash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
+      "verified_at": "2026-12-02T23:37:45.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:15:33.478Z"
+      "last_updated": "2026-12-02T23:37:45.582Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",

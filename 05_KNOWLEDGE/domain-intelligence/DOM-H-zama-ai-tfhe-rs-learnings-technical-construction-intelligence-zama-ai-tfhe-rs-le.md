@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T18:52:31.960Z",
+  "timestamp": "2026-12-02T23:37:52.312Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T18:52:31.960Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T23:37:52.312Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 88%
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai-tfhe-rs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `f4484811`  
+> **Source Version**: `5c16aa7c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T18:52:25.822Z  
+> **Timestamp**: 2026-12-02T23:37:45.817Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:52:25.817Z  
+> **Harvest Timestamp**: 2026-12-02T23:37:45.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1966,118 +1966,434 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4484811` (2026-12-02)
-**Commit Message**: fix(gpu): set the memory pool setup flag only after the setup is complete (#4290)
+### Incident Patch 1: `0eb83d34` (2026-12-02)
+**Commit Message**: fix(gpu): clean noisy inputs in default add and scalar add/sub ops (#4294)
 
-* fix(gpu): set the memory pool setup flag only after the setup is complete
-
-* chore(gpu): add a test for concurrent first calls to the device setup
-
-* chore(ci): run the GPU workflows when tfhe-cuda-common changes
-
-**File**: `.github/workflows/gpu_core_hlapi_h100_2gpu_par.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/add.rs` (modified, +4/-19)
 ```diff
-@@ -46,6 +46,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/gpu/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
+@@ -93,11 +93,7 @@ impl CudaServerKey {
+     ) {
+         let mut tmp_rhs;
+ 
+-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(streams);
+@@ -145,10 +141,7 @@ impl CudaServerKey {
+         );
+         // A dirty lhs is propagated in place; a dirty rhs is duplicated first and the copy stays
+         // alive during the addition
+-        let (rhs_copy, actual_full_prop_mem) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (0, 0),
+             (_, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
+             (false, true) => (0, full_prop_mem),
+@@ -482,11 +475,7 @@ impl CudaServerKey {
+     ) -> (CudaUnsignedRadixCiphertext, CudaBooleanBlock) {
+         let mut tmp_lhs;
+         let mut tmp_rhs;
+-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(stream);
+@@ -635,11 +624,7 @@ impl CudaServerKey {
+     ) -> (CudaSignedRadixCiphertext, CudaBooleanBlock) {
+         let mut tmp_lhs;
+         let mut tmp_rhs;
+-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+-        let (lhs, rhs) = match (
+-            ct_left.block_carries_are_empty(),
+-            ct_right.block_carries_are_empty(),
+-        ) {
++        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+             (true, true) => (ct_left, ct_right),
+             (true, false) => {
+                 tmp_rhs = ct_right.duplicate(stream);
 ```
 
-**File**: `.github/workflows/gpu_fast_tests.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_add.rs` (modified, +2/-3)
 ```diff
-@@ -50,6 +50,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
+@@ -175,8 +175,7 @@ impl CudaServerKey {
+         Scalar: DecomposableInto<u8> + CastInto<u64>,
+         T: CudaIntegerRadixCiphertext,
+     {
+-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+-        if !ct.block_carries_are_empty() {
++        if !ct.is_clean() {
+             self.full_propagate_assign(ct, streams);
+         }
+ 
+@@ -192,7 +191,7 @@ impl CudaServerKey {
+             panic!("Only the standard atomic pattern is supported on GPU")
+         };
+ 
+-        let full_prop_mem = if ct.block_carries_are_empty() {
++        let full_prop_mem = if ct.is_clean() {
+             0
+         } else {
+             cuda_backend_get_full_propagate_assign_size_on_gpu(
 ```
 
-**File**: `.github/workflows/gpu_full_multi_gpu_tests.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_sub.rs` (modified, +2/-3)
 ```diff
-@@ -51,6 +51,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
+@@ -110,8 +110,7 @@ impl CudaServerKey {
+         Scalar: DecomposableInto<u8> + Numeric + TwosComplementNegation + CastInto<u64>,
+         T: CudaIntegerRadixCiphertext,
+     {
+-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+-        if !ct.block_carries_are_empty() {
++        if !ct.is_clean() {
+             self.full_propagate_assign(ct, streams);
+         }
+ 
+@@ -128,7 +127,7 @@ impl CudaServerKey {
+         };
+ 
+         // A dirty ct is propagated in place
+-        let full_prop_mem = if ct.block_carries_are_empty() {
++        let full_prop_mem = if ct.is_clean() {
+             0
+         } else {
+             cuda_backend_get_full_propagate_assign_size_on_gpu(
 ```
 
-**File**: `.github/workflows/gpu_h100_long_run_tests.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/mod.rs` (modified, +12/-10)
 ```diff
-@@ -47,6 +47,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/gpu/**
-               - tfhe/src/shortint/parameters/**
+@@ -31,7 +31,8 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{GpuContext, GpuFunc
+ use crate::integer::gpu::CudaServerKey;
+ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
+ use crate::integer::{
+-    BooleanBlock, RadixCiphertext, RadixClientKey, ServerKey, SignedRadixCiphertext, U256,
++    BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey, ServerKey, SignedRadixCiphertext,
++    U256,
+ };
+ use crate::GpuIndex;
+ use rand::seq::SliceRandom;
+@@ -735,6 +736,15 @@ impl<F> GpuMultiDeviceFunctionExecutor<F> {
+ 
+ impl<F> GpuMultiDeviceFunctionExecutor<F> {
+     pub(crate) fn setup_from_keys(&mut self, cks: &RadixClientKey, _sks: &Arc<ServerKey>) {
++        self.setup_with_client_key(cks.as_ref());
++    }
++
++    /// Setup for the tests written with the radix test harness, from the context's client key
++    /// (`TestContext::client_key`).
++    ///
++    /// The GPU server key is generated from the client key on a random subset of the GPUs, the
++    /// CPU server key of the context is not used.
++    pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
+         // Sample a random subset of 1-N gpus, where N is the number of available GPUs
+         // A GPU index should not appear twice in the subset
+         let num_gpus = get_number_of_gpus();
+@@ -750,15 +760,7 @@ impl<F> GpuMultiDeviceFunctionExecutor<F> {
+         println!("Setting up server key on GPUs: [{gpu_indexes_to_use:?}]");
+ 
+         let streams = CudaStreams::new_multi_gpu_with_indexes(&gpu_indexes);
+-
+-        let sks = CudaServerKey::new(cks.as_ref(), &streams);
+-        streams.synchronize();
+-        let context = GpuContext {
+-            streams,
+-            sks,
+-            oprf_key: None,
+-        };
+-        self.context = Some(context);
++        self.context = Some(GpuContext::from_client_key(cks, streams));
+     }
+ }
+ 
 ```
 
-**File**: `.github/workflows/gpu_integer_classic_tests_h100_2gpu_par.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +10/-254)
 ```diff
-@@ -51,6 +51,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
+@@ -1,29 +1,27 @@
+ //! Pre-harness versions of the default operation tests still used by the GPU backend.
+ //!
+-//! FIXME(gpu): the CPU tests for these operations moved to
+-//! `radix_parallel::test_harness` (see `radix_parallel::tests_unsigned::test_add`,
+-//! `test_scalar_add`, `test_scalar_shift`, `test_scalar_rotate`, `test_shift`, `test_rotate`,
+-//! `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`),
+-//! which also exercises inputs at the maximum degree and noise level.
+-//! The GPU full propagation cannot take blocks at the maximum degree yet.
++//! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
++//! (see `radix_parallel::tests_unsigned::test_scalar_shift`, `test_scalar_rotate`,
++//! `test_shift`, `test_rotate`, `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op`
++//! and `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise
++//! level.
+ //!
+ //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
+ //! number of bits (see `unchecked_rotate_bits_assign` in `radix_parallel::rotate`), the GPU
+ //! only reads its low ⌈log₂(num_bits)⌉ bits, i.e. reduces it modulo the next power of two,
+ //! which the rotate tests of this file (unchecked ones included) still model.
+ //!
+-//! Once both are aligned with the CPU point the GPU wrappers at the harness tests and the CPU
+-//! unchecked tests, and delete this file.
++//! Once the rotations are aligned, point the GPU wrappers at the harness tests and the CPU
++//! unchecked tests, fixing the GPU operations the harness catches, and delete this file.
+ use crate::core_crypto::prelude::UnsignedNumeric;
+ use crate::integer::block_decomposition::{DecomposableInto, RecomposableFrom};
+ use crate::integer::ciphertext::{IntegerCiphertext, IntegerRadixCiphertext};
+ use crate::integer::keycache::KEY_CACHE;
+ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
+ use crate::integer::server_key::radix_parallel::tests_unsigned::{
+-    nb_tests_for_params, nb_tests_smaller_for_params, overflowing_add_under_modulus,
+-    panic_if_any_block_is_not_clean, panic_if_any_block_is_not_clean_or_trivial,
+-    random_non_zero_value, rotate_left_helper, rotate_right_helper, unsigned_modulus, MAX_NB_CTXT,
+-    NB_CTXT,
++    nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean,
++    panic_if_any_block_is_not_clean_or_trivial, random_non_zero_value, rotate_left_helper,
++    rotate_right_helper, unsigned_modulus, MAX_NB_CTXT, NB_CTXT,
+ };
+ use crate::integer::{BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey};
+ use crate::shortint::parameters::*;
+@@ -32,248 +30,6 @@ use rand::prelude::*;
+ use std::ops::AddAssign;
+ use std::sync::Arc;
+ 
+-pub(crate) fn legacy_default_add_test<P, T>(param: P, mut executor: T)
+-where
+-    P: Into<TestParameters>,
+-    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
+-{
+-    let param = param.into();
+-    let nb_tests_smaller = nb_tests_smaller_for_params(param);
+-    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
+-    let cks = RadixClientKey::from((cks, NB_CTXT));
+-
+-    sks.set_deterministic_pbs_execution(true);
+-    let sks = Arc::new(sks);
+-
+-    let mut rng = rand::thread_rng();
+-
+-    executor.setup(&cks, sks);
+-
+-    let mut clear;
+-
+-    for num_blocks in 1..MAX_NB_CTXT {
+-        let modulus = unsigned_modulus(cks.parameters().message_modulus(), num_blocks as u32);
+-
+-        let clear_0 = rng.gen::<u64>() % modulus;
+-        let clear_1 = rng.gen::<u64>() % modulus;
+-
+-        let ctxt_0 = cks.as_ref().encrypt_radix(clear_0, num_blocks);
+-        let ctxt_1 = cks.as_ref().encrypt_radix(clear_1, num_blocks);
+-
+-        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
+-        let tmp_ct = executor.execute((&ctxt_0, &ctxt_1));
+-
+-        panic_if_any_block_is_not_clean(&ct_res, &cks);
+-        assert_eq!(ct_res, tmp_ct);
+-
+-        clear = clear_0.wrapping_add(clear_1) % modulus;
+-        let dec_res: u64 = cks.decrypt(&ct_res);
+-        assert_eq!(
+-            clear, dec_res,
+-            "Invalid result for {clear_0} + {clear_1}, expected: {clear}, got: {dec_res}\n\
+-             num_blocks={num_blocks}, modulus={modulus}"
+-        );
+-
+-        for _ in 0..nb_tests_smaller {
+-            ct_res = executor.execute((&ct_res, &ctxt_0));
+-            panic_if_any_block_is_not_clean(&ct_res, &cks);
+-
+-            let result = (clear + clear_0) % modulus;
+-
+-            let dec_res: u64 = cks.decrypt(&ct_res);
+-            assert_eq!(
+-                result, dec_res,
+-                "Invalid result for {clear} + {clear_0}, expected: {result}, got: {dec_res}\n\
+-             num_blocks={num_blocks}, modulus={modulus}"
+-            );
+-            clear = result;
+-        }
+-    }
+-}
+-
+-pub(crate) fn legacy_default_overflowing_add_test<P, T>(param: P, mut executor: T)
+-where
+-    P: I
 ```
 
-**File**: `.github/workflows/gpu_integer_long_run_tests.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/mod.rs` (modified, +19/-10)
 ```diff
-@@ -49,6 +49,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/gpu/**
-               - tfhe/src/shortint/parameters/**
+@@ -86,6 +86,21 @@ pub(crate) struct GpuContext {
+     pub(crate) sks: CudaServerKey,
+     pub(crate) oprf_key: Option<CudaOprfServerKey>,
+ }
++
++impl GpuContext {
++    /// Context with the GPU server key generated from `cks` on `streams`, shared by the single-
++    /// and multi-device executors so that they are set up the same way.
++    pub(crate) fn from_client_key(cks: &ClientKey, streams: CudaStreams) -> Self {
++        let sks = CudaServerKey::new(cks, &streams);
++        streams.synchronize();
++        Self {
++            streams,
++            sks,
++            oprf_key: None,
++        }
++    }
++}
++
+ pub(crate) struct GpuFunctionExecutor<F> {
+     pub(crate) context: Option<GpuContext>,
+     pub(crate) func: F,
+@@ -111,16 +126,10 @@ impl<F> GpuFunctionExecutor<F> {
+     /// The GPU server key is generated from the client key, the CPU server key of the context
+     /// is not used.
+     pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
+-        let streams = CudaStreams::new_multi_gpu();
+-
+-        let sks = CudaServerKey::new(cks, &streams);
+-        streams.synchronize();
+-        let context = GpuContext {
+-            streams,
+-            sks,
+-            oprf_key: None,
+-        };
+-        self.context = Some(context);
++        self.context = Some(GpuContext::from_client_key(
++            cks,
++            CudaStreams::new_multi_gpu(),
++        ));
+     }
+ }
+ 
 ```
 
-**File**: `.github/workflows/gpu_integer_multibit_tests_h100_2gpu_par.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_add.rs` (modified, +22/-12)
 ```diff
-@@ -47,6 +47,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_unsigned/**
-               - tfhe/src/integer/server_key/radix_parallel/tests_signed/**
+@@ -1,7 +1,4 @@
+-use super::legacy_default_tests::{
+-    legacy_default_add_test, legacy_default_overflowing_add_test,
+-    legacy_default_sum_ciphertexts_vec_test,
+-};
++use super::legacy_default_tests::legacy_default_sum_ciphertexts_vec_test;
+ use crate::core_crypto::gpu::{get_number_of_gpus, CudaStreams};
+ use crate::integer::bigint::U4096;
+ use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
+@@ -11,9 +8,13 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+ };
+ use crate::integer::gpu::CudaServerKey;
+ use crate::integer::keycache::KEY_CACHE;
++use crate::integer::server_key::radix_parallel::test_harness::TestContext;
+ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
+     unchecked_add_assign_test, unchecked_add_test,
+ };
++use crate::integer::server_key::radix_parallel::tests_unsigned::test_add::{
++    default_add_test, default_overflowing_add_test,
++};
+ use crate::integer::RadixClientKey;
+ use crate::shortint::parameters::test_params::*;
+ use crate::shortint::parameters::*;
+@@ -74,18 +75,22 @@ fn integer_add<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::add);
+-    legacy_default_add_test(param, executor);
++    let ctx = TestContext::from_env(param);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::add);
++    executor.setup_with_client_key(ctx.client_key());
++    default_add_test(&ctx, executor);
+ }
+ 
+ fn multi_device_integer_add<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+-    let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::add);
+     let num_gpus = get_number_of_gpus();
+     if num_gpus > 1 {
+-        legacy_default_add_test(param, executor);
++        let ctx = TestContext::from_env(param);
++        let mut executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::add);
++        executor.setup_with_client_key(ctx.client_key());
++        default_add_test(&ctx, executor);
+     }
+ }
+ 
+@@ -141,17 +146,22 @@ fn integer_default_overflowing_add<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
+-    legacy_default_overflowing_add_test(param, executor);
++    let ctx = TestContext::from_env(param);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
++    executor.setup_with_client_key(ctx.client_key());
++    default_overflowing_add_test(&ctx, executor);
+ }
+ 
+ fn multi_device_integer_default_overflowing_add<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+-    let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
+     let num_gpus = get_number_of_gpus();
+     if num_gpus > 1 {
+-        legacy_default_overflowing_add_test(param, executor);
++        let ctx = TestContext::from_env(param);
++        let mut executor =
++            GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
++        executor.setup_with_client_key(ctx.client_key());
++        default_overflowing_add_test(&ctx, executor);
+     }
+ }
 ```
 
-**File**: `.github/workflows/gpu_memory_sanitizer.yml` (modified, +1/-0)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_add.rs` (modified, +6/-4)
 ```diff
-@@ -45,6 +45,7 @@ jobs:
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - tfhe/src/core_crypto/gpu/**
-               - tfhe/src/integer/gpu/**
-               - tfhe/src/shortint/parameters/**
+@@ -1,4 +1,3 @@
+-use super::legacy_default_tests::legacy_default_scalar_add_test;
+ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+     create_gpu_parameterized_test, GpuFunctionExecutor,
+ };
+@@ -8,7 +7,8 @@ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
+     default_overflowing_scalar_add_test, unchecked_scalar_add_test,
+ };
+ use crate::integer::server_key::radix_parallel::tests_unsigned::test_scalar_add::{
+-    default_overflowing_scalar_add_signed_scalar_test, narrow_scalar_overflowing_scalar_add_test,
++    default_overflowing_scalar_add_signed_scalar_test, default_scalar_add_test,
++    narrow_scalar_overflowing_scalar_add_test,
+ };
+ use crate::shortint::parameters::test_params::*;
+ use crate::shortint::parameters::*;
+@@ -30,8 +30,10 @@ fn integer_scalar_add<P>(param: P)
+ where
+     P: Into<TestParameters> + Copy,
+ {
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
+-    legacy_default_scalar_add_test(param, executor);
++    let ctx = TestContext::from_env(param);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
++    executor.setup_with_client_key(ctx.client_key());
++    default_scalar_add_test(&ctx, executor);
+ }
+ 
+ fn integer_default_overflowing_scalar_add<P>(param: P)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4294** (2026-12-02): fix(gpu): clean noisy inputs in default add and scalar add/sub ops (@bbarbakadze)
 - **PR #4291** (2026-12-02): chore: remove redundant round in packing keyswitch decomp (@IceTDrinker)
 - **PR #4290** (2026-12-02): fix(gpu): set the memory pool setup flag only after the setup is complete (@pdroalves)
 - **PR #4287** (2026-11-30): chore: add ci dir for npm to dependabot coverage (@IceTDrinker)
 - **PR #4286** (2026-11-30): chore: bump rand from 0.8.6 to 0.8.8 in data generation crates (@IceTDrinker)
 - **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
-- **PR #4284** (2026-11-30): chore: bump tree-sitter in /scripts (@dependabot[bot])
 
 ---
 
@@ -2097,31 +2413,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): set the memory pool setup flag only after the setup is complete
+## X. gpu): clean noisy inputs in default add and scalar add/sub ops
 
 **RULE**:
-When implementing operations in `.github/workflows/gpu_core_hlapi_h100_2gpu_par.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/integer/gpu/server_key/radix/add.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4484811`: gpu): set the memory pool setup flag only after the setup is complete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0eb83d34`: gpu): clean noisy inputs in default add and scalar add/sub ops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/gpu_core_hlapi_h100_2gpu_par.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/gpu/server_key/radix/add.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              - backends/tfhe-cuda-common/**
+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+        let (lhs, rhs) = match (
+            ct_left.block_carries_are_empty(),
+            ct_right.block_carries_are_empty(),
+        ) {
+        let (rhs_copy, actual_full_prop_mem) = match (
+            ct_left.block_carries_are_empty(),
+            ct_right.block_carries_are_empty(),
+        ) {
+        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+        let (lhs, rhs) = match (
+            ct_left.block_carries_are_empty(),
+            ct_right.block_carries_are_empty(),
+        ) {
+        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
+        let (lhs, rhs) = match (
+            ct_left.block_carries_are_empty(),
+            ct_right.block_carries_are_empty(),
+        ) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4484811` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0eb83d34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

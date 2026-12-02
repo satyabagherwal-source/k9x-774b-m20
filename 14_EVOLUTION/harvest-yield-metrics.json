@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:18:27.451Z",
-  "total_cycles_completed": 14672,
-  "total_learnings_persisted": 14672,
-  "total_rules_promoted": 12852,
+  "last_updated": "2026-12-02T23:37:47.322Z",
+  "total_cycles_completed": 14674,
+  "total_learnings_persisted": 14674,
+  "total_rules_promoted": 12854,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:15:17.866Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:24:32.755Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:24:34.780Z",
       "repository": "zenbu-labs/terminal-browser",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T23:18:27.451Z",
       "repository": "envoyproxy/envoy",
       "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T23:37:45.580Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T23:37:47.322Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T04:15:38.118Z",
+  "timestamp": "2026-12-02T23:37:51.190Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T04:15:38.118Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T23:37:51.190Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `f211ea68`  
+> **Source Version**: `f4f7b0b9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T04:15:32.085Z  
+> **Timestamp**: 2026-12-02T23:37:44.180Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:15:32.079Z  
+> **Harvest Timestamp**: 2026-12-02T23:37:44.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68088 stars
+- **Stars / Engagement**: 68119 stars
 
 ---
 
@@ -1807,11 +1807,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20665** (2026-12-01): **docs: fix broken staleness links and heading grammar in querying/api.md**
-  *Symptoms*: ### Changes  - Fix two broken `[lookback period](#staleness)` links in `docs/querying/api.md` (under Instant queries and Range queries) to point to `basics.md#staleness`, where the `### Staleness` section is defined. - Fix grammar in the AST endpoint heading (`Parsing a PromQL expressions into a abstract syntax tree` → `Parsing a PromQL expression into an abstract syntax tree`).  #### Release notes for end users ```release-notes NONE ```
+- **Issue #20673** (2026-12-02): **web/api/v1, storage: add a cursor for search pagination by score**
+  *Symptoms*: This PR follows #20555. That PR added a cursor for alphabetical order, and this PR adds the cursor for `sort_by=score`.  When `has_more` is `true` on a `sort_by=score` page, the success trailer now has a `next_cursor`. The client sends it back as the only parameter, as for alphabetical order. The `--enable-feature=search-api` flag enables these endpoints:  - `/api/v1/search/metric_names` - `/api/v1/search/label_names` - `/api/v1/search/label_values`  With `sort_by=score`, results sort by score, highest first, and then by value. Thus the cursor resumes after the score and the value of the last result.  #### Cursor  - The cursor stays at version 1. It adds `sort_by`, which is absent for alphabetical order, and `score_after`. A cursor from before this PR has no `sort_by`, so it still decodes as an alphabetical cursor. - `encoding/json` writes the shortest text that parses back to the same `float64`. Thus `score_after` keeps every bit of the score. A test checks this for 7 scores. - The decoder rejects `score_after` without `sort_by=score` and `sort_by=score` without `score_after`. It also rejects `sort_dir` with `sort_by=score`, and a `score_after` outside [0, 1]. JSON has no NaN, so the JSON decoder already rejects it. - The rules from #20555 do not change. These are the 16384-byte limit, the rejection of unknown keys, and the validation of each field as for a fresh request.  #### Storage  - `SearchHints.ScoreAfter` is the score of the resume point for `OrderByScoreDesc`. The r
 
-- **Issue #20660** (2026-12-01): **chore: bug-scrub-triage dry run report**
-  *Symptoms*: Example results from running the `bug-scrub-triage` skill proposed in #20192. This PR is stacked on that branch and only adds one report file. It is a draft to show the results and is not meant to be merged as is.  The skill's script was run with its documented defaults (`--type all --limit 30 --order oldest-updated`). Then every one of the 60 queued items (30 PRs, 30 issues) was reviewed by hand against the SKILL.md decision matrix: the full thread, timeline, diff, real CI and merge state, and current `main`. Nothing was posted, closed, labelled or assigned on GitHub.  Report: `.agents/skills/bug-scrub-triage/examples/dry-run-2026-12-01.md`  Summary:  | | Items | Close | Comment / ping | Script action matched review | |---|---:|---:|---:|---:| | Pull requests | 30 | 14 | 16 | 15 / 30 | | Issues | 30 | 15 | 15 | 5 / 30 |  Main problems found in the script's pre-classification (details and examples in the report):  - The close-as-abandoned rule fires on any earlier scrub comment, without checking who was asked or what. It would close PRs that are waiting on a maintainer or an upstream proposal. - It never checks for merged or open PRs, or current `main` code, that already supersede an item. - `ci_state` defaults to `PENDING_APPROVAL` when no checks ran, which produces "please fix the failing CI" drafts. The bulk query returns `mergeable: UNKNOWN`, hiding conflicts on about two thirds of the PRs. - Any cross-reference counts as a linked fix PR (the skill PR itself was counted f
+- **Issue #20670** (2026-12-02): **ci: fix govulncheck-action version comment**
+  *Symptoms*: The govulncheck-action pin had the comment "# master". The master branch of golang/govulncheck-action moved to d7259e386792, so zizmor reports ref-version-mismatch and the zizmor check fails on every PR.  Tag v1.1.0 points to the pinned SHA 032d45514ae3. Use it as the comment. The SHA does not change.  #### Which issue(s) does the PR fix:  CI  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes NONE ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,311 +1828,37 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f4e3dff` (2026-12-01)
-**Commit Message**: Merge pull request #20620 from zenador/annotations-render
+### Incident Patch 1: `73ff1164` (2026-12-02)
+**Commit Message**: ci: fix govulncheck-action version comment
 
-util/annotations: render annotations with a Render method instead of changing them with SetQuery
+The govulncheck-action pin had the comment "# master". The master
+branch of golang/govulncheck-action moved to d7259e386792, so zizmor
+reports ref-version-mismatch and the zizmor check fails on every PR.
 
-**File**: `promql/promqltest/test.go` (modified, +2/-2)
+Tag v1.1.0 points to the pinned SHA 032d45514ae3. Use it as the
+comment. The SHA does not change.
+
+Signed-off-by: Andrew Hall <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/govulncheck.yml` (modified, +1/-1)
 ```diff
-@@ -1248,10 +1248,10 @@ func (ev *evalCmd) checkAnnotations(expr string, annos annotations.Annotations)
- 		return err
- 	}
- 	if ev.expectedCmds[NoWarn] != nil && len(warnings) > 0 {
--		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
-+		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, warnings)
- 	}
- 	if ev.expectedCmds[NoInfo] != nil && len(infos) > 0 {
--		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
-+		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, infos)
- 	}
- 	return nil
- }
-```
-
-**File**: `util/annotations/annotations.go` (modified, +41/-33)
-```diff
-@@ -93,19 +93,20 @@ func (a Annotations) AsStrings(query string, maxWarnings, maxInfos int) (warning
- 	warnSkipped := 0
- 	infoSkipped := 0
- 	for _, err := range a {
-+		s := err.Error()
- 		if anErr, ok := errors.AsType[annoError](err); ok {
--			anErr.SetQuery(query)
-+			s = anErr.Render(query)
- 		}
- 		switch {
- 		case errors.Is(err, PromQLInfo):
- 			if maxInfos == 0 || len(infos) < maxInfos {
--				infos = append(infos, err.Error())
-+				infos = append(infos, s)
- 			} else {
- 				infoSkipped++
- 			}
- 		default:
- 			if maxWarnings == 0 || len(warnings) < maxWarnings {
--				warnings = append(warnings, err.Error())
-+				warnings = append(warnings, s)
- 			} else {
- 				warnSkipped++
- 			}
-@@ -176,10 +177,14 @@ type annoError interface {
- 	error
- 	// Necessary so we can use errors.Is() to disambiguate between warning and info.
- 	Unwrap() error
--	// Necessary when we want to show position info. Also, this is only called at the end when we call
--	// AsStrings(), so before that we deduplicate based on the raw error string when query is empty,
--	// and the full error string with details will only be shown in the end when query is set.
--	SetQuery(string)
-+	// Render returns the annotation as it is shown to the user: the message, any details
-+	// accumulated by merging, and the position of the expression that caused it. The query
-+	// is needed to turn the position into a line and column. Error() stays the raw message,
-+	// so that annotations are deduplicated and merged on a key that does not change.
-+	// Without a query, Render returns only the raw message, so that callers that render
-+	// annotations before all of them are merged, for example to send them on as strings,
-+	// give the same string for each copy of an annotation.
-+	Render(query string) string
- 	// We can define custom merge functions to merge individual annotations of the same type if they have
- 	// the same raw error string.
- 	Merge(error) error
-@@ -188,22 +193,18 @@ type annoError interface {
- type annoErr struct {
- 	PositionRange posrange.PositionRange
- 	Err           error
--	Query         string
- }
- 
- func (e *annoErr) Error() string {
--	if e.Query == "" {
--		return e.Err.Error()
--	}
--	return fmt.Sprintf("%s (%s)", e.Err, e.PositionRange.StartPosInput(e.Query, 0))
-+	return e.Err.Error()
- }
- 
--func (e *annoErr) Unwrap() error {
--	return e.Err
-+func (e *annoErr) Render(query string) string {
-+	return e.Err.Error() + renderPosition(e.PositionRange, query)
- }
- 
--func (e *annoErr) SetQuery(query string) {
--	e.Query = query
-+func (e *annoErr) Unwrap() error {
-+	return e.Err
- }
- 
- // We do not merge generic annotations, instead we just ignore the provided error
-@@ -212,6 +213,15 @@ func (e *annoErr) Merge(_ error) error {
- 	return e
- }
- 
-+// renderPosition returns the " (line:col)" suffix for an annotation, or an empty
-+// string when there is no query to compute it from.
-+func renderPosition(pos posrange.PositionRange, query string) string {
-+	if query == "" {
-+		return ""
-+	}
-+	return fmt.Sprintf(" (%s)", pos.StartPosInput(query, 0))
-+}
-+
- func maybeAddMetricName(anno error, metricName string) error {
- 	if metricName == "" {
- 		return anno
-@@ -323,29 +333,28 @@ func NewPossibleNonCounterLabelInfo(metricName, typeLabel string, pos posrange.P
- type histogramQuantileForcedMonotonicityErr struct {
- 	PositionRange                 posrange.PositionRange
- 	Err                           error
--	Query                         string
- 	minTs, maxTs                  int64
- 	minBucket, maxBucket, maxDiff float64
- 	count                         int
- }
- 
- func (e *histogramQuantileForcedMonotonicityErr) Error() string {
--	if e.Query == "" {
-+	return e.Err.Error()
-+}
-+
-+func (e *histogramQuantileForcedMonotonicityErr) Render(query string) string {
-+	if query == "" {
- 		return e.Err.Error()
- 	}
- 	startTime := time.Unix(e.minTs/1000, 0).UTC().Format(time.RFC3339)
- 	endTime := time.Unix(e.maxTs/1000, 0).UTC().Format(time.RFC3339)
--	return fmt.Sprintf("%s, from buckets %g to %g, with a max diff of %.2g, over %d samples from %s to %s (%s)", e.Err, e.minBucket, e.maxBucket, e.maxDiff, e.count+1, startTime, endTime, e.PositionRange.StartPosInput(e.Query, 0))
-+	return fmt.Sprintf("%s, from buckets %g to %g, with a max diff of %.2g, over %d samples from %s to %s", e.Err, e.minBucket, e.maxBucket, e.maxDiff, e.count+1, startTime, endTime) + renderPosition(e.PositionRange, query)
- }
- 
- func (e *histogramQuantileForcedMonotonicityErr) Unwrap() error {
- 	return e.Err
- }
- 
--func (e *histogramQuantileForcedMonotonicityErr) SetQuery(query string) {
--	e.Query = query
--}
--
- func (e *histogramQuantileForcedMonotonicityErr) Merge(other error) error {
- 	o := &histogramQuantileForcedMonotonicityErr{}
- 	ok := errors.As(other, &o)
-@@ -492,30 +501,29 @@ func NewMismatchedCustomBucketsHistogramsInfo(pos posrange.PositionRange, operat
- type startTimeOverlapErr struct {
- 	PositionRange posrange.PositionRange
- 	Err           error
--	Query         string
- 	metricName    string
- 	count         int
- }
-```
-
-**File**: `util/annotations/annotations_test.go` (modified, +28/-7)
-```diff
-@@ -55,32 +55,53 @@ func TestAnnotations_AsStrings(t *testing.T) {
- 		"PromQL info: ignored histogram in sum aggregation (1:4)",
- 		`PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name "series_1", from buckets 2.5 to 100, with a max diff of 10, over 3 samples from 2023-12-25T00:00:00Z to 2024-12-25T00:00:00Z (1:4)`,
- 	})
-+
-+	// Rendering doesn't change the annotations, so an annotation that is added after AsStrings
-+	// still merges with the earlier ones.
-+	annos.Add(NewHistogramQuantileForcedMonotonicityInfo("series_1", pos, 1733011200000, 2.5, 75, 7.5))
-+	_, infos = annos.AsStrings("lorem ipsum dolor sit amet", 0, 0)
-+	require.ElementsMatch(t, infos, []string{
-+		"PromQL info: ignored histogram in sum aggregation (1:4)",
-+		`PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name "series_1", from buckets 2.5 to 100, with a max diff of 10, over 4 samples from 2023-12-25T00:00:00Z to 2024-12-25T00:00:00Z (1:4)`,
-+	})
-+
-+	// Without a query, annotations are rendered as their raw messages, without details or positions.
-+	warnings, infos = annos.AsStrings("", 0, 0)
-+	require.ElementsMatch(t, warnings, []string{
-+		"this is a non-annotation error",
-+		"PromQL warning: ratio value should be between -1 and 1, got 1.1, capping to 100",
-+		"PromQL warning: ratio value should be between -1 and 1, got 1.2, capping to 123",
-+		"PromQL warning: custom value set to 1.5",
-+	})
-+	require.ElementsMatch(t, infos, []string{
-+		"PromQL info: ignored histogram in sum aggregation",
-+		`PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name "series_1"`,
-+	})
- }
- 
- type testCustomError struct {
- 	PositionRange posrange.PositionRange
- 	Err           error
--	Query         string
- 	Min           []float64
- 	Max           []float64
- 	Count         int
- }
- 
- func (e *testCustomError) Error() string {
--	if e.Query == "" {
-+	return e.Err.Error()
-+}
-+
-+func (e *testCustomError) Render(query string) string {
-+	if query == "" {
- 		return e.Err.Error()
- 	}
--	return fmt.Sprintf("%s, %d instances with smallest %g and biggest %g (%s)", e.Err, e.Count+1, e.Min[0], e.Max[0], e.PositionRange.StartPosInput(e.Query, 0))
-+	return fmt.Sprintf("%s, %d instances with smallest %g and biggest %g", e.Err, e.Count+1, e.Min[0], e.Max[0]) + renderPosition(e.PositionRange, query)
- }
- 
- func (e *testCustomError) Unwrap() error {
- 	return e.Err
- }
- 
--func (e *testCustomError) SetQuery(query string) {
--	e.Query = query
--}
--
- func (e *testCustomError) Merge(other error) error {
- 	o := &testCustomError{}
- 	ok := errors.As(other, &o)
-```
-
----
-
-### Incident Patch 2: `f211ea68` (2026-12-01)
-**Commit Message**: Merge pull request #20665 from ag6393163475-lab/docs/fix-api-staleness-links
-
-docs: fix broken staleness links and heading grammar in querying/api.md
-
-**File**: `docs/querying/api.md` (modified, +3/-3)
-```diff
-@@ -104,7 +104,7 @@ URL query parameters:
-    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
-    the value is set, and otherwise the value of the `-query.timeout` flag.
- - `limit=<number>`: Maximum number of returned series. Doesn't affect scalars or strings but truncates the number of series for matrices and vectors. Optional. 0 means disabled.
--- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
-+- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
- - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
- - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
- - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
-@@ -189,7 +189,7 @@ URL query parameters:
-    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
-    the value is set, and otherwise the value of the `-query.timeout` flag.
- - `limit=<number>`: Maximum number of returned series. Optional. 0 means disabled.
--- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
-+- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
- - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
- - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
- - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
-@@ -491,7 +491,7 @@ curl 'http://localhost:9090/api/v1/format_query?query=foo/bar'
- }
- ```
- 
--## Parsing a PromQL expressions into a abstract syntax tree (AST)
-+## Parsing a PromQL expression into an abstract syntax tree (AST)
- 
- This endpoint is **experimental** and might change in the future. It is currently only meant to be used by Prometheus' own web UI, and the endpoint name and exact format returned may change from one Prometheus version to another. It may also be removed again in case it is no longer needed by the UI.
- 
-```
-
----
-
-### Incident Patch 3: `f03b7a37` (2026-12-01)
-**Commit Message**: docs: fix broken staleness anchor and AST heading grammar in api.md
-
-Signed-off-by: ag6393163475-lab <[REDACTED_EMAIL]>
-
-**File**: `docs/querying/api.md` (modified, +3/-3)
-```diff
-@@ -104,7 +104,7 @@ URL query parameters:
-    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
-    the value is set, and otherwise the value of the `-query.timeout` flag.
- - `limit=<number>`: Maximum number of returned series. Doesn't affect scalars or strings but truncates the number of series for matrices and vectors. Optional. 0 means disabled.
--- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
-+- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
- - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
- - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
- - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
-@@ -189,7 +189,7 @@ URL query parameters:
-    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
-    the value is set, and otherwise the value of the `-query.timeout` flag.
- - `limit=<number>`: Maximum number of returned series. Optional. 0 means disabled.
--- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
-+- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
- - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
- - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
- - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
-@@ -491,7 +491,7 @@ curl 'http://localhost:9090/api/v1/format_query?query=foo/bar'
- }
- ```
- 
--## Parsing a PromQL expressions into a abstract syntax tree (AST)
-+## Parsing a PromQL expression into an abstract syntax tree (AST)
- 
- This endpoint is **experimental** and might change in the future. It is currently only meant to be used by Prometheus' own web UI, and the endpoint name and exact format returned may change from one Prometheus version to another. It may also be removed again in case it is no longer needed by the UI.
- 
+@@ -29,6 +29,6 @@ jobs:
+         run: sudo apt-get update && sudo apt-get -y install libsnmp-dev
+         if: github.repository == 'prometheus/snmp_exporter'
+       - id: govulncheck
+-        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # master
++        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
+         env:
+           GOOS: ${{ contains(github.repository, 'windows_exporter') && 'windows' || '' }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20665** (2026-12-01): docs: fix broken staleness links and heading grammar in querying/api.md (@ag6393163475-lab)
+- **PR #20673** (2026-12-02): web/api/v1, storage: add a cursor for search pagination by score (@tcp13equals2)
+- **PR #20670** (2026-12-02): ci: fix govulncheck-action version comment (@tcp13equals2)
+- **PR #20668** (2026-12-02): web/api/v1, docs: add the substring and substring_left fuzz_alg values (@tcp13equals2)
+- **PR #20665** (2026-12-01): docs: fix broken staleness links and heading grammar in querying/api.md (@AnshikaGupta1602)
 - **PR #20660** (closed): chore: bug-scrub-triage dry run report (@krajorama)
-- **PR #20648** (2026-12-01): release-3.17: prepare 3.17.0-rc.0 (@bwplotka)
-- **PR #20642** (closed): perf(storage/remote): reuse exemplar LabelsRefs across v2 batches (@TyronXBL)
-- **PR #20641** (2026-12-01): ui: remove leftover console.log debug statements from production code (@ayushbuilds-code)
-- **PR #20628** (closed): docs: add agent skills plugin marketplace (@GamerDubz)
+- **PR #20658** (2026-12-02): discovery/file: add watches before reading files in refresh (@lazerg)
 
 ---
 
@@ -2152,33 +1878,31 @@ Signed-off-by: ag6393163475-lab <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test.go
+## X. ci: fix govulncheck-action version comment
 
 **RULE**:
-When implementing operations in `promql/promqltest/test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/govulncheck.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f4e3dff`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `73ff1164`: ci: fix govulncheck-action version comment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/promqltest/test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/govulncheck.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, warnings)
-		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, infos)
+        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
-		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
+        uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # master
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f4e3dff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `73ff1164` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

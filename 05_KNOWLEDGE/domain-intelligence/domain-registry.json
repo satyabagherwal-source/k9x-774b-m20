@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T23:28:12.486Z",
+  "last_updated": "2026-12-02T23:37:53.848Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -9919,8 +9919,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ec1595676a3f4fce540595cc46cdd6f979c452b9816a9fe9d52fe4a8c078c3ae",
-      "created_at": "2026-12-02T23:08:35.469Z"
+      "content_hash": "af9a4a12ce55574bdc2784058cbfade43fef36edb54e6f67b58c54d2677bda53",
+      "created_at": "2026-12-02T23:37:53.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11035,8 +11035,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "18880e3c87c7bbde5bc5c04e74ea96fa3c0bc465432ca0b7d0e20a3ddc058535",
-      "created_at": "2026-12-02T18:52:27.608Z"
+      "content_hash": "61c5377e9c5b286af193a7ef3627b4377b053cc38c42925098ef83ff4068ccc6",
+      "created_at": "2026-12-02T23:37:47.836Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -11932,8 +11932,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "7418fc0c9f15e6501b78e60ed86d383a9c2cb022c50bfb20854e0e78b766da91",
-      "created_at": "2026-12-02T04:15:33.991Z"
+      "content_hash": "4c810ae2d2e995c654799ce6ad5146eccc333976281c8447fd96bec7a02bd51e",
+      "created_at": "2026-12-02T23:37:46.175Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -25249,8 +25249,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "736b8fe3dbca9419365fb55e838bb32b1d5b0cbc9b222f29e6aeef0deb9ec4db",
-      "created_at": "2026-12-02T04:15:38.514Z"
+      "content_hash": "1067b04ea47dd5ba2f8d71e826c0294231b98721a8358da1bd7ef9d3bec51530",
+      "created_at": "2026-12-02T23:37:51.586Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -28182,8 +28182,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "01a8554bafd0ad98e9014307ead1b7fdee7a1cb95004dd51b193de55d8006af3",
-      "created_at": "2026-12-02T18:52:32.316Z"
+      "content_hash": "ddc80675e211f14e95a2a322dd09126b0ee2022412778adf122948c52a6222a0",
+      "created_at": "2026-12-02T23:37:52.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",

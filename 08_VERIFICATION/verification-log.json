@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-AQHJ",
-    "timestamp": "2026-12-01T11:32:24.343Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "254f2b2f6fb4510466dc11cec124353d61cdf5665db35e2c0f34f01e55cf2291",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-O5G2",
-    "timestamp": "2026-12-01T11:42:50.258Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-OBKL",
     "timestamp": "2026-12-01T11:42:58.197Z",
     "repository": "VectifyAI/PageIndex",
@@ -7490,6 +7460,36 @@
     "repository": "envoyproxy/envoy",
     "learningId": "learn-github-envoyproxy-envoy",
     "contentHash": "fcdb3a0d9c15ae0582e64d6fd5a5fa108d810517c0d4c857d25cd9561388b5f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-NECG",
+    "timestamp": "2026-12-02T23:37:45.568Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-NFOV",
+    "timestamp": "2026-12-02T23:37:47.311Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "f4484811",
+    "sourceVersion": "5c16aa7c",
     "license": "NOASSERTION",
-    "contentHash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
-    "lastHarvestedAt": "2026-12-02T18:52:27.128Z",
+    "contentHash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
+    "lastHarvestedAt": "2026-12-02T23:37:47.316Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "f211ea68",
+    "sourceVersion": "f4f7b0b9",
     "license": "Apache-2.0",
-    "contentHash": "cd1d1f6ecb88b0bd76f44a1302d21809101f4d7d559ceb7e0da677d15cf89c72",
-    "lastHarvestedAt": "2026-12-02T04:15:33.469Z",
+    "contentHash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
+    "lastHarvestedAt": "2026-12-02T23:37:45.574Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

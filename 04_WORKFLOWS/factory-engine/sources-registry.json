@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T23:28:08.313Z",
-    "lastVerified": "2026-12-02T23:28:08.313Z",
+    "lastChecked": "2026-12-02T23:37:50.807Z",
+    "lastVerified": "2026-12-02T23:37:50.807Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T22:56:58.013Z",
-    "lastVerified": "2026-12-02T22:56:58.013Z",
+    "lastChecked": "2026-12-02T23:37:46.459Z",
+    "lastVerified": "2026-12-02T23:37:46.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1581,12 +1581,12 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T18:52:25.817Z",
-    "lastVerified": "2026-12-02T18:52:25.817Z",
+    "lastChecked": "2026-12-02T23:37:45.810Z",
+    "lastVerified": "2026-12-02T23:37:45.810Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
+    "contentHash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -4111,9 +4111,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-01T21:14:48.560Z",
+    "lastChecked": "2026-12-02T23:37:31.281Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-01T21:14:48.560Z"
+    "lastVerified": "2026-12-02T23:37:31.281Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -6150,12 +6150,12 @@
     "lastVerified": "2026-12-02T22:16:33.030Z"
   },
   "mariadb-server": {
-    "name": "MariaDB/server",
+    "name": "server",
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-02T02:56:38.563Z",
-    "lastVerified": "2026-12-02T02:56:38.563Z",
+    "lastChecked": "2026-12-02T23:37:43.796Z",
+    "lastVerified": "2026-12-02T23:37:43.796Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
@@ -6164,7 +6164,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ada1fb50"
   },
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
@@ -6658,14 +6659,14 @@
     "officialUrl": "https://github.com/prometheus/prometheus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T04:15:32.079Z",
-    "lastVerified": "2026-12-02T04:15:32.079Z",
+    "lastChecked": "2026-12-02T23:37:44.028Z",
+    "lastVerified": "2026-12-02T23:37:44.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "cd1d1f6ecb88b0bd76f44a1302d21809101f4d7d559ceb7e0da677d15cf89c72",
+    "contentHash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9710,5 +9711,19 @@
     "lastChecked": "2026-12-02T23:27:58.238Z",
     "revisionIdentifier": "21eb2603",
     "lastVerified": "2026-12-02T23:27:58.238Z"
+  },
+  "trybyte-app-sitemap-validator": {
+    "name": "sitemap-validator",
+    "officialUrl": "https://github.com/trybyte-app/sitemap-validator",
+    "lastChecked": "2026-12-02T23:37:33.728Z",
+    "revisionIdentifier": "a7fc287e",
+    "lastVerified": "2026-12-02T23:37:33.728Z"
+  },
+  "kevinnzou-compose-webview-multiplatform": {
+    "name": "compose-webview-multiplatform",
+    "officialUrl": "https://github.com/KevinnZou/compose-webview-multiplatform",
+    "lastChecked": "2026-12-02T23:37:36.297Z",
+    "revisionIdentifier": "68e76907",
+    "lastVerified": "2026-12-02T23:37:36.297Z"
   }
 }

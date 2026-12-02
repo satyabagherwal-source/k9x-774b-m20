@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T23:28:12.701Z",
+  "last_updated": "2026-12-02T23:37:54.080Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29303,
+  "total_items": 29309,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec1595676a3f4fce540595cc46cdd6f979c452b9816a9fe9d52fe4a8c078c3ae",
+      "content_hash": "af9a4a12ce55574bdc2784058cbfade43fef36edb54e6f67b58c54d2677bda53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:08:35.469Z"
+      "persisted_at": "2026-12-02T23:37:53.848Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e2c6af955766f2e36d212420d87519cc8c24dd3af64bb7703e685f603381c45",
+      "content_hash": "1e2b8407829697bbb36c6df5132849df1e763e0b305b1db2e21902ea3bf195dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:08:35.780Z"
+      "persisted_at": "2026-12-02T23:37:54.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -213716,8 +213716,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "f4484811",
-      "content_hash": "87982ad7bf8b6ed63a30ac2c01a9e08f825853ce1bbac9e7f360cff8305bb8da",
+      "source_version": "5c16aa7c",
+      "content_hash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213860,6 +213860,11 @@
           "number": 11823,
           "title": "set the memory pool setup flag only after the setup is complete",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11858,
+          "title": "clean noisy inputs in default add and scalar add/sub ops",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213867,7 +213872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T18:52:26.866Z",
+      "verified_at": "2026-12-02T23:37:47.025Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213909,10 +213914,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "f4484811",
-      "content_hash": "18880e3c87c7bbde5bc5c04e74ea96fa3c0bc465432ca0b7d0e20a3ddc058535",
+      "source_version": "5c16aa7c",
+      "content_hash": "61c5377e9c5b286af193a7ef3627b4377b053cc38c42925098ef83ff4068ccc6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:52:27.608Z"
+      "persisted_at": "2026-12-02T23:37:47.836Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213921,10 +213926,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "f4484811",
-      "content_hash": "777d11a816668dc8577090fa275ab1780684b1d49945d5da6f8e08db1e9ecfd9",
+      "source_version": "5c16aa7c",
+      "content_hash": "fedcacf6c3e5ebaf78e30514169bc9744a78cf4ed76a2120a32499ba6e4cf2e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:52:27.816Z"
+      "persisted_at": "2026-12-02T23:37:48.065Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -217798,8 +217803,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "f211ea68",
-      "content_hash": "cd1d1f6ecb88b0bd76f44a1302d21809101f4d7d559ceb7e0da677d15cf89c72",
+      "source_version": "f4f7b0b9",
+      "content_hash": "2091bd3b7e57561e50c86cb56842824ce0589a409db68eb0d5edfb338be77612",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -217877,6 +217882,11 @@
           "number": 11696,
           "title": "Empirical Invariant Guard in test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11857,
+          "title": "fix govulncheck-action version comment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217884,7 +217894,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:15:33.187Z",
+      "verified_at": "2026-12-02T23:37:45.276Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217926,10 +217936,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "f211ea68",
-      "content_hash": "7418fc0c9f15e6501b78e60ed86d383a9c2cb022c50bfb20854e0e78b766da91",
+      "source_version": "f4f7b0b9",
+      "content_hash": "4c810ae2d2e995c654799ce6ad5146eccc333976281c8447fd96bec7a02bd51e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T04:15:33.991Z"
+      "persisted_at": "2026-12-02T23:37:46.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -217938,10 +217948,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "f211ea68",
-      "content_hash": "92eb2d318c3a83534d3de7dd808332ba37e4fd2ef6c1dde74c673510c69b96db",
+      "source_version": "f4f7b0b9",
+      "content_hash": "3d495f4ba741533cce0de724c26052dd052d3175a97b45d54150e40c456f53d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:15:34.231Z"
+      "persisted_at": "2026-12-02T23:37:46.412Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -266869,9 +266879,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "736b8fe3dbca9419365fb55e838bb32b1d5b0cbc9b222f29e6aeef0deb9ec4db",
+      "content_hash": "1067b04ea47dd5ba2f8d71e826c0294231b98721a8358da1bd7ef9d3bec51530",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T04:15:38.514Z"
+      "persisted_at": "2026-12-02T23:37:51.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -266881,9 +266891,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "47b597f8868fcefdf020bdf893b065f46e59bde33f4668bcc4a87ef226f743cb",
+      "content_hash": "3b9aa96f8f49778f0460e9af3b88a5f998e5fc589825b8c360a2ba01a582eeda",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:15:38.734Z"
+      "persisted_at": "2026-12-02T23:37:51.815Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -281884,9 +281894,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "01a8554bafd0ad98e9014307ead1b7fdee7a1cb95004dd51b193de55d8006af3",
+      "content_hash": "ddc80675e211f14e95a2a322dd09126b0ee2022412778adf122948c52a6222a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:52:32.316Z"
+      "persisted_at": "2026-12-02T23:37:52.714Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -281896,9 +281906,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "72a633b333272226e0a49979bfc6994ac5ad473cd4cb8762fa148d963042d990",
+      "content_hash": "11a9c067af089376cb77618daa6d4958579b652cadbcf43c44eb46b930cfdb26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:52:32.534Z"
+      "persisted_at": "2026-12-02T23:37:52.970Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -365848,13 +365858,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LVOS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NKJF-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bd1078f8f0fd61946b9fd9b94b380001069991a2cf74005867904c09396906f",
+      "content_hash": "2ee89e3b546ed3493011214aec2ff32f362f58127821c71267ef288fc8535e14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:08:35.123Z"
+      "persisted_at": "2026-12-02T23:37:53.598Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -405039,6 +405049,82 @@
       "content_hash": "727cbb0ace295297eeb2e00ccce631fe8ee8741464fa22be90b3bc1a9ac1bf1c",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T23:18:33.026Z"
+    },
+    "rule-11857": {
+      "learning_id": "rule-11857",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11857,
+      "title": "fix govulncheck-action version comment",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "f4f7b0b9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:37:45.276Z"
+    },
+    "candidate_directive-fix-govulncheck-action-version-comment": {
+      "item_id": "candidate_directive-fix-govulncheck-action-version-comment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEKJ-fix-govulncheck-action-version-comment.md",
+      "title": "fix govulncheck-action version comment",
+      "repository": "prometheus/prometheus",
+      "source_version": "f4f7b0b9",
+      "content_hash": "516e78fbdde0cf0a8de72af6a034e9e5cdfd36b730b67b833b1c1e901d5f71be",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T23:37:45.860Z"
+    },
+    "rule-11858": {
+      "learning_id": "rule-11858",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11858,
+      "title": "clean noisy inputs in default add and scalar add/sub ops",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "5c16aa7c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:37:47.025Z"
+    },
+    "candidate_directive-clean-noisy-inputs-in-default-add-and-scalar-add-sub-ops": {
+      "item_id": "candidate_directive-clean-noisy-inputs-in-default-add-and-scalar-add-sub-ops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFWR-clean-noisy-inputs-in-default-add-and-scalar-add-sub-ops.md",
+      "title": "clean noisy inputs in default add and scalar add/sub ops",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "5c16aa7c",
+      "content_hash": "8475eec5629cf8fbee168fb45a28d4a6456e59c4d00e316d290ed1e8c2f263b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T23:37:47.599Z"
+    },
+    "candidate_directive-ci-fix-govulncheck-action-version-comment": {
+      "item_id": "candidate_directive-ci-fix-govulncheck-action-version-comment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NISQ-ci-fix-govulncheck-action-version-comment.md",
+      "title": "ci: fix govulncheck-action version comment",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "191a907adfc07fba6ccd92fc5859b549be34fb02f3ad6b631357219aedcae351",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T23:37:51.339Z"
+    },
+    "candidate_directive-gpu-clean-noisy-inputs-in-default-add-and-scalar-add-sub-ops": {
+      "item_id": "candidate_directive-gpu-clean-noisy-inputs-in-default-add-and-scalar-add-sub-ops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NJO8-gpu-clean-noisy-inputs-in-default-add-and-scalar-add-sub-ops.md",
+      "title": "gpu): clean noisy inputs in default add and scalar add/sub ops",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cad96a33e16eabc23d56024eae46b0828e1f2eb64e7a884ab5c857d00f64ca71",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T23:37:52.476Z"
     }
   },
   "ai-builder-brain": {

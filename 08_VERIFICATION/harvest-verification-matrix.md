@@ -15482,3 +15482,5 @@
 | `CYCLE-20261202-LPLY` | `2026-12-02T23:08:27.238Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11854` | Yes (`31598930...`) |
 | `CYCLE-20261202-YI1T` | `2026-12-02T23:18:23.969Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11855` | Yes (`b1109161...`) |
 | `CYCLE-20261202-YKQ9` | `2026-12-02T23:18:27.441Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11856` | Yes (`fcdb3a0d...`) |
+| `CYCLE-20261202-NECG` | `2026-12-02T23:37:45.568Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11857` | Yes (`2091bd3b...`) |
+| `CYCLE-20261202-NFOV` | `2026-12-02T23:37:47.311Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11858` | Yes (`5b441ad3...`) |
