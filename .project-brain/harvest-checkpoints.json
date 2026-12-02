@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T03:34:57.122Z",
+  "last_updated": "2026-12-02T03:43:36.428Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "ff8ded5092e67515c8b5b5f83883fd1e2b02f8bc6178ed714300032b025bfc98",
-      "verified_at": "2026-11-30T18:46:52.941Z",
+      "content_hash": "158124a48a7a428cd0d113f9770fcc011e0559574778b842d5a11ccba61ba630",
+      "verified_at": "2026-12-02T03:43:21.307Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:46:52.941Z"
+      "last_updated": "2026-12-02T03:43:21.307Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "b2d5b2607953a9742679bd454c996c2c65eb66e5f7593c6043e84b9b7931be81",
-      "verified_at": "2026-11-30T19:06:05.420Z",
+      "content_hash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
+      "verified_at": "2026-12-02T03:43:36.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:06:05.420Z"
+      "last_updated": "2026-12-02T03:43:36.427Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "9ac0c5a139c393a136db776f623daa5b5eb5e84b728d40790821d6970b93b733",
-      "verified_at": "2026-11-30T18:55:45.630Z",
+      "content_hash": "60e90cab1c769bdf8e103ce2b8f8dc067a84793c7a87335e09d9e2b5815776bd",
+      "verified_at": "2026-12-02T03:43:31.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:55:45.630Z"
+      "last_updated": "2026-12-02T03:43:31.274Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -10011,14 +10011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dalance-procs",
-      "content_hash": "5f4bbc3b9bd3da718fc62ea523aa4443144d2e694795d26850a07b7551064250",
-      "verified_at": "2026-11-27T04:27:12.517Z",
+      "content_hash": "d6bda9bdd01fda6b206cf2b5ac239464e273340147b8d7f5dca9ae5ecbcac648",
+      "verified_at": "2026-12-02T03:43:23.271Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:27:12.517Z"
+      "last_updated": "2026-12-02T03:43:23.271Z"
     },
     "ionic-team/ionic-framework": {
       "repository": "ionic-team/ionic-framework",

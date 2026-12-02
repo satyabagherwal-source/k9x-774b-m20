@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T03:35:03.165Z",
+  "last_updated": "2026-12-02T03:43:42.816Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92348,6 +92348,57 @@
       "source_repo": "redisearch-redisearch",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-618DDB--mod-21772-cover-positive-overflow-in-nu.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-ZT9Y",
+      "directive_title": "build(deps): bump toml from 1.2.2+spec-1.1.0 to 1.2.3+spec-1.1.0",
+      "source_repo": "dalance-procs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZT9Y-build-deps-bump-toml-from-1-2-2-spec-1-1-0-to-1-2-3-spec-1-1-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZUFV",
+      "directive_title": "Exclude testdata fixtures from Makefile test discovery",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZUFV-exclude-testdata-fixtures-from-makefile-test-discovery.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ZPP0",
+      "directive_title": "grow the Lua stack for nested redis.call replies",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "36209d8a",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPP0-grow-the-lua-stack-for-nested-redis-call-replies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-C94660",
+      "directive_title": "build(deps): bump toml from 1.2.2+spec-1.1.0 to 1.2.3+spec-1.1.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dalance-procs",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C94660-build-deps-bump-toml-from-1-2-2-spec-1-1.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-8716BF",
+      "directive_title": "Exclude testdata fixtures from Makefile test discovery",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8716BF-exclude-testdata-fixtures-from-makefile-.md",
       "staged_date": "2026-12-02"
     }
   ]

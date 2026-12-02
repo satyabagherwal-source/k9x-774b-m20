@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-J2ZW",
-    "timestamp": "2026-11-30T17:27:08.780Z",
-    "repository": "amir1376/ab-download-manager",
-    "learningId": "learn-github-amir1376-ab-download-manager",
-    "contentHash": "546f12ebdf5668f7cd0c26701a82101b8a5bd11d1673173fcdf7effee6f689ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-V252",
-    "timestamp": "2026-11-30T17:36:27.542Z",
-    "repository": "Qwen/Qwen3-8B",
-    "learningId": "learn-huggingface-qwen-qwen3-8b",
-    "contentHash": "7566d8763b395815ec98800aa4ea8936e1ecd5a8fc486758f799cb6df230ee35",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-VA91",
-    "timestamp": "2026-11-30T17:36:38.053Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "6590e845d362a4bdbe0a39784e9791d36e8a30ada23038a4f0754d5f5f4824d6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-VEQC",
-    "timestamp": "2026-11-30T17:36:43.860Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "27f1d61ddcb90085d767505b16bd7e18aae056a325282f5183925ceeb7ebc095",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-75YS",
     "timestamp": "2026-11-30T17:45:52.372Z",
     "repository": "google/vit-base-patch16-224",
@@ -7490,6 +7430,66 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "c00d10f1cf3d03f95fc2c8539e13683e0fa0e850d8aefc7ebfad4189aa0b967f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-ZDU9",
+    "timestamp": "2026-12-02T03:43:21.297Z",
+    "repository": "BAAI/bge-large-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+    "contentHash": "158124a48a7a428cd0d113f9770fcc011e0559574778b842d5a11ccba61ba630",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-ZFCP",
+    "timestamp": "2026-12-02T03:43:23.257Z",
+    "repository": "dalance/procs",
+    "learningId": "learn-github-dalance-procs",
+    "contentHash": "d6bda9bdd01fda6b206cf2b5ac239464e273340147b8d7f5dca9ae5ecbcac648",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-ZLJ4",
+    "timestamp": "2026-12-02T03:43:31.264Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "60e90cab1c769bdf8e103ce2b8f8dc067a84793c7a87335e09d9e2b5815776bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-ZPI9",
+    "timestamp": "2026-12-02T03:43:36.417Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

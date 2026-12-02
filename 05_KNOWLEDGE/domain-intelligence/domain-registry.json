@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T03:35:04.339Z",
-  "total_records": 3127,
+  "last_updated": "2026-12-02T03:43:43.039Z",
+  "total_records": 3128,
   "domains": {
     "A": {
-      "total": 29,
+      "total": 30,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -35,7 +35,8 @@
         "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-core-invariants",
         "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-rtk-ai-rtk-core-invariants",
-        "domain_intelligence-human-need-intelligence-rtk-ai-rtk-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-rtk-ai-rtk-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-core-invariants"
       ]
     },
     "B": {
@@ -11516,8 +11517,8 @@
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "repository": "temporalio/temporal",
-      "content_hash": "2f6153b9bb7c9a0e72c9b7ebf704bacebc83b37a87afb18fb58aa4485b953596",
-      "created_at": "2026-11-30T18:55:46.093Z"
+      "content_hash": "1b00f151b42578dc7f5969921f83f6888b099d1011c4e0fe3eb066f706bb1076",
+      "created_at": "2026-12-02T03:43:31.704Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants",
@@ -11543,8 +11544,8 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-learnings-content-information-intelligence-temporalio-tempor.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "36be5c65fd3c06441a290840c049020295f1dd4f1b0c741b58aa8366e8f53401",
-      "created_at": "2026-11-30T18:55:56.389Z"
+      "content_hash": "3cf7da3833549084661374a4e4548ae2a0ade2ba35b2e00ca6624b41daeb9d37",
+      "created_at": "2026-12-02T03:43:43.039Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -17262,8 +17263,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-research-knowledge-intelligence-baai-bge-large-en-v1-5.md",
       "repository": "BAAI/bge-large-en-v1.5",
-      "content_hash": "18a5005dd802869d5cd795e7455bcbc3ca2d5b778c509498f16eadb6454be493",
-      "created_at": "2026-11-30T18:46:53.175Z"
+      "content_hash": "7fac99bfd78c1ea52f005b3c5ff305e70499a24847cf60ed4fc8310b593b7013",
+      "created_at": "2026-12-02T03:43:21.544Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -17340,8 +17341,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
-      "content_hash": "d826e6a14361b4f8eeaead2fdd40b01218450d8b9ba80a485d5b92593a67f860",
-      "created_at": "2026-11-30T18:47:15.349Z"
+      "content_hash": "53c810a680f46f26d2939a49b93eb17abe559bc94823c72f8e60606c33c57249",
+      "created_at": "2026-12-02T03:43:42.245Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -28936,8 +28937,8 @@
       "title": "Architecture Intelligence: dalance/procs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dalance-procs-architecture-intelligence-dalance-procs-core-invariants.md",
       "repository": "dalance/procs",
-      "content_hash": "932ba415390c3471d982baa85372d55152bd9836284390cf51a5b94fa05b4459",
-      "created_at": "2026-11-27T04:27:13.012Z"
+      "content_hash": "fba22da3d99ff6aace714a9654af43c8b8c42f65a47760c34724391889b4bf92",
+      "created_at": "2026-12-02T03:43:23.713Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-cor",
@@ -28954,8 +28955,8 @@
       "title": "Architecture Intelligence: dalance-procs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dalance-procs-learnings-architecture-intelligence-dalance-procs-learnings-core-i.md",
       "repository": "dalance-procs-learnings",
-      "content_hash": "686d6a2945d1e3f89e15b99bfea3a9ffd83a529b323888ccc8990e505386d41e",
-      "created_at": "2026-11-27T04:27:31.035Z"
+      "content_hash": "4c182b8bf46cb699eb1bfda28159d238b32479d9dc874ba4e61b00bb252af922",
+      "created_at": "2026-12-02T03:43:41.569Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-reflection-beam-1-0-501b-a23b-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-reflection-beam-1-0-501b-a23b-learnings-core-",
@@ -53855,6 +53856,15 @@
       "repository": "u-root-u-root-learnings",
       "content_hash": "00f269e4e7012192def69e8e99989ab45d181fe7bc6ea2aaccd9b3c17f954413",
       "created_at": "2026-12-02T01:50:48.232Z"
+    },
+    "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: dragonflydb/dragonfly Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-dragonflydb-dragonfly-human-need-intelligence-dragonflydb-dragonfly-core-invaria.md",
+      "repository": "dragonflydb/dragonfly",
+      "content_hash": "bbb8b8fbf0690339cc1204f816056703990871764276d022485dbd1c0b94a6d5",
+      "created_at": "2026-12-02T03:43:36.860Z"
     }
   }
 }

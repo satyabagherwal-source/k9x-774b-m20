@@ -15255,3 +15255,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-02T03:34:40.406Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `408fcf8c` | Multi-dimensional audit evidence | 2026-12-02T03:34:51.177Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `8d8cdafb` | Multi-dimensional audit evidence | 2026-12-02T03:34:57.111Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-02T03:43:21.300Z |
+| `learn-github-dalance-procs` | `https://github.com/dalance/procs` | `31039376` | Multi-dimensional audit evidence | 2026-12-02T03:43:23.261Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `07f0225c` | Multi-dimensional audit evidence | 2026-12-02T03:43:31.267Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `36209d8a` | Multi-dimensional audit evidence | 2026-12-02T03:43:36.420Z |

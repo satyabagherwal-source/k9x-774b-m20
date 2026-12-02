@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "c95c648b",
+  "source_version": "36209d8a",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T19:06:05.777Z",
+  "timestamp": "2026-12-02T03:43:36.665Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `c95c648b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T19:06:05.777Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `36209d8a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T03:43:36.665Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `c95c648b`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `36209d8a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:06:03.777Z  
+> **Harvest Timestamp**: 2026-12-02T03:43:35.300Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 31966 stars
+- **Stars / Engagement**: 31978 stars
 
 ---
 
@@ -2314,8 +2314,8 @@ class Segment {
 - **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
   *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
 
-- **Issue #8786** (2026-11-15): **HSET aborts with a false listpack corruption error when shrinking a value larger than 4 MiB**
-  *Symptoms*: **Describe the bug** Replacing a listpack element larger than 4 MiB with a substantially smaller value aborts Dragonfly. We observed this abort four times in production and reproduced it with one hash field. The reported corruption is a false positive: the diagnostic compares the old logical listpack size with the new allocation size during an intentional shrink.  **To Reproduce** Run Dragonfly v2.0.2 or an image built from main commit 0219b0acb61418a1360dbe10a727bfcc07044e7f, store a 5 MiB hash value, and replace it with a small value:  ```sh #!/bin/sh set -eu  DRAGONFLY_IMAGE_NAME=${DRAGONFLY_IMAGE_NAME:-docker.dragonflydb.io/dragonflydb/dragonfly:v2.0.2} CONTAINER_NAME=lp-shrink-repro  docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true docker run -d --name "$CONTAINER_NAME" "$DRAGONFLY_IMAGE_NAME" --logtostderr --proactor_threads 1 >/dev/null until docker exec "$CONTAINER_NAME" redis-cli ping >/dev/null 2>&1; do sleep 0.2; done docker exec "$CONTAINER_NAME" sh -c '   head -c 5242880 /dev/zero | tr "\0" x > /tmp/big   redis-cli -x HSET k f < /tmp/big   redis-cli DEBUG OBJECT k   redis-cli HSET k f small ' sleep 1 docker inspect -f 'running={{.State.Running}} exit={{.State.ExitCode}}' "$CONTAINER_NAME" docker logs "$CONTAINER_NAME" 2>&1 | grep -E 'listpack size|SIGABRT' | head -2 ```  After the first `HSET`, Dragonfly stores the hash as a listpack containing the 5 MiB value. During the second `HSET`, Dragonfly compacts that listpack and shrinks its backing allocation for
+- **Issue #8818** (2026-12-01): **SORT/SORT_RO: BY and GET pattern keys bypass cluster slot checks**
+  *Symptoms*: ### Describe the bug  In cluster mode, keys built from `SORT`/`SORT_RO` `BY` and `GET` patterns are never checked against slots. Only the sorted key and the `STORE` destination go through the CROSSSLOT/MOVED checks. Pattern keys are derived from the data and are read on all shards outside the transaction (`FetchGetPatternValues`, `PopulateSortEntriesFromByPattern` in `generic_family.cc`). As a result, pattern keys can be:  - in a different slot than the sorted key: no CROSSSLOT error; - in a slot owned by another node: no MOVED, and SORT silently uses local missing or stale data; - in a migrating slot: not covered by the migration finalization pause (#8817).  ### To reproduce  `--cluster_mode=yes`, one node owns all slots (`{x}` is slot 16287, `{y}` is slot 12222):  ``` > RPUSH {x}list 1 2 > MSET {y}obj_1 one {y}obj_2 two {y}w_1 2 {y}w_2 1 > MGET {x}list {y}obj_1 (error) CROSSSLOT Keys in request don't hash to the same slot > SORT {x}list BY nosort GET {y}obj_* 1) "one" 2) "two" > SORT {x}list BY {y}w_* GET # 1) "2" 2) "1" ```  Then assign slot 12222 to another node:  ``` > GET {y}obj_1 (error) MOVED 12222 127.0.0.1:1 > SORT {x}list BY nosort GET {y}obj_* 1) "" 2) "" > SORT {x}list BY {y}w_* GET #     # weights silently read as 0 1) "1" 2) "2" ```  ### Expected behavior  Same as Redis 7.4+ ([docs](https://redis.io/docs/latest/commands/sort/#restrictions-for-using-external-keys)): in cluster mode, a `BY` pattern containing `*` or a `GET` pattern other than `#` is allowed only 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2332,235 +2332,312 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e20be386` (2026-11-30)
-**Commit Message**: fix(server): count insert-path evictions in hard_evictions (#8891)
+### Incident Patch 1: `76691efa` (2026-12-01)
+**Commit Message**: fix(lua): grow the Lua stack for nested redis.call replies (#8905)
 
-INFO hard_evictions was always 0: its only increment sat in an  block of
-DbSlice::AddOrFind, which #8613 removed as dead code. Count there the evictions an insert
-performs when the table cannot grow, so they can be told apart from the heartbeat evictions
-that evicted_keys also includes.
+redis.call built a table for every nesting level of a reply without checking the Lua stack, so a
+reply nested deeper than the slots Lua guarantees to C functions wrote past the end of the stack
+block (a JSON document 46 levels deep read with JSON.RESP from a script was enough). The
+translator now grows the stack for each nested table. When the stack cannot grow any more, the
+rest of the reply is dropped, and redis.call raises (redis.pcall returns) "ERR reached lua stack
+limit", the error script results already get for tables nested too deep.
 
 Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
-**File**: `src/server/db_slice.cc` (modified, +1/-0)
+**File**: `src/core/interpreter.cc` (modified, +20/-0)
 ```diff
-@@ -976,6 +976,7 @@ OpResult<DbSlice::ItAndUpdater> DbSlice::AddOrFind(const Context& cntx, string_v
-   events_.garbage_collected = db.prime.garbage_collected();
-   events_.stash_unloaded = db.prime.stash_unloaded();
-   db.stats.events.evicted_keys += evp.evicted();
-+  events_.hard_evictions += evp.evicted();
-   events_.garbage_checked += evp.checked();
-   if (slot) {
-     db.slots_stats[*slot].key_count += 1;
+@@ -201,6 +201,11 @@ class RedisTranslator : public ObjectExplorer {
+ 
+   bool HasError();
+ 
++  // Whether the reply nests deeper than the lua stack can grow, so it can't be translated.
++  bool TooDeep() const {
++    return too_deep_;
++  }
++
+  private:
+   void ArrayPre() {
+   }
+@@ -213,6 +218,7 @@ class RedisTranslator : public ObjectExplorer {
+ 
+   lua_State* lua_;
+   bool has_error_{false};
++  bool too_deep_{false};
+   // Keep nesting indices inline to avoid a heap allocation for each shallow redis.call array reply.
+   absl::InlinedVector<unsigned, 4> array_index_;
+ };
+@@ -273,12 +279,19 @@ void RedisTranslator::OnError(std::string_view str) {
+ }
+ 
+ void RedisTranslator::OnArrayStart(unsigned len) {
++  // The table and its next element take slots beyond those lua guarantees to C functions.
++  if (too_deep_ || !lua_checkstack(lua_, 2)) {
++    too_deep_ = true;
++    return;
++  }
+   ArrayPre();
+   lua_createtable(lua_, len, 0);
+   array_index_.push_back(1);
+ }
+ 
+ void RedisTranslator::OnArrayEnd() {
++  if (too_deep_)
++    return;
+   CHECK(!array_index_.empty());
+   DCHECK(lua_istable(lua_, -1));
+ 
+@@ -1419,6 +1432,7 @@ bool Interpreter::CallRedisFunction(CallArgs::Type call_type, ObjectExplorer* ex
+     explorer = &*translator;
+   }
+ 
++  int top = lua_gettop(lua_);
+   cmd_depth_++;
+   redis_func_(CallArgs{&backed_args_, explorer, call_type, &raise_error});
+   cmd_depth_--;
+@@ -1428,6 +1442,12 @@ bool Interpreter::CallRedisFunction(CallArgs::Type call_type, ObjectExplorer* ex
+   if (!translator)
+     return true;
+ 
++  // Replace the part of the reply that fit on the stack with the error.
++  if (translator->TooDeep()) {
++    lua_settop(lua_, top);
++    translator->OnError(kReplyDepthError);
++  }
++
+   // Raise error for regular 'call' command if needed.
+   if (raise_error && translator->HasError()) {
+     // error is already on top of stack
 ```
 
-**File**: `src/server/db_slice.h` (modified, +1/-1)
+**File**: `src/core/interpreter_test.cc` (modified, +21/-0)
 ```diff
-@@ -64,7 +64,7 @@ struct DbStats : public DbTableStats {
+@@ -486,6 +486,27 @@ TEST_F(InterpreterTest, CallArray) {
+   intptr_.SetRedisFunc(cb);
+   EXPECT_TRUE(Execute("local var = redis.call(''); return {type(var), var}"));
+   EXPECT_EQ("[str(table) [[[bool(0) str(s2)]] i(42)]]", ser_.res);
++
++  // Deep replies take more lua stack than lua guarantees to C functions.
++  int depth = 5000;
++  intptr_.SetRedisFunc([&depth](auto ca) {
++    for (int i = 0; i < depth; ++i)
++      ca.translator->OnArrayStart(1);
++    ca.translator->OnInt(1);
++    for (int i = 0; i < depth; ++i)
++      ca.translator->OnArrayEnd();
++  });
++  EXPECT_TRUE(Execute(
++      "local r, d = redis.call(''), 0; while type(r) == 'table' do d = d + 1; r = r[1] end; "
++      "return d"));
++  EXPECT_EQ("i(5000)", ser_.res);
++
++  // Past the most the stack can grow, the script gets an error instead.
++  depth = 10000;
++  EXPECT_TRUE(Execute("return redis.pcall('')"));
++  EXPECT_EQ("err(ERR reached lua stack limit)", ser_.res);
++  EXPECT_FALSE(Execute("return redis.call('')"));
++  EXPECT_THAT(error_, testing::HasSubstr("reached lua stack limit"));
+ }
+ 
+ TEST_F(InterpreterTest, ArgKeys) {
+```
+
+---
+
+### Incident Patch 2: `36209d8a` (2026-12-01)
+**Commit Message**: fix(acl): read default user credentials last when creating a connection (#8853)
+
+Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
+
+**File**: `src/server/acl/acl_commands_def.h` (modified, +3/-0)
+```diff
+@@ -116,6 +116,9 @@ struct UserCredentials {
+   AclPubSub pub_sub;
+   std::string ns;
+   size_t db{0};
++
++  // The user is active and needs no password.
++  bool nopass{false};
  };
  
- struct SliceEvents {
--  // evictions that were performed when we have a negative memory budget.
-+  // evictions done by inserts when the table can not grow.
-   size_t hard_evictions = 0;
-   size_t garbage_checked = 0;
-   size_t garbage_collected = 0;
+ }  // namespace dfly::acl
 ```
 
-**File**: `src/server/dragonfly_test.cc` (modified, +5/-0)
+**File**: `src/server/acl/user_registry.cc` (modified, +4/-2)
 ```diff
-@@ -706,8 +706,13 @@ TEST_F(SingleThreadDflyEngineTest, MSetDoesNotEvictItsOwnKeys) {
+@@ -95,8 +95,10 @@ UserCredentials UserRegistry::GetCredentials(std::string_view username) const {
+     return {};
    }
- 
-   size_t evicted = GetMetrics().db_stats[0].events.evicted_keys;
-+  size_t hard_evicted = GetMetrics().events.hard_evictions;
-   Run(args);
-   EXPECT_GE(GetMetrics().db_stats[0].events.evicted_keys - evicted, PrimeTable::kSlotNum);
-+
-+  // Heartbeat eviction is off: every eviction here happened on insert.
-+  EXPECT_EQ(GetMetrics().events.hard_evictions - hard_evicted,
-+            GetMetrics().db_stats[0].events.evicted_keys - evicted);
-   EXPECT_EQ(1, CheckedInt({"exists", "k0"}));
+   auto& user = it->second;
+-  return {user.AclCategory(), user.AclCommands(), user.Keys(),
+-          user.PubSub(),      user.Namespace(),   user.Db()};
++  UserCredentials cred{user.AclCategory(), user.AclCommands(), user.Keys(),
++                       user.PubSub(),      user.Namespace(),   user.Db()};
++  cred.nopass = user.IsActive() && user.HasPassword("");
++  return cred;
  }
  
+ bool UserRegistry::IsUserActive(std::string_view username) const {
 ```
 
----
-
-### Incident Patch 2: `c95c648b` (2026-11-30)
-**Commit Message**: fix: 2 crashes (#8901)
-
-**File**: `src/server/dragonfly_test.cc` (modified, +35/-0)
+**File**: `src/server/main_service.cc` (modified, +13/-8)
 ```diff
-@@ -27,6 +27,7 @@ extern "C" {
- #include "redis/redis_aux.h"
- #include "server/blocking_controller.h"
- #include "server/command_registry.h"
-+#include "server/journal/executor.h"
- #include "server/journal/journal.h"
- #include "server/main_service.h"
- #include "server/server_state.h"
-@@ -1306,6 +1307,40 @@ TEST_F(DflyEngineTest, ReplicaofRejectOnLoad) {
-   ASSERT_THAT(res, ErrArg("LOADING Dragonfly is loading the dataset in memory"));
+@@ -1897,17 +1897,20 @@ bool RequirePrivilegedAuth() {
+   return !GetFlag(FLAGS_admin_nopass);
  }
  
-+// Runs a command the way replication and slot migration replay it, without a client connection.
-+static facade::DispatchResult Replay(ProactorPool* pp, Service* service,
-+                                     initializer_list<string_view> args) {
-+  return pp->at(0)->Await([&] {
-+    JournalExecutor executor{service};
-+    journal::ParsedEntry::CmdData cmd{args.begin(), args.end(), args.size()};
-+    return executor.Execute(0, cmd);
-+  });
-+}
-+
-+// Replayed commands have no connection to check for privileges, so TAKEN_OVER rejects their writes.
-+TEST_F(DflyEngineTest, ReplayWhenTakenOver) {
-+  service_->SwitchState(GlobalState::ACTIVE, GlobalState::TAKEN_OVER);
-+  auto set_res = Replay(pp_.get(), service_.get(), {"set", "foo", "bar"});
-+  auto ping_res = Replay(pp_.get(), service_.get(), {"ping"});
-+  service_->SwitchState(GlobalState::TAKEN_OVER, GlobalState::ACTIVE);
-+
-+  EXPECT_EQ(set_res, facade::DispatchResult::ERROR);
-+  EXPECT_EQ(ping_res, facade::DispatchResult::OK);
-+  EXPECT_THAT(Run({"exists", "foo"}), IntArg(0));
-+}
-+
-+// A replayed command that throws fails without closing a connection, since it has none.
-+TEST_F(DflyEngineTest, ReplayHandlerThrows) {
-+  auto handler = [](facade::CmdArgParser, CommandContext* cmd_cntx) {
-+    cmd_cntx->SendOk();  // debug builds check that every command replies
-+    throw std::runtime_error("handler failure");
-+  };
-+  std::move(*service_->mutable_registry()->Find("SET")).SetHandler(handler);
-+
-+  EXPECT_EQ(Replay(pp_.get(), service_.get(), {"set", "foo", "bar"}),
-+            facade::DispatchResult::ERROR);
-+}
-+
- // TODO: to test transactions with a single shard since then all transactions become local.
- // To consider having a parameter in dragonfly engine controlling number of shards
- // unconditionally from number of cpus. TO TEST BLPOP under multi for single/multi argument case.
-```
-
-**File**: `src/server/main_service.cc` (modified, +7/-4)
-```diff
-@@ -1357,9 +1357,11 @@ std::optional<ErrorReply> Service::VerifyCommandState(const CommandId& cid,
-     case GlobalState::TAKEN_OVER:
-       // Only PING, admin commands, and all commands via admin connections are allowed
-       // we prohibit even read commands, because read commands running in pipeline can take a while
--      // to send all data to a client which leads to fail in takeover
--      allowed_by_state =
--          dfly_cntx.conn()->IsPrivileged() || (cid.opt_mask() & CO::ADMIN) || cid.name() == "PING";
-+      // to send all data to a client which leads to fail in takeover.
-+      // Replayed commands have no connection and are rejected as well, so an incoming slot
-+      // migration fails instead of writing data that the new master never receives.
-+      allowed_by_state = (dfly_cntx.conn() && dfly_cntx.conn()->IsPrivileged()) ||
-+                         (cid.opt_mask() & CO::ADMIN) || cid.name() == "PING";
-       break;
-     default:
-       break;
-@@ -1612,7 +1614,8 @@ DispatchResult Service::DispatchCommand(
+-// Whether a client connection that starts as the default user must authenticate first.
+-static bool DefaultUserRequiresAuth(const acl::UserRegistry& registry) {
++// Whether a client connection that starts as the default user, with `cred`, must authenticate.
++static bool DefaultUserRequiresAuth(const acl::UserCredentials& cred) {
+   // External auth must gate connections even if the default user is nopass.
+-  return acl::AuthValidator::IsEnabled() || !registry.AuthUser("default", "");
++  return acl::AuthValidator::IsEnabled() || !cred.nopass;
+ }
  
-   if ((res != DispatchResult::OK) && (res != DispatchResult::OOM)) {
-     cmd_cntx->SendError("Internal Error");
--    dfly_cntx->conn()->MarkForClose();
-+    if (auto* conn = dfly_cntx->conn(); conn /* replayed commands have no owner */)
-+      conn->MarkForClose();
+ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
+-  auto cred = user_registry_.GetCredentials("default");
+-  ConnectionContext* res = new ConnectionContext{owner, std::move(cred)};
++  ConnectionContext* res = new ConnectionContext{owner, {}};
+   res->ns = &namespaces->GetOrInsert("");
+ 
++  // Read last, in one snapshot: no yield until the caller installs the context, so ACL updates
++  // cannot miss it.
++  auto cred = user_registry_.GetCredentials("default");
++
+   if (owner->socket()->IsUDS()) {
+     res->req_auth = false;
+     res->skip_acl_validation = true;
+@@ -1920,9 +1923,10 @@ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
+       res->req_auth = false;
+       res->authenticated = true;  // Automatically authenticated for Memcached protocol
+     } else {
+-      res->req_auth = DefaultUserRequiresAuth(user_registry_);
++      res->req_auth = DefaultUserRequiresAuth(cred);
+     }
    }
++  res->SetAclCredentials(std::move(cred));
  
    return res;
+ }
+@@ -2000,16 +2004,17 @@ void Service::Reset(CmdArgParser, CommandContext* cmd_cntx) {
+ 
+   // Restore the default-user ACL identity, matching a freshly created connection.
+   const auto* registry = ServerState::tlocal()->user_registry;
+-  cntx->SetAclCredentials(registry->GetCredentials("default"));
+   cntx->authed_username = "default";
+   cntx->ns = &namespaces->GetOrInsert("");
++  auto cred = registry->GetCredentials("default");
+   cntx->authenticated = false;
+   cntx->auth_expires_at = std::chrono::steady_clock::time_point::max();
+ 
+   // Like Valkey, the default user's current password decides if the connection must authenticate.
+   const facade::Connection* owner = cntx->conn();
+   if (!owner->IsPrivileged() && !owner->socket()->IsUDS())
+-    cntx->req_auth = DefaultUserRequiresAuth(*registry);
++    cntx->req_auth = DefaultUserRequiresAuth(cred);
++  cntx->SetAclCredentials(std::move(cred));
+ 
+   rb->SendSimpleString("RESET");
+ }
 ```
 
 ---
 
-### Incident Patch 3: `1d8e3f05` (2026-11-30)
-**Commit Message**: fix(search): convert bfloat16 with integer ops (#8892)
+### Incident Patch 3: `40cb071b` (2026-12-01)
+**Commit Message**: fix(acl): recheck the default user password on RESET (#8852)
 
-clang 18 on Linux arm64 cannot lower __bf16 casts at any optimization level ("Cannot select:
-fp_extend / fp_round"), so a clang build with search fails there. #8123 avoided the cast in
-FloatToBf16 on Apple only. Use integer ops on every platform: widening a bfloat is a shift, and
-FloatToBf16 keeps the round-to-nearest-even from #8123.
+Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/core/search/search_test.cc` (modified, +14/-0)
+**File**: `src/server/main_service.cc` (modified, +12/-2)
 ```diff
-@@ -19,6 +19,7 @@
- #include <algorithm>
- #include <array>
- #include <atomic>
-+#include <bit>
- #include <cmath>
- #include <memory_resource>
- #include <random>
-@@ -2306,6 +2307,19 @@ TEST_F(SearchTest, HalfBf16SpecialValues) {
-   EXPECT_EQ(FloatToBf16(INFINITY), 0x7F80);
-   EXPECT_TRUE(std::isnan(Bf16ToFloat(FloatToBf16(std::nanf("")))));
+@@ -1897,6 +1897,12 @@ bool RequirePrivilegedAuth() {
+   return !GetFlag(FLAGS_admin_nopass);
+ }
  
-+  // Bfloat conversions are exact one way and round to nearest even the other way.
-+  auto from_bits = [](uint32_t u) { return std::bit_cast<float>(u); };
-+  EXPECT_EQ(FloatToBf16(from_bits(0x3F808000)), 0x3F80);  // tie, rounds down to even
-+  EXPECT_EQ(FloatToBf16(from_bits(0x3F818000)), 0x3F82);  // tie, rounds up to even
-+  EXPECT_EQ(FloatToBf16(from_bits(0x3F808001)), 0x3F81);  // above the tie
-+  EXPECT_EQ(FloatToBf16(from_bits(0x7F7FFFFF)), 0x7F80);  // FLT_MAX overflows to inf
-+  EXPECT_EQ(FloatToBf16(from_bits(0x00018000)), 0x0002);  // subnormal tie, not flushed to zero
-+  EXPECT_EQ(FloatToBf16(-0.0f), 0x8000);
-+  EXPECT_EQ(FloatToBf16(-std::nanf("")) & 0x8000, 0x8000);
-+  EXPECT_TRUE(std::isnan(Bf16ToFloat(FloatToBf16(from_bits(0x7F800001)))));  // low-bit payload
-+  EXPECT_TRUE(std::signbit(Bf16ToFloat(0x8000)));
-+  EXPECT_EQ(Bf16ToFloat(0x0001), from_bits(0x00010000));  // subnormal
++// Whether a client connection that starts as the default user must authenticate first.
++static bool DefaultUserRequiresAuth(const acl::UserRegistry& registry) {
++  // External auth must gate connections even if the default user is nopass.
++  return acl::AuthValidator::IsEnabled() || !registry.AuthUser("default", "");
++}
 +
-   // Smallest positive subnormal half round-trips and stays finite.
-   float sub = HalfToFloat(0x0001);
-   EXPECT_GT(sub, 0.0f);
+ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
+   auto cred = user_registry_.GetCredentials("default");
+   ConnectionContext* res = new ConnectionContext{owner, std::move(cred)};
+@@ -1914,8 +1920,7 @@ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
+       res->req_auth = false;
+       res->authenticated = true;  // Automatically authenticated for Memcached protocol
+     } else {
+-      // External auth must gate connections even if the default user is nopass.
+-      res->req_auth = acl::AuthValidator::IsEnabled() || !user_registry_.AuthUser("default", "");
++      res->req_auth = DefaultUserRequiresAuth(user_registry_);
+     }
+   }
+ 
+@@ -2001,6 +2006,11 @@ void Service::Reset(CmdArgParser, CommandContext* cmd_cntx) {
+   cntx->authenticated = false;
+   cntx->auth_expires_at = std::chrono::steady_clock::time_point::max();
+ 
++  // Like Valkey, the default user's current password decides if the connection must authenticate.
++  const facade::Connection* owner = cntx->conn();
++  if (!owner->IsPrivileged() && !owner->socket()->IsUDS())
++    cntx->req_auth = DefaultUserRequiresAuth(*registry);
++
+   rb->SendSimpleString("RESET");
+ }
+ 
 ```
 
-**File**: `src/core/search/vector_utils.cc` (modified, +5/-8)
+**File**: `src/server/multi_test.cc` (modified, +7/-0)
 ```diff
-@@ -112,28 +112,25 @@ float HalfToFloat(uint16_t h) {
-   return static_cast<float>(std::bit_cast<_Float16>(h));
- }
- 
-+// The bfloat conversions use integer ops: clang cannot lower __bf16 casts on arm64 (Apple clang
-+// at -O3, clang 18 on Linux at any level: "Cannot select: fp_extend / fp_round").
- float Bf16ToFloat(uint16_t b) {
--  return static_cast<float>(std::bit_cast<__bf16>(b));
-+  // A bfloat is the upper half of a float, so widening is exact.
-+  return std::bit_cast<float>(static_cast<uint32_t>(b) << 16);
- }
- 
- uint16_t FloatToHalf(float f) {
-   return std::bit_cast<uint16_t>(static_cast<_Float16>(f));
- }
- 
- uint16_t FloatToBf16(float f) {
--#ifdef __APPLE__
--  // Round-to-nearest-even truncation of the float32 bits, done manually instead of via
--  // static_cast<__bf16>(f): that cast crashes Apple clang's backend on arm64
--  // ("Cannot select: bf16 = fp_round") at -O3.
-+  // Round to nearest even; a NaN stays a quiet NaN.
-   uint32_t bits = std::bit_cast<uint32_t>(f);
-   if (std::isnan(f)) {
-     return static_cast<uint16_t>((bits >> 16) | 0x0040);
+@@ -59,6 +59,13 @@ class MultiTest : public BaseFamilyTest {
+   MultiTest() : BaseFamilyTest() {
+     num_threads_ = kPoolThreadCount;
    }
-   bits += 0x7fff + ((bits >> 16) & 1);
-   return static_cast<uint16_t>(bits >> 16);
--#else
--  return std::bit_cast<uint16_t>(static_cast<__bf16>(f));
--#endif
- }
++
++  void SetUp() override {
++    BaseFamilyTest::SetUp();
++
++    // RESET checks the default user's password, so the registry needs the nopass default user.
++    TestInitAclFam();
++  }
+ };
  
- std::vector<std::byte> EncodeOnesVector(size_t dim, VectorDataType dt) {
+ class ScriptJournalTest : public MultiTest, public testing::WithParamInterface<string_view> {
+```
+
+**File**: `tests/dragonfly/acl_family_test.py` (modified, +15/-0)
+```diff
+@@ -614,6 +614,21 @@ async def test_require_pass_with_acl_file_order(df_factory, tmp_dir):
+     assert await client.set("foo", "bar")
+ 
+ 
++async def test_acl_reset_requires_auth_after_default_password(df_factory):
++    df = df_factory.create()
++    df.start()
++    client = aioredis.Redis(port=df.port, decode_responses=True, single_connection_client=True)
++    assert await client.ping()
++
++    # Like Valkey, RESET checks the default user's current password.
++    await client.execute_command("ACL SETUSER default resetpass >secret")
++    assert await client.execute_command("RESET") == "RESET"
++    with pytest.raises(redis.exceptions.AuthenticationError, match="Authentication required"):
++        await client.get("foo")
++
++    await client.aclose()
++
++
+ async def test_set_acl_file(async_client: aioredis.Redis, tmp_dir):
+     # Note the extra space below, it's intented to also check that we properly parse extra spaces
+     acl_file_content = "USER    roy ON #ea71c25a7a602246b4c39824b855678894a96f43bb9b71319c39700a1e045222 +@string +@fast +hset\nUSER john on nopass +@string"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8905** (2026-12-01): fix(lua): grow the Lua stack for nested redis.call replies (@vyavdoshenko)
+- **PR #8904** (2026-12-01): chore(cluster): simplify CmdSerializer (@kostasrim)
+- **PR #8902** (2026-11-30): fix(cluster): aggregate migrated container commands up to the chunk size (@kostasrim)
 - **PR #8901** (2026-11-30): fix: 2 crashes (@BorysTheDev)
-- **PR #8896** (closed): fix(server): take --dir literally when listing snapshot and AOF files (@oleg-milanov)
-- **PR #8895** (2026-11-30): fix(cluster): migrate set and hash member TTLs (@kostasrim)
-- **PR #8893** (2026-11-30): test(fuzz): fuzz in cache mode with a deterministic fill and refresh the seeds (@vyavdoshenko)
-- **PR #8892** (2026-11-30): fix(search): convert bfloat16 with integer ops (@vyavdoshenko)
-- **PR #8891** (2026-11-30): fix(server): count insert-path evictions in hard_evictions (@vyavdoshenko)
+- **PR #8900** (2026-12-01): fix: reject cross-slot SORT BY/GET patterns in cluster mode (@BorysTheDev)
+- **PR #8899** (2026-12-01): feat: oahmap integration (@BorysTheDev)
 
 ---
 
@@ -2580,21 +2657,40 @@ Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): count insert-path evictions in hard_evictions
+## X. lua): grow the Lua stack for nested redis.call replies
 
 **RULE**:
-When implementing operations in `src/server/db_slice.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/core/interpreter.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e20be386`: server): count insert-path evictions in hard_evictions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76691efa`: lua): grow the Lua stack for nested redis.call replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/db_slice.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/interpreter.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  events_.hard_evictions += evp.evicted();
+  // Whether the reply nests deeper than the lua stack can grow, so it can't be translated.
+  bool TooDeep() const {
+    return too_deep_;
+  }
+
+  bool too_deep_{false};
+  // The table and its next element take slots beyond those lua guarantees to C functions.
+  if (too_deep_ || !lua_checkstack(lua_, 2)) {
+    too_deep_ = true;
+    return;
+  }
+  if (too_deep_)
+    return;
+  int top = lua_gettop(lua_);
+  // Replace the part of the reply that fit on the stack with the error.
+  if (translator->TooDeep()) {
+    lua_settop(lua_, top);
+    translator->OnError(kReplyDepthError);
+  }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2604,7 +2700,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e20be386` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76691efa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

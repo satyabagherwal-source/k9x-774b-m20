@@ -55,8 +55,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceVersion": "hf-baai-bge-large-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "ff8ded5092e67515c8b5b5f83883fd1e2b02f8bc6178ed714300032b025bfc98",
-    "lastHarvestedAt": "2026-11-30T18:46:52.934Z",
+    "contentHash": "158124a48a7a428cd0d113f9770fcc011e0559574778b842d5a11ccba61ba630",
+    "lastHarvestedAt": "2026-12-02T03:43:21.300Z",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5"
   },
   "hf-zai-org-glm-5.3": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "c95c648b",
+    "sourceVersion": "36209d8a",
     "license": "NOASSERTION",
-    "contentHash": "b2d5b2607953a9742679bd454c996c2c65eb66e5f7593c6043e84b9b7931be81",
-    "lastHarvestedAt": "2026-11-30T19:06:05.409Z",
+    "contentHash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
+    "lastHarvestedAt": "2026-12-02T03:43:36.420Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "406fcaf8",
+    "sourceVersion": "07f0225c",
     "license": "MIT",
-    "contentHash": "9ac0c5a139c393a136db776f623daa5b5eb5e84b728d40790821d6970b93b733",
-    "lastHarvestedAt": "2026-11-30T18:55:45.622Z",
+    "contentHash": "60e90cab1c769bdf8e103ce2b8f8dc067a84793c7a87335e09d9e2b5815776bd",
+    "lastHarvestedAt": "2026-12-02T03:43:31.267Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -6633,10 +6633,10 @@
     "repository": "dalance/procs",
     "platform": "github",
     "sourceUrl": "https://github.com/dalance/procs",
-    "sourceVersion": "8741327f",
+    "sourceVersion": "31039376",
     "license": "MIT",
-    "contentHash": "5f4bbc3b9bd3da718fc62ea523aa4443144d2e694795d26850a07b7551064250",
-    "lastHarvestedAt": "2026-11-27T04:27:12.501Z",
+    "contentHash": "d6bda9bdd01fda6b206cf2b5ac239464e273340147b8d7f5dca9ae5ecbcac648",
+    "lastHarvestedAt": "2026-12-02T03:43:23.261Z",
     "learningId": "learn-github-dalance-procs"
   },
   "ionic-team-ionic-framework": {

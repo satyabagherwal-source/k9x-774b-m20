@@ -15222,3 +15222,7 @@
 | `CYCLE-20261202-O7WX` | `2026-12-02T03:34:40.401Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`20972440...`) |
 | `CYCLE-20261202-OG84` | `2026-12-02T03:34:51.172Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11687` | Yes (`30130321...`) |
 | `CYCLE-20261202-OKSY` | `2026-12-02T03:34:57.106Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11688` | Yes (`c00d10f1...`) |
+| `CYCLE-20261202-ZDU9` | `2026-12-02T03:43:21.297Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`158124a4...`) |
+| `CYCLE-20261202-ZFCP` | `2026-12-02T03:43:23.257Z` | `dalance/procs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11689` | Yes (`d6bda9bd...`) |
+| `CYCLE-20261202-ZLJ4` | `2026-12-02T03:43:31.264Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11690` | Yes (`60e90cab...`) |
+| `CYCLE-20261202-ZPI9` | `2026-12-02T03:43:36.417Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11691` | Yes (`12ae3a99...`) |
