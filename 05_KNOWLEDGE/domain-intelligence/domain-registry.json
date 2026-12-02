@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T22:16:55.869Z",
+  "last_updated": "2026-12-02T22:26:36.214Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -9290,10 +9290,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "824fdb0d658cae5313fabe62ba9e62a1a7b549952b93c3406c4b268ec0200187",
-      "created_at": "2026-12-02T20:07:04.382Z"
+      "content_hash": "35e3d215cf6d0fdccb40461b3d07714098d97bcf538daf6301bc6e0599e1c420",
+      "created_at": "2026-12-02T22:26:28.702Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10525,8 +10525,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "6531d07028fe9a7ae68b902e5053adf4424923ff9446dc1ead62978186cdff60",
-      "created_at": "2026-12-02T17:37:33.037Z"
+      "content_hash": "bb8ffbc760e9311db1119f25b99e3210a09bb01fc058a79b45326fe88f54446e",
+      "created_at": "2026-12-02T22:26:36.214Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -11218,8 +11218,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "d0a47d16f747b494a1ef8d35ae4afd63e5eb782c92a9dfc2b9f76335ec132a9a",
-      "created_at": "2026-12-02T03:06:05.189Z"
+      "content_hash": "40af9dd3a4ce517ba75a5f295c1489d2c3553b715f07614ba10cdb6d642c8edb",
+      "created_at": "2026-12-02T22:26:23.655Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11287,8 +11287,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "5c16f2d19e8dbedc6209dac13bed9d7a5b57386bca0047980ba212b4414fc07f",
-      "created_at": "2026-12-02T03:06:18.430Z"
+      "content_hash": "7050152c0cbcf6ced0b9fdd6ba66b9497995e7eb77081887209d65f8d2f793c2",
+      "created_at": "2026-12-02T22:26:34.210Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -47340,8 +47340,8 @@
       "title": "Architecture Intelligence: svenstaro/miniserve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-svenstaro-miniserve-architecture-intelligence-svenstaro-miniserve-core-invariant.md",
       "repository": "svenstaro/miniserve",
-      "content_hash": "2d22b2edbd8ee26391d55a08e67c3fd1950735fbee375eef7a6908866510d484",
-      "created_at": "2026-11-26T20:59:34.431Z"
+      "content_hash": "cd61717037a56511fbc66fdb42a8b1bf5046faf48527700e8692ca1f8e26f334",
+      "created_at": "2026-12-02T22:26:16.839Z"
     },
     "domain_intelligence-architecture-intelligence-svenstaro-miniserve-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-svenstaro-miniserve-learnings-core-invariants",
@@ -47349,8 +47349,8 @@
       "title": "Architecture Intelligence: svenstaro-miniserve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-svenstaro-miniserve-learnings-architecture-intelligence-svenstaro-miniserve-lear.md",
       "repository": "svenstaro-miniserve-learnings",
-      "content_hash": "828650ce8ead2125622699d969bcdc46205f8d617ee47f2b621c06085983b070",
-      "created_at": "2026-11-26T20:59:46.815Z"
+      "content_hash": "745fcbdc2d2558106084a148b2888928561123b5cbd7563a55c1cb097b90881b",
+      "created_at": "2026-12-02T22:26:32.715Z"
     },
     "domain_intelligence-technical-construction-intelligence-arxhr007-aliens_eye-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arxhr007-aliens_eye-core-invariants",

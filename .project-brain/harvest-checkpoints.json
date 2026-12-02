@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T22:16:49.362Z",
+  "last_updated": "2026-12-02T22:26:28.182Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "e7d8c2f7fd21cdf68bd54ddaa74e98da1b96b6a0551f231126a5477f131e1745",
-      "verified_at": "2026-12-02T20:07:03.831Z",
+      "content_hash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
+      "verified_at": "2026-12-02T22:26:28.181Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:07:03.831Z"
+      "last_updated": "2026-12-02T22:26:28.181Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -6936,14 +6936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-svenstaro-miniserve",
-      "content_hash": "aa1f3a938ea17e6a242d2fc5e6e97d06b493577c4f5790af5223c3c4a13544d2",
-      "verified_at": "2026-11-26T20:59:33.824Z",
+      "content_hash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
+      "verified_at": "2026-12-02T22:26:16.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T20:59:33.824Z"
+      "last_updated": "2026-12-02T22:26:16.327Z"
     },
     "founded-labs/react-native-reusables": {
       "repository": "founded-labs/react-native-reusables",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
-      "verified_at": "2026-12-02T03:06:04.673Z",
+      "content_hash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
+      "verified_at": "2026-12-02T22:26:23.120Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:06:04.673Z"
+      "last_updated": "2026-12-02T22:26:23.120Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",

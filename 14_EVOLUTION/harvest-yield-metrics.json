@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T22:16:49.359Z",
-  "total_cycles_completed": 14659,
-  "total_learnings_persisted": 14659,
-  "total_rules_promoted": 12841,
+  "last_updated": "2026-12-02T22:26:28.179Z",
+  "total_cycles_completed": 14662,
+  "total_learnings_persisted": 14662,
+  "total_rules_promoted": 12843,
   "history": [
-    {
-      "timestamp": "2026-12-02T05:34:00.073Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T05:44:02.780Z",
-      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T05:44:09.545Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T05:44:12.443Z",
       "repository": "open-policy-agent/gatekeeper",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T22:16:49.359Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T22:26:16.324Z",
+      "repository": "svenstaro/miniserve",
+      "learningId": "learn-github-svenstaro-miniserve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T22:26:23.117Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T22:26:28.179Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-JUWZ",
-    "timestamp": "2026-12-01T10:43:30.755Z",
-    "repository": "convaiinnovations/laya",
-    "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-K1MM",
-    "timestamp": "2026-12-01T10:43:39.454Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-K827",
-    "timestamp": "2026-12-01T10:43:47.791Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-0D4Q",
     "timestamp": "2026-12-01T10:56:20.858Z",
     "repository": "rtk-ai/rtk",
@@ -7490,6 +7445,51 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "a5c5c758fc1416fad209fc47ebcc1e021176cfc0caaa8350d360d63bd14e65e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3GQH",
+    "timestamp": "2026-12-02T22:26:16.313Z",
+    "repository": "svenstaro/miniserve",
+    "learningId": "learn-github-svenstaro-miniserve",
+    "contentHash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3LXO",
+    "timestamp": "2026-12-02T22:26:23.052Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3PVS",
+    "timestamp": "2026-12-02T22:26:28.168Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

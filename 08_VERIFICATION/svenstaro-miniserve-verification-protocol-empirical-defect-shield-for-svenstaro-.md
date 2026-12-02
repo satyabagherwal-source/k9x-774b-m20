@@ -4,22 +4,22 @@
 {
   "source_repository": "svenstaro/miniserve",
   "source_url": "https://github.com/svenstaro/miniserve",
-  "source_version": "7dae3bbd",
+  "source_version": "e62a928e",
   "license": "MIT",
-  "timestamp": "2026-11-26T20:59:34.157Z",
+  "timestamp": "2026-12-02T22:26:16.593Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-svenstaro-miniserve",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [svenstaro/miniserve](https://github.com/svenstaro/miniserve) (Revision: `7dae3bbd`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T20:59:34.157Z`  
+> **Provenance**: Harvested from [svenstaro/miniserve](https://github.com/svenstaro/miniserve) (Revision: `e62a928e`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T22:26:16.593Z`  
 > **Learning ID**: `learn-github-svenstaro-miniserve`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `svenstaro/miniserve` (Commit: `7dae3bbd`)
+- **Target Repository**: `svenstaro/miniserve` (Commit: `e62a928e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/svenstaro/miniserve](https://github.com/svenstaro/miniserve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:59:32.230Z  
+> **Harvest Timestamp**: 2026-12-02T22:26:14.793Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🌟 For when you really just want to serve some files over HTTP right now!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8180 stars
+- **Stars / Engagement**: 8197 stars
 
 ---
 
@@ -2337,13 +2337,11 @@ pub fn directory_listing(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1596** (2026-12-01): **Compile the SCSS with sasso::include! instead of a build script**
+  *Symptoms*: Following up on momiji-rs/sasso#305 (thanks for the suggestion!): sasso 0.22 now has `sasso::include!`, modelled on `grass::include!`, so the `build.rs` from #1591 can go.  ```rust static STYLESHEET: &str = sasso::include!("data/style.scss"); ```  - `sasso` moves back from `[build-dependencies]` to `[dependencies]` with `features = ["macro"]`. - `build.rs` is deleted, and the six `include_str!(concat!(env!("OUT_DIR"), …))` call sites become `sasso::include!("data/…")`. - Paths are relative to the crate root, and `@use "themes/…"` resolves relative to `style.scss`, so no load path needs configuring.  What I checked locally (macOS, against the released 0.22.1 from crates.io):  - **Same CSS.** I built this branch and current `master`, served both, and fetched `/__miniserve_internal/style.css` with each of the five themes as `--color-scheme` and `--color-scheme-dark`. All five are byte-identical. - **Rebuilds on partial edits.** Each file a stylesheet loads goes into rustc's dep-info, so editing only a theme partial rebuilds miniserve. `rerun-if-changed` is no longer needed. - **The compiler is not linked in.** The binary grows by 16 bytes. - `cargo fmt --check` and `cargo clippy -- -D warnings` are clean. `cargo test -- --test-threads 1` passes except five `validate_printed_urls` cases. Those fail the same way on unmodified `master` here: they time out connecting to this machine's Tailscale IPv6 address, so they are not related to this change.  `Cargo.lock` changes only for `sas
+
 - **Issue #1595** (2026-11-26): **Fix build**
   *Symptoms*: Currently the `dav-server` bump would require https://github.com/messense/dav-server-rs/pull/105 but it's not merged yet.
-
-- **Issue #1593** (2026-11-26): **希望在支持ssh命令执行的功能**
-  *Symptoms*: 希望在支持ssh命令执行的功能
-  **Post-Mortem & Fix Analysis**:
-  > Bro what, keep it English.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2360,139 +2358,148 @@ pub fn directory_listing(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7dae3bbd` (2026-11-26)
-**Commit Message**: Merge pull request #1589 from robjtede/fix/back-to-top-button
+### Incident Patch 1: `096b8708` (2026-11-27)
+**Commit Message**: Compile the SCSS with sasso::include! instead of a build script
 
-fix: clarify back-to-top button
+sasso 0.22 has an include! macro like grass's, so the stylesheets go
+back to being compiled where they are used, and build.rs goes away.
 
-**File**: `data/style.scss` (modified, +3/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +21/-2)
 ```diff
-@@ -530,6 +530,7 @@ th span.active span {
-   height: 3rem;
-   align-items: center;
-   justify-content: center;
-+  flex-direction: column;
-   bottom: 3rem;
-   right: 3.75rem;
-   background: var(--back_button_background);
-@@ -538,7 +539,8 @@ th span.active span {
-   color: var(--back_button_link_color);
-   display: none;
-   padding: 0;
--  font-size: 2em;
-+  font-size: 0.8125rem;
-+  line-height: 1;
- }
- 
- .back:visited {
-```
-
-**File**: `src/renderer.rs` (modified, +9/-2)
-```diff
-@@ -205,8 +205,9 @@ pub fn page(
-                             };
-                         }
-                     }
--                    a.back href="#top" {
-+                    a.back href="#top" aria-label="Back to top" {
-                         (arrow_up())
-+                        span { "top" }
-                     }
-                     div.footer {
-                         @if conf.show_wget_footer {
-@@ -721,7 +722,13 @@ fn entry_row(
- 
- /// Partial: up arrow
- fn arrow_up() -> Markup {
--    PreEscaped("⇪".to_string())
-+    html! {
-+        svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"
-+            fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
-+            aria-hidden="true" {
-+            path d="M12 3 3 12h6v9h6v-9h6Z" {}
-+        }
-+    }
- }
- 
- /// Partial: chevron left
-```
-
----
-
-### Incident Patch 2: `8a8a10de` (2026-11-26)
-**Commit Message**: Merge pull request #1595 from svenstaro/fix-build
-
-Fix build
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -952,9 +952,9 @@ checksum = "8b1e3a325bc115f096c8b77bbf027a7c2592230e70be2d985be950d3d5e60ebe"
+@@ -2913,9 +2913,28 @@ dependencies = [
  
  [[package]]
- name = "dav-server"
--version = "0.12.0"
-+version = "0.11.0"
+ name = "sasso"
+-version = "0.21.0"
++version = "0.22.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e28f6ef343637ded1f9a0d119fdf69ae6e60860e332428f3d301cb82b7e964bb"
++dependencies = [
++ "sasso-core",
++ "sasso-macros",
++]
++
++[[package]]
++name = "sasso-core"
++version = "0.22.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c010880e1aee46e0601cf1fc83b98ac1dcde7aba3c554401899a95e3037e2d83"
-+checksum = "88e9e4e7a3546a5b348518694e9f3ed5cf3fc8856e50141c197f54d79b5714a8"
- dependencies = [
-  "actix-web",
-  "bytes",
+-checksum = "4de32df330f2607c02458791223064ee98752e719e6f85804953229533c32448"
++checksum = "15df4e6474bc6909a74eb2fff03b2ff1b751f38ed64e96b1f4f64fe5fa3427b3"
++
++[[package]]
++name = "sasso-macros"
++version = "0.22.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8616bd863377c98625d55d415ae3b79aa600eb62eedf9c61bac40e5ae81a0ae3"
++dependencies = [
++ "sasso-core",
++]
+ 
+ [[package]]
+ name = "schannel"
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +1/-3)
 ```diff
-@@ -33,7 +33,7 @@ clap_complete = "4"
- clap_mangen = "0.3"
- colored = "3"
- comrak = { version = "1.2.0", default-features = false }
--dav-server = { version = "0.12", features = ["actix-compat"] }
-+dav-server = { version = "0.11", features = ["actix-compat"] }
- fast_qr = { version = "0.14", features = ["svg"] }
- futures = "0.3"
- hex = "0.4"
+@@ -50,6 +50,7 @@ regex = "1"
+ rustix = { version = "1.1.4", features = ["process", "fs"] }
+ rustls = { version = "0.23", features = ["ring"], optional = true, default-features = false }
+ rustls-pemfile = { version = "2", optional = true }
++sasso = { version = "0.22", features = ["macro"], default-features = false }
+ serde = { version = "1", features = ["derive"] }
+ sha2 = "0.11"
+ simplelog = "0.12"
+@@ -61,9 +62,6 @@ thiserror = "2"
+ tokio = { version = "1.52.3", features = ["fs", "macros"] }
+ zip = { version = "9", default-features = false }
+ 
+-[build-dependencies]
+-sasso = { version = "0.21", default-features = false }
+-
+ [features]
+ default = ["tls"]
+ # This feature allows us to use rustls only on architectures supported by ring.
 ```
 
-**File**: `tests/fixtures/mod.rs` (modified, +2/-1)
+**File**: `build.rs` (removed, +0/-31)
 ```diff
-@@ -76,7 +76,8 @@ pub fn reqwest_client() -> Client {
- /// The directories also contain files.
- #[fixture]
- pub fn tmpdir() -> TempDir {
--    let tmpdir = assert_fs::TempDir::new().expect("Couldn't create a temp dir for tests");
-+    let tmpdir = assert_fs::TempDir::with_prefix("miniserve-test")
-+        .expect("Couldn't create a temp dir for tests");
-     let mut files = FILES.to_vec();
-     files.extend_from_slice(HIDDEN_FILES);
-     for file in &files {
+@@ -1,31 +0,0 @@
+-use std::error::Error;
+-use std::path::PathBuf;
+-use std::{env, fs};
+-
+-use sasso::{FsImporter, Options};
+-
+-fn main() -> Result<(), Box<dyn Error>> {
+-    let data = PathBuf::from(env::var("CARGO_MANIFEST_DIR")?).join("data");
+-    let out = PathBuf::from(env::var("OUT_DIR")?);
+-
+-    println!("cargo:rerun-if-changed=data");
+-
+-    let importer = FsImporter::new(vec![data.to_path_buf()]);
+-    let options = Options::default().with_importer(&importer);
+-
+-    let mut sheets = vec![data.join("style.scss")];
+-    for theme in fs::read_dir(data.join("themes"))? {
+-        sheets.push(theme?.path());
+-    }
+-
+-    for sheet in sheets {
+-        let Some(name) = sheet.file_stem().and_then(|stem| stem.to_str()) else {
+-            continue;
+-        };
+-
+-        let css = sasso::compile(&fs::read_to_string(&sheet)?, &options)?;
+-        fs::write(out.join(format!("{name}.css")), css)?;
+-    }
+-
+-    Ok(())
+-}
 ```
 
----
-
-### Incident Patch 3: `7feb56e7` (2026-11-26)
-**Commit Message**: Try to fix Windows CI
-
-**File**: `tests/fixtures/mod.rs` (modified, +2/-1)
+**File**: `src/main.rs` (modified, +1/-1)
 ```diff
-@@ -76,7 +76,8 @@ pub fn reqwest_client() -> Client {
- /// The directories also contain files.
- #[fixture]
- pub fn tmpdir() -> TempDir {
--    let tmpdir = assert_fs::TempDir::new().expect("Couldn't create a temp dir for tests");
-+    let tmpdir = assert_fs::TempDir::with_prefix("miniserve-test")
-+        .expect("Couldn't create a temp dir for tests");
-     let mut files = FILES.to_vec();
-     files.extend_from_slice(HIDDEN_FILES);
-     for file in &files {
+@@ -45,7 +45,7 @@ use crate::errors::{RuntimeError, StartupError};
+ use crate::file_op::recursive_dir_size;
+ use crate::webdav_fs::RestrictedFs;
+ 
+-static STYLESHEET: &str = include_str!(concat!(env!("OUT_DIR"), "/style.css"));
++static STYLESHEET: &str = sasso::include!("data/style.scss");
+ 
+ fn main() -> Result<()> {
+     let args = args::CliArgs::parse();
+```
+
+**File**: `src/renderer.rs` (modified, +5/-5)
+```diff
+@@ -428,11 +428,11 @@ pub enum ThemeSlug {
+ impl ThemeSlug {
+     pub fn css(&self) -> &str {
+         match self {
+-            Self::Squirrel => include_str!(concat!(env!("OUT_DIR"), "/squirrel.css")),
+-            Self::Archlinux => include_str!(concat!(env!("OUT_DIR"), "/archlinux.css")),
+-            Self::AyuDark => include_str!(concat!(env!("OUT_DIR"), "/ayu_dark.css")),
+-            Self::Zenburn => include_str!(concat!(env!("OUT_DIR"), "/zenburn.css")),
+-            Self::Monokai => include_str!(concat!(env!("OUT_DIR"), "/monokai.css")),
++            Self::Squirrel => sasso::include!("data/themes/squirrel.scss"),
++            Self::Archlinux => sasso::include!("data/themes/archlinux.scss"),
++            Self::AyuDark => sasso::include!("data/themes/ayu_dark.scss"),
++            Self::Zenburn => sasso::include!("data/themes/zenburn.scss"),
++            Self::Monokai => sasso::include!("data/themes/monokai.scss"),
+         }
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1596** (2026-12-01): Compile the SCSS with sasso::include! instead of a build script (@linyiru)
 - **PR #1595** (2026-11-26): Fix build (@svenstaro)
+- **PR #1594** (closed): Add streaming per-file upload size limits (@NeilPant)
 - **PR #1591** (2026-11-03): Switch from grass to sasso (@svenstaro)
 - **PR #1590** (closed): perf: tune TCP and HTTP/1 buffering (@robjtede)
 - **PR #1589** (2026-11-26): fix: clarify back-to-top button (@robjtede)
-- **PR #1588** (closed): Bump the all-dependencies group with 10 updates (@dependabot[bot])
-- **PR #1582** (2026-10-01): Bump the all-dependencies group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -2512,33 +2519,52 @@ Fix build
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in style.scss
+## X. Compile the SCSS with sasso::include! instead of a build script
 
 **RULE**:
-When implementing operations in `data/style.scss`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in svenstaro/miniserve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in svenstaro/miniserve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7dae3bbd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `096b8708`: Compile the SCSS with sasso::include! instead of a build script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `data/style.scss`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  flex-direction: column;
-  font-size: 0.8125rem;
-  line-height: 1;
+version = "0.22.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e28f6ef343637ded1f9a0d119fdf69ae6e60860e332428f3d301cb82b7e964bb"
+dependencies = [
+ "sasso-core",
+ "sasso-macros",
+]
+
+[[package]]
+name = "sasso-core"
+version = "0.22.1"
+checksum = "15df4e6474bc6909a74eb2fff03b2ff1b751f38ed64e96b1f4f64fe5fa3427b3"
+
+[[package]]
+name = "sasso-macros"
+version = "0.22.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8616bd863377c98625d55d415ae3b79aa600eb62eedf9c61bac40e5ae81a0ae3"
+dependencies = [
+ "sasso-core",
+]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  font-size: 2em;
+version = "0.21.0"
+checksum = "4de32df330f2607c02458791223064ee98752e719e6f85804953229533c32448"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7dae3bbd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `096b8708` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

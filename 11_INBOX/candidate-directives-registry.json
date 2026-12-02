@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T22:16:55.627Z",
+  "last_updated": "2026-12-02T22:26:35.979Z",
   "directives": [
     {
       "id": "CD-001",
@@ -96626,6 +96626,68 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F81235-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-3T6R",
+      "directive_title": "Compile the SCSS with sasso::include! instead of a build script",
+      "source_repo": "svenstaro-miniserve-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3T6R-compile-the-scss-with-sasso-include-instead-of-a-build-script.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3M7N",
+      "directive_title": "count keys and deserialized values in inter-query cache size",
+      "source_repo": "open-policy-agent/opa",
+      "source_commit": "dd98d180",
+      "staged_file": "11_INBOX/candidate-directives/CD-3M7N-count-keys-and-deserialized-values-in-inter-query-cache-size.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3VWN",
+      "directive_title": "Empirical Invariant Guard in gateway.rs",
+      "source_repo": "provablehq-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3VWN-empirical-invariant-guard-in-gateway-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-C3E71A",
+      "directive_title": "Compile the SCSS with sasso::include! instead of a build script",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "svenstaro-miniserve",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C3E71A-compile-the-scss-with-sasso-include-inst.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-3UCX",
+      "directive_title": "topdown: count keys and deserialized values in inter-query cache size",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3UCX-topdown-count-keys-and-deserialized-values-in-inter-query-cache-size.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-87A918",
+      "directive_title": "Empirical Invariant Guard in gateway.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-87A918-empirical-invariant-guard-in-gateway-rs.md",
       "staged_date": "2026-12-02"
     }
   ]

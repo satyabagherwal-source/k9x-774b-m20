@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "ebfd68db",
+    "sourceVersion": "48a6c6a1",
     "license": "Apache-2.0",
-    "contentHash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
-    "lastHarvestedAt": "2026-12-02T17:36:45.372Z",
+    "contentHash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
+    "lastHarvestedAt": "2026-12-02T22:26:28.173Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -4543,10 +4543,10 @@
     "repository": "svenstaro/miniserve",
     "platform": "github",
     "sourceUrl": "https://github.com/svenstaro/miniserve",
-    "sourceVersion": "7dae3bbd",
+    "sourceVersion": "e62a928e",
     "license": "MIT",
-    "contentHash": "aa1f3a938ea17e6a242d2fc5e6e97d06b493577c4f5790af5223c3c4a13544d2",
-    "lastHarvestedAt": "2026-11-26T20:59:33.797Z",
+    "contentHash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
+    "lastHarvestedAt": "2026-12-02T22:26:16.318Z",
     "learningId": "learn-github-svenstaro-miniserve"
   },
   "founded-labs-react-native-reusables": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "04e5c985",
+    "sourceVersion": "dd98d180",
     "license": "Apache-2.0",
-    "contentHash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
-    "lastHarvestedAt": "2026-12-02T03:06:04.665Z",
+    "contentHash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
+    "lastHarvestedAt": "2026-12-02T22:26:23.058Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {

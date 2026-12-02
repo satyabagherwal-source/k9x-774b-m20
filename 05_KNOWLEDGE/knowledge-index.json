@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T22:16:56.158Z",
+  "last_updated": "2026-12-02T22:26:36.471Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29275,
+  "total_items": 29281,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c8366000",
-      "content_hash": "824fdb0d658cae5313fabe62ba9e62a1a7b549952b93c3406c4b268ec0200187",
+      "source_version": "48a6c6a1",
+      "content_hash": "35e3d215cf6d0fdccb40461b3d07714098d97bcf538daf6301bc6e0599e1c420",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T20:07:04.382Z"
+      "persisted_at": "2026-12-02T22:26:28.702Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c8366000",
-      "content_hash": "4b3032d4e53eb6b8cee3b9dfd6cf975177a7e1279107b2e481697a4e16aed139",
+      "source_version": "48a6c6a1",
+      "content_hash": "3fe6046f7aaa5ad8806a890dad06980fa61fadad79265f63bea0b29c7b9ee9c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:07:04.594Z"
+      "persisted_at": "2026-12-02T22:26:28.931Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6531d07028fe9a7ae68b902e5053adf4424923ff9446dc1ead62978186cdff60",
+      "content_hash": "bb8ffbc760e9311db1119f25b99e3210a09bb01fc058a79b45326fe88f54446e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T17:37:33.037Z"
+      "persisted_at": "2026-12-02T22:26:36.214Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -214529,8 +214529,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "04e5c985",
-      "content_hash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
+      "source_version": "dd98d180",
+      "content_hash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -214595,7 +214595,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:06:04.390Z",
+      "verified_at": "2026-12-02T22:26:22.732Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214637,10 +214637,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "04e5c985",
-      "content_hash": "d0a47d16f747b494a1ef8d35ae4afd63e5eb782c92a9dfc2b9f76335ec132a9a",
+      "source_version": "dd98d180",
+      "content_hash": "40af9dd3a4ce517ba75a5f295c1489d2c3553b715f07614ba10cdb6d642c8edb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T03:06:05.189Z"
+      "persisted_at": "2026-12-02T22:26:23.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -214649,10 +214649,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "04e5c985",
-      "content_hash": "b746f1d4fff4efd5e243008282d3e145a4c054a1bd762cf9bb49e96ceded6aee",
+      "source_version": "dd98d180",
+      "content_hash": "e254756bb5fb04d554a8b734c3db2ceb14d792d3807562c3d157842f524dbd5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:05.414Z"
+      "persisted_at": "2026-12-02T22:26:23.886Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -215123,9 +215123,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c16f2d19e8dbedc6209dac13bed9d7a5b57386bca0047980ba212b4414fc07f",
+      "content_hash": "7050152c0cbcf6ced0b9fdd6ba66b9497995e7eb77081887209d65f8d2f793c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T03:06:18.430Z"
+      "persisted_at": "2026-12-02T22:26:34.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -215135,9 +215135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "fab62f7cdeb53e8e3de754aeadc479f0b58c3920bec0946140ff7f7d377acf08",
+      "content_hash": "2c49a44ec7fdbf10fbad6840433100b9c1aa02cf5a97e7a63795c4bfc1a78036",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:18.664Z"
+      "persisted_at": "2026-12-02T22:26:34.459Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -216703,13 +216703,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "c8366000",
-      "content_hash": "e7d8c2f7fd21cdf68bd54ddaa74e98da1b96b6a0551f231126a5477f131e1745",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "48a6c6a1",
+      "content_hash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216875,6 +216875,11 @@
           "number": 11814,
           "title": "Empirical Invariant Guard in primary.rs",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11847,
+          "title": "Empirical Invariant Guard in gateway.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216882,7 +216887,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:07:03.564Z",
+      "verified_at": "2026-12-02T22:26:27.884Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221917,9 +221922,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "865ab149f11560e817351e5b413805f13fe77d6445342ff4c82d87806b1069b6",
+      "content_hash": "825d45046ff0d701bdddeb27c461bc5adde596841f1672db0e920ceb5ccfd139",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:37:33.389Z"
+      "persisted_at": "2026-12-02T22:26:36.471Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -364325,14 +364330,19 @@
       "slug": "svenstaro-miniserve",
       "platform": "github",
       "source_url": "https://github.com/svenstaro/miniserve",
-      "source_version": "7dae3bbd",
-      "content_hash": "aa1f3a938ea17e6a242d2fc5e6e97d06b493577c4f5790af5223c3c4a13544d2",
+      "source_version": "e62a928e",
+      "content_hash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
       "dossier_path": "07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md",
       "promoted_rules": [
         {
           "number": 10776,
           "title": "Empirical Invariant Guard in style.scss",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11846,
+          "title": "Compile the SCSS with sasso::include! instead of a build script",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -364341,7 +364351,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:59:33.463Z",
+      "verified_at": "2026-12-02T22:26:16.025Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364383,10 +364393,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-svenstaro-miniserve-architecture-intelligence-svenstaro-miniserve-core-invariant.md",
       "title": "Architecture Intelligence: svenstaro/miniserve Core Invariants",
       "repository": "svenstaro/miniserve",
-      "source_version": "7dae3bbd",
-      "content_hash": "2d22b2edbd8ee26391d55a08e67c3fd1950735fbee375eef7a6908866510d484",
+      "source_version": "e62a928e",
+      "content_hash": "cd61717037a56511fbc66fdb42a8b1bf5046faf48527700e8692ca1f8e26f334",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T20:59:34.431Z"
+      "persisted_at": "2026-12-02T22:26:16.839Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve",
@@ -364395,10 +364405,10 @@
       "relative_path": "08_VERIFICATION/svenstaro-miniserve-verification-protocol-empirical-defect-shield-for-svenstaro-.md",
       "title": "Verification Protocol: Empirical Defect Shield for svenstaro/miniserve",
       "repository": "svenstaro/miniserve",
-      "source_version": "7dae3bbd",
-      "content_hash": "d09da508572d884d7954efc0a0b1d54af9cc7152786190efc84344dca0fb5fc1",
+      "source_version": "e62a928e",
+      "content_hash": "fd32914daed7607148712f7971f8a8d5ae0a72d1ff3b1df16429488876953971",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T20:59:34.713Z"
+      "persisted_at": "2026-12-02T22:26:17.078Z"
     },
     "rule-10777": {
       "learning_id": "rule-10777",
@@ -364434,9 +364444,9 @@
       "title": "Architecture Intelligence: svenstaro-miniserve-learnings Core Invariants",
       "repository": "svenstaro-miniserve-learnings",
       "source_version": "HEAD",
-      "content_hash": "828650ce8ead2125622699d969bcdc46205f8d617ee47f2b621c06085983b070",
+      "content_hash": "745fcbdc2d2558106084a148b2888928561123b5cbd7563a55c1cb097b90881b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T20:59:46.815Z"
+      "persisted_at": "2026-12-02T22:26:32.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve-learnings",
@@ -364446,9 +364456,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for svenstaro-miniserve-learnings",
       "repository": "svenstaro-miniserve-learnings",
       "source_version": "HEAD",
-      "content_hash": "46a7fe5cf0351bf5de6a32812664da425bb7a4e966c6565d5f9bc4c424899c12",
+      "content_hash": "694d8aa17b294a3f2f912f53287b83df8fc22835ddf6b40c5c788b48f86634d0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T20:59:47.089Z"
+      "persisted_at": "2026-12-02T22:26:32.949Z"
     },
     "candidate_directive-query-detect-string-boolean-values-in-docker-compose-privileged-containers-en": {
       "item_id": "candidate_directive-query-detect-string-boolean-values-in-docker-compose-privileged-containers-en",
@@ -404626,6 +404636,82 @@
       "content_hash": "597156057ce8ad993bd764678e7647661b7f28c31b707d190326cd152b036fc3",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T22:16:53.369Z"
+    },
+    "rule-11846": {
+      "learning_id": "rule-11846",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11846,
+      "title": "Compile the SCSS with sasso::include! instead of a build script",
+      "source_url": "https://github.com/svenstaro/miniserve",
+      "source_version": "e62a928e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:26:16.025Z"
+    },
+    "candidate_directive-compile-the-scss-with-sasso-include-instead-of-a-build-script": {
+      "item_id": "candidate_directive-compile-the-scss-with-sasso-include-instead-of-a-build-script",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3T6R-compile-the-scss-with-sasso-include-instead-of-a-build-script.md",
+      "title": "Compile the SCSS with sasso::include! instead of a build script",
+      "repository": "svenstaro-miniserve-learnings",
+      "source_version": "HEAD",
+      "content_hash": "29bbf3872078423b15f5b026f6d834fca833afc47da8333721338a9c10e91632",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T22:26:32.456Z"
+    },
+    "candidate_directive-count-keys-and-deserialized-values-in-inter-query-cache-size": {
+      "item_id": "candidate_directive-count-keys-and-deserialized-values-in-inter-query-cache-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3M7N-count-keys-and-deserialized-values-in-inter-query-cache-size.md",
+      "title": "count keys and deserialized values in inter-query cache size",
+      "repository": "open-policy-agent/opa",
+      "source_version": "dd98d180",
+      "content_hash": "78263580c805ca318d89fa3fd05de5a074dc1ad6a20dc408ece12d404fc2b272",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T22:26:23.412Z"
+    },
+    "rule-11847": {
+      "learning_id": "rule-11847",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11847,
+      "title": "Empirical Invariant Guard in gateway.rs",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "48a6c6a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:26:27.884Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-gateway-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-gateway-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3VWN-empirical-invariant-guard-in-gateway-rs.md",
+      "title": "Empirical Invariant Guard in gateway.rs",
+      "repository": "provablehq-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc950d0bcee8787c4e7408fc1655be0a3c73a482e83a3c4f74fcae4e226c5aec",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T22:26:35.979Z"
+    },
+    "candidate_directive-topdown-count-keys-and-deserialized-values-in-inter-query-cache-size": {
+      "item_id": "candidate_directive-topdown-count-keys-and-deserialized-values-in-inter-query-cache-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3UCX-topdown-count-keys-and-deserialized-values-in-inter-query-cache-size.md",
+      "title": "topdown: count keys and deserialized values in inter-query cache size",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9401b4bd193e67f1d1ce8c491c4d0aac52fc91eb2e7236ca82344c87bf2528ec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T22:26:33.970Z"
     }
   },
   "ai-builder-brain": {

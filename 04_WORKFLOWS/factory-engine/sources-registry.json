@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T22:16:52.890Z",
-    "lastVerified": "2026-12-02T22:16:52.890Z",
+    "lastChecked": "2026-12-02T22:26:31.671Z",
+    "lastVerified": "2026-12-02T22:26:31.671Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T21:40:24.297Z",
+    "lastChecked": "2026-12-02T22:26:26.117Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T21:40:24.297Z"
+    "lastVerified": "2026-12-02T22:26:26.117Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1033,14 +1033,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T17:36:43.584Z",
-    "lastVerified": "2026-12-02T17:36:43.584Z",
+    "lastChecked": "2026-12-02T22:26:26.749Z",
+    "lastVerified": "2026-12-02T22:26:26.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
+    "contentHash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3714,11 +3714,21 @@
     "lastVerified": "2026-12-02T16:14:42.045Z"
   },
   "svenstaro-miniserve": {
-    "name": "miniserve",
+    "name": "svenstaro/miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
-    "lastChecked": "2026-12-01T20:00:00.515Z",
-    "revisionIdentifier": "7dae3bbd",
-    "lastVerified": "2026-12-01T20:00:00.515Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T22:26:14.793Z",
+    "lastVerified": "2026-12-02T22:26:14.793Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-svenstaro-miniserve",
+    "contentHash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
     "name": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -5757,9 +5767,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-02T01:50:44.847Z",
+    "lastChecked": "2026-12-02T22:26:23.637Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-02T01:50:44.847Z"
+    "lastVerified": "2026-12-02T22:26:23.637Z"
   },
   "kubearmor-kubearmor": {
     "name": "KubeArmor",
@@ -6202,14 +6212,14 @@
     "officialUrl": "https://github.com/open-policy-agent/opa",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T03:06:03.334Z",
-    "lastVerified": "2026-12-02T03:06:03.334Z",
+    "lastChecked": "2026-12-02T22:26:22.363Z",
+    "lastVerified": "2026-12-02T22:26:22.363Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "contentHash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9561,5 +9571,19 @@
     "lastChecked": "2026-12-02T22:16:30.553Z",
     "revisionIdentifier": "27f3e87c",
     "lastVerified": "2026-12-02T22:16:30.553Z"
+  },
+  "nometria-sitemap-generator": {
+    "name": "sitemap-generator",
+    "officialUrl": "https://github.com/nometria/sitemap-generator",
+    "lastChecked": "2026-12-02T22:26:13.476Z",
+    "revisionIdentifier": "6d8cae81",
+    "lastVerified": "2026-12-02T22:26:13.476Z"
+  },
+  "realm-realm-kotlin": {
+    "name": "realm-kotlin",
+    "officialUrl": "https://github.com/realm/realm-kotlin",
+    "lastChecked": "2026-12-02T22:26:15.974Z",
+    "revisionIdentifier": "9cdc4556",
+    "lastVerified": "2026-12-02T22:26:15.974Z"
   }
 }

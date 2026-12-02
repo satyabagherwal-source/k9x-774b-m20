@@ -15502,3 +15502,6 @@ Every entry in this ledger must capture:
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `3a99741c` | Multi-dimensional audit evidence | 2026-12-02T22:05:50.124Z |
 | `learn-dom-h-c74cc29f` | `project://greptimeteam-greptimedb` | `3a99741c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | 2026-12-02T22:06:36.473Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `498dbdd0` | Multi-dimensional audit evidence | 2026-12-02T22:16:49.354Z |
+| `learn-github-svenstaro-miniserve` | `https://github.com/svenstaro/miniserve` | `e62a928e` | Multi-dimensional audit evidence | 2026-12-02T22:26:16.318Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `dd98d180` | Multi-dimensional audit evidence | 2026-12-02T22:26:23.058Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `48a6c6a1` | Multi-dimensional audit evidence | 2026-12-02T22:26:28.173Z |

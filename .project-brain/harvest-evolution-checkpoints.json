@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T22:16:56.341Z",
+  "last_updated": "2026-12-02T22:26:36.676Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T16:55:02.370Z",
@@ -158,7 +158,7 @@
       "staged_for_review": 1
     },
     "open-policy-agent-opa-learnings.md": {
-      "processed_at": "2026-12-02T03:06:16.675Z",
+      "processed_at": "2026-12-02T22:26:33.188Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2058,7 +2058,7 @@
       "staged_for_review": 1
     },
     "provablehq-snarkos-learnings.md": {
-      "processed_at": "2026-12-02T17:37:32.080Z",
+      "processed_at": "2026-12-02T22:26:34.696Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3998,7 +3998,7 @@
       "staged_for_review": 0
     },
     "svenstaro-miniserve-learnings.md": {
-      "processed_at": "2026-11-26T20:59:45.453Z",
+      "processed_at": "2026-12-02T22:26:31.849Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4273,7 +4273,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7041,
+  "total_dossiers_evaluated": 7044,
   "total_canonical_promoted": 684,
-  "total_staged_for_review": 5282
+  "total_staged_for_review": 5285
 }
