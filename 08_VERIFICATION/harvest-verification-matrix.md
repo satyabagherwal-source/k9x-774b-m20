@@ -15457,3 +15457,5 @@
 | `CYCLE-20261202-XDPW` | `2026-12-02T20:57:33.620Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2047` | Yes (`ea645a86...`) |
 | `CYCLE-20261202-B7GC` | `2026-12-02T21:08:18.684Z` | `CrawlCove/xml-sitemap-validator` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11544` | Yes (`b6dba40a...`) |
 | `CYCLE-20261202-BH87` | `2026-12-02T21:08:31.351Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3556` | Yes (`c353359e...`) |
+| `CYCLE-20261202-PUHC` | `2026-12-02T21:19:41.712Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11838` | Yes (`5adb264f...`) |
+| `CYCLE-20261202-Q0EX` | `2026-12-02T21:19:49.401Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11839` | Yes (`841074c7...`) |

@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "c6d3c3b5",
+    "sourceVersion": "0151b108",
     "license": "AGPL-3.0",
-    "contentHash": "6aa0c2a6e4adae0c36e93e4992ecc347bdae97d454e6968f9bc8b6cd3798c6b6",
-    "lastHarvestedAt": "2026-12-02T00:47:10.000Z",
+    "contentHash": "841074c7f47aa8c21ff7d95d114b8b8d6adfe32283fbda331289b35a5d1f840b",
+    "lastHarvestedAt": "2026-12-02T21:19:49.407Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "36838659",
+    "sourceVersion": "7b400055",
     "license": "Apache-2.0",
-    "contentHash": "4bd44083c9ce2e13d8fa6ed162b8ff5ffcc9489aa16a02088e80b74dfef959a2",
-    "lastHarvestedAt": "2026-11-27T23:57:32.929Z",
+    "contentHash": "5adb264f5146b84e3fac1d45c1f34ec568b14b5bea73626464da3b3fede15ae8",
+    "lastHarvestedAt": "2026-12-02T21:19:41.717Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {

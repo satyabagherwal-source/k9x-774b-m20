@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T21:08:31.368Z",
+  "last_updated": "2026-12-02T21:19:49.418Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "6aa0c2a6e4adae0c36e93e4992ecc347bdae97d454e6968f9bc8b6cd3798c6b6",
-      "verified_at": "2026-12-02T00:47:10.011Z",
+      "content_hash": "841074c7f47aa8c21ff7d95d114b8b8d6adfe32283fbda331289b35a5d1f840b",
+      "verified_at": "2026-12-02T21:19:49.417Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:47:10.011Z"
+      "last_updated": "2026-12-02T21:19:49.417Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "4bd44083c9ce2e13d8fa6ed162b8ff5ffcc9489aa16a02088e80b74dfef959a2",
-      "verified_at": "2026-11-27T23:57:32.938Z",
+      "content_hash": "5adb264f5146b84e3fac1d45c1f34ec568b14b5bea73626464da3b3fede15ae8",
+      "verified_at": "2026-12-02T21:19:41.728Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:57:32.938Z"
+      "last_updated": "2026-12-02T21:19:41.728Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",

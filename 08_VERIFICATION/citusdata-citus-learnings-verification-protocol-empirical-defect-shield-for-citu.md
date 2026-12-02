@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T16:03:10.445Z",
+  "timestamp": "2026-12-02T21:19:55.476Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-citusdata-citus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [citusdata-citus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T16:03:10.445Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:19:55.476Z`  
 > **Learning ID**: `LEARN-EVO-citusdata-citus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source**: github ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
-> **Source Version**: `ba1d0eb6`  
+> **Source Version**: `0151b108`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:03:04.226Z  
+> **Timestamp**: 2026-12-02T21:19:47.764Z  
 > **Learning ID**: `learn-github-citusdata-citus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:03:04.220Z  
+> **Harvest Timestamp**: 2026-12-02T21:19:47.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12876 stars
+- **Stars / Engagement**: 12881 stars
 
 ---
 
@@ -2588,888 +2588,86 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `340a24d0` (2026-11-30)
-**Commit Message**: Fix incorrect results from nested recurring outer joins (#8842)
+### Incident Patch 1: `8d5ac98b` (2026-12-02)
+**Commit Message**: Fix use-after-free of cached WorkerNode in shard cleanup (#9044)
 
-DESCRIPTION: Fix incorrect empty results from nested recurring outer
-joins
+<!-- copilot-assessment:v1 -->
+### Agent assessment
 
-Fixes #8838.
+Self-reported assessment, not an independent review.
 
-## Root cause
+Assessed revision: `9e8a03bc7daf379d4fea509f013f7129841119e2`
 
-`QueryPushdownSqlTaskList()` combined distributed range-table indexes
-from different query levels into one bitmap. `IsInnerTableOfOuterJoin()`
-could therefore mistake a nested reference table for an outer-level
-distributed table with the same index, skip every shard task, and
-incorrectly return no rows.
+| Dimension | Assessment | Rationale |
+|---|---|---|
+| Change confidence | 9/10 | ↑ Single-function change copies name/port
+before any call that can rebuild the cache; follows existing pattern in
+shard_rebalancer.c.<br>↑ Fixed ASan build passes
+shard_move_deferred_delete,
+citus_split_shard_by_split_points_deferred_drop and
+citus_non_blocking_split_shard_cleanup with and without forced
+invalidation, zero ASan reports.<br>↓ Only PG19rc1 ASan build tested
+locally; PR CI not yet inspected. |
+| Diagnosis confidence | 9.5/10 | ↑ Local unpatched ASan build with
+forced invalidation reproduces heap-use-after-free READ 4 in the success
+log, freed via GetEffectiveConnKey → InitializeWorkerNodeCache →
+hash_destroy. |
+| Evidence fit | 9.5/10 | ↑ Local repro matches the CI ASan report on
+#8994 frame for frame (same read, free and allocation chain).<br>↓
+Original CI timing trigger was not reproduced without injection. |
+<!-- /copilot-assessment -->
 
-## Changes
+DESCRIPTION: Fi
 
-- Resolve each outer-side relation in its owning
-`PlannerInfo->simple_rte_array`, using the existing distributed-table
-predicate.
-- Replace the cross-query index bitmap with a boolean where only the
-presence of distributed tables is needed.
-- Cover nested RIGHT JOINs with the same and distinct outer distributed
-tables, plus the equivalent LEFT JOIN, including duplicate and unmatched
-rows.
-
-The CTE reuse, `NOT IN`, and `LIMIT 0` in the original generator query
-are incidental; the reduced reproducer only needs a nested recurring
-outer join.
-
-## Validation
-
-- Exact saved CI query 239 and fixture: distributed and local PostgreSQL
-both return `count=4, avg=0` after the fix (PostgreSQL 17.11).
-- Original gene
-
-**File**: `src/backend/distributed/planner/multi_physical_planner.c` (modified, +28/-16)
+**File**: `src/backend/distributed/operations/shard_cleaner.c` (modified, +8/-4)
 ```diff
-@@ -178,7 +178,7 @@ static uint32 HashPartitionCount(void);
- static Job * BuildJobTreeTaskList(Job *jobTree,
- 								  PlannerRestrictionContext *plannerRestrictionContext);
- static bool IsInnerTableOfOuterJoin(RelationRestriction *relationRestriction,
--									Bitmapset *distributedTables,
-+									List *relationRestrictionList,
- 									bool *outerPartHasDistributedTable);
- static void ErrorIfUnsupportedShardDistribution(Query *query);
- static Task * QueryPushdownTaskCreate(Query *originalQuery, int shardIndex,
-@@ -2278,7 +2278,7 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
- 	int minShardOffset = INT_MAX;
- 	int prevShardCount = 0;
- 	Bitmapset *taskRequiredForShardIndex = NULL;
--	Bitmapset *distributedTableIndex = NULL;
-+	bool hasDistributedTable = false;
+@@ -289,6 +289,10 @@ DropOrphanedResourcesForCleanup(void)
+ 		char *resourceName = record->objectName;
+ 		WorkerNode *workerNode = LookupNodeForGroup(record->nodeGroupId);
  
- 	/* error if shards are not co-partitioned */
- 	ErrorIfUnsupportedShardDistribution(query);
-@@ -2295,10 +2295,7 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
- 	RelationRestriction *relationRestriction = NULL;
- 	List *prunedShardList = NULL;
- 
--	/* First loop, gather the indexes of distributed tables
--	 *  this is required to decide whether we can skip shards
--	 *  from inner tables of outer joins
--	 */
-+	/* first check that distributed tables have the same shard count */
- 	foreach_declared_ptr(relationRestriction,
- 						 relationRestrictionContext->relationRestrictionList)
- 	{
-@@ -2321,14 +2318,13 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
++		/* Cleanup can rebuild the node cache, invalidating workerNode. */
++		char *workerName = pstrdup(workerNode->workerName);
++		int workerPort = workerNode->workerPort;
++
+ 		/*
+ 		 * Now that we have the lock, check if record exists.
+ 		 * The operation could have completed successfully just after we called
+@@ -300,22 +304,22 @@ DropOrphanedResourcesForCleanup(void)
  		}
- 		prevShardCount = cacheEntry->shardIntervalArrayLength;
  
--		distributedTableIndex = bms_add_member(distributedTableIndex,
--											   relationRestriction->index);
-+		hasDistributedTable = true;
- 	}
- 
- 	/* In the second loop, populate taskRequiredForShardIndex */
- 	bool updateQualsForOuterJoin = false;
- 	bool outerPartHasDistributedTable = false;
--	bool noDistTables = bms_is_empty(distributedTableIndex);
-+	bool noDistTables = !hasDistributedTable;
- 	bool hasRefOrSchemaShardedTable = false;
- 	forboth_ptr(prunedShardList, prunedRelationShardList,
- 				relationRestriction, relationRestrictionContext->relationRestrictionList)
-@@ -2383,7 +2379,8 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
- 		 * the table is part of the non-outer side of the join and the outer side has a
- 		 * distributed table.
- 		 */
--		if (IsInnerTableOfOuterJoin(relationRestriction, distributedTableIndex,
-+		if (IsInnerTableOfOuterJoin(relationRestriction,
-+									relationRestrictionContext->relationRestrictionList,
- 									&outerPartHasDistributedTable))
+ 		if (TryDropResourceByCleanupRecordOutsideTransaction(record,
+-															 workerNode->workerName,
+-															 workerNode->workerPort))
++															 workerName,
++															 workerPort))
  		{
- 			if (outerPartHasDistributedTable)
-@@ -2487,11 +2484,11 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
-  *   b) on the inner part of said join
-  *
-  *  The function also sets outerPartHasDistributedTable if the outer part
-- *  of the corresponding join has a distributed table.
-+ *  of the corresponding join has a distributed table in relationRestrictionList.
-  */
- static bool
- IsInnerTableOfOuterJoin(RelationRestriction *relationRestriction,
--						Bitmapset *distributedTables,
-+						List *relationRestrictionList,
- 						bool *outerPartHasDistributedTable)
- {
- 	RestrictInfo *joinInfo = NULL;
-@@ -2512,10 +2509,25 @@ IsInnerTableOfOuterJoin(RelationRestriction *relationRestriction,
- 									   joinInfo->outer_relids);
- 		if (!isInOuter)
- 		{
--			/* this table is joined in the inner part of an outer join */
--			/* set if the outer part has a distributed relation */
--			*outerPartHasDistributedTable = bms_overlap(joinInfo->outer_relids,
--														distributedTables);
-+			/*
-+			 * Range table indexes are local to each query level, so only look at
-+			 * relations planned with this restriction's PlannerInfo. Use relation
-+			 * restrictions rather than range table entries: a relation removed by
-+			 * PostgreSQL's join removal can stay in outer_relids, but it has no
-+			 * restriction and therefore contributes no shard tasks.
-+			 */
-+			*outerPartHasDistributedTable = false;
-+			RelationRestriction *outerRestriction = NULL;
-+			foreach_declared_ptr(outerRestriction, relationRestrictionList)
-+			{
-+				if (outerRestriction->plannerInfo == relationRestriction->plannerInfo &&
-+					bms_is_member(outerRestriction->index, joinInfo->outer_relids) &&
-+					IsTableWithDistKeyRTE((Node *) outerRestriction->rte))
-+				{
-+					*outerPartHasDistributedTable = true;
-+					break;
-+				}
-+			}
- 
- 			/* this is an inner table of an outer join  */
- 			return true;
-```
-
-**File**: `src/test/regress/expected/recurring_join_pushdown.out` (modified, +50/-0)
-```diff
-@@ -980,4 +980,54 @@ DEBUG:  Creating router plan
- (1 row)
- 
- SET client_min_messages TO ERROR;
-+-- Query-local range table indexes must not make the reference side of the
-+-- nested outer join look distributed, causing every shard task to be skipped.
-+SELECT count(*), count(s.a)
-+FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
-+LEFT JOIN d1 USING (a);
-+ count | count
-+---------------------------------------------------------------------
-+    57 |    54
-+(1 row)
-+
-+-- A different distributed table at the outer query level has the same issue.
-+SELECT count(*), count(s.a)
-+FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
-+LEFT JOIN d2 USING (a);
-+ count | count
-+---------------------------------------------------------------------
-+    57 |    54
-+(1 row)
-+
-+-- The equivalent LEFT JOIN spelling must return the same duplicate and NULL rows.
-+SELECT count(*), count(s.a)
-+FROM (SELECT d1.a FROM r1 LEFT JOIN d1 USING (a) ORDER BY d1.a) s
-+LEFT JOIN d2 USING (a);
-+ count | count
-+---------------------------------------------------------------------
-+    57 |    54
-+(1 row)
-+
-+-- PostgreSQL removes the join to d4_unique, but d4_unique stays on the outer
-+-- side of the d2 join. A removed relation contributes no shard tasks, so it must
-+-- not cause d2's shards to be skipped. Disable router planning so that this
-+-- single-shard query uses the pushdown planner.
-+CREATE TABLE d4_unique(a int PRIMARY KEY);
-+SELECT create_distributed_table('d4_unique', 'a', colocate_with => 'd1');
-+ create_distributed_table
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+INSERT INTO d4_unique VALUES (1), (2), (3);
-+SET citus.enable_router_execution TO off;
-+SELECT count(*), count(d2.a)
-+FROM (SELECT r1.a FROM r1 LEFT JOIN d4_unique ON r1.a = d4_unique.a) s
-+LEFT JOIN d2 ON s.a = d2.a AND d2.a = 1;
-+ count | count
-+---------------------------------------------------------------------
-+    15 |     9
-+(1 row)
-+
-+RESET citus.enable_router_execution;
- DROP SCHEMA recurring_join_pushdown CASCADE;
-```
-
-**File**: `src/test/regress/sql/recurring_join_pushdown.sql` (modified, +30/-0)
-```diff
-@@ -139,4 +139,34 @@ ORDER BY sq.a
- LIMIT 1;
- 
- SET client_min_messages TO ERROR;
-+
-+-- Query-local range table indexes must not make the reference side of the
-+-- nested outer join look distributed, causing every shard task to be skipped.
-+SELECT count(*), count(s.a)
-+FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
-+LEFT JOIN d1 USING (a);
-+
-+-- A different distributed table at the outer query level has the same issue.
-+SELECT count(*), count(s.a)
-+FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
-+LEFT JOIN d2 USING (a);
-+
-+-- The equivalent LEFT JOIN spelling must return the same duplicate and NULL rows.
-+SELECT count(*), count(s.a)
-+FROM (SELECT d1.a FROM r1 LEFT JOIN d1 USING (a) ORDER BY d1.a) s
-+LEFT JOIN d2 USING (a);
-+
-+-- PostgreSQL removes the join to d4_unique, but d4_unique stays on the outer
-+-- side of the d2 join. A removed relation contributes no shard tasks, so it must
-+-- not cause d2's shards to be skipped. Disable router planning so that this
-+-- single-shard query uses the pushdown planner.
-+CREATE TABLE d4_unique(a int PRIMARY KEY);
-+SELECT create_distributed_table('d4_unique', 'a', colocate_with => 'd1');
-+INSERT INTO d4_unique VALUES (1), (2), (3);
-+SET citus.enable_router_execution TO off;
-+SELECT count(*), count(d2.a)
-+FROM (SELECT r1.a FROM r1 LEFT JOIN d4_unique ON r1.a = d4_unique.a) s
-+LEFT JOIN d2 ON s.a = d2.a AND d2.a = 1;
-+RESET citus.enable_router_execution;
-+
- DROP SCHEMA recurring_join_pushdown CASCADE;
-```
-
----
-
-### Incident Patch 2: `87d9ce4a` (2026-11-30)
-**Commit Message**: Fix inconsistent metadata connection validation (#8964)
-
-DESCRIPTION: Fixes spurious "cannot have multiple metadata connections"
-errors
-
-## Summary
-
-`REQUIRE_METADATA_CONNECTION` kept a `useForMetadataOperations` flag on
-a cached
-connection for its whole lifetime, and checked uniqueness only when
-promoting a
-cached connection, not when opening a new one. A connection that was
-flagged in
-an earlier transaction and later marked to close (for example after a
-`citus.node_conninfo` reload) was skipped during selection but still
-counted by
-that check. A distributed SELECT followed by CREATE VIEW then failed
-with
-`cannot have multiple metadata connections`, while the same CREATE VIEW
-without
-the SELECT succeeded. The failed promotion also left the flag behind.
-
-This replaces the flag with a per-transaction binding: each connection
-hash
-entry records the connection used for metadata operations in the current
-transaction. The binding is cleared when that connection is closed and
-at
-transaction end.
-
-- The first metadata request binds the connection it gets (the first
-available
-  one, as before). Later metadata requests in the transaction use it.
-- If the bound connection is not available an
-
-**File**: `src/backend/distributed/README.md` (modified, +2/-2)
-```diff
-@@ -2110,11 +2110,11 @@ When a Citus operation needs a connection to a worker node (hostname, port, user
- - Pick any connection (default), open a new one if none exists
- - Force a new connection (FORCE_NEW_CONNECTION), even if connections already exist
- - Pick a connection outside of a transaction (OUTSIDE_TRANSACTION), or open a new one if none exists
--- Pick the connection used for metadata syncing (REQUIRE_METADATA_CONNECTION), or open a new one if none exists and mark it for metadata syncing
-+- Pick the connection used for metadata operations in the current transaction (REQUIRE_METADATA_CONNECTION), or pick or open one and use it for metadata operations until the transaction ends
- 
- In addition, the caller can claim a connection exclusively, in which case it will not be returned until it is unclaimed (or transaction end). For instance, the adaptive executor claims connections it uses exclusively. When it calls `StartNodeUserDatabaseConnection` again, it will always get a new connection that it can use to parallelize the query.
- 
--It is important that global commands like creating a type, or a function, or changing Citus metadata, all use the same connection. Otherwise, we might end up creating a type over one connection, and a function that depends on it over another. The use of the REQUIRE_METADATA_CONNECTION flag prevents this.
-+It is important that global commands like creating a type, or a function, or changing Citus metadata, all use the same connection. Otherwise, we might end up creating a type over one connection, and a function that depends on it over another. The use of the REQUIRE_METADATA_CONNECTION flag prevents this. If the metadata connection of the transaction is not available after a remote transaction was started over it, for instance because it is claimed, the request errors out rather than using another connection. If no remote transaction was started over it, for instance because it failed to connect, another connection is used instead. OUTSIDE_TRANSACTION requests do not return that connection.
- 
- The FORCE_NEW_CONNECTION and OUTSIDE_TRANSACTION flags can BOTH be used to execute (and commit) commands outside of the current transaction. Many usages of the older FORCE_NEW_CONNECTION flag could perhaps be replaced by OUTSIDE_TRANSACTION. A benefit of FORCE_NEW_CONNECTION is that it can provide a more intuitive way to parallelize commands than claiming connections exclusively. For instance, the `run_command_on_shards` uses FORCE_NEW_CONNECTION for this purpose.
- 
-```
-
-**File**: `src/backend/distributed/connection/connection_management.c` (modified, +65/-72)
-```diff
-@@ -59,8 +59,8 @@ static uint32 ConnectionHashHash(const void *key, Size keysize);
- static int ConnectionHashCompare(const void *a, const void *b, Size keysize);
- static void StartConnectionEstablishment(MultiConnection *connectionn,
- 										 ConnectionHashKey *key);
--static MultiConnection * FindAvailableConnection(dlist_head *connections, uint32 flags);
--static void ErrorIfMultipleMetadataConnectionExists(dlist_head *connections);
-+static MultiConnection * FindAvailableConnection(ConnectionHashEntry *entry,
-+												 uint32 flags);
- static void FreeConnParamsHashEntryFields(ConnParamsHashEntry *entry);
- static void AfterXactHostConnectionHandling(ConnectionHashEntry *entry, bool isCommit);
- static bool ShouldShutdownConnection(MultiConnection *connection, const int
-@@ -337,6 +337,7 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
- 		 * So initialize entry->connections list here.
- 		 */
- 		entry->isValid = false;
-+		entry->metadataConnection = NULL;
- 		entry->connections = MemoryContextAlloc(ConnectionContext,
- 												sizeof(dlist_head));
- 		dlist_init(entry->connections);
-@@ -353,7 +354,7 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
- 	if (!(flags & FORCE_NEW_CONNECTION))
- 	{
- 		/* check connection cache for a connection that's not already in use */
--		MultiConnection *connection = FindAvailableConnection(entry->connections, flags);
-+		MultiConnection *connection = FindAvailableConnection(entry, flags);
- 		if (connection)
- 		{
- 			/*
-@@ -368,6 +369,11 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
- 				IncrementStatCounterForMyDb(STAT_CONNECTION_REUSED);
- 			}
- 
-+			if (flags & REQUIRE_METADATA_CONNECTION)
-+			{
-+				entry->metadataConnection = connection;
-+			}
-+
- 			return connection;
- 		}
- 	}
-@@ -446,7 +452,7 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
- 
- 	if ((flags & REQUIRE_METADATA_CONNECTION))
- 	{
--		connection->useForMetadataOperations = true;
-+		entry->metadataConnection = connection;
- 	}
- 
- 	/* fully initialized the connection, record it */
-@@ -457,22 +463,34 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
- 
- 
- /*
-- * FindAvailableConnection searches the given list of connections for one that
-- * is not claimed exclusively.
-+ * FindAvailableConnection searches the given hash entry's connections for one
-+ * that is not claimed exclusively.
-+ *
-+ * Metadata requests must use the connection that metadata operations already
-+ * used in the current transaction, if any. If it is not available, they use
-+ * another one if no remote transaction was started over it, and error out
-+ * otherwise.
-  *
-  * If no connection is available, FindAvailableConnection returns NULL.
-  */
- static MultiConnection *
--FindAvailableConnection(dlist_head *connections, uint32 flags)
-+FindAvailableConnection(ConnectionHashEntry *entry, uint32 flags)
- {
--	List *metadataConnectionCandidateList = NIL;
-+	MultiConnection *metadataConnection = entry->metadataConnection;
-+	bool requireMetadataConnection = (flags & REQUIRE_METADATA_CONNECTION) &&
-+									 metadataConnection != NULL;
- 
- 	dlist_iter iter;
--	dlist_foreach(iter, connections)
-+	dlist_foreach(iter, entry->connections)
- 	{
- 		MultiConnection *connection =
- 			dlist_container(MultiConnection, connectionNode, iter.cur);
- 
-+		if (requireMetadataConnection && connection != metadataConnection)
-+		{
-+			continue;
-+		}
-+
- 		if (flags & OUTSIDE_TRANSACTION)
- 		{
- 			/* don't return connections that are used in transactions */
-@@ -481,6 +499,16 @@ FindAvailableConnection(dlist_head *connections, uint32 flags)
+ 			if (record->policy == CLEANUP_DEFERRED_ON_SUCCESS)
  			{
- 				continue;
+ 				ereport(LOG, (errmsg("deferred drop of orphaned resource %s on %s:%d "
+ 									 "completed",
+ 									 resourceName,
+-									 workerNode->workerName, workerNode->workerPort)));
++									 workerName, workerPort)));
  			}
-+
-+			/*
-+			 * Nor the metadata connection of this transaction, as the caller
-+			 * might claim it or run a separate transaction over it.
-+			 */
-+			if (connection == metadataConnection &&
-+				!(flags & REQUIRE_METADATA_CONNECTION))
-+			{
-+				continue;
-+			}
- 		}
+ 			else
+ 			{
+ 				ereport(LOG, (errmsg("cleaned up orphaned resource %s on %s:%d which "
+ 									 "was left behind after a failed operation",
+ 									 resourceName,
+-									 workerNode->workerName, workerNode->workerPort)));
++									 workerName, workerPort)));
+ 			}
  
- 		/* don't return claimed connections */
-@@ -515,80 +543,37 @@ FindAvailableConnection(dlist_head *connections, uint32 flags)
- 			continue;
- 		}
- 
--		if ((flags & REQUIRE_METADATA_CONNECTION) &&
--			!connection->useForMetadataOperations)
--		{
--			/*
--			 * The caller requested a metadata connection, and this is not the
--			 * metadata connection. Still, this is a candidate for becoming a
--			 * metadata connection.
--			 */
--			metadataConnectionCandidateList =
--				lappend(metadataConnectionCandidateList, connection);
--			continue;
--		}
--
- 		return connection;
- 	}
- 
--	if ((flags & REQUIRE_METADATA_CONNECTION) &&
--		list_length(metadataConnectionCandidateList) > 0)
-+	if (requireMetadataConnection)
- 	{
--		/*
--		 * Caller asked a metadata connection, and we couldn't find a connection
--		 * that has already been used for metadata operations.
--		 *
--		 * So, we pick the first connection as the metadata connection.
--		 */
--		MultiConnection *metadataConnection =
--			linitial(metadataConnectionCand
-```
-
-**File**: `src/backend/distributed/metadata/metadata_sync.c` (modified, +5/-1)
-```diff
-@@ -4830,7 +4830,11 @@ EstablishAndSetMetadataSyncBareConnections(MetadataSyncContext *context)
- {
- 	Assert(MetadataSyncTransMode == METADATA_SYNC_NON_TRANSACTIONAL);
- 
--	int connectionFlags = REQUIRE_METADATA_CONNECTION;
-+	/*
-+	 * Bare commands commit immediately, so use connections outside of the
-+	 * transaction. Marking them to close also keeps others from using them.
-+	 */
-+	int connectionFlags = OUTSIDE_TRANSACTION;
- 
- 	/* establish bare connections to activated worker nodes */
- 	List *bareConnectionList = NIL;
-```
-
-**File**: `src/backend/distributed/test/connection_management.c` (added, +145/-0)
-```diff
-@@ -0,0 +1,145 @@
-+/*-------------------------------------------------------------------------
-+ *
-+ * connection_management.c
-+ *   Regression tests for the metadata connection of a transaction.
-+ *
-+ * Copyright (c) Citus Data, Inc.
-+ *
-+ *-------------------------------------------------------------------------
-+ */
-+
-+#include "postgres.h"
-+
-+#include "fmgr.h"
-+
-+#include "utils/builtins.h"
-+#include "utils/memutils.h"
-+
-+#include "distributed/connection_management.h"
-+#include "distributed/remote_transaction.h"
-+#include "distributed/transaction_management.h"
-+
-+
-+PG_FUNCTION_INFO_V1(test_metadata_connection_selection);
-+PG_FUNCTION_INFO_V1(test_metadata_connection_id);
-+
-+static void ExpectMetadataConnectionError(const char *hostname, int32 port,
-+										  uint32 flags);
-+
-+
-+/*
-+ * ExpectMetadataConnectionError errors out unless a metadata request with the
-+ * given flags errors out because the metadata connection is not available.
-+ */
-+static void
-+ExpectMetadataConnectionError(const char *hostname, int32 port, uint32 flags)
-+{
-+	MemoryContext savedContext = CurrentMemoryContext;
-+	volatile bool failed = false;
-+
-+	PG_TRY();
-+	{
-+		GetNodeConnection(flags | REQUIRE_METADATA_CONNECTION, hostname, port);
-+	}
-+	PG_CATCH();
-+	{
-+		MemoryContextSwitchTo(savedContext);
-+		ErrorData *error = CopyErrorData();
-+		if (error->sqlerrcode != ERRCODE_OBJECT_IN_USE)
-+		{
-+			PG_RE_THROW();
-+		}
-+
-+		FlushErrorState();
-+		FreeErrorData(error);
-+		failed = true;
-+	}
-+	PG_END_TRY();
-+
-+	if (!failed)
-+	{
-+		elog(ERROR, "an unavailable metadata connection was replaced");
-+	}
-+}
-+
-+
-+/*
-+ * test_metadata_connection_selection checks that metadata requests use a single
-+ * connection in a transaction. If it is not available, they use another one if
-+ * no remote transaction was started over it, and error out otherwise.
-+ */
-+Datum
-+test_metadata_connection_selection(PG_FUNCTION_ARGS)
-+{
-+	char *hostname = text_to_cstring(PG_GETARG_TEXT_PP(0));
-+	int32 port = PG_GETARG_INT32(1);
-+
-+	MultiConnection *connection = GetNodeConnection(0, hostname, port);
-+	ClaimConnectionExclusively(connection);
-+	MultiConnection *metadataConnection =
-+		GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port);
-+	UnclaimConnection(connection);
-+
-+	/* metadata requests keep using it, other requests keep the list order */
-+	if (metadataConnection == connection ||
-+		GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port) !=
-+		metadataConnection ||
-+		GetNodeConnection(0, hostname, port) != connection)
-+	{
-+		elog(ERROR, "the metadata connection was not kept for the transaction");
-+	}
-+
-+	CloseConnection(connection);
-+	connection = GetNodeConnection(OUTSIDE_TRANSACTION, hostname, port);
-+	if (connection == metadataConnection)
-+	{
-+		elog(ERROR, "an outside transaction request got the metadata connection");
-+	}
-+	CloseConnection(connection);
-+
-+	/* a connection lost before its remote transaction started is replaced */
-+	ShutdownConnection(metadataConnection);
-+	connection = GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port);
-+	if (connection == metadataConnection ||
-+		GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port) != connection)
-+	{
-+		elog(ERROR, "the lost metadata connection was not replaced");
-+	}
-+	metadataConnection = connection;
-+
-+	/* a connection marked for closing is kept during its remote transaction */
-+	UseCoordinatedTransaction();
-+	RemoteTransactionBeginIfNecessary(metadataConnection);
-+	ForceConnectionCloseAtTransactionEnd(metadataConnection);
-+	if (GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port) !=
-+		metadataConnection)
-+	{
-+		elog(ERROR, "the metadata connection was replaced during its transaction");
-+	}
-+
-+	/* during its remote transaction, metadata requests error out if unavailable */
-+	ClaimConnectionExclusively(metadataConnection);
-+	ExpectMetadataConnectionError(hostname, port, 0);
-+	UnclaimConnection(metadataConnection);
-+	ExpectMetadataConnectionError(hostname, port, OUTSIDE_TRANSACTION);
-+
-+	PG_RETURN_VOID();
-+}
-+
-+
-+/*
-+ * test_metadata_connection_id returns the ID of the connection returned for a
-+ * metadata request, or for a request outside of the transaction.
-+ */
-+Datum
-+test_metadata_connection_id(PG_FUNCTION_ARGS)
-+{
-+	char *hostname = text_to_cstring(PG_GETARG_TEXT_PP(0));
-+	int32 port = PG_GETARG_INT32(1);
-+	uint32 flags = PG_GETARG_BOOL(2) ? OUTSIDE_TRANSACTION :
-+				   REQUIRE_METADATA_CONNECTION;
-+
-+	MultiConnection *connection = GetNodeConnection(flags, hostname, port);
-+
-+	PG_RETURN_INT64(connection->connectionId);
-+}
-```
-
-**File**: `src/include/distributed/connection_management.h` (modified, +9/-8)
-```diff
-@@ -90,7 +90,8 @@ enum MultiConnectionMode
- 	 * and execute a command over this connection. For this reason, the callers
- 	 * should also mark the connection exclusive by using
- 	 * ClaimConnectionExclusively() to keep using the same connection outside of
--	 * transactions for multiple commands.
-+	 * transactions for multiple commands. Such requests do not return the
-+	 * metadata connection of the current transaction.
- 	 */
- 	OUTSIDE_TRANSACTION = 1 << 4,
- 
-@@ -100,7 +101,10 @@ enum MultiConnectionMode
- 	 * metadata includes the distributed table on the workers) can be modified
- 	 * accross multiple connections.
- 	 *
--	 * With this flag, we guarantee that there is a single metadata connection.
-+	 * With this flag, we guarantee that metadata operations in a transaction use
-+	 * a single connection: the first request binds a connection until the
-+	 * transaction ends. If it is not available, later requests error out once a
-+	 * remote transaction was started over it, and bind another one before that.
- 	 * But note that this connection can be used for any other operation.
- 	 * In other words, this connection is not exclusively reserved for metadata
- 	 * operations.
-@@ -199,12 +203,6 @@ typedef struct MultiConnection
- 	/* is the replication origin session has already been setup for this connection. */
- 	bool isReplicationOriginSessionSetup;
- 
--	/*
--	 * Should be used to access/modify metadata. See REQUIRE_METADATA_CONNECTION for
--	 * the details.
--	 */
--	bool useForMetadataOperations;
--
- 	/* time connection establishment was started, for timeout and executor stats */
- 	instr_time connectionEstablishmentStart;
- 	instr_time connectionEstablishmentEnd;
-@@ -263,6 +261,9 @@ typedef struct ConnectionHashEntry
- 	ConnectionHashKey key;
- 	dlist_head *connections;
- 
-+	/* connection for metadata operations in the current transaction, if any */
-+	MultiConnection *metadataConnection;
-+
- 	/* connections list is valid or not */
- 	bool isValid;
- } ConnectionHashEntry;
-```
-
-**File**: `src/test/regress/expected/connection_selection.out` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+CREATE SCHEMA connection_selection;
-+SET search_path TO connection_selection;
-+CREATE FUNCTION test_metadata_connection_selection(text, integer)
-+RETURNS void
-+LANGUAGE C STRICT
-+AS 'citus', $$test_metadata_connection_selection$$;
-+SELECT test_metadata_connection_selection('localhost', :worker_1_port);
-+ test_metadata_connection_selection
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+-- run the checks again in a new transaction
-+SELECT test_metadata_connection_selection('localhost', :worker_1_port);
-+ test_metadata_connection_selection
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+CREATE FUNCTION test_metadata_connection_id(text, integer, outside_transaction boolean)
-+RETURNS bigint
-+LANGUAGE C STRICT
-+AS 'citus', $$test_metadata_connection_id$$;
-+SELECT test_metadata_connection_id('localhost', :worker_1_port, false) AS metadata_id \gset
-+-- after commit, the same connection can be used outside of a transaction, as
-+-- the next transaction does not inherit the metadata connection
-+SELECT test_metadata_connection_id('localhost', :worker_1_port, true) = :metadata_id AS reused;
-+ reused
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+BEGIN;
-+SELECT test_metadata_connection_id('localhost', :worker_1_port, false) AS metadata_id \gset
-+SAVEPOINT s1;
-+SELECT test_metadata_connection_id('localhost', :worker_1_port, true) <> :metadata_id AS not_shared;
-+ not_shared
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+ROLLBACK TO SAVEPOINT s1;
-+-- rolling back to a savepoint keeps the metadata connection
-+SELECT test_metadata_connection_id('localhost', :worker_1_port, false) = :metadata_id AS kept;
-+ kept
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+COMMIT;
-+DROP FUNCTION test_metadata_connection_id(text, integer, boolean);
-+DROP FUNCTION test_metadata_connection_selection(text, integer);
-+DROP SCHEMA connection_selection;
-```
-
-**File**: `src/test/regress/expected/failure_mx_metadata_sync.out` (modified, +74/-0)
-```diff
-@@ -227,6 +227,80 @@ SELECT start_metadata_sync_to_node('localhost', :worker_2_proxy_port);
- 
- (1 row)
- 
-+-- background metadata sync still syncs other nodes while connections to a node
-+-- time out
-+CREATE FUNCTION trigger_metadata_sync()
-+    RETURNS void
-+    LANGUAGE C STRICT
-+    AS 'citus';
-+ALTER SYSTEM SET citus.node_connection_timeout TO 1000;
-+SELECT pg_reload_conf();
-+ pg_reload_conf
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+SELECT citus.mitmproxy('conn.connect_delay(2000)');
-+ mitmproxy
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+UPDATE pg_dist_node SET metadatasynced = false WHERE hasmetadata AND groupid <> 0;
-+SELECT trigger_metadata_sync();
-+ trigger_metadata_sync
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+DO $$
-+BEGIN
-+    FOR i IN 1..60 LOOP
-+        EXIT WHEN EXISTS (SELECT 1 FROM pg_dist_node
-+                          WHERE hasmetadata AND groupid <> 0 AND metadatasynced);
-+        PERFORM pg_sleep(0.5);
-+    END LOOP;
-+END;
-+$$;
-+SELECT nodeport = :worker_2_proxy_port AS proxied, metadatasynced
-+FROM pg_dist_node WHERE hasmetadata AND groupid <> 0 ORDER BY nodeport;
-+ proxied | metadatasynced
-+---------------------------------------------------------------------
-+ t       | f
-+ f       | t
-+(2 rows)
-+
-+SELECT citus.mitmproxy('conn.allow()');
-+ mitmproxy
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+ALTER SYSTEM RESET citus.node_connection_timeout;
-+SELECT pg_reload_conf();
-+ pg_reload_conf
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+DO $$
-+BEGIN
-+    FOR i IN 1..60 LOOP
-+        EXIT WHEN NOT EXISTS (SELECT 1 FROM pg_dist_node
-+                              WHERE hasmetadata AND NOT metadatasynced);
-+        PERFORM pg_sleep(0.5);
-+    END LOOP;
-+END;
-+$$;
-+SELECT nodeport = :worker_2_proxy_port AS proxied, metadatasynced
-+FROM pg_dist_node WHERE hasmetadata AND groupid <> 0 ORDER BY nodeport;
-+ proxied | metadatasynced
-+---------------------------------------------------------------------
-+ t       | t
-+ f       | t
-+(2 rows)
-+
-+DROP FUNCTION trigger_metadata_sync();
- SET SEARCH_PATH = mx_metadata_sync;
- DROP TABLE t1;
- DROP TABLE t2;
-```
-
-**File**: `src/test/regress/expected/node_conninfo_reload.out` (modified, +69/-0)
-```diff
-@@ -613,5 +613,74 @@ select pg_sleep(0.1); -- wait for config reload to apply
- 
- (1 row)
- 
-+-- A retired metadata connection must not block promotion of an ordinary connection.
-+CREATE VIEW metadata_warm AS SELECT a FROM test;
-+ALTER SYSTEM SET citus.node_conninfo = 'sslmode=allow';
-+BEGIN;
-+SELECT pg_reload_conf();
-+ pg_reload_conf
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+SELECT pg_sleep(0.1);
-+ pg_sleep
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+SHOW citus.node_conninfo;
-+ citus.node_conninfo
-+---------------------------------------------------------------------
-+ sslmode=allow
-+(1 row)
-+
-+SELECT count(*) FROM test WHERE a = 0;
-+ count
-+---------------------------------------------------------------------
-+     0
-+(1 row)
-+
-+SAVEPOINT metadata_retry;
-+CREATE VIEW metadata_after_select AS SELECT a FROM test;
-+ROLLBACK TO metadata_retry;
-+CREATE VIEW metadata_after_select AS SELECT a FROM test;
-+COMMIT;
-+SELECT count(*) FROM metadata_after_select;
-+ count
-+---------------------------------------------------------------------
-+     0
-+(1 row)
-+
-+-- Without an intervening SELECT, allocating a replacement must work as well.
-+ALTER SYSTEM RESET citus.node_conninfo;
-+BEGIN;
-+SELECT pg_reload_conf();
-+ pg_reload_conf
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+SELECT pg_sleep(0.1);
-+ pg_sleep
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+SHOW citus.node_conninfo;
-+ citus.node_conninfo
-+---------------------------------------------------------------------
-+ sslmode=require
-+(1 row)
-+
-+CREATE VIEW metadata_without_select AS SELECT a FROM test;
-+COMMIT;
-+SELECT count(*) FROM metadata_without_select;
-+ count
-+---------------------------------------------------------------------
-+     0
-+(1 row)
-+
-+DROP VIEW metadata_warm, metadata_after_select, metadata_without_select;
- DROP SCHEMA node_conninfo_reload CASCADE;
- NOTICE:  drop cascades to table test
+ 			/* delete the cleanup record */
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9037** (2026-11-29): [14.x] Preserve the 13.6 time_partitions upgrade ladder (@ihalatci)
-- **PR #9035** (2026-11-29): [13.x] Guard time_partitions against adverse join orders (#8843) (@ihalatci)
-- **PR #9031** (2026-11-27): [12.1] Fix non-Var GROUP BY expression decomposition in distributed agg (backport #8527) (@colm-mchugh)
-- **PR #9030** (2026-11-27): [14.0] Only cancel the distributed transaction that was found deadlocked (Backport #8790) (@colm-mchugh)
-- **PR #9029** (2026-11-27): [13.2] Fix non-Var GROUP BY expression decomposition in distributed aggregat… (Backport #8527) (@colm-mchugh)
-- **PR #9028** (2026-11-27): [14.0] Fix non-Var GROUP BY expression decomposition in distributed aggregat… (Backport #8527) (@colm-mchugh)
+- **PR #9052** (closed): Skip dependency marking on forward Citus SQL patch upgrades (@kuzeyardic)
+- **PR #9050** (2026-12-02): Forward-port missing 13.x migration scripts to release-14.0 (@onurctirtir)
+- **PR #9049** (2026-12-02): Sync missing columnar migrations and historical upgrade SQL with releases (@onurctirtir)
+- **PR #9048** (2026-12-02): [13.x] Fix use-after-free of cached WorkerNode in shard cleanup (@ihalatci)
+- **PR #9047** (2026-12-02): [14] Fix use-after-free of cached WorkerNode in shard cleanup (@ihalatci)
+- **PR #9046** (2026-12-02): Prepare Citus 13.6.0 (@ihalatci)
 
 ---
 
@@ -3489,70 +2687,41 @@ available
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. incorrect results from nested recurring outer joins
+## X. use-after-free of cached WorkerNode in shard cleanup
 
 **RULE**:
-When implementing operations in `src/backend/distributed/planner/multi_physical_planner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/backend/distributed/operations/shard_cleaner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `340a24d0`: incorrect results from nested recurring outer joins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d5ac98b`: use-after-free of cached WorkerNode in shard cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/planner/multi_physical_planner.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/operations/shard_cleaner.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-									List *relationRestrictionList,
-	bool hasDistributedTable = false;
-	/* first check that distributed tables have the same shard count */
-		hasDistributedTable = true;
-	bool noDistTables = !hasDistributedTable;
-		if (IsInnerTableOfOuterJoin(relationRestriction,
-									relationRestrictionContext->relationRestrictionList,
- *  of the corresponding join has a distributed table in relationRestrictionList.
-						List *relationRestrictionList,
-			/*
-			 * Range table indexes are local to each query level, so only look at
-			 * relations planned with this restriction's PlannerInfo. Use relation
-			 * restrictions rather than range table entries: a relation removed by
-			 * PostgreSQL's join removal can stay in outer_relids, but it has no
-			 * restriction and therefore contributes no shard tasks.
-			 */
-			*outerPartHasDistributedTable = false;
-			RelationRestriction *outerRestriction = NULL;
-			foreach_declared_ptr(outerRestriction, relationRestrictionList)
-			{
-				if (outerRestriction->plannerInfo == relationRestriction->plannerInfo &&
-					bms_is_member(outerRestriction->index, joinInfo->outer_relids) &&
-					IsTableWithDistKeyRTE((Node *) outerRestriction->rte))
-				{
-					*ou
+		/* Cleanup can rebuild the node cache, invalidating workerNode. */
+		char *workerName = pstrdup(workerNode->workerName);
+		int workerPort = workerNode->workerPort;
+
+															 workerName,
+															 workerPort))
+									 workerName, workerPort)));
+									 workerName, workerPort)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-									Bitmapset *distributedTables,
-	Bitmapset *distributedTableIndex = NULL;
-	/* First loop, gather the indexes of distributed tables
-	 *  this is required to decide whether we can skip shards
-	 *  from inner tables of outer joins
-	 */
-		distributedTableIndex = bms_add_member(distributedTableIndex,
-											   relationRestriction->index);
-	bool noDistTables = bms_is_empty(distributedTableIndex);
-		if (IsInnerTableOfOuterJoin(relationRestriction, distributedTableIndex,
- *  of the corresponding join has a distributed table.
-						Bitmapset *distributedTables,
-			/* this table is joined in the inner part of an outer join */
-			/* set if the outer part has a distributed relation */
-			*outerPartHasDistributedTable = bms_overlap(joinInfo->outer_relids,
-														distributedTables);
+															 workerNode->workerName,
+															 workerNode->workerPort))
+									 workerNode->workerName, workerNode->workerPort)));
+									 workerNode->workerName, workerNode->workerPort)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `340a24d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d5ac98b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

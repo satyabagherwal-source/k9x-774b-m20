@@ -4,22 +4,22 @@
 {
   "source_repository": "citusdata/citus",
   "source_url": "https://github.com/citusdata/citus",
-  "source_version": "c6d3c3b5",
+  "source_version": "0151b108",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T00:47:10.396Z",
+  "timestamp": "2026-12-02T21:19:49.790Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-citusdata-citus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [citusdata/citus](https://github.com/citusdata/citus) (Revision: `c6d3c3b5`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T00:47:10.396Z`  
+> **Provenance**: Harvested from [citusdata/citus](https://github.com/citusdata/citus) (Revision: `0151b108`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T21:19:49.790Z`  
 > **Learning ID**: `learn-github-citusdata-citus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `citusdata/citus` (Commit: `c6d3c3b5`)
+- **Target Repository**: `citusdata/citus` (Commit: `0151b108`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:47:08.237Z  
+> **Harvest Timestamp**: 2026-12-02T21:19:47.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12880 stars
+- **Stars / Engagement**: 12881 stars
 
 ---
 
@@ -2574,790 +2574,86 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6d3c3b5` (2026-12-01)
-**Commit Message**: Update main PostgreSQL versions and test dependencies (#8973)
+### Incident Patch 1: `8d5ac98b` (2026-12-02)
+**Commit Message**: Fix use-after-free of cached WorkerNode in shard cleanup (#9044)
 
 <!-- copilot-assessment:v1 -->
 ### Agent assessment
 
 Self-reported assessment, not an independent review.
 
-Assessed revision: `239096b25bfa1f4685caf749488cc9e65157d30e`
+Assessed revision: `9e8a03bc7daf379d4fea509f013f7129841119e2`
 
 | Dimension | Assessment | Rationale |
 |---|---|---|
-| Change confidence | 7/10 | ↑ Final delta is one image-suffix line;
-exact stable publication and all 13 manifests verified.<br>↑ Five stable
-runtime build logs confirm the exact fork and Tornado 6.6.1
-installation; packaging and quality passed.<br>↑ One authorized
-failed-only rerun passed on unchanged head; all current PR checks
-success/skipped.<br>↓ Initial PG19 isolation 360-second cancellation
-remains unexplained; no post-publication container execution; known
-q13/q70 correction remains outside this PR. |
-| Diagnosis confidence | 9/10 | ↑ Saved compatibility fixtures
-reproduced failures before normalization corrections.<br>↑ Query-local
-bitmap collision independently reproduced on PG17/18/19 and corrected by
-the separate #8842 patch.<br>↓ No retained discriminating pre-fix
-FULL-regression reproduction; initial isolation timeout is not
-diagnosed. |
-| Evidence fit | 9/10 | ↑ Original saved workloads
+| Change confidence | 9/10 | ↑ Single-function change copies name/port
+before any call that can rebuild the cache; follows existing pattern in
+shard_rebalancer.c.<br>↑ Fixed ASan build passes
+shard_move_deferred_delete,
+citus_split_shard_by_split_points_deferred_drop and
+citus_non_blocking_split_shard_cleanup with and without forced
+invalidation, zero ASan reports.<br>↓ Only PG19rc1 ASan build tested
+locally; PR CI not yet inspected. |
+| Diagnosis confidence | 9.5/10 | ↑ Local unpatched ASan build with
+forced invalidation reproduces heap-use-after-free READ 4 in the success
+log, freed via GetEffectiveConnKey → InitializeWorkerNodeCache →
+hash_destroy. |
+| Evidence fit | 9.5/10 | ↑ Local repro matches the CI ASan report on
+#8994 frame for frame (same read, free and allocation chain).<br>↓
+Original CI timing trigger was not reproduced without injection. |
+<!-- /copilot-assessment -->
 
-**File**: `.devcontainer/requirements.txt` (modified, +2/-1)
-```diff
-@@ -1,9 +1,10 @@
--black==26.3.1
-+black==26.10.1
- click==8.1.7
- isort==5.12.0
- mypy-extensions==1.0.0
- packaging==23.2
- pathspec==1.0.0
- platformdirs==4.0.0
-+pytokens==0.4.1
- tomli==2.0.1
- typing_extensions==4.8.0
-```
+DESCRIPTION: Fi
 
-**File**: `.devcontainer/src/test/regress/Pipfile` (modified, +10/-8)
+**File**: `src/backend/distributed/operations/shard_cleaner.c` (modified, +8/-4)
 ```diff
-@@ -4,35 +4,37 @@ url = "https://pypi.python.org/simple"
- verify_ssl = true
+@@ -289,6 +289,10 @@ DropOrphanedResourcesForCleanup(void)
+ 		char *resourceName = record->objectName;
+ 		WorkerNode *workerNode = LookupNodeForGroup(record->nodeGroupId);
  
- [packages]
--pyasn1 = ">=0.6.4"
--mitmproxy = {git = "https://github.com/citusdata/mitmproxy.git", ref = "a16444362cc0393ccf7329f50fc909b711729de7"}
-+pyasn1 = ">=0.6.5"
-+mitmproxy = {git = "https://github.com/citusdata/mitmproxy.git", ref = "5cd63296e7dab274e275553df76e9699ea220032"}
- "aioquic" = ">=1.2.0,<1.3.0"
- "mitmproxy-rs" = ">=0.12.6,<0.13.0"
- argon2-cffi = ">=23.1.0"
- bcrypt = ">=4.1.2"
--brotli = "<=1.2.0"
-+brotli = "==1.2.1"
- h11 = "==0.16.0"
- h2 = "==4.4.1"
--tornado = ">=6.5.8,<6.6.0"
--msgpack = ">=1.2.1"
-+tornado = "==6.6.1"
-+msgpack = "==1.2.3"
-+urwid = "==4.0.7"
- zstandard = ">=0.25.0"
- construct = "*"
- docopt = "==0.6.2"
- cryptography = "==50.0.0"
- pytest = "==9.0.3"
- psycopg = "*"
--filelock = "*"
-+filelock = "==4.2.1"
-+certifi = "==2026.10.19"
- pytest-asyncio = "*"
- pytest-timeout = "*"
- pytest-xdist = "*"
- pytest-repeat = "*"
- pyyaml = "*"
--werkzeug = "==3.1.6"
-+werkzeug = "==3.1.9"
- "typing-extensions" = ">=4.13.2,<5"
- pyperclip = "==1.9.0"
- 
- [dev-packages]
--black = "==26.3.1"
-+black = "==26.10.1"
- isort = "*"
- flake8 = "*"
- flake8-bugbear = "*"
-```
-
-**File**: `.devcontainer/src/test/regress/Pipfile.lock` (modified, +330/-226)
-```diff
-@@ -1,7 +1,7 @@
- {
-     "_meta": {
-         "hash": {
--            "sha256": "2ba804b49514faf026f3ebdb7ac55402c538f9808a86af4e2945f557e951c09d"
-+            "sha256": "d8533030a737a9566052eddc84718b1a04438e4171e49c68d29b2f02013f22d0"
-         },
-         "pipfile-spec": 6,
-         "requires": {
-@@ -201,117 +201,161 @@
-         },
-         "brotli": {
-             "hashes": [
--                "sha256:022426c9e99fd65d9475dce5c195526f04bb8be8907607e27e747893f6ee3e24",
--                "sha256:072e7624b1fc4d601036ab3f4f27942ef772887e876beff0301d261210bca97f",
--                "sha256:09ac247501d1909e9ee47d309be760c89c990defbb2e0240845c892ea5ff0de4",
--                "sha256:0bbd5b5ccd157ae7913750476d48099aaf507a79841c0d04a9db4415b14842de",
--                "sha256:0cf8c3b8ba93d496b2fae778039e2f5ecc7cff99df84df337ca31d8f2252896c",
--                "sha256:14ef29fc5f310d34fc7696426071067462c9292ed98b5ff5a27ac70a200e5470",
--                "sha256:15b33fe93cedc4caaff8a0bd1eb7e3dab1c61bb22a0bf5bdfdfd97cd7da79744",
--                "sha256:1b1d6a4efedd53671c793be6dd760fcf2107da3a52331ad9ea429edf0902f27a",
--                "sha256:1b557b29782a643420e08d75aea889462a4a8796e9a6cf5621ab05a3f7da8ef2",
--                "sha256:1b71754d5b6eda54d16fbbed7fce2d8bc6c052a1b91a35c320247946ee103502",
--                "sha256:1ce223652fd4ed3eb2b7f78fbea31c52314baecfac68db44037bb4167062a937",
--                "sha256:1e68cdf321ad05797ee41d1d09169e09d40fdf51a725bb148bff892ce04583d7",
--                "sha256:260d3692396e1895c5034f204f0db022c056f9e2ac841593a4cf9426e2a3faca",
--                "sha256:26e8d3ecb0ee458a9804f47f21b74845cc823fd1bb19f02272be70774f56e2a6",
--                "sha256:2881416badd2a88a7a14d981c103a52a23a276a553a8aacc1346c2ff47c8dc17",
--                "sha256:29b7e6716ee4ea0c59e3b241f682204105f7da084d6254ec61886508efeb43bc",
--                "sha256:2a7f1d03727130fc875448b65b127a9ec5d06d19d0148e7554384229706f9d1b",
--                "sha256:2d39b54b968f4b49b5e845758e202b1035f948b0561ff5e6385e855c96625971",
--                "sha256:2e1ad3fda65ae0d93fec742a128d72e145c9c7a99ee2fcd667785d99eb25a7fe",
--                "sha256:3173e1e57cebb6d1de186e46b5680afbd82fd4301d7b2465beebe83ed317066d",
--                "sha256:3219bd9e69868e57183316ee19c84e03e8f8b5a1d1f2667e1aa8c2f91cb061ac",
--                "sha256:350c8348f0e76fff0a0fd6c26755d2653863279d086d3aa2c290a6a7251135dd",
--                "sha256:35d382625778834a7f3061b15423919aa03e4f5da34ac8e02c074e4b75ab4f84",
--                "sha256:3b90b767916ac44e93a8e28ce6adf8d551e43affb512f2377c732d486ac6514e",
--                "sha256:3e1b35d56856f3ed326b140d3c6d9db91740f22e14b06e840fe4bb1923439a18",
--                "sha256:3ebe801e0f4e56d17cd386ca6600573e3706ce1845376307f5d2cbd32149b69a",
--                "sha256:3f3c908bcc404c90c77d5a073e55271a0a498f4e0756e48127c35d91cf155947",
--                "sha256:40d918bce2b427a0c4ba189df7a006ac0c7277c180aee4617d99e9ccaaf59e6a",
--                "sha256:465a0d012b3d3e4f1d6146ea019b5c11e3e87f03d1676da1cc3833462e672fb0",
--                "sha256:4735a10f738cb5516905a121f32b24ce196ab82cfc1e4ba2e3ad1b371085fd46",
--                "sha256:4ecdb3b6dc36e6d6e14d3a1bdc6c1057c8cbf80db04031d566eb6080ce283a48",
--                "sha256:50b1b799f45da91292ffaa21a473ab3a3054fa78560e8ff67082a185274431c8",
--                "sha256:54a50a9dad16b32136b2241ddea9e4df159b41247b2ce6aac0b3276a66a8f1e5",
--                "sha256:5732eff8973dd995549a18ecbd8acd692ac611c5c0bb3f59fa3541ae27b33be3",
--                "sha256:598e88c736f63a0efec8363f9eb34e5b5536b7b6b1821e401afcb501d881f59a",
--                "sha256:640fe199048f24c474ec6f3eae67c48d286de12911110437a36a87d7c89573a6",
--                "sha256:66c02c187ad250513c2f4fce973ef402d22f80e0adce734ee4e4efd657b6cb64",
--                "sha256:67a91c5187e1eec76a61625c77a6c8c785650f5b576ca732bd33ef58b0dff49c",
--                "sha256:6be67c19e0b0c56365c6a76e393b932fb0e78b3b56b711d180dd7013cb1fd984",
--                "sha256:6c12dad5cd04530323e723787ff762bac749a7b256a5bece32b2243dd5c27b21",
--                "sha256:71a66c1c9be66595d628467401d5976158c97888c2c9379c034e1e2312c5b4f5",
--                "sha256:7274942e69b17f9cef76691bcf38f2b2d4c8a5f5dba6ec10958363dcb3308a0a",
--                "sha256:7547369c4392b47d30a3467fe8c3330b4f2e0f7730e45e3103d7d636678a808b",
--                "sha256:7a47ce5c2288702e09dc22a44d0ee6152f2c7eda97b3c8482d826a1f3cfc7da7",
--                "sha256:7a61c06b334bd99bc5ae84f1eeb36bfe01400264b3c352f968c6e30a10f9d08b",
--                "sha256:7ad8cec81f34edf44a1c6a7edf28e7b7806dfb8886e371d95dcf789ccd4e4982",
--                "sha256:7e9053f5fb4e0dfab89243079b3e217f2aea4085e4d58c5c06115fc34823707f",
--                "sha256:7fa18d65a213abcfbb2f6cafbb4c58863a8bd6f2103d65203c520ac117d1944b",
--                "sha256:81da1b229b1889f25adadc929aeb9dbc4e922bd18561b65b08dd9343cfccca84",
--                "sha256:82676c2781ecf0ab23833796062786db04648b7aae8be139f6b8065e5e7b1518",
--                "sha
-```
-
-**File**: `.github/workflows/build_and_test.yml` (modified, +6/-6)
-```diff
-@@ -35,12 +35,12 @@ jobs:
-       pgupgrade_image_name: "ghcr.io/citusdata/pgupgradetester"
-       style_checker_image_name: "ghcr.io/citusdata/stylechecker"
-       style_checker_tools_version: "0.8.33"
--      sql_snapshot_pg_version: "18.6"
--      image_suffix: "-va0a5582"
--      pg17_version: '{ "major": "17", "full": "17.11" }'
--      pg18_version: '{ "major": "18", "full": "18.6" }'
--      pg19_version: '{ "major": "19", "full": "19rc1" }'
--      upgrade_pg_versions: "17.11-18.6-19rc1"
-+      sql_snapshot_pg_version: "18.7"
-+      image_suffix: "-v68a2654"
-+      pg17_version: '{ "major": "17", "full": "17.12" }'
-+      pg18_version: '{ "major": "18", "full": "18.7" }'
-+      pg19_version: '{ "major": "19", "full": "19.0" }'
-+      upgrade_pg_versions: "17.12-18.7-19.0"
-     steps:
-       # Since GHA jobs need at least one step we use a noop step here.
-       - name: Set up parameters
-```
-
-**File**: `.github/workflows/nightly_arm64.yml` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ jobs:
-     name: Initialize parameters
-     runs-on: ubuntu-24.04
-     outputs:
--      pg_versions: '[{ "major": "17", "full": "17.11" }, { "major": "18", "full": "18.6" }]'
-+      pg_versions: '[{ "major": "17", "full": "17.12" }, { "major": "18", "full": "18.7" }]'
-     steps:
-       - name: Set up parameters
-         run: echo 'noop'
-```
-
-**File**: `.github/workflows/nightly_cassert.yml` (modified, +4/-4)
-```diff
-@@ -7,7 +7,7 @@ run-name: Nightly cassert (${{ github.ref_name }})
- # asserts surface -- that is the intended signal, not a regression gate.
- #
- # The version matrix lives in the `params` job below (single source of truth, mirroring
--# build_and_test.yml's params job, which pins 17.11 / 18.6 / 19rc1 and no longer builds PG16).
-+# build_and_test.yml's params job, which pins 17.12 / 18.7 / 19.0 and no longer builds PG16).
- 
- on:
-   schedule:
-@@ -34,9 +34,9 @@ jobs:
-     name: Initialize parameters
-     runs-on: ubuntu-24.04
-     outputs:
--      pg_versions: '[{ "major": "17", "full": "17.11" }, { "major": "18", "full": "18.6" }, { "major": "19", "full": "19rc1" }]'
--      pg_upgrade_pairs: '[{ "old": "17", "old_full": "17.11", "new": "18", "new_full": "18.6" }, { "old": "18", "old_full": "18.6", "new": "19", "new_full": "19rc1" }, { "old": "17", "old_full": "17.11", "new": "19", "new_full": "19rc1" }]'
--      citus_upgrade_pg: '[{ "major": "17", "full": "17.11" }, { "major": "18", "full": "18.6" }]'
-+      pg_versions: '[{ "major": "17", "full": "17.12" }, { "major": "18", "full": "18.7" }, { "major": "19", "full": "19.0" }]'
-+      pg_upgrade_pairs: '[{ "old": "17", "old_full": "17.12", "new": "18", "new_full": "18.7" }, { "old": "18", "old_full": "18.7", "new": "19", "new_full": "19.0" }, { "old": "17", "old_full": "17.12", "new": "19", "new_full": "19.0" }]'
-+      citus_upgrade_pg: '[{ "major": "17", "full": "17.12" }, { "major": "18", "full": "18.7" }]'
-       citus_old_version: "v14.0.1"  # 14.0-1 chains to MASTER (15.0); 14.1 has no path to 15.0 yet
-     steps:
-       - name: Set up parameters
-```
-
-**File**: `src/backend/distributed/planner/deparse_shard_query.c` (modified, +8/-2)
-```diff
-@@ -49,7 +49,6 @@
- 
- static void UpdateTaskQueryString(Query *query, Task *task);
- static RelationShard * FindRelationShard(Oid inputRelationId, List *relationShardList);
--static void ConvertRteToSubqueryWithEmptyResult(RangeTblEntry *rte);
- static bool ShouldLazyDeparseQuery(Task *task);
- static char * DeparseTaskQuery(Task *task, Query *query);
- 
-@@ -573,7 +572,7 @@ FindRelationShard(Oid inputRelationId, List *relationShardList)
-  * ConvertRteToSubqueryWithEmptyResult converts given relation RTE into
-  * subquery RTE that returns no results.
-  */
--static void
-+void
- ConvertRteToSubqueryWithEmptyResult(RangeTblEntry *rte)
- {
- 	Relation relation = table_open(rte->relid, NoLock);
-@@ -620,6 +619,13 @@ ConvertRteToSubqueryWithEmptyResult(RangeTblEntry *rte)
- 
- 	rte->rtekind = RTE_SUBQUERY;
- 
-+	/*
-+	 * Table references normally have inh set even when they have no children.
-+	 * This replacement is an ordinary empty subquery, not an append relation.
-+	 * Clear the table's flag so later planning does not mistake it for one.
-+	 */
-+	rte->inh = false;
++		/* Cleanup can rebuild the node cache, invalidating workerNode. */
++		char *workerName = pstrdup(workerNode->workerName);
++		int workerPort = workerNode->workerPort;
 +
- 	/* no permission checking for this RTE */
- 	rte->perminfoindex = 0;
+ 		/*
+ 		 * Now that we have the lock, check if record exists.
+ 		 * The operation could have completed successfully just after we called
+@@ -300,22 +304,22 @@ DropOrphanedResourcesForCleanup(void)
+ 		}
  
-```
-
-**File**: `src/backend/distributed/planner/distributed_planner.c` (modified, +369/-8)
-```diff
-@@ -15,7 +15,9 @@
- #include "funcapi.h"
- #include "miscadmin.h"
- 
-+#include "access/attmap.h"
- #include "access/htup_details.h"
-+#include "access/table.h"
- #include "access/xact.h"
- #include "catalog/pg_class.h"
- #include "catalog/pg_proc.h"
-@@ -32,10 +34,12 @@
- #include "parser/parse_relation.h"
- #include "parser/parse_type.h"
- #include "parser/parsetree.h"
-+#include "rewrite/rewriteManip.h"
- #include "utils/builtins.h"
- #include "utils/datum.h"
- #include "utils/lsyscache.h"
- #include "utils/memutils.h"
-+#include "utils/rel.h"
- #include "utils/syscache.h"
- #include "utils/typcache.h"
- 
-@@ -50,6 +54,7 @@
- #include "distributed/commands.h"
- #include "distributed/coordinator_protocol.h"
- #include "distributed/cte_inline.h"
-+#include "distributed/deparse_shard_query.h"
- #include "distributed/distributed_planner.h"
- #include "distributed/function_call_delegation.h"
- #include "distributed/insert_select_planner.h"
-@@ -81,6 +86,36 @@ static uint64 NextPlanId = 1;
- /* keep track of planner call stack levels */
- int PlannerLevel = 0;
- 
-+static void PostPGPlanNormalization(Query *originalQuery, Query *query);
-+
-+#if PG_VERSION_NUM >= PG_VERSION_16
-+typedef struct RemovedOuterJoinContext
-+{
-+	Bitmapset *referencedIdentities;
-+	List *rangeTableList;
-+	Bitmapset *removedIdentities;
-+} RemovedOuterJoinContext;
-+
-+static bool CollectReferencedRelationIdentities(Node *node, Bitmapset **identities);
-+static bool ReplaceRemovedOuterJoinRelations(Node *node,
-+											 RemovedOuterJoinContext *context);
-+static Bitmapset * RemovedOuterJoinRelationIndexes(Node *node, Query *query,
-+												   RemovedOuterJoinContext *context,
-+												   bool nullable);
-+static bool ReplaceRemovedOuterJoinRelationCopies(Node *node,
-+												  Bitmapset *removedIdentities);
-+static void ConvertRemovedOuterJoinRelation(Query *query, Index rteIndex);
-+#if PG_VERSION_NUM >= PG_VERSION_19
-+static Node * RemapRemovedOuterJoinVar(const Var *var,
-+									   replace_rte_variables_context *context);
-+#else
-+static Node * RemapRemovedOuterJoinVar(Var *var,
-+									   replace_rte_variables_context *context);
-+#endif
-+static void RemapRemovedOuterJoinColumns(Node *node, Query *query, Index rteIndex,
-+										 AttrMap *attributeMap);
-+#endif
-+
- static bool ListContainsDistributedTableRTE(List *rangeTableList,
- 											bool *maybeHasForeignDistributedTable);
- static bool PlanContainsDistributedSubPlanRTE(DistributedPlanningContext *planContext);
-@@ -135,8 +170,7 @@ static void PopPlannerRestrictionContext(void);
- static void ResetPlannerRestrictionContext(PlannerRestrictionContext *
- 										   plannerRestrictionContext);
- static PlannedStmt * PlanFastPathDistributedStmt(DistributedPlanningContext *planContext);
--static PlannedStmt * PlanDistributedStmt(DistributedPlanningContext *planContext,
--										 int rteIdCounter);
-+static PlannedStmt * PlanDistributedStmt(DistributedPlanningContext *planContext);
- static RTEListProperties * GetRTEListProperties(List *rangeTableList);
- static List * TranslatedVars(PlannerInfo *root, int relationIndex);
- static void WarnIfListHasForeignDistributedTable(List *rangeTableList);
-@@ -294,6 +328,14 @@ distributed_planner(Query *parse,
- 					copyObject(planContext.originalQuery->jointree);
+ 		if (TryDropResourceByCleanupRecordOutsideTransaction(record,
+-															 workerNode->workerName,
+-															 workerNode->workerPort))
++															 workerName,
++															 workerPort))
+ 		{
+ 			if (record->policy == CLEANUP_DEFERRED_ON_SUCCESS)
+ 			{
+ 				ereport(LOG, (errmsg("deferred drop of orphaned resource %s on %s:%d "
+ 									 "completed",
+ 									 resourceName,
+-									 workerNode->workerName, workerNode->workerPort)));
++									 workerName, workerPort)));
  			}
- #endif
-+			if (needsDistributedPlanning)
-+			{
-+				/* PostgreSQL may have inlined additional relation RTEs. */
-+				AssignRTEIdentities(ExtractRangeTableEntryList(planContext.query),
-+									rteIdCounter);
-+				PostPGPlanNormalization(planContext.originalQuery, planContext.query);
-+			}
-+
- #if PG_VERSION_NUM >= PG_VERSION_18
- 			if (needsDistributedPlanning)
+ 			else
  			{
-@@ -310,7 +352,7 @@ distributed_planner(Query *parse,
- 
- 			if (needsDistributedPlanning)
- 			{
--				result = PlanDistributedStmt(&planContext, rteIdCounter);
-+				result = PlanDistributedStmt(&planContext);
+ 				ereport(LOG, (errmsg("cleaned up orphaned resource %s on %s:%d which "
+ 									 "was left behind after a failed operation",
+ 									 resourceName,
+-									 workerNode->workerName, workerNode->workerPort)));
++									 workerName, workerPort)));
  			}
- 			else if ((result = TryToDelegateFunctionCall(&planContext)) == NULL)
- 			{
-@@ -757,13 +799,9 @@ PlanFastPathDistributedStmt(DistributedPlanningContext *planContext)
-  * planner.
-  */
- static PlannedStmt *
--PlanDistributedStmt(DistributedPlanningContext *planContext,
--					int rteIdCounter)
-+PlanDistributedStmt(DistributedPlanningContext *planContext)
- {
--	/* may've inlined new relation rtes */
- 	List *rangeTableList = ExtractRangeTableEntryList(planContext->query);
--	rteIdCounter = AssignRTEIdentities(rangeTableList, rteIdCounter);
--
  
- 	PlannedStmt *result = CreateDistributedPlannedStmt(planContext);
- 
-@@ -1243,6 +1281,8 @@ CreateDistributedPlan(uint64 planId, bool allowRecursivePlanning, Query *origina
- 
- 		standard_planner(newQuery, NULL, 0, boundParams);
- 
-+		PostPGPlanNormalization(originalQuery, newQuery);
-+
- 		/* overwrite the old transformed query with the new transformed query */
- 		*query = *newQuery;
- 
-@@ -3109,4 +3149,325 @@ DisableSelfJoinElimination(void)
- }
- 
- 
-+#endif
-+
-+
-+/*
-+ * Reconcile the original query with PostgreSQL's join removal before resuming
-+ * distributed planning. Relations introduced by PostgreSQL 
-```
-
----
-
-### Incident Patch 2: `938765f4` (2026-12-01)
-**Commit Message**: Error out on shard moves after modifications in the same transaction (#9005)
-
-DESCRIPTION: Fixes data loss when moving a shard after modifying it in
-the same transaction
-
-## Problem
-
-`citus_move_shard_placement()` and `master_move_shard_placement()` copy
-the shard's data
-over separate connections, outside the calling transaction. Blocking
-moves copy it in
-separate transactions, and moves via logical replication replicate it.
-Neither sees the
-uncommitted changes of the calling transaction. Unlike shard copies
-(`EnsureNoModificationsHaveBeenDone()`) and splits
-(`ErrorIfModificationAndSplitInTheSameTransaction()`), shard moves did
-not check for
-earlier modifications in the transaction.
-
-With `block_writes`, the changes are lost, although `COMMIT` succeeds:
-
-```sql
-BEGIN;
-INSERT INTO dist VALUES (:key);  -- :key is in shard :shard_id, on worker 1
-SELECT citus_move_shard_placement(:shard_id, 'worker-1', 5432, 'worker-2', 5432, 'block_writes');
-COMMIT;                          -- succeeds
-
-SELECT count(*) FROM dist WHERE key = :key;
--- 0
-```
-
-The copy on worker 2 does not contain the row, the metadata now points
-to worker 2, and the
-row commits only in the old placement on worker 1, whic
-
-**File**: `src/backend/distributed/operations/shard_rebalancer.c` (modified, +15/-0)
-```diff
-@@ -1229,6 +1229,10 @@ Datum
- rebalance_table_shards(PG_FUNCTION_ARGS)
- {
- 	CheckCitusVersion(ERROR);
-+
-+	/* the moves run in separate transactions */
-+	ErrorIfShardTransferAfterModifications("rebalance shards");
-+
- 	List *relationIdList = NIL;
- 	if (!PG_ARGISNULL(0))
- 	{
-@@ -1429,6 +1433,13 @@ Datum
- citus_drain_node(PG_FUNCTION_ARGS)
- {
- 	CheckCitusVersion(ERROR);
-+
-+	/*
-+	 * The moves run in separate transactions, and so does the change of
-+	 * shouldhaveshards below, which therefore needs to come after the check.
-+	 */
-+	ErrorIfShardTransferAfterModifications("drain node");
-+
- 	PG_ENSURE_ARGNOTNULL(0, "nodename");
- 	PG_ENSURE_ARGNOTNULL(1, "nodeport");
- 	PG_ENSURE_ARGNOTNULL(2, "shard_transfer_mode");
-@@ -1473,6 +1484,10 @@ Datum
- replicate_table_shards(PG_FUNCTION_ARGS)
- {
- 	CheckCitusVersion(ERROR);
-+
-+	/* the copies run in separate transactions */
-+	ErrorIfShardTransferAfterModifications("replicate shards");
-+
- 	Oid relationId = PG_GETARG_OID(0);
- 	uint32 shardReplicationFactor = PG_GETARG_INT32(1);
- 	int32 maxShardCopies = PG_GETARG_INT32(2);
-```
-
-**File**: `src/backend/distributed/operations/shard_transfer.c` (modified, +40/-0)
-```diff
-@@ -58,6 +58,7 @@
- #include "distributed/shard_rebalancer.h"
- #include "distributed/shard_split.h"
- #include "distributed/shard_transfer.h"
-+#include "distributed/transaction_management.h"
- #include "distributed/worker_manager.h"
- #include "distributed/worker_protocol.h"
- #include "distributed/worker_transaction.h"
-@@ -497,6 +498,16 @@ TransferShards(int64 shardId, char *sourceNodeName,
- 	if (transferType == SHARD_TRANSFER_MOVE)
- 	{
- 		ErrorIfMoveUnsupportedTableType(distributedTableId);
-+
-+		/*
-+		 * A second move via logical replication in the transaction errors out
-+		 * below anyway, with an error of its own.
-+		 */
-+		if (!(PlacementMovedUsingLogicalReplicationInTX &&
-+			  CanUseLogicalReplication(distributedTableId, shardReplicationMode)))
-+		{
-+			ErrorIfShardTransferAfterModifications("move shard");
-+		}
- 	}
- 	else if (transferType == SHARD_TRANSFER_COPY)
- 	{
-@@ -1532,6 +1543,35 @@ ErrorIfMoveUnsupportedTableType(Oid relationId)
- }
- 
- 
-+/*
-+ * ErrorIfShardTransferAfterModifications errors out if earlier commands of the
-+ * current transaction modified data or schema. Shard transfers copy the shards
-+ * in other transactions, which do not see these modifications. After a move,
-+ * they would only commit on the old placements, which are dropped. The other
-+ * transactions can also wait for the locks of this transaction forever, for
-+ * example to create a replication slot.
-+ *
-+ * The executor also counts commands that ran outside of the transaction, like
-+ * the secondary indexes that a move via logical replication creates, so a
-+ * blocking move after such a move errors out too, as a split does.
-+ *
-+ * operationName completes the error message, like "move shard".
-+ */
-+void
-+ErrorIfShardTransferAfterModifications(const char *operationName)
-+{
-+	if (XactModificationLevel > XACT_MODIFICATION_NONE)
-+	{
-+		ereport(ERROR, (errcode(ERRCODE_ACTIVE_SQL_TRANSACTION),
-+						errmsg("cannot %s after other modifications in the same "
-+							   "transaction", operationName),
-+						errdetail("Shards are copied in other transactions, which "
-+								  "would not see the modifications."),
-+						errhint("Run the command in a separate transaction.")));
-+	}
-+}
-+
-+
- /*
-  * VerifyTablesHaveReplicaIdentity throws an error if any of the tables
-  * cannot be safely transferred using logical replication in the automatic
-```
-
-**File**: `src/include/distributed/shard_transfer.h` (modified, +1/-0)
-```diff
-@@ -74,6 +74,7 @@ extern void TransferShards(int64 shardId,
- extern uint64 ShardListSizeInBytes(List *colocatedShardList,
- 								   char *workerNodeName, uint32 workerNodePort);
- extern void ErrorIfMoveUnsupportedTableType(Oid relationId);
-+extern void ErrorIfShardTransferAfterModifications(const char *operationName);
- extern void CopyShardsToNode(WorkerNode *sourceNode, WorkerNode *targetNode,
- 							 List *shardIntervalList, char *snapshotName);
- extern void VerifyTablesHaveReplicaIdentity(List *colocatedTableList);
-```
-
-**File**: `src/test/regress/expected/shard_move_after_modifications.out` (added, +195/-0)
-```diff
-@@ -0,0 +1,195 @@
-+--
-+-- Shard transfers copy the shards in other transactions, which do not see the
-+-- uncommitted modifications of the current transaction, so they error out
-+-- after them.
-+--
-+SET citus.shard_replication_factor TO 1;
-+--
-+-- Shard moves
-+--
-+CREATE SCHEMA move_after_modifications;
-+SET search_path TO move_after_modifications;
-+-- some moves below would otherwise wait for their own transaction forever
-+SET statement_timeout TO '60s';
-+-- to check for the cleanup records of this test at the end
-+SELECT coalesce(max(record_id), 0) AS last_cleanup_record_id FROM pg_dist_cleanup \gset
-+CREATE TABLE dist (id int PRIMARY KEY, value int);
-+SELECT create_distributed_table('dist', 'id', shard_count => 8, colocate_with => 'none');
-+ create_distributed_table
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+INSERT INTO dist SELECT i, i FROM generate_series(1, 100) i;
-+SELECT shards[1] AS shard_id, shards[2] AS second_shard_id
-+FROM (SELECT array_agg(shardid ORDER BY shardid) AS shards
-+      FROM pg_dist_shard_placement JOIN pg_dist_shard USING (shardid)
-+      WHERE logicalrelid = 'dist'::regclass AND nodeport = :worker_1_port) worker_1_shards \gset
-+SELECT min(i) AS key_in_shard FROM generate_series(1, 100) i
-+WHERE get_shard_id_for_distribution_column('dist', i) = :shard_id \gset
-+-- with block_writes, the write would only commit on the old placement, which
-+-- is dropped after the move
-+BEGIN;
-+UPDATE dist SET value = 0 WHERE id = :key_in_shard;
-+SELECT citus_move_shard_placement(:shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+ERROR:  cannot move shard after other modifications in the same transaction
-+DETAIL:  Shards are copied in other transactions, which would not see the modifications.
-+HINT:  Run the command in a separate transaction.
-+ROLLBACK;
-+-- via logical replication, creating the replication slot would wait for the
-+-- transaction
-+BEGIN;
-+DELETE FROM dist WHERE id = :key_in_shard;
-+SELECT citus_move_shard_placement(:shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'force_logical');
-+ERROR:  cannot move shard after other modifications in the same transaction
-+DETAIL:  Shards are copied in other transactions, which would not see the modifications.
-+HINT:  Run the command in a separate transaction.
-+ROLLBACK;
-+-- also in a DO block, and after DDL
-+SELECT set_config('move_after_modifications.shard_id', :'shard_id', false) IS NOT NULL AS set,
-+       set_config('move_after_modifications.source_port', :'worker_1_port', false) IS NOT NULL AS set,
-+       set_config('move_after_modifications.target_port', :'worker_2_port', false) IS NOT NULL AS set;
-+ set | set | set
-+---------------------------------------------------------------------
-+ t   | t   | t
-+(1 row)
-+
-+DO $$
-+BEGIN
-+    ALTER TABLE move_after_modifications.dist ADD COLUMN extra int;
-+    PERFORM citus_move_shard_placement(current_setting('move_after_modifications.shard_id')::bigint,
-+                                       'localhost', current_setting('move_after_modifications.source_port')::int,
-+                                       'localhost', current_setting('move_after_modifications.target_port')::int,
-+                                       'block_writes');
-+END $$;
-+ERROR:  cannot move shard after other modifications in the same transaction
-+DETAIL:  Shards are copied in other transactions, which would not see the modifications.
-+HINT:  Run the command in a separate transaction.
-+CONTEXT:  SQL statement "SELECT citus_move_shard_placement(current_setting('move_after_modifications.shard_id')::bigint,
-+                                       'localhost', current_setting('move_after_modifications.source_port')::int,
-+                                       'localhost', current_setting('move_after_modifications.target_port')::int,
-+                                       'block_writes')"
-+PL/pgSQL function inline_code_block line XX at PERFORM
-+SELECT nodeport = :worker_1_port AS not_moved FROM pg_dist_shard_placement WHERE shardid = :shard_id;
-+ not_moved
-+---------------------------------------------------------------------
-+ t
-+(1 row)
-+
-+-- several blocking moves in a transaction do not modify anything in it
-+BEGIN;
-+SELECT citus_move_shard_placement(:shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+ citus_move_shard_placement
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+SELECT citus_move_shard_placement(:second_shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+ citus_move_shard_placement
-+---------------------------------------------------------------------
-+
-+(1 row)
-+
-+COMMIT;
-+SELECT count(*) AS moved FROM pg_dist_shard_placement
-+WHERE shardid IN (:shard_id, :second_shard_id) AND nodeport = :worker_2_port;
-+ moved
-+---------------------------------------------------------------------
-+     2
-+(1 row)
-+
-+SELECT count
-```
-
-**File**: `src/test/regress/multi_1_create_citus_schedule` (modified, +8/-0)
-```diff
-@@ -156,3 +156,11 @@ test: update_subscript_fetch_8987
- # the fix.
- # ----------
- test: insert_typmod_routing
-+
-+# ----------
-+# shard_move_after_modifications covers shard transfers after modifications in
-+# the same transaction, which the N-1 (14.2-1) coordinator library lets through;
-+# a move via logical replication then waits forever, so this cannot run under
-+# the N-1 test matrix. Move back to operations_schedule at Citus 15.
-+# ----------
-+test: shard_move_after_modifications
-```
-
-**File**: `src/test/regress/sql/shard_move_after_modifications.sql` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+--
-+-- Shard transfers copy the shards in other transactions, which do not see the
-+-- uncommitted modifications of the current transaction, so they error out
-+-- after them.
-+--
-+SET citus.shard_replication_factor TO 1;
-+
-+--
-+-- Shard moves
-+--
-+CREATE SCHEMA move_after_modifications;
-+SET search_path TO move_after_modifications;
-+-- some moves below would otherwise wait for their own transaction forever
-+SET statement_timeout TO '60s';
-+-- to check for the cleanup records of this test at the end
-+SELECT coalesce(max(record_id), 0) AS last_cleanup_record_id FROM pg_dist_cleanup \gset
-+CREATE TABLE dist (id int PRIMARY KEY, value int);
-+SELECT create_distributed_table('dist', 'id', shard_count => 8, colocate_with => 'none');
-+INSERT INTO dist SELECT i, i FROM generate_series(1, 100) i;
-+SELECT shards[1] AS shard_id, shards[2] AS second_shard_id
-+FROM (SELECT array_agg(shardid ORDER BY shardid) AS shards
-+      FROM pg_dist_shard_placement JOIN pg_dist_shard USING (shardid)
-+      WHERE logicalrelid = 'dist'::regclass AND nodeport = :worker_1_port) worker_1_shards \gset
-+SELECT min(i) AS key_in_shard FROM generate_series(1, 100) i
-+WHERE get_shard_id_for_distribution_column('dist', i) = :shard_id \gset
-+
-+-- with block_writes, the write would only commit on the old placement, which
-+-- is dropped after the move
-+BEGIN;
-+UPDATE dist SET value = 0 WHERE id = :key_in_shard;
-+SELECT citus_move_shard_placement(:shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+ROLLBACK;
-+
-+-- via logical replication, creating the replication slot would wait for the
-+-- transaction
-+BEGIN;
-+DELETE FROM dist WHERE id = :key_in_shard;
-+SELECT citus_move_shard_placement(:shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'force_logical');
-+ROLLBACK;
-+
-+-- also in a DO block, and after DDL
-+SELECT set_config('move_after_modifications.shard_id', :'shard_id', false) IS NOT NULL AS set,
-+       set_config('move_after_modifications.source_port', :'worker_1_port', false) IS NOT NULL AS set,
-+       set_config('move_after_modifications.target_port', :'worker_2_port', false) IS NOT NULL AS set;
-+DO $$
-+BEGIN
-+    ALTER TABLE move_after_modifications.dist ADD COLUMN extra int;
-+    PERFORM citus_move_shard_placement(current_setting('move_after_modifications.shard_id')::bigint,
-+                                       'localhost', current_setting('move_after_modifications.source_port')::int,
-+                                       'localhost', current_setting('move_after_modifications.target_port')::int,
-+                                       'block_writes');
-+END $$;
-+SELECT nodeport = :worker_1_port AS not_moved FROM pg_dist_shard_placement WHERE shardid = :shard_id;
-+
-+-- several blocking moves in a transaction do not modify anything in it
-+BEGIN;
-+SELECT citus_move_shard_placement(:shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+SELECT citus_move_shard_placement(:second_shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+COMMIT;
-+SELECT count(*) AS moved FROM pg_dist_shard_placement
-+WHERE shardid IN (:shard_id, :second_shard_id) AND nodeport = :worker_2_port;
-+SELECT count(*), sum(value) FROM dist;
-+
-+-- the executor counts the secondary indexes that a move via logical
-+-- replication creates on the new placements as modifications, so a blocking
-+-- move after such a move errors out too, as a split does
-+CREATE TABLE indexed (id int PRIMARY KEY, value int);
-+CREATE INDEX ON indexed (value);
-+SELECT create_distributed_table('indexed', 'id', shard_count => 8, colocate_with => 'none');
-+SELECT min(shardid) AS indexed_shard_id
-+FROM pg_dist_shard_placement JOIN pg_dist_shard USING (shardid)
-+WHERE logicalrelid = 'indexed'::regclass AND nodeport = :worker_1_port \gset
-+SELECT min(shardid) AS third_shard_id
-+FROM pg_dist_shard_placement JOIN pg_dist_shard USING (shardid)
-+WHERE logicalrelid = 'dist'::regclass AND nodeport = :worker_1_port \gset
-+BEGIN;
-+SELECT citus_move_shard_placement(:indexed_shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'force_logical');
-+SELECT citus_move_shard_placement(:third_shard_id, 'localhost', :worker_1_port, 'localhost', :worker_2_port, 'block_writes');
-+ROLLBACK;
-+
-+RESET statement_timeout;
-+-- citus_cleanup_orphaned_resources() skips the records of removed nodes, which
-+-- earlier tests in the schedule can leave behind, so wait_for_resource_cleanup()
-+-- could wait forever; only check for the records of this test
-+SET client_min_messages TO WARNING;
-+CALL citus_cleanup_orphaned_resources();
-+SELECT count(*) AS not_cleaned_up FROM pg_dist_cleanup WHERE record_id > :last_cleanup_record_id;
-+DROP SCHEMA move_after_modifications CASCADE;
-+RESET client_min_messages;
-+
-+--
-+-- The rebalancer, citus_drain_node() and replicate_table_shards() move or copy
-+-- the shards in separate transactions, and also error out before they change
-+-- anything.
-+--
-+CREATE
+ 			/* delete the cleanup record */
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9042** (2026-11-30): Apply the distribution column typmod when routing INSERTs (Backport #9011) (@codeforall)
-- **PR #9041** (2026-11-30): Apply the distribution column typmod when routing INSERTs (Backport #9011) (@codeforall)
-- **PR #9037** (2026-11-29): [14.x] Preserve the 13.6 time_partitions upgrade ladder (@ihalatci)
-- **PR #9035** (2026-11-29): [13.x] Guard time_partitions against adverse join orders (#8843) (@ihalatci)
-- **PR #9034** (2026-12-01): [13.x] Fix transaction recovery after node removal (#8885) (@ihalatci)
-- **PR #9033** (2026-12-01): [13.x] Fix FK-cache mutation in parallel reference-table rebalance (#8869) (@ihalatci)
+- **PR #9052** (closed): Skip dependency marking on forward Citus SQL patch upgrades (@kuzeyardic)
+- **PR #9050** (2026-12-02): Forward-port missing 13.x migration scripts to release-14.0 (@onurctirtir)
+- **PR #9049** (2026-12-02): Sync missing columnar migrations and historical upgrade SQL with releases (@onurctirtir)
+- **PR #9048** (2026-12-02): [13.x] Fix use-after-free of cached WorkerNode in shard cleanup (@ihalatci)
+- **PR #9047** (2026-12-02): [14] Fix use-after-free of cached WorkerNode in shard cleanup (@ihalatci)
+- **PR #9046** (2026-12-02): Prepare Citus 13.6.0 (@ihalatci)
 
 ---
 
@@ -3377,32 +2673,41 @@ row commits only in the old placement on worker 1, whic
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update main PostgreSQL versions and test dependencies
+## X. use-after-free of cached WorkerNode in shard cleanup
 
 **RULE**:
-When implementing operations in `.devcontainer/requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/backend/distributed/operations/shard_cleaner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6d3c3b5`: Update main PostgreSQL versions and test dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d5ac98b`: use-after-free of cached WorkerNode in shard cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/requirements.txt`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/operations/shard_cleaner.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-black==26.10.1
-pytokens==0.4.1
+		/* Cleanup can rebuild the node cache, invalidating workerNode. */
+		char *workerName = pstrdup(workerNode->workerName);
+		int workerPort = workerNode->workerPort;
+
+															 workerName,
+															 workerPort))
+									 workerName, workerPort)));
+									 workerName, workerPort)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-black==26.3.1
+															 workerNode->workerName,
+															 workerNode->workerPort))
+									 workerNode->workerName, workerNode->workerPort)));
+									 workerNode->workerName, workerNode->workerPort)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6d3c3b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d5ac98b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

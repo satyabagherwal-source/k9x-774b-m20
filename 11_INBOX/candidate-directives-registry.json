@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T21:08:39.965Z",
+  "last_updated": "2026-12-02T21:19:57.255Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-BNVG",
+      "id": "CD-Q6H3",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BNVG-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q6H3-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -96346,6 +96346,55 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-72AE43-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-Q47A",
+      "directive_title": "Translated using Weblate (German)",
+      "source_repo": "prof18-feed-flow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q47A-translated-using-weblate-german.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Q589",
+      "directive_title": "use-after-free of cached WorkerNode in shard cleanup",
+      "source_repo": "citusdata-citus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q589-use-after-free-of-cached-workernode-in-shard-cleanup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3AEC82",
+      "directive_title": "Translated using Weblate (German)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prof18-feed-flow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3AEC82-translated-using-weblate-german-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-F58CA0",
+      "directive_title": "use-after-free of cached WorkerNode in shard cleanup",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "citusdata-citus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F58CA0-use-after-free-of-cached-workernode-in-s.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-F66C7D",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F66C7D-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

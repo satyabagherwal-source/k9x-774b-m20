@@ -15490,3 +15490,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `ba4357fd` | Multi-dimensional audit evidence | 2026-12-02T20:57:33.623Z |
 | `learn-github-crawlcove-xml-sitemap-validator` | `https://github.com/CrawlCove/crawlcove-sitemap-validator` | `34a27c6f` | Multi-dimensional audit evidence | 2026-12-02T21:08:18.690Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2187cd4b` | Multi-dimensional audit evidence | 2026-12-02T21:08:31.356Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `7b400055` | Multi-dimensional audit evidence | 2026-12-02T21:19:41.717Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `0151b108` | Multi-dimensional audit evidence | 2026-12-02T21:19:49.407Z |

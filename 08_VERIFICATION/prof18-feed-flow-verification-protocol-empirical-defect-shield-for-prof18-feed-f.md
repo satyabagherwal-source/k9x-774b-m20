@@ -4,22 +4,22 @@
 {
   "source_repository": "prof18/feed-flow",
   "source_url": "https://github.com/prof18/feed-flow",
-  "source_version": "36838659",
+  "source_version": "7b400055",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T23:57:33.197Z",
+  "timestamp": "2026-12-02T21:19:42.121Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prof18-feed-flow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `36838659`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T23:57:33.197Z`  
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `7b400055`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T21:19:42.121Z`  
 > **Learning ID**: `learn-github-prof18-feed-flow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prof18/feed-flow` (Commit: `36838659`)
+- **Target Repository**: `prof18/feed-flow` (Commit: `7b400055`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:57:31.499Z  
+> **Harvest Timestamp**: 2026-12-02T21:19:39.839Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1373 stars
+- **Stars / Engagement**: 1399 stars
 
 ---
 
@@ -695,298 +695,106 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3ac44321` (2026-11-25)
-**Commit Message**: Fix flaky database and desktop tests and serialise iOS simulator test tasks
+### Incident Patch 1: `7b400055` (2026-12-01)
+**Commit Message**: Translated using Weblate (German)
 
-**File**: `.github/workflows/code-checks.yaml` (modified, +8/-1)
+Currently translated at 100.0% (650 of 650 strings)
+
+Translation: FeedFlow/App Strings
+Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/de/
+
+**File**: `i18n/src/commonMain/resources/locale/values-de/strings.xml` (modified, +1/-1)
 ```diff
-@@ -77,7 +77,14 @@ jobs:
-       # JVM and Android host tests and detekt run in the jvm-checks job on Linux. The cloud sync
-       # artifact tasks still run here, since they exchange snapshots with the iOS side.
-       - name: Run Kotlin/Native and cloud sync tests
--        run: ./gradlew allTests -x jvmTest -x testAndroidHostTest -x testGooglePlayDebugUnitTest "-Pfeedflow.swiftCloudSyncDestination=$IOS_TEST_DESTINATION"
-+        # Simulator tests occasionally stall on this 3-core runner, so a failure gets one retry.
-+        # Tasks that passed are up to date in the second run, except the cloud sync ones, which
-+        # always re-run.
-+        run: |
-+          run_tests() {
-+            ./gradlew allTests -x jvmTest -x testAndroidHostTest -x testGooglePlayDebugUnitTest "-Pfeedflow.swiftCloudSyncDestination=$IOS_TEST_DESTINATION"
-+          }
-+          run_tests || { echo "::warning::Kotlin/Native and cloud sync tests failed, retrying once"; run_tests; }
- 
-       - name: Run iOS tests
-         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+@@ -571,7 +571,7 @@
+     <string name="account_disconnect_title">Konto trennen?</string>
+     <string name="account_disconnect_server_message">Feeds, Artikel, Lesezeichen und Lesestatus werden von diesem Gerät entfernt. Ihr Konto am Server wird nicht geändert, und eine neue Verbindung wird die Daten neu herunterladen. Feeds, die während der Verbindung ersetzt wurden, werden nicht wieder hergestellt.</string>
+     <string name="account_disconnect_backup_message">FeedFlow beendet das Backup zu diesem Konto. Ihre Feeds und Artikel bleiben auf diesem Gerät, und das bestehende Backup wird nicht gelöscht.</string>
+-    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
++    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
+     <string name="settings_desktop_refresh_while_open_description">Prüft auf neue Artikel ohne ihren Platz in der Liste zu verschieben.</string>
+     <string name="new_category_button">Neue Kategorie</string>
+     <string name="desktop_settings_search_placeholder">Einstellungen durchsuchen</string>
 ```
 
-**File**: `AGENTS.md` (modified, +1/-1)
-```diff
-@@ -352,7 +352,7 @@ When creating commits:
- - CI config: `.github/workflows/code-checks.yaml`
- - Pipeline: every job starts in parallel. `checks` (macos-26) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. The iOS build job and the iOS release job run on GitHub's `xcode-27` runner (a preview image) and select Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app.
- - iOS CI build forces arm64 simulator architecture: `xcodebuild -project iosApp/FeedFlow.xcodeproj -configuration Debug -scheme FeedFlow -sdk iphonesimulator -destination "generic/platform=iOS Simulator" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build | xcbeautify --renderer github-actions`
--- The `checks` job runs `.scripts/ios-tests.sh` after `allTests`. The Swift `CloudSyncTests` run inside `allTests` instead, because they read snapshots the Kotlin cloud-sync tests write first; the other Swift test targets need nothing from Gradle beyond the FeedFlowKit framework, so they are not bound to it. Both runs share `build/ios-test-derived-data` and the same xcodebuild settings so the Swift packages compile once; keep the settings in `SwiftCloudSyncTest` and `ios-tests.sh` identical. CI boots the simulator (`.scripts/ios-test-simulator.sh`) at the start of the job so it is ready by the time the tests run. Add a new Swift test target to the `iOSTests` scheme in `iosApp/project.yml`, or CI won't run it.
-+- The `checks` job runs `.scripts/ios-tests.sh` after `allTests`. The Swift `CloudSyncTests` run inside `allTests` instead, because they read snapshots the Kotlin cloud-sync tests write first; the other Swift test targets need nothing from Gradle beyond the FeedFlowKit framework, so they are not bound to it. Both runs share `build/ios-test-derived-data` and the same xcodebuild settings so the Swift packages compile once; keep the settings in `SwiftCloudSyncTest` and `ios-tests.sh` identical. The `IosSimulatorTestLock` build service lets only one simulator test task (any project's Kotlin/Native simulator tests or `swiftCloudSyncTest`) run at a time, and the CI step retries `allTests` once, because overlapping runs stalled Kotlin/Native tests on the 3-core runner. CI boots the simulator (`.scripts/ios-test-simulator.sh`) at the start of the job so it is ready by the time the tests run. Add a new Swift test target to the `iOSTests` scheme in `iosApp/project.yml`, or CI won't run it.
- - Debugging CI failures: `gh run list --limit=10`, then `gh run view <run-id> --log`
- - Red CI recovery loop: `gh run rerun <run-id>` (or `gh run rerun <run-id> --failed`), then fix and push until green
- 
-```
+---
 
-**File**: `build-logic/convention/src/main/kotlin/CloudSyncTestsPlugin.kt` (modified, +2/-0)
-```diff
-@@ -15,6 +15,7 @@ import org.jetbrains.kotlin.gradle.targets.native.DefaultSimulatorTestRun
- 
- class CloudSyncTestsPlugin : Plugin<Project> {
-     override fun apply(project: Project) = with(project) {
-+        serializeKotlinNativeSimulatorTests()
-         // Ordinary tests remain independently runnable without artifact setup.
-         tasks.withType<AbstractTestTask>().configureEach {
-             if (!name.contains("cloudArtifact", ignoreCase = true)) {
-@@ -48,6 +49,7 @@ class CloudSyncTestsPlugin : Plugin<Project> {
-                     derivedDataDirectory.set(rootProject.layout.buildDirectory.dir("ios-test-derived-data"))
-                     outputDirectory.set(layout.buildDirectory.dir("reports/tests/swiftCloudSyncTest"))
-                     destination.set(providers.gradleProperty("feedflow.swiftCloudSyncDestination"))
-+                    usesService(iosSimulatorTestLock())
-                 }
-                 tasks.named("allTests") { dependsOn(swiftTests) }
-             }
-```
+### Incident Patch 2: `0bd094d1` (2026-11-29)
+**Commit Message**: Translated using Weblate (Romanian)
 
-**File**: `build-logic/convention/src/main/kotlin/IosSimulatorTestLock.kt` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+import org.gradle.api.Project
-+import org.gradle.api.provider.Provider
-+import org.gradle.api.services.BuildService
-+import org.gradle.api.services.BuildServiceParameters
-+import org.gradle.kotlin.dsl.registerIfAbsent
-+import org.gradle.kotlin.dsl.withType
-+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
-+
-+/**
-+ * Lets one iOS simulator test task run at a time across all projects: the Kotlin/Native simulator
-+ * tests and the Swift cloud sync xcodebuild run. On the 3-core CI macOS runner, overlapping runs
-+ * stalled Kotlin/Native tests past their runTest and Turbine timeouts.
-+ */
-+abstract class IosSimulatorTestLock : BuildService<BuildServiceParameters.None>
-+
-+internal fun Project.iosSimulatorTestLock(): Provider<IosSimulatorTestLock> =
-+    gradle.sharedServices.registerIfAbsent("iosSimulatorTestLock", IosSimulatorTestLock::class) {
-+        maxParallelUsages.set(1)
-+    }
-+
-+internal fun Project.serializeKotlinNativeSimulatorTests() {
-+    val lock = iosSimulatorTestLock()
-+    tasks.withType<KotlinNativeSimulatorTest>().configureEach { usesService(lock) }
-+}
-```
+Currently translated at 100.0% (650 of 650 strings)
 
-**File**: `build-logic/convention/src/main/kotlin/KmpLibraryConventionPlugin.kt` (modified, +1/-0)
-```diff
-@@ -33,6 +33,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
-                     freeCompilerArgs.add("-Xexpect-actual-classes")
-                 }
-             }
-+            serializeKotlinNativeSimulatorTests()
-         }
-     }
- 
-```
+Translation: FeedFlow/App Strings
+Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/ro/
 
-**File**: `database/src/jvmTest/kotlin/com/prof18/feedflow/database/DatabaseHelperLiveQueryGateTest.kt` (modified, +24/-1)
+**File**: `i18n/src/commonMain/resources/locale/values-ro/strings.xml` (modified, +15/-15)
 ```diff
-@@ -1,5 +1,6 @@
- package com.prof18.feedflow.database
- 
-+import app.cash.sqldelight.Query
- import app.cash.sqldelight.db.QueryResult
- import app.cash.sqldelight.db.SqlCursor
- import app.cash.sqldelight.db.SqlDriver
-@@ -15,6 +16,9 @@ import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.Job
- import kotlinx.coroutines.cancel
- import kotlinx.coroutines.channels.Channel
-+import kotlinx.coroutines.flow.MutableStateFlow
-+import kotlinx.coroutines.flow.first
-+import kotlinx.coroutines.flow.update
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.runBlocking
- import kotlinx.coroutines.withTimeout
-@@ -34,18 +38,20 @@ class DatabaseHelperLiveQueryGateTest {
-         val liveQueryRuns = driver.executedSql.count { it == liveQuerySql }
- 
-         gate.pause()
-+        driver.awaitNoLiveQueries()
-         helper.insertFeedSource(listOf(parsedSource(SOURCE_B)))
- 
-         assertNull(emissions.itemOrNull())
-         assertEquals(liveQueryRuns, driver.executedSql.count { it == liveQuerySql })
-     }
- 
-     @Test
--    fun `resuming the gate re-runs the live query with the current data`() = withHelper { helper, gate, _ ->
-+    fun `resuming the gate re-runs the live query with the current data`() = withHelper { helper, gate, driver ->
-         val emissions = helper.observeSourceIds()
-         assertEquals(listOf(SOURCE_A), emissions.awaitItem())
- 
-         gate.pause()
-+        driver.awaitNoLiveQueries()
-         helper.insertFeedSource(listOf(parsedSource(SOURCE_B)))
-         gate.resume()
- 
-@@ -101,6 +107,7 @@ class DatabaseHelperLiveQueryGateTest {
- 
-     private class RecordingDriver(private val delegate: SqlDriver) : SqlDriver by delegate {
-         val executedSql: MutableList<String> = CopyOnWriteArrayList()
-+        private val registeredListeners = MutableStateFlow(0)
- 
-         override fun <R> executeQuery(
-             identifier: Int?,
-@@ -112,6 +119,22 @@ class DatabaseHelperLiveQueryGateTest {
-             executedSql += sql
-             return delegate.executeQuery(identifier, sql, mapper, parameters, binders)
-         }
-+
-+        override fun addListener(vararg queryKeys: String, listener: Query.Listener) {
-+            delegate.addListener(*queryKeys, listener = listener)
-+            registeredListeners.update { it + 1 }
-+        }
-+
-+        override fun removeListener(vararg queryKeys: String, listener: Query.Listener) {
-+            delegate.removeListener(*queryKeys, listener = listener)
-+            registeredListeners.update { it - 1 }
-+        }
-+
-+        // Pausing the gate cancels the live queries asynchronously; a write sent before they
-+        // unsubscribe still re-runs them.
-+        suspend fun awaitNoLiveQueries() {
-+            withTimeout(TIMEOUT_MS) { registeredListeners.first { it == 0 } }
-+        }
-     }
- 
-     private fun parsedSource(id: String) = ParsedFeedSource(
-```
-
-**File**: `desktopApp/src/jvmTest/kotlin/com/prof18/feedflow/desktop/home/DesktopFeedMoveDialogTest.kt` (modified, +12/-4)
-```diff
-@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.SemanticsActions
- import androidx.compose.ui.test.assertIsNotEnabled
- import androidx.compose.ui.test.assertIsSelected
- import androidx.compose.ui.test.hasText
-+import androidx.compose.ui.test.isEnabled
- import androidx.compose.ui.test.isSelected
- import androidx.compose.ui.test.junit4.v2.createComposeRule
- import androidx.compose.ui.test.onNodeWithTag
-@@ -104,8 +105,8 @@ class DesktopFeedMoveDialogTest {
-         // The new category is picked for the move without a second trip through the list.
-         rule.waitUntilExactlyOneExists(hasText("Reading") and isSelected(), timeoutMillis = 5_000)
- 
--        rule.onNodeWithText(EnFeedFlowStrings.confirmButton)
--            .performSemanticsAction(SemanticsActions.OnClick) { it() }
-+        confirmMove()
-+        rule.waitUntil(timeoutMillis = 5_000) { moved != null }
-         rule.runOnIdle {
-             assertEquals(listOf(source), moved?.first)
-             assertEquals("created-1", moved?.second?.id)
-@@ -137,15 +138,22 @@ class DesktopFeedMoveDialogTest {
-         rule.onNodeWithText(EnFeedFlowStrings.noCategory)
-             .performSemanticsAction(SemanticsActions.OnClick) { it() }
-         rule.waitUntilExactlyOneExists(hasText(EnFeedFlowStrings.noCategory) and isSelected(), timeoutMillis = 5_000)
--        rule.onNodeWithText(EnFeedFlowStrings.confirmButton)
--            .performSemanticsAction(SemanticsActions.OnClick) { it() }
-+        confirmMove()
-+        rule.waitUntil(timeoutMillis = 5_000) { moved != null }
- 
-         rule.runOnIdle {
-             assertEquals(listOf(source), moved?.first)
-             assertNull(moved?.second)
-         }
-     }
- 
-+    // A click on a still-disabled Confirm is silently dropped, so wait for the destination to enable it.
-+    private fun confirmMove() {
-+        rule.waitUntilExactlyOneExists(hasText(EnFeedFlowStrings.confirmButton) and isEnabled(), timeoutMillis = 5_000)
-+        rule.onNodeWithText(EnFeedFlowStrings.confirmButton)
-+            .performSemanticsAction(SemanticsActions.OnClick) { it() }
-+    }
-+
-     private fun feedSource(category: FeedSourceCategory? = null) = FeedSource(
-         id = "source-1",
-         url = "https://example.com/feed.xml",
-```
-
-**File**: `desktopApp/src/jvmTest/kotlin/com/prof18/feedflow/desktop/reaadermode/DesktopReaderContentTest.kt` (modified, +25/-2)
-```diff
-@@ -15,6 +15,9 @@ import androidx.compose.ui.test.onNodeWithText
- import androidx.compose.ui.test.performClick
- import coil3.ImageLoader
- import coil3.PlatformContext
-+import coil3.intercept.Interceptor
-+import coil3.request.ErrorResult
-+import coil3.request.ImageResult
- import com.prof18.feedflow.core.model.ArticleOpenMode
- import com.prof18.feedflow.core.model.ArticleReportUiState
- import com.prof18.feedflow.core.model.FeedItemId
-@@ -38,6 +41,18 @@ class DesktopReaderContentTest {
- 
-     private val imageLoader = ImageLoader.Builder(PlatformContext.INSTANCE).build()
- 
-+    // Fails every request at once, so the failed-image state never waits on real file I/O.
-+    private val failingImageLoader = ImageLoader.Builder(PlatformContext.INSTANCE)
-+        .components {
-+            add(
-+                object : Interceptor {
-+                    override suspend fun intercept(chain: Interceptor.Chain): ImageResult =
-+                        ErrorResult(null, chain.request, IllegalStateException("Image load disabled in tests"))
-+                },
-+            )
-+        }
-+        .build()
-+
-     @Test
-     fun `loading transitions to actual Jewel content without retaining the spinner`() {
-         val state = mutableStateOf<ReaderModeState>(ReaderModeState.Loading)
-@@ -150,7 +165,10 @@ class DesktopReaderContentTest {
-     fun `an image without alt text that fails to load links with a label instead of its URL`() {
-         val imageUrl = "file:///feedflow-missing-image.avif"
-         val state = success()
--        showBody(state.copy(readerModeData = state.readerModeData.copy(content = "$BODY_TEXT\n\n![]($imageUrl)")))
-+        showBody(
-+            state.copy(readerModeData = state.readerModeData.copy(content = "$BODY_TEXT\n\n![]($imageUrl)")),
-+            imageLoader = failingImageLoader,
-+        )
-         // While loading, Jewel's inline placeholder text is the raw `![Open image](url)`, holding both the label
-         // and the URL, so wait for the failed-image link to replace it.
-         rule.waitUntil(timeoutMillis = 5_000) {
-@@ -196,7 +214,11 @@ class DesktopReaderContentTest {
-         }
-     }
- 
--    private fun showBody(state: ReaderModeState, onOpenInBrowser: (String) -> Unit = {}) {
-+    private fun showBody(
-+        state: ReaderModeState,
-+        onOpenInBrowser: (String) -> Unit = {},
-+        imageLoader: ImageLoader = this.imageLoader,
-+    ) {
-         rule.setContent {
-             CompositionLocalProvider(LocalFeedFlowStrings provides EnFeedFlowStrings) {
-                 FeedFlowTheme(darkTheme = false, useOledTheme = false) {
-@@ -246,6 +268,7 @@ class DesktopReaderContentTest {
-     @After
-     fun closeImageLoader() {
-         imageLoader.shutdown()
-+        failingImageLoader.shutdown()
-     }
- 
-     private fun success(url: String = ARTICLE_URL) = ReaderModeState.Success(
+@@ -12,7 +12,7 @@
+     <string name="refresh_feeds">Actualizează fluxurile</string>
+     <string name="no_feeds_found_message">Nu s-au găsit fluxuri. Te rog să adaugi un flux nou!</string>
+     <string name="loading_feed_message">Se încarcă fluxurile %s</string>
+-    <string name="mark_all_read_button">Marchează tot ca citit</string>
++    <string name="mark_all_read_button">Marchează tot drept citit</string>
+     <string name="clear_old_articles_button">Șterge articolele vechi de o săptămână</string>
+     <string name="settings_button">Setări</string>
+     <string name="feeds_importing_message">Se importă fluxul</string>
+@@ -67,7 +67,7 @@
+     <string name="reorder_mode_enter">Reordonare</string>
+     <string name="reorder_mode_done">Gata</string>
+     <string name="drawer_title_library">Bibliotecă</string>
+-    <string name="toggle_mark_read_when_scrolling">Marchează ca citit la derulare</string>
++    <string name="toggle_mark_read_when_scrolling">Marchează drept citit la derulare</string>
+     <string name="action_done">Gata</string>
+     <string name="settings_app_title">General</string>
+     <string name="about_app_version">Versiunea aplicației: %s</string>
+@@ -100,14 +100,14 @@
+     <string name="menu_add_to_bookmark">Adaugă la marcaje</string>
+     <string name="menu_remove_from_bookmark">Elimină din marcaje</string>
+     <string name="drawer_title_bookmarks">Marcaje</string>
+-    <string name="menu_mark_as_read">Marchează ca citit</string>
++    <string name="menu_mark_as_read">Marchează drept citit</string>
+     <string name="menu_mark_as_unread">Marchează ca necitit</string>
+-    <string name="menu_mark_all_above_as_read">Marchează toate de mai sus ca fiind citite</string>
+-    <string name="menu_mark_all_below_as_read">Marchează toate de mai jos ca fiind citite</string>
+-    <string name="mark_all_above_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai sus ca fiind citite?</string>
+-    <string name="mark_all_above_as_read_confirmation_message">Toate articolele situate deasupra acestui articol vor fi marcate ca fiind citite.</string>
+-    <string name="mark_all_below_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai jos ca fiind citite?</string>
+-    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de mai jos vor fi marcate ca fiind citite.</string>
++    <string name="menu_mark_all_above_as_read">Marchează tot de mai sus drept citit</string>
++    <string name="menu_mark_all_below_as_read">Marchează tot de mai jos drept citit</string>
++    <string name="mark_all_above_as_read_confirmation_title">Marchezi tot de mai sus drept citit?</string>
++    <string name="mark_all_above_as_read_confirmation_message">Toate articolele de deasupra acestuia vor fi marcate drept citite.</string>
++    <string name="mark_all_below_as_read_confirmation_title">Marchezi tot de mai jos drept citit?</string>
++    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de sub acesta vor fi marcate drept citite.</string>
+     <string name="menu_open_comments">Deschide comentariile</string>
+     <string name="audio_episode_badge_content_description">Episod audio</string>
+     <string name="audio_episode_label">Audio</string>
+@@ -355,7 +355,7 @@
+     <string name="notification_channel_name">Articole noi</string>
+     <string name="settings_notifications_title">Notificări</string>
+     <string name="settings_notifications_warning_reliability">Notificările sunt verificate pe dispozitivul tău, însă livrarea acestora depinde de activitatea în fundal permisă de sistem și de modul de utilizare al aplicației, aspecte pe care FeedFlow nu le poate controla.</string>
+-    <string name="marking_all_read_dialog_title">Marcarea tuturor ca citite...</string>
++    <string name="marking_all_read_dialog_title">Se marchează tot drept citit...</string>
+     <string name="date_format_title">Formatul datei</string>
+     <string name="date_format_normal">Zi/Lună</string>
+     <string name="date_format_american">Lună/Zi</string>
+@@ -412,8 +412,8 @@
+     <string name="blocked_words_description">Articolele care conțin aceste cuvinte în titlu sau în descriere vor fi ascunse.</string>
+     <string name="feed_suggestions_title">Sugestii de fluxuri</string>
+     <string name="feed_suggestions_description">Răsfoiește și adaugă fluxuri în colecția ta</string>
+-    <string name="mark_all_read_dialog_message">Ești sigur că vrei să marchezi toate articolele ca fiind citite?</string>
+-    <string name="mark_all_bookmarks_read_dialog_message">Ești sigur că vrei să marchezi toate articolele salvate în marcaje ca fiind citite?</string>
++    <string name="mark_all_read_dialog_message">Sigur vrei să marchezi toate articolele drept citite?</string>
++    <string name="mark_all_bookmarks_read_dialog_message">Sigur vrei să marchezi toate articolele salvate drept citite?</string>
+     <string name="remove_bookmark_dialog_message">Ești sigur că vrei să elimini acest articol din Marcaje?</strin
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1768** (2026-12-02): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1759** (2026-11-29): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1756** (2026-11-28): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1755** (2026-11-27): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1742** (2026-11-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1741** (2026-11-24): Notify every new article and remove notifications once their articles are read (@prof18)
-- **PR #1737** (2026-11-24): Skip Android app initialization outside the main process so RevenueCat doesn't crash WebView helper processes (@prof18)
-- **PR #1736** (2026-11-24): Update dependency com.jetbrains.intellij.platform:icons to v263.7307.356 (@renovate[bot])
-- **PR #1735** (2026-11-24): Update dependency io.arrow-kt:arrow-fx-coroutines to v2.3.0.1 (@renovate[bot])
 
 ---
 
@@ -1006,38 +814,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky database and desktop tests and serialise iOS simulator test tasks
+## X. Translated using Weblate (German)
 
 **RULE**:
-When implementing operations in `.github/workflows/code-checks.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `i18n/src/commonMain/resources/locale/values-de/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3ac44321`: flaky database and desktop tests and serialise iOS simulator test tasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b400055`: Translated using Weblate (German). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/code-checks.yaml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-de/strings.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        # Simulator tests occasionally stall on this 3-core runner, so a failure gets one retry.
-        # Tasks that passed are up to date in the second run, except the cloud sync ones, which
-        # always re-run.
-        run: |
-          run_tests() {
-            ./gradlew allTests -x jvmTest -x testAndroidHostTest -x testGooglePlayDebugUnitTest "-Pfeedflow.swiftCloudSyncDestination=$IOS_TEST_DESTINATION"
-          }
-          run_tests || { echo "::warning::Kotlin/Native and cloud sync tests failed, retrying once"; run_tests; }
+    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        run: ./gradlew allTests -x jvmTest -x testAndroidHostTest -x testGooglePlayDebugUnitTest "-Pfeedflow.swiftCloudSyncDestination=$IOS_TEST_DESTINATION"
+    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3ac44321` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b400055` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

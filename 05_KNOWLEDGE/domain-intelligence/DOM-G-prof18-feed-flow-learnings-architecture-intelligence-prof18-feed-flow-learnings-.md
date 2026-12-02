@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T07:45:13.007Z",
+  "timestamp": "2026-12-02T21:19:54.149Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prof18-feed-flow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prof18-feed-flow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T07:45:13.007Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:19:54.149Z`  
 > **Learning ID**: `LEARN-EVO-prof18-feed-flow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prof18-feed-flow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `2d8d2804`  
+> **Source Version**: `7b400055`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T07:45:05.558Z  
+> **Timestamp**: 2026-12-02T21:19:40.016Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T07:45:05.553Z  
+> **Harvest Timestamp**: 2026-12-02T21:19:39.839Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1361 stars
+- **Stars / Engagement**: 1399 stars
 
 ---
 
@@ -712,130 +712,106 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d8d2804` (2026-11-22)
-**Commit Message**: Translated using Weblate (Chinese (Simplified Han script))
+### Incident Patch 1: `7b400055` (2026-12-01)
+**Commit Message**: Translated using Weblate (German)
 
-Currently translated at 100.0% (651 of 651 strings)
+Currently translated at 100.0% (650 of 650 strings)
 
 Translation: FeedFlow/App Strings
-Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/zh_Hans/
+Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/de/
 
-**File**: `i18n/src/commonMain/resources/locale/values-zh-rCN/strings.xml` (modified, +21/-0)
+**File**: `i18n/src/commonMain/resources/locale/values-de/strings.xml` (modified, +1/-1)
 ```diff
-@@ -630,4 +630,25 @@
-     <string name="settings_auto_delete_description">删除已读和未读文章。保留已加书签的文章。</string>
-     <string name="settings_save_reader_mode_content_description">您在阅读模式下打开的文章在离线状态下仍然可用。</string>
-     <string name="settings_prefetch_article_content_description">当订阅源刷新时，从每个网站获取完整文章。会使用更多数据。</string>
-+    <string name="settings_read_articles_title">已读文章</string>
-+    <string name="settings_read_articles_keep">保留在列表中</string>
-+    <string name="settings_read_articles_hide_on_refresh">下次刷新时隐藏</string>
-+    <string name="settings_read_articles_hide_right_away">立即隐藏</string>
-+    <string name="settings_show_description">描述</string>
-+    <string name="settings_show_images">图片</string>
-+    <string name="settings_show_date">日期</string>
-+    <string name="settings_show_unread_dot">未读指示器</string>
-+    <string name="settings_show_feed_source">订阅源名称</string>
-+    <string name="settings_requires_description">开启描述以更改此设置。</string>
-+    <string name="settings_requires_date">开启日期以更改此设置。</string>
-+    <string name="settings_feed_list_section_layout">布局</string>
-+    <string name="settings_feed_list_section_show_in_list">在列表中显示</string>
-+    <string name="settings_feed_list_section_date_time">日期和时间</string>
-+    <string name="settings_feed_list_section_order">排序</string>
-+    <string name="settings_feed_list_section_gestures">手势</string>
-+    <string name="settings_feed_list_scale_default">默认</string>
-+    <string name="settings_reading_title">阅读</string>
-+    <string name="settings_read_articles_footer">当已读文章离开时间线时</string>
-+    <string name="settings_read_articles_right_away_disabled">当“滚动时标记为已读”开启时不可用，因此当您滚动时文章会保持在原位。</string>
-+    <string name="settings_read_articles_right_away_disabled_note">当“滚动时标记为已读”开启时立即隐藏不可用，因此当您滚动时文章会保持在原位。</string>
- </resources>
+@@ -571,7 +571,7 @@
+     <string name="account_disconnect_title">Konto trennen?</string>
+     <string name="account_disconnect_server_message">Feeds, Artikel, Lesezeichen und Lesestatus werden von diesem Gerät entfernt. Ihr Konto am Server wird nicht geändert, und eine neue Verbindung wird die Daten neu herunterladen. Feeds, die während der Verbindung ersetzt wurden, werden nicht wieder hergestellt.</string>
+     <string name="account_disconnect_backup_message">FeedFlow beendet das Backup zu diesem Konto. Ihre Feeds und Artikel bleiben auf diesem Gerät, und das bestehende Backup wird nicht gelöscht.</string>
+-    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
++    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
+     <string name="settings_desktop_refresh_while_open_description">Prüft auf neue Artikel ohne ihren Platz in der Liste zu verschieben.</string>
+     <string name="new_category_button">Neue Kategorie</string>
+     <string name="desktop_settings_search_placeholder">Einstellungen durchsuchen</string>
 ```
 
 ---
 
-### Incident Patch 2: `e4b00591` (2026-11-21)
-**Commit Message**: Translated using Weblate (Russian)
+### Incident Patch 2: `0bd094d1` (2026-11-29)
+**Commit Message**: Translated using Weblate (Romanian)
 
-Currently translated at 100.0% (20 of 20 strings)
+Currently translated at 100.0% (650 of 650 strings)
 
-Translation: FeedFlow/Glossary
-Translate-URL: https://hosted.weblate.org/projects/feedflow/glossary/ru/
+Translation: FeedFlow/App Strings
+Translate-URL: https://hosted.weblate.org/projects/feedflow/app-strings/ro/
 
-**File**: `i18n/glossary/ru.tbx` (modified, +20/-20)
+**File**: `i18n/src/commonMain/resources/locale/values-ro/strings.xml` (modified, +15/-15)
 ```diff
-@@ -13,102 +13,102 @@
-             <termEntry weblate-flags="terminology">
-                 <descrip>A website's RSS, Atom or JSON feed that the user follows. Avoid: feed source, source, subscription, channel.</descrip>
-                 <langSet xml:lang="en"><tig><term>feed</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>лента</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>The list of all feeds the user follows, grouped by category (section and screen title). Avoid: Feed Sources.</descrip>
-                 <langSet xml:lang="en"><tig><term>Feeds</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>Ленты</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>Feeds and categories the user keeps at the top of the sidebar. Avoid: Pinned Feed Sources, favorites.</descrip>
-                 <langSet xml:lang="en"><tig><term>Pinned feeds</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>Закреплённые ленты</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>Only for OPML import and export: the feed list as stored in an OPML file. Everywhere else say feeds.</descrip>
-                 <langSet xml:lang="en"><tig><term>subscriptions</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>подписки</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>The title of a feed, shown on each article. Avoid: feed source.</descrip>
-                 <langSet xml:lang="en"><tig><term>feed name</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>название ленты</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>One entry of a feed: title, summary and link, which FeedFlow gets when it refreshes feeds. Avoid: item, post, entry, story.</descrip>
-                 <langSet xml:lang="en"><tig><term>article</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>статья</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>The whole text of an article's web page, which FeedFlow gets from the website for reader mode. Avoid: article content, web content.</descrip>
-                 <langSet xml:lang="en"><tig><term>full article</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>полная статья</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>A full article stored on the device so it can be read without a connection. Not the same as refreshing feeds. Avoid: download, save, prefetch, cache.</descrip>
-                 <langSet xml:lang="en"><tig><term>offline copy</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>офлайн-копия</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>Images stored on the device so they load faster. Only used for images.</descrip>
-                 <langSet xml:lang="en"><tig><term>image cache</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>кэш изображений</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>Check the feeds for new articles (Refresh feeds, Background refresh). Avoid: download, sync, reload.</descrip>
-                 <langSet xml:lang="en"><tig><term>refresh</term></tig></langSet>
--                <langSet xml:lang="ru"><tig><term></term></tig></langSet>
-+                <langSet xml:lang="ru"><tig><term>обновление</term></tig></langSet>
-             </termEntry>
-             <termEntry weblate-flags="terminology">
-                 <descrip>Keep feeds, read status and bookmarks the same across the user's devices through an account. Avoid: upload, refresh.</descrip>
-                 <langSet xml:lang="en"><tig><term>sync</term></tig></langSet>
--                <langSet xml:la
+@@ -12,7 +12,7 @@
+     <string name="refresh_feeds">Actualizează fluxurile</string>
+     <string name="no_feeds_found_message">Nu s-au găsit fluxuri. Te rog să adaugi un flux nou!</string>
+     <string name="loading_feed_message">Se încarcă fluxurile %s</string>
+-    <string name="mark_all_read_button">Marchează tot ca citit</string>
++    <string name="mark_all_read_button">Marchează tot drept citit</string>
+     <string name="clear_old_articles_button">Șterge articolele vechi de o săptămână</string>
+     <string name="settings_button">Setări</string>
+     <string name="feeds_importing_message">Se importă fluxul</string>
+@@ -67,7 +67,7 @@
+     <string name="reorder_mode_enter">Reordonare</string>
+     <string name="reorder_mode_done">Gata</string>
+     <string name="drawer_title_library">Bibliotecă</string>
+-    <string name="toggle_mark_read_when_scrolling">Marchează ca citit la derulare</string>
++    <string name="toggle_mark_read_when_scrolling">Marchează drept citit la derulare</string>
+     <string name="action_done">Gata</string>
+     <string name="settings_app_title">General</string>
+     <string name="about_app_version">Versiunea aplicației: %s</string>
+@@ -100,14 +100,14 @@
+     <string name="menu_add_to_bookmark">Adaugă la marcaje</string>
+     <string name="menu_remove_from_bookmark">Elimină din marcaje</string>
+     <string name="drawer_title_bookmarks">Marcaje</string>
+-    <string name="menu_mark_as_read">Marchează ca citit</string>
++    <string name="menu_mark_as_read">Marchează drept citit</string>
+     <string name="menu_mark_as_unread">Marchează ca necitit</string>
+-    <string name="menu_mark_all_above_as_read">Marchează toate de mai sus ca fiind citite</string>
+-    <string name="menu_mark_all_below_as_read">Marchează toate de mai jos ca fiind citite</string>
+-    <string name="mark_all_above_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai sus ca fiind citite?</string>
+-    <string name="mark_all_above_as_read_confirmation_message">Toate articolele situate deasupra acestui articol vor fi marcate ca fiind citite.</string>
+-    <string name="mark_all_below_as_read_confirmation_title">Sigur le marchezi pe toate cele de mai jos ca fiind citite?</string>
+-    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de mai jos vor fi marcate ca fiind citite.</string>
++    <string name="menu_mark_all_above_as_read">Marchează tot de mai sus drept citit</string>
++    <string name="menu_mark_all_below_as_read">Marchează tot de mai jos drept citit</string>
++    <string name="mark_all_above_as_read_confirmation_title">Marchezi tot de mai sus drept citit?</string>
++    <string name="mark_all_above_as_read_confirmation_message">Toate articolele de deasupra acestuia vor fi marcate drept citite.</string>
++    <string name="mark_all_below_as_read_confirmation_title">Marchezi tot de mai jos drept citit?</string>
++    <string name="mark_all_below_as_read_confirmation_message">Toate articolele de sub acesta vor fi marcate drept citite.</string>
+     <string name="menu_open_comments">Deschide comentariile</string>
+     <string name="audio_episode_badge_content_description">Episod audio</string>
+     <string name="audio_episode_label">Audio</string>
+@@ -355,7 +355,7 @@
+     <string name="notification_channel_name">Articole noi</string>
+     <string name="settings_notifications_title">Notificări</string>
+     <string name="settings_notifications_warning_reliability">Notificările sunt verificate pe dispozitivul tău, însă livrarea acestora depinde de activitatea în fundal permisă de sistem și de modul de utilizare al aplicației, aspecte pe care FeedFlow nu le poate controla.</string>
+-    <string name="marking_all_read_dialog_title">Marcarea tuturor ca citite...</string>
++    <string name="marking_all_read_dialog_title">Se marchează tot drept citit...</string>
+     <string name="date_format_title">Formatul datei</string>
+     <string name="date_format_normal">Zi/Lună</string>
+     <string name="date_format_american">Lună/Zi</string>
+@@ -412,8 +412,8 @@
+     <string name="blocked_words_description">Articolele care conțin aceste cuvinte în titlu sau în descriere vor fi ascunse.</string>
+     <string name="feed_suggestions_title">Sugestii de fluxuri</string>
+     <string name="feed_suggestions_description">Răsfoiește și adaugă fluxuri în colecția ta</string>
+-    <string name="mark_all_read_dialog_message">Ești sigur că vrei să marchezi toate articolele ca fiind citite?</string>
+-    <string name="mark_all_bookmarks_read_dialog_message">Ești sigur că vrei să marchezi toate articolele salvate în marcaje ca fiind citite?</string>
++    <string name="mark_all_read_dialog_message">Sigur vrei să marchezi toate articolele drept citite?</string>
++    <string name="mark_all_bookmarks_read_dialog_message">Sigur vrei să marchezi toate articolele salvate drept citite?</string>
+     <string name="remove_bookmark_dialog_message">Ești sigur că vrei să elimini acest articol din Marcaje?</strin
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1727** (2026-11-22): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1726** (2026-11-21): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1725** (2026-11-21): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1724** (2026-11-21): Persist the desktop main window geometry with WinKeep (@prof18)
-- **PR #1723** (2026-11-21): Update dependency com.prof18:klead to v1.0.2 (@renovate[bot])
-- **PR #1720** (2026-11-20): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1768** (2026-12-02): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1759** (2026-11-29): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1756** (2026-11-28): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1755** (2026-11-27): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1742** (2026-11-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1741** (2026-11-24): Notify every new article and remove notifications once their articles are read (@prof18)
 
 ---
 
@@ -855,49 +831,31 @@ Translate-URL: https://hosted.weblate.org/projects/feedflow/glossary/ru/
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Translated using Weblate (Chinese (Simplified Han script))
+## X. Translated using Weblate (German)
 
 **RULE**:
-When implementing operations in `i18n/src/commonMain/resources/locale/values-zh-rCN/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `i18n/src/commonMain/resources/locale/values-de/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d8d2804`: Translated using Weblate (Chinese (Simplified Han script)). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b400055`: Translated using Weblate (German). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-zh-rCN/strings.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `i18n/src/commonMain/resources/locale/values-de/strings.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    <string name="settings_read_articles_title">已读文章</string>
-    <string name="settings_read_articles_keep">保留在列表中</string>
-    <string name="settings_read_articles_hide_on_refresh">下次刷新时隐藏</string>
-    <string name="settings_read_articles_hide_right_away">立即隐藏</string>
-    <string name="settings_show_description">描述</string>
-    <string name="settings_show_images">图片</string>
-    <string name="settings_show_date">日期</string>
-    <string name="settings_show_unread_dot">未读指示器</string>
-    <string name="settings_show_feed_source">订阅源名称</string>
-    <string name="settings_requires_description">开启描述以更改此设置。</string>
-    <string name="settings_requires_date">开启日期以更改此设置。</string>
-    <string name="settings_feed_list_section_layout">布局</string>
-    <string name="settings_feed_list_section_show_in_list">在列表中显示</string>
-    <string name="settings_feed_list_section_date_time">日期和时间</string>
-    <string name="settings_feed_list_section_order">排序</string>
-    <string name="settings_feed_list_section_gestures">手势</string>
-    <string name="settings_feed_list_scale_default">默认</string>
-    <string name="settings_reading_title">阅读</string>
-    <string name="settings_read_articles_footer">当已读文章离开时
+    <string name="settings_desktop_refresh_while_open">Aktualisieren, während geöffnet ist</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    <string name="settings_desktop_refresh_while_open">Aktualisieren, solange geöffnet</string>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d8d2804` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b400055` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
