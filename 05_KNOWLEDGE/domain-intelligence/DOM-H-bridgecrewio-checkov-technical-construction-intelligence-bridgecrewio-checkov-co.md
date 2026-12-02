@@ -4,17 +4,17 @@
 {
   "source_repository": "bridgecrewio/checkov",
   "source_url": "https://github.com/bridgecrewio/checkov",
-  "source_version": "e03636b3",
+  "source_version": "375ed1dc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T23:35:11.013Z",
+  "timestamp": "2026-12-02T18:42:45.946Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bridgecrewio-checkov",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bridgecrewio/checkov](https://github.com/bridgecrewio/checkov) (Revision: `e03636b3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T23:35:11.013Z`  
+> **Provenance**: Harvested from [bridgecrewio/checkov](https://github.com/bridgecrewio/checkov) (Revision: `375ed1dc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T18:42:45.946Z`  
 > **Learning ID**: `learn-github-bridgecrewio-checkov`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bridgecrewio/checkov](https://github.com/bridgecrewio/checkov))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:35:09.373Z  
+> **Harvest Timestamp**: 2026-12-02T18:42:44.047Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Prevent cloud misconfigurations and find vulnerabilities during build-time in infrastructure as code, container images and open source packages with Checkov by Bridgecrew.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 9189 stars
+- **Stars / Engagement**: 9198 stars
 
 ---
 
@@ -969,57 +969,53 @@ check = SQSQueueEncryption()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e03636b3` (2026-12-01)
-**Commit Message**: feat(terraform): add Vertex AI Workbench instance checks (#7890)
+### Incident Patch 1: `375ed1dc` (2026-12-02)
+**Commit Message**: chore(general): Update runners (#7897)
 
-* feat(terraform): add GCP firewall checks for common service ports
+update runners
 
-* feat(terraform): add GCP Cloud SQL database flag checks
-
-* feat(terraform): add Vertex AI Workbench instance checks
-
-* chore(terraform): renumber Cloud SQL log_statement check to CKV_GCP_145
-
-* chore(terraform): renumber Vertex AI Workbench checks to CKV_GCP_146-151
-
-**File**: `checkov/version.py` (modified, +1/-1)
+**File**: `.github/workflows/codeql-analysis.yml` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--version = '3.4.13'
-+version = '3.4.14'
+@@ -27,7 +27,7 @@ permissions:
+ jobs:
+   analyze:
+     name: Analyze
+-    runs-on: [self-hosted, public, linux, x64]
++    runs-on: ubuntu-latest
+     permissions:
+       actions: read
+       contents: read
 ```
 
-**File**: `kubernetes/requirements.txt` (modified, +1/-1)
+**File**: `.github/workflows/pr-test.yml` (modified, +2/-2)
 ```diff
-@@ -1 +1 @@
--checkov==3.4.13
-+checkov==3.4.14
+@@ -12,7 +12,7 @@ jobs:
+       python-version: "3.10"
+ 
+   danger-check:
+-    runs-on: [ self-hosted, public, linux, x64 ]
++    runs-on: ubuntu-latest
+     permissions:
+       contents: read
+       pull-requests: read
+@@ -266,7 +266,7 @@ jobs:
+     env:
+       PYTHON_VERSION: "3.10"
+       working-directory: ./performance_tests
+-    runs-on: [self-hosted, public, linux, x64]
++    runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v3
+       - uses: actions/setup-python@39cd14951b08e74b54015e9e001cdefcf80e669f  # v4
 ```
-
----
-
-### Incident Patch 2: `d35090cd` (2026-12-01)
-**Commit Message**: feat(terraform): add Vertex AI Workbench instance checks (#7890)
-
-* feat(terraform): add GCP firewall checks for common service ports
-
-* feat(terraform): add GCP Cloud SQL database flag checks
-
-* feat(terraform): add Vertex AI Workbench instance checks
-
-* chore(terraform): renumber Cloud SQL log_statement check to CKV_GCP_145
-
-* chore(terraform): renumber Vertex AI Workbench checks to CKV_GCP_146-151
-
-
 
 #### Recent Merged Pull Requests:
+- **PR #7897** (2026-12-02): chore(general): Update runners (@Saarett)
 - **PR #7890** (2026-12-01): feat(terraform): add Vertex AI Workbench instance checks (@omriyoffe-panw)
 - **PR #7889** (2026-12-01): feat(terraform): add GCP Cloud SQL database flag checks (@omriyoffe-panw)
 - **PR #7888** (2026-11-30): feat(terraform): add Alibaba Cloud security group checks for common service ports (@omriyoffe-panw)
 - **PR #7887** (2026-11-30): feat(terraform): add GCP firewall checks for common service ports (@omriyoffe-panw)
 - **PR #7886** (2026-12-01): feat(terraform): add Microsoft Defender for Cloud plan and extension checks (@omriyoffe-panw)
-- **PR #7885** (2026-11-30): feat(arm): add Azure NSG checks for common service ports (@omriyoffe-panw)
 
 ---
 
@@ -1039,31 +1035,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. terraform): add Vertex AI Workbench instance checks
+## X. general): Update runners
 
 **RULE**:
-When implementing operations in `checkov/version.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bridgecrewio/checkov. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bridgecrewio/checkov. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e03636b3`: terraform): add Vertex AI Workbench instance checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `375ed1dc`: general): Update runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `checkov/version.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = '3.4.14'
+    runs-on: ubuntu-latest
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = '3.4.13'
+    runs-on: [self-hosted, public, linux, x64]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e03636b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `375ed1dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

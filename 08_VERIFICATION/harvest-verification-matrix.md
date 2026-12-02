@@ -15427,3 +15427,4 @@
 | `CYCLE-20261202-87IP` | `2026-12-02T18:18:01.105Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11819` | Yes (`fe14a4a8...`) |
 | `CYCLE-20261202-8C83` | `2026-12-02T18:18:07.203Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`70adef45...`) |
 | `CYCLE-20261202-KZEW` | `2026-12-02T18:27:57.128Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11820` | Yes (`46c9610f...`) |
+| `CYCLE-20261202-40YS` | `2026-12-02T18:42:45.604Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11821` | Yes (`aa4a8a7d...`) |

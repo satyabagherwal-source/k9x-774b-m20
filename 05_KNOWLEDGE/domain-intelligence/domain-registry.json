@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T18:28:03.964Z",
+  "last_updated": "2026-12-02T18:42:53.840Z",
   "total_records": 3171,
   "domains": {
     "A": {
@@ -9373,8 +9373,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "repository": "bridgecrewio/checkov",
-      "content_hash": "946c88f829ac682ef7d7e5e36a1926206656b92f2e4f7cc66f027755c52b64af",
-      "created_at": "2026-12-01T23:35:11.278Z"
+      "content_hash": "4ef1610e3923c13a62630b6333c5d03da94b5f407e47629787ba581d4b96c8e2",
+      "created_at": "2026-12-02T18:42:46.251Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
@@ -9451,8 +9451,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-learnings-technical-construction-intelligence-bridgecrewio-.md",
       "repository": "bridgecrewio-checkov-learnings",
-      "content_hash": "269e123cda5575bf081131744882ae1d5f3199ebe53d5b091e08554438fcde10",
-      "created_at": "2026-12-01T23:35:22.461Z"
+      "content_hash": "8f9547e8a4bc0925d43370e43952ce1c9672331fe5b0de97640a5ae18f588849",
+      "created_at": "2026-12-02T18:42:50.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -12562,8 +12562,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "333d4a2080a256a5697e22f9a3615f7be7221e7170b64d34ac8b3b221e363753",
-      "created_at": "2026-12-02T18:18:14.917Z"
+      "content_hash": "db2a81897a2d614d29426e280a19edccf3ed224da3b2475a1c4af97bebd66c7d",
+      "created_at": "2026-12-02T18:42:53.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -15962,8 +15962,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "fd0dd97d465c80c75853fb58e9a97fe834c8ed21ff470027edca29a6c5b91af8",
-      "created_at": "2026-12-02T18:28:03.964Z"
+      "content_hash": "00dc60746057222085487719c012d6a97b61ad468521565594427b383f775235",
+      "created_at": "2026-12-02T18:42:52.503Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

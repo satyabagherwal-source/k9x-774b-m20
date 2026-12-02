@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T18:28:00.539Z",
-    "lastVerified": "2026-12-02T18:28:00.539Z",
+    "lastChecked": "2026-12-02T18:42:49.484Z",
+    "lastVerified": "2026-12-02T18:42:49.484Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T17:58:36.095Z",
-    "lastVerified": "2026-12-02T17:58:36.095Z",
+    "lastChecked": "2026-12-02T18:42:45.417Z",
+    "lastVerified": "2026-12-02T18:42:45.417Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1507,9 +1507,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-02T13:53:29.206Z",
+    "lastChecked": "2026-12-02T18:42:40.398Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-02T13:53:29.206Z"
+    "lastVerified": "2026-12-02T18:42:40.398Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2518,9 +2518,9 @@
   "ratatui-ratatui": {
     "name": "ratatui",
     "officialUrl": "https://github.com/ratatui/ratatui",
-    "lastChecked": "2026-12-01T16:29:25.455Z",
+    "lastChecked": "2026-12-02T18:42:30.392Z",
     "revisionIdentifier": "9ecdde77",
-    "lastVerified": "2026-12-01T16:29:25.455Z"
+    "lastVerified": "2026-12-02T18:42:30.392Z"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
     "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -4471,9 +4471,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-01T22:12:16.940Z",
+    "lastChecked": "2026-12-02T18:42:42.897Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-01T22:12:16.940Z"
+    "lastVerified": "2026-12-02T18:42:42.897Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -4946,12 +4946,12 @@
     "officialUrl": "https://github.com/bridgecrewio/checkov",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-01T23:35:09.373Z",
-    "lastVerified": "2026-12-01T23:35:09.373Z",
+    "lastChecked": "2026-12-02T18:42:44.047Z",
+    "lastVerified": "2026-12-02T18:42:44.047Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "c4c1990d1e3d2ded6d5bfe00dab9967ccf54b8224869736dbb7fe5006eba14e9",
+    "contentHash": "aa4a8a7d0b18773979036b68e0be958553659233da8dbcee52f04831dd2cf11c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -9139,5 +9139,19 @@
     "lastChecked": "2026-12-02T18:27:47.245Z",
     "revisionIdentifier": "25bb2b91",
     "lastVerified": "2026-12-02T18:27:47.246Z"
+  },
+  "pas7-studio-nextjs-sitemap-hreflang": {
+    "name": "nextjs-sitemap-hreflang",
+    "officialUrl": "https://github.com/pas7-studio/nextjs-sitemap-hreflang",
+    "lastChecked": "2026-12-02T18:42:32.901Z",
+    "revisionIdentifier": "1faa101f3b",
+    "lastVerified": "2026-12-02T18:42:32.901Z"
+  },
+  "dimillian-redditos": {
+    "name": "RedditOS",
+    "officialUrl": "https://github.com/Dimillian/RedditOS",
+    "lastChecked": "2026-12-02T18:42:35.369Z",
+    "revisionIdentifier": "525cd241",
+    "lastVerified": "2026-12-02T18:42:35.369Z"
   }
 }

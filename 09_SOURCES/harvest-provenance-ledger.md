@@ -15460,3 +15460,4 @@ Every entry in this ledger must capture:
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `2849e8fe` | Multi-dimensional audit evidence | 2026-12-02T18:18:01.109Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `e2d23a40` | Multi-dimensional audit evidence | 2026-12-02T18:18:07.208Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `7eb48299` | Multi-dimensional audit evidence | 2026-12-02T18:27:57.133Z |
+| `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `375ed1dc` | Multi-dimensional audit evidence | 2026-12-02T18:42:45.609Z |

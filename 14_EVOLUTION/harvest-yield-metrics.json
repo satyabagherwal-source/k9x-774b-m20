@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T18:27:57.139Z",
-  "total_cycles_completed": 14622,
-  "total_learnings_persisted": 14622,
-  "total_rules_promoted": 12807,
+  "last_updated": "2026-12-02T18:42:45.615Z",
+  "total_cycles_completed": 14623,
+  "total_learnings_persisted": 14623,
+  "total_rules_promoted": 12808,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:34:51.182Z",
-      "repository": "opentofu/opentofu",
-      "learningId": "learn-github-opentofu-opentofu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:34:57.118Z",
       "repository": "RediSearch/RediSearch",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T18:27:57.139Z",
       "repository": "meshery/meshery",
       "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T18:42:45.615Z",
+      "repository": "bridgecrewio/checkov",
+      "learningId": "learn-github-bridgecrewio-checkov",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

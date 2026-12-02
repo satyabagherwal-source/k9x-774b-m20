@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-ANGB",
-    "timestamp": "2026-12-01T05:56:25.019Z",
-    "repository": "maziyarpanahi/openmed",
-    "learningId": "learn-github-maziyarpanahi-openmed",
-    "contentHash": "493786c44faee746eaa693f8989003d0625ecac332dd3f9062a4269390170ca1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-AQT7",
     "timestamp": "2026-12-01T05:56:29.371Z",
     "repository": "zarf-dev/zarf",
@@ -7490,6 +7475,21 @@
     "repository": "meshery/meshery",
     "learningId": "learn-github-meshery-meshery",
     "contentHash": "46c9610f1147f0b4b0e56005519e02e79291b82f3f701e0a9e714bade86a6a9c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-40YS",
+    "timestamp": "2026-12-02T18:42:45.604Z",
+    "repository": "bridgecrewio/checkov",
+    "learningId": "learn-github-bridgecrewio-checkov",
+    "contentHash": "aa4a8a7d0b18773979036b68e0be958553659233da8dbcee52f04831dd2cf11c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
