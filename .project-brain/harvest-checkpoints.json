@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T10:29:28.649Z",
+  "last_updated": "2026-12-02T10:39:47.812Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2421,14 +2421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "cd74990a673bf8cab5cc0b3585026e5b0a8824a5ddf0f2c0379a483c567e38f4",
-      "verified_at": "2026-12-01T01:04:14.379Z",
+      "content_hash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
+      "verified_at": "2026-12-02T10:39:33.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:04:14.379Z"
+      "last_updated": "2026-12-02T10:39:33.034Z"
     },
     "black-forest-labs/flux-3-image-klein-comfy": {
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "359b3a9e8e8aec123dffe02447ea70bfdd28635750b17bc439bdbdd936d743b1",
-      "verified_at": "2026-12-01T14:35:57.176Z",
+      "content_hash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
+      "verified_at": "2026-12-02T10:39:47.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:35:57.176Z"
+      "last_updated": "2026-12-02T10:39:47.812Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T10:20:30.679Z",
+  "updated_at": "2026-12-02T10:39:52.773Z",
   "stats": {
-    "total_discovered": 12869,
-    "approved_pending_harvest": 12217,
+    "total_discovered": 12878,
+    "approved_pending_harvest": 12223,
     "harvested_count": 0,
-    "rejected_count": 652,
+    "rejected_count": 655,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12257,
+      "COMMUNITY_AND_EXPERT": 12266,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -278584,6 +278584,183 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
         "fileName": "nats-io-nats.go-learnings.md"
+      }
+    },
+    "SRC-8E683E5F1C04": {
+      "id": "SRC-8E683E5F1C04",
+      "url": "https://github.com/lancedb/lancedb/actions/runs/467",
+      "title": "https://github.com/lancedb/lancedb/actions/runs/467",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:39:52.000Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-DDD0780B6835": {
+      "id": "SRC-DDD0780B6835",
+      "url": "https://127.0.0.1/",
+      "title": "https://127.0.0.1/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:39:52.102Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-3057415EDCC9": {
+      "id": "SRC-3057415EDCC9",
+      "url": "http://localhost:10024/",
+      "title": "http://localhost:10024/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T10:39:52.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-88D5F4750758": {
+      "id": "SRC-88D5F4750758",
+      "url": "http://localhost:10025/",
+      "title": "http://localhost:10025/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T10:39:52.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-6A7D8C560C2F": {
+      "id": "SRC-6A7D8C560C2F",
+      "url": "http://localhost:81/",
+      "title": "http://localhost:81/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T10:39:52.388Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-4F8357D70A8F": {
+      "id": "SRC-4F8357D70A8F",
+      "url": "https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599",
+      "title": "https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:39:52.505Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-78462BEB8E18": {
+      "id": "SRC-78462BEB8E18",
+      "url": "https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114",
+      "title": "https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:39:52.601Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-A72DD2A18C07": {
+      "id": "SRC-A72DD2A18C07",
+      "url": "https://github.com/protocolbuffers/protobuf/releases/download/v$%7BPROTOC_VERSION",
+      "title": "https://github.com/protocolbuffers/protobuf/releases/download/v$%7BPROTOC_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:39:52.690Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-54BC93C12D10": {
+      "id": "SRC-54BC93C12D10",
+      "url": "https://assetfeed.com/models/reranker",
+      "title": "https://assetfeed.com/models/reranker",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:39:52.773Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
       }
     }
   }

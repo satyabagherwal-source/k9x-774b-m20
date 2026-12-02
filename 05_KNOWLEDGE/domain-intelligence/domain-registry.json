@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T10:29:34.388Z",
+  "last_updated": "2026-12-02T10:39:54.254Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -9877,8 +9877,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3ece8a5386e8142ebe1ab8364a0a4041a0aec108fcf9dda186fdc70bc58219ec",
-      "created_at": "2026-12-02T09:39:14.460Z"
+      "content_hash": "b1c3cfa0e81eb4893423d60718722402c53d7de4a40c747b6937875ded8a8865",
+      "created_at": "2026-12-02T10:39:54.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20481,8 +20481,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-research-knowledge-intelligence-meta-mo.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "content_hash": "36a444f6d56590e6973aa6978cd17e236dec9eb658ede19070c439019dde6951",
-      "created_at": "2026-12-01T01:04:14.720Z"
+      "content_hash": "c11d4aa5bec4845a65b4b60e9d35b8199b7e4b1b5490708cbef3803d53edd967",
+      "created_at": "2026-12-02T10:39:33.275Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants",
@@ -20547,8 +20547,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
-      "content_hash": "8165e050855206f307c08d75b308555f17e26f3abdccd90823ae7048eb78b2e4",
-      "created_at": "2026-12-01T01:04:26.353Z"
+      "content_hash": "af9d7eb682177644a82eb74edd3a77c499687b23f98b9eef24cb44437f5ed696",
+      "created_at": "2026-12-02T10:39:51.656Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants",
@@ -21638,8 +21638,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "ae7520d92e5fb269e1e2cba0750bb6d84236606b8cf8b23d1b973681610734ac",
-      "created_at": "2026-12-01T01:14:02.977Z"
+      "content_hash": "1bac5a2cd1e0352655865e4441228e80b3a39b0df0b8f4d4e2734686f52a2172",
+      "created_at": "2026-12-02T10:39:48.276Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -21699,8 +21699,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "76845f5c83a8bcbd2d5ac7610a09541669ef10d61086ecde8dacc7dd33552c4a",
-      "created_at": "2026-12-01T01:14:10.115Z"
+      "content_hash": "b142929f738fc3e5eb278b7c1f11ea3fc31b0e6b6bd8bcec1ecf9219a1c73366",
+      "created_at": "2026-12-02T10:39:53.270Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",

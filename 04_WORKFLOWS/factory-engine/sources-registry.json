@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T10:29:32.054Z",
-    "lastVerified": "2026-12-02T10:29:32.054Z",
+    "lastChecked": "2026-12-02T10:39:51.199Z",
+    "lastVerified": "2026-12-02T10:39:51.199Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T09:53:37.333Z",
-    "lastVerified": "2026-12-02T09:53:37.333Z",
+    "lastChecked": "2026-12-02T10:39:44.836Z",
+    "lastVerified": "2026-12-02T10:39:44.836Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -176,9 +176,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-02T05:24:23.238Z",
+    "lastChecked": "2026-12-02T10:39:39.808Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-02T05:24:23.238Z"
+    "lastVerified": "2026-12-02T10:39:39.808Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -1804,14 +1804,14 @@
     "officialUrl": "https://github.com/lancedb/lancedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T14:35:55.430Z",
-    "lastVerified": "2026-12-01T14:35:55.430Z",
+    "lastChecked": "2026-12-02T10:39:46.535Z",
+    "lastVerified": "2026-12-02T10:39:46.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "359b3a9e8e8aec123dffe02447ea70bfdd28635750b17bc439bdbdd936d743b1",
+    "contentHash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2357,9 +2357,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-01T16:08:01.943Z",
+    "lastChecked": "2026-12-02T10:39:37.327Z",
     "revisionIdentifier": "18fcfdda",
-    "lastVerified": "2026-12-01T16:08:01.943Z"
+    "lastVerified": "2026-12-02T10:39:37.327Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -7964,5 +7964,36 @@
     "lastChecked": "2026-12-02T10:29:19.260Z",
     "revisionIdentifier": "3a99044b",
     "lastVerified": "2026-12-02T10:29:19.260Z"
+  },
+  "nguyenphutrong-quotio": {
+    "name": "quotio",
+    "officialUrl": "https://github.com/nguyenphutrong/quotio",
+    "lastChecked": "2026-12-02T10:39:29.825Z",
+    "revisionIdentifier": "3b797f02",
+    "lastVerified": "2026-12-02T10:39:29.825Z"
+  },
+  "hf-meta-models-muse-spark-open-816b-a42b": {
+    "name": "meta-models/Muse-Spark-Open-816B-A42B",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T10:39:32.295Z",
+    "lastVerified": "2026-12-02T10:39:32.295Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mochidiffusion-mochidiffusion": {
+    "name": "MochiDiffusion",
+    "officialUrl": "https://github.com/MochiDiffusion/MochiDiffusion",
+    "lastChecked": "2026-12-02T10:39:34.948Z",
+    "revisionIdentifier": "e9e0d755",
+    "lastVerified": "2026-12-02T10:39:34.948Z"
   }
 }

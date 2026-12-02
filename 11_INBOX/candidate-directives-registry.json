@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:29:34.161Z",
+  "last_updated": "2026-12-02T10:39:54.030Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-P1T0",
+      "id": "CD-V2CR",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-P1T0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-V2CR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -93888,6 +93888,35 @@
       "source_repo": "goodrain-rainbond",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FCFB59-run-binary-compression-on-the-build-host.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-V1LY",
+      "directive_title": "explain Flight SQL endpoint errors during function registration",
+      "source_repo": "lancedb-lancedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V1LY-explain-flight-sql-endpoint-errors-during-function-registration.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6E4764",
+      "directive_title": "explain Flight SQL endpoint errors during function registration",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lancedb-lancedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E4764-explain-flight-sql-endpoint-errors-durin.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-4AD942",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4AD942-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-02"
     }
   ]

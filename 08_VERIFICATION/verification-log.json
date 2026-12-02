@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-0VKE",
-    "timestamp": "2026-11-30T23:44:53.966Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "c40c2d29adbb34e5fbd35fd4dc03ce4b28f4240cd49204429e4fc6fdc3154c53",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-CWHX",
-    "timestamp": "2026-11-30T23:54:15.045Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-    "contentHash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-CXQE",
     "timestamp": "2026-11-30T23:54:16.646Z",
     "repository": "astral-sh/uv",
@@ -7490,6 +7460,36 @@
     "repository": "goodrain/rainbond",
     "learningId": "learn-github-goodrain-rainbond",
     "contentHash": "98e29e825fc76105f9ab68149bec3f834852e0e79b9fe21c535f74f6b448ab7d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-UM59",
+    "timestamp": "2026-12-02T10:39:33.021Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-UXJQ",
+    "timestamp": "2026-12-02T10:39:47.798Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

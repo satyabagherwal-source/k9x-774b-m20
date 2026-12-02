@@ -15369,3 +15369,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-02T10:29:17.424Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `f3e085da` | Multi-dimensional audit evidence | 2026-12-02T10:29:20.224Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `3e228ac5` | Multi-dimensional audit evidence | 2026-12-02T10:29:28.642Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-02T10:39:33.026Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `c9ef03c6` | Multi-dimensional audit evidence | 2026-12-02T10:39:47.804Z |

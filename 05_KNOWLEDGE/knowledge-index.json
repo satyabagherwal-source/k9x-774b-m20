@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T10:29:34.585Z",
+  "last_updated": "2026-12-02T10:39:54.456Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29001,
+  "total_items": 29003,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ece8a5386e8142ebe1ab8364a0a4041a0aec108fcf9dda186fdc70bc58219ec",
+      "content_hash": "b1c3cfa0e81eb4893423d60718722402c53d7de4a40c747b6937875ded8a8865",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T09:39:14.460Z"
+      "persisted_at": "2026-12-02T10:39:54.254Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1147191bb987e62adfd14d477d0ccbc94a8b7c74e071bcf42f60a585bde4c884",
+      "content_hash": "620fe1bcf09a4decb88c6ce1811558f765e87e19773e7d0e46a55e848dcbf830",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:39:14.726Z"
+      "persisted_at": "2026-12-02T10:39:54.456Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -217896,8 +217896,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "ec230318",
-      "content_hash": "359b3a9e8e8aec123dffe02447ea70bfdd28635750b17bc439bdbdd936d743b1",
+      "source_version": "c9ef03c6",
+      "content_hash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -218000,6 +218000,11 @@
           "number": 11592,
           "title": "link standalone Rust tests without Node",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11760,
+          "title": "explain Flight SQL endpoint errors during function registration",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218007,7 +218012,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:35:56.775Z",
+      "verified_at": "2026-12-02T10:39:47.541Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218061,10 +218066,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "ec230318",
-      "content_hash": "9b5067b3c14636cb60c5ff2dae3ce6333ba064b2d6360a6685957d9a126f05ac",
+      "source_version": "c9ef03c6",
+      "content_hash": "d191bf2774022f26e0862a6c563d0ee907bc5c2b32f5fde56fd1821b2f957199",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:35:58.243Z"
+      "persisted_at": "2026-12-02T10:39:48.484Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -248711,7 +248716,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "cd74990a673bf8cab5cc0b3585026e5b0a8824a5ddf0f2c0379a483c567e38f4",
+      "content_hash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "promoted_rules": [],
@@ -248720,7 +248725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:04:13.992Z",
+      "verified_at": "2026-12-02T10:39:32.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248737,9 +248742,9 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "36a444f6d56590e6973aa6978cd17e236dec9eb658ede19070c439019dde6951",
+      "content_hash": "c11d4aa5bec4845a65b4b60e9d35b8199b7e4b1b5490708cbef3803d53edd967",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:04:14.720Z"
+      "persisted_at": "2026-12-02T10:39:33.275Z"
     },
     "learn-github-nativescript-nativescript": {
       "learning_id": "learn-github-nativescript-nativescript",
@@ -248883,9 +248888,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
       "source_version": "HEAD",
-      "content_hash": "8165e050855206f307c08d75b308555f17e26f3abdccd90823ae7048eb78b2e4",
+      "content_hash": "af9d7eb682177644a82eb74edd3a77c499687b23f98b9eef24cb44437f5ed696",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:04:26.353Z"
+      "persisted_at": "2026-12-02T10:39:51.656Z"
     },
     "candidate_directive-ios-never-re-attach-torn-down-listview-item-views": {
       "item_id": "candidate_directive-ios-never-re-attach-torn-down-listview-item-views",
@@ -252314,10 +252319,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "b29666cb",
-      "content_hash": "ae7520d92e5fb269e1e2cba0750bb6d84236606b8cf8b23d1b973681610734ac",
+      "source_version": "c9ef03c6",
+      "content_hash": "1bac5a2cd1e0352655865e4441228e80b3a39b0df0b8f4d4e2734686f52a2172",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:14:02.977Z"
+      "persisted_at": "2026-12-02T10:39:48.276Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -252543,9 +252548,9 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "76845f5c83a8bcbd2d5ac7610a09541669ef10d61086ecde8dacc7dd33552c4a",
+      "content_hash": "b142929f738fc3e5eb278b7c1f11ea3fc31b0e6b6bd8bcec1ecf9219a1c73366",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:14:10.115Z"
+      "persisted_at": "2026-12-02T10:39:53.270Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings",
@@ -252567,9 +252572,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "33641640ff0938b07968834e6678b53639762667bfcb1e80c9484d83c58d333a",
+      "content_hash": "d103c2a75dfbb7c224b30beff068bb1bcd7a1671b72a5351dd855dcfc8c64525",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:14:10.354Z"
+      "persisted_at": "2026-12-02T10:39:53.480Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -365358,13 +365363,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P1T0-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V2CR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "917399a0a9e3ba94836cad8488db56d7d0c795902dde3547ccddf9662c3a484e",
+      "content_hash": "7f934c574dc7dbdee51aac68949f55cbecef009ee5376da87314cab0e2b45bb3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T09:39:14.154Z"
+      "persisted_at": "2026-12-02T10:39:54.030Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -400601,6 +400606,32 @@
       "content_hash": "68b5c1768dbe9326d79415f3353252dd833615a0177f3bedbdc238b1fb324244",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T10:29:34.161Z"
+    },
+    "rule-11760": {
+      "learning_id": "rule-11760",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11760,
+      "title": "explain Flight SQL endpoint errors during function registration",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "c9ef03c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T10:39:47.541Z"
+    },
+    "candidate_directive-explain-flight-sql-endpoint-errors-during-function-registration": {
+      "item_id": "candidate_directive-explain-flight-sql-endpoint-errors-during-function-registration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V1LY-explain-flight-sql-endpoint-errors-during-function-registration.md",
+      "title": "explain Flight SQL endpoint errors during function registration",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60d06bef75f1235e4a8ecba8c206aa4bb389db56f5878a36798836e5021c2887",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T10:39:53.065Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T01:14:09.738Z",
+  "timestamp": "2026-12-02T10:39:52.929Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lancedb-lancedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lancedb-lancedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T01:14:09.738Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T10:39:52.929Z`  
 > **Learning ID**: `LEARN-EVO-lancedb-lancedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb-lancedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `b29666cb`  
+> **Source Version**: `c9ef03c6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:14:00.998Z  
+> **Timestamp**: 2026-12-02T10:39:46.540Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:14:00.992Z  
+> **Harvest Timestamp**: 2026-12-02T10:39:46.535Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12006 stars
+- **Stars / Engagement**: 12025 stars
 
 ---
 
@@ -91,6 +91,8 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import { isAnyArrayBuffer } from "node:util/types";
+
 export type IntoSql =
   | string
   | number
@@ -124,7 +126,7 @@ export function toSQL(value: IntoSql): string {
     return `[${value.map(toSQL).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
-  } else if (value instanceof ArrayBuffer) {
+  } else if (isAnyArrayBuffer(value)) {
     return `X'${Buffer.from(value).toString("hex")}'`;
   } else {
     throw new Error(
@@ -1291,11 +1293,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5308** (2026-11-30): **fix: backport Blob V2 direct reads to 0.42**
-  *Symptoms*: Backport presigned Blob V2 reads for Python and TypeScript, including signed URL reuse, retries, parallel ranged GETs, and the inclusive 32 MiB threshold. Direct reads require the server to advertise support. The backport includes the snapshot identity check on credential refresh that the transport changes build on.  Refs #5210, #5216, #5238, #5247, #5248.
+- **Issue #5350** (2026-12-02): **fix: honor Enterprise query batch size limits**
+  *Symptoms*: Enterprise queries could return Arrow batches larger than the size explicitly requested by the caller. The SDK now slices oversized batches in the final query stream and keeps server-selected batch sizes when the caller omits the limit or passes zero.  The search guide shows how to stream a full table or filtered scan in one query using Python's `search().to_batches()`. It covers older deployments that return buffered Arrow IPC files or enforce a query row cap.  A local Enterprise 1.16.0 probe streamed all 131,073 rows from a pinned snapshot in one query, with batches of at most 37 rows and the first batch available before the Arrow end-of-stream marker. The probe ran with Plan Executor enabled and disabled.  Related to OSS-3133.
 
-- **Issue #5302** (2026-11-30): **fix(python): accept nullable merge_insert input on tables with a primary key**
-  *Symptoms*: ## Why After `set_unenforced_primary_key`, `merge_insert` from a DataFrame, a list of dicts or an inferred-schema Arrow table fails, while `add()` of the same rows works:  ``python t = db.create_table("t", pa.table({"id": pa.array(["a"]), "n": [1]}, schema=pa.schema([pa.field("id", pa.string(), False), pa.field("n", pa.int64())]))) t.set_unenforced_primary_key("id") t.merge_insert("id").when_matched_update_all().when_not_matched_insert_all().execute([{"id": "b", "n": 2}]) # RuntimeError: lance error: LanceError(Schema): Primary key column and all its ancestors must not be nullable: Field(id=0, name=id, type=string) ``  `_align_field` copies the table field's metadata onto the nullable source field, so the source schema marks a nullable `id` as the primary key and Lance rejects it. merge_insert takes the key from the dataset schema and rejects null keys on write, so the source doesn't need the marker.  ## What changed `AsyncTable._do_merge` (used by sync, async and remote tables) drops the primary-key markers from source fields that are nullable or under a nullable struct. `create_table` and `add` are unchanged.  ## Tests New tests in `test_table.py` and `test_remote_db.py` fail without the fix.  Closes #5297 
+- **Issue #5346** (2026-12-02): **fix(python): skip null texts when reranking with AssetFeed**
+  *Symptoms*: ## Summary  A vector, full-text, or hybrid search can return rows whose reranking text column is  ull. AssetFeedReranker._rerank currently forwards None values inside the JSON documents list to the AssetFeed rerank API, which rejects or misaligns results when null texts are present, still makes an HTTP request when every candidate text is  ull, and counts null rows against MAX_DOCUMENTS = 100.  This aligns AssetFeedReranker with the existing null-filtering pattern in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337 (watsonx.ai):  - Filter out rows where esult_set[self.column] is null before self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so returned AssetFeed result indices select the exact matching rows and keep all original columns. - Return an empty loat32-scored result table without calling the AssetFeed API when all candidate rows have null text. - Document in AssetFeedReranker that rows with null values in column are omitted from the reranked results.  ## Verification  - Added unit tests in python/python/tests/test_assetfeed_reranker.py:   - 	est_nullable_documents (["first document", None, "last document"] and [None, None, None]): verifies only non-null strings are sent, row IDs/scores/_distance/loat32 _relevance_score align cleanly, and all-null inputs skip the HTTP request.   - 	est_null_documents_excluded_before_max_documents_check: verifies 100 valid documents plus 1 null row pass MAX_DOCUMENTS validation after null filtering. - Ran
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1312,641 +1314,636 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9db83de` (2026-11-30)
-**Commit Message**: fix!: guard remote index routes against dot segments (#5013)
+### Incident Patch 1: `5373da57` (2026-12-02)
+**Commit Message**: fix: explain Flight SQL endpoint errors during function registration (#5342)
 
-BREAKING CHANGE: Older Enterprise index listings that require per-index
-statistics now omit historical entries with empty names, `.` or `..`.
-Remote index operations reject these unaddressable names. Operators
-needing to remove such entries can use server-side maintenance; direct
-native access also supports cleanup. Ordinary index names and
-`exist_ok=True` reuse require no migration.
+## Summary
 
-Fixes #5007
+Function registration uses Flight SQL. If the SDK has no usable SQL URI
+or cannot establish a connection, it points to the cluster’s published
+Flight SQL URI and the Public SQL or PrivateLink SQL settings. The
+diagnostic retains the original exception type, cause text, and request
+ID when present.
 
-Remote index URLs previously allowed `.` and `..` as path segments.
-Reqwest normalizes them, so dropping an index named `..` could send the
-table-level drop request and delete the table.
+## Validation
 
-Guard the remote statistics, prewarm, and drop routes against empty
-names, `.` and `..`, then percent-encode all other names. Index creation
-retains its existing name policy on both backends, including names such
-as `Customer lookup` and `café_idx` and reuse through `exist_ok=True`.
-The same remote guard applies on checked-out branches.
+- Built main (`0abc7d48`) and the SDK change (`4bfdbb217`) in the same
+isolated Linux VM with the locked Python environment. The final commit
+updates only the test assertion for platform-dependent connection
+errors.
+- Compared 22 calls against a healthy HTTPS REST fixture and Flight
+endpoints. The expected five registration failures gained the hint.
+After accounting for request IDs, all original errors and successful
+results matched.
+- New regression tests on main had two expected failures and three
+passing controls. The SDK change passed 86 tests with 16 skipped across
+registration, Function catalog, SQL, and view creation. Rust formatting
+and Ruff passed.
+- All 50 GitHub checks passed on `7c2dad8bc`, including the [Python
+workflow](https://github.com/lancedb/lancedb/actions/runs/467
 
-Enriched Enterprise listings retain these entries without issuing stats
-requests. Native cleanup is covered by a regression test. API
-documentation explains these limits, and website release guidance
-remains a
-
-**File**: `docs/src/js/classes/Table.md` (modified, +6/-2)
+**File**: `python/python/tests/test_function_registration_sql.py` (added, +94/-0)
 ```diff
-@@ -425,8 +425,9 @@ Indices on vector columns will speed up vector searches.
- Indices on scalar columns will speed up filtering (in both
- vector and non-vector searches)
- 
--We currently don't support custom named indexes.
--The index name will always be `${column}_idx`.
-+The index name defaults to `${column}_idx`. Set [IndexOptions.name](../interfaces/IndexOptions.md#name)
-+to use a custom name.
-+See [IndexOptions.name](../interfaces/IndexOptions.md#name) for legacy-name cleanup guidance.
- 
- On LanceDB Embedded tables the index is built before the returned promise
- resolves. On LanceDB Enterprise tables it resolves once the build is
-@@ -1185,6 +1186,9 @@ abstract listIndices(): Promise<IndexConfig[]>
- 
- List all indices that have been created with [Table.createIndex](Table.md#createindex)
- 
-+On older Enterprise servers, this method omits indices named `.`, `..` or
-+the empty string because their statistics cannot be requested safely.
+@@ -0,0 +1,94 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright The LanceDB Authors
 +
- On LanceDB Enterprise tables, an index whose build hasn't finished may be
- missing (vector indices) or listed with 0 indexed rows (scalar and FTS
- indices), and `numUnindexedRows` may be undefined. Use
-```
-
-**File**: `docs/src/js/interfaces/IndexOptions.md` (modified, +4/-0)
-```diff
-@@ -35,6 +35,10 @@ optional name: string;
- Optional custom name for the index.
- 
- If not provided, a default name will be generated based on the column name.
-+Existing and generated names remain addressable through index operations,
-+except that remote tables reject empty names, `.` and `..` to prevent URL
-+path normalization. Existing `.` or `..` indices on managed tables require
-+server-side cleanup, or a native connection with direct dataset access.
- 
- ***
- 
-```
-
-**File**: `docs/web/indexing/vector-index.mdx` (modified, +12/-0)
-```diff
-@@ -341,6 +341,18 @@ These fields are populated for LanceDB Embedded tables. In LanceDB Enterprise, `
- The `{column}_idx` suffix is the default naming convention. 
- Pass `name=...` to `create_index()` to override it. Once set, the custom name will be reflected in `list_indices()`, `index_stats(name)`, and `wait_for_index([name])`.
- 
-+{/*
-+Draft for the Enterprise index-route safety fix (#5007). Publish this guidance
-+after the SDK changes ship.
++import socket
 +
-+Remote tables reject empty names, `.` and `..` in index operations to prevent
-+URL path normalization. Existing indexes named `.` or `..` require
-+server-side cleanup on managed tables, or a native connection with direct
-+access to the dataset. Other existing names remain usable. On older Enterprise
-+servers, index listings omit these unaddressable entries so they do not prevent
-+listing or waiting for other indices.
-+*/}
++import pytest
 +
- <CodeGroup>
-     <CodeBlock filename="Python" language="Python" icon="python">
-     {VectorIndexCustomName}
-```
-
-**File**: `nodejs/lancedb/indices.ts` (modified, +4/-0)
-```diff
-@@ -1112,6 +1112,10 @@ export interface IndexOptions {
-    * Optional custom name for the index.
-    *
-    * If not provided, a default name will be generated based on the column name.
-+   * Existing and generated names remain addressable through index operations,
-+   * except that remote tables reject empty names, `.` and `..` to prevent URL
-+   * path normalization. Existing `.` or `..` indices on managed tables require
-+   * server-side cleanup, or a native connection with direct dataset access.
-    */
-   name?: string;
- 
-```
-
-**File**: `nodejs/lancedb/table.ts` (modified, +6/-2)
-```diff
-@@ -597,8 +597,9 @@ export abstract class Table {
-    * Indices on scalar columns will speed up filtering (in both
-    * vector and non-vector searches)
-    *
--   * We currently don't support custom named indexes.
--   * The index name will always be `${column}_idx`.
-+   * The index name defaults to `${column}_idx`. Set {@link IndexOptions.name}
-+   * to use a custom name.
-+   * See {@link IndexOptions.name} for legacy-name cleanup guidance.
-    *
-    * On LanceDB Embedded tables the index is built before the returned promise
-    * resolves. On LanceDB Enterprise tables it resolves once the build is
-@@ -1666,6 +1667,9 @@ export abstract class Table {
-   /**
-    * List all indices that have been created with {@link Table.createIndex}
-    *
-+   * On older Enterprise servers, this method omits indices named `.`, `..` or
-+   * the empty string because their statistics cannot be requested safely.
-+   *
-    * On LanceDB Enterprise tables, an index whose build hasn't finished may be
-    * missing (vector indices) or listed with 0 indexed rows (scalar and FTS
-    * indices), and `numUnindexedRows` may be undefined. Use
-```
-
-**File**: `python/python/lancedb/table.py` (modified, +18/-0)
-```diff
-@@ -2315,6 +2315,11 @@ def drop_index(self, name: str) -> None:
- 
-         Use [list_indices][lancedb.table.Table.list_indices] to find the names of
-         the indices.
++import lancedb
++from lancedb.functions import function
++from lancedb.remote.errors import SqlError
 +
-+        Remote tables reject empty names, ``.`` and ``..`` to prevent URL path
-+        normalization. Existing indices named ``.`` or ``..`` require server-side
-+        cleanup on managed tables, or a native connection with direct access to
-+        the dataset. Other existing and generated names remain addressable.
-         """
-         raise NotImplementedError("drop_index is not supported for this table type")
- 
-@@ -3471,6 +3476,10 @@ def list_indices(self) -> Iterable[IndexConfig]:
-         List all indices that have been created with
-         [Table.create_index][lancedb.table.Table.create_index]
- 
-+        On older Enterprise servers, this method omits indices named ``.``,
-+        ``..`` or the empty string because their statistics cannot be requested
-+        safely.
 +
-         On LanceDB Enterprise tables, an index whose build hasn't finished may
-         be missing (vector indices) or listed with 0 indexed rows (scalar and
-         FTS indices), and ``num_unindexed_rows`` may be ``None``. Use
-@@ -8249,6 +8258,11 @@ async def drop_index(self, name: str) -> None:
- 
-         Use [list_indices][lancedb.table.AsyncTable.list_indices] to find the names
-         of the indices.
++@function
++def identity(value: int) -> int:
++    return value
 +
-+        Remote tables reject empty names, ``.`` and ``..`` to prevent URL path
-+        normalization. Existing indices named ``.`` or ``..`` require server-side
-+        cleanup on managed tables, or a native connection with direct access to
-+        the dataset. Other existing and generated names remain addressable.
-         """
-         await self._inner.drop_index(name)
- 
-@@ -10596,6 +10610,10 @@ async def list_indices(self) -> Iterable[IndexConfig]:
-         """
-         List all indices that have been created with Self::create_index
- 
-+        On older Enterprise servers, this method omits indices named ``.``,
-+        ``..`` or the empty string because their statistics cannot be requested
-+        safely.
 +
-         On LanceDB Enterprise tables, an index whose build hasn't finished may
-         be missing (vector indices) or listed with 0 indexed rows (scalar and
-         FTS indices), and ``num_unindexed_rows`` may be ``None``. Use
-```
-
-**File**: `python/python/tests/test_index.py` (modified, +24/-0)
-```diff
-@@ -1176,3 +1176,27 @@ async def test_named_index_exist_ok_checks_before_column_validation(
-         await result.wait()
-     assert await some_table.version() == version
-     assert [index.name for index in await some_table.list_indices()] == ["kept"]
++@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
++def test_function_registration_sql_address(sql_host_override):
++    db = lancedb.connect(
++        "db://catalog",
++        api_key="test-key",
++        host_override="https://127.0.0.1",
++        sql_host_override=sql_host_override,
++    )
++    with pytest.raises(ValueError) as query_error:
++        db.execute_query("SELECT 1")
++    with pytest.raises(ValueError) as registration_error:
++        db.create_function(identity)
++
++    assert type(registration_error.value) is type(query_error.value)
++    assert registration_error.value.__cause__ is query_error.value.__cause__
++    assert "Public SQL" not in str(query_error.value)
++    if sql_host_override is None:
++        assert "sql_host_override is required" in str(query_error.value)
++        assert str(registration_error.value).startswith(str(query_error.value))
++        assert "Public SQL or PrivateLink SQL" in str(registration_error.value)
++    else:
++        assert str(registration_error.value) == str(query_error.value)
 +
 +
 +@pytest.mark.asyncio
-+@pytest.mark.parametrize("name", ["Customer lookup", "café_idx"])
-+@pytest.mark.parametrize("background", [False, True])
-+async def test_custom_index_names_preserve_exist_ok(some_table, name, background):
-+    method = some_table.create_index_async if background else some_table.create_index
-+    job = await method("id", config=BTree(), name=name, exist_ok=True)
-+    if background:
-+        await job.wait()
-+    version = await some_table.version()
-+    original = await some_table.list_indices()
-+    # A second call keeps the existing definition and version.
-+    job = await method("id", config=Bitmap(), name=name, exist_ok=True)
-+    if background:
-+        await job.wait()
-+    assert await some_table.version() == version
-+    indices = await some_table.list_indices()
-+    assert len(indices) == 1
-+    assert indices[0].name == name
-+    assert indices[0].index_type == original[0].index_type == "BTree"
-+    assert (await some_table.index_stats(name)).num_indexed_rows == NROWS
-+    await some_table.drop_index(name)
-+    assert await some_table.list_indices() == []
++async def test_function_registration_unreachable_sql():
++    # Hold the port open without listening so another process cannot claim it.
++    # Depending on the OS, connecting to this port is refused or times out.
++    connect_error = (
++        r"(?i)request_id=[0-9a-f-]{36}\): "
++        r"(?:transport error: [^\n]*(?:refused|deadline has elapsed)"
++        r"|SQL connection timed out)"
++    )
++    with socket.socket() as sql_socket:
++        sql_socket.bind(("127.0.0.1", 0))
++        db = await lancedb.connect_async(
++            "db://catalog",
++            api_key="test-key",
++            host_override="https://127.0.0.1",
++            sql_host_override=f"grpc://127.0.0.1:{sql_socket.getsockname()[1]}",
++            client_config={"timeout_config": {"connect_timeout": 5}},
++        )
++        with pytest.raises(RuntimeError, match=connect_error) as exc:
++            await db.create_function_async(identity)
++        assert type(exc.value) is RuntimeError
++        assert exc.value.__cause__ is None
++        assert "Public SQL or PrivateLink SQL" in str(exc.value)
++        with pytest.raises(RuntimeError, match=connect_error) as exc:
++            await db.execute_query("SELECT 1")
++        assert "Public SQL" not in str(exc.value)
++
++
++@pytest.mark.parametrize(
++    ("exception_type", "grpc_code"),
++    [("FlightUnauthenticatedError", 16), ("FlightUnavailableError", 14)],
++)
++def test_function_registration_preserves_flight_status(exception_type, grpc_code):
++    flight = pytest.importorskip("pyarrow.flight")
++    error = getattr(flight, exception_type)
++
++    class RejectRegistration(flight.FlightServerBase):
++        def do_get(self, context, ticket):
++            assert b'CREATE FUNCTION "identity" FROM' in ticket.ticket
++            raise error("registration rejected by Flight server")
++
++    with RejectRegistration("grpc://127.0.0.1:0") as server:
++        db = lancedb.connect(
++            "db://catalog",
++            api_key="test-key",
++            host_override="https://127.0.0.1",
++            sql_host_override=f"grpc://127.0.0.1:{server.port}",
++        )
++        with pytest.raises(SqlError) as exc:
++            db.create_function(identity)
++        assert exc.value.grpc_code == grpc_code
++        assert "registration rejected by Flight server" in str(exc.value)
++        assert "Public SQL" not in str(exc.value)
 ```
 
-**File**: `rust/lancedb/src/remote/table.rs` (modified, +302/-52)
+**File**: `rust/lancedb/src/remote/sql.rs` (modified, +45/-13)
 ```diff
-@@ -87,6 +87,7 @@ use lance_core::datatypes::Schema as LanceSchema;
- use lance_datafusion::exec::{OneShotExec, execute_plan};
- use reqwest::{RequestBuilder, Response};
- use serde::{Deserialize, Serialize};
-+use std::borrow::Cow;
- use std::collections::{HashMap, HashSet};
- use std::io::Cursor;
- use std::pin::Pin;
-@@ -102,6 +103,18 @@ const MIN_READ_VERSION_HEADER: HeaderName = HeaderName::from_static("x-lancedb-m
- const VERSION_HEADER: HeaderName = HeaderName::from_static("x-lancedb-version");
- const QUERY_SNAPSHOT_HEADER: &str = "x-lancedb-query-snapshot";
+@@ -61,16 +61,27 @@ const MAX_SQL_MESSAGE_SIZE: usize = 1024 * 1024 * 1024;
+ const SQL_JOB_ID_METADATA_KEY: &str = "x-lancedb-sql-job-id";
+ const TERMINAL_QUERY_RETENTION: Duration = Duration::from_secs(300);
+ const ABANDONED_QUERY_RETENTION: Duration = Duration::from_secs(24 * 60 * 60);
++const FUNCTION_SQL_ENDPOINT_HINT: &str = "\nFunction registration requires Flight SQL. \
++    If your cluster publishes a Flight SQL endpoint, pass its URI as sql_host_override \
++    and verify that your client can reach it. If no endpoint is published, check the \
++    Public SQL or PrivateLink SQL setting for your network.";
  
-+/// Encode an index name as one safe path segment.
-+fn encode_index_name(name: &str) -> Result<Cow<'_, str>> {
-+    // Percent-encoding preserves dot segments, which URL parsing would normalize
-+    // into another route. All other name characters are safe after encoding.
-+    if matches!(name, "" | "." | "..") {
-+        return Err(Error::InvalidInput {
-+            message: format!("Illegal index name '{name}' in remote route."),
-+        });
-+    }
-+    Ok(urlencoding::encode(name))
+ #[derive(Clone)]
+ pub(super) struct SqlClient {
+     inner: Arc<SqlClientInner>,
+     queries: Arc<QueryRegistry>,
+ }
+ 
+-pub(super) struct SubmittedQuery {
+-    pub(super) query: Query,
+-    pub(super) materialized_view_job_handle_supported: bool,
++struct SubmittedQuery {
++    query: Query,
++    materialized_view_job_handle_supported: bool,
 +}
 +
- fn valid_query_snapshot_identity(value: &str) -> bool {
-     value.strip_prefix("v1:").is_some_and(|digest| {
-         digest.len() == 64
-@@ -2704,7 +2717,8 @@ impl<S: HttpSend + 'static> RemoteTable<S> {
-         index_name: &str,
-         read_snapshot: ReadSnapshot,
-     ) -> Result<Option<IndexStatistics>> {
--        let encoded_name = urlencoding::encode(index_name);
-+        // This also guards the stats requests made while listing indices on legacy servers.
-+        let encoded_name = encode_index_name(index_name)?;
-         let mut body = serde_json::json!({ "version": read_snapshot.version });
-         self.apply_branch_body(&mut body);
-         let request = self
-@@ -2736,7 +2750,8 @@ impl<S: HttpSend + 'static> RemoteTable<S> {
-     /// When the server returns `index_type` inline, all enriched fields are
-     /// used directly and no further requests are made. When `index_type` is
-     /// absent (legacy servers), a `/index/{name}/stats/` call is made for each
--    /// index to retrieve the type.
-+    /// addressable index to retrieve the type. Unsafe legacy names are omitted
-+    /// because their type cannot be retrieved without changing the URL route.
-     async fn parse_index_list_response(
++#[derive(Clone, Copy)]
++enum SqlSubmission {
++    Query,
++    FunctionRegistration,
++    MaterializedViewJob,
+ }
+ 
+ #[derive(Clone)]
+@@ -84,6 +95,7 @@ struct SqlClientInner {
+     client: Arc<OnceCell<SqlConnection>>,
+     deadline: Option<tokio::time::Instant>,
+     cancel_on_drop: bool,
++    endpoint_hint: &'static str,
+ }
+ 
+ struct SqlConnection {
+@@ -222,6 +234,7 @@ impl SqlClient {
+                 client: Arc::new(OnceCell::new()),
+                 deadline: None,
+                 cancel_on_drop: false,
++                endpoint_hint: "",
+             }),
+             queries: Arc::new(QueryRegistry::new()),
+         }
+@@ -278,17 +291,20 @@ impl SqlClient {
+ 
+     pub(super) async fn execute(&self, request: ExecuteQueryRequest) -> Result<Query> {
+         Ok(self
+-            .execute_with_materialized_view_job_handle(request, false)
++            .execute_with_submission(request, SqlSubmission::Query)
+             .await?
+             .query)
+     }
+ 
+-    pub(super) async fn execute_with_materialized_view_job_handle(
++    async fn execute_with_submission(
          &self,
-         body: &str,
-@@ -2783,6 +2798,11 @@ impl<S: HttpSend + 'static> RemoteTable<S> {
- 
-         let mut futures = Vec::with_capacity(response.indexes.len());
-         for entry in response.indexes {
-+            if entry.index_type.is_none() && encode_index_name(&entry.index_name).is_err() {
-+                // Legacy entries need a stats request to determine their type.
-+                // Skip unaddressable names without failing the entire listing.
-+                continue;
-+            }
-             let columns = entry
-                 .columns
-                 .iter()
-@@ -4981,7 +5001,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
+         request: ExecuteQueryRequest,
+-        materialized_view_job_handle: bool,
++        submission: SqlSubmission,
+     ) -> Result<SubmittedQuery> {
+         let mut client = self.inner.as_ref().clone();
++        if matches!(submission, SqlSubmission::FunctionRegistration) {
++            client.endpoint_hint = FUNCTION_SQL_ENDPOINT_HINT;
++        }
+         client.deadline = request
+             .options
+             .timeout
+@@ -319,7 +335,7 @@ impl SqlClient {
+                 &request.query,
+                 request.parameters,
+                 &request.default_namespace_path,
+-                materialized_view_job_handle,
++                matches!(submission, SqlSubmission::MaterializedViewJob),
+             )
+             .await?;
+             let stream::OpenedSubmission {
+@@ -717,8 +733,11 @@ impl SqlClientInner {
+                 let target = resolve_sql_host_override(
+                     self.host_override.as_deref(),
+                     self.sql_host_override.as_deref(),
++                    self.endpoint_hint,
+                 )?;
+-                let channel = connect_channel(&target, &self.client_config, request_id).await?;
++                let channel =
++                    connect_channel(&target, &self.client_config, request_id, self.endpoint_hint)
++                        .await?;
+                 let client = FlightServiceClient::new(channel.clone())
+                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
+                 Ok::<_, Error>(SqlConnection { channel, client })
+@@ -1728,27 +1747,33 @@ struct SqlTarget {
+ fn resolve_sql_host_override(
+     host_override: Option<&str>,
+     sql_host_override: Option<&str>,
++    endpoint_hint: &str,
+ ) -> Result<SqlTarget> {
+     if let Some(uri) = sql_host_override {
+         return normalize_sql_host_override(uri);
      }
- 
-     async fn drop_index(&self, index_name: &str) -> Result<()> {
--        let encoded_name = urlencoding::encode(index_name);
-+        let encoded_name = encode_index_name(index_name)?;
-         let request = self.apply_branch_query(self.client.post(&format!(
-             "/v1/table/{}/index/{encoded_name}/drop/",
-             self.identifier
-@@ -4997,7 +5017,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
+     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
+-        message: "sql_host_override is required when the SQL service endpoint cannot be derived from host_override".to_string(),
++        message: format!(
++            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
++        ),
+     })?;
+     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
+         message: format!("Invalid host_override: {err}"),
+     })?;
+     if parsed.scheme() != "http" {
+         return Err(Error::InvalidInput {
+-            message: "sql_host_override is required for TLS or non-HTTP host overrides".to_string(),
++            message: format!(
++                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
++            ),
+         });
      }
+     validate_endpoint_url(&parsed, "host_override")?;
+     let port = match parsed.port().or(explicit_port(host_override)) {
+         Some(u16::MAX) => {
+             return Err(Error::InvalidInput {
+-              
+```
+
+**File**: `rust/lancedb/src/remote/sql/function.rs` (modified, +16/-14)
+```diff
+@@ -2,7 +2,7 @@
+ // SPDX-FileCopyrightText: Copyright The LanceDB Authors
  
-     async fn prewarm_index(&self, index_name: &str) -> Result<()> {
--        let encoded_name = urlencoding::encode(index_name);
-+        let encoded_name = encode_index_name(index_name)?;
-         let request = self.apply_branch_query(self.client.post(&format!(
-             "/v1/table/{}/index/{encoded_name}/prewarm/",
-             self.identifier
-@@ -9579,7 +9599,7 @@ mod tests {
+ use super::{
+-    SqlClient,
++    SqlClient, SqlSubmission,
+     materialized_view::quote_identifier,
+     objects::{definition, description, literal, string_lists, strings},
+ };
+@@ -74,19 +74,21 @@ impl SqlClient {
+         })?;
+         body.as_object_mut().unwrap().remove("name");
+         body.as_object_mut().unwrap().remove("exist_ok");
+-        self.object_job(
+-            ExecuteQueryRequest {
+-                query: format!(
+-                    "CREATE FUNCTION{if_not_exists} {name} FROM {}",
+-                    literal(&body.to_string())
+-                ),
+-                default_namespace_path: namespace.to_vec(),
+-                parameters: None,
+-                options: Default::default(),
+-            },
+-            definition,
+-        )
+-        .await
++        let submitted = self
++            .execute_with_submission(
++                ExecuteQueryRequest {
++                    query: format!(
++                        "CREATE FUNCTION{if_not_exists} {name} FROM {}",
++                        literal(&body.to_string())
++                    ),
++                    default_namespace_path: namespace.to_vec(),
++                    parameters: None,
++                    options: Default::default(),
++                },
++                SqlSubmission::FunctionRegistration,
++            )
++            .await?;
++        Ok(Self::object_job_from_query(submitted.query, definition))
      }
+     pub(in crate::remote) async fn describe_function(
+         &self,
+```
+
+**File**: `rust/lancedb/src/remote/sql/materialized_view.rs` (modified, +3/-3)
+```diff
+@@ -7,7 +7,7 @@ use arrow_array::{Array, StringArray};
+ use futures::TryStreamExt;
  
-     #[tokio::test]
--    async fn test_create_index_forwards_replace_false_on_existing_route() {
-+    async fn test_create_index_forwards_name_and_replace_false_on_existing_route() {
-         let table = Table::new_with_handler("my_table", move |request| {
-             assert_eq!(request.method(), "POST");
-             match request.url().path() {
-@@ -9594,6 +9614,7 @@ mod tests {
-                     let body = request.body().unwrap().as_bytes().unwrap();
-                     let body: serde_json::Value = serde_json::from_slice(body).unwrap();
-                     assert_eq!(body["replace"], json!(false));
-+                    assert_eq!(body["name"], json!("a_idx-1..v2"));
- 
-                     http::Response::builder()
-                         .status(200)
-@@ -9607,6 +9628,7 @@ mod tests {
-         table
-             .create_index(&["a"], Index::BTree(Default::default()))
-             .replace(false)
-+            .name("a_idx-1..v2".to_string())
-             .execute()
-             .await
-             .unwrap();
-@@ -14576,36 +14598,45 @@ mod tests {
-         assert!(error.to_string().contains("SQL"));
+ use super::receipt::ReceiptRow;
+-use super::{SqlClient, objects::description};
++use super::{SqlClient, SqlSubmission, objects::description};
+ use crate::database::ExecuteQueryRequest;
+ use crate::error::{Error, Result};
+ use crate::listing::{ListingOptions, ListingPage};
+@@ -37,14 +37,14 @@ impl SqlClient {
+         namespace: Vec<String>,
+     ) -> Result<MaterializedViewJobSubmission> {
+         let submitted = self
+-            .execute_with_materialized_view_job_handle(
++            .execute_with_submission(
+                 ExecuteQueryRequest {
+                     query: statement,
+                     default_namespace_path: namespace,
+                     parameters: None,
+                     options: Default::default(),
+                 },
+-                true,
++                SqlSubmission::MaterializedViewJob,
+             )
+             .await?;
+         if !submitted.materialized_view_job_handle_supported {
+```
+
+**File**: `rust/lancedb/src/remote/sql/objects.rs` (modified, +14/-3)
+```diff
+@@ -210,17 +210,28 @@ impl SqlClient {
+         T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
+         F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
+     {
+-        let query = Arc::new(self.execute(request).await?);
++        Ok(Self::object_job_from_query(
++            self.execute(request).await?,
++            decode,
++        ))
++    }
++
++    pub(super) fn object_job_from_query<T, F>(query: crate::sql::Query, decode: F) -> Job<T>
++    where
++        T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
++        F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
++    {
++        let query = Arc::new(query);
+         let id = query.id();
+         let execution = query.clone();
+         let task = tokio::spawn(async move {
+             let reader = execution.reader().await?;
+             decode(reader.try_collect().await?)
+         });
+-        Ok(Job::from_query_task(id, task, move || {
++        Job::from_query_task(id, task, move || {
+             let query = query.clone();
+             async move { query.cancel().await }
+-        }))
++        })
      }
+ }
  
-+    #[rstest]
-+    #[case("my_index", "my_index")]
-+    #[case("café_idx", "c
+```
+
+**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +3/-3)
+```diff
+@@ -2655,14 +2655,14 @@ fn normalizes_supported_uris() {
+ #[test]
+ fn derives_plaintext_endpoint_from_host_override() {
+     assert_eq!(
+-        resolve_sql_host_override(Some("http://localhost:10024"), None).unwrap(),
++        resolve_sql_host_override(Some("http://localhost:10024"), None, "").unwrap(),
+         SqlTarget {
+             uri: "http://localhost:10025".to_string(),
+             tls: false,
+         }
+     );
+     assert_eq!(
+-        resolve_sql_host_override(Some("http://localhost:80"), None).unwrap(),
++        resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
+         SqlTarget {
+             uri: "http://localhost:81".to_string(),
+             tls: false,
+@@ -2675,7 +2675,7 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
+     assert!(normalize_sql_host_override("ftp://localhost").is_err());
+     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
+     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
+-    assert!(resolve_sql_host_override(Some("https://localhost"), None).is_err());
++    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
+ }
+ 
+ #[test]
 ```
 
 ---
 
-### Incident Patch 2: `7509718f` (2026-11-30)
-**Commit Message**: fix(python): create an empty table when a vector column has no rows to infer from (#5205)
+### Incident Patch 2: `108e8183` (2026-12-01)
+**Commit Message**: fix(ci): increase swap for Linux ARM Python wheels (#5333)
 
-This PR fixes [issue
-#5204](https://github.com/lancedb/lancedb/issues/5204).
+Both Linux aarch64 wheel variants intermittently lose the final
+`lancedb-python` rustc process during fat LTO. The affected runners
+reported 31 GiB of RAM and 16 GiB of configured swap, and the logged
+Docker invocation supplies no explicit memory cap. The same runner image
+has also completed wheel builds, so the historical logs leave the source
+of SIGKILL undetermined. [Standard wheel
+failure](https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599)
+· [Free-threaded release
+failure](https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114)
 
-Fixes #5204
+Give the two native ARM wheel builds 32 GiB of swap through their shared
+composite action. This keeps fat LTO and one codegen unit, which
+preserve release wheel size headroom, and keeps the existing manylinux
+platform and ABI tags. Record the build container's memory and swap
+peaks and OOM counters on exit, with kernel and systemd-oomd logs on
+failed native ARM jobs.
 
-`create_table(name, data=...)` hung forever when `data` was an Arrow
-table with zero rows and a variable-length list column named like a
-vector (`vector`, `embedding`).
-
-With no `schema=`, `_infer_target_schema` peeks the first batch to infer
-the vector dimension. On a reader with no batches, `peek_reader` raises
-`StopIteration`. That happens inside `asyncio.to_thread`, where a
-`StopIteration` can't be set on the Future, so `create_table` never
-returned.
-
-With no rows the dimension can't be inferred, the same case as an
-all-null vector column, which already keeps the variable-length list. So
-`_infer_target_schema` now returns the input schema unchanged when the
-reader has no batches.
-
-## Testing
-
-`test_infer_target_schema_empty_reader` covers `list<float32>` `vector`,
-`large_list<float64>` `embedding` and `list<int32>` `vector`. All three
-fail on main with `StopIteration` and pass with the fix.
-
-```
-pytest python/tests/test_util.py                      # 142 passed, 1 skipped
-pytest python/tests/test_ta
-
-**File**: `python/python/lancedb/table.py` (modified, +4/-1)
+**File**: `.github/workflows/build_linux_wheel/action.yml` (modified, +19/-0)
 ```diff
-@@ -7447,7 +7447,10 @@ def _infer_target_schema(
- 
-         if _name_suggests_vector_column(field.name) and is_list_type:
-             if peeked is None:
--                peeked, reader = peek_reader(reader)
-+                try:
-+                    peeked, reader = peek_reader(reader)
-+                except StopIteration:
-+                    return schema, reader
-             # Use the most common length of the list as the dimensions
-             dim = _modal_list_size(peeked.column(i))
- 
-```
-
-**File**: `python/python/tests/test_db.py` (modified, +22/-0)
-```diff
-@@ -2,6 +2,7 @@
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- 
-+import asyncio
- import contextlib
- import inspect
- import pickle
-@@ -436,6 +437,27 @@ def gen_data():
-     assert await table.count_rows() == 10
- 
- 
-+@pytest.mark.asyncio
-+async def test_create_table_empty_vector_column_async(
-+    mem_db_async: lancedb.AsyncConnection,
-+):
-+    # A zero-row list column named like a vector leaves nothing to infer the
-+    # dimension from; create_table used to hang instead of returning.
-+    data = pa.table(
-+        {
-+            "id": pa.array([], type=pa.int64()),
-+            "vector": pa.array([], type=pa.list_(pa.float32())),
-+        }
-+    )
-+
-+    table = await asyncio.wait_for(
-+        mem_db_async.create_table("test", data=data), timeout=10
-+    )
-+
-+    assert await table.count_rows() == 0
-+    assert await table.schema() == data.schema
-+
-+
- @pytest.mark.parametrize(
-     "batches",
-     [
+@@ -74,6 +74,17 @@ runs:
+           unzip /tmp/protoc.zip -d /usr/local
+           rm /tmp/protoc.zip
+           /usr/local/bin/protoc --version
++    - name: Add swap for native Arm wheel builds
++      if: ${{ inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
++      shell: bash
++      run: |
++        # Give the final fat-LTO rustc process room to spill beyond host RAM.
++        swap_file="$RUNNER_TEMP/lancedb-swap"
++        sudo fallocate --length 32G "$swap_file"
++        sudo chmod 600 "$swap_file"
++        sudo mkswap "$swap_file"
++        sudo swapon "$swap_file"
++        free -h
+     - name: Build Arm Manylinux Wheel
+       if: ${{ inputs.arm-build == 'true' }}
+       uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+@@ -87,9 +98,17 @@ runs:
+         args: ${{ inputs.args }}
+         before-script-linux: |
+           set -e
++          # Report peak usage and OOM counters before Docker removes the container.
++          trap 'grep -H . /sys/fs/cgroup/memory.{max,peak,swap.max,swap.peak,events} 2>/dev/null || true' EXIT
+           yum install -y clang
+           curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-linux-aarch_64.zip -o /tmp/protoc.zip
+           echo "${PROTOC_SHA256}  /tmp/protoc.zip" | sha256sum -c -
+           unzip /tmp/protoc.zip -d /usr/local
+           rm /tmp/protoc.zip
+           /usr/local/bin/protoc --version
++    - name: Report host memory failures
++      if: ${{ failure() && inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
++      shell: bash
++      run: |
++        sudo journalctl -k -b --no-pager --grep='oom-kill|Out of memory|Killed process' || true
++        sudo journalctl -u systemd-oomd -b --no-pager --grep='Killed' || true
 ```
 
-**File**: `python/python/tests/test_util.py` (modified, +17/-0)
+**File**: `.github/workflows/pypi-publish.yml` (modified, +0/-20)
 ```diff
-@@ -917,6 +917,23 @@ def test_infer_target_schema():
-     assert output == expected
+@@ -79,16 +79,6 @@ jobs:
+         uses: actions/setup-python@v6
+         with:
+           python-version: "3.11"
+-      - name: Add swap for Arm fat LTO
+-        if: matrix.config.platform == 'aarch64'
+-        shell: bash
+-        run: |
+-          swap_file="$RUNNER_TEMP/lancedb-swap"
+-          sudo fallocate --length 16G "$swap_file"
+-          sudo chmod 600 "$swap_file"
+-          sudo mkswap "$swap_file"
+-          sudo swapon "$swap_file"
+-          free -h
+       - uses: ./.github/workflows/build_linux_wheel
+         with:
+           python-minor-version: 10
+@@ -194,16 +184,6 @@ jobs:
+         uses: actions/setup-python@v6
+         with:
+           python-version: "3.15t"
+-      - name: Add swap for Arm fat LTO
+-        if: matrix.config.platform == 'aarch64'
+-        shell: bash
+-        run: |
+-          swap_file="$RUNNER_TEMP/lancedb-swap"
+-          sudo fallocate --length 16G "$swap_file"
+-          sudo chmod 600 "$swap_file"
+-          sudo mkswap "$swap_file"
+-          sudo swapon "$swap_file"
+-          free -h
+       - uses: ./.github/workflows/build_linux_wheel
+         with:
+           python-minor-version: 15
+```
+
+---
+
+### Incident Patch 3: `9b3398e3` (2026-12-02)
+**Commit Message**: fix(python): skip null texts when reranking with AssetFeed (#5346)
+
+## Summary
+
+A vector, full-text, or hybrid search can return rows whose reranking
+text column is
+ull. AssetFeedReranker._rerank currently forwards None values inside the
+JSON documents list to the AssetFeed rerank API, which rejects or
+misaligns results when null texts are present, still makes an HTTP
+request when every candidate text is
+ull, and counts null rows against MAX_DOCUMENTS = 100.
+
+This aligns AssetFeedReranker with the existing null-filtering pattern
+in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337
+(watsonx.ai):
+
+- Filter out rows where esult_set[self.column] is null before
+self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so
+returned AssetFeed result indices select the exact matching rows and
+keep all original columns.
+- Return an empty loat32-scored result table without calling the
+AssetFeed API when all candidate rows have null text.
+- Document in AssetFeedReranker that rows with null values in column are
+omitted from the reranked results.
+
+## Verification
+
+- Added unit tests in python/python/tests/test_assetfeed_reranker.py:
+- est_nullable_documents (["first document",
+
+**File**: `python/python/lancedb/rerankers/assetfeed.py` (modified, +5/-0)
+```diff
+@@ -19,6 +19,8 @@ class AssetFeedReranker(Reranker):
+     Reranks the results using the AssetFeed rerank API.
+     https://assetfeed.com/models/reranker
  
++    Rows with null values in ``column`` are omitted from the reranked results.
++
+     Parameters
+     ----------
+     model_name : str, default "assetfeed/assetfeed-rerank-v1"
+@@ -68,6 +70,9 @@ def _client(self):
+         return session
  
+     def _rerank(self, result_set: pa.Table, query: str):
++        if len(result_set) > 0 and result_set[self.column].null_count:
++            # AssetFeed result indices refer to the documents actually sent.
++            result_set = result_set.filter(result_set[self.column].is_valid())
+         result_set = self._handle_empty_results(result_set)
+         if len(result_set) == 0:
+             return result_set
+```
+
+**File**: `python/python/tests/test_assetfeed_reranker.py` (modified, +60/-0)
+```diff
+@@ -179,3 +179,63 @@ def test_rerank_hybrid_return_score_all(api):
+     )
+     result = AssetFeedReranker(return_score="all").rerank_hybrid("query", vector, fts)
+     assert {"_distance", "_score", "_relevance_score"} <= set(result.column_names)
++
++
 +@pytest.mark.parametrize(
-+    ("name", "data_type"),
++    ("texts", "expected_ids"),
 +    [
-+        ("vector", pa.list_(pa.float32())),
-+        ("embedding", pa.large_list(pa.float64())),
-+        ("vector", pa.list_(pa.int32())),
++        (["first document", None, "last document"], [2, 0]),
++        ([None, None, None], []),
 +    ],
 +)
-+def test_infer_target_schema_empty_reader(name, data_type):
-+    data = pa.table({name: pa.array([], type=data_type)})
-+
-+    schema, reader = _infer_target_schema(data.to_reader())
-+
-+    assert schema == data.schema
-+    assert sum(batch.num_rows for batch in reader) == 0
-+
-+
- def test_infer_target_schema_with_vector_embedding_names():
-     """Test that _infer_target_schema detects vector columns with 'vector'/'embedding'.
- 
-```
-
----
-
-### Incident Patch 3: `6907440b` (2026-11-30)
-**Commit Message**: fix(python): split Cohere embedding requests into batches of 96 (#4834)
-
-Fixes a failure when adding 97 or more rows with a Cohere embedding
-function on SDK releases that do not batch.
-
-**Cause:** `CohereEmbeddingFunction.generate_embeddings` sends all texts
-to `client.embed`. Cohere's endpoint accepts at most 96 texts per call,
-and some releases (for example 5.0.0 to 5.1.2) send them as a single
-request.
-
-**Fix:** clients that batch on their own (4.x, and releases whose
-`embed` takes `batching`) get the full input, which keeps their
-concurrent requests. Other clients get chunks of 96, concatenated in
-order.
-
-**Test:** one test uses a client without batching and checks calls of
-96/96/8. A second runs the installed SDK against a local transport and
-checks request sizes, order and concurrency where the SDK supports it.
-
----
-Disclosure: this change was prepared with AI assistance (Claude Code).
-
----------
-
-**File**: `python/python/lancedb/embeddings/cohere.py` (modified, +31/-4)
-```diff
-@@ -2,6 +2,7 @@
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- 
-+import inspect
- import os
- from functools import cached_property
- from importlib.metadata import version
-@@ -32,6 +33,21 @@ def _is_redirect_error(error: Exception) -> bool:
-     return status is not None and 300 <= status < 400
- 
- 
-+MAX_BATCH_SIZE = 96
-+
-+
-+def _sdk_batches_embed(client) -> bool:
-+    """Whether ``client.embed`` already splits its input into batches.
-+
-+    cohere 4.x clients do so using ``batch_size``; later releases that can batch
-+    take a ``batching`` argument. Some 5.x releases do neither.
-+    """
-+    return (
-+        hasattr(client, "batch_size")
-+        or "batching" in inspect.signature(client.embed).parameters
++def test_nullable_documents(api, texts, expected_ids):
++    calls, reply = api
++    reply["results"] = [
++        {"index": 1, "relevance_score": 0.9},
++        {"index": 0, "relevance_score": 0.4},
++    ]
++    table = pa.table(
++        {
++            "id": [0, 1, 2],
++            "text": pa.array(texts, type=pa.string()),
++            "_distance": pa.array([0.0, 0.5, 1.0], type=pa.float32()),
++        }
++    )
++    result = AssetFeedReranker(top_n=2, return_score="all").rerank_vector(
++        "Which document is last?", table
 +    )
 +
-+
- @register("cohere")
- class CohereEmbeddingFunction(TextEmbeddingFunction):
-     """
-@@ -235,11 +251,22 @@ def generate_embeddings(
-         if self.base_url is not None:
-             return self._embed_v2(texts, "search_document")
-         self._init_client()
--        rs = CohereEmbeddingFunction.client.embed(
--            texts=texts, model=self.name, **kwargs
--        )
-+        client = CohereEmbeddingFunction.client
-+        texts = list(texts)
-+        # Releases that batch on their own get the full input, which keeps their
-+        # concurrent requests. For the others, send one chunk per call.
-+        batch_size = MAX_BATCH_SIZE
-+        if _sdk_batches_embed(client):
-+            batch_size = max(len(texts), 1)
- 
--        return [emb for emb in rs.embeddings]
-+        embeddings = []
-+        for i in range(0, len(texts), batch_size):
-+            rs = client.embed(
-+                texts=texts[i : i + batch_size], model=self.name, **kwargs
-+            )
-+            embeddings.extend(rs.embeddings)
-+
-+        return embeddings
- 
-     def compute_source_embeddings_with_retry(self, texts: TEXT, *args, **kwargs):
-         if self.base_url is None:
-```
-
-**File**: `python/python/tests/test_embeddings.py` (modified, +74/-0)
-```diff
-@@ -1,8 +1,11 @@
- # SPDX-License-Identifier: Apache-2.0
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
-+import inspect
-+import json
- import os
- import pickle
-+import threading
- from types import SimpleNamespace
- from typing import List, Optional, Union
- from unittest.mock import MagicMock, patch
-@@ -1353,6 +1356,77 @@ def test_cohere_default_model_is_not_a_retired_v2_model():
-     assert cohere.ndims() == 1024
- 
- 
-+def test_cohere_embeds_in_batches_of_at_most_96_texts():
-+    # Cohere's embed endpoint rejects requests with more than 96 texts.
-+    from lancedb.embeddings.cohere import CohereEmbeddingFunction
-+
-+    calls = []
-+
-+    def fake_embed(texts, model, **kwargs):
-+        assert len(texts) <= 96
-+        calls.append(list(texts))
-+        return MagicMock(embeddings=[[float(t)] for t in texts])
-+
-+    func = get_registry().get("cohere").create()
-+    texts = [str(i) for i in range(200)]
-+    # A client without batching of its own, as in cohere 5.0 to 5.1.2
-+    client = MagicMock(spec=["embed"])
-+    client.embed.side_effect = fake_embed
-+    with (
-+        patch.object(CohereEmbeddingFunction, "client", client),
-+        patch.object(CohereEmbeddingFunction, "_init_client"),
-+    ):
-+        result = func.generate_embeddings(texts)
-+
-+    assert [len(c) for c in calls] == [96, 96, 8]
-+    assert [r[0] for r in result] == [float(i) for i in range(200)]
-+
-+
-+def test_cohere_batches_with_the_installed_sdk():
-+    cohere = pytest.importorskip("cohere")
-+    httpx = pytest.importorskip("httpx")
-+    from lancedb.embeddings.cohere import CohereEmbeddingFunction
-+
-+    if "httpx_client" not in inspect.signature(cohere.Client).parameters:
-+        pytest.skip("needs a cohere client that accepts a local transport")
-+
-+    sizes = []
-+    # Releases that batch on their own send the three requests concurrently
-+    concurrent = "batching" in inspect.signature(cohere.Client.embed).parameters
-+    barrier = threading.Barrier(3 if concurrent else 1)
-+
-+    def handle(request):
-+        texts = json.loads(request.content)["texts"]
-+        sizes.append(len(texts))
-+        barrier.wait(timeout=10)
-+        return httpx.Response(
-+            200,
-+            json={
-+                "id": "mock",
-+                "response_type": "embeddings_floats",
-+                # the SDK's response merging in 5.1.3/5.1.4 requires meta
-+                "meta": {
-+                    "api_version": {"version": "1"},
-+                    "billed_units": {"input_tokens": len(texts)},
++    assert result["id"].to_pylist() == expected_ids
++    assert result.schema.field("_relevance_score").type == pa.float32()
++    assert "_distance" in result.column_names
++    if expected_ids:
++        assert result["_relevance_score"].to_pylist() == pytest.approx([0.9, 0.4])
++        assert calls == [
++            (
++                API_URL,
++                {
++                    "model": "assetfeed/assetfeed-rerank-v1",
++                    "query": "Which document is last?",
++                    "documents": ["first document", "last document"],
++                    "top_n": 2,
 +                },
-+                "texts": texts,
-+                "embeddings": [[float(t)] for t in texts],
-+            },
-+        )
-+
-+    func = get_registry().get("cohere").create()
-+    with httpx.Client(transport=httpx.MockTransport(handle)) as transport:
-+        client = cohere.Client(api_key="offline-test-key", httpx_client=transport)
-+        with (
-+            patch.object(CohereEmbeddingFunction, "client", client),
-+            patch.object(CohereEmbeddingFunction, "_init_client"),
-+        ):
-+            result = func.generate_embeddings([str(i) for i in range(200)])
-+
-+    assert sorted(sizes) == [8, 96, 96]
-+    assert result == [[float(i)] for i in range(200)]
++            )
++        ]
++    else:
++        assert calls == []
 +
 +
- def test_cohere_embed_v4_is_supported():
-     cohere = get_registry().get("cohere").create(name="embed-v4.0")
- 
++def test_null_documents_excluded_before_max_documents_check(api):
++    calls, reply = api
++    reply["results"] = [{"index": i, "relevance_score": 0.5} for i in range(100)]
++    texts = [str(i) for i in range(100)] + [None]
++    table = pa.table(
++        {
++            "text": pa.array(texts, type=pa.string()),
++            "_distance": pa.array([0.0] * 101, type=pa.float32()),
++        }
++    )
++    result = AssetFeedReranker().rerank_vector("query", table)
++    assert len(result) == 100
++    assert len(calls) == 1
++    assert len(calls[0][1]["documents"]) == 100
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5313** (2026-11-30): ci(cli): start PyPI publishing after stable CLI releases (@ChilePiquin)
-- **PR #5310** (closed): feat(sdk): monitor Enterprise maintenance jobs over SQL (@ChilePiquin)
-- **PR #5308** (2026-11-30): fix: backport Blob V2 direct reads to 0.42 (@Xuanwo)
-- **PR #5307** (2026-11-30): docs: document streaming Blob outputs for Functions (@Xuanwo)
-- **PR #5306** (2026-11-30): docs(sql): clarify JSON scalar index eligibility (@BubbleCal)
-- **PR #5302** (closed): fix(python): accept nullable merge_insert input on tables with a primary key (@LeonxLJX)
+- **PR #5351** (2026-12-02): docs: group ordered takes for training batches (@Xuanwo)
+- **PR #5350** (2026-12-02): fix: honor Enterprise query batch size limits (@Xuanwo)
+- **PR #5349** (2026-12-02): docs(python): document single-commit RecordBatchReader appends (@Xuanwo)
+- **PR #5348** (2026-12-02): docs: clarify Enterprise migration writes and row caches (@Xuanwo)
+- **PR #5347** (2026-12-02): docs: expose checkpoint delta in the table guide (@Xuanwo)
+- **PR #5346** (2026-12-02): fix(python): skip null texts when reranking with AssetFeed (@buildwithpnj)
 
 ---
 
@@ -1966,37 +1963,67 @@ Disclosure: this change was prepared with AI assistance (Claude Code).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix!: guard remote index routes against dot segments
+## X. explain Flight SQL endpoint errors during function registration
 
 **RULE**:
-When implementing operations in `docs/src/js/classes/Table.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/tests/test_function_registration_sql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9db83de`: fix!: guard remote index routes against dot segments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5373da57`: explain Flight SQL endpoint errors during function registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/js/classes/Table.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/tests/test_function_registration_sql.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The index name defaults to `${column}_idx`. Set [IndexOptions.name](../interfaces/IndexOptions.md#name)
-to use a custom name.
-See [IndexOptions.name](../interfaces/IndexOptions.md#name) for legacy-name cleanup guidance.
-On older Enterprise servers, this method omits indices named `.`, `..` or
-the empty string because their statistics cannot be requested safely.
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import socket
+
+import pytest
+
+import lancedb
+from lancedb.functions import function
+from lancedb.remote.errors import SqlError
+
+
+@function
+def identity(value: int) -> int:
+    return value
+
+
+@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
+def test_function_registration_sql_address(sql_host_override):
+    db = lancedb.connect(
+        "db://catalog",
+        api_key="test-key",
+        host_override="https://127.0.0.1",
+        sql_host_override=sql_host_override,
+    )
+    with pytest.raises(ValueError) as query_error:
+        db.execute_query("SELECT 1")
+    with pytest.raises(ValueError) as registration_error:
+        db.create_function(identity)
+
+    assert type(registration_error.value) is type(query_error.value)
+    assert registration_error.value.__cause__ is query_error.value.__cause__
+    assert "Public SQL" not in str(query_error.value)
+    if sql_host_override is None:
+        assert "sql_host_override is required" in str(query_error.value)
+        assert str(registration_error.value).startswith(str(query_error.value))
+        assert "Public SQ
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-We currently don't support custom named indexes.
-The index name will always be `${column}_idx`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9db83de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5373da57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

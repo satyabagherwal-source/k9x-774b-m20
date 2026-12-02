@@ -4,22 +4,22 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "ec230318",
+  "source_version": "c9ef03c6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T14:35:57.518Z",
+  "timestamp": "2026-12-02T10:39:48.061Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `ec230318`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:35:57.518Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `c9ef03c6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T10:39:48.061Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lancedb/lancedb` (Commit: `ec230318`)
+- **Target Repository**: `lancedb/lancedb` (Commit: `c9ef03c6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:35:55.430Z  
+> **Harvest Timestamp**: 2026-12-02T10:39:46.535Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12014 stars
+- **Stars / Engagement**: 12025 stars
 
 ---
 
@@ -1276,11 +1276,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5329** (2026-12-01): **fix(namespace): create declared-only table on exist_ok create_table**
-  *Symptoms*: `create_table` with `CreateTableMode::ExistOk` treated any successful `describe_table` as an existing table and tried to open it. A table that was only declared in the namespace (no data on storage yet) failed with `TableNotFound ... DatasetNotFound ... _versions`, while `Create` mode already handles this case.  - Ask `describe_table` for `check_declared`, and only open the table when `is_only_declared` is not true. - Otherwise fall through to the normal create path, and handle a declare conflict for `ExistOk` the same way as for `Create`.  Test: `test_namespace_create_table_exist_ok_after_declare_only` fails on main with `TableNotFound { name: "declared_only", ... _versions }` and passes with this change. The existing `exist_ok` tests are unchanged and pass.  The race between `describe_table` and `declare_table` is unchanged by this PR.
+- **Issue #5350** (2026-12-02): **fix: honor Enterprise query batch size limits**
+  *Symptoms*: Enterprise queries could return Arrow batches larger than the size explicitly requested by the caller. The SDK now slices oversized batches in the final query stream and keeps server-selected batch sizes when the caller omits the limit or passes zero.  The search guide shows how to stream a full table or filtered scan in one query using Python's `search().to_batches()`. It covers older deployments that return buffered Arrow IPC files or enforce a query row cap.  A local Enterprise 1.16.0 probe streamed all 131,073 rows from a pinned snapshot in one query, with batches of at most 37 rows and the first batch available before the Arrow end-of-stream marker. The probe ran with Plan Executor enabled and disabled.  Related to OSS-3133.
 
-- **Issue #5325** (2026-12-01): **fix(node): accept shared and cross-realm ArrayBuffers in table updates**
-  *Symptoms*: `Table.update({ values })` accepts `ArrayBufferLike` in TypeScript, but passing a `SharedArrayBuffer` to update a binary column throws `Unsupported value type: object value: ([object SharedArrayBuffer])`. An ordinary `ArrayBuffer` created in another Node.js VM context also fails the serializer's `instanceof ArrayBuffer` check.  Use Node's `isAnyArrayBuffer` to recognize both kinds of buffer across contexts, then pass their bytes through the existing SQL binary literal encoder.  The table regression writes `00 80 ff` from shared memory and reads the bytes back on each supported Arrow major (15–21). A separate serializer test covers an `ArrayBuffer` from another VM context. All eight cases failed before the fix.  ### Validation  - Node 22 on macOS arm64, using the upstream native build from `0d735c9`: both complete Jest files passed (701 passed, 3 skipped). - Node SDK Biome checks and strict TypeScript checks for the serializer and its unit tests passed. The full SDK type check reported the same ten diagnostics on the base commit and patched tree with this local setup (optional embedding packages and older native reranker declarations). 
+- **Issue #5346** (2026-12-02): **fix(python): skip null texts when reranking with AssetFeed**
+  *Symptoms*: ## Summary  A vector, full-text, or hybrid search can return rows whose reranking text column is  ull. AssetFeedReranker._rerank currently forwards None values inside the JSON documents list to the AssetFeed rerank API, which rejects or misaligns results when null texts are present, still makes an HTTP request when every candidate text is  ull, and counts null rows against MAX_DOCUMENTS = 100.  This aligns AssetFeedReranker with the existing null-filtering pattern in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337 (watsonx.ai):  - Filter out rows where esult_set[self.column] is null before self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so returned AssetFeed result indices select the exact matching rows and keep all original columns. - Return an empty loat32-scored result table without calling the AssetFeed API when all candidate rows have null text. - Document in AssetFeedReranker that rows with null values in column are omitted from the reranked results.  ## Verification  - Added unit tests in python/python/tests/test_assetfeed_reranker.py:   - 	est_nullable_documents (["first document", None, "last document"] and [None, None, None]): verifies only non-null strings are sent, row IDs/scores/_distance/loat32 _relevance_score align cleanly, and all-null inputs skip the HTTP request.   - 	est_null_documents_excluded_before_max_documents_check: verifies 100 valid documents plus 1 null row pass MAX_DOCUMENTS validation after null filtering. - Ran
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1297,467 +1297,636 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e7d5c0d` (2026-12-01)
-**Commit Message**: fix(node): link standalone Rust tests without Node (#5321)
+### Incident Patch 1: `5373da57` (2026-12-02)
+**Commit Message**: fix: explain Flight SQL endpoint errors during function registration (#5342)
 
-The Node binding's Rust tests construct and drop `napi::Error`. Its
-cleanup code references Node-API symbols, which Node supplies when it
-loads the addon. Standalone Rust test executables have no Node host, so
-`lancedb-nodejs` fails at link time. [Linux
-`build-no-lock`](https://github.com/lancedb/lancedb/actions/runs/46573309068/job/142389591633)
-· [macOS 15 `--locked` test
-job](https://github.com/lancedb/lancedb/actions/runs/46574143498/job/142392302720)
+## Summary
 
-Enable napi-rs `dyn-symbols` through the dev dependency. Cargo activates
-it when building the existing Rust tests and uses the original linkage
-for ordinary addon builds.
+Function registration uses Flight SQL. If the SDK has no usable SQL URI
+or cannot establish a connection, it points to the cluster’s published
+Flight SQL URI and the Public SQL or PrivateLink SQL settings. The
+diagnostic retains the original exception type, cause text, and request
+ID when present.
 
-On `08911d637`, deleting `Cargo.lock` and running `cargo +stable build
---profile ci --all-features --tests -p lancedb-nodejs --jobs 2`
-reproduced the three missing symbols. With the same freshly resolved
-dependencies, `cargo +stable test --profile ci --all-features --tests -p
-lancedb-nodejs --jobs 2` linked and passed all 10 tests, including the
-cause chain and resource metadata assertions.
+## Validation
 
----------
+- Built main (`0abc7d48`) and the SDK change (`4bfdbb217`) in the same
+isolated Linux VM with the locked Python environment. The final commit
+updates only the test assertion for platform-dependent connection
+errors.
+- Compared 22 calls against a healthy HTTPS REST fixture and Flight
+endpoints. The expected five registration failures gained the hint.
+After accounting for request IDs, all original errors and successful
+results matched.
+- New regression tests on main had two expected failures and three
+passing controls. The SDK change passed 86 tests with 16 skipped across
+registration, Function catalog, SQL, and view creation. Rust formatting
+and Ruff passed.
+- All 50 GitHub checks passed on `7c2dad8bc`, including the [Python
+workflow](https://github.com/lancedb/lancedb/actions/runs/467
 
-Signed-off-by: Xuanwo <[REDACTED_EMAIL]>
-
-**File**: `Cargo.toml` (modified, +1/-0)
+**File**: `python/python/tests/test_function_registration_sql.py` (added, +94/-0)
 ```diff
-@@ -73,6 +73,7 @@ log = "0.4"
- metrics = "0.24"
- metrics-util = "0.19"
- moka = { version = "0.12", features = ["future"] }
-+napi = { version = "3.15.0", default-features = false }
- object_store = "0.14.1"
- pin-project = "1.0.7"
- prost = "0.14"
+@@ -0,0 +1,94 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++import socket
++
++import pytest
++
++import lancedb
++from lancedb.functions import function
++from lancedb.remote.errors import SqlError
++
++
++@function
++def identity(value: int) -> int:
++    return value
++
++
++@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
++def test_function_registration_sql_address(sql_host_override):
++    db = lancedb.connect(
++        "db://catalog",
++        api_key="test-key",
++        host_override="https://127.0.0.1",
++        sql_host_override=sql_host_override,
++    )
++    with pytest.raises(ValueError) as query_error:
++        db.execute_query("SELECT 1")
++    with pytest.raises(ValueError) as registration_error:
++        db.create_function(identity)
++
++    assert type(registration_error.value) is type(query_error.value)
++    assert registration_error.value.__cause__ is query_error.value.__cause__
++    assert "Public SQL" not in str(query_error.value)
++    if sql_host_override is None:
++        assert "sql_host_override is required" in str(query_error.value)
++        assert str(registration_error.value).startswith(str(query_error.value))
++        assert "Public SQL or PrivateLink SQL" in str(registration_error.value)
++    else:
++        assert str(registration_error.value) == str(query_error.value)
++
++
++@pytest.mark.asyncio
++async def test_function_registration_unreachable_sql():
++    # Hold the port open without listening so another process cannot claim it.
++    # Depending on the OS, connecting to this port is refused or times out.
++    connect_error = (
++        r"(?i)request_id=[0-9a-f-]{36}\): "
++        r"(?:transport error: [^\n]*(?:refused|deadline has elapsed)"
++        r"|SQL connection timed out)"
++    )
++    with socket.socket() as sql_socket:
++        sql_socket.bind(("127.0.0.1", 0))
++        db = await lancedb.connect_async(
++            "db://catalog",
++            api_key="test-key",
++            host_override="https://127.0.0.1",
++            sql_host_override=f"grpc://127.0.0.1:{sql_socket.getsockname()[1]}",
++            client_config={"timeout_config": {"connect_timeout": 5}},
++        )
++        with pytest.raises(RuntimeError, match=connect_error) as exc:
++            await db.create_function_async(identity)
++        assert type(exc.value) is RuntimeError
++        assert exc.value.__cause__ is None
++        assert "Public SQL or PrivateLink SQL" in str(exc.value)
++        with pytest.raises(RuntimeError, match=connect_error) as exc:
++            await db.execute_query("SELECT 1")
++        assert "Public SQL" not in str(exc.value)
++
++
++@pytest.mark.parametrize(
++    ("exception_type", "grpc_code"),
++    [("FlightUnauthenticatedError", 16), ("FlightUnavailableError", 14)],
++)
++def test_function_registration_preserves_flight_status(exception_type, grpc_code):
++    flight = pytest.importorskip("pyarrow.flight")
++    error = getattr(flight, exception_type)
++
++    class RejectRegistration(flight.FlightServerBase):
++        def do_get(self, context, ticket):
++            assert b'CREATE FUNCTION "identity" FROM' in ticket.ticket
++            raise error("registration rejected by Flight server")
++
++    with RejectRegistration("grpc://127.0.0.1:0") as server:
++        db = lancedb.connect(
++            "db://catalog",
++            api_key="test-key",
++            host_override="https://127.0.0.1",
++            sql_host_override=f"grpc://127.0.0.1:{server.port}",
++        )
++        with pytest.raises(SqlError) as exc:
++            db.create_function(identity)
++        assert exc.value.grpc_code == grpc_code
++        assert "registration rejected by Flight server" in str(exc.value)
++        assert "Public SQL" not in str(exc.value)
 ```
 
-**File**: `nodejs/Cargo.toml` (modified, +5/-1)
+**File**: `rust/lancedb/src/remote/sql.rs` (modified, +45/-13)
 ```diff
-@@ -23,7 +23,7 @@ env_logger.workspace = true
- futures.workspace = true
- lancedb.workspace = true
- lance-namespace.workspace = true
--napi = { version = "3.15.0", default-features = false, features = [
-+napi = { workspace = true, features = [
-     "napi9",
-     "async",
-     "chrono_date",
-@@ -45,6 +45,10 @@ aws-lc-rs = "=1.18.1"
- [build-dependencies]
- napi-build = "2.3.1"
+@@ -61,16 +61,27 @@ const MAX_SQL_MESSAGE_SIZE: usize = 1024 * 1024 * 1024;
+ const SQL_JOB_ID_METADATA_KEY: &str = "x-lancedb-sql-job-id";
+ const TERMINAL_QUERY_RETENTION: Duration = Duration::from_secs(300);
+ const ABANDONED_QUERY_RETENTION: Duration = Duration::from_secs(24 * 60 * 60);
++const FUNCTION_SQL_ENDPOINT_HINT: &str = "\nFunction registration requires Flight SQL. \
++    If your cluster publishes a Flight SQL endpoint, pass its URI as sql_host_override \
++    and verify that your client can reach it. If no endpoint is published, check the \
++    Public SQL or PrivateLink SQL setting for your network.";
  
-+[dev-dependencies]
-+# Standalone Rust test binaries have no Node host to resolve Node-API symbols.
-+napi = { workspace = true, features = ["dyn-symbols"] }
+ #[derive(Clone)]
+ pub(super) struct SqlClient {
+     inner: Arc<SqlClientInner>,
+     queries: Arc<QueryRegistry>,
+ }
+ 
+-pub(super) struct SubmittedQuery {
+-    pub(super) query: Query,
+-    pub(super) materialized_view_job_handle_supported: bool,
++struct SubmittedQuery {
++    query: Query,
++    materialized_view_job_handle_supported: bool,
++}
 +
- [features]
- default = ["remote", "lancedb/aws", "lancedb/gcs", "lancedb/azure", "lancedb/dynamodb", "lancedb/oss", "lancedb/huggingface", "lancedb/goosefs", "lancedb/metrics-otel", "lancedb/geo"]
- fp16kernels = ["lancedb/fp16kernels"]
++#[derive(Clone, Copy)]
++enum SqlSubmission {
++    Query,
++    FunctionRegistration,
++    MaterializedViewJob,
+ }
+ 
+ #[derive(Clone)]
+@@ -84,6 +95,7 @@ struct SqlClientInner {
+     client: Arc<OnceCell<SqlConnection>>,
+     deadline: Option<tokio::time::Instant>,
+     cancel_on_drop: bool,
++    endpoint_hint: &'static str,
+ }
+ 
+ struct SqlConnection {
+@@ -222,6 +234,7 @@ impl SqlClient {
+                 client: Arc::new(OnceCell::new()),
+                 deadline: None,
+                 cancel_on_drop: false,
++                endpoint_hint: "",
+             }),
+             queries: Arc::new(QueryRegistry::new()),
+         }
+@@ -278,17 +291,20 @@ impl SqlClient {
+ 
+     pub(super) async fn execute(&self, request: ExecuteQueryRequest) -> Result<Query> {
+         Ok(self
+-            .execute_with_materialized_view_job_handle(request, false)
++            .execute_with_submission(request, SqlSubmission::Query)
+             .await?
+             .query)
+     }
+ 
+-    pub(super) async fn execute_with_materialized_view_job_handle(
++    async fn execute_with_submission(
+         &self,
+         request: ExecuteQueryRequest,
+-        materialized_view_job_handle: bool,
++        submission: SqlSubmission,
+     ) -> Result<SubmittedQuery> {
+         let mut client = self.inner.as_ref().clone();
++        if matches!(submission, SqlSubmission::FunctionRegistration) {
++            client.endpoint_hint = FUNCTION_SQL_ENDPOINT_HINT;
++        }
+         client.deadline = request
+             .options
+             .timeout
+@@ -319,7 +335,7 @@ impl SqlClient {
+                 &request.query,
+                 request.parameters,
+                 &request.default_namespace_path,
+-                materialized_view_job_handle,
++                matches!(submission, SqlSubmission::MaterializedViewJob),
+             )
+             .await?;
+             let stream::OpenedSubmission {
+@@ -717,8 +733,11 @@ impl SqlClientInner {
+                 let target = resolve_sql_host_override(
+                     self.host_override.as_deref(),
+                     self.sql_host_override.as_deref(),
++                    self.endpoint_hint,
+                 )?;
+-                let channel = connect_channel(&target, &self.client_config, request_id).await?;
++                let channel =
++                    connect_channel(&target, &self.client_config, request_id, self.endpoint_hint)
++                        .await?;
+                 let client = FlightServiceClient::new(channel.clone())
+                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
+                 Ok::<_, Error>(SqlConnection { channel, client })
+@@ -1728,27 +1747,33 @@ struct SqlTarget {
+ fn resolve_sql_host_override(
+     host_override: Option<&str>,
+     sql_host_override: Option<&str>,
++    endpoint_hint: &str,
+ ) -> Result<SqlTarget> {
+     if let Some(uri) = sql_host_override {
+         return normalize_sql_host_override(uri);
+     }
+     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
+-        message: "sql_host_override is required when the SQL service endpoint cannot be derived from host_override".to_string(),
++        message: format!(
++            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
++        ),
+     })?;
+     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
+         message: format!("Invalid host_override: {err}"),
+     })?;
+     if parsed.scheme() != "http" {
+         return Err(Error::InvalidInput {
+-            message: "sql_host_override is required for TLS or non-HTTP host overrides".to_string(),
++            message: format!(
++                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
++            ),
+         });
+     }
+     validate_endpoint_url(&parsed, "host_override")?;
+     let port = match parsed.port().or(explicit_port(host_override)) {
+         Some(u16::MAX) => {
+             return Err(Error::InvalidInput {
+-              
+```
+
+**File**: `rust/lancedb/src/remote/sql/function.rs` (modified, +16/-14)
+```diff
+@@ -2,7 +2,7 @@
+ // SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
+ use super::{
+-    SqlClient,
++    SqlClient, SqlSubmission,
+     materialized_view::quote_identifier,
+     objects::{definition, description, literal, string_lists, strings},
+ };
+@@ -74,19 +74,21 @@ impl SqlClient {
+         })?;
+         body.as_object_mut().unwrap().remove("name");
+         body.as_object_mut().unwrap().remove("exist_ok");
+-        self.object_job(
+-            ExecuteQueryRequest {
+-                query: format!(
+-                    "CREATE FUNCTION{if_not_exists} {name} FROM {}",
+-                    literal(&body.to_string())
+-                ),
+-                default_namespace_path: namespace.to_vec(),
+-                parameters: None,
+-                options: Default::default(),
+-            },
+-            definition,
+-        )
+-        .await
++        let submitted = self
++            .execute_with_submission(
++                ExecuteQueryRequest {
++                    query: format!(
++                        "CREATE FUNCTION{if_not_exists} {name} FROM {}",
++                        literal(&body.to_string())
++                    ),
++                    default_namespace_path: namespace.to_vec(),
++                    parameters: None,
++                    options: Default::default(),
++                },
++                SqlSubmission::FunctionRegistration,
++            )
++            .await?;
++        Ok(Self::object_job_from_query(submitted.query, definition))
+     }
+     pub(in crate::remote) async fn describe_function(
+         &self,
+```
+
+**File**: `rust/lancedb/src/remote/sql/materialized_view.rs` (modified, +3/-3)
+```diff
+@@ -7,7 +7,7 @@ use arrow_array::{Array, StringArray};
+ use futures::TryStreamExt;
+ 
+ use super::receipt::ReceiptRow;
+-use super::{SqlClient, objects::description};
++use super::{SqlClient, SqlSubmission, objects::description};
+ use crate::database::ExecuteQueryRequest;
+ use crate::error::{Error, Result};
+ use crate::listing::{ListingOptions, ListingPage};
+@@ -37,14 +37,14 @@ impl SqlClient {
+         namespace: Vec<String>,
+     ) -> Result<MaterializedViewJobSubmission> {
+         let submitted = self
+-            .execute_with_materialized_view_job_handle(
++            .execute_with_submission(
+                 ExecuteQueryRequest {
+                     query: statement,
+                     default_namespace_path: namespace,
+                     parameters: None,
+                     options: Default::default(),
+                 },
+-                true,
++                SqlSubmission::MaterializedViewJob,
+             )
+             .await?;
+         if !submitted.materialized_view_job_handle_supported {
+```
+
+**File**: `rust/lancedb/src/remote/sql/objects.rs` (modified, +14/-3)
+```diff
+@@ -210,17 +210,28 @@ impl SqlClient {
+         T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
+         F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
+     {
+-        let query = Arc::new(self.execute(request).await?);
++        Ok(Self::object_job_from_query(
++            self.execute(request).await?,
++            decode,
++        ))
++    }
++
++    pub(super) fn object_job_from_query<T, F>(query: crate::sql::Query, decode: F) -> Job<T>
++    where
++        T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
++        F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
++    {
++        let query = Arc::new(query);
+         let id = query.id();
+         let execution = query.clone();
+         let task = tokio::spawn(async move {
+             let reader = execution.reader().await?;
+             decode(reader.try_collect().await?)
+         });
+-        Ok(Job::from_query_task(id, task, move || {
++        Job::from_query_task(id, task, move || {
+             let query = query.clone();
+             async move { query.cancel().await }
+-        }))
++        })
+     }
+ }
+ 
+```
+
+**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +3/-3)
+```diff
+@@ -2655,14 +2655,14 @@ fn normalizes_supported_uris() {
+ #[test]
+ fn derives_plaintext_endpoint_from_host_override() {
+     assert_eq!(
+-        resolve_sql_host_override(Some("http://localhost:10024"), None).unwrap(),
++        resolve_sql_host_override(Some("http://localhost:10024"), None, "").unwrap(),
+         SqlTarget {
+             uri: "http://localhost:10025".to_string(),
+             tls: false,
+         }
+     );
+     assert_eq!(
+-        resolve_sql_host_override(Some("http://localhost:80"), None).unwrap(),
++        resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
+         SqlTarget {
+             uri: "http://localhost:81".to_string(),
+             tls: false,
+@@ -2675,7 +2675,7 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
+     assert!(normalize_sql_host_override("ftp://localhost").is_err());
+     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
+     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
+-    assert!(resolve_sql_host_override(Some("https://localhost"), None).is_err());
++    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
+ }
+ 
+ #[test]
 ```
 
 ---
 
-### Incident Patch 2: `1e37e8aa` (2026-12-01)
-**Commit Message**: fix: compile lancedb without the remote feature (#4892)
+### Incident Patch 2: `108e8183` (2026-12-01)
+**Commit Message**: fix(ci): increase swap for Linux ARM Python wheels (#5333)
 
-## Problem
+Both Linux aarch64 wheel variants intermittently lose the final
+`lancedb-python` rustc process during fat LTO. The affected runners
+reported 31 GiB of RAM and 16 GiB of configured swap, and the logged
+Docker invocation supplies no explicit memory cap. The same runner image
+has also completed wheel builds, so the historical logs leave the source
+of SIGKILL undetermined. [Standard wheel
+failure](https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599)
+· [Free-threaded release
+failure](https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114)
 
-`cargo clippy --workspace --tests` without the `remote` feature fails
-under
-`-D warnings`: a handful of items are reachable only from `remote`-gated
-modules (or only from tests), so a local-only build reports them as dead
-code
-and unused imports. `cargo check -p lancedb --no-default-features`
-reports the
-same warnings.
+Give the two native ARM wheel builds 32 GiB of swap through their shared
+composite action. This keeps fat LTO and one codegen unit, which
+preserve release wheel size headroom, and keeps the existing manylinux
+platform and ABI tags. Record the build container's memory and swap
+peaks and OOM counters on exit, with kernel and systemd-oomd logs on
+failed native ARM jobs.
 
-## Fix
-
-Gate the remote-only and test-only code behind its feature:
-
-- `job.rs`: `TerminalResult::{remote, value, with_value}`, `Job::new`,
-and the
-  in-process query-task constructors (`from_query_task`,
-`new_with_cancellation`), which only remote SQL jobs and the job unit
-tests
-  use, plus the `Uuid` import they need.
-- `materialized_view.rs`: `RefreshMaterializedViewOptions::sql_clause`,
-used
-  only to build the remote refresh request.
-- `query.rs`: `AnalyzePlanDistributedMetrics::as_query_param`.
-- `query/wal_fusion.rs`: the PK-fusion refusal memory (`PkFusionMemory`,
-  `MEMORY_TTL`) and its `Mutex`, `Duration`, and `Instant` imports.
-- `table/computed_columns.rs`: the Function declaration planner and its
-  target/plan types (`FunctionApplication`, `FunctionOutputTarget`,
-  `FunctionInputTarget
-
-**File**: `rust/lancedb/src/job.rs` (modified, +5/-0)
+**File**: `.github/workflows/build_linux_wheel/action.yml` (modified, +19/-0)
 ```diff
-@@ -222,10 +222,12 @@ impl TerminalResult {
-         }
-     }
- 
-+    #[cfg(feature = "remote")]
-     pub(crate) fn value(&self) -> Option<&Value> {
-         self.value.as_ref()
-     }
- 
-+    #[cfg(feature = "remote")]
-     pub(crate) fn with_value(mut self, value: Value) -> Self {
-         self.value = Some(value);
-         self
-@@ -362,6 +364,7 @@ impl Job<()> {
-         }
-     }
- 
-+    #[cfg(any(feature = "remote", test))]
-     pub(crate) fn new(handle: Box<dyn JobHandle>) -> Self {
-         Self {
-             inner: JobInner::Handle {
-@@ -455,6 +458,7 @@ where
-         job
-     }
- 
-+    #[cfg(any(feature = "remote", test))]
-     pub(crate) fn from_query_task<F, Fut>(
-         query_id: Uuid,
-         task: JoinHandle<Result<T>>,
-@@ -1172,6 +1176,7 @@ impl SpawnedJob {
-         Self::new_inner(task, None)
-     }
- 
-+    #[cfg(any(feature = "remote", test))]
-     fn new_with_cancellation<T>(
-         query_id: Uuid,
-         task: JoinHandle<Result<T>>,
+@@ -74,6 +74,17 @@ runs:
+           unzip /tmp/protoc.zip -d /usr/local
+           rm /tmp/protoc.zip
+           /usr/local/bin/protoc --version
++    - name: Add swap for native Arm wheel builds
++      if: ${{ inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
++      shell: bash
++      run: |
++        # Give the final fat-LTO rustc process room to spill beyond host RAM.
++        swap_file="$RUNNER_TEMP/lancedb-swap"
++        sudo fallocate --length 32G "$swap_file"
++        sudo chmod 600 "$swap_file"
++        sudo mkswap "$swap_file"
++        sudo swapon "$swap_file"
++        free -h
+     - name: Build Arm Manylinux Wheel
+       if: ${{ inputs.arm-build == 'true' }}
+       uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+@@ -87,9 +98,17 @@ runs:
+         args: ${{ inputs.args }}
+         before-script-linux: |
+           set -e
++          # Report peak usage and OOM counters before Docker removes the container.
++          trap 'grep -H . /sys/fs/cgroup/memory.{max,peak,swap.max,swap.peak,events} 2>/dev/null || true' EXIT
+           yum install -y clang
+           curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-linux-aarch_64.zip -o /tmp/protoc.zip
+           echo "${PROTOC_SHA256}  /tmp/protoc.zip" | sha256sum -c -
+           unzip /tmp/protoc.zip -d /usr/local
+           rm /tmp/protoc.zip
+           /usr/local/bin/protoc --version
++    - name: Report host memory failures
++      if: ${{ failure() && inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
++      shell: bash
++      run: |
++        sudo journalctl -k -b --no-pager --grep='oom-kill|Out of memory|Killed process' || true
++        sudo journalctl -u systemd-oomd -b --no-pager --grep='Killed' || true
 ```
 
-**File**: `rust/lancedb/src/materialized_view.rs` (modified, +1/-0)
+**File**: `.github/workflows/pypi-publish.yml` (modified, +0/-20)
 ```diff
-@@ -2068,6 +2068,7 @@ impl RefreshMaterializedViewOptions {
-         Ok(())
-     }
- 
-+    #[cfg(feature = "remote")]
-     pub(crate) fn sql_clause(&self, full: bool) -> Result<String> {
-         self.validate()?;
-         let mut values = Vec::new();
-```
-
-**File**: `rust/lancedb/src/query.rs` (modified, +1/-0)
-```diff
-@@ -713,6 +713,7 @@ pub enum AnalyzePlanDistributedMetrics {
- }
- 
- impl AnalyzePlanDistributedMetrics {
-+    #[cfg(feature = "remote")]
-     pub(crate) fn as_query_param(self) -> &'static str {
-         match self {
-             Self::Aggregate => "aggregate",
-```
-
-**File**: `rust/lancedb/src/query/wal_fusion.rs` (modified, +7/-1)
-```diff
-@@ -17,7 +17,10 @@
- 
- use std::collections::HashMap;
- use std::future::Future;
--use std::sync::{Arc, Mutex};
-+use std::sync::Arc;
-+#[cfg(feature = "remote")]
-+use std::sync::Mutex;
-+#[cfg(feature = "remote")]
- use std::time::{Duration, Instant};
- 
- use arrow::row::{RowConverter, SortField};
-@@ -104,14 +107,17 @@ where
- /// stop the memory outliving a write spec someone removed through another
- /// handle. Being late to notice keeps the query on the primary key, which on a
- /// base table is still a valid read; the window is what stops that lasting.
-+#[cfg(feature = "remote")]
- const MEMORY_TTL: Duration = Duration::from_secs(30);
- 
- /// A table's memory of having refused `_rowid`, backing
- /// [`BaseTable::hybrid_pk_fusion_learned`](crate::table::BaseTable::hybrid_pk_fusion_learned)
- /// for table types that keep one.
-+#[cfg(feature = "remote")]
- #[derive(Debug, Default)]
- pub struct PkFusionMemory(Mutex<Option<Instant>>);
- 
-+#[cfg(feature = "remote")]
- impl PkFusionMemory {
-     pub fn learned(&self) -> bool {
-         self.0
-```
-
-**File**: `rust/lancedb/src/table/computed_columns.rs` (modified, +11/-1)
-```diff
-@@ -40,7 +40,9 @@ use lance_namespace::models::{JsonArrowDataType, JsonArrowField, JsonArrowSchema
- use serde::{Deserialize, Serialize};
- use serde_json::Value;
- 
--use crate::function::{FUNCTION_BLOB_V2_TYPE, FunctionApplication, FunctionBinding, OutputMapping};
-+#[cfg(any(feature = "remote", test))]
-+use crate::function::FunctionApplication;
-+use crate::function::{FUNCTION_BLOB_V2_TYPE, FunctionBinding, OutputMapping};
- use crate::materialized_view::without_declarations;
- use crate::utils::resolve_arrow_field_path;
- use crate::{Error, Result};
-@@ -853,13 +855,15 @@ pub fn computed_columns(schema: &ArrowSchema) -> Vec<ComputedColumn> {
-         .collect()
- }
- 
-+#[cfg(any(feature = "remote", test))]
- #[derive(Debug, Clone, Serialize)]
- pub(crate) struct FunctionOutputTarget {
-     pub result_field: String,
-     pub output_name: String,
-     pub output_ordinal: u32,
- }
- 
-+#[cfg(any(feature = "remote", test))]
- #[derive(Debug, Clone, Serialize)]
- pub(crate) struct FunctionInputTarget {
-     pub parameter: String,
-@@ -868,6 +872,7 @@ pub(crate) struct FunctionInputTarget {
-     pub nullable: bool,
- }
- 
-+#[cfg(any(feature = "remote", test))]
- #[derive(Debug, Clone, Serialize)]
- pub(crate) struct FunctionDeclarationPlan {
-     pub application: FunctionApplication,
-@@ -1059,6 +1064,7 @@ pub fn function_input_is_computed(root: &ArrowField, path: &str) -> Result<bool>
- /// Nullability of the parameter a Function input binds: the source field's,
- /// except that a computed source never passes a null (see
- /// [`function_input_is_computed`]).
-+#[cfg(any(feature = "remote", test))]
- fn function_input_nullability(resolved: &ResolvedFieldPath<'_>, path: &str) -> Result<bool> {
-     Ok(!function_input_is_computed(resolved.root, path)? && resolved.leaf.is_nullable())
- }
-@@ -1623,6 +1629,7 @@ fn ensure_binding_matches_schema(schema: &ArrowSchema, binding: &FunctionBinding
- /// Resolve a Function application against a table schema before any request is
- /// serialized. Input paths and the complete sibling output schema are fixed in
- /// one plan.
-+#[cfg(any(feature = "remote", test))]
- pub(crate) fn plan_function_application(
-     schema: &ArrowSchema,
-     application: &FunctionApplication,
-@@ -1635,6 +1642,7 @@ pub(crate) fn plan_function_application(
- 
- /// All output types are known from the registered signatures. Resolve inputs
- /// against the complete set so an application can read a later sibling.
-+#[cfg(any(feature = "remote", test))]
- pub(crate) fn plan_function_bindings(
-     schema: &ArrowSchema,
-     bindings: &[(FunctionApplication, Option<String>)],
-@@ -1674,6 +1682,7 @@ pub(crate) fn plan_function_bindings(
-         .collect()
- }
- 
-+#[cfg(any(feature = "remote", test))]
- fn plan_function_outputs(
-     schema: &ArrowSchema,
-     application: &FunctionApplication,
-@@ -1818,6 +1827,7 @@ fn plan_function_outputs(
-     Ok((outputs, JsonArrowSchema::new(output_fields)))
- }
- 
-+#[cfg(any(feature = "remote", test))]
- fn plan_function_inputs(
-     schema: &ArrowSchema,
-     new_outputs: &HashSet<String>,
-```
-
-**File**: `rust/lancedb/src/table/rte_stats.rs` (modified, +1/-0)
-```diff
-@@ -87,6 +87,7 @@ pub struct RTEStats {
- 
- /// Server-side JSON envelope for `get_rte_stats`. `rte_stats` is null when
- /// the table has no RTE write path.
-+#[cfg(feature = "remote")]
- #[derive(Debug, Deserialize)]
- pub(crate) struct GetRTEStatsResponse {
-     #[serde(default)]
-```
-
-**File**: `rust/lancedb/src/utils/mod.rs` (modified, +1/-0)
-```diff
-@@ -525,6 +525,7 @@ pub(crate) fn public_fts_field_path_by_id(
-     })
- }
- 
-+#[cfg(any(feature = "remote", test))]
- pub(crate) fn resolve_arrow_fts_field_path(
-     schema: &Schema,
-     column: &str,
+@@ -79,16 +79,6 @@ jobs:
+         uses: actions/setup-python@v6
+         with:
+           python-version: "3.11"
+-      - name: Add swap for Arm fat LTO
+-        if: matrix.config.platform == 'aarch64'
+-        shell: bash
+-        run: |
+-          swap_file="$RUNNER_TEMP/lancedb-swap"
+-          sudo fallocate --length 16G "$swap_file"
+-          sudo chmod 600 "$swap_file"
+-          sudo mkswap "$swap_file"
+-          sudo swapon "$swap_file"
+-          free -h
+       - uses: ./.github/workflows/build_linux_wheel
+         with:
+           python-minor-version: 10
+@@ -194,16 +184,6 @@ jobs:
+         uses: actions/setup-python@v6
+         with:
+           python-version: "3.15t"
+-      - name: Add swap for Arm fat LTO
+-        if: matrix.config.platform == 'aarch64'
+-        shell: bash
+-        run: |
+-          swap_file="$RUNNER_TEMP/lancedb-swap"
+-          sudo fallocate --length 16G "$swap_file"
+-          sudo chmod 600 "$swap_file"
+-          sudo mkswap "$swap_file"
+-          sudo swapon "$swap_file"
+-          free -h
+       - uses: ./.github/workflows/build_linux_wheel
+         with:
+           python-minor-version: 15
 ```
 
 ---
 
-### Incident Patch 3: `4e4ae3eb` (2026-12-01)
-**Commit Message**: fix(python): preserve NumPy timedelta units in table updates (#5317)
+### Incident Patch 3: `9b3398e3` (2026-12-02)
+**Commit Message**: fix(python): skip null texts when reranking with AssetFeed (#5346)
 
-Fixes #5316.
+## Summary
 
-Writing `np.timedelta64(3_000_000, "ns")` to a millisecond duration
-column succeeds but stores 3,000,000 ms. NumPy duration scalars also
-match the integer serializer, which drops the unit before the update
-reaches Arrow.
+A vector, full-text, or hybrid search can return rows whose reranking
+text column is
+ull. AssetFeedReranker._rerank currently forwards None values inside the
+JSON documents list to the AssetFeed rerank API, which rejects or
+misaligns results when null texts are present, still makes an HTTP
+request when every candidate text is
+ull, and counts null rows against MAX_DOCUMENTS = 100.
 
-Give `np.timedelta64` its own serializer. It reads the dtype's unit and
-multiplier, then reuses the Arrow duration serializer. Weeks through
-minutes are expressed in seconds. Calendar and sub-nanosecond units
-raise a conversion error, and `NaT` writes a null.
+This aligns AssetFeedReranker with the existing null-filtering pattern
+in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337
+(watsonx.ai):
 
-The regression tests read back Arrow's integer counts to check
-cross-unit writes, exact nanoseconds, a negative value with a scaled
-dtype, and nulls. They also check that rejected inputs leave the stored
-value intact.
+- Filter out rows where esult_set[self.column] is null before
+self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so
+returned AssetFeed result indices select the exact matching rows and
+keep all original columns.
+- Return an empty loat32-scored result table without calling the
+AssetFeed API when all candidate rows have null text.
+- Document in AssetFeedReranker that rows with null values in column are
+omitted from the reranked results.
 
-### Validation
+## Verification
 
-- Reproduced the incorrect stored value on the published 0.42.1 Python
-SDK.
-- Ran the checkout's converter with the 0.42.1 SDK and native extension.
-Before the fix, seven of the eight new regression cases failed. After
-the fix, all 74 update-value tests and 24 related SQL conversion and
-update tests passed. Also verified four asynchronous updates against an
-Embedded table.
-- Ruff lint and format
+- Added unit tests in python/python/tests/test_assetfeed_reranker.py:
+- est_nullable_documents (["first document",
 
-**File**: `python/python/lancedb/util.py` (modified, +18/-0)
+**File**: `python/python/lancedb/rerankers/assetfeed.py` (modified, +5/-0)
 ```diff
-@@ -491,6 +491,7 @@ def _(value: pa.Scalar):
-     "us": "Microsecond",
-     "ns": "Nanosecond",
- }
-+_SECONDS_PER_NUMPY_UNIT = {"W": 604_800, "D": 86_400, "h": 3600, "m": 60}
+@@ -19,6 +19,8 @@ class AssetFeedReranker(Reranker):
+     Reranks the results using the AssetFeed rerank API.
+     https://assetfeed.com/models/reranker
  
- 
- @value_to_sql.register(pa.DurationScalar)
-@@ -543,6 +544,23 @@ def _(value: np.datetime64):
-     return value_to_sql(str(np.datetime_as_string(value, unit="ns", timezone="UTC")))
- 
- 
-+@value_to_sql.register(np.timedelta64)
-+def _(value: np.timedelta64):
-+    if np.isnat(value):
-+        return value_to_sql(None)
-+    unit, step = np.datetime_data(value.dtype)
-+    # A dtype such as timedelta64[2ms] counts pairs of milliseconds.
-+    count = int(value.view(np.int64)) * step
-+    if unit in _SECONDS_PER_NUMPY_UNIT:
-+        count *= _SECONDS_PER_NUMPY_UNIT[unit]
-+        unit = "s"
-+    elif unit not in _ARROW_TIME_UNITS:
-+        raise ValueError(f"Cannot represent NumPy timedelta64 unit {unit!r} in Arrow")
-+    if not -(2**63) <= count < 2**63:
-+        raise ValueError("timedelta64 value is out of range for a SQL duration")
-+    return value_to_sql(pa.scalar(count, type=pa.duration(unit)))
++    Rows with null values in ``column`` are omitted from the reranked results.
 +
-+
- def deprecated(func):
-     """This is a decorator which can be used to mark functions
-     as deprecated. It will result in a warning being emitted
+     Parameters
+     ----------
+     model_name : str, default "assetfeed/assetfeed-rerank-v1"
+@@ -68,6 +70,9 @@ def _client(self):
+         return session
+ 
+     def _rerank(self, result_set: pa.Table, query: str):
++        if len(result_set) > 0 and result_set[self.column].null_count:
++            # AssetFeed result indices refer to the documents actually sent.
++            result_set = result_set.filter(result_set[self.column].is_valid())
+         result_set = self._handle_empty_results(result_set)
+         if len(result_set) == 0:
+             return result_set
 ```
 
-**File**: `python/python/tests/test_util.py` (modified, +30/-0)
+**File**: `python/python/tests/test_assetfeed_reranker.py` (modified, +60/-0)
 ```diff
-@@ -24,6 +24,7 @@
-     has_nan_values,
-     sanitize_create_table,
- )
-+import numpy as np
- import pyarrow as pa
- import polars as pl
- import pytest
-@@ -271,6 +272,35 @@ def test_value_to_sql_time_and_timedelta(tmp_path):
-         assert table.search().where(where).to_arrow()["id"].to_pylist() == [1]
- 
- 
+@@ -179,3 +179,63 @@ def test_rerank_hybrid_return_score_all(api):
+     )
+     result = AssetFeedReranker(return_score="all").rerank_hybrid("query", vector, fts)
+     assert {"_distance", "_score", "_relevance_score"} <= set(result.column_names)
++
++
 +@pytest.mark.parametrize(
-+    "value,count,unit",
++    ("texts", "expected_ids"),
 +    [
-+        (np.timedelta64(3_000_000, "ns"), 3_000_000, "Nanosecond"),
-+        (np.timedelta64(3, "ms"), 3, "Millisecond"),
-+        (np.timedelta64(-2, "s"), -2, "Second"),
-+        (np.timedelta64(1, "D"), 86400, "Second"),
-+        (np.timedelta64(-2, "W"), -1209600, "Second"),
-+        (np.timedelta64(2, "h"), 7200, "Second"),
-+        (np.timedelta64(2, "m"), 120, "Second"),
-+        (np.timedelta64(3, "2ms"), 6, "Millisecond"),
++        (["first document", None, "last document"], [2, 0]),
++        ([None, None, None], []),
 +    ],
 +)
-+def test_value_to_sql_numpy_timedelta(value, count, unit):
-+    assert value_to_sql(value) == f"arrow_cast({count}, 'Duration({unit})')"
++def test_nullable_documents(api, texts, expected_ids):
++    calls, reply = api
++    reply["results"] = [
++        {"index": 1, "relevance_score": 0.9},
++        {"index": 0, "relevance_score": 0.4},
++    ]
++    table = pa.table(
++        {
++            "id": [0, 1, 2],
++            "text": pa.array(texts, type=pa.string()),
++            "_distance": pa.array([0.0, 0.5, 1.0], type=pa.float32()),
++        }
++    )
++    result = AssetFeedReranker(top_n=2, return_score="all").rerank_vector(
++        "Which document is last?", table
++    )
++
++    assert result["id"].to_pylist() == expected_ids
++    assert result.schema.field("_relevance_score").type == pa.float32()
++    assert "_distance" in result.column_names
++    if expected_ids:
++        assert result["_relevance_score"].to_pylist() == pytest.approx([0.9, 0.4])
++        assert calls == [
++            (
++                API_URL,
++                {
++                    "model": "assetfeed/assetfeed-rerank-v1",
++                    "query": "Which document is last?",
++                    "documents": ["first document", "last document"],
++                    "top_n": 2,
++                },
++            )
++        ]
++    else:
++        assert calls == []
 +
 +
-+def test_value_to_sql_numpy_timedelta_special_values():
-+    assert value_to_sql(np.timedelta64("NaT")) == "NULL"
-+    with pytest.raises(ValueError, match="NumPy timedelta64 unit"):
-+        value_to_sql(np.timedelta64(5))
-+
-+
-+@pytest.mark.parametrize("count", [2**62, -(2**62)])
-+def test_value_to_sql_numpy_timedelta_overflow(count):
-+    with pytest.raises(ValueError, match="out of range"):
-+        value_to_sql(np.timedelta64(count, "D"))
-+
-+
- def test_value_to_sql_keeps_nanoseconds(tmp_path):
-     # Arrow scalars and pandas.Timedelta values can hold nanoseconds, which a
-     # Python timedelta or time would round to microseconds.
-```
-
-**File**: `python/python/tests/test_util_update_values.py` (modified, +26/-0)
-```diff
-@@ -40,6 +40,32 @@ async def test_update_array_values_async(tmp_path, value, expected):
-     assert (await table.to_arrow())["array"].to_pylist() == [expected]
- 
- 
-+@pytest.mark.parametrize(
-+    "value,unit,expected",
-+    [
-+        (np.timedelta64(3_000_000, "ns"), "ms", 3),
-+        (np.timedelta64(1001, "ns"), "ns", 1001),
-+        (np.timedelta64(-3, "2ms"), "us", -6000),
-+        (np.timedelta64(2, "D"), "s", 172800),
-+        (np.timedelta64("NaT", "ms"), "ms", None),
-+    ],
-+)
-+def test_update_numpy_timedelta(mem_db, value, unit, expected):
-+    data = pa.table({"elapsed": pa.array([0], type=pa.duration(unit))})
-+    table = mem_db.create_table("measurements", data)
-+    table.update(values={"elapsed": value})
-+    assert table.to_arrow()["elapsed"].cast(pa.int64()).to_pylist() == [expected]
-+
-+
-+@pytest.mark.parametrize("unit", ["Y", "M", "ps"])
-+def test_update_rejects_unsupported_numpy_timedelta_unit(mem_db, unit):
-+    data = pa.table({"elapsed": pa.array([0], type=pa.duration("ns"))})
-+    table = mem_db.create_table("measurements", data)
-+    with pytest.raises(ValueError, match="NumPy timedelta64 unit"):
-+        table.update(values={"elapsed": np.timedelta64(1, unit)})
-+    assert table.to_arrow()["elapsed"].cast(pa.int64()).to_pylist() == [0]
-+
-+
- TIME_VALUES = [
-     np.datetime64("2025", "Y"),
-     np.datetime64("2025-01", "M"),
++def test_null_documents_excluded_before_max_documents_check(api):
++    calls, reply = api
++    reply["results"] = [{"index": i, "relevance_score": 0.5} for i in range(100)]
++    texts = [str(i) for i in range(100)] + [None]
++    table = pa.table(
++        {
++            "text": pa.array(texts, type=pa.string()),
++            "_distance": pa.array([0.0] * 101, type=pa.float32()),
++        }
++    )
++    result = AssetFeedReranker().rerank_vector("query", table)
++    assert len(result) == 100
++    assert len(calls) == 1
++    assert len(calls[0][1]["documents"]) == 100
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5329** (2026-12-01): fix(namespace): create declared-only table on exist_ok create_table (@Olexandr88)
-- **PR #5328** (2026-12-01): feat(query): allow unordered vector and full-text search results (@BubbleCal)
-- **PR #5327** (2026-12-01): chore: update lance dependency to v16.0.0-beta.6 (@lancedb-robot)
-- **PR #5326** (2026-12-01): test(python): re-enable tests skipped on Windows that now pass (@AsadullahMaliyawala)
-- **PR #5325** (2026-12-01): fix(node): accept shared and cross-realm ArrayBuffers in table updates (@DogerW666)
-- **PR #5323** (2026-12-01): fix(python): preserve Arrow values when merging hybrid reranker scores (@DogerW666)
+- **PR #5351** (2026-12-02): docs: group ordered takes for training batches (@Xuanwo)
+- **PR #5350** (2026-12-02): fix: honor Enterprise query batch size limits (@Xuanwo)
+- **PR #5349** (2026-12-02): docs(python): document single-commit RecordBatchReader appends (@Xuanwo)
+- **PR #5348** (2026-12-02): docs: clarify Enterprise migration writes and row caches (@Xuanwo)
+- **PR #5347** (2026-12-02): docs: expose checkpoint delta in the table guide (@Xuanwo)
+- **PR #5346** (2026-12-02): fix(python): skip null texts when reranking with AssetFeed (@buildwithpnj)
 
 ---
 
@@ -1777,21 +1946,57 @@ Embedded table.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. node): link standalone Rust tests without Node
+## X. explain Flight SQL endpoint errors during function registration
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/tests/test_function_registration_sql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e7d5c0d`: node): link standalone Rust tests without Node. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5373da57`: explain Flight SQL endpoint errors during function registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/tests/test_function_registration_sql.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-napi = { version = "3.15.0", default-features = false }
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
+
+import socket
+
+import pytest
+
+import lancedb
+from lancedb.functions import function
+from lancedb.remote.errors import SqlError
+
+
+@function
+def identity(value: int) -> int:
+    return value
+
+
+@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
+def test_function_registration_sql_address(sql_host_override):
+    db = lancedb.connect(
+        "db://catalog",
+        api_key="test-key",
+        host_override="https://127.0.0.1",
+        sql_host_override=sql_host_override,
+    )
+    with pytest.raises(ValueError) as query_error:
+        db.execute_query("SELECT 1")
+    with pytest.raises(ValueError) as registration_error:
+        db.create_function(identity)
+
+    assert type(registration_error.value) is type(query_error.value)
+    assert registration_error.value.__cause__ is query_error.value.__cause__
+    assert "Public SQL" not in str(query_error.value)
+    if sql_host_override is None:
+        assert "sql_host_override is required" in str(query_error.value)
+        assert str(registration_error.value).startswith(str(query_error.value))
+        assert "Public SQ
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1801,7 +2006,7 @@ napi = { version = "3.15.0", default-features = false }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e7d5c0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5373da57` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

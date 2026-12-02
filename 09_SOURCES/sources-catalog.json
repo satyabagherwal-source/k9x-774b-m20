@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "cd74990a673bf8cab5cc0b3585026e5b0a8824a5ddf0f2c0379a483c567e38f4",
-    "lastHarvestedAt": "2026-12-01T01:04:14.367Z",
+    "contentHash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
+    "lastHarvestedAt": "2026-12-02T10:39:33.026Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "ec230318",
+    "sourceVersion": "c9ef03c6",
     "license": "Apache-2.0",
-    "contentHash": "359b3a9e8e8aec123dffe02447ea70bfdd28635750b17bc439bdbdd936d743b1",
-    "lastHarvestedAt": "2026-12-01T14:35:57.165Z",
+    "contentHash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
+    "lastHarvestedAt": "2026-12-02T10:39:47.804Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

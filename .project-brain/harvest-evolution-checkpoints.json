@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:29:34.762Z",
+  "last_updated": "2026-12-02T10:39:54.642Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-02T09:39:13.707Z",
+      "processed_at": "2026-12-02T10:39:53.681Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1268,7 +1268,7 @@
       "staged_for_review": 0
     },
     "lancedb-lancedb-learnings.md": {
-      "processed_at": "2026-12-01T01:14:09.413Z",
+      "processed_at": "2026-12-02T10:39:51.885Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2863,7 +2863,7 @@
       "staged_for_review": 0
     },
     "hf-meta-models-muse-spark-open-816b-a42b-learnings.md": {
-      "processed_at": "2026-12-01T01:04:25.976Z",
+      "processed_at": "2026-12-02T10:39:51.377Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6846,
+  "total_dossiers_evaluated": 6849,
   "total_canonical_promoted": 674,
-  "total_staged_for_review": 5108
+  "total_staged_for_review": 5110
 }
