@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T00:06:04.112Z",
+  "timestamp": "2026-12-02T09:16:42.189Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-thaw-app-thaw-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [thaw-app-thaw-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T00:06:04.112Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T09:16:42.189Z`  
 > **Learning ID**: `LEARN-EVO-thaw-app-thaw-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source**: github ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
-> **Source Version**: `07b016e7`  
+> **Source Version**: `f141c169`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T00:05:47.554Z  
+> **Timestamp**: 2026-12-02T09:16:28.482Z  
 > **Learning ID**: `learn-github-thaw-app-thaw`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:05:47.548Z  
+> **Harvest Timestamp**: 2026-12-02T09:16:28.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open source menu bar manager
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12983 stars
+- **Stars / Engagement**: 13003 stars
 
 ---
 
@@ -1159,407 +1159,458 @@ nonisolated struct NotificationCenterInputState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `267db05b` (2026-11-30)
-**Commit Message**: fix(app): keep a locally built Thaw running after App Intents runs its Focus filter (#1484)
+### Incident Patch 1: `afb7a64d` (2026-12-02)
+**Commit Message**: fix(menubar): open a Sound panel and stop restarting Control Center (#1756)
 
-* fix(app): keep a locally built Thaw running after App Intents runs its Focus filter
+* fix(items): stop waiting for indicator pills after a restart
 
-linkd, the App Intents daemon, turns down the registration of a Thaw
-signed without a team, as a local ad-hoc build is ("Unable to get teamId
-from com.stonerl.Thaw", "Rejecting invalid client due to
-requiresValidatedBundle"). When the Focus filter runs at login, linkd
-then treats the Thaw that login started as an app it launched for the
-intent, and 30 seconds after the intent ends it sends a quit Apple
-event. Thaw accepted it and quit about a minute after login, which looks
-like a crash. Team-signed builds register normally and are not affected.
+After Control Center or MenuBarAgent restarts, the visible-order pass
+waits up to three seconds for every member of the saved order to come
+back. Live Activity pills and camera or microphone pills are only on the
+bar while something is live, and each camera pill gets a new identifier,
+so an old one never returns. The pass lost the full three seconds to
+them on most restarts, and the bar stayed out of order meanwhile.
 
-Thaw now refuses a quit Apple event whose sender has linkd's Apple
-signature and that carries no logout, restart or shutdown reason. The
-sender lookup from SettingsURISender is shared rather than copied.
+Both kinds now count as unreachable, like items of apps that aren't
+running, so the pass neither waits for them nor warns about them.
+MenuBarItemTag gains isAudioVideoPill next to isLiveActivityPill.
 
-Signed-off-by: Omoeba <[REDACTED_EMAIL]>
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
-* docs(changelog): note that a Thaw opened for its Focus filter stays open
+* feat(extras): open a Control Center style panel from the Sound replacement
 
-Refusing linkd's idle quit also applies to team-signed builds: when
-macOS opens a Thaw that wasn't running to run its Focus filter, Thaw now
-kee
+The Sound replacement opened a plain menu. It now opens a panel laid out
+like Apple's Sound module: the volume slider with the speaker inside,
+the outputs with round device icons, and Sound Settings. Holding Option
+lists the inputs too, and the speaker toggles mute.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+When the output is a monitor's speakers ov
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
 ```diff
-@@ -38,6 +38,7 @@ the items under New and Fixed.
+@@ -43,6 +43,9 @@ the items under New and Fixed.
+ - With the Full hiding method, Layout warns when macOS leaves a Visible item off a menu bar that has room, and says what to do.
+ - The Thaw Bar settings have Item spacing and Trim space around items.
+ - `thaw://capture-hidden-items` takes the pictures of hidden items, as the Capture Hidden Items button in Layout does. It needs Settings URI on and an approved app.
++- The Sound replacement opens a panel like Apple's Sound module, with the volume slider, your outputs and Sound Settings. Hold Option when you click it to see inputs too.
++- When a monitor plays your sound over HDMI or DisplayPort, the Sound replacement's slider and mute set the monitor's own volume.
++- The Wi-Fi and Bluetooth replacements open a panel like Sound's, with the on/off switch, your connection or devices, and their settings.
  
- - A click on another app's overlay over the menu bar, such as an island drawn at the top of the screen, no longer shows or hides the Hidden section as well.
- - Narrow menu bar icons, such as Stats' bar charts, show their own picture in Layout and no longer the app's icon.
-+- A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in. macOS doesn't accept App Intents from such a copy, and once Thaw's Focus filter had run, macOS asked it to quit.
- - **The Thaw Bar spaces items as the menu bar does.** Alpha 16 trimmed the empty space around each item and, with reduced menu bar spacing, left only 2 points between items, so they almost touched, and the preview in Settings didn't show it. Items now keep the space they have in the menu bar. The Thaw Bar settings also have **Item spacing**, which adds space between items without changing the menu bar spacing, and **Trim space around items**, which spaces items evenly.
+ ### Changed
  
- ## [3.0.0-alpha.16] - 2026-11-27
+@@ -67,6 +70,10 @@ the items under New and Fixed.
+ - The Thaw Bar spaces items as the menu bar does, also with reduced menu bar spacing.
+ - A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in.
+ - Grant Access for Notifications in Settings › Privacy now asks macOS, and Thaw learns of a permission granted there when Settings closes.
++- Moving Wi-Fi, Bluetooth, Sound or another Control Center item into or out of Visible no longer empties the right side of the menu bar for a few seconds. Thaw used to restart Control Center for each change.
++- Quitting or opening Thaw with a Control Center replacement on no longer empties the right side of the menu bar either.
++- The Input menu replacement shows your keyboard layout's short label, such as TR, as Apple's does, instead of a keyboard symbol.
++- After Control Center restarted, the menu bar took about three seconds longer than it needed to put your items back in order. Thaw was waiting for Live Activities and camera or microphone indicators that weren't showing.
+ 
+ ### Thanks
+ 
 ```
 
-**File**: `Thaw/App/AppDelegate.swift` (modified, +2/-2)
+**File**: `Thaw.xcodeproj/project.pbxproj` (modified, +1/-1)
 ```diff
-@@ -166,8 +166,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-             appState.menuBarManager.tearDownControlItemsForTermination()
-             return .terminateNow
-         }
--        guard !isPreparingForTermination else {
--            return .terminateLater
-+        guard !isPreparingForTermination, !AppIntentsIdleQuit.refusesCurrentRequest() else {
-+            return isPreparingForTermination ? .terminateLater : .terminateCancel
-         }
- 
-         let attemptID = UUID()
+@@ -1191,7 +1191,7 @@
+ 			repositoryURL = "https://github.com/thaw-app/prk-bin";
+ 			requirement = {
+ 				kind = exactVersion;
+-				version = 1.2.22;
++				version = 1.2.23;
+ 			};
+ 		};
+ 		6299E164B288ACBB011AC6B1 /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
 ```
 
-**File**: `Thaw/App/AppIntentsIdleQuit.swift` (added, +72/-0)
+**File**: `Thaw.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,72 @@
-+//
-+//  AppIntentsIdleQuit.swift
-+//  Project: Thaw
-+//
-+//  Copyright (Thaw) © 2026 Toni Förster
-+//  Licensed under the GNU GPLv3
+@@ -1,5 +1,5 @@
+ {
+-  "originHash" : "8099af4d64f33d2ef9856e940b2ede3720b7657697f8c4d1aedbe86696d5a6da",
++  "originHash" : "0d01bbc7e7623846d54b838d69c747bdba1c3d738f42b4402d274c016c4682fc",
+   "pins" : [
+     {
+       "identity" : "compactslider",
+@@ -24,8 +24,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/thaw-app/prk-bin",
+       "state" : {
+-        "revision" : "2550cb3a8c326188ced794ee2da9521be005dac2",
+-        "version" : "1.2.22"
++        "revision" : "a1d08334060b91540569d5757279a18084636223",
++        "version" : "1.2.23"
+       }
+     },
+     {
+```
+
+**File**: `Thaw/Items/Support/RepublishAbsenceMemo.swift` (modified, +7/-1)
+```diff
+@@ -146,9 +146,15 @@ nonisolated struct RepublishAbsenceMemo {
+     /// The wanted members nothing can republish: their app has no item on the bar and is not
+     /// running, as when an app was removed or changed its bundle identifier. A running app may
+     /// still publish, so it is waited for. Members not named by a bundle identifier are kept.
++    /// Live Activity and camera pills count too: they are on the bar only while something is live.
+     static func unreachable(wanted: Set<String>, liveNamespaces: Set<String>, runningBundleIDs: Set<String>) -> Set<String> {
+         wanted.filter { identifier in
+-            let namespace = MenuBarItemTag.persistentIdentifierParts(identifier)?.namespace ?? identifier
++            let parts = MenuBarItemTag.persistentIdentifierParts(identifier)
++            // A pill missing from the bar has nothing live behind it.
++            if let parts, MenuBarItemTag(namespace: .string(parts.namespace), title: parts.title).isTransientIndicator {
++                return true
++            }
++            let namespace = parts?.namespace ?? identifier
+             return namespace.contains(".") && !liveNamespaces.contains(namespace) && !runningBundleIDs.contains(namespace)
+         }
+     }
+```
+
+**File**: `Thaw/Settings/SettingsPanes/Displays/ThawBarPreview.swift` (modified, +2/-3)
+```diff
+@@ -46,10 +46,9 @@ struct ThawBarPreview: View {
+         return NSScreen.managedScreens.first
+     }
+ 
+-    /// Menu-bar height to use when no screen can be measured, matching the
+-    /// fallback the height estimate itself uses.
++    /// Menu-bar height to use when no screen can be measured, the fallback the height estimate itself uses.
+     private var fallbackMenuBarHeight: CGFloat {
+-        NSStatusBar.system.thickness
++        NSScreen.menuBarHeightFallback(notchHeight: nil)
+     }
+ 
+     /// The raw menu-bar height the real panel scales every glyph to.
+```
+
+**File**: `Thaw/Utilities/NSScreen+MenuBar.swift` (modified, +12/-2)
+```diff
+@@ -215,12 +215,22 @@ extension NSScreen {
+             Self.diagLog.debug("getMenuBarHeightEstimate: display=\(id) cacheHit=\(Double(cached))")
+             return cached
+         }
+-        // Notched bars are about 37 pt; others use the status bar thickness.
+-        let fallback = hasNotch ? 37.0 : NSStatusBar.system.thickness
++        let fallback = menuBarHeightFallback
+         Self.diagLog.notice("getMenuBarHeightEstimate: display=\(displayID) FALLBACK hasNotch=\(hasNotch) fallback=\(Double(fallback))")
+         return fallback
+     }
+ 
++    /// The height to assume before the bar can be measured: a notched bar is as tall as the
++    /// notch, any other the status bar's thickness.
++    var menuBarHeightFallback: CGFloat {
++        Self.menuBarHeightFallback(notchHeight: hasNotch ? safeAreaInsets.top : nil)
++    }
 +
-+import AppKit
-+import MenuBarModel
-+import Security
++    static func menuBarHeightFallback(notchHeight: CGFloat?, thickness: CGFloat = NSStatusBar.system.thickness) -> CGFloat {
++        guard let notchHeight, notchHeight > 0 else { return thickness }
++        return notchHeight
++    }
 +
-+/// Recognizes the quit App Intents wrongly sends a Thaw signed without a team.
-+///
-+/// linkd, the App Intents daemon, quits an app 30 seconds after its last intent there when it
-+/// launched the app for that intent. It turns down the registration of a Thaw signed without a
-+/// team, as a local build is, so it treats the Thaw that login started as one it launched for
-+/// the Focus filter, and quits it. A team-signed Thaw that linkd did launch, after the person
-+/// quit it, should still go. A logout, restart or shutdown comes with a reason and still quits.
-+nonisolated enum AppIntentsIdleQuit {
-+    /// Apple's linkd, matched by its signature so no other process can pass for it.
-+    static let linkdRequirement = #"identifier "com.apple.linkd" and anchor apple"#
+     /// False while the bar is auto-hidden behind a fullscreen app.
+     func isSystemMenuBarVisible() -> Bool {
+         // macOS 27 has no status-item windows, so an .itemsOnly list is always
+```
+
+**File**: `ThawTests/Items/RepublishAbsenceMemoTests.swift` (modified, +18/-0)
+```diff
+@@ -190,6 +190,24 @@ struct RepublishAbsenceMemoTests {
+         #expect(reportable == ["com.stonerl.Thaw.extra.timer:Thaw.Extra.Timer", "com.example.running:Item-0", "com.example.live:Second", "null:Item-0"])
+     }
+ 
++    @Test("Live Activity and camera pills are never waited for, though MenuBarAgent is live")
++    func transientPills() {
++        let unreachable = RepublishAbsenceMemo.unreachable(
++            wanted: [
++                "com.apple.MenuBarAgent:live-activity-pill-com.apple.MediaRemoteUIService",
++                "com.apple.MenuBarAgent:av-module-pill-03D2F48F-BD88-4028-BDAC-6E0CFEE227E4",
++                "com.apple.MenuBarAgent:com.apple.menuextra.wifi",
++            ],
++            liveNamespaces: ["com.apple.MenuBarAgent"],
++            runningBundleIDs: []
++        )
 +
-+    private static let diagLog = DiagLog(category: "AppIntentsIdleQuit")
++        #expect(unreachable == [
++            "com.apple.MenuBarAgent:live-activity-pill-com.apple.MediaRemoteUIService",
++            "com.apple.MenuBarAgent:av-module-pill-03D2F48F-BD88-4028-BDAC-6E0CFEE227E4",
++        ])
++    }
 +
-+    /// Whether this Thaw's signature names no team, the only case linkd gets wrong.
-+    static let isSignedWithoutTeam = (try? CodeSignature(appAt: Bundle.main.bundleURL).signingInformation())
-+        .flatMap(CodeSignature.teamIdentifier(in:)) == nil
+     @Test("An item that is not named by an app's bundle is still waited for")
+     func nonBundleNamespacesStayAwaited() {
+         let unreachable = RepublishAbsenceMemo.unreachable(
+```
+
+**File**: `ThawTests/Utilities/ScreenMenuBarTests.swift` (modified, +20/-0)
+```diff
+@@ -151,3 +151,23 @@ struct DisplayArrangementTests {
+         #expect(reading.frames.isEmpty == (reading.mainDisplayID == nil))
+     }
+ }
 +
-+    /// Whether Thaw should turn down the quit event it is handling now. A refusal is logged.
-+    @MainActor
-+    static func refusesCurrentRequest(
-+        _ event: NSAppleEventDescriptor? = NSAppleEventManager.shared().currentAppleEvent,
-+        signedWithoutTeam: Bool = isSignedWithoutTeam,
-+        isSentByLinkd: (NSAppleEventDescriptor) -> Bool = isSentByLinkd
-+    ) -> Bool {
-+        guard signedWithoutTeam, let event, refuses(event, isSentByLinkd: isSentByLinkd) else {
-+            return false
++@MainActor
++@Suite("Menu bar height fallback")
++struct MenuBarHeightFallbackTests {
++    @Test("A notched bar is assumed as tall as its notch, any other as the status bar's thickness")
++    func fallback() {
++        #expect(NSScreen.menuBarHeightFallback(notchHeight: 38, thickness: 24) == 38)
++        #expect(NSScreen.menuBarHeightFallback(notchHeight: nil, thickness: 24) == 24)
++        #expect(NSScreen.menuBarHeightFallback(notchHeight: 0, thickness: 24) == 24, "A simulated notch has no inset")
++    }
++
++    @Test("Each connected screen falls back to its notch inset, or to the status bar's thickness without one")
++    func connectedScreens() {
++        for screen in NSScreen.screens {
++            let notch = screen.safeAreaInsets.top
++            let expected = screen.hasNotch && notch > 0 ? notch : NSStatusBar.system.thickness
++            #expect(screen.menuBarHeightFallback == expected)
 +        }
-+        diagLog.info("Refusing to quit \(QuitRequestSource.current()): linkd takes a Thaw signed without a team for one it launched")
-+        return true
-+    }
-+
-+    /// Whether event is a quit from linkd that gives no reason.
-+    static func refuses(
-+        _ event: NSAppleEventDescriptor,
-+        isSentByLinkd: (NSAppleEventDescriptor) -> Bool = isSentByLinkd
-+    ) -> Bool {
-+        event.eventClass == AEEventClass(kCoreEventClass)
-+            && event.eventID == AEEventID(kAEQuitApplication)
-+            && event.paramDescriptor(forKeyword: AEKeyword(kAEQuitReason)) == nil
-+            && isSentByLinkd(event)
-+    }
-+
-+    /// Whether the app that sent event is linkd. False when the event names no sender.
-+    static func isSentByLinkd(_ event: NSAppleEventDescriptor) -> Bool {
-+        SettingsURISender.guestAttributes(of: event).map(isLinkd(guestAttributes:)) ?? false
-+    }
-+
-+    /// Whether the running code these attributes find has linkd's signature.
-+    static func isLinkd(guestAttributes: [CFString: Any]) -> Bool {
-+        var code: SecCode?
-+        var requirement: SecRequirement?
-+        guard SecCodeCopyGuestWithAttributes(nil, guestAttributes as CFDictionary, [], &code) == errSecSuccess,
-+              let code,
-+              SecRequirementCreateWithString(linkdRequirement as CFString, [], &requirement) == errSecSuccess,
-+              let requirement
-+        else {
-+            return false
-+        }
-+        return SecCodeCheckValidity(code, [], requirement) == errSecSuccess
 +    }
 +}
 ```
 
-**File**: `Thaw/System/SettingsURISender.swift` (modified, +8/-2)
+---
+
+### Incident Patch 2: `19ebfa04` (2026-12-02)
+**Commit Message**: fix(capture): verify bundled XPC peers (#1757)
+
+Bind the capture client and helper to the packaged executables' code-directory
+hashes, including ad-hoc signatures. Fail closed when the peer requirement
+cannot be read.
+
+Signed-off-by: Evan <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -32,11 +32,17 @@ nonisolated struct SettingsURISender: Equatable, Sendable {
+@@ -24,6 +24,10 @@ the items under New and Fixed.
  
-     /// The sender of event, or nil when its code can't be found or validated.
-     static func identify(from event: NSAppleEventDescriptor) -> SettingsURISender? {
-+        guestAttributes(of: event).flatMap(identify(guestAttributes:))
-+    }
+ ## [Unreleased]
+ 
++### Fixed
 +
-+    /// What finds the code of the app that sent event: its audit token, or its PID when the
-+    /// event has no token. Nil when the event names no sender.
-+    static func guestAttributes(of event: NSAppleEventDescriptor) -> [CFString: Any]? {
-         if let token = event.attributeDescriptor(forKeyword: AEKeyword(keySenderAuditTokenAttr))?.data, token.count == MemoryLayout<audit_token_t>.size {
--            return identify(guestAttributes: [kSecGuestAttributeAudit: token])
-+            return [kSecGuestAttributeAudit: token]
-         }
-         guard let pid = senderPID(from: event) else { return nil }
--        return identify(guestAttributes: [kSecGuestAttributePid: NSNumber(value: pid)])
-+        return [kSecGuestAttributePid: NSNumber(value: pid)]
-     }
++- Thaw and its menu bar capture helper now verify each other's signatures, including in locally signed builds.
++
+ ## [3.0.0-alpha.17] - 2026-11-30
  
-     /// The bundle identifier from the signed Info.plist, or the signing identifier for code
+ **macOS 27 only · Build 129**
 ```
 
-**File**: `ThawTests/App/AppIntentsIdleQuitTests.swift` (added, +75/-0)
+**File**: `docs/ARCHITECTURE.md` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,75 @@
+@@ -231,6 +231,12 @@ the last client session closes, and a watchdog exits it when one capture
+ outlives its budget; XPC relaunches it on the next call. The dictionary leak is
+ separate from the Core Animation fence-port leak tracked as issue #933.
+ 
++Thaw and the capture helper each require the peer to match the executable
++in the same app bundle. XPC checks its code-directory hash on the running
++peer. This also works for signatures without a Developer Team ID. If Thaw
++or the helper cannot read the peer's signing information, it declines to
++open its XPC endpoint.
++
+ Backdrop composites also run in this helper, even when the legacy
+ `CaptureViaXPCService` flag is off. They borrow a one-shot capture ticket so
+ closing the panels does not stop the menu-bar backdrop. The helper rechecks
+```
+
+**File**: `docs/ASSURANCE_CASE.md` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@ of Apple’s notarization infrastructure.
+ | Boundary | What crosses | Controls |
+ | --- | --- | --- |
+ | External URL → settings | `thaw://set` etc. | Allowlisted keys; range checks; sender whitelist + `SecCode` Team ID binding |
+-| App ↔ capture service | Codable requests | Fixed service names; limited request vocabulary; capture requests accept only menu-bar window IDs, validated bounds, and BGRA size limits; the listener and the app's session accept only same-team peers (`.isFromSameTeam()`), and a teamless ad-hoc build logs a warning that it is running without peer validation |
++| App ↔ capture service | Codable requests | Fixed service names; limited request vocabulary; capture requests accept only menu-bar window IDs, validated bounds, and BGRA size limits; [both endpoints verify the bundled peer](ARCHITECTURE.md#capture-menubarcaptureservice) |
+ | App ↔ settings process | Link messages (settings changed, statuses, a page's commands and requests) and the item picture file | Started by the app as the same signed executable, with pipes only the two processes hold, so no other process can send on the link; the commands are a fixed list per page and do what that page's controls do in the app's own Settings window; only the app reads the screen and writes profiles |
+ | App ↔ network | Appcast / downloads | HTTPS; Sparkle EdDSA (`SUPublicEDKey`); Apple notarization on shipped builds |
+ | App ↔ OS | AX / capture | Explicit TCC; features degrade without grants |
+```
+
+**File**: `packages/ThawCapture/Sources/ThawCapture/CapturePeerSigning.swift` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
 +//
-+//  AppIntentsIdleQuitTests.swift
++//  CapturePeerSigning.swift
 +//  Project: Thaw
-+//
 +//  Copyright (Thaw) © 2026 Toni Förster
 +//  Licensed under the GNU GPLv3
 +
-+import CoreServices
 +import Foundation
++import LightweightCodeRequirements
 +import Security
-+import Testing
-+@testable import Thaw
 +
-+/// linkd turns down App Intents from a Thaw signed without a team, takes the Thaw that login
-+/// started for one it launched for the Focus filter, and quits it a minute later.
-+@Suite("Thaw stays running when App Intents asks it to quit")
-+struct AppIntentsIdleQuitTests {
-+    /// A core Apple event with this ID that names no sender, carrying a quit reason when one is given.
-+    private static func event(_ eventID: AEEventID, reason: OSType? = nil) -> NSAppleEventDescriptor {
-+        let event = NSAppleEventDescriptor(
-+            eventClass: AEEventClass(kCoreEventClass),
-+            eventID: eventID,
-+            targetDescriptor: nil,
-+            returnID: AEReturnID(kAutoGenerateReturnID),
-+            transactionID: AETransactionID(kAnyTransactionID)
-+        )
-+        if let reason {
-+            event.setParam(NSAppleEventDescriptor(enumCode: reason), forKeyword: AEKeyword(kAEQuitReason))
++public enum CapturePeerSigning {
++    enum Failure: Error {
++        case missingExecutable(URL)
++        case security(OSStatus)
++        case missingCodeDirectoryHash(URL)
++    }
++
++    /// Identifies the executable in the expected peer bundle, including ad-hoc builds.
++    /// XPC checks the running peer against the requirement before delivering its messages.
++    public static func requirement(for bundleURL: URL) throws -> ProcessCodeRequirement {
++        guard let architectures = Bundle(url: bundleURL)?.executableArchitectures, !architectures.isEmpty else {
++            throw Failure.missingExecutable(bundleURL)
 +        }
-+        return event
++
++        // The app and service can run different slices of a universal build under Rosetta.
++        let hashes = try architectures.map { try codeDirectoryHash(for: bundleURL, architecture: $0) }
++        return try ProcessCodeRequirement.allOf {
++            CodeDirectoryHash.in(hashes)
++        }
 +    }
 +
-+    @MainActor
-+    @Test(arguments: [(true, true, true), (false, true, false), (true, false, false)])
-+    func onlyLinkdsQuitOfAThawWithoutATeamIsRefused(signedWithoutTeam: Bool, fromLinkd: Bool, refused: Bool) {
-+        let refuses = AppIntentsIdleQuit.refusesCurrentRequest(
-+            Self.event(kAEQuitApplication),
-+            signedWithoutTeam: signedWithoutTeam,
-+            isSentByLinkd: { _ in fromLinkd }
-+        )
-+        #expect(refuses == refused)
-+    }
++    private static func codeDirectoryHash(for bundleURL: URL, architecture: NSNumber) throws -> Data {
++        var code: SecStaticCode?
++        let attributes = [kSecCodeAttributeArchitecture as String: architecture] as CFDictionary
++        let createStatus = SecStaticCodeCreateWithPathAndAttributes(bundleURL as CFURL, [], attributes, &code)
++        guard createStatus == errSecSuccess, let code else {
++            throw Failure.security(createStatus)
++        }
 +
-+    @Test(arguments: [kAELogOut, kAEReallyLogOut, kAERestart, kAEShutDown])
-+    func aQuitWithAReasonGoesAhead(reason: OSType) {
-+        #expect(!AppIntentsIdleQuit.refuses(Self.event(kAEQuitApplication, reason: reason), isSentByLinkd: { _ in true }))
-+    }
-+
-+    @Test func anotherEventFromLinkdIsNotAQuit() {
-+        #expect(!AppIntentsIdleQuit.refuses(Self.event(kAEReopenApplication), isSentByLinkd: { _ in true }))
-+    }
-+
-+    @Test func anEventWithoutASenderIsNotFromLinkd() {
-+        #expect(!AppIntentsIdleQuit.isSentByLinkd(Self.event(kAEQuitApplication)))
-+    }
-+
-+    @Test func anotherProcessDoesNotPassForLinkd() {
-+        #expect(!AppIntentsIdleQuit.isLinkd(guestAttributes: [kSecGuestAttributePid: NSNumber(value: getpid())]))
-+    }
-+
-+    @Test(arguments: [("/usr/libexec/linkd", true), ("/usr/bin/true", false)])
-+    func theRequirementMatchesOnlyLinkd(path: String, matches: Bool) throws {
-+        var staticCode: SecStaticCode?
-+        var requirement: SecRequirement?
-+        try #require(SecStaticCodeCreateWithPath(URL(fileURLWithPath: path) as CFURL, [], &staticCode) == errSecSuccess)
-+        try #require(SecRequirementCreateWithString(AppIntentsIdleQuit.linkdRequirement as CFString, [], &requirement) == errSecSuccess)
-+        let code = try #require(staticCode)
-+        #expect((SecStaticCodeCheckValidity(code, [], requirement) == errSecSuccess) == matches)
-+    }
-+
-+    @MainActor
-+    @Test func nothingIsRefusedOutsideAnEvent() {
-+        #expect(!AppIntentsIdleQuit.refusesCurrentRequest(signedWithoutTeam: true))
++        var information: CFDictionary?
++        let readStatus = SecCodeCopySigningInformation(code, [], &information)
++        guard readStatus == errSecSuccess else {
++            throw Failure.security(readStatus)
++        }
++        guard let info = information as? [String: Any],
++              let hash = info[kSecCodeInfoUnique as String] as? Data,
++              !hash.isEmpty
++        else {
++            throw Failure.missingCodeDirectoryHash(bundleURL)
++        }
++        return hash
 +    }
 +}
 ```
 
----
-
-### Incident Patch 2: `fc504c98` (2026-11-30)
-**Commit Message**: build(deps): bump the github-actions group with 3 updates (#1750)
-
-Bumps the github-actions group with 3 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
-
-
-Updates `github/codeql-action/init` from 4.39.4 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
-
-Updates `github/codeql-action/analyze` from 4.39.4 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
-
-Updates `github/codeql-action/upload-sarif` from 4.39.4 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://g
-
-**File**: `.github/workflows/codeql.yml` (modified, +2/-2)
+**File**: `packages/ThawCapture/Sources/ThawCapture/MenuBarCaptureServiceClient.swift` (modified, +3/-5)
 ```diff
-@@ -39,7 +39,7 @@ jobs:
-         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
- 
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           languages: swift
-           build-mode: manual
-@@ -62,7 +62,7 @@ jobs:
-             CODE_SIGNING_ALLOWED=NO
- 
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           category: "/language:swift"
-           # File the results under the branch that was scanned, not development.
+@@ -290,6 +290,8 @@ public actor MenuBarCaptureServiceClient {
+         }
+         let token = UUID()
+         do {
++            let helperURL = Bundle.main.bundleURL.appending(path: "Contents/XPCServices/MenuBarCaptureService.xpc")
++            let requirement = try CapturePeerSigning.requirement(for: helperURL)
+             let created = try XPCSession(
+                 xpcService: serviceName,
+                 options: .inactive,
+@@ -302,11 +304,7 @@ public actor MenuBarCaptureServiceClient {
+                     Task { await self?.sessionCancelled(token: token, reason: "cancelled: \(error)") }
+                 }
+             )
+-            if CodeSigningInfo.processTeamIdentifier != nil {
+-                created.setPeerRequirement(.isFromSameTeam())
+-            } else {
+-                Self.diagLog.warning("MenuBarCaptureService session has no peer validation (ad-hoc/teamless build)")
+-            }
++            created.setPeerRequirement(.codeRequirement(requirement))
+             try created.activate()
+             Self.diagLog.debug("Opened MenuBarCaptureService session (\(self.serviceName))")
+             session = created
 ```
 
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+**File**: `packages/ThawCapture/Tests/ThawCaptureTests/CapturePeerSigningTests.swift` (added, +63/-0)
 ```diff
-@@ -53,6 +53,6 @@ jobs:
-           retention-days: 5
- 
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           sarif_file: results.sarif
-```
-
----
-
-### Incident Patch 3: `7782d463` (2026-11-30)
-**Commit Message**: fix(search): use the current query when pressing Return (#1743)
-
-Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ the items under New and Fixed.
- ### Fixed
- 
- - The description under the captured menu bar image can now use your app language.
-+- Pressing Return right after typing in menu bar search opens a result for the current search text.
- - A click on another app's overlay over the menu bar, such as an island drawn at the top of the screen, no longer shows or hides the Hidden section as well.
- - Narrow menu bar icons, such as Stats' bar charts, show their own picture in Layout and no longer the app's icon.
- - A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in. macOS doesn't accept App Intents from such a copy, and once Thaw's Focus filter had run, macOS asked it to quit.
-```
-
-**File**: `Thaw/Panels/Search/MenuBarSearchModel.swift` (modified, +9/-1)
-```diff
-@@ -105,6 +105,14 @@ final class MenuBarSearchModel {
-     @ObservationIgnored
-     private var resultsQuery = ""
- 
-+    private var query: String {
-+        searchText.trimmingCharacters(in: .whitespaces)
+@@ -0,0 +1,63 @@
++//
++//  CapturePeerSigningTests.swift
++//  Project: Thaw
++//
++//  Copyright (Thaw) © 2026 Toni Förster
++//  Licensed under the GNU GPLv3
++
++import Foundation
++import LightweightCodeRequirements
++import Testing
++@testable import ThawCapture
++
++@Suite("Capture peer signing")
++struct CapturePeerSigningTests {
++    @Test("The requirement identifies the specific signed executable")
++    func signedBundlesHaveDistinctRequirements() throws {
++        let calculator = URL(fileURLWithPath: "/System/Applications/Calculator.app")
++        let textEdit = URL(fileURLWithPath: "/System/Applications/TextEdit.app")
++
++        let calculatorRequirement = try CapturePeerSigning.requirement(for: calculator)
++        let repeatedRequirement = try CapturePeerSigning.requirement(for: calculator)
++        let textEditRequirement = try CapturePeerSigning.requirement(for: textEdit)
++
++        #expect(calculatorRequirement == repeatedRequirement)
++        #expect(calculatorRequirement != textEditRequirement)
 +    }
 +
-+    var resultsMatchQuery: Bool {
-+        resultsQuery == query
++    @Test("An ad-hoc signed app supplies a peer requirement")
++    func adHocSignedBundleHasRequirement() throws {
++        let bundle = FileManager.default.temporaryDirectory.appending(path: "\(UUID()).app")
++        let contents = bundle.appending(path: "Contents")
++        let executables = contents.appending(path: "MacOS")
++        try FileManager.default.createDirectory(at: executables, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: bundle) }
++        try FileManager.default.copyItem(at: URL(fileURLWithPath: "/usr/bin/true"), to: executables.appending(path: "Fixture"))
++
++        let info = [
++            "CFBundleExecutable": "Fixture",
++            "CFBundleIdentifier": "com.stonerl.Thaw.CapturePeerSigningFixture",
++            "CFBundlePackageType": "APPL",
++        ]
++        let plist = try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
++        try plist.write(to: contents.appending(path: "Info.plist"))
++
++        let signer = Process()
++        signer.executableURL = URL(fileURLWithPath: "/usr/bin/codesign")
++        signer.arguments = ["--force", "--sign", "-", bundle.path]
++        try signer.run()
++        signer.waitUntilExit()
++        try #require(signer.terminationStatus == 0)
++
++        _ = try CapturePeerSigning.requirement(for: bundle)
 +    }
 +
-     init(recents: MenuBarSearchRecents = MenuBarSearchRecents()) {
-         self.recents = recents
-     }
-@@ -119,7 +127,7 @@ final class MenuBarSearchModel {
-             candidates = PaletteCandidate.inventory(from: inventory)
-             candidateCustomNames = customNames
-         }
--        let query = searchText.trimmingCharacters(in: .whitespaces)
-+        let query = self.query
-         let fresh = if query.isEmpty {
-             Self.grouped(recents.resolve(in: inventory), in: inventory, sections: sections, candidates: candidates)
-         } else {
-```
-
-**File**: `Thaw/Panels/Search/MenuBarSearchPanel+Keyboard.swift` (modified, +8/-1)
-```diff
-@@ -42,10 +42,17 @@ extension MenuBarSearchPanel {
-     private func handleReturn(_ event: NSEvent) -> Bool {
-         let key = KeyCode(rawValue: Int(event.keyCode))
-         guard
--            event.window === self, model.renameSession == nil, showsAResultRow, key == .returnKey || key == .keypadEnter, Modifiers(nsEventFlags: event.modifierFlags).isEmpty, let item = model.selectedResult?.item
-+            event.window === self, model.renameSession == nil, showsAResultRow, key == .returnKey || key == .keypadEnter, Modifiers(nsEventFlags: event.modifierFlags).isEmpty
-         else {
-             return false
-         }
-+        // The field may have changed before the view's onChange refreshes the results.
-+        if !model.resultsMatchQuery {
-+            guard let appState else { return false }
-+            model.refresh(from: DisplayedItemInventory.cache(appState: appState), sections: appState.searchSections)
-+            model.selectFirstRow()
++    @Test("A missing bundle has no acceptable requirement")
++    func missingBundleFails() {
++        let missing = FileManager.default.temporaryDirectory.appending(path: "\(UUID()).app")
++
++        #expect(throws: CapturePeerSigning.Failure.self) {
++            try CapturePeerSigning.requirement(for: missing)
 +        }
-+        guard let item = model.selectedResult?.item else { return false }
-         activate(item)
-         return true
-     }
++    }
++}
 ```
 
-**File**: `ThawTests/Panels/Search/MenuBarSearchPanelTests.swift` (modified, +23/-0)
+**File**: `targets/MenuBarCaptureService/main.swift` (modified, +8/-6)
 ```diff
-@@ -269,6 +269,29 @@ struct MenuBarSearchPanelTests {
-         #expect(panel.model.renameSession != nil)
-     }
- 
-+    @Test("Return refreshes a changed query before opening a row", arguments: [
-+        ("Clock", "Battery", true),
-+        ("Clock", "zzzzzzzzzz", false),
-+        ("zzzzzzzzzz", "Battery", true),
-+    ])
-+    func returnUsesCurrentQuery(previousQuery: String, query: String, expectsMatch: Bool) throws {
-+        let world = World()
-+        let clock = World.item("Clock"), battery = World.item("Battery")
-+        world.seat([clock, battery])
-+        let panel = panel(world)
-+        panel.model.searchText = previousQuery
-+        panel.model.refresh(from: DisplayedItemInventory.cache(appState: world.appState))
-+        #expect(panel.model.selectedResult?.id == (previousQuery == "Clock" ? MenuBarSearchModel.ItemID(clock) : nil))
-+
-+        panel.model.searchText = query
-+        let event = try #require(NSEvent.keyEvent(
-+            with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: panel.windowNumber,
-+            context: nil, characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: UInt16(KeyCode.returnKey.rawValue)
-+        ))
-+        #expect((panel.handleKeyDown(event) == nil) == expectsMatch)
-+        #expect(panel.model.selectedResult?.id == (expectsMatch ? MenuBarSearchModel.ItemID(battery) : nil))
-+    }
-+
-     @Test("Collapsed to the field alone, the arrows and Tab leave the hidden selection where it is")
-     func collapsedFacesDontMoveTheHiddenSelection() throws {
-         let world = World()
+@@ -450,13 +450,15 @@ private enum MenuBarCaptureServiceMain {
+         enableDiagnosticLoggingIfRequested()
+         ScreenCapture.desktopIndependentWindowCaptureEnabled = false
+         let serviceName = Bundle.main.bundleIdentifier ?? CaptureService.baseServiceBundleIdentifier
++        // MenuBarCaptureService.xpc is embedded at Contents/XPCServices in the app bundle.
++        let appURL = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
++        guard appURL.pathExtension == "app" else {
++            diagLog.error("MenuBarCaptureService could not locate its enclosing app bundle")
++            exit(1)
++        }
+         do {
+-            if CodeSigningInfo.processTeamIdentifier == nil {
+-                listener = try XPCListener(service: serviceName) { acceptSession($0) }
+-                diagLog.warning("Capture listener is active WITHOUT peer validation (ad-hoc/teamless build): any local process may connect")
+-            } else {
+-                listener = try XPCListener(service: serviceName, requirement: .isFromSameTeam()) { acceptSession($0) }
+-            }
++            let requirement = try CapturePeerSigning.requirement(for: appURL)
++            listener = try XPCListener(service: serviceName, requirement: .codeRequirement(requirement)) { acceptSession($0) }
+         } catch {
+             diagLog.error("Failed to create XPCListener for \(serviceName): \(error)")
+             exit(1)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1759** (2026-12-02): chore(release): prepare 3.0.0-rc.1 (@diazdesandi)
+- **PR #1757** (2026-12-02): fix(capture): verify bundled XPC peers (@EvanProgramming)
+- **PR #1756** (2026-12-02): fix(menubar): open a Sound panel and stop restarting Control Center (@diazdesandi)
 - **PR #1751** (2026-11-30): build(deps): bump the github-actions group with 4 updates (@dependabot[bot])
 - **PR #1750** (2026-11-30): build(deps): bump the github-actions group with 3 updates (@dependabot[bot])
 - **PR #1745** (2026-11-30): chore(l10n): sync the string catalog with the source (@pengusto)
-- **PR #1743** (2026-11-30): fix(search): use the current query when pressing Return (@pengusto)
-- **PR #1742** (2026-11-30): fix(settings): localize the capture inspector subtitle (@pengusto)
-- **PR #1741** (2026-11-30): chore(release): prepare 3.0.0-alpha.17 (129) (@diazdesandi)
 
 ---
 
@@ -1579,13 +1630,13 @@ Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. app): keep a locally built Thaw running after App Intents runs its Focus filter
+## X. menubar): open a Sound panel and stop restarting Control Center
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `267db05b`: app): keep a locally built Thaw running after App Intents runs its Focus filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afb7a64d`: menubar): open a Sound panel and stop restarting Control Center. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1593,7 +1644,13 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in. macOS doesn't accept App Intents from such a copy, and once Thaw's Focus filter had run, macOS asked it to quit.
+- The Sound replacement opens a panel like Apple's Sound module, with the volume slider, your outputs and Sound Settings. Hold Option when you click it to see inputs too.
+- When a monitor plays your sound over HDMI or DisplayPort, the Sound replacement's slider and mute set the monitor's own volume.
+- The Wi-Fi and Bluetooth replacements open a panel like Sound's, with the on/off switch, your connection or devices, and their settings.
+- Moving Wi-Fi, Bluetooth, Sound or another Control Center item into or out of Visible no longer empties the right side of the menu bar for a few seconds. Thaw used to restart Control Center for each change.
+- Quitting or opening Thaw with a Control Center replacement on no longer empties the right side of the menu bar either.
+- The Input menu replacement shows your keyboard layout's short label, such as TR, as Apple's does, instead of a keyboard symbol.
+- After Control Center restarted, the menu bar took about three seconds longer than it needed to put your items back in order. Thaw was waiting for Live Activities and camera or microphone indicators that weren't showing.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1603,7 +1660,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `267db05b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afb7a64d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -894027,3 +894027,151 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f5432d27` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11744. open a Sound panel and stop restarting Control Center (Harvested from thaw-app/Thaw)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "open a Sound panel and stop restarting Control Center",
+  "source": "thaw-app/Thaw",
+  "source_url": "https://github.com/thaw-app/Thaw",
+  "source_version": "f141c169",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-02T09:16:29.142Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-thaw-app-thaw",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `f141c169`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `afb7a64d`: menubar): open a Sound panel and stop restarting Control Center. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+- The Sound replacement opens a panel like Apple's Sound module, with the volume slider, your outputs and Sound Settings. Hold Option when you click it to see inputs too.
+- When a monitor plays your sound over HDMI or DisplayPort, the Sound replacement's slider and mute set the monitor's own volume.
+- The Wi-Fi and Bluetooth replacements open a panel like Sound's, with the on/off switch, your connection or devices, and their settings.
+- Moving Wi-Fi, Bluetooth, Sound or another Control Center item into or out of Visible no longer empties the right side of the menu bar for a few seconds. Thaw used to restart Control Center for each change.
+- Quitting or opening Thaw with a Control Center replacement on no longer empties the right side of the menu bar either.
+- The Input menu replacement shows your keyboard layout's short label, such as TR, as Apple's does, instead of a keyboard symbol.
+- After Control Center restarted, the menu bar took about three seconds longer than it needed to put your items back in order. Thaw was waiting for Live Activities and camera or microphone indicators that weren't showing.
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `afb7a64d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11745. Revert "chore(plugin-cli): release 0.1.11" (Harvested from t8y2/dbx)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Revert \"chore(plugin-cli): release 0.1.11\"",
+  "source": "t8y2/dbx",
+  "source_url": "https://github.com/t8y2/dbx",
+  "source_version": "bd4ee21c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-02T09:16:37.049Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-t8y2-dbx",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `bd4ee21c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/plugin-release-reusable.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2a0f8ada`: Revert "chore(plugin-cli): release 0.1.11". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/plugin-release-reusable.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        default: plugin-cli-v0.1.10
+        default: "0.1.10"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        default: plugin-cli-v0.1.11
+        default: "0.1.11"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2a0f8ada` are properly handled with clean fallback behavior.

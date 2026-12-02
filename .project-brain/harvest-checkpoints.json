@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T08:57:19.320Z",
+  "last_updated": "2026-12-02T09:16:37.729Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
-      "verified_at": "2026-11-30T23:54:15.059Z",
+      "content_hash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
+      "verified_at": "2026-12-02T09:16:22.615Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:54:15.059Z"
+      "last_updated": "2026-12-02T09:16:22.615Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "a2e5ecf37e7b75b6950ffcf28e7b8d7d3358f784daaa976f55414c09fbd7b433",
-      "verified_at": "2026-12-01T13:23:41.280Z",
+      "content_hash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
+      "verified_at": "2026-12-02T09:16:37.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:23:41.280Z"
+      "last_updated": "2026-12-02T09:16:37.729Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "4ad8d6312046b1f01aa1b3d6abaf76ce2125ded468d72f6ba07065f5b6234c05",
-      "verified_at": "2026-12-01T00:05:49.336Z",
+      "content_hash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
+      "verified_at": "2026-12-02T09:16:29.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:05:49.336Z"
+      "last_updated": "2026-12-02T09:16:29.820Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-J57P",
-    "timestamp": "2026-11-30T22:35:07.429Z",
-    "repository": "facebook/sam3",
-    "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-JBUG",
-    "timestamp": "2026-11-30T22:35:16.024Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "01e4bed05b95611bbe78343d8dbc49c7911930476e3e2314203ff75ff5924f6f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-JBYK",
-    "timestamp": "2026-11-30T22:35:16.172Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-JGOZ",
     "timestamp": "2026-11-30T22:35:22.307Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "higress-group/higress",
     "learningId": "learn-github-higress-group-higress",
     "contentHash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-VNII",
+    "timestamp": "2026-12-02T09:16:22.602Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-VT2L",
+    "timestamp": "2026-12-02T09:16:29.805Z",
+    "repository": "thaw-app/Thaw",
+    "learningId": "learn-github-thaw-app-thaw",
+    "contentHash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-VZ6C",
+    "timestamp": "2026-12-02T09:16:37.716Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

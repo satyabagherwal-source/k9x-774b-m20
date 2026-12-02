@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T03:25:21.053Z",
+  "timestamp": "2026-12-02T09:16:43.525Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T03:25:21.053Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T09:16:43.525Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `a9c49736`  
+> **Source Version**: `bd4ee21c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T03:25:12.551Z  
+> **Timestamp**: 2026-12-02T09:16:36.361Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T03:25:12.544Z  
+> **Harvest Timestamp**: 2026-12-02T09:16:36.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `t8y2/dbx`
-- **Description**: 25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
+- **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 31866 stars
+- **Stars / Engagement**: 32181 stars
 
 ---
 
@@ -2050,11 +2050,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15900** (2026-11-29): **[Bug] 同步有问题**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  无  ### 问题描述 / Problem description  另一台机器 删除连接后 上传同步文件到webdv 另一台机器 同步后，连接还存在，路径也变了  <img width="390" height="198" alt="image" src="https://github.com/user-attachments/assets/df647ca1-a409-4912-9c54-bd47d806db2a" />  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: macOS 26.3 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: dameng/dm, highgo, mysql, nacos, plugin, postgres, redis, vastbase AI 供应商: Custom, OpenAI  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #16151** (2026-12-02): **[Bug] sqlite通过jdbc连接后无法正常显示数据库**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQLITE 3.0  ### 问题描述 / Problem description  ### 1.复现步骤 使用jdbc连接sqlcipher加密的数据库 [library.db.zip](https://github.com/user-attachments/files/28457482/library.db.zip) 密码是：my-password jdbcUrl参考：jdbc:sqlite:C:/Users/xxx/Downloads/library.db/library.db ### 2.期望结果 双击打开左侧的数据库连接，正常应该可以看到表名 ### 3.实际结果 无法正常看到数据库: ### 4.附上截图和错误 <img width="1619" height="338" alt="image" src="https://github.com/user-attachments/assets/385797f4-81aa-4123-91dd-3e32ae39ba9d" />  <img width="1723" height="297" alt="image" src="https://github.com/user-attachments/assets/d89dd497-67d4-40d0-80e5-89109eab1196" />  ### 支持信息 / Support information  DBX 版本 / Version：现存所有版本 运行环境 / Runtime:Desktop 操作系统 / OS: windows 11 操作系统 / ARchitecture: x86_64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  相关联Issue：#592
 
-- **Issue #15893** (2026-11-28): **[Bug] 执行相同查询DBX超时无法查出数据，ssms只需要10秒**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL Server2012  ### 问题描述 / Problem description  1.复现步骤：ssms中创建查询，复制联表查询sql执行，10秒后完成查询，5万条数据。使用DBX连接数据，新建查询，复制联表查询sql执行，查询超时设置的3分钟，直到查询提示超时都未完成查询。在DBX中在查询sql前加上SET ARITHABORT ON;一起执行查询，5秒后完成查询，5万条数据。数据库连接参数添加SET ARITHABORT ON后查询超时都无法完成。 2.期望结果：在数据库参数调加SET ARITHABORT ON，不用每次在查询前输入。  <img width="1080" height="999" alt="添加SET ARITHABORT ON查询" src="https://github.com/user-attachments/assets/5ec67dbc-45bf-4bb0-af8d-fbbe6f2a7442" /> <img width="1361" height="845" alt="SSMS查询" src="https://github.com/user-attachments/assets/7fb75d39-92c5-4d72-993a-e8cb3fcfe8d6" /> <img width="1092" height="928" alt="查询超时" src="https://github.com/user-attachments/assets/9536cfe3-16cd-4a57-b967-f180ced38681" />  <img width="920" height="709" alt="image" src="https://github.com/user-attachments/assets/bbb71f63-ebbc-4625-bef2-520d9514410c" />  ### 支持信息 / Support information  DBX版本：v0.6.75 运行环境：Desktop 操作系统：windows 10专业版 系统架构：X64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
+- **Issue #16065** (2026-12-01): **[Compatibility] DB2 克隆表生成的建表语句语法不兼容**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：Fin。  ### 数据库类型和版本 DB2  ### AI 摘要 DB2 克隆表失败，报 SQLCODE=-104 SQLSTATE=42601，生成的 CREATE TABLE ... AS (SELECT ...) WITH DATA 语法不兼容 DB2，DBX 版本 0.6.76。  ### 原始描述 DB2 克隆表失败，报 SQLCODE=-104 SQLSTATE=42601，生成的建表语句格式不兼容 DB2 的 CREATE TABLE ... AS (SELECT ...) WITH DATA 语法，DBX 版本 0.6.76
+  **Post-Mortem & Fix Analysis**:
+  > /claim  用当前 main 的实际 SQL 生成器复现了 Db2 克隆结构时的语句问题：它输出的是通用的 `AS SELECT ... WHERE 1=0`。IBM 的 Db2 语法需要 `AS (SELECT ...) WITH NO DATA` 才能只建立结构。我会修正这个分支，用临时表名验证生成 SQL 和标识符转义。 
+  > ✅ @ThugKd 已认领 #16065，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2071,265 +2074,504 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41bbba93` (2026-11-29)
-**Commit Message**: fix(deps): sync DuckDB driver lockfile with dbx-core hmac dependency
+### Incident Patch 1: `2a0f8ada` (2026-12-02)
+**Commit Message**: Revert "chore(plugin-cli): release 0.1.11"
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The npm publish of 0.1.11 failed: the registry answered 404 to every
+platform package, which is how npm reports an expired or unauthorized
+token, so no 0.1.11 exists on npm. The root pnpm lockfile resolves the
+platform packages from the registry and can only be refreshed after the
+publish, which left main with package.json at 0.1.11 and the lockfile at
+0.1.10, breaking every frozen-lockfile install.
 
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +2/-1)
+This restores 0.1.10 and keeps the toolchain changes; the version bump is
+re-applied together with the next release attempt.
+
+This reverts commit 8926799e30293960b1f75219359f8d11732f0e9e.
+
+**File**: `.github/workflows/plugin-release-reusable.yml` (modified, +2/-2)
 ```diff
-@@ -1296,6 +1296,7 @@ dependencies = [
-  "flate2",
-  "fs2",
-  "futures",
-+ "hmac 0.12.1",
-  "jsonwebtoken",
-  "log",
-  "minijinja",
-@@ -1596,8 +1597,8 @@ dependencies = [
-  "httpdate",
-  "nix",
-  "reqwest",
-- "serde",
-  "semver",
-+ "serde",
-  "tokio",
-  "uuid",
-  "windows-sys 0.61.2",
+@@ -42,12 +42,12 @@ on:
+         type: string
+       sdk-ref:
+         description: DBX tag or commit used only when installing the plugin CLI from source
+-        default: plugin-cli-v0.1.11
++        default: plugin-cli-v0.1.10
+         required: false
+         type: string
+       plugin-cli-version:
+         description: Published @dbx-app/plugin-cli version used to package the plugin
+-        default: "0.1.11"
++        default: "0.1.10"
+         required: false
+         type: string
+       install-plugin-cli:
 ```
 
----
-
-### Incident Patch 2: `a9c49736` (2026-11-30)
-**Commit Message**: fix(sidebar): match connection names containing dots
-
-Allow dotted connection names to remain visible during qualified sidebar searches.
-
-**File**: `apps/desktop/src/components/sidebar/ConnectionTree.vue` (modified, +17/-14)
+**File**: `packages/plugin-cli-darwin-arm64/package.json` (modified, +1/-1)
 ```diff
-@@ -751,7 +751,7 @@ async function loadGlobalTableSearchIndexes(shouldCancel: () => boolean, onProgr
-   return results.flat();
- }
- 
--function filterGloballyIndexedTables(nodes: TreeNode[]): TreeNode[] {
-+function filterGloballyIndexedTables(nodes: TreeNode[], literalConnectionMatches: TreeNode[] = []): TreeNode[] {
-   if (!deferredSearchQuery.value) return nodes;
-   const qualified = qualifiedGlobalSearch.value;
-   const matcher = createSidebarLabelMatcher(qualified?.name ?? deferredSearchQuery.value, { regexMode: regexMode.value, matchMode: searchMatchMode.value });
-@@ -762,9 +762,8 @@ function filterGloballyIndexedTables(nodes: TreeNode[]): TreeNode[] {
-       entries: scope.entries.filter((entry) => (!qualified || qualifiedTableQueryMatchesScope(qualified, { database: scope.database, schema: entry.schema ?? scope.schema, catalog: scope.catalog })) && (!!matcher(entry.name) || (includeComment && !!matcher(entry.comment || "")))),
-     }))
-     .filter((scope) => scope.entries.length > 0);
--  // A qualified query must surface only the matched schema, so do not merge the
--  // rest of the live tree back in the way an unqualified label search would.
--  return mergeSidebarRegexIndexScopes(nodes, matchingScopes, store.resolveSidebarSearchDetailTable, { scopesOnly: !!qualified });
-+  // Keep the matched namespace and connections that match the literal query.
-+  return mergeSidebarRegexIndexScopes(nodes, matchingScopes, store.resolveSidebarSearchDetailTable, { scopesOnly: !!qualified, literalConnectionMatches });
- }
- 
- watch([deferredSearchQuery, regexMode, searchMatchMode, () => store.sidebarTableSearchIndexInvalidation.revision, () => [...store.connectedIds].join("\0")], store.clearSidebarSearchDetailTables, { flush: "sync" });
-@@ -858,6 +857,7 @@ watch(
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-darwin-arm64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for darwin arm64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-darwin-x64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-darwin-x64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for darwin x64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-linux-arm64-gnu/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-linux-arm64-gnu",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for linux arm64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-linux-x64-gnu/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-linux-x64-gnu",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for linux x64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-win32-arm64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-win32-arm64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for win32 arm64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-win32-x64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-win32-x64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for win32 x64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli/package.json` (modified, +7/-7)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Create and package DBX plugins without compiling the DBX plugin CLI",
+   "keywords": [
+     "cli",
+@@ -34,12 +34,12 @@
+     "prepublishOnly": "npm run build && npm test"
    },
- );
- 
-+const connectionSearchNodeTypes = new Set<TreeNodeType>(["connection"]);
- const filteredNodes = computed(() => {
-   let nodes = displayedTreeNodes.value;
-   if (showConnectedConnectionsOnly.value) {
-@@ -866,19 +866,22 @@ const filteredNodes = computed(() => {
- 
-   if (!isTreeSearchFiltering.value) nodes = filterConnectionIndexes(nodes, indexSearchConnectionIds.value, connectionIndexSearchQueries.value);
-   nodes = filterLocallySearchedTables(nodes, { enabled: settingsStore.editorSettings.sidebarTableSearchLocal, queries: store.sidebarTableSearchQueries, indexedResults: localTableSearchResults.value });
--  nodes = filterGloballyIndexedTables(nodes);
--  nodes = mergeSidebarRemoteSearchResults(nodes, remoteSearchResults.value);
--  if (settingsStore.editorSettings.sidebarObjectDisplay === "simple" && settingsStore.editorSettings.sidebarSimpleHideIndexes) nodes = hideSimpleSidebarIndexes(nodes);
--
--  // A qualified `schema.table` query is resolved entirely by the index scopes
--  // above; feeding the dotted text to the label filter would prune those results.
--  const q = qualifiedGlobalSearch.value ? "" : deferredSearchQuery.value;
--  nodes = filterSidebarTree(nodes, q, searchCollapsedIds.value, searchableNodeTypes.value, {
-+  const qualified = qualifiedGlobalSearch.value;
-+  const treeSearchOptions = {
-     regexMode: regexMode.value,
-     matchMode: searchMatchMode.value,
-     searchExpandedIds: searchExpandedIds.value,
--    resolveLabel: (node) => (node.type === "nacos-access-control" ? t("nacos.accessControlSidebarLabel") : node.label),
--  });
-+    resolveLabel: (node: TreeNode) => (node.type === "nacos-access-control" ? t("nacos.accessControlSidebarLabel") : node.label),
-+  };
-+  // Dotted text can also be a literal part of a connection name, such as an IP address.
-+  const literalConnectionMatches = qualified && (!searchableNodeTypes.value || searchableNodeTypes.value.has("connection")) ? filterSidebarTree(nodes, deferredSearchQuery.value, searchCollapsedIds.value, connectionSearchNodeTypes, treeSearchOptions) : [];
-+  nodes = filterGloballyIndexedTables(nodes, literalConnectionMatches);
-+  nodes = mergeSidebarRemoteSearchResults(nodes, remoteSearchResults.value);
-+  if (settingsStore.editorSettings.sidebarObjectDisplay === "simple" && settingsStore.editorSettings.sidebarSimpleHideIndexes) nodes = hideSimpleSidebarIndexes(nodes);
-+
-+  // Qualified matches have already been filtered by name and namespace.
-+  const q = qualified ? "" : deferredSearchQuery.value;
-+  nodes = filterSidebarTree(nodes, q, searchCollapsedIds.value, searchableNodeTypes.value, treeSearchOptions);
-   if (q && !regexMode.value) {
-     nodes = filterSidebarSearchRootsByConnectionState(nodes, store.connectedIds);
-   }
-```
-
-**File**: `apps/desktop/src/lib/sidebar/sidebarSearchTree.ts` (modified, +4/-5)
-```diff
-@@ -334,7 +334,7 @@ function mergeRegexTreeNodes(liveNodes: readonly TreeNode[], indexedNodes: reado
-  * database, schema, and table-group ancestors are synthesized from manifest
-  * scope metadata. Duplicate table identities prefer the narrowest scope.
-  */
--export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], scopes: readonly SidebarRegexIndexScope[], resolveTable: (node: TreeNode) => TreeNode = (node) => node, options?: { scopesOnly?: boolean }): TreeNode[] {
-+export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], scopes: readonly SidebarRegexIndexScope[], resolveTable: (node: TreeNode) => TreeNode = (node) => node, options?: { scopesOnly?: boolean; literalConnectionMatches?: readonly TreeNode[] }): TreeNode[] {
-   const selected = new Map<string, { rank: number; scope: SidebarRegexIndexScope; entry: TableInfo }>();
-   const rankFor = (scope: SidebarRegexIndexScope) => (scope.nodeType.startsWith("group-") ? 3 : scope.nodeType === "schema" ? 2 : 1);
-   for (const scope of scopes) {
-@@ -399,7 +399,7 @@ export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], sco
-     }
-   }
- 
--  let merged = options?.scopesOnly ? [] : [...liveNodes];
-+  let merged = options?.scopesOnly ? [...(options.literalConnectionMatches ?? [])] : [...liveNodes];
-   // Same-id nodes can live in different branches (database "a:b" vs schema
-   // "b" under database "a"), so every merge target is matched by id plus its
-   // composite database context, never by the bare id.
-@@ -420,9 +420,8 @@ export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], sco
-   for (const { node, identity } of anchoredParents) {
-     const result = mergeRoot(merged, node, identity);
-     if (result.found) merged = result.nodes;
--    // A qualified query starts from an empty tree, so a scope whose parent is
--    // not in the live tree (legacy/local-mode indexes record no path) would
--    // otherwise disappear entirely; surface it at the root instead.
-+    // The scoped projection can omit a parent, including for indexes without
-+    // a recorded path. Keep its matched scope visible at the root.
-     else if (options?.scopesOnly) merged = mergeRegexTreeNodes(merged, [node]);
-   }
-   return merged;
+   "optionalDependencies": {
+-    "@dbx-app/plugin-cli-darwin-arm64": "0.1.11",
+-    "@dbx-app/plugin-cli-darwin-x64": "0.1.11",
+-    "@dbx-app/plugin-cli-linux-arm64-gnu": "0.1.11",
+-    "@dbx-app/plugin-cli-linux-x64-gnu": "0.1.11",
+-    "@dbx-app/plugin-cli-win32-arm64": "0.1.11",
+-    "@dbx-app/plugin-cli-win32-x64": "0.1.11"
++    "@dbx-app/plugin-cli-darwin-arm64": "0.1.10",
++    "@dbx-app/plugin-cli-darwin-x64": "0.1.10",
++    "@dbx-app/plugin-cli-linux-arm64-gnu": "0.1.10",
++    "@dbx-app/plugin-cli-linux-x64-gnu": "0.1.10",
++    "@dbx-app/plugin-cli-win32-arm64": "0.1.10",
++    "@dbx-app/plugin-cli-win32-x64": "0.1.10"
+   },
+   "engines": {
+     "node": ">=18.18.0"
 ```
 
 ---
 
-### Incident Patch 3: `c4850fa2` (2026-11-29)
-**Commit Message**: fix(mcp): align tool schemas with runtime behavior
+### Incident Patch 2: `4a697fc9` (2026-12-02)
+**Commit Message**: fix(jdbc): allow queries on drivers that reject setQueryTimeout
 
-**File**: `crates/dbx-mcp/src/server.rs` (modified, +183/-28)
+**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +17/-17)
 ```diff
-@@ -146,10 +146,13 @@ pub struct NacosListConfigsRequest {
- pub struct NacosConfigKeyRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
--    #[schemars(description = "Configuration dataId")]
-+    #[schemars(description = "Configuration dataId that identifies the Nacos configuration.")]
-     pub data_id: String,
--    #[schemars(description = "Configuration group, e.g. DEFAULT_GROUP")]
-+    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
-     pub group: String,
+@@ -2546,9 +2546,7 @@ private static JsonNode getExplainInfo(
+ 
+             try {
+                 try (Statement stmt = conn.createStatement()) {
+-                    if (timeoutSecs >= 0) {
+-                        try { stmt.setQueryTimeout(timeoutSecs); } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {}
+-                    }
++                    applyQueryTimeout(stmt, timeoutSecs);
+                     boolean hasResultSet = stmt.execute(trimStatementSql(sql));
+                     if (hasResultSet) {
+                         try (ResultSet rs = stmt.getResultSet()) {
+@@ -2638,14 +2636,14 @@ private static String getOracleExplainInfo(Connection connection, String sql, in
+             try (PreparedStatement explain = connection.prepareStatement(
+                 "EXPLAIN PLAN SET STATEMENT_ID = '" + statementId + "' FOR " + statementSql
+             )) {
+-                applyExplainTimeout(explain, timeoutSecs);
++                applyQueryTimeout(explain, timeoutSecs);
+                 nullBindExplainParameters(explain, statementSql);
+                 explain.execute();
+             }
+             try (PreparedStatement read = connection.prepareStatement(
+                 "SELECT PLAN_TABLE_OUTPUT FROM TABLE(DBMS_XPLAN.DISPLAY('" + displayTable + "', ?, 'TYPICAL +PREDICATE'))"
+             )) {
+-                applyExplainTimeout(read, timeoutSecs);
++                applyQueryTimeout(read, timeoutSecs);
+                 read.setString(1, statementId);
+                 try (ResultSet rows = read.executeQuery()) {
+                     while (rows.next()) {
+@@ -2659,7 +2657,7 @@ private static String getOracleExplainInfo(Connection connection, String sql, in
+             try (PreparedStatement cleanup = connection.prepareStatement(
+                 "DELETE FROM " + displayTable + " WHERE STATEMENT_ID = ?"
+             )) {
+-                applyExplainTimeout(cleanup, timeoutSecs);
++                applyQueryTimeout(cleanup, timeoutSecs);
+                 cleanup.setString(1, statementId);
+                 cleanup.executeUpdate();
+             } catch (SQLException ignored) {}
+@@ -2890,11 +2888,18 @@ private static int skipBlockCommentSql(String sql, int index) {
+         return end < 0 ? sql.length() - 1 : end + 1;
+     }
+ 
+-    private static void applyExplainTimeout(Statement statement, int timeoutSecs) throws SQLException {
+-        if (timeoutSecs >= 0) {
+-            try {
+-                statement.setQueryTimeout(timeoutSecs);
+-            } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {}
++    private static void applyQueryTimeout(Statement statement, int timeoutSecs) throws SQLException {
++        if (timeoutSecs < 0) return;
++        try {
++            statement.setQueryTimeout(timeoutSecs);
++        } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
++        } catch (SQLException error) {
++            // Some drivers report an optional JDBC feature through a plain SQLException.
++            String state = error.getSQLState();
++            if (state != null && state.startsWith("0A")) return;
++            String message = error.getMessage();
++            if (message != null && message.toLowerCase(Locale.ROOT).contains("unsupported feature - setquerytimeout()")) return;
++            throw error;
+         }
+     }
+ 
+@@ -2915,12 +2920,7 @@ private static void applyStatementOptions(
+             } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
+             }
+         }
+-        if (timeoutSecs >= 0) {
+-            try {
+-                statement.setQueryTimeout(timeoutSecs);
+-            } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
+-            }
+-        }
++        applyQueryTimeout(statement, timeoutSecs);
+     }
+ 
+     private static String trimStatementSql(String sql) {
+```
+
+**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +26/-0)
+```diff
+@@ -2349,6 +2349,32 @@ void irisStatementOptionsSkipDriverMaxRowsRewrite() throws Exception {
+         assertEquals(true, calls.contains("setQueryTimeout"));
+     }
+ 
++    @Test
++    void queryOptionsTolerateUnsupportedTimeoutButPropagateOtherSqlErrors() throws Exception {
++        Method options = DbxJdbcPlugin.class.getDeclaredMethod("applyStatementOptions", Statement.class,
++            int.class, int.class, int.class, DbxJdbcPlugin.JdbcDriverQuirks.class);
++        options.setAccessible(true);
++        var quirks = DbxJdbcPlugin.driverQuirks(MAPPER.createObjectNode());
++        for (int seconds : List.of(0, 30)) {
++            options.invoke(null, timeoutRejectingStatement(new SQLException("Unsupported feature - setQueryTimeout()")),
++                0, 0, seconds, quirks);
++        }
++        options.invoke(null, timeoutRejectingStatement(new SQLException("Optional feature", "0A000")),
++            0, 0, 30, quirks);
++        SQLException disconnected = new SQLException("Connection closed", "08003");
++        InvocationTargetException failure = assertThrows(InvocationTargetException.class,
++            () -> options.invoke(null, timeoutRejectingStatement(disconnected), 0, 0, 30, quirks));
++        assertEquals(disconnected, failure.getCause());
++    }
++
++    private static Statement timeoutRejectingStatement(SQLException error) {
++        return (Statement) Proxy.newProxyInstance(DbxJdbcPluginTest.class.getClassLoader(),
++            new Class<?>[] { Statement.class }, (proxy, method, args) -> {
++                if ("setQueryTimeout".equals(method.getName())) throw error;
++                return defaultValue(method.getReturnType());
++            });
++    }
++
+     @Test
+     void defaultStatementOptionsSkipDriverMaxRowsRewrite() throws Exception {
+         Method method = DbxJdbcPlugin.class.getDeclaredMethod(
+```
+
+---
+
+### Incident Patch 3: `67bce601` (2026-12-02)
+**Commit Message**: feat(plugin-cli): warn about native dialogs, record build provenance, scaffold store metadata
+
+Packaging now:
+- warns when a packaged script calls alert(), confirm() or prompt(),
+  which the host sandbox turns into silent no-ops;
+- records the git revision of the project and whether the working tree
+  has uncommitted or untracked changes in .artifact.json.
+
+New projects get three more files:
+- .gitattributes keeps line endings at LF so builds on any runner match
+  the committed bytes;
+- .gitignore excludes release-candidates.json, which the release
+  workflow uploads and which goes stale when committed;
+- .dbx-store.json holds the listing text DBX Store shows, so registering
+  a repository produces a complete candidate.
+
+**File**: `plugins/sdk/cli/src/lib.rs` (modified, +431/-5)
+```diff
+@@ -267,6 +267,8 @@ impl Drop for CleanupDirectory {
  }
  
-@@ -167,8 +170,13 @@ pub struct NacosConfigHistoryRequest {
- pub struct NacosPublishConfigRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-+    #[schemars(description = "Configuration dataId to publish.")]
-     pub data_id: String,
-+    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
-     pub group: String,
-     #[schemars(description = "Full configuration content")]
-     pub content: String,
-@@ -182,59 +190,116 @@ pub struct NacosPublishConfigRequest {
- pub struct NacosSearchConfigsRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
--    pub operation_id: String,
-+    #[schemars(
-+        description = "Optional client-chosen ID for progress and cancellation; DBX generates one when omitted. Example: probe-1."
-+    )]
-+    pub operation_id: Option<String>,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-     #[serde(default)]
-+    #[schemars(
-+        description = "Search scope: currentNamespace (default) searches one namespace; allNamespaces searches every namespace allowed by MCP policy."
-+    )]
-     pub scope: Option<String>,
-+    #[schemars(description = "Required text to find in Nacos configuration content.")]
-     pub query: String,
-+    #[schemars(description = "Optional exact Nacos configuration group filter.")]
-     pub group: Option<String>,
-+    #[schemars(
-+        description = "Optional dataId substring filter; matches configurations whose dataId contains this text."
-+    )]
-     pub data_id: Option<String>,
-+    #[schemars(description = "Maximum number of matching configurations to return; omit to use the server limit.")]
-     pub max_results: Option<usize>,
+ const SHARED_TEMPLATES: &[TemplateFile] = &[
++    TemplateFile { path: ".gitattributes", content: include_str!("../templates/common/gitattributes") },
++    TemplateFile { path: ".dbx-store.json", content: include_str!("../templates/common/dbx-store.json") },
+     TemplateFile { path: ".gitignore", content: include_str!("../templates/common/gitignore") },
+     TemplateFile { path: "assets/plugin.svg", content: include_str!("../templates/common/assets/plugin.svg") },
+ ];
+@@ -955,7 +957,17 @@ pub fn package_project(options: &PackageOptions) -> Result<(PathBuf, PathBuf), S
+     let package_path = output_directory.join(&package_name);
+     let metadata_path = output_directory.join(package_name.replace(".dbxp", ".artifact.json"));
+     let artifact_url = options.artifact_url.clone().unwrap_or(package_name);
+-    let packager_arguments = vec![
++    for warning in native_dialog_warnings(stage.path()) {
++        println!("{} {warning}", styled_stdout("Warning:", ANSI_WARNING));
++    }
++    let source = source_revision(&project);
++    if source.as_ref().is_some_and(|source| source.dirty) {
++        println!(
++            "{} the git working tree has uncommitted or untracked changes; the artifact metadata records source.dirty=true",
++            styled_stdout("Warning:", ANSI_WARNING)
++        );
++    }
++    let mut packager_arguments = vec![
+         stage.path().to_string_lossy().into_owned(),
+         package_path.to_string_lossy().into_owned(),
+         "--artifact-metadata".to_string(),
+@@ -965,6 +977,12 @@ pub fn package_project(options: &PackageOptions) -> Result<(PathBuf, PathBuf), S
+         "--artifact-url".to_string(),
+         artifact_url,
+     ];
++    if let Some(source) = &source {
++        packager_arguments.extend(["--source-revision".to_string(), source.commit.clone()]);
++        if source.dirty {
++            packager_arguments.push("--source-dirty".to_string());
++        }
++    }
+     println!("{} {}", styled_stdout("Packaging:", ANSI_PROMPT), package_path.display());
+     dbx_plugin_packager::run_cli_silent(packager_arguments)?;
+     println!("{} Built {}", styled_stdout("Success:", ANSI_SUCCESS), package_path.display());
+@@ -1246,6 +1264,273 @@ fn copy_path(source: &Path, destination: &Path) -> Result<(), String> {
+     Ok(())
  }
  
- #[derive(Debug, Deserialize, schemars::JsonSchema)]
- pub struct NacosRollbackConfigRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-+    #[schemars(description = "Configuration dataId whose selected history entry should be restored.")]
-     pub data_id: String,
-+    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
-     pub group: String,
-+    #[schemars(description = "History entry ID returned by the Nacos configuration history listing.")]
-     pub history_id: String,
-+    #[schemars(
-+        description = "Optional numeric Nacos history identifier (nid); use the value returned by the history listing when available."
-+    )]
-     pub nid: Option<i64>,
- }
++const NATIVE_DIALOG_WARNING: &str = "DBX renders plugin UIs in a sandboxed iframe where alert(), confirm() and prompt() never show a dialog; use an in-page dialog instead";
++/// Files larger than this are skipped by the native dialog scan.
++const MAX_SCANNED_FILE_BYTES: u64 = 64 * 1024 * 1024;
++
++struct SourceRevision {
++    commit: String,
++    dirty: bool,
++}
++
++/// Git provenance of the packaged sources. Projects that are not inside a git
++/// working tree (exports, other version control systems) record none.
++fn source_revision(project: &Path) -> Option<SourceRevision> {
++    let git =
++        |arguments: &[&str]| Command::new("git").current_dir(project).args(arguments).stdin(Stdio::null()).output();
++    let head = git(&["rev-parse", "--verify", "HEAD"]).ok()?;
++    if !head.status.success() {
++        return None;
++    }
++    let commit = String::from_utf8(head.stdout).ok()?;
++    let commit = commit.trim().to_ascii_lowercase();
++    let hexdigest = commit.len() == 40 || commit.len() == 64;
++    if !hexdigest || !commit.bytes().all(|byte| byte.is_ascii_hexdigit()) {
++        return None;
++    }
++    let status = git(&["status", "--porcelain"]).ok()?;
++    let dirty = status.status.success() && status.stdout.iter().any(|byte| !byte.is_ascii_whitespace());
++    Some(SourceRevision { commit, dirty })
++}
++
++/// Human-readable warnings for native dialog calls in the staged UI. The host
++/// sandbox has no `allow-modals`, so these calls silently do nothing there.
++fn native_dialog_warnings(stage: &Path) -> Vec<String> {
++    let mut files = Vec::new();
++    collect_script_files(stage, &mut files);
++    let mut warnings = Vec::new();
++    for file in files {
++        let Ok(metadata) = fs::metadata(&file) else { continue };
++        if metadata.len() > MAX_SCANNED_FILE_BYTES {
++            continue;
++        }
++        let Ok(content) = fs::read_to_string(&file) else { continue };
++        let html = matches!(file.extension().and_then(OsStr::to_str), Some("html" | "htm"));
++        let calls = find_native_dialog_calls(&blank_non_code(&content, html));
++        if calls.is_empty() {
++            continue;
++        }
++        let relative = file.strip_prefix(stage).unwrap_or(&file).to_string_lossy().replace('\\', "/");
++        let shown = calls
++            .iter()
++            .take(5)
++            .map(|call| format!("{}() on line {}", call.name, call.line))
++            .collect::<Vec<_>>()
++            .join(", ");
++        let remaining = calls.len().saturating_sub(5);
++        let suffix = if remaining > 0 { format!(" and {remaining} more") } else { String::new() };
++        warnings.push(format!("{relati
+```
+
+**File**: `plugins/sdk/cli/templates/common/README.md` (modified, +5/-1)
+```diff
+@@ -22,14 +22,18 @@ Build an installable candidate:
+ dbx-plugin package .
+ ```
  
- #[derive(Debug, Deserialize, schemars::JsonSchema)]
--pub struct NacosServicesRequest {
-+pub struct NacosListServicesRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-+    #[schemars(description = "Optional exact service group filter.")]
-     pub group_name: Option<String>,
--    #[schemars(description = "Service name filter")]
-+    #[schemars(description = "Optional service name filter.")]
-     pub service_name: Option<String>,
-+    #[schemars(description = "Page number, starting at 1.")]
-     pub page_no: Option<u32>,
-+    #[schemars(description = "Page size, clamped to the supported range.")]
-     pub page_size: Option<u32>,
- }
+-The command builds the native backend for the current host, stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned target-specific `.dbxp` candidate plus matching `.artifact.json` into `dist/`.
++The command builds the native backend for the current host, stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned target-specific `.dbxp` candidate plus matching `.artifact.json` into `dist/`. The metadata records the git revision the package was built from and whether the working tree had uncommitted changes.
++
++DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
  
-+#[derive(Debug, Deserialize, schemars::JsonSchema)]
-+pub struct NacosGetServiceRequest {
-+    #[serde(flatten)]
-+    pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-+    pub namespace: Option<String>,
-+    #[schemars(description = "Optional 
+ ## Release
+ 
+ 1. Publish a GitHub Release. The generated workflow builds unsigned candidates for every target.
+ 2. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR. Otherwise, open one candidate PR against **`t8y2/dbx-store:main`** with the release and `release-candidates.json` URL; a submission Issue is not required.
+ 3. After review, DBX Store signs approved candidates with the official repository key and updates the same PR with the installable assets and signed metadata.
+ 
++`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
++
+ Source code and unsigned candidates stay in this repository. DBX users install the DBX Store-signed assets exposed by the official catalog.
+ 
+ Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
+```
+
+**File**: `plugins/sdk/cli/templates/common/dbx-store.json` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++{
++  "name": "{{PLUGIN_NAME_JSON}}",
++  "description": "{{DESCRIPTION_JSON}}",
++  "icon": "assets/plugin.svg",
++  "license": "Apache-2.0",
++  "releaseNotes": "Initial release.",
++  "localizations": {
++    "zh-CN": {
++      "name": "{{PLUGIN_NAME_JSON}}",
++      "description": "{{DESCRIPTION_JSON}}"
++    }
++  }
++}
+```
+
+**File**: `plugins/sdk/cli/templates/common/gitattributes` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++# Keep line endings identical on every platform so the bytes packaged on a
++# Windows or macOS CI runner match the committed files.
++* text=auto eol=lf
++*.bat text eol=crlf
++*.cmd text eol=crlf
++*.dbxp binary
++*.png binary
++*.jpg binary
++*.ico binary
+```
+
+**File**: `plugins/sdk/cli/templates/common/gitignore` (modified, +3/-0)
+```diff
+@@ -3,3 +3,6 @@
+ .dbx-repository-signing-key.env
+ .DS_Store
+ *.log
++# The release workflow uploads this file with the candidates; a committed copy
++# goes stale and ends up submitting the wrong pins.
++/release-candidates.json
+```
+
+**File**: `plugins/sdk/cli/templates/frontend/README.md` (modified, +5/-1)
+```diff
+@@ -22,14 +22,18 @@ Then package the plugin:
+ dbx-plugin package .
+ ```
+ 
+-The command stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned universal `.dbxp` candidate plus matching `.artifact.json` into `dist/`.
++The command stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned universal `.dbxp` candidate plus matching `.artifact.json` into `dist/`. The metadata records the git revision the package was built from and whether the working tree had uncommitted changes.
++
++DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
+ 
+ ## Release
+ 
+ 1. Publish a GitHub Release. The generated workflow builds an unsigned universal candidate.
+ 2. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR. Otherwise, open one candidate PR against **`t8y2/dbx-store:main`** with the release and `release-candidates.json` URL; a submission Issue is not required.
+ 3. After review, DBX Store signs the approved candidate with the official repository key and updates the same PR with the installable asset and signed metadata.
+ 
++`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
++
+ Source code and the unsigned candidate stay in this repository. DBX users install the DBX Store-signed asset exposed by the official catalog.
+ 
+ Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
+```
+
+**File**: `plugins/sdk/cli/templates/svelte/README.md` (modified, +7/-1)
+```diff
+@@ -21,6 +21,12 @@ The UI is compiled from `src/` into `ui/`. The generated `window.dbxPlugin` brid
+ 
+ Build an unsigned universal candidate with `npm run build && dbx-plugin package .`.
+ 
++DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
++
+ ## Release
+ 
+-Publish the unsigned candidate for review. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR; otherwise, submit one candidate PR to `t8y2/dbx-store:main` with the release and artifact metadata. A submission Issue is not required. DBX Store signs approved official releases and updates the same PR with the installable package. Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
++Publish the unsigned candidate for review. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR; otherwise, submit one candidate PR to `t8y2/dbx-store:main` with the release and artifact metadata. A submission Issue is not required. DBX Store signs approved official releases and updates the same PR with the installable package.
++
++`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
++
++Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15949** (2026-11-29): perf(mongodb): reuse timezone validation across result-grid cells (@thailoc-dev)
-- **PR #15947** (2026-11-29): fix(schema-diff): keep a NULL column default unquoted on MySQL-family sources (#15829) (@xiaou61)
-- **PR #15946** (2026-11-29): fix(sync): propagate deletions on full-category sync and preserve sid… (@Acd-kk)
-- **PR #15910** (2026-11-29): fix(mcp): align tool schemas with runtime behavior (@eryajf)
-- **PR #15904** (2026-11-29): Avoid ambient system proxies for Nacos connections (@ThugKd)
-- **PR #15903** (2026-11-30): Plot selected columns as points in a line chart (@ThugKd)
+- **PR #16106** (2026-12-02): feat(oceanbase): execute procedures from the package member list (@zipg)
+- **PR #16088** (2026-12-01): fix(postgres): show NaN and Infinity floats instead of NULL (@divya0795)
+- **PR #16081** (2026-12-01): Scope qualified Oracle sidebar searches before loading metadata (@ThugKd)
+- **PR #16079** (2026-12-01): Match Markdown exports to the transposed view (@ThugKd)
+- **PR #16078** (2026-12-01): Reveal invisible characters in column names (@ThugKd)
+- **PR #16077** (2026-12-01): Fix MySQL multi-table UPDATE diagnostics (@ThugKd)
 
 ---
 
@@ -2349,32 +2591,33 @@ Allow dotted connection names to remain visible during qualified sidebar searche
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): sync DuckDB driver lockfile with dbx-core hmac dependency
+## X. Revert "chore(plugin-cli): release 0.1.11"
 
 **RULE**:
-When implementing operations in `agents/drivers/duckdb/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/plugin-release-reusable.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41bbba93`: deps): sync DuckDB driver lockfile with dbx-core hmac dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a0f8ada`: Revert "chore(plugin-cli): release 0.1.11". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/plugin-release-reusable.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "hmac 0.12.1",
- "serde",
+        default: plugin-cli-v0.1.10
+        default: "0.1.10"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "serde",
+        default: plugin-cli-v0.1.11
+        default: "0.1.11"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41bbba93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a0f8ada` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

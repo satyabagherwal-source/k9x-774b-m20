@@ -15345,3 +15345,6 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `cf416366` | Multi-dimensional audit evidence | 2026-12-02T08:57:12.369Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `511131a1` | Multi-dimensional audit evidence | 2026-12-02T08:57:16.485Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `f5432d27` | Multi-dimensional audit evidence | 2026-12-02T08:57:19.310Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-02T09:16:22.607Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `f141c169` | Multi-dimensional audit evidence | 2026-12-02T09:16:29.811Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `bd4ee21c` | Multi-dimensional audit evidence | 2026-12-02T09:16:37.720Z |

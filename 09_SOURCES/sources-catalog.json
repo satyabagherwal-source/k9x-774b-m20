@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
-    "lastHarvestedAt": "2026-11-30T23:54:15.049Z",
+    "contentHash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
+    "lastHarvestedAt": "2026-12-02T09:16:22.607Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "e546a047",
+    "sourceVersion": "bd4ee21c",
     "license": "Apache-2.0",
-    "contentHash": "a2e5ecf37e7b75b6950ffcf28e7b8d7d3358f784daaa976f55414c09fbd7b433",
-    "lastHarvestedAt": "2026-12-01T13:23:41.271Z",
+    "contentHash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
+    "lastHarvestedAt": "2026-12-02T09:16:37.720Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "07b016e7",
+    "sourceVersion": "f141c169",
     "license": "GPL-3.0",
-    "contentHash": "4ad8d6312046b1f01aa1b3d6abaf76ce2125ded468d72f6ba07065f5b6234c05",
-    "lastHarvestedAt": "2026-12-01T00:05:49.326Z",
+    "contentHash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
+    "lastHarvestedAt": "2026-12-02T09:16:29.811Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {

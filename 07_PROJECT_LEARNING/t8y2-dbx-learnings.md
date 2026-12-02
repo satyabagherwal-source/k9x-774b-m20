@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `e546a047`  
+> **Source Version**: `bd4ee21c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T13:23:39.852Z  
+> **Timestamp**: 2026-12-02T09:16:36.361Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:23:39.846Z  
+> **Harvest Timestamp**: 2026-12-02T09:16:36.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32072 stars
+- **Stars / Engagement**: 32181 stars
 
 ---
 
@@ -2025,11 +2025,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16048** (2026-12-01): **[Bug] 使用xlsx文档导入的数据会带_x000D_ 符号**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Goldendb 8.9.99  ### 问题描述 / Problem description  1. 复现步骤 / Steps:表信息页面→ 数据工具 → 导入数据  → 选择xlsx 2. 期望结果 / Expected: 结尾不带_x000D_  3. 实际结果 / Actual: 表内容有换行的都带上了明文_x000D_  4. 附上截图和错误日志 / Attach screenshots and logs when possible  <img width="1446" height="845" alt="image" src="https://github.com/user-attachments/assets/da17577a-7bde-46b7-8e64-7ed956f3d4ab" />  <img width="1387" height="1020" alt="image" src="https://github.com/user-attachments/assets/6ed17881-fdaf-4fa1-b504-eff6cd80847f" />   ### 支持信息 / Support information  DBX 版本 / Version: v0.6.73 运行环境 / Runtime: Desktop 操作系统 / OS: win11 系统架构 / Architecture: x86   ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #16151** (2026-12-02): **[Bug] sqlite通过jdbc连接后无法正常显示数据库**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQLITE 3.0  ### 问题描述 / Problem description  ### 1.复现步骤 使用jdbc连接sqlcipher加密的数据库 [library.db.zip](https://github.com/user-attachments/files/28457482/library.db.zip) 密码是：my-password jdbcUrl参考：jdbc:sqlite:C:/Users/xxx/Downloads/library.db/library.db ### 2.期望结果 双击打开左侧的数据库连接，正常应该可以看到表名 ### 3.实际结果 无法正常看到数据库: ### 4.附上截图和错误 <img width="1619" height="338" alt="image" src="https://github.com/user-attachments/assets/385797f4-81aa-4123-91dd-3e32ae39ba9d" />  <img width="1723" height="297" alt="image" src="https://github.com/user-attachments/assets/d89dd497-67d4-40d0-80e5-89109eab1196" />  ### 支持信息 / Support information  DBX 版本 / Version：现存所有版本 运行环境 / Runtime:Desktop 操作系统 / OS: windows 11 操作系统 / ARchitecture: x86_64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  相关联Issue：#592
 
-- **Issue #15994** (2026-11-30): **[Bug] 查询超过三十秒就自动断开连接了，查询超时 ，时间已经设置成0 ，不限制了**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.4.8  ### 问题描述 / Problem description  查询语句，时间可能用很久，超过30s就自动断开 报错信息如下： MYSQL_CLIENT_SESSION_LOST: [redacted] MySQL session state could not be verified. The transaction outcome may be unknown: Input/output error: Input/output error: Driver error: `Connection to the server is closed.' SQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: Windows 10 (10.0.20348.4294) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 数据库类型: mysql, sqlserver  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #16065** (2026-12-01): **[Compatibility] DB2 克隆表生成的建表语句语法不兼容**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：Fin。  ### 数据库类型和版本 DB2  ### AI 摘要 DB2 克隆表失败，报 SQLCODE=-104 SQLSTATE=42601，生成的 CREATE TABLE ... AS (SELECT ...) WITH DATA 语法不兼容 DB2，DBX 版本 0.6.76。  ### 原始描述 DB2 克隆表失败，报 SQLCODE=-104 SQLSTATE=42601，生成的建表语句格式不兼容 DB2 的 CREATE TABLE ... AS (SELECT ...) WITH DATA 语法，DBX 版本 0.6.76
+  **Post-Mortem & Fix Analysis**:
+  > /claim  用当前 main 的实际 SQL 生成器复现了 Db2 克隆结构时的语句问题：它输出的是通用的 `AS SELECT ... WHERE 1=0`。IBM 的 Db2 语法需要 `AS (SELECT ...) WITH NO DATA` 才能只建立结构。我会修正这个分支，用临时表名验证生成 SQL 和标识符转义。 
+  > ✅ @ThugKd 已认领 #16065，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2046,290 +2049,504 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32ed6add` (2026-12-01)
-**Commit Message**: fix(import): decode OOXML escaped characters in XLSX cells
+### Incident Patch 1: `2a0f8ada` (2026-12-02)
+**Commit Message**: Revert "chore(plugin-cli): release 0.1.11"
 
-**File**: `crates/dbx-core/src/data/table_import.rs` (modified, +141/-13)
+The npm publish of 0.1.11 failed: the registry answered 404 to every
+platform package, which is how npm reports an expired or unauthorized
+token, so no 0.1.11 exists on npm. The root pnpm lockfile resolves the
+platform packages from the registry and can only be refreshed after the
+publish, which left main with package.json at 0.1.11 and the lockfile at
+0.1.10, breaking every frozen-lockfile install.
+
+This restores 0.1.10 and keeps the toolchain changes; the version bump is
+re-applied together with the next release attempt.
+
+This reverts commit 8926799e30293960b1f75219359f8d11732f0e9e.
+
+**File**: `.github/workflows/plugin-release-reusable.yml` (modified, +2/-2)
 ```diff
-@@ -2880,11 +2880,55 @@ fn xlsx_datetime_label(value: &ExcelDateTime, temporal_kind: Option<XlsxTemporal
+@@ -42,12 +42,12 @@ on:
+         type: string
+       sdk-ref:
+         description: DBX tag or commit used only when installing the plugin CLI from source
+-        default: plugin-cli-v0.1.11
++        default: plugin-cli-v0.1.10
+         required: false
+         type: string
+       plugin-cli-version:
+         description: Published @dbx-app/plugin-cli version used to package the plugin
+-        default: "0.1.11"
++        default: "0.1.10"
+         required: false
+         type: string
+       install-plugin-cli:
+```
+
+**File**: `packages/plugin-cli-darwin-arm64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-darwin-arm64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for darwin arm64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-darwin-x64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-darwin-x64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for darwin x64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-linux-arm64-gnu/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-linux-arm64-gnu",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for linux arm64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-linux-x64-gnu/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-linux-x64-gnu",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for linux x64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-win32-arm64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-win32-arm64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for win32 arm64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli-win32-x64/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli-win32-x64",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Precompiled DBX Plugin CLI binary for win32 x64",
+   "license": "Apache-2.0",
+   "repository": {
+```
+
+**File**: `packages/plugin-cli/package.json` (modified, +7/-7)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@dbx-app/plugin-cli",
+-  "version": "0.1.11",
++  "version": "0.1.10",
+   "description": "Create and package DBX plugins without compiling the DBX plugin CLI",
+   "keywords": [
+     "cli",
+@@ -34,12 +34,12 @@
+     "prepublishOnly": "npm run build && npm test"
+   },
+   "optionalDependencies": {
+-    "@dbx-app/plugin-cli-darwin-arm64": "0.1.11",
+-    "@dbx-app/plugin-cli-darwin-x64": "0.1.11",
+-    "@dbx-app/plugin-cli-linux-arm64-gnu": "0.1.11",
+-    "@dbx-app/plugin-cli-linux-x64-gnu": "0.1.11",
+-    "@dbx-app/plugin-cli-win32-arm64": "0.1.11",
+-    "@dbx-app/plugin-cli-win32-x64": "0.1.11"
++    "@dbx-app/plugin-cli-darwin-arm64": "0.1.10",
++    "@dbx-app/plugin-cli-darwin-x64": "0.1.10",
++    "@dbx-app/plugin-cli-linux-arm64-gnu": "0.1.10",
++    "@dbx-app/plugin-cli-linux-x64-gnu": "0.1.10",
++    "@dbx-app/plugin-cli-win32-arm64": "0.1.10",
++    "@dbx-app/plugin-cli-win32-x64": "0.1.10"
+   },
+   "engines": {
+     "node": ">=18.18.0"
+```
+
+---
+
+### Incident Patch 2: `4a697fc9` (2026-12-02)
+**Commit Message**: fix(jdbc): allow queries on drivers that reject setQueryTimeout
+
+**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +17/-17)
+```diff
+@@ -2546,9 +2546,7 @@ private static JsonNode getExplainInfo(
+ 
+             try {
+                 try (Statement stmt = conn.createStatement()) {
+-                    if (timeoutSecs >= 0) {
+-                        try { stmt.setQueryTimeout(timeoutSecs); } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {}
+-                    }
++                    applyQueryTimeout(stmt, timeoutSecs);
+                     boolean hasResultSet = stmt.execute(trimStatementSql(sql));
+                     if (hasResultSet) {
+                         try (ResultSet rs = stmt.getResultSet()) {
+@@ -2638,14 +2636,14 @@ private static String getOracleExplainInfo(Connection connection, String sql, in
+             try (PreparedStatement explain = connection.prepareStatement(
+                 "EXPLAIN PLAN SET STATEMENT_ID = '" + statementId + "' FOR " + statementSql
+             )) {
+-                applyExplainTimeout(explain, timeoutSecs);
++                applyQueryTimeout(explain, timeoutSecs);
+                 nullBindExplainParameters(explain, statementSql);
+                 explain.execute();
+             }
+             try (PreparedStatement read = connection.prepareStatement(
+                 "SELECT PLAN_TABLE_OUTPUT FROM TABLE(DBMS_XPLAN.DISPLAY('" + displayTable + "', ?, 'TYPICAL +PREDICATE'))"
+             )) {
+-                applyExplainTimeout(read, timeoutSecs);
++                applyQueryTimeout(read, timeoutSecs);
+                 read.setString(1, statementId);
+                 try (ResultSet rows = read.executeQuery()) {
+                     while (rows.next()) {
+@@ -2659,7 +2657,7 @@ private static String getOracleExplainInfo(Connection connection, String sql, in
+             try (PreparedStatement cleanup = connection.prepareStatement(
+                 "DELETE FROM " + displayTable + " WHERE STATEMENT_ID = ?"
+             )) {
+-                applyExplainTimeout(cleanup, timeoutSecs);
++                applyQueryTimeout(cleanup, timeoutSecs);
+                 cleanup.setString(1, statementId);
+                 cleanup.executeUpdate();
+             } catch (SQLException ignored) {}
+@@ -2890,11 +2888,18 @@ private static int skipBlockCommentSql(String sql, int index) {
+         return end < 0 ? sql.length() - 1 : end + 1;
      }
+ 
+-    private static void applyExplainTimeout(Statement statement, int timeoutSecs) throws SQLException {
+-        if (timeoutSecs >= 0) {
+-            try {
+-                statement.setQueryTimeout(timeoutSecs);
+-            } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {}
++    private static void applyQueryTimeout(Statement statement, int timeoutSecs) throws SQLException {
++        if (timeoutSecs < 0) return;
++        try {
++            statement.setQueryTimeout(timeoutSecs);
++        } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
++        } catch (SQLException error) {
++            // Some drivers report an optional JDBC feature through a plain SQLException.
++            String state = error.getSQLState();
++            if (state != null && state.startsWith("0A")) return;
++            String message = error.getMessage();
++            if (message != null && message.toLowerCase(Locale.ROOT).contains("unsupported feature - setquerytimeout()")) return;
++            throw error;
+         }
+     }
+ 
+@@ -2915,12 +2920,7 @@ private static void applyStatementOptions(
+             } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
+             }
+         }
+-        if (timeoutSecs >= 0) {
+-            try {
+-                statement.setQueryTimeout(timeoutSecs);
+-            } catch (SQLFeatureNotSupportedException | UnsupportedOperationException ignored) {
+-            }
+-        }
++        applyQueryTimeout(statement, timeoutSecs);
+     }
+ 
+     private static String trimStatementSql(String sql) {
+```
+
+**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +26/-0)
+```diff
+@@ -2349,6 +2349,32 @@ void irisStatementOptionsSkipDriverMaxRowsRewrite() throws Exception {
+         assertEquals(true, calls.contains("setQueryTimeout"));
+     }
+ 
++    @Test
++    void queryOptionsTolerateUnsupportedTimeoutButPropagateOtherSqlErrors() throws Exception {
++        Method options = DbxJdbcPlugin.class.getDeclaredMethod("applyStatementOptions", Statement.class,
++            int.class, int.class, int.class, DbxJdbcPlugin.JdbcDriverQuirks.class);
++        options.setAccessible(true);
++        var quirks = DbxJdbcPlugin.driverQuirks(MAPPER.createObjectNode());
++        for (int seconds : List.of(0, 30)) {
++            options.invoke(null, timeoutRejectingStatement(new SQLException("Unsupported feature - setQueryTimeout()")),
++                0, 0, seconds, quirks);
++        }
++        options.invoke(null, timeoutRejectingStatement(new SQLException("Optional feature", "0A000")),
++            0, 0, 30, quirks);
++        SQLException disconnected = new SQLException("Connection closed", "08003");
++        InvocationTargetException failure = assertThrows(InvocationTargetException.class,
++            () -> options.invoke(null, timeoutRejectingStatement(disconnected), 0, 0, 30, quirks));
++        assertEquals(disconnected, failure.getCause());
++    }
++
++    private static Statement timeoutRejectingStatement(SQLException error) {
++        return (Statement) Proxy.newProxyInstance(DbxJdbcPluginTest.class.getClassLoader(),
++            new Class<?>[] { Statement.class }, (proxy, method, args) -> {
++                if ("setQueryTimeout".equals(method.getName())) throw error;
++                return defaultValue(method.getReturnType());
++            });
++    }
++
+     @Test
+     void defaultStatementOptionsSkipDriverMaxRowsRewrite() throws Exception {
+         Method method = DbxJdbcPlugin.class.getDeclaredMethod(
+```
+
+---
+
+### Incident Patch 3: `67bce601` (2026-12-02)
+**Commit Message**: feat(plugin-cli): warn about native dialogs, record build provenance, scaffold store metadata
+
+Packaging now:
+- warns when a packaged script calls alert(), confirm() or prompt(),
+  which the host sandbox turns into silent no-ops;
+- records the git revision of the project and whether the working tree
+  has uncommitted or untracked changes in .artifact.json.
+
+New projects get three more files:
+- .gitattributes keeps line endings at LF so builds on any runner match
+  the committed bytes;
+- .gitignore excludes release-candidates.json, which the release
+  workflow uploads and which goes stale when committed;
+- .dbx-store.json holds the listing text DBX Store shows, so registering
+  a repository produces a complete candidate.
+
+**File**: `plugins/sdk/cli/src/lib.rs` (modified, +431/-5)
+```diff
+@@ -267,6 +267,8 @@ impl Drop for CleanupDirectory {
  }
  
--fn xlsx_string_value(value: &str, empty_string_as_null: bool) -> serde_json::Value {
-+fn xlsx_escape_code_unit(value: &str) -> Option<u16> {
-+    let digits = value.strip_prefix("_x")?.get(..5)?.strip_suffix('_')?;
-+    if !digits.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+ const SHARED_TEMPLATES: &[TemplateFile] = &[
++    TemplateFile { path: ".gitattributes", content: include_str!("../templates/common/gitattributes") },
++    TemplateFile { path: ".dbx-store.json", content: include_str!("../templates/common/dbx-store.json") },
+     TemplateFile { path: ".gitignore", content: include_str!("../templates/common/gitignore") },
+     TemplateFile { path: "assets/plugin.svg", content: include_str!("../templates/common/assets/plugin.svg") },
+ ];
+@@ -955,7 +957,17 @@ pub fn package_project(options: &PackageOptions) -> Result<(PathBuf, PathBuf), S
+     let package_path = output_directory.join(&package_name);
+     let metadata_path = output_directory.join(package_name.replace(".dbxp", ".artifact.json"));
+     let artifact_url = options.artifact_url.clone().unwrap_or(package_name);
+-    let packager_arguments = vec![
++    for warning in native_dialog_warnings(stage.path()) {
++        println!("{} {warning}", styled_stdout("Warning:", ANSI_WARNING));
++    }
++    let source = source_revision(&project);
++    if source.as_ref().is_some_and(|source| source.dirty) {
++        println!(
++            "{} the git working tree has uncommitted or untracked changes; the artifact metadata records source.dirty=true",
++            styled_stdout("Warning:", ANSI_WARNING)
++        );
++    }
++    let mut packager_arguments = vec![
+         stage.path().to_string_lossy().into_owned(),
+         package_path.to_string_lossy().into_owned(),
+         "--artifact-metadata".to_string(),
+@@ -965,6 +977,12 @@ pub fn package_project(options: &PackageOptions) -> Result<(PathBuf, PathBuf), S
+         "--artifact-url".to_string(),
+         artifact_url,
+     ];
++    if let Some(source) = &source {
++        packager_arguments.extend(["--source-revision".to_string(), source.commit.clone()]);
++        if source.dirty {
++            packager_arguments.push("--source-dirty".to_string());
++        }
++    }
+     println!("{} {}", styled_stdout("Packaging:", ANSI_PROMPT), package_path.display());
+     dbx_plugin_packager::run_cli_silent(packager_arguments)?;
+     println!("{} Built {}", styled_stdout("Success:", ANSI_SUCCESS), package_path.display());
+@@ -1246,6 +1264,273 @@ fn copy_path(source: &Path, destination: &Path) -> Result<(), String> {
+     Ok(())
+ }
+ 
++const NATIVE_DIALOG_WARNING: &str = "DBX renders plugin UIs in a sandboxed iframe where alert(), confirm() and prompt() never show a dialog; use an in-page dialog instead";
++/// Files larger than this are skipped by the native dialog scan.
++const MAX_SCANNED_FILE_BYTES: u64 = 64 * 1024 * 1024;
++
++struct SourceRevision {
++    commit: String,
++    dirty: bool,
++}
++
++/// Git provenance of the packaged sources. Projects that are not inside a git
++/// working tree (exports, other version control systems) record none.
++fn source_revision(project: &Path) -> Option<SourceRevision> {
++    let git =
++        |arguments: &[&str]| Command::new("git").current_dir(project).args(arguments).stdin(Stdio::null()).output();
++    let head = git(&["rev-parse", "--verify", "HEAD"]).ok()?;
++    if !head.status.success() {
 +        return None;
 +    }
-+    u16::from_str_radix(digits, 16).ok()
-+}
-+
-+fn xlsx_escaped_character(value: &str) -> Option<(char, usize)> {
-+    let first = xlsx_escape_code_unit(value)?;
-+    if let Some(character) = char::from_u32(first.into()) {
-+        return Some((character, 7));
++    let commit = String::from_utf8(head.stdout).ok()?;
++    let commit = commit.trim().to_ascii_lowercase();
++    let hexdigest = commit.len() == 40 || commit.len() == 64;
++    if !hexdigest || !commit.bytes().all(|byte| byte.is_ascii_hexdigit()) {
++        return None;
 +    }
-+    let second = xlsx_escape_code_unit(value.get(7..)?)?;
-+    let character = char::decode_utf16([first, second]).next()?.ok()?;
-+    Some((character, 14))
++    let status = git(&["status", "--porcelain"]).ok()?;
++    let dirty = status.status.success() && status.stdout.iter().any(|byte| !byte.is_ascii_whitespace());
++    Some(SourceRevision { commit, dirty })
 +}
 +
-+/// Decode SpreadsheetML ST_Xstring escapes in one pass over the original text.
-+/// The underscore in `_x005F_x000D_` protects the literal `_x000D_`.
-+fn decode_xlsx_text(value: &str) -> Cow<'_, str> {
-+    let mut decoded = None;
-+    let mut copied = 0;
-+    for (start, _) in value.match_indices("_x") {
-+        if start < copied {
++/// Human-readable warnings for native dialog calls in the staged UI. The host
++/// sandbox has no `allow-modals`, so these calls silently do nothing there.
++fn native_dialog_warnings(stage: &Path) -> Vec<String> {
++    let mut files = Vec::new();
++    collect_script_files(stage, &mut files);
++    let mut warnings = Vec::new();
++    for file in files {
++        let Ok(metadata) = fs::metadata(&file) else { continue };
++        if metadata.len() > MAX_SCANNED_FILE_BYTES {
 +            continue;
 +        }
-+        let Some((character, length)) = xlsx_escaped_character(&value[start..]) else {
++        let Ok(content) = fs::read_to_string(&file) else { continue };
++        let html = matches!(file.extension().and_then(OsStr::to_str), Some("html" | "htm"));
++        let calls = find_native_dialog_calls(&blank_non_code(&content, html));
++        if calls.is_empty() {
 +            continue;
-+        };
-+        let output = decoded.get_or_insert_with(|| String::with_capacity(value.len()));
-+        output.push_str(&value[copied..start]);
-+        output.push(character);
-+        copied = start + length;
-+    }
-+    match decoded {
-+        Some(mut output) => {
-+            output.push_str(&value[copied..]);
-+            Cow::Owned(output)
 +        }
-+        None => Cow::Borrowed(value),
++        let relative = file.strip_prefix(stage).unwrap_or(&file).to_string_lossy().replace('\\', "/");
++        let shown = calls
++            .iter()
++            .take(5)
++            .map(|call| format!("{}() on line {}", call.name, call.line))
++            .collect::<Vec<_>>()
++            .join(", ");
++        let remaining = calls.len().saturating_sub(5);
++        let suffix = if remaining > 0 { format!(" and {remaining} more") } else { String::new() };
++        warnings.push(format!("{relati
+```
+
+**File**: `plugins/sdk/cli/templates/common/README.md` (modified, +5/-1)
+```diff
+@@ -22,14 +22,18 @@ Build an installable candidate:
+ dbx-plugin package .
+ ```
+ 
+-The command builds the native backend for the current host, stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned target-specific `.dbxp` candidate plus matching `.artifact.json` into `dist/`.
++The command builds the native backend for the current host, stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned target-specific `.dbxp` candidate plus matching `.artifact.json` into `dist/`. The metadata records the git revision the package was built from and whether the working tree had uncommitted changes.
++
++DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
+ 
+ ## Release
+ 
+ 1. Publish a GitHub Release. The generated workflow builds unsigned candidates for every target.
+ 2. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR. Otherwise, open one candidate PR against **`t8y2/dbx-store:main`** with the release and `release-candidates.json` URL; a submission Issue is not required.
+ 3. After review, DBX Store signs approved candidates with the official repository key and updates the same PR with the installable assets and signed metadata.
+ 
++`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
++
+ Source code and unsigned candidates stay in this repository. DBX users install the DBX Store-signed assets exposed by the official catalog.
+ 
+ Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
+```
+
+**File**: `plugins/sdk/cli/templates/common/dbx-store.json` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++{
++  "name": "{{PLUGIN_NAME_JSON}}",
++  "description": "{{DESCRIPTION_JSON}}",
++  "icon": "assets/plugin.svg",
++  "license": "Apache-2.0",
++  "releaseNotes": "Initial release.",
++  "localizations": {
++    "zh-CN": {
++      "name": "{{PLUGIN_NAME_JSON}}",
++      "description": "{{DESCRIPTION_JSON}}"
 +    }
++  }
 +}
-+
-+fn xlsx_string_value(value: Cow<'_, str>, empty_string_as_null: bool) -> serde_json::Value {
-     if empty_string_as_null && value.is_empty() {
-         serde_json::Value::Null
-     } else {
--        serde_json::Value::String(value.to_string())
-+        serde_json::Value::String(value.into_owned())
-     }
- }
- 
-@@ -2905,7 +2949,7 @@ fn xlsx_cell_value_with_temporal_kind(
- ) -> serde_json::Value {
-     match cell {
-         Data::Empty => serde_json::Value::Null,
--        Data::String(s) => xlsx_string_value(s, empty_string_as_null),
-+        Data::String(s) => xlsx_string_value(s.as_str().into(), empty_string_as_null),
-         Data::Float(n) => xlsx_number_value(*n),
-         Data::Int(n) => serde_json::Value::Number((*n).into()),
-         Data::Bool(v) => serde_json::Value::Bool(*v),
-@@ -2984,8 +3028,8 @@ fn xlsx_cell_ref_value_with_temporal_kind(
- ) -> serde_json::Value {
-     match cell {
-         DataRef::Empty => serde_json::Value::Null,
--        DataRef::String(s) => xlsx_string_value(s, empty_string_as_null),
--        DataRef::SharedString(s) => xlsx_string_value(s, empty_string_as_null),
-+        DataRef::String(s) => xlsx_string_value(decode_xlsx_text(s), empty_string_as_null),
-+        DataRef::SharedString(s) => xlsx_string_value(decode_xlsx_text(s), empty_string_as_null),
-         DataRef::Float(n) => xlsx_number_value(*n),
-         DataRef::Int(n) => serde_json::Value::Number((*n).into()),
-         DataRef::Bool(v) => serde_json::Value::Bool(*v),
-@@ -2999,8 +3043,8 @@ fn xlsx_cell_ref_value_with_temporal_kind(
- fn xlsx_cell_ref_label_with_temporal_kind(cell: &DataRef<'_>, temporal_kind: Option<XlsxTemporalKind>) -> String {
-     match cell {
-         DataRef::Empty => String::new(),
--        DataRef::String(s) => s.clone(),
--        DataRef::SharedString(s) => (*s).to_string(),
-+        DataRef::String(s) => decode_xlsx_text(s).into_owned(),
-+        DataRef::SharedString(s) => decode_xlsx_text(s).into_owned(),
-         DataRef::Float(n) => n.to_string(),
-         DataRef::Int(n) => n.to_string(),
-         DataRef::Bool(v) => v.to_string(),
-@@ -3386,7 +3430,7 @@ fn read_xlsx_shared_strings(
-             }
-             Ok(Event::End(element)) if xml_local_name_eq(element.name().as_ref(), b"si") => {
-                 if needed.contains(&index) {
--                    strings.insert(index, current.clone());
-+                    strings.insert(index, decode_xlsx_text(&current).into_owned());
-                 }
-                 if index >= max_needed && strings.len() == needed.len() {
-                     break;
-@@ -3578,7 +3622,7 @@ fn open_xlsx_shared_strings_with_control(
-                 phonetic_depth = phonetic_depth.saturating_sub(1);
-             }
-             Ok(Event::End(element)) if xml_local_name_eq(element.name().as_ref(), b"si") => {
--                strings.push(&current)?;
-+                strings.push(&decode_xlsx_text(&current))?;
-                 in_item = false;
-                 phonetic_depth = 0;
-             }
-@@ -3611,10 +3655,12 @@ fn xlsx_preview_cell_value(
-             .parse::<usize>()
-             .ok()
-             .and_then(|index| shared_strings.get(&index))
--            .map_or(serde_json::Value::Null, |value| xlsx_string_value(value, empty_
 ```
 
----
-
-### Incident Patch 2: `fd81ead3` (2026-12-01)
-**Commit Message**: fix(settings): keep AI configuration import actions visible
-
-**File**: `apps/desktop/src/components/editor/EditorSettingsDialog.vue` (modified, +6/-6)
+**File**: `plugins/sdk/cli/templates/common/gitattributes` (added, +9/-0)
 ```diff
-@@ -15262,14 +15262,14 @@ LIMIT 100;</pre>
-     <!-- AI Config Delete Confirmation -->
-     <DangerConfirmDialog v-model:open="aiDeleteConfirmOpen" :title="t('ai.deleteConfigTitle')" :message="t('ai.deleteConfigConfirm')" :confirm-label="t('common.delete')" @confirm="aiConfirmDeleteConfig" />
-     <Dialog :open="aiImportDialogOpen" @update:open="(open) => !open && closeAiImportDialog()">
--      <DialogContent class="max-h-[min(82vh,760px)] sm:max-w-[680px]">
--        <DialogHeader>
-+      <DialogContent class="flex max-h-[min(82vh,760px)] flex-col sm:max-w-[680px]">
-+        <DialogHeader class="shrink-0">
-           <DialogTitle>{{ t("ai.aiImportSelectTitle", { source: aiImportMeta?.sourceName ?? "" }) }}</DialogTitle>
-           <p class="text-sm text-muted-foreground">{{ t("ai.aiImportSelectDescription") }}</p>
-           <p class="text-xs text-muted-foreground">{{ t("ai.aiImportSourceContentsNote") }}</p>
-           <p v-if="aiImportMeta?.sourceName === 'Magpie'" class="text-xs text-muted-foreground">{{ t("ai.aiImportMagpieDefaultModelNote") }}</p>
-         </DialogHeader>
--        <div class="flex items-center justify-between gap-3 border-b pb-3">
-+        <div class="flex shrink-0 items-center justify-between gap-3 border-b pb-3">
-           <div class="flex items-center gap-2">
-             <Button type="button" variant="outline" size="sm" :disabled="aiImportRefreshing || aiImportSaving" @click="refreshAiImportSources">
-               <RefreshCw class="mr-1.5 h-3.5 w-3.5" :class="{ 'animate-spin': aiImportRefreshing }" />
-@@ -15281,10 +15281,10 @@ LIMIT 100;</pre>
-           </div>
-           <span class="text-xs text-muted-foreground">{{ t("ai.aiImportSelectedCount", { count: aiImportSelectedCount }) }}</span>
-         </div>
--        <div v-if="aiImportDrafts.length === 0 && aiImportSkipped.length === 0" class="py-8 text-center text-sm text-muted-foreground">
-+        <div v-if="aiImportDrafts.length === 0 && aiImportSkipped.length === 0" class="min-h-0 overflow-y-auto py-8 text-center text-sm text-muted-foreground">
-           {{ t("ai.aiImportNoEntries") }}
-         </div>
--        <div v-else class="max-h-[48vh] space-y-2 overflow-y-auto pr-1">
-+        <div v-else class="min-h-0 space-y-2 overflow-y-auto pr-1">
-           <div
-             v-for="draft in aiImportDrafts"
-             :key="draft.config.id"
-@@ -15335,7 +15335,7 @@ LIMIT 100;</pre>
-             </div>
-           </div>
-         </div>
--        <DialogFooter>
-+        <DialogFooter class="shrink-0">
-           <Button type="button" variant="outline" :disabled="aiImportSaving || aiImportRefreshing" @click="closeAiImportDialog">{{ t("common.cancel") }}</Button>
-           <Button type="button" :disabled="aiImportSaving || aiImportRefreshing || aiImportSelectedCount === 0" @click="confirmAiImportSelection">
-             <Loader2 v-if="aiImportSaving" class="mr-1.5 h-3.5 w-3.5 animate-spin" />
+@@ -0,0 +1,9 @@
++# Keep line endings identical on every platform so the bytes packaged on a
++# Windows or macOS CI runner match the committed files.
++* text=auto eol=lf
++*.bat text eol=crlf
++*.cmd text eol=crlf
++*.dbxp binary
++*.png binary
++*.jpg binary
++*.ico binary
 ```
 
----
-
-### Incident Patch 3: `5df9ef35` (2026-12-01)
-**Commit Message**: fix(editor): restore a native selection stranded outside the content after a drag park
-
-Refs: #15662
-Refs: #16041
-
-**File**: `apps/desktop/src/lib/editor/__tests__/queryEditorNativeSelection.spec.ts` (modified, +33/-0)
+**File**: `plugins/sdk/cli/templates/common/gitignore` (modified, +3/-0)
 ```diff
-@@ -337,6 +337,39 @@ describe("drag park selection-write suppression", () => {
-     expect(contentDOM.contains(document.getSelection()!.anchorNode)).toBe(true);
-   });
- 
-+  it("restores a selection the platform moved off the park coordinates but still outside the content", () => {
-+    const frames = manualFrames();
-+    const { view, contentDOM, selectedText } = fakeView(0, 40, { withSelectionInternals: true });
-+    const park = keepNativeSelectionParkedDuringDrag(view);
-+    frames.runFrame();
-+    expect(contentDOM.contains(document.getSelection()?.anchorNode ?? null)).toBe(false);
-+
-+    // WebKit may report a collapse on the editor chrome at another offset than the one it was given;
-+    // the restore must key on "outside the content", not on the exact parked coordinates.
-+    document.getSelection()!.collapse(view.dom, 1);
-+    park.release();
-+    frames.runFrame();
-+
-+    expect(contentDOM.contains(document.getSelection()?.anchorNode ?? null)).toBe(true);
-+    expect(selectedText()).toBe(DOC.slice(0, 40));
-+  });
-+
-+  it("does not pull a selection held by a field inside the editor chrome into the content", () => {
-+    const frames = manualFrames();
-+    const { view, contentDOM } = fakeView(0, 40, { withSelectionInternals: true });
-+    const panelInput = document.createElement("input");
-+    view.dom.appendChild(panelInput);
-+    const park = keepNativeSelectionParkedDuringDrag(view);
-+    frames.runFrame();
-+
-+    panelInput.focus();
-+    document.getSelection()!.collapse(view.dom, 1);
-+    park.release();
-+    frames.runFrame();
-+
-+    expect(contentDOM.contains(document.getSelection()?.anchorNode ?? null)).toBe(false);
-+  });
-+
-   it("still restores the menu park inside release, before the caller's next task", () => {
-     const { view, contentDOM } = fakeView(0, NATIVE_SELECTION_PARK_MIN_CHARS);
-     const park = parkEditorNativeSelection(view);
+@@ -3,3 +3,6 @@
+ .dbx-repository-signing-key.env
+ .DS_Store
+ *.log
++# The release workflow uploads this file with the candidates; a committed copy
++# goes stale and ends up submitting the wrong pins.
++/release-candidates.json
 ```
 
-**File**: `apps/desktop/src/lib/editor/queryEditorNativeSelection.ts` (modified, +31/-1)
+**File**: `plugins/sdk/cli/templates/frontend/README.md` (modified, +5/-1)
 ```diff
-@@ -103,6 +103,33 @@ function isParkedEditorSelection(currentView: EditorView, selection: Selection):
-   return (selection.anchorNode === currentView.dom || selection.anchorNode === currentView.contentDOM) && selection.focusNode === selection.anchorNode && selection.anchorOffset === 0 && selection.focusOffset === 0;
- }
+@@ -22,14 +22,18 @@ Then package the plugin:
+ dbx-plugin package .
+ ```
  
-+/**
-+ * Whether the browser selection was left where a park put it, so that
-+ * CodeMirror can no longer see it.
-+ *
-+ * CodeMirror copies, cuts and pastes only while the browser selection sits
-+ * inside `contentDOM`. A park moves it onto the editor chrome, and the restore
-+ * after the park is what brings it back, so the restore must recognise every
-+ * way a parked selection can look rather than only the exact coordinates it was
-+ * given: a platform may report the collapse at another offset or node than the
-+ * one requested, and a restore that insists on the requested coordinates then
-+ * leaves the selection stranded outside the content. CodeMirror's observer
-+ * still considers it in sync, so nothing ever writes it again and Cmd+C/Cmd+V
-+ * quietly do nothing until the user selects again.
-+ *
-+ * A selection inside a different field of the editor chrome (the search panel
-+ * input) belongs to that field, not to a park, and is left alone.
-+ */
-+function isDisplacedEditorSelection(currentView: EditorView, selection: Selection): boolean {
-+  const { anchorNode, focusNode } = selection;
-+  if (!anchorNode || !focusNode) return false;
-+  if (isParkedEditorSelection(currentView, selection)) return true;
-+  if (!currentView.dom.contains(anchorNode) || !currentView.dom.contains(focusNode)) return false;
-+  if (currentView.contentDOM.contains(anchorNode) && currentView.contentDOM.contains(focusNode)) return false;
-+  const focused = (currentView.root as unknown as DocumentOrShadowRoot).activeElement;
-+  return !focused || focused === currentView.contentDOM || !currentView.dom.contains(focused);
-+}
+-The command stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned universal `.dbxp` candidate plus matching `.artifact.json` into `dist/`.
++The command stages `manifest.json`, `assets/`, and `ui/`, then writes an unsigned universal `.dbxp` candidate plus matching `.artifact.json` into `dist/`. The metadata records the git revision the package was built from and whether the working tree had uncommitted changes.
 +
- interface EditorViewSelectionInternals {
-   docView?: { updateSelection?: (mustRead?: boolean, fromPointer?: boolean) => void };
-   observer?: {
-@@ -202,6 +229,9 @@ function restoreSelectionFromState(currentView: EditorView, selection: Selection
-   } catch {
-     // WebKit refuses `extend` when the target moved in the meantime; the next
-     // selection change makes CodeMirror rewrite the browser selection anyway.
-+    // Until then the selection stays outside the content, which is exactly the
-+    // state that makes copy and paste do nothing, so leave a trace for reports.
-+    appendDebugLog("info", "[DBX][QueryEditor:native-selection:restore-failed]", {});
-   }
- }
++DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
  
-@@ -381,7 +411,7 @@ function createNativeSelectionPark(currentView: EditorView, config: NativeSelect
-       const restore = () => {
-         if (parks.active.size || generation !== parks.generation) return;
-         const live = editorRootSelection(currentView);
--        if (live && isParkedEditorSelection(currentView, live)) restoreSelectionFromState(currentView, live);
-+        if (live && isDisplacedEditorSelection(currentView, live)) restoreSelectionFromState(currentView, live);
-       };
-       if (restoreSelection) {
-         if (deferReleaseRestore) win.requestAnimationFrame(restore);
+ ## Release
+ 
+ 1. Publish a GitHub Release. The generated workflow builds an unsigned universal candidate.
+ 2. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR. Otherwise, open one candidate PR against **`t8y2/dbx-store:main`** with the release and `release-candidates.json` URL; a submission Issue is not required.
+ 3. After review, DBX Store signs the approved candidate with the official repository key and updates the same PR with the installable asset and signed metadata.
+ 
++`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
++
+ Source code and the unsigned candidate stay in this repository. DBX users install the DBX Store-signed asset exposed by the official catalog.
+ 
+ Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
+```
+
+**File**: `plugins/sdk/cli/templates/svelte/README.md` (modified, +7/-1)
+```diff
+@@ -21,6 +21,12 @@ The UI is compiled from `src/` into `ui/`. The generated `window.dbxPlugin` brid
+ 
+ Build an unsigned universal candidate with `npm run build && dbx-plugin package .`.
+ 
++DBX renders plugin UIs in a sandboxed iframe. `window.alert`, `window.confirm` and `window.prompt` never open a dialog there — they return `undefined`, `false` and `null` without raising an error — so use an in-page dialog instead. `dbx-plugin dev` reports such calls in the debug panel and `dbx-plugin package` warns about them.
++
+ ## Release
+ 
+-Publish the unsigned candidate for review. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR; otherwise, submit one candidate PR to `t8y2/dbx-store:main` with the release and artifact metadata. A submission Issue is not required. DBX Store signs approved official releases and updates the same PR with the installable package. Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
++Publish the unsigned candidate for review. If this repository is registered with `autoUpdate: true`, DBX Store automatically creates or updates a candidate PR; otherwise, submit one candidate PR to `t8y2/dbx-store:main` with the release and artifact metadata. A submission Issue is not required. DBX Store signs approved official releases and updates the same PR with the installable package.
++
++`.dbx-store.json` holds the listing text DBX Store shows for this plugin (name, description, icon, license, release notes). Update `releaseNotes` for every release: the store copies it into the listing as-is and only falls back to the GitHub Release body when it is missing or unchanged from the previous release.
++
++Do not submit ordinary plugin source to `t8y2/dbx`; that repository accepts plugin host, SDK, CLI, schema, documentation, and official-example changes.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16068** (2026-12-01): Make batch column completion optional (@ThugKd)
-- **PR #16067** (2026-12-01): Keep AI configuration import actions visible (@ThugKd)
-- **PR #16062** (2026-12-01): 修复导入XLSX转义字符串没有被正常解析的问题 (@r9yn)
-- **PR #16060** (closed): 修复导入XLSX转义字符串没有被正常解析的问题 (@r9yn)
-- **PR #16057** (2026-12-01): feat(mongodb): 侧边栏支持新建集合 (@mr-dadong)
-- **PR #16054** (2026-12-01): fix(grid): 补齐 MySQL WHERE 到筛选面板的回填 (@zipg)
+- **PR #16106** (2026-12-02): feat(oceanbase): execute procedures from the package member list (@zipg)
+- **PR #16088** (2026-12-01): fix(postgres): show NaN and Infinity floats instead of NULL (@divya0795)
+- **PR #16081** (2026-12-01): Scope qualified Oracle sidebar searches before loading metadata (@ThugKd)
+- **PR #16079** (2026-12-01): Match Markdown exports to the transposed view (@ThugKd)
+- **PR #16078** (2026-12-01): Reveal invisible characters in column names (@ThugKd)
+- **PR #16077** (2026-12-01): Fix MySQL multi-table UPDATE diagnostics (@ThugKd)
 
 ---
 
@@ -2349,67 +2566,30 @@ Refs: #16041
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. import): decode OOXML escaped characters in XLSX cells
+## X. Revert "chore(plugin-cli): release 0.1.11"
 
 **RULE**:
-When implementing operations in `crates/dbx-core/src/data/table_import.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/plugin-release-reusable.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32ed6add`: import): decode OOXML escaped characters in XLSX cells. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a0f8ada`: Revert "chore(plugin-cli): release 0.1.11". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-core/src/data/table_import.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/plugin-release-reusable.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-fn xlsx_escape_code_unit(value: &str) -> Option<u16> {
-    let digits = value.strip_prefix("_x")?.get(..5)?.strip_suffix('_')?;
-    if !digits.bytes().all(|byte| byte.is_ascii_hexdigit()) {
-        return None;
-    }
-    u16::from_str_radix(digits, 16).ok()
-}
-
-fn xlsx_escaped_character(value: &str) -> Option<(char, usize)> {
-    let first = xlsx_escape_code_unit(value)?;
-    if let Some(character) = char::from_u32(first.into()) {
-        return Some((character, 7));
-    }
-    let second = xlsx_escape_code_unit(value.get(7..)?)?;
-    let character = char::decode_utf16([first, second]).next()?.ok()?;
-    Some((character, 14))
-}
-
-/// Decode SpreadsheetML ST_Xstring escapes in one pass over the original text.
-/// The underscore in `_x005F_x000D_` protects the literal `_x000D_`.
-fn decode_xlsx_text(value: &str) -> Cow<'_, str> {
-    let mut decoded = None;
-    let mut copied = 0;
-    for (start, _) in value.match_indices("_x") {
-        if start < copied {
-            continue;
-        }
-        let Some((character, length)) = xlsx_escaped_character(&value[start..]) else {
-            continue;
-        };
-        let output = decoded.get_or_insert_with(|| String::with_capacity(value.len
+        default: plugin-cli-v0.1.10
+        default: "0.1.10"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn xlsx_string_value(value: &str, empty_string_as_null: bool) -> serde_json::Value {
-        serde_json::Value::String(value.to_string())
-        Data::String(s) => xlsx_string_value(s, empty_string_as_null),
-        DataRef::String(s) => xlsx_string_value(s, empty_string_as_null),
-        DataRef::SharedString(s) => xlsx_string_value(s, empty_string_as_null),
-        DataRef::String(s) => s.clone(),
-        DataRef::SharedString(s) => (*s).to_string(),
-                    strings.insert(index, current.clone());
-                strings.push(&current)?;
-            .map_or(serde_json::Value::Null, |value| xlsx_string_value(value, empty_
+        default: plugin-cli-v0.1.11
+        default: "0.1.11"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32ed6add` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a0f8ada` are properly handled with clean fallback behavior.

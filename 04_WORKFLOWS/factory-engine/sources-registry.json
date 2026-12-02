@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T08:57:22.928Z",
-    "lastVerified": "2026-12-02T08:57:22.928Z",
+    "lastChecked": "2026-12-02T09:16:41.201Z",
+    "lastVerified": "2026-12-02T09:16:41.201Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T08:10:35.728Z",
+    "lastChecked": "2026-12-02T09:16:34.375Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T08:10:35.728Z"
+    "lastVerified": "2026-12-02T09:16:34.375Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1266,14 +1266,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T13:23:39.846Z",
-    "lastVerified": "2026-12-01T13:23:39.846Z",
+    "lastChecked": "2026-12-02T09:16:36.355Z",
+    "lastVerified": "2026-12-02T09:16:36.355Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "a2e5ecf37e7b75b6950ffcf28e7b8d7d3358f784daaa976f55414c09fbd7b433",
+    "contentHash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1694,8 +1694,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T04:15:29.413Z",
-    "lastVerified": "2026-12-02T04:15:29.413Z",
+    "lastChecked": "2026-12-02T09:16:29.341Z",
+    "lastVerified": "2026-12-02T09:16:29.341Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1850,9 +1850,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-01T14:45:29.809Z",
+    "lastChecked": "2026-12-02T09:16:26.812Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-01T14:45:29.809Z"
+    "lastVerified": "2026-12-02T09:16:26.812Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
@@ -7652,6 +7652,47 @@
     "contentHash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
     "promotedRulesCount": 1,
     "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tokio-rs-tokio": {
+    "name": "tokio",
+    "officialUrl": "https://github.com/tokio-rs/tokio",
+    "lastChecked": "2026-12-02T09:16:19.367Z",
+    "revisionIdentifier": "bc38d827",
+    "lastVerified": "2026-12-02T09:16:19.367Z"
+  },
+  "hf-liquidai-lfm2.5-24b-a2b": {
+    "name": "LiquidAI/LFM2.5-24B-A2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T09:16:21.836Z",
+    "lastVerified": "2026-12-02T09:16:21.836Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "thaw-app-thaw": {
+    "name": "thaw-app/Thaw",
+    "officialUrl": "https://github.com/thaw-app/Thaw",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-02T09:16:28.477Z",
+    "lastVerified": "2026-12-02T09:16:28.477Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-thaw-app-thaw",
+    "contentHash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

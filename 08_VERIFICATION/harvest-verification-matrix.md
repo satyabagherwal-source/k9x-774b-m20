@@ -15312,3 +15312,6 @@
 | `CYCLE-20261202-6ZZG` | `2026-12-02T08:57:12.364Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11741` | Yes (`7cefc667...`) |
 | `CYCLE-20261202-735S` | `2026-12-02T08:57:16.480Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11742` | Yes (`22d90526...`) |
 | `CYCLE-20261202-75C9` | `2026-12-02T08:57:19.305Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11743` | Yes (`66411493...`) |
+| `CYCLE-20261202-VNII` | `2026-12-02T09:16:22.602Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`3621afcb...`) |
+| `CYCLE-20261202-VT2L` | `2026-12-02T09:16:29.805Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11744` | Yes (`9aa796cc...`) |
+| `CYCLE-20261202-VZ6C` | `2026-12-02T09:16:37.716Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11745` | Yes (`7d1dd489...`) |

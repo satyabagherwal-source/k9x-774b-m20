@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T08:57:27.178Z",
+  "last_updated": "2026-12-02T09:16:44.189Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28965,
+  "total_items": 28970,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214886,8 +214886,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "e546a047",
-      "content_hash": "a2e5ecf37e7b75b6950ffcf28e7b8d7d3358f784daaa976f55414c09fbd7b433",
+      "source_version": "bd4ee21c",
+      "content_hash": "7d1dd489bbc75868c2c68ea1f4d83d934e33d221e51660f9cad517502d6d6d10",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -214990,6 +214990,11 @@
           "number": 11577,
           "title": "decode OOXML escaped characters in XLSX cells",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11745,
+          "title": "Revert \"chore(plugin-cli): release 0.1.11\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214997,7 +215002,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:23:40.924Z",
+      "verified_at": "2026-12-02T09:16:37.439Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215039,10 +215044,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "e546a047",
-      "content_hash": "3bdf07b81be5c75517b55e87bf24cf0fcc6ec609c2c0aa6dc106630f24884c19",
+      "source_version": "bd4ee21c",
+      "content_hash": "6dcfc27cc580a6e4483cd0356eaa41be009b1cde0a9ee6a2ba00de1530315827",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:23:41.836Z"
+      "persisted_at": "2026-12-02T09:16:38.233Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215051,10 +215056,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "e546a047",
-      "content_hash": "3a012389fc2a2ee8f39d025f0e63b8cbed20e252e78eb106f7a6d6f7b5617c05",
+      "source_version": "bd4ee21c",
+      "content_hash": "61eab80d2665fb1f310488c2cfdb274e95531f8ca90e82be6283941742b8e027",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:23:42.080Z"
+      "persisted_at": "2026-12-02T09:16:38.459Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -246622,7 +246627,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "73d4cd802c833ab4cd0565ead757e5766a39bd4e297f8aa0db6fb2bcf4c50c11",
+      "content_hash": "3621afcb7ce759dce2cec6bdb143d315599ff1feabed587da6fe29a96acd3a63",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "promoted_rules": [],
@@ -246631,7 +246636,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:54:14.780Z",
+      "verified_at": "2026-12-02T09:16:22.293Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246648,9 +246653,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "cf3ac690c041617e8735eab08aac3b4397863a929a910949b3c456a9f9dfebe7",
+      "content_hash": "cc653f0bec1b75c168c39dd466d7ce78fb4ea4c206188619c9ec43ed4ddabbd9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:54:15.303Z"
+      "persisted_at": "2026-12-02T09:16:22.874Z"
     },
     "learn-github-falkordb-falkordb": {
       "learning_id": "learn-github-falkordb-falkordb",
@@ -246928,9 +246933,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "db5f42d630ff600c61bace3c6f0ecab78fd4f10331610e8bb2e4c93361999876",
+      "content_hash": "6b027abb70358702ce165362fef55c4921a5394acbd618280ecb1cce6fbc3589",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:54:32.673Z"
+      "persisted_at": "2026-12-02T09:16:41.695Z"
     },
     "candidate_directive-docs-add-compose-dsl-coroutine-and-thread-switching-guide": {
       "item_id": "candidate_directive-docs-add-compose-dsl-coroutine-and-thread-switching-guide",
@@ -250617,9 +250622,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "8681ef3e783f8cde9b43f7216f7c2496d1786b560d9c143bec8e153b37958172",
+      "content_hash": "bf14c3916c39830dd2edbd6a257fa28a4556a27fbd9313c8fc12dfbf43731472",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:25:21.544Z"
+      "persisted_at": "2026-12-02T09:16:43.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -250629,9 +250634,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "a16d8daa1bec8d4e364c59dadd9d09091c45f33f02f915e7da4de53acb7fedef",
+      "content_hash": "c21c2ffe417296202986a63a4a493cafacc75cdb7bcc5359f7162221a2300d65",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:25:21.840Z"
+      "persisted_at": "2026-12-02T09:16:44.189Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -252529,8 +252534,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "07b016e7",
-      "content_hash": "4ad8d6312046b1f01aa1b3d6abaf76ce2125ded468d72f6ba07065f5b6234c05",
+      "source_version": "f141c169",
+      "content_hash": "9aa796cc231d7c78287f5bdd29cae95931cb0842953065b75be7d96d87c0e26f",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -252568,6 +252573,11 @@
           "number": 11467,
           "title": "keep a locally built Thaw running after App Intents runs its Focus filter",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11744,
+          "title": "open a Sound panel and stop restarting Control Center",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252575,7 +252585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:05:48.950Z",
+      "verified_at": "2026-12-02T09:16:29.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252629,10 +252639,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "07b016e7",
-      "content_hash": "5c67bc417c9bac211b0f2d3da72eefe661dfad0fac495ad161ec81f96291e9a9",
+      "source_version": "f141c169",
+      "content_hash": "8a653ac858d99a2ee250a4f0110e0de77431bba6eb8395fc08a66e28eaaf2e66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:05:50.316Z"
+      "persisted_at": "2026-12-02T09:16:30.539Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -252835,9 +252845,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac08f0125a0725b3272fa004cd62bb32e4425e0156d3a597ae39d824b545ce33",
+      "content_hash": "5a5cfa73b9e6df46492ecb339f998f201bc7cfc38e78ead11a4e474210406602",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:06:04.871Z"
+      "persisted_at": "2026-12-02T09:16:42.808Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -306190,10 +306200,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "07b016e7",
-      "content_hash": "3c0f228e13f90e7ef1eda9a13e717154f62479fbe49916c91ddc7213a9a01d75",
+      "source_version": "f141c169",
+      "content_hash": "d695ab170043919f0465ab41c0e78e22747cf45b4962ef31837587d95eb1aa63",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T00:05:50.026Z"
+      "persisted_at": "2026-12-02T09:16:30.315Z"
     },
     "rule-9402": {
       "learning_id": "rule-9402",
@@ -306279,9 +306289,9 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fdf76b9b39edb02a900e18d05c51615116609d87cb5b30cf8cb5d4de9004f77",
+      "content_hash": "3a8bd3eca1325848c1e1394da48b59ad194b13212c83f8af0e7e6858fbb71cdb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T00:06:04.590Z"
+      "persisted_at": "2026-12-02T09:16:42.579Z"
     },
     "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823": {
       "item_id": "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823",
@@ -400071,6 +400081,70 @@
       "content_hash": "a9b636c29a6f406387717feb65fc741b86468a117a87031167318bb01d08b4fa",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T08:57:26.576Z"
+    },
+    "rule-11744": {
+      "learning_id": "rule-11744",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11744,
+      "title": "open a Sound panel and stop restarting Control Center",
+      "source_url": "https://github.com/thaw-app/Thaw",
+      "source_version": "f141c169",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T09:16:29.532Z"
+    },
+    "candidate_directive-open-a-sound-panel-and-stop-restarting-control-center": {
+      "item_id": "candidate_directive-open-a-sound-panel-and-stop-restarting-control-center",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VTA8-open-a-sound-panel-and-stop-restarting-control-center.md",
+      "title": "open a Sound panel and stop restarting Control Center",
+      "repository": "thaw-app/Thaw",
+      "source_version": "f141c169",
+      "content_hash": "575ce7653af393111c547370e4e676b97d4c4408e4e157c8ab31ee8cafc5574b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T09:16:30.084Z"
+    },
+    "rule-11745": {
+      "learning_id": "rule-11745",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11745,
+      "title": "Revert \"chore(plugin-cli): release 0.1.11\"",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "bd4ee21c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T09:16:37.439Z"
+    },
+    "candidate_directive-revert-chore-plugin-cli-release-0-1-11": {
+      "item_id": "candidate_directive-revert-chore-plugin-cli-release-0-1-11",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W3S1-revert-chore-plugin-cli-release-0-1-11.md",
+      "title": "Revert \"chore(plugin-cli): release 0.1.11\"",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db8dbed8d92f7a6237e2f974275984272667bf8cfbba0216f2e724364ad7be92",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T09:16:43.685Z"
+    },
+    "candidate_directive-menubar-open-a-sound-panel-and-stop-restarting-control-center": {
+      "item_id": "candidate_directive-menubar-open-a-sound-panel-and-stop-restarting-control-center",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W2QU-menubar-open-a-sound-panel-and-stop-restarting-control-center.md",
+      "title": "menubar): open a Sound panel and stop restarting Control Center",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d465e015592e11e23f8949655ca4575e670b1e8871311fb2665df10b8213db7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T09:16:42.345Z"
     }
   },
   "ai-builder-brain": {
