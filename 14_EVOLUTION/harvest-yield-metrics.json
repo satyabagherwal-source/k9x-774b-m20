@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T16:35:34.161Z",
-  "total_cycles_completed": 14604,
-  "total_learnings_persisted": 14604,
-  "total_rules_promoted": 12792,
+  "last_updated": "2026-12-02T16:45:08.313Z",
+  "total_cycles_completed": 14605,
+  "total_learnings_persisted": 14605,
+  "total_rules_promoted": 12793,
   "history": [
-    {
-      "timestamp": "2026-12-02T02:38:06.919Z",
-      "repository": "Qwen/Qwen3-8B",
-      "learningId": "learn-huggingface-qwen-qwen3-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T02:38:16.989Z",
       "repository": "juicedata/juicefs",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T16:35:34.161Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:45:08.313Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

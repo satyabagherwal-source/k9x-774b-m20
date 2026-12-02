@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T16:35:41.330Z",
+  "last_updated": "2026-12-02T16:45:19.218Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29156,
+  "total_items": 29159,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "55a30ffc40e1315cb9f0bc237c50929255a8e38e0ee80068bc4df64ca5ea5f47",
+      "content_hash": "fe911b3077a44bb1e5f3983fc85fa703fd7872747552150aeb3a84ae26538b02",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T16:05:11.573Z"
+      "persisted_at": "2026-12-02T16:45:17.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7284bb6d95e461a562abf22109bf4ee676c266c21ee94ce036236bdd07b70414",
+      "content_hash": "d558fafc099f7fc700a7e2a960088e94c5fa565f2d7bf235110bad7a82f4c20f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:05:11.771Z"
+      "persisted_at": "2026-12-02T16:45:17.680Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -242171,9 +242171,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "b455b78ff8565fe182075fd3cd9c9520fe70baa6aac5f0f1c1a17298f434c1f1",
+      "content_hash": "b63791ca2f060219cfe0e8bf0e4948e6417bbad211ef9b0eb3f476bbc01a51be",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:35:41.330Z"
+      "persisted_at": "2026-12-02T16:45:19.218Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -246850,8 +246850,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "7c3163d0",
-      "content_hash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
+      "source_version": "e0c55ecb",
+      "content_hash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -246914,6 +246914,11 @@
           "number": 11584,
           "title": "reuse one traverser across passes, skip a no-op rebuild",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11809,
+          "title": "the geo kind, and the xfail ledger closes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246921,7 +246926,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:14:13.686Z",
+      "verified_at": "2026-12-02T16:45:08.033Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246963,10 +246968,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "7c3163d0",
-      "content_hash": "f7ad8ffeb8514e9d35fe1b975d07fe5441aaf67700e70acaeeaea5a4b4cb75f2",
+      "source_version": "e0c55ecb",
+      "content_hash": "24e5bd86b4f5c9a7c27010baf41cf082f260ae6f94ffe98aa54c3f9d83253ea0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:14:14.662Z"
+      "persisted_at": "2026-12-02T16:45:08.791Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -246975,10 +246980,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "7c3163d0",
-      "content_hash": "7e3b71fcde49e92c6346af1fb03d6648fff98c9ec3bdf220fc1ca27dd8019033",
+      "source_version": "e0c55ecb",
+      "content_hash": "d4d087f9e0eb0263973b7254d5bea17020b58b00d7aaa9016cccef9ae87c6771",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:14:14.927Z"
+      "persisted_at": "2026-12-02T16:45:09.000Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -247094,9 +247099,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e53d6fb17fc312aff04119b70ff8dbf85505892e1c8bcfa912f98153749a1d95",
+      "content_hash": "04a95667589ad7bf1ee7e6411e84cd095157a71231a79e2fc51c62020d0419e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:14:31.261Z"
+      "persisted_at": "2026-12-02T16:45:15.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -247106,9 +247111,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7a8fe1a096881511d7e32e99a888186abda9a33f2937b045bc44caacbc0b08e",
+      "content_hash": "ec6c77b24a718899d9639096d7a7948258b7776b368a7060502d39ddc3c9b37d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:14:31.504Z"
+      "persisted_at": "2026-12-02T16:45:16.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -399164,13 +399169,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HDSH-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WY9F-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "131f13cb43005ad168331710e4b0e390160df1a7dcb1b9849de8c2665098ea41",
+      "content_hash": "733f6d7478430a807b3b6115b0af3d939142e1be854e9e23c9e400a6a74d5e78",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T16:05:11.060Z"
+      "persisted_at": "2026-12-02T16:45:17.046Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -399180,9 +399185,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "13a9ff908c8b5a3e1a218e3c820dc5bd4f70729aff59cf07a33c878063718598",
+      "content_hash": "b57328b4f6417eb3953790c9d472c3e645cf78573d26d7539463a4fafa5eca71",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T16:05:11.353Z"
+      "persisted_at": "2026-12-02T16:45:17.275Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -402886,6 +402891,44 @@
       "content_hash": "aaa4d6c1320a435e76ab296d5223662a7008fa58b4b508ec334092d874fa9715",
       "domain_letter": "D",
       "persisted_at": "2026-12-02T16:35:39.581Z"
+    },
+    "rule-11809": {
+      "learning_id": "rule-11809",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11809,
+      "title": "the geo kind, and the xfail ledger closes",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "e0c55ecb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:45:08.033Z"
+    },
+    "candidate_directive-the-geo-kind-and-the-xfail-ledger-closes": {
+      "item_id": "candidate_directive-the-geo-kind-and-the-xfail-ledger-closes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WRQ5-the-geo-kind-and-the-xfail-ledger-closes.md",
+      "title": "the geo kind, and the xfail ledger closes",
+      "repository": "FalkorDB/FalkorDB",
+      "source_version": "e0c55ecb",
+      "content_hash": "13faab71005f770d68b55b943d3e5f131ae8c4657e4bc89e29ef26eae5dfffe3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T16:45:08.577Z"
+    },
+    "candidate_directive-index-the-geo-kind-and-the-xfail-ledger-closes": {
+      "item_id": "candidate_directive-index-the-geo-kind-and-the-xfail-ledger-closes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WX68-index-the-geo-kind-and-the-xfail-ledger-closes.md",
+      "title": "index): the geo kind, and the xfail ledger closes",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd329bf2e73809375cb70473083449a1e230b8c4ac1cb23d58c2d195f6d4f6bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T16:45:15.636Z"
     }
   },
   "ai-builder-brain": {

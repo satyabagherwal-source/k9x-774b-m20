@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T16:35:41.330Z",
+  "last_updated": "2026-12-02T16:45:19.218Z",
   "total_records": 3166,
   "domains": {
     "A": {
@@ -18816,8 +18816,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "b455b78ff8565fe182075fd3cd9c9520fe70baa6aac5f0f1c1a17298f434c1f1",
-      "created_at": "2026-12-02T16:35:41.330Z"
+      "content_hash": "b63791ca2f060219cfe0e8bf0e4948e6417bbad211ef9b0eb3f476bbc01a51be",
+      "created_at": "2026-12-02T16:45:19.218Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19990,8 +19990,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "f7ad8ffeb8514e9d35fe1b975d07fe5441aaf67700e70acaeeaea5a4b4cb75f2",
-      "created_at": "2026-12-01T14:14:14.662Z"
+      "content_hash": "24e5bd86b4f5c9a7c27010baf41cf082f260ae6f94ffe98aa54c3f9d83253ea0",
+      "created_at": "2026-12-02T16:45:08.791Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -20008,8 +20008,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "e53d6fb17fc312aff04119b70ff8dbf85505892e1c8bcfa912f98153749a1d95",
-      "created_at": "2026-12-01T14:14:31.261Z"
+      "content_hash": "04a95667589ad7bf1ee7e6411e84cd095157a71231a79e2fc51c62020d0419e2",
+      "created_at": "2026-12-02T16:45:15.887Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -53955,8 +53955,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "13a9ff908c8b5a3e1a218e3c820dc5bd4f70729aff59cf07a33c878063718598",
-      "created_at": "2026-12-02T16:05:11.353Z"
+      "content_hash": "b57328b4f6417eb3953790c9d472c3e645cf78573d26d7539463a4fafa5eca71",
+      "created_at": "2026-12-02T16:45:17.275Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

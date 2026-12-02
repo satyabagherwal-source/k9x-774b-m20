@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T16:35:34.165Z",
+  "last_updated": "2026-12-02T16:45:08.316Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
-      "verified_at": "2026-12-01T14:14:14.008Z",
+      "content_hash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
+      "verified_at": "2026-12-02T16:45:08.315Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:14:14.008Z"
+      "last_updated": "2026-12-02T16:45:08.315Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",

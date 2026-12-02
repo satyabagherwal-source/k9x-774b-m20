@@ -15441,3 +15441,4 @@ Every entry in this ledger must capture:
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `385726c1` | Multi-dimensional audit evidence | 2026-12-02T16:25:42.579Z |
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `29a833d4` | Multi-dimensional audit evidence | 2026-12-02T16:35:21.141Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `d4ef4ca7` | Multi-dimensional audit evidence | 2026-12-02T16:35:34.156Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `e0c55ecb` | Multi-dimensional audit evidence | 2026-12-02T16:45:08.307Z |

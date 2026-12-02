@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T16:35:37.564Z",
-    "lastVerified": "2026-12-02T16:35:37.564Z",
+    "lastChecked": "2026-12-02T16:45:15.077Z",
+    "lastVerified": "2026-12-02T16:45:15.077Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T16:05:02.924Z",
+    "lastChecked": "2026-12-02T16:45:15.070Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T16:05:02.924Z"
+    "lastVerified": "2026-12-02T16:45:15.070Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -689,9 +689,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-02T11:55:20.438Z",
+    "lastChecked": "2026-12-02T16:45:10.429Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-02T11:55:20.438Z"
+    "lastVerified": "2026-12-02T16:45:10.429Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -1614,14 +1614,14 @@
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T14:14:12.590Z",
-    "lastVerified": "2026-12-01T14:14:12.590Z",
+    "lastChecked": "2026-12-02T16:45:06.803Z",
+    "lastVerified": "2026-12-02T16:45:06.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
+    "contentHash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3854,9 +3854,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-01T20:20:28.992Z",
+    "lastChecked": "2026-12-02T16:45:12.641Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-01T20:20:28.992Z"
+    "lastVerified": "2026-12-02T16:45:12.641Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -4267,9 +4267,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-01T21:42:53.624Z",
+    "lastChecked": "2026-12-02T16:45:07.590Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-01T21:42:53.624Z"
+    "lastVerified": "2026-12-02T16:45:07.590Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -8933,5 +8933,19 @@
     "lastChecked": "2026-12-02T16:35:18.381Z",
     "revisionIdentifier": "e20ffaec",
     "lastVerified": "2026-12-02T16:35:18.381Z"
+  },
+  "crawlseo-crawlseo": {
+    "name": "crawlseo",
+    "officialUrl": "https://github.com/crawlseo/crawlseo",
+    "lastChecked": "2026-12-02T16:45:02.681Z",
+    "revisionIdentifier": "4d8d7ea2",
+    "lastVerified": "2026-12-02T16:45:02.681Z"
+  },
+  "sventiigi-whatsnewkit": {
+    "name": "WhatsNewKit",
+    "officialUrl": "https://github.com/SvenTiigi/WhatsNewKit",
+    "lastChecked": "2026-12-02T16:45:05.030Z",
+    "revisionIdentifier": "6157c77e",
+    "lastVerified": "2026-12-02T16:45:05.030Z"
   }
 }

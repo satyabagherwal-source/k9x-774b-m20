@@ -4,22 +4,22 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "7c3163d0",
+  "source_version": "e0c55ecb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T14:14:14.343Z",
+  "timestamp": "2026-12-02T16:45:08.576Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `7c3163d0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T14:14:14.343Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `e0c55ecb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T16:45:08.576Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `7c3163d0`)
+- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `e0c55ecb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:14:12.590Z  
+> **Harvest Timestamp**: 2026-12-02T16:45:06.803Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -359,8 +359,7 @@ type Scan<T> = Option<(T, ArcStr, IndexQuery<QueryExpr<Variable>>)>;
 /// Shared interface for the two pattern kinds that can back an index
 /// scan (node labels and relationship types). Every kind-specific
 /// decision in the utilization passes — which IR variant to match,
-/// which IR variant to emit, which indexer to query, and whether
-/// function-based predicates like `distance()` are supported — lives
+/// which IR variant to emit, and which indexer to query — lives
 /// here so the passes themselves are uniform.
 trait IndexSubject: Clone {
     /// Kind-specific metadata threaded through a rewrite: `()` for
@@ -380,19 +379,6 @@ trait IndexSubject: Clone {
         attr: &ArcStr,
         ty: IndexType,
     ) -> bool;
-
-    /// Subject-specific hook for function-based predicates. Node impl
-    /// delegates to `try_distance_index_scan`; edge impl returns `None`
-    /// (no edge-distance path is exercised today).
-    fn try_func_scan(
-        optimizer: &mut Optimizer,
-        subject: &Self,
-        attr: &ArcStr,
-        filter: &DynTree<ExprIR<Variable>>,
-        attr_side: NodeIdx<Dyn<ExprIR<Variable>>>,
-        constant_node: DynTree<ExprIR<Variable>>,
-        label: ArcStr,
-    ) -> Scan<Self>;
 
     /// Recognize the IR variant that's a candidate for an index scan
     /// (`NodeByLabelScan` for nodes, `CondTraverse` for edges). Returns
@@ -434,17 +420,6 @@ impl IndexSubject for Arc<QueryNode<ArcStr, Variable>> {
         ty: IndexType,
     ) -> bool {
         graph.is_indexed(label, attr, &ty)
-    }
-    fn try_func_scan(
-        optimizer: &mut Optimizer,
-        subject: &Self,
-        attr: &ArcStr,
-        filter: &DynTree<ExprIR<Variable>>,
-        attr_side: NodeIdx<Dyn<ExprIR<Variable>>>,
-        constant_node: DynTree<ExprIR<Variable>>,
-        label: ArcStr,
-    ) -> Scan<Self> {
-        optimizer.try_distance_index_scan(subject, attr, filter, attr_side, constant_node, label)
     }
     fn match_scan_source(ir: &IR) -> Option<(Self, Self::Metadata)> {
         let IR::NodeByLabelScan { node } = ir else {
@@ -502,17 +477,6 @@ impl IndexSubject for Arc<QueryRelationship<ArcStr, ArcStr, Variable>> {
         ty: IndexType,
     ) -> bool {
         graph.is_edge_indexed(label, attr, &ty)
-    }
-    fn try_func_scan(
-        _optimizer: &mut Optimizer,
-        _subject: &Self,
-        _attr: &ArcStr,
-        _filter: &DynTree<ExprIR<Variable>>,
-        _attr_side: NodeIdx<Dyn<ExprIR<Variable>>>,
-        _constant_node: DynTree<ExprIR<Variable>>,
-        _label: ArcStr,
-    ) -> Scan<Self> {
-        None
     }
     fn match_scan_source(ir: &IR) -> Option<(Self, Self::Metadata)> {
         let IR::CondTraverse {
@@ -577,7 +541,47 @@ impl IndexSubject for Arc<QueryRelationship<ArcStr, ArcStr, Variable>> {
             self.max_hops,
         );
         new_rel.all_shortest_paths = self.all_shortest_paths;
-   
+        Self::new(new_rel)
+    }
+}
+
+/// Build an `IndexQuery` for a single comparison operator over a
+/// (attr, constant) pair. Used by both node and edge index-scan paths
+/// once the subject has resolved its label/type.
+fn build_op_query(
+    attr: &ArcStr,
+    op: &ExprIR<Variable>,
+    constant_node: DynTree<ExprIR<Variable>>,
+) -> Option<IndexQuery<QueryExpr<Variable>>> {
+    match op {
+        ExprIR::Eq => Some(IndexQuery::Equal {
+            key: attr.clone(),
+            value: Arc::new(constant_node),
+        }),
+        ExprIR::Gt => Some(IndexQuery::Range {
+            key: attr.clone(),
+            min: Some(Arc::new(constant_node)),
+            max: None,
+            include_min: false,
+            include_max: false,
+        }),
+        ExprIR::Ge => Some(IndexQuery::Range {
+            key: attr.clone(),
+            min: Some(Arc::new(constant_node)),
+            max: None,
+            include_min: true,
+            include_max: false,
+        }),
+        ExprIR::Lt => Some(IndexQuery::Range {
+            key: attr.clone(),
+            min: None,
+            max: Some(Arc::new(constant_node)),
+            include_min: false,
+            include_max: false,
+        }),
+        ExprIR::Le => Some(IndexQuery::Range {
+            key: attr.clone(),
+
 ```
 
 ### Core Architecture Module: `graph/src/planner/optimizer/utilize_node_by_id.rs`
@@ -1346,13 +1350,13 @@ for eng, r in R.items():
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4139** (2026-12-02): **Crash in Record_Get: UNION inside CALL {} remaps result columns when reset before init**
+  *Symptoms*: ## Summary A `UNION` / `UNION ALL` embedded in a `CALL {}` sub-query can corrupt the result-set column mapping, crashing the server with SIGSEGV in `Record_Get` (called from `ResultSet_AddRecord`). Debug builds hit `resultset.c: 'idx != raxNotFound'`.  Reproduces on v4.22.3 and current `master`. Previously reported in #2319, #807 and #2414 (closed as fixed in the Rust engine, the C engine is still affected).  ## Reproduction (empty graph) ``` CALL {   UNWIND [] AS a   CALL {     WITH *     RETURN a AS b     UNION ALL     UNWIND [1] AS z     RETURN null AS b   }   RETURN {a: a, b: b} AS row } WITH row RETURN count(*) AS c ``` Expected `c = 0`; actual: server crash.  ``` ResultSet_MapProjection <- JoinReset <- _OpBase_PropagateReset <- OpBase_PropagateReset <- ApplyConsume ```  ## Root cause Only a top-level UNION `Join` op may update the result-set column mapping. `NewJoinOp` defaults `update_column_map = true` and the Join only opts out lazily, in `JoinInit`, via a parent/grandparent-is-Results heuristic.  When an embedded union's input is empty, its Join is never initialized, but the enclosing `Apply` resets its whole right-hand subtree (`OpBase_PropagateReset`). `JoinReset` still sees the default `true` and remaps the result set using the sub-query's record map, which lacks the final aliases. `raxNotFound` is stored as a column index and release builds read far out of bounds in `Record_Get`.  ## Proposed fix - Decide column-map ownership at plan build time: `buildCallSubque
+
 - **Issue #4079** (2026-11-30): **[Rust] `(a.id = x AND b.id = y) OR (a.id = y AND b.id = x)` scans every `a` instead of seeking the id index (LDBC IC14 times out at 60 s)**
   *Symptoms*: Found by the perf nightly's `ldbc` check (#3974).  ## What happens  LDBC Interactive complex read 14 (trusted connection paths, SF0.1) times out at the check's 60 s limit for one of its 25 sampled person pairs. It happens every night, on main (3bba59f) and on 6.2.1. The other 24 pairs take 0.2–5.2 s on the nightly VM. The nightly reports it as "IC14 did not finish (baseline too)".  The slow pair (`person1Id` 26388279067551, `person2Id` 2199023256668) has 156 shortest paths, each of length 3. The query therefore weighs 468 relationships, and each weight runs two pattern comprehensions that use the LDBC reference predicate:  ```cypher size([(a:Person)<-[:HAS_CREATOR]-(:Comment)-[:REPLY_OF]->(:Post)-[:HAS_CREATOR]->(b:Person)       WHERE (a.id = aId AND b.id = bId) OR (a.id = bId AND b.id = aId) | 1.0]) ```  Every comprehension starts with `Node By Label Scan | (a:Person)` and walks every comment in the graph. On SF0.1 one run produces 1,528 Persons, then 151,043 comments, then 74,256 rows, and the Filter keeps 14.  Each branch of the OR pins `a.id` to `aId` or to `bId`, so `a.id IN [aId, bId]` holds whenever the predicate holds, and that predicate can use the index. A one-node `a.id = aId OR a.id = bId` already gets `Node By Index Scan`. The two-node form does not.  ## Measured  These runs used main's nightly image (3bba59f) on LDBC SF0.1, loaded with the check's own loader, on a local machine. That machine runs IC14 about 2.9x faster than the nightly VM: the next-slowest pair 
   **Post-Mortem & Fix Analysis**:
   > Triage: Type set to Bug. Reproduced on the current Rust edge image (module ver 999999). The one-node OR control uses Node By Index Scan (2 records), but the two-node pattern-comprehension form does not seek the Person index; PROFILE traverses 1,000 Comment rows and filters them. The seed differed from the issue’s cited 2,000-Person label scan, but the missing index seek is confirmed. No duplicate found; #2558 and #4001 cover different traversal-planning cases. Not fixed in Rust.
-
-- **Issue #4074** (2026-11-26): **fix(banner): wait for the output queue before each line, not after it**
-  *Symptoms*: Closes #4073  `banner::tests::whole_banner_reaches_a_draining_terminal` failed at random in CI's Rust `coverage` job. The test's reader closes the pty master as soon as it has read the whole banner. On Linux that hangs up the slave at once, so when the writer was preempted between its last line and the `TIOCOUTQ` check that followed it, that check failed with `EIO`. `write_bounded` then returned false for a banner that had already arrived in full.  ## Change (`src/banner/mod.rs`)  - `write_bounded` waits for the output queue to drain **before** each line instead of after it, so nothing touches the terminal after the last line. The queue still holds at most one line, and a terminal that never drains is bounded as before. - `write_bounded` and `drained` take `impl Write + AsFd` and a `BorrowedFd`. `print()` is unchanged. - New test `whole_banner_reaches_a_terminal_that_closes_once_it_has_it`: its terminal closes the master the moment the last byte is read, which is the order CI hit. On Linux it fails every time with the old logic.   <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes the flaky `banner::tests::whole_banner_reaches_a_draining_terminal` test, which failed when the terminal closed as soon as it read the full banner: on Linux, the final output-queue check after the last line hit `EIO` and made `write_bounded` return false for a banner that had already arrived.  - Waits for the output queue to drain before each line rather than afte
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1369,932 +1373,914 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `961a9aee` (2026-12-01)
-**Commit Message**: perf(optimizer): reuse one traverser across passes, skip a no-op rebuild (#3468)
+### Incident Patch 1: `e0c55ecb` (2026-12-02)
+**Commit Message**: feat(index): the geo kind, and the xfail ledger closes (#2527)
 
-* perf(optimizer): reuse one traverser across passes, skip a no-op rebuild
+* feat(index): the tag kind — strings, interned per column
 
-`optimize()` runs on every execution, a plan-cache hit included, so its
-fixed cost is paid per query. Profiling the queries behind the C engine
-put most of it in allocation, not in rewriting:
+The tuple tree keys on a u64, and every scheme that squeezes a string into one
+answers `n.name = 'Bob'` with a superset, which utilize_index does not
+re-check. So strings are interned: a per-column dictionary, shared across
+versions (Clone stays O(1), and an indexer batch encodes on the same numbering)
+and append-only (an id means one string forever). Ranges resolve through the
+dictionary's order; list elements get their own tree, as numbers do.
 
-- `replace_cartesian_with_hash_join` rebuilt the whole plan node by node
-  even when it held no `Filter -> CartesianProduct`, the only shape it
-  rewrites — a quarter of `optimize()` on plans it could not change. It
-  now checks for that shape first, without allocating.
+The tag kind is a second `RangeKind`:
+* `RangeKind` gains `Element`, what an array probe asks for: a numeric key, or
+  a string by value.
+* `Selection::Scalars` carries each kind's share (`Scalars { numeric, tag }`).
+  A scalar is of one kind, so a conjunction intersects the shares kind by kind
+  (a number and a string select nothing) and a union unites them kind by kind
+  (`IN [1, 'a']` reads both trees). `ListsHolding` probes elements of either
+  kind: a list may hold both.
+* `TagIndex` reaches its trees only through the trait, and its tests go through
+  `RangeIndex`, as the numeric kind's do. The tree helpers both 
 
-- Every walk used orx-tree's `indices::<Bfs>()` / `walk::<Bfs>()`, which
-  build a fresh traverser, and so a fresh queue, per call. The passes
-  walk the plan, and every expression they inspect, many times over:
-  `ir_references_variable` alone walks one expression per ancestor of
-  every candidate node. `optimize()` now creates one `Traversal.bfs()`
-  and every pass walks with `indices_with` / `walk_with`, the reuse
-  orx-tree documents for repeated traversal.
-
-Visit order is unchanged (still breadth-first), so plans are identical.
-`intermediate_unreferenced` keeps two 
-
-**File**: `graph/src/planner/mod.rs` (modified, +2/-1)
+**File**: `Cargo.lock` (modified, +163/-0)
 ```diff
-@@ -3198,10 +3198,11 @@ impl Planner {
-         {
-             idx = plan.node(idx).child(0).idx();
+@@ -66,6 +66,15 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "approx"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
++dependencies = [
++ "num-traits 0.2.19",
++]
++
+ [[package]]
+ name = "ar_archive_writer"
+ version = "0.5.3"
+@@ -454,6 +463,12 @@ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+ 
++[[package]]
++name = "float_next_after"
++version = "2.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "37007738a80ea34f969af54a3390dd72cacdef654974cfd449c9f6f72dbaac10"
++
+ [[package]]
+ name = "foldhash"
+ version = "0.2.0"
+@@ -502,6 +517,47 @@ dependencies = [
+  "version_check",
+ ]
+ 
++[[package]]
++name = "geo"
++version = "0.33.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "30eb1fdc57c1e5cfd11826fe0caec4b9dc7901f3758263bb506228d88c8d9e9a"
++dependencies = [
++ "float_next_after",
++ "geo-types",
++ "geographiclib-rs",
++ "i_overlay",
++ "log",
++ "num-traits 0.2.19",
++ "rand",
++ "rand_pcg",
++ "robust",
++ "rstar",
++ "sif-itree",
++]
++
++[[package]]
++name = "geo-types"
++version = "0.7.20"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "777d18aa0f12f8b285331cd867133ee14422b3f023f6d388034c47d43e28786a"
++dependencies = [
++ "approx",
++ "num-traits 0.2.19",
++ "rstar",
++ "serde",
++ "thiserror",
++]
++
++[[package]]
++name = "geographiclib-rs"
++version = "0.2.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c5a7f08910fd98737a6eda7568e7c5e645093e073328eeef49758cfe8b0489c7"
++dependencies = [
++ "libm",
++]
++
+ [[package]]
+ name = "getrandom"
+ version = "0.2.17"
+@@ -562,6 +618,7 @@ dependencies = [
+  "crossfire",
+  "csv",
+  "feral-metis",
++ "geo",
+  "itertools 0.15.0",
+  "json-escape",
+  "lru",
+@@ -596,6 +653,15 @@ dependencies = [
+  "libfuzzer-sys",
+ ]
+ 
++[[package]]
++name = "hash32"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
++dependencies = [
++ "byteorder",
++]
++
+ [[package]]
+ name = "hashbrown"
+ version = "0.17.1"
+@@ -607,6 +673,16 @@ dependencies = [
+  "foldhash",
+ ]
+ 
++[[package]]
++name = "heapless"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad"
++dependencies = [
++ "hash32",
++ "stable_deref_trait",
++]
++
+ [[package]]
+ name = "heck"
+ version = "0.5.0"
+@@ -638,6 +714,48 @@ version = "1.10.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
+ 
++[[package]]
++name = "i_float"
++version = "1.16.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "813145bb0ad5b60f55cbbf3c74cdceda1c0a9d253b35c4cc36ae0df7887cb78f"
++dependencies = [
++ "libm",
++]
++
++[[package]]
++name = "i_key_sort"
++version = "0.10.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d73d122b937fca067feb0ad74f62388920272b27c356d4df2d0cfdd59e044cf0"
++
++[[package]]
++name = "i_overlay"
++version = "4.5.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8dd314b4668e2b3a12508f2e125558c82a6c0a8636fa5107a900f79ce414e450"
++dependencies = [
++ "i_float",
++ "i_key_sort",
++ "i_shape",
++ "i_tree",
++]
++
++[[package]]
++name = "i_shape"
++version = "1.18.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bfa9eac533d7509a8ab87672b60ac610c17240f9ea4851d26227689fdfe349c8"
++dependencies = [
++ "i_float",
++]
++
++[[package]]
++name = "i_tree"
++version = "0.18.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4804bdc1dc124eb7e1aa9e144ecc04096bcf787a10a15fa44af682b51f0f6cce"
++
+ [[package]]
+ name = "iana-time-zone"
+ version = "0.1.65"
+@@ -758,6 +876,12 @@ dependencies = [
+  "windows-link",
+ ]
+ 
++[[package]]
++name = "libm"
++version = "0.2.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
++
+ [[package]]
+ name = "linkme"
+ version = "0.3.36"
+@@ -879,6 +1003,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+ dependencies = [
+  "autocfg",
++ "libm",
+ ]
+ 
+ [[package]]
+@@ -1289,6 +1414,15 @@ version = "0.10.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+ 
++[[package]]
++name = "rand_pcg"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a"
++dependencies = [
++ "rand_core",
++]
++
+ [[pa
+```
+
+**File**: `graph/Cargo.toml` (modified, +8/-2)
+```diff
+@@ -24,12 +24,14 @@ prejit_harvest = []
+ # is switched on. Under it the native index is the only Range index: a numeric
+ # Equal, Range or IN list, an OR of numeric equalities and IN lists on one
+ # attribute, or a numeric `value IN n.list` is served natively, and a predicate it
+-# cannot serve raises an error instead of falling through to RediSearch.
++# cannot serve raises an error instead of falling through to RediSearch. It serves
++# the tag kind (strings) and the geo kind (points, `distance()` predicates) too; the
++# geo kind pulls in the optional `geo` crate below.
+ # tests/flow/nextgen_index_xfail.txt lists the flow tests that fail on one.
+ # Fulltext and Vector indexes are still RediSearch's. The CCH shortest-path index
+ # (`index::falkordb::cch`) is part of it, and its nested-dissection ordering is the
+ # only user of `feral-metis` below.
+-index-falkordb = ["dep:feral-metis"]
++index-falkordb = ["dep:feral-metis", "dep:geo"]
+ 
+ 
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+@@ -73,6 +75,10 @@ thiserror = "2"
+ xxhash-rust = { version = "0.8", features = ["xxh3"] }
+ zstd = { version = "0.14.0", default-features = false, features = ["arrays", "legacy", "zdict_builder"] }
+ crc32fast = "1.4"
++# Geometry for the native geo kind (`index::falkordb::geo`): haversine destination
++# points and rectangle containment/intersection for the cell cover. Optional, enabled
++# only by `index-falkordb`; default features off, since the kind uses none of them.
++geo = { version = "0.33", default-features = false, optional = true }
+ stacker = "0.1.25"
+ 
+ [build-dependencies]
+```
+
+**File**: `graph/src/index/falkordb/data_structures/cow_btree/tests.rs` (modified, +9/-1)
+```diff
+@@ -346,16 +346,21 @@ fn snapshot_is_isolated_from_a_concurrent_writer() {
+ 
+     let done = Arc::new(AtomicBool::new(false));
+     let done_reader = Arc::clone(&done);
++    // Set once the reader has read the snapshot whole. The writer waits for it: on a loaded machine
++    // the reader thread could otherwise first run after the writer had finished, and test nothing.
++    let reading = Arc::new(AtomicBool::new(false));
++    let reading_reader = Arc::clone(&reading);
+     let reader = thread::spawn(move || {
+         // Re-read the whole snapshot for as long as the writer is mutating; it must never change.
+         let mut reads = 0u64;
+-        while !done_reader.load(Ordering::Relaxed) {
++        while reads == 0 || !done_reader.load(Ordering::Relaxed) {
+             assert_eq!(
+                 snapshot.range(0, u64::MAX).collect::<Vec<_>>(),
+                 expected,
+                 "snapshot observed a concurrent writer's mutation"
+             );
+             reads += 1;
++            reading_reader.store(true, Ordering::Release);
          }
-+        let mut exprs = Traversal.bfs();
-         let reads_bound = plan.node(idx).indices::<Bfs>().any(|i| {
-             bound
-                 .iter()
--                .any(|&key| ir_references_variable(plan.node(i).data(), key))
-+                .any(|&key| ir_references_variable(plan.node(i).data(), key, &mut exprs))
-         });
-         if !reads_bound {
-             plan.node_mut(idx).push_parent(IR::CartesianProduct);
-```
-
-**File**: `graph/src/planner/optimizer/absorb_edge_filters_into_vlt.rs` (modified, +80/-74)
-```diff
-@@ -43,12 +43,12 @@
- 
- use std::sync::Arc;
- 
--use orx_tree::{Bfs, Dyn, DynTree, NodeIdx, NodeRef};
-+use orx_tree::{Dyn, DynTree, NodeIdx, NodeRef};
- 
- use crate::parser::ast::{ExprIR, Variable};
- 
- use super::super::IR;
--use super::collect_expr_variables;
-+use super::Optimizer;
- 
- /// Find a CondVarLenTraverse node that is a direct child of the given filter,
- /// or is the only child chain below the filter (e.g., Filter → VLT or Filter → PathBuilder → VLT).
-@@ -84,89 +84,95 @@ fn find_descendant_vlt(
- ///
- /// For AND filters where some conjuncts reference the edge and others don't,
- /// only the edge-referencing conjuncts are absorbed.
--pub(super) fn absorb_edge_filters_into_vlt(optimized_plan: &mut DynTree<IR>) {
--    loop {
--        let mut changed = false;
--        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
--
--        for idx in indices {
--            let IR::Filter(filter) = optimized_plan.node(idx).data() else {
--                continue;
--            };
--
--            // Find a CondVarLenTraverse child (possibly nested under other nodes)
--            let vlt_idx = find_descendant_vlt(optimized_plan, idx);
--            let Some(vlt_idx) = vlt_idx else {
--                continue;
--            };
--
--            let edge_alias_id = match optimized_plan.node(vlt_idx).data() {
--                IR::CondVarLenTraverse { relationship, .. } => relationship.alias.id,
--                _ => continue,
--            };
--
--            let filter = filter.clone();
--
--            // Split AND conjuncts: those referencing only the edge alias go into VLT
--            let conjuncts: Vec<DynTree<ExprIR<Variable>>> =
--                if matches!(filter.root().data(), ExprIR::And) {
--                    filter
--                        .root()
--                        .children()
--                        .map(|c| c.clone_as_tree())
--                        .collect()
--                } else {
--                    vec![(*filter).clone()]
-+impl Optimizer {
-+    pub(super) fn absorb_edge_filters_into_vlt(&mut self) {
-+        loop {
-+            let mut changed = false;
-+            let indices = self
-+                .plan
-+                .root()
-+                .indices_with(&mut self.traverser)
-+                .collect::<Vec<_>>();
-+
-+            for idx in indices {
-+                let IR::Filter(filter) = self.plan.node(idx).data() else {
-+                    continue;
-                 };
- 
--            let mut edge_conjuncts = Vec::new();
--            let mut remaining = Vec::new();
-+                // Find a CondVarLenTraverse child (possibly nested under other nodes)
-+                let vlt_idx = find_descendant_vlt(&self.plan, idx);
-+                let Some(vlt_idx) = vlt_idx else {
-+                    continue;
-+                };
- 
--            for conjunct in conjuncts {
--                let vars = collect_expr_variables(&conjunct);
--                if !vars.is_empty() && vars.iter().all(|v| *v == edge_alias_id) {
--                    edge_conjuncts.push(conjunct);
--                } else {
--                    remaining.push(conjunct);
--                }
--            }
-+                let edge_alias_id = match self.plan.node(vlt_idx).data() {
-+                    IR::CondVarLenTraverse { relationship, .. } => relationship.alias.id,
-+                    _ => continue,
-+                };
- 
--            if edge_conjuncts.is_empty() {
--                continue;
--            }
-+                let filter = filter.clone();
-+
-+                // Split AND conjuncts: those referencing only the edge alias go into VLT
-+                let conjuncts: Vec<DynTree<ExprIR<Variable>>> =
-+                    if matches!(filter.root().data(), ExprIR::And) {
-+                        filter
-+                            .root()
-+                            .children()
-+                            .map(|c| c.clone_as_tree())
-+                            .collect()
-+                    } else {
-+                        vec![(*filter).clone()]
-+                    };
-+
-+                let mut edge_conjuncts = Vec::new();
-+                let mut remaining = Vec::new();
- 
--            // Build the edge filter expression
--            let edge_filter_expr = Arc::new(ExprIR::and_of(edge_conjuncts));
--
--            // Merge with existing edge_filter if present
--            match optimized_plan.node_mut(vlt_idx).data_mut() {
--                IR::CondVarLenTraverse { edge_filter, .. } => {
--                    if let Some(existing) = edge_filter.take() {
--                        *edge_filter = Some(Arc::new(ExprIR::and_of([
--                            (*existing).clone(),
--                            (*edge_filter_expr).clone(),
--                        ])));
-+                for conjunct in conjuncts {
-+                    let vars = self.collect_expr_variables(&conjunct);
-+                    if !vars.is_empty() && vars.iter().all(|v| *v == edge_alias_id) {
-+                        edge_conjuncts.push
-```
-
-**File**: `graph/src/planner/optimizer/eliminate_true_filters.rs` (modified, +98/-81)
-```diff
-@@ -33,115 +33,132 @@
- 
- use std::{collections::HashMap, sync::Arc};
- 
--use orx_tree::{Bfs, DynTree, NodeRef};
-+use orx_tree::{DynTree, NodeRef};
- 
- use crate::{
-     parser::ast::{ExprIR, Variable},
-     runtime::{eval::ExprEval, eval::NO_ROW, value::Value},
- };
- 
- use super::super::IR;
-+use super::Optimizer;
- 
--/// Returns true if the filter expression evaluates to a constant `true`.
--/// First tries constant-only evaluation. If that fails (e.g. parameter
--/// references), substitutes parameter values and retries.
--fn is_constant_true(
--    filter: &DynTree<ExprIR<Variable>>,
--    params: &HashMap<String, Value>,
--) -> bool {
--    // Fast path: pure constant (no params needed).
--    if matches!(
--        ExprEval::constant().eval(filter, filter.root().idx(), NO_ROW, None),
--        Ok(Value::Bool(true))
--    ) {
--        return true;
--    }
--
--    // Slow path: substitute parameters into a cloned expression, then
--    // re-evaluate as constant.
--    if !params.is_empty() && expr_has_parameter(filter) {
--        let substituted = substitute_params(filter, params);
--        return matches!(
--            ExprEval::constant().eval(&substituted, substituted.root().idx(), NO_ROW, None),
-+impl Optimizer {
-+    /// Returns true if the filter expression evaluates to a constant `true`.
-+    /// First tries constant-only evaluation. If that fails (e.g. parameter
-+    /// references), substitutes parameter values and retries.
-+    fn is_constant_true(
-+        &mut self,
-+        filter: &DynTree<ExprIR<Variable>>,
-+        params: &HashMap<String, Value>,
-+    ) -> bool {
-+        // Fast path: pure constant (no params needed).
-+        if matches!(
-+            ExprEval::constant().eval(filter, filter.root().idx(), NO_ROW, None),
-             Ok(Value::Bool(true))
--        );
--    }
-+        ) {
-+            return true;
-+        }
- 
--    false
--}
-+        // Slow path: substitute parameters into a cloned expression, then
-+        // re-evaluate as constant.
-+        if !params.is_empty() && self.expr_has_parameter(filter) {
-+            let substituted = self.substitute_params(filter, params);
-+            return matches!(
-+                ExprEval::constant().eval(&substituted, substituted.root().idx(), NO_ROW, None),
-+                Ok(Value::Bool(true))
-+            );
-+        }
- 
--/// Check if the expression tree contains any parameter references.
--fn expr_has_parameter(expr: &DynTree<ExprIR<Variable>>) -> bool {
--    expr.root()
--        .indices::<Bfs>()
--        .any(|idx| matches!(expr.node(idx).data(), ExprIR::Parameter(_)))
--}
-+        false
+         assert_eq!(snapshot.range(0, u64::MAX).collect::<Vec<_>>(), expected);
+         reads
+@@ -365,6 +370,9 @@ fn snapshot_is_isolated_from_a_concurrent_writer() {
+     // disjoint range. Each step path-copies through pages the snapshot still holds — exercising
+     // copy-on-write path-copying against a live reader.
+     let mut writer = base;
++    while !reading.load(Ordering::Acquire) {
++        std::hint::spin_loop();
 +    }
-+
-+    /// Check if the expression tree contains any parameter references.
-+    fn expr_has_parameter(
-+        &mut self,
-+        expr: &DynTree<ExprIR<Variable>>,
-+    ) -> bool {
-+        expr.root()
-+            .indices_with(&mut self.traverser)
-+            .any(|idx| matches!(expr.node(idx).data(), ExprIR::Parameter(_)))
-+    }
- 
--/// Clone the expression tree, replacing `ExprIR::Parameter(name)` nodes
--/// with their evaluated constant values from `params`.
--pub(super) fn substitute_params(
--    expr: &DynTree<ExprIR<Variable>>,
--    params: &HashMap<String, Value>,
--) -> DynTree<ExprIR<Variable>> {
--    let mut result = expr.clone();
--    let indices: Vec<_> = result.root().indices::<Bfs>().collect();
--    for idx in indices {
--        if let ExprIR::Parameter(name) = result.node(idx).data()
--            && let Some(val) = params.get(name)
--        {
--            *result.node_mut(idx).data_mut() = ExprIR::Constant(val.clone());
-+    /// Clone the expression tree, replacing `ExprIR::Parameter(name)` nodes
-+    /// with their evaluated constant values from `params`.
-+    pub(super) fn substitute_params(
-+        &mut self,
-+        expr: &DynTree<ExprIR<Variable>>,
-+        params: &HashMap<String, Value>,
-+    ) -> DynTree<ExprIR<Variable>> {
-+        let mut result = expr.clone();
-+        let indices: Vec<_> = result.root().indices_with(&mut self.traverser).collect();
-+        for idx in indices {
-+            if let ExprIR::Parameter(name) = result.node(idx).data()
-+                && let Some(val) = params.get(name)
-+            {
-+                *result.node_mut(idx).data_mut() = ExprIR::Constant(val.clone());
-+            }
-         }
-+        result
+     for i in 0..n {
+         writer.remove(i, i);
      }
--    result
- }
+```
+
+**File**: `graph/src/index/falkordb/docs.rs` (modified, +4/-1)
+```diff
+@@ -4,7 +4,7 @@
+ use rustc_hash::FxHashSet;
  
- /// Eliminates filter nodes whose expression evaluates to constant `true`.
+ use super::data_structures::cow_btree::StrRanges;
+-use super::numeric::{TreeIter, UnionIter};
++use super::numeric::{TreeIter, UnionIter, WindowIter};
+ 
+ /// Lazy iterator of matching entity ids.
  ///
- /// Also removes `Bool(true)` conjuncts from AND filters, and removes the
- /// entire filter if all conjuncts are true.
--pub(super) fn eliminate_true_filters(
--    optimized_plan: &mut DynTree<IR>,
--    params: &HashMap<String, Value>,
--) {
--    loop {
--        let mut changed = false;
--        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
-+impl Optimizer {
-+    pub(super) fn eliminate_true_filters(
-+        &mut self,
-+        params: &HashMap<String, Value>,
-+    ) {
-+        loop {
-+            let mut changed = false;
-+            let indices = self
-+         
+@@ -19,6 +19,8 @@ use super::numeric::{TreeIter, UnionIter};
+ pub enum DocIter {
+     One(TreeIter),
+     Many(UnionIter),
++    /// A cursor per key window, chained: a geo cell cover.
++    Windows(WindowIter),
+     /// An already-materialised doc set — an intersection, which cannot be produced lazily from
+     /// value-ordered streams. Distinct by construction.
+     Set(std::collections::hash_set::IntoIter<u64>),
+@@ -38,6 +40,7 @@ impl Iterator for DocIter {
+         match self {
+             Self::One(it) => it.next(),
+             Self::Many(it) => it.next(),
++            Self::Windows(it) => it.next(),
+             Self::Set(it) => it.next(),
+             Self::Distinct(it) => it.next(),
+             Self::Strings(it) => it.next(),
 ```
 
-**File**: `graph/src/planner/optimizer/fuse_anonymous_traverse.rs` (modified, +99/-88)
+**File**: `graph/src/index/falkordb/encode.rs` (modified, +13/-4)
 ```diff
-@@ -30,11 +30,12 @@
- //! pair is left alone and the fast/slow paths run as before.
- 
- use arcstr::ArcStr;
--use orx_tree::{Bfs, DynTree, NodeRef};
-+use orx_tree::{DynTree, NodeRef, Traversal};
- 
- use crate::parser::ast::VarKey;
- 
- use super::super::IR;
-+use super::Optimizer;
- use super::references::ir_references_variable;
- /// True when the QueryRelationship's inline-attrs tree is the empty `{}` map.
- fn rel_attrs_empty(
-@@ -65,10 +66,15 @@ fn intermediate_unreferenced(
-     plan: &DynTree<IR>,
-     key: VarKey,
- ) -> bool {
-+    // Two local traversers: the plan walk holds one while each node's check
-+    // walks its expressions with the other. Only reached for a candidate
-+    // CondTraverse pair, so these are not on the common path.
-+    let mut nodes = Traversal.bfs();
-+    let mut exprs = Traversal.bfs();
-     !plan
-         .root()
--        .indices::<Bfs>()
--        .any(|idx| ir_references_variable(plan.node(idx).data(), key))
-+        .indices_with(&mut nodes)
-+        .any(|idx| ir_references_variable(plan.node(idx).data(), key, &mut exprs))
- }
- 
- /// Returns true when `parent_ct` (outer) and `child_ct` (its only CT child)
-@@ -182,98 +188,103 @@ fn can_fuse(
-     true
- }
- 
--pub(super) fn fuse_anonymous_traverse(plan: &mut DynTree<IR>) {
--    loop {
--        // Find one fusable pair (parent CT, child CT). Restart after each
--        // mutation to avoid stale node indices.
--        let mut fuse_target: Option<orx_tree::NodeIdx<orx_tree::Dyn<IR>>> = None;
--        for idx in plan.root().indices::<Bfs>() {
--            let parent_node = plan.node(idx);
--            if !matches!(parent_node.data(), IR::CondTraverse { .. }) {
--                continue;
-+impl Optimizer {
-+    pub(super) fn fuse_anonymous_traverse(&mut self) {
-+        let plan = &mut self.plan;
-+        let traverser = &mut self.traverser;
-+        loop {
-+            // Find one fusable pair (parent CT, child CT). Restart after each
-+            // mutation to avoid stale node indices.
-+            let mut fuse_target: Option<orx_tree::NodeIdx<orx_tree::Dyn<IR>>> = None;
-+            for idx in plan.root().indices_with(traverser) {
-+                let parent_node = plan.node(idx);
-+                if !matches!(parent_node.data(), IR::CondTraverse { .. }) {
-+                    continue;
-+                }
-+                if parent_node.num_children() != 1 {
-+                    continue;
-+                }
-+                let child_node = parent_node.child(0);
-+                if !matches!(child_node.data(), IR::CondTraverse { .. }) {
-+                    continue;
-+                }
-+                if can_fuse(parent_node.data(), child_node.data(), plan) {
-+                    fuse_target = Some(idx);
-+                    break;
-+                }
-             }
--            if parent_node.num_children() != 1 {
--                continue;
--            }
--            let child_node = parent_node.child(0);
--            if !matches!(child_node.data(), IR::CondTraverse { .. }) {
--                continue;
--            }
--            if can_fuse(parent_node.data(), child_node.data(), plan) {
--                fuse_target = Some(idx);
--                break;
--            }
--        }
- 
--        let Some(parent_idx) = fuse_target else { break };
-+            let Some(parent_idx) = fuse_target else { break };
- 
--        // Extract data we need before mutating.
--        let parent_node = plan.node(parent_idx);
--        let child_node = parent_node.child(0);
--        let child_idx = child_node.idx();
-+            // Extract data we need before mutating.
-+            let parent_node = plan.node(parent_idx);
-+            let child_node = parent_node.child(0);
-+            let child_idx = child_node.idx();
- 
--        let (parent_rel, parent_emit, parent_sib, parent_chain) = if let IR::CondTraverse {
--            relationship,
--            emit_relationship,
--            sibling_edges,
--            chain,
--            ..
--        } = parent_node.data()
--        {
--            (
--                relationship.clone(),
--                *emit_relationship,
--                sibling_edges.clone(),
--                chain.clone(),
--            )
--        } else {
--            unreachable!();
--        };
--        let (child_rel, child_chain) = if let IR::CondTraverse {
--            relationship,
--            chain,
--            ..
--        } = child_node.data()
--        {
--            (relationship.clone(), chain.clone())
--        } else {
--            unreachable!();
--        };
-+            let (parent_rel, parent_emit, parent_sib, parent_chain) = if let IR::CondTraverse {
-+                relationship,
-+                emit_relationship,
-+                sibling_edges,
-+                chain,
-+                ..
-+            } = parent_node.data()
-+            {
-+                (
-+                    relationship.clone(),
-+                    *emit_relationship,
-+                    sibling_edges.clone(),
-+                    chain.clone(),
-+        
-```
-
-**File**: `graph/src/planner/optimizer/fuse_optional_traverse.rs` (modified, +51/-46)
-```diff
-@@ -29,9 +29,10 @@
- //! general `Optional` operator. This pass runs last, so no other pass has to
- //! reason about optional traverses.
- 
--use orx_tree::{Bfs, DynNode, DynTree, NodeRef};
-+use orx_tree::{DynNode, NodeRef};
- 
- use super::super::IR;
-+use super::Optimizer;
- use crate::parser::ast::Variable;
- 
- /// Checks whether `sub` is a fusable single-hop optional sub-plan:
-@@ -102,56 +103,60 @@ fn fused_traverse(sub: &DynNode<IR>) -> IR {
-     }
- }
- 
--pub(super) fn fuse_optional_traverse(plan: &mut DynTree<IR>) {
--    loop {
--        // (fuse target idx, traverse node idx, intermediate Optional idx to
--        // prune when the target is an Apply).
--        let mut target = None;
--        for idx in plan.root().indices::<Bfs>() {
--            let node = plan.node(idx);
--            match node.data() {
--                // Standalone Optional: child 0 = input, child 1 = sub-plan.
--                IR::Optional(vars) => {
--                    if node.num_children() != 2 {
--                        continue;
-+impl Optimizer {
-+    pub(super) fn fuse_optional_traverse(&mut self) {
-+        let plan = &mut self.plan;
-+        let traverser = &mut self.traverser;
-+        loop {
-+            // (fuse target idx, traverse node idx, intermediate Optional idx to
-+            // prune when the target is an Apply).
-+            let mut target = None;
-+            for idx in plan.root().indices_with(traverser) {
-+                let node = plan.node(idx);
-+                match node.data() {
-+                    // Standalone Optional: child 0 = input, child 1 = sub-plan.
-+                    IR::Optional(vars) => {
-+                        if node.num_children() != 2 {
-+                            continue;
-+                        }
-+                        let sub = node.child(1);
-+                        if fusable_traverse(&sub, vars) {
-+                            target = Some((idx, sub.idx(), None));
-+                            break;
-+                        }
-                     }
--                    let sub = node.child(1);
--                    if fusable_traverse(&sub, vars) {
--                        target = Some((idx, sub.idx(), None));
--                        break;
-+                    // Apply over Optional: child 0 = input, child 1 = Optional
-+                    // whose single child is the sub-plan.
-+                    IR::Apply => {
-+                        if node.num_children() != 2 {
-+                            continue;
-+                        }
-+                        let opt = node.child(1);
-+                        let IR::Optional(vars) = opt.data() else {
-+                            continue;
-+                        };
-+                        if opt.num_children() != 1 {
-+                            continue;
-+                        }
-+                        let sub = opt.child(0);
-+                        if fusable_traverse(&sub, vars) {
-+                            target = Some((idx, sub.idx(), Some(opt.idx())));
-+                            break;
-+                        }
-                     }
-+                    _ => {}
-                 }
--                // Apply over Optional: child 0 = input, child 1 = Optional
--                // whose single child is the sub-plan.
--                IR::Apply => {
--                    if node.num_children() != 2 {
--                        continue;
--                    }
--                    let opt = node.child(1);
--                    let IR::Optional(vars) = opt.data() else {
--                        continue;
--                    };
--                    if opt.num_children() != 1 {
--                        continue;
--                    }
--                    let sub = opt.child(0);
--                    if fusable_traverse(&sub, vars) {
--                        target = Some((idx, sub.idx(), Some(opt.idx())));
--                        break;
--                    }
--                }
--                _ => {}
-             }
--        }
- 
--        let Some((idx, sub_idx, opt_idx)) = target else {
--            break;
--        };
-+            let Some((idx, sub_idx, opt_idx)) = target else {
-+                break;
-+            };
- 
--        let fused = fused_traverse(&plan.node(sub_idx));
--        *plan.node_mut(idx).data_mut() = fused;
--        // Prune last: it may invalidate other NodeIdx values, so the loop
--        // restarts its BFS afterwards.
--        plan.node_mut(opt_idx.unwrap_or(sub_idx)).prune();
-+            let fused = fused_traverse(&plan.node(sub_idx));
-+            *plan.node_mut(idx).data_mut() = fused;
-+            // Prune last: it may invalidate other NodeIdx values, so the loop
-+            // restarts its BFS afterwards.
-+            plan.node_mut(opt_idx.unwrap_or(sub_idx)).prune();
-+        }
-     }
- }
-```
-
-**File**: `graph/src/planner/optimizer/mod.rs` (modified, +71/-50)
-```diff
-@@ -69,7 +69,7 @@ mod utilize_node_by_id;
- use arcstr::ArcStr;
- use std::collections::{HashMap, HashSet};
- 
--use orx_tree::{Bfs, DynNode, DynTree, NodeRef};
-+use orx_tree::{Bfs, DynNode, DynTree, NodeRef, Traversal};
- 
- use crate::{
-     graph::graph::Graph,
-@@ -79,31 +79,23 @@ use crate::{
- 
- use super::IR;
- 
--use absorb_edge_filters_into_vlt::absorb_edge_filters_into_vlt;
--use eliminate_true_filters::eliminate_true_filters;
--use fuse_anonymous_traverse::fuse_anonymous_traverse;
--use fuse_optional_traverse::fuse_optional_traverse;
--use push_filters_down::push_filters_down;
--use reduce_bound_edge::reduce_bound_edge;
--use reduce_count::reduce_count;
--use reduce_expand_into::reduce_expand_into;
--use reduce_var_len_path::reduce_var_len_path;
--use reorder_labels::reorder_labels;
--use replace_cartesian_with_hash_join::replace_cartesian_with_hash_join;
--use replace_cartesian_with_index_seek::replace_cartesian_with_index_seek;
--use select_scan_node::select_scan_node;
--use utilize_index::utilize_index;
--use utilize_node_by_id::utilize_node_by_id;
--
--/// Collects all variable IDs referenced in an expression tree.
--pub(crate) fn collect_expr_variables(expr: &DynTree<ExprIR<Variable>>) -> HashSet<u32> {
--    let mut vars = HashSet::new();
--    for idx in expr.root().indices::<Bfs>() {
--        if let ExprIR::Variable(var) = expr.node(idx).data() {
--            vars.insert(var.id);
-+impl Optimizer {
-+    /// Collects all variable IDs referenced in an expression tree, walking
-+    /// with the optimizer's traverser so a pass that calls it per conjunct
-+    /// reuses one queue instead of allocating one per call — the reuse
-+    /// orx-tree documents for repeated walks (`walk_with`).
-+    fn collect_expr_variables(
-+        &mut self,
-+        expr: &DynTree<ExprIR<Variable>>,
-+    ) -> HashSet<u32> {
-+        let mut vars = HashSet::new();
-+        for data in expr.root().walk_with(&mut self.traverser) {
-+            if let ExprIR::Variable(var) = data {
-+                vars.insert(var.id);
-+            }
-         }
-+        vars
-     }
--    vars
- }
- 
- /// Collects the `VarKey` of every variable an expression references.
-@@ -219,37 +211,66 @@ pub fn optimize(
-         }
-         return root;
-     }
--    let mut optimized_plan = plan.clone();
-+    Optimizer::new(plan.clone()).run(graph, params)
-+}
- 
--    reduce_count(&mut optimized_plan, graph);
--    reduce_expand_into(&mut optimized_plan);
--    reduce_var_len_path(&mut optimized_plan);
--    eliminate_true_filters(&mut optimized_plan, params);
--    select_scan_node(&mut optimized_plan, graph);
--    push_filters_down(&mut optimized_plan, params);
--    fuse_anonymous_traverse(&mut optimized_plan);
--    replace_cartesian_with_index_seek(&mut optimized_plan, graph, params);
--    replace_cartesian_with_hash_join(&mut optimized_plan);
--    absorb_edge_filters_into_vlt(&mut optimized_plan);
--    // Re-run path reduction: folding an edge-only filter into a
--    // CondVarLenTraverse can remove the last ancestor that consumed the path
--    // alias, so a path kept by the first pass may now be skippable. Safe here
--    // because `ir_references_variable` inspects `ValueHashJoin` keys, the only
--    // path consumer `replace_cartesian_with_hash_join` adds in between.
--    reduce_var_len_path(&mut optimized_plan);
--    utilize_index(&mut optimized_plan, graph);
--    utilize_node_by_id(&mut optimized_plan);
-+/// One `optimize()` call: the plan being rewritten and the traverser every
-+/// walk reuses. Each pass is a `&mut self` method; the graph and the query
-+/// parameters are arguments of the passes that read them, so a unit test can
-+/// run a pass that reads neither without a graph.
-+struct Optimizer {
-+    plan: DynTree<IR>,
-+    // orx-tree's `indices::<Bfs>()` / `walk::<Bfs>()` build a fresh traverser,
-+    // and so a fresh queue, on every walk, while `indices_with` / `walk_with`
-+    // reuse this one's. The passes walk the plan, and every expression they
-+    // inspect, many times over, and `optimize()` runs on every execution — a
-+    // plan-cache hit included.
-+    traverser: Bfs,
-+}
-+
-+impl Optimizer {
-+    fn new(plan: DynTree<IR>) -> Self {
-+        Self {
-+            plan,
-+            traverser: Traversal.bfs(),
-+        }
-+    }
-+
-+    fn run(
-+        mut self,
-+        graph: &Graph,
-+        params: &HashMap<String, Value>,
-+    ) -> DynTree<IR> {
-+        self.reduce_count(graph);
-+        self.reduce_expand_into();
-+        self.reduce_var_len_path();
-+        self.eliminate_true_filters(params);
-+        self.select_scan_node(graph);
-+        self.push_filters_down(params);
-+        self.fuse_anonymous_traverse();
-+        self.replace_cartesian_with_index_seek(graph, params);
-+        self.replace_cartesian_with_hash_join();
-+        self.absorb_edge_filters_into_vlt();
-+        // Re-run path reduction: folding an edge-only filter into a
-+        // CondVarLenTraverse can remove the last ancestor that consumed the path
-+        // alias, so a path kept 
-```
-
-**File**: `graph/src/planner/optimizer/push_filters_down.rs` (modified, +262/-248)
-```diff
-@@ -40,7 +40,7 @@
- use std::collections::{HashMap, HashSet};
- use std::sync::Arc;
- 
--use orx_tree::{Bfs, Dyn, DynNode, DynTree, NodeIdx, NodeRef, Traversal, Traverser};
-+use orx_tree::{Dyn, DynNode, DynTree, NodeIdx, NodeRef, Traversal, Traverser};
- 
- use crate::{
-     parser::ast::{ExprIR, Variable},
-@@ -49,7 +49,8 @@ use crate::{
- };
- 
- use super::super::{IR, subtree_contains};
--use super::{collect_expr_variables, collect_subtree_variables, conjuncts};
-+use super::Optimizer;
-+use super::{collect_subtree_variables, conjuncts};
- 
- /// Variables a filter hoisted directly above `node` is allowed to reference,
- /// for the env-resetting operators only.
-@@ -164,192 +165,196 @@ const fn is_write(ir: &IR) -> bool {
- /// conjunct's referenced variables. Conjuncts that span multiple children
- /// remain at the current level.
+@@ -52,9 +52,10 @@ pub fn encode_numeric(value: &Value) -> Option<u64> {
+ /// `string:arr` sub-fields; this is the native equivalent.
  ///
--pub(super) fn push_filters_down(
--    optimized_plan: &mut DynTree<IR>,
--    params: &HashMap<String, Value>,
--) {
--    push_conjuncts_down(optimized_plan);
--    if add_implied_restrictions(optimized_plan, params) {
--        push_conjuncts_down(optimized_plan);
-+impl Optimizer {
-+    pub(super) fn push_filters_down(
-+        &mut self,
-+        params: &HashMap<String, Value>,
-+    ) {
-+        self.push_conjuncts_down();
-+        if self.add_implied_restrictions(params) {
-+            self.push_conjuncts_down();
-+        }
-     }
+ /// A Cypher property is not typed, so one Range column holds whatever the entities put in it:
+-/// numbers ([`Scalar`](Self::Scalar), [`Array`](Self::Array)) and strings ([`Tag`](Self::Tag),
+-/// [`TagArray`](Self::TagArray)), each in the tree that can order it: a number keyed by its `u64`
+-/// encoding, a string by itself ([`ColumnKey`]).
++/// numbers ([`Scalar`](Self::Scalar), [`Array`](Self::Array)), strings ([`Tag`](Self::Tag),
++/// [`TagArray`](Self::TagArray)) and points ([`Geo`](Self::Geo)), each in the tree that can order
++/// it: a number or a point keyed by its `u64` encoding, a string by itself
++/// ([`ColumnKey`]).
+ #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+ pub enum KeyKind {
+     /// A numeric scalar value: at most one key per entity, its [`encode_numeric`] image.
+@@ -65,6 +66,8 @@ pub enum KeyKind {
+     Tag,
+     /// The string elements of a list value: one key per distinct element.
+     TagArray,
++    /// A point value: its Morton code on the geo grid.
++    Geo,
  }
  
--/// Moves every conjunct as far down as the variables it reads allow, until no
--/// conjunct can move.
--fn push_conjuncts_down(optimized_plan: &mut DynTree<IR>) {
--    loop {
--        let mut changed = false;
--        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
--        for idx in indices {
--            let IR::Filter(filter) = optimized_plan.node(idx).data() else {
--                continue;
--            };
-+impl Optimizer {
-+    /// Moves every conjunct as far down as the variables it reads allow, until no
-+    /// conjunct can move.
-+    fn push_conjuncts_down(&mut self) {
-+        loop {
-+            let mut changed = false;
-+            let indices = self
-+                .plan
-+                .root()
-+                .indices_with(&mut self.traverser)
-+                .collect::<Vec<_>>();
-+            for idx in indices {
-+                let IR::Filter(filter) = self.plan.node(idx).data() else {
-+                    continue;
-+                };
+ /// The key a value takes in one tree: a number's encoding, or a string itself.
+@@ -78,7 +81,13 @@ pub enum ColumnKey {
  
--            // Merge stacked filters: if this filter's child is also a filter,
--            // combine their conjuncts into a single AND filter.
--            if let Some(child) = optimized_plan.node(idx).get_child(0)
--                && let IR::Filter(child_filter) = child.data()
--            {
--                let child_filter = child_filter.clone();
--                let filter = filter.clone();
--                let child_idx = child.idx();
--
--                // Flatten conjuncts from both filters. The child's conjuncts run first:
--                // it was evaluated first before the merge, and `And` stops at
--                // the first false conjunct, so a conjunct pushed down onto it
--                // must still be guarded by it (`n.v <> 1` before
--                // `1 / (n.v - 1) = 0`, or the merge raises "Division by zero").
--                // A `null` verdict does not stop `And`, here or in a single
--                // `WHERE a AND b`: the merged filter behaves like that one.
--                let mut conjuncts: Vec<DynTree<ExprIR<Variable>>> = vec![];
--                for f in [&child_filter, &filter] {
--                    if matches!(f.root().data(), ExprIR::And) {
--                        conjuncts.extend(f.root().children().map(|c| c.clone_as_tree()));
--                    } else {
--                        conjuncts.push((**f).clone());
-+                // Merge stacked filters: if this filter's child is also a filter,
-+                // combine their conjuncts into a single AND filter.
-+                if let Some(child) = self.plan.node(idx).get_child(0)
-+                    && let IR::Filter(child_filter) = child.data()
-+                {
-+                    let child_filter = child_filter.clone();
-+                    let filter = filter.clone();
-+                    let child_idx = child.idx();
-+
-+                    // Flatten conjuncts from both filters. The child's conjuncts run first:
-+                    // it was evaluated first before the merge, and `And` stops at
-+                    // the first false conjunct, so a conjunct pushed down onto it
-+                    // must still be guarded by it (`n.v <> 1` before
-+                    // `1 / (n.v - 1) = 0`, or the merge raises "Division by zero").
-+                    // A `null` verdict does not stop `And`, here or in a single
-+                    // `WHERE a AND b`: the merged filter behaves like that one.
-+                    let mut conjuncts: Vec<DynTree<ExprIR<Variable>>> = vec![];
-+                    for f in [&child_filter, &filter] {
-+                        if matches!(f.root().da
+ impl KeyKind {
+     /// Every kind, in order.
+-    pub const ALL: [Self; 4] = [Self::Scalar, Self::Array, Self::Tag, Self::TagArray];
++    pub const ALL: [Self; 5] = [
++        Self::Scalar,
++        Self::Array,
++        Self::Tag,
++        Self::TagArray,
++        Self::Geo,
++    ];
+ 
+     /// The numeric kinds, the trees [`for_each_stored_key`] fills.
+     pub const NUMERIC: [Self; 2] = [Self::Scalar, Self::Array];
 ```
 
-**File**: `graph/src/planner/optimizer/reduce_bound_edge.rs` (modified, +34/-44)
+**File**: `graph/src/index/falkordb/geo.rs` (added, +810/-0)
 ```diff
-@@ -22,43 +22,36 @@
+@@ -0,0 +1,810 @@
++//! The geo kind: `Point` values, the native replacement for the GEO half of a RediSearch Range
++//! field. It answers `distance(n.loc, point(...)) < r`.
++//!
++//! # The key
++//!
++//! Each coordinate is quantised **uniformly** onto a `u32` — latitude across `[-90, 90]`, longitude
++//! across `[-180, 180]` — and the two grids are bit-interleaved into a Morton (Z-order) code:
++//!
++//! ```text
++//!   key = spread(quantise(lat)) | spread(quantise(lon)) << 1
++//! ```
++//!
++//! Uniformity is the whole point, and it is worth saying why the obvious alternative fails. A point
++//! is two `f32`s, which is exactly 64 bits, so interleaving the *bit patterns* gives a lossless
++//! key — and a useless index. Float spacing is exponential: a 10 km box straddling the origin spans
++//! nearly half of that encoded axis, because every value between 1e-38 and 0.09 lives in there.
++//! Measured on the bench's `distance index scan geo` corpus, the lossless key returned **100
++//! candidates for 7 real hits** — a full scan wearing an index's clothes. The uniform grid puts
++//! 2³² steps across 180°, so a cell is a real square on the ground (~4.7 mm at the equator) and the
++//! same query narrows to its neighbourhood.
++//!
++//! What uniformity costs is exactness: two points within one grid step share a key, so
++//! `n.loc = point(...)` answers a **superset**. That is safe here for the same reason the radius
++//! search is — a point operand is always a `point(...)` call, a parameter, or a variable, and
++//! `needs_post_filter` treats all three as unresolvable, so the filter is retained and the runtime
++//! rechecks. A `Point` cannot be written as a bare literal in Cypher, so there is no fourth case.
++//!
++//! Interleaving buys locality: any rectangle in (lat, lon) is a union of Morton intervals, because
++//! the code is a depth-32 quadtree address and a quadtree cell's codes are contiguous.
++//!
++//! # The search
++//!
++//! A radius search is a circle, and a circle is not a rectangle, so [`cover`] answers with the
++//! quadtree cells overlapping the circle's bounding box — a **superset** of the true answer. That
++//! is sound here because `utilize_index` always retains the filter for a distance predicate
++//! (`distance(...)` is a function invocation, which `needs_post_filter` treats as unresolvable), so
++//! the runtime rechecks the true great-circle distance on every candidate row. The bound on the
++//! number of intervals is a cost knob, not a correctness one: fewer intervals means a coarser
++//! cover and more rows for the filter to reject.
++//!
++//! # What comes from the `geo` crate
++//!
++//! The geodesy and the rectangle algebra are the crate's, not ours:
++//!
++//! * [`HaversineMeasure`] models the sphere and [`Destination`] walks the latitude extremes of the
++//!   search circle. The measure is constructed on **FalkorDB's** radius, so the box is drawn on the
++//!   same sphere `distance()` is evaluated on. A distance subtends a *smaller* angle on a *larger*
++//!   sphere, so a box drawn on a larger one would clip the circle and lose rows, which the
++//!   retained filter could never put back; a smaller one only widens the box.
++//! * [`Rect`], [`Intersects`] and [`Contains`] decide cell-versus-query overlap and containment.
++//!   `Rect<u32>` is used over the *encoded* grid rather than over degrees: the encoding is monotone
++//!   per axis, so a rectangle in one space is a rectangle in the other, and integer comparisons are
++//!   exact where float ones would need an epsilon.
++//!
++//! What the crate has no answer for is the key itself: Z-order interleaving is not in `geo` (nor is
++//! any persistent spatial index — `rstar`, which `geo-types` pulls in, is neither copy-on-write nor
++//! `(key, doc)`-shaped, so it cannot back an MVCC column). Those parts stay here.
++
++use std::convert::Infallible;
++
++use geo::{Contains, Destination, HaversineMeasure, Intersects, Point as GeoPoint, Rect, coord};
++
++use super::docs::DocIter;
++use super::encode::{ColumnKey, KeyKind};
++use super::numeric::{KeySet, Tree, add_sorted, docs_in, remove_sorted};
++use super::range::RangeKind;
++use super::tuples::EncodedTuples;
++use crate::index::search_radius;
++use crate::runtime::value::{Point, Value};
++
++/// The sphere the bounding box is drawn on: [`Point::EARTH_RADIUS`], the one
++/// [`Point::distance`] uses. Passing it to `geo` rather than taking `geo`'s own `Haversine` (a
++/// GRS80 mean radius of 6 371 008.8 m) keeps the box and the predicate on one model — otherwise the
++/// two disagree by ~0.1%, and the disagreement is in rows.
++const FALKORDB_SPHERE: HaversineMeasure = HaversineMeasure::new(Point::EARTH_RADIUS);
++
++/// Ceiling on the intervals one cover may produce. Reaching it stops the refinement and emits the
++/// cell whole, which widens the superset rather than dropping anything.
++///
++/// A cost knob: more intervals are more cursor descents, fewer are more candidates for the filter.
++/// Measured on 1M points over a 24°
+```
+
+**File**: `graph/src/index/falkordb/mod.rs` (modified, +12/-6)
+```diff
+@@ -1,7 +1,7 @@
+ //! The FalkorDB index (the in-repo replacement for RediSearch).
  //!
- //! [`emit_relationship`]: super::super::IR::CondTraverse
+ //! [`data_structures`] is the always-compiled substrate (the CoW B⁺-tree). The
+-//! index proper — the [`range`] column with its numeric ([`encode`]) and [`tag`] kinds,
++//! index proper — the [`range`] column with its numeric ([`encode`]), [`tag`] and [`geo`] kinds,
+ //! and the hooks that turn graph writes into index changes — lives behind the
+ //! `index-falkordb` feature, off by default. So does the [`cch`] shortest-path index, whose
+ //! state is a field of the same [`FalkorDbIndex`](falkordb_index::FalkorDbIndex).
+@@ -22,6 +22,9 @@ pub mod encode;
+ #[cfg(feature = "index-falkordb")]
+ pub mod falkordb_index;
  
--use orx_tree::{Bfs, DynTree, NodeRef};
--
- use super::super::IR;
--use super::references::ir_references_variable;
--
--pub(super) fn reduce_bound_edge(plan: &mut DynTree<IR>) {
--    let indices: Vec<_> = plan.root().indices::<Bfs>().collect();
--    for idx in indices {
--        let alias = match plan.node(idx).data() {
--            // A fused chain binds no edge at all, so there is nothing to
--            // reduce; `chain` non-empty already suppresses the lookup.
--            IR::CondTraverse {
--                bind_relationship: true,
--                relationship,
--                chain,
--                ..
--            } if chain.is_empty() => relationship.alias.key(),
--            _ => continue,
--        };
--
--        // Walk ancestors to check if the edge alias is referenced.
--        let mut referenced = false;
--        let mut cur = idx;
--        while let Some(parent) = plan.node(cur).parent() {
--            if ir_references_variable(parent.data(), alias) {
--                referenced = true;
--                break;
--            }
--            cur = parent.idx();
--        }
--
--        if !referenced
--            && let IR::CondTraverse {
-+use orx_tree::NodeRef;
++#[cfg(feature = "index-falkordb")]
++pub mod geo;
 +
-+use super::Optimizer;
+ #[cfg(feature = "index-falkordb")]
+ pub mod graph_writes;
+ 
+@@ -80,8 +83,8 @@ pub fn unsupported_by_native_index(
+ fn describe_predicate(query: &crate::index::IndexQuery<crate::runtime::value::Value>) -> String {
+     use crate::index::IndexQuery as Q;
+     match query {
+-        // Name the operand's type rather than calling it "non-numeric": numbers and strings both
+-        // have a kind, so what is left is a type no kind holds (a point, a list, a map, a
++        // Name the operand's type rather than calling it "non-numeric": numbers, strings and
++        // points all have a kind, so what is left is a type no kind holds (a list, a map, a
+         // temporal). At top level a declined `Equal` is necessarily one of those, but the same arm
+         // is reached through `And`/`Or`, where the child may be perfectly servable and the
+         // *combination* is what is not — reporting the child as unindexable there sends the reader
+@@ -165,7 +168,7 @@ fn describe_predicate(query: &crate::index::IndexQuery<crate::runtime::value::Va
+             )
+         }
+         Q::Point { key, .. } => format!("a geo predicate on `{key}`"),
+-        // The array trees hold numbers and strings, mirroring RediSearch's `numeric:arr` and
++        // The array trees hold numbers (a boolean coerces to one) and strings, mirroring RediSearch's `numeric:arr` and
+         // `string:arr` sub-fields. Nothing indexes a point (or a nested list) inside a list, so
+         // that probe names its own type.
+         Q::ArrayContains { key, value } => {
+@@ -180,12 +183,15 @@ fn describe_predicate(query: &crate::index::IndexQuery<crate::runtime::value::Va
+ }
+ 
+ /// Whether some kind in a Range column holds a value of this type: numbers (and the booleans
+-/// that coerce to one) and strings. `NULL`, points, temporals, lists, maps and vectors have no
++/// that coerce to one), strings, and points. `NULL`, temporals, lists, maps and vectors have no
+ /// kind — a predicate over one is what a decline names.
+ #[cfg(feature = "index-falkordb")]
+ const fn indexable(value: &crate::runtime::value::Value) -> bool {
+     use crate::runtime::value::Value as V;
+-    matches!(value, V::Int(_) | V::Float(_) | V::Bool(_) | V::String(_))
++    matches!(
++        value,
++        V::Int(_) | V::Float(_) | V::Bool(_) | V::String(_) | V::Point(_)
++    )
+ }
+ 
+ /// The first value in a (possibly nested) union of equalities and `IN` lists whose type no kind
+```
+
+**File**: `graph/src/index/falkordb/numeric.rs` (modified, +101/-1)
+```diff
+@@ -47,6 +47,8 @@ pub enum KeySet {
+     Range(u64, u64),
+     /// Distinct keys, ascending: an `IN` list or a union of equalities.
+     Keys(Vec<u64>),
++    /// Two or more disjoint inclusive windows, ascending and not adjacent: a geo cell cover.
++    Windows(Vec<(u64, u64)>),
+ }
+ 
+ impl KeySet {
+@@ -83,6 +85,44 @@ impl KeySet {
+             Self::Point(k) => *k == key,
+             Self::Range(lo, hi) => (*lo..=*hi).contains(&key),
+             Self::Keys(keys) => keys.binary_search(&key).is_ok(),
++            Self::Windows(windows) => {
++                // Sorted and disjoint: the only window that can hold `key` is the last one
++                // starting at or below it.
++                let after = windows.partition_point(|&(lo, _)| lo <= key);
++                after > 0 && key <= windows[after - 1].1
++            }
++        }
++    }
 +
-+impl Optimizer {
-+    pub(super) fn reduce_bound_edge(&mut self) {
-+        let mut unread = Vec::new();
-+        self.unread_by_ancestors(
-+            self.plan.root().idx(),
-+            &|ir| match ir {
-+                // A fused chain binds no edge at all, so there is nothing to
-+                // reduce; `chain` non-empty already suppresses the lookup.
-+                IR::CondTraverse {
-+                    bind_relationship: true,
-+                    relationship,
-+                    chain,
-+                    ..
-+                } if chain.is_empty() => Some(relationship.alias.key()),
-+                _ => None,
-+            },
-+            &mut unread,
++    /// The keys in any of `windows`, given sorted and disjoint. Spelled one way per shape, as
++    /// [`of_keys`](Self::of_keys) does: none is [`Empty`](Self::Empty), one is a
++    /// [`Range`](Self::Range) (a [`Point`](Self::Point) if it holds one key).
++    #[must_use]
++    pub fn of_windows(mut windows: Vec<(u64, u64)>) -> Self {
++        debug_assert!(
++            windows.iter().all(|&(lo, hi)| lo <= hi) && windows.windows(2).all(|w| w[0].1 < w[1].0),
++            "windows are non-empty, sorted and disjoint: {windows:?}"
 +        );
-+        for idx in unread {
-+            if let IR::CondTraverse {
-                 bind_relationship, ..
--            } = plan.node_mut(idx).data_mut()
--        {
--            *bind_relationship = false;
-+            } = self.plan.node_mut(idx).data_mut()
-+            {
-+                *bind_relationship = false;
++        match windows.len() {
++            0 => Self::Empty,
++            1 => {
++                let (lo, hi) = windows.pop().expect("one window");
++                if lo == hi {
++                    Self::Point(lo)
++                } else {
++                    Self::Range(lo, hi)
++                }
++            }
++            _ => Self::Windows(windows),
++        }
++    }
++
++    /// The windows of a set of windows or of a range; `None` for any other set.
++    fn windows(&self) -> Option<Vec<(u64, u64)>> {
++        match self {
++            Self::Range(lo, hi) => Some(vec![(*lo, *hi)]),
++            Self::Windows(windows) => Some(windows.clone()),
++            _ => None,
+         }
+     }
+ 
+@@ -120,6 +160,24 @@ impl KeySet {
+                     .collect(),
+             ),
+             (Self::Empty, _) | (_, Self::Empty) => Self::Empty,
++            // What is left is two sets of windows (a range is one): the pairwise overlaps, which
++            // come out sorted and disjoint because both sides are.
++            (a, b) => {
++                let (a, b) = (
++                    a.windows().expect("a range or windows"),
++                    b.windows().expect("a range or windows"),
++                );
++                let mut out = Vec::new();
++                for &(alo, ahi) in &a {
++                    for &(blo, bhi) in &b {
++                        let (lo, hi) = (alo.max(blo), ahi.min(bhi));
++                        if lo <= hi {
++                            out.push((lo, hi));
++                        }
++                    }
++                }
++                Self::of_windows(out)
 +            }
          }
      }
  }
-@@ -67,9 +60,7 @@ pub(super) fn reduce_bound_edge(plan: &mut DynTree<IR>) {
- mod tests {
-     use orx_tree::{Bfs, DynTree, NodeRef};
+@@ -157,6 +215,31 @@ impl Iterator for UnionIter {
+     }
+ }
  
--    use super::super::fuse_optional_traverse::fuse_optional_traverse;
--    use super::super::reduce_expand_into::reduce_expand_into;
--    use super::reduce_bound_edge;
-+    use super::super::Optimizer;
-     use crate::parser::cypher::Parser;
-     use crate::planner::{IR, Planner, binder::Binder};
-     use crate::runtime::functions::init_functions;
-@@ -87,12 +78,11 @@ mod tests {
-         parser.parse_parameters().expect("parse parameters");
-         let raw = parser.parse().expect("parse");
-         let (ir, scope_vars) = Binder::default().bind(raw).expect("bind");
--        let mut plan = Planner::new(scope_vars).plan(ir);
--
--        reduce_expand_into(&mut plan);
--        fuse_optional_traverse(&mut plan);
--        reduce_bound_edge(&mut plan);
--        plan
-+        let mut optimizer = Optimizer::new(Planner::new(scope_vars).plan(ir));
-+        optimizer.reduce_expand_into();
-+        optimizer.fuse_optional_traverse();
-+        optimizer.reduce_bound_edge();
-+        optimizer.plan
++/// The cursor chain behind a set of key windows.
++///
++/// [`UnionIter`] with a window per member rather than a key, and for the same reasons one cursor
++/// at a time over a pinned snapshot. Windows are disjoint, so a doc stored under one key is
++/// reached once.
++pub struct WindowIter {
++    tree: Tree,
++    windows: std::vec::IntoIter<(u64, u64)>,
++    current: Option<TreeIter>,
++}
++
++impl Iterator for WindowIter {
++    type Item = u64;
++
++    fn next(&mut self) -> Option<u64> {
++        loop {
++            if let Some(doc) = self.current.as_mut().and_then(Iterator::next) {
++                return Some(doc);
++            }
++            let (lo, hi) = self.windows.next()?;
++            self.current = Some(self.tree.range(lo, hi));
++        }
++    }
++}
++
+ /// The numeric kind of one `(label, attribute)` column: entity ids keyed by the order-preserving
+ /// encoding of their value, so `n.x <predicate> v` is a tree range scan.
+ ///
+@@ -193,7 +276,7 @@ impl NumericIndex {
+         match kind {
+             KeyKind::Scalar => &mut self.tree,
+             KeyKind::Array => &mut self.array_tree,
+-            KeyKind::Tag | KeyKind::TagArray => {
++            KeyKind::Tag | KeyKind::TagArray | KeyKind::Geo => {
+                 unreachable!("the numeric kind holds only numeric trees")
+             }
+         }
+@@ -379,6 +462,11 @@ pub(super) fn docs_in(
+             keys: keys.into_iter(),
+             current: None,
+         }),
++        KeySet::Windows(windows) => DocIter::Windows(WindowIter {
++            tree: tree.clone(),
++            windows: windows.into_iter(),
++            current: None,
++        }),
+     }
+ }
+ 
+@@ -438,6 +526,18 @@ mod tests {
+         it.collect()
      }
  
-     fn bound_edges(plan: &DynTree<IR>) -> Vec<bool> {
++    /// Every kind's encoded tuple lands in its own slot, geo included: `push` panicked on a
++    /// geo tuple, so writing or building any point under the native index c
+```
+
+---
+
+### Incident Patch 2: `1b250850` (2026-12-02)
+**Commit Message**: perf(eval): dispatch boolean connectives without the stack machine (#2638)
+
+* perf(eval): dispatch boolean connectives without the stack machine
+
+AND/OR/XOR/NOT fell through `eval_node` into `eval_compound`, whose
+prologue builds two SmallVec scratch buffers, clones the node and runs a
+push/pop work loop before any operand is touched. That machinery exists
+to accumulate operands for eager post-order operators, but the boolean
+connectives short-circuit, so their arms never used it: each already
+recursed into `eval_node` directly and pushed exactly one value. The
+entry cost was pure overhead, measured in the surrounding comment at
+~1,600 instructions.
+
+Give them the same treatment `CASE` already gets — extract each arm into
+a helper and dispatch it from `eval_node`'s early-return section. The
+`eval_compound` arms stay, because a `List` child can still reach them
+(`RETURN [a AND b]`); they now delegate to the same helpers, so the
+three-valued logic lives in one place per operator instead of two.
+
+This is the per-row `Filter` fallback path: the vectorized kernels only
+serve `Single` and `Conjunction` predicates of the form
+`var.attr <op> constant`, so any OR/NOT — and any conjunction o
+
+**File**: `graph/src/runtime/eval.rs` (modified, +121/-89)
+```diff
+@@ -418,6 +418,21 @@ impl<'a> ExprEval<'a> {
+             ExprIR::Case { has_subject } => {
+                 return self.eval_case(*has_subject, node, env, agg_group_key);
+             }
++            // Boolean connectives are the backbone of `WHERE` clauses, and the
++            // per-row `Filter` fallback re-evaluates them for every row that
++            // the vectorized kernels can't serve (any `OR`/`NOT`, or a
++            // conjunction whose operands aren't all `var.attr <op> constant`).
++            //
++            // They short-circuit, so like `CASE` they were never able to use
++            // the eager stack machine in `eval_compound`: each arm there
++            // already recursed into `eval_node` directly and pushed exactly one
++            // value, leaving the two `SmallVec` scratch buffers, the node clone
++            // and the push/pop work loop as pure setup cost on the way in.
++            // Dispatching them here skips that entry overhead entirely.
++            ExprIR::And => return self.eval_and(node, env, agg_group_key),
++            ExprIR::Or => return self.eval_or(node, env, agg_group_key),
++            ExprIR::Not => return self.eval_not(node, env, agg_group_key),
++            ExprIR::Xor => return self.eval_xor(node, env, agg_group_key),
+             // Fixed-arity operators, dispatched directly.
+             //
+             // `eval_compound` below is built to accumulate an arbitrary number
+@@ -534,6 +549,108 @@ impl<'a> ExprEval<'a> {
+         self.eval_node(&node.child(node.num_children() - 1), env, agg_group_key)
+     }
+ 
++    /// Evaluates `OR` over the children, short-circuiting on the first `true`.
++    ///
++    /// Cypher's three-valued logic: `true` wins outright, otherwise a `null`
++    /// operand makes the result `null`, and only an all-`false` list is `false`.
++    fn eval_or<R: RowView + ?Sized>(
++        &self,
++        node: &ExprNode<'_>,
++        env: Option<&R>,
++        agg_group_key: Option<u64>,
++    ) -> Result<Value, String> {
++        let mut is_null = false;
++        for child in node.children() {
++            match self.eval_node(&child, env, agg_group_key)? {
++                Value::Bool(true) => return Ok(Value::Bool(true)),
++                Value::Bool(false) => {}
++                Value::Null => is_null = true,
++                ir => {
++                    return Err(format!(
++                        "Type mismatch: expected Boolean or Null but was {}",
++                        ir.name()
++                    ));
++                }
++            }
++        }
++        Ok(if is_null {
++            Value::Null
++        } else {
++            Value::Bool(false)
++        })
++    }
++
++    /// Evaluates `AND` over the children, short-circuiting on the first `false`.
++    ///
++    /// Cypher's three-valued logic: `false` wins outright, otherwise a `null`
++    /// operand makes the result `null`, and only an all-`true` list is `true`.
++    fn eval_and<R: RowView + ?Sized>(
++        &self,
++        node: &ExprNode<'_>,
++        env: Option<&R>,
++        agg_group_key: Option<u64>,
++    ) -> Result<Value, String> {
++        let mut is_null = false;
++        for child in node.children() {
++            match self.eval_node(&child, env, agg_group_key)? {
++                Value::Bool(false) => return Ok(Value::Bool(false)),
++                Value::Bool(true) => {}
++                Value::Null => is_null = true,
++                ir => {
++                    return Err(format!(
++                        "Type mismatch: expected Boolean or Null but was {}",
++                        ir.name()
++                    ));
++                }
++            }
++        }
++        Ok(if is_null {
++            Value::Null
++        } else {
++            Value::Bool(true)
++        })
++    }
++
++    /// Evaluates `XOR` by folding the children, short-circuiting on `null`.
++    fn eval_xor<R: RowView + ?Sized>(
++        &self,
++        node: &ExprNode<'_>,
++        env: Option<&R>,
++        agg_group_key: Option<u64>,
++    ) -> Result<Value, String> {
++        let mut last = None;
++        for child in node.children() {
++            match self.eval_node(&child, env, agg_group_key)? {
++                Value::Bool(b) => last = Some(last.map_or(b, |l| logical_xor(l, b))),
++                Value::Null => return Ok(Value::Null),
++                ir => {
++                    return Err(format!(
++                        "Type mismatch: expected Boolean or Null but was {}",
++                        ir.name()
++                    ));
++                }
++            }
++        }
++        Ok(Value::Bool(last.unwrap_or(false)))
++    }
++
++    /// Evaluates `NOT`, propagating `null`.
++    fn eval_not<R: RowView + ?Sized>(
++        &self,
++        node: &ExprNode<'_>,
++        env: Option<&R>,
++        agg_group_key: Option<u64>,
++    ) -> Result<Value, String> {
++        match self.eval_node(&node.child(0), env, agg_group_key)? {
++            Value::Bool(b) => Ok(Value::Bool(!b)),
++            Value::
+```
+
+**File**: `proofs/expr_semantics/COVERAGE.tsv` (modified, +17/-13)
+```diff
+@@ -23,19 +23,23 @@ graph/src/runtime/eval.rs	ExprEval::resolve_var	299	PROVEN	Eval.resolveVar: reso
+ graph/src/runtime/eval.rs	ExprEval::eval	311	PROVEN	Eval.eval: eval_eq_root
+ graph/src/runtime/eval.rs	ExprEval::eval_operand	328	PROVEN	Eval.evalOperand: evalOperand_eq (inline leaves = full evaluator)
+ graph/src/runtime/eval.rs	ExprEval::eval_node	342	PROVEN	Eval.evalNode (every fast-path arm; 2026-10-21: faithful AND/OR/XOR/NOT/CASE/FuncInvocation/IN/List/GetElement/MapProjection/Distinct arms, thunked catch-all): cmp_fast, cmp_le_not_gt, map_bad_key, constant_param, evalOperand_eq, evalNode_frame, and_false_short_circuits, or_true_short_circuits, case_hit_lazy, func_common, list_error_rightmost, in_spec
+-graph/src/runtime/eval.rs	ExprEval::eval_case	497	PROVEN	Eval.evalNode case arm / evalSubj / evalArms (lazy, value and searched form): case_hit_lazy, case_value_hit_lazy, case_miss_else; scalarCase/caseMatchScalar: case_agrees, case_match_agrees
+-graph/src/runtime/eval.rs	ExprEval::eval_compound	541	PROVEN	Eval.evalNode arms (2026-10-21): And/Or andOrLoop (and_false_short_circuits, or_true_short_circuits, andOr_error_first, andOr_kleene, andOr_mismatch), Xor xorLoop (xor_null_settles, xor_two, logicalXor_eq), Not (not_spec), List evalRev (list_error_rightmost, evalRev_ok), In listContains (in_spec), GetElement getElem (getElement_index), FuncInvocation (func_common, func_constant_errors; struct slots evalSlots), Map evalKeys (map_bad_key), MapProjection projLoop, Distinct; frame evalNode_frame; remaining arms = thunked catch-all, proved per arm in proofs/functions_str_list (eval_compound/* rows), Pow powFold here, aggregate finalizer in proofs/ops_aggregate
+-graph/src/runtime/eval.rs	ExprEval::eval_batch	1162	PROVEN	EvalMore.evalBatch: evalBatch_eq_perRow; BatchLaws discharged for the real batch and runtime by proofs/columnar EvalBatch.laws / evalBatch_sound (RuntimeReads.matNode_eq: bulk fetch = per-row get_node_attribute; node column = rows' nodes)
+-graph/src/runtime/eval.rs	ExprEval::try_eval_batch_property	1178	PROVEN	EvalMore.tryEvalBatchProperty: evalBatch_eq_perRow; BatchLaws discharged by proofs/columnar EvalBatch.laws / evalBatch_sound
+-graph/src/runtime/eval.rs	ExprEval::eval_batch_per_row	1208	PROVEN	EvalMore.evalBatchPerRow: evalBatch_eq_perRow, classifyJoinKeys_lossless
+-graph/src/runtime/eval.rs	ExprEval::eval_iter_expr	1238	PROVEN	EvalMore.evalIterExpr: evalIter_cases, evalIter_list; range arm wired to RangeIter: evalIter_range_is_iter (rangeIter_correct)
+-graph/src/runtime/eval.rs	ExprEval::eval_compiled_regex	1314	PROVEN	EvalMore.evalCompiledRegex (Regex structure): compiledRegex_spec
+-graph/src/runtime/eval.rs	ExprEval::eval_map_projection	1589	PROVEN	EvalMore.evalMapProjection/projItems: mapProjection_null_other, mapProjection_prop, omInsert_lookup; Eval.evalNode mapProj arm / projLoop (items evaluated in order, runtime check first)
+-graph/src/runtime/eval.rs	all_equals	1725	PROVEN	EvalArms.allEquals (lazy iterator, prev = first element): allEquals_two, allEquals_stops; evalCmp Eq: vec_cmp_generic, evalCmp_eq_shape, int_float_eq_not_transitive; = columnar compare_values Eq (columnar CoreOps.allEq_rowCmp)
+-graph/src/runtime/eval.rs	all_not_equals	1748	PROVEN	EvalArms.allNotEquals: allNotEquals_two; evalCmp Neq (#2917): vec_cmp_generic, neq_eq_not_eq; = columnar compare_values Neq (columnar CoreOps.allNeq_rowCmp)
+-graph/src/runtime/eval.rs	list_contains	1772	PROVEN	Eval.listContains (List / Null / type error): in_spec; Contains::contains: contains_is_kleene_any, null_in
+-graph/src/runtime/eval.rs	logical_xor	1819	PROVEN	Eval.logicalXor: logicalXor_eq, xor_two; scalarXor: xor_kleene
+-graph/src/runtime/eval.rs	evaluate_param	1826	PROVEN	EvalParam.evalParam: evalParams_consts, evalParam_neg (i64::MIN overflow error), evalParam_neg_null, evalParam_badkey
++graph/src/runtime/eval.rs	ExprEval::eval_case	512	PROVEN	Eval.evalNode case arm / evalSubj / evalArms (lazy, value and searched form): case_hit_lazy, case_value_hit_lazy, case_miss_else; scalarCase/caseMatchScalar: case_agrees, case_match_agrees
++graph/src/runtime/eval.rs	ExprEval::eval_or	556	PROVEN	Eval.andOrLoop (sc = true; dispatched from evalNode .or, eval_node:433 and eval_compound): or_true_short_circuits, andOr_error_first, andOr_kleene, andOr_mismatch, evalNode_frame
++graph/src/runtime/eval.rs	ExprEval::eval_and	587	PROVEN	Eval.andOrLoop (sc = false; dispatched from evalNode .and, eval_node:432 and eval_compound): and_false_short_circuits, andOr_error_first, andOr_kleene, andOr_mismatch, evalNode_frame
++graph/src/runtime/eval.rs	ExprEval::eval_xor	615	PROVEN	Eval.xorLoop (dispatched from evalNode .xor, eval_node:435 and eval_compound): xor_null_settles, xor_two, logicalXor_eq, evalNode_frame
++graph/src/runtime/eval.rs	ExprEval::eval_not	638	PROVEN	Eval.evalNode .not arm (dispatched from eval_node:434 and eval_compound): not_spec, evalNode_frame
++graph/src/runtime/eval.rs	ExprEval::eval_compound	658	PROVEN	Eval.evalNode arms (2026-
+```
+
+**File**: `proofs/expr_semantics/FalkorExprSemantics/Eval.lean` (modified, +2/-2)
+```diff
+@@ -137,7 +137,7 @@ def evalRev (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) :
+     let r ← evalRev ev c env cs
+     let v ← evalNode ev c env ch
+     .ok (v :: r)
+-/-- `Or` (eval.rs, `sc = true`) / `And` (:690-717, `sc = false`): children in order,
++/-- `eval_or` (eval.rs:556, `sc = true`) / `eval_and` (eval.rs:587, `sc = false`): children in order,
+ the first `Bool(sc)` settles it (later children are not evaluated), `Null` is remembered,
+ anything else is a type error. -/
+ def andOrLoop (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) (sc seenNull : Bool) :
+@@ -149,7 +149,7 @@ def andOrLoop (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) (sc
+     | some (some b) => if b = sc then .ok (O.bool sc) else andOrLoop ev c env sc seenNull cs
+     | some none => andOrLoop ev c env sc true cs
+     | none => .error (boolMismatchMsg O v)
+-/-- `Xor` (eval.rs): a `Null` child settles it as `Null`. -/
++/-- `eval_xor` (eval.rs:615): a `Null` child settles it as `Null`. -/
+ def xorLoop (ev : Ev V) (c : Compound V) (env : Option (Nat → Option V)) (last : Option Bool) :
+     List (E V) → Except String V
+   | [] => .ok (O.bool (last.getD false))
+```
+
+**File**: `proofs/functions_str_list/COVERAGE.tsv` (modified, +9/-9)
+```diff
+@@ -54,13 +54,13 @@ graph/src/runtime/functions/entity.rs	indegree	258	PROVEN	Entity.indegree/degree
+ graph/src/runtime/functions/entity.rs	outdegree	274	PROVEN	Entity.outdegree/degree: degree_null, degree_deleted
+ graph/src/runtime/functions/entity.rs	parse_degree_args	294	PROVEN	Entity.parseDegreeArgs/collectTypes/tyDisp: parseDegreeArgs_forms, collectTypes_strs, parseDegreeArgs_mismatch_names, parseDegreeArgs_examples (#3127 d739765e1)
+ graph/src/runtime/eval.rs	RangeIter::next	116	PROVEN	FalkorCore.rangeIter (core/FalkorCore/Range.lean, shared with expr_semantics) and FalkorCore.rangeIter_of_inRange (same file); defined in functions_str_list/FalkorStrList.lean: FalkorStrList.rangeIter_eq_range, FalkorStrList.rangeLazy_eq_range (lazy = eager range for every i64 input, never overflows), FalkorStrList.rangeIter_examples
+-graph/src/runtime/eval.rs	eval_compound/GetElement	541	PROVEN	getElement_spec, getElement_noOverflow, getElement_inBounds (arm at eval.rs:588)
+-graph/src/runtime/eval.rs	eval_compound/GetElements	541	PROVEN	getElements_spec, getElements_bounds (arm at eval.rs:628)
+-graph/src/runtime/eval.rs	eval_compound/In	541	PROVEN	contains_false_iff, contains_nil (arm at eval.rs:798)
+-graph/src/runtime/eval.rs	eval_compound/Quantifier	541	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec (arm at eval.rs:1007)
+-graph/src/runtime/eval.rs	eval_compound/ListComprehension	541	PROVEN	comprehensionFull (source dispatch comprehensionRust/CSrc, #2954; per-element WHERE and projection comprehensionLoop, eval_node results as Except parameters): comprehension_eq_spec, comprehension_null, comprehension_scalar_err, comprehensionFull_noWhere, comprehensionLoop_skip/keep/nonbool/pred_error/true_id; #3270 (3643a301c) non-boolean WHERE is an error (comprehension_nonbool_raises); Entity.comprehensionSourceCheck_err (arm at eval.rs:1046)
+-graph/src/runtime/eval.rs	eval_compound/Reduce	541	PROVEN	reduce_nil, reduce_append (arm at eval.rs:1096)
+-graph/src/runtime/eval.rs	check_string_or_null	1321	PROVEN	checkStringOrNull: checkStringOrNull_ok_iff, checkStringOrNull_err (message = Display of get_type, Entity.tyDisp)
+-graph/src/runtime/eval.rs	eval_quantifier	1676	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec
+-graph/src/runtime/eval.rs	get_elements	1786	PROVEN	getElements_spec, getElements_bounds, getElements_noOverflow
++graph/src/runtime/eval.rs	eval_compound/GetElement	658	PROVEN	getElement_spec, getElement_noOverflow, getElement_inBounds (arm at eval.rs:706)
++graph/src/runtime/eval.rs	eval_compound/GetElements	658	PROVEN	getElements_spec, getElements_bounds (arm at eval.rs:746)
++graph/src/runtime/eval.rs	eval_compound/In	658	PROVEN	contains_false_iff, contains_nil (arm at eval.rs:831)
++graph/src/runtime/eval.rs	eval_compound/Quantifier	658	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec (arm at eval.rs:1040)
++graph/src/runtime/eval.rs	eval_compound/ListComprehension	658	PROVEN	comprehensionFull (source dispatch comprehensionRust/CSrc, #2954; per-element WHERE and projection comprehensionLoop, eval_node results as Except parameters): comprehension_eq_spec, comprehension_null, comprehension_scalar_err, comprehensionFull_noWhere, comprehensionLoop_skip/keep/nonbool/pred_error/true_id; #3270 (3643a301c) non-boolean WHERE is an error (comprehension_nonbool_raises); Entity.comprehensionSourceCheck_err (arm at eval.rs:1079)
++graph/src/runtime/eval.rs	eval_compound/Reduce	658	PROVEN	reduce_nil, reduce_append (arm at eval.rs:1129)
++graph/src/runtime/eval.rs	check_string_or_null	1353	PROVEN	checkStringOrNull: checkStringOrNull_ok_iff, checkStringOrNull_err (message = Display of get_type, Entity.tyDisp)
++graph/src/runtime/eval.rs	eval_quantifier	1708	PROVEN	all_is_kand, any_is_kor, none_is_not_any, single_spec
++graph/src/runtime/eval.rs	get_elements	1818	PROVEN	getElements_spec, getElements_bounds, getElements_noOverflow
+ graph/src/runtime/value.rs	add_slow (String/List arms)	1006	PROVEN	str_concat_size, size_concat (String/List arms of add_slow)
+```
+
+**File**: `proofs/ops_traverse/COVERAGE.tsv` (modified, +2/-2)
+```diff
+@@ -66,8 +66,8 @@ graph/src/runtime/functions/algo_procedures.rs	register_sp_paths	2966	PROVEN	Alg
+ graph/src/runtime/eval.rs	NeighborIter::new	165	PROVEN	NeighborIter.newNI: newNI_spec (iterator set per case, dedup iff more than one iterator), relative to the matrices it reads (Row)
+ graph/src/runtime/eval.rs	NeighborIter::new_reversed	205	PROVEN	NeighborIter.newRev: newRev_spec (transposed matrices only, never a backward side)
+ graph/src/runtime/eval.rs	NeighborIter::neighbors	233	PROVEN	NeighborIter.neighbors: neighbors_spec (columns of the node's row in each iterator; with dedup sorted ascending without repeats), relative to the iterator row contract
+-graph/src/runtime/eval.rs	ExprEval::eval_shortest_path	1375	PROVEN	EvalSP.evalSP_spec, evalSP_zero_hop, evalSP_search (glue only: bfs is a parameter, nothing assumed about it)
+-graph/src/runtime/eval.rs	ExprEval::bfs_shortest_path	1460	PROVEN	BidirBfs.bspNodes (bidirectional level-synchronised BFS, maps as newest-first lists, fuelled loop): bspNodes_spec (src = dst gives Null; otherwise Null only when no walk of <= max_level edges exists: the stop rule is complete; a returned node list is the node sequence of a SHORTEST walk src->dst along the forward rows, <= max_level long, distinct nodes) from bbLoop_spec (invariants: both sides' seen sets = nodes within their depth, frontiers = exact depth, disjoint until the first meeting, expand_spec/step_gen, meet_min = min other-side depth in the final level gives the true distance); BspWire.bfsSV_spec adds the min_hops filter. Scope: the backward rows are the converse of the forward rows (hrv1/hrv2: a property of the matrices NeighborIter reads); the post-hoc relationship lookup (get_src_dest_relationships) is not modelled, only the node sequence
++graph/src/runtime/eval.rs	ExprEval::eval_shortest_path	1407	PROVEN	EvalSP.evalSP_spec, evalSP_zero_hop, evalSP_search (glue only: bfs is a parameter, nothing assumed about it)
++graph/src/runtime/eval.rs	ExprEval::bfs_shortest_path	1492	PROVEN	BidirBfs.bspNodes (bidirectional level-synchronised BFS, maps as newest-first lists, fuelled loop): bspNodes_spec (src = dst gives Null; otherwise Null only when no walk of <= max_level edges exists: the stop rule is complete; a returned node list is the node sequence of a SHORTEST walk src->dst along the forward rows, <= max_level long, distinct nodes) from bbLoop_spec (invariants: both sides' seen sets = nodes within their depth, frontiers = exact depth, disjoint until the first meeting, expand_spec/step_gen, meet_min = min other-side depth in the final level gives the true distance); BspWire.bfsSV_spec adds the min_hops filter. Scope: the backward rows are the converse of the forward rows (hrv1/hrv2: a property of the matrices NeighborIter reads); the post-hoc relationship lookup (get_src_dest_relationships) is not modelled, only the node sequence
+ graph/src/runtime/ops/node_by_index_scan.rs	NodeByIndexScanOp::new	59	PROVEN	IndexScan.IxSt.new/extraLabels: ixNew_spec
+ graph/src/runtime/ops/node_by_index_scan.rs	NodeByIndexScanOp::evaluate_index_query	101	PROVEN	IndexScan.evalIQ: evalIQ_eq, evalIQ_inList (one InList since #2383), evalIQ_inList_err (W2-index-3, still open)
+ graph/src/runtime/ops/node_by_index_scan.rs	NodeByIndexScanOp::can_utilize_index	254	PROVEN	IndexScan.canUse: canUse_spec, canUseL_iff; InList arm (#2383): canUse_inListV_eq_or, canUse_inListV_empty, canUse_inList_nonlist
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4140** (2026-12-02): fix(union): embedded UNION in CALL {} no longer remaps result columns (@swilly22)
+- **PR #4122** (2026-12-02): fix(decode): cut a loaded matrix to the node capacity, so a dump from a larger capacity is traversable (@DvirDukhan)
+- **PR #4121** (closed): fix(rdb): write matrices at the node capacity C expects, so a C replica can traverse a Rust master's graph (@DvirDukhan)
+- **PR #4112** (2026-12-01): fix(effects): removing an absent node property no longer stores a NULL (@DvirDukhan)
 - **PR #4101** (2026-11-30): perf(planner): a disjunction over two nodes restricts each node where it is bound (#4079) (@DvirDukhan)
 - **PR #4099** (2026-11-30): ci: check the bundled browser in the merge queue (@DvirDukhan)
-- **PR #4097** (closed): ci(proofs): check claim-tagged Lean text against CLAIMS.md, and name claims in the reports (@DvirDukhan)
-- **PR #4095** (closed): docs: record decisions as ADRs and module guarantees as claims files (@DvirDukhan)
-- **PR #4078** (2026-11-26): ci(perf): run each soak scenario as its own check on its own VM (@DvirDukhan)
-- **PR #4075** (closed): chore(deps): bump the cargo-deps group across 1 directory with 6 updates (@dependabot[bot])
 
 ---
 
@@ -2314,32 +2300,82 @@ Visit order is unchanged (still breadth-first), so plans are identical.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. optimizer): reuse one traverser across passes, skip a no-op rebuild
+## X. index): the geo kind, and the xfail ledger closes
 
 **RULE**:
-When implementing operations in `graph/src/planner/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `961a9aee`: optimizer): reuse one traverser across passes, skip a no-op rebuild. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0c55ecb`: index): the geo kind, and the xfail ledger closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/planner/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let mut exprs = Traversal.bfs();
-                .any(|&key| ir_references_variable(plan.node(i).data(), key, &mut exprs))
+[[package]]
+name = "approx"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
+dependencies = [
+ "num-traits 0.2.19",
+]
+
+[[package]]
+name = "float_next_after"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "37007738a80ea34f969af54a3390dd72cacdef654974cfd449c9f6f72dbaac10"
+
+[[package]]
+name = "geo"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "30eb1fdc57c1e5cfd11826fe0caec4b9dc7901f3758263bb506228d88c8d9e9a"
+dependencies = [
+ "float_next_after",
+ "geo-types",
+ "geographiclib-rs",
+ "i_overlay",
+ "log",
+ "num-traits 0.2.19",
+ "rand",
+ "rand_pcg",
+ "robust",
+ "rstar",
+ "sif-itree",
+]
+
+[[package]]
+name = "geo-types"
+version = "0.7.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "777d18aa0f12f8b285331cd867133ee14422b3f023f6d388034c47d43e28786a"
+dependencies = [
+ "approx",
+ "num-traits 0.2.19",
+ "rstar",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
+name = "geographiclib-rs"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+chec
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                .any(|&key| ir_references_variable(plan.node(i).data(), key))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `961a9aee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0c55ecb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

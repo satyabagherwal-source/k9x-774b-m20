@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-IWJE",
-    "timestamp": "2026-12-01T04:10:51.579Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-IYBB",
     "timestamp": "2026-12-01T04:10:53.879Z",
     "repository": "vanniktech/gradle-maven-publish-plugin",
@@ -7490,6 +7475,21 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "bcc1d1b3cbf9bb7481d1056db4726614e3d8829916a964b922b2c2bb86ce273e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-WRIM",
+    "timestamp": "2026-12-02T16:45:08.302Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

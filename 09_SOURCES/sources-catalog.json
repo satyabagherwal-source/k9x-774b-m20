@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "7c3163d0",
+    "sourceVersion": "e0c55ecb",
     "license": "NOASSERTION",
-    "contentHash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
-    "lastHarvestedAt": "2026-12-01T14:14:13.995Z",
+    "contentHash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
+    "lastHarvestedAt": "2026-12-02T16:45:08.307Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
