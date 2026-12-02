@@ -4,14 +4,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-01T10:32:44.946Z",
-    "lastVerified": "2026-12-01T10:32:44.946Z",
+    "lastChecked": "2026-12-02T05:54:59.207Z",
+    "lastVerified": "2026-12-02T05:54:59.207Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "dd19913501da97fd0619947575579d14aa7389b33342ffe45709c5d8e4d6895d",
+    "contentHash": "a63e6e406b0cf62479d434a1b1068fe5298470026884c11ade2c11e2b24e92e6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T05:44:21.584Z",
-    "lastVerified": "2026-12-02T05:44:21.584Z",
+    "lastChecked": "2026-12-02T05:55:04.669Z",
+    "lastVerified": "2026-12-02T05:55:04.669Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T05:11:13.610Z",
-    "lastVerified": "2026-12-02T05:11:13.610Z",
+    "lastChecked": "2026-12-02T05:54:53.129Z",
+    "lastVerified": "2026-12-02T05:54:53.129Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -419,9 +419,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-02T01:25:55.466Z",
+    "lastChecked": "2026-12-02T05:54:48.093Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-02T01:25:55.466Z"
+    "lastVerified": "2026-12-02T05:54:48.093Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -577,9 +577,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-01T11:54:08.716Z",
+    "lastChecked": "2026-12-02T05:54:45.651Z",
     "revisionIdentifier": "b64eea09",
-    "lastVerified": "2026-12-01T11:54:08.716Z"
+    "lastVerified": "2026-12-02T05:54:45.651Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -6964,5 +6964,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "bgreenwell-doxx": {
+    "name": "doxx",
+    "officialUrl": "https://github.com/bgreenwell/doxx",
+    "lastChecked": "2026-12-02T05:54:37.953Z",
+    "revisionIdentifier": "062819a1",
+    "lastVerified": "2026-12-02T05:54:37.953Z"
+  },
+  "hf-autotrust-gev-26b-decide-nvfp4": {
+    "name": "autotrust/GEV-26B-Decide-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T05:54:40.676Z",
+    "lastVerified": "2026-12-02T05:54:40.676Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "c6ade85b7f454a34dd25df8b0acfce9fefbf4b6fd9b788a3cf3530f9e960bb84",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jordanbaird-ice": {
+    "name": "Ice",
+    "officialUrl": "https://github.com/jordanbaird/Ice",
+    "lastChecked": "2026-12-02T05:54:43.151Z",
+    "revisionIdentifier": "11edd391",
+    "lastVerified": "2026-12-02T05:54:43.151Z"
   }
 }

@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "3357782722f3ae646f523863ee6b99f651f32893d9a2c8f4cf6a4f9048a3c5c6",
-    "lastHarvestedAt": "2026-11-30T21:06:10.513Z",
+    "contentHash": "c6ade85b7f454a34dd25df8b0acfce9fefbf4b6fd9b788a3cf3530f9e960bb84",
+    "lastHarvestedAt": "2026-12-02T05:54:41.676Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "47cd8f0e",
+    "sourceVersion": "d5eee9d2",
     "license": "Apache-2.0",
-    "contentHash": "dd19913501da97fd0619947575579d14aa7389b33342ffe45709c5d8e4d6895d",
-    "lastHarvestedAt": "2026-12-01T10:32:46.107Z",
+    "contentHash": "a63e6e406b0cf62479d434a1b1068fe5298470026884c11ade2c11e2b24e92e6",
+    "lastHarvestedAt": "2026-12-02T05:55:00.842Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {

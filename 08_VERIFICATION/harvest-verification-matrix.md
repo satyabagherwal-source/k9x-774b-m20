@@ -15263,3 +15263,5 @@
 | `CYCLE-20261202-AQM6` | `2026-12-02T05:44:09.534Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11712` | Yes (`c3f0dcce...`) |
 | `CYCLE-20261202-ASUO` | `2026-12-02T05:44:12.432Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11713` | Yes (`9b56e5ae...`) |
 | `CYCLE-20261202-AWQM` | `2026-12-02T05:44:17.470Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11714` | Yes (`06379e5d...`) |
+| `CYCLE-20261202-OADJ` | `2026-12-02T05:54:41.671Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`c6ade85b...`) |
+| `CYCLE-20261202-OP5X` | `2026-12-02T05:55:00.837Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11715` | Yes (`a63e6e40...`) |

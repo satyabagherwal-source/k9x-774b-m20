@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-QR37",
-    "timestamp": "2026-11-30T19:25:05.059Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7372cbf2302507dd5b79b9d44390cac03d8dba995c7b3c7fc031f71548080e64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-4POV",
-    "timestamp": "2026-11-30T19:35:56.431Z",
-    "repository": "autotrust/GEV-26B-Decide",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-    "contentHash": "2a2b1945fd06098fa17adfd470ead6147aaf22ebeb67dcd1a446f1cac75da340",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-QHCF",
     "timestamp": "2026-11-30T19:52:52.047Z",
     "repository": "arxanas/git-branchless",
@@ -7490,6 +7460,36 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
     "contentHash": "06379e5da36e5c44fdfc869e762a4b4f8480ce070b9246ff0772d46c46c7aa1f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-OADJ",
+    "timestamp": "2026-12-02T05:54:41.671Z",
+    "repository": "autotrust/GEV-26B-Decide-NVFP4",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "c6ade85b7f454a34dd25df8b0acfce9fefbf4b6fd9b788a3cf3530f9e960bb84",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-OP5X",
+    "timestamp": "2026-12-02T05:55:00.837Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "a63e6e406b0cf62479d434a1b1068fe5298470026884c11ade2c11e2b24e92e6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

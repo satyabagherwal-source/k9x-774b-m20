@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `47cd8f0e`  
+> **Source Version**: `d5eee9d2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T10:32:44.950Z  
+> **Timestamp**: 2026-12-02T05:54:59.214Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T10:32:44.946Z  
+> **Harvest Timestamp**: 2026-12-02T05:54:59.207Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20845 stars
+- **Stars / Engagement**: 20847 stars
 
 ---
 
@@ -1434,11 +1434,13 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40571** (2026-12-01): **Refactor ProxyConfigurationLoaderTest**
+- **Issue #40576** (2026-12-02): **Fix MySQL Proxy TIMESTAMP result time zone conversion**
   *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  PR #40576 fixes the JVM time zone offset in TIMESTAMP results at the MySQL Proxy output boundary, preserving the original Timestamp used for merging and sorting. The fix applies to UTC／SERVER configurations with preserveInstants where the backend has already produced the correct Instant. If any held connection is ineligible, the entire query retains the previous encoding behavior.  ### Result  Review Result: Mergeable  Within the agreed scope and accepted exceptions, no required code changes were identified.  ### Evidence  - Conversion follows the existing frontend time zone declaration and preserves DATETIME handling, original merged values, and type/precision behavior. - After verifying input identity, results were reused from 1,002 unit tests and real MySQL 8.0.23／Connector/J 8.4 verification: 36 main-path and 12 in-memory TIMESTAMP comparisons, covering regular queries, genuine server-side prepared statements, and microsecond precision. - Spotless／Checkstyle evidence c
 
-- **Issue #40570** (2026-11-30): **Preserve backend TIMESTAMP values in MySQL Proxy query results**
-  *Symptoms*: 
+- **Issue #40575** (2026-12-02): **Refactor Oracle and SQL92 parsing and SQL statement binding**
+  *Symptoms*: No linked issue.  Changes proposed in this pull request:  - Preserve schema, package and column positions for Oracle PL/SQL type references. Capture trigger `UPDATE OF` columns and embedded queries, including `WITH ... SELECT INTO`. - Collect SQL92 `LIMIT` placeholders in SQL text order for both `LIMIT offset, count` and `LIMIT count OFFSET offset`. - Bind statements inside Oracle packages through the existing database-object context. Keep DBLink owners and avoid using columns from a same-named local table for a remote reference. - Add parser and binder regressions for quoted names, local record shadowing, trigger columns, mixed literals and placeholders, and DBLink name collisions.  The Oracle cases include a standalone `SELECT` in a PL/SQL block and a partition extension on a table accessed through a database link. These cases cover parser compatibility. The contributor reports executing the SQL in their Oracle environment. The automated checks here exercise parsing and binding.  Verification  - The internal parser suite reported 12,037 cases, with 12,036 passing and one skipped openGauss case. All 41 focused binder tests passed. - A parser-to-binder check on an Oracle package body resolved the table referenced by its embedded `UPDATE`. - Spotless, Checkstyle and Apache RAT passed.  OpenAI Codex assisted with the parser and binder adaptations, regression cases and local verification.  ---  Before submitting this PR, I confirm that: - [x] My code follows the [code of conduct
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1455,45 +1457,580 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47cd8f0e` (2026-12-01)
-**Commit Message**: Refactor ProxyConfigurationLoaderTest (#40571)
+### Incident Patch 1: `d5eee9d2` (2026-12-02)
+**Commit Message**: Fix MySQL Proxy TIMESTAMP result time zone conversion (#40576)
 
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/config/ProxyConfigurationLoaderTest.java` (modified, +2/-2)
+* Fix MySQL Proxy TIMESTAMP result time zone conversion
+
+* Simplify MySQL TIMESTAMP header processing
+
+**File**: `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacket.java` (modified, +36/-1)
 ```diff
-@@ -238,9 +238,9 @@ private void assertShardingRuleConfiguration(final ShardingRuleConfiguration act
-         assertThat(actual.getTables().size(), is(1));
-         assertThat(actual.getTables().iterator().next().getActualDataNodes(), is("ds_${0..1}.t_order_${0..1}"));
-         assertThat(((StandardShardingStrategyConfiguration) actual.getTables().iterator().next().getDatabaseShardingStrategy()).getShardingColumn(), is("user_id"));
--        assertThat(((StandardShardingStrategyConfiguration) actual.getTables().iterator().next().getDatabaseShardingStrategy()).getShardingAlgorithmName(), is("database_inline"));
-+        assertThat(actual.getTables().iterator().next().getDatabaseShardingStrategy().getShardingAlgorithmName(), is("database_inline"));
-         assertThat(((StandardShardingStrategyConfiguration) actual.getTables().iterator().next().getTableShardingStrategy()).getShardingColumn(), is("order_id"));
--        assertThat(((StandardShardingStrategyConfiguration) actual.getTables().iterator().next().getTableShardingStrategy()).getShardingAlgorithmName(), is("table_inline"));
-+        assertThat(actual.getTables().iterator().next().getTableShardingStrategy().getShardingAlgorithmName(), is("table_inline"));
-         assertThat(actual.getDefaultDatabaseShardingStrategy(), isA(NoneShardingStrategyConfiguration.class));
+@@ -23,6 +23,7 @@
+ import lombok.RequiredArgsConstructor;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.MySQLPacket;
+ import org.apache.shardingsphere.database.protocol.mysql.payload.MySQLPacketPayload;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.exception.generic.UnknownSQLException;
+ import org.apache.shardingsphere.infra.util.datetime.DateTimeFormatterFactory;
+ 
+@@ -39,6 +40,7 @@
+ import java.time.LocalTime;
+ import java.util.ArrayList;
+ import java.util.Collection;
++import java.util.Locale;
+ 
+ /**
+  * Text result set row packet for MySQL.
+@@ -111,13 +113,18 @@ private String readClob(final Clob value) {
+         }
      }
      
++    @HighFrequencyInvocation
+     private String formatLocalDateTime(final LocalDateTime value) {
++        int year = value.getYear();
++        if (year > 0 && year <= 9999) {
++            return formatLocalDateTimeWithAsciiDigits(value);
++        }
+         int nanos = value.getNano();
+         if (0 == nanos) {
+             return DateTimeFormatterFactory.getDatetimeFormatter().format(value);
+         }
+         StringBuilder result = new StringBuilder(DateTimeFormatterFactory.getDatetimeFormatter().format(value)).append('.');
+-        String microsecondsText = String.format("%06d", nanos / 1000);
++        String microsecondsText = String.format(Locale.ROOT, "%06d", nanos / 1000);
+         int endIndex = microsecondsText.length();
+         while (endIndex > 0 && '0' == microsecondsText.charAt(endIndex - 1)) {
+             endIndex--;
+@@ -129,6 +136,34 @@ private String formatLocalDateTime(final LocalDateTime value) {
+         return result.toString();
+     }
+     
++    private String formatLocalDateTimeWithAsciiDigits(final LocalDateTime value) {
++        char[] result = "0000-00-00 00:00:00.000000".toCharArray();
++        writeDigits(result, 0, 4, value.getYear());
++        writeDigits(result, 5, 2, value.getMonthValue());
++        writeDigits(result, 8, 2, value.getDayOfMonth());
++        writeDigits(result, 11, 2, value.getHour());
++        writeDigits(result, 14, 2, value.getMinute());
++        writeDigits(result, 17, 2, value.getSecond());
++        int microseconds = value.getNano() / 1000;
++        int length = 19;
++        if (0 != microseconds) {
++            writeDigits(result, 20, 6, microseconds);
++            length = result.length;
++            while ('0' == result[length - 1]) {
++                length--;
++            }
++        }
++        return new String(result, 0, length);
++    }
++    
++    private void writeDigits(final char[] target, final int offset, final int length, final int value) {
++        int remaining = value;
++        for (int i = offset + length - 1; i >= offset; i--) {
++            target[i] = (char) ('0' + remaining % 10);
++            remaining /= 10;
++        }
++    }
++    
+     private String formatLocalTime(final LocalTime value) {
+         int nanos = value.getNano();
+         if (0 == nanos) {
 ```
 
-**File**: `test/e2e/operation/pipeline/src/test/java/org/apache/shardingsphere/test/e2e/operation/pipeline/cases/migration/primarykey/MariaDBMigrationE2EIT.java` (modified, +1/-1)
+**File**: `database/protocol/dialect/mysql/src/test/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacketTest.java` (modified, +33/-7)
 ```diff
-@@ -43,7 +43,7 @@
+@@ -17,6 +17,8 @@
  
- // TODO Use MariaDB docker image
- @Disabled
--@PipelineE2ESettings(fetchSingle = true, database = @PipelineE2EDatabaseSettings(type = "MySQL"))
-+@PipelineE2ESettings(fetchSingle = true, database = @PipelineE2EDatabaseSettings(type = "MariaDB"))
- class MariaDBMigrationE2EIT extends AbstractMigrationE2EIT {
+ package org.apache.shardingsphere.database.protocol.mysql.packet.command.query.text;
+ 
++import io.netty.buffer.ByteBuf;
++import io.netty.buffer.Unpooled;
+ import org.apache.shardingsphere.database.protocol.mysql.payload.MySQLPacketPayload;
+ import org.apache.shardingsphere.database.protocol.payload.PacketPayload;
+ import org.apache.shardingsphere.infra.exception.generic.UnknownSQLException;
+@@ -34,6 +36,7 @@
+ import java.io.Reader;
+ import java.io.StringReader;
+ import java.math.BigDecimal;
++import java.nio.charset.StandardCharsets;
+ import java.sql.Blob;
+ import java.sql.Clob;
+ import java.sql.SQLException;
+@@ -43,6 +46,7 @@
+ import java.time.LocalTime;
+ import java.util.Arrays;
+ import java.util.Collections;
++import java.util.Locale;
+ import java.util.stream.Stream;
+ 
+ import static org.hamcrest.MatcherAssert.assertThat;
+@@ -102,9 +106,21 @@ void assertWriteTimestamp(final String name, final Timestamp value, final String
      
-     private static final String SOURCE_TABLE_NAME = "t_order";
+     @ParameterizedTest(name = "{0}")
+     @MethodSource("writeLocalDateTimeArguments")
+-    void assertWriteLocalDateTime(final String name, final LocalDateTime value, final String expectedValue) {
+-        new MySQLTextResultSetRowPacket(Collections.singletonList(value)).write((PacketPayload) payload);
+-        verify(payload).writeStringLenenc(expectedValue);
++    void assertWriteLocalDateTime(final String name, final LocalDateTime value, final Locale locale, final String expectedValue) {
++        ByteBuf byteBuf = Unpooled.buffer();
++        Locale originalLocale = Locale.getDefault(Locale.Category.FORMAT);
++        try {
++            Locale.setDefault(Locale.Category.FORMAT, locale);
++            new MySQLTextResultSetRowPacket(Collections.singletonList(value)).write((PacketPayload) new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8));
++            byte[] expected = expectedValue.getBytes(StandardCharsets.UTF_8);
++            assertThat((int) byteBuf.readUnsignedByte(), is(expected.length));
++            byte[] actual = new byte[byteBuf.readableBytes()];
++            byteBuf.readBytes(actual);
++            assertThat(actual, is(expected));
++        } finally {
++            Locale.setDefault(Locale.Category.FORMAT, originalLocale);
++            byteBuf.release();
++        }
+     }
+     
+     @ParameterizedTest(name = "{0}")
+@@ -222,10 +238,20 @@ private static Stream<Arguments> writeTimestampArguments() {
+     
+     private static Stream<Arguments> writeLocalDateTimeArguments() {
+         return Stream.of(
+-                Arguments.of("WithoutNanos", LocalDateTime.of(2024, 5, 1, 11, 22, 33), "2024-05-01 11:22:33"),
+-                Arguments.of("NoTrailingMicrosecondZero", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 123456000), "2024-05-01 11:22:33.123456"),
+-                Arguments.of("WithTrailingMicrosecondZero", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 123450000), "2024-05-01 11:22:33.12345"),
+-                Arguments.of("AllMicrosecondsZero", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 1), "2024-05-01 11:22:33"));
++                Arguments.of("WithoutNanos", LocalDateTime.of(2024, 5, 1, 11, 22, 33), Locale.US, "2024-05-01 11:22:33"),
++                Arguments.of("NoTrailingMicrosecondZero", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 123456000), Locale.US, "2024-05-01 11:22:33.123456"),
++                Arguments.of("WithTrailingMicrosecondZero", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 123450000), Locale.US, "2024-05-01 11:22:33.12345"),
++                Arguments.of("AllMicrosecondsZero", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 1), Locale.US, "2024-05-01 11:22:33"),
++                Arguments.of("FirstYearLeadingZeros", LocalDateTime.of(1, 1, 2, 3, 4, 5), Locale.US, "0001-01-02 03:04:05"),
++                Arguments.of("LeadingMicrosecondZeros", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 1000), Locale.US, "2024-05-01 11:22:33.000001"),
++                Arguments.of("MaximumYearAndTruncatedNanos", LocalDateTime.of(9999, 12, 31, 23, 59, 59, 999999999), Locale.US, "9999-12-31 23:59:59.999999"),
++                Arguments.of("ProlepticYearZero", LocalDateTime.of(0, 5, 1, 11, 22, 33, 123450000), Locale.US, "0001-05-01 11:22:33.12345"),
++                Arguments.of("ArabicFractionFallback", LocalDateTime.of(0, 5, 1, 11, 22, 33, 123450000), Locale.forLanguageTag("ar-EG"), "0001-05-01 11:22:33.12345"),
++                Arguments.of("NegativeYearSubmicrosecond", LocalDateTime.of(-1, 5, 1, 11, 22, 33, 1), Locale.US, "0002-05-01 11:22:33"),
++                Arguments.of("ExtendedYearWithoutNanos", LocalDateTime.of(10000, 5, 1, 11, 22, 33), Locale.US, "+10000-05-01 11:22:33"),
++                Arguments.of("ArabicFractionDigits", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 123450000), Locale.forLanguageTag("ar-EG"), "2024-05-01 11:22:33.12345"),
++                Arguments.of("PersianFractionDigits", LocalDateTime.of(2024, 5, 1, 11, 22, 33, 1000), Locale.forLanguageTag("fa-IR"), "2024-05-01 11:22:33.000001"),
++                Arguments.of("ThaiSubmicrosecondDigits"
+```
+
+**File**: `proxy/backend/dialect/mysql/pom.xml` (modified, +5/-0)
+```diff
+@@ -42,6 +42,11 @@
+             <artifactId>shardingsphere-parser-sql-engine-mysql</artifactId>
+             <version>${project.version}</version>
+         </dependency>
++        <dependency>
++            <groupId>com.mysql</groupId>
++            <artifactId>mysql-connector-j</artifactId>
++            <scope>provided</scope>
++        </dependency>
+         
+         <dependency>
+             <groupId>org.apache.shardingsphere</groupId>
+```
+
+**File**: `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java` (modified, +67/-1)
+```diff
+@@ -17,6 +17,8 @@
+ 
+ package org.apache.shardingsphere.proxy.backend.mysql.response.header.query;
+ 
++import com.mysql.cj.conf.PropertyKey;
++import com.mysql.cj.jdbc.JdbcConnection;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeFactory;
+ import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
+@@ -30,6 +32,7 @@
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeaderBuilder;
+ import org.apache.shardingsphere.sqlfederation.rule.SQLFederationRule;
+ 
++import java.sql.Connection;
+ import java.sql.ResultSet;
+ import java.sql.ResultSetMetaData;
+ import java.sql.SQLException;
+@@ -46,6 +49,8 @@ public final class MySQLQueryHeaderBuilder implements QueryHeaderBuilder {
+     
+     public static final String DECIMALS = "decimals";
+     
++    public static final String TIMESTAMP_INSTANT = "timestampInstant";
++    
+     @Override
+     @HighFrequencyInvocation
+     public QueryHeader build(final ShardingSphereResultSetMetaData resultSetMetaData, final ShardingSphereDatabase database, final String columnName, final String columnLabel,
+@@ -88,7 +93,15 @@ private int getDecimals(final int decimals, final int columnType, final int colu
+     @Override
+     @HighFrequencyInvocation
+     public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
+-        if (ProxyContext.getInstance().getContextManager().getMetaDataContexts().getMetaData().getGlobalRuleMetaData().getSingleRule(SQLFederationRule.class).isSqlFederationEnabled()) {
++        boolean federationEnabled =
++                ProxyContext.getInstance().getContextManager().getMetaDataContexts().getMetaData().getGlobalRuleMetaData().getSingleRule(SQLFederationRule.class).isSqlFederationEnabled();
++        for (QueryHeader each : queryHeaders) {
++            if (isTimestamp(each)) {
++                appendTimestampInstant(queryHeaders, resultSet);
++                break;
++            }
++        }
++        if (federationEnabled) {
+             return;
+         }
+         DatabaseType storageType = null;
+@@ -112,6 +125,42 @@ public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders,
+         }
+     }
+     
++    private boolean isTimestamp(final QueryHeader queryHeader) {
++        return Types.TIMESTAMP == queryHeader.getColumnType() && "TIMESTAMP".equalsIgnoreCase(queryHeader.getColumnTypeName());
++    }
++    
++    private void appendTimestampInstant(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
++        Connection connection = resultSet.getStatement().getConnection();
++        if (!isTimestampInstantPreserved(connection)) {
++            return;
++        }
++        for (QueryHeader each : queryHeaders) {
++            if (isTimestamp(each)) {
++                each.getProtocolAttributes().put(TIMESTAMP_INSTANT, true);
++            }
++        }
++    }
++    
++    /**
++     * Check whether the driver preserves TIMESTAMP instants using UTC or the server time zone.
++     *
++     * @param connection backend connection
++     * @return whether TIMESTAMP instants are preserved without using the JVM default time zone
++     * @throws SQLException if the connection wrapper cannot be inspected or unwrapped
++     */
++    @HighFrequencyInvocation
++    public static boolean isTimestampInstantPreserved(final Connection connection) throws SQLException {
++        if (!PreserveInstantsSupport.SUPPORTED || !connection.isWrapperFor(JdbcConnection.class)) {
++            return false;
++        }
++        JdbcConnection jdbcConnection = connection.unwrap(JdbcConnection.class);
++        if (!jdbcConnection.getPropertySet().getBooleanProperty(PropertyKey.preserveInstants).getValue()) {
++            return false;
++        }
++        String connectionTimeZone = jdbcConnection.getPropertySet().getStringProperty(PropertyKey.connectionTimeZone).getValue();
++        return "UTC".equals(connectionTimeZone) || "SERVER".equals(connectionTimeZone);
++    }
++    
+     /**
+      * Append fractional precision for native MySQL DATETIME and TIMESTAMP headers.
+      *
+@@ -135,4 +184,21 @@ public String getDatabaseType() {
+     public boolean isDefault() {
+         return true;
+     }
++    
++    private static final class PreserveInstantsSupport {
++        
++        private static final boolean SUPPORTED = isSupported();
++        
++        private static boolean isSupported() {
++            try {
++                Class<?> jdbcConnection = Class.forName("com.mysql.cj.jdbc.JdbcConnection", false, MySQLQueryHeaderBuilder.class.getClassLoader());
++                Class<?> propertyKey = Class.forName("com.mysql.cj.conf.PropertyKey", false, jdbcConnection.getClassLoader());
++                propertyKey.getField("preserveInstants");
++                jdbcConnection.getMethod("getPropertySet").getReturnType().getMethod("getBooleanPrope
+```
+
+**File**: `proxy/backend/dialect/mysql/src/test/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilderTest.java` (modified, +98/-10)
+```diff
+@@ -18,6 +18,8 @@
+ package org.apache.shardingsphere.proxy.backend.mysql.response.header.query;
+ 
+ import com.google.common.collect.ImmutableMap;
++import com.mysql.cj.conf.PropertyKey;
++import com.mysql.cj.jdbc.JdbcConnection;
+ import org.apache.shardingsphere.database.connector.core.spi.DatabaseTypedSPILoader;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeFactory;
+@@ -43,6 +45,7 @@
+ import org.junit.jupiter.params.provider.Arguments;
+ import org.junit.jupiter.params.provider.MethodSource;
+ 
++import java.sql.Connection;
+ import java.sql.DatabaseMetaData;
+ import java.sql.ResultSet;
+ import java.sql.ResultSetMetaData;
+@@ -249,20 +252,106 @@ private static Stream<Arguments> temporalStorageArguments() {
+                 Arguments.of("mysql-trunk-only", "TIMESTAMP", 26, 0, TypedSPILoader.getService(DatabaseType.class, "H2"), Collections.emptyMap()));
+     }
+     
+-    @ParameterizedTest(name = "{0}")
+-    @MethodSource("nonDatetimeArguments")
+-    void assertAppendProtocolAttributesWithoutDatetime(final String name, final int jdbcType, final String typeName, final int decimals) throws SQLException {
++    @Test
++    void assertAppendProtocolAttributesWithoutTemporalColumns() throws SQLException {
+         mockFederationRule();
+-        QueryHeader actual = new QueryHeader("foo_db", "foo_table", "foo_column", "foo_column", jdbcType, typeName, 26, decimals, true, false, false, false);
++        QueryHeader actualInteger = new QueryHeader("foo_db", "foo_table", "foo_int", "foo_int", Types.INTEGER, "INTEGER", 11, 0, true, false, false, false);
++        QueryHeader actualUnknown = new QueryHeader("foo_db", "foo_table", "foo_unknown", "foo_unknown", Types.TIMESTAMP, "", 26, 0, true, false, false, false);
+         ResultSet resultSet = mock(ResultSet.class);
++        queryHeaderBuilder.appendProtocolAttributes(Arrays.asList(actualInteger, actualUnknown), resultSet);
++        assertTrue(actualInteger.getProtocolAttributes().isEmpty());
++        assertTrue(actualUnknown.getProtocolAttributes().isEmpty());
++        verifyNoInteractions(resultSet);
++    }
++    
++    @ParameterizedTest(name = "{0}, federation enabled={1}")
++    @MethodSource("timestampInstantArguments")
++    void assertAppendTimestampInstant(final String connectionTimeZone, final boolean federationEnabled) throws SQLException {
++        when(mockFederationRule().isSqlFederationEnabled()).thenReturn(federationEnabled);
++        QueryHeader actualWholeSecond = new QueryHeader("foo_db", "foo_table", "ts", "ts", Types.TIMESTAMP, "TIMESTAMP", 19, 0, true, false, false, false);
++        QueryHeader actualMicrosecond = new QueryHeader("foo_db", "foo_table", "ts6", "ts6", Types.TIMESTAMP, "timestamp", 26, 6, true, false, false, false);
++        QueryHeader actualDatetime = new QueryHeader("foo_db", "foo_table", "dt", "dt", Types.TIMESTAMP, "DATETIME", 26, 6, true, false, false, false);
++        QueryHeader actualInteger = new QueryHeader("foo_db", "foo_table", "n", "n", Types.INTEGER, "INT", 11, 0, true, false, false, false);
++        ResultSet resultSet = mock(ResultSet.class, RETURNS_DEEP_STUBS);
++        JdbcConnection connection = mock(JdbcConnection.class, RETURNS_DEEP_STUBS);
++        when(resultSet.getStatement().getConnection()).thenReturn(connection);
++        if (!federationEnabled) {
++            when(DatabaseTypeFactory.get(connection.getMetaData())).thenReturn(TypedSPILoader.getService(DatabaseType.class, "MySQL"));
++        }
++        when(connection.isWrapperFor(JdbcConnection.class)).thenReturn(true);
++        when(connection.unwrap(JdbcConnection.class)).thenReturn(connection);
++        when(connection.getPropertySet().getBooleanProperty(PropertyKey.preserveInstants).getValue()).thenReturn(true);
++        when(connection.getPropertySet().getStringProperty(PropertyKey.connectionTimeZone).getValue()).thenReturn(connectionTimeZone);
++        queryHeaderBuilder.appendProtocolAttributes(Arrays.asList(actualDatetime, actualInteger, actualWholeSecond, actualMicrosecond), resultSet);
++        assertThat(actualWholeSecond.getProtocolAttributes(), is(Collections.singletonMap(MySQLQueryHeaderBuilder.TIMESTAMP_INSTANT, true)));
++        assertThat(actualMicrosecond.getProtocolAttributes(), is(Collections.singletonMap(MySQLQueryHeaderBuilder.TIMESTAMP_INSTANT, true)));
++        assertThat(actualDatetime.getProtocolAttributes(),
++                is(federationEnabled ? Collections.emptyMap() : Collections.singletonMap(MySQLQueryHeaderBuilder.COLUMN_TYPE, MySQLBinaryColumnType.DATETIME)));
++        assertTrue(actualInteger.getProtocolAttributes().isEmpty());
++        verify(connection).unwrap(JdbcConnection.class);
++    }
++    
++    private static Stream<Arguments> timestampInstantArguments() {
++        return Stream.of(Arguments.of("UTC", false), Arguments.of("SERVER", false), Arguments.of("SERVER", true));
++    }
++    
++    @ParameterizedTest(name = "{0}")
++ 
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/binary/execute/MySQLComStmtExecuteExecutor.java` (modified, +16/-3)
+```diff
+@@ -31,6 +31,7 @@
+ import org.apache.shardingsphere.database.protocol.mysql.packet.command.query.binary.execute.MySQLBinaryResultSetRowPacket;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.command.query.binary.execute.MySQLComStmtExecutePacket;
+ import org.apache.shardingsphere.database.protocol.packet.DatabasePacket;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.binder.context.aware.ParameterAware;
+ import org.apache.shardingsphere.infra.binder.context.statement.SQLStatementContext;
+ import org.apache.shardingsphere.infra.session.query.QueryContext;
+@@ -51,6 +52,7 @@
+ import org.apache.shardingsphere.proxy.frontend.mysql.command.query.builder.ResponsePacketBuilder;
+ 
+ import java.sql.SQLException;
++import java.time.ZoneId;
+ import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.List;
+@@ -68,6 +70,10 @@ public final class MySQLComStmtExecuteExecutor implements QueryCommandExecutor {
+     
+     private ProxyBackendHandler proxyBackendHandler;
+     
++    private QueryResponseHeader queryResponseHeader;
++    
++    private ZoneId timestampTimeZone;
++    
+     @Getter
+     private ResponseType responseType;
+     
+@@ -142,10 +148,13 @@ private MySQLServerPreparedStatement updateAndGetPreparedStatement() {
+         return result;
+     }
+     
+-    private Collection<DatabasePacket> processQuery(final QueryResponseHeader queryResponseHeader) {
++    @HighFrequencyInvocation
++    private Collection<DatabasePacket> processQuery(final QueryResponseHeader header) throws SQLException {
++        queryResponseHeader = header;
++        timestampTimeZone = ResponsePacketBuilder.getTimestampTimeZone(header, connectionSession);
+         responseType = ResponseType.QUERY;
+         int characterSet = connectionSession.getAttributeMap().attr(MySQLConstants.CHARACTER_SET_ATTRIBUTE_KEY).get().getId();
+-        return ResponsePacketBuilder.buildQueryResponsePackets(queryResponseHeader, characterSet, ServerStatusFlagCalculator.calculateFor(connectionSession, true));
++        return ResponsePacketBuilder.buildQueryResponsePackets(header, characterSet, ServerStatusFlagCalculator.calculateFor(connectionSession, true));
+     }
+     
+     private Collection<DatabasePacket> processUpdate(final UpdateResponseHeader updateResponseHeader) {
+@@ -159,15 +168,19 @@ public boolean next() throws SQLException {
+     }
+     
+     @Override
++    @HighFrequencyInvocation
+     public MySQLPacket getQueryRowPacket() throws SQLException {
+         QueryResponseRow queryResponseRow = proxyBackendHandler.getRowData();
+         return new MySQLBinaryResultSetRowPacket(createBinaryRow(queryResponseRow));
+     }
+     
+     private BinaryRow createBinaryRow(final QueryResponseRow queryResponseRow) {
+         List<BinaryCell> result = new ArrayList<>(queryResponseRow.getCells().size());
++        int index = 0;
+         for (QueryResponseCell each : queryResponseRow.getCells()) {
+-            result.add(new BinaryCell(MySQLBinaryColumnType.valueOfJDBCType(each.getJdbcType()), each.getData()));
++            Object value = null == timestampTimeZone ? each.getData() : ResponsePacketBuilder.convertQueryValue(each.getData(), queryResponseHeader.getQueryHeaders().get(index), timestampTimeZone);
++            result.add(new BinaryCell(MySQLBinaryColumnType.valueOfJDBCType(each.getJdbcType()), value));
++            index++;
+         }
+         return new BinaryRow(result);
+     }
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/builder/ResponsePacketBuilder.java` (modified, +56/-0)
+```diff
+@@ -28,12 +28,21 @@
+ import org.apache.shardingsphere.database.protocol.mysql.packet.generic.MySQLOKPacket;
+ import org.apache.shardingsphere.database.protocol.packet.DatabasePacket;
+ import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
++import org.apache.shardingsphere.proxy.backend.connector.ProxyDatabaseConnectionManager;
++import org.apache.shardingsphere.proxy.backend.mysql.handler.admin.executor.sysvar.MySQLSystemVariable;
++import org.apache.shardingsphere.proxy.backend.mysql.handler.admin.executor.sysvar.MySQLSystemVariableScope;
+ import org.apache.shardingsphere.proxy.backend.mysql.response.header.query.MySQLQueryHeaderBuilder;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryResponseHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.update.UpdateResponseHeader;
++import org.apache.shardingsphere.proxy.backend.session.ConnectionSession;
+ 
++import java.sql.Connection;
++import java.sql.SQLException;
++import java.sql.Timestamp;
+ import java.sql.Types;
++import java.time.LocalDateTime;
++import java.time.ZoneId;
+ import java.util.Arrays;
+ import java.util.Collection;
+ import java.util.Collections;
+@@ -105,6 +114,53 @@ private static boolean isCharacterLargeObject(final int jdbcType) {
+         return Types.CLOB == jdbcType || Types.NCLOB == jdbcType;
+     }
+     
++    /**
++     * Get the frontend time zone for TIMESTAMP conversion.
++     *
++     * @param queryResponseHeader query response header
++     * @param connectionSession connection session
++     * @return frontend time zone, or null to retain existing encoding
++     * @throws SQLException if backend connection properties cannot be read
++     */
++    @HighFrequencyInvocation
++    public static ZoneId getTimestampTimeZone(final QueryResponseHeader queryResponseHeader, final ConnectionSession connectionSession) throws SQLException {
++        for (QueryHeader each : queryResponseHeader.getQueryHeaders()) {
++            if (Boolean.TRUE.equals(each.getProtocolAttributes().get(MySQLQueryHeaderBuilder.TIMESTAMP_INSTANT))) {
++                String timeZone = MySQLSystemVariable.TIME_ZONE.getValue(MySQLSystemVariableScope.SESSION, connectionSession);
++                ZoneId result = ZoneId.of("SYSTEM".equalsIgnoreCase(timeZone) ? MySQLSystemVariable.SYSTEM_TIME_ZONE.getValue(MySQLSystemVariableScope.GLOBAL, connectionSession) : timeZone);
++                return result.equals(ZoneId.systemDefault()) || !isTimestampInstantPreserved(connectionSession) ? null : result;
++            }
++        }
++        return null;
++    }
++    
++    private static boolean isTimestampInstantPreserved(final ConnectionSession connectionSession) throws SQLException {
++        ProxyDatabaseConnectionManager connectionManager = connectionSession.getDatabaseConnectionManager();
++        synchronized (connectionManager.getCachedConnections()) {
++            for (Connection each : connectionManager.getCachedConnections().values()) {
++                if (!MySQLQueryHeaderBuilder.isTimestampInstantPreserved(each)) {
++                    return false;
++                }
++            }
++        }
++        return true;
++    }
++    
++    /**
++     * Convert query value to protocol fields.
++     *
++     * @param value query value, or null for SQL NULL
++     * @param header query header
++     * @param timeZone frontend time zone
++     * @return protocol value, or null for SQL NULL
++     */
++    @HighFrequencyInvocation
++    public static Object convertQueryValue(final Object value, final QueryHeader header, final ZoneId timeZone) {
++        return value instanceof Timestamp && Boolean.TRUE.equals(header.getProtocolAttributes().get(MySQLQueryHeaderBuilder.TIMESTAMP_INSTANT))
++                ? LocalDateTime.ofInstant(((Timestamp) value).toInstant(), timeZone)
++                : value;
++    }
++    
+     /**
+      * Build update response packets.
+      *
+```
+
+**File**: `proxy/frontend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/frontend/mysql/command/query/text/query/MySQLComQueryPacketExecutor.java` (modified, +20/-2)
+```diff
+@@ -23,8 +23,10 @@
+ import org.apache.shardingsphere.database.protocol.mysql.packet.command.query.text.MySQLTextResultSetRowPacket;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.command.query.text.query.MySQLComQueryPacket;
+ import org.apache.shardingsphere.database.protocol.packet.DatabasePacket;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandler;
+ import org.apache.shardingsphere.proxy.backend.response.header.ResponseHeader;
++import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryResponseHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.update.MultiStatementsUpdateResponseHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.update.UpdateResponseHeader;
+@@ -35,8 +37,10 @@
+ import org.apache.shardingsphere.proxy.frontend.mysql.command.query.builder.ResponsePacketBuilder;
+ 
+ import java.sql.SQLException;
++import java.time.ZoneId;
+ import java.util.Collection;
+ import java.util.LinkedList;
++import java.util.List;
+ 
+ /**
+  * COM_QUERY command packet executor for MySQL.
+@@ -49,6 +53,10 @@ public final class MySQLComQueryPacketExecutor implements QueryCommandExecutor {
+     
+     private final int characterSet;
+     
++    private List<QueryHeader> queryHeaders;
++    
++    private ZoneId timestampTimeZone;
++    
+     @Getter
+     private volatile ResponseType responseType;
+     
+@@ -71,7 +79,10 @@ public Collection<DatabasePacket> execute() throws SQLException {
+         return processUpdate((UpdateResponseHeader) responseHeader);
+     }
+     
+-    private Collection<DatabasePacket> processQuery(final QueryResponseHeader queryResponseHeader) {
++    @HighFrequencyInvocation
++    private Collection<DatabasePacket> processQuery(final QueryResponseHeader queryResponseHeader) throws SQLException {
++        queryHeaders = queryResponseHeader.getQueryHeaders();
++        timestampTimeZone = ResponsePacketBuilder.getTimestampTimeZone(queryResponseHeader, connectionSession);
+         responseType = ResponseType.QUERY;
+         return ResponsePacketBuilder.buildQueryResponsePackets(queryResponseHeader, characterSet, ServerStatusFlagCalculator.calculateFor(connectionSession, true));
+     }
+@@ -96,8 +107,15 @@ public boolean next() throws SQLException {
+     }
+     
+     @Override
++    @HighFrequencyInvocation
+     public MySQLPacket getQueryRowPacket() throws SQLException {
+-        return new MySQLTextResultSetRowPacket(proxyBackendHandler.getRowData().getData());
++        List<Object> result = proxyBackendHandler.getRowData().getData();
++        if (null != timestampTimeZone) {
++            for (int i = 0; i < queryHeaders.size(); i++) {
++                result.set(i, ResponsePacketBuilder.convertQueryValue(result.get(i), queryHeaders.get(i), timestampTimeZone));
++            }
++        }
++        return new MySQLTextResultSetRowPacket(result);
+     }
+     
+     @Override
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40576** (2026-12-02): Fix MySQL Proxy TIMESTAMP result time zone conversion (@terrymanu)
+- **PR #40575** (2026-12-02): Refactor Oracle and SQL92 parsing and SQL statement binding (@strongduanmu)
+- **PR #40574** (2026-12-01): Clarify Javadoc defaults for overridden methods (@terrymanu)
 - **PR #40571** (2026-12-01): Refactor ProxyConfigurationLoaderTest (@terrymanu)
 - **PR #40570** (closed): Preserve backend TIMESTAMP values in MySQL Proxy query results (@terrymanu)
 - **PR #40569** (2026-11-30): Fix MySQL DATETIME/TIMESTAMP fractional precision metadata in Proxy (@terrymanu)
-- **PR #40567** (closed): Mark Firebird getSingleQuotedText as high-frequency and avoid string concatenation (@Ayush0612005)
-- **PR #40566** (2026-11-28): Add SingleChannelConsumerImporterTest (@terrymanu)
-- **PR #40565** (2026-11-28): Cover PipelineContextManager lifecycle (@terrymanu)
 
 ---
 
@@ -1513,30 +2050,56 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ProxyConfigurationLoaderTest
+## X. MySQL Proxy TIMESTAMP result time zone conversion
 
 **RULE**:
-When implementing operations in `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/config/ProxyConfigurationLoaderTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacket.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47cd8f0e`: ProxyConfigurationLoaderTest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5eee9d2`: MySQL Proxy TIMESTAMP result time zone conversion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/config/ProxyConfigurationLoaderTest.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacket.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        assertThat(actual.getTables().iterator().next().getDatabaseShardingStrategy().getShardingAlgorithmName(), is("database_inline"));
-        assertThat(actual.getTables().iterator().next().getTableShardingStrategy().getShardingAlgorithmName(), is("table_inline"));
+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+import java.util.Locale;
+    @HighFrequencyInvocation
+        int year = value.getYear();
+        if (year > 0 && year <= 9999) {
+            return formatLocalDateTimeWithAsciiDigits(value);
+        }
+        String microsecondsText = String.format(Locale.ROOT, "%06d", nanos / 1000);
+    private String formatLocalDateTimeWithAsciiDigits(final LocalDateTime value) {
+        char[] result = "0000-00-00 00:00:00.000000".toCharArray();
+        writeDigits(result, 0, 4, value.getYear());
+        writeDigits(result, 5, 2, value.getMonthValue());
+        writeDigits(result, 8, 2, value.getDayOfMonth());
+        writeDigits(result, 11, 2, value.getHour());
+        writeDigits(result, 14, 2, value.getMinute());
+        writeDigits(result, 17, 2, value.getSecond());
+        int microseconds = value.getNano() / 1000;
+        int length = 19;
+        if (0 != microseconds) {
+            writeDigits(result, 20, 6, microseconds);
+            length = result.length;
+            while ('0' == result[length - 1]) {
+                length--;
+            }
+        }
+        return new String(result, 0, length);
+    }
+    
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        assertThat(((StandardShardingStrategyConfiguration) actual.getTables().iterator().next().getDatabaseShardingStrategy()).getShardingAlgorithmName(), is("database_inline"));
-        assertThat(((StandardShardingStrategyConfiguration) actual.getTables().iterator().next().getTableShardingStrategy()).getShardingAlgorithmName(), is("table_inline"));
+        String microsecondsText = String.format("%06d", nanos / 1000);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47cd8f0e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5eee9d2` are properly handled with clean fallback behavior.

@@ -15296,3 +15296,5 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `37861845` | Multi-dimensional audit evidence | 2026-12-02T05:44:09.538Z |
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `807b8f12` | Multi-dimensional audit evidence | 2026-12-02T05:44:12.437Z |
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `9905c582` | Multi-dimensional audit evidence | 2026-12-02T05:44:17.474Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T05:54:41.676Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d5eee9d2` | Multi-dimensional audit evidence | 2026-12-02T05:55:00.842Z |

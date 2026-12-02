@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T05:44:17.481Z",
-  "total_cycles_completed": 14464,
-  "total_learnings_persisted": 14464,
-  "total_rules_promoted": 12692,
+  "last_updated": "2026-12-02T05:55:00.850Z",
+  "total_cycles_completed": 14466,
+  "total_learnings_persisted": 14466,
+  "total_rules_promoted": 12693,
   "history": [
-    {
-      "timestamp": "2026-12-01T16:59:32.518Z",
-      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T16:59:36.231Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T16:59:41.464Z",
       "repository": "software-mansion/react-native-reanimated",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T05:44:17.481Z",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
       "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T05:54:41.683Z",
+      "repository": "autotrust/GEV-26B-Decide-NVFP4",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T05:55:00.850Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
