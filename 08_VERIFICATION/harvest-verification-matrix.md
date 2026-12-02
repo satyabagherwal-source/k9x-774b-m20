@@ -15291,3 +15291,5 @@
 | `CYCLE-20261202-H4O1` | `2026-12-02T07:13:06.529Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11679` | Yes (`06743657...`) |
 | `CYCLE-20261202-T1YT` | `2026-12-02T07:22:22.901Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`63ab3da0...`) |
 | `CYCLE-20261202-TBP9` | `2026-12-02T07:22:35.517Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11730` | Yes (`b0e17481...`) |
+| `CYCLE-20261202-5E02` | `2026-12-02T07:31:58.370Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`0319163d...`) |
+| `CYCLE-20261202-5S20` | `2026-12-02T07:32:16.584Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11731` | Yes (`6ee66cad...`) |

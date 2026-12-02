@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T07:22:42.173Z",
+  "last_updated": "2026-12-02T07:32:23.509Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28933,
+  "total_items": 28935,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "adeb65d30eecfcc00bae80bae1d1a05db60a5ad84e68256949809e8ae2b0ef61",
+      "content_hash": "c004778da804b618224907aa8b5d49863821330bb496048f78ed8d4d70df9d54",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:22:41.985Z"
+      "persisted_at": "2026-12-02T07:32:23.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff31ce850ee7ac9863edc64e46f2b543a9daf3c0c02fee2e5613b86d7f29b53d",
+      "content_hash": "712ba41a76c9a66a190b8ac146cb653270a251db73240b2804c8a3d6df621f28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:22:42.173Z"
+      "persisted_at": "2026-12-02T07:32:23.509Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -232771,8 +232771,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "2744de5d",
-      "content_hash": "383031e6006542d709f052b1b00417ebd02cf5753d8922adfac47defb3f67e06",
+      "source_version": "d2ec3789",
+      "content_hash": "6ee66cadbb4ab3a9b0adc9faca81d61f64d3b538da53f344dcf8a9d3d2815ac3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233240,6 +233240,11 @@
           "number": 11719,
           "title": "Use unprefixed interpolation in ARC dataset",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11731,
+          "title": "Draft NUC 187 Mustache String Interpolation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233247,7 +233252,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:15:17.581Z",
+      "verified_at": "2026-12-02T07:32:16.301Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233289,10 +233294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2744de5d",
-      "content_hash": "35f26a944fc570de741533d430237051dd60a8746c1aef2c254fc3c47cc94a7a",
+      "source_version": "d2ec3789",
+      "content_hash": "792cd7fcd034d61ae7184df4e476eac7e56c377b4d987fa18058f071919d87a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T06:15:18.327Z"
+      "persisted_at": "2026-12-02T07:32:17.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -233301,10 +233306,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2744de5d",
-      "content_hash": "d2ad2fa755d981013e76923cb1812e44cd3075cf3b03a3c487e2b67da36dc7d5",
+      "source_version": "d2ec3789",
+      "content_hash": "3d1937dfd4ecfad83f5d77a06e7e094d631af3910462c1059a1714b1f619c259",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:15:18.600Z"
+      "persisted_at": "2026-12-02T07:32:17.302Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234557,9 +234562,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "8327ebf08a2b845b20f38fd30940d122b6f41850087ca14c8c4c83f1bc0a4eb9",
+      "content_hash": "cd1436857658efa5520612feedb99349a96dff76289a0921857f53735f9a965e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:10:00.624Z"
+      "persisted_at": "2026-12-02T07:32:21.726Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -234569,9 +234574,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "177d521fb62c3944e9165277b21e86479f76f0d4b86635f80165f00a7bb2fc78",
+      "content_hash": "2d94272ad9c751cc12bcf93fdab4a34ad0401b17223d561ca18f1a395b5d5e90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:10:00.869Z"
+      "persisted_at": "2026-12-02T07:32:21.944Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244593,7 +244598,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "d669eda46927f6e497d013e1b5f95b040c9a406a72902de8d5afafb503ea5ad4",
+      "content_hash": "0319163d0c15b59bee88e641c85fff64eb8bdab84a1ba0ca03578d728c88bd50",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -244602,7 +244607,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:44:29.224Z",
+      "verified_at": "2026-12-02T07:31:58.072Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244619,9 +244624,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "1a0b7bcca448f7c04696a4a50ac5d767c4da7768a322563ff6864ac7273af496",
+      "content_hash": "143b292e3c1bdf2476720e960a2c69c9eb6dd4a3255a76b4406da6e77eeb9d7b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:44:29.763Z"
+      "persisted_at": "2026-12-02T07:31:58.638Z"
     },
     "learn-github-sharkdp-fd": {
       "learning_id": "learn-github-sharkdp-fd",
@@ -244862,9 +244867,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "46b5358d35d780446a9769b69fd29e616091d31c73252ddfd242e554f5ddc159",
+      "content_hash": "d77f18e9fcb615534553f1b78a91d6c3a89caa050baff35a20e256ed6575b9d4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:44:47.702Z"
+      "persisted_at": "2026-12-02T07:32:20.540Z"
     },
     "candidate_directive-build-update-gradle-wrapper-to-9-9-1": {
       "item_id": "candidate_directive-build-update-gradle-wrapper-to-9-9-1",
@@ -398789,13 +398794,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TGC9-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5WWP-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0a2a9f8fa6d174b449dcf707393890a37d2ca52899d2f1ebdba97afa1953d2b",
+      "content_hash": "ad09e591989ca8b6b511010a289ee84baef3b9cd5e96f61aa39e4456e9d4df38",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:22:41.533Z"
+      "persisted_at": "2026-12-02T07:32:22.877Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -398805,9 +398810,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ccd4b9358a40fd8d74000c5f1fbc86d81976efaf63ac9585fe87c232aab02d6",
+      "content_hash": "6f0186b8d986122ca0ac55b0f6f124cd06a788e3be233e8748408d534b2aab00",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:22:41.754Z"
+      "persisted_at": "2026-12-02T07:32:23.103Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -399596,6 +399601,32 @@
       "content_hash": "0128bebc7f12a2bb5edbcc31cfd41936e36caffba850dd32f02dd09d84098091",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T07:22:40.152Z"
+    },
+    "rule-11731": {
+      "learning_id": "rule-11731",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11731,
+      "title": "Draft NUC 187 Mustache String Interpolation",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d2ec3789",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T07:32:16.301Z"
+    },
+    "candidate_directive-draft-nuc-187-mustache-string-interpolation": {
+      "item_id": "candidate_directive-draft-nuc-187-mustache-string-interpolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5VU0-draft-nuc-187-mustache-string-interpolation.md",
+      "title": "Draft NUC 187 Mustache String Interpolation",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3096ba8e9a92ff2205982738cf2920e72dbd0b7c005534aa6d06eaa1e4727cc1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T07:32:21.483Z"
     }
   },
   "ai-builder-brain": {

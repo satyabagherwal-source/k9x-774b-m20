@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T07:22:35.531Z",
+  "last_updated": "2026-12-02T07:32:16.599Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1924,14 +1924,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "content_hash": "d669eda46927f6e497d013e1b5f95b040c9a406a72902de8d5afafb503ea5ad4",
-      "verified_at": "2026-11-30T22:44:29.520Z",
+      "content_hash": "0319163d0c15b59bee88e641c85fff64eb8bdab84a1ba0ca03578d728c88bd50",
+      "verified_at": "2026-12-02T07:31:58.384Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:44:29.520Z"
+      "last_updated": "2026-12-02T07:31:58.384Z"
     },
     "slopus/happy": {
       "repository": "slopus/happy",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "383031e6006542d709f052b1b00417ebd02cf5753d8922adfac47defb3f67e06",
-      "verified_at": "2026-12-02T06:15:17.869Z",
+      "content_hash": "6ee66cadbb4ab3a9b0adc9faca81d61f64d3b538da53f344dcf8a9d3d2815ac3",
+      "verified_at": "2026-12-02T07:32:16.598Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:15:17.869Z"
+      "last_updated": "2026-12-02T07:32:16.598Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

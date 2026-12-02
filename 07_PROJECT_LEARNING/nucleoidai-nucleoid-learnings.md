@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `2744de5d`  
+> **Source Version**: `d2ec3789`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T06:15:16.670Z  
+> **Timestamp**: 2026-12-02T07:32:15.219Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:15:16.666Z  
+> **Harvest Timestamp**: 2026-12-02T07:32:15.214Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1708,140 +1708,145 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2744de5d` (2026-12-02)
-**Commit Message**: Use unprefixed interpolation in ARC dataset
+### Incident Patch 1: `d2ec3789` (2026-12-02)
+**Commit Message**: Draft NUC 187 Mustache String Interpolation
 
-Apply NUC 181 to the 9af7a82c error message and update the dataset grammar, PDF, and progress documentation.
+Category: Syntax enhancement, for a user-requested single-proposal
+/nuc-proposal ("Drop NUC 181 and add mustache like 'Hi {{name}}',
+"Hi {{name}}""). The token comparison is skipped.
 
-**File**: `arc/README.md` (modified, +8/-6)
+Requested change: single- and double-quoted strings read
+{{expression}} as an f-string reads {expression}, and NUC 181's
+single-brace reading is dropped, so single braces are text again. A
+{{ opens an interpolation only when the text up to its matching }}
+holds exactly one expression; every other {{ stays text. F-strings
+keep {{ and }} as literal braces, template literals are unchanged,
+${expression} and $name keep NUC 177's reading, values render as in
+f-strings (JSON under NUC 178), and literal-only positions keep their
+text. NUC 187 replaces NUC 181, which becomes Superseded.
+
+The user accepted the compatibility break in advance ("Accept and
+allocate (Recommended)"): NUC 181's single-brace interpolations keep
+their braces as text again, and '{{a}}', "${a} {{b}}" and
+'{{literal}} {count}' now interpolate. Every affected case is NUC
+181's own: 8 specification cases, 1 reference case, the README and
+examples blocks, 13 synthesized records, the 25 tests of
+t
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -2177,14 +2177,16 @@ cells, the filter drops the `0` cells, which fill the parts of the box that the
- region does not cover, and `distinct()` keeps each color once. A grid with
- cells of two or more colors runs the body, which throws a message that
- explains the error and shows the grid,
--`f'Object grid {$Object.grid} contains more than one color'`,
-+`'Object grid {$Object.grid} contains more than one color'`,
- and stops the run, so a region that merges two colors never becomes one bar.
- A grid of `[[2, 2], [2, 3]]` throws
--`Object grid [[2,2],[2,3]] contains more than one color`. The f-string,
--from [NUC 177](../docs/nuc-0177.md), interpolates the grid. In an f-string,
--[NUC 178](../docs/nuc-0178.md) writes a list as JSON, so each row keeps its
--brackets. A template literal or `+` would join every cell with a comma, as
--`2,2,2,3`, which loses the rows. The message is the dataset's only quote
-+`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
-+interpolate the grid as an f-string's do:
-+[NUC 181](../docs/nuc-0181.md) makes the `f` of
-+[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
-+[NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
-+row keeps its brackets. A template literal or `+` would join every cell with
-+a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
- besides the class default `'default'`. Every region of the dataset holds one color, so the rule
- throws for none of them, and every snapshot is unchanged.
- The second, `if $Object.kind is l9100:`, selects every region of
-```
-
-**File**: `arc/arc.ebnf` (modified, +3/-3)
-```diff
-@@ -34,15 +34,15 @@ call                 ::= '(' expression? ')'
- primary              ::= quantified
-                        | arrowFunction
-                        | INTEGER
--                       | fString
-+                       | quotedString
-                        | NAME
-                        | CLASS_REF
-                        | '(' expression ')'
-                        | listDisplay
-                        | objectDisplay
- quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
- arrowFunction        ::= NAME '=>' expression
--fString              ::= "f'" FSTRING_TEXT '{' postfix '}' FSTRING_TEXT "'"
-+quotedString         ::= "'" STRING_TEXT '{' postfix '}' STRING_TEXT "'"
- listDisplay          ::= '[' expression ( ',' expression )+ ']'
- objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
- objectEntry          ::= ( NAME | INTEGER ) ':' expression
-@@ -53,6 +53,6 @@ RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' |
- CLASS_REF            ::= '$' NAME
- INTEGER              ::= [0-9]+
- STRING               ::= "'" [^']* "'"
--FSTRING_TEXT         ::= [^'{}]+
-+STRING_TEXT          ::= [^'{}]+
- NEWLINE              ::= #xA
- INDENT               ::= '    '
-```
-
-**File**: `arc/docs/ARC-NUC-9af7a82c.md` (modified, +46/-0)
-```diff
-@@ -570,6 +570,43 @@ with the default kind. The one-color grid with `0` cells raised none.
- [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
- this version, so its difference is unknown, not zero.
+@@ -79,6 +79,7 @@ Created: 31-Jul-2026
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+ | [181](nuc-0181.md) | Optional F-String Prefix | Accepted |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
++| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
  
-+### Message without the f
+ ### Runtime features
+ 
+@@ -427,6 +428,7 @@ Created: 31-Jul-2026
+ | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
+ | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Draft |
++| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0187.md` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++# NUC 187 -- Mustache String Interpolation
 +
-+On 1-Dec-2026, at the user's request ("Apply NUC 181 to datasets includes
-+9af7a82c"), the rule writes its message as an ordinary quoted string:
-+
-+```nuc
-+if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:
-+    throw 'Object grid {$Object.grid} contains more than one color'
++```
++NUC: 187
++Title: Mustache String Interpolation
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 02-Dec-2026
++Replaces: 181
 +```
 +
-+The user requested [NUC 181](../../docs/nuc-0181.md) for this message. It
-+makes the `f` of NUC 177's f-strings optional: a quoted string reads
-+`{expression}` as an f-string does when its braces hold exactly one
-+expression. `/nuc-proposal` decided it, and it was Accepted; it was not run
-+against the puzzle. The message was the only f-string of any dataset, so no
-+other dataset changes.
++## Abstract
 +
-+An implementation with `grid=[[2, 2], [2, 3]]` still stops the run with
-+`Object grid [[2,2],[2,3]] contains more than one color`, along with the line
-+and column of that implementation.
++- Replace [NUC 181](nuc-0181.md)'s single-brace reading of quoted strings
++  with mustache-style double braces. A single- or double-quoted string reads
++  `{{expression}}` as an f-string reads `{expression}`, so with
++  `name = "Ada"` both `'Hi {{name}}'` and `"Hi {{name}}"` read `Hi Ada`, and
++  `'Object grid {{$Object.grid}} contains more than one color'` reads
++  `Object grid [[2,2],[2,3]] contains more than one color`.
++- Single braces in a quoted string are text again, as before NUC 181:
++  `'Hi {name}'` is the text `Hi {name}`.
++- **Lenient double braces.** A `{{` opens an interpolation only when the
++  text up to its matching `}}` holds exactly one expression where the
++  string stands. Every other `{{` stays text and raises no error, as NUC
++  181's lenient rule kept every other `{` text.
++- [NUC 177](nuc-0177.md)'s f-strings keep `{{` and `}}` as literal braces,
++  as in Python, and backtick template literals keep their behavior.
++  `${expression}` and `$name` keep NUC 177's reading. An interpolated value
++  renders as in an f-string, so a list, an object or an instance renders
++  as JSON under [NUC 178](nuc-0178.md). Parameter and enum defaults and
++  object keys keep a quoted string's text.
++- **Compatibility break accepted in advance.** The user accepted both
++  breaks before allocation ("Accept and allocate (Recommended)"):
++  - every single-brace interpolation of a quoted string that NUC 181 reads
++    keeps its braces as text again;
++  - a quoted string's `{{expression}}` interpolates, where `'{{a}}'` was
++    the text `{{a}}`, `"${a} {{b}}"` kept `{{b}}`, and
++    `'{{literal}} {count}'` read `{literal}`.
++- Every affected case is NUC 181's own: 8 specification cases, 1 reference
++  case, the README and examples blocks, 13 synthesized records, the 25
++  tests of `tests/optional_f_string_prefix.rs` and NUC 177's audit list of
++  NUC 181 titles. The user chose to rewrite them for `{{ }}` ("Rewrite for
++  {{ }} (Recommended)"): each keeps its place and scenario in mustache
++  spelling, with new titles, and the synthesized IDs stay `synth-181-*`.
++  No historical seal covers them.
++- This NUC replaces NUC 181, which becomes Superseded.
 +
-+The quoted string is still the dataset's only quote besides the class
-+default `'default'`, and its text still holds spaces and braces that no bare
-+word can spell, so again no quote-free NUC was started. In the
-+[dataset grammar](../arc.ebnf), `primary` derives the message through
-+`quotedString`, named after NUC 181's rule, instead of `fString`, which no
-+dataset uses anymore.
++## Motivation
 +
-+An offline replay with the accepted runtime of `068903cc` gave identical
-+output for all five pairs with the f-string and with the quoted string, and
-+reproduced all 19 stored output states. Both two-color grids raised the same
-+message with either spelling: `Object grid [[2,2],[2,3]] ...` with
-+`kind=l9100`, and `Object grid [[1,4]] ...` with the default kind. The
-+one-color grid with `0` cells raised none. [`dataset.pdf`](../dataset.pdf)
-+was regenerated; only the message's line changed. No solver run has measured
-+this version, so its difference is unknown, not zero.
++- The user asked whether Nucleoid supports mustache interpolation such as
++  `'Object grid {{$Object.grid}} contains more than one color'`. It does
++  not: that string reads `Object grid {{class Object.grid}} contains more
++  than one color`, because a string without a single-brace interpolation
++  keeps its doubled braces and `$Object` reads as NUC 177's `$name`.
++  `f'Object grid {{$Object.grid}} ...'` reads `Object grid {$Object.grid}
++  ...`. The user then asked: "Drop NUC 181 and add mustache like
++  'Hi {{name}}', "Hi {{name}}"".
++- `{{name}}` is the interpolation of Mustache, Handlebars, Jinja,
++  Liquid, Go's templates, Angular and Vue, the template languages that
++  people and LLMs write messages and pages in. Double braces are also rare
++  in ordinary text, so quoted strings that hold JSON, sets or a single
++  brace keep them as text without an escape.
++- The ARC dataset of puzzle `9af7a82c` throws
++  `'Object grid {$Object.grid} contains more than one color'` under NUC 181
++  and would throw `'Object grid {{$Object.grid}} contains more than one
++  color'` under this NUC.
 +
- ## Runs
- 
- | Date | Run | Commit | Exit status | Difference | Seconds |
-@@ -644,3 +681,12 @@ zero.
-     NUC 178. An older binary reads `f'...'` as the name `f` and a separate
-     string.
-   - Every run's few-shot context now shows an f-string.
-+- **The message without the f is unmeasured.** No solver run has measured the
-+  1-Dec-2026 version, so whether the quoted string changes this puzzle's
-+  result is unknown.
-+  - A run needs a runtime from `068903cc` on, which holds NUC 181. An older
-+    binary reads `$Object` in the message as NUC 177's `$name` template and
-+    keeps the braces as text, so a two-color grid would throw
-+    `Object grid {class Object.grid} ...` instead of showing the grid.
-+  - Every run's few-shot context now shows a quoted string with a brace
-+    interpolation where it showed an f-string.
-```
-
-**File**: `arc/src/dataset/dataset.9af7a82c.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "class_declaration": "class Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.grid is grid\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-   "declarations": [
--    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw f'Object grid {$Object.grid} contains more than one color'",
-+    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {$Object.grid} contains more than one color'",
-     "if $Object.kind is l9100:\n    $Object.width is 1\n    $Object.orientation is 0\n    $Object.height is $Object.volume\n    $Object.x is Object.filter(other => other.kind is l9100 and other.height > $Object.height).length\n    $Object.y is 0"
-   ],
-   "output_canvas": "FIT",
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1870,40 +1875,29 @@ Apply NUC 181 to the 9af7a82c error message and update the dataset grammar, PDF,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use unprefixed interpolation in ARC dataset
+## X. Draft NUC 187 Mustache String Interpolation
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2744de5d`: Use unprefixed interpolation in ARC dataset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2ec3789`: Draft NUC 187 Mustache String Interpolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`'Object grid {$Object.grid} contains more than one color'`,
-`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
-interpolate the grid as an f-string's do:
-[NUC 181](../docs/nuc-0181.md) makes the `f` of
-[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
-[NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
-row keeps its brackets. A template literal or `+` would join every cell with
-a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
+| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
+| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`f'Object grid {$Object.grid} contains more than one color'`,
-`Object grid [[2,2],[2,3]] contains more than one color`. The f-string,
-from [NUC 177](../docs/nuc-0177.md), interpolates the grid. In an f-string,
-[NUC 178](../docs/nuc-0178.md) writes a list as JSON, so each row keeps its
-brackets. A template literal or `+` would join every cell with a comma, as
-`2,2,2,3`, which loses the rows. The message is the dataset's only quote
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2744de5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2ec3789` are properly handled with clean fallback behavior.

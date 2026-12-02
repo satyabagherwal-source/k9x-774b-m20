@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T07:22:35.528Z",
-  "total_cycles_completed": 14492,
-  "total_learnings_persisted": 14492,
-  "total_rules_promoted": 12710,
+  "last_updated": "2026-12-02T07:32:16.595Z",
+  "total_cycles_completed": 14494,
+  "total_learnings_persisted": 14494,
+  "total_rules_promoted": 12711,
   "history": [
-    {
-      "timestamp": "2026-12-01T18:52:50.012Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T18:52:52.918Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T19:02:52.347Z",
       "repository": "google-bert/bert-base-uncased",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T07:22:35.528Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T07:31:58.381Z",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T07:32:16.595Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
