@@ -15200,3 +15200,7 @@ Every entry in this ledger must capture:
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `32b93c10` | Multi-dimensional audit evidence | 2026-12-02T00:16:12.571Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `cd4f6213` | Multi-dimensional audit evidence | 2026-12-02T00:16:22.302Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `5ad60d93` | Multi-dimensional audit evidence | 2026-12-02T00:16:25.507Z |
+| `learn-github-different-ai-openwork` | `https://github.com/different-ai/openwork` | `aff61094` | Multi-dimensional audit evidence | 2026-12-02T00:25:47.317Z |
+| `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2026-12-02T00:25:50.083Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `e3516145` | Multi-dimensional audit evidence | 2026-12-02T00:26:06.639Z |
+| `learn-dom-d-c90033d3` | `project://hf-ekam-libra-tts` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | 2026-12-02T00:26:45.345Z |

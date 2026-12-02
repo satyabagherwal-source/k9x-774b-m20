@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T00:16:32.703Z",
-  "total_records": 3116,
+  "last_updated": "2026-12-02T00:26:47.328Z",
+  "total_records": 3121,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1140,
+      "total": 1143,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1222,7 +1222,10 @@
         "DOM-D-58DF545F",
         "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants",
         "DOM-D-53652A48",
-        "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant"
+        "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant",
+        "domain_intelligence-research-knowledge-intelligence-ekam-libra-tts-core-invariants",
+        "DOM-D-C90033D3",
+        "domain_intelligence-research-knowledge-intelligence-hf-ekam-libra-tts-learnings-core-invariants"
       ]
     },
     "E": {
@@ -1374,7 +1377,7 @@
       ]
     },
     "G": {
-      "total": 517,
+      "total": 519,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1892,7 +1895,9 @@
         "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-gary23w-f-ck_data_brokers-core-invariants",
         "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-core-invariants",
-        "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
+        "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants"
       ]
     },
     "H": {
@@ -17374,8 +17379,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "f672416fab047f06e12d2600252021806eb567d8be716c4741e66497f76e9bee",
-      "created_at": "2026-11-30T15:44:18.359Z"
+      "content_hash": "b5914dc9f0e205c85482ff1432574a5b9518bfcf35146898b065280eccf120ee",
+      "created_at": "2026-12-02T00:26:07.202Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24056,8 +24061,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "b95456dfd8af10c5a72d5680aa39baf64f060fe19508ae054d3a328ba2c4849c",
-      "created_at": "2026-11-27T23:30:46.128Z"
+      "content_hash": "270ed207b7082cb41e81656a3f72e9593fbf3be609d31ddb394152f02fc77c16",
+      "created_at": "2026-12-02T00:26:47.328Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -53646,6 +53651,84 @@
       "repository": "hf-google-cellgemma-e4b-learnings",
       "content_hash": "f14fd4b06e6b176fa1d83b5d1b7fb6ecb8cca520a6717cfa3bc6099b8e4ea57d",
       "created_at": "2026-12-01T23:25:37.063Z"
+    },
+    "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: different-ai/openwork Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-different-ai-openwork-architecture-intelligence-different-ai-openwork-core-invar.md",
+      "repository": "different-ai/openwork",
+      "content_hash": "e002ae8e8593e4a2c1c01f8f51336a05432b945cdfece837b4f53dff269e838c",
+      "created_at": "2026-12-02T00:25:47.957Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ekam-libra-tts-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ekam-libra-tts-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-research-knowledge-intelligence-ekam-libra-tts-core-invariants.md",
+      "repository": "Ekam/Libra-TTS",
+      "content_hash": "a6d854b8d4ebc46b76cda6b401d52917caa774d036aea13055c7f670d0efa27e",
+      "created_at": "2026-12-02T00:25:50.386Z"
+    },
+    "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: different-ai-openwork-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-different-ai-openwork-learnings-architecture-intelligence-different-ai-openwork-.md",
+      "repository": "different-ai-openwork-learnings",
+      "content_hash": "dd25bc7b78ed452c3187bc7e7c59283b8911b84a9cd7defa28e4de47ebe444c6",
+      "created_at": "2026-12-02T00:26:12.480Z"
+    },
+    "DOM-D-C90033D3": {
+      "record_id": "DOM-D-C90033D3",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Ekam/Libra-TTS",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Ekam/Libra-TTS](https://huggingface.co/Ekam/Libra-TTS))  \n> **Source Version**: `hf-ekam-libr`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "1d6b49072475ee4c54c2ddb7fb8b6f2d8806192f78149551fde3dff63ef26b0c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co",
+      "provenance": {
+        "source_uri": "project://hf-ekam-libra-tts/hf-ekam-libra-tts-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T00:26:13.248Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ekam-libra-tts)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ekam-libra-tts"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T00:26:45.288Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ekam-libra-tts-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ekam-libra-tts-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-learnings-research-knowledge-intelligence-hf-ekam-libra-tts-le.md",
+      "repository": "hf-ekam-libra-tts-learnings",
+      "content_hash": "77c1fc84a1f4400ee67f17d47bb0ee82669d4a779aaa5e95014a1c2a87b7c6b0",
+      "created_at": "2026-12-02T00:26:45.855Z"
     }
   }
 }

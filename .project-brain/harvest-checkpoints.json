@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T00:16:25.519Z",
+  "last_updated": "2026-12-02T00:26:06.649Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "57f718e3f779ceb82751102ce7624090b0ad9a512e73eafaae538f5cdcfc24ce",
-      "verified_at": "2026-11-30T15:44:17.792Z",
+      "content_hash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
+      "verified_at": "2026-12-02T00:26:06.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:44:17.792Z"
+      "last_updated": "2026-12-02T00:26:06.648Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -20984,6 +20984,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-01T23:24:36.565Z"
+    },
+    "different-ai/openwork": {
+      "repository": "different-ai/openwork",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-different-ai-openwork",
+      "content_hash": "ca47c3662d680d650b0580dc2741c5605c9088bdac5e7c01ff5f67f5e1614999",
+      "verified_at": "2026-12-02T00:25:47.326Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-02T00:25:47.326Z"
+    },
+    "Ekam/Libra-TTS": {
+      "repository": "Ekam/Libra-TTS",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ekam-libra-tts",
+      "content_hash": "a3f7bdd78b37631e64cc7e9985633e126e31fab80e5e2087699f4fabf99900b9",
+      "verified_at": "2026-12-02T00:25:50.092Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-02T00:25:50.092Z"
     }
   },
   "repos": {

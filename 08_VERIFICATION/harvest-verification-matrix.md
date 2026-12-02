@@ -15167,3 +15167,7 @@
 | `CYCLE-20261202-KZRQ` | `2026-12-02T00:16:12.566Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11660` | Yes (`a7442ea9...`) |
 | `CYCLE-20261202-L79Y` | `2026-12-02T00:16:22.294Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11661` | Yes (`c06caa4c...`) |
 | `CYCLE-20261202-L9R2` | `2026-12-02T00:16:25.502Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`5150222c...`) |
+| `CYCLE-20261202-XB8W` | `2026-12-02T00:25:47.312Z` | `different-ai/openwork` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11662` | Yes (`ca47c366...`) |
+| `CYCLE-20261202-XDDQ` | `2026-12-02T00:25:50.078Z` | `Ekam/Libra-TTS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | Yes (`a3f7bdd7...`) |
+| `CYCLE-20261202-XQ5M` | `2026-12-02T00:26:06.634Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11663` | Yes (`8028c038...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T00:26:45.345Z` | `hf-ekam-libra-tts` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C90033D3` [Domain D] | Yes (`1d6b4907...`) |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T00:16:25.514Z",
-  "total_cycles_completed": 14372,
-  "total_learnings_persisted": 14372,
-  "total_rules_promoted": 12636,
+  "last_updated": "2026-12-02T00:26:06.645Z",
+  "total_cycles_completed": 14375,
+  "total_learnings_persisted": 14375,
+  "total_rules_promoted": 12638,
   "history": [
-    {
-      "timestamp": "2026-12-01T11:32:24.353Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T11:42:50.270Z",
-      "repository": "laurent22/joplin",
-      "learningId": "learn-github-laurent22-joplin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T11:42:58.208Z",
-      "repository": "VectifyAI/PageIndex",
-      "learningId": "learn-github-vectifyai-pageindex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T11:43:32.358Z",
       "repository": "BAAI/bge-small-en-v1.5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T00:16:25.514Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:25:47.323Z",
+      "repository": "different-ai/openwork",
+      "learningId": "learn-github-different-ai-openwork",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:25:50.089Z",
+      "repository": "Ekam/Libra-TTS",
+      "learningId": "learn-huggingface-ekam-libra-tts",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:26:06.645Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

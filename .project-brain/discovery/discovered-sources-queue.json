@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T00:16:32.001Z",
+  "updated_at": "2026-12-02T00:26:46.677Z",
   "stats": {
-    "total_discovered": 12565,
-    "approved_pending_harvest": 11933,
+    "total_discovered": 12580,
+    "approved_pending_harvest": 11947,
     "harvested_count": 0,
-    "rejected_count": 632,
+    "rejected_count": 633,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11958,
+      "COMMUNITY_AND_EXPERT": 11973,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -272036,6 +272036,329 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
         "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-FAE7E9E22C64": {
+      "id": "SRC-FAE7E9E22C64",
+      "url": "https://github.com/different-ai/openwork",
+      "title": "https://github.com/different-ai/openwork",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:10.527Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-102873A16B46": {
+      "id": "SRC-102873A16B46",
+      "url": "http://${hostname/",
+      "title": "http://${hostname/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T00:26:10.666Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-A9BDE57500B9": {
+      "id": "SRC-A9BDE57500B9",
+      "url": "https://github.com/user-attachments/assets/bcc88519-1bbb-41d3-aac8-f3b899ede79b",
+      "title": "https://github.com/user-attachments/assets/bcc88519-1bbb-41d3-aac8-f3b899ede79b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:10.772Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-A68F210C3A0E": {
+      "id": "SRC-A68F210C3A0E",
+      "url": "https://github.com/different-ai/openwork.git",
+      "title": "https://github.com/different-ai/openwork.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:10.881Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-33015460AAB1": {
+      "id": "SRC-33015460AAB1",
+      "url": "https://api.openwork.example.com`/",
+      "title": "https://api.openwork.example.com`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-40DC9F431706": {
+      "id": "SRC-40DC9F431706",
+      "url": "https://openworklabs.com/download",
+      "title": "https://openworklabs.com/download",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.119Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-F82CB57C6C0F": {
+      "id": "SRC-F82CB57C6C0F",
+      "url": "https://api.openworklabs.com/mcp/agent%60",
+      "title": "https://api.openworklabs.com/mcp/agent%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-171ADAF1C2E7": {
+      "id": "SRC-171ADAF1C2E7",
+      "url": "https://app.openworklabs.com/?mode=sign-up",
+      "title": "https://app.openworklabs.com/?mode=sign-up",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.327Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-0A5821A213BD": {
+      "id": "SRC-0A5821A213BD",
+      "url": "https://openworklabs.com/docs/start-here/use-openwork-from-an-ai-agent.md",
+      "title": "https://openworklabs.com/docs/start-here/use-openwork-from-an-ai-agent.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.447Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-BF849364D2A5": {
+      "id": "SRC-BF849364D2A5",
+      "url": "https://openworklabs.com/docs/cloud/cli.md",
+      "title": "https://openworklabs.com/docs/cloud/cli.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-5E5051E2430E": {
+      "id": "SRC-5E5051E2430E",
+      "url": "https://openworklabs.com/docs/slack/connect-slack.md",
+      "title": "https://openworklabs.com/docs/slack/connect-slack.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.651Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-52956BEBA0F6": {
+      "id": "SRC-52956BEBA0F6",
+      "url": "https://openworklabs.com/docs/slack/overview.md",
+      "title": "https://openworklabs.com/docs/slack/overview.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.754Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-6983C7C4913F": {
+      "id": "SRC-6983C7C4913F",
+      "url": "https://openworklabs.com/.well-known/agent-skills/set-up-openwork-slack/SKILL.md",
+      "title": "https://openworklabs.com/.well-known/agent-skills/set-up-openwork-slack/SKILL.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:11.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/different-ai-openwork-learnings.md",
+        "fileName": "different-ai-openwork-learnings.md"
+      }
+    },
+    "SRC-074B94BC78B7": {
+      "id": "SRC-074B94BC78B7",
+      "url": "https://huggingface.co/Ekam/Libra-TTS",
+      "title": "https://huggingface.co/Ekam/Libra-TTS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:45.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
+        "fileName": "hf-ekam-libra-tts-learnings.md"
+      }
+    },
+    "SRC-F2D6AFD67466": {
+      "id": "SRC-F2D6AFD67466",
+      "url": "https://github.com/trinodb/trino/issues/4713",
+      "title": "https://github.com/trinodb/trino/issues/4713",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T00:26:46.677Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md",
+        "fileName": "trinodb-trino-learnings.md"
       }
     }
   }

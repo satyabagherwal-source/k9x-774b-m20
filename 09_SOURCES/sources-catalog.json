@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "511d0652",
+    "sourceVersion": "e3516145",
     "license": "Apache-2.0",
-    "contentHash": "57f718e3f779ceb82751102ce7624090b0ad9a512e73eafaae538f5cdcfc24ce",
-    "lastHarvestedAt": "2026-11-30T15:44:17.783Z",
+    "contentHash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
+    "lastHarvestedAt": "2026-12-02T00:26:06.639Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -13878,5 +13878,25 @@
     "contentHash": "60b124b2fa6337e3455383a80eb36f7c94cc3c6f04bd949fc78f974291fc031e",
     "lastHarvestedAt": "2026-12-01T23:24:36.553Z",
     "learningId": "learn-huggingface-google-cellgemma-e4b"
+  },
+  "different-ai-openwork": {
+    "repository": "different-ai/openwork",
+    "platform": "github",
+    "sourceUrl": "https://github.com/different-ai/openwork",
+    "sourceVersion": "aff61094",
+    "license": "NOASSERTION",
+    "contentHash": "ca47c3662d680d650b0580dc2741c5605c9088bdac5e7c01ff5f67f5e1614999",
+    "lastHarvestedAt": "2026-12-02T00:25:47.317Z",
+    "learningId": "learn-github-different-ai-openwork"
+  },
+  "hf-ekam-libra-tts": {
+    "repository": "Ekam/Libra-TTS",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Ekam/Libra-TTS",
+    "sourceVersion": "hf-ekam-libra-tts",
+    "license": "Open-Source",
+    "contentHash": "a3f7bdd78b37631e64cc7e9985633e126e31fab80e5e2087699f4fabf99900b9",
+    "lastHarvestedAt": "2026-12-02T00:25:50.083Z",
+    "learningId": "learn-huggingface-ekam-libra-tts"
   }
 }

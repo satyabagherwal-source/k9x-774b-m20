@@ -22846,5 +22846,32 @@
     "downloads": 36,
     "qualityScore": 1236,
     "discoveredAt": "2026-12-01T23:22:21.285Z"
+  },
+  {
+    "name": "openwork",
+    "fullName": "different-ai/openwork",
+    "url": "https://github.com/different-ai/openwork",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "The open-source alternative to Claude Cowork (powered by opencode)",
+    "stars": 24644,
+    "forks": 2506,
+    "openIssues": 383,
+    "language": "TypeScript",
+    "qualityScore": 13524,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-02T00:22:07.369Z"
+  },
+  {
+    "name": "Ekam/Libra-TTS",
+    "fullName": "Ekam/Libra-TTS",
+    "url": "https://huggingface.co/Ekam/Libra-TTS",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Ekam/Libra-TTS (103 likes, 1719 downloads)",
+    "likes": 103,
+    "downloads": 1719,
+    "qualityScore": 2749,
+    "discoveredAt": "2026-12-02T00:23:32.578Z"
   }
 ]

@@ -5578,3 +5578,9 @@ https://github.com/gary23w/f-ck_data_brokers
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T23:24:29.717Z] ---
 # [HUGGINGFACE-AI-MODELS] google/cellgemma-e4b (1236 score) - Verified Hugging Face Model: google/cellgemma-e4b (120 likes, 36 downloads)
 https://huggingface.co/google/cellgemma-e4b
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T00:25:40.943Z] ---
+# [AI-AGENTS] different-ai/openwork (13524 score) - The open-source alternative to Claude Cowork (powered by opencode)
+https://github.com/different-ai/openwork
+# [HUGGINGFACE-AI-MODELS] Ekam/Libra-TTS (2749 score) - Verified Hugging Face Model: Ekam/Libra-TTS (103 likes, 1719 downloads)
+https://huggingface.co/Ekam/Libra-TTS

@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "511d0652",
+  "source_version": "e3516145",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T15:44:18.084Z",
+  "timestamp": "2026-12-02T00:26:06.952Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `511d0652`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T15:44:18.084Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `e3516145`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T00:26:06.952Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `511d0652`)
+- **Target Repository**: `trinodb/trino` (Commit: `e3516145`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:44:16.383Z  
+> **Harvest Timestamp**: 2026-12-02T00:26:04.973Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13559 stars
+- **Stars / Engagement**: 13563 stars
 
 ---
 
@@ -102,7 +102,7 @@ $(document).ready(function () {
  */
 
 $(document).ready(function () {
-    $.ajax({url: '/ui/api/query/' + window.location.search.substring(1)})
+    $.ajax({url: '../api/query/' + window.location.search.substring(1)})
         .done(function(data) {
             $('#queryId').text(data.queryId);
             renderTimeline(data);
@@ -264,7 +264,7 @@ export class ClusterHUD extends React.Component {
     refreshLoop() {
         clearTimeout(this.timeoutId) // to stop multiple series of refreshLoop from going on simultaneously
         $.get(
-            '/ui/api/stats',
+            '../api/stats',
             function (clusterState) {
                 let newRowInputRate = []
                 let newByteInputRate = []
@@ -443,7 +443,7 @@ export class ClusterHUD extends React.Component {
                                 </span>
                                 <span className="sparkline" id="running-queries-sparkline">
                                     <div className="loader">Loading ...</div>
-             
+              
 ```
 
 ### Core Architecture Module: `core/trino-web-ui/src/main/resources/webapp-legacy/src/components/LivePlan.jsx`
@@ -645,7 +645,7 @@ export class LivePlan extends React.Component<LivePlanProps, LivePlanState> {
 
     refreshLoop = () => {
         clearTimeout(this.timeoutId) // to stop multiple series of refreshLoop from going on simultaneously
-        fetch('/ui/api/query/' + this.props.queryId)
+        fetch('../api/query/' + this.props.queryId)
             .then((response) => response.json())
             .then((query) => {
                 this.setState({
@@ -670,7 +670,7 @@ export class LivePlan extends React.Component<LivePlanProps, LivePlanState> {
         if (this.queryPlanUnavailable || this.hasQueryPlan(query)) {
             return Promise.resolve()
         }
-        return fetch('/ui/api/query/' + this.props.queryId + '/plan')
+        return fetch('../api/query/' + this.props.queryId + '/plan')
             .then((response) => {
                 // asking again does not help when the query cannot be viewed or is gone
                 this.queryPlanUnavailable = response.status === 403 || response.status === 410
@@ -746,7 +746,7 @@ export class LivePlan extends React.Component<LivePlanProps, LivePlanState> {
             if (sourceFragmentIds) {
                 var remoteSources = sourceFragmentIds.replace('[', '').replace(']', '').split(', ')
                 if (remoteSources.length > 0) {
-     
+       
 ```
 
 ### Core Architecture Module: `core/trino-web-ui/src/main/resources/webapp-legacy/src/components/PageTitle.jsx`
@@ -797,7 +797,7 @@ export class PageTitle extends React.Component<Props, State> {
 
     refreshLoop = () => {
         clearTimeout(this.timeoutId)
-        fetch('/ui/api/cluster')
+        fetch('../api/cluster')
             .then((response) => {
                 if (response.status === 401) {
                     location.reload()
@@ -866,7 +866,7 @@ export class PageTitle extends React.Component<Props, State> {
                                 <tbody>
                                     <tr>
                                         <td>
-                                            <a href="/ui/">
+                                            <a href="./">
                                                 <img src="assets/logo.png" />
                                             </a>
                                         </td>
@@ -882,7 +882,7 @@ export class PageTitle extends React.Component<Props, State> {
                                 <li>
                                     <span className="navbar-cluster-info">
                                         <span className="text">
-                                            <a className="btn btn-info" href="/ui">
+                                            <a className="btn btn-info" href="../">
                                                 New Web UI
                                             </a>
                                         </span>
@@ -1080,7 +1080,7 @@ class TaskList extends React.Component {
                     <Td column="id" value={task.taskStatus.taskId}>
                         <a
                             href={
-                                '/ui/api/worker/' +
+                                '../api/worker/' +
                                 task.taskStatus.nodeId +
                                 '/task/' +
                                 task.taskStatus.taskId +
@@ -1209,7 +1209,7 @@ class TaskList extends React.Component {
                             data-placement="top"
                             title="Blocked splits"
                         />
-                    </Th
+                    </Th>
 ```
 
 ### Core Architecture Module: `core/trino-web-ui/src/main/resources/webapp-legacy/src/components/QueryHeader.jsx`
@@ -1283,7 +1283,7 @@ export class QueryHeader extends React.Component {
                             <a
                                 onClick={() =>
                                     $.ajax({
-                                        url: '/ui/api/query/' + query.queryId + '/preempted',
+                                        url: '../api/query/' + query.queryId + '/preempted',
                                         type: 'PUT',
                                         data: 'Preempted via web UI',
                                     })
@@ -1298,7 +1298,7 @@ export class QueryHeader extends React.Component {
                             <a
                                 onClick={() =>
                                     $.ajax({
-                                        url: '/ui/api/query/' + query.queryId + '/killed',
+                                        url: '../api/query/' + query.queryId + '/killed',
                                         type: 'PUT',
                                         data: 'Killed via web UI',
                                     })
@@ -1365,7 +1365,7 @@ export class QueryHeader extends React.Component {
                                         {this.renderTab('timeline.html', 'Splits')}
                                         &nbsp;
                                         <a
-                                            href={'/ui/api/query/' + query.queryId + '?pretty'}
+                                            href={'../api/query/' + query.queryId + '?pretty'}
                                             className="btn btn-info navbar-btn"
                                             target="_blank"
                                         >
@@ -1582,7 +1582,7 @@ export class QueryListItem extends React.Component {
                             </div>
                             <div className="col-xs-4 text-right">
                                 <a
-                                    href={'/ui/api/query/' + query.queryId + '?pretty'}
+                                    href={'../api/query/' + query.queryId + '?pretty'}
                                     target="_blank"
                                     data-toggle="tooltip"
                                     data-placement="bottom"
@@ -1621,7 +1621,7 @@ export class QueryListItem extends React.Component {
                                     data-placement="bottom"
                                     data-trigger="hover"
                                     title="References"
-         
+          
 ```
 
 ### Core Architecture Module: `core/trino-web-ui/src/main/resources/webapp-legacy/src/components/ReferenceDetail.jsx`
@@ -1683,7 +1683,7 @@ export class ReferenceDetail extends React.Component {
         const queryString = getFirstParameter(window.location.search).split('.')
         const queryId = queryString[0]
 
-        $.get('/ui/api/query/' + queryId + '?pruned=true', (query) => {
+        $.get('../api/query/' + queryId + '?pruned=true', (query) => {
             this.setState({
                 initialized: true,
                 ended: query.finalQueryInfo,
@@ -1865,123 +1865,91 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0903eb6d` (2026-11-29)
-**Commit Message**: Fix Iceberg time travel statistics after type change
+### Incident Patch 1: `a9586032` (2026-11-30)
+**Commit Message**: Return NULL for element_at at Long.MIN_VALUE
 
-The column bounds are read with the current schema types, but the range
-was built with the snapshot-typed column handle. This failed with a
-ClassCastException after real to double or short to long decimal.
+element_at(array, BIGINT '-9223372036854775808') failed with an
+integer overflow instead of returning NULL like every other index
+past the array. The range check used Math.abs(index), which stays
+negative for Long.MIN_VALUE, so the index passed the check and
+overflowed when converted to a position.
 
-**File**: `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/TableStatisticsReader.java` (modified, +2/-1)
+Compare the index with both ends of the range instead.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementAtFunction.java` (modified, +1/-1)
 ```diff
-@@ -281,7 +281,8 @@ else if (columnHandle.getBaseType() == VARBINARY) {
-             Object min = summary.minValues().get(fieldId);
-             Object max = summary.maxValues().get(fieldId);
-             if (min != null && max != null) {
--                columnBuilder.setRange(DoubleRange.from(columnHandle.getType(), min, max));
-+                // The values are typed by the current schema, unlike a time travel column handle
-+                columnBuilder.setRange(DoubleRange.from(toTrinoType(idToType.get(fieldId), typeManager), min, max));
-             }
-             columnBuilder.setDistinctValuesCount(
-                     Optional.ofNullable(ndvs.get(fieldId))
-```
-
-**File**: `plugin/trino-iceberg/src/test/java/io/trino/plugin/iceberg/BaseIcebergConnectorTest.java` (modified, +27/-0)
-```diff
-@@ -9864,6 +9864,33 @@ private void testColumnTypeEvolutionWithStatistics(String initialType, String ne
+@@ -66,7 +66,7 @@ private static int checkedIndexToBlockPosition(Block block, long index)
+         if (index == 0) {
+             throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "SQL array indices start at 1");
          }
-     }
+-        if (Math.abs(index) > arrayLength) {
++        if (index < -arrayLength || index > arrayLength) {
+             return -1; // -1 indicates that the element is out of range and "ELEMENT_AT" should return null
+         }
+         if (index > 0) {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +3/-0)
+```diff
+@@ -3116,6 +3116,9 @@ public void testElementAt()
+         assertThat(assertions.function("element_at", "ARRAY[1, 2, 3]", "-4"))
+                 .isNull(INTEGER);
  
-+    @Test // regression test for https://github.com/trinodb/trino/issues/32466
-+    public void testColumnTypeEvolutionTimeTravelWithStatistics()
-+    {
-+        testColumnTypeEvolutionTimeTravelWithStatistics("INT", "BIGINT", "1", "2");
-+        testColumnTypeEvolutionTimeTravelWithStatistics("DECIMAL(5, 3)", "DECIMAL(38, 3)", "1.0", "2.0");
-+        testColumnTypeEvolutionTimeTravelWithStatistics("REAL", "DOUBLE", "1.0", "2.0");
-+    }
++        assertThat(assertions.function("element_at", "ARRAY[1, 2, 3]", "BIGINT '-9223372036854775808'"))
++                .isNull(INTEGER);
 +
-+    private void testColumnTypeEvolutionTimeTravelWithStatistics(String initialType, String newType, String lowValue, String highValue)
-+    {
-+        try (TestTable table = newTrinoTable("test_stats_type_change_time_travel", "(x %s)".formatted(initialType), List.of("1", "2"))) {
-+            String snapshot = table.getName() + " FOR VERSION AS OF " + getCurrentSnapshotId(table.getName());
-+            assertUpdate("ALTER TABLE " + table.getName() + " ALTER COLUMN x SET DATA TYPE " + newType);
-+
-+            // Avro files have no column bounds
-+            assertThat(query("SHOW STATS FOR (SELECT * FROM " + snapshot + ")"))
-+                    .result()
-+                    .projected("column_name", "low_value", "high_value")
-+                    .skippingTypesCheck()
-+                    .matches(format == AVRO ?
-+                            "VALUES ('x', NULL, NULL), (NULL, NULL, NULL)" :
-+                            "VALUES ('x', '%s', '%s'), (NULL, NULL, NULL)".formatted(lowValue, highValue));
-+            assertThat(query("SELECT a.x FROM " + snapshot + " a JOIN " + snapshot + " b ON a.x = b.x"))
-+                    .matches("VALUES CAST(1 AS %1$s), CAST(2 AS %1$s)".formatted(initialType));
-+        }
-+    }
-+
-     @Test
-     public void testAlterTableWithUnsupportedProperties()
-     {
+         assertThat(assertions.function("element_at", "ARRAY[NULL]", "1"))
+                 .isNull(UNKNOWN);
+ 
 ```
 
 ---
 
-### Incident Patch 2: `9188b375` (2026-11-24)
-**Commit Message**: Fix timestamp with time zone to date cast in a midnight gap
+### Incident Patch 2: `54cfab95` (2026-12-01)
+**Commit Message**: Fix slice result for lengths near Long.MAX_VALUE
 
-The cast converted the start of the local day from milliseconds to days
-with TimeUnit.MILLISECONDS.toDays, which rounds toward zero. The start
-of the day is normally midnight, a whole number of days, so the rounding
-direction did not matter. When the clock moves forward at midnight, the
-day starts later than midnight, and for a date before 1970 the negative
-value was rounded up to the next day:
+slice(ARRAY[1, 2, 3], 2, 9223372036854775807) returned an empty array
+instead of [2, 3]. The end index fromIndex + length overflowed to a
+negative value, so the slice looked empty.
 
-    CAST(TIMESTAMP '1940-07-15 01:30:00 Africa/Cairo' AS date)
+Compute the end index with a saturating addition, and bound it by the
+array size computed in long arithmetic.
 
-returned 1940-07-16. This happens at the start of daylight saving time
-in some zones, and at the switch from local mean time to standard time
-in many more. Round down instead.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamptz/TimestampWithTimeZoneToDateCast.java` (modified, +4/-3)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArraySliceFunction.java` (modified, +2/-1)
 ```diff
-@@ -22,13 +22,13 @@
- import io.trino.spi.type.TimeZoneKey;
- import org.joda.time.chrono.ISOChronology;
+@@ -21,6 +21,7 @@
+ import io.trino.spi.type.StandardTypes;
+ import io.trino.spi.type.Type;
  
--import java.util.concurrent.TimeUnit;
--
- import static io.trino.spi.function.OperatorType.CAST;
- import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
- import static io.trino.spi.type.DateTimeEncoding.unpackZoneKey;
- import static io.trino.spi.type.TimeZoneKey.getTimeZoneKey;
-+import static io.trino.spi.type.Timestamps.MILLISECONDS_PER_DAY;
- import static io.trino.util.DateTimeZoneIndex.getChronology;
-+import static java.lang.Math.floorDiv;
++import static com.google.common.math.LongMath.saturatedAdd;
+ import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.util.Failures.checkCondition;
  
- @ScalarOperator(CAST)
- @ScalarFunction("date")
-@@ -60,6 +60,7 @@ private static long toDate(long epochMillis, TimeZoneKey zoneKey)
-         // date is currently midnight in timezone of the original value
-         // convert to UTC
-         long millis = date + chronology.getZone().getOffset(date);
--        return TimeUnit.MILLISECONDS.toDays(millis);
-+        // When midnight falls in a gap, the day starts later than midnight, so round down
-+        return floorDiv(millis, MILLISECONDS_PER_DAY);
-     }
- }
+@@ -50,7 +51,7 @@ public static Block slice(
+             fromIndex = size + fromIndex + 1;
+         }
+ 
+-        long toIndex = Math.min(fromIndex + length, size + 1);
++        long toIndex = Math.min(saturatedAdd(fromIndex, length), size + 1L);
+ 
+         if (fromIndex >= toIndex || fromIndex < 1) {
+             return type.createBlockBuilder(null, 0).build();
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamptz/TestTimestampWithTimeZone.java` (modified, +5/-0)
+**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +8/-0)
 ```diff
-@@ -581,6 +581,11 @@ public void testCastToDate()
-         assertThat(assertions.expression("CAST(TIMESTAMP '2020-05-01 12:34:56.1234567890 Asia/Kathmandu' AS DATE)")).matches("DATE '2020-05-01'");
-         assertThat(assertions.expression("CAST(TIMESTAMP '2020-05-01 12:34:56.12345678901 Asia/Kathmandu' AS DATE)")).matches("DATE '2020-05-01'");
-         assertThat(assertions.expression("CAST(TIMESTAMP '2020-05-01 12:34:56.123456789012 Asia/Kathmandu' AS DATE)")).matches("DATE '2020-05-01'");
+@@ -3835,6 +3835,14 @@ public void testSlice()
+ 
+         assertTrinoExceptionThrownBy(assertions.function("slice", "ARRAY[1, 2, 3, 4]", "0", "1")::evaluate)
+                 .hasErrorCode(INVALID_FUNCTION_ARGUMENT);
 +
-+        // A day before 1970 that starts in a gap: in Cairo, 1940-07-15 started at 01:00
-+        assertThat(assertions.expression("CAST(TIMESTAMP '1940-07-15 01:30:00 Africa/Cairo' AS DATE)")).matches("DATE '1940-07-15'");
-+        assertThat(assertions.expression("CAST(TIMESTAMP '1940-07-15 01:30:00.123456 Africa/Cairo' AS DATE)")).matches("DATE '1940-07-15'");
-+        assertThat(assertions.expression("CAST(TIMESTAMP '1940-07-14 23:30:00 Africa/Cairo' AS DATE)")).matches("DATE '1940-07-14'");
++        assertThat(assertions.function("slice", "ARRAY[1, 2, 3]", "2", "9223372036854775807"))
++                .hasType(new ArrayType(INTEGER))
++                .isEqualTo(ImmutableList.of(2, 3));
++
++        assertThat(assertions.function("slice", "ARRAY[1, 2, 3]", "-2", "9223372036854775807"))
++                .hasType(new ArrayType(INTEGER))
++                .isEqualTo(ImmutableList.of(2, 3));
      }
  
      @Test
@@ -1989,35 +1957,42 @@ in many more. Round down instead.
 
 ---
 
-### Incident Patch 3: `511d0652` (2026-11-30)
-**Commit Message**: Require comparable type for projection equalities
+### Incident Patch 3: `1dca7061` (2026-11-29)
+**Commit Message**: Remove blocked task fallback from fixed source stages
 
-A projection equality is an `=` comparison, which needs an equal
-operator. A type that is orderable but not comparable has none, so
-allowing it would build an expression that cannot be resolved. No
-built-in type is orderable without being comparable, so this does not
-change behavior for them.
+Fixed source stages create all tasks before scheduling splits, so the
+fallback has nothing to unblock.
 
-**File**: `core/trino-main/src/main/java/io/trino/sql/planner/EffectivePredicateExtractor.java` (modified, +1/-1)
+**File**: `core/trino-main/src/main/java/io/trino/execution/scheduler/FixedSourcePartitionedScheduler.java` (modified, +2/-3)
 ```diff
-@@ -244,7 +244,7 @@ public Expression visitProject(ProjectNode node, Void context)
-                     .collect(toImmutableList());
+@@ -84,8 +84,7 @@ public FixedSourcePartitionedScheduler(
+         scheduledTasks = new HashMap<>();
+         for (PlanNodeId planNodeId : schedulingOrder) {
+             SplitSource splitSource = splitSources.get(planNodeId);
+-            // TODO : change anySourceTaskBlocked to accommodate the correct blocked status of source tasks
+-            //  (ref : https://github.com/trinodb/trino/issues/4713)
++            // the stage creates all tasks before scheduling splits, so blocked source tasks need no unblocking
+             SourceScheduler sourceScheduler = newSourcePartitionedSchedulerAsSourceScheduler(
+                     stageExecution,
+                     planNodeId,
+@@ -94,7 +93,7 @@ public FixedSourcePartitionedScheduler(
+                     splitBatchSize,
+                     dynamicFilterService,
+                     tableExecuteContextManager,
+-                    () -> true,
++                    () -> false,
+                     partitionIdAllocator,
+                     scheduledTasks);
  
-             List<Expression> projectionEqualities = nonIdentityAssignments.stream()
--                    .filter(assignment -> assignment.getKey().type().isComparable() || assignment.getKey().type().isOrderable())
-+                    .filter(assignment -> assignment.getKey().type().isComparable())
-                     .filter(assignment -> Sets.intersection(SymbolsExtractor.extractUnique(assignment.getValue()), newlyAssignedSymbols).isEmpty())
-                     .map(this::entryToEquality)
-                     .collect(toImmutableList());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32477** (2026-11-30): Fix timestamp with time zone to date cast in a midnight gap (@findepi)
-- **PR #32476** (2026-11-30): Require comparable type for projection equalities (@findepi)
-- **PR #32472** (2026-11-30): Bump dep.nessie.version from 0.110.0 to 0.110.1 (@dependabot[bot])
-- **PR #32468** (closed): Add Type.isStructural (@tbaeg)
-- **PR #32467** (2026-11-30): Fix Iceberg time travel statistics after type change (@tbaeg)
-- **PR #32465** (2026-11-30): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 8 updates (@dependabot[bot])
+- **PR #32511** (2026-12-01): Restrict locking when resolving signing credentials (@azawlocki-sbdt)
+- **PR #32508** (2026-12-01): Fix negation of comparisons of ROW and ARRAY with NaN (@findepi)
+- **PR #32507** (2026-12-01): Fix IS NULL of ROW, ARRAY and MAP comparisons (@findepi)
+- **PR #32506** (2026-12-01): Fix strpos and slice overflow at bigint extremes (@findepi)
+- **PR #32505** (2026-12-01): Fix max over number returning NaN (@findepi)
+- **PR #32495** (2026-12-01): Update python functions to python 3.15 (@wendigo)
 
 ---
 
@@ -2037,32 +2012,31 @@ change behavior for them.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Iceberg time travel statistics after type change
+## X. Return NULL for element_at at Long.MIN_VALUE
 
 **RULE**:
-When implementing operations in `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/TableStatisticsReader.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementAtFunction.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0903eb6d`: Iceberg time travel statistics after type change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9586032`: Return NULL for element_at at Long.MIN_VALUE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/TableStatisticsReader.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementAtFunction.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                // The values are typed by the current schema, unlike a time travel column handle
-                columnBuilder.setRange(DoubleRange.from(toTrinoType(idToType.get(fieldId), typeManager), min, max));
+        if (index < -arrayLength || index > arrayLength) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                columnBuilder.setRange(DoubleRange.from(columnHandle.getType(), min, max));
+        if (Math.abs(index) > arrayLength) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0903eb6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9586032` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T23:44:43.577Z",
+    "lastChecked": "2026-12-02T00:26:01.539Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T23:44:43.577Z"
+    "lastVerified": "2026-12-02T00:26:01.539Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T00:16:29.297Z",
-    "lastVerified": "2026-12-02T00:16:29.297Z",
+    "lastChecked": "2026-12-02T00:26:10.243Z",
+    "lastVerified": "2026-12-02T00:26:10.243Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1976,9 +1976,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-01T19:51:32.823Z",
+    "lastChecked": "2026-12-02T00:25:56.576Z",
     "revisionIdentifier": "04661852",
-    "lastVerified": "2026-12-01T19:51:32.823Z"
+    "lastVerified": "2026-12-02T00:25:56.576Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -4985,6 +4985,71 @@
     "contentHash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
     "promotedRulesCount": 1,
     "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "different-ai-openwork": {
+    "name": "different-ai/openwork",
+    "officialUrl": "https://github.com/different-ai/openwork",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-02T00:25:45.675Z",
+    "lastVerified": "2026-12-02T00:25:45.675Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-different-ai-openwork",
+    "contentHash": "ca47c3662d680d650b0580dc2741c5605c9088bdac5e7c01ff5f67f5e1614999",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ekam-libra-tts": {
+    "name": "Ekam/Libra-TTS",
+    "officialUrl": "https://huggingface.co/Ekam/Libra-TTS",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T00:25:49.389Z",
+    "lastVerified": "2026-12-02T00:25:49.389Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ekam-libra-tts",
+    "contentHash": "a3f7bdd78b37631e64cc7e9985633e126e31fab80e5e2087699f4fabf99900b9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tiajinsha-jkvideo": {
+    "name": "JKVideo",
+    "officialUrl": "https://github.com/tiajinsha/JKVideo",
+    "lastChecked": "2026-12-02T00:25:51.638Z",
+    "revisionIdentifier": "3592d036",
+    "lastVerified": "2026-12-02T00:25:51.638Z"
+  },
+  "diggerhq-digger": {
+    "name": "digger",
+    "officialUrl": "https://github.com/diggerhq/digger",
+    "lastChecked": "2026-12-02T00:25:54.057Z",
+    "revisionIdentifier": "3dc1c51e",
+    "lastVerified": "2026-12-02T00:25:54.057Z"
+  },
+  "trinodb-trino": {
+    "name": "trinodb/trino",
+    "officialUrl": "https://github.com/trinodb/trino",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-02T00:26:04.973Z",
+    "lastVerified": "2026-12-02T00:26:04.973Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "8028c038c27281868f85216acf6cdc35025c46fe460f1d844f8028a27d8ea923",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
