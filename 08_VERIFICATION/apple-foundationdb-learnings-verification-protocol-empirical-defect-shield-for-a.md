@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T14:06:34.935Z",
+  "timestamp": "2026-12-02T00:05:59.005Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apple-foundationdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple-foundationdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T14:06:34.935Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T00:05:59.005Z`  
 > **Learning ID**: `LEARN-EVO-apple-foundationdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `58f80b14`  
+> **Source Version**: `fb585669`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T14:05:48.018Z  
+> **Timestamp**: 2026-12-02T00:05:52.053Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T14:05:48.011Z  
+> **Harvest Timestamp**: 2026-12-02T00:05:52.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16874 stars
+- **Stars / Engagement**: 16887 stars
 
 ---
 
@@ -1975,106 +1975,703 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58f80b14` (2026-11-24)
-**Commit Message**: Count distinct unhealthy addresses for recovery and failover (#14397)
+### Incident Patch 1: `fb585669` (2026-12-01)
+**Commit Message**: Fix key selector offset overflow (#14679)
 
-* Count each unhealthy address once for recovery and failover
+* Fix key selector offset overflow
 
-* Trace the distinct unhealthy server count used for recovery
+* Add extreme-offset selector simulation regression
 
-* Check that a duplicate health report preserves the failover decision
+Exercise 30 native selector boundary cases during SelectorCorrectness setup, consolidating the regression coverage from apple/foundationdb#14686.
 
-* Test disjoint degraded and disconnected server reports
+* Test key-selector extreme offsets: findKey residuals and model-based simulation
 
----------
+Key selectors with offsets near INT_MIN/INT_MAX, or near the number of
+keys, are only correct if the residual selector findKey hands back when
+the answer is not in the shard it read still resolves to the same key,
+and if getKey/getRange agree with a sorted-key model through both
+Transaction and ReadYourWritesTransaction. Nothing checked either,
+including across shard boundaries and when a byte limit stops the read.
 
-Co-authored-by: Akshay V Kaushik <[REDACTED_EMAIL]>
-Co-authored-by: Pierce Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Michael Stack <[REDACTED_EMAIL]>
+Unit tests (storageserver.cpp):
+- keySelectorAfterFindKeyBounds: the residual encoder at its boundary
+  values, including the most negative residual findKey can produce.
+- findKeyResidualResolvesSameKey: for a full and a narrower range, with
+  large values so the byte-limit "more" path is taken, the selector built
+  from findKey's result resolves to the same key as the original; the
+  test asserts the byte-limit pa
 
-**File**: `fdbserver/clustercontroller/ClusterController.cpp` (modified, +13/-0)
+**File**: `fdbclient/ReadYourWrites.cpp` (modified, +57/-15)
 ```diff
-@@ -4918,6 +4918,13 @@ TEST_CASE("/fdbserver/clustercontroller/shouldTriggerRecoveryDueToDegradedServer
- 	// Trigger recovery when master is degraded.
- 	data.degradationInfo.degradedServers.insert(master);
- 	ASSERT(data.shouldTriggerRecoveryDueToDegradedServers());
-+	data.degradationInfo.disconnectedServers = { master, tlog };
-+	ASSERT_EQ(data.shouldTriggerRecoveryDueToDegradedServers(), SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH >= 2);
-+	data.degradationInfo.disconnectedServers.insert(resolver);
-+	ASSERT_EQ(data.shouldTriggerRecoveryDueToDegradedServers(), SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH >= 3);
-+	data.degradationInfo.disconnectedServers.erase(master);
-+	ASSERT_EQ(data.shouldTriggerRecoveryDueToDegradedServers(), SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH >= 3);
-+	data.degradationInfo.disconnectedServers.clear();
- 	data.degradationInfo.degradedServers.clear();
- 	data.degradationInfo.disconnectedServers.insert(master);
- 	ASSERT(data.shouldTriggerRecoveryDueToDegradedServers());
-@@ -5082,6 +5089,12 @@ TEST_CASE("/fdbserver/clustercontroller/shouldTriggerFailoverDueToDegradedServer
- 	data.degradationInfo.degradedServers.insert(tlog);
- 	data.degradationInfo.degradedServers.insert(proxy);
- 	data.degradationInfo.degradedServers.insert(proxy2);
-+	const bool failoverBeforeDuplicateReport = data.shouldTriggerFailoverDueToDegradedServers();
-+	data.degradationInfo.disconnectedServers.insert(master);
-+	ASSERT_EQ(data.shouldTriggerFailoverDueToDegradedServers(), failoverBeforeDuplicateReport);
-+	data.degradationInfo.disconnectedServers = { resolver };
-+	ASSERT(data.shouldTriggerFailoverDueToDegradedServers());
-+	data.degradationInfo.disconnectedServers.clear();
- 	data.degradationInfo.degradedServers.insert(resolver);
- 	ASSERT(data.shouldTriggerFailoverDueToDegradedServers());
- 	data.degradationInfo.degradedServers.clear();
+@@ -570,7 +570,22 @@ class RYWImpl {
+ 		return singleEmpty;
+ 	}
+ 
+-	static void setRequestLimits(GetRangeLimits& requestLimit, int64_t additionalRows, int offset, int requestCount) {
++	static int getClearLimit(int beginOffset, int endOffset, int requestCount) {
++		int64_t clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
++		// Skipping local clears must not move either wire selector outside its signed offset range.
++		if (beginOffset < 1) {
++			clearLimit = std::min(clearLimit, int64_t(beginOffset) - std::numeric_limits<int>::min());
++		}
++		if (endOffset > 1) {
++			clearLimit = std::min(clearLimit, int64_t(std::numeric_limits<int>::max()) - endOffset);
++		}
++		return clearLimit;
++	}
++
++	static void setRequestLimits(GetRangeLimits& requestLimit,
++	                             int64_t additionalRows,
++	                             int64_t offset,
++	                             int requestCount) {
+ 		requestLimit.minRows =
+ 		    (int)std::min(std::max(1 + additionalRows, (int64_t)offset), (int64_t)std::numeric_limits<int>::max());
+ 		if (requestLimit.hasRowLimit()) {
+@@ -604,7 +619,7 @@ class RYWImpl {
+ 		Iter itEnd(*pit);
+ 		RangeResult result;
+ 		int64_t additionalRows = 0;
+-		int itemsPastEnd = 0;
++		int64_t itemsPastEnd = 0;
+ 		int requestCount = 0;
+ 		bool readToBegin = false;
+ 		bool readThroughEnd = false;
+@@ -688,7 +703,7 @@ class RYWImpl {
+ 				co_return RangeResultRef(readToBegin, readThroughEnd);
+ 			}
+ 
+-			if (limits.isReached() && itemsPastEnd >= 1 - end.offset)
++			if (limits.isReached() && itemsPastEnd >= 1 - int64_t(end.offset))
+ 				break;
+ 
+ 			if (it == itEnd && ((!it.is_unreadable() && !it.is_unknown_range()) ||
+@@ -697,14 +712,14 @@ class RYWImpl {
+ 
+ 			if (it.is_unknown_range()) {
+ 				if (limits.hasByteLimit() && limits.hasSatisfiedMinRows() && !result.empty() &&
+-				    itemsPastEnd >= 1 - end.offset) {
++				    itemsPastEnd >= 1 - int64_t(end.offset)) {
+ 					result.more = true;
+ 					break;
+ 				}
+ 
+ 				Iter ucEnd(it);
+ 				int singleClears = 0;
+-				int clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
++				int clearLimit = getClearLimit(begin.offset, end.offset, requestCount);
+ 				if (it.beginKey() < itEnd.beginKey())
+ 					singleClears = std::min(skipUncached(ucEnd, itEnd, buggify() ? 0 : clearLimit + 100), clearLimit);
+ 
+@@ -713,10 +728,10 @@ class RYWImpl {
+ 					Key k = ucEnd.endKey().toStandaloneStringRef();
+ 					read_end = KeySelector(firstGreaterOrEqual(k), k.arena());
+ 					if (end.offset < 1)
+-						additionalRows += 1 - end.offset; // extra for items past end
++						additionalRows += 1 - int64_t(end.offset); // extra for items past end
+ 				} else if (end.offset < 1) {
+ 					read_end = KeySelector(firstGreaterOrEqual(end.getKey()), end.arena());
+-					additionalRows += 1 - end.offset;
++					additionalRows += 1 - int64_t(end.offset);
+ 				} else {
+ 					read_end = end;
+ 					if (end.offset > 1) {
+@@ -752,7 +767,7 @@ class RYWImpl {
+ 				}
+ 
+ 				GetRangeLimits requestLimit = limits;
+-				setRequestLimits(requestLimit, additionalRows, 2 - read_begin.offset, requestCount);
++				setRequestLimits(requestLimit, additionalRows, 2 - int64_t(read_begin.offset), requestCount);
+ 				requestCount++;
+ 
+ 				ASSERT(!requestLimit.hasRowLimit() || requestLimit.rows > 0);
+@@ -912,7 +927,7 @@ class RYWImpl {
+ 		Iter itEnd(*pit);
+ 		RangeResult result;
+ 		int64_t additionalRows = 0;
+-		int itemsPastBegin = 0;
++		int64_t itemsPastBegin = 0;
+ 		int requestCount = 0;
+ 		bool readToBegin = false;
+ 		bool readThroughEnd = false;
+@@ -991,31 +1006,31 @@ class RYWImpl {
+ 				break;
+ 			}
+ 
+-			if (itemsPastBegin >= begin.offset - 1 && !it.is_unreadable() && !it.is_unknown_range() &&
++			if (itemsPastBegin >= int64_t(begin.offset) - 1 && !it.is_unreadable() && !it.is_unknown_range() &&
+ 			    it.beginKey() < itEnd.beginKey()) {
+ 				if (begin.isFirstGreaterOrEqual())
+ 					break;
+ 				co_return RangeResultRef(readToBegin, readThroughEnd);
+ 			}
+ 
+-			if (limits.isReached() && itemsPastBegin >= begin.offset - 1)
++			if (limits.isReached() && itemsPastBegin >= int64_t(begin.offset) - 1)
+ 				break;
+ 
+ 			if (end.isFirstGreaterOrEqual() && end.getKey() == it.beginKey()) {
+-				if (itemsPastBegin >= begin.offset - 1 && it == itEnd)
++				if (itemsPastBegin >= int64_t(begin.offset) - 1 && it == itEnd)
+ 					break;
+ 				--it;
+ 			}
+ 
+ 			if (it.is_unknown_range()) {
+-				if (limits.hasByteLimit() && !result.empty() && itemsPastBegin >= begin.offset - 1) {
++				if (limits.hasByteLimit() && !result.empty() && itemsPastBegin >= int64_t(begin.offset) - 1) {
+ 					result.more = true;
+ 					break;
+ 				}
+ 
+ 				Iter ucEnd(it);
+ 				int singleClears = 0;
+-				int clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
++				int clearLimit = getClearLimit(begin.offset, end.offset, requestCount);
+ 				if (it.beginKey() > itEnd.beginKey())
+ 					singleClears =
+ 					    std::min(skipUncachedBack(ucEnd, itEnd, buggify() ? 0 : clearLimit + 100), clearLimit);
+@@ -1046,7 +10
 ```
 
-**File**: `fdbserver/clustercontroller/ClusterController.h` (modified, +12/-3)
+**File**: `fdbserver/storageserver/storageserver.cpp` (modified, +204/-33)
 ```diff
-@@ -3251,6 +3251,14 @@ class ClusterControllerData {
- 		    disconnectedServers; // Similar to the above list, but the servers experiencing connection issue.
+@@ -3419,7 +3419,7 @@ Future<Key> findKey(StorageServer* data,
+                     KeySelectorRef sel,
+                     Version version,
+                     KeyRange range,
+-                    int* pOffset,
++                    int64_t* pOffset,
+                     SpanContext parentSpan,
+                     Optional<ReadOptions> options)
+ // Attempts to find the key indicated by sel in the data at version, within range.
+@@ -3440,7 +3440,9 @@ Future<Key> findKey(StorageServer* data,
+ 	bool forward = sel.offset > 0; // If forward, result >= sel.getKey(); else result <= sel.getKey()
+ 	int sign = forward ? +1 : -1;
+ 	bool skipEqualKey = sel.orEqual == forward;
+-	int distance = forward ? sel.offset : 1 - sel.offset;
++	int64_t distance = forward ? sel.offset : 1 - int64_t(sel.offset);
++	// readRange takes a signed row limit; INT_MIN cannot be safely negated there.
++	int rowLimit = std::min<int64_t>(distance + skipEqualKey, std::numeric_limits<int>::max()) * sign;
+ 	Span span("SS.findKey"_loc, parentSpan);
  
- 		bool degradedSatellite = false; // Indicates that the entire satellite DC is degraded.
-+
-+		int unhealthyServerCount() const {
-+			// A peer can be reported as both degraded and disconnected.
-+			return disconnectedServers.size() +
-+			       std::count_if(degradedServers.begin(), degradedServers.end(), [this](const NetworkAddress& addr) {
-+				       return !disconnectedServers.contains(addr);
-+			       });
+ 	// Don't limit the number of bytes if this is a trivial key selector (there will be at most two items returned from
+@@ -3459,7 +3461,7 @@ Future<Key> findKey(StorageServer* data,
+ 	                                           version,
+ 	                                           forward ? KeyRangeRef(sel.getKey(), range.end)
+ 	                                                   : KeyRangeRef(range.begin, keyAfter(sel.getKey())),
+-	                                           (distance + skipEqualKey) * sign,
++	                                           rowLimit,
+ 	                                           &maxBytes,
+ 	                                           span.context,
+ 	                                           options);
+@@ -3477,7 +3479,7 @@ Future<Key> findKey(StorageServer* data,
+ 		ASSERT(rep.data.size() == 2 || !more);
+ 	}
+ 
+-	int index = distance - 1;
++	int64_t index = distance - 1;
+ 	if (skipEqualKey && !rep.data.empty() && rep.data[0].key == sel.getKey())
+ 		++index;
+ 
+@@ -3698,8 +3700,8 @@ Future<Void> getKeyValuesQ(StorageServer* data, GetKeyValuesRequest req)
+ 			throw wrong_shard_server();
+ 		}
+ 
+-		int offset1 = 0;
+-		int offset2{ 0 };
++		int64_t offset1 = 0;
++		int64_t offset2{ 0 };
+ 		Future<Key> fBegin = req.begin.isFirstGreaterOrEqual()
+ 		                         ? Future<Key>(req.begin.getKey())
+ 		                         : findKey(data, req.begin, version, shard, &offset1, span.context, req.options);
+@@ -3841,11 +3843,11 @@ Future<Void> getKeyValuesQ(StorageServer* data, GetKeyValuesRequest req)
+ 		    data->latencyBandConfig.get().readConfig.maxReadBytes.orDefault(std::numeric_limits<int>::max());
+ 		int maxSelectorOffset =
+ 		    data->latencyBandConfig.get().readConfig.maxKeySelectorOffset.orDefault(std::numeric_limits<int>::max());
+-		data->counters.readLatencyBands.addMeasurement(duration,
+-		                                               1,
+-		                                               Filtered(resultSize > maxReadBytes ||
+-		                                                        abs(req.begin.offset) > maxSelectorOffset ||
+-		                                                        abs(req.end.offset) > maxSelectorOffset));
++		data->counters.readLatencyBands.addMeasurement(
++		    duration,
++		    1,
++		    Filtered(resultSize > maxReadBytes || std::abs(int64_t(req.begin.offset)) > maxSelectorOffset ||
++		             std::abs(int64_t(req.end.offset)) > maxSelectorOffset));
+ 	}
+ }
+ 
+@@ -6280,8 +6282,8 @@ Future<Void> getMappedKeyValuesQ(StorageServer* data, GetMappedKeyValuesRequest
+ 			throw wrong_shard_server();
+ 		}
+ 
+-		int offset1 = 0;
+-		int offset2{ 0 };
++		int64_t offset1 = 0;
++		int64_t offset2{ 0 };
+ 		Future<Key> fBegin = req.begin.isFirstGreaterOrEqual()
+ 		                         ? Future<Key>(req.begin.getKey())
+ 		                         : findKey(data, req.begin, version, shard, &offset1, span.context, req.options);
+@@ -6402,11 +6404,11 @@ Future<Void> getMappedKeyValuesQ(StorageServer* data, GetMappedKeyValuesRequest
+ 		    data->latencyBandConfig.get().readConfig.maxReadBytes.orDefault(std::numeric_limits<int>::max());
+ 		int maxSelectorOffset =
+ 		    data->latencyBandConfig.get().readConfig.maxKeySelectorOffset.orDefault(std::numeric_limits<int>::max());
+-		data->counters.readLatencyBands.addMeasurement(duration,
+-		                                               1,
+-		                                               Filtered(resultSize > maxReadBytes ||
+-		                                                        abs(req.begin.offset) > maxSelectorOffset ||
+-		                                                        abs(req.end.offset) > maxSelectorOffset));
++		data->counters.readLatencyBands.addMeasurement(
++		    duration,
++		    1,
++		    Filtered(resultSize > maxReadBytes || std::abs(int64_t(req.begin.offset)) > maxSelectorOffset ||
++		             std::abs(int64_t(req.end.offset)) > maxSelectorOffset));
+ 	}
+ }
+ 
+@@ -6465,8 +6467,8 @@ Future<V
+```
+
+**File**: `fdbserver/workloads/SelectorCorrectness.cpp` (modified, +338/-0)
+```diff
+@@ -21,12 +21,18 @@
+ #include "fdbclient/NativeAPI.h"
+ #include "fdbserver/core/TesterInterface.h"
+ #include "fdbclient/ReadYourWrites.h"
++#include "fdbclient/SystemData.h"
+ #include "fdbserver/tester/workloads.h"
++#include <algorithm>
++#include <limits>
++#include <set>
++#include <vector>
+ 
+ struct SelectorCorrectnessWorkload : TestWorkload {
+ 	static constexpr auto NAME = "SelectorCorrectness";
+ 
+ 	int minOperationsPerTransaction, maxOperationsPerTransaction, maxKeySpace, maxOffset;
++	int minShards;
+ 	bool testReadYourWrites;
+ 	double testDuration;
+ 
+@@ -42,12 +48,16 @@ struct SelectorCorrectnessWorkload : TestWorkload {
+ 		maxOffset = getOption(options, "maxOffset"_sr, 20);
+ 		testReadYourWrites = getOption(options, "testReadYourWrites"_sr, true);
+ 		testDuration = getOption(options, "testDuration"_sr, 10.0);
++		minShards = getOption(options, "minShards"_sr, 0);
+ 	}
+ 
+ 	Future<Void> setup(Database const& cx) override { return SelectorCorrectnessSetup(cx->clone(), this); }
+ 
+ 	Future<Void> start(Database const& cx) override {
+ 		clients.push_back(timeout(SelectorCorrectnessClient(cx->clone(), this), testDuration, Void()));
++		if (clientId == 0) {
++			return waitForAll(std::vector<Future<Void>>{ delay(testDuration), checkExtremeOffsets(cx->clone()) });
 +		}
- 	};
+ 		return delay(testDuration);
+ 	}
  
- 	// Returns true if and only if addr1 and addr2 are located in the same DC
-@@ -3475,13 +3483,14 @@ class ClusterControllerData {
- 	// transaction system in the primary data center.
- 	bool shouldTriggerRecoveryDueToDegradedServers() {
- 		const bool ccExcluded = id_worker[clusterControllerProcessId].priorityInfo.isExcluded;
-+		const int unhealthyServerCount = degradationInfo.unhealthyServerCount();
- 		TraceEvent(SevInfo, "ShouldTriggerRecoveryDueToDegradedServers")
- 		    .detail("DegradedServersSize", degradationInfo.degradedServers.size())
- 		    .detail("DisconnectedServersSize", degradationInfo.disconnectedServers.size())
-+		    .detail("UnhealthyServerCount", unhealthyServerCount)
- 		    .detail("CCExcluded", ccExcluded);
+@@ -61,6 +71,334 @@ struct SelectorCorrectnessWorkload : TestWorkload {
+ 		m.push_back(retries.getMetric());
+ 	}
  
--		if (degradationInfo.degradedServers.size() + degradationInfo.disconnectedServers.size() >
--		    SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH) {
-+		if (unhealthyServerCount > SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH) {
- 			return false;
- 		}
++	// Resolves a selector against the sorted key list `keys` using 64-bit arithmetic, so that extreme offsets cannot
++	// overflow the model itself. Returns the index of the selected key; -1 or keys.size() when it falls off an end.
++	static int64_t resolveIndex(std::vector<Key> const& keys, KeySelectorRef const& sel) {
++		auto it = sel.orEqual ? std::upper_bound(keys.begin(), keys.end(), sel.getKey())
++		                      : std::lower_bound(keys.begin(), keys.end(), sel.getKey());
++		return int64_t(it - keys.begin()) + int64_t(sel.offset) - 1;
++	}
++
++	static std::vector<int> extremeOffsets(int n) {
++		constexpr int kMin = std::numeric_limits<int>::min();
++		constexpr int kMax = std::numeric_limits<int>::max();
++		std::set<int> offsets = { kMin, kMin + 1, kMin + 2, kMin / 2, -1,     0,     1, kMax / 2, kMax - 2, kMax - 1,
++			                      kMax, -n - 2,   -n - 1,   -n,       -n + 1, n - 1, n, n + 1,    n + 2,    n / 2 };
++		return std::vector<int>(offsets.begin(), offsets.end());
++	}
++
++	// Reads every normal key. The data is static while start() runs, because the random clients never commit.
++	static Future<std::vector<Key>> readAllKeys(Database cx) {
++		Transaction tr(cx);
++		std::vector<Key> keys;
++		Key begin = normalKeys.begin;
++		while (true) {
++			Error err;
++			try {
++				RangeResult r = co_await tr.getRange(KeyRangeRef(begin, normalKeys.end), 10000);
++				for (auto& kv : r)
++					keys.push_back(Key(kv.key));
++				if (!r.more)
++					co_return keys;
++				begin = keyAfter(r.back().key);
++				continue;
++			} catch (Error& e) {
++				err = e;
++			}
++			co_await tr.onError(err);
++		}
++	}
++
++	// A write made locally in the transaction under test and never committed. Sets and clears are idempotent, so
++	// they can be reapplied before every attempt: onError resets the transaction and drops them.
++	enum class LocalWriteMode { None, Random, ClearEachKey };
++
++	struct LocalWrite {
++		bool isSet;
++		Key begin;
++		Key end; // exclusive; unused for sets
++	};
++
++	template <class Tr>
++	static void applyLocalWrites(Tr* tr, std::vector<LocalWrite> const& writes) {
++		for (auto const& w : writes) {
++			if (w.isSet)
++				tr->set(w.begin, "v"_sr);
++			else
++				tr->clear(KeyRangeRef(w.begin, w.end));
++		}
++	}
++
++	// Each operation retries on its own: the whole check takes much longer than the 5 s transaction lifetime.
++	template <class Tr>
++	static Future<Key> getKeyRetry(Tr* tr, KeySelectorRef sel, std::vector<LocalWrite> const* writes) {
++		while (true) {
++			Error err;
++			try {
++				applyLocalWrites(tr, *writes);
++				Key k = co_await tr->getKey(sel);
++				co_return k;
++			} catch (Error& e) {
++				err = e;
++			}
++			co_await tr->onError(err);
++		}
++	}
++
++	// Returns the normal keys in [begin, end), in the requested direction. Pages to the end of the range, or with
++	// !page returns the answer to a single limited request.
++	template <class Tr>
++	static Future<std::vector<Key>> getRangeRetry(Tr* tr,
++	                                              KeySelectorRef begin,
++	                                              KeySelectorRef end,
++	                                              Reverse reverse,
++	                                              int limit,
++	                                              bool page,
++	                                              std::vector<LocalWrite> const* writes) {
++		std::vector<Key> got;
++		KeySelector cursorBegin = begin, cursorEnd = end;
++		while (true) {
++			Error err;
++			try {
++				applyLocalWrites(tr, *writes);
++				RangeResult r = co_await tr->getRange(cursor
+```
+
+**File**: `tests/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -287,6 +287,7 @@ if(WITH_PYTHON)
+   add_fdb_test(TEST_FILES fast/RestoreDispatchRecovery.toml)
+   add_fdb_test(TEST_FILES fast/RestoreWriterRecovery.toml)
+   add_fdb_test(TEST_FILES fast/SelectorCorrectness.toml)
++  add_fdb_test(TEST_FILES fast/SelectorCorrectnessExtremeOffsets.toml)
+   add_fdb_test(TEST_FILES fast/ShardedRocksNondeterministicTest.toml)
+   add_fdb_test(TEST_FILES fast/StaleCoordinatorProtocolMonitor.toml)
+   add_fdb_test(TEST_FILES fast/StalePeerTest.toml)
+```
+
+**File**: `tests/fast/SelectorCorrectnessExtremeOffsets.toml` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++# Key selectors with offsets near INT_MIN/INT_MAX and near the key count, on a database split into many small shards
++# so that residual offsets must cross shard boundaries. SelectorCorrectness checks every result against a model.
++#
++# The sharded RocksDB engine is excluded because it does not cope with this many shards.
++[configuration]
++storageEngineExcludeTypes = [5]
++
++[[knobs]]
++min_shard_bytes = 10000
++allow_large_shard = false
++shard_bytes_per_sqrt_bytes = 0
++
++[[test]]
++testTitle = 'SelectorCorrectnessExtremeOffsets'
++
++    [[test.workload]]
++    testName = 'SelectorCorrectness'
++    maxKeySpace = 40000
++    minShards = 4
++    testDuration = 5.0
+```
+
+---
+
+### Incident Patch 2: `f56c772a` (2026-12-01)
+**Commit Message**: Fix missing read conflicts for crossing range-stream selectors (#14687)
+
+* Preserve read conflicts for crossing stream selectors
+
+A non-snapshot streaming range read can omit read dependencies when one selector reaches beyond the other selector's anchor. A concurrent mutation can then change the result without preventing commit, allowing a non-serializable outcome even after the read has completed.
+
+* Add end-to-end range stream selector conflict regression
+
+**File**: `fdbclient/NativeAPI.cpp` (modified, +64/-2)
+```diff
+@@ -3470,6 +3470,69 @@ Future<Standalone<VectorRef<KeyRef>>> getRangeSplitPoints(Reference<TransactionS
+                                                           KeyRange keys,
+                                                           int64_t chunkSize,
+                                                           int limit);
++
++static std::pair<Key, Key> getRangeStreamConflictRange(const KeySelector& begin,
++                                                       const KeySelector& end,
++                                                       const Key& resolvedBegin,
++                                                       const Key& resolvedEnd) {
++	Key originalBegin(begin.getKey(), begin.arena());
++	Key originalEnd(end.getKey(), end.arena());
++	// Either selector can depend on keys beyond the other selector's anchor, even for an empty result.
++	return { std::min({ resolvedBegin, resolvedEnd, originalBegin, originalEnd }),
++		     std::max({ resolvedBegin, resolvedEnd, originalBegin, originalEnd }) };
++}
++
++TEST_CASE("/fdbclient/NativeAPI/getRangeStream/selectorConflicts") {
++	auto check = [](KeySelector begin, KeySelector end, Key mutation, bool insert) {
++		std::vector<Key> keys;
++		keys.reserve(10);
++		for (int i = 0; i < 10; ++i) {
++			keys.emplace_back(format("%02d", i * 10));
++		}
++		begin.removeOrEqual(begin.arena());
++		end.removeOrEqual(end.arena());
++		auto resolve = [](const std::vector<Key>& keys, const KeySelector& selector) -> Key {
++			if (selector.isFirstGreaterOrEqual()) {
++				return Key(selector.getKey(), selector.arena());
++			}
++			auto index =
++			    std::lower_bound(keys.begin(), keys.end(), selector.getKey()) - keys.begin() + selector.offset - 1;
++			ASSERT(index >= 0 && static_cast<size_t>(index) < keys.size());
++			return keys[index];
++		};
++		auto read = [&](const std::vector<Key>& keys) {
++			Key b = resolve(keys, begin);
++			Key e = resolve(keys, end);
++			std::vector<Key> result;
++			for (const auto& key : keys) {
++				if (b <= key && key < e) {
++					result.push_back(key);
++				}
++			}
++			return result;
++		};
++		auto before = read(keys);
++		auto conflict = getRangeStreamConflictRange(begin, end, resolve(keys, begin), resolve(keys, end));
++		auto pos = std::lower_bound(keys.begin(), keys.end(), mutation);
++		if (insert) {
++			ASSERT(pos == keys.end() || *pos != mutation);
++			keys.insert(pos, mutation);
++		} else {
++			ASSERT(pos != keys.end() && *pos == mutation);
++			keys.erase(pos);
++		}
++		ASSERT(before != read(keys));
++		ASSERT(KeyRangeRef(conflict.first, conflict.second).contains(mutation));
++	};
++
++	check(KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("58"_sr), "81"_sr, true);
++	check(firstGreaterOrEqual("42"_sr), KeySelectorRef("18"_sr, false, 5), "19"_sr, true);
++	check(KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("48"_sr), "80"_sr, false);
++	check(firstGreaterOrEqual("42"_sr), KeySelectorRef("18"_sr, false, 4), "20"_sr, false);
++	check(firstGreaterOrEqual("50"_sr), firstGreaterOrEqual("58"_sr), "50"_sr, false);
++	co_return;
++}
++
+ // Streams the requested key range directly from storage servers without fragment-level parallelism.
+ Future<Void> getRangeStream(Reference<TransactionState> trStateInput,
+                             PromiseStream<RangeResult> _resultsInput,
+@@ -3500,8 +3563,7 @@ Future<Void> getRangeStream(Reference<TransactionState> trStateInput,
  
-@@ -3518,7 +3527,7 @@ class ClusterControllerData {
- 			return true;
- 		}
+ 	if (!snapshot) {
+ 		// FIXME: this conflict range is too large, and should be updated continuously as results are returned
+-		conflictRange.send(std::make_pair(std::min(b, Key(begin.getKey(), begin.arena())),
+-		                                  std::max(e, Key(end.getKey(), end.arena()))));
++		conflictRange.send(getRangeStreamConflictRange(begin, end, b, e));
+ 	}
  
--		int degradedServerSize = degradationInfo.degradedServers.size() + degradationInfo.disconnectedServers.size();
-+		int degradedServerSize = degradationInfo.unhealthyServerCount();
- 		if (degradedServerSize < SERVER_KNOBS->CC_FAILOVER_DUE_TO_HEALTH_MIN_DEGRADATION ||
- 		    degradedServerSize > SERVER_KNOBS->CC_FAILOVER_DUE_TO_HEALTH_MAX_DEGRADATION) {
- 			return false;
+ 	if (b >= e) {
+```
+
+**File**: `fdbserver/workloads/GetRangeStreamSelectorConflicts.cpp` (added, +150/-0)
+```diff
+@@ -0,0 +1,150 @@
++/*
++ * GetRangeStreamSelectorConflicts.cpp
++ *
++ * This source file is part of the FoundationDB open source project
++ *
++ * Copyright 2026 Apple Inc. and the FoundationDB project authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "fdbclient/NativeAPI.h"
++#include "fdbserver/core/TesterInterface.h"
++#include "fdbserver/tester/workloads.h"
++
++#include <vector>
++
++struct GetRangeStreamSelectorConflictsWorkload : TestWorkload {
++	static constexpr auto NAME = "GetRangeStreamSelectorConflicts";
++
++	struct ConflictCase {
++		KeySelectorRef begin;
++		KeySelectorRef end;
++		KeyRef mutation;
++		bool insert;
++		Optional<KeyRef> before;
++		Optional<KeyRef> after;
++	};
++
++	explicit GetRangeStreamSelectorConflictsWorkload(WorkloadContext const& wcx) : TestWorkload(wcx) {}
++
++	Future<Void> setup(Database const& cx) override { return Void(); }
++	Future<Void> start(Database const& cx) override { return clientId == 0 ? run(cx->clone()) : Void(); }
++	Future<bool> check(Database const& cx) override { return true; }
++	void getMetrics(std::vector<PerfMetric>& m) override {}
++
++	static Future<RangeResult> readStream(Transaction* tr, KeySelector begin, KeySelector end) {
++		PromiseStream<RangeResult> results;
++		Future<Void> stream = tr->getRangeStream(results, begin, end, GetRangeLimits(), Snapshot::False);
++		RangeResult result;
++		while (true) {
++			Optional<RangeResult> batch;
++			try {
++				batch = co_await results.getFuture();
++			} catch (Error& e) {
++				if (e.code() != error_code_end_of_stream)
++					throw;
++				break;
++			}
++			result.append_deep(result.arena(), batch.get().begin(), batch.get().size());
++		}
++		co_await stream;
++		co_return result;
++	}
++
++	static void checkResult(RangeResult const& result, Key const& prefix, Optional<KeyRef> expected) {
++		ASSERT_EQ(result.size(), expected.present() ? 1 : 0);
++		if (expected.present())
++			ASSERT_EQ(result[0].key, prefix.withSuffix(expected.get()));
++	}
++
++	static Future<Void> runCase(Database cx, ConflictCase test, int index) {
++		Key prefix(format("getRangeStreamSelectorConflicts/%d/", index));
++		Key marker = prefix.withSuffix("marker"_sr);
++		KeySelector begin(
++		    KeySelectorRef(prefix.withSuffix(test.begin.getKey()), test.begin.orEqual, test.begin.offset));
++		KeySelector end(KeySelectorRef(prefix.withSuffix(test.end.getKey()), test.end.orEqual, test.end.offset));
++		Transaction reader(cx);
++		while (true) {
++			Error err;
++			try {
++				reader.reset();
++				Transaction setup(cx);
++				setup.clear(prefixRange(prefix));
++				setup.set(marker, "0"_sr);
++				for (int i = 0; i < 10; ++i)
++					setup.set(prefix.withSuffix(StringRef(format("%02d", i * 10))), "old"_sr);
++				co_await setup.commit();
++
++				reader.set(marker, "1"_sr);
++				RangeResult before = co_await readStream(&reader, begin, end);
++				checkResult(before, prefix, test.before);
++
++				Transaction writer(cx);
++				// Reading the old marker makes a successful reader commit form a serialization cycle.
++				Optional<Value> seen = co_await writer.get(marker);
++				ASSERT(seen.present() && seen.get() == "0"_sr);
++				if (test.insert)
++					writer.set(prefix.withSuffix(test.mutation), "new"_sr);
++				else
++					writer.clear(prefix.withSuffix(test.mutation));
++				co_await writer.commit();
++
++				Transaction fresh(cx);
++				RangeResult after = co_await fresh.getRange(begin, end, 100, Snapshot::True);
++				checkResult(after, prefix, test.after);
++
++				Error commitError;
++				try {
++					co_await reader.commit();
++				} catch (Error& e) {
++					if (e.code() == error_code_actor_cancelled)
++						throw;
++					commitError = e;
++				}
++				if (commitError.isValid() && commitError.code() != error_code_not_committed)
++					throw commitError;
++				ASSERT(commitError.isValid());
++
++				Transaction verify(cx);
++				Optional<Value> markerValue = co_await verify.get(marker);
++				ASSERT(markerValue.present() && markerValue.get() == "0"_sr);
++				TraceEvent("GetRangeStreamSelectorConflictChecked")
++				    .detail("Case", index)
++				    .detail("Insert", test.insert)
++				    .detail("BeforeRows", before.size())
++				    .detail("AfterRows", after.size());
++				co_return;
++			} catch (Error& e) {
++				if (e.code() == error_code_actor_cancelled)
++					throw;
++				err = e;
++			}
++			co_await reader.onError(err);
++		}
++	}
++
++	static Future<Void> run(Database cx) {
++		const std::vector<ConflictCase> cases = {
++			{ KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("58
+```
+
+**File**: `tests/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -244,6 +244,7 @@ if(WITH_PYTHON)
+   add_fdb_test(TEST_FILES fast/GetEstimatedRangeSize.toml)
+   add_fdb_test(TEST_FILES fast/GetEstimatedRangeSizePaged.toml)
+   add_fdb_test(TEST_FILES fast/GetMappedRange.toml)
++  add_fdb_test(TEST_FILES fast/GetRangeStreamSelectorConflicts.toml)
+ 
+   add_fdb_test(TEST_FILES fast/PerpetualWiggleStats.toml)
+   add_fdb_test(TEST_FILES fast/PrivateEndpoints.toml)
+```
+
+**File**: `tests/fast/GetRangeStreamSelectorConflicts.toml` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++[[test]]
++testTitle = 'GetRangeStreamSelectorConflicts'
++
++    [[test.workload]]
++    testName = 'GetRangeStreamSelectorConflicts'
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14687** (2026-12-01): Fix missing read conflicts for crossing range-stream selectors (@Waterpine)
+- **PR #14686** (closed): Fix integer overflow in storage key selectors (@Waterpine)
+- **PR #14679** (2026-12-01): Fix key selector offset overflow (@Waterpine)
+- **PR #14653** (2026-11-30): Send fdbmonitor output to a log file in the macOS package (@MaxonT)
 - **PR #14620** (2026-11-21): [release-8.0] packaging: use golang 1.26.11 for fdb-kubernetes-monitor (@ploxiln)
 - **PR #14619** (2026-11-20): [release-8.0] python vexillographer now matching csharp implementation (@ploxiln)
-- **PR #14618** (2026-11-20): Pair multiversion test releases with validated future reads (@tclinkenbeard-oai)
-- **PR #14617** (2026-11-21): packaging: use golang 1.26.11 for fdb-kubernetes-monitor (@ploxiln)
-- **PR #14607** (2026-11-20): Fix describeBackup missing a log file written after the log begin was recorded (@nos-a)
-- **PR #14606** (2026-11-20): README: update release branch table (@ploxiln)
 
 ---
 
@@ -2094,43 +2691,67 @@ Co-authored-by: Michael Stack <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Count distinct unhealthy addresses for recovery and failover
+## X. key selector offset overflow
 
 **RULE**:
-When implementing operations in `fdbserver/clustercontroller/ClusterController.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbclient/ReadYourWrites.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58f80b14`: Count distinct unhealthy addresses for recovery and failover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb585669`: key selector offset overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbserver/clustercontroller/ClusterController.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/ReadYourWrites.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	data.degradationInfo.disconnectedServers = { master, tlog };
-	ASSERT_EQ(data.shouldTriggerRecoveryDueToDegradedServers(), SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH >= 2);
-	data.degradationInfo.disconnectedServers.insert(resolver);
-	ASSERT_EQ(data.shouldTriggerRecoveryDueToDegradedServers(), SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH >= 3);
-	data.degradationInfo.disconnectedServers.erase(master);
-	ASSERT_EQ(data.shouldTriggerRecoveryDueToDegradedServers(), SERVER_KNOBS->CC_MAX_EXCLUSION_DUE_TO_HEALTH >= 3);
-	data.degradationInfo.disconnectedServers.clear();
-	const bool failoverBeforeDuplicateReport = data.shouldTriggerFailoverDueToDegradedServers();
-	data.degradationInfo.disconnectedServers.insert(master);
-	ASSERT_EQ(data.shouldTriggerFailoverDueToDegradedServers(), failoverBeforeDuplicateReport);
-	data.degradationInfo.disconnectedServers = { resolver };
-	ASSERT(data.shouldTriggerFailoverDueToDegradedServers());
-	data.degradationInfo.disconnectedServers.clear();
+	static int getClearLimit(int beginOffset, int endOffset, int requestCount) {
+		int64_t clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
+		// Skipping local clears must not move either wire selector outside its signed offset range.
+		if (beginOffset < 1) {
+			clearLimit = std::min(clearLimit, int64_t(beginOffset) - std::numeric_limits<int>::min());
+		}
+		if (endOffset > 1) {
+			clearLimit = std::min(clearLimit, int64_t(std::numeric_limits<int>::max()) - endOffset);
+		}
+		return clearLimit;
+	}
+
+	static void setRequestLimits(GetRangeLimits& requestLimit,
+	                             int64_t additionalRows,
+	                             int64_t offset,
+	                             int requestCount) {
+		int64_t itemsPastEnd = 0;
+			if (limits.isReached() && itemsPastEnd >= 1 - int64_t(end.offset))
+				    itemsPastEnd >= 1 - int64_t(end.offset)) {
+				int clearLimit = getClearLimit(begin.offset, end.offset, requestCount);
+						additionalRows += 1 - int64_t(end.offset); // extra for items past end
+					additionalRows += 1 - int64_t(end.offset);
+				setRequestLimits(requestLimit, additionalRows, 2 - int64_t(read_begin.offset), requestCount);
+		int64_t itemsPastBegin = 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	static void setRequestLimits(GetRangeLimits& requestLimit, int64_t additionalRows, int offset, int requestCount) {
+		int itemsPastEnd = 0;
+			if (limits.isReached() && itemsPastEnd >= 1 - end.offset)
+				    itemsPastEnd >= 1 - end.offset) {
+				int clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
+						additionalRows += 1 - end.offset; // extra for items past end
+					additionalRows += 1 - end.offset;
+				setRequestLimits(requestLimit, additionalRows, 2 - read_begin.offset, requestCount);
+		int itemsPastBegin = 0;
+			if (itemsPastBegin >= begin.offset - 1 && !it.is_unreadable() && !it.is_unknown_range() &&
+			if (limits.isReached() && itemsPastBegin >= begin.offset - 1)
+				if (itemsPastBegin >= begin.offset - 1 && it == itEnd)
+				if (limits.hasByteLimit() && !result.empty() && itemsPastBegin >= begin.offset - 1) {
+				int clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58f80b14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb585669` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

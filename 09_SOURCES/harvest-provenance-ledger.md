@@ -15194,3 +15194,5 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b307aa69` | Multi-dimensional audit evidence | 2026-12-01T23:55:19.575Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `69ff1b78` | Multi-dimensional audit evidence | 2026-12-01T23:55:21.404Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `5d5bfe40` | Multi-dimensional audit evidence | 2026-12-01T23:55:23.816Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-02T00:05:39.587Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `fb585669` | Multi-dimensional audit evidence | 2026-12-02T00:05:53.675Z |

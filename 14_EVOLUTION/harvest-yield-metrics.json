@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T23:55:23.822Z",
-  "total_cycles_completed": 14366,
-  "total_learnings_persisted": 14366,
-  "total_rules_promoted": 12632,
+  "last_updated": "2026-12-02T00:05:53.683Z",
+  "total_cycles_completed": 14368,
+  "total_learnings_persisted": 14368,
+  "total_rules_promoted": 12633,
   "history": [
-    {
-      "timestamp": "2026-12-01T11:07:04.414Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T11:20:06.550Z",
-      "repository": "run-llama/llama_index",
-      "learningId": "learn-github-run-llama-llama_index",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T11:20:30.954Z",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T23:55:23.822Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:05:39.594Z",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:05:53.683Z",
+      "repository": "apple/foundationdb",
+      "learningId": "learn-github-apple-foundationdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

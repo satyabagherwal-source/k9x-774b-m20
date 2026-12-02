@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T23:55:27.603Z",
-    "lastVerified": "2026-12-01T23:55:27.603Z",
+    "lastChecked": "2026-12-02T00:05:57.499Z",
+    "lastVerified": "2026-12-02T00:05:57.499Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T23:24:50.622Z",
+    "lastChecked": "2026-12-02T00:05:50.833Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T23:24:50.622Z"
+    "lastVerified": "2026-12-02T00:05:50.833Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1818,12 +1818,12 @@
     "lastVerified": "2026-12-01T14:45:29.809Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T19:29:55.697Z",
-    "lastVerified": "2026-12-01T19:29:55.697Z",
+    "lastChecked": "2026-12-02T00:05:45.813Z",
+    "lastVerified": "2026-12-02T00:05:45.813Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -1832,7 +1832,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e32e7455"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -4863,6 +4864,61 @@
     "contentHash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "datadog-glommio": {
+    "name": "glommio",
+    "officialUrl": "https://github.com/DataDog/glommio",
+    "lastChecked": "2026-12-02T00:05:35.818Z",
+    "revisionIdentifier": "84348159",
+    "lastVerified": "2026-12-02T00:05:35.818Z"
+  },
+  "hf-pablodawson-minimax-h3-360-orbit-lora": {
+    "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+    "officialUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T00:05:38.630Z",
+    "lastVerified": "2026-12-02T00:05:38.630Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+    "contentHash": "2a41b7f4b3d89f623657b335b88586bdba18ab99605e07a60274c0ac863610a4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rcbyr-keen-slider": {
+    "name": "keen-slider",
+    "officialUrl": "https://github.com/rcbyr/keen-slider",
+    "lastChecked": "2026-12-02T00:05:41.009Z",
+    "revisionIdentifier": "520c757a",
+    "lastVerified": "2026-12-02T00:05:41.009Z"
+  },
+  "aquasecurity-tfsec": {
+    "name": "tfsec",
+    "officialUrl": "https://github.com/aquasecurity/tfsec",
+    "lastChecked": "2026-12-02T00:05:43.314Z",
+    "revisionIdentifier": "b692c20b",
+    "lastVerified": "2026-12-02T00:05:43.314Z"
+  },
+  "apple-foundationdb": {
+    "name": "apple/foundationdb",
+    "officialUrl": "https://github.com/apple/foundationdb",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-02T00:05:52.046Z",
+    "lastVerified": "2026-12-02T00:05:52.046Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "9ba788c4b580eeb30df357f0cae6bf74c8296ab95f7cf7e12a74bf6f9fd9a945",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

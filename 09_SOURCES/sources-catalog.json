@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "4216a30f3426a3cbac7ac6cef41d17362108f4cefe91c31c9350e45793d438c1",
-    "lastHarvestedAt": "2026-11-30T15:09:19.721Z",
+    "contentHash": "2a41b7f4b3d89f623657b335b88586bdba18ab99605e07a60274c0ac863610a4",
+    "lastHarvestedAt": "2026-12-02T00:05:39.587Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "58f80b14",
+    "sourceVersion": "fb585669",
     "license": "Apache-2.0",
-    "contentHash": "2345a5f24a112ed55028fe8f02d953b590e0757d9c6c42897c82ec1520cb391a",
-    "lastHarvestedAt": "2026-11-24T14:05:49.364Z",
+    "contentHash": "9ba788c4b580eeb30df357f0cae6bf74c8296ab95f7cf7e12a74bf6f9fd9a945",
+    "lastHarvestedAt": "2026-12-02T00:05:53.675Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {

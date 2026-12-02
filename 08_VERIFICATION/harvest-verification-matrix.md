@@ -15161,3 +15161,5 @@
 | `CYCLE-20261201-U4Y9` | `2026-12-01T23:55:19.569Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11657` | Yes (`91226ade...`) |
 | `CYCLE-20261201-U6D3` | `2026-12-01T23:55:21.399Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11658` | Yes (`e638e0c6...`) |
 | `CYCLE-20261201-U882` | `2026-12-01T23:55:23.810Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`c7d14fe4...`) |
+| `CYCLE-20261202-7FCU` | `2026-12-02T00:05:39.582Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`2a41b7f4...`) |
+| `CYCLE-20261202-7Q86` | `2026-12-02T00:05:53.670Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11659` | Yes (`9ba788c4...`) |
