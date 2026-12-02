@@ -15205,3 +15205,6 @@
 | `CYCLE-20261202-NHH8` | `2026-12-02T02:38:06.908Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`6f2b7dc6...`) |
 | `CYCLE-20261202-NP8Y` | `2026-12-02T02:38:16.978Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11677` | Yes (`da2643b9...`) |
 | `CYCLE-20261202-NRUH` | `2026-12-02T02:38:20.345Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`6cdd97ef...`) |
+| `CYCLE-20261202-ZSTG` | `2026-12-02T02:47:41.476Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`79063d05...`) |
+| `CYCLE-20261202-00CW` | `2026-12-02T02:47:51.248Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11678` | Yes (`55bfb550...`) |
+| `CYCLE-20261202-03IU` | `2026-12-02T02:47:55.350Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11679` | Yes (`223ec8d9...`) |

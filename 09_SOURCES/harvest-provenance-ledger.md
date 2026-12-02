@@ -15238,3 +15238,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T02:38:06.914Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `97492594` | Multi-dimensional audit evidence | 2026-12-02T02:38:16.983Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `fa0babbb` | Multi-dimensional audit evidence | 2026-12-02T02:38:20.350Z |
+| `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-02T02:47:41.481Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `0d853506` | Multi-dimensional audit evidence | 2026-12-02T02:47:51.252Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `f3b8e4eb` | Multi-dimensional audit evidence | 2026-12-02T02:47:55.355Z |

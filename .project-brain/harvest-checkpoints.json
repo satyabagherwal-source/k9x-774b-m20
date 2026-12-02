@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T02:38:20.412Z",
+  "last_updated": "2026-12-02T02:47:55.364Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1625,14 +1625,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
-      "content_hash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
-      "verified_at": "2026-11-30T17:45:52.386Z",
+      "content_hash": "79063d057c2f6a6977a520e1f5e996f6e84b6717be945d432f945d2f899495b5",
+      "verified_at": "2026-12-02T02:47:41.489Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:45:52.386Z"
+      "last_updated": "2026-12-02T02:47:41.489Z"
     },
     "google/gemma-4-31B-it": {
       "repository": "google/gemma-4-31B-it",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "c9619a74cb7a195a7a10c7ea0651e086470a9bf7c824e574ea7f0a3ea3a3b11b",
-      "verified_at": "2026-12-02T00:36:20.250Z",
+      "content_hash": "223ec8d9012b6c83a284dc7cfa20e6b043065c922b7e93244d75a8db2777376c",
+      "verified_at": "2026-12-02T02:47:55.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:36:20.250Z"
+      "last_updated": "2026-12-02T02:47:55.363Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "f3642b2b936f89724e2694b0b21b7f6639fecaba5f4b96463921a5e218074e04",
-      "verified_at": "2026-11-30T17:56:11.860Z",
+      "content_hash": "55bfb550973749da53caad874d10c13b493fd32d1e92e7387671d4c573e0f66b",
+      "verified_at": "2026-12-02T02:47:51.260Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:56:11.860Z"
+      "last_updated": "2026-12-02T02:47:51.260Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",

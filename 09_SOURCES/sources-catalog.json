@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
-    "lastHarvestedAt": "2026-11-30T17:45:52.377Z",
+    "contentHash": "79063d057c2f6a6977a520e1f5e996f6e84b6717be945d432f945d2f899495b5",
+    "lastHarvestedAt": "2026-12-02T02:47:41.481Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "16aba5e9",
+    "sourceVersion": "f3b8e4eb",
     "license": "Apache-2.0",
-    "contentHash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
-    "lastHarvestedAt": "2026-12-01T22:12:23.915Z",
+    "contentHash": "223ec8d9012b6c83a284dc7cfa20e6b043065c922b7e93244d75a8db2777376c",
+    "lastHarvestedAt": "2026-12-02T02:47:55.355Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "8ed2dde8",
+    "sourceVersion": "0d853506",
     "license": "Apache-2.0",
-    "contentHash": "f3642b2b936f89724e2694b0b21b7f6639fecaba5f4b96463921a5e218074e04",
-    "lastHarvestedAt": "2026-11-30T17:56:11.850Z",
+    "contentHash": "55bfb550973749da53caad874d10c13b493fd32d1e92e7387671d4c573e0f66b",
+    "lastHarvestedAt": "2026-12-02T02:47:51.252Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {

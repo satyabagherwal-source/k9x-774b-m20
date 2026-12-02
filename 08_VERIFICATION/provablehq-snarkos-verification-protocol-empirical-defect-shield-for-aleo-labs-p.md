@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "16aba5e9",
+  "source_version": "f3b8e4eb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T22:12:24.237Z",
+  "timestamp": "2026-12-02T02:47:55.632Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `16aba5e9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T22:12:24.237Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `f3b8e4eb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T02:47:55.632Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `16aba5e9`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `f3b8e4eb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:12:22.457Z  
+> **Harvest Timestamp**: 2026-12-02T02:47:53.990Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,6 +929,44 @@ mod tests {
         
 ```
 
+### Core Architecture Module: `utilities/src/atomic.rs`
+```
+// Copyright (c) 2019-2026 Provable Inc.
+// This file is part of the snarkOS library.
+
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at:
+
+// http://www.apache.org/licenses/LICENSE-2.0
+
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//! Atomic types for state that a shuttle test covers.
+//!
+//! These are the types of `std::sync::atomic`. Building with `--cfg shuttle` swaps them for the
+//! ones of the `shuttle` concurrency testing tool, which can switch threads at each operation on
+//! them; see [`crate::locks`] for that build.
+//!
+//! Hazard: shuttle does not see an atomic that comes from `std` directly, so a test never switches
+//! threads at an operation on it.
+//!
+//! Hazard: shuttle runs every operation as `SeqCst`. A test cannot find a bug that needs a weaker
+//! ordering.
+
+#[cfg(shuttle)]
+use ::shuttle::sync::atomic as backend;
+#[cfg(not(shuttle))]
+use std::sync::atomic as backend;
+
+pub use backend::{AtomicU32, AtomicU64, Ordering};
+
+```
+
 ### Core Architecture Module: `utilities/src/callback_handle.rs`
 ```
 // Copyright (c) 2019-2026 Provable Inc.
@@ -1109,7 +1147,13 @@ pub use signals::*;
 pub mod node_data;
 pub use node_data::*;
 
+pub mod atomic;
+
 pub mod locks;
+
+/// The `shuttle` concurrency testing tool, for the tests of a `--cfg shuttle` build; see [`locks`].
+#[cfg(shuttle)]
+pub use ::shuttle;
 
 mod callback_handle;
 pub use callback_handle::CallbackHandle;
@@ -1157,16 +1201,47 @@ pub struct DevHotswapConfig {
 //! direct dependency on `locktick` can build a second copy, whose `lock_snapshots` misses
 //! snarkVM's locks.
 //!
+//! Building with `--cfg shuttle` swaps the `parking_lot` locks for the ones of the `shuttle`
+//! concurrency testing tool, and the types of [`crate::atomic`] with them. A shuttle test runs
+//! its threads and tasks one at a time, and picks which one runs next at each operation on these
+//! types.
+//!
+//! In that build, the `tokio` dependency of a workspace crate is the package
+//! `shuttle-tokio-impl`: its `Cargo.toml` names one package for `cfg(shuttle)` and the other
+//! one for `cfg(not(shuttle))`. The [`tokio`] locks are thus shuttle's as well, and so are the
+//! tasks, the channels and the timers. The exceptions are `snarkos-cli` and
+//! `snarkos-ledger-distribution`, which build a `tokio` runtime with options that shuttle's
+//! runtime does not have. `snarkos-cli` and the `snarkos` binary do not compile in that build.
+//!
+//! Hazards of that build:
+//! - These types panic outside a shuttle test, so the build can run no test that takes a lock
+//!   without one. A `#[tokio::test]` is a shuttle test there.
+//! - A `tokio` type of a crate that has the two entries is not the type of the same name in a
+//!   crate that does not. A new crate that exchanges such a type with them needs the entries too.
+//! - Time is not real. `tokio::time::sleep` ends as soon as shuttle runs the task again, and
+//!   `tokio::time::timeout` ends only when the test expires it with `tokio::time::trigger_timeouts`.
+//! - snarkVM keeps its own locks and the real `tokio`. Shuttle does not see them: no switch
+//!   happens at them, and a test deadlocks if one thread waits for such a lock while its holder
+//!   is switched out.
+//! - `tokio::io`, `tokio::net`, `tokio::fs` and `tokio::signal` stay the real ones, and so do the
+//!   types of `tokio-util` and `tokio-stream`. Shuttle does not see them either, and a socket or
+//!   a signal handler has no `tokio` runtime to register with.
+//! - The two cfgs are mutually exclusive.
+//!
 //! The submodules mirror the layout of `locktick`. A lock's methods return the guard alias of
-//! its submodule in both builds. Under `--cfg locktick` that guard is a `locktick::LockGuard`
-//! that dereferences to the plain guard. Code that passes a guard to an associated function of
-//! the plain guard type, such as `parking_lot::MutexGuard::map`, compiles only without the cfg.
+//! its submodule in every build. Under `--cfg locktick` that guard is a `locktick::LockGuard`
+//! that dereferences to the plain guard, and under `--cfg shuttle` it is the guard of shuttle's
+//! lock. Code that passes a guard to an associated function of the plain guard type, such as
+//! `parking_lot::MutexGuard::map`, compiles only without the cfgs.
 //!
 //! `clippy.toml` disallows the lock types of `parking_lot`, `tokio` and `locktick` everywhere
 //! else. Turning these type aliases into `pub use` re-exports would make that lint flag every
 //! user of them.
 
 #![allow(clippy::disallowed_types)]
+
+#[cfg(all(locktick, shuttle))]
+compile_error!("`--cfg locktick` and `--cfg shuttle` both replace the locks of `snarkos_utilities::locks`: set one");
 
 #[cfg(not(locktick))]
 type Guard<G> = G;
@@ -1177,16 +1252,22 @@ type Guard<G> = ::snarkvm::utilities::locktick::LockGuard<G>;
 pub mod parking_lot {
     use super::Guard;
 
-    #[cfg(not(locktick))]
-    use ::parking_lot as backend;
+    /// The crate whose guards the locks of `backend` hand out, wrapped or not.
+    #[cfg(not(shuttle))]
+    use ::parking_lot as guards;
+    #[cfg(shuttle)]
+    use ::shuttle_parking_lot as guards;
+
     #[cfg(locktick)]
     use ::snarkvm::utilities::locktick::parking_lot as backend;
+    #[cfg(not(locktick))]
+    use guards as backend;
 
     pub type Mutex<T> = backend::Mutex<T>;
     pub type RwLock<T> = backend::RwLock<T>;
-    pub type MutexGuard<'a, T> = Guard<::parking_lot::MutexGuard<'a, T>>;
-    pub type RwLockReadGuard<'a, T> = Guard<::parking_lot::RwLockReadGuard<'a, T>>;
-    pub type RwLockWriteGuard<'a, T> = Guard<::parking_lot::RwLockWriteGuard<'a, T>>;
+    pub type MutexGuard<'a, T> = Guard<guards::MutexGuard<'a, T>>;
+    pub type RwLockReadGuard<'a, T> = Guard<guards::RwLockReadGuard<'a, T>>;
+    pub type RwLockWriteGuard<'a, T> = Guard<guards::RwLockWriteGuard<'a, T>>;
 }
 
 /// Asynchronous locks from `tokio::sync`.
@@ -1716,168 +1797,6 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `.ci/rest_api_helper.py`
-```
-#!/usr/bin/env python3
-
-import asyncio
-import aiohttp
-import random
-import time
-import sys
-
-from sys import argv
-
-BLOCK_HEIGHT_URL = "http://localhost:3030/v2/testnet/block/height/latest"
-GET_BLOCK_BASE_URL = "http://localhost:3030/v2/testnet/block"
-MIN_BLOCK = 1
-MAX_BLOCK = 250
-NUM_WORKERS = 8
-
-# Statistics
-stats = {
-    'successful_requests': 0,
-    'failed_requests': 0,
-}
-
-
-def write_results(mode, total_wait, endpoint):
-    num_ops = stats['successful_requests']
-    throughput = num_ops / total_wait
-
-    print(f'🎉 REST benchmark "{mode}" done! It took {total_wait} seconds'
-          f' for {num_ops} ops. Throughput was {throughput} ops/s.')
-
-    with open('info.txt', 'r') as f:
-        snapshot_info = f.read().replace('\n', '')
-
-    with open("results.json", "a") as f:
-        f.write(f'{{ "name": "rest-{mode}", "unit": "ops/s", '
-                f'"value": {throughput}, "extra": "num_ops={num_ops}, '
-                f'total_wait={total_wait}, endpoint={endpoint}, '
-                f'{snapshot_info}" }},\n')
-
-
-async def make_request(session, worker_id, mode):
-    """Make a single async request to the block endpoint"""
-
-    if mode == "get-block":
-        # Checks that any block can be retrieved in a reasonable time.
-        block_id = random.randint(MIN_BLOCK, MAX_BLOCK)
-        url = f"{GET_BLOCK_BASE_URL}/{block_id}"
-    elif mode == "get-latest-block":
-        # Tests that the most recent block(s) are cached and can be retrieved even quicker.
-        url = f"{GET_BLOCK_BASE_URL}/{MAX_BLOCK}"
-    elif mode == "block-height":
-        # Fetches the current block height as a basline for the REST API speed.
-        url = BLOCK_HEIGHT_URL
-    else:
-        raise RuntimeError(f'Unknown REST mode "{mode}"')
-
-    try:
-        async with session.get(url, timeout=aiohttp.ClientTimeout(total=100)) as response:
-            content = await response.read()
-
-            if response.status == 200:
-                stats['successful_requests'] += 1
-                return True
-            else:
-                print(f"Request failed: {content}")
-                stats['failed_requests'] += 1
-                return False
-
-    except asyncio.TimeoutError:
-        print("ERROR: Request timed out!")
-        stats['failed_requests'] += 1
-        return False
-
-    except Exception as err:
-        print(f"ERROR: Got exception: {err}")
-        stats['failed_requests'] += 1
-        return False
-
-
-async def worker(session, worker_id, mode, reqs_per_worker):
-    """Worker coroutine that makes multiple requests"""
-    print(f"Worker {worker_id} starting...")
-    worker_successful = 0
-    worker_failed = 0
-
-    for i in range(reqs_per_worker):
-        success = await make_request(session, worker_id, mode)
-
-        if success:
-            worker_successful += 1
-            if (i+1) % 10 == 0:  # Log every 10th request
-                print(f'Worker {worker_id}: Finished {i+1} of '
-                      f'{reqs_per_worker} requests')
-        else:
-            worker_failed += 1
-            break
-
-    return worker_successful, worker_failed
-
-
-async def main(mode, num_workers, reqs_per_worker):
-    """Main async function to coordinate the workers"""
-
-    if mode in ["get-block", "get-latest-block"]:
-        base_url = GET_BLOCK_BASE_URL
-    elif mode == "block-height":
-        base_url = BLOCK_HEIGHT_URL
-    else:
-        raise RuntimeError(f'Unknown REST mode "{mode}"')
-
-    print(f'Starting {num_workers} async workers for "{mode}", '
-          f' each making {reqs_per_worker} requests...')
-    print(f"Target endpoint: {base_url}")
-    print("")
-
-    start_time = time.time()
-
-    # Create HTTP session with connection pooling
-    connector = aiohttp.TCPConnector(
-        limit=100,  # Total connection pool size
-        limit_per_host=50,  # Max connections per host
-        keepalive_timeout=30,
-        enable_cleanup_closed=True
-    )
-
-    async with aiohttp.ClientSession(connector=connector) as session:
-        # Create and run all workers concurrently
-        tasks = [worker(session, i+1, mode, reqs_per_worker) for i in range(num_workers)]
-        results = await asyncio.gather(*tasks, return_exceptions=True)
-
-        # Process results
-        for i, result in enumerate(results):
-            if isinstance(result, Exception):
-                print(f"Worker {i+1} failed with exception: {result}")
-            else:
-                worker_successful, worker_failed = result
-
-    end_time = time.time()
-    duration = end_time - start_time
-
-    if stats['failed_requests'] > 0:
-        print(f'REST benchmark "{mode}" failed')
-        sys.exit(1)
-    else:
-        write_results(mode, duration, base_url)
-        sys.exit(0)
-
-if __name__ == "__main__":
-    # what type of benchmark to run?
-    mode = argv[1]
-    # how many client tasks?
-    num_workers = int(argv[2])
-    # how many requests per client task?
-    reqs_per_worker = int(argv[3])
-
-    # Run the async main function
-    asyncio.run(main(mode, num_workers, reqs_per_worker))
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1905,632 +1824,139 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afc32e7b` (2026-12-01)
-**Commit Message**: Test the insertion races that the critical section closes
+### Incident Patch 1: `27675686` (2026-12-01)
+**Commit Message**: Merge pull request #4794 from aleo-labs-protocol/fix/gc-previous-round-check
 
-The concurrent test covered only one certificate inserted by several
-threads. Two of the races had no concurrent test:
+**File**: `node/bft/src/helpers/storage.rs` (modified, +74/-47)
+```diff
+@@ -603,59 +603,86 @@ impl<N: Network> Storage<N> {
+ 
+         // Compute the previous round.
+         let previous_round = round.saturating_sub(1);
+-        // Check if the previous round is within range of the GC round.
+-        if previous_round > gc_round {
+-            // Retrieve the committee lookback for the previous round.
+-            let Ok(previous_committee_lookback) = self.ledger.get_committee_lookback_for_round(previous_round) else {
+-                bail!("Missing committee for the previous round {previous_round} in storage {gc_log}")
+-            };
+-            // Ensure the previous round certificates exists in storage.
+-            if !self.contains_certificates_for_round(previous_round) {
+-                bail!("Missing certificates for the previous round {previous_round} in storage {gc_log}")
+-            }
+-            // Ensure the number of previous certificate IDs is at or below the number of committee members.
+-            // Skipped under a dev committee: its first rounds reference the real committee's
+-            // certificates, which can outnumber it.
+-            #[cfg(feature = "dev-committee-override")]
+-            let under_dev_committee = self.ledger.dev_committee_for_round(previous_round)?.is_some();
+-            #[cfg(not(feature = "dev-committee-override"))]
+-            let under_dev_committee = false;
+-            if !under_dev_committee
+-                && batch_header.previous_certificate_ids().len() > previous_committee_lookback.num_members()
+-            {
+-                bail!("Too many previous certificates for round {round} {gc_log}")
+-            }
+-            // Initialize a set of the previous authors.
+-            let mut previous_authors = HashSet::with_capacity(batch_header.previous_certificate_ids().len());
+-            // Ensure storage contains all declared previous certificates (up to GC).
+-            for previous_certificate_id in batch_header.previous_certificate_ids() {
+-                // Retrieve the previous certificate.
+-                let Some(previous_certificate) = self.get_certificate(*previous_certificate_id) else {
+-                    bail!(
+-                        "Missing previous certificate '{}' for certificate in round {round} {gc_log}",
+-                        fmt_id(previous_certificate_id)
+-                    )
+-                };
+-                // Ensure the previous certificate is for the previous round.
+-                if previous_certificate.round() != previous_round {
+-                    bail!("Round {round} certificate contains a round {previous_round} certificate {gc_log}")
+-                }
+-                // Ensure the previous author is new.
+-                if previous_authors.contains(&previous_certificate.author()) {
+-                    bail!("Round {round} certificate contains a duplicate author {gc_log}")
+-                }
+-                // Insert the author of the previous certificate.
+-                previous_authors.insert(previous_certificate.author());
+-            }
+-            // Ensure the previous certificates have reached the quorum threshold.
+-            if !previous_committee_lookback.is_quorum_threshold_reached(&previous_authors) {
+-                bail!("Previous certificates for a batch in round {round} did not reach quorum threshold {gc_log}")
++        // Check the previous certificates, unless the previous round is garbage collected.
++        if previous_round > gc_round
++            && let Err(error) = self.check_previous_certificates(batch_header, previous_round, &gc_log)
++        {
++            // Garbage collection advances the GC round before it removes a certificate. If the
++            // check failed because of a removal, the GC round now covers the previous round.
++            let gc_round = self.gc_round();
++            if previous_round > gc_round {
++                return Err(error);
+             }
++            debug!(
++                "Skipped the previous certificates of a batch in round {round} - round {previous_round} is garbage collected (gc = {gc_round}) - {error}"
++            );
+         }
+ 
+         Ok(Some(missing_transmissions))
+     }
+ 
++    /// Checks the previous certificates of the given batch header, which are the ones of
++    /// `previous_round`; see [`Self::check_batch_header`] for the conditions.
++    ///
++    /// Hazard: garbage collection can remove the certificates of `previous_round` while this
++    /// runs. This then returns an error for a valid batch header. The caller must read the GC
++    /// round again, and ignore the error if that round has reached `previous_round`.
++    fn check_previous_certificates(
++        &self,
++        batch_header: &BatchHeader<N>,
++        previous_round: u64,
++        gc_log: &str,
++    ) -> Result<()> {
++        let round = batch_header.round();
++        // Retrieve the committee lookback for the previous round.
++        let Ok(previous_committee_lookback) = self.ledger.get_committee_lookback_for_round(p
+```
 
-- different certificates from one author for one round;
-- garbage collection of a round during insertions for that round.
+**File**: `node/bft/src/helpers/storage/shuttle_tests.rs` (modified, +0/-1)
+```diff
+@@ -241,7 +241,6 @@ fn insertion_during_garbage_collection_of_its_round() {
+ /// A task inserts a certificate while garbage collection removes the round before it, which holds
+ /// the certificates that it refers to. The certificate is above the GC round, so it is stored.
+ #[test]
+-#[ignore = "fails: the insertion checks the previous certificates against a GC round that it read before the sweep"]
+ fn insertion_during_garbage_collection_of_the_previous_round() {
+     let mut fixture = Fixture::new();
+     let previous_certificates: Vec<_> =
+```
 
-Both new tests fail when the matching check under `certificate_updates`
-is disabled.
+---
 
-`test_insert_certificate_atomic_errors` now also checks that garbage
-collection removes the stored certificates and their transmissions.
+### Incident Patch 2: `1689d225` (2026-12-01)
+**Commit Message**: Allow the drop of a runtime that has no `Drop` in a shuttle build
+
+The `Runtime` of shuttle's `tokio` has no `Drop`, so `cargo shuttle-clippy` rejected the `drop(runtime)` of a test that came in with `staging`.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmMbGZ2Zt5nrpTq55jp
 
-**File**: `node/bft/src/helpers/storage.rs` (modified, +146/-0)
+**File**: `node/bft/src/primary.rs` (modified, +2/-0)
 ```diff
-@@ -1931,6 +1931,8 @@ pub(crate) mod tests {
-         let (certificate_3, transmissions_3) = sample_certificate();
-         storage.garbage_collect_certificates(2).unwrap();
-         assert_eq!(storage.gc_round(), 1);
-+        // Garbage collection removed the certificates of round 1, and their transmissions.
-+        assert_storage(&storage, &[], &[], &[], &Default::default());
-         for trusted_ledger_certificate in [false, true] {
-             let result = insert(&certificate_3, &transmissions_3, trusted_ledger_certificate);
-             assert!(matches!(result, Err(CheckCertificateError::RoundTooLow { .. })));
-@@ -1982,6 +1984,150 @@ pub(crate) mod tests {
-         }
+@@ -4289,6 +4289,8 @@ mod tests {
+         });
+ 
+         // The BFT handle is gone. Dropping the runtime drops the tasks that `run` spawned.
++        // The `Runtime` of shuttle's `tokio` has no `Drop`.
++        #[cfg_attr(shuttle, allow(clippy::drop_non_drop))]
+         drop(runtime);
+         assert!(ledger.upgrade().is_none(), "the ledger is still referenced after the BFT and its tasks were dropped");
      }
- 
-+    /// Verify that exactly one of several concurrent insertions of distinct certificates from the
-+    /// same author for the same round succeeds, that the others report
-+    /// `CheckCertificateError::SameAuthorAndRound`, and that a refused certificate leaves nothing
-+    /// in storage.
-+    #[test]
-+    fn test_insert_certificates_from_the_same_author_concurrently() {
-+        const NUM_THREADS: usize = 4;
-+
-+        let rng = &mut TestRng::default();
-+
-+        // Sample a committee.
-+        let (committee, private_keys) =
-+            snarkvm::ledger::committee::test_helpers::sample_committee_and_keys_for_round(0, 10, rng);
-+        // Initialize the ledger.
-+        let ledger = Arc::new(MockLedgerService::new(committee));
-+        // Initialize the storage.
-+        let storage = Storage::<CurrentNetwork>::new(ledger, Arc::new(BFTMemoryService::new()), 1).unwrap();
-+
-+        for (num_stored, author) in private_keys.iter().enumerate() {
-+            // Construct a distinct certificate for each thread, with a full quorum of signers.
-+            let other_keys: Vec<_> = private_keys.iter().cloned().filter(|k| k != author).collect();
-+            let candidates: Vec<_> = (0..NUM_THREADS)
-+                .map(|_| {
-+                    let certificate = sample_batch_certificate_for_round_with_committee(
-+                        1,
-+                        Default::default(),
-+                        author,
-+                        &other_keys,
-+                        rng,
-+                    );
-+                    let (transmissions, _) = sample_transmissions(&certificate, rng);
-+                    (certificate, transmissions)
-+                })
-+                .collect();
-+
-+            let barrier = std::sync::Barrier::new(NUM_THREADS);
-+            let results: Vec<_> = std::thread::scope(|scope| {
-+                let handles: Vec<_> = candidates
-+                    .iter()
-+                    .map(|(certificate, transmissions)| {
-+                        let (storage, barrier) = (&storage, &barrier);
-+                        scope.spawn(move || {
-+                            barrier.wait();
-+                            let result = storage.insert_certificate(
-+                                certificate.clone(),
-+                                transmissions.clone(),
-+                                Default::default(),
-+                            );
-+                            (certificate, result)
-+                        })
-+                    })
-+                    .collect();
-+                handles.into_iter().map(|handle| handle.join().unwrap()).collect()
-+            });
-+
-+            assert_eq!(results.iter().filter(|(_, result)| result.is_ok()).count(), 1);
-+            for (certificate, result) in results {
-+                match result {
-+                    Ok(()) => assert_eq!(
-+                        storage.get_certificate_for_round_with_author(1, certificate.author()).as_ref(),
-+                        Some(certificate)
-+                    ),
-+                    Err(error) => {
-+                        assert!(matches!(error, CheckCertificateError::SameAuthorAndRound { .. }), "{error:?}");
-+                        assert!(!storage.contains_certificate(certificate.id()));
-+                        for id in certificate.transmission_ids() {
-+                            assert!(
-+                                !storage.contains_retrievable_transmission(*id),
-+                                "a refused certificate left a transmission"
-+                            );
-+                        }
-+                    }
-+                }
-+            }
-+            assert_eq!(storage.get_certificates_for_round(1).len(), num_stored + 1);
-+        }
-+    }
-+
-+    /// Verify that garbage collection that runs concurrently with insertions for the round it
-+    /// sweeps leaves none of their certificates or transmissions in storage, whichever comes first.
-+    #[test]
-+    fn test_garbage_collect_certificates_and_insert_concurrently() {
-+        const NUM_ITERATIONS: usize = 50;
-+
-+        let rng = &mut TestRng::default();
-+
-+        // Sample a committee.
-+        let (committee, private_keys) =
-+            snarkvm::ledger::committee::test_helpers::sample_committee_and_keys_for_round(0, 10,
-```
-
----
-
-### Incident Patch 2: `d44d0f6c` (2026-12-01)
-**Commit Message**: Merge pull request #4788 from aleo-labs-protocol/fix/benign-cert-sync-race
-
-Do not fail block sync when a certificate is stored concurrently
-
-**File**: `.ci/test_full_upgrade.sh` (modified, +14/-2)
-```diff
-@@ -67,6 +67,9 @@ SNARKOS_CURRENT_BIN="${SNARKOS_CURRENT_BIN:-snarkos}"
- network_name=$(get_network_name "$network_id")
- log "Using network: $network_name (ID: $network_id)"
- 
-+# When each node started on the PR binary, as a Unix epoch timestamp.
-+declare -a UPGRADED_AT=()
-+
- # Handler that stops all nodes on shutdown.
- # shellcheck disable=SC2329
- exit_handler() {
-@@ -560,6 +563,7 @@ for node_index in $(seq 0 $((total_validators+total_clients-1))); do
-   log "=============================="
- 
-   stop_node "$node_index"
-+  UPGRADED_AT[node_index]=$(epoch_now)
-   start_node "$SNARKOS_CURRENT_BIN" "$node_index" "$role" "$log_file"
- 
-   description="upgraded ${role} ${idx_label} (node index ${node_index})"
-@@ -631,10 +635,18 @@ done
- 
- log "Upgrade test passed: all nodes upgraded to PR snarkos, the network kept advancing, and every node's consensus version matches the configured schedule."
- 
-+# Only the release binary may log the certificate sync race error. Clients do not sync certificates.
-+for ((node_index = 0; node_index < total_validators; node_index++)); do
-+  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
-+    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
-+    exit 1
-+  fi
-+done
-+
-+expected_errors="$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
- # A release validator logs this ERROR once two upgraded validators schedule the new version.
--expected_errors=""
- if [ -n "$NEW_VERSION_HEIGHT" ]; then
--  expected_errors="This node stops before building block [0-9]+, [0-9]+ blocks before that height; upgrade snarkOS before then"
-+  expected_errors="$expected_errors|This node stops before building block [0-9]+, [0-9]+ blocks before that height; upgrade snarkOS before then"
- fi
- 
- if check_logs "$log_dir" "$total_validators" "$total_clients" "$MAX_VALIDATOR_LOG_SIZE_BYTES" "$MAX_CLIENT_LOG_SIZE_BYTES" "" "$expected_errors"; then
-```
-
-**File**: `.ci/test_partial_upgrade.sh` (modified, +11/-2)
-```diff
-@@ -83,6 +83,8 @@ function wait_for_no_sync() {
- }
- 
- declare -a PIDS
-+# When each upgraded node started on the current binary, as a Unix epoch timestamp.
-+declare -a UPGRADED_AT=()
- 
- # Handler that stops all nodes on shutdown.
- # shellcheck disable=SC2329
-@@ -263,6 +265,7 @@ log "Clearing ledger for node $last_node and starting with updated binary..."
- stop_node "$last_node"
- "$SNARKOS_RELEASE_BIN" clean "--dev=$last_node" "--network=$network_id"
- log_file="$log_dir/validator-$last_node.log"
-+UPGRADED_AT[last_node]=$(epoch_now)
- start_node "$SNARKOS_CURRENT_BIN" "$last_node" "validator" "$log_file"
- 
- # Wait and verify the node does NOT sync beyond the new consensus height.
-@@ -277,6 +280,7 @@ log "✅ Confirmed: Node #$last_node correctly did not sync beyond new consensus
- #    up to the new consensus version's activation height.
- log "Starting node #$penultimate_index with updated binary..."
- log_file="$log_dir/validator-$penultimate_index.log"
-+UPGRADED_AT[penultimate_index]=$(epoch_now)
- start_node "$SNARKOS_CURRENT_BIN" "$penultimate_index" "validator" "$log_file"
- 
- # Wait for the last node to sync up to the new consensus version's activation height.
-@@ -297,14 +301,19 @@ upgrade_stop="Validators holding at least a third of the stake run ConsensusVers
- outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
- # The release binary leaves a task running when it shuts down this way.
- surplus_tasks="There are [0-9]+ surplus live tasks"
--expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks"
-+expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
- 
--# Only the release validators may log the surplus task error.
-+# Only the release validators may log the surplus task error, and only the release binary may log
-+# the certificate sync race error.
- for ((node_index = penultimate_index; node_index < total_validators; node_index++)); do
-   if grep -E "ERROR.*$surplus_tasks" "$log_dir/validator-$node_index.log"; then
-     log "❌ Test failed! Upgraded validator #${node_index} left surplus live tasks."
-     exit 1
-   fi
-+  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
-+    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
-+    exit 1
-+  fi
- done
- 
- if check_logs "$log_dir" "$total_validators" 0 "$MAX_VALIDATOR_LOG_SIZE_BYTES" "" "" "$expected_errors"; then
-```
-
-**File**: `.ci/utils.sh` (modified, +17/-0)
-```diff
-@@ -121,6 +121,16 @@ function log_lines_since() {
-   ' "$log_file"
- }
- 
-+# Succeeds if the log file has an ERROR line that matches the extended regex, at or after the
-+# given Unix epoch timestamp. Prints the matching lines.
-+function log_has_error_since() {
-+  local log_file=$1
-+  local since_epoch=$2
-+  local pattern=$3
-+
-+  log_lines_since "$log_file" "$since_epoch" | grep -E "ERROR.*($pattern)"
-+}
-+
- # Determine network name based on network_id
- function get_network_name() {
-   local network_id=$1
-@@ -811,6 +821,13 @@ function compute_throughput {
- # Helper functions to download and build latest stable snarkOS release
- ######################################################################
- 
-+# A node on the release binary that is catching up can log one of these ERRORs when block sync
-+# races with the primary storing the same certificate, or with garbage collection. The node retries
-+# and recovers. The current binary skips such a certificate and must not log the ERROR.
-+# TODO Remove once the latest release contains #4788.
-+# shellcheck disable=SC2034
-+RELEASE_CERTIFICATE_SYNC_RACE_ERROR="Failed to insert certificate '[0-9]+\\.\\.' from block [0-9]+ — Certificate (with this author in round [0-9]+ is already in storage|round [0-9]+ already exists in storage|round [0-9]+ is at or below the GC round [0-9]+)"
-+
- # Release binary will be installed here via `cargo install --root`.
- SNARKOS_RELEASE_DIR="${SNARKOS_RELEASE_DIR:-$PWD/.ci/release-snarkos}"
- SNARKOS_RELEASE_BIN="${SNARKOS_RELEASE_BIN:-$SNARKOS_RELEASE_DIR/bin/snarkos}"
-```
-
-**File**: `node/bft/src/helpers/storage.rs` (modified, +102/-13)
-```diff
-@@ -43,9 +43,12 @@ use tokio_util::sync::CancellationToken;
- 
- /// Errors returned by [`Storage::check_certificate`] (and therefore [`Storage::insert_certificate`]).
- ///
--/// The `SameCertificate` and `SameAuthorAndRound` variants describe benign races: concurrent sync
--/// paths regularly try to insert the same certificate, and the loser of that race should treat its
--/// failure as a no-op (the certificate is in fact present in storage) rather than a hard error.
-+/// The `SameCertificate` variant describes a benign race: concurrent sync paths regularly try to
-+/// insert the same certificate, and the loser of that race should treat its failure as a no-op
-+/// (the certificate is in storage, or another task is inserting it) rather than a hard error.
-+///
-+/// The `SameAuthorAndRound` variant means storage holds a different certificate by that author
-+/// for that round.
- #[derive(Debug, thiserror::Error)]
- pub enum CheckCertificateError {
-     #[error("Certificate round {round} already exists in storage (gc_round = {gc_round})")]
-@@ -59,8 +62,10 @@ pub enum CheckCertificateError {
- }
- 
- impl CheckCertificateError {
--    /// Whether the error indicates the certificate is already in storage (a benign sync race
--    /// rather than a hard failure). Callers should not log benign errors at ERROR.
-+    /// Whether storage declined the certificate for a reason other than the certificate being
-+    /// invalid. Callers should not log benign errors at ERROR.
-+    ///
-+    /// This includes `SameAuthorAndRound`, although storage then holds a different certificate.
-     pub fn is_benign(&self) -> bool {
-         matches!(self, Self::SameCertificate { .. } | Self::SameAuthorAndRound { .. } | Self::RoundTooLow { .. })
-     }
-@@ -365,6 +370,11 @@ impl<N: Network> Storage<N> {
-         self.rounds.read().get(&round).is_some_and(|set| set.iter().any(|(_, a)| a == &author))
-     }
- 
-+    /// Returns the ID of the certificate from the specified `author` in the given `round`, if there is one.
-+    fn certificate_id_in_round_from(&self, round: u64, author: Address<N>) -> Option<Field<N>> {
-+        self.rounds.read().get(&round)?.iter().find(|(_, a)| a == &author).map(|(id, _)| *id)
-+    }
-+
-     /// Returns `true` if the storage contains the specified `certificate ID`.
-     pub fn contains_unprocessed_certificate(&self, certificate_id: Field<N>) -> bool {
-         // Check if the certificate ID exists in storage.
-@@ -685,9 +695,10 @@ impl<N: Network> Storage<N> {
-     /// - The signers have reached the quorum threshold (N - f).
-     ///
-     /// # Errors
--    /// Returns [`CheckCertificateError::SameCertificate`] or [`CheckCertificateError::SameAuthorAndRound`]
--    /// if the certificate (or one from the same author for the same round) is already in storage.
--    /// These are benign during concurrent sync; callers should not log them at ERROR.
-+    /// Returns [`CheckCertificateError::SameCertificate`] if the certificate is already in storage,
-+    /// which is benign during concurrent sync; callers should not log it at ERROR.
-+    /// Returns [`CheckCertificateError::SameAuthorAndRound`] if storage holds a different certificate
-+    /// from the same author for the same round.
-     pub fn check_certificate(
-         &self,
-         certificate: &BatchCertificate<N>,
-@@ -707,8 +718,14 @@ impl<N: Network> Storage<N> {
-         }
- 
-         // Ensure the storage does not already contain a certificate for this author in this round.
--        if self.contains_certificate_in_round_from(round, certificate.author()) {
--            return Err(CheckCertificateError::SameAuthorAndRound { round, gc_round });
-+        // It can be this certificate even though the check above passed: an insertion writes the
-+        // round entry before the certificate entry, and another task can be in between the two.
-+        if let Some(stored_id) = self.certificate_id_in_round_from(round, certificate.author()) {
-+            return Err(if stored_id == certificate.id() {
-+                CheckCertificateError::SameCertificate { round, gc_round }
-+            } else {
-+                CheckCertificateError::SameAuthorAndRound { round, gc_round }
-+            });
-         }
- 
-         // Ensure the batch header is well-formed.
-@@ -1020,9 +1037,19 @@ impl<N: Network> Storage<N> {
-             self.insert_certificate_atomic(certificate, aborted_transmissions, missing_transmissions);
-             Ok(())
-         } else {
--            self.insert_certificate(certificate, missing_transmissions, aborted_transmissions).with_context(|| {
--                format!("Failed to insert certificate '{certificate_id}' from block {}", block.height())
--            })
-+            match self.insert_certificate(certificate, missing_transmissions, aborted_transmissions) {
-+                // The checks at the top of this function are not atomic with the insertion: garbage
-+                // collection can pass the round, or another task can store the certificate, in bet
-```
-
----
-
-### Incident Patch 3: `669db3f8` (2026-12-01)
-**Commit Message**: Merge pull request #4781 from aleo-labs-protocol/fix/client-invalid-block-response
-
-Remove a block response that fails in client block sync, and ban its sender
-
-**File**: `node/bft/ledger-service/src/mock.rs` (modified, +70/-2)
-```diff
-@@ -21,12 +21,13 @@ use snarkvm::{
-         PendingBlock,
-         Transaction,
-         committee::Committee,
--        narwhal::{BatchCertificate, Data, Transmission, TransmissionID},
-+        narwhal::{BatchCertificate, Data, Subdag, Transmission, TransmissionID},
-         puzzle::{Solution, SolutionID},
-     },
-     prelude::{Address, ConsensusVersion, Field, Network, Result, Zero, bail, consensus_config_value},
- };
- 
-+use indexmap::IndexMap;
- use snarkos_utilities::locks::parking_lot::Mutex;
- use std::{
-     collections::{BTreeMap, HashSet},
-@@ -44,6 +45,11 @@ pub struct MockLedgerService<N: Network> {
-     known_transmission_ids: HashSet<TransmissionID<N>>,
-     /// The transmission IDs for which the containment check returns an error, as a failed ledger read would.
-     unreadable_transmission_ids: HashSet<TransmissionID<N>>,
-+    /// The hashes of the blocks that `check_next_block` accepts.
-+    valid_block_hashes: HashSet<N::BlockHash>,
-+    /// The hashes of the blocks for which `advance_to_next_block` returns an error, as a failed ledger write
-+    /// would.
-+    unwritable_block_hashes: HashSet<N::BlockHash>,
- }
- 
- impl<N: Network> MockLedgerService<N> {
-@@ -54,6 +60,8 @@ impl<N: Network> MockLedgerService<N> {
-             height_to_round_and_hash: Default::default(),
-             known_transmission_ids: Default::default(),
-             unreadable_transmission_ids: Default::default(),
-+            valid_block_hashes: Default::default(),
-+            unwritable_block_hashes: Default::default(),
-         }
-     }
- 
-@@ -75,6 +83,18 @@ impl<N: Network> MockLedgerService<N> {
-         Self { known_transmission_ids, ..Self::new(committee) }
-     }
- 
-+    /// Makes `check_next_block` accept the blocks with the given hashes.
-+    pub fn with_valid_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
-+        self.valid_block_hashes.extend(hashes);
-+        self
-+    }
-+
-+    /// Makes `advance_to_next_block` fail for the blocks with the given hashes, as a failed ledger write would.
-+    pub fn with_unwritable_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
-+        self.unwritable_block_hashes.extend(hashes);
-+        self
-+    }
-+
-     /// Makes the containment check fail for the given transmission IDs.
-     pub fn with_unreadable_transmission_ids(
-         mut self,
-@@ -263,7 +283,7 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
- 
-     /// Begins a ledger update.
-     fn begin_ledger_update<'a>(&'a self) -> Result<Box<dyn LedgerUpdateService<N> + 'a>, BeginLedgerUpdateError> {
--        unimplemented!();
-+        Ok(Box::new(MockLedgerUpdate { ledger: self }))
-     }
- 
-     /// Returns the spent cost for a transaction in microcredits.
-@@ -281,3 +301,51 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
-         false
-     }
- }
-+
-+/// A ledger update on a [`MockLedgerService`]. `check_next_block` accepts only the blocks marked
-+/// valid. It fails the others with `InvalidRound` if the round is not above the latest round, and
-+/// with `VerificationFailed` otherwise.
-+struct MockLedgerUpdate<'a, N: Network> {
-+    ledger: &'a MockLedgerService<N>,
-+}
-+
-+impl<N: Network> LedgerUpdateService<N> for MockLedgerUpdate<'_, N> {
-+    fn check_block_subdag(
-+        &self,
-+        _block: Block<N>,
-+        _prefix: &[PendingBlock<N>],
-+    ) -> Result<PendingBlock<N>, CheckBlockError<N>> {
-+        unimplemented!();
-+    }
-+
-+    fn check_block_content(&self, _block: PendingBlock<N>) -> Result<Block<N>, CheckBlockError<N>> {
-+        unimplemented!();
-+    }
-+
-+    fn check_next_block(&self, block: Block<N>) -> Result<Block<N>, CheckBlockError<N>> {
-+        if self.ledger.valid_block_hashes.contains(&block.hash()) {
-+            return Ok(block);
-+        }
-+        let latest_round = self.ledger.get_block_round(self.ledger.latest_block_height())?;
-+        if block.round() <= latest_round {
-+            return Err(CheckBlockError::InvalidRound { new: block.round(), previous: latest_round });
-+        }
-+        Err(CheckBlockError::VerificationFailed { inner: anyhow::anyhow!("invalid block") })
-+    }
-+
-+    fn prepare_advance_to_next_quorum_block(
-+        &self,
-+        _subdag: Subdag<N>,
-+        _transmissions: IndexMap<TransmissionID<N>, Transmission<N>>,
-+    ) -> Result<Block<N>, CheckBlockError<N>> {
-+        unimplemented!();
-+    }
-+
-+    fn advance_to_next_block(&self, block: &Block<N>) -> Result<()> {
-+        if self.ledger.unwritable_block_hashes.contains(&block.hash()) {
-+            bail!("failed ledger write");
-+        }
-+        self.ledger.height_to_round_and_hash.lock().insert(block.height(), (block.round(), block.hash()));
-+        Ok(())
-+    }
-+}
-```
-
-**File**: `node/src/client/mod.rs` (modified, +8/-3)
-```diff
-@@ -23,7 +23,7 @@ use crate::{
- };
- 
- use snarkos_account::Account;
--use snarkos_node_network::{ConnectionMode, NodeType};
-+use snarkos_node_network::{ConnectionMode, NodeType, PeerPoolHandling};
- use snarkos_node_rest::{Rest, RestVerificationLimits};
- use snarkos_node_router::{
-     Heartbeat,
-@@ -33,7 +33,7 @@ use snarkos_node_router::{
-     Routing,
-     messages::{Message, UnconfirmedSolution, UnconfirmedTransaction},
- };
--use snarkos_node_sync::{BlockSync, Ping};
-+use snarkos_node_sync::{AdvanceBlockSyncError, BlockSync, Ping};
- use snarkos_node_tcp::{
-     P2P,
-     protocols::{Disconnect, Handshake, OnConnect, Reading},
-@@ -320,11 +320,16 @@ impl<N: Network, C: ConsensusStorage<N>> Client<N, C> {
- 
-     /// Client-side version of [`snarkvm_node_bft::Sync::try_advancing_block_synchronization`].
-     async fn try_advancing_block_synchronization(&self) {
-+        let height = self.ledger.latest_height();
-         let has_new_blocks = match self.sync.try_advancing_block_synchronization().await {
-             Ok(val) => val,
-             Err(err) => {
-                 error!("Block synchronization failed - {err}");
--                return;
-+                if let AdvanceBlockSyncError::InvalidBlock { peer_ip, .. } = err {
-+                    self.router().ip_ban_peer(peer_ip, Some(&err.to_string()));
-+                }
-+                // The pass can advance the ledger before it fails.
-+                self.ledger.latest_height() > height
-             }
-         };
- 
-```
-
-**File**: `node/sync/src/block_sync.rs` (modified, +258/-26)
-```diff
-@@ -32,7 +32,7 @@ use snarkos_utilities::locks::{
- 
- use snarkvm::{
-     console::network::{ConsensusVersion, Network},
--    ledger::{Block, CheckBlockError},
-+    ledger::Block,
-     utilities::flatten_error,
- };
- 
-@@ -112,9 +112,9 @@ type FailedRequests<H> = BTreeMap<u32, (Option<H>, Option<H>)>;
- struct OutstandingRequest<N: Network> {
-     request: SyncRequest<N>,
-     timestamp: Instant,
--    /// The corresponding response (if any).
-+    /// The corresponding response (if any), and the peer that sent it.
-     /// This is guaranteed to be Some if sync_ips for the given request are empty.
--    response: Option<Block<N>>,
-+    response: Option<(Block<N>, SocketAddr)>,
- }
- 
- /// A peer's block locators, and which of the blocks they advertise it serves.
-@@ -158,6 +158,22 @@ pub struct BlockRequestsSummary {
-     completed: String,
- }
- 
-+/// Why [`BlockSync::try_advancing_block_synchronization`] stopped at a block.
-+#[derive(thiserror::Error, Debug)]
-+pub enum AdvanceBlockSyncError {
-+    /// The block that `peer_ip` sent is invalid whatever the state of this node: it is a Beacon
-+    /// block after genesis.
-+    #[error("Peer '{peer_ip}' sent an invalid block at height {height} - {error}")]
-+    InvalidBlock { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
-+    /// The check of the block that `peer_ip` sent failed or stopped. The cause can be the block or
-+    /// this node, e.g. a failed ledger read or a slow clock.
-+    #[error("The block at height {height} from peer '{peer_ip}' failed the ledger check - {error}")]
-+    FailedCheck { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
-+    /// The ledger update did not start, or the ledger did not store a block that passed the check.
-+    #[error(transparent)]
-+    Other(#[from] anyhow::Error),
-+}
-+
- #[derive(thiserror::Error, Debug)]
- pub enum InsertBlockResponseError<N: Network> {
-     #[error("Empty block response")]
-@@ -889,6 +905,11 @@ impl<N: Network> BlockSync<N> {
-     /// or `None` otherwise. This does not remove the block from the `responses` map.
-     #[inline]
-     pub fn peek_next_block(&self, next_height: u32) -> Option<Block<N>> {
-+        self.peek_next_response(next_height).map(|(block, _)| block)
-+    }
-+
-+    /// Returns the next block (see [`Self::peek_next_block`]) and the peer that sent it.
-+    fn peek_next_response(&self, next_height: u32) -> Option<(Block<N>, SocketAddr)> {
-         // Determine if the request is complete:
-         // either there is no request for `next_height`, or the request has no peer socket addresses left.
-         if let Some(entry) = self.requests.read().get(&next_height) {
-@@ -911,12 +932,16 @@ impl<N: Network> BlockSync<N> {
-     ///
-     /// Returns true, if new blocks were added to the ledger.
-     ///
-+    /// A block that fails is removed, so that its height is requested again. If the block is invalid
-+    /// or fails the ledger check, the peer that sent it is removed with its other blocks, and the
-+    /// error names it.
-+    ///
-     /// # Usage
-     /// This is only called in [`Client::try_block_sync`] and should not be called concurrently by multiple tasks.
-     /// Validators do not call this function, and instead invoke
-     /// [`snarkos_node_bft::Sync::try_advancing_block_synchronization`] which also updates the BFT state.
-     #[inline]
--    pub async fn try_advancing_block_synchronization(&self) -> Result<bool> {
-+    pub async fn try_advancing_block_synchronization(&self) -> Result<bool, AdvanceBlockSyncError> {
-         // Acquire the lock to ensure this function is called only once at a time.
-         // If the lock is already acquired, return early.
-         //
-@@ -939,7 +964,7 @@ impl<N: Network> BlockSync<N> {
-         loop {
-             let next_height = current_height + 1;
- 
--            let Some(block) = self.peek_next_block(next_height) else {
-+            let Some((block, peer_ip)) = self.peek_next_response(next_height) else {
-                 break;
-             };
- 
-@@ -951,32 +976,33 @@ impl<N: Network> BlockSync<N> {
- 
-             let ledger = self.ledger.clone();
- 
--            let (advanced, stop) = tokio::task::spawn_blocking(move || {
-+            let result = tokio::task::spawn_blocking(move || {
-                 let ledger_update = match ledger.begin_ledger_update() {
-                     Ok(update) => update,
-                     Err(BeginLedgerUpdateError::ShuttingDown) => {
-                         info!("BlockSync cannot advance the ledger any more. The node is shutting down.");
-                         return Ok((false, true));
-                     }
-                     Err(err) => {
--                        return Err(anyhow!("Unexpected error when beginning ledger update: {err}"));
-+                        return Err(anyhow!("Unexpected error when beginning ledger update: {err}").into());
-                     }
-                 };
- 
-+                if ledger.latest_block_height() >= next_height {
-+                    debug!("Skipping a blo
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4826** (2026-12-01): Bump cookie from 0.18.2 to 0.18.3 (@dependabot[bot])
+- **PR #4823** (closed): Remove the transmissions of a garbage collected round without the certificate update mutex (@cbeck88)
 - **PR #4816** (2026-12-01): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4815** (2026-12-01): Prepare snarkOS 5.0.0 for mainnet V23 (@snarkworld)
 - **PR #4813** (2026-11-30): Bump built from 0.8.1 to 0.9.0 (@dependabot[bot])
 - **PR #4812** (2026-11-30): Bump rlimit from 0.11.0 to 0.12.0 (@dependabot[bot])
-- **PR #4811** (2026-11-30): Bump taiki-e/install-action from 2.90.6 to 2.90.11 in the github-actions group (@dependabot[bot])
-- **PR #4810** (2026-11-30): Bump snarkVM to aleo-labs-protocol/snarkVM@e289eee60 (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2550,13 +1976,13 @@ Remove a block response that fails in client block sync, and ban its sender
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Test the insertion races that the critical section closes
+## X. Empirical Invariant Guard in storage.rs
 
 **RULE**:
 When implementing operations in `node/bft/src/helpers/storage.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afc32e7b`: Test the insertion races that the critical section closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27675686`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/helpers/storage.rs`.
@@ -2564,38 +1990,52 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Garbage collection removed the certificates of round 1, and their transmissions.
-        assert_storage(&storage, &[], &[], &[], &Default::default());
-    /// Verify that exactly one of several concurrent insertions of distinct certificates from the
-    /// same author for the same round succeeds, that the others report
-    /// `CheckCertificateError::SameAuthorAndRound`, and that a refused certificate leaves nothing
-    /// in storage.
-    #[test]
-    fn test_insert_certificates_from_the_same_author_concurrently() {
-        const NUM_THREADS: usize = 4;
-
-        let rng = &mut TestRng::default();
-
-        // Sample a committee.
-        let (committee, private_keys) =
-            snarkvm::ledger::committee::test_helpers::sample_committee_and_keys_for_round(0, 10, rng);
-        // Initialize the ledger.
-        let ledger = Arc::new(MockLedgerService::new(committee));
-        // Initialize the storage.
-        let storage = Storage::<CurrentNetwork>::new(ledger, Arc::new(BFTMemoryService::new()), 1).unwrap();
-
-        for (num_stored, author) in private_keys.iter().enumerate() {
-            // Construct a distinct certificate for each thread, with a full quorum of signers
+        // Check the previous certificates, unless the previous round is garbage collected.
+        if previous_round > gc_round
+            && let Err(error) = self.check_previous_certificates(batch_header, previous_round, &gc_log)
+        {
+            // Garbage collection advances the GC round before it removes a certificate. If the
+            // check failed because of a removal, the GC round now covers the previous round.
+            let gc_round = self.gc_round();
+            if previous_round > gc_round {
+                return Err(error);
+            debug!(
+                "Skipped the previous certificates of a batch in round {round} - round {previous_round} is garbage collected (gc = {gc_round}) - {error}"
+            );
+    /// Checks the previous certificates of the given batch header, which are the ones of
+    /// `previous_round`; see [`Self::check_batch_header`] for the conditions.
+    ///
+    /// Hazard: garbage collection can remove the certificates of `previous_round` while this
+    /// runs. This then returns an error for a valid batch header. The caller must read the GC
+    /// round again, and ignore the error if that round has reached `previous_round`.
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // Check if the previous round is within range of the GC round.
+        if previous_round > gc_round {
+            // Retrieve the committee lookback for the previous round.
+            let Ok(previous_committee_lookback) = self.ledger.get_committee_lookback_for_round(previous_round) else {
+                bail!("Missing committee for the previous round {previous_round} in storage {gc_log}")
+            };
+            // Ensure the previous round certificates exists in storage.
+            if !self.contains_certificates_for_round(previous_round) {
+                bail!("Missing certificates for the previous round {previous_round} in storage {gc_log}")
+            }
+            // Ensure the number of previous certificate IDs is at or below the number of committee members.
+            // Skipped under a dev committee: its first rounds reference the real committee's
+            // certificates, which can outnumber it.
+            #[cfg(feature = "dev-committee-override")]
+            let under_dev_committee = self.ledger.dev_committee_for_round(previous_round)?.is_some();
+            #[cfg(not(feature = "dev-committee-override"))]
+            let under_dev_committee = false;
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afc32e7b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27675686` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

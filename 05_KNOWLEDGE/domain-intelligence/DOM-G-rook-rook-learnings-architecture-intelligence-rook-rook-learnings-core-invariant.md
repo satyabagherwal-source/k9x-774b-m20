@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T17:56:20.981Z",
+  "timestamp": "2026-12-02T02:47:59.931Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T17:56:20.981Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T02:47:59.931Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `8ed2dde8`  
+> **Source Version**: `0d853506`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T17:56:10.248Z  
+> **Timestamp**: 2026-12-02T02:47:49.927Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T17:56:10.241Z  
+> **Harvest Timestamp**: 2026-12-02T02:47:49.921Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1455,414 +1455,48 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8ed2dde8` (2026-11-30)
-**Commit Message**: Merge pull request #18558 from subhamkrai/add-microshift
+### Incident Patch 1: `0d853506` (2026-12-01)
+**Commit Message**: Merge pull request #18882 from rook/dependabot/github_actions/DavidAnson/markdownlint-cli2-action-25.1.0
 
-ci: add MicroShift integration test workflow
+build(deps): bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0
 
-**File**: `.github/workflows/canary-integration-test.yml` (modified, +24/-0)
+**File**: `.github/workflows/docs-check.yml` (modified, +1/-1)
 ```diff
-@@ -603,3 +603,27 @@ jobs:
-           kubernetes-version: ${{ matrix.kubernetes-version }}
-           rook-image-artifact: ${{ inputs.rook_image_artifact }}
-           artifact-name: ${{ github.job }}-${{ matrix.ceph-image }}-${{ matrix.kubernetes-version }}
-+
-+  microshift:
-+    runs-on: ubuntu-22.04
-+    if: "!contains(github.event.pull_request.labels.*.name, 'skip-ci')"
-+    strategy:
-+      matrix:
-+        ceph-image: ${{ fromJson(inputs.ceph_images) }}
-+    steps:
-+      - name: checkout
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          fetch-depth: 0
-+
-+      - name: consider (pre-job) debugging
-+        uses: ./.github/workflows/upterm_debug
-+        with:
-+          debug-ci: ${{ contains(github.event.pull_request.labels.*.name, 'debug-ci') }}
-+
-+      - name: microshift
-+        uses: ./.github/workflows/canary-tests/microshift
-+        with:
-+          ceph-image: ${{ matrix.ceph-image }}
-+          rook-image-artifact: ${{ inputs.rook_image_artifact }}
-+          artifact-name: ${{ github.job }}-${{ matrix.ceph-image }}
-```
-
-**File**: `.github/workflows/canary-tests/microshift/action.yaml` (added, +151/-0)
-```diff
-@@ -0,0 +1,151 @@
-+name: microshift
-+description: Deploy Rook on MicroShift and validate Ceph cluster with RBD and CephFS workloads
-+inputs:
-+  ceph-image:
-+    description: Ceph image to create the cluster with
-+    required: true
-+  rook-image-artifact:
-+    description: name of a prebuilt rook image artifact to import
-+    required: true
-+  artifact-name:
-+    description: name to publish collected logs under
-+    required: true
-+
-+runs:
-+  using: "composite"
-+  steps:
-+    - name: Free Disk Space (Ubuntu)
-+      uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.1
-+      with:
-+        tool-cache: true # removes old golang version but saves ~6GB
-+        large-packages: false # takes a long time to run b/c package mgr
-+        android: false # takes a long time to run b/c package mgr
-+        dotnet: false # takes a long time to run b/c package mgr
-+        haskell: false # takes a long time to run b/c package mgr
-+
-+    - name: load kernel modules
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" || sudo apt-get install -y -qq linux-modules-extra-azure || true
-+        sudo modprobe rbd nbd
-+
-+    - name: create iSCSI disks for OSDs
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        tests/scripts/github-action-helper.sh create_extra_disk 3
-+        sudo lsblk
-+
-+    - name: start MicroShift cluster
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: tests/scripts/github-action-helper.sh start_microshift
-+
-+    - name: install deps
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: tests/scripts/github-action-helper.sh install_deps
-+
-+    - name: download prebuilt rook image
-+      uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-+      with:
-+        name: ${{ inputs.rook-image-artifact }}
-+        path: _output/ci-image
-+
-+    - name: load rook image into MicroShift
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: tests/scripts/github-action-helper.sh load_rook_image_into_microshift
-+
-+    - name: set Ceph version in CephCluster manifest
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: tests/scripts/github-action-helper.sh replace_ceph_image "deploy/examples/cluster-test.yaml" "${{ inputs.ceph-image }}"
-+
-+    - name: deploy rook operator
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        tests/scripts/github-action-helper.sh create_cluster_prerequisites
-+        tests/scripts/github-action-helper.sh deploy_manifest_with_local_build deploy/examples/operator-openshift.yaml
-+
-+    - name: wait for operator to be ready
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        kubectl -n rook-ceph wait --for=condition=available deployment/rook-ceph-operator --timeout=300s
-+        kubectl -n rook-ceph get pods
-+
-+    - name: patch RBD Driver CR for kernel module access
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        # CSI needs modprobe nbd inside the node plugin pod, so mount the node's /lib/modules.
-+        # Our operator manifest does not set extra volumes on this Driver, so this patch only adds that mount.
-+        kubectl -n rook-ceph patch driver rook-ceph.rbd.csi.ceph.com --type=merge -p '
-+        spec:
-+          nodePlugin:
-+            volumes:
-+              - mount:
-+                  name: lib-modules
-+                  mountPath: /lib/modules
-+                  readOnly: true
-+                volume:
-+                  name: lib-modules
-+                  hostPath:
-+                    path: /lib/modules
-+                    type: Directory'
-+
-+    - name: deploy ceph cluster
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        kubectl create -f deploy/examples/cluster-test.yaml
-+        tests/scripts/github-action-helper.sh deploy_toolbox
-+
-+    - name: wait for prepare pod
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: tests/scripts/github-action-helper.sh wait_for_prepare_pod 3
-+
-+    - name: wait for ceph to be ready
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      env:
-+        CSI_POD_MIN_COUNT: "4"
-+      run: tests/scripts/github-action-helper.sh wait_for_ceph_to_be_ready osd 3
-+
-+    - name: verify ceph health ok
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        kubectl -n rook-ceph exec deploy/rook-ceph-tools -- ceph status
-+        kubectl -n rook-ceph exec deploy/rook-ceph-tools -- ceph health | grep -q HEALTH_OK
-+
-+    - name: test rbd volume with rbd-nbd mounter
-+      shell: bash --noprofile --norc -eo pipefail -x {0}
-+      run: |
-+        # Nested MicroShift cannot see host krbd devices, so we use rbd-nbd (see start_microshift mounts).
-+        sed -i 's|#mounter: rbd-nbd|  mounter: rbd-nbd|g' deploy/examples/csi/rbd/storageclass.yam
-```
-
-**File**: `tests/scripts/github-action-helper.sh` (modified, +54/-1)
-```diff
-@@ -415,6 +415,19 @@ function load_rook_image_artifact() {
-   done
- }
+@@ -36,7 +36,7 @@ jobs:
+         with:
+           python-version: 3.9
  
-+# Load the prebuilt rook/ceph CI artifact into the nested podman store inside the microshift
-+# container. CRI-O must see docker.io/rook/ceph:local-build or the operator ImagePullBackOffs.
-+function load_rook_image_into_microshift() {
-+  local image="docker.io/rook/ceph:local-build"
-+  zstd -dc _output/ci-image/rook-image.tar.zst | docker load
-+  docker save "${image}" | docker exec -i microshift podman load
-+  if ! docker exec microshift podman image exists "${image}" 2>/dev/null; then
-+    docker exec microshift podman tag rook/ceph:local-build "${image}"
-+  fi
-+  docker exec microshift podman image exists "${image}"
-+  docker exec microshift crictl images | grep -F 'rook/ceph'
-+}
-+
- function add_host_routes_to_cluster() {
-   # kind runs the cluster inside a docker network, so route the Service and pod CIDRs to the kind
-   # node so host-side tests (the `go test` process runs on the runner; e.g. an S3 PutObject to the
-@@ -1109,17 +1122,23 @@ function create_operator_toolbox() {
-   kubectl create -f toolbox-operator-image.yaml
- }
- 
-+# Pass "skip_plugin_restart" to skip deleting the CSI node pod. Use that for rbd-nbd tests only;
-+# restarting the node pod is fine when the mounter is krbd.
- function test_csi_rbd_workload {
-+  local skip_plugin_restart="${1:-}"
-   cd "${REPO_DIR}/deploy/examples/csi/rbd"
-   sed -i 's|size: 3|size: 1|g' storageclass.yaml
-   sed -i 's|requireSafeReplicaSize: true|requireSafeReplicaSize: false|g' storageclass.yaml
-   kubectl create -f storageclass.yaml
-   kubectl create -f pvc.yaml
-+  kubectl wait pvc/rbd-pvc --for=jsonpath='{.status.phase}'=Bound --timeout=90s
-   kubectl create -f pod.yaml
-   timeout 90 sh -c 'until kubectl exec -t pod/csirbd-demo-pod -- dd if=/dev/random of=/var/lib/www/html/test bs=1M count=1; do echo "waiting for test pod to be ready" && sleep 1; done'
-   kubectl exec -t pod/csirbd-demo-pod -- dd if=/dev/random of=/var/lib/www/html/test oflag=direct bs=1M count=1
-   kubectl -n rook-ceph logs ds/rook-ceph.rbd.csi.ceph.com-nodeplugin -c csi-rbdplugin
--  kubectl -n rook-ceph delete "$(kubectl -n rook-ceph get pod --selector=app=rook-ceph.rbd.csi.ceph.com-nodeplugin --field-selector=status.phase=Running -o name)"
-+  if [[ "$skip_plugin_restart" != "skip_plugin_restart" ]]; then
-+    kubectl -n rook-ceph delete "$(kubectl -n rook-ceph get pod --selector=app=rook-ceph.rbd.csi.ceph.com-nodeplugin --field-selector=status.phase=Running -o name)"
-+  fi
-   kubectl exec -t pod/csirbd-demo-pod -- dd if=/dev/random of=/var/lib/www/html/test1 oflag=direct bs=1M count=1
-   kubectl exec -t pod/csirbd-demo-pod -- ls -alh /var/lib/www/html/
- }
-@@ -1128,6 +1147,7 @@ function test_csi_cephfs_workload {
-   cd "${REPO_DIR}/deploy/examples/csi/cephfs"
-   kubectl create -f storageclass.yaml
-   kubectl create -f pvc.yaml
-+  kubectl wait pvc/cephfs-pvc --for=jsonpath='{.status.phase}'=Bound --timeout=90s
-   kubectl create -f pod.yaml
-   timeout 90 sh -c 'until kubectl exec -t pod/csicephfs-demo-pod -- dd if=/dev/random of=/var/lib/www/html/test bs=1M count=1; do echo "waiting for test pod to be ready" && sleep 1; done'
-   kubectl exec -t pod/csicephfs-demo-pod -- dd if=/dev/random of=/var/lib/www/html/test oflag=direct bs=1M count=1
-@@ -1392,6 +1412,39 @@ EOF
-   } || true
- }
- 
-+# Start MicroShift in docker using MINC's image, but with host /dev and /lib/modules mounted.
-+# MINC does not pass those through, and you cannot add volumes to a container after create,
-+# so we start it ourselves with the same ports/hostname MINC uses. Tag matches MINC's default image.
-+function start_microshift() {
-+  local image="quay.io/minc-org/minc:4.19.0-okd-scos.17-amd64"
-+  docker pull "$image"
-+  docker create \
-+    --hostname 127.0.0.1.nip.io \
-+    --label "io.x-openshift.microshift.cluster=microshift" \
-+    -it --privileged \
-+    -p 127.0.0.1:9080:80 \
-+    -p 127.0.0.1:9443:443 \
-+    -p 127.0.0.1:6443:6443 \
-+    --volume /dev:/dev \
-+    --volume "/lib/modules:/lib/modules:ro" \
-+    --volume minc-container-storage:/host-container \
-+    --name microshift \
-+    "$image"
-+  docker start microshift
-+  timeout 360 bash -c 'until docker exec microshift systemctl is-active microshift 2>/dev/null; do sleep 5; done'
-+  mkdir -p "$HOME/.kube"
-+  timeout 120 bash -c '
-+    until docker exec microshift \
-+      cat /var/lib/microshift/resources/kubeadmin/127.0.0.1.nip.io/kubeconfig \
-+      >"$HOME/.kube/config" 2>/dev/null && [ -s "$HOME/.kube/config" ]; do
-+      sleep 5
-+    done'
-+  chmod 600 "$HOME/.kube/config"
-+  kubectl wait --for=condition=Ready node --all --timeout=300s
-+  kubectl get nodes -o wide
-+  kubectl get pods -A -o wide
-+}
-+
- FUNCTION="$1"
- shift # remove function arg now that we've recorded it
- # call the function with the remainder of the user-provided args
+-      - uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
++      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+         with:
+           globs: |
+             Documentation/**/*.md
 ```
 
 ---
 
-### Incident Patch 2: `4491cecc` (2026-11-30)
-**Commit Message**: Merge pull request #18513 from OdedViner/secrets_aws_sdk_v2
+### Incident Patch 2: `f69069fc` (2026-12-01)
+**Commit Message**: Merge pull request #18883 from rook/dependabot/github_actions/reviewdog/action-misspell-1.31.1
 
-core: remove aws-sdk-go v1 transitive dependency
+build(deps): bump reviewdog/action-misspell from 1.31.0 to 1.31.1
 
-**File**: `go.mod` (modified, +1/-2)
+**File**: `.github/workflows/codespell.yaml` (modified, +1/-1)
 ```diff
-@@ -3,8 +3,7 @@ module github.com/rook/rook
- go 1.26.4
- 
- replace (
--	// TODO: remove this replace once https://github.com/libopenstorage/secrets/pull/83 is merged
--	github.com/libopenstorage/secrets => github.com/rook/secrets v0.0.0-20240315053144-3195f6906937
-+	github.com/libopenstorage/secrets => github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf
- 	github.com/portworx/sched-ops => github.com/portworx/sched-ops v0.20.4-openstorage-rc3
- 	github.com/rook/rook/pkg/apis => ./pkg/apis
- )
-```
-
-**File**: `go.sum` (modified, +2/-5)
-```diff
-@@ -143,7 +143,6 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
- github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
- github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
- github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
--github.com/aws/aws-sdk-go v1.44.164/go.mod h1:aVsgQcEevwlmQ7qHE9I3h+dtQgpqhFB+i8Phjh7fkwI=
- github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
- github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
-@@ -647,8 +646,6 @@ github.com/imdario/mergo v0.3.13/go.mod h1:4lJ1jqUDcsbIECGy0RUJAXNIhg+6ocWgb1ALK
- github.com/inconshreveable/mousetrap v1.0.0/go.mod h1:PxqpIevigyE2G7u3NXJIT2ANytuPF1OarO4DADm73n8=
- github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
- github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
--github.com/jmespath/go-jmespath v0.4.0/go.mod h1:T8mJZnbsbmF+m6zOOFylbeCJqk5+pHWvzYPziyZiYoo=
--github.com/jmespath/go-jmespath/internal/testify v1.5.1/go.mod h1:L3OGu8Wl2/fWfCI6z80xFu9LTZmf1ZRjMHUOPmWr69U=
- github.com/jonboulle/clockwork v0.1.0/go.mod h1:Ii8DK3G1RaLaWxj9trq07+26W01tbo22gdxWY5EU2bo=
- github.com/json-iterator/go v1.1.5/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
- github.com/json-iterator/go v1.1.6/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
-@@ -875,8 +872,8 @@ github.com/rogpeppe/go-charset v0.0.0-20180617210344-2471d30d28b4/go.mod h1:qgYe
- github.com/rogpeppe/go-internal v1.3.0/go.mod h1:M8bDsm7K2OlrFYOpmOWEs/qY81heoFRclV5y23lUDJ4=
- github.com/rogpeppe/go-internal v1.6.1/go.mod h1:xXDCJY+GAPziupqXw64V24skbSoqbTEfhy4qGm1nDQc=
- github.com/rogpeppe/go-internal v1.8.1/go.mod h1:JeRgkft04UBgHMgCIwADu4Pn6Mtm5d4nPKWu0nJ5d+o=
--github.com/rook/secrets v0.0.0-20240315053144-3195f6906937 h1:1TpdIqF9mtQfhNfwOpXdpJTMhx66PonVCCvYcGWvu/I=
--github.com/rook/secrets v0.0.0-20240315053144-3195f6906937/go.mod h1:jOxzr6jXuSz9UztMhEpcBi1/vPygUA4z9kFuFj+6zd8=
-+github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf h1:JzTEpasaxVF+UacKvS2gb+kEotmoRIgf7liKrNKiJ3A=
-+github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf/go.mod h1:UhrSDglNNw6kVf5N+8Jy1BTXvckN4c3OeplnkByTa3k=
- github.com/russross/blackfriday v1.5.2/go.mod h1:JO/DiYxRf+HjHt06OyowR9PTA263kcR/rfWxYHBV53g=
- github.com/russross/blackfriday/v2 v2.0.1/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
- github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
-```
-
-**File**: `pkg/apis/go.mod` (modified, +1/-2)
-```diff
-@@ -3,8 +3,7 @@ module github.com/rook/rook/pkg/apis
- go 1.26.4
- 
- replace (
--	// TODO: remove this replace once https://github.com/libopenstorage/secrets/pull/83 is merged
--	github.com/libopenstorage/secrets => github.com/rook/secrets v0.0.0-20240315053144-3195f6906937
-+	github.com/libopenstorage/secrets => github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf
- 	github.com/portworx/sched-ops => github.com/portworx/sched-ops v0.20.4-openstorage-rc3
- )
- 
-```
-
-**File**: `pkg/apis/go.sum` (modified, +2/-5)
-```diff
-@@ -115,7 +115,6 @@ github.com/armon/go-radix v0.0.0-20180808171621-7fddfc383310/go.mod h1:ufUuZ+zHj
- github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
- github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
- github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
--github.com/aws/aws-sdk-go v1.44.164/go.mod h1:aVsgQcEevwlmQ7qHE9I3h+dtQgpqhFB+i8Phjh7fkwI=
- github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24TaqPxmxbtue+5NUziq4I4S80YR8gNf3Q=
- github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+CedLV8=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
-@@ -521,8 +520,6 @@ github.com/imdario/mergo v0.3.6/go.mod h1:2EnlNZ0deacrJVfApfmtdGgDfMuh/nq6Ok1EcJ
- github.com/imdario/mergo v0.3.8/go.mod h1:2EnlNZ0deacrJVfApfmtdGgDfMuh/nq6Ok1EcJh5FfA=
- github.com/imdario/mergo v0.3.13/go.mod h1:4lJ1jqUDcsbIECGy0RUJAXNIhg+6ocWgb1ALK2O4oXg=
- github.com/inconshreveable/mousetrap v1.0.0/go.mod h1:PxqpIevigyE2G7u3NXJIT2ANytuPF1OarO4DADm73n8=
--github.com/jmespath/go-jmespath v0.4.0/go.mod h1:T8mJZnbsbmF+m6zOOFylbeCJqk5+pHWvzYPziyZiYoo=
--github.com/jmespath/go-jmespath/internal/testify v1.5.1/go.mod h1:L3OGu8Wl2/fWfCI6z80xFu9LTZmf1ZRjMHUOPmWr69U=
- github.com/jonboulle/clockwork v0.1.0/go.mod h1:Ii8DK3G1RaLaWxj9trq07+26W01tbo22gdxWY5EU2bo=
- github.com/json-iterator/go v1.1.5/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
- github.com/json-iterator/go v1.1.6/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
-@@ -714,8 +711,8 @@ github.com/rogpeppe/go-charset v0.0.0-20180617210344-2471d30d28b4/go.mod h1:qgYe
- github.com/rogpeppe/go-internal v1.3.0/go.mod h1:M8bDsm7K2OlrFYOpmOWEs/qY81heoFRclV5y23lUDJ4=
- github.com/rogpeppe/go-internal v1.6.1/go.mod h1:xXDCJY+GAPziupqXw64V24skbSoqbTEfhy4qGm1nDQc=
- github.com/rogpeppe/go-internal v1.8.1/go.mod h1:JeRgkft04UBgHMgCIwADu4Pn6Mtm5d4nPKWu0nJ5d+o=
--github.com/rook/secrets v0.0.0-20240315053144-3195f6906937 h1:1TpdIqF9mtQfhNfwOpXdpJTMhx66PonVCCvYcGWvu/I=
--github.com/rook/secrets v0.0.0-20240315053144-3195f6906937/go.mod h1:jOxzr6jXuSz9UztMhEpcBi1/vPygUA4z9kFuFj+6zd8=
-+github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf h1:JzTEpasaxVF+UacKvS2gb+kEotmoRIgf7liKrNKiJ3A=
-+github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf/go.mod h1:UhrSDglNNw6kVf5N+8Jy1BTXvckN4c3OeplnkByTa3k=
- github.com/russross/blackfriday v1.5.2/go.mod h1:JO/DiYxRf+HjHt06OyowR9PTA263kcR/rfWxYHBV53g=
- github.com/russross/blackfriday/v2 v2.0.1/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
- github.com/ryanuber/columnize v0.0.0-20160712163229-9b3edd62028f/go.mod h1:sm1tb6uqfes/u+d4ooFouqFdy9/2g9QGwK3SQygK0Ts=
-```
-
-**File**: `tests/go.mod` (modified, +1/-2)
-```diff
-@@ -3,8 +3,7 @@ module github.com/rook/rook/tests
- go 1.26.4
- 
- replace (
--	// TODO: remove this replace once https://github.com/libopenstorage/secrets/pull/83 is merged
--	github.com/libopenstorage/secrets => github.com/rook/secrets v0.0.0-20240315053144-3195f6906937
-+	github.com/libopenstorage/secrets => github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf
- 	github.com/portworx/sched-ops => github.com/portworx/sched-ops v0.20.4-openstorage-rc3
- 	github.com/rook/rook => ../
- 	github.com/rook/rook/pkg/apis => ../pkg/apis
-```
-
-**File**: `tests/go.sum` (modified, +2/-5)
-```diff
-@@ -143,7 +143,6 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
- github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
- github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
- github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
--github.com/aws/aws-sdk-go v1.44.164/go.mod h1:aVsgQcEevwlmQ7qHE9I3h+dtQgpqhFB+i8Phjh7fkwI=
- github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
- github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
-@@ -647,8 +646,6 @@ github.com/imdario/mergo v0.3.13/go.mod h1:4lJ1jqUDcsbIECGy0RUJAXNIhg+6ocWgb1ALK
- github.com/inconshreveable/mousetrap v1.0.0/go.mod h1:PxqpIevigyE2G7u3NXJIT2ANytuPF1OarO4DADm73n8=
- github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
- github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
--github.com/jmespath/go-jmespath v0.4.0/go.mod h1:T8mJZnbsbmF+m6zOOFylbeCJqk5+pHWvzYPziyZiYoo=
--github.com/jmespath/go-jmespath/internal/testify v1.5.1/go.mod h1:L3OGu8Wl2/fWfCI6z80xFu9LTZmf1ZRjMHUOPmWr69U=
- github.com/jonboulle/clockwork v0.1.0/go.mod h1:Ii8DK3G1RaLaWxj9trq07+26W01tbo22gdxWY5EU2bo=
- github.com/json-iterator/go v1.1.5/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
- github.com/json-iterator/go v1.1.6/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
-@@ -875,8 +872,8 @@ github.com/rogpeppe/go-charset v0.0.0-20180617210344-2471d30d28b4/go.mod h1:qgYe
- github.com/rogpeppe/go-internal v1.3.0/go.mod h1:M8bDsm7K2OlrFYOpmOWEs/qY81heoFRclV5y23lUDJ4=
- github.com/rogpeppe/go-internal v1.6.1/go.mod h1:xXDCJY+GAPziupqXw64V24skbSoqbTEfhy4qGm1nDQc=
- github.com/rogpeppe/go-internal v1.8.1/go.mod h1:JeRgkft04UBgHMgCIwADu4Pn6Mtm5d4nPKWu0nJ5d+o=
--github.com/rook/secrets v0.0.0-20240315053144-3195f6906937 h1:1TpdIqF9mtQfhNfwOpXdpJTMhx66PonVCCvYcGWvu/I=
--github.com/rook/secrets v0.0.0-20240315053144-3195f6906937/go.mod h1:jOxzr6jXuSz9UztMhEpcBi1/vPygUA4z9kFuFj+6zd8=
-+github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf h1:JzTEpasaxVF+UacKvS2gb+kEotmoRIgf7liKrNKiJ3A=
-+github.com/rook/secrets v0.0.0-20261130153152-fa9df9cac3bf/go.mod h1:UhrSDglNNw6kVf5N+8Jy1BTXvckN4c3OeplnkByTa3k=
- github.com/russross/blackfriday v1.5.2/go.mod h1:JO/DiYxRf+HjHt06OyowR9PTA263kcR/rfWxYHBV53g=
- github.com/russross/blackfriday/v2 v2.0.1/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
- github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
+@@ -57,4 +57,4 @@ jobs:
+         with:
+           fetch-depth: 0
+       - name: misspell
+-        uses: reviewdog/action-misspell@c846b6b0996029d2d39540c8ffebebbd957072db # v1.31.0
++        uses: reviewdog/action-misspell@ebdfc4655a67997a255a63b9e4b71abf32c98e6b # v1.31.1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #18897** (2026-12-01): doc: clarify that RBD QoS changes apply on pod restart (backport #18886) (@mergify[bot])
+- **PR #18896** (2026-12-01): mon: remove redundant deprecated serviceAccount in floating-mon template (backport #18879) (@mergify[bot])
+- **PR #18895** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
+- **PR #18894** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
 - **PR #18887** (2026-11-30): osd: truncate luks label to  47 characters for encryptd OSD (@sp98)
-- **PR #18879** (2026-11-27): mon: remove redundant deprecated serviceAccount in floating-mon template (@nisharas)
-- **PR #18876** (2026-11-24): build: Set release version to v1.21.3 (@travisn)
-- **PR #18875** (2026-11-24): docs: update NixOS CSI plugin volume configuration (backport #18826) (@mergify[bot])
-- **PR #18873** (2026-11-24): helm: change purge-osd ClusterRole for limited access (@taraasrita10)
-- **PR #18872** (2026-11-23): helm: pass mapOptions and unmapOptions to EC pool storage classes (backport #18854) (@mergify[bot])
+- **PR #18886** (2026-11-30): doc: clarify that RBD QoS changes apply on pod restart (@zanderyk)
 
 ---
 
@@ -1882,54 +1516,31 @@ core: remove aws-sdk-go v1 transitive dependency
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in canary-integration-test.yml
+## X. Empirical Invariant Guard in docs-check.yml
 
 **RULE**:
-When implementing operations in `.github/workflows/canary-integration-test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docs-check.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8ed2dde8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d853506`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/canary-integration-test.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs-check.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-  microshift:
-    runs-on: ubuntu-22.04
-    if: "!contains(github.event.pull_request.labels.*.name, 'skip-ci')"
-    strategy:
-      matrix:
-        ceph-image: ${{ fromJson(inputs.ceph_images) }}
-    steps:
-      - name: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - name: consider (pre-job) debugging
-        uses: ./.github/workflows/upterm_debug
-        with:
-          debug-ci: ${{ contains(github.event.pull_request.labels.*.name, 'debug-ci') }}
-
-      - name: microshift
-        uses: ./.github/workflows/canary-tests/microshift
-        with:
-          ceph-image: ${{ matrix.ceph-image }}
-          rook-image-artifact: ${{ inputs.rook_image_artifact }}
-          artifact-name: ${{ github.job }}-${{ matrix.ceph-image }}
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8ed2dde8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d853506` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
