@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T09:39:08.371Z",
-  "total_cycles_completed": 14521,
-  "total_learnings_persisted": 14521,
-  "total_rules_promoted": 12728,
+  "last_updated": "2026-12-02T09:53:33.275Z",
+  "total_cycles_completed": 14524,
+  "total_learnings_persisted": 14524,
+  "total_rules_promoted": 12730,
   "history": [
-    {
-      "timestamp": "2026-12-01T20:54:14.328Z",
-      "repository": "HelixDB/helix-db",
-      "learningId": "learn-github-helixdb-helix-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T21:05:27.002Z",
-      "repository": "MiniMaxAI/MiniMax-H3",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T21:14:52.189Z",
-      "repository": "Qwen/Qwen3.8-Flash-Next",
-      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T21:24:22.919Z",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
@@ -1403,6 +1382,27 @@
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T09:53:28.293Z",
+      "repository": "pola-rs/polars",
+      "learningId": "learn-github-pola-rs-polars",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T09:53:28.439Z",
+      "repository": "vllm-sr/d3",
+      "learningId": "learn-huggingface-vllm-sr-d3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T09:53:33.275Z",
+      "repository": "darrylmorley/whatcable",
+      "learningId": "learn-github-darrylmorley-whatcable",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

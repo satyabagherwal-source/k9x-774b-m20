@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T09:39:14.460Z",
+  "last_updated": "2026-12-02T09:53:40.685Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -20220,8 +20220,8 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-research-knowledge-intelligence-vllm-sr-d3-core-invariants.md",
       "repository": "vllm-sr/d3",
-      "content_hash": "3e5ad6c7f4fb173774aca581630ca842e9b838d4606dac2c3fc58d317800b3c8",
-      "created_at": "2026-12-01T00:25:12.693Z"
+      "content_hash": "00505ee07df0009a48b38a85448dcd1509c8ed844e86535dadd56ac5cb321b85",
+      "created_at": "2026-12-02T09:53:28.848Z"
     },
     "DOM-D-608927A6": {
       "record_id": "DOM-D-608927A6",
@@ -20271,8 +20271,8 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-learnings-research-knowledge-intelligence-hf-vllm-sr-d3-learnings-.md",
       "repository": "hf-vllm-sr-d3-learnings",
-      "content_hash": "f618f244358f26f067545d5ded8b2c9f2486c06c04724e00ee688dc50ca1efaa",
-      "created_at": "2026-12-01T00:25:32.014Z"
+      "content_hash": "addf292c011d3b6376e5599a909a45b5bfa9ad843c7c984dab315213db7f0de2",
+      "created_at": "2026-12-02T09:53:39.385Z"
     },
     "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants",
@@ -21951,8 +21951,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "repository": "darrylmorley/whatcable",
-      "content_hash": "c24639cfc05aafc066e943df5f05b360d4abfcd196b9e9a98d5e678c6ded54fb",
-      "created_at": "2026-11-27T13:36:47.868Z"
+      "content_hash": "4ff62c9ec549534fdb4ea9cfe2c777689c442a49b80d486d5abbd16744203b4e",
+      "created_at": "2026-12-02T09:53:33.968Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants",
@@ -22113,8 +22113,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-learnings-research-knowledge-intelligence-darrylmorley-wh.md",
       "repository": "darrylmorley-whatcable-learnings",
-      "content_hash": "c9aa03b81903d5a8dbda031f7e16a61c3e29ff2bf24556d01464167de8b8c8ea",
-      "created_at": "2026-11-27T13:36:57.978Z"
+      "content_hash": "3172cdcfe9fab7e5b679178327cdae674bb7633d25ce37e15af207dc5fbe1aee",
+      "created_at": "2026-12-02T09:53:40.685Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants",
@@ -52215,8 +52215,8 @@
       "title": "Research & Knowledge Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-research-knowledge-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "837cba1f028730362ef855352931f8780d0c18f93c2540927842c3c36d422e55",
-      "created_at": "2026-12-01T00:05:44.900Z"
+      "content_hash": "afdee7df250ca6cd22b551f90af3a2f982ae60d10abb96b43e53682885449a4a",
+      "created_at": "2026-12-02T09:53:29.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -52224,8 +52224,8 @@
       "title": "Research & Knowledge Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-learnings-research-knowledge-intelligence-pola-rs-polars-learning.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "ffb3397c14fec9ce02a97e83a5d686617086848bbfff32baba23490fb924852a",
-      "created_at": "2026-12-01T00:06:02.288Z"
+      "content_hash": "966e98f4afe4faf0c00fa867c5657cca2b179077a5937233b8f27faff3931a5b",
+      "created_at": "2026-12-02T09:53:38.405Z"
     },
     "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",

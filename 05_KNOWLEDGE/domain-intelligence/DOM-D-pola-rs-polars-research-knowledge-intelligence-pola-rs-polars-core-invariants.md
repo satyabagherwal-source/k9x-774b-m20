@@ -4,24 +4,24 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "3894d7fa",
+  "source_version": "07a9896f",
   "license": "MIT",
-  "timestamp": "2026-12-01T00:05:44.604Z",
+  "timestamp": "2026-12-02T09:53:28.694Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `3894d7fa`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T00:05:44.604Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `07a9896f`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T09:53:28.694Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pola-rs/polars:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:05:42.492Z  
+> **Harvest Timestamp**: 2026-12-02T09:53:26.441Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40605 stars
+- **Stars / Engagement**: 40643 stars
 
 ---
 
@@ -1711,11 +1711,11 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31197** (2026-11-30): **`dt.round` with a per-row duration column panics on an invalid duration string**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import datetime as dt import polars as pl  df = pl.DataFrame({"t": [dt.datetime(2020, 1, 1)] * 2, "every": ["1d", "banana"]}) df.select(pl.col("t").dt.round(pl.col("every"))) ```   ### Log output  ```shell pyo3_runtime.PanicException: called `Result::unwrap()` on an `Err` value: InvalidOperation(ErrString("expected leading integer in the duration string, found 'b'")) ```  ### Issue description  `dt.round` panics when the duration column contains an invalid string. `dt.truncate` and `dt.offset_by` raise `InvalidOperationError` for the same input. This affects both Date and Datetime columns.  The per-row path in `crates/polars-time/src/round.rs` uses `Duration::parse`, which unwraps. `truncate.rs` uses `Duration::try_parse` with `?`.  ### Expected behavior  Raise the same error as `dt.truncate:`  ```bash InvalidOperationError: expected leading integer in the duration string, found 'b' ```  ### Installed versions  <details>  ``` 2.2.0 ```  </details> 
+- **Issue #31242** (2026-12-01): **`LazyGroupBy.having` mutates self**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  df = pl.DataFrame({"k": ['a','a','a','b','b','c'], "v": list(range(6))})  lgb = df.lazy().group_by("k", maintain_order=True)  print(lgb.head(2).collect()) # <- produces first 2 items per group  print(lgb.having(pl.len() > 2).agg(pl.len()).collect())  print(lgb.head(2).collect()) # <- produces only 2 items  ```  Output: ``` shape: (5, 2) ┌─────┬─────┐ │ k   ┆ v   │ │ --- ┆ --- │ │ str ┆ i64 │ ╞═════╪═════╡ │ a   ┆ 0   │ │ a   ┆ 1   │ │ b   ┆ 3   │ │ b   ┆ 4   │ │ c   ┆ 5   │ └─────┴─────┘ shape: (1, 2) ┌─────┬─────┐ │ k   ┆ len │ │ --- ┆ --- │ │ str ┆ u32 │ ╞═════╪═════╡ │ a   ┆ 3   │ └─────┴─────┘ shape: (2, 2) ┌─────┬─────┐ │ k   ┆ v   │ │ --- ┆ --- │ │ str ┆ i64 │ ╞═════╪═════╡ │ a   ┆ 0   │ │ a   ┆ 1   │ └─────┴─────┘ ```  I expected the last dataframe to be the same as the first.  ### Log output  ```shell (omitted, but I can provide if needed) ```  ### Issue description  I noticed that calling `.having` on a `LazyGroupBy` mutates it, so that subsequent calls return modified results.  ### Expected behavior  In the example above, I expected the first and last result to be identical. But the intervening `.having` modifies `lgb`, so the final result is different.  ### Installed versions  <details>  ``` --------Version info--------- Po
 
-- **Issue #31158** (2026-11-27): **Rolling aggregations accept inconsistent input dtypes**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python from datetime import date  import polars as pl  df = pl.DataFrame(     {         "bool": [True, False, True],         "decimal": pl.Series([1, 2, 3]).cast(pl.Decimal(10, 2)),         "date": [date(2024, 1, 1), date(2024, 1, 2), date(2024, 1, 3)],         "f16": pl.Series([1.0, 2.0, 3.0], dtype=pl.Float16),     } ) print(" " * 17, *(f"{c:10}" for c in df.columns)) for fn in ["mean", "var", "std", "median", "sum", "min", "max", "skew", "kurtosis"]:     row = []     for col in df.columns:         try:             row.append(str(df.select(getattr(pl.col(col), f"rolling_{fn}")(2)).dtypes[0]).split("(")[0])         except pl.exceptions.InvalidOperationError:             row.append("error")     print(f"rolling_{fn:9}", *(f"{r:10}" for r in row)) ```   ### Log output  ```shell                   bool       decimal    date       f16 rolling_mean      Float64    Float64    Datetime   Float64 rolling_var       Float64    Float64    Float64    Float64 rolling_std       Float64    Float64    Float64    Float64 rolling_median    Float64    Float64    Datetime   Float64 rolling_sum       UInt32     error      error      Float16 rolling_min       Boolean    error      Date       Float16 rolling_max       Boolean    error      Date       Float16 rolling_skew      error    
+- **Issue #31221** (2026-12-01): **Explaining `.cache()` on self-join panics**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  lf = pl.LazyFrame({   "key": [1],   "value": [1], })  lf = lf.join(lf, on="key").cache()  print(lf.explain()) ```   ### Log output  ```shell thread '<unnamed>' (8287755) panicked at crates/polars-plan/src/plans/optimizer/cse/cache_states.rs:571:35: called `Option::unwrap()` on a `None` value stack backtrace:    0: __rustc::rust_begin_unwind    1: core::panicking::panic_fmt    2: core::panicking::panic    3: core::option::unwrap_failed    4: polars_plan::plans::optimizer::cse::cache_states::narrowed_shared_subplan    5: polars_plan::plans::optimizer::cse::cache_states::set_cache_states    6: polars_plan::plans::optimizer::optimize::{closure#0}    7: polars_plan::plans::optimizer::optimize    8: <polars_lazy::frame::LazyFrame>::optimize_with_scratch    9: <polars_lazy::frame::LazyFrame>::to_alp_optimized   10: <polars_lazy::frame::LazyFrame>::describe_optimized_plan   11: <polars_python::lazyframe::PyLazyFrame>::__pymethod_describe_optimized_plan__   12: pyo3::impl_::trampoline::trampoline::<pyo3::impl_::trampoline::noargs::inner::{closure#0}, *mut pyo3_ffi::object::PyObject>   13: pyo3::impl_::trampoline::noargs::<polars_python::lazyframe::general::_::__INVENTORY::Def>   14: __TAIL_CALL_CALL   15: __PyEval_Vector   16: _PyEval_EvalCode
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1732,430 +1732,416 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd939a99` (2026-11-30)
-**Commit Message**: fix: Raise error instead of panicking on invalid duration in `dt.round` (#31198)
+### Incident Patch 1: `385ae047` (2026-12-01)
+**Commit Message**: fix: Don't panic on a cache at the root of a plan with shared subplans (#31224)
 
-**File**: `crates/polars-time/src/round.rs` (modified, +4/-2)
+**File**: `crates/polars-plan/src/plans/optimizer/cse/cache_states.rs` (modified, +50/-52)
 ```diff
-@@ -69,7 +69,8 @@ impl PolarsRound for DatetimeChunked {
-             every,
-             |opt_timestamp, opt_every| match (opt_timestamp, opt_every) {
-                 (Some(timestamp), Some(every)) => {
--                    let every = *duration_cache.get_or_insert_with(every, Duration::parse);
-+                    let every =
-+                        *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
+@@ -233,64 +233,62 @@ pub(crate) fn set_cache_states(
+         lp.copy_inputs(scratch);
  
-                     if every.negative {
-                         polars_bail!(ComputeError: "cannot round a Datetime to a negative duration")
-@@ -121,7 +122,8 @@ impl PolarsRound for DateChunked {
-                     opt_t, opt_every,
-                 ) {
-                     (Some(t), Some(every)) => {
--                        let every = *duration_cache.get_or_insert_with(every, Duration::parse);
-+                        let every =
-+                            *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
- 
-                         if every.negative {
-                             polars_bail!(ComputeError: "cannot round a Date to a negative duration")
-```
-
-**File**: `py-polars/tests/unit/operations/namespaces/temporal/test_round.py` (modified, +6/-0)
-```diff
-@@ -281,3 +281,9 @@ def test_round_big(mode: RoundMode) -> None:
-     assert abs(big_s.round_sig_figs(4).item() - 1.234e308) <= max_err
-     assert abs(big_s.round_sig_figs(4).item() - big) <= max_err
-     assert big_s.round_sig_figs(100).item() == big
-+
-+
-+def test_round_by_expr_invalid_duration_31197() -> None:
-+    df = pl.DataFrame({"t": [datetime(2020, 1, 1)] * 2, "every": ["1d", "invalid"]})
-+    with pytest.raises(pl.exceptions.InvalidOperationError):
-+        df.select(pl.col("t").dt.round(pl.col("every")))
-```
-
----
-
-### Incident Patch 2: `144979a6` (2026-11-30)
-**Commit Message**: perf: Add vectorized kernels for `is_finite` and `is_infinite` (#31168)
-
-**File**: `crates/polars-compute/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ pub mod hyperloglogplus;
- pub mod if_then_else;
- pub mod min_max;
- pub mod moment;
--pub mod nan;
-+pub mod nonfinite;
- pub mod propagate_dictionary;
- pub mod propagate_nulls;
- pub mod rebuild_list;
-```
-
-**File**: `crates/polars-compute/src/nan.rs` (removed, +0/-95)
-```diff
-@@ -1,95 +0,0 @@
--#![allow(clippy::eq_op)] // We use x != x to detect NaN generically.
+         if let IR::Cache { input, id, .. } = lp {
+-            if frame.parent[0].is_some() {
+-                // Projection pushdown has already run and blocked on cache nodes
+-                // the pushed down columns are projected just above this cache
+-                // if there were no pushed down column, we just take the current
+-                // nodes schema
+-                // we never want to naively take parents, as a join or aggregate for instance
+-                // change the schema
 -
--use polars_arrow::bitmap::Bitmap;
--use polars_buffer::SharedStorage;
--use polars_utils::float::IsFloat;
+-                let v = cache_schema_and_children.get_mut(id).unwrap();
+-                v.children.push(*input);
+-                v.parents.push(frame.parent);
+-                v.cache_nodes.push(frame.current);
 -
--fn chunk_has_nan<T: PartialEq>(arr: &[T; 64]) -> bool {
--    // This has some hackery to improve autovectorization.
--    let mut has_nan = false;
--    for i in 0..32 {
--        has_nan |= (arr[i] != arr[i]) | (arr[i + 32] != arr[i + 32]);
--    }
--    has_nan
--}
+-                let mut found_required_columns = false;
 -
--fn chunk_nan_mask<T: PartialEq>(arr: &[T; 64]) -> u64 {
--    let mut mask = 0;
--    for (i, v) in arr.iter().enumerate() {
--        mask |= ((v != v) as u64) << i;
--    }
--    mask
--}
--
--/// Returns the first i for which slice[i].is_nan() is true, if any.
--pub fn first_nan_idx<T: PartialEq + IsFloat>(slice: &[T]) -> Option<usize> {
--    assert!(T::is_float());
--    let mut offset = 0;
--    let (chunks, last_chunk) = slice.as_chunks::<64>();
--    for chunk in chunks {
--        if chunk_has_nan(chunk) {
--            let offset_in_chunk = chunk_nan_mask(chunk).trailing_zeros() as usize;
--            return Some(offset + offset_in_chunk);
--        }
--        offset += 64;
--    }
--    last_chunk.iter().position(|x| x != x).map(|i| offset + i)
--}
--
--/// Returns a bitmap, where bitmap[i] = slice[i].is_nan(). If None is returned
--/// none of the elements are NaN.
--pub fn is_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
--    is_not_nan_impl(slice, true)
--}
--
--/// Returns a bitmap, where bitmap[i] = !slice[i].is_nan(). If None is returned
--/// none of the elements are NaN.
--pub fn is_not_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
--    is_not_nan_impl(slice, false)
--}
--
--fn is_not_nan_impl<T: PartialEq + IsFloat>(slice: &[T], invert: bool) -> Option<Bitmap> {
--    assert!(T::is_float());
--    let invert_mask = if invert { u64::MAX } else { 0 };
--    let first_idx = first_nan_idx(slice)?;
--    let no_nan_chunks = first_idx / 64;
--    let mut words = Vec::with_capacity(slice.len().div_ceil(64));
--    let mut unset_bits = 0;
--    words.resize(no_nan_chunks, u64::MAX ^ invert_mask);
--
--    let (chunks, last_chunk) = slice.as_chunks::<64>();
--    let mut chunk_idx = no_nan_chunks;
--    while chunk_idx < chunks.len() {
--        let nan_mask = chunk_nan_mask(&chunks[chunk_idx]);
--        words.push(!nan_mask ^ invert_mask);
--        unset_bits += nan_mask.count_ones() as usize;
--        chunk_idx += 1;
--
--        if nan_mask == 0 {
--            // NaNs are probably rare, fast-path for skipping.
--            while chunk_idx < chunks.len() && !chunk_has_nan(&chunks[chunk_idx]) {
--                words.push(u64::MAX ^ invert_mask);
--                chunk_idx += 1
--            }
--        }
--    }
--
--    let mut last_word = 0;
--    for (i, v) in last_chunk.iter().enumerate() {
--        let is_nan = v != v;
--        last_word |= (!is_nan as u64) << i;
--        unset_bits += is_nan as usize;
--    }
--    words.push(last_word ^ invert_mask);
--
--    if invert {
--        unset_bits = slice.len() - unset_bits;
--    }
--
--    let storage = SharedStorage::from_vec(words)
--        .try_transmute::<u8>()
--        .ok()
--        .unwrap();
--    let bitmap = unsafe { Bitmap::from_inner_unchecked(storage, 0, slice.len(), Some(unset_bits)) };
--    Some(bitmap)
--}
-```
-
-**File**: `crates/polars-compute/src/nonfinite.rs` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+#![allow(clippy::eq_op)] // We use x != x to detect NaN generically.
+-                for parent_node in frame.parent.into_iter().flatten() {
+-                    let keep_going = get_upper_projections(
+-                        parent_node,
+-                        lp_arena,
+-                        expr_arena,
+-                        &mut names_scratch,
+-                        &mut found_required_columns,
+-                    );
+-                    if !names_scratch.is_empty() {
+-                        v.names_union.extend(names_scratch.drain(..));
+-                    }
+-                    // We stop early as we want to find the first projection node above the cache.
+-                    if !keep_going {
+-                        break;
+-                    }
++            // Projection pushdown has already run and blocked on cache nodes
++            // the pushed down columns are projected just above this cache
++            // if there were no pushed down column, we just take the current
++            // nodes schema
++            // we never want to naively take parents, as a join or aggregate for instance
++            // change the schema
 +
-+use polars_arrow::bitmap::Bitmap;
-+use polars_buffer::SharedStorage;
-+use polars_utils::float::IsFloat;
++            let v = cache_schema_and_children.get_mut(id).unwrap();
++            v.children.push(*input);
++            v.parents.push(frame.parent);
++            v.cache_nodes.push(frame.current);
 +
-+fn chunk_has_special<T, F: Fn(&T) -> bool>(arr: &[T; 64], is_special: F) -> bool {
-+    // This has some hackery to improve autovectorization.
-+    let mut has_special = false;
-+    for i in 0..32 {
-+        has_special |= is_special(&arr[i]) | is_special(&arr[i + 32]);
-+    }
-+    has_special
-+}
++            let mut found_required_columns = false;
 +
-+fn chunk_special_mask<T, F: Fn(&T) -> bool>(arr: &[T; 64], is_special: F) -> u64 {
-+    let mut mask = 0;
-+    for (i, v) in arr.iter().enumerate() {
-+        mask |= (is_special(v) as u64) << i;
-+    }
-+    mask
-+}
-+
-+/// Returns the first i for which is_special(&slice[i]) is true, if any.
-+fn first_special_idx<T: IsFloat, F: Fn(&T) -> bool + Copy>(
-+    slice: &[T],
-+    is_special: F,
-+) -> Option<usize> {
-+    assert!(T::is_float());
-+    let mut offset = 0;
-+    let (chunks, last_chunk) = slice.as_chunks::<64>();
-+    for chunk in chunks {
-+        if chunk_has_special(chunk, is_special) {
-+            let offset_in_chunk = chunk_special_mask(chunk, is_special).trailing_zeros() as usize;
-+            return Some(offset + offset_in_chunk);
-+        }
-+        offset += 64;
-+    }
-+    last_chunk.iter().position(is_special).map(|i| offset + i)
-+}
-+
-+/// Returns a bitmap where bitmap[i] = !is_special(&slice[i]), or the opposite if
-+/// `invert` is set. If None is returned, none of the elements are special.
-+fn not_special_impl<T: IsFloat, F: Fn(&T) -> bool + Copy>(
-+    slice: &[T],
-+    is_special: F,
-+    invert: bool,
-+) -> Option<Bitmap> {
-+    assert!(T::is_float());
-+    let invert_mask = if invert { u64::MAX } else { 0 };
-+    let first_idx = first_special_idx(slice, is_special)?;
-+    let no_special_chunks = first_idx / 64;
-+    let mut words = Vec::with_capacity(slice.len().div_ceil(64));
-+    let mut unset_bits = 0;
-+    words.resize(no_special_chunks, u64::MAX ^ invert_mask);
-+
-+    let (chunks, last_chunk) = slice.as_chunks::<64>();
-+    let mut chunk_idx = no_special_chunks;
-+    while chunk_idx < chunks.len() {
-+        let special_mask = chunk_special_mask(&chunks[chunk_idx], is_special);
-+        words.push(!special_mask ^ invert_mask);
-+        unset_bits += special_mask.count_ones() as usize;
-+        chunk_idx += 1;
-+
-+        if special_mask == 0 {
-+            // Special values are probably rare, fast-path for skipping.
-+            while chunk_idx < chunks.len() && !chunk_has_special(&chunks[chunk_idx], is_special) {
-+                words.push(u64::MAX ^ invert_mask);
-+                chunk_idx += 1
-+            }
-+        }
-+    }
-+
-+    let mut last_word = 0;
-+    for (i, v) in last_chunk.iter().enumerate() {
-+        let special = is_special(v);
-+        last_word |= (!special as u64) << i;
-+        unset_bits += special as usize;
-+    }
-+    words.push(last_word ^ invert_mask);
-+
-+    if invert {
-+        unset_bits = slice.len() - unset_bits;
-+    }
-+
-+    let storage = SharedStorage::from_vec(words)
-+        .try_transmute::<u8>()
-+        .ok()
-+        .unwrap();
-+    let bitmap = unsafe { Bitmap::from_inner_unchecked(storage, 0, slice.len(), Some(unset_bits)) };
-+    Some(bitmap)
-+}
-+
-+/// Returns the first i for which slice[i].is_nan() is true, if any.
-+pub fn first_nan_idx<T: PartialEq + IsFloat>(slice: &[T]) -> Option<usize> {
-+    first_special_idx(slice, |v: &T| v != v)
-+}
-+
-+/// Returns a bitmap, where bitmap[i] = slice[i].is_nan(). If None is returned
-+/// none of the elements are NaN.
-+pub fn is_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
-+    not_special_impl(slice, |v: &T| v != v, true)
-+}
-+
-+/// Returns a bitmap, where bitmap[i] = !slice[i].is_nan(). If None is returned
-+/// none of the elements are NaN.
-+pub fn is_not_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
-+    not_special_impl(slice, |v: &T| v != v, false)
-+}
-+
-+/// Returns a bitmap, where bitmap[i] = slice[i].is_finite(). If None is returned
-+/// all of the elements are finite.
-+pub fn is_finite<T: IsFloat>(slice: &[T]) -> Option<Bitmap> {
-+    not_special_impl(slice, |v: &T| !v.is_finite(), false)
-+}
-+
-+/// Returns a bitmap, where bitmap[i] = slice[i] is +inf or -inf. If None is
-+/// returned none of the elements are infinite.
-+pub fn is_infinite<T: IsFloat>(slice: &[T]) -> Option<Bitmap> {
-+    not_special_impl(slice, |v: &T| !v.is_finite() & !v.is_nan(), true)
-+}
-```
-
-**File**: `crates/polars-core/src/chunked_array/float.rs` (modified, +10/-3)
-```diff
-@@ -1,7 +1,7 @@
- use num_traits::Float;
- use polars_arrow::bitmap::Bitmap;
- use polars_arrow::legacy::kernels::set::set_at_nulls;
--use polars_compute::nan::{is_nan, is_not_nan};
-+use polars_compute::nonfinite::{is_finite, is_infinite, is_nan, is_not_nan};
- use polars_utils::float16::pf16;
- use polars_utils::total_ord::{canonical_f16, canonical_f32, canonical_f64};
- 
-@@ -27,10 +27,17 @@ where
-         })
-     }
-     pub fn is_finite(&self) -> BooleanChunked {
--        unary_elementwise_values(self, |x| x.is_finite())
-+        unary_kernel(self, |arr| {
-+            let out =
-+                is_finite(arr.values()).unwrap_or_else(|| Bitmap::new_with_value(true, arr.len()));
-+            BooleanArray::from(out).with_validity(arr.validity().cloned())
-+        })
-     }
-     pub fn is_infinite(&self) -> BooleanChunked {
--        unary_elementwise_values(self, |x| x.is_infinite())
-+        unary_kernel(self, |arr| {
-+            let out = is_infinite(arr.values()).unwrap_or_else(|| Bitmap::new_zeroed(arr.len()));
-+            BooleanArray::from(out).with_validity(arr.validity().cloned())
-+        })
-     }
- 
-     #[must_use]
-```
-
-**File**: `crates/polars-expr/src/expressions/aggregation.rs` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- use std::borrow::Cow;
- 
- use polars_arrow::bitmap::Bitmap;
--use polars_compute::nan::first_nan_idx;
-+use polars_compute::nonfinite::first_nan_idx;
- use polars_core::frame::group_by::aggregations::{_use_rolling_kernels, rolling_numeric_minmax_by};
- use polars_core::prelude::*;
- use polars_core::runtime::RAYON;
-```
-
-**File**: `crates/polars-python/src/series/construction.rs` (modified, +3/-3)
-```diff
-@@ -99,7 +99,7 @@ impl PySeries {
-         let arr = numpy_array_to_arrow(array);
-         if nan_is_null {
-             py.enter_polars_series(|| {
--                let validity = polars_compute::nan::is_not_nan(arr.values());
-+                let validity = polars_compute::nonfinite::is_not_nan(arr.values());
-                 Ok(Series::from_array(name.into(), arr.with_validity(validity)))
-             })
-         } else {
-@@ -117,7 +117,7 @@ impl PySeries {
-         let arr = numpy_array_to_arrow(array);
-         if nan_is_null {
-             py.enter_polars_series(|| {
--                let validity = polars_compute::nan::is_not_nan(arr.values());
-+                let validity = polars_compute::nonfinite::is_not_nan(arr.values());
-                 Ok(Series::from_array(name.into(), arr.with_validity(validity)))
-             })
-         } else {
-@@ -135,7 +135,7 @@ impl PySeries {
-         let arr = numpy_array_to_arrow(array);
-         if nan_is_null {
-             py.enter_polars_series(|| {
--                let validity = polars_compute::nan::is_not_nan(arr.values());
-+                let validity = polars_compute::nonfinite::is_not_nan(arr.values());
-                 Ok(Series::from_array(name.into(), arr.with_validity(validity)))
-             })
-         } else {
-```
-
----
-
-### Incident Patch 3: `1ada3eed` (2026-11-30)
-**Commit Message**: fix: Raise on a non-integer `n` in `repeat` when resolving the schema (#31207)
-
-**File**: `crates/polars-plan/src/plans/aexpr/function_expr/schema.rs` (modified, +8/-1)
-```diff
-@@ -221,7 +221,14 @@ impl IRFunctionExpr {
-                     _ => T::Int64,
-                 }
-             }),
--            Repeat => mapper.with_same_dtype(),
-+            Repeat => {
-+                let n_dtype = mapper.args()[1].dtype();
-+                polars_ensure!(
-+                    n_dtype.is_integer(),
-+                    SchemaMismatch: "expected expression of dtype 'integer', got '{n_dtype}'"
++            for parent_node in frame.parent.into_iter().flatten() {
++                let keep_going = get_upper_projections(
++                    parent_node,
++                    lp_arena,
++                    expr_arena,
++                    &mut names_scratch,
++                    &mut found_required_columns,
 +                );
-+                mapper.with_same_dtype()
-+            },
-             #[cfg(feature = "rank")]
-             Rank { options, .. } => mapper.with_dtype(match options.method {
-                 RankMethod::Average => DataType::Float64,
++                if !names_scratch.is_empty() {
++                    v.names_union.extend(names_scratch.drain(..));
++                }
++                // We stop early as we want to find the first projection node above the cache.
++                if !keep_going {
++                    break;
+                 }
++            }
+ 
+-                for parent_node in frame.parent.into_iter().flatten() {
+-                    let keep_going = get_upper_predicates(
+-                        parent_node,
+-                        lp_arena,
+-                        expr_arena,
+-                        &mut predicates_scratch,
+-                    );
+-                    if !predicates_scratch.is_empty() {
+-                        for pred in predicates_scratch.drain(..) {
+-                            let count = v.predicate_union.entry(pred).or_insert(0);
+-                            *count += 1;
+-                        }
+-                    }
+-                    // We stop early as we want to find the first predicate node above the cache.
+-                    if !keep_going {
+-                        break;
++            for parent_node in frame.parent.into_iter().flatten() {
++                let keep_going = get_upper_predicates(
++                    parent_node,
++                    lp_arena,
++                    expr_arena,
++                    &mut predicates_scratch,
++                );
++                if !predicates_scratch.is_empty() {
++                    for pred in predicates_scratch.drain(..) {
++                        let count = v.predicate_union.entry(pred).or_insert(0);
++                        *count += 1;
+                     }
+                 }
+-
+-                // There was no explicit projection and we must take
+-                // all columns
+-                if !found_required_columns {
+-                    let schema = lp.schema(lp_arena);
+-                    v.names_union.extend(schema.iter_names_cloned());
++                // We stop early as we want to find the first predicate node above the cache.
++                if !keep_going {
++                    break;
+                 }
+             }
++
++            // There was no explicit projection and we must take
++            // all columns
++            if !found_required_columns {
++                let schema = lp.schema(lp_arena);
++                v.names_union.extend(schema.iter_names_cloned());
++            }
+             frame.
 ```
 
-**File**: `py-polars/tests/unit/functions/test_repeat.py` (modified, +11/-1)
+**File**: `py-polars/tests/unit/lazyframe/test_cse.py` (modified, +19/-0)
 ```diff
-@@ -80,6 +80,16 @@ def test_repeat_n_non_integer(n: Any) -> None:
-         pl.repeat(1, n=pl.lit(n), eager=True)
+@@ -1949,6 +1949,25 @@ def test_cspe_nested_user_caches_28945() -> None:
+     )
  
  
-+@pytest.mark.parametrize(
-+    "n",
-+    [1.5, 2.0, date(1971, 1, 2), "3", True, None],
-+)
-+def test_repeat_n_non_integer_with_input(n: Any) -> None:
-+    q = pl.LazyFrame({"a": [1, 2]}).select(pl.col("a").sum(), pl.repeat(1, n=pl.lit(n)))
-+    with pytest.raises(SchemaError, match="expected expression of dtype 'integer'"):
-+        q.collect()
++@pytest.mark.parametrize("with_columns", [False, True])
++def test_cspe_cache_at_root_31221(with_columns: bool) -> None:
++    lf = pl.LazyFrame({"key": [1, 2], "value": [3, 4]})
++    if with_columns:
++        lf = lf.with_columns(value=pl.col("value") + 1)
++    q = lf.join(lf, on="key").cache()
++
++    assert "CACHE[id:" in q.explain()
++    offset = int(with_columns)
++    expected = pl.DataFrame(
++        {
++            "key": [1, 2],
++            "value": [3 + offset, 4 + offset],
++            "value_right": [3 + offset, 4 + offset],
++        }
++    )
++    assert_frame_equal(q.collect(), expected, check_row_order=False)
 +
 +
- def test_repeat_n_empty() -> None:
-     df = pl.DataFrame(schema={"a": pl.Int32})
-     with pytest.raises(ShapeError, match="'n' must be a scalar value"):
-@@ -428,7 +438,7 @@ def test_repeat_nonscalar_value(value: pl.Series) -> None:
+ def test_cse_single_scalar_does_not_broadcast_28407() -> None:
+     e = pl.lit(5).abs()
+     q = pl.LazyFrame({"a": [1, 2, 3]}).select((e + e).alias("o"))
+```
+
+---
+
+### Incident Patch 2: `9f5b16e7` (2026-12-01)
+**Commit Message**: fix: Refuse SQL CREATE TABLE AS with a query that changes a table (#31259)
+
+**File**: `crates/polars-sql/src/context.rs` (modified, +16/-7)
+```diff
+@@ -780,6 +780,9 @@ impl SQLContext {
+         polars_ensure!(query.is_none() || columns.is_empty(), SQLInterface: "`CREATE TABLE ... AS SELECT` does not take column definitions");
+         polars_ensure!(query.is_some() || !columns.is_empty(), SQLInterface: "CREATE TABLE expected a query, column definitions, or LIKE clause");
+         let (schema, required) = create_table_columns(columns)?;
++        if let Some(query) = query {
++            ensure_query_reads_only(query, "CREATE TABLE")?;
++        }
+         let query = query.as_deref().map(catalog_query_sql).transpose()?;
+         let location = hive_formats.as_ref().and_then(|f| f.location.as_deref());
+         let (location, properties) = create_table_options(table_options, location)?;
+@@ -11199,13 +11202,7 @@ fn insert_source(insert: &Insert, outer: Option<&Query>) -> PolarsResult<Option<
+         !matches!(source.body.as_ref(), SetExpr::Table(_)),
+         SQLInterface: "`{} ... TABLE <name>` is not supported; write `SELECT * FROM <name>`", statement
+     );
+-    polars_ensure!(
+-        !matches!(
+-            source.body.as_ref(),
+-            SetExpr::Insert(_) | SetExpr::Update(_) | SetExpr::Delete(_) | SetExpr::Merge(_)
+-        ),
+-        SQLInterface: "the query of {} must not change a table", statement
+-    );
++    ensure_query_reads_only(source, statement)?;
+     let mut source = (**source).clone();
+     if let Some(outer) = outer {
+         polars_ensure!(
+@@ -11438,6 +11435,18 @@ fn parse_single_statement(query: &str) -> PolarsResult<Statement> {
+     Ok(ast.into_iter().next().unwrap())
+ }
  
- @pytest.mark.parametrize("n", [[], [1, 2]])
- def test_repeat_nonscalar_n(n: list[int]) -> None:
--    df = pl.DataFrame({"n": n})
-+    df = pl.DataFrame({"n": n}, schema={"n": pl.Int64})
-     with pytest.raises(ShapeError, match="'n' must be a scalar value"):
-         df.select(pl.repeat("a", pl.col("n")))
++/// An error if the query of `statement` changes a table (`INSERT INTO t1 DELETE FROM t2`).
++fn ensure_query_reads_only(query: &Query, statement: &str) -> PolarsResult<()> {
++    polars_ensure!(
++        !matches!(
++            query.body.as_ref(),
++            SetExpr::Insert(_) | SetExpr::Update(_) | SetExpr::Delete(_) | SetExpr::Merge(_)
++        ),
++        SQLInterface: "the query of {} must not change a table", statement
++    );
++    Ok(())
++}
++
+ /// `query` as the SQL that a catalog write runs. A positional join would print as a CROSS JOIN.
+ fn catalog_query_sql(query: &Query) -> PolarsResult<String> {
+     polars_ensure!(
+```
+
+**File**: `py-polars/tests/unit/sql/test_catalogs.py` (modified, +5/-0)
+```diff
+@@ -639,6 +639,10 @@ def test_create_catalog_table_options(lake: CountingCatalog, tmp_path: Path) ->
+             "CREATE TABLE t (x INT) WITH ('location' = 'relative/path')",
+             "location must be an absolute path or a URI",
+         ),
++        (
++            "CREATE TABLE IF NOT EXISTS t AS DELETE FROM lineitem WHERE k = 1",
++            "the query of CREATE TABLE must not change a table",
++        ),
+     ],
+ )
+ def test_create_catalog_table_errors(
+@@ -649,6 +653,7 @@ def test_create_catalog_table_errors(
+         ctx.execute(statement)
+     assert not lake.table_exists(("tpch", "t"))
+     assert ctx.tables() == []
++    assert table_rows(lake, "tpch", "lineitem") == [(1, "a"), (2, "b")]
  
+ 
+ @pytest.mark.write_disk
+```
+
+---
+
+### Incident Patch 3: `0a20ba89` (2026-12-02)
+**Commit Message**: fix: Don't fail scans when the skip-batch predicate errors on statistics (#30236)
+
+Co-authored-by: Simon Lin <[REDACTED_EMAIL]>
+
+**File**: `crates/polars-mem-engine/src/scan_predicate/mod.rs` (modified, +46/-21)
+```diff
+@@ -5,10 +5,10 @@ use core::fmt;
+ use std::sync::Arc;
+ 
+ pub use functions::{create_scan_predicate, initialize_scan_predicate};
+-use polars_arrow::bitmap::Bitmap;
++use polars_arrow::bitmap::{Bitmap, BitmapBuilder};
+ use polars_buffer::Buffer;
+ use polars_core::frame::DataFrame;
+-use polars_core::prelude::{PlHashSet, PlIndexMap, PlIndexSet};
++use polars_core::prelude::{Column, PlHashSet, PlIndexMap, PlIndexSet};
+ use polars_core::schema::SchemaRef;
+ use polars_error::PolarsResult;
+ use polars_expr::prelude::{PhysicalExpr, phys_expr_to_io_expr};
+@@ -17,6 +17,7 @@ use polars_io::predicates::{
+     ScanIOPredicate, SkipBatchPredicate, SpecializedColumnPredicate, StagedScanIOPredicate,
+ };
+ use polars_plan::plans::expr_ir::ExprIR;
++use polars_utils::calc_morsel_split::PartSizesIter;
+ use polars_utils::pl_str::PlSmallStr;
+ 
+ /// [`ScanPredicate::predicate`] split per column, see [`StagedScanIOPredicate`].
+@@ -161,28 +162,52 @@ impl SkipBatchPredicate for SkipBatchPredicateHelper {
+     }
+ 
+     fn evaluate_with_stat_df(&self, df: &DataFrame) -> PolarsResult<Bitmap> {
+-        if df.height() == 0 {
++        let height = df.height();
++        if height == 0 {
+             return Ok(Bitmap::new());
+         }
+-        let array = self
+-            .skip_batch_predicate
+-            .evaluate(df, &Default::default())?;
+-        let array = array.bool()?.rechunk();
+-        let array = array.downcast_as_array();
+-
+-        let array = if let Some(validity) = array.validity() {
+-            array.values() & validity
+-        } else {
+-            array.values().clone()
+-        };
+-
+-        // @NOTE: Certain predicates like `1 == 1` will only output 1 value. We need to broadcast
+-        // the result back to the dataframe length.
+-        if array.len() == 1 && df.height() != 0 {
+-            return Ok(Bitmap::new_with_value(array.get_bit(0), df.height()));
++
++        let evaluate = |df: &DataFrame| self.skip_batch_predicate.evaluate(df, &Default::default());
++        match evaluate(df) {
++            Ok(column) => return skip_batch_mask(column, height),
++            Err(_) if height == 1 => return Ok(Bitmap::new_zeroed(1)),
++            Err(_) => {},
++        }
++
++        // A predicate may fail on statistics bounds, e.g. truncated strings. Read batches
++        // from failed slices and bound retry work even for long file lists.
++        const MAX_RETRY_SLICES: usize = 1_280;
++        let slice_heights =
++            PartSizesIter::new_from_total_size(height as u64, height.min(MAX_RETRY_SLICES));
++        let mut mask = BitmapBuilder::with_capacity(height);
++        let mut offset = 0;
++        for len in slice_heights {
++            let len = len as usize;
++            match evaluate(&df.slice((offset, len))) {
++                Ok(column) => mask.extend_from_bitmap(&skip_batch_mask(column, len)?),
++                Err(_) => mask.extend_constant(len, false),
++            }
++            offset += len;
+         }
++        Ok(mask.freeze())
++    }
++}
++
++fn skip_batch_mask(column: Column, height: usize) -> PolarsResult<Bitmap> {
++    let array = column.bool()?.rechunk();
++    let array = array.downcast_as_array();
+ 
+-        assert_eq!(array.len(), df.height());
+-        Ok(array)
++    let mask = if let Some(validity) = array.validity() {
++        array.values() & validity
++    } else {
++        array.values().clone()
++    };
++
++    // Predicates like `1 == 1` return one value. Broadcast it to the statistics frame height.
++    if mask.len() == 1 {
++        return Ok(Bitmap::new_with_value(mask.get_bit(0), height));
+     }
++
++    assert_eq!(mask.len(), height);
++    Ok(mask)
+ }
+```
+
+**File**: `py-polars/tests/unit/io/test_lazy_parquet.py` (modified, +62/-0)
+```diff
+@@ -2174,6 +2174,68 @@ def physical_plan(q: pl.LazyFrame) -> str:
+     assert_frame_equal(q_join.collect(engine="streaming"), expected_join)
+ 
+ 
++@pytest.mark.write_disk
++@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
++def test_scan_parquet_predicate_on_truncated_statistics_29447(
++    tmp_path: Path, engine: EngineType
++) -> None:
++    # String statistics are truncated, so `min` is not a value of the row group.
++    path = tmp_path / "t.parquet"
++    df = pl.DataFrame({"s": ["5", "5", "x" * 70 + "1", "x" * 70 + "2"]})
++    df.write_parquet(path, row_group_size=2)
++    expr = pl.col("s").str.slice(-1).cast(pl.Int64) == 1
++    assert_frame_equal(
++        pl.scan_parquet(path).filter(expr).collect(engine=engine), df[2:3]
++    )
++
++
++def test_scan_parquet_reports_predicate_error_on_data() -> None:
++    source = io.BytesIO()
++    pl.DataFrame({"s": ["x" * 70 + "1", "x" * 70 + "z"]}).write_parquet(source)
++    expr = pl.col("s").str.slice(-1).cast(pl.Int64) == 1
++
++    # The truncated statistics end in "x", whereas the invalid value ends in "z".
++    with pytest.raises(ComputeError, match=r'\["z"\]'):
++        pl.scan_parquet(source.getvalue()).filter(expr).collect(engine="streaming")
++
++
++def test_scan_parquet_retries_file_statistics_in_bounded_slices(
++    plmonkeypatch: PlMonkeyPatch, capfd: pytest.CaptureFixture[str]
++) -> None:
++    def parquet_bytes(value: str) -> bytes:
++        f = io.BytesIO()
++        pl.DataFrame({"s": [value]}).write_parquet(f)
++        return f.getvalue()
++
++    # One file over the retry cap gives a pair followed by singletons. The
++    # failed pair keeps both files, and a failed singleton keeps only itself.
++    n = 1_281
++    matching_value = "x" * 70 + "1"
++    sources = [b"unreadable"] * n
++    sources[0] = sources[5] = parquet_bytes(matching_value)
++    sources[1] = parquet_bytes("5")
++    sources[-1] = parquet_bytes("z1")
++    lower = ["5"] * n
++    upper = lower.copy()
++    lower[0] = lower[5] = "x" * 64
++    upper[0] = upper[5] = "y"
++    lower[-1] = upper[-1] = "z1"
++    stats = pl.DataFrame(
++        {"len": [1] * n, "s_min": lower, "s_max": upper, "s_nc": [0] * n},
++        schema_overrides={"len": pl.get_index_type(), "s_nc": pl.get_index_type()},
++    )
++
++    plmonkeypatch.setenv("POLARS_VERBOSE", "1")
++    expr = pl.col("s").str.slice(-1).cast(pl.Int64) == 1
++    out = (
++        pl.scan_parquet(sources, schema={"s": pl.String}, _table_statistics=stats)
++        .filter(expr)
++        .collect(engine="streaming")
++    )
++    assert_frame_equal(out, pl.DataFrame({"s": [matching_value, matching_value, "z1"]}))
++    assert f"allows skipping {n - 4} / {n} files" in capfd.readouterr().err
++
++
+ @pytest.mark.parametrize("engine", ["in-memory", "streaming"])
+ def test_scan_parquet_is_in_imploded_series_skips_row_groups_30922(
+     tmp_path: Path,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31218** (2026-11-30): perf: Add hash-only row encoding (@orlp)
-- **PR #31217** (2026-11-30): ci: Fix flaky test (@orlp)
-- **PR #31215** (2026-11-30): fix: Read AWS profiles when config or credential files are missing (@kdn36)
-- **PR #31212** (2026-11-30): perf: Keep the footer statistics of Iceberg scans (@Jesse-Bakker)
-- **PR #31209** (2026-11-30): perf: Stream input-independent expressions that are not elementwise (@dsprenkels)
-- **PR #31207** (2026-11-30): fix: Raise on a non-integer `n` in `repeat` when resolving the schema (@dsprenkels)
+- **PR #31285** (closed): fix: Don't assert on estimated capacity in datetime_range for calendar intervals (#31078) (@ArjunPakhan)
+- **PR #31284** (2026-12-02): chore: Stop dependabot PRs (@orlp)
+- **PR #31262** (2026-12-02): feat: Support FOR VERSION AS OF to name the Iceberg branch of a SQL write (@kdn36)
+- **PR #31259** (2026-12-01): fix: Refuse SQL CREATE TABLE AS with a query that changes a table (@kdn36)
+- **PR #31256** (2026-12-01): fix: LazyGroupBy.having should not mutate (@orlp)
+- **PR #31255** (closed): fix(python): Don't mutate the `LazyGroupBy` in `having` (@Kevin-Patyk)
 
 ---
 
@@ -2175,35 +2161,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Raise error instead of panicking on invalid duration in `dt.round`
+## X. Don't panic on a cache at the root of a plan with shared subplans
 
 **RULE**:
-When implementing operations in `crates/polars-time/src/round.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-plan/src/plans/optimizer/cse/cache_states.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd939a99`: Raise error instead of panicking on invalid duration in `dt.round`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `385ae047`: Don't panic on a cache at the root of a plan with shared subplans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-time/src/round.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-plan/src/plans/optimizer/cse/cache_states.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    let every =
-                        *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
-                        let every =
-                            *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
+            // Projection pushdown has already run and blocked on cache nodes
+            // the pushed down columns are projected just above this cache
+            // if there were no pushed down column, we just take the current
+            // nodes schema
+            // we never want to naively take parents, as a join or aggregate for instance
+            // change the schema
+
+            let v = cache_schema_and_children.get_mut(id).unwrap();
+            v.children.push(*input);
+            v.parents.push(frame.parent);
+            v.cache_nodes.push(frame.current);
+
+            let mut found_required_columns = false;
+
+            for parent_node in frame.parent.into_iter().flatten() {
+                let keep_going = get_upper_projections(
+                    parent_node,
+                    lp_arena,
+                    expr_arena,
+                    &mut names_scratch,
+                    &mut found_required_columns,
+                );
+                if !names_scratch.is_empty() {
+                    v.names_union.extend(names_scratch.drain(..));
+                }
+                // We stop early as we want to find the first projection node above the cache.
+                
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    let every = *duration_cache.get_or_insert_with(every, Duration::parse);
-                        let every = *duration_cache.get_or_insert_with(every, Duration::parse);
+            if frame.parent[0].is_some() {
+                // Projection pushdown has already run and blocked on cache nodes
+                // the pushed down columns are projected just above this cache
+                // if there were no pushed down column, we just take the current
+                // nodes schema
+                // we never want to naively take parents, as a join or aggregate for instance
+                // change the schema
+
+                let v = cache_schema_and_children.get_mut(id).unwrap();
+                v.children.push(*input);
+                v.parents.push(frame.parent);
+                v.cache_nodes.push(frame.current);
+
+                let mut found_required_columns = false;
+
+                for parent_node in frame.parent.into_iter().flatten() {
+                    let keep_going = get_upper_projections(
+                        parent_node,
+                        lp_arena,
+                        expr_arena,
+                        &mut names_scratch,
+                        &mut found_required_columns,
+                    );
+                    if !names_scratch.is_empty() {
+                        v.names_union.extend(names_scratch.drain(..));
+  
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd939a99` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `385ae047` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

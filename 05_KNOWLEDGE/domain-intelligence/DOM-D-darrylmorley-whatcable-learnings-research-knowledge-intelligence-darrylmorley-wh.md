@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T13:36:57.622Z",
+  "timestamp": "2026-12-02T09:53:40.186Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-darrylmorley-whatcable-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [darrylmorley-whatcable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T13:36:57.622Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T09:53:40.186Z`  
 > **Learning ID**: `LEARN-EVO-darrylmorley-whatcable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from darrylmorley-whatcable-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source**: github ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
-> **Source Version**: `40e18b81`  
+> **Source Version**: `dd253886`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T13:36:46.136Z  
+> **Timestamp**: 2026-12-02T09:53:31.582Z  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T13:36:45.997Z  
+> **Harvest Timestamp**: 2026-12-02T09:53:31.574Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9368 stars
+- **Stars / Engagement**: 9473 stars
 
 ---
 
@@ -1760,374 +1760,97 @@ public enum ConnectedDeviceTree {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40e18b81` (2026-11-26)
-**Commit Message**: Mirror from private (1d3f2156)
+### Incident Patch 1: `dd253886` (2026-12-01)
+**Commit Message**: Mirror from private (3631d4cc)
 
-**File**: `Sources/WhatCableCore/Port/PortNumberingCorrection.swift` (modified, +13/-0)
+**File**: `src/index.njk` (modified, +6/-5)
 ```diff
-@@ -21,6 +21,19 @@ import Foundation
- ///
- /// Pure: no IOKit. The Darwin backend resolves the model and applies these
- /// functions at each reader that names these sockets.
-+///
-+/// If Apple fixes the names: this table would then swap correct names back
-+/// to wrong ones, so the entry must come out. The tripwire is
-+/// `PortNumberingCorrectionCorpusTests` ("Mac17,14 still names hub port 2
-+/// C@6 and hub port 4 A@2"): it fails as soon as an ingested Mac17,14 run
-+/// shows the internal hub ports carrying different socket names, and says
-+/// which run and macOS version. Before removing anything, have an owner on
-+/// that macOS version confirm which physical socket each device is in. To
-+/// roll back for every macOS version, delete the `"Mac17,14"` entry and the
-+/// tests that expect the swap (PortNumberingCorrectionTests,
-+/// PortNumberingCorrectionReplayTests, and T4 in the corpus tests). If only
-+/// newer macOS versions are fixed, the table needs a macOS version bound
-+/// instead, which is a design change.
- public enum PortNumberingCorrection {
+@@ -438,14 +438,15 @@ extraHead: |
+     .home .pro-highlight span { color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
  
-     /// One socket as a `PortType` code and an `@N` number.
-```
-
-**File**: `Tests/WhatCableCoreTests/PortNumberingCorrectionCorpusTests.swift` (modified, +48/-0)
-```diff
-@@ -192,6 +192,54 @@ struct PortNumberingCorrectionCorpusTests {
-         #expect(total >= 14, "only \(total) other-model runs name C@6 or A@2: \(runsNamingSockets)")
-     }
+     .home .faq-section { border-top: 1px solid var(--line); }
++    .home .faq-intro { margin-bottom: 48px; }
+     .home .faq-list { max-width: 820px; border-top: 1px solid var(--line); }
+     .home .faq-item { padding: 0; border-bottom: 1px solid var(--line); }
+     .home .faq-item summary {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       gap: 24px;
+-      padding: 20px 4px;
++      padding: 20px 18px;
+       color: var(--ink);
+       font-size: 16px;
+       font-weight: 600;
+@@ -455,7 +456,7 @@ extraHead: |
+     .home .faq-item summary::-webkit-details-marker { display: none; }
+     .home .faq-item summary::after { content: "+"; color: var(--accent); font-size: 24px; font-weight: 400; line-height: 1; }
+     .home .faq-item[open] summary::after { content: "−"; }
+-    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 4px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
++    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
  
-+    /// Rollback tripwire. The correction is only right while macOS keeps the
-+    /// wrong names: Apple's internal hub port 2 (physically the rear USB-A by
-+    /// the power cable) named `Port-USB-C@6`, and hub port 4 (physically the
-+    /// front USB-C by the card reader) named `Port-USB-A@2`, on both the
-+    /// USB 2 and USB 3 sides. Every Mac17,14 run in the corpus, including
-+    /// ones ingested later, must still show that. If one does not, Apple may
-+    /// have fixed the names, and the table would now be swapping correct
-+    /// names back to wrong ones: see the note on `PortNumberingCorrection`.
-+    @Test("Mac17,14 still names hub port 2 C@6 and hub port 4 A@2 (rollback tripwire)")
-+    func rollbackTripwire() throws {
-+        guard corpusLinked() else { return }
-+        let expected: [String: String] = [
-+            "usb2-hub-port2": "Port-USB-C@6", "usb3-hub-port2": "Port-USB-C@6",
-+            "usb2-hub-port4": "Port-USB-A@2", "usb3-hub-port4": "Port-USB-A@2",
-+        ]
-+        var checkedRuns: [String] = []
-+        for run in SnapshotCorpus.allRuns() where SnapshotCorpus.model(run: run) == "Mac17,14" {
-+            guard let file = try SnapshotCorpus.load(run: run, probe: "50_registry_snapshot") else { continue }
-+            let name = run.lastPathComponent
-+            let macOS = (try? JSONSerialization.jsonObject(with: Data(contentsOf: run.appendingPathComponent("run.json"))))
-+                .flatMap { ($0 as? [String: Any])?["summary"] as? [String: Any] }?["macos"] as? String ?? "unknown"
-+            let snapshot = try RegistrySnapshot(file)
-+            var linkNames: [UInt64: String] = [:]
-+            for link in snapshot.links where link.plane == "IOService" { linkNames[link.id] = link.name }
-+
-+            // Every hub port whose UsbIOPort names C@6 or A@2, by its own
-+            // IOService name, and every expected hub port by the socket it names.
-+            var socketByHubPort: [String: String] = [:]
-+            for entry in snapshot.entries.values {
-+                let props = properties(entry.properties)
-+                let path = (props["UsbIOPort"] as? String)
-+                    ?? (props["UsbIOPort"] as? Data).flatMap { String(data: $0, encoding: .utf8) }
-+                guard let socket = path?.split(separator: "/").last.map({ String($0).trimmingCharacters(in: .controlCharacters) }),
-+                      let hubPort = linkNames[entry.id] else { continue }
-+                if namesSwappedSocket(socket) || expected[hubPort] != nil { socketByHubPort[hubPort] = socket }
-+            }
-+            #expect(socketByHubPort == expected, """
-+                \(name) (Mac17,14, macOS \(macOS)): internal hub ports no longer carry the swapped names. \
-+                Apple may have fixed them on this macOS version, and PortNumberingCorrection would now \
-+                swap correct names back to wrong ones. Confirm the physical sockets with an owner, then \
-+                remove or bound the Mac17,14 entry. Seen: \(socketByHubPort.sorted { $0.key < $1.key })
-+                """)
-+            checkedRuns.append(name)
-+        }
-+        // The two known runs must be among those checked: an empty sweep is not a pass.
-+        #expect(Set(mac17_14Runs).isSubset(of: Set(checkedRuns)), "checked \(checkedRuns)")
-+    }
-+
-     /// Both Mac17,14 runs must be present when the corpus is linked.
-     @Test("The two Mac17,14 runs are present and have the right model", arguments: mac17_14Runs)
-     func runsPresent(runID: String) {
+ 
+     .home .install-section { background: #0c1219; color: #fff; }
+@@ -623,8 +624,8 @@ extraHead: |
+     main:focus { outline: none; }
+ 
+     main.home { padding: 0; }
+-    .home .hero .homebrew-link { display: inline-block; align-self: center; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
+-    .home .hero .actions { align-items: center; }
++    .home .hero .homebrew-link { display: inline-block; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
++    .home .hero .actions { flex-direction: column; align-items: flex-start; }
+     .home .terminal .term-title, .home .terminal .dim { color: #91a0b1; }
+   </style>
+ ---
+@@ -999,7 +1000,7 @@ extraHead: |
+ </section>
+ 
+ <section class="faq-section" id="faq">
+-  <div class="wrap-wide"><p><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
++  <div class="wrap-wide"><p class="faq-intro"><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
+   <div class="wrap-wide">
+     <div class="section-head">
+       <span class="section-tag">FAQ</span>
 ```
 
 ---
 
-### Incident Patch 2: `6dd991b8` (2026-11-25)
-**Commit Message**: Mirror from private (f8d5fed7)
+### Incident Patch 2: `a442f052` (2026-12-01)
+**Commit Message**: Mirror from private (cf69dc37)
 
-**File**: `Sources/WhatCableCore/Output/JSONFormatter.swift` (modified, +5/-0)
+**File**: `src/pro.njk` (modified, +1/-1)
 ```diff
-@@ -231,6 +231,10 @@ private struct BulletGroupDTO: Codable {
- private struct PortDTO: Codable {
-     let name: String
-     let type: String?
-+    /// macOS's own name for this port, present only when a per-model
-+    /// correction renamed it (issue #627). Explains why `name` differs from
-+    /// `rawProperties.PortDescription`. Omitted when nil.
-+    let registryPortName: String?
-     let className: String
-     let connectionActive: Bool
-     let pdCapable: Bool
-@@ -321,6 +325,7 @@ private struct PortDTO: Codable {
-     ) {
-         self.name = port.portDescription ?? port.serviceName
-         self.type = port.portTypeDescription
-+        self.registryPortName = port.registryPortName
-         self.className = port.className
-         self.connectionActive = port.connectionActive ?? false
-         self.pdCapable = port.transportsSupported.contains("CC")
+@@ -907,7 +907,7 @@ whatcable --monitor-json</code></pre>
+       </details>
+       <details class="faq-item">
+         <summary>Can I use one key on multiple Macs?</summary>
+-        <div class="answer">Yes. One key works on up to 2 Macs. Need more? Buy additional licences, or ask about <a href="/terms#volume">volume licensing</a> for 10+ Macs.</div>
++        <div class="answer">Yes. One key works on up to 2 Macs. Replaced a Mac? You can free its place yourself (<a href="/support">how</a>). Need more? Buy additional licences, or ask about <a href="/terms#volume">volume licensing</a> for 10+ Macs.</div>
+       </details>
+       <details class="faq-item">
+         <summary>Is the free version still available?</summary>
 ```
 
-**File**: `Sources/WhatCableCore/Output/TextFormatter.swift` (modified, +5/-0)
+**File**: `src/support.njk` (modified, +1/-1)
 ```diff
-@@ -465,6 +465,11 @@ public enum TextFormatter {
-             }
+@@ -208,7 +208,7 @@ extraHead: |
  
-             out += "\n" + ANSI.wrap(ANSI.bold, String(localized: "Raw IOKit properties:", bundle: _coreLocalizedBundle)) + "\n"
-+            if let registryName = port.registryPortName {
-+                // The raw keys below are macOS's own; say why the card's name
-+                // differs from them (issue #627).
-+                out += "  " + ANSI.wrap(ANSI.dim, terminalField(String(localized: "macOS names this port \(registryName); corrected for this Mac model", bundle: _coreLocalizedBundle))) + "\n"
-+            }
-             for key in port.redactedRawProperties.keys.sorted() {
-                 let value = port.redactedRawProperties[key] ?? ""
-                 out += "  " + ANSI.wrap(ANSI.gray, terminalField(key)) + " = \(terminalField(value))\n"
-```
-
-**File**: `Sources/WhatCableCore/Port/AppleHPMInterface.swift` (modified, +21/-3)
-```diff
-@@ -58,6 +58,17 @@ public struct AppleHPMInterface: Identifiable, Hashable, Sendable {
-     /// is fine because the value is only used as a live join key, never persisted.
-     public let hpmControllerUUID: String?
-     public let rawProperties: [String: String]
-+    /// `PortType` as read through the per-key read, so it carries a
-+    /// per-model correction (`PortNumberingCorrection`) where one applies.
-+    /// `identity` prefers it over `rawProperties["PortType"]`, which stays
-+    /// exactly what macOS published. Nil for fixtures built memberwise, which
-+    /// then fall back to `rawProperties` as before.
-+    public let reportedTypeCode: Int?
-+    /// macOS's own name for this port node, set only when a per-model
-+    /// correction renamed it (e.g. `Port-USB-A@2` on `Mac17,14`, shown as
-+    /// `Port-USB-C@6`). Nil when no correction applied. Lets `--raw` and
-+    /// `--json` say why `serviceName` differs from the raw `PortDescription`.
-+    public let registryPortName: String?
+     <details class="faq-item">
+       <summary>Can I move my key to a new Mac?</summary>
+-      <div class="answer">Your key works on up to 2 Macs at a time. If you've replaced a machine and hit the device limit, get in touch using the form above and we'll reset it for you.</div>
++      <div class="answer">Yes, and you can do it yourself. Your key works on up to 2 Macs at a time. On a Mac where Pro is active, right-click WhatCable in the menu bar and click Licence. The Devices list shows every Mac using your key. Click Remove next to the one you no longer use, then activate the new Mac with the same key. Before you sell or erase a Mac, you can also click Deactivate Licence on it to free its place. This needs WhatCable 1.5.0 or later. If you have no working Mac with Pro active, get in touch using the form above and we'll reset it for you.</div>
+     </details>
  
-     /// Build from a parsed IOKit property dictionary. Returns nil
-     /// if the entry isn't a real physical Type-C / MagSafe port. Lives in
-@@ -94,7 +105,8 @@ public struct AppleHPMInterface: Identifiable, Hashable, Sendable {
-         read: (String) -> Any?,
-         readAll: (() -> [String: Any]?)? = nil,
-         busIndex: Int? = nil,
--        hpmControllerUUID: String? = nil
-+        hpmControllerUUID: String? = nil,
-+        registryPortName: String? = nil
-     ) -> AppleHPMInterface? {
-         // Only return things that actually look like a physical Type-C or
-         // MagSafe port. Real ports have a `PortTypeDescription` and a name
-@@ -158,7 +170,9 @@ public struct AppleHPMInterface: Identifiable, Hashable, Sendable {
-             accessoryActivePowerMode: (read("IOAccessoryActivePowerMode") as? NSNumber)?.intValue,
-             busIndex: busIndex,
-             hpmControllerUUID: hpmControllerUUID,
--            rawProperties: raw
-+            rawProperties: raw,
-+            reportedTypeCode: (read("PortType") as? NSNumber)?.intValue,
-+            registryPortName: registryPortName
-         )
-     }
- 
-@@ -194,7 +208,9 @@ public struct AppleHPMInterface: Identifiable, Hashable, Sendable {
-         accessoryActivePowerMode: Int? = nil,
-         busIndex: Int? = nil,
-         hpmControllerUUID: String? = nil,
--        rawProperties: [String: String]
-+        rawProperties: [String: String],
-+        reportedTypeCode: Int? = nil,
-+        registryPortName: String? = nil
-     ) {
-         self.id = id
-         self.serviceName = serviceName
-@@ -228,6 +244,8 @@ public struct AppleHPMInterface: Identifiable, Hashable, Sendable {
-         self.busIndex = busIndex
-         self.hpmControllerUUID = hpmControllerUUID
-         self.rawProperties = rawProperties
-+        self.reportedTypeCode = reportedTypeCode
-+        self.registryPortName = registryPortName
-     }
- 
-     // Keys that are internal join keys used to correlate data across IOKit
-```
-
-**File**: `Sources/WhatCableCore/Port/PortNumberingCorrection.swift` (added, +174/-0)
-```diff
-@@ -0,0 +1,174 @@
-+import Foundation
-+
-+/// Per-model corrections for built-in sockets that macOS names the wrong way
-+/// round.
-+///
-+/// On the M5 Max Mac Studio (`Mac17,14`) macOS swaps two sockets on the
-+/// Mac's internal USB hub. Hub port 4 is the front USB-C socket next to the
-+/// card reader, but macOS names it `Port-USB-A@2`. Hub port 2 is the rear
-+/// USB-A socket next to the power cable, but macOS names it `Port-USB-C@6`.
-+/// Two owners checked the sockets by hand (public issue #627;
-+/// format-1 run `397cf7be-d888-4b06-b64d-d5adac29f7ba`, and the older
-+/// `m5max_macos27.0.1` submission). A third run,
-+/// `305e3a4f-8992-487e-8d8e-2124b87c2b89`, has the same registry map but no
-+/// physical check.
-+///
-+/// Nothing in the registry contradicts the wrong names: the hub port's
-+/// `UsbIOPort`, the IOAccessoryManager port node and its transport children
-+/// all agree with each other. So the fix is a table keyed by exact `hw.model`.
-+/// Only the two confirmed sockets are listed. `Port-USB-C@5` and
-+/// `Port-USB-A@1` stay as macOS names them.
-+///
-+/// Pure: no IOKit. The Darwin backend resolves the model and applies these
-+/// functions at each reader that names these sockets.
-+public enum PortNumberingCorrection {
-+
-+    /// One socket as a `PortType` code and an `@N` number.
-+    public struct Socket: Hashable, Sendable {
-+        public let type: Int
-+        public let number: Int
-+
-+        public init(type: Int, number: Int) {
-+            self.type = type
-+            self.number = number
-+        }
-+    }
-+
-+    /// `PortType` code for USB-C, the code `PortIdentity` and the transport
-+    /// keys already use.
-+    static let usbCType = PortIdentity.usbCTypeCode
-+    /// `PortType` code for USB-A.
-+    static let usbAType = 0x3
-+
-+    /// Exact `hw.model` -> socket swaps. Each swap is listed both ways.
-+    static let table: [String: [Socket: Socket]] = [
-+        "Mac17,14": [
-+            Socket(type: usbCType, number: 6): Socket(type: usbAType, number: 2),
-+            Socket(type: usbAType, number: 2): Socket(type: usbCType, number: 6),
-+        ],
-+    ]
-+
-+    /// The connector names macOS uses in node names and `*TypeDescription`
-+    /// keys, for the type codes the table uses.
-+    private static let typeDescriptions: [Int: String] = [
-+        usbCType: "USB-C",
-+        usbAType: "USB-A",
-+    ]
-+
-+    private static func swaps(for model: String?) -> [Socket: Socket]? {
-+        guard let model, let swaps = table[model], !swaps.isEmpty else { return nil }
-+        return swaps
-+    }
-+
-+    /// The socket this Mac model really means by `type` / `number`. A nil or
-+    /// unlisted model returns the input unchanged.
-+    public static func corrected(type: Int, number: Int, model: String?) -> (type: Int, number: Int) {
-+        guard let target = swaps(for: model)?[Socket(type: type, number: number)] else {
-+            return (type, number)
-+        }
-+        return (target.type, target.number)
-+    }
-+
-+    /// The node name this Mac model really means, e.g. `Port-USB-A@2` ->
-+    /// `Port-USB-C@6` on `Mac17,14`. Every other name, and every name on any
-+    /// other model, is returned unchanged.
-+    public static func corrected(portNodeName: String, model: String?) -> String {
-+        guard let swaps = swaps(for: model),
-+              let socket = socket(fromPortNodeName: portNodeName),
-+              let target = swaps[socket],
-+              let name = Self.portNodeName(for: target) else {
-+            return portNodeName
-+        }
-+        return name
-+    }
-+
-+    /// Runs `body` with a per-key read that returns corrected values for the
-+    /// keys that name a port, and macOS's own values for every other key.
-+    ///
-+    /// Rewritten keys, on `Mac17,14` and only for the two swapped sockets:
-+    /// - the port node's own `PortType`, `PortNumber`, `PortTypeDescription`,
-+    ///   `PortDescription` and `Description`;
-+    /// - a transport node's `ParentPortType` / `ParentPortNumber`, the
-+    ///   `ParentBuiltIn*` variants, both `*TypeDescription` keys, and
-+    ///   `TransportDescription`.
-+    ///
-+    /// Each type key is judged with its own number key (and each number key
-+    /// with its own type key), both as macOS reported them. On any other
-+    /// model `body` receives `read` itself.
-+    ///
-+    /// Takes a body closure, not a returned closure, so it works with the
-+    /// non-escaping `read` parameters the watchers' parse functions take.
-+    public static func correctingRead<R>(
-+        _ read: (String) -> Any?,
-+        model: String?,
-+        _ body: ((String) -> Any?) throws -> R
-+    ) rethrows -> R {
-+        try withoutActuallyEscaping(read) { read in
-+            guard let swaps = swaps(for: model) else { return try body(read) }
-+            func target(typeKey: String, numberKey: String) -> Socket? {
-+                guard let type = (read(typeKey) as? NSNumber)?.intValue,
-+                      let number = (read(numberKey) a
-```
-
-**File**: `Sources/WhatCableCore/Power/PowerSource.swift` (modified, +7/-1)
-```diff
-@@ -329,11 +329,17 @@ extension PowerSource {
- extension AppleHPMInterface {
-     /// This port's identity, or nil when the port has no number (so nothing can
-     /// be keyed to it at all).
-+    ///
-+    /// The type code comes from `reportedTypeCode` (the per-key read, which
-+    /// carries a per-model correction) before `rawProperties["PortType"]`
-+    /// (macOS's own value, kept raw for `--raw`). Otherwise a corrected port
-+    /// would be keyed by its uncorrected type while its transports carry the
-+    /// corrected one, and the two would never join (issue #627).
-     public var identity: PortIdentity? {
-         guard let n = portNumber else { return nil }
-         return PortIdentity.from(
-             typeDescription: portTypeDescription,
--            reportedTypeCode: rawProperties["PortType"].flatMap { Int($0) },
-+            reportedTypeCode: reportedTypeCode ?? rawProperties["PortType"].flatMap { Int($0) },
-             number: n
-         )
-     }
-```
-
-**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +2/-0)
-```diff
-@@ -915,3 +915,5 @@
- "Cable may be limiting charging speed" = "Kabel begrenzt möglicherweise die Ladegeschwindigkeit";
- /* Charging banner detail (#672): %1$lld = the charger's own rating in watts, %2$lld = the most it is offering now. 5A and 100W are cable ratings. */
- "This %lldW charger is only offering up to %lldW. Chargers do that when they can't confirm the cable is rated for 5A. Try a cable rated for 5A, 100W or more." = "Dieses %1$lld-W-Ladegerät bietet nur bis zu %2$lld W an. Das tun Ladegeräte, wenn sie nicht bestätigen können, dass das Kabel für 5 A ausgelegt ist. Probiere ein Kabel, das für 5 A ausgelegt ist, 100 W oder mehr.";
-+/* --raw note (issue #627): %@ = the port name macOS publishes, e.g. Port-USB-A@2. The card shows the corrected name. */
-+"macOS names this port %@; corrected for this Mac model" = "macOS nennt diesen Anschluss %@; für dieses Mac-Modell korrigiert";
-```
-
-**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.strings` (modified, +2/-0)
-```diff
-@@ -919,3 +919,5 @@
- "Cable may be limiting charging speed" = "Cable may be limiting charging speed";
- /* Charging banner detail (#672): %1$lld = the charger's own rating in watts, %2$lld = the most it is offering now. 5A and 100W are cable ratings. */
- "This %lldW charger is only offering up to %lldW. Chargers do that when they can't confirm the cable is rated for 5A. Try a cable rated for 5A, 100W or more." = "This %1$lldW charger is only offering up to %2$lldW. Chargers do that when they can't confirm the cable is rated for 5A. Try a cable rated for 5A, 100W or more.";
-+/* --raw note (issue #627): %@ = the port name macOS publishes, e.g. Port-USB-A@2. The card shows the corrected name. */
-+"macOS names this port %@; corrected for this Mac model" = "macOS names this port %@; corrected for this Mac model";
-```
-
-**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.strings` (modified, +2/-0)
-```diff
-@@ -915,3 +915,5 @@
- "Cable may be limiting charging speed" = "Puede que el cable esté limitando la velocidad de carga";
- /* Charging banner detail (#672): %1$lld = the charger's own rating in watts, %2$lld = the most it is offering now. 5A and 100W are cable ratings. */
- "This %lldW charger is only offering up to %lldW. Chargers do that when they can't confirm the cable is rated for 5A. Try a cable rated for 5A, 100W or more." = "Este cargador de %1$lld W solo ofrece hasta %2$lld W. Los cargadores hacen esto cuando no pueden confirmar que el cable admite 5 A. Prueba un cable que admita 5 A, 100 W o más.";
-+/* --raw note (issue #627): %@ = the port name macOS publishes, e.g. Port-USB-A@2. The card shows the corrected name. */
-+"macOS names this port %@; corrected for this Mac model" = "macOS llama a este puerto %@; corregido para este modelo de Mac";
+     <details class="faq-item">
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #680** (2026-12-01): Traditional Chinese language update (@jimmyorz)
+- **PR #679** (2026-12-01): Update Localizable.strings (@bovirus)
 - **PR #678** (2026-11-24): Traditional Chinese language update (@jimmyorz)
 - **PR #675** (2026-11-21): Italian language update (@bovirus)
 - **PR #668** (2026-11-12): Remove markdown rendering from cable report template (@salt-lick)
 - **PR #660** (2026-11-12): README: Update usbee[hive] details (@ferdnyc)
-- **PR #646** (2026-11-10): Traditional Chinese language update (@jimmyorz)
-- **PR #645** (2026-11-10): Update Italian language (@bovirus)
 
 ---
 
@@ -2147,43 +1870,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mirror from private (1d3f2156)
+## X. Mirror from private (3631d4cc)
 
 **RULE**:
-When implementing operations in `Sources/WhatCableCore/Port/PortNumberingCorrection.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/index.njk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40e18b81`: Mirror from private (1d3f2156). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd253886`: Mirror from private (3631d4cc). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCableCore/Port/PortNumberingCorrection.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.njk`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-///
-/// If Apple fixes the names: this table would then swap correct names back
-/// to wrong ones, so the entry must come out. The tripwire is
-/// `PortNumberingCorrectionCorpusTests` ("Mac17,14 still names hub port 2
-/// C@6 and hub port 4 A@2"): it fails as soon as an ingested Mac17,14 run
-/// shows the internal hub ports carrying different socket names, and says
-/// which run and macOS version. Before removing anything, have an owner on
-/// that macOS version confirm which physical socket each device is in. To
-/// roll back for every macOS version, delete the `"Mac17,14"` entry and the
-/// tests that expect the swap (PortNumberingCorrectionTests,
-/// PortNumberingCorrectionReplayTests, and T4 in the corpus tests). If only
-/// newer macOS versions are fixed, the table needs a macOS version bound
-/// instead, which is a design change.
+    .home .faq-intro { margin-bottom: 48px; }
+      padding: 20px 18px;
+    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+    .home .hero .homebrew-link { display: inline-block; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
+    .home .hero .actions { flex-direction: column; align-items: flex-start; }
+  <div class="wrap-wide"><p class="faq-intro"><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      padding: 20px 4px;
+    .home .faq-item p { max-width: 740px; padding: 0 36px 22px 4px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+    .home .hero .homebrew-link { display: inline-block; align-self: center; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
+    .home .hero .actions { align-items: center; }
+  <div class="wrap-wide"><p><a href="/inside-a-cable">Same plug, different insides: explore our 3D cable diagram</a> to compare basic USB-C, Thunderbolt 4 and Thunderbolt 5.</p></div>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40e18b81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd253886` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

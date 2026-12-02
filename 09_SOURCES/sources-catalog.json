@@ -1485,8 +1485,8 @@
     "sourceUrl": "https://huggingface.co/vllm-sr/d3",
     "sourceVersion": "hf-vllm-sr-d3",
     "license": "Open-Source",
-    "contentHash": "7b6a87910b742c2ebe96d111fd797fc366e833ba783ad278048a43eff6306196",
-    "lastHarvestedAt": "2026-12-01T00:25:12.348Z",
+    "contentHash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
+    "lastHarvestedAt": "2026-12-02T09:53:28.432Z",
     "learningId": "learn-huggingface-vllm-sr-d3"
   },
   "nguyenphutrong-quotio": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "3894d7fa",
+    "sourceVersion": "07a9896f",
     "license": "MIT",
-    "contentHash": "7e191a8513934b6b70e4e817c5b52ec278d94218a6f6600b63c01634c6a9e225",
-    "lastHarvestedAt": "2026-12-01T00:05:44.249Z",
+    "contentHash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
+    "lastHarvestedAt": "2026-12-02T09:53:28.286Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "40e18b81",
+    "sourceVersion": "dd253886",
     "license": "NOASSERTION",
-    "contentHash": "50b385339c1c60ba4123454de948b5d95e78a390e4eaa38f64001187515c1524",
-    "lastHarvestedAt": "2026-11-27T13:36:47.403Z",
+    "contentHash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
+    "lastHarvestedAt": "2026-12-02T09:53:33.268Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {

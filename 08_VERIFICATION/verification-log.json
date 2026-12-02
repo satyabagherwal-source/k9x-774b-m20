@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-KSEL",
-    "timestamp": "2026-11-30T23:04:23.757Z",
-    "repository": "ibm-granite/granite-docling-v2-2b",
-    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-    "contentHash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-KUP2",
-    "timestamp": "2026-11-30T23:04:26.726Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-    "contentHash": "8bf24afa7fe7323aa25c98f3c807b1440c2cc3f8e03b93f51fe5c8be373ffcac",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-L2SW",
-    "timestamp": "2026-11-30T23:04:37.232Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "d4d37611609b6bc0d0cf9ec78ac9f464859d98d6913efa3e94dce5e7052f4383",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-L6XW",
     "timestamp": "2026-11-30T23:04:42.596Z",
     "repository": "weaviate/weaviate",
@@ -7492,6 +7447,51 @@
     "contentHash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7CUU",
+    "timestamp": "2026-12-02T09:53:28.278Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7CYY",
+    "timestamp": "2026-12-02T09:53:28.426Z",
+    "repository": "vllm-sr/d3",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7GPB",
+    "timestamp": "2026-12-02T09:53:33.263Z",
+    "repository": "darrylmorley/whatcable",
+    "learningId": "learn-github-darrylmorley-whatcable",
+    "contentHash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

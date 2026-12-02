@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T09:39:11.453Z",
-    "lastVerified": "2026-12-02T09:39:11.453Z",
+    "lastChecked": "2026-12-02T09:53:37.344Z",
+    "lastVerified": "2026-12-02T09:53:37.344Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T08:57:19.401Z",
-    "lastVerified": "2026-12-02T08:57:19.401Z",
+    "lastChecked": "2026-12-02T09:53:37.333Z",
+    "lastVerified": "2026-12-02T09:53:37.333Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1460,9 +1460,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-01T13:50:49.583Z",
+    "lastChecked": "2026-12-02T09:53:35.098Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-01T13:50:49.583Z"
+    "lastVerified": "2026-12-02T09:53:35.098Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1942,8 +1942,8 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T04:43:31.719Z",
-    "lastVerified": "2026-12-02T04:43:31.719Z",
+    "lastChecked": "2026-12-02T09:53:32.367Z",
+    "lastVerified": "2026-12-02T09:53:32.367Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -2068,9 +2068,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-01T15:22:12.260Z",
+    "lastChecked": "2026-12-02T09:53:30.147Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-01T15:22:12.260Z"
+    "lastVerified": "2026-12-02T09:53:30.147Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -7778,5 +7778,56 @@
     "lastChecked": "2026-12-02T09:38:51.026Z",
     "revisionIdentifier": "2285279d",
     "lastVerified": "2026-12-02T09:38:51.026Z"
+  },
+  "pola-rs-polars": {
+    "name": "pola-rs/polars",
+    "officialUrl": "https://github.com/pola-rs/polars",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T09:53:26.441Z",
+    "lastVerified": "2026-12-02T09:53:26.441Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-vllm-sr-d3": {
+    "name": "vllm-sr/d3",
+    "officialUrl": "https://huggingface.co/vllm-sr/d3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T09:53:24.864Z",
+    "lastVerified": "2026-12-02T09:53:24.864Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "darrylmorley-whatcable": {
+    "name": "darrylmorley/whatcable",
+    "officialUrl": "https://github.com/darrylmorley/whatcable",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-02T09:53:31.574Z",
+    "lastVerified": "2026-12-02T09:53:31.574Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-darrylmorley-whatcable",
+    "contentHash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T09:39:08.375Z",
+  "last_updated": "2026-12-02T09:53:33.280Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2301,14 +2301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-vllm-sr-d3",
-      "content_hash": "7b6a87910b742c2ebe96d111fd797fc366e833ba783ad278048a43eff6306196",
-      "verified_at": "2026-12-01T00:25:12.359Z",
+      "content_hash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
+      "verified_at": "2026-12-02T09:53:28.443Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:25:12.359Z"
+      "last_updated": "2026-12-02T09:53:28.443Z"
     },
     "nguyenphutrong/quotio": {
       "repository": "nguyenphutrong/quotio",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "7e191a8513934b6b70e4e817c5b52ec278d94218a6f6600b63c01634c6a9e225",
-      "verified_at": "2026-12-01T00:05:44.260Z",
+      "content_hash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
+      "verified_at": "2026-12-02T09:53:28.297Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:05:44.260Z"
+      "last_updated": "2026-12-02T09:53:28.297Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -11871,14 +11871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-darrylmorley-whatcable",
-      "content_hash": "50b385339c1c60ba4123454de948b5d95e78a390e4eaa38f64001187515c1524",
-      "verified_at": "2026-11-27T13:36:47.416Z",
+      "content_hash": "07008f15eed641dac7dcdf940f53a49bcdd6c86711395270be5c32f3c3c6c415",
+      "verified_at": "2026-12-02T09:53:33.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T13:36:47.416Z"
+      "last_updated": "2026-12-02T09:53:33.279Z"
     },
     "XcodesOrg/XcodesApp": {
       "repository": "XcodesOrg/XcodesApp",

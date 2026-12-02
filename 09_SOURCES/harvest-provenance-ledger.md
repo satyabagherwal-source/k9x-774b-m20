@@ -15354,3 +15354,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f69d5cd6` | Multi-dimensional audit evidence | 2026-12-02T09:28:44.970Z |
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `47f5c59c` | Multi-dimensional audit evidence | 2026-12-02T09:38:51.666Z |
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-02T09:39:08.365Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `07a9896f` | Multi-dimensional audit evidence | 2026-12-02T09:53:28.286Z |
+| `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-02T09:53:28.432Z |
+| `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `dd253886` | Multi-dimensional audit evidence | 2026-12-02T09:53:33.268Z |
