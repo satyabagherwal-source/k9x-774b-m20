@@ -15445,3 +15445,5 @@
 | `CYCLE-20261202-RHGO` | `2026-12-02T19:56:59.304Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11832` | Yes (`e40ed9a1...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:57:40.035Z` | `hf-lumineresearch-lumine2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-886E13F0` [Domain D] | Yes (`3870d66f...`) |
 | `CYCLE-20261202-4FWR` | `2026-12-02T20:07:03.819Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`e7d8c2f7...`) |
+| `CYCLE-20261202-GX8M` | `2026-12-02T20:16:46.150Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11833` | Yes (`ddd4fe22...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T20:17:19.576Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6B831FB8` [Domain H] | Yes (`9e1e3259...`) |

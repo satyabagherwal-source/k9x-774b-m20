@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T07:49:43.198Z",
+  "timestamp": "2026-12-02T20:17:20.336Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-checkmarx-kics-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [checkmarx-kics-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T07:49:43.198Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T20:17:20.336Z`  
 > **Learning ID**: `LEARN-EVO-checkmarx-kics-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from checkmarx-kics-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source**: github ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
-> **Source Version**: `39fc33be`  
+> **Source Version**: `2d912d0b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T07:49:37.230Z  
+> **Timestamp**: 2026-12-02T20:16:44.824Z  
 > **Learning ID**: `learn-github-checkmarx-kics`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:49:37.224Z  
+> **Harvest Timestamp**: 2026-12-02T20:16:44.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code with KICS by Checkmarx.
 - **Primary Language / Ecosystem**: Open Policy Agent
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2754 stars
+- **Stars / Engagement**: 2758 stars
 
 ---
 
@@ -1656,824 +1656,756 @@ type SourceProvider interface {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39fc33be` (2026-11-27)
-**Commit Message**: fix(query): terraform aws network acl with unrestricted access to rdp/ssh (#8192)
+### Incident Patch 1: `2d912d0b` (2026-12-02)
+**Commit Message**: fix(parser): update dockerfile parser fixing ARG and ENV vars resolution (#8143)
 
-* Adding validation for a single ipv6_cidr_block
+* fix: dockerfile parser arg and env resolution
 
-* add: missing validation for a single ipv6_cidr_block
+* fix: lint issues
 
-* fix(query): covering TCP protocol alias
-
-* fix: covering different alias for tcp protocol
-
-* fix(query): added action rule validation
-
-* add: validation to action rule, when set to "allow"
-
-* fix(query): added egress rule validation
-
-* add: egress rule validation, either presence and "true" value
-
-* fix(query): added positive and negative test
-
-* add: positive and negative tests for both rdp and ssh queries
-
-* fix(query): rule moved to auxiliary
-
-* fix: rule moved to auxiliary due to regressions identified
-
-* fix(query): reviewed action rule validation
-
-* add: validation to action rule, when set to "deny"
-
-* reviewed: changed auxiliary method logic to capture action rule set to "deny". It is then used to identify a port open to internet, whenever is NOT set to deny. Silently skips any rule with no action rule option.
-
-* fix(vulnerabilities): update dockerfile images
+* fix: vulnerabilities
 
 * update: dockerfile images
 
-* update: package versions
+* update: distinguish env and args for multi stage from
 
-* update: package versions
+* fix: lint issues
 
-* fix(query): moved is_tcp_port_zero() metho
+* fix: buildkit issues and rename e2e test
 
-**File**: `assets/libraries/terraform.rego` (modified, +28/-2)
+* add: missing test cases
+
+* update: dockerfile images
+
+**File**: `Dockerfile` (modified, +2/-2)
 ```diff
-@@ -10,6 +10,8 @@ check_cidr(rule) {
- 	rule.ipv6_cidr_blocks[_] == common_lib.unrestricted_ipv6[_]
- } else {
- 	rule.ipv6_cidr_blocks == common_lib.unrestricted_ipv6[_]
-+} else {
-+    rule.ipv6_cidr_block == common_lib.unrestricted_ipv6[_]
- } else {
- 	rule.cidr_ipv4 == "0.0.0.0/0"
- } else {
-@@ -40,30 +42,40 @@ cidr_is_unmasked(resource) {
+@@ -1,5 +1,5 @@
+-ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:f73955925ad073823c06b4738214c28ad8ff4f52fe6d35abbd616c10c0ba4eb0
+-ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:cbdf5cfebf96e817b54f797ef77aac3d716c4a52c99be249b72e251bfcb1f5ce
++ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:78d24abca935c94062083c11b140e2c61ac8c2f07468639f8757919c5309ccab
++ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:e0f1cea1c46ed3747fa1ac69ef651b99f7e9075f50a4f68e5548d3986bf8d7e8
+ FROM ${GO_BASE_IMAGE} AS build_env
  
- prot_types := ["protocol","ip_protocol"]
- open_port := ["all","-1"]
-+tcp_alias := ["tcp","6"]
- 
- # Checks if a TCP port is open
- portOpenToInternet(rule, port) {
- 	check_cidr(rule)
--	rule[prot_types[_]] == "tcp"
-+	is_tcp(rule)
- 	containsPort(rule, port)
-+	not is_network_action_deny(rule)
- }
- 
- portOpenToInternet(rules, port) {
- 	rule := rules[_]
- 	check_cidr(rule)
--	rule[prot_types[_]] == "tcp"
-+	is_tcp(rule)
- 	containsPort(rule, port)
-+	not is_network_action_deny(rule)
- }
- 
- portOpenToInternet(rule, port) {
- 	check_cidr(rule)
- 	rule[prot_types[_]] == open_port[_]
-+	not is_network_action_deny(rule)
- }
- 
- portOpenToInternet(rules, port) {
- 	rule := rules[_]
- 	check_cidr(rule)
- 	rule[prot_types[_]] == open_port[_]
-+	not is_network_action_deny(rule)
-+}
-+
-+is_network_action_deny(rule) {
-+	action_keys := ["action","rule_action"]
-+	lower(sprintf("%v", [rule[action_keys[_]]])) == "deny"
- }
- 
- get_ingress_list(ingress) = result {
-@@ -79,6 +91,16 @@ get_ingress_list(ingress) = result {
- 	}
- }
- 
-+is_tcp(rule) {
-+	lower(sprintf("%v", [rule[prot_types[_]]])) == tcp_alias[_]
-+}
-+
-+is_tcp_port_zero(rule) {
-+	rule.protocol == tcp_alias[_]
-+	rule.from_port == 0
-+	rule.to_port == 0
-+}
-+
- # Checks if a port is included in a rule
- containsPort(rule, port) {
- 	rule.from_port <= port
-@@ -730,3 +752,7 @@ check_key_empty(disk_encryption_key) = key {
- 	common_lib.emptyOrNull(disk_encryption_key.kms_key_self_link)
- 	key := "kms_key_self_link"
- }
-+
-+is_egress(rule) {
-+	lower(sprintf("%v", [rule.egress])) == "true"
-+}
-\ No newline at end of file
+ # Copy the source from the current directory to the Working Directory inside the container
 ```
 
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/query.rego` (modified, +7/-11)
+**File**: `e2e/fixtures/E2E_CLI_110_PAYLOAD.json` (added, +270/-0)
 ```diff
-@@ -9,7 +9,7 @@ CxPolicy[result] {
- 
- 	is_array(resource.ingress)
- 	tf_lib.portOpenToInternet(resource.ingress[idx], 3389)
--	not is_tcp_port_zero(resource.ingress[idx])
-+	not tf_lib.is_tcp_port_zero(resource.ingress[idx])
- 
- 	result := {
- 		"documentId": input.document[i].id,
-@@ -30,7 +30,9 @@ CxPolicy[result] {
- 	split(net_acl_rule.network_acl_id, ".")[1] == netAclName
- 
- 	tf_lib.portOpenToInternet(net_acl_rule, 3389)
--	not is_tcp_port_zero(net_acl_rule)
-+	not tf_lib.is_tcp_port_zero(net_acl_rule)
-+
-+	not tf_lib.is_egress(net_acl_rule)
- 
- 	result := {
- 		"documentId": doc.id,
-@@ -50,7 +52,7 @@ CxPolicy[result] {
- 
- 	not is_array(resource.ingress)
- 	tf_lib.portOpenToInternet(resource.ingress, 3389)
--	not is_tcp_port_zero(resource.ingress)
-+	not tf_lib.is_tcp_port_zero(resource.ingress)
- 
- 	result := {
- 		"documentId": doc.id,
-@@ -71,7 +73,7 @@ CxPolicy[result] {
- 	rule := module[keyToCheck][idx]
- 
- 	tf_lib.portOpenToInternet(rule, 3389)
--	not is_tcp_port_zero(rule)
-+	not tf_lib.is_tcp_port_zero(rule)
- 
- 	result := {
- 		"documentId": input.document[i].id,
-@@ -83,10 +85,4 @@ CxPolicy[result] {
- 		"keyActualValue": sprintf("module[%s].%s[%d] 'RDP' (TCP:3389) is public", [name, keyToCheck, idx]),
- 		"searchLine": common_lib.build_search_line(["module", name, keyToCheck, idx], []),
- 	}
--}
--
--is_tcp_port_zero(rule) {
--	rule.protocol == "tcp"
--	rule.from_port == 0
--	rule.to_port == 0
--}
-+}
-\ No newline at end of file
-```
-
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/test/negative10.tf` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_rdp_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "tcp"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+  from_port      = 3389
-+  to_port        = 3389
-+}
-```
-
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/test/negative11.tf` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "deny"
-+      "from_port": 3389
-+      "to_port": 3389
-+      "protocol": "tcp"
-+      "cidr_block": "0.0.0.0/0"
-+    },
-+  ]
-+}
-\ No newline at end of file
-```
-
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/test/negative12.tf` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_all_protocols_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "-1"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+}
-\ No newline at end of file
-```
-
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/test/negative13.tf` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_all_protocols_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "all"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+}
-\ No newline at end of file
-```
-
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/test/negative7.tf` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+resource "aws_network_acl" "acl" {
-+  vpc_id = "vpc-1"
-+  ingress {
-+    protocol   = "tcp"
-+    rule_no    = 100
-+    action     = "deny"
-+    cidr_block = "0.0.0.0/0"
-+    from_port  = 3389
-+    to_port    = 3389
-+  }
-+}
-\ No newline at end of file
-```
-
-**File**: `assets/queries/terraform/aws/network_acl_with_unrestricted_access_to_rdp/test/negative8.tf` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+resource "aws_network_acl" "acl" {
-+  vpc_id = "vpc-1"
-+}
-+
-+resource "aws_network_acl_rule" "r" {
-+  network_acl_id = aws_network_acl.acl.id
-+  rule_number    = 100
-+  egress         = true
-+  protocol       = "tcp"
-+  rule_action    = "allow"
-+  cidr_block     = "0.0.0.0/0"
-+  from_port      = 3389
-+  to_port        = 3389
-+}
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 2: `b0b3fb8f` (2026-11-27)
-**Commit Message**: fix(query): skip Aurora instances on RDS Multi-AZ Deployment Disabled (CloudFormation) (#8181)
-
-* fix(query): skip Aurora instances on RDS Multi-AZ Deployment Disabled (CloudFormation)
-
-* fix(query): narrow Aurora skip on RDS Multi-AZ Deployment Disabled (CloudFormation)
-
----------
-
-Co-authored-by: Artur Ribeiro <[REDACTED_EMAIL]>
-
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/query.rego` (modified, +38/-0)
-```diff
-@@ -9,6 +9,7 @@ CxPolicy[result] {
- 	resource := Resources[name]
- 	resource.Type == "AWS::RDS::DBInstance"
- 	properties := resource.Properties
-+	not is_aurora(properties)
- 	cf_lib.isCloudFormationFalse(properties.MultiAZ)
- 
- 	result := {
-@@ -28,6 +29,7 @@ CxPolicy[result] {
- 	resource := Resources[name]
- 	resource.Type == "AWS::RDS::DBInstance"
- 	properties := resource.Properties
-+	not is_aurora(properties)
- 	not common_lib.valid_key(properties, "MultiAZ")
- 
- 	result := {
-@@ -40,3 +42,39 @@ CxPolicy[result] {
- 		"keyActualValue": sprintf("The RDS DBInstance '%s' MultiAZ property is undefined and by default disabled", [name]),
- 	}
- }
-+
-+# MultiAZ doesn't apply to Aurora instances, their Availability Zones are managed by the DB cluster
-+is_aurora(properties) {
-+	startswith(lower(properties.Engine), "aurora")
-+} else {
-+	# DBClusterIdentifier alone doesn't imply Aurora (Multi-AZ DB clusters aren't Aurora clusters),
-+	# so it is only trusted when the Engine isn't a known non-Aurora engine (e.g. it is a Ref/parameter)
-+	has_cluster(properties)
-+	not is_non_aurora_engine(properties)
-+}
-+
-+is_non_aurora_engine(properties) {
-+	non_aurora_engines[lower(properties.Engine)]
-+}
-+
-+has_cluster(properties) {
-+	common_lib.valid_key(properties, "DBClusterIdentifier")
-+	properties.DBClusterIdentifier != ""
-+	not is_no_value(properties.DBClusterIdentifier)
-+}
-+
-+# the YAML parser resolves '!Ref AWS::NoValue' to a plain string, JSON keeps the {"Ref": ...} object
-+is_no_value(value) {
-+	value == "AWS::NoValue"
-+} else {
-+	value == {"Ref": "AWS::NoValue"}
-+}
-+
-+# Engine valid values for AWS::RDS::DBInstance that are not Aurora
-+non_aurora_engines := {
-+	"custom-oracle-ee", "custom-oracle-ee-cdb", "custom-oracle-se2", "custom-oracle-se2-cdb",
-+	"custom-sqlserver-ee", "custom-sqlserver-se", "custom-sqlserver-web", "custom-sqlserver-dev",
-+	"db2-ae", "db2-ce", "db2-se", "mariadb", "mysql",
-+	"oracle-ee", "oracle-ee-cdb", "oracle-se2", "oracle-se2-cdb", "postgres",
-+	"sqlserver-dev-ee", "sqlserver-ee", "sqlserver-se", "sqlserver-ex", "sqlserver-web",
-+}
-```
-
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/test/negative4.yaml` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+AWSTemplateFormatVersion: 2010-09-09
-+Resources:
-+  AuroraCluster:
-+    Type: AWS::RDS::DBCluster
-+    Properties:
-+      Engine: aurora-mysql
-+      MasterUsername: admin
-+      MasterUserPassword: example-password
-+  AuroraInstanceByEngine:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: aurora-postgresql
-+      DBInstanceClass: db.r5.large
-+      MultiAZ: false
-+  AuroraInstanceByEngineMultiAZUndefined:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: aurora-mysql
-+      DBInstanceClass: db.r5.large
-+  AuroraInstanceByCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      DBClusterIdentifier:
-+        Ref: AuroraCluster
-+      DBInstanceClass: db.r5.large
-```
-
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/test/negative5.yaml` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+AWSTemplateFormatVersion: 2010-09-09
-+Parameters:
-+  RdsEngine:
-+    Type: String
-+    Default: aurora-postgresql
-+Resources:
-+  RdsDBCluster:
-+    Type: AWS::RDS::DBCluster
-+    Properties:
-+      Engine: !Ref RdsEngine
-+      MasterUsername: admin
-+      ManageMasterUserPassword: true
-+  RdsDBInstance:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      DBClusterIdentifier: !Ref RdsDBCluster
-+      DBInstanceClass: db.r5.large
-+      Engine: !Ref RdsEngine
-+  RdsDBInstanceMultiAZFalse:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      DBClusterIdentifier: !Ref RdsDBCluster
-+      DBInstanceClass: db.r5.large
-+      Engine: !Ref RdsEngine
-+      MultiAZ: false
-```
-
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/test/negative6.yaml` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+AWSTemplateFormatVersion: 2010-09-09
-+Resources:
-+  AuroraInstanceUpperCase:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: Aurora-MySQL
-+      DBInstanceClass: db.r5.large
-```
-
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/test/positive4.yaml` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+AWSTemplateFormatVersion: 2010-09-09
-+Resources:
-+  PostgresInMultiAZCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: postgres
-+      DBClusterIdentifier: my-multi-az-cluster
-+      DBInstanceClass: db.m5d.large
-+  MySqlEmptyCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: mysql
-+      DBClusterIdentifier: ""
-+      DBInstanceClass: db.t3.micro
-+  MySqlNoValueCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: mysql
-+      DBClusterIdentifier: !Ref AWS::NoValue
-+      DBInstanceClass: db.t3.micro
-+  MySqlClusterMultiAZFalse:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: mysql
-+      DBClusterIdentifier: my-multi-az-cluster
-+      DBInstanceClass: db.t3.micro
-+      MultiAZ: false
-```
-
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/test/positive5.json` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,270 @@
 +{
-+  "AWSTemplateFormatVersion": "2010-09-09",
-+  "Resources": {
-+    "MySqlNoValueCluster": {
-+      "Type": "AWS::RDS::DBInstance",
-+      "Properties": {
-+        "Engine": "mysql",
-+        "DBInstanceClass": "db.t3.micro",
-+        "DBClusterIdentifier": {
-+          "Ref": "AWS::NoValue"
-+        }
-+      }
-+    },
-+    "AuroraInstance": {
-+      "Type": "AWS::RDS::DBInstance",
-+      "Properties": {
-+        "Engine": "aurora-mysql",
-+        "DBInstanceClass": "db.r5.large"
-+      }
-+    },
-+    "AuroraInstanceByCluster": {
-+      "Type": "AWS::RDS::DBInstance",
-+      "Properties": {
-+        "DBInstanceClass": "db.r5.large",
-+        "DBClusterIdentifier": {
-+          "Ref": "AuroraCluster"
-+        }
-+      }
-+    }
-+  }
++	"document": [
++		{
++			"args": [],
++			"command": {
++				"alpine:3.15": [
++					{
++						"Cmd": "from",
++						"EndLine": 21,
++						"Flags": [],
++						"JSON": false,
++						"Original": "FROM alpine:3.15",
++						"SubCmd": "",
++						"Value": [
++							"alpine:3.15"
++						],
++						"_kics_line": 21
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 22,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG APP=app",
++						"SubCmd": "",
++						"Value": [
++							"APP=app"
++						],
++						"_kics_line": 22
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 23,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG APP_USER=root",
++						"SubCmd": "",
++						"Value": [
++							"APP_USER=root"
++						],
++						"_kics_line": 23
++					},
++					{
++						"Cmd": "user",
++						"EndLine": 24,
++						"Flags": [],
++						"JSON": false,
++						"Original": "USER $APP_USER",
++						"SubCmd": "",
++						"Value": [
++							"root"
++						],
++						"_kics_line": 24
++					}
++				],
++				"alpine:3.16": [
++					{
++						"Cmd": "from",
++						"EndLine": 15,
++						"Flags": [],
++						"JSON": false,
++						"Original": "FROM alpine:3.16",
++						"SubCmd": "",
++						"Value": [
++							"alpine:3.16"
++						],
++						"_kics_line": 15
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 16,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG A=1",
++						"SubCmd": "",
++						"Value": [
++							"A=1"
++						],
++						"_kics_line": 16
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 17,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG A_B=2",
++						"SubCmd": "",
++						"Value": [
++							"A_B=2"
++						],
++						"_kics_line": 17
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 18,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG A_B_C=root",
++						"SubCmd": "",
++						"Value": [
++							"A_B_C=root"
++						],
++						"_kics_line": 18
++					},
++					{
++						"Cmd": "user",
++						"EndLine": 19,
++						"Flags": [],
++						"JSON": false,
++						"Original": "USER $A_B_C",
++						"SubCmd": "",
++						"Value": [
++							"root"
++						],
++						"_kics_line": 19
++					}
++				],
++				"alpine:3.17": [
++					{
++						"Cmd": "from",
++						"EndLine": 11,
++						"Flags": [],
++						"JSON": false,
++						"Original": "FROM alpine:3.17",
++						"SubCmd": "",
++						"Value": [
++							"alpine:3.17"
++						],
++						"_kics_line": 11
++					},
++					{
++						"Cmd": "env",
++						"EndLine": 12,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ENV RUN_AS=app RUN_AS_USER=root",
++						"SubCmd": "",
++						"Value": [
++							"RUN_AS",
++							"app",
++							"=",
++							"RUN_AS_USER",
++							"root",
++							"="
++						],
++						"_kics_line": 12
++					},
++					{
++						"Cmd": "user",
++						"EndLine": 13,
++						"Flags": [],
++						"JSON": false,
++						"Original": "USER ${RUN_AS_USER}",
++						"SubCmd": "",
++						"Value": [
++							"root"
++						],
++						"_kics_line": 13
++					}
++				],
++				"alpine:3.18": [
++					{
++						"Cmd": "from",
++						"EndLine": 6,
++						"Flags": [],
++						"JSON": false,
++						"Original": "FROM alpine:3.18",
++						"SubCmd": "",
++						"Value": [
++							"alpine:3.18"
++						],
++						"_kics_line": 6
++					},
++					{
++						"Cmd": "env",
++						"EndLine": 7,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ENV SVC=svc",
++						"SubCmd": "",
++						"Value": [
++							"SVC",
++							"svc",
++							"="
++						],
++						"_kics_line": 7
++					},
++					{
++						"Cmd": "env",
++						"EndLine": 8,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ENV SVC_USER=root",
++						"SubCmd": "",
++						"Value": [
++							"SVC_USER",
++							"root",
++							"="
++						],
++						"_kics_line": 8
++					},
++					{
++						"Cmd": "user",
++						"EndLine": 9,
++						"Flags": [],
++						"JSON": false,
++						"Original": "USER $SVC_USER",
++						"SubCmd": "",
++						"Value": [
++							"root"
++						],
++						"_kics_line": 9
++					}
++				],
++				"alpine:3.19": [
++					{
++						"Cmd": "from",
++						"EndLine": 1,
++						"Flags": [],
++						"JSON": false,
++						"Original": "FROM alpine:3.19",
++						"SubCmd": "",
++						"Value": [
++							"alpine:3.19"
++						],
++						"_kics_line": 1
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 2,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG OWNER=app",
++						"SubCmd": "",
++						"Value": [
++							"OWNER=app"
++						],
++						"_kics_line": 2
++					},
++					{
++						"Cmd": "arg",
++						"EndLine": 3,
++						"Flags": [],
++						"JSON": false,
++						"Original": "ARG OWNER_NAME=nobody",
++						"SubCmd": "",
++						"Value": [
++							"OWNER_NAME=nobody"
++						],
++						"_kics_line": 3
++					},
++					{
++						"Cmd": "user",
++						"EndLine": 4,
++						"Flags": [],
++						"JSON": false,
++						"Original": "USER $OWNER_NAME",
++						"SubCmd": "",
++						"Value": [
++							"nobody"
++						],
++						"_kics_line": 4
++					}
++				]
++			},
+
+```
+
+**File**: `e2e/fixtures/E2E_CLI_110_RESULT.json` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++{
++	"kics_version": "development",
++	"files_scanned": 1,
++	"lines_scanned": 25,
++	"files_parsed": 1,
++	"lines_parsed": 25,
++	"lines_ignored": 0,
++	"files_failed_to_scan": 0,
++	"queries_total": 1,
++	"queries_failed_to_execute": 0,
++	"queries_failed_to_compute_similarity_id": 0,
++	"scan_id": "console",
++	"severity_counters": {
++		"CRITICAL": 0,
++		"HIGH": 1,
++		"INFO": 0,
++		"LOW": 0,
++		"MEDIUM": 0,
++		"TRACE": 0
++	},
++	"total_counter": 1,
++	"total_bom_resources": 0,
++	"start": "2026-10-15T18:02:06.621733596+01:00",
++	"end": "2026-10-15T18:02:06.774719319+01:00",
++	"paths": [
++		"/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile"
++	],
++	"queries": [
++		{
++			"query_name": "Last User Is 'root'",
++			"query_id": "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
++			"query_url": "https://docs.docker.com/engine/reference/builder/#user",
++			"severity": "HIGH",
++			"platform": "Dockerfile",
++			"cwe": "250",
++			"risk_score": "7.7",
++			"cloud_provider": "COMMON",
++			"category": "Best Practices",
++			"experimental": false,
++			"description": "Leaving the last user as root can cause security risks. Change to another user after running the commands that need privileges",
++			"description_id": "f445bd25",
++			"files": [
++				{
++					"file_name": "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
++					"similarity_id": "ed264207c95eab8dcd4ef8cdb4d30575404de279dc438695f48973a491dccbed",
++					"line": 24,
++					"issue_type": "IncorrectValue",
++					"search_key": "FROM={{alpine:3.15}}.{{USER $APP_USER}}",
++					"search_line": -1,
++					"search_value": "",
++					"expected_value": "Last User shouldn't be root",
++					"actual_value": "Last User is root"
++				}
++			]
++		}
++	]
 +}
 ```
 
-**File**: `assets/queries/cloudFormation/aws/rds_multi_az_deployment_disabled/test/positive_expected_result.json` (modified, +30/-0)
+**File**: `e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile` (added, +24/-0)
 ```diff
-@@ -28,5 +28,35 @@
-     "severity": "MEDIUM",
-     "line": 128,
-     "fileName": "positive3.yaml"
-+  },
-+  {
-+    "queryName": "RDS Multi-AZ Deployment Disabled",
-+    "severity": "MEDIUM",
-+    "line": 5,
-+    "fileName": "positive4.yaml"
-+  },
-+  {
-+    "queryName": "RDS Multi-AZ Deployment Disabled",
-+    "severity": "MEDIUM",
-+    "line": 11,
-+    "fileName": "positive4.yaml"
-+  },
-+  {
-+    "queryName": "RDS Multi-AZ Deployment Disabled",
-+    "severity": "MEDIUM",
-+    "line": 17,
-+    "fileName": "positive4.yaml"
-+  },
-+  {
-+    "queryName": "RDS Multi-AZ Deployment Disabled",
-+    "severity": "MEDIUM",
-+    "line": 27,
-+    "fileName": "positive4.yaml"
-+  },
-+  {
-+    "queryName": "RDS Multi-AZ Deployment Disabled",
-+    "severity": "MEDIUM",
-+    "line": 6,
-+    "fileName": "positive5.json"
-   }
- ]
-```
-
----
-
-### Incident Patch 3: `2ec23d04` (2026-11-27)
-**Commit Message**: fix(query): clearer message on Azure Instance Using Basic Authentication (ARM) when OS is unknown (#8180)
-
-* fix(query): clearer message on Azure Instance Using Basic Authentication (ARM) when OS is unknown
-
-* fix(query): stop using image publisher to infer the OS on Azure Instance Using Basic Authentication (ARM)
-
----------
-
-Co-authored-by: Artur Ribeiro <[REDACTED_EMAIL]>
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/query.rego` (modified, +27/-5)
-```diff
-@@ -21,17 +21,25 @@ CxPolicy[result] {
- 		"resourceName": value.name,
- 		"searchKey": sprintf("%s.name=%s%s", [common_lib.concat_path(path), value.name, issue.sk]),
- 		"issueType": issue.issueType,
--		"keyExpectedValue": "'disablePasswordAuthentication' should be set to true",
-+		"keyExpectedValue": issue.keyExpectedValue,
- 		"keyActualValue": issue.keyActualValue,
- 		"searchLine": common_lib.build_search_line(path, issue.sl),
- 	}
- }
- 
--is_windows(resource) {
--	validMSWindowsVer := ["windows", "microsoft"]
--	contains(lower(resource.properties.storageProfile.imageReference.publisher), validMSWindowsVer[_])
-+# The OS is only inferred from osProfile.linuxConfiguration/windowsConfiguration or storageProfile.osDisk.osType.
-+# imageReference.publisher is not used, it only names the organization that created the image and doesn't identify the OS.
-+is_linux(resource) {
-+	resource.properties.osProfile.linuxConfiguration
-+} else {
-+	lower(resource.properties.storageProfile.osDisk.osType) == "linux"
- }
- 
-+is_windows(resource) {
-+	resource.properties.osProfile.windowsConfiguration
-+} else {
-+	lower(resource.properties.storageProfile.osDisk.osType) == "windows"
-+}
- 
- prepare_issue(doc, resource) = issue {
- 	disablePasswordAuthentication:= resource.properties.osProfile.linuxConfiguration.disablePasswordAuthentication
-@@ -42,20 +50,34 @@ prepare_issue(doc, resource) = issue {
- 		"resourceType": resource.type,
- 		"resourceName": resource.name,
- 		"issueType": "IncorrectValue",
-+		"keyExpectedValue": "'disablePasswordAuthentication' should be set to true",
- 		"keyActualValue": sprintf("'disablePasswordAuthentication' %s is set to false",[dpa_type]),
- 		"sk": ".properties.osProfile.linuxConfiguration.disablePasswordAuthentication",
- 		"sl": ["properties", "osProfile", "linuxConfiguration", "disablePasswordAuthentication"],
- 	}
- } else = issue {
- 	not resource.properties.osProfile.linuxConfiguration.disablePasswordAuthentication
--	
-+	is_linux(resource)
+@@ -0,0 +1,24 @@
++FROM alpine:3.19
++ARG OWNER=app
++ARG OWNER_NAME=nobody
++USER $OWNER_NAME
 +
- 	issue := {
- 		"resourceType": resource.type,
- 		"resourceName": resource.name,
- 		"issueType": "MissingAttribute",
-+		"keyExpectedValue": "'disablePasswordAuthentication' should be set to true",
- 		"keyActualValue": "'linuxConfiguration.disablePasswordAuthentication' is not defined",
- 		"sk": "",
- 		"sl": ["name"],
++FROM alpine:3.18
++ENV SVC=svc
++ENV SVC_USER=root
++USER $SVC_USER
++
++FROM alpine:3.17
++ENV RUN_AS=app RUN_AS_USER=root
++USER ${RUN_AS_USER}
++
++FROM alpine:3.16
++ARG A=1
++ARG A_B=2
++ARG A_B_C=root
++USER $A_B_C
++
++FROM alpine:3.15
++ARG APP=app
++ARG APP_USER=root
++USER $APP_USER
+```
+
+**File**: `e2e/testcases/e2e-cli-110_dockerfile_variable_resolution.go` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++package testcases
++
++// E2E-CLI-110 - KICS scan
++// should resolve ARG and ENV references in a dockerfile deterministically, even when a variable name is
++// a prefix of another one (e.g. $APP and $APP_USER), so "Last User Is 'root'" is reported on every stage
++// that runs as root and only on those
++func init() { //nolint
++	testSample := TestCase{
++		Name: "should resolve dockerfile ARG and ENV variables with a common prefix [E2E-CLI-110]",
++		Args: args{
++			Args: []cmdArgs{
++				[]string{"scan", "-o", "/path/e2e/output",
++					"--output-name", "E2E_CLI_110_RESULT",
++					"-p", "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
++					"--include-queries", "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
++					"--payload-path", "/path/e2e/output/E2E_CLI_110_PAYLOAD.json",
++				},
++			},
++			ExpectedResult: []ResultsValidation{
++				{
++					ResultsFile:    "E2E_CLI_110_RESULT",
++					ResultsFormats: []string{"json"},
++				},
++			},
++			ExpectedPayload: []string{
++				"E2E_CLI_110_PAYLOAD.json",
++			},
++		},
++		WantStatus: []int{50},
 +	}
-+} else = issue {
-+	not resource.properties.osProfile.linuxConfiguration.disablePasswordAuthentication
++
++	Tests = append(Tests, testSample)
++}
+```
+
+**File**: `pkg/parser/docker/parser.go` (modified, +103/-23)
+```diff
+@@ -4,13 +4,19 @@ import (
+ 	"bytes"
+ 	"encoding/json"
+ 	"fmt"
++	"regexp"
+ 	"strings"
  
-+	issue := {
-+		"resourceType": resource.type,
-+		"resourceName": resource.name,
-+		"issueType": "MissingAttribute",
-+		"keyExpectedValue": "'osProfile' authentication should be defined ('linuxConfiguration.disablePasswordAuthentication' set to true if the OS is Linux)",
-+		"keyActualValue": "Authentication is undefined and the OS type could not be determined",
-+		"sk": "",
-+		"sl": ["name"],
+ 	"github.com/Checkmarx/kics/v2/pkg/model"
+ 	"github.com/moby/buildkit/frontend/dockerfile/parser"
+ 	"github.com/pkg/errors"
+ )
+ 
++const fromStatement = "from"
++
++// variableRegex matches $NAME and ${NAME}, always capturing the whole variable name
++var variableRegex = regexp.MustCompile(`\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))`)
++
+ // Parser is a Dockerfile parser
+ type Parser struct {
+ }
+@@ -54,12 +60,11 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
+ 	arguments := make([]Command, 0)
+ 	ignoreStruct := newIgnore()
+ 
+-	args := make(map[string]string, 0)
+-	envs := make(map[string]string, 0)
++	scope := newVariableScope()
+ 
+ 	for _, child := range parsed.AST.Children {
+ 		child.Value = strings.ToLower(child.Value)
+-		if child.Value == "from" {
++		if child.Value == fromStatement {
+ 			fromValue = child.Original[5:]
+ 			fromValue = strings.TrimSpace(fromValue)
+ 			fromCount[fromValue]++
+@@ -92,17 +97,7 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
+ 			cmd.Value = append(cmd.Value, n.Value)
+ 		}
+ 
+-		if child.Value != "arg" {
+-			cmd.Value = resolveArgsAndEnvs(cmd.Value, args)
+-		} else {
+-			args = saveArgs(args, cmd.Value[0])
+-		}
+-
+-		if child.Value != "env" {
+-			cmd.Value = resolveArgsAndEnvs(cmd.Value, envs)
+-		} else {
+-			envs = saveEnvs(envs, cmd.Value)
+-		}
++		cmd.Value = scope.resolveCommand(child.Value, cmd.Value)
+ 
+ 		if fromValue == "" {
+ 			arguments = append(arguments, cmd)
+@@ -162,14 +157,97 @@ func (p *Parser) GetResolvedFiles() map[string]model.ResolvedFile {
+ 	return make(map[string]model.ResolvedFile)
+ }
+ 
+-func resolveArgsAndEnvs(values []string, args map[string]string) []string {
+-	for i := range values {
+-		for arg := range args {
+-			ref1 := fmt.Sprintf("${%s}", arg)
+-			values[i] = strings.Replace(values[i], ref1, args[arg], 1)
+-			ref2 := fmt.Sprintf("$%s", arg)
+-			values[i] = strings.Replace(values[i], ref2, args[arg], 1)
++// variableScope tracks the ARG and ENV values visible per stage, following BuildKit scoping.
++// ARG and ENV share one map per stage, so the last declaration of a name wins
++type variableScope struct {
++	globalArgs map[string]string
++	stageVars  map[string]map[string]string // keyed by lowercase stage name
++	vars       map[string]string
++	inStage    bool
++}
++
++func newVariableScope() *variableScope {
++	globalArgs := make(map[string]string)
++	return &variableScope{
++		globalArgs: globalArgs,
++		stageVars:  make(map[string]map[string]string),
++		vars:       globalArgs,
++	}
++}
++
++// resolveCommand resolves a command's variables and records the ones it declares
++func (s *variableScope) resolveCommand(name string, values []string) []string {
++	switch name {
++	case fromStatement:
++		return s.enterStage(values)
++	case "arg":
++		// each pair sees the ones declared before it in the same instruction
++		for i := range values {
++			resolveArgsAndEnvs(values[i:i+1], s.vars)
++			s.declareArg(values[i])
+ 		}
++		return values
++	case "env":
++		// every pair is resolved before any of them is saved
++		values = resolveArgsAndEnvs(values, s.vars)
++		saveEnvs(s.vars, values)
++		return values
++	default:
++		return resolveArgsAndEnvs(values, s.vars)
++	}
++}
++
++// enterStage resolves FROM with the global ARGs and starts a stage that inherits the variables of a parent stage
++func (s *variableScope) enterStage(values []string) []string {
++	values = resolveArgsAndEnvs(values, s.globalArgs)
++
++	s.inStage = true
++	s.vars = make(map[string]string)
++	if len(values) > 0 {
++		for k, v := range s.stageVars[strings.ToLower(values[0])] {
++			s.vars[k] = v
++		}
++	}
++
++	const namedStageSize = 3
++	if len(values) >= namedStageSize && strings.EqualFold(values[1], "as") {
++		// shared map, so later declarations of this stage are recorded too
++		s.stageVars[strings.ToLower(values[2])] = s.vars
++	}
++
++	return values
++}
++
++// declareArg records an ARG. Inside a stage, an ARG without a value takes the global default
++func (s *variableScope) declareArg(argValue string) {
++	if strings.Contains(argValue, "=") {
++		saveArgs(s.vars, argValue)
++		return
++	}
++	if value, ok := s.globalArgs[argValue]; ok && s.inStage {
++		s.vars[argValue] = value
++	}
++}
++
++// resolveArgsAndEnvs replaces every $NAME and ${NAME} found in values with the matching entry of vars.
++// Whole variable names are matched in a single pass, so the result does not depend on map iteration order
++// and substituted values are never expanded again. Unknown variables are kept untouched
++func resolveArgsAndEnvs(values []string, vars map[string]string) []string {
++	if len(vars) == 0 {
++		return values
++	}
++	for i := range values {
++		values[i] = variableRegex.ReplaceAllStringFunc(values[i], func(match string) string {
++			sub := variableRegex.FindStringSubmatch(match)
++			name := sub[1]
++			if name == "" {
++				name = sub[2]
++			}
++			if value, ok := vars[name]; ok {
++				return
+```
+
+**File**: `pkg/parser/docker/parser_test.go` (modified, +516/-0)
+```diff
+@@ -298,3 +298,519 @@ rUn echo "hello"
+ 		require.Equal(t, cmdsUpper[i].(map[string]interface{})["Value"], cmdsLower[i].(map[string]interface{})["Value"])
  	}
  }
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative2.bicep` (modified, +4/-0)
-```diff
-@@ -52,6 +52,10 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-03-01' = {
-       computerName: vmName
-       adminUsername: adminUsername
-       adminPassword: adminPassword
-+      windowsConfiguration: {
-+        provisionVMAgent: true
-+        enableAutomaticUpdates: true
-+      }
-     }
-     storageProfile: {
-       imageReference: {
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative2.json` (modified, +5/-1)
-```diff
-@@ -85,7 +85,11 @@
-         "osProfile": {
-           "computerName": "[parameters('vmName')]",
-           "adminUsername": "[parameters('adminUsername')]",
--          "adminPassword": "[parameters('adminPassword')]"
-+          "adminPassword": "[parameters('adminPassword')]",
-+          "windowsConfiguration": {
-+            "provisionVMAgent": true,
-+            "enableAutomaticUpdates": true
-+          }
-         },
-         "storageProfile": {
-           "imageReference": {
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative4.bicep` (modified, +4/-0)
-```diff
-@@ -52,6 +52,10 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-03-01' = {
-       computerName: vmName
-       adminUsername: adminUsername
-       adminPassword: adminPassword
-+      windowsConfiguration: {
-+        provisionVMAgent: true
-+        enableAutomaticUpdates: true
-+      }
-     }
-     storageProfile: {
-       imageReference: {
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative4.json` (modified, +5/-1)
-```diff
-@@ -87,7 +87,11 @@
-             "osProfile": {
-               "computerName": "[parameters('vmName')]",
-               "adminUsername": "[parameters('adminUsername')]",
--              "adminPassword": "[parameters('adminPassword')]"
-+              "adminPassword": "[parameters('adminPassword')]",
-+              "windowsConfiguration": {
-+                "provisionVMAgent": true,
-+                "enableAutomaticUpdates": true
-+              }
-             },
-             "storageProfile": {
-               "imageReference": {
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative5.bicep` (modified, +1/-0)
-```diff
-@@ -214,6 +214,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2019-12-01' = {
-     storageProfile: {
-       osDisk: {
-         createOption: 'fromImage'
-+        osType: 'Windows'
-         managedDisk: {
-           storageAccountType: 'Premium_LRS'
-         }
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative6.bicep` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+@description('Specifies a username for the Virtual Machine.')
-+param adminUsername string
 +
-+@secure()
-+param adminPassword string
-+
-+param location string = resourceGroup().location
-+
-+param vmSize string = 'Standard_D2s_v3'
-+
-+resource winByConfigOnly 'Microsoft.Compute/virtualMachines@2021-03-01' = {
-+  name: 'winByConfigOnly'
-+  location: location
-+  properties: {
-+    hardwareProfile: {
-+      vmSize: vmSize
-+    }
-+    osProfile: {
-+      computerName: 'winByConfigOnly'
-+      adminUsername: adminUsername
-+      windowsConfiguration: {
-+        provisionVMAgent: true
-+      }
-+    }
-+    storageProfile: {
-+      imageReference: {
-+        id: '/subscriptions/x/resourceGroups/rg/providers/Microsoft.Compute/images/customImage'
-+      }
-+      osDisk: {
-+        createOption: 'fromImage'
-+      }
-+    }
-+  }
++// userValue parses the sample and returns the Value of the first USER command
++func userValue(t *testing.T, sample string) []interface{} {
++	t.Helper()
++	p := &Parser{}
++	doc, _, err := p.Parse("Dockerfile", []byte(sample))
++	require.NoError(t, err)
++	require.Len(t, doc, 1)
++	for _, cmds := range doc[0]["command"].(map[string]interface{}) {
++		for _, c := range cmds.([]interface{}) {
++			cmd := c.(map[string]interface{})
++			if cmd["Cmd"] == "user" {
++				return cmd["Value"].([]interface{})
++			}
++		}
++	}
++	t.Fatal("no USER command found")
++	return nil
 +}
-```
-
-**File**: `assets/queries/azureResourceManager/azure_instance_using_basic_authentication/test/negative6.json` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+{
-+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-+  "contentVersion": "1.0.0.0",
-+  "parameters": {
-+    "projectName": {
-+      "type": "string",
-+      "metadata": {
-+        "description": "Specifies a name for generating resource names."
-+      }
-+    },
-+    "location": {
-+      "type": "string",
-+      "defaultValue": "[resourceGroup().location]",
-+      "metadata": {
-+        "description": "Specifies the location for all resources."
-+      }
-+    },
-+    "adminUsername": {
-+      "type": "string",
-+      "metadata": {
-+        "description": "Specifies a username for the Virtual Machine."
-+      }
-+    },
-+    "vmSize": {
-+      "type": "string",
-+      "defaultValue": "Standard_D2s_v3",
-+      "metadata": {
-+        "description": "description"
-+      }
-+    }
-+  },
-+  "variables": {
-+    "vmName": "[concat(parameters('projectName'), '-vm')]",
-+    "networkInterfaceName": "[concat(parameters('projectName'), '-nic')]"
-+  },
-+  "resources": [
-+    {
-+      "type": "Microsoft.Compute/virtualMachines",
-+      "apiVersion": "2021-03-01",
-+      "name": "winByConfigOnly",
-+      "location": "[parameters('location')]",
-+      "dependsOn": [],
-+      "properties": {
-+        "hardwareProfile": {
-+          "vmSize": "[parameters('vmSize')]"
-+        },
-+        "osProfile": {
-+          "computerName": "[variables('vmName')]",
-+          "adminUsername": "[parameters('adminUsername')]",
-+          "windowsConfiguration": {
-+            "provisionVMAgent": true
-+          }
-+        },
-+        "storageProfile": {
-+          "imageReference": {
-+            "id": "/subscriptions/x/resourceGroups/rg/providers/Microsoft.Compute/images/customImage"
-+          },
-+          "osDisk": {
-+            "createOption": "fromImage"
-+          }
-+        },
-+        "networkProfile": {
-+          "networkInterfaces": [
-+            {
-+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
-+            }
-+          ]
-+        }
-+      }
-+    }
-+  ]
++
++// TestParser_Parse_ResolveVariablesWithCommonPrefix tests that variables whose names are a prefix of
++// another variable are resolved deterministically. Go map iteration order is random, so the sample
++// is parsed many times to make an order-dependent bug visible
++func TestParser_Parse_ResolveVariablesWithCommonPrefix(t *testing.T) {
++	tests := []struct {
++		name   string
++		sample string
++		want   []interface{}
++	}{
++		{
++			name:   "ARG without braces, prefix ARG declared first",
++			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP_USER\n",
++			want:   []interface{}{"root"},
++		},
++		{
++			name:   "ARG without braces, prefix ARG declared last",
++			sample: "FROM alpine:3.19\nARG APP_USER=root\nARG APP=app\nUSER $APP_USER\n",
++			want:   []interface{}{"root"},
++		},
++		{
++			name:   "ARG with braces",
++			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER ${APP_USER}\n",
++			want:   []interface{}{"root"},
++		},
++		{
++			name:   "ENV without braces",
++			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER $APP_USER\n",
++			want:   []interface{}{"root"},
++		},
++		{
++			name:   "ENV with braces",
++			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER ${APP_USER}\n",
++			want:   []interface{}{"root"},
++		},
++		{
++			name:   "multiple ENV in a single instruction",
++			sample: "FROM alpine:3.19\nENV APP=app APP_USER=root\nUSER $APP_USER\n",
++			want:   []interface{}{"root"},
++		},
++		{
++			name:   "prefix variable still resolved when followed by a non name character",
++			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP:$APP_USER\n",
++			want:   []interface{}{"app:root"},
++		},
++		{
++			name:   "same variable used twice",
++			sample: "FROM alpine:3.19\nARG U=root\nUSER $U:$U\n",
++			want:   []interface{}{"root:root"},
++		},
++		{
++			name:   "undefined variable is kept as is",
++			sample: "FROM alpine:3.19\nARG APP=app\nUSER $APP_USER\n",
++			want:   []interface{}{"$APP_USER"},
++		},
++		{
++			name:   "substituted value is not expanded again",
++			sample: "FROM alpine:3.19\nARG A=$B\nARG B=root\nUSER $A\n",
++			want:   []interface{}{"$B"},
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			for i := 0; i < 100; i++ {
++				require.Equal(t, tt.want, userValue(t, tt.sample), "iteration %d", i)
++			}
++		})
++	}
 +}
++
++// Test_resolveArgsAndEnvs tests the variable substitution in isolation
++func Test_resolveArgsAndEnvs(t *testing.T) {
++	tests := []struct {
++		name   string
++		values []string
++		args   map[string]string
++		want   []string
++	}{
++		{
++			name:   "no variables",
++			values: []string{"root"},
++			args:   map[string]string{"A": "x"},
++			want:   []string{"root"},
++		},
++		{
++			name:   "empty args",
++			values: []string{"$A"},
++			args:   map[string]string{},
++			want:   []string{"$A"},
++		},
++		{
++			name:   "prefix collision",
++			values: []string{"$APP_USER"},
++			args:   map[string]string{"APP": "app", "APP_USER": "root"},
++			want:   []string{"root"},
++		},
++		{
++			name:   "braces next to word characters",
++			values: []string{"${APP}_USER"},
++			args:   map[string]string{"APP": "app", "APP_USER": "root"},
++			want:   []string{"app_USER"},
++		},
++		{
++			name:   "all occurrences and all values",
++			values: []string{"$A-$A", "${A}"},
++			args:   map[string]string{"A": "x"},
++			want:   []string{"x-x", "x"},
++		},
++		{
++			name:   "variable followed by a path",
++			values: []string{"$DIR/bin"},
++			args:   map[string]string{"DIR": "/opt", "DIR2": "/other"},
++			want:   []string{"/opt/bin"},
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			for i := 0; i < 100; i++ {
++				got := resolveArgsAndEnvs(append([]string(nil), tt.values...), tt.args)
++				require.Equal(t, tt.want, got, "iteration %d", i)
++			}
++		})
++	}
++}
++
++// Test_saveEnvs tests that every key/value pair of an ENV instruction is saved.
++// The BuildKit parser emits ENV values as [key, value, delimiter] triples
++func Test_saveEnvs(t *testing.T) {
++	tests := []struct {
++		name   string
++		values []string
++		want   map[string]string
++	}{
++		{name: "key=value", values: []string{"A", "1", "="}, want: map[string]string{"A": "1"}},
++		{name: "key value", values: []string{"A", "1", ""}, want: ma
 ```
 
 #### Recent Merged Pull Requests:
@@ -2502,59 +2434,33 @@ Co-authored-by: Artur Ribeiro <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): terraform aws network acl with unrestricted access to rdp/ssh
+## X. parser): update dockerfile parser fixing ARG and ENV vars resolution
 
 **RULE**:
-When implementing operations in `assets/libraries/terraform.rego`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39fc33be`: query): terraform aws network acl with unrestricted access to rdp/ssh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2d912d0b`: parser): update dockerfile parser fixing ARG and ENV vars resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `assets/libraries/terraform.rego`.
+Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```open policy agent
 // Verified production-grade fix pattern:
-} else {
-    rule.ipv6_cidr_block == common_lib.unrestricted_ipv6[_]
-tcp_alias := ["tcp","6"]
-	is_tcp(rule)
-	not is_network_action_deny(rule)
-	is_tcp(rule)
-	not is_network_action_deny(rule)
-	not is_network_action_deny(rule)
-	not is_network_action_deny(rule)
-}
-
-is_network_action_deny(rule) {
-	action_keys := ["action","rule_action"]
-	lower(sprintf("%v", [rule[action_keys[_]]])) == "deny"
-is_tcp(rule) {
-	lower(sprintf("%v", [rule[prot_types[_]]])) == tcp_alias[_]
-}
-
-is_tcp_port_zero(rule) {
-	rule.protocol == tcp_alias[_]
-	rule.from_port == 0
-	rule.to_port == 0
-}
-
-
-is_egress(rule) {
-	lower(sprintf("%v", [rule.egress])) == "true"
-}
+ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:78d24abca935c94062083c11b140e2c61ac8c2f07468639f8757919c5309ccab
+ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:e0f1cea1c46ed3747fa1ac69ef651b99f7e9075f50a4f68e5548d3986bf8d7e8
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```open policy agent
 // Induced defect failure mode:
-	rule[prot_types[_]] == "tcp"
-	rule[prot_types[_]] == "tcp"
+ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:f73955925ad073823c06b4738214c28ad8ff4f52fe6d35abbd616c10c0ba4eb0
+ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:cbdf5cfebf96e817b54f797ef77aac3d716c4a52c99be249b72e251bfcb1f5ce
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39fc33be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2d912d0b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

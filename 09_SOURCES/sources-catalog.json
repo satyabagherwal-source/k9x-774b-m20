@@ -5503,10 +5503,10 @@
     "repository": "Checkmarx/kics",
     "platform": "github",
     "sourceUrl": "https://github.com/Checkmarx/kics",
-    "sourceVersion": "39fc33be",
+    "sourceVersion": "2d912d0b",
     "license": "Apache-2.0",
-    "contentHash": "bd77c3097d70dd5be47626346b1eb74a8ff7989ff209d9a2131ad60bb2715c6a",
-    "lastHarvestedAt": "2026-11-28T07:49:38.544Z",
+    "contentHash": "ddd4fe2294ea97e7a006cdba411631a948e56111b9f3dc6c73f43f57b2a44380",
+    "lastHarvestedAt": "2026-12-02T20:16:46.155Z",
     "learningId": "learn-github-checkmarx-kics"
   },
   "olric-data-olric": {

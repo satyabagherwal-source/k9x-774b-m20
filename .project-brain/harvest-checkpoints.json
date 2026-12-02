@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T20:07:03.832Z",
+  "last_updated": "2026-12-02T20:16:46.164Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8376,14 +8376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-checkmarx-kics",
-      "content_hash": "bd77c3097d70dd5be47626346b1eb74a8ff7989ff209d9a2131ad60bb2715c6a",
-      "verified_at": "2026-11-28T07:49:38.553Z",
+      "content_hash": "ddd4fe2294ea97e7a006cdba411631a948e56111b9f3dc6c73f43f57b2a44380",
+      "verified_at": "2026-12-02T20:16:46.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:49:38.553Z"
+      "last_updated": "2026-12-02T20:16:46.164Z"
     },
     "olric-data/olric": {
       "repository": "olric-data/olric",

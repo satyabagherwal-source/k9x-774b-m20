@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T20:07:10.964Z",
-  "total_records": 3178,
+  "last_updated": "2026-12-02T20:17:24.089Z",
+  "total_records": 3179,
   "domains": {
     "A": {
       "total": 30,
@@ -1935,7 +1935,7 @@
       ]
     },
     "H": {
-      "total": 773,
+      "total": 774,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2709,7 +2709,8 @@
         "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-learnings-core-invari",
         "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants",
         "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
-        "DOM-H-FEEF566B"
+        "DOM-H-FEEF566B",
+        "DOM-H-6B831FB8"
       ]
     },
     "I": {
@@ -15969,8 +15970,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "460e69d07ec1f5505447c265ee5322fa3c4035785fac58bee997a628e6e1b3b1",
-      "created_at": "2026-12-02T20:07:10.964Z"
+      "content_hash": "0511513db7f965b78f301f5bc84657fa7ae30729917dd171a94c2993812418e6",
+      "created_at": "2026-12-02T20:17:24.089Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18828,8 +18829,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "71aa5e1b551ab35e859094c6b7c41f70806b1dbd9ebbd099f337e88cefecfa24",
-      "created_at": "2026-12-02T20:07:09.948Z"
+      "content_hash": "427aeabf4242688c6ea164729c79440a76af1705a234db082135a70875f61493",
+      "created_at": "2026-12-02T20:17:22.954Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -44686,8 +44687,8 @@
       "title": "Research & Knowledge Intelligence: Checkmarx/kics Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-research-knowledge-intelligence-checkmarx-kics-core-invariants.md",
       "repository": "Checkmarx/kics",
-      "content_hash": "57c159d09d0a4072913f415ad74e84603d160c37a19be7013cf8631848870593",
-      "created_at": "2026-11-28T07:49:39.015Z"
+      "content_hash": "9ed6aefc8bb5bc52a43b06a57ee4f8e0ab15b379e98d5d32fd2e686685aa1e16",
+      "created_at": "2026-12-02T20:16:46.672Z"
     },
     "domain_intelligence-research-knowledge-intelligence-checkmarx-kics-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-checkmarx-kics-learnings-core-invariants",
@@ -44695,8 +44696,8 @@
       "title": "Research & Knowledge Intelligence: checkmarx-kics-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-learnings-research-knowledge-intelligence-checkmarx-kics-learning.md",
       "repository": "checkmarx-kics-learnings",
-      "content_hash": "9a1081256ddfed2fe1d088ae4ab7771e7b40ed0329a7996aa39e795a8e28a63c",
-      "created_at": "2026-11-28T07:49:43.576Z"
+      "content_hash": "29faa72584cf4e3271b64134211b39803330aeff982e95079206c5a489d2f77f",
+      "created_at": "2026-12-02T20:17:20.757Z"
     },
     "domain_intelligence-technical-construction-intelligence-xcodesorg-xcodesapp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xcodesorg-xcodesapp-core-invariants",
@@ -54687,6 +54688,48 @@
       "repository": "hf-lumineresearch-lumine2-learnings",
       "content_hash": "b858b7d599c5d1c157aac37cfa7c77484137d0cccb23115d75d3899589f8a3a8",
       "created_at": "2026-12-02T19:57:40.574Z"
+    },
+    "DOM-H-6B831FB8": {
+      "record_id": "DOM-H-6B831FB8",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "parser): update dockerfile parser fixing ARG and ENV vars resolution",
+      "content": "When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "9e1e32595ef2c6c9ab6e25e21d7c6831b6cb9b474353f8dc3af7d848158dfcc3",
+      "summary": "Prevents defects observed in production commit `2d912d0b`: parser): update dockerfile parser fixing ARG and ENV vars resolution. Unvalidated -> When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "provenance": {
+        "source_uri": "project://checkmarx-kics/checkmarx-kics-learnings.md",
+        "source_version": "2d912d0b",
+        "observed_at": "2026-12-02T20:16:44.824Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (checkmarx-kics)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of checkmarx-kics"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T20:17:19.532Z"
     }
   }
 }

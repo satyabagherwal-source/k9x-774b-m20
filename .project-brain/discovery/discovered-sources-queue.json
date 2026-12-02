@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T19:57:43.586Z",
+  "updated_at": "2026-12-02T20:17:20.117Z",
   "stats": {
-    "total_discovered": 13107,
-    "approved_pending_harvest": 12444,
+    "total_discovered": 13108,
+    "approved_pending_harvest": 12445,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 12490,
-      "OFFICIAL_DOCUMENTATION": 346,
+      "OFFICIAL_DOCUMENTATION": 347,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 74,
@@ -283743,6 +283743,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
         "fileName": "dnscontrol-dnscontrol-learnings.md"
+      }
+    },
+    "SRC-B6128E507425": {
+      "id": "SRC-B6128E507425",
+      "url": "https://docs.docker.com/engine/reference/builder",
+      "title": "https://docs.docker.com/engine/reference/builder",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:17:20.117Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
+        "fileName": "checkmarx-kics-learnings.md"
       }
     }
   }
