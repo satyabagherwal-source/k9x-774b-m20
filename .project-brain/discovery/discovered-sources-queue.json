@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T22:57:14.791Z",
+  "updated_at": "2026-12-02T23:58:13.198Z",
   "stats": {
-    "total_discovered": 13161,
-    "approved_pending_harvest": 12498,
+    "total_discovered": 13163,
+    "approved_pending_harvest": 12500,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12532,
+      "COMMUNITY_AND_EXPERT": 12534,
       "OFFICIAL_DOCUMENTATION": 347,
       "STANDARDS_AND_SPECIFICATIONS": 177,
       "ENGINEERING_BLOGS": 7,
@@ -284931,6 +284931,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
         "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-C3923600C463": {
+      "id": "SRC-C3923600C463",
+      "url": "https://github.com/cilium/sphinx_rtd_theme.git@cilium/main",
+      "title": "https://github.com/cilium/sphinx_rtd_theme.git@cilium/main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T23:58:13.069Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-260A92602EF0": {
+      "id": "SRC-260A92602EF0",
+      "url": "https://github.com/cilium/sphinx_rtd_theme.git@aaa00bd49e9873767577c3d8cab45333b027c32c",
+      "title": "https://github.com/cilium/sphinx_rtd_theme.git@aaa00bd49e9873767577c3d8cab45333b027c32c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T23:58:13.198Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

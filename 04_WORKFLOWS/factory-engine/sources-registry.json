@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T23:48:37.639Z",
-    "lastVerified": "2026-12-02T23:48:37.639Z",
+    "lastChecked": "2026-12-02T23:58:12.521Z",
+    "lastVerified": "2026-12-02T23:58:12.521Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -283,8 +283,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T23:18:28.194Z",
-    "lastVerified": "2026-12-02T23:18:28.194Z",
+    "lastChecked": "2026-12-02T23:58:07.436Z",
+    "lastVerified": "2026-12-02T23:58:07.436Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1756,14 +1756,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T19:13:43.659Z",
-    "lastVerified": "2026-12-02T19:13:43.659Z",
+    "lastChecked": "2026-12-02T23:58:07.650Z",
+    "lastVerified": "2026-12-02T23:58:07.650Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "96ec34e840b1fd475fa28f29b9d84665f7b865049c915ab7be53734906bbacf8",
+    "contentHash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4221,9 +4221,9 @@
   "kucherenko-jscpd": {
     "name": "jscpd",
     "officialUrl": "https://github.com/kucherenko/jscpd",
-    "lastChecked": "2026-12-01T21:34:01.679Z",
+    "lastChecked": "2026-12-02T23:57:52.441Z",
     "revisionIdentifier": "45390947",
-    "lastVerified": "2026-12-01T21:34:01.679Z"
+    "lastVerified": "2026-12-02T23:57:52.441Z"
   },
   "hf-tongyi-mai-z-image-turbo": {
     "name": "Tongyi-MAI/Z-Image-Turbo",
@@ -6283,9 +6283,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-02T03:15:43.707Z",
+    "lastChecked": "2026-12-02T23:58:04.933Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-02T03:15:43.707Z"
+    "lastVerified": "2026-12-02T23:58:04.933Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -6798,9 +6798,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-02T04:33:36.224Z",
+    "lastChecked": "2026-12-02T23:57:59.904Z",
     "revisionIdentifier": "689215dd",
-    "lastVerified": "2026-12-02T04:33:36.224Z"
+    "lastVerified": "2026-12-02T23:57:59.904Z"
   },
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
@@ -9740,5 +9740,19 @@
     "lastChecked": "2026-12-02T23:48:19.038Z",
     "revisionIdentifier": "50835e2e",
     "lastVerified": "2026-12-02T23:48:19.038Z"
+  },
+  "agamm-pseo-next": {
+    "name": "pseo-next",
+    "officialUrl": "https://github.com/agamm/pseo-next",
+    "lastChecked": "2026-12-02T23:57:54.943Z",
+    "revisionIdentifier": "2f816d2c",
+    "lastVerified": "2026-12-02T23:57:54.943Z"
+  },
+  "damascenorafael-reminders-menubar": {
+    "name": "reminders-menubar",
+    "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
+    "lastChecked": "2026-12-02T23:57:57.424Z",
+    "revisionIdentifier": "f5330cb5",
+    "lastVerified": "2026-12-02T23:57:57.424Z"
   }
 }

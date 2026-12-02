@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T23:48:42.674Z",
+  "last_updated": "2026-12-02T23:58:16.501Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29309,
+  "total_items": 29312,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "f31c6b17",
-      "content_hash": "fc11b8274987a6bfe456f76ed73d7a3671f3c1dd62c1f01a0f9cf8c6bac81fcc",
+      "source_version": "9ab90a4d",
+      "content_hash": "53fa82ac542f4a4d5465c3fa13f3e1dc8cc6d835ed36f3a09684b7cca11a583d",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T19:13:46.226Z"
+      "persisted_at": "2026-12-02T23:58:09.575Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "f31c6b17",
-      "content_hash": "1adda869ef2f17209f0600950b836ed6fa2d3971049b6fd0ab704ea891f4a468",
+      "source_version": "9ab90a4d",
+      "content_hash": "e26c6fa9911bca7afb326faacddc7fc1525de1d2502ef1b30d8cbf74e7902ee3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:13:46.526Z"
+      "persisted_at": "2026-12-02T23:58:09.787Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3d62ada47eeb5bc848d868c0465bce48b0a22f00f35ae45c28fee5302de52c1",
+      "content_hash": "45f60fbacfa50e54907f5a11d7a6f0477aa5cfcef8cb600be5fc2667e4e98a4f",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T19:13:51.843Z"
+      "persisted_at": "2026-12-02T23:58:13.816Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "81541a1185e02e6049a9b588ca2992ca2a835d73969029f6ae10ea54aff30859",
+      "content_hash": "522b6a29971ce4c2266b3463cfc74fd02d7da0086186b70c4671575259d64a88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:13:52.144Z"
+      "persisted_at": "2026-12-02T23:58:14.065Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbd335885ee11d3de346fa2a0b4ef4b1c78dd4333392651ba800b52b88c25449",
+      "content_hash": "6b373eac9536b295762c99993168bc9b7b03bb7cae8628bcd1dcf31f4bbd09d9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:48:42.379Z"
+      "persisted_at": "2026-12-02T23:58:16.256Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "585b7647ddcd4548895e1ca62fc6396b22657598da465d30592d685ad9539bcd",
+      "content_hash": "8ceb51e6ba5953d1f330ac63d0a8e48d535db9d45b7f32f57b5e17661d7d23f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:48:42.674Z"
+      "persisted_at": "2026-12-02T23:58:16.501Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f8140bd887dfa8fd0a9faf9e1bd9d3f4ed9d0ffdf9273986f8952ac487d7e38",
+      "content_hash": "85f7c5d97ae9617efa66c294558b0e1e9d77cd17b4a633b6983eae057f8d0840",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:48:40.613Z"
+      "persisted_at": "2026-12-02T23:58:14.939Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "68b385e5a6a3b13cbfa75354348898db1e16292b378b61f0d22f75cc25859ba7",
+      "content_hash": "53c5b23cc2b89b4ea83deb88ab1387ced89cb2bf58ac8873db4af145001a1e46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:48:40.933Z"
+      "persisted_at": "2026-12-02T23:58:15.169Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214667,8 +214667,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "f31c6b17",
-      "content_hash": "96ec34e840b1fd475fa28f29b9d84665f7b865049c915ab7be53734906bbacf8",
+      "source_version": "9ab90a4d",
+      "content_hash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214871,6 +214871,11 @@
           "number": 11826,
           "title": "stop plugins-staging-gc job on shutdown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11859,
+          "title": "update dependency semver to v3.1.3 [security]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214878,7 +214883,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:13:45.149Z",
+      "verified_at": "2026-12-02T23:58:08.799Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -365858,13 +365863,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1FJM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQQK-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "444cfd039b4496ec484eefeda059e6c3e14a1f875300a8df7abe92b07e06f726",
+      "content_hash": "45c53c24a31826f08c275da2162b03a571b6fc34860edfe2cf5542f4623c4c3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:48:40.313Z"
+      "persisted_at": "2026-12-02T23:58:14.688Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -394695,13 +394700,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1GW5-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DRRN-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "afcea411235d3ffdf5e15d3488c7050b20e05a8d182080a13d16dc3c8a089cbb",
+      "content_hash": "e09f109f665f3fe1e77ea4a9950e90d59ea9be39295d77894503539169684790",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:48:42.053Z"
+      "persisted_at": "2026-12-02T23:58:16.020Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",
@@ -405125,6 +405130,44 @@
       "content_hash": "cad96a33e16eabc23d56024eae46b0828e1f2eb64e7a884ab5c857d00f64ca71",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T23:37:52.476Z"
+    },
+    "rule-11859": {
+      "learning_id": "rule-11859",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11859,
+      "title": "update dependency semver to v3.1.3 [security]",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "9ab90a4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:58:08.799Z"
+    },
+    "candidate_directive-update-dependency-semver-to-v3-1-3-security": {
+      "item_id": "candidate_directive-update-dependency-semver-to-v3-1-3-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DMMD-update-dependency-semver-to-v3-1-3-security.md",
+      "title": "update dependency semver to v3.1.3 [security]",
+      "repository": "cilium/cilium",
+      "source_version": "9ab90a4d",
+      "content_hash": "7c64bdb46493aa9b39001d10b39a29d4ff2b5ae8c57d26404e3fcb7b91f2d22f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T23:58:09.350Z"
+    },
+    "candidate_directive-deps-update-dependency-semver-to-v3-1-3-security": {
+      "item_id": "candidate_directive-deps-update-dependency-semver-to-v3-1-3-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DPVS-deps-update-dependency-semver-to-v3-1-3-security.md",
+      "title": "deps): update dependency semver to v3.1.3 [security]",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68e271fa7bb3e0c7ffa6b77afde5f1a271e4cea7c42540952ae8633cdbc9fcad",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T23:58:13.577Z"
     }
   },
   "ai-builder-brain": {

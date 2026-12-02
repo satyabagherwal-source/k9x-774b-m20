@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:48:33.568Z",
-  "total_cycles_completed": 14675,
-  "total_learnings_persisted": 14675,
-  "total_rules_promoted": 12855,
+  "last_updated": "2026-12-02T23:58:09.082Z",
+  "total_cycles_completed": 14676,
+  "total_learnings_persisted": 14676,
+  "total_rules_promoted": 12856,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:35:03.552Z",
-      "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:35:10.501Z",
       "repository": "microsoft/react-native-windows",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T23:48:33.568Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T23:58:09.082Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

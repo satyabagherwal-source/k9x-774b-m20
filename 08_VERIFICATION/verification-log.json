@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-P1X7",
-    "timestamp": "2026-12-01T11:43:32.347Z",
-    "repository": "BAAI/bge-small-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
-    "contentHash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-2LXG",
     "timestamp": "2026-12-01T11:54:04.804Z",
     "repository": "Qwen/Qwen3.8-27B",
@@ -7490,6 +7475,21 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-DMEN",
+    "timestamp": "2026-12-02T23:58:09.071Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -15518,3 +15518,4 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `f4f7b0b9` | Multi-dimensional audit evidence | 2026-12-02T23:37:45.574Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `5c16aa7c` | Multi-dimensional audit evidence | 2026-12-02T23:37:47.316Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `441ca4e4` | Multi-dimensional audit evidence | 2026-12-02T23:48:33.561Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9ab90a4d` | Multi-dimensional audit evidence | 2026-12-02T23:58:09.076Z |

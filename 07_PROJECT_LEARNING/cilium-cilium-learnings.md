@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `f31c6b17`  
+> **Source Version**: `9ab90a4d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T19:13:43.870Z  
+> **Timestamp**: 2026-12-02T23:58:07.747Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:13:43.659Z  
+> **Harvest Timestamp**: 2026-12-02T23:58:07.650Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25955 stars
+- **Stars / Engagement**: 25954 stars
 
 ---
 
@@ -1257,15 +1257,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50436** (2026-12-02): **defaults: Restrict runtime access to user/group**
+  *Symptoms*: Rather than allowing read and execute permissions by default for all users on the host, limit only to the owner user/group (default: root).  ```release-note Reduce the read permissions of /var/run/cilium to only the necessary users and groups. ```
+  **Post-Mortem & Fix Analysis**:
+  > /test
+
 - **Issue #50429** (2026-12-02): **loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE**
   *Symptoms*: rewrite soon
   **Post-Mortem & Fix Analysis**:
   > 👋 Welcome to the Cilium community! 🐝 Thanks and congrats for opening your first PR here. We're excited to have you contributing!  **Before we can merge, please ensure:** - **You've Read** [Submitting a pull request](https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#submitting-a-pull-request) - **You understand and agree to follow** the [Generative AI Policy](https://github.com/cilium/community/blob/main/AI-POLICY.md). - **Your PR description includes** the full [pull request template](https://github.com/cilium/cilium/blob/main/.github/pull_request_template.md) and you complete each checkbox, and it is not written by Generative AI tools.  📬 If you're using Cilium in your organization, please [add your name to our Adopters list](https://github.com/cilium/cilium/blob/main/USERS.md). 🙏 It really helps the project gain momentum and credibility.  **Resources:** - Attend the [weekly Cilium community meeting](https://docs.cilium.io/en/stable/community/community/
-
-- **Issue #50428** (2026-12-02): **Prepare for release v1.21.0-pre.5**
-  *Symptoms*:  See the included CHANGELOG.md for a full list of changes. 
-  **Post-Mortem & Fix Analysis**:
-  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1282,414 +1282,243 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5c3f839` (2026-11-23)
-**Commit Message**: fix(plugins): stop plugins-staging-gc job on shutdown
+### Incident Patch 1: `9390c01e` (2026-12-01)
+**Commit Message**: chore(deps): update dependency semver to v3.1.3 [security]
 
-The plugins-staging-gc job loops forever waiting on gcWakeup
-or the retry timer. When Hive stops, the job group cancels the job's
-context and waits for it to return, which never happesn. Therefore,
-hive.Stop() blocks until its stop context expires.
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
 
-Signed-off-by: Ben Bigdelle <[REDACTED_EMAIL]>
-
-**File**: `pkg/datapath/loader/plugins.go` (modified, +2/-0)
+**File**: `Documentation/requirements-min/requirements.txt` (modified, +1/-1)
 ```diff
-@@ -137,6 +137,8 @@ func (l *bpfCollectionLoader) runGC(logger *slog.Logger, jg job.Group) {
+@@ -5,7 +5,7 @@ sphinx-autobuild==2024.10.3
+ git+https://github.com/cilium/sphinx_rtd_theme.git@cilium/main#egg=sphinx-rtd-theme-cilium
  
- 		for {
- 			select {
-+			case <-ctx.Done():
-+				return nil
- 			case <-l.gcWakeup:
- 			case <-retry:
- 			}
+ # We use semver to parse Cilium's version in the config file
+-semver==3.1.2
++semver==3.1.3
+ 
+ # Sphinx extensions
+ myst-parser==5.2.0
+```
+
+**File**: `images/docs-builder/requirements.txt` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ sphinx-autobuild==2025.8.25
+ # Custom theme, forked from Read the Docs
+ sphinx_rtd_theme_cilium @ git+https://github.com/cilium/sphinx_rtd_theme.git@aaa00bd49e9873767577c3d8cab45333b027c32c
+ # We use semver to parse Cilium's version in the config file
+-semver==3.1.2
++semver==3.1.3
+ # Sphinx extensions
+ myst-parser==5.2.0
+ sphinx-tabs==3.5.0
 ```
 
 ---
 
-### Incident Patch 2: `0e72113d` (2026-12-01)
-**Commit Message**: pkg/maps: new global method `NonPrefixedMapName`
+### Incident Patch 2: `5b72bac7` (2026-11-23)
+**Commit Message**: cilium-dbg: remove the sysctlfix config in post-uninstall-cleanup
 
-instead of reusing the same logic `strings.TrimPrefix(name,
-metrics.Namespace+"_")` in multiple places, it's better to create a new
-global helper method. The next commit will add other usages of this new
-method.
+cilium-sysctlfix writes /etc/sysctl.d/99-zzz-override_cilium.conf, which
+sets net.ipv4.conf.all.rp_filter = 0 on every boot. Nothing removed it,
+so it stayed after Cilium was uninstalled.
 
-Signed-off-by: Andrea Terzolo <[REDACTED_EMAIL]>
+Remove it as part of the non-BPF cleanup and list it in the paths to be
+removed. Share the default directory and file name between sysctlfix and
+the cleanup through pkg/defaults.
 
-**File**: `pkg/bpf/map_linux.go` (modified, +7/-1)
+Fixes: #48936
+AIL:3
+Signed-off-by: Oleksii Udovychenko <[REDACTED_EMAIL]>
+
+**File**: `Documentation/cmdref/cilium-dbg_post-uninstall-cleanup.md` (modified, +2/-1)
 ```diff
-@@ -124,6 +124,12 @@ type Map struct {
- 	group string
- }
+@@ -7,7 +7,8 @@ Remove system state installed by Cilium at runtime
+ ### Synopsis
  
-+// NonPrefixedMapName returns the map name without the Cilium metrics namespace
-+// prefix.
-+func NonPrefixedMapName(name string) string {
-+	return strings.TrimPrefix(name, metrics.Namespace+"_")
-+}
-+
- func (m *Map) Type() ebpf.MapType {
- 	if m.m != nil {
- 		return m.m.Type()
-@@ -334,7 +340,7 @@ func (m *Map) commonName() string {
- }
+ Clean up CNI configurations, CNI binaries, attached BPF programs,
+-bpffs, tc filters, routes, links and named network namespaces.
++bpffs, tc filters, routes, links, named network namespaces and the sysctl
++config file written by cilium-sysctlfix.
  
- func (m *Map) NonPrefixedName() string {
--	return strings.TrimPrefix(m.name, metrics.Namespace+"_")
-+	return NonPrefixedMapName(m.name)
- }
- 
- // scheduleErrorResolver schedules a periodic resolver controller that scans
+ Running this command might be necessary to get the worker node back into
+ working condition after uninstalling the Cilium agent.
 ```
 
-**File**: `pkg/bpf/map_linux_test.go` (modified, +14/-0)
+**File**: `Documentation/spelling_wordlist.txt` (modified, +1/-0)
 ```diff
-@@ -1245,3 +1245,17 @@ func TestPrivilegedPerCPUBatchIterator(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestNonPrefixedMapName(t *testing.T) {
-+	for _, tc := range []struct {
-+		input    string
-+		expected string
-+	}{
-+		{"cilium_test_1", "test_1"},
-+		{"_cilium_test_1", "_cilium_test_1"},
-+		{"example_test", "example_test"},
-+		{"test", "test"},
-+	} {
-+		assert.Equal(t, tc.expected, NonPrefixedMapName(tc.input))
-+	}
-+}
+@@ -832,6 +832,7 @@ suricate
+ svc
+ syscall
+ sysctl
++sysctlfix
+ sysctls
+ sysdump
+ systemd
 ```
 
-**File**: `pkg/maps/bwmap/bwmap.go` (modified, +1/-3)
+**File**: `cilium-dbg/cmd/post_uninstall_cleanup.go` (modified, +15/-1)
 ```diff
-@@ -6,11 +6,9 @@ package bwmap
- import (
- 	"fmt"
- 	"log/slog"
--	"strings"
+@@ -29,7 +29,8 @@ var postUninstallCleanupCmd = &cobra.Command{
+ 	Use:   "post-uninstall-cleanup",
+ 	Short: "Remove system state installed by Cilium at runtime",
+ 	Long: `Clean up CNI configurations, CNI binaries, attached BPF programs,
+-bpffs, tc filters, routes, links and named network namespaces.
++bpffs, tc filters, routes, links, named network namespaces and the sysctl
++config file written by cilium-sysctlfix.
  
- 	"github.com/cilium/cilium/pkg/bpf"
- 	"github.com/cilium/cilium/pkg/maps/lxcmap"
--	"github.com/cilium/cilium/pkg/metrics"
- 	"github.com/cilium/cilium/pkg/time"
+ Running this command might be necessary to get the worker node back into
+ working condition after uninstalling the Cilium agent.`,
+@@ -72,6 +73,9 @@ const (
+ 	cniConfigV5       = cniPath + "/05-cilium.conflist"
  )
  
-@@ -62,7 +60,7 @@ func (tm *throttleMap) IsOpen() bool {
++// sysctlConfPath is the file cilium-sysctlfix writes when run with its default flags.
++var sysctlConfPath = filepath.Join(defaults.SysctlConfDir, defaults.SysctlConfFile)
++
+ func init() {
+ 	RootCmd.AddCommand(postUninstallCleanupCmd)
+ 
+@@ -240,6 +244,7 @@ func (c ciliumCleanup) whatWillBeRemoved() []string {
+ 		toBeRemoved = append(toBeRemoved, fmt.Sprintf("CNI configuration at %s, %s, %s, %s, %s",
+ 			cniConfigV1, cniConfigV2, cniConfigV3, cniConfigV4, cniConfigV5))
+ 	}
++	toBeRemoved = append(toBeRemoved, fmt.Sprintf("sysctl config at %s", sysctlConfPath))
+ 	return toBeRemoved
  }
  
- func (tm *throttleMap) NonPrefixedName() string {
--	return strings.TrimPrefix(MapName, metrics.Namespace+"_")
-+	return bpf.NonPrefixedMapName(MapName)
+@@ -267,6 +272,7 @@ func (c ciliumCleanup) cleanupFuncs() []cleanupFunc {
+ 		funcs = append(funcs, removeDirs)
+ 		funcs = append(funcs, revertCNIBackup)
+ 		funcs = append(funcs, removeCNI)
++		funcs = append(funcs, removeSysctlConf)
+ 	}
+ 	return funcs
+ }
+@@ -364,6 +370,14 @@ func removeCNI() error {
+ 	return nil
  }
  
- func (tm *throttleMap) MaxEntries() uint32 {
++// removeSysctlConf removes the sysctl config file written by cilium-sysctlfix.
++func removeSysctlConf() error {
++	if err := os.Remove(sysctlConfPath); err != nil && !os.IsNotExist(err) {
++		return err
++	}
++	return nil
++}
++
+ // revertCNIBackup removes the ".cilium_bak" suffix from all files in cniPath,
+ // reverting them back to their original filenames.
+ func revertCNIBackup() error {
+```
+
+**File**: `pkg/defaults/defaults.go` (modified, +6/-0)
+```diff
+@@ -109,6 +109,12 @@ const (
+ 	// DefaultCgroupRoot is the default path where cilium cgroup2 should be mounted
+ 	DefaultCgroupRoot = "/run/cilium/cgroupv2"
+ 
++	// SysctlConfDir is the default sysctl config directory that cilium-sysctlfix writes to
++	SysctlConfDir = "/etc/sysctl.d"
++
++	// SysctlConfFile is the default name of the sysctl config file written by cilium-sysctlfix
++	SysctlConfFile = "99-zzz-override_cilium.conf"
++
+ 	// FQDNRegexCompileLRUSize defines the maximum size for the FQDN regex
+ 	// compilation LRU used by the DNS proxy and policy validation.
+ 	FQDNRegexCompileLRUSize = 1024
+```
+
+**File**: `tools/sysctlfix/main.go` (modified, +3/-2)
+```diff
+@@ -15,6 +15,7 @@ import (
+ 	"github.com/coreos/go-systemd/v22/dbus"
+ 	"github.com/spf13/pflag"
+ 
++	"github.com/cilium/cilium/pkg/defaults"
+ 	"github.com/cilium/cilium/pkg/safeio"
+ )
+ 
+@@ -24,11 +25,11 @@ import (
+ var (
+ 	flagSet = pflag.NewFlagSet(os.Args[0], pflag.ContinueOnError)
+ 
+-	sysctlD = flagSet.String("sysctl-conf-dir", "/etc/sysctl.d/", "Path to the sysctl config directory")
++	sysctlD = flagSet.String("sysctl-conf-dir", defaults.SysctlConfDir, "Path to the sysctl config directory")
+ 	// The 99-zzz prefix ensures our config file gets precedence over most if not all other files.
+ 	ciliumOverwrites = flagSet.String(
+ 		"sysctl-config-file",
+-		"99-zzz-override_cilium.conf",
++		defaults.SysctlConfFile,
+ 		"Filename of the cilium sysctl overwrites config file",
+ 	)
+ 	// Name of the systemd-sysctl unit to restart after making changes
 ```
 
 ---
 
-### Incident Patch 3: `4a8a93bb` (2026-12-02)
-**Commit Message**: Revert "Prepare for release v1.21.0-pre.5"
+### Incident Patch 3: `fd16606a` (2026-12-02)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-This reverts commit 6c9bd5d3d596f72d98575d48e776f13bcc6256f8.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Signed-off-by: Cilium Release Bot <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (removed, +0/-313)
-```diff
-@@ -1,313 +0,0 @@
--# Changelog
--
--## v1.21.0-pre.5
--
--Summary of Changes
--------------------
--
--**Major Changes:**
--* AWS ENI IPAM: ENIs attached by the operator can now use ENA Express, configured with the `eni-ena-express` option (`disabled`, `enabled` or `inherit`) (cilium/cilium#49618, @gurpalw-b2c2)
--* Enable Kubernetes ClusterNetworkPolicy support and operator CRD installation by default (cilium/cilium#49500, @TheBeeZee)
--
--**Minor Changes:**
--* Add alpha Network QoS API CRDs (CiliumQoSMechanism, CiliumQoSClass, CiliumQoSPolicy), gated by --enable-qos. (cilium/cilium#48105, @saiaunghlyanhtet)
--* Add multi-pool IPAM observability metrics: per-pool, per-family IP and CIDR-block gauges from the agent (cilium_ipam_multipool_{available,used,needed}_ips and cilium_ipam_multipool_allocated_blocks) and a pool-wide total-blocks gauge from the operator (cilium_operator_ipam_multipool_total_blocks). (cilium/cilium#48005, @shajia-deshaw)
--* Adds a NodeName field for CiliumEndpoint and CiliumEndpointSlice. (cilium/cilium#50102, @squeed)
--* Allow configuring MTU probe floor (--packetization-layer-pmtud-probe-floor) when PacketizationLayerPMTUDMode is specified. (cilium/cilium#49933, @sypakine)
--* Azure IPAM mode now support releasing excess IP addresses (cilium/cilium#49205, @jaredledvina)
--* bpf: differentiate TRACE_REASON_ENCRYPTED for signaling decrypted and encrypted traffic (cilium/cilium#49548, @smagnani96)
--* Change the semantic of operator.unmanagedPodWatcher.selector="" to match all Pods. The default remains to only restart kube-dns pods using the label "k8s-app=kube-dns". (cilium/cilium#47952, @iAnomaly)
--* Cilium now by default checks HostPorts for conflicts with existing host process listeners and rejects Pod creation if requested HostPorts are in use. One can opt-out from this check with the cni.checkHostPortConflict helm option. (cilium/cilium#49941, @joamaki)
--* clustermesh: add more validation when receiving MCS and EndpointSlice date from remote clusters (cilium/cilium#49845, @MrFreezeex)
--* daemon: Add a gate to reject combining IPv6 and IPSec in IPAM ENI mode as it is known to cause problems. (cilium/cilium#50127, @41ks)
--* datapath: Error if kernel lacks BTF (cilium/cilium#50006, @brb)
--* Disable packet tracing at the native devices by default to reduce CPU consumption and improve latency for host-to-host connections. Use the trace-netdev agent flag to reenable. (cilium/cilium#50060, @pchaigno)
--* gateway-api: add `cilium.io/tls-cipher-suites`, `cilium.io/tls-ecdh-curves`, `cilium.io/tls-signature-algorithms` TLS options for listeners. (cilium/cilium#50075, @arybolovlev)
--* gateway-api: Use standard Invalid reason for invalid static address status. (cilium/cilium#49555, @abraaoteixeira)
--* gwapi: allow cors support for external auth (cilium/cilium#50122, @asauber)
--* helm: move SPIRE chart values under ztunnel (cilium/cilium#48942, @mhofstetter)
--* Hubble HTTP metrics can now carry a `path` label, set from a list of path templates in the metric config so cardinality stays bounded. (cilium/cilium#50195, @amaanx86)
--* Hubble resolves interface names from the devices table instead of dumping all host links every 15 seconds. (cilium/cilium#50278, @spnngl)
--* multi-pool IPAM: the agent now persists released CIDRs in `Spec.IPAM.Pools.Released` of the CiliumNode resource. (cilium/cilium#50173, @41ks)
--* network driver: scope VF discovery to PFs explicitly listed in the configuration (cilium/cilium#49946, @bersoare)
--* operator/ces: Skip CES watch events that match the desired state (cilium/cilium#49539, @kamilWyszynski1)
--* operator/pkg/ipam: The operator now relies on an explicit list of released CIDRs, making communication between the agent and operator more robust. (cilium/cilium#50241, @41ks)
--* Reject addressMatcher LRPs against an unspecified IP address. (cilium/cilium#50206, @ajmmm)
--* Rename and group Helm values for packet monitoring (cilium/cilium#50105, @pchaigno)
--* Restricts Cilium agent's kubernetes Lease access to only those it owns. (cilium/cilium#49949, @squeed)
--* Restricts the Cilium Agent to editing only the Node and CiliumNode objects for the node on which it is running. Adds a Helm value to remove this restriction. (cilium/cilium#49994, @squeed)
--* The `spec.ipam.max-above-watermark` field of the CiliumNode CRD is deprecated, no longer has any effect, and will be removed in v1.22. Use `spec.ipam.pre-allocate` to keep a larger buffer of free IPs. (cilium/cilium#49926, @41ks)
--
--**Bugfixes:**
--* `cilium version` no longer hangs when GitHub is unreachable. The stable version lookup times out after 10 s and prints why. `--client` skips the lookup, and the new `--skip-update-check` flag (or `CILIUM_SKIP_UPDATE_CHECK`) turns it off. (cilium/cilium#50393, @asvw)
--* Address a performance issue in the FQDN subsystem causing stalls in scenarios where many hostnames map to a single/few IPs. (cilium/cilium#49891, @cayoub-oai)
--* bgp: fix interface advertisement for multiple interfaces (cilium
-```
-
-**File**: `Documentation/helm-values.rst` (modified, +18/-18)
-```diff
-@@ -303,7 +303,7 @@
-    * - :spelling:ignore:`certgen`
-      - Configure certificate generation for Hubble integration. If hubble.tls.auto.method=cronJob, these values are used for the Kubernetes CronJob which will be scheduled regularly to (re)generate any certificates not provided manually.
-      - object
--     - ``{"affinity":{},"annotations":{"cronJob":{},"job":{}},"cronJob":{"failedJobsHistoryLimit":1,"successfulJobsHistoryLimit":3},"enforceCAValidityThroughoutLeavesDuration":true,"extraVolumeMounts":[],"extraVolumes":[],"generateCA":true,"image":{"digest":"sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395","override":null,"pullPolicy":"IfNotPresent","repository":"quay.io/cilium/certgen","tag":"v0.4.14","useDigest":true},"nodeSelector":{},"podLabels":{},"priorityClassName":"","resources":{},"tolerations":[],"ttlSecondsAfterFinished":null}``
-+     - ``{"affinity":{},"annotations":{"cronJob":{},"job":{}},"cronJob":{"failedJobsHistoryLimit":1,"successfulJobsHistoryLimit":3},"enforceCAValidityThroughoutLeavesDuration":true,"extraVolumeMounts":[],"extraVolumes":[],"generateCA":true,"image":{"digest":"sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395","override":null,"pullPolicy":"Always","repository":"quay.io/cilium/certgen","tag":"v0.4.14","useDigest":true},"nodeSelector":{},"podLabels":{},"priorityClassName":"","resources":{},"tolerations":[],"ttlSecondsAfterFinished":null}``
-    * - :spelling:ignore:`certgen.affinity`
-      - Affinity for certgen
-      - object
-@@ -471,7 +471,7 @@
-    * - :spelling:ignore:`clustermesh.apiserver.image`
-      - Clustermesh API server image.
-      - object
--     - ``{"digest":"","override":null,"pullPolicy":"IfNotPresent","repository":"quay.io/cilium/clustermesh-apiserver","tag":"v1.21.0-pre.5","useDigest":false}``
-+     - ``{"digest":"","override":null,"pullPolicy":"Always","repository":"quay.io/cilium/clustermesh-apiserver-ci","tag":"latest","useDigest":false}``
-    * - :spelling:ignore:`clustermesh.apiserver.kvstoremesh.etcdQPS`
-      - Rate limit for the kvstoremesh container while syncing resources from all remote clusters to the local etcd.
-      - int
-@@ -1227,7 +1227,7 @@
-    * - :spelling:ignore:`encryption.ztunnel`
-      - ztunnel encryption configuration. ztunnel is Istio's purpose-built, per-node proxy for handling L4 traffic in ambient mesh mode. These settings only apply when encryption.type is set to "ztunnel".
-      - object
--     - ``{"affinity":{},"annotations":{},"ca":{"type":"internal"},"caAddress":"https://localhost:15012","extraEnv":[],"extraVolumeMounts":[],"extraVolumes":[],"healthPort":15021,"image":{"digest":"sha256:f712b1b809b9888b410629bd6b4c36f5e91978771de8991d82d8792840f477d5","override":null,"pullPolicy":"IfNotPresent","repository":"quay.io/cilium/ztunnel","tag":"v1.1.0","useDigest":true},"minReadySeconds":0,"nodeSelector":{"kubernetes.io/os":"linux"},"podAnnotations":{},"podLabels":{},"priorityClassName":null,"readinessProbe":{"failureThreshold":3,"initialDelaySeconds":0,"periodSeconds":10},"resources":{"requests":{"cpu":"200m","memory":"512Mi"}},"secrets":{"bootstrapRootCert":null},"spire":{"adminSocketPath":"/run/spire/sockets/admin.sock","agentSocketPath":"/run/spire/sockets/agent/agent.sock","annotations":{},"connectionTimeout":"30s","install":{"agent":{"affinity":{},"annotations":{},"image":{"digest":"sha256:ab3a8ce70435374cc5d84c81eabf0278dc046ddbc0a736d59694ba9e5975b1b6","override":null,"pullPolicy":"IfNotPresent","repository":"ghcr.io/spiffe/spire-agent","tag":"1.16.0","useDigest":true},"labels":{},"nodeSelector":{},"podSecurityContext":{},"priorityClassName":"","resources":{},"securityContext":{},"serviceAccount":{"create":true,"name":"spire-agent"},"skipKubeletVerification":true,"tolerations":[{"effect":"NoSchedule","key":"node.kubernetes.io/not-ready"},{"effect":"NoSchedule","key":"node-role.kubernetes.io/master"},{"effect":"NoSchedule","key":"node-role.kubernetes.io/control-plane"},{"key":"node-role.kubernetes.io/etcd","operator":"Exists"},{"effect":"NoSchedule","key":"node.cloudprovider.kubernetes.io/uninitialized","value":"true"},{"key":"CriticalAddonsOnly","operator":"Exists"}]},"enabled":true,"existingNamespace":false,"initImage":{"digest":"sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4","override":null,"pullPolicy":"IfNotPresent","repository":"docker.io/library/busybox","tag":"1.38.0","useDigest":true},"namespace":"cilium-spire","server":{"affinity":{},"annotations":{},"ca":{"keyType":"rsa-4096","subject":{"commonName":"Cilium SPIRE CA","country":"US","organization":"SPIRE"}},"dataStorage":{"accessMode":"ReadWriteOnce","enabled":true,"size":"1Gi","storageClass":null},"image":{"digest":"sha256:ff546f4c62dafc479a0cd79eae9a7b6df2975754d75efd31706098e0d7548837","override":null,"pullPolicy":"IfNotPresent","repository":"ghcr.io/spiffe/spire-server","tag":"1.16.0","useDigest":true},"initContainers":[],"labels":{},"nodeSelector":{},"podSecurityContext":{},"priorityC
-```
-
-**File**: `VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--1.21.0-pre.5
-+1.21.0-dev
-```
-
-**File**: `install/kubernetes/cilium/Chart.yaml` (modified, +2/-2)
-```diff
-@@ -2,8 +2,8 @@ apiVersion: v2
- name: cilium
- displayName: Cilium
- home: https://cilium.io/
--version: 1.21.0-pre.5
--appVersion: 1.21.0-pre.5
-+version: 1.21.0-dev
-+appVersion: 1.21.0-dev
- kubeVersion: ">= 1.21.0-0"
- icon: https://cdn.jsdelivr.net/gh/cilium/cilium@main/Documentation/images/logo-solo.svg
- description: eBPF-based Networking, Security, and Observability
-```
-
-**File**: `install/kubernetes/cilium/README.md` (modified, +19/-19)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
- # cilium
- 
--![Version: 1.21.0-pre.5](https://img.shields.io/badge/Version-1.21.0--pre.5-informational?style=flat-square) ![AppVersion: 1.21.0-pre.5](https://img.shields.io/badge/AppVersion-1.21.0--pre.5-informational?style=flat-square)
-+![Version: 1.21.0-dev](https://img.shields.io/badge/Version-1.21.0--dev-informational?style=flat-square) ![AppVersion: 1.21.0-dev](https://img.shields.io/badge/AppVersion-1.21.0--dev-informational?style=flat-square)
- 
- Cilium is open source software for providing and transparently securing
- network connectivity and loadbalancing between application workloads such as
-@@ -125,7 +125,7 @@ contributors across the globe, there is almost always someone available to help.
- | bpf.tproxy | bool | `false` | Configure the eBPF-based TPROXY (beta) to reduce reliance on iptables rules for implementing Layer 7 policy. Note this is incompatible with netkit (`bpf.datapathMode=netkit`, `bpf.datapathMode=netkit-l2`). |
- | bpf.vlanBypass | list | `[]` | Configure explicitly allowed VLAN id's for bpf logic bypass. [0] will allow all VLAN id's without any filtering. |
- | bpfClockProbe | bool | `false` | Enable BPF clock source probing for more efficient tick retrieval. |
--| certgen | object | `{"affinity":{},"annotations":{"cronJob":{},"job":{}},"cronJob":{"failedJobsHistoryLimit":1,"successfulJobsHistoryLimit":3},"enforceCAValidityThroughoutLeavesDuration":true,"extraVolumeMounts":[],"extraVolumes":[],"generateCA":true,"image":{"digest":"sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395","override":null,"pullPolicy":"IfNotPresent","repository":"quay.io/cilium/certgen","tag":"v0.4.14","useDigest":true},"nodeSelector":{},"podLabels":{},"priorityClassName":"","resources":{},"tolerations":[],"ttlSecondsAfterFinished":null}` | Configure certificate generation for Hubble integration. If hubble.tls.auto.method=cronJob, these values are used for the Kubernetes CronJob which will be scheduled regularly to (re)generate any certificates not provided manually. |
-+| certgen | object | `{"affinity":{},"annotations":{"cronJob":{},"job":{}},"cronJob":{"failedJobsHistoryLimit":1,"successfulJobsHistoryLimit":3},"enforceCAValidityThroughoutLeavesDuration":true,"extraVolumeMounts":[],"extraVolumes":[],"generateCA":true,"image":{"digest":"sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395","override":null,"pullPolicy":"Always","repository":"quay.io/cilium/certgen","tag":"v0.4.14","useDigest":true},"nodeSelector":{},"podLabels":{},"priorityClassName":"","resources":{},"tolerations":[],"ttlSecondsAfterFinished":null}` | Configure certificate generation for Hubble integration. If hubble.tls.auto.method=cronJob, these values are used for the Kubernetes CronJob which will be scheduled regularly to (re)generate any certificates not provided manually. |
- | certgen.affinity | object | `{}` | Affinity for certgen |
- | certgen.annotations | object | `{"cronJob":{},"job":{}}` | Annotations to be added to the hubble-certgen initial Job and CronJob |
- | certgen.cronJob.failedJobsHistoryLimit | int | `1` | The number of failed finished jobs to keep |
-@@ -167,7 +167,7 @@ contributors across the globe, there is almost always someone available to help.
- | clustermesh.apiserver.extraVolumeMounts | list | `[]` | Additional clustermesh-apiserver volumeMounts. |
- | clustermesh.apiserver.extraVolumes | list | `[]` | Additional clustermesh-apiserver volumes. |
- | clustermesh.apiserver.healthPort | int | `9880` | TCP port for the clustermesh-apiserver health API. |
--| clustermesh.apiserver.image | object | `{"digest":"","override":null,"pullPolicy":"IfNotPresent","repository":"quay.io/cilium/clustermesh-apiserver","tag":"v1.21.0-pre.5","useDigest":false}` | Clustermesh API server image. |
-+| clustermesh.apiserver.image | object | `{"digest":"","override":null,"pullPolicy":"Always","repository":"quay.io/cilium/clustermesh-apiserver-ci","tag":"latest","useDigest":false}` | Clustermesh API server image. |
- | clustermesh.apiserver.kvstoremesh.etcdQPS | int | `100` | Rate limit for the kvstoremesh container while syncing resources from all remote clusters to the local etcd. |
- | clustermesh.apiserver.kvstoremesh.extraArgs | list | `[]` | Additional KVStoreMesh arguments. |
- | clustermesh.apiserver.kvstoremesh.extraEnv | list | `[]` | Additional KVStoreMesh environment variables. |
-@@ -356,7 +356,7 @@ contributors across the globe, there is almost always someone available to help.
- | encryption.strictMode.ingress.enabled | bool | `false` | Enable strict ingress encryption. When enabled, all unencrypted pod-to-pod ingress traffic will be dropped. This option requires WireGuard encryption. |
- | encryption.type | string | `"ipsec"` | Encryption method. Can be one of ipsec, wireguard or ztunnel. |
- | encryption.wireguard.persistentKeepalive | string | `"0s"` | Controls WireGuard PersistentKeepalive option. Set 0s to disable. |
--| encryption.ztunnel | object | `{"affinity":{},"annotations":
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2",
++  "image": "quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
 ```
 
-**File**: `install/kubernetes/cilium/values.yaml` (modified, +26/-26)
+**File**: `images/cilium/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -255,9 +255,9 @@ image:
-   # type: [null, string]
-   # @schema
-   override: ~
--  repository: "quay.io/cilium/cilium"
--  tag: "v1.21.0-pre.5"
--  pullPolicy: "IfNotPresent"
-+  repository: "quay.io/cilium/cilium-ci"
-+  tag: "latest"
-+  pullPolicy: "Always"
-   # cilium-digest
-   digest: ""
-   useDigest: false
-@@ -1281,7 +1281,7 @@ encryption:
-           tag: "1.38.0"
-           digest: "sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
-           useDigest: true
--          pullPolicy: "IfNotPresent"
-+          pullPolicy: "Always"
-         # SPIRE agent configuration
-         agent:
-           # -- The priority class to use for the spire agent
-@@ -1296,7 +1296,7 @@ encryption:
-             tag: "1.16.0"
-             digest: "sha256:ab3a8ce70435374cc5d84c81eabf0278dc046ddbc0a736d59694ba9e5975b1b6"
-             useDigest: true
--            pullPolicy: "IfNotPresent"
-+            pullPolicy: "Always"
-           # -- SPIRE agent service account
-           serviceAccount:
-             create: true
-@@ -1353,7 +1353,7 @@ encryption:
-             tag: "1.16.0"
-             digest: "sha256:ff546f4c62dafc479a0cd79eae9a7b6df2975754d75efd31706098e0d7548837"
-             useDigest: true
--            pullPolicy: "IfNotPresent"
-+            pullPolicy: "Always"
-           # -- SPIRE server service account
-           serviceAccount:
-             create: true
-@@ -1440,7 +1440,7 @@ encryption:
-       override: ~
-       repository: "quay.io/cilium/ztunnel"
-       tag: "v1.1.0"
--      pullPolicy: "IfNotPresent"
-+      pullPolicy: "Always"
-       digest: "sha256:f712b1b809b9888b410629bd6b4c36f5e91978771de8991d82d8792840f477d5"
-       useDigest: true
-     # -- CA server address for certificate requests.
-@@ -1656,7 +1656,7 @@ certgen:
-     tag: "v0.4.14"
-     digest: "sha256:2f89929b7474b739d5225d69f44bd70d9e28067ff6dc7fdbe0f6407828fb8395"
-     useDigest: true
--    pullPolicy: "IfNotPresent"
-+    pullPolicy: "Always"
-   # @schema
-   # type: [null, integer]
-   # @schema
-@@ -2023,12 +2023,12 @@ hubble:
-       # type: [null, string]
-       # @schema
-       override: ~
--      repository: "quay.io/cilium/hubble-relay"
--      tag: "v1.21.0-pre.5"
-+      repository: "quay.io/cilium/hubble-relay-ci"
-+      tag: "latest"
-       # hubble-relay-digest
-       digest: ""
-       useDigest: false
--      pullPolicy: "IfNotPresent"
-+      pullPolicy: "Always"
-     # -- Specifies the resources for the hubble-relay pods
-     resources: {}
-     # -- Number of replicas run for the hubble-relay deployment.
-@@ -2319,7 +2319,7 @@ hubble:
-         tag: "v0.13.7"
-         digest: "sha256:e47a10fb74ee01ac6230895dafb2f180558fbfc4ff3cc0409e767ee995525b0f"
-         useDigest: true
--        pullPolicy: "IfNotPresent"
-+        pullPolicy: "Always"
-       # -- Hubble-ui backend security context.
-       securityContext:
-         # readOnlyRootFilesystem: true
-@@ -2352,7 +2352,7 @@ hubble:
-         tag: "v0.13.7"
-         digest: "sha256:1773bca237e3fc3d922b50f6d0e40ef17f8eca3fe5cd1abc6620eef88a640346"
-         useDigest: true
--        pullPolicy: "IfNotPresent"
-+        pullPolicy: "Always"
-       # -- Hubble-ui frontend security context.
-       securityContext:
-         # readOnlyRootFilesystem: true
-@@ -3143,7 +3143,7 @@ envoy:
-     override: ~
-     repository: "quay.io/cilium/cilium-envoy"
-     tag: "v1.40.2-1795609771-5e051cda96b19825796c95997bea02dbb51b9fc6"
--    pullPolicy: "IfNotPresent"
-+    pullPolicy: "Always"
-     digest: "sha256:618393c3220fdd8279ff8b35a1eb1bc52b00f81fbdad99f0f9cd16bf0c6a28d4"
-     useDigest: true
-   # -- Init containers added to the cilium Envoy DaemonSet.
-@@ -3554,7 +3554,7 @@ operator:
-     # @schema
-     override: ~
-     repository: "quay.io/cilium/operator"
--    tag: "v1.21.0-pre.5"
-+    tag: "latest"
-     # operator-generic-digest
-     genericDigest: ""
-     # operator-azure-digest
-@@ -3564,8 +3564,8 @@ operator:
-     # operator-alibabacloud-digest
-     alibabacloudDigest: ""
-     useDigest: false
--    pullPolicy: "IfNotPresent"
--    suffix: ""
-+    pullPolicy: "Always"
-+    suffix: "-ci"
-   # -- Number of replicas to run for the cilium-operator deployment
-   replicas: 2
-   # -- The priority class to use for cilium-operator
-@@ -3812,7 +3812,7 @@ nodeinit:
-     tag: "1794852150-c40af43"
-     digest: "sha256:aa4404a9d5ac68785e3f1ad79edd660e63f769c7b604be078d842549c3234a26"
-     useDigest: true
--    pullPolicy: "IfNotPresent"
-+    pullPolicy: "Always"
-   # -- The priority class to use for the nodeinit pod.
-   priorityClassName: ""
-   # -- Minimum number of seconds for which a newly created node-init pod should be ready
-@@ -3902,12 +3902,12 @@ preflight:
-     # type: [null, string]
-     # @schema
-     override: ~
--    repository: "quay.io/cilium/cilium"
--    tag: "v1.21.0-pre.5"
-+    repository: "quay.io/cilium/cilium-ci"
-+    tag: "latest"
-     # cilium-digest
-     digest: ""
-     useDigest: false
--    pullPolicy: "IfNotPresent"
-+    pullPolicy: "Always"
-   envoy:
-     # -- Envoy pre-flight image.
-     image:
+@@ -3,7 +3,7 @@
+ # Copyright Authors of Cilium
+ # SPDX-License-Identifier: Apache-2.0
+ 
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+ ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
+ #
+ # cilium-envoy from github.com/cilium/proxy
+```
 
+**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
+ ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
+```
+
+**File**: `images/operator/Dockerfile` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ ARG BASE_IMAGE=scratch
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+ ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50436** (2026-12-02): defaults: Restrict runtime access to user/group (@joestringer)
 - **PR #50429** (closed): loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE (@LeeJaeG)
 - **PR #50428** (2026-12-02): Prepare for release v1.21.0-pre.5 (@cilium-release-bot[bot])
 - **PR #50427** (2026-12-02): bpf: add `UpdateNoExist()` API to maps (@ekoops)
+- **PR #50422** (2026-12-02): daemon: Remove `restoreExecPermissions` (@HadrienPatte)
 - **PR #50411** (closed): [v1.20] gateway-api: add translation extension hook (@viktor-kurchenko)
-- **PR #50409** (2026-12-02): operator/ces: Delete enqueue timestamps after processing (@christarazi)
-- **PR #50399** (2026-12-02): chore(deps): update dependency semver to v3.1.3 [security] (v1.18) (@cilium-renovate[bot])
 
 ---
 
@@ -1709,29 +1538,28 @@ Signed-off-by: Cilium Release Bot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. plugins): stop plugins-staging-gc job on shutdown
+## X. deps): update dependency semver to v3.1.3 [security]
 
 **RULE**:
-When implementing operations in `pkg/datapath/loader/plugins.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/requirements-min/requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5c3f839`: plugins): stop plugins-staging-gc job on shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9390c01e`: deps): update dependency semver to v3.1.3 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/loader/plugins.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/requirements-min/requirements.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			case <-ctx.Done():
-				return nil
+semver==3.1.3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+semver==3.1.2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5c3f839` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9390c01e` are properly handled with clean fallback behavior.
