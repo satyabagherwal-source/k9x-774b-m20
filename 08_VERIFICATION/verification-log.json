@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-CXQE",
-    "timestamp": "2026-11-30T23:54:16.646Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "b36176a80691b9c84facc754c8ae5597769af2411f50339b80af4476e2526476",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-D2E9",
-    "timestamp": "2026-11-30T23:54:22.689Z",
-    "repository": "meshtastic/Meshtastic-Android",
-    "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-D423",
     "timestamp": "2026-11-30T23:54:24.843Z",
     "repository": "higress-group/higress",
@@ -7490,6 +7460,36 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "237be5be64cef5fd89bc0d08b1c1b30cd0b02e64ae1bcc94dfc7ac1c17d6ff69",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-AAHC",
+    "timestamp": "2026-12-02T10:51:44.400Z",
+    "repository": "black-forest-labs/flux-3-image-klein-comfy",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-ABY3",
+    "timestamp": "2026-12-02T10:51:46.299Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "ab642756bd8ae5970a72d5f1c862e9088e73fe11795250af5d5c628fe0a8d127",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

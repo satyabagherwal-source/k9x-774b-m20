@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T10:39:54.456Z",
+  "last_updated": "2026-12-02T10:52:00.222Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29003,
+  "total_items": 29006,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e818407d1d072d0fb07311fd21031a2ae00441986be3378458a997feeedd6a67",
+      "content_hash": "6c5d14d6c3dd2f95e915d4a7c3231d215b88ddc145cec499010d5a28376887aa",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:55:18.750Z"
+      "persisted_at": "2026-12-02T10:52:00.023Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3075aed64e31913f839045754a1d9ffb731277dd0963b3ca1c91e0fb3529ed55",
+      "content_hash": "8e2f7cbf29f8118cf8fd0fc593c960cb2d5eeb4d105aed56a4edcfc248e08546",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:55:18.973Z"
+      "persisted_at": "2026-12-02T10:52:00.222Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -240933,8 +240933,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "349e1f73",
-      "content_hash": "6de63b345fb88f019a305de68ce5fce5b3b847cf015f08249be8149044b9e65e",
+      "source_version": "e8ebe186",
+      "content_hash": "ab642756bd8ae5970a72d5f1c862e9088e73fe11795250af5d5c628fe0a8d127",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -240992,6 +240992,11 @@
           "number": 11475,
           "title": "refresh the built-in blocking lists for the release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11761,
+          "title": "skip the system proxy for downloads where the page does",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240999,7 +241004,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:53:52.316Z",
+      "verified_at": "2026-12-02T10:51:46.016Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241041,10 +241046,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "349e1f73",
-      "content_hash": "a68906c000c79a8678f5251b05bb6bf07ba5b06506e8b3dddbb2f25c35d89aaf",
+      "source_version": "e8ebe186",
+      "content_hash": "3a7613f7b4184b75eadc138c0007e8fbec317843f8a2c6cf00285a3ed90ac476",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:53:53.088Z"
+      "persisted_at": "2026-12-02T10:51:46.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -241053,10 +241058,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "349e1f73",
-      "content_hash": "283bd6f0b34f5f3839006e8722c0d2b0bd678f7b1b08e648af1e32a9a059f540",
+      "source_version": "e8ebe186",
+      "content_hash": "28388ff0d622c0201380e7773abf34a6ebbb70cc2753f3cf213ffa109d59a21d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:53:53.310Z"
+      "persisted_at": "2026-12-02T10:51:47.012Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -241247,9 +241252,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "5eafc8e9b875ca3cf912944c8bd580bcf6d89404af2f22589919bd8a837d8093",
+      "content_hash": "7ac87a4b57d356b0f119cb413919f3ba7c05e7d5e94ec9521a14977bec6961e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:54:12.712Z"
+      "persisted_at": "2026-12-02T10:51:57.819Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -241259,9 +241264,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "89ee10165bfef16d997ad0ca2682d97c1758acf39ffab4e1ff17c61fb7aa3c0b",
+      "content_hash": "74a866a3863f6db6669e4593c83711b507ea3bda1b6eba044a9ed61fce88e7a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:54:12.938Z"
+      "persisted_at": "2026-12-02T10:51:58.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -248973,7 +248978,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "c283d1b97b3658d4731571f8a8914b837b79aae5ac37fa3580c0bada492d56dd",
+      "content_hash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "promoted_rules": [],
@@ -248982,7 +248987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:13:47.290Z",
+      "verified_at": "2026-12-02T10:51:44.120Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248999,9 +249004,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "c0b05d3a333e0d4d843e495fc6967c93b82bcc4825fcadf58f7fd56ffe4ccc53",
+      "content_hash": "831cfb25503eede618e4b806e49dfc4891ebeca7379bc405e0b19f25bffbab74",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:13:47.946Z"
+      "persisted_at": "2026-12-02T10:51:44.661Z"
     },
     "learn-github-kuddev-pebrel": {
       "learning_id": "learn-github-kuddev-pebrel",
@@ -249139,9 +249144,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "167405b18541969cf49eb3bce500f397b34b224630ff3f3b30f44bb24aa95188",
+      "content_hash": "ea309b56c61e775b08c7519a2ce68a44051c4a7352cbc040fd3af05c57381091",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:14:09.133Z"
+      "persisted_at": "2026-12-02T10:51:58.576Z"
     },
     "learn-github-zeronsh-zeron": {
       "learning_id": "learn-github-zeronsh-zeron",
@@ -398929,13 +398934,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZE3D-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AM6L-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ec3ff45bf108e55cd509065bc33e1bdbe8cdf531edb98c1b80f10191e583624",
+      "content_hash": "c396c2cddd5a8a1e53ac870cdfa97fa01877379892e082b46a18c26fb96f96b8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:55:18.176Z"
+      "persisted_at": "2026-12-02T10:51:59.568Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -398945,9 +398950,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c7420529de636bb3b327b691b236b6a69665e2f2baee1f7c762957a14bcc377",
+      "content_hash": "2bc1ea3112be5636781f3710d0ac8633f695546ea06caa71a5d39b43f5d90285",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:55:18.485Z"
+      "persisted_at": "2026-12-02T10:51:59.806Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -400632,6 +400637,44 @@
       "content_hash": "60d06bef75f1235e4a8ecba8c206aa4bb389db56f5878a36798836e5021c2887",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T10:39:53.065Z"
+    },
+    "rule-11761": {
+      "learning_id": "rule-11761",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11761,
+      "title": "skip the system proxy for downloads where the page does",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "e8ebe186",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T10:51:46.016Z"
+    },
+    "candidate_directive-skip-the-system-proxy-for-downloads-where-the-page-does": {
+      "item_id": "candidate_directive-skip-the-system-proxy-for-downloads-where-the-page-does",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AC5O-skip-the-system-proxy-for-downloads-where-the-page-does.md",
+      "title": "skip the system proxy for downloads where the page does",
+      "repository": "tw93/Pake",
+      "source_version": "e8ebe186",
+      "content_hash": "959c018174496cd72f9b5aef8332dd6e1ac3de9dd9ae9a407dfa118e62d5fc1f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T10:51:46.573Z"
+    },
+    "candidate_directive-macos-skip-the-system-proxy-for-downloads-where-the-page-does": {
+      "item_id": "candidate_directive-macos-skip-the-system-proxy-for-downloads-where-the-page-does",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AKNI-macos-skip-the-system-proxy-for-downloads-where-the-page-does.md",
+      "title": "macos): skip the system proxy for downloads where the page does",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2c8a0676b894df15f093303ad95130100c2b1959c34ac5d2dc105747888055a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T10:51:57.583Z"
     }
   },
   "ai-builder-brain": {

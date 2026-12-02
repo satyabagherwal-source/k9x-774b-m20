@@ -15371,3 +15371,5 @@ Every entry in this ledger must capture:
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `3e228ac5` | Multi-dimensional audit evidence | 2026-12-02T10:29:28.642Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-02T10:39:33.026Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `c9ef03c6` | Multi-dimensional audit evidence | 2026-12-02T10:39:47.804Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-02T10:51:44.405Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `e8ebe186` | Multi-dimensional audit evidence | 2026-12-02T10:51:46.304Z |

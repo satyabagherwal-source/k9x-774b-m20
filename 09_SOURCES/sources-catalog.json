@@ -1575,8 +1575,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein-comfy",
     "license": "Open-Source",
-    "contentHash": "c283d1b97b3658d4731571f8a8914b837b79aae5ac37fa3580c0bada492d56dd",
-    "lastHarvestedAt": "2026-12-01T01:13:47.650Z",
+    "contentHash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
+    "lastHarvestedAt": "2026-12-02T10:51:44.405Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy"
   },
   "dayuanjiang-next-ai-draw-io": {
@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "349e1f73",
+    "sourceVersion": "e8ebe186",
     "license": "GPL-3.0",
-    "contentHash": "6de63b345fb88f019a305de68ce5fce5b3b847cf015f08249be8149044b9e65e",
-    "lastHarvestedAt": "2026-12-01T00:53:52.596Z",
+    "contentHash": "ab642756bd8ae5970a72d5f1c862e9088e73fe11795250af5d5c628fe0a8d127",
+    "lastHarvestedAt": "2026-12-02T10:51:46.304Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {

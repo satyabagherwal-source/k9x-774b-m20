@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:39:54.642Z",
+  "last_updated": "2026-12-02T10:52:00.436Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-02T07:55:17.324Z",
+      "processed_at": "2026-12-02T10:51:58.867Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -183,7 +183,7 @@
       "staged_for_review": 1
     },
     "tw93-pake-learnings.md": {
-      "processed_at": "2026-12-01T00:54:11.796Z",
+      "processed_at": "2026-12-02T10:51:56.386Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2868,7 +2868,7 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md": {
-      "processed_at": "2026-12-01T01:14:08.822Z",
+      "processed_at": "2026-12-02T10:51:58.294Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6849,
+  "total_dossiers_evaluated": 6852,
   "total_canonical_promoted": 674,
-  "total_staged_for_review": 5110
+  "total_staged_for_review": 5112
 }

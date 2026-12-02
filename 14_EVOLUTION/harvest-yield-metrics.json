@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:39:47.809Z",
-  "total_cycles_completed": 14538,
-  "total_learnings_persisted": 14538,
-  "total_rules_promoted": 12740,
+  "last_updated": "2026-12-02T10:51:46.309Z",
+  "total_cycles_completed": 14540,
+  "total_learnings_persisted": 14540,
+  "total_rules_promoted": 12741,
   "history": [
-    {
-      "timestamp": "2026-12-01T22:22:04.662Z",
-      "repository": "bigscience/bloom",
-      "learningId": "learn-huggingface-bigscience-bloom",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T22:22:08.803Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T22:22:16.576Z",
       "repository": "pulumi/pulumi",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T10:39:47.809Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T10:51:44.411Z",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T10:51:46.309Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

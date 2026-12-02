@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T10:39:54.254Z",
+  "last_updated": "2026-12-02T10:51:59.806Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -18497,8 +18497,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "a68906c000c79a8678f5251b05bb6bf07ba5b06506e8b3dddbb2f25c35d89aaf",
-      "created_at": "2026-12-01T00:53:53.088Z"
+      "content_hash": "3a7613f7b4184b75eadc138c0007e8fbec317843f8a2c6cf00285a3ed90ac476",
+      "created_at": "2026-12-02T10:51:46.795Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -18515,8 +18515,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "5eafc8e9b875ca3cf912944c8bd580bcf6d89404af2f22589919bd8a837d8093",
-      "created_at": "2026-12-01T00:54:12.712Z"
+      "content_hash": "7ac87a4b57d356b0f119cb413919f3ba7c05e7d5e94ec9521a14977bec6961e0",
+      "created_at": "2026-12-02T10:51:57.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -20574,8 +20574,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-research-knowledge-intelligence-bl.md",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "content_hash": "c0b05d3a333e0d4d843e495fc6967c93b82bcc4825fcadf58f7fd56ffe4ccc53",
-      "created_at": "2026-12-01T01:13:47.946Z"
+      "content_hash": "831cfb25503eede618e4b806e49dfc4891ebeca7379bc405e0b19f25bffbab74",
+      "created_at": "2026-12-02T10:51:44.661Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants",
@@ -20643,8 +20643,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-research-knowledge-intel.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
-      "content_hash": "167405b18541969cf49eb3bce500f397b34b224630ff3f3b30f44bb24aa95188",
-      "created_at": "2026-12-01T01:14:09.133Z"
+      "content_hash": "ea309b56c61e775b08c7519a2ce68a44051c4a7352cbc040fd3af05c57381091",
+      "created_at": "2026-12-02T10:51:58.576Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants",
@@ -53933,8 +53933,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8c7420529de636bb3b327b691b236b6a69665e2f2baee1f7c762957a14bcc377",
-      "created_at": "2026-12-02T07:55:18.485Z"
+      "content_hash": "2bc1ea3112be5636781f3710d0ac8633f695546ea06caa71a5d39b43f5d90285",
+      "created_at": "2026-12-02T10:51:59.806Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

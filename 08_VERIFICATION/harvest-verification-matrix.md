@@ -15338,3 +15338,5 @@
 | `CYCLE-20261202-HNSU` | `2026-12-02T10:29:28.638Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11759` | Yes (`98e29e82...`) |
 | `CYCLE-20261202-UM59` | `2026-12-02T10:39:33.021Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | Yes (`ef85ec31...`) |
 | `CYCLE-20261202-UXJQ` | `2026-12-02T10:39:47.798Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11760` | Yes (`237be5be...`) |
+| `CYCLE-20261202-AAHC` | `2026-12-02T10:51:44.400Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`efb6a573...`) |
+| `CYCLE-20261202-ABY3` | `2026-12-02T10:51:46.299Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11761` | Yes (`ab642756...`) |

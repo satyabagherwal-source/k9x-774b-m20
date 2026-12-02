@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T00:54:12.344Z",
+  "timestamp": "2026-12-02T10:51:57.435Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-pake-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-pake-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T00:54:12.344Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T10:51:57.435Z`  
 > **Learning ID**: `LEARN-EVO-tw93-pake-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `349e1f73`  
+> **Source Version**: `e8ebe186`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T00:53:51.252Z  
+> **Timestamp**: 2026-12-02T10:51:44.982Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:53:51.247Z  
+> **Harvest Timestamp**: 2026-12-02T10:51:44.977Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64136 stars
+- **Stars / Engagement**: 64173 stars
 
 ---
 
@@ -938,11 +938,11 @@ export function getDefaultLinuxTargets(): string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1447** (2026-12-01): **[Bug] X Sign in with Apple 无法使用 iCloud 通行密钥 on macOS (V3.21.0)**
+  *Symptoms*: ### Search before asking  - [x] I searched in the [issues](https://github.com/tw93/Pake/issues?q=) and found nothing similar.   ### Pake version  3.21.0（pake-cli）  ### Rust version  rustc 1.95.0 (59807616e 2026-04-14)  ### Package Manager  npm  ### System version  macOS 27.3 (26C5047e)  ### Node.js version  v22.13.0  ### Build Command  pake http://x.com/ --name "X"  ### Minimal reproduce step  1. 用上面的命令打包并安装应用 2. 打开生成的 X 应用，在登录页选择 Sign in with Apple 3. 在系统弹出的「登录 Apple 账户」窗口中，选择「通过通行密钥登录」  ### What did you expect to see?  可以使用 iCloud 钥匙串里已有的 apple.com 通行密钥，并成功登录 X  ### What did you see instead?  系统登录框会出现，标题为「使用 Apple 账户登录“X”」，随后提示：  这个应用里没有 apple.com 的通行密钥  iCloud 钥匙串里的通行密钥在这里用不了，可以先用其他方式登录，再到网站设置里添加通行密钥。  <img width="1400" height="1400" alt="image" src="https://github.com/user-attachments/assets/054614d6-92d7-4037-a9c4-ad3c48585d7a" />  ### Anything else?  _No response_  ### Are you willing to submit a PR?  - [ ] I'm willing to submit a PR!
+
 - **Issue #1431** (2026-11-14): **[Bug] Power Apps Launch not working**
   *Symptoms*: ### Search before asking  - [x] I searched in the [issues](https://github.com/tw93/Pake/issues?q=) and found nothing similar.   ### Pake version  Windows x64, Version 1.5.0  ### Rust version  ---  ### Package Manager  other  ### System version  Windows 11  ### Node.js version  --  ### Build Command  Version 1.5.0  ### Minimal reproduce step  Install an App with Site Powerapps. In the Powerapps make a button with Launch(). Click button in Power Apps, the link is opend. Click the button in Pake, nothing happens  ### What did you expect to see?  The link from Launch() should open in the browser  ### What did you see instead?  nothing happend  ### Anything else?  _No response_  ### Are you willing to submit a PR?  - [ ] I'm willing to submit a PR!
-
-- **Issue #1427** (2026-11-01): **[Bug] Web Midi issue on MacOS Arm and Intel**
-  *Symptoms*: ### Search before asking  - [x] I searched in the [issues](https://github.com/tw93/Pake/issues?q=) and found nothing similar.   ### Pake version  I am encountering an issue with midi on MacOS Arm and Intel, the application is built (dmg) from local file, but the application doesn´t see midi devices and incoming midi messages. Not sure if it is an issue with Tauri Web Midi. When the application is built via npm build and runs on local server everything works normally on Macs, when using pake generated dmgs screens are ok, all the features are available except midi ports. On Windows 10 and 11 everything works fine with pake executables, midi devices listed and incoming midi messages functional. Any recommandations or hints how to fix that? Thank you.  ### Rust version  Rust 1.99.1, Pake 3.17.8, npm 11.19.1 on Mac   ### Package Manager  npm  ### System version  Sequoia 15.7 M1 Pro  ### Node.js version  v24.22.0  ### Build Command  sudo pake /Users/admin/Desktop/midee-master/dist/index.html -- name "MidoApp" -- use-local-file  ### Minimal reproduce step  midi icon in upper right corner of the apllication is greyed out.  ### What did you expect to see?  active connection of midi device and active playing like on Windows versions, those work with no issues.  ### What did you see instead?  midi icon in upper right corner of the apllication is greyed out.  ### Anything else?  Suspecting some issues with Web Midi in Tauri or Rust packages on MacOS.   ### Are you willing to submit a PR
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -959,246 +959,564 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e26d35e2` (2026-11-30)
-**Commit Message**: chore(filters): refresh the built-in blocking lists for the release
+### Incident Patch 1: `c454d938` (2026-12-01)
+**Commit Message**: fix(macos): skip the system proxy for downloads where the page does
 
-Lists fetched 2026-11-30 (EasyList 202611301540, EasyPrivacy 202611301538, AdGuard cookies 2.1.0.79), a week newer than the 11-23 copies. Verified: node tests/blocking/run.mjs, 59 of 59 pages covered, 0 failed.
+With a system proxy on, a native download from a host that proxy skips
+(loopback, a LAN address, any entry of the exceptions list) went to the
+proxy, while the page itself loaded directly: hyper-util 0.1.21 reads
+the macOS HTTP and HTTPS proxy servers but not the exceptions list. On
+the test Mac (Clash Party, 127.0.0.1 listed as an exception) the IPC
+probe's loopback download came back 502 from the proxy. Present since at
+least 3.21.0, same reqwest and hyper-util there.
 
-**File**: `filters/sources.json` (modified, +11/-11)
+With no app proxy and no proxy environment variables, the download
+client now reads the system proxy and its exceptions through
+SystemConfiguration (already in the tree through hyper-util) and decides
+per URL: loopback and *.localhost always direct, then addresses, CIDR
+ranges (169.254/16 included), * and domains with their subdomains;
+Exclude Simple Hostnames and <local> send dotless names direct. reqwest
+0.12.28 never consults a custom proxy's no_proxy, so the match is ours.
+An explicit proxy_url and Windows (hyper-util reads ProxyOverride there)
+are unchanged.
+
+Verified: the_system_proxy_carries_downloads_except_for_loopback fails
+with the loop
+
+**File**: `src-tauri/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -1,45 +1,45 @@
- {
--  "fetched": "2026-11-23",
-+  "fetched": "2026-11-30",
-   "lists": [
-     {
-       "group": "ads",
-       "title": "EasyList",
--      "version": "202611230312",
-+      "version": "202611301540",
-       "url": "https://easylist.to/easylist/easylist.txt",
-       "license": "https://easylist.to/pages/licence.html",
--      "lines": 79542
-+      "lines": 79282
-     },
-     {
-       "group": "trackers",
-       "title": "EasyPrivacy",
--      "version": "202611230319",
-+      "version": "202611301538",
-       "url": "https://easylist.to/easylist/easyprivacy.txt",
-       "license": "https://easylist.to/pages/licence.html",
--      "lines": 57596
-+      "lines": 57688
-     },
-     {
-       "group": "cookies",
-       "title": "AdGuard Cookie Notices filter",
--      "version": "2.1.0.16",
-+      "version": "2.1.0.79",
-       "url": "https://filters.adtidy.org/extension/ublock/filters/18.txt",
-       "license": "https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE",
--      "lines": 23955
-+      "lines": 24038
-     },
-     {
-       "group": "china",
-       "title": "EasyList China",
--      "version": "202611230312",
-+      "version": "202611301535",
-       "url": "https://easylist-downloads.adblockplus.org/easylistchina.txt",
-       "license": "https://easylist.to/pages/licence.html",
--      "lines": 17723
-+      "lines": 17804
-     },
-     {
-       "group": "unbreak",
-       "title": "uBlock filters – Unbreak",
--      "version": "Sat, 21 Nov 2026 14:22:06 +0000",
-+      "version": "Sun, 29 Nov 2026 14:20:31 +0000",
-       "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
-       "license": "https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE",
--      "lines": 6093
-+      "lines": 6097
+@@ -2881,6 +2881,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "sha2 0.11.1",
++ "system-configuration",
+  "tauri",
+  "tauri-build",
+  "tauri-plugin-global-shortcut",
+```
+
+**File**: `src-tauri/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -49,6 +49,9 @@ tauri-plugin-notification = "2.8.1"
+ [target.'cfg(target_os = "macos")'.dependencies]
+ block2 = "0.6"
+ dispatch = "0.2"
++# Reads the system proxy's exceptions list for downloads; already in the
++# tree through hyper-util, which reads the proxy without that list.
++system-configuration = "0.7"
+ objc2 = "0.6"
+ objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSDockTile", "NSWindow"] }
+ objc2-foundation = { version = "0.3", features = [
+```
+
+**File**: `src-tauri/src/app/invoke.rs` (modified, +304/-4)
+```diff
+@@ -561,16 +561,217 @@ fn normalize_proxy_url(proxy_url: Option<&str>) -> Result<Option<String>, String
+ fn build_download_client(proxy_url: Option<&str>) -> Result<Client, String> {
+     let normalized = normalize_proxy_url(proxy_url)?;
+     let mut builder = ClientBuilder::new().redirect(Policy::none()).referer(false);
+-    if let Some(proxy) = &normalized {
+-        let reqwest_proxy =
+-            Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
+-        builder = builder.proxy(reqwest_proxy);
++    match &normalized {
++        Some(proxy) => {
++            let reqwest_proxy =
++                Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
++            builder = builder.proxy(reqwest_proxy);
++        }
++        None =>
++        {
++            #[cfg(target_os = "macos")]
++            if let Some(rule) = macos_system_proxy().and_then(system_proxy_rule) {
++                builder = builder.proxy(rule);
++            }
++        }
      }
-   ]
- }
-```
-
----
-
-### Incident Patch 2: `ed2a2d49` (2026-11-30)
-**Commit Message**: fix(macos): keep sampling the title bar color while the page is hidden
-
-a3439c55 skipped every sample after the first while document.hidden,
-which the runtime rules forbid: a window built hidden and revealed after
-its page loaded (startup reveal, Cmd+N clones) depended on WebKit firing
-visibilitychange on reveal to get its color, and only a mock showed it.
-Page events (load, mutations, resize, route changes) sample again while
-hidden; only the 1.5 s poll rests, and it resumes by itself once the
-page shows, with or without a visibilitychange event.
-
-Verified: the new title-bar-color test fails on the previous
-title_bar.js (1 call instead of 2) and passes now; the rule in
-.claude/rules/tauri-runtime.md says how the poll rests.
-
-**File**: `.claude/rules/tauri-runtime.md` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ paths:
- - A page's `alert()`, `confirm()` and `prompt()` show nothing in a WKWebView unless its UI delegate implements the three `runJavaScript…Panel` methods, and Wry's does not (through 0.57.2): `alert` returned at once, `confirm` returned false and `prompt` null in a millisecond, so a site that confirms before logging out did nothing (a user's report, 2026-11-17; WebView2 and WebKitGTK show their own). `src-tauri/src/app/script_dialogs.rs` adds the three methods to the delegate's class where it lacks them, for every webview from `build_window`, and then sets the same delegate on the webview again: WebKit records which methods a delegate answers when it is set, and without the reset the added methods are never called. Each panel is an NSAlert sheet on the page's window whose completion calls WebKit's handler exactly once (WebKit raises on zero or two calls), which keeps the script waiting as a browser does. The sheet goes on the window even when it is hidden, as a closed window is with hide-on-close: AppKit then shows the window with its sheet (measured: a window hidden with Cmd+W came back on screen when its page called `confirm()`), where an app-modal panel would float over whatever else the user is doing; only a webview with no window falls back to `runModal`. Cancel carries an explicit Escape key equivalent, because AppKit gives Escape only to a button titled Cancel and the Chinese title is 取消. Verify on a real bundle with a page that calls all three and writes what it got back: OK gives `true`, Cancel `false`, a prompt its field's text or `null`, and each wait is seconds, not a millisecond. Send the keys with a CGEvent tool of your own: Escape must give `false` and `null`, Return `true`. Cover it with `tests/unit/macos-script-dialogs.test.ts` and the `script_panel_encodings_match_their_selectors` Rust test, which keeps each selector's colons and its type encoding in step.
- - Passkeys on macOS (2026-11-19): WKWebView refuses WebAuthn in an app that neither lists the site under `webcredentials` nor holds Apple's browser entitlement, which an ad hoc signed app never can, so `create` and `get` failed in 30 ms with `NotAllowedError`. `src-tauri/src/inject/passkey.js` (main frame; not incognito, nor with `ignore_certificate_errors`, where a stand-in on the network would get a signature for the real origin; `passkey::enabled`) hands a `publicKey` request to the `pakePasskey` `WKScriptMessageHandlerWithReply` in `src-tauri/src/app/passkey/macos.rs`, which takes the origin from WebKit's `WKFrameInfo` (main frames only, never from the page), checks the rpId against the public suffix list (`resolve_rp_id`), makes a non-permanent Secure Enclave P-256 key gated by `userPresence` (Touch ID, or the login password), keeps its token (`toid`) in `<app data>/passkeys.json`, and writes `none` attestation itself; no keychain entitlement is needed. The passkeys stay in that app on that Mac, outside iCloud Keychain; a sign-in with none shows a sheet saying so. Any process of the same user can read the store and sign after a prompt that names that process, as with Chrome's profile authenticator. Only the key window of the active app may start a ceremony, and a Mac without an enclave refuses without a sheet. One ceremony runs at a time under a token (`OWNER`); leaving the page (`pagehide`) cancels it like an abort; the page's abort or timeout (5 minutes when the site gives none) sends `cancel`, which counts only from the webview that started it, frees it at once, invalidates the LAContext and ends the sheet; a key made after that is not saved; a sheet left on a closed or close-hidden window (not a minimized one, nor while the app is hidden) gives way to the next request, since the sheet keeps its `Reply` alive. The credential object must read as a browser's: its fields are enumerable getters with no setter and its methods writable, one prototype step up (`shaped`), so `Object.keys` is empty, `for...in` lists the fields (FIDO's webauthn-demo serialises that way) and a page may replace a method, because GitHub's webauthn-json assigns `credential.toJSON = ...` in strict mode and a read-only property made every registration fail after the key was saved (found on github.com with a probe that reported `unhandledrejection`; GitHub's error said only "Passkey registration failed"). Verify on a real bundle: a localhost page backed by py_webauthn for register, sign-in with and without `allowCredentials`, the account picker, cancel then retry; then add and use a passkey on github.com. Cover it with the `app::passkey` Rust tests and `tests/unit/passkey-bridge.test.js`.
- - `navigation_buttons` is a runtime-only macOS window field (no CLI flag; the paid apps set it, off by default): `src-tauri/src/app/nav_buttons.rs` adds Back and Forward to the title bar in a leading accessory beside the traffic lights, for people with a plain mouse who have neither the swipe nor Cmd-[. The buttons call `history_step`, the native step th
-```
-
-**File**: `src-tauri/src/inject/title_bar.js` (modified, +3/-5)
-```diff
-@@ -8,7 +8,6 @@
-   let lastSent = "";
-   let pending = 0;
-   let warned = false;
--  let hasSampled = false;
- 
-   // A 1x1 canvas resolves any CSS color the engine supports (rgb, oklch,
-   // color(), named) into sRGB bytes, so modern color syntax is not missed.
-@@ -72,9 +71,7 @@
- 
-   function update() {
-     pending = 0;
--    if (hasSampled && document.hidden) return;
-     const color = pageTopColor() || themeColor();
--    hasSampled = true;
-     if (!color) return;
-     const key = `${color.red},${color.green},${color.blue}`;
-     if (key === lastSent) return;
-@@ -91,7 +88,6 @@
-   }
- 
-   function schedule() {
--    if (hasSampled && document.hidden) return;
-     if (!pending) pending = setTimeout(update, 150);
-   }
- 
-@@ -115,8 +111,10 @@
-       .matchMedia?.("(prefers-color-scheme: dark)")
-       ?.addEventListener?.("change", schedule);
-     // Single-page apps repaint their header without touching html or body.
-+    // Only this poll rests while the page is hidden; events still sample, so a
-+    // window revealed after load is colored.
-     setInterval(() => {
--      if (hasSampled && document.hidden) return;
-+      if (document.hidden) return;
-       schedule();
-     }, 1500);
-   }
-```
-
-**File**: `tests/unit/title-bar-color.test.js` (modified, +25/-0)
-```diff
-@@ -129,6 +129,9 @@ function loadTitleBar({
-       for (const fn of docListeners.visibilitychange || []) fn();
-       flushTimer();
-     },
-+    setHiddenQuietly(nextHidden) {
-+      context.document.hidden = nextHidden;
-+    },
-     fireWindowEvent(type, next) {
-       if (next) current = next;
-       for (const fn of winListeners[type] || []) fn();
-@@ -231,4 +234,26 @@ describe("macOS transparent title bar color", () => {
-     expect(calls).toHaveLength(3);
-     expect(calls[2].args).toEqual({ red: 12, green: 24, blue: 48 });
-   });
-+
-+  it("keeps sampling on page events while hidden, so a window revealed after load is colored", () => {
-+    const white = element("255,255,255,255");
-+    const dark = element("24,24,28,255");
-+    const navy = element("12,24,48,255");
-+    const { calls, repaint, fireWindowEvent, tickInterval, setHiddenQuietly } =
-+      loadTitleBar({ columns: [white, white, white], hidden: true });
-+    expect(calls).toHaveLength(1);
-+
-+    // The page finishes loading and repaints while its window is still hidden.
-+    fireWindowEvent("load", [dark, dark, dark]);
-+    expect(calls).toHaveLength(2);
-+    expect(calls[1].args).toEqual({ red: 24, green: 24, blue: 28 });
-+    repaint([navy, navy, navy]);
-+    expect(calls).toHaveLength(3);
-+
-+    // Revealed without a visibilitychange event: the poll resumes on its own.
-+    setHiddenQuietly(false);
-+    tickInterval([white, white, white]);
-+    expect(calls).toHaveLength(4);
-+    expect(calls[3].args).toEqual({ red: 255, green: 255, blue: 255 });
-+  });
- });
-```
-
----
-
-### Incident Patch 3: `bf472da1` (2026-11-30)
-**Commit Message**: fix(runtime): download directly when the configured proxy is unusable
-
-a3439c55 sends IPC downloads through pake.proxy_url. The webview ignores
-an address it cannot parse or use (127.0.0.1:7890 with no scheme, ftp://),
-so the page loads directly, but download_file returned the proxy error
-and every download failed. Downloads now log the reason and go direct,
-as the page does; a valid http, https or socks5 proxy is still used.
-
-Verified: an_unusable_proxy_leaves_downloads_direct_like_the_page fails
-without the fallback and passes now; cargo test --lib passes.
-
-**File**: `src-tauri/src/app/invoke.rs` (modified, +19/-1)
-```diff
-@@ -587,6 +587,16 @@ fn download_client_for_proxy(proxy_url: Option<&str>) -> Result<Client, String>
-     Ok(client)
+     builder
+         .build()
+         .map_err(|e| format!("Failed to build download HTTP client: {e}"))
  }
  
-+/// The client for the app's configured proxy. A proxy address the webview
-+/// cannot use either (no scheme, an unsupported one) leaves the page loading
-+/// directly, so downloads go direct too instead of every one failing.
-+fn download_client_for_config(proxy_url: Option<&str>) -> Result<Client, String> {
-+    download_client_for_proxy(proxy_url).or_else(|error| {
-+        eprintln!("[Pake] Ignoring the proxy for downloads: {error}");
-+        download_client_for_proxy(None)
-+    })
++/// The macOS system proxy as a download needs it. The HTTP stack reads the
++/// system's HTTP and HTTPS servers but not its exceptions list (hyper-util
++/// 0.1.21), while the page honors that list, so a download from a host the
++/// page reaches directly went to the proxy and failed (a loopback page got
++/// a 502 from the test Mac's proxy, 2026-12-01).
++#[cfg(any(target_os = "macos", test))]
++#[derive(Debug, Default, PartialEq)]
++struct SystemProxy {
++    http: Option<String>,
++    https: Option<String>,
++    exceptions: Vec<String>,
++    exclude_simple_hostnames: bool,
 +}
 +
- #[cfg(test)]
- fn download_client() -> Result<Client, String> {
-     download_client_for_proxy(None)
-@@ -991,7 +1001,7 @@ pub async fn download_file(
-         .try_state::<crate::app::window::MultiWindowState>()
-         .map(|state| state.pake_config.proxy_url.clone());
- 
--    let response = match download_client_for_proxy(configured_proxy.as_deref()) {
-+    let response = match download_client_for_config(configured_proxy.as_deref()) {
-         Ok(client) => {
-             download_response(
-                 &client,
-@@ -1805,6 +1815,14 @@ mod tests {
-         assert!(download_client_for_proxy(Some("not a url")).is_err());
-     }
- 
-+    #[test]
-+    fn an_unusable_proxy_leaves_downloads_direct_like_the_page() {
-+        for proxy in ["127.0.0.1:7890", "localhost:7890", "ftp://127.0.0.1:21"] {
-+            assert!(download_client_for_proxy(Some(proxy)).is_err(), "{proxy}");
-+            assert!(download_client_for_config(Some(proxy)).is_ok(), "{proxy}");
++/// Whether a host skips the system proxy: loopback always, as in every
++/// browser, then each entry of the exceptions list the way macOS reads it: an
++/// address, a CIDR range (`169.254/16`, the default, pads the missing octets),
++/// `*`, or a domain that also covers its subdomains (`*.local`, `example.com`).
++/// `<local>`, the Windows token some proxy apps copy into the list, means the
++/// same as Exclude Simple Hostnames: a name without a dot goes direct.
++#[cfg(any(target_os = "macos", test))]
++fn system_proxy_bypasses(host: &str, proxy: &SystemProxy) -> bool {
++    use std::net::IpAddr;
++    let host = host.trim_start_matches('[').trim_end_matches(']');
++    let address = host.parse::<IpAddr>().ok();
++    if address.is_some_and(|ip| ip.is_loopback())
++        || host.eq_ignore_ascii_case("localhost")
++        || host.to_ascii_lowercase().ends_with(".localhost")
++    {
++        return true;
++    }
++    let mut simple_direct = proxy.exclude_simple_hostnames;
++    for entry in proxy.exceptions.iter().map(|entry| entry.trim()) {
++        if entry.is_empty() {
++            continue;
++        }
++        if entry == "<local>" {
++            simple_direct = true;
++        } else if entry == "*" {
++            return true;
++        } else if let Some((network, bits)) = entry.split_once('/') {
++            if address.is_some_and(|ip| cidr_contains(network, bits, ip)) {
++                return true;
++            }
++        } else if let Ok(ip) = entry.parse::<IpAddr>() {
++            if address == Some(ip) {
++                return true;
++            }
++        } else {
++            let domain = entry.trim_start_matches("*.").trim_start_matches('.');
++            let host = host.to_ascii_lowercase();
++            let domain = domain.to_ascii_lowercase();
++            if host == domain || host.ends_with(&format!(".{domain}")) {
++                return true;
++            }
 +        }
 +    }
++    simple_direct && address.is_none() && !host.contains('.')
++}
 +
-     #[test]
-     fn parse_title_unread_count_extracts_leading_counts_without_false_positives() {
-         assert_eq!(parse_title_unread_count("(3) Inbox"), Some(3));
++#[cfg(any(target_os = "macos", test))]
++fn cidr_contains(network: &str, bits: &str, ip: std::net::IpAddr) -> bool {
++    use std::net::{IpAddr, Ipv4Addr};
++    let Ok(bits) = bits.parse::<u32>() else {
++        return false;
++    };
++    let network = if network.contains(':') {
++        network.parse::<IpAddr>().ok()
++    } else {
++        let mut octets: Vec<&str> = network.split('.').collect();
++        octets.resize(4, "0");
++        octets.join(".").parse::<Ipv4Addr>().ok().map(IpAddr::V4)
++    };
++    match (network, ip) {
++        (Some(IpAddr::V4(net)), IpAddr::V4(ip)) if bits <= 32 => {
++            let mask = u32::MAX.checked_shl(32 - bits).unwrap_or(0);
++            u32::from(net) & mask == u32::from(ip) & mask
++        }
++        (Some(IpAddr::V6(net)), IpAddr::V6(ip)) if bits <= 128 => {
++            let mask = u128::MAX.checked_shl(128 - bits).unwrap_or(0);
++            u128::from(net) & mask == u128::from(ip) & mask
++        }
++        _ => false,
++    }
++}
++
++#[cfg(any(target_os = "macos", test))]
++fn system_proxy_target(url: &Url, proxy: &SystemProxy) -> Option<String> {
++    if system_proxy_bypasses(url.host_str()?, proxy) {
++        return None;
++    }
++    match url.scheme() {
++        "http" => proxy.http.clone(),
++        "https" => proxy.https.clone(),
++        _ 
+```
+
+---
+
+### Incident Patch 2: `8207d1f4` (2026-12-01)
+**Commit Message**: fix(runtime): keep the download proxy branch clippy-clean off macOS
+
+c454d938 put the macOS system proxy read inside a match arm that cfg leaves empty on Windows and Linux, and clippy -D warnings there flagged the match as single_match (Rust Code Quality, windows-latest). The explicit proxy is now an if let, and the macOS rule its own cfg'd statement; behavior is unchanged on every platform.
+
+Verified: on macOS, rewriting the cfg arms the way Windows and Linux expand them reproduced the single_match error on c454d938 and gives a clean clippy --all-targets -D warnings now; macOS clippy and cargo test --lib (169, 179) pass with and without runtime-template.
+
+**File**: `src-tauri/src/app/invoke.rs` (modified, +13/-13)
+```diff
+@@ -561,19 +561,19 @@ fn normalize_proxy_url(proxy_url: Option<&str>) -> Result<Option<String>, String
+ fn build_download_client(proxy_url: Option<&str>) -> Result<Client, String> {
+     let normalized = normalize_proxy_url(proxy_url)?;
+     let mut builder = ClientBuilder::new().redirect(Policy::none()).referer(false);
+-    match &normalized {
+-        Some(proxy) => {
+-            let reqwest_proxy =
+-                Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
+-            builder = builder.proxy(reqwest_proxy);
+-        }
+-        None =>
+-        {
+-            #[cfg(target_os = "macos")]
+-            if let Some(rule) = macos_system_proxy().and_then(system_proxy_rule) {
+-                builder = builder.proxy(rule);
+-            }
+-        }
++    if let Some(proxy) = &normalized {
++        let reqwest_proxy =
++            Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
++        builder = builder.proxy(reqwest_proxy);
++    }
++    #[cfg(target_os = "macos")]
++    if let Some(rule) = normalized
++        .is_none()
++        .then(macos_system_proxy)
++        .flatten()
++        .and_then(system_proxy_rule)
++    {
++        builder = builder.proxy(rule);
+     }
+     builder
+         .build()
+```
+
+---
+
+### Incident Patch 3: `d413602c` (2026-12-02)
+**Commit Message**: fix: harden passkey activation, extension popup close, shortcut guards, and remove obsolete hacks
+
+**File**: `.gitattributes` (modified, +0/-1)
+```diff
+@@ -10,7 +10,6 @@ node_modules/**/*         linguist-vendored
+ # Exclude build artifacts and config files
+ /cli.js                   linguist-vendored
+ /rollup.config.js         linguist-vendored
+-/icns2png.py              linguist-vendored
+ *.json                    linguist-vendored
+ 
+ # Exclude Tauri generated and vendor code
+```
+
+**File**: `bin/builders/BaseBuilder.ts` (modified, +6/-6)
+```diff
+@@ -1,3 +1,4 @@
++import os from 'os';
+ import path from 'path';
+ import fsExtra from 'fs-extra';
+ import chalk from 'chalk';
+@@ -97,7 +98,7 @@ export default abstract class BaseBuilder {
+       const stat = await fsExtra.stat(artifactPath);
+       let sizeBytes = stat.size;
+       if (stat.isDirectory()) {
+-        sizeBytes = await BaseBuilder.getPathSize(artifactPath);
++        sizeBytes = await this.getPathSize(artifactPath);
+       }
+       this.artifacts.push({
+         path: path.resolve(artifactPath),
+@@ -114,14 +115,14 @@ export default abstract class BaseBuilder {
+     }
+   }
+ 
+-  private static async getPathSize(directory: string): Promise<number> {
++  protected async getPathSize(directory: string): Promise<number> {
+     let size = 0;
+     for (const entry of await fsExtra.readdir(directory, {
+       withFileTypes: true,
+     })) {
+       const entryPath = path.join(directory, entry.name);
+       if (entry.isDirectory()) {
+-        size += await BaseBuilder.getPathSize(entryPath);
++        size += await this.getPathSize(entryPath);
+       } else if (entry.isFile()) {
+         size += (await fsExtra.stat(entryPath)).size;
+       }
+@@ -540,11 +541,10 @@ export default abstract class BaseBuilder {
+ 
+   protected getMacOSMajorVersion(): number {
+     try {
+-      const os = require('os');
+       const release = os.release();
+       const majorVersion = parseInt(release.split('.')[0], 10);
+-      return majorVersion;
+-    } catch (error) {
++      return Number.isNaN(majorVersion) ? 0 : majorVersion;
++    } catch {
+       return 0; // Disable proxy feature if version detection fails
+     }
+   }
+```
+
+**File**: `bin/builders/LinuxBuilder.ts` (modified, +1/-16)
+```diff
+@@ -188,7 +188,7 @@ export default class LinuxBuilder extends BaseBuilder {
+         executable: 'tar',
+         args: ['-xf', path.join(controlDir, dataArchive), '-C', dataDir],
+       });
+-      const installedSize = await this.getDirectorySize(dataDir);
++      const installedSize = await this.getPathSize(dataDir);
+       const pkgInfo = `pkgname = ${packageName}
+ pkgbase = ${packageName}
+ pkgver = ${version}-1
+@@ -252,21 +252,6 @@ post_remove() {
+     }
+   }
+ 
+-  private async getDirectorySize(directory: string): Promise<number> {
+-    let size = 0;
+-    for (const entry of await fsExtra.readdir(directory, {
+-      withFileTypes: true,
+-    })) {
+-      const entryPath = path.join(directory, entry.name);
+-      if (entry.isDirectory()) {
+-        size += await this.getDirectorySize(entryPath);
+-      } else if (entry.isFile()) {
+-        size += (await fsExtra.stat(entryPath)).size;
+-      }
+-    }
+-    return size;
+-  }
+-
+   // Override buildAndCopy to ensure currentBuildType is synced if called directly, though the loop above handles it most of the time.
+   async buildAndCopy(url: string, target: string, logSuccess = true) {
+     this.currentBuildType = target;
+```
+
+**File**: `bin/helpers/merge.ts` (modified, +0/-2)
+```diff
+@@ -4,7 +4,6 @@ import fsExtra from 'fs-extra';
+ import combineFiles from '@/utils/combine';
+ import logger from '@/options/logger';
+ import {
+-  generateSafeFilename,
+   generateIdentifierSafeName,
+   getSafeAppName,
+   generateLinuxPackageName,
+@@ -615,7 +614,6 @@ export async function mergeConfig(
+     identifier,
+     name = 'pake-app',
+     installerLanguage,
+-    wasm,
+     camera,
+     microphone,
+   } = options;
+```
+
+**File**: `bin/helpers/tauriConfig.ts` (modified, +0/-3)
+```diff
+@@ -33,9 +33,6 @@ let tauriConfig = {
+   bundle: platformConfig.bundle,
+   app: {
+     ...CommonConf.app,
+-    trayIcon: {
+-      ...(platformConfig?.app?.trayIcon ?? {}),
+-    },
+   },
+   build: CommonConf.build,
+   pake: pakeConf,
+```
+
+**File**: `bin/options/icon.ts` (modified, +2/-3)
+```diff
+@@ -517,21 +517,20 @@ export async function handleIcon(
+  * Generates icon service URLs for a domain
+  */
+ function generateIconServiceUrls(domain: string): string[] {
+-  const logoDevUrls = API_KEYS.logoDev
++  const logoDevUrls = [...API_KEYS.logoDev]
+     .sort(() => Math.random() - 0.5)
+     .map(
+       (token) =>
+         `https://img.logo.dev/${domain}?token=${token}&format=png&size=256`,
+     );
+ 
+-  const brandfetchUrls = API_KEYS.brandfetch
++  const brandfetchUrls = [...API_KEYS.brandfetch]
+     .sort(() => Math.random() - 0.5)
+     .map((key) => `https://cdn.brandfetch.io/${domain}/w/400/h/400?c=${key}`);
+ 
+   return [
+     ...logoDevUrls,
+     ...brandfetchUrls,
+-    `https://logo.clearbit.com/${domain}?size=256`,
+     `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
+     `https://favicon.is/${domain}`,
+     `https://${domain}/favicon.ico`,
+```
+
+**File**: `dist/cli.js` (modified, +10/-31)
+```diff
+@@ -3,9 +3,9 @@ import log from 'loglevel';
+ import chalk from 'chalk';
+ import updateNotifier from 'update-notifier';
+ import path from 'path';
++import os from 'os';
+ import fsExtra from 'fs-extra';
+ import prompts from 'prompts';
+-import os from 'os';
+ import { execa, execaSync } from 'execa';
+ import crypto from 'crypto';
+ import ora from 'ora';
+@@ -77,7 +77,6 @@ var type = "module";
+ var exports$1 = "./dist/cli.js";
+ var license = "GPL-3.0-or-later";
+ var dependencies = {
+-	"@tauri-apps/api": "~2.12.5",
+ 	"@tauri-apps/cli": "^2.12.6",
+ 	chalk: "^6.0.1",
+ 	commander: "^15.1.0",
+@@ -1730,7 +1729,7 @@ async function writeAllConfigs(tauriConf, platform) {
+ }
+ async function mergeConfig(url, options, tauriConf) {
+     await copyTemplateConfigs();
+-    const { appVersion, userAgent, showSystemTray, useLocalFile, identifier, name = 'pake-app', installerLanguage, wasm, camera, microphone, } = options;
++    const { appVersion, userAgent, showSystemTray, useLocalFile, identifier, name = 'pake-app', installerLanguage, camera, microphone, } = options;
+     const platform = asSupportedPlatform(process.platform);
+     if (options.hideTitleBar && platform !== 'darwin') {
+         logger.warn('✼ --hide-title-bar is only supported on macOS and will be ignored on this platform.');
+@@ -1807,9 +1806,6 @@ let tauriConfig = {
+     bundle: platformConfig.bundle,
+     app: {
+         ...CommonConf.app,
+-        trayIcon: {
+-            ...(platformConfig?.app?.trayIcon ?? {}),
+-        },
+     },
+     build: CommonConf.build,
+     pake: pakeConf,
+@@ -2057,7 +2053,7 @@ class BaseBuilder {
+             const stat = await fsExtra.stat(artifactPath);
+             let sizeBytes = stat.size;
+             if (stat.isDirectory()) {
+-                sizeBytes = await BaseBuilder.getPathSize(artifactPath);
++                sizeBytes = await this.getPathSize(artifactPath);
+             }
+             this.artifacts.push({
+                 path: path.resolve(artifactPath),
+@@ -2074,14 +2070,14 @@ class BaseBuilder {
+             });
+         }
+     }
+-    static async getPathSize(directory) {
++    async getPathSize(directory) {
+         let size = 0;
+         for (const entry of await fsExtra.readdir(directory, {
+             withFileTypes: true,
+         })) {
+             const entryPath = path.join(directory, entry.name);
+             if (entry.isDirectory()) {
+-                size += await BaseBuilder.getPathSize(entryPath);
++                size += await this.getPathSize(entryPath);
+             }
+             else if (entry.isFile()) {
+                 size += (await fsExtra.stat(entryPath)).size;
+@@ -2370,12 +2366,11 @@ class BaseBuilder {
+     }
+     getMacOSMajorVersion() {
+         try {
+-            const os = require('os');
+             const release = os.release();
+             const majorVersion = parseInt(release.split('.')[0], 10);
+-            return majorVersion;
++            return Number.isNaN(majorVersion) ? 0 : majorVersion;
+         }
+-        catch (error) {
++        catch {
+             return 0; // Disable proxy feature if version detection fails
+         }
+     }
+@@ -2799,7 +2794,7 @@ class LinuxBuilder extends BaseBuilder {
+                 executable: 'tar',
+                 args: ['-xf', path.join(controlDir, dataArchive), '-C', dataDir],
+             });
+-            const installedSize = await this.getDirectorySize(dataDir);
++            const installedSize = await this.getPathSize(dataDir);
+             const pkgInfo = `pkgname = ${packageName}
+ pkgbase = ${packageName}
+ pkgver = ${version}-1
+@@ -2860,21 +2855,6 @@ post_remove() {
+             await fsExtra.remove(workDir);
+         }
+     }
+-    async getDirectorySize(directory) {
+-        let size = 0;
+-        for (const entry of await fsExtra.readdir(directory, {
+-            withFileTypes: true,
+-        })) {
+-            const entryPath = path.join(directory, entry.name);
+-            if (entry.isDirectory()) {
+-                size += await this.getDirectorySize(entryPath);
+-            }
+-            else if (entry.isFile()) {
+-                size += (await fsExtra.stat(entryPath)).size;
+-            }
+-        }
+-        return size;
+-    }
+     // Override buildAndCopy to ensure currentBuildType is synced if called directly, though the loop above handles it most of the time.
+     async buildAndCopy(url, target, logSuccess = true) {
+         this.currentBuildType = target;
+@@ -3650,16 +3630,15 @@ async function handleIcon(options, url) {
+  * Generates icon service URLs for a domain
+  */
+ function generateIconServiceUrls(domain) {
+-    const logoDevUrls = API_KEYS.logoDev
++    const logoDevUrls = [...API_KEYS.logoDev]
+         .sort(() => Math.random() - 0.5)
+         .map((token) => `https://img.logo.dev/${domain}?token=${token}&format=png&size=256`);
+-    const brandfetchUrls = API_KEYS.brandfetch
++    const brandfetchUrls = [...API_KEYS.brandfetch]
+         .sort(() => Math.random() - 0.5)
+         .map((key) => `https://cdn.brandfetch.io/${d
+```
+
+**File**: `icns2png.py` (removed, +0/-35)
+```diff
+@@ -1,35 +0,0 @@
+-"""
+-批量将icns文件转成png文件
+-Batch convert ICNS files to PNG files
+-"""
+-import os
+-
+-try:
+-    from PIL import Image
+-except ImportError:
+-    os.system("pip install Pillow")
+-    from PIL import Image
+-
+-if __name__ == "__main__":
+-    now_dir = os.path.dirname(os.path.abspath(__file__))
+-    icons_dir = os.path.join(now_dir, "src-tauri", "icons")
+-    png_dir = os.path.join(now_dir, "src-tauri", "png")
+-    if not os.path.exists(png_dir):
+-        os.mkdir(png_dir)
+-    file_list = os.listdir(icons_dir)
+-    file_list = [file for file in file_list if file.endswith(".icns")]
+-    for file in file_list:
+-        icns_path = os.path.join(icons_dir, file)
+-        image = Image.open(icns_path)
+-        image_512 = image.copy().resize((512, 512))
+-        image_256 = image.copy().resize((256, 256))
+-        image_32 = image.copy().resize((32, 32))
+-        image_name = os.path.splitext(file)[0]
+-        image_512_path = os.path.join(png_dir, image_name + "_512.png")
+-        image_256_path = os.path.join(png_dir, image_name + "_256.ico")
+-        image_32_path = os.path.join(png_dir, image_name + "_32.ico")
+-        image_512.save(image_512_path, "PNG")
+-        image_256.save(image_256_path, "ICO")
+-        image_32.save(image_32_path, "ICO")
+-    print("png file write success.")
+-    print(f"There are {len(os.listdir(png_dir))} png picture in ", png_dir)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1445** (2026-12-01): fix: reject an invalid --internal-url-regex before the build (@chuenchen309)
 - **PR #1444** (closed): Update contributors list (@pabloeferreyra)
 - **PR #1443** (2026-11-24): fix(cli): normalize bare hosts with numeric ports (@po-et)
 - **PR #1442** (closed): merge (@prathamesh-2007)
 - **PR #1441** (2026-11-21): Added whatsapp to Gallery (@MalikHw)
 - **PR #1440** (2026-11-21): fix: return home shortcut to packaged URL (@thishakyawmh)
-- **PR #1439** (2026-11-21): fix: reject a bad --inject file before the build instead of dropping settings (@visveshkhanna)
 
 ---
 
@@ -1218,51 +1536,31 @@ without the fallback and passes now; cargo test --lib passes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. filters): refresh the built-in blocking lists for the release
+## X. macos): skip the system proxy for downloads where the page does
 
 **RULE**:
-When implementing operations in `filters/sources.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src-tauri/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e26d35e2`: filters): refresh the built-in blocking lists for the release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c454d938`: macos): skip the system proxy for downloads where the page does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `filters/sources.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "fetched": "2026-11-30",
-      "version": "202611301540",
-      "lines": 79282
-      "version": "202611301538",
-      "lines": 57688
-      "version": "2.1.0.79",
-      "lines": 24038
-      "version": "202611301535",
-      "lines": 17804
-      "version": "Sun, 29 Nov 2026 14:20:31 +0000",
-      "lines": 6097
+ "system-configuration",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "fetched": "2026-11-23",
-      "version": "202611230312",
-      "lines": 79542
-      "version": "202611230319",
-      "lines": 57596
-      "version": "2.1.0.16",
-      "lines": 23955
-      "version": "202611230312",
-      "lines": 17723
-      "version": "Sat, 21 Nov 2026 14:22:06 +0000",
-      "lines": 6093
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e26d35e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c454d938` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

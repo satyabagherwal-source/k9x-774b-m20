@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T10:39:47.812Z",
+  "last_updated": "2026-12-02T10:51:46.313Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2436,14 +2436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "c283d1b97b3658d4731571f8a8914b837b79aae5ac37fa3580c0bada492d56dd",
-      "verified_at": "2026-12-01T01:13:47.659Z",
+      "content_hash": "efb6a5733d4aa50d4e0535048c7e423df36d473ab68926a7eb02d72c6d2d46d6",
+      "verified_at": "2026-12-02T10:51:44.413Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:13:47.659Z"
+      "last_updated": "2026-12-02T10:51:44.413Z"
     },
     "roseyco-management-seo-resources": {
       "status": "VERIFIED_LEARNING",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "6de63b345fb88f019a305de68ce5fce5b3b847cf015f08249be8149044b9e65e",
-      "verified_at": "2026-12-01T00:53:52.604Z",
+      "content_hash": "ab642756bd8ae5970a72d5f1c862e9088e73fe11795250af5d5c628fe0a8d127",
+      "verified_at": "2026-12-02T10:51:46.312Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:53:52.604Z"
+      "last_updated": "2026-12-02T10:51:46.312Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
