@@ -15585,3 +15585,4 @@ Every entry in this ledger must capture:
 | `learn-github-superhighfives-pika` | `https://github.com/superhighfives/pika` | `5fd0f680` | Multi-dimensional audit evidence | 2026-12-03T04:44:20.977Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `28a6f5a5` | Multi-dimensional audit evidence | 2026-12-03T04:44:28.461Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `ba9d7ff9` | Multi-dimensional audit evidence | 2026-12-03T04:44:29.213Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `a7e988c4` | Multi-dimensional audit evidence | 2026-12-03T04:54:14.824Z |

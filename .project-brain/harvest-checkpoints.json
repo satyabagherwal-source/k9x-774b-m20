@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T04:44:29.222Z",
+  "last_updated": "2026-12-03T04:54:14.833Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
-      "verified_at": "2026-12-02T14:35:02.400Z",
+      "content_hash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
+      "verified_at": "2026-12-03T04:54:14.832Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T14:35:02.400Z"
+      "last_updated": "2026-12-03T04:54:14.832Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",

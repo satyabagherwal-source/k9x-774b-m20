@@ -15552,3 +15552,4 @@
 | `CYCLE-20261203-LOBW` | `2026-12-03T04:44:20.972Z` | `superhighfives/pika` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11911` | Yes (`fbce8d94...`) |
 | `CYCLE-20261203-LU3R` | `2026-12-03T04:44:28.455Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11912` | Yes (`9eb2e762...`) |
 | `CYCLE-20261203-LUOO` | `2026-12-03T04:44:29.208Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11913` | Yes (`175c17e6...`) |
+| `CYCLE-20261203-YEJN` | `2026-12-03T04:54:14.819Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11914` | Yes (`21c91f4d...`) |

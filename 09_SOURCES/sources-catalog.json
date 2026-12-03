@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "a0ffe6ef",
+    "sourceVersion": "a7e988c4",
     "license": "MIT",
-    "contentHash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
-    "lastHarvestedAt": "2026-12-02T14:35:02.389Z",
+    "contentHash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
+    "lastHarvestedAt": "2026-12-03T04:54:14.824Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

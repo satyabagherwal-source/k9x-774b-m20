@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T04:44:38.493Z",
+  "last_updated": "2026-12-03T04:54:21.710Z",
   "total_records": 3201,
   "domains": {
     "A": {
@@ -9016,8 +9016,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ffc95669cdf85b0cdf8c7b2a15cd12beffc14baa2289d3fa0be6673bdbf4f60b",
-      "created_at": "2026-12-03T04:25:18.291Z"
+      "content_hash": "cb499da15f972e37b754f1618b94ef013aed43ebc3fb4e7085cc92c41038823d",
+      "created_at": "2026-12-03T04:54:21.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9934,8 +9934,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "548ea5ca81ec40bcc52c17db53d279ca76fcafcb6aedbacd490bfc9f5bd7f2ae",
-      "created_at": "2026-12-03T04:34:54.362Z"
+      "content_hash": "10bd28d5a67bcaea965b920af85cba6be0f8233270ab390260a26fe83a99a175",
+      "created_at": "2026-12-03T04:54:20.378Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16550,8 +16550,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "4cf87d560823381f4536428c351cba7deca89cadcaa5ba50ee8b660052d9528b",
-      "created_at": "2026-12-02T14:35:03.108Z"
+      "content_hash": "6c80baf7046c745ec9323ff8b64158074f95fa105c28901f7ad38ffe18ba506b",
+      "created_at": "2026-12-03T04:54:15.361Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21099,8 +21099,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "4196957fb3eb793f81b56ecc39a4da3cf6ce21697ee11f3020a7c12dcadc7a7c",
-      "created_at": "2026-12-02T14:38:53.355Z"
+      "content_hash": "f505157793b7bbf6f5b050aa87fdeb1eced8219948cffb637d6b7964a9f71588",
+      "created_at": "2026-12-03T04:54:19.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",

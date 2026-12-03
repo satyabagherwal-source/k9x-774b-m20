@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T04:44:32.681Z",
-    "lastVerified": "2026-12-03T04:44:32.681Z",
+    "lastChecked": "2026-12-03T04:54:18.309Z",
+    "lastVerified": "2026-12-03T04:54:18.309Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,8 +292,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T04:15:36.204Z",
-    "lastVerified": "2026-12-03T04:15:36.204Z",
+    "lastChecked": "2026-12-03T04:54:13.668Z",
+    "lastVerified": "2026-12-03T04:54:13.668Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -933,9 +933,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-02T07:55:12.428Z",
+    "lastChecked": "2026-12-03T04:54:11.269Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-02T07:55:12.428Z"
+    "lastVerified": "2026-12-03T04:54:11.269Z"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1873,22 +1873,21 @@
     "revisionIdentifier": "f5432d27"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T00:08:51.732Z",
-    "lastVerified": "2026-12-03T00:08:51.732Z",
+    "lastChecked": "2026-12-03T04:54:13.353Z",
+    "lastVerified": "2026-12-03T04:54:13.353Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "8416d30280b367cb9364cda23640a8c62b199dfadbcb45b13af4a26dff7a6d41",
+    "contentHash": "21c91f4d31a482b46f712a4f7b73b1cad59b206619020b65c048960f5fe80efd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 4,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a0ffe6ef"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -2170,9 +2169,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-02T09:53:30.147Z",
+    "lastChecked": "2026-12-03T04:54:06.171Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-02T09:53:30.147Z"
+    "lastVerified": "2026-12-03T04:54:06.171Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -6066,9 +6065,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-02T02:38:03.224Z",
+    "lastChecked": "2026-12-03T04:53:58.692Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-02T02:38:03.224Z"
+    "lastVerified": "2026-12-03T04:53:58.692Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -10420,5 +10419,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "psf-requests": {
+    "name": "requests",
+    "officialUrl": "https://github.com/psf/requests",
+    "lastChecked": "2026-12-03T04:54:01.237Z",
+    "revisionIdentifier": "3c7baaa0",
+    "lastVerified": "2026-12-03T04:54:01.237Z"
+  },
+  "ming1016-swiftpamphletapp": {
+    "name": "SwiftPamphletApp",
+    "officialUrl": "https://github.com/ming1016/SwiftPamphletApp",
+    "lastChecked": "2026-12-03T04:54:03.685Z",
+    "revisionIdentifier": "0d07d106",
+    "lastVerified": "2026-12-03T04:54:03.685Z"
   }
 }

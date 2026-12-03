@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:44:29.219Z",
-  "total_cycles_completed": 14740,
-  "total_learnings_persisted": 14740,
-  "total_rules_promoted": 12914,
+  "last_updated": "2026-12-03T04:54:14.829Z",
+  "total_cycles_completed": 14741,
+  "total_learnings_persisted": 14741,
+  "total_rules_promoted": 12915,
   "history": [
-    {
-      "timestamp": "2026-12-02T11:01:31.369Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T11:03:05.568Z",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T04:44:29.219Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T04:54:14.829Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
