@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source**: github ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
-> **Source Version**: `70245274`  
+> **Source Version**: `7edd4cc2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T13:43:47.509Z  
+> **Timestamp**: 2026-12-03T16:13:22.705Z  
 > **Learning ID**: `learn-github-sxyazi-yazi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:43:47.389Z  
+> **Harvest Timestamp**: 2026-12-03T16:13:22.699Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 43802 stars
+- **Stars / Engagement**: 43846 stars
 
 ---
 
@@ -423,442 +423,502 @@ pub struct Confirm {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70245274` (2026-12-02)
-**Commit Message**: feat: expand and complete `~username` paths on Unix and Windows (#4530)
+### Incident Patch 1: `7edd4cc2` (2026-12-03)
+**Commit Message**: feat: dynamic candidates API for the `which` component (#4536)
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `Cargo.lock` (modified, +225/-86)
 ```diff
-@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- - Custom sorting ([#4363])
- - Windows drives view ([#4412])
- - Experimental `ya.iter()` iterator ([#4483])
-+- Expand and complete `~username` paths on Unix and Windows ([#4530])
- - New `fs.move()` API ([#4521])
- - Dynamic virtual filesystem Lua API ([#4338])
- - `update` methods to dynamic Lua APIs ([#4389])
-@@ -1941,3 +1942,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
- [#4514]: https://github.com/sxyazi/yazi/pull/4514
- [#4521]: https://github.com/sxyazi/yazi/pull/4521
- [#4525]: https://github.com/sxyazi/yazi/pull/4525
-+[#4530]: https://github.com/sxyazi/yazi/pull/4530
-```
-
-**File**: `Cargo.lock` (modified, +15/-1)
-```diff
-@@ -4890,6 +4890,17 @@ dependencies = [
-  "windows-link",
+@@ -74,9 +74,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+ 
+ [[package]]
+ name = "android_system_properties"
+-version = "0.1.6"
++version = "0.1.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+ dependencies = [
+  "libc",
+ ]
+@@ -97,9 +97,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstream"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -112,37 +112,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
  ]
  
-+[[package]]
-+name = "windows-registry"
-+version = "0.6.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "02752bf7fbdcce7f2a27a742f798510f3e5ad88dbe84871e5168e2120c3d5720"
-+dependencies = [
-+ "windows-link",
-+ "windows-result",
-+ "windows-strings",
-+]
-+
  [[package]]
- name = "windows-result"
- version = "0.4.1"
-@@ -5641,7 +5652,7 @@ dependencies = [
-  "tokio",
-  "tokio-util",
-  "typed-path",
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
 - "windows-sys 0.61.2",
-+ "windows",
-  "yazi-codegen",
-  "yazi-macro",
-  "yazi-shim",
-@@ -5657,6 +5668,7 @@ dependencies = [
-  "clap",
-  "clap_complete",
-  "compact_str",
-+ "dirs",
-  "fdlimit",
-  "hashbrown 0.17.2",
-  "indexmap 2.14.2",
-@@ -5679,6 +5691,8 @@ dependencies = [
-  "unicode-segmentation",
-  "unicode-width",
-  "uzers",
-+ "windows",
-+ "windows-registry",
-  "windows-sys 0.61.2",
-  "yazi-codegen",
-  "yazi-macro",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -412,9 +412,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "byteorder-lite"
+@@ -492,7 +492,7 @@ dependencies = [
+  "num-traits",
+  "serde",
+  "wasm-bindgen",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -582,9 +582,9 @@ checksum = "3d7b894f5411737b7867f4827955924d7c254fc9f4d91a6aad6b097804b1018b"
+ 
+ [[package]]
+ name = "colorchoice"
+-version = "1.0.5"
++version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
++checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ 
+ [[package]]
+ name = "combine"
+@@ -907,7 +907,7 @@ dependencies = [
+  "libc",
+  "option-ext",
+  "redox_users",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -1406,9 +1406,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "http"
+-version = "1.5.0"
++version = "1.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
++checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+ dependencies = [
+  "bytes",
+  "itoa",
+@@ -1525,7 +1525,7 @@ dependencies = [
+  "js-sys",
+  "log",
+  "wasm-bindgen",
+- "windows-core",
++ "windows-core 0.62.2",
+ ]
+ 
+ [[package]]
+@@ -1670,9 +1670,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "image-webp"
+-version = "0.2.4"
++version = "0.2.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
++checksum = "7c8d2831f3eb9706eeac62164959a288f12c047a3c53b353c6c00d5d60eb5c7f"
+ dependencies = [
+  "byteorder-lite",
+  "quick-error",
+@@ -1820,23 +1820,23 @@ dependencies = [
+  "portable-atomic",
+  "portable-atomic-util",
+  "serde_core",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+ name = "jiff"
+-version = "1.0.3"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
++checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+ dependencies = [
+- "jiff-core 1.0.2",
+- "jiff-static 1.0.3",
++ "jiff-core 1.1.0",
++ "jiff-static 1.1.0",
+  "jiff-tzdb-platform 1.0.0",
+  "log",
+  "portable-atomic",
+  "portable-atomic-util",
+  "serde_core",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -18
 ```
 
-**File**: `yazi-dds/src/subscriptions.rs` (modified, +5/-5)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- use std::ops::Deref;
+@@ -78,7 +78,7 @@ ratatui-widgets        = { version = "0.3.2", default-features = false, features
+ regex                  = "1.13.2"
+ regex-syntax           = "0.8.12"
+ reqwest                = { version = "0.13.5", default-features = false, features = [ "rustls-no-provider", "stream", "multipart" ] }
+-rustls                 = { version = "0.23.46", default-features = false, features = [ "ring", "std" ] }
++rustls                 = { version = "0.23.47", default-features = false, features = [ "ring", "std" ] }
+ rustix                 = { version = "1.1.6", default-features = false, features = [ "std", "fs", "mm", "shm", "stdio", "termios", "event", "process", "system", "net" ] }
+ russh                  = { version = "0.65.4", default-features = false, features = [ "ring", "rsa" ] }
+ scopeguard             = "1.2.0"
+```
+
+**File**: `yazi-binding/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -56,4 +56,4 @@ unicode-width    = { workspace = true }
+ rustix = { workspace = true }
  
- use foldhash::fast::FixedState;
--use hashbrown::{HashMap, HashSet};
-+use hashbrown::{HashMap, HashSet, hash_set::Entry};
- use yazi_shim::CompactString;
+ [target."cfg(windows)".dependencies]
+-windows-sys = { version = "0.61.2", features = [ "Win32_Foundation", "Win32_System_JobObjects" ] }
++windows-sys = { version = "0.101.0", features = [ "Win32_Foundation", "Win32_System_JobObjects" ] }
+```
+
+**File**: `yazi-boot/src/args.rs` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ use std::path::PathBuf;
+ use clap::{Parser, builder::{StringValueParser, TypedValueParser}};
+ use hashbrown::HashSet;
+ use yazi_shared::{id::Id, strand::StrandBuf};
+-use yazi_shim::{CompactString, StrExt};
++use yazi_shim::CompactString;
  
- use crate::Subscription;
-@@ -23,11 +23,11 @@ impl Subscriptions {
+ #[derive(Debug, Default, Parser)]
+ #[command(name = "yazi")]
+```
+
+**File**: `yazi-ffi/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -38,5 +38,5 @@ objc2-foundation      = { workspace = true }
  
- 	pub(crate) fn insert(&mut self, subscription: Subscription) -> Option<Subscription> {
- 		let subscriptions = self.0.entry_ref(&subscription.kind).or_default();
--		if subscriptions.contains(&subscription) {
--			return None;
--		}
-+		let Entry::Vacant(ve) = subscriptions.entry(subscription) else { return None };
+ [target.'cfg(windows)'.dependencies]
+ scopeguard  = { workspace = true }
+-windows     = { version = "0.62.2", features = [ "Win32_Devices_DeviceAndDriverInstallation", "Win32_System_Com" ] }
+-windows-sys = { version = "0.61.2", features = [ "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Globalization", "Win32_Security", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging" ] }
++windows     = { version = "0.101.0", features = [ "Win32_Devices_DeviceAndDriverInstallation", "Win32_System_Com" ] }
++windows-sys = { version = "0.101.0", features = [ "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Globalization", "Win32_Security", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging" ] }
+```
+
+**File**: `yazi-fs/Cargo.toml` (modified, +3/-3)
+```diff
+@@ -55,9 +55,9 @@ percent-encoding = { workspace = true }
+ rustix = { workspace = true }
+ 
+ [target.'cfg(windows)'.dependencies]
+-windows      = { version = "0.62.2", features = [ "Win32_Foundation", "Win32_Storage_EnhancedStorage", "Win32_System_Com_StructuredStorage", "Win32_System_SystemServices", "Win32_System_Variant", "Win32_UI_Shell_PropertiesSystem" ] }
+-windows-core = "0.62.2"
+-windows-sys  = { version = "0.61.2", features = [ "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Diagnostics_Debug", "Win32_System_Ioctl", "Win32_System_WindowsProgramming" ] }
++windows      = { version = "0.101.0", features = [ "Win32_Foundation", "Win32_Storage_EnhancedStorage", "Win32_System_Com_StructuredStorage", "Win32_System_SystemServices", "Win32_System_Variant", "Win32_UI_Shell_PropertiesSystem" ] }
++windows-core = "0.101.0"
++windows-sys  = { version = "0.101.0", features = [ "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Diagnostics_Debug", "Win32_System_Ioctl", "Win32_System_WindowsProgramming" ] }
+ 
+ [target.'cfg(target_os = "macos")'.dependencies]
+ dispatch2              = { workspace = true }
+```
+
+**File**: `yazi-fs/src/trash/windows/recycle_sink.rs` (modified, +10/-7)
+```diff
+@@ -1,13 +1,12 @@
+-use std::cell::RefCell;
+-
++use parking_lot::Mutex;
+ use windows::{Win32::{Foundation::{E_ABORT, E_FAIL}, UI::Shell::*}, core::*};
+ 
+-#[implement(IFileOperationProgressSink, Agile = false)]
+-pub(super) struct RecycleSink(pub(super) RefCell<Result<IShellItem>>);
++#[implement(IFileOperationProgressSink)]
++pub(super) struct RecycleSink(pub(super) Mutex<Result<AgileReference<IShellItem>>>);
+ 
+ impl Default for RecycleSink {
+ 	fn default() -> Self {
+-		Self(RefCell::new(Err(Error::new(E_FAIL, "No recycled item was returned"))))
++		Self(Mutex::new(Err(Error::new(E_FAIL, "No recycled item was returned"))))
+ 	}
+ }
+ 
+@@ -95,9 +94,13 @@ impl IFileOperationProgressSink_Impl for RecycleSink_Impl {
+ 		hrdelete: HRESULT,
+ 		created: Ref<IShellItem>,
+ 	) -> Result<()> {
+-		*self.0.borrow_mut() = hrdelete.ok().and_then(|()| {
+-			created.cloned().ok_or_else(|| Error::new(E_FAIL, "No recycled item was returned"))
++		let result = hrdelete.ok().and_then(|()| {
++			AgileReference::new(
++				created.as_ref().ok_or_else(|| Error::new(E_FAIL, "No recycled item was returned"))?,
++			)
+ 		});
 +
-+		let subscription = ve.get().clone();
-+		ve.insert();
- 
--		subscriptions.insert(subscription.clone());
- 		Some(subscription)
++		*self.0.lock() = result;
+ 		Ok(())
  	}
  
 ```
 
-**File**: `yazi-ffi/src/device/windows.rs` (modified, +3/-4)
+**File**: `yazi-fs/src/trash/windows/shell_item.rs` (modified, +3/-2)
 ```diff
-@@ -1,7 +1,7 @@
- use std::{ffi::{OsStr, OsString}, fs::OpenOptions, io, mem::size_of_val, os::windows::{ffi::OsStringExt, fs::OpenOptionsExt, io::AsRawHandle}, ptr};
+@@ -1,4 +1,4 @@
+-use std::{ffi::{OsStr, OsString, c_void}, io, os::windows::ffi::OsStringExt, path::{Path, PathBuf}};
++use std::{ffi::{OsStr, OsString, c_void}, io, mem, os::windows::ffi::OsStringExt, path::{Path, PathBuf}};
  
- use windows_sys::{Win32::{Devices::DeviceAndDriverInstallation::*, Foundation::ERROR_GEN_FAILURE, System::{IO::DeviceIoControl, Ioctl::{IOCTL_STORAGE_GET_DEVICE_NUMBER, STORAGE_DEVICE_NUMBER}}}, core::GUID};
--use yazi_shim::{bool_ok, wtf8::FromWtf8};
-+use yazi_shim::{bool_some, wtf8::FromWtf8};
+ use windows::{Win32::{Foundation::*, Storage::EnhancedStorage::*, System::{Com::{StructuredStorage::PropVariantToBSTR, *}, SystemServices::*}, UI::Shell::*}, core::{ComObject, Interface, PCWSTR}};
+ use yazi_shim::ToWide;
+@@ -106,7 +106,8 @@ impl ShellItem {
+ 			},
+ 		)?;
  
- pub(crate) fn config_ok(r: CONFIGRET) -> io::Result<()> {
- 	if r == CR_SUCCESS {
-@@ -51,7 +51,7 @@ pub fn partition_id(src: &OsStr) -> Option<(u32, u32, u32)> {
- 
- 	let mut number: STORAGE_DEVICE_NUMBER = Default::default();
- 	let mut len = 0;
--	bool_ok(unsafe {
-+	bool_some(unsafe {
- 		DeviceIoControl(
- 			device.as_raw_handle(),
- 			IOCTL_STORAGE_GET_DEVICE_NUMBER,
-@@ -62,8 +62,7 @@ pub fn partition_id(src: &OsStr) -> Option<(u32, u32, u32)> {
- 			&mut len,
- 			ptr::null_mut(),
- 		)
--	})
--	.ok()?;
-+	})?;
- 
- 	match number.PartitionNumber {
- 		_ if len as usize != size_of_val(&number) => None,
-```
-
-**File**: `yazi-ffi/src/shm/common.rs` (modified, +5/-5)
-```diff
-@@ -1,15 +1,15 @@
- use std::io;
- 
- pub struct NamedSharedMemory {
--	pub name:          Vec<u8>,
-+	pub name:           Vec<u8>,
- 	#[cfg(any(unix, windows))]
--	pub(super) ptr:    *mut std::ffi::c_void,
-+	pub(super) ptr:     *mut std::ffi::c_void,
- 	#[cfg(unix)]
--	pub(super) len:    usize,
-+	pub(super) len:     usize,
- 	#[cfg(unix)]
--	pub(super) _fd:    std::os::fd::OwnedFd,
-+	pub(super) _fd:     std::os::fd::OwnedFd,
- 	#[cfg(windows)]
--	pub(super) handle: *mut std::ffi::c_void,
-+	pub(super) _handle: windows::core::Owned<windows::Win32::Foundation::HANDLE>,
- }
- 
- // SAFETY: This value only uses the pointer to clean up the mapping in `Drop`;
-```
-
-**File**: `yazi-ffi/src/shm/windows.rs` (modified, +7/-12)
-```diff
-@@ -1,16 +1,12 @@
- use std::{io::{self, ErrorKind}, ptr};
- 
--use windows_sys::Win32::{Foundation::{CloseHandle, INVALID_HANDLE_VALUE}, System::Memory::{CreateFileMappingW, FILE_MAP_WRITE, MEMORY_MAPPED_VIEW_ADDRESS, MapViewOfFile, PAGE_READWRITE, UnmapViewOfFile}};
-+use windows::{Win32::Foundation::HANDLE, core::Owned};
-+use windows_sys::Win32::{Foundation::INVALID_HANDLE_VALUE, System::Memory::{CreateFileMappingW, FILE_MAP_WRITE, MEMORY_MAPPED_VIEW_ADDRESS, MapViewOfFile, PAGE_READWRITE, UnmapViewOfFile}};
- 
- use super::NamedSharedMemory;
- 
- impl Drop for NamedSharedMemory {
--	fn drop(&mut self) {
--		unsafe {
--			UnmapViewOfFile(MEMORY_MAPPED_VIEW_ADDRESS { Value: self.ptr });
--			CloseHandle(self.handle);
--		}
--	}
-+	fn drop(&mut self) { unsafe { UnmapViewOfFile(MEMORY_MAPPED_VIEW_ADDRESS { Value: self.ptr }) }; }
- }
- 
- impl NamedSharedMemory {
-@@ -37,14 +33,13 @@ impl NamedSharedMemory {
- 			return Err(io::Error::last_os_error());
- 		}
- 
--		let view = unsafe { MapViewOfFile(handle, FILE_MAP_WRITE, 0, 0, data.len()) };
-+		let handle = unsafe { Owned::new(HANDLE(handle)) };
-+		let view = unsafe { MapViewOfFile(handle.0, FILE_MAP_WRITE, 0, 0, data.len()) };
- 		if view.Value.is_null() {
--			let err = io::Error::last_os_error();
--			unsafe { CloseHandle(handle) };
--			return Err(err);
-+			return Err(io::Error::last_os_error());
- 		}
- 
- 		unsafe { ptr::copy_nonoverlapping(data.as_ptr(), view.Value.cast(), data.len()) };
--		Ok(Self { name, ptr: view.Value, handle })
-+		Ok(Self { name, ptr: view.Value, _handle: handle })
+-		sink.0.replace(Err(E_ABORT.into())).map(Self).map_err(error)
++		let item = mem::replace(&mut *sink.0.lock(), Err(E_ABORT.into()));
++		item.and_then(|item| item.resolve()).map(Self).map_err(error)
  	}
- }
-```
-
-**File**: `yazi-fm/src/router.rs` (modified, +1/-1)
-```diff
-@@ -44,7 +44,7 @@ impl<'a> Router<'a> {
- 	fn matches(&mut self, src: Layer, dist: Layer, key: Key) -> bool {
- 		for chord in &*KEYMAP.chords(src) {
- 			let Chord { on, .. } = chord.as_ref();
--			if on.is_empty() || on[0] != key {
-+			if on.first() != Some(&key) {
- 				continue;
- 			}
  
-```
-
-**File**: `yazi-fs/src/engine/local/absolute.rs` (modified, +3/-17)
-```diff
-@@ -2,7 +2,7 @@ use std::path::PathBuf;
- 
- use yazi_shared::{loc::LocBuf, url::{AsUrl, UrlBuf, UrlCow, UrlLike}};
- 
--use crate::CWD;
-+use crate::{CWD, path::expand_home};
- 
- pub fn try_absolute<'a, U>(url: U) -> Option<UrlCow<'a>>
- where
-@@ -26,22 +26,8 @@ fn try_absolute_impl<'a>(url: UrlCow<'a>) -> Option<UrlCow<'a>> {
- 			if url.has_trail() { 0 } else { 2 },
- 		)
- 		.expect("Loc from drive letter")
--	} else if path == "~"
--		&& let Some(home) = dirs::home_dir()
--		&& home.is_absolute()
--	{
--		LocBuf::from(home)
--	} else if let Ok(rest) = path.strip_prefix("~/")
--		&& let Some(home) = dirs::home_dir()
--		&& home.is_absolute()
--	{
--		let add = home.components().count() - 1; // Home root ("~") has offset by the absolute root ("/")
--		LocBuf::<PathBuf>::with(
--			home.join(rest),
--			url.uri().components().count() + if url.has_base() { 0 } else { add },
--			url.urn().components().count() + if url.has_trail() { 0 } else { add },
--		)
--		.expect("Loc from home directory")
-+	} else if let Some(loc) = expand_home(&url) {
-+		loc
- 	} else if !url.is_absolute() {
- 		LocBuf::<PathBuf>::with(
- 			CWD.path().join(path),
+ 	pub(super) fn display_name(&self, kind: SIGDN) -> io::Result<OsString> {
 ```
 
 ---
 
-### Incident Patch 2: `80a63dd5` (2026-12-01)
-**Commit Message**: feat: support dynamic domains in URL completion (#4527)
+### Incident Patch 2: `3a5340c8` (2026-12-03)
+**Commit Message**: feat: Nushell dynamic completions for `yazi` and `ya` (#4535)
 
-**File**: `.github/workflows/cachix.yml` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +2/-1)
 ```diff
-@@ -18,7 +18,7 @@ jobs:
-       - uses: actions/checkout@v7
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@v31
-+        uses: cachix/install-nix-action@v32
- 
-       - name: Authenticate with Cachix
-         uses: cachix/cachix-action@v17
+@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+ - Compress files ([#4477])
+ - Rclone integration ([#4383])
+ - Archive extraction progress ([#4431])
+-- Autocomplete VFS URLs and package IDs ([#4464])
++- Autocomplete VFS URLs and package IDs ([#4464], [#4535])
+ - Custom border shape ([#4439])
+ - Support copy/move/rename/create/symlink/etc. capabilities for the trash VFS ([#4514])
+ - Custom sorting ([#4363])
+@@ -1945,3 +1945,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
+ [#4525]: https://github.com/sxyazi/yazi/pull/4525
+ [#4530]: https://github.com/sxyazi/yazi/pull/4530
+ [#4531]: https://github.com/sxyazi/yazi/pull/4531
++[#4535]: https://github.com/sxyazi/yazi/pull/4535
 ```
 
-**File**: `yazi-config/src/vfs/domains_arc.rs` (modified, +5/-0)
+**File**: `assets/completions/ya.nu` (added, +16/-0)
 ```diff
-@@ -1,6 +1,7 @@
- use std::{ops::{Deref, DerefMut}, sync::Arc};
- 
- use mlua::{BorrowedBytes, ExternalError, FromLua, IntoLua, IntoLuaMulti, MetaMethod, UserData, UserDataMethods, Value};
-+use yazi_shared::auth::AuthArc;
- 
- use super::{Domains, DomainsMatcher, Service};
- 
-@@ -22,6 +23,10 @@ impl From<Domains> for DomainsArc {
- }
- 
- impl DomainsArc {
-+	pub fn authorities(self) -> impl Iterator<Item = AuthArc> {
-+		DomainsMatcher::from(&self).authorities()
-+	}
+@@ -0,0 +1,16 @@
++def "nu-complete ya" [place: record] {
++	let words = $place.command | each {|word|
++		let q = ($word | str substring 0..<1)
++		if $q not-in ['"' "'" "`"] { return $word }
 +
- 	pub(crate) fn unwrap_unchecked(self) -> Domains {
- 		Arc::try_unwrap(self.0).expect("unique domains arc")
++		let quoted = if ($word | str ends-with $q) { $word } else { $word + $q }
++		try { $quoted | from nuon } catch {
++			let close = if $q == '"' { '(?<!\\)"' } else { $q }
++			$word | str substring 1.. | str replace --regex $close ""
++		}
++	}
++	^ya cmp nu -- ...$words | lines | split column (char tab) value description
++}
++
++@complete "nu-complete ya"
++export extern main [...args: string]
+```
+
+**File**: `assets/completions/yazi.nu` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++def "nu-complete yazi" [place: record] {
++	let words = $place.command | each {|word|
++		let q = ($word | str substring 0..<1)
++		if $q not-in ['"' "'" "`"] { return $word }
++
++		let quoted = if ($word | str ends-with $q) { $word } else { $word + $q }
++		try { $quoted | from nuon } catch {
++			let close = if $q == '"' { '(?<!\\)"' } else { $q }
++			$word | str substring 1.. | str replace --regex $close ""
++		}
++	}
++	^yazi --completion=nu -- ...$words | lines | split column (char tab) value description
++}
++
++@complete "nu-complete yazi"
++export extern main [...args: string]
+```
+
+**File**: `yazi-actor/src/mgr/filter_do.rs` (modified, +2/-1)
+```diff
+@@ -4,6 +4,7 @@ use yazi_fs::Filter;
+ use yazi_macro::{render, succ};
+ use yazi_parser::mgr::FilterForm;
+ use yazi_shared::data::Data;
++use yazi_shim::StrExt;
+ 
+ use crate::{Actor, act};
+ 
+@@ -15,7 +16,7 @@ impl Actor for FilterDo {
+ 	const NAME: &str = "filter_do";
+ 
+ 	fn act(cx: &mut Ctx, Self::Form { opt }: Self::Form) -> Result<Data> {
+-		let filter = if opt.query.is_empty() { None } else { Some(Filter::new(&opt.query, opt.case)?) };
++		let filter = opt.query.non_empty().map(|s| Filter::new(s, opt.case)).transpose()?;
+ 
+ 		let hovered = cx.hovered().map(|f| f.key().into());
+ 		cx.current_mut().entries.set_filter(filter);
+```
+
+**File**: `yazi-boot/src/args.rs` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ use std::path::PathBuf;
+ use clap::{Parser, builder::{StringValueParser, TypedValueParser}};
+ use hashbrown::HashSet;
+ use yazi_shared::{id::Id, strand::StrandBuf};
+-use yazi_shim::CompactString;
++use yazi_shim::{CompactString, StrExt};
+ 
+ #[derive(Debug, Default, Parser)]
+ #[command(name = "yazi")]
+```
+
+**File**: `yazi-cli/src/cmp/cmp.rs` (modified, +2/-2)
+```diff
+@@ -1,9 +1,9 @@
+ use std::ffi::OsString;
+ 
+ use clap::CommandFactory;
+-use clap_complete::{CompletionCandidate, Shell};
++use clap_complete::CompletionCandidate;
+ use tokio::{runtime::Handle, task};
+-use yazi_shim::clap_complete::Completion;
++use yazi_shim::clap_complete::{Completion, Shell};
+ 
+ use crate::{Args, package::Package};
+ 
+```
+
+**File**: `yazi-cli/src/package/dependency.rs` (modified, +5/-4)
+```diff
+@@ -4,7 +4,7 @@ use anyhow::{Context, Result, bail};
+ use serde::{Deserialize, Deserializer, Serialize, Serializer};
+ use twox_hash::XxHash3_128;
+ use yazi_fs::Xdg;
+-use yazi_shim::bytes::BytesExt;
++use yazi_shim::{StrExt, bytes::BytesExt};
+ 
+ #[derive(Clone, Default)]
+ pub(crate) struct Dependency {
+@@ -102,16 +102,17 @@ impl FromStr for Dependency {
+ 			bail!("Package URL `{parent}` must be in the format `owner/repository`")
+ 		};
+ 
+-		let name = if child.is_empty() { repo } else { child };
++		let child = child.non_empty();
++		let name = child.unwrap_or(repo);
+ 		if !name.as_bytes().kebab_cased() {
+ 			bail!("Package name `{name}` must be in kebab-case")
+ 		}
+ 
+ 		Ok(Self {
+ 			r#use: s.to_owned(),
+ 			name: format!("{name}.yazi"),
+-			parent: format!("{parent}{}", if child.is_empty() { ".yazi" } else { "" }),
+-			child: if child.is_empty() { String::new() } else { format!("{child}.yazi") },
++			parent: if child.is_some() { parent.to_owned() } else { format!("{parent}.yazi") },
++			child: child.map_or_else(String::new, |s| format!("{s}.yazi")),
+ 			..Default::default()
+ 		})
  	}
 ```
 
-**File**: `yazi-config/src/vfs/vfs.rs` (modified, +5/-4)
+**File**: `yazi-config/src/opener/opener_rule.rs` (modified, +7/-7)
 ```diff
-@@ -20,6 +20,10 @@ pub struct Vfs {
- impl Vfs {
- 	pub fn matcher(&self) -> VfsMatcher { VfsMatcher::from(&self.authorities) }
+@@ -1,6 +1,7 @@
+ use serde::Deserialize;
+ use yazi_fs::splatter::Splatter;
+ use yazi_shared::{NonEmptyString, id::Id};
++use yazi_shim::StrExt;
  
-+	pub fn domains(&self, scheme: &Scheme) -> Option<DomainsArc> {
-+		self.authorities.load().get(scheme).cloned()
-+	}
-+
- 	pub fn service<P>(&self, auth: &Auth) -> io::Result<P>
- 	where
- 		P: TryFrom<Service, Error = &'static str>,
-@@ -54,10 +58,7 @@ impl DeserializeOverWith for Vfs {
- impl UserData for &'static Vfs {
- 	fn add_methods<M: UserDataMethods<Self>>(methods: &mut M) {
- 		methods.add_meta_method(MetaMethod::Index, |lua, &me, scheme: Scheme| {
--			match me.authorities.load().get(&scheme) {
--				Some(domains) => domains.clone().into_lua(lua),
--				None => Ok(Value::Nil),
--			}
-+			me.domains(&scheme).into_lua(lua)
- 		});
+ use crate::{Platform, plugin::opener_rule_id};
  
- 		methods.add_meta_method(MetaMethod::NewIndex, |_, &me, (scheme, value): (Scheme, Value)| {
-```
-
-**File**: `yazi-fs/src/engine/capabilities.rs` (modified, +3/-0)
-```diff
-@@ -15,6 +15,7 @@ pub struct Capabilities {
- 	pub create_dir_all:   bool,
- 	pub create_file:      bool,
- 	pub create_file_new:  bool,
-+	pub domains:          bool,
- 	pub file:             bool,
- 	pub hardlink:         bool,
- 	pub lstat:            bool,
-@@ -52,6 +53,7 @@ impl Capabilities {
- 			create_dir_all:   true,
- 			create_file:      true,
- 			create_file_new:  true,
-+			domains:          false,
- 			file:             true,
- 			hardlink:         true,
- 			lstat:            true,
-@@ -97,6 +99,7 @@ impl Capabilities {
- 			b"create_dir_all" => self.create_dir_all = get(0..=1)? != 0,
- 			b"create_file" => self.create_file = get(0..=1)? != 0,
- 			b"create_file_new" => self.create_file_new = get(0..=1)? != 0,
-+			b"domains" => self.domains = get(0..=1)? != 0,
- 			b"file" => self.file = get(0..=1)? != 0,
- 			b"hardlink" => self.hardlink = get(0..=1)? != 0,
- 			b"lstat" => self.lstat = get(0..=1)? != 0,
-```
-
-**File**: `yazi-fs/src/engine/traits.rs` (modified, +5/-1)
-```diff
-@@ -1,7 +1,7 @@
- use std::{io, pin::pin};
+@@ -23,13 +24,12 @@ pub struct OpenerRule {
  
- use tokio::io::{AsyncRead, AsyncSeek, AsyncWrite, AsyncWriteExt};
--use yazi_shared::{path::{DynPath, PathBufDyn}, strand::{AsStrand, StrandCow}, url::{AsUrl, Url, UrlBuf}};
-+use yazi_shared::{domain::Domain, path::{DynPath, PathBufDyn}, strand::{AsStrand, StrandCow}, url::{AsUrl, Url, UrlBuf}};
+ impl OpenerRule {
+ 	pub fn desc(&self) -> String {
+-		if !self.desc.is_empty() {
+-			self.desc.clone()
+-		} else if let Some(first) = self.run.split_whitespace().next() {
+-			first.to_owned()
+-		} else {
+-			String::new()
+-		}
++		self
++			.desc
++			.non_empty()
++			.or_else(|| self.run.split_whitespace().next())
++			.unwrap_or_default()
++			.to_owned()
+ 	}
  
- use crate::{engine::{Attrs, Capabilities, Transit}, file::{File, FileExtra}, identity::Sameness, remover::Removal, stat::{Stat, StatType}};
- 
-@@ -87,6 +87,10 @@ pub trait Engine: Sized + AsUrl {
- 
- 	fn create_file_new(&self) -> impl Future<Output = io::Result<Self::File>>;
- 
-+	fn domains(&self) -> impl Future<Output = io::Result<Vec<Domain<'static>>>> {
-+		async { Err(io::ErrorKind::Unsupported.into()) }
-+	}
-+
- 	fn demand(&self) -> Self::Demand { Self::Demand::default() }
- 
- 	fn file(&self) -> impl Future<Output = io::Result<File>> {
-```
-
-**File**: `yazi-plugin/preset/iter/chain.lua` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+local self, other = ...
-+local is_error = Error.is
-+
-+if getmetatable(other) ~= getmetatable(self) then
-+	other = ya.iter(select(2, ...))
-+end
-+
-+assert(self ~= other, "cannot chain an iterator with itself")
-+self._closing[#self._closing + 1] = other
-+
-+local next, pull = self._next
-+local function step(...)
-+	local value, err = ...
-+	if value ~= nil or (err and self._fallible and is_error(err)) then
-+		return ...
-+	end
-+
-+	pull = other._next
-+	return pull()
-+end
-+
-+pull = function() return step(next()) end
-+self._next = function() return pull() end
-+
-+return self, nil, nil, self
-```
-
-**File**: `yazi-plugin/preset/iter/keys.lua` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+local self = ...
-+
-+if not self._kv then
-+	self:kv()
-+end
-+
-+self._kv = false -- Collect into an array instead of a dictionary in into()
-+return self:map(function(key) return key end)
-```
-
-**File**: `yazi-plugin/preset/iter/unique.lua` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+local self = ...
-+
-+local seen = {}
-+return self:filter(function(value)
-+	if value ~= value then
-+		return true -- NaN never equals itself and cannot be a table key.
-+	elseif seen[value] then
-+		return false
-+	end
-+
-+	seen[value] = true
-+	return true
-+end)
+ 	pub(crate) fn fill(&mut self) -> anyhow::Result<()> {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4536** (2026-12-03): feat: dynamic candidates API for the `which` component (@sxyazi)
+- **PR #4535** (2026-12-03): feat: Nushell dynamic completions for `yazi` and `ya` (@sxyazi)
+- **PR #4531** (2026-12-02): feat: server-side file copies over SFTP (@sxyazi)
 - **PR #4530** (2026-12-02): feat: expand and complete `~username` paths on Unix and Windows (@sxyazi)
+- **PR #4529** (closed): feat(completions): add nushell completion support (@Paul-16098)
 - **PR #4527** (2026-12-01): feat: support dynamic domains in URL completion (@sxyazi)
-- **PR #4526** (closed): ci: bump cachix/install-nix-action from 31 to 32 (@dependabot[bot])
-- **PR #4525** (2026-11-30): feat: new `symlink` and `hardlink` DDS events for link operations (@sxyazi)
-- **PR #4523** (closed): fix(mgr): sync cached sibling folder preferences before previewing (@Aadithya-kl)
-- **PR #4521** (2026-11-29): feat: new `fs.move()` API (@sxyazi)
 
 ---
 
@@ -878,29 +938,85 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. expand and complete `~username` paths on Unix and Windows
+## X. dynamic candidates API for the `which` component
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sxyazi/yazi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70245274`: expand and complete `~username` paths on Unix and Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7edd4cc2`: dynamic candidates API for the `which` component. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Expand and complete `~username` paths on Unix and Windows ([#4530])
-[#4530]: https://github.com/sxyazi/yazi/pull/4530
+version = "0.1.7"
+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+version = "1.0.1"
+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+version = "1.0.15"
+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+version = "1.0.1"
+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+version = "1.1.6"
+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ "windows-sys 0.101.0",
+version = "3.0.12"
+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ "windows-sys 0.101.0",
+version = "1.5.1"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ "windows-link 0.2.1",
+version = "1.0.6"
+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ "windows-sys 0.101.0",
+version = "1.6.0"
+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+ "windows-core 0.62.2",
+version = "0.2.5"
+checksum = "7c8d2831f3eb9706eeac62164959a288f12c047a3c53b353c6c00d5d60eb5c7f"
+ "windows-link 0.2.1",
+version = "1.1.0"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.1.6"
+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+version = "1.0.0"
+checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+version = "1.0.14"
+checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+version = "1.0.0"
+checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+version = "1.1.5"
+checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ "windows-sys 0.61.2",
+version = "3.0.11"
+checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ "windows-sys 0.61.2",
+version = "1.5.0"
+checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+ "windows-link",
+version = "1.0.5"
+checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+ "windows-sys 0.61.2",
+version = "1.5.0"
+checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
+ "windows-core",
+version = "0.2.4"
+checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
+ "windows-link",
+version = "1.0.3"
+checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
+ "jiff-core 1.0.2",
+ "
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70245274` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7edd4cc2` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T15:57:11.546Z",
+  "last_updated": "2026-12-03T16:13:33.236Z",
   "total_records": 3242,
   "domains": {
     "A": {
@@ -9057,8 +9057,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "dac38836acb47f9d284e1a3f62a36936aadece0fd339fbfda0888749d1bba619",
-      "created_at": "2026-12-03T10:30:11.959Z"
+      "content_hash": "2aecc81d8941478419b451ae8a2837239ec0ab892ef3396396851cbf91b0c63b",
+      "created_at": "2026-12-03T16:13:33.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -28934,8 +28934,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-research-knowledge-intelligence-mistralai-timestral-.md",
       "repository": "mistralai/Timestral-209M",
-      "content_hash": "a33dde8d3288d12188fa5e77d9fae68250759cb043213e9b3f8aa3071b5bf0ca",
-      "created_at": "2026-11-28T19:35:58.745Z"
+      "content_hash": "f40e99bed9c692c0c85e5af352450a53a03134454063f5983b79d1aba470d2ba",
+      "created_at": "2026-12-03T16:13:18.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar",
@@ -28943,8 +28943,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-learnings-research-knowledge-intelligence-hf-mistral.md",
       "repository": "hf-mistralai-timestral-209m-learnings",
-      "content_hash": "55b8941544df218677d7ab8162d55b2aea1a60f498bd98665821e2010260175a",
-      "created_at": "2026-11-28T19:36:07.802Z"
+      "content_hash": "b47b4953ea760e20c597c52e1d18d597b450a3ddec91ed0bc472c08335738425",
+      "created_at": "2026-12-03T16:13:31.706Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants",
@@ -40725,8 +40725,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "a6b0fe6dcacf56d6a00aadc10e812007b50839eabe77f50cf9f96be80f903f55",
-      "created_at": "2026-12-02T13:43:49.439Z"
+      "content_hash": "89bc95ff69c95e3a057d5531fa7cfd813ea599b5645efb5219cfdd599aae74ad",
+      "created_at": "2026-12-03T16:13:25.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -50956,8 +50956,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "c2cd132b525f6eca3ed2cf1169dba2382b04338eda20233ca425ee7da09ff239",
-      "created_at": "2026-12-02T13:44:00.979Z"
+      "content_hash": "95c9ddd11f2839e003cdf0fb44c3899b2fdc69037727b4f7434e7afa366dca5f",
+      "created_at": "2026-12-03T16:13:30.701Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",

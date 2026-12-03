@@ -15751,3 +15751,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `96386940` | Multi-dimensional audit evidence | 2026-12-03T15:47:02.349Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T15:56:55.948Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `204a37e2` | Multi-dimensional audit evidence | 2026-12-03T15:57:03.542Z |
+| `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-03T16:13:18.559Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `7edd4cc2` | Multi-dimensional audit evidence | 2026-12-03T16:13:24.415Z |

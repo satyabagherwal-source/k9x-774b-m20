@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T15:57:03.548Z",
-  "total_cycles_completed": 14897,
-  "total_learnings_persisted": 14897,
-  "total_rules_promoted": 13054,
+  "last_updated": "2026-12-03T16:13:24.421Z",
+  "total_cycles_completed": 14899,
+  "total_learnings_persisted": 14899,
+  "total_rules_promoted": 13055,
   "history": [
-    {
-      "timestamp": "2026-12-03T01:37:54.574Z",
-      "repository": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
-      "learningId": "learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T01:38:05.193Z",
-      "repository": "webrecorder/pywb",
-      "learningId": "learn-github-webrecorder-pywb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T01:38:06.533Z",
       "repository": "duongductrong/Snapzy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T15:57:03.548Z",
       "repository": "abue-ammar/tinycast",
       "learningId": "learn-github-abue-ammar-tinycast",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T16:13:18.567Z",
+      "repository": "mistralai/Timestral-209M",
+      "learningId": "learn-huggingface-mistralai-timestral-209m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T16:13:24.421Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
