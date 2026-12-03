@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "376bf74f",
+    "sourceVersion": "9228626c",
     "license": "Apache-2.0",
-    "contentHash": "c926ef1b98174b1901306c08e20d982cf677dbe73ef54c255550c9e3b9092006",
-    "lastHarvestedAt": "2026-12-02T17:25:40.020Z",
+    "contentHash": "24020578d9d93609f1cb889701ea7cc47efe7246e575c1f5445bf05ffa63250e",
+    "lastHarvestedAt": "2026-12-03T12:43:17.442Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "07a9896f",
+    "sourceVersion": "ce55dc88",
     "license": "MIT",
-    "contentHash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
-    "lastHarvestedAt": "2026-12-02T09:53:28.286Z",
+    "contentHash": "792c0ba0e8961eca6440ccf00cc8328dfa791d1ee43baa43e78ef4c0898de23c",
+    "lastHarvestedAt": "2026-12-03T12:43:51.674Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -10563,10 +10563,10 @@
     "repository": "gauthierpiarrette/highball",
     "platform": "github",
     "sourceUrl": "https://github.com/gauthierpiarrette/highball",
-    "sourceVersion": "0ca62a6a",
+    "sourceVersion": "825ced59",
     "license": "GPL-3.0",
-    "contentHash": "844dcdf93ac5b0e85914808ca7954e25f4d6ce8f9d9e9e4bf21719e8cd3e5415",
-    "lastHarvestedAt": "2026-11-28T18:36:20.000Z",
+    "contentHash": "3d7a2b1e0734116b5588286c82f1048c03ec4de679e2b49842a6be589c5a92e1",
+    "lastHarvestedAt": "2026-12-03T12:43:12.135Z",
     "learningId": "learn-github-gauthierpiarrette-highball"
   },
   "hf-minimaxai-minimax-m3.1-flash": {

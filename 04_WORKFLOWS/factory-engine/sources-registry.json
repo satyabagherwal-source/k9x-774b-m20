@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T11:59:41.659Z",
+    "lastChecked": "2026-12-03T12:43:17.186Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T11:59:41.659Z"
+    "lastVerified": "2026-12-03T12:43:17.186Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T12:29:40.891Z",
-    "lastVerified": "2026-12-03T12:29:40.891Z",
+    "lastChecked": "2026-12-03T12:43:55.120Z",
+    "lastVerified": "2026-12-03T12:43:55.120Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -844,9 +844,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-03T07:16:08.562Z",
+    "lastChecked": "2026-12-03T12:43:12.188Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-03T07:16:08.562Z"
+    "lastVerified": "2026-12-03T12:43:12.188Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3717,9 +3717,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-02T16:05:00.459Z",
+    "lastChecked": "2026-12-03T12:43:14.834Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-02T16:05:00.459Z"
+    "lastVerified": "2026-12-03T12:43:14.834Z"
   },
   "fujiapple852-trippy": {
     "name": "trippy",
@@ -4636,14 +4636,14 @@
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T17:25:38.236Z",
-    "lastVerified": "2026-12-02T17:25:38.236Z",
+    "lastChecked": "2026-12-03T12:43:16.108Z",
+    "lastVerified": "2026-12-03T12:43:16.108Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "c926ef1b98174b1901306c08e20d982cf677dbe73ef54c255550c9e3b9092006",
+    "contentHash": "24020578d9d93609f1cb889701ea7cc47efe7246e575c1f5445bf05ffa63250e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8148,14 +8148,14 @@
     "officialUrl": "https://github.com/pola-rs/polars",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T09:53:26.441Z",
-    "lastVerified": "2026-12-02T09:53:26.441Z",
+    "lastChecked": "2026-12-03T12:43:09.224Z",
+    "lastVerified": "2026-12-03T12:43:09.224Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "964577bb55efcfdd8428704f6780cd343f63a47776d84d04c9e35f76847f74ed",
+    "contentHash": "792c0ba0e8961eca6440ccf00cc8328dfa791d1ee43baa43e78ef4c0898de23c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11490,6 +11490,30 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-saffsanity-sill",
     "contentHash": "7a21c90f91ea70681ada4b71e57c801b6bcb5a6952bc419e79fd0577a01478b1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rmax-scrapy-redis": {
+    "name": "scrapy-redis",
+    "officialUrl": "https://github.com/rmax/scrapy-redis",
+    "lastChecked": "2026-12-03T12:43:04.673Z",
+    "revisionIdentifier": "affd8d54",
+    "lastVerified": "2026-12-03T12:43:04.673Z"
+  },
+  "gauthierpiarrette-highball": {
+    "name": "gauthierpiarrette/highball",
+    "officialUrl": "https://github.com/gauthierpiarrette/highball",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T12:43:10.697Z",
+    "lastVerified": "2026-12-03T12:43:10.697Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gauthierpiarrette-highball",
+    "contentHash": "3d7a2b1e0734116b5588286c82f1048c03ec4de679e2b49842a6be589c5a92e1",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,

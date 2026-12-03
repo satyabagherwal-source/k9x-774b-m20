@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T12:29:37.196Z",
-  "total_cycles_completed": 14838,
-  "total_learnings_persisted": 14838,
-  "total_rules_promoted": 13002,
+  "last_updated": "2026-12-03T12:43:51.680Z",
+  "total_cycles_completed": 14841,
+  "total_learnings_persisted": 14841,
+  "total_rules_promoted": 13005,
   "history": [
-    {
-      "timestamp": "2026-12-02T20:27:21.598Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T20:38:10.964Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T20:38:21.664Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T20:48:17.221Z",
       "repository": "ShiftHackZ/SDAI-KMP",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T12:29:37.196Z",
       "repository": "aquasecurity/trivy",
       "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:43:12.141Z",
+      "repository": "gauthierpiarrette/highball",
+      "learningId": "learn-github-gauthierpiarrette-highball",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:43:17.448Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:43:51.680Z",
+      "repository": "pola-rs/polars",
+      "learningId": "learn-github-pola-rs-polars",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

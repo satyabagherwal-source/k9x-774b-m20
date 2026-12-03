@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T12:29:45.395Z",
+  "last_updated": "2026-12-03T12:43:59.705Z",
   "directives": [
     {
       "id": "CD-001",
@@ -100598,6 +100598,66 @@
       "source_repo": "saffsanity-sill",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-050984-vd-apps-check-its-random-seed-a-uint64-l.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-QFYD",
+      "directive_title": "Empirical Invariant Guard in GraphicsModePicker.swift",
+      "source_repo": "gauthierpiarrette-highball-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QFYD-empirical-invariant-guard-in-graphicsmodepicker-swift.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-QI52",
+      "directive_title": "Forbid `t.Fatalf` in favor of `require` assertions",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QI52-forbid-t-fatalf-in-favor-of-require-assertions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-QF2A",
+      "directive_title": "Parquet `is_in` with a null needle panics on pages without validity",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QF2A-parquet-is_in-with-a-null-needle-panics-on-pages-without-validity.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-AC066A",
+      "directive_title": "Parquet `is_in` with a null needle panics on pages without validity",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pola-rs-polars",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AC066A-parquet-is-in-with-a-null-needle-panics-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-85E123",
+      "directive_title": "Empirical Invariant Guard in GraphicsModePicker.swift",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gauthierpiarrette-highball",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-85E123-empirical-invariant-guard-in-graphicsmod.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-522DE2",
+      "directive_title": "Forbid `t.Fatalf` in favor of `require` assertions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-522DE2-forbid-t-fatalf-in-favor-of-require-asse.md",
       "staged_date": "2026-12-03"
     }
   ]

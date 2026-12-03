@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T12:29:45.676Z",
+  "last_updated": "2026-12-03T12:43:59.935Z",
   "total_records": 3229,
   "domains": {
     "A": {
@@ -9614,8 +9614,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "repository": "gauthierpiarrette/highball",
-      "content_hash": "48333dc2a3b670029652dd01d29493226ded331f5647453ba18a3f0cab48da56",
-      "created_at": "2026-11-28T18:36:20.481Z"
+      "content_hash": "20521b55829650d8dd424d736183d9a3bd13f4a57c5132077225fc326bed33a3",
+      "created_at": "2026-12-03T12:43:12.641Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants",
@@ -9692,8 +9692,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-learnings-architecture-intelligence-gauthierpiarrette.md",
       "repository": "gauthierpiarrette-highball-learnings",
-      "content_hash": "5722913bb6b1cba272e3228270511749dfb5a39b5d2943660dcea160815ecd4c",
-      "created_at": "2026-11-28T18:36:36.182Z"
+      "content_hash": "90f25a8c4e268c5d23190c17c32571a6fc67983c522cb41fcc1a372e9c65ebb8",
+      "created_at": "2026-12-03T12:43:57.089Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -18636,8 +18636,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "0ed2a9bd9ad8c6ccfd743c263d98e5a4be10fa1ba21365021003986981c0b7f3",
-      "created_at": "2026-12-01T22:22:17.234Z"
+      "content_hash": "31eda53aadd7f2c790c6ac8f070bbac63d070346594c68a6cd9e027dcc6c022c",
+      "created_at": "2026-12-03T12:43:17.945Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -18705,8 +18705,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "458886563fe711be53c5de9dc2449ab81b34bf7397f7b35d59859ef7fb9f2889",
-      "created_at": "2026-12-01T22:22:25.856Z"
+      "content_hash": "36cb6b89ce2d1d0cffe9c7a35632117f7e7e868b8d2ac2b23287a51ceba00515",
+      "created_at": "2026-12-03T12:43:59.935Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -52300,8 +52300,8 @@
       "title": "Research & Knowledge Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-research-knowledge-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "afdee7df250ca6cd22b551f90af3a2f982ae60d10abb96b43e53682885449a4a",
-      "created_at": "2026-12-02T09:53:29.058Z"
+      "content_hash": "ba4f1552af2f41e787feff35e6678b10cb84a7b296c041e90053984116f85d70",
+      "created_at": "2026-12-03T12:43:52.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -52309,8 +52309,8 @@
       "title": "Research & Knowledge Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-learnings-research-knowledge-intelligence-pola-rs-polars-learning.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "966e98f4afe4faf0c00fa867c5657cca2b179077a5937233b8f27faff3931a5b",
-      "created_at": "2026-12-02T09:53:38.405Z"
+      "content_hash": "75780323cbe58512b66350537c12c68c812b4a59ddae88027d93f1ba01f09f04",
+      "created_at": "2026-12-03T12:43:55.937Z"
     },
     "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `376bf74f`  
+> **Source Version**: `9228626c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:25:38.243Z  
+> **Timestamp**: 2026-12-03T12:43:16.113Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:25:38.236Z  
+> **Harvest Timestamp**: 2026-12-03T12:43:16.108Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25975 stars
+- **Stars / Engagement**: 25977 stars
 
 ---
 
@@ -1689,15 +1689,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #25994** (2026-12-03): **Workflow failure: On Push at dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-03T07:07:23.000Z](https://github.com/pulumi/pulumi/actions/runs/47054351353)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528372): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528376): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528408): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528428)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528452): Authenticate with Pulumi Cloud (failure)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528466): Package (cancelled)
+  **Post-Mortem & Fix Analysis**:
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-03T10:54:56.000Z](https://github.com/pulumi/pulumi/actions/runs/47088399193)
+
 - **Issue #25969** (2026-12-02): **Workflow failure: Pull Request on #25968**
   *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/25968  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-02T10:02:00.000Z](https://github.com/pulumi/pulumi/actions/runs/46846944643)
   **Post-Mortem & Fix Analysis**:
   > This issue has been automatically closed because the associated PR #25968 was merged.  PR: https://github.com/pulumi/pulumi/pull/25968
-
-- **Issue #25955** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T17:44:51.000Z](https://github.com/pulumi/pulumi/actions/runs/46704924763)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692086): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692147): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692197): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692270): Install jsign (failure)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692324): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692534): Package (cancelled)
-  **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T18:15:50.000Z](https://github.com/pulumi/pulumi/actions/runs/46709423409)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1714,276 +1714,665 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1a9baf3` (2026-12-02)
-**Commit Message**: fix engine hang on pending replacements (#25916)
+### Incident Patch 1: `813175c7` (2026-12-02)
+**Commit Message**: Forbid `t.Fatalf` in favor of `require` assertions (#25983)
 
-Currently `pulumi up` can hang forever, when a `delete-before-replace`
-has to delete a dependent that is protected and already marked for
-deletion. The delete step we're generating is refused, because the
-resource is protected, and the error swallowed. However, since this is
-already a replacement in progress, we should no longer be checking for
-`protect`, as the resource has already been deleted and is just left as
-a marker in the state file.
+`t.Fatalf` sits beside the `testify/require` assertions that the rest of
+the test suite uses. It needs an `if` block around each check, and its
+failure messages hide the expected and actual values. This PR adds a
+forbidigo rule that rejects `Fatalf` on `testing.T` and `testing.TB`.
 
-We can fix this by issuing a `DeleteReplacementStep` instead of the
-`DeleteStep`, in which case we'll carry the deletion out correctly.
+The rule turns on forbidigo's `analyze-types`, so it matches on the
+receiver type, not the variable name. `tb.Fatalf` in a helper is caught,
+and other `Fatalf` methods, such as `log.Fatalf`, are not.
 
-Fixes #25014
-Closes  https://github.com/pulumi/pulumi/pull/25029
+Each existing call is now the matching `require` assertion
+(`require.NoError`, `require.Equal`, `require.NotNil`, ...). Where no
+assertion fits, such as an unexpected `select` or `switch` case, the
+call is now `require.FailNowf`. Some of the rewrites remove dead checks.
+One fixes `pgtest`, which printed a nil error when the database did not
+become ready. An HTTP handler that ran `t.Fatalf` off the test goroutine
+now uses `assert.Failf`.
+
+With `analyze-types` on, the existing `NewXProperty` rule also matches
+unqualified calls inside the `resource` package. Two diff tests now use
+`NewProperty`. The test that covers the non-generic constructors gets
+
+**File**: `.golangci.yml` (modified, +3/-0)
+```diff
+@@ -154,7 +154,10 @@ linters:
+     nolintlint:
+       allow-unused: false
+     forbidigo:
++      analyze-types: true
+       forbid:
++        - pattern: ^testing\.(T|TB)\.Fatalf$
++          msg: "use a require assertion (require.NoError, require.Equal, ...) or require.FailNowf instead"
+         - pattern: ^assert.NoError$
+           msg: Use require.NoError instead
+         - pattern: ^assert\.Error$
+```
+
+**File**: `pkg/backend/diy/backend_test.go` (modified, +2/-6)
+```diff
+@@ -148,9 +148,7 @@ func TestMassageBlobPath(t *testing.T) {
+ 		t.Parallel()
+ 
+ 		usr, err := user.Current()
+-		if err != nil {
+-			t.Fatalf("Unable to get current user: %v", err)
+-		}
++		require.NoError(t, err, "Unable to get current user")
+ 
+ 		homeDir := usr.HomeDir
+ 
+@@ -320,9 +318,7 @@ func TestDrillError(t *testing.T) {
+ 
+ 	// Get a non-existent stack and expect a nil error because it won't be found.
+ 	stackRef, err := b.ParseStackReference("organization/project/dev")
+-	if err != nil {
+-		t.Fatalf("unexpected error %v when parsing stack reference", err)
+-	}
++	require.NoError(t, err, "parsing stack reference")
+ 	_, err = b.GetStack(ctx, stackRef)
+ 	require.NoError(t, err)
+ }
+```
+
+**File**: `pkg/backend/diy/bucket_test.go` (modified, +4/-12)
+```diff
+@@ -27,9 +27,7 @@ import (
+ 
+ func mustNotHaveError(t *testing.T, context string, err error) {
+ 	t.Helper()
+-	if err != nil {
+-		t.Fatalf("Error in testcase %q, aborting: %v", context, err)
+-	}
++	require.NoError(t, err, "Error in testcase %q, aborting", context)
+ }
+ 
+ // The wrappedBucket type exists so that when we use the blob.Bucket type we can present a consistent
+@@ -48,18 +46,12 @@ func TestWrappedBucket(t *testing.T) {
+ 	cloudURL := FilePathPrefix + "~"
+ 	ctx := t.Context()
+ 	b, err := New(ctx, nil, cloudURL, nil)
+-	if err != nil {
+-		t.Fatalf("Initializing new diy backend: %v", err)
+-	}
++	require.NoError(t, err, "Initializing new diy backend")
+ 	diyBackend, ok := b.(*diyBackend)
+-	if !ok {
+-		t.Fatalf("backend wasn't of type diyBackend?")
+-	}
++	require.True(t, ok, "backend wasn't of type diyBackend?")
+ 
+ 	wrappedBucket, ok := diyBackend.bucket.(*wrappedBucket)
+-	if !ok {
+-		t.Fatalf("diyBackend.bucket wasn't of type wrappedBucket?")
+-	}
++	require.True(t, ok, "diyBackend.bucket wasn't of type wrappedBucket?")
+ 
+ 	// Perform basic file operations using wrappedBucket and verify that it will
+ 	// successfully handle both "/" and "\" as file separators. (And probably fail in
+```
+
+**File**: `pkg/backend/httpstate/client/client_test.go` (modified, +2/-1)
+```diff
+@@ -181,7 +181,8 @@ func TestSignupAgent(t *testing.T) {
+ 			})
+ 			require.NoError(t, err)
+ 		default:
+-			t.Fatalf("unexpected signup request %d", len(gotMethods))
++			assert.Failf(t, "unexpected signup request", "request %d", len(gotMethods))
++			rw.WriteHeader(http.StatusInternalServerError)
+ 		}
+ 	}))
+ 	defer server.Close()
+```
+
+**File**: `pkg/cmd/esc/cli/env_webhook_validate_test.go` (modified, +41/-41)
+```diff
+@@ -17,32 +17,33 @@ package cli
+ import (
+ 	"strings"
+ 	"testing"
++
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestValidateWebhookName(t *testing.T) {
+ 	t.Parallel()
+ 	cases := []struct {
+-		name string
+-		in   string
+-		ok   bool
++		name    string
++		in      string
++		wantErr string
+ 	}{
+-		{"empty", "", false},
+-		{"basic", "deploy", true},
+-		{"dots-dashes-underscores", "a.b-c_d", true},
+-		{"slash", "a/b", false},
+-		{"space", "a b", false},
+-		{"max-len", strings.Repeat("a", webhookNameMaxLen), true},
+-		{"too-long", strings.Repeat("a", webhookNameMaxLen+1), false},
++		{"empty", "", "webhook name cannot be empty"},
++		{"basic", "deploy", ""},
++		{"dots-dashes-underscores", "a.b-c_d", ""},
++		{"slash", "a/b", `webhook name "a/b" must only contain letters, digits, '.', '_', or '-'`},
++		{"space", "a b", `webhook name "a b" must only contain letters, digits, '.', '_', or '-'`},
++		{"max-len", strings.Repeat("a", webhookNameMaxLen), ""},
++		{"too-long", strings.Repeat("a", webhookNameMaxLen+1), "webhook name must be at most 32 characters"},
+ 	}
+ 	for _, tc := range cases {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			t.Parallel()
+ 			err := validateWebhookName(tc.in)
+-			if tc.ok && err != nil {
+-				t.Fatalf("expected ok, got %v", err)
+-			}
+-			if !tc.ok && err == nil {
+-				t.Fatalf("expected error for %q", tc.in)
++			if tc.wantErr == "" {
++				require.NoError(t, err)
++			} else {
++				require.EqualError(t, err, tc.wantErr)
+ 			}
+ 		})
+ 	}
+@@ -51,9 +52,7 @@ func TestValidateWebhookName(t *testing.T) {
+ func TestValidateWebhookFormat(t *testing.T) {
+ 	t.Parallel()
+ 	for _, f := range webhookFormats {
+-		if err := validateWebhookFormat(f); err != nil {
+-			t.Fatalf("expected %q to be valid: %v", f, err)
+-		}
++		require.NoError(t, validateWebhookFormat(f), "expected %q to be valid", f)
+ 	}
+ 	if err := validateWebhookFormat("json"); err == nil {
+ 		t.Fatal("expected json to be rejected")
+@@ -65,36 +64,37 @@ func TestValidateWebhookFormat(t *testing.T) {
+ 
+ func TestValidateWebhookURL(t *testing.T) {
+ 	t.Parallel()
++	const slackURLErr = "slack webhooks require a --url starting with https://hooks.slack.com/"
++	const deploymentsURLErr = "pulumi_deployments webhooks require --url to be of the form <project>/<stack>"
+ 	cases := []struct {
+-		name   string
+-		format string
+-		url    string
+-		ok     bool
++		name    string
++		format  string
++		url     string
++		wantErr string
+ 	}{
+-		{"raw-https", webhookFormatRaw, "https://example.com/hook", true},
+-		{"raw-http", webhookFormatRaw, "http://example.com/hook", true},
+-		{"raw-no-scheme", webhookFormatRaw, "example.com/hook", false},
+-		{"raw-ftp", webhookFormatRaw, "ftp://example.com/hook", false},
+-		{"raw-empty", webhookFormatRaw, "", false},
+-		{"slack-ok", webhookFormatSlack, "https://hooks.slack.com/services/abc", true},
+-		{"slack-wrong-host", webhookFormatSlack, "https://example.com/hook", false},
+-		{"slack-http", webhookFormatSlack, "http://hooks.slack.com/services/abc", false},
+-		{"deployments-ok", webhookFormatPulumiDeployments, "myproject/mystack", true},
+-		{"deployments-extra-slash", webhookFormatPulumiDeployments, "myproject/mystack/foo", false},
+-		{"deployments-no-slash", webhookFormatPulumiDeployments, "myproject", false},
+-		{"deployments-space", webhookFormatPulumiDeployments, "my project/stack", false},
+-		{"msteams-https", webhookFormatMSTeams, "https://outlook.office.com/webhook/abc", true},
+-		{"empty-format-https", "", "https://example.com/hook", true},
++		{"raw-https", webhookFormatRaw, "https://example.com/hook", ""},
++		{"raw-http", webhookFormatRaw, "http://example.com/hook", ""},
++		{"raw-no-scheme", webhookFormatRaw, "example.com/hook", `--url "example.com/hook" must use http or https`},
++		{"raw-ftp", webhookFormatRaw, "ftp://example.com/hook", `--url "ftp://example.com/hook" must use http or https`},
++		{"raw-empty", webhookFormatRaw, "", "--url cannot be empty"},
++		{"slack-ok", webhookFormatSlack, "https://hooks.slack.com/services/abc", ""},
++		{"slack-wrong-host", webhookFormatSlack, "https://example.com/hook", slackURLErr},
++		{"slack-http", webhookFormatSlack, "http://hooks.slack.com/services/abc", slackURLErr},
++		{"deployments-ok", webhookFormatPulumiDeployments, "myproject/mystack", ""},
++		{"deployments-extra-slash", webhookFormatPulumiDeployments, "myproject/mystack/foo", deploymentsURLErr},
++		{"deployments-no-slash", webhookFormatPulumiDeployments, "myproject", deploymentsURLErr},
++		{"deployments-space", webhookFormatPulumiDeployments, "my project/stack", deploymentsURLErr},
++		{"msteams-https", webhookFormatMSTeams, "https://outlook.office.com/webhook/abc", ""},
++		{"empty-format-https", "", "https://example.com/hook", ""},
+ 	}
+ 	for _, tc := range cases {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			t.Parallel()
+ 			err := validateWebhookURL(tc.format, tc.url)
+-			if tc.ok && err != nil {
+-				t.Fatalf("expected ok, got %v", err)
+-			}
+-			if !tc.ok && err == nil {
+-				t.Fatalf("expected error for format=%q url=
+```
+
+**File**: `pkg/cmd/pulumi/cloud/describe_markdown_test.go` (modified, +2/-3)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // loadMarkdownOp resolves an op from the embedded spec for renderer tests.
+@@ -28,9 +29,7 @@ func loadMarkdownOp(t *testing.T, id string) *Operation {
+ 	t.Helper()
+ 	idx := loadTestIndex(t)
+ 	res, err := MatchByOperationID(idx, id)
+-	if err != nil {
+-		t.Fatalf("match %s: %v", id, err)
+-	}
++	require.NoError(t, err, "match %s", id)
+ 	return res.Op
+ }
+ 
+```
+
+**File**: `pkg/cmd/pulumi/cloud/schema_test.go` (modified, +5/-12)
+```diff
+@@ -19,33 +19,26 @@ import (
+ 	"testing"
+ 
+ 	"github.com/pb33f/libopenapi"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // loadTestModel parses the embedded spec and returns the renderer and component schemas.
+ func loadTestModel(t *testing.T) *schemaRenderer {
+ 	t.Helper()
+ 	doc, err := libopenapi.NewDocument(testSpecJSON)
+-	if err != nil {
+-		t.Fatalf("parsing OpenAPI doc: %v", err)
+-	}
++	require.NoError(t, err, "parsing OpenAPI doc")
+ 	v3Model, errs := doc.BuildV3Model()
+-	if errs != nil && v3Model == nil {
+-		t.Fatalf("building v3 model: %v", errs)
+-	}
++	require.NotNil(t, v3Model, "building v3 model: %v", errs)
+ 	return newSchemaRenderer(v3Model.Model.Components.Schemas)
+ }
+ 
+ // getComponentSchema resolves a named component schema from the embedded spec.
+ func getComponentSchema(t *testing.T, renderer *schemaRenderer, name string) string {
+ 	t.Helper()
+ 	proxy, ok := renderer.components.Get(name)
+-	if !ok || proxy == nil {
+-		t.Fatalf("schema %q not found in components", name)
+-	}
++	require.True(t, ok && proxy != nil, "schema %q not found in components", name)
+ 	schema := proxy.Schema()
+-	if schema == nil {
+-		t.Fatalf("schema %q resolved to nil", name)
+-	}
++	require.NotNil(t, schema, "schema %q resolved to nil", name)
+ 	return renderer.renderBodySchema(schema)
+ }
+ 
+```
+
+**File**: `pkg/cmd/pulumi/config/io_test.go` (modified, +2/-4)
+```diff
+@@ -81,7 +81,7 @@ func TestGetStackConfigurationDoesNotGetLatestConfiguration(t *testing.T) {
+ 			BackendF: func() backend.Backend {
+ 				return &backend.MockBackend{
+ 					GetLatestConfigurationF: func(context.Context, backend.Stack) (backend.LatestConfiguration, error) {
+-						t.Fatalf("GetLatestConfiguration should not be called in typical getStackConfiguration calls.")
++						require.FailNow(t, "GetLatestConfiguration should not be called in typical getStackConfiguration calls.")
+ 						return backend.LatestConfiguration{}, nil
+ 					},
+ 				}
+@@ -129,9 +129,7 @@ func TestGetStackConfigurationOrLatest(t *testing.T) {
+ 		"",
+ 		nil,
+ 	)
+-	if !called {
+-		t.Fatalf("GetLatestConfiguration should be called in getStackConfigurationOrLatest.")
+-	}
++	require.True(t, called, "GetLatestConfiguration should be called in getStackConfigurationOrLatest.")
+ }
+ 
+ func TestNeedsCrypter(t *testing.T) {
+```
+
+---
+
+### Incident Patch 2: `72b2b1de` (2026-12-03)
+**Commit Message**: Forbid `t.Fatal` in favor of `require` assertions (#25985)
+
+This widens the forbidigo rule from #25983 so that it rejects `t.Fatal`
+as well as `t.Fatalf` on `testing.T` and `testing.TB`. It rewrites the
+existing calls.
+
+Each call is now the matching `require` assertion, or `require.FailNow`
+where no assertion fits, such as a timeout or an unexpected `select`
+case. Some calls ran off the test goroutine, in `httptest` handlers and
+in callbacks on worker goroutines, where `FailNow` is not legal. Those
+calls now use `assert.Fail` and return.
+
+Stacked on #25983.
+
+**File**: `.golangci.yml` (modified, +1/-1)
+```diff
+@@ -156,7 +156,7 @@ linters:
+     forbidigo:
+       analyze-types: true
+       forbid:
+-        - pattern: ^testing\.(T|TB)\.Fatalf$
++        - pattern: ^testing\.(T|TB)\.Fatalf?$
+           msg: "use a require assertion (require.NoError, require.Equal, ...) or require.FailNowf instead"
+         - pattern: ^assert.NoError$
+           msg: Use require.NoError instead
+```
+
+**File**: `pkg/auth/credentialhelper/helper_test.go` (modified, +2/-2)
+```diff
+@@ -558,15 +558,15 @@ func TestRefreshWaiterCancellation(t *testing.T) {
+ 	case err := <-startRequest(waitCtx):
+ 		require.ErrorIs(t, err, context.DeadlineExceeded)
+ 	case <-time.After(30 * time.Second):
+-		t.Fatal("canceled waiter remained blocked on the helper")
++		require.FailNow(t, "canceled waiter remained blocked on the helper")
+ 	}
+ 	// Canceling the request that started the refresh must also stop its wait promptly.
+ 	cancelFirst()
+ 	select {
+ 	case err := <-first:
+ 		require.ErrorIs(t, err, context.Canceled)
+ 	case <-time.After(30 * time.Second):
+-		t.Fatal("initiating request remained blocked on the helper")
++		require.FailNow(t, "initiating request remained blocked on the helper")
+ 	}
+ 
+ 	// The shared refresh survives both cancellations; release it and use its credentials in a new request.
+```
+
+**File**: `pkg/backend/display/display_test.go` (modified, +1/-1)
+```diff
+@@ -106,7 +106,7 @@ func TestStartEventLogger_ClosesOutputOnInputClose(t *testing.T) {
+ 	select {
+ 	case <-drained:
+ 	case <-time.After(2 * time.Second):
+-		t.Fatal("outEvents was not closed after the input was drained")
++		require.FailNow(t, "outEvents was not closed after the input was drained")
+ 	}
+ 
+ 	close(outDone)
+```
+
+**File**: `pkg/backend/display/progress_test.go` (modified, +1/-1)
+```diff
+@@ -646,7 +646,7 @@ func TestSystemEventDoesNotDeadlockMessageRenderer(t *testing.T) {
+ 	case <-doneChannel:
+ 		// Success: display completed without deadlocking.
+ 	case <-time.After(10 * time.Second):
+-		t.Fatal("display deadlocked processing system event with messageRenderer")
++		require.FailNow(t, "display deadlocked processing system event with messageRenderer")
+ 	}
+ }
+ 
+```
+
+**File**: `pkg/backend/display/summary_json_test.go` (modified, +1/-1)
+```diff
+@@ -269,6 +269,6 @@ func TestTapSummaryJSON_ReturnsOnCancelEvent(t *testing.T) {
+ 	select {
+ 	case <-done:
+ 	case <-time.After(2 * time.Second):
+-		t.Fatal("tap did not return after CancelEvent")
++		require.FailNow(t, "tap did not return after CancelEvent")
+ 	}
+ }
+```
+
+**File**: `pkg/backend/httpstate/client/client_template_test.go` (modified, +10/-5)
+```diff
+@@ -531,7 +531,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		defer presignedServer.Close()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := presignedServer.URL + "/file.tar.gz?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+@@ -561,7 +562,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		defer foreignServer.Close()
+ 
+ 		clientServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for foreign URLs")
++			assert.Fail(t, "Should not call client server for foreign URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		}))
+ 		defer clientServer.Close()
+ 
+@@ -605,7 +607,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		defer presignedServer.Close()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := presignedServer.URL + "/file.tar.gz?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+@@ -620,7 +623,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		t.Parallel()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := "http://127.0.0.1:1/invalid?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+@@ -633,7 +637,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		t.Parallel()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := "://invalid-url?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+```
+
+**File**: `pkg/backend/httpstate/journal/snapshot_test.go` (modified, +2/-2)
+```diff
+@@ -542,7 +542,7 @@ func TestSendBatchesWaitsForInFlightBatches(t *testing.T) {
+ 
+ 	select {
+ 	case <-done:
+-		t.Fatal("sendBatches returned before send completed")
++		require.FailNow(t, "sendBatches returned before send completed")
+ 	case <-time.After(10 * time.Millisecond):
+ 	}
+ 
+@@ -553,7 +553,7 @@ func TestSendBatchesWaitsForInFlightBatches(t *testing.T) {
+ 	select {
+ 	case <-done:
+ 	case <-time.After(100 * time.Millisecond):
+-		t.Fatal("sendBatches did not return after send completed")
++		require.FailNow(t, "sendBatches did not return after send completed")
+ 	}
+ }
+ 
+```
+
+**File**: `pkg/backend/state/stacks_test.go` (modified, +1/-1)
+```diff
+@@ -188,7 +188,7 @@ func TestCurrentStack(t *testing.T) {
+ 				return nil, errors.New("organization name must be 'organization'")
+ 			},
+ 			GetStackF: func(context.Context, backend.StackReference) (backend.Stack, error) {
+-				t.Fatal("GetStack should not be called for a legacy selection from another backend")
++				require.FailNow(t, "GetStack should not be called for a legacy selection from another backend")
+ 				return nil, nil
+ 			},
+ 		}
+```
+
+---
+
+### Incident Patch 3: `4f8666eb` (2026-12-03)
+**Commit Message**: fix(cli/logs): read log records without the 64 KiB scanner cap (#25748)
+
+## Problem
+
+`pulumi logs decrypt` stops at the first log record larger than 64 KiB
+with `error: bufio.Scanner: token too long` and exit code 1, after
+printing the records before it. `formatLogRecords` reads with
+`bufio.NewScanner` and never calls `scanner.Buffer`, so records are
+capped at `bufio.MaxScanTokenSize`. Debug records pass that size easily.
+`pulumi logs share` uses the same function, so it fails the same way.
+
+Fixes #25745.
+
+## Change
+
+Read with a `bufio.Reader` and `ReadBytes('\n')` instead of a
+`bufio.Scanner`, so a single record can be any size. Line splitting is
+unchanged: the trailing newline and a single carriage return are
+dropped, matching `bufio.ScanLines`. The per-record formatting is
+unchanged.
+
+## Tests
+
+Added `TestFormatLogRecordsHandlesLargeRecords`: a record whose message
+is 70 KiB, followed by a second record with no trailing newline, both
+round-trip correctly.
 
 ---------
 
-Co-authored-by: bunnysayzz <[REDACTED_EMAIL]>
+Co-authored-by: Thomas Gummerer <[REDACTED_EMAIL]>
 
-**File**: `changelog/pending/fix-25014-protect-pending-delete.yaml` (added, +3/-0)
+**File**: `changelog/pending/20261118--cli--decrypt-large-records.yaml` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
++component: cli
 +kind: fix
-+body: Delete protected pending-delete dependents as part of the replacement chain instead of hanging when a delete-before-replace must delete them
-+component: cli/engine
++body: 'Fix `pulumi logs decrypt` and `pulumi logs share` failing with "bufio.Scanner: token too long" on log records larger than 64 KiB'
 ```
 
-**File**: `pkg/engine/lifecycletest/protect_test.go` (modified, +100/-0)
+**File**: `pkg/cmd/pulumi/logs/decrypt.go` (modified, +24/-7)
 ```diff
-@@ -27,6 +27,7 @@ import (
- 	"github.com/pulumi/pulumi/pkg/v3/engine"
- 	. "github.com/pulumi/pulumi/pkg/v3/engine"
- 	lt "github.com/pulumi/pulumi/pkg/v3/engine/lifecycletest/framework"
-+	pkgresource "github.com/pulumi/pulumi/pkg/v3/resource"
- 	"github.com/pulumi/pulumi/pkg/v3/resource/deploy"
- 	"github.com/pulumi/pulumi/pkg/v3/resource/deploy/deploytest"
- 	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
-@@ -327,6 +328,105 @@ func TestProtectedDeleteChainsWithDuplicateDeletedResources(t *testing.T) {
- 	require.Equal(t, "resB", snap.Resources[2].URN.Name())
+@@ -16,6 +16,7 @@ package logs
+ 
+ import (
+ 	"bufio"
++	"bytes"
+ 	"compress/gzip"
+ 	"context"
+ 	"encoding/base64"
+@@ -365,19 +366,18 @@ func parseLogTimestamp(name string) (time.Time, bool) {
+ // messages from pulumi.log.arg* fields, removes those fields, and
+ // writes the resulting JSON to w.
+ func formatLogRecords(r io.Reader, w io.Writer, redactSecrets bool) error {
+-	scanner := bufio.NewScanner(r)
+ 	enc := json.NewEncoder(w)
+-	for scanner.Scan() {
+-		line := scanner.Bytes()
++
++	formatLine := func(line []byte) error {
+ 		if len(line) == 0 {
+-			continue
++			return nil
+ 		}
+ 
+ 		var rec map[string]any
+ 		if err := json.Unmarshal(line, &rec); err != nil {
+ 			// Not JSON — write through as-is (e.g. old plain-text logs).
+ 			fmt.Fprintf(w, "%s\n", line)
+-			continue
++			return nil
+ 		}
+ 
+ 		// Collect pulumi.log.argN keys in order, reconstruct the
+@@ -408,11 +408,28 @@ func formatLogRecords(r io.Reader, w io.Writer, redactSecrets bool) error {
+ 			redactSecretsInValue(rec)
+ 		}
+ 
+-		if err := enc.Encode(rec); err != nil {
++		return enc.Encode(rec)
++	}
++
++	// Read with a bufio.Reader rather than a bufio.Scanner so a single record is
++	// not capped at bufio.MaxScanTokenSize (64 KiB). Debug records routinely
++	// exceed that and would otherwise fail with "token too long".
++	reader := bufio.NewReader(r)
++	for {
++		line, readErr := reader.ReadBytes('\n')
++		// Match bufio.ScanLines: drop the trailing newline and a single CR.
++		line = bytes.TrimSuffix(line, []byte("\n"))
++		line = bytes.TrimSuffix(line, []byte("\r"))
++		if err := formatLine(line); err != nil {
+ 			return err
+ 		}
++		if readErr != nil {
++			if errors.Is(readErr, io.EOF) {
++				return nil
++			}
++			return readErr
++		}
+ 	}
+-	return scanner.Err()
  }
  
-+// Regression test for https://github.com/pulumi/pulumi/issues/25014.
-+func TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent(t *testing.T) {
+ func decodePropertyArg(v any) any {
+```
+
+**File**: `pkg/cmd/pulumi/logs/decrypt_test.go` (modified, +29/-0)
+```diff
+@@ -90,6 +90,35 @@ func TestFormatLogRecordsFoldsArgs(t *testing.T) {
+ 	assert.EqualValues(t, 3, got["v"])
+ }
+ 
++func TestFormatLogRecordsHandlesLargeRecords(t *testing.T) {
 +	t.Parallel()
 +
-+	p := &lt.TestPlan{}
++	// A record larger than bufio.MaxScanTokenSize (64 KiB) must still be printed;
++	// a bufio.Scanner would fail it with "token too long".
++	big := strings.Repeat("a", 70*1024)
++	first, err := json.Marshal(map[string]any{"level": "DEBUG", "msg": big})
++	require.NoError(t, err)
++	second, err := json.Marshal(map[string]any{"level": "INFO", "msg": "after"})
++	require.NoError(t, err)
 +
-+	resAURN := p.NewURN("pkgA:m:typA", "resA", "")
-+	resBURN := p.NewURN("pkgA:m:typA", "resB", "")
++	// Join the records with a newline and leave the final record unterminated.
++	input := make([]byte, 0, len(first)+1+len(second))
++	input = append(input, first...)
++	input = append(input, '\n')
++	input = append(input, second...)
 +
-+	loaders := []*deploytest.ProviderLoader{
-+		deploytest.NewProviderLoader("pkgA", semver.MustParse("1.0.0"), func() (plugin.Provider, error) {
-+			return &deploytest.Provider{
-+				DiffF: func(_ context.Context, req plugin.DiffRequest) (plugin.DiffResult, error) {
-+					if req.URN.Name() == "resA" {
-+						return plugin.DiffResult{
-+							Changes:             plugin.DiffSome,
-+							ReplaceKeys:         []resource.PropertyKey{"foo"},
-+							DeleteBeforeReplace: true,
-+						}, nil
-+					}
-+					return plugin.DiffResult{}, nil
-+				},
-+			}, nil
-+		}),
-+	}
++	var out bytes.Buffer
++	err = formatLogRecords(bytes.NewReader(input), &out, false)
++	require.NoError(t, err)
 +
-+	// The program registers resA with a changed input so the provider reports a
-+	// delete-before-replace. resB stays out of the program: it is pending deletion.
-+	programF := deploytest.NewLanguageRuntimeF(func(_ plugin.RunInfo, monitor *deploytest.ResourceMonitor) error {
-+		_, err := monitor.RegisterResource("pkgA:m:typA", "resA", true, deploytest.ResourceOptions{
-+			Inputs: property.NewMap(map[string]property.Value{"foo": property.New("changed")}),
-+		})
-+		require.NoError(t, err)
-+		return nil
-+	})
-+
-+	hostF := deploytest.NewPluginHostF(nil, nil, programF, nil, nil, loaders...)
-+	p.Options.HostF = hostF
-+	p.Options.T = t
-+
-+	// Starting state: resA, plus resB which is protected, pending deletion, and deletedWith resA.
-+	old := &deploy.Snapshot{
-+		Resources: []*pkgresource.State{
-+			{
-+				Type:    resAURN.Type(),
-+				URN:     resAURN,
-+				Custom:  true,
-+				ID:      "resA-id",
-+				Inputs:  resource.PropertyMap{},
-+				Outputs: resource.PropertyMap{},
-+			},
-+			{
-+				Type:        resBURN.Type(),
-+				URN:         resBURN,
-+				Custom:      true,
-+				ID:          "resB-id",
-+				Inputs:      resource.PropertyMap{},
-+				Outputs:     resource.PropertyMap{},
-+				Protect:     true,
-+				Delete:      true,
-+				DeletedWith: resAURN,
-+			},
-+		},
-+	}
-+
-+	p.Steps = []lt.TestStep{{
-+		Op:          Update,
-+		SkipPreview: true,
-+		Validate: func(_ workspace.Project, _ deploy.Target, entries JournalEntries,
-+			_ []Event, err error,
-+		) error {
-+			require.NoError(t, err)
-+
-+			// resB must be deleted as part of the replacement chain
-+			// (OpDeleteReplaced), not as a standalone delete (OpDelete),
-+			// which the protection check would refuse and which broke the
-+			// replacement chain.
-+			var sawReplacementDelete bool
-+			for _, s := range SuccessfulSteps(entries) {
-+				if s.URN() == resBURN {
-+					assert.NotEqual(t, deploy.OpDelete, s.Op(),
-+						"resB must not be deleted as a standalone step")
-+					if s.Op() == deploy.OpDeleteReplaced {
-+						sawReplacementDelete = true
-+					}
-+				}
-+			}
-+			assert.True(t, sawReplacementDelete,
-+				"expected a replacement delete step for resB")
-+			return err
-+		},
-+	}}
-+	snap := p.Run(t, old)
-+
-+	// resB is gone from the state and resA was replaced.
-+	require.Len(t, snap.Resources, 2)
-+	assert.Equal(t, "resA", snap.Resources[1].URN.Name())
++	dec := json.NewDecoder(bytes.NewReader(out.Bytes()))
++	var got1, got2 map[string]any
++	require.NoError(t, dec.Decode(&got1))
++	require.NoError(t, dec.Decode(&got2))
++	assert.Equal(t, big, got1["msg"])
++	assert.Equal(t, "after", got2["msg"])
 +}
 +
- // TestIgnoreProtect tests that a preview and up can delete protected resources when
- // IgnoreProtect is set (i.e. the --ignore-protect flag), and that the flag does not
- // modify the protect option of resources that remain in the state.
-```
-
-**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/diff.stdout.txt` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+<{%fg 9%}>--pkgA:m:typA: (delete-replaced) 🔒
-+<{%fg 9%}>    [id=3]
-+<{%reset%}><{%fg 9%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resB]
-+<{%reset%}><{%reset%}><{%fg 9%}>--pkgA:m:typA: (delete-replaced)
-+<{%fg 9%}>    [id=4]
-+<{%reset%}><{%fg 9%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resA]
-+<{%reset%}><{%reset%}><{%fg 13%}>+-pkgA:m:typA: (replace)
-+<{%reset%}>    [id=4]
-+<{%reset%}><{%reset%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resA]
-+<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
-+<{%reset%}><{%reset%}><{%fg 10%}>++pkgA:m:typA: (create-replacement)
-+<{%reset%}>    [id=4]
-+<{%reset%}><{%reset%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resA]
-+<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
-+<{%reset%}><{%reset%}><{%fg 13%}><{%bold%}>Resources:<{%reset%}>
-+    <{%fg 13%}>+-1 replaced<{%reset%}>
-+
-+<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
-```
-
-**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/eventstream.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{"sequence":0,"timestamp":0,"preludeEvent":{"config":{}}}
-+{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","custom":true,"delete":true,"id":"3","parent":"","protect":true,"inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","custom":true,"delete":true,"id":"3","parent":"","protect":true,"inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"replace","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"2","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"logical":true,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"replace","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"2","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"logical":true,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"create-replacement","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"2","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"create-replacement","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"5","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
-+{"sequence":0,"timestamp":0,"summaryEvent":{"maybeCorrupt":false,"durationSeconds":1,"resourceChanges":{"replace":1},"PolicyPacks":{},"isPreview":false,"result":"succeeded"}}
-+{"sequence":0,"timestamp":0,"cancelEv
-```
-
-**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/progress.stdout.txt` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+<{%fg 13%}><{%bold%}>View Live: <{%underline%}><{%fg 12%}>http://example.com<{%reset%}>
-+
-+
-+ <{%bold%}><{%fg 9%}>--<{%reset%}> pkgA:m:typA resB <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
-+ <{%fg 9%}>--<{%reset%}> pkgA:m:typA resB <{%fg 9%}>deleted original<{%reset%}> 
-+ <{%bold%}><{%fg 9%}>--<{%reset%}> pkgA:m:typA resA <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
-+ <{%fg 9%}>--<{%reset%}> pkgA:m:typA resA <{%fg 9%}>deleted original<{%reset%}> 
-+ <{%bold%}><{%fg 13%}>+-<{%reset%}> pkgA:m:typA resA <{%bold%}><{%fg 13%}>replacing<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%fg 13%}>+-<{%reset%}> pkgA:m:typA resA <{%fg 13%}>replaced<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%bold%}><{%fg 10%}>++<{%reset%}> pkgA:m:typA resA <{%bold%}><{%fg 10%}>creating replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%fg 10%}>++<{%reset%}> pkgA:m:typA resA <{%fg 10%}>created replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%reset%}>  <{%reset%}> pulumi:pulumi:Stack project-stack <{%reset%}><{%reset%}> 
-+<{%fg 13%}><{%bold%}>Resources:<{%reset%}>
-+    <{%fg 13%}>+-1 replaced<{%reset%}>
-+
-+<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
-+
-```
-
-**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/urns-diff.stdout.txt` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+<{%fg 9%}>--urn:pulumi:test::test::pkgA:m:typA::resB: (delete-replaced) 🔒
-+<{%fg 9%}>    [id=3]
-+<{%reset%}><{%reset%}><{%fg 9%}>--urn:pulumi:test::test::pkgA:m:typA::resA: (delete-replaced)
-+<{%fg 9%}>    [id=4]
-+<{%reset%}><{%reset%}><{%fg 13%}>+-urn:pulumi:test::test::pkgA:m:typA::resA: (replace)
-+<{%reset%}>    [id=4]
-+<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
-+<{%reset%}><{%reset%}><{%fg 10%}>++urn:pulumi:test::test::pkgA:m:typA::resA: (create-replacement)
-+<{%reset%}>    [id=4]
-+<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
-+<{%reset%}><{%reset%}><{%fg 13%}><{%bold%}>Resources:<{%reset%}>
-+    <{%fg 13%}>+-1 replaced<{%reset%}>
-+
-+<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
-```
-
-**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/urns-progress.stdout.txt` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+<{%fg 13%}><{%bold%}>View Live: <{%underline%}><{%fg 12%}>http://example.com<{%reset%}>
-+
-+
-+ <{%bold%}><{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resB <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
-+ <{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resB <{%fg 9%}>deleted original<{%reset%}> 
-+ <{%bold%}><{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
-+ <{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%fg 9%}>deleted original<{%reset%}> 
-+ <{%bold%}><{%fg 13%}>+-<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%bold%}><{%fg 13%}>replacing<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%fg 13%}>+-<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%fg 13%}>replaced<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%bold%}><{%fg 10%}>++<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%bold%}><{%fg 10%}>creating replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%fg 10%}>++<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%fg 10%}>created replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
-+ <{%reset%}>  <{%reset%}> urn:pulumi:stack::project::pulumi:pulumi:Stack::project-stack <{%reset%}><{%reset%}> 
-+<{%fg 13%}><{%bold%}>Resources:<{%reset%}>
-+    <{%fg 13%}>+-1 replaced<{%reset%}>
-+
-+<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
-+
-```
-
-**File**: `pkg/resource/deploy/step_generator.go` (modified, +2/-1)
-```diff
-@@ -2221,7 +2221,8 @@ func (sg *stepGenerator) continueStepsFromDiff(diffEvent ContinueResourceDiffEve
- 					// This resource might already be pending-delete
- 					if dependentResource.Delete {
- 						oldViews := sg.deployment.GetOldViews(dependentResource.URN)
--						steps = append(steps, NewDeleteStep(sg.deployment, sg.deletes, dependentResource, oldViews))
-+						steps = append(steps, NewDeleteReplacementStep(
-+							sg.deployment, sg.deletes, dependentResource, false, oldViews))
- 					} else {
- 						// Check if the resource is protected, if it is we can't do this replacement chain.
- 						if dependentResource.Protect && !sg.deployment.opts.IgnoreProtect {
+ func TestFormatLogRecordsDecodesPropertyValues(t *testing.T) {
+ 	t.Parallel()
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #26004** (2026-12-03): Convert more of plans to property.Map (@Frassle)
+- **PR #26000** (2026-12-03): Python: improve RPCManager.do_rpc typing (@julienp)
 - **PR #25990** (closed): Run the golangci-lint plugin tests in CI (@iwahbe)
-- **PR #25978** (2026-12-02): Replace multierror with errors.Join (@julienp)
-- **PR #25972** (2026-12-02): Changelog for v3.279.0 (@pulumi-bot)
-- **PR #25970** (2026-12-02): Detect a freeze anywhere in a push to master (@i-am-tom)
-- **PR #25968** (2026-12-02): Freeze v3.279.0 (@pulumi-bot)
-- **PR #25961** (2026-12-02): Regenerate automation APIs (@pulumi-bot)
+- **PR #25987** (closed): [DO NOT MERGE] Fork CI end-to-end test for #25973 (@iwahbe)
+- **PR #25985** (2026-12-03): Forbid `t.Fatal` in favor of `require` assertions (@iwahbe)
+- **PR #25983** (2026-12-02): Forbid `t.Fatalf` in favor of `require` assertions (@iwahbe)
 
 ---
 
@@ -2003,23 +2392,23 @@ Co-authored-by: bunnysayzz <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine hang on pending replacements
+## X. Forbid `t.Fatalf` in favor of `require` assertions
 
 **RULE**:
-When implementing operations in `changelog/pending/fix-25014-protect-pending-delete.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.golangci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1a9baf3`: engine hang on pending replacements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `813175c7`: Forbid `t.Fatalf` in favor of `require` assertions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/fix-25014-protect-pending-delete.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-kind: fix
-body: Delete protected pending-delete dependents as part of the replacement chain instead of hanging when a delete-before-replace must delete them
-component: cli/engine
+      analyze-types: true
+        - pattern: ^testing\.(T|TB)\.Fatalf$
+          msg: "use a require assertion (require.NoError, require.Equal, ...) or require.FailNowf instead"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2029,4 +2418,4 @@ component: cli/engine
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1a9baf3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `813175c7` are properly handled with clean fallback behavior.

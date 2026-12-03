@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-I7VW",
-    "timestamp": "2026-12-01T22:22:04.652Z",
-    "repository": "bigscience/bloom",
-    "learningId": "learn-huggingface-bigscience-bloom",
-    "contentHash": "16b2ebbe3e8a84045e19eeb566111c2b7b8844654c95bfaea59f0237a9773006",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-IB2U",
-    "timestamp": "2026-12-01T22:22:08.790Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "70c19d812804e232e8310775936f5438b1a5d424fe39337902b9a0bf1e97d128",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-IH2T",
-    "timestamp": "2026-12-01T22:22:16.565Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "7a83b8f5ad4f166402cc6d8cd12c57a783a02e335f0c3ab27ea7d686edda0d4d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-IHN0",
     "timestamp": "2026-12-01T22:22:17.292Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7445,51 @@
     "repository": "aquasecurity/trivy",
     "learningId": "learn-github-aquasecurity-trivy",
     "contentHash": "be854dc9569987b00948dc8d37f3957d89de70b00ab9d3943c3bd949ef34effe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PHFM",
+    "timestamp": "2026-12-03T12:43:12.130Z",
+    "repository": "gauthierpiarrette/highball",
+    "learningId": "learn-github-gauthierpiarrette-highball",
+    "contentHash": "3d7a2b1e0734116b5588286c82f1048c03ec4de679e2b49842a6be589c5a92e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PLJ1",
+    "timestamp": "2026-12-03T12:43:17.437Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "24020578d9d93609f1cb889701ea7cc47efe7246e575c1f5445bf05ffa63250e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-QBXX",
+    "timestamp": "2026-12-03T12:43:51.669Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "792c0ba0e8961eca6440ccf00cc8328dfa791d1ee43baa43e78ef4c0898de23c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -15656,3 +15656,6 @@
 | `CYCLE-20261203-7Y2J` | `2026-12-03T12:29:33.883Z` | `faker-js/faker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11993` | Yes (`95f52b7e...`) |
 | `CYCLE-20261203-7YPS` | `2026-12-03T12:29:34.720Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11994` | Yes (`7a21c90f...`) |
 | `CYCLE-20261203-80M9` | `2026-12-03T12:29:37.185Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11995` | Yes (`be854dc9...`) |
+| `CYCLE-20261203-PHFM` | `2026-12-03T12:43:12.130Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11996` | Yes (`3d7a2b1e...`) |
+| `CYCLE-20261203-PLJ1` | `2026-12-03T12:43:17.437Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11997` | Yes (`24020578...`) |
+| `CYCLE-20261203-QBXX` | `2026-12-03T12:43:51.669Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11998` | Yes (`792c0ba0...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source**: github ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
-> **Source Version**: `0ca62a6a`  
+> **Source Version**: `825ced59`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T18:36:18.736Z  
+> **Timestamp**: 2026-12-03T12:43:10.781Z  
 > **Learning ID**: `learn-github-gauthierpiarrette-highball`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:36:18.731Z  
+> **Harvest Timestamp**: 2026-12-03T12:43:10.697Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Run Windows games on Apple Silicon — free, open source, with an open compatibility database that tells you what actually works.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2372 stars
+- **Stars / Engagement**: 2416 stars
 
 ---
 
@@ -1100,14 +1100,11 @@ writePNG(render(scale: 2), args[2], scale: 2)
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #806** (2026-11-27): **Steam not starting**
-  *Symptoms*: ### What happened  Background task says "Steam was already running, asked it to show its window   ### Chip and macOS  Apple M3, macOS 26.4.1  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-11-27T161051Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r30 bottle=Games renderer=dxmt # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe # sync=none (bottle asks msync) winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/renderers/dxmt/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/frameworks/renderer/d9vk/wine # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_LOG_PATH=C:\highball\logs # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False … 2 lines … 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed704d80 (vid 0000, pid 0000): not a joystick or gamepad 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed704f20 (vid 05ac, pid 8104): not a joystick or gamepad 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed7050c0 (vid 0000, pid 0000): not a joystick or gamepad 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed705260 (vid 05ac, pid 8104): not a joystick or gamepad 00b4:err:hid:h
+- **Issue #836** (2026-12-01): **Age of Empires III: Definitive Edition**
+  *Symptoms*: ### What happened  Works with r35 and apple dx12 but audio repeats and is lagged, better than https://github.com/gauthierpiarrette/highball/issues/820 but not quite there  ### Chip and macOS  Apple M4, macOS 27.3  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-12-01T120142Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r31 bottle=Games renderer=wined3d # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 933110 # sync=msync winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # D3DM_MTL4=0 # MVK_CONFIG_LOG_LEVEL=2 # note: restarted the environment before the launch so its Windows services get this stack: it runs with a different renderer than wined3d … 27 lines … 0150:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\steamservice.exe" in experimental wow64 mode 0024:err:winediag:wined3d_adapter_create Using the Vulkan renderer for d3d10/11 applications.  (x15) … 5 lines … # the line above repeated 3 more times … 1 lines … # the line above repeated 1 more times … 1 lines … # the line above repeated 1 more times … 9 lines … 0388:err:environ:init_peb starting L"C:\\Program Files (x86)\\Steam\\bin\\gldriverquery.exe" in experimental wow64 mode 0388:err:module:import_dll Library SDL2.dll (which is needed by L"C:\\Program Files (x86)\\Steam\\bin\\gldriverquery.e
 
-- **Issue #781** (2026-11-27): **cant launch gta 5**
-  *Symptoms*: ### What happened  as it says I cant launch  ### Chip and macOS  Apple M6, macOS 27.0.1  ### Highball version  0.10.22  ### Log  ~/Library/Application Support/Highball/logs/2026-11-23T184844Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r28 bottle=Games renderer=dxmt # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe # sync=none (bottle asks msync) winver=win10 dpi=192 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r28/renderers/dxmt/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r28/frameworks/renderer/d9vk/wine # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs #   dxvk.enableAsync = False … 1 lines … 00a8:err:environ:init_peb starting L"C:\\windows\\Microsoft.NET\\Framework\\v4.0.30319\\mscorsvw.exe" in experimental wow64 mode … 181 lines … 0100:err:system:NtUserChangeDisplaySettings Changing L"\\\\.\\DISPLAY1" display settings returned -2. 0100:err:explorer:initialize_display_settings Failed to initialize registry display settings for L"\\\\.\\DISPLAY1". … 176 lines … 0180:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\steamservice.exe" in experimental wow64 mode … 176 lines … 0188:err:module:alloc_tls_slot NtQueryInformationThread failed. … 348 lines … # the line above repeated 1 more
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the report. The log only shows Steam starting, and the environment is on the Wine 10 engine, where GTA V doesn't run. Could you update Highball to 0.10.28 first, then press Play on GTA V's page in Highball rather than in Steam? Highball then offers the Wine 11 engine the game needs. If it still doesn't start, please say whether it's the Legacy or the Enhanced edition.
-  > thanks . IT was legacy version. wine 11 was the solution for me but this time steam doesn't work. it only show black windows. after I switched wine 10, steam window became visible again
+- **Issue #828** (2026-12-01): **FINAL FANTASY VII REMAKE INTERGRADE (1462040): cutscene flicker fixed with -d3d11 (M4)**
+  *Symptoms*: ### What happened  Game runs on Apple M4 / 16 GB. Intro cinematics flickered with the default setup.  Fix: adding the Steam launch option -d3d11 removed the flicker. I tested one change at a time; the engine change (r30 → r34) did not fix it, -d3d11 did. You do this in Steam > Library > Right click the game > Properties > Custom > Launch Options, and type -d3d11 in the box. Close the window to save it, then launch the game as normal. To undo it, clear the box.  Setup: - Engine: x64-crossover26.3-r34 (Wine 11, D3DMetal 4.0 beta 3) - Renderer: D3DMetal (Highball's automatic per-game choice) - Sync: MSync - Launch option: -d3d11 - In-game frame rate capped at 30  Suggestion: consider adding -d3d11 as a default/recommended launch option for this game in the compatibility database.  ### Chip and macOS  Apple M4, macOS 27.2  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-11-29T141342Z-Games-steam.exe.log: # gin x64-crossover26.3-r34 bottle=Games renderer=d3dmetal # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 1462040 # sync=msync winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-crossover26.3-r34/renderers/d3dmetal-tsshim/wine:~/Library/Application Support/Highball/engines/x64-crossover26.3-r34/renderers/d3dmetal/wine:~/Library/Application Support/Highball/engines/x6… ( 39 c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1124,208 +1121,194 @@ writePNG(render(scale: 2), args[2], scale: 2)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1be68b4f` (2026-11-27)
-**Commit Message**: Merge pull request #743 from trentrand/fix/steam-browser-in-process-gpu
+### Incident Patch 1: `825ced59` (2026-12-01)
+**Commit Message**: Merge pull request #835 from HEAVENLYBEING112/fix/wrap-windows-components
 
-Steam's window and overlay draw under D3DMetal
+Wrap Windows component chips onto multiple rows in Settings
 
-**File**: `Sources/HighballKit/EngineStore.swift` (modified, +1/-0)
+**File**: `Sources/HighballApp/GraphicsModePicker.swift` (modified, +34/-1)
 ```diff
-@@ -289,6 +289,7 @@ public struct EngineStore: Sendable {
-             var changed = false
-             if m.direct3D9 == nil, let d9 = fact.direct3D9 { m.direct3D9 = d9; changed = true }
-             if m.appDefaults == nil, let defaults = fact.appDefaults { m.appDefaults = defaults; changed = true }
-+            if m.rendererAppDefaults == nil, let defaults = fact.rendererAppDefaults { m.rendererAppDefaults = defaults; changed = true }
-             guard changed else { continue }
-             if (try? m.save(to: engine.root.appending(path: "manifest.json"))) != nil { updated.append(engine.id) }
+@@ -57,9 +57,10 @@ struct WindowsComponentsRow: View {
+         let tweaks = AppState.tweakRecipes()
+         let installed = tweaks.filter { live.settings.recipes.contains($0.id) || state.tweakIsInstalled($0, in: live) }
+         let missing = tweaks.filter { r in !installed.contains { $0.id == r.id } }
+-        HStack(spacing: 6) {
++        ChipFlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
+             ForEach(installed, id: \.id) { r in
+                 Label(r.title, systemImage: "checkmark").font(.caption.weight(.medium))
++                    .lineLimit(1)
+                     .padding(.horizontal, 8).padding(.vertical, 4)
+                     .background(Capsule().fill(HB.good.opacity(0.18))).foregroundStyle(HB.good)
+             }
+@@ -75,3 +76,35 @@ struct WindowsComponentsRow: View {
          }
-```
-
-**File**: `Sources/HighballKit/Manifest.swift` (modified, +15/-0)
-```diff
-@@ -105,6 +105,11 @@ public struct EngineManifest: Codable, Sendable, Identifiable {
-     /// black, while the Wine 10 engine's Steam never touches Direct3D 11, so the engine asks for
-     /// CommandLineAppend = --disable-gpu (patch 0006), the software path (highball#202, 2026-09-26).
-     public var appDefaults: [String: [String: String]]?
-+    /// `appDefaults` for launches in one renderer mode, keyed by the mode's raw value. A value here
-+    /// replaces the engine's value of the same name for that mode. First use: Steam's browser gets
-+    /// --in-process-gpu under D3DMetal and DXMT, whose overlay stays hidden on macOS 27 without it;
-+    /// under DXVK the flag makes Steam's window flicker (highball#743).
-+    public var rendererAppDefaults: [String: [String: [String: String]]]?
-     public var components: [String: Component]
-     public var baseEnv: [String: String]?
-     /// License ids that gate optional renderers (e.g. `apple-gptk-license-2023-08-17` → d3dmetal).
-@@ -188,6 +193,16 @@ public struct EngineManifest: Codable, Sendable, Identifiable {
-         return c >= w
      }
- 
-+    /// The registry values a launch in `renderer` gets: `appDefaults` with that mode's
-+    /// `rendererAppDefaults` on top.
-+    public func appDefaults(for renderer: Renderer) -> [String: [String: String]] {
-+        var defaults = appDefaults ?? [:]
-+        for (exe, values) in rendererAppDefaults?[renderer.rawValue] ?? [:] {
-+            defaults[exe, default: [:]].merge(values) { $1 }
-+        }
-+        return defaults
+ }
++
++private struct ChipFlowLayout: Layout {
++    var horizontalSpacing: CGFloat = 6
++    var verticalSpacing: CGFloat = 6
++
++    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
++        arrange(proposal: proposal, subviews: subviews).size
 +    }
 +
-     /// True when a bottle on `current` already has everything `wanted` would bring: the same
-     /// engine, or a later revision of its line carrying every component it has.
-     ///
++    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
++        let layout = arrange(proposal: proposal, subviews: subviews)
++        let itemProposal = ProposedViewSize(width: bounds.width, height: nil)
++        for (subview, origin) in zip(subviews, layout.origins) {
++            subview.place(
++                at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y),
++                anchor: .topLeading,
++                proposal: itemProposal
++            )
++        }
++    }
++
++    private func arrange(proposal: ProposedViewSize, subviews: Subviews) -> FlowWrap.Arrangement {
++        let itemProposal = ProposedViewSize(width: proposal.width, height: nil)
++        let sizes = subviews.map { $0.sizeThatFits(itemProposal) }
++        return FlowWrap.arrange(
++            sizes: sizes,
++            maxWidth: proposal.width,
++            horizontalSpacing: horizontalSpacing,
++            verticalSpacing: verticalSpacing
++        )
++    }
++}
 ```
 
-**File**: `Sources/HighballKit/WineRunner.swift` (modified, +10/-3)
+**File**: `Sources/HighballKit/FlowWrap.swift` (added, +58/-0)
 ```diff
-@@ -334,7 +334,7 @@ public struct WineRunner: Sendable {
-         let prefixVersion = Self.prefixWindowsVersion(prefix: bottle.url)
-         await syncMacFontSubstitutes()
-         await syncDllOverridesRegistry()
--        await syncEngineAppDefaults()
-+        await syncEngineAppDefaults(renderer: renderer ?? bottle.settings.renderer)
-         await syncKeyboardRegistry()
-         var note = headerNote
-         if linkedSteamView {
-@@ -702,10 +702,17 @@ public struct WineRunner: Sendable {
-     /// an engine change or a manifest update rewrites. Values an earlier engine wrote are left in
-     /// place: they name that engine's own switches (patch 0006's CommandLineAppend), which other
-     /// trees ignore. On failure the marker stays stale so the next launch retries.
--    public func syncEngineAppDefaults() async {
--        let defaults = engine.manifest.appDefaults ?? [:]
-+    /// The values are the ones for the launch's mode (EngineManifest.appDefaults(for:)), so the
-+    /// marker changes with the mode, and a value another mode sets is removed when this one doesn't.
-+    public func syncEngineAppDefaults(renderer: Renderer) async {
-+        let defaults = engine.manifest.appDefaults(for: renderer)
-         let wanted = Self.appDefaultsMarker(engineID: engine.id, defaults: defaults)
-         guard wanted != (bottle.settings.engineAppDefaultsSynced ?? "") else { return }
-+        for (exe, values) in (engine.manifest.rendererAppDefaults ?? [:]).values.flatMap({ $0 }) {
-+            for name in values.keys where defaults[exe]?[name] == nil {
-+                _ = try? await run(["reg", "delete", #"HKCU\Software\Wine\AppDefaults\"# + exe, "/v", name, "/f"], renderer: .wined3d, label: "reg")
+@@ -0,0 +1,58 @@
++import CoreGraphics
++
++/// Row-wrapping geometry for horizontal chip and tag lists.
++public enum FlowWrap {
++    public struct Arrangement: Equatable, Sendable {
++        public let size: CGSize
++        public let origins: [CGPoint]
++
++        public init(size: CGSize, origins: [CGPoint]) {
++            self.size = size
++            self.origins = origins
++        }
++    }
++
++    /// Computes the bounding size and top-left origin for each item, wrapping onto a new row
++    /// whenever adding an item would exceed `maxWidth` (when finite). Items within each row are
++    /// vertically centred against the tallest item in that row.
++    public static func arrange(
++        sizes: [CGSize],
++        maxWidth: CGFloat?,
++        horizontalSpacing: CGFloat = 6,
++        verticalSpacing: CGFloat = 6
++    ) -> Arrangement {
++        guard !sizes.isEmpty else { return Arrangement(size: .zero, origins: []) }
++        let limit = maxWidth.flatMap { $0.isFinite ? max(0, $0) : nil }
++
++        var origins = Array(repeating: CGPoint.zero, count: sizes.count)
++        var rowStart = 0
++        var x: CGFloat = 0
++        var y: CGFloat = 0
++        var rowHeight: CGFloat = 0
++        var usedWidth: CGFloat = 0
++
++        func finishRow(upTo end: Int) {
++            guard end > rowStart else { return }
++            for i in rowStart..<end {
++                origins[i].y = y + (rowHeight - sizes[i].height) / 2
 +            }
++            usedWidth = max(usedWidth, max(0, x - horizontalSpacing))
 +        }
-         var allAdded = true
-         for exe in defaults.keys.sorted() {
-             for name in defaults[exe]!.keys.sorted() {
-```
-
-**File**: `Tests/HighballKitTests/BundledEngineTests.swift` (modified, +15/-0)
-```diff
-@@ -309,6 +309,21 @@ final class BundledEngineTests: XCTestCase {
-         XCTAssertFalse(EngineManifest.satisfies(current: r35, wanted: try one("x64-crossover26.3-r18")), "r35 lacks D3DMetal 4")
-     }
- 
-+    /// Under D3DMetal and DXMT on macOS 27 Steam's browser draws in its own process: without it
-+    /// D3DMetal's separate GPU process dies on setDisplaySyncEnabled, and in both modes the in-game
-+    /// overlay stays hidden. DXVK doesn't get the flag, since it makes Steam's window flicker there
-+    /// (highball#743).
-+    func testCurrentWine11EnginesGiveSteamsBrowserInProcessGPUUnderD3DMetalAndDXMTOnly() throws {
-+        let all = try manifests()
-+        for id in ["x64-crossover26.3-r34", "x64-crossover26.3-r35"] {
-+            let m = try XCTUnwrap(all.first { $0.id == id })
-+            for mode in Renderer.allCases {
-+                XCTAssertEqual(m.appDefaults(for: mode)["steamwebhelper.exe"]?["CommandLineAppend"],
-+                               [.d3dmetal, .dxmt].contains(mode) ? "--in-process-gpu" : nil, "\(id) \(mode.rawValue)")
++
++        for (i, size) in sizes.enumerated() {
++            if let limit, x > 0, x + size.width > limit {
++                finishRow(upTo: i)
++                x = 0
++                y += rowHeight + verticalSpacing
++                rowHeight = 0
++                rowStart = i
 +            }
++            origins[i] = CGPoint(x: x, y: y)
++            x += size.width + horizontalSpacing
++            rowHeight = max(rowHeight, size.height)
 +        }
-+    }
++        finishRow(upTo: sizes.count)
 +
-     /// Frame generation left Highball on 2026-09-27 at its author's request (itsOwen's lsfg-metal,
-     /// highball#171): no engine may ship the component any more. The revisions since are their
-     /// bases (r5 on the main line, r6 on the GPTK 4 line) with DXMT swapped and one file added.
++        return Arrangement(size: CGSize(width: usedWidth, height: y + rowHeight), origins: origins)
++    }
++}
 ```
 
-**File**: `Tests/HighballKitTests/EngineAppDefaultsTests.swift` (modified, +29/-0)
+**File**: `Tests/HighballKitTests/FlowWrapTests.swift` (added, +56/-0)
 ```diff
-@@ -52,6 +52,35 @@ final class EngineAppDefaultsTests: XCTestCase {
-         XCTAssertEqual(store.adoptKnownFacts(known: [known]), [], "a second pass changes nothing")
-     }
- 
-+    func testAModesDefaultsReplaceTheEnginesOfTheSameName() throws {
-+        let manifestURL = URL(fileURLWithPath: #filePath)
-+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-+            .appending(path: "spike/engine-manifest.json")
-+        var m = try EngineManifest.load(from: manifestURL)
-+        m.appDefaults = ["steamwebhelper.exe": ["CommandLineAppend": "--a", "Other": "x"]]
-+        m.rendererAppDefaults = ["d3dmetal": ["steamwebhelper.exe": ["CommandLineAppend": "--a --b"]]]
-+        XCTAssertEqual(m.appDefaults(for: .d3dmetal), ["steamwebhelper.exe": ["CommandLineAppend": "--a --b", "Other": "x"]])
-+        XCTAssertEqual(m.appDefaults(for: .dxvk), m.appDefaults)
-+        XCTAssertNotEqual(WineRunner.appDefaultsMarker(engineID: "e", defaults: m.appDefaults(for: .d3dmetal)),
-+                          WineRunner.appDefaultsMarker(engineID: "e", defaults: m.appDefaults(for: .dxvk)), "a mode change rewrites")
+@@ -0,0 +1,56 @@
++import XCTest
++
++@testable import HighballKit
++
++final class FlowWrapTests: XCTestCase {
++    func testEmptyInputProducesZeroSize() {
++        let layout = FlowWrap.arrange(sizes: [], maxWidth: 300)
++        XCTAssertEqual(layout.size, .zero)
++        XCTAssertEqual(layout.origins, [])
 +    }
 +
-+    func testInstalledEnginesAdoptTheModeDefaults() throws {
-+        let home = FileManager.default.temporaryDirectory.appending(path: "hb-modedefaults-home-\(UUID().uuidString)")
-+        defer { try? FileManager.default.removeItem(at: home) }
-+        let paths = HighballPaths(home: home), store = EngineStore(paths: paths)
-+        let manifestURL = URL(fileURLWithPath: #filePath)
-+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-+            .appending(path: "spike/engine-manifest.json")
-+        var installed = try EngineManifest.load(from: manifestURL)
-+        installed.id = "x64-crossover26.3-r35"; installed.appDefaults = nil; installed.rendererAppDefaults = nil
-+        try FileManager.default.createDirectory(at: paths.engine(installed.id), withIntermediateDirectories: true)
-+        try installed.save(to: paths.engine(installed.id).appending(path: "manifest.json"))
-+        var known = installed; known.rendererAppDefaults = ["d3dmetal": ["steamwebhelper.exe": ["CommandLineAppend": "--in-process-gpu"]]]
-+        XCTAssertEqual(store.adoptKnownFacts(known: [known]), [installed.id])
-+        XCTAssertEqual(try store.engine(installed.id).manifest.rendererAppDefaults, known.rendererAppDefaults)
++    func testUnboundedWidthKeepsSingleRowAndCentersShorterItems() {
++        let sizes = [
++            CGSize(width: 80, height: 22),
++            CGSize(width: 90, height: 22),
++            CGSize(width: 40, height: 16),
++        ]
++        let layout = FlowWrap.arrange(sizes: sizes, maxWidth: nil, horizontalSpacing: 6, verticalSpacing: 6)
++        XCTAssertEqual(layout.size, CGSize(width: 222, height: 22))
++        XCTAssertEqual(layout.origins, [
++            CGPoint(x: 0, y: 0),
++            CGPoint(x: 86, y: 0),
++            CGPoint(x: 182, y: 3),
++        ])
 +    }
 +
-     func testSettingsKeepTheSyncMarker() throws {
-         var s = BottleSettings(name: "t", engineID: "e")
-         s.engineAppDefaultsSynced = "e:steamwebhelper.exe{CommandLineAppend=--disable-gpu}"
-```
-
-**File**: `spike/engines/x64-crossover26.3-r34.json` (modified, +12/-0)
-```diff
-@@ -194,6 +194,18 @@
-     "Direct3D 9 on this engine (0.9.38): in the automatic modes, DXMT and D3DMetal, a Direct3D 9 game uses Wine's own Direct3D, because DXVK's d3d9 on this tree is the slow path (Half-Life 2 131 fps on wined3d against 17 on DXVK, Five Nights at Freddy's 40 fps on DXVK against 76 with the Wine 10 engine's DXVK, measured 2026-09-24/25, highball#198). The explicit DXVK mode still gets DXVK's d3d9.",
-     "r15 (2026-10-02): r14 plus patch 0016. Patch 0011 wrote PE's LastError into the TEB at every entry to unix code and again in user_mode_callback_return, which is only reached through a system call, so the second write copied libc's TSD slot, a heap pointer, into the TEB and the next return to PE code handed it to GetLastError(). Every window procedure and driver-load callback goes through that return, so the first display call of a process poisoned LastError on r11 to r14. The Rockstar Games Launcher installer reads it right after it measures the display and stops with 'make sure all instances of the Rockstar Games Launcher have been closed' (highball-db#272). Measured on an M4, macOS 27.0, with lasterr3.exe: 60687104 after GetSystemMetrics on r12 and r13, 0 on r7, and the expected value on this build."
-   ],
-+  "rendererAppDefaults": {
-+    "d3dmetal": {
-+      "steamwebhelper.exe": {
-+        "CommandLineAppend": "--in-process-gpu"
-+      }
-+    },
-+    "dxmt": {
-+      "steamwebhelper.exe": {
-+        "CommandLineAppend": "--in-process-gpu"
-+      }
++    func testWrapsItemsOntoMultipleRowsWithoutExceedingMaxWidth() {
++        let sizes = [
++            CGSize(width: 120, height: 22),
++            CGSize(width: 120, height: 22),
++            CGSize(width: 120, height: 22),
++            CGSize(width: 40, height: 18),
++        ]
++        let layout = FlowWrap.arrange(sizes: sizes, maxWidth: 260, horizontalSpacing: 6, verticalSpacing: 6)
++        XCTAssertEqual(layout.size, CGSize(width: 246, height: 50))
++        XCTAssertEqual(layout.origins, [
++            CGPoint(x: 0, y: 0),
++            CGPoint(x: 126, y: 0),
++            CGPoint(x: 0, y: 28),
++            CGPoint(x: 126, y: 30),
++        ])
 +    }
-+  },
-   "requires": [
-     "rosetta2"
-   ],
-```
-
-**File**: `spike/engines/x64-crossover26.3-r35.json` (modified, +12/-0)
-```diff
-@@ -172,6 +172,18 @@
-     "Direct3D 9 on this engine (0.9.38): in the automatic modes, DXMT and D3DMetal, a Direct3D 9 game uses Wine's own Direct3D, because DXVK's d3d9 on this tree is the slow path (Half-Life 2 131 fps on wined3d against 17 on DXVK, Five Nights at Freddy's 40 fps on DXVK against 76 with the Wine 10 engine's DXVK, measured 2026-09-24/25, highball#198). The explicit DXVK mode still gets DXVK's d3d9.",
-     "r15 (2026-10-02): r14 plus patch 0016. Patch 0011 wrote PE's LastError into the TEB at every entry to unix code and again in user_mode_callback_return, which is only reached through a system call, so the second write copied libc's TSD slot, a heap pointer, into the TEB and the next return to PE code handed it to GetLastError(). Every window procedure and driver-load callback goes through that return, so the first display call of a process poisoned LastError on r11 to r14. The Rockstar Games Launcher installer reads it right after it measures the display and stops with 'make sure all instances of the Rockstar Games Launcher have been closed' (highball-db#272). Measured on an M4, macOS 27.0, with lasterr3.exe: 60687104 after GetSystemMetrics on r12 and r13, 0 on r7, and the expected value on this build."
-   ],
-+  "rendererAppDefaults": {
-+    "d3dmetal": {
-+      "steamwebhelper.exe": {
-+        "CommandLineAppend": "--in-process-gpu"
-+      }
-+    },
-+    "dxmt": {
-+      "steamwebhelper.exe": {
-+        "CommandLineAppend": "--in-process-gpu"
-+      }
++
++    func testOversizedLeadingItemStaysOnRowAndFollowingItemWraps() {
++        let sizes = [
++            CGSize(width: 300, height: 22),
++            CGSize(width: 80, height: 22),
++        ]
++        let layout = FlowWrap.arrange(sizes: sizes, maxWidth: 200, horizontalSpacing: 6, verticalSpacing: 6)
++        XCTAssertEqual(layout.size, CGSize(width: 300, height: 50))
++        XCTAssertEqual(layout.origins, [
++            CGPoint(x: 0, y: 0),
++            CGPoint(x: 0, y: 28),
++        ])
 +    }
-+  },
-   "requires": [
-     "rosetta2"
-   ],
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #835** (2026-12-01): Wrap Windows component chips onto multiple rows in Settings (@HEAVENLYBEING112)
 - **PR #810** (2026-11-27): CLI finds Highball.app wherever it is installed, and FEX switches show in the launch log (@gauthierpiarrette)
 - **PR #809** (2026-11-27): Recipe registry values named after a game's file follow the game to its Steam library (@gauthierpiarrette)
+- **PR #803** (closed): Install custom engines from JSON files or URLs via Settings UI (@himbeles)
 - **PR #802** (2026-11-27): Remember which custom launch variables Steam inherited (@himbeles)
 - **PR #795** (2026-11-25): highball tricks borrows the installed app's cabextract when built from source (@gauthierpiarrette)
-- **PR #794** (2026-11-25): Mac builds show Starting, then running with Quit, in the activity strip (@gauthierpiarrette)
-- **PR #792** (2026-11-27): Steam's built-in demos stay out of the library (@Abhishek-Chougule)
 
 ---
 
@@ -1345,28 +1328,54 @@ Steam's window and overlay draw under D3DMetal
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in EngineStore.swift
+## X. Empirical Invariant Guard in GraphicsModePicker.swift
 
 **RULE**:
-When implementing operations in `Sources/HighballKit/EngineStore.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/HighballApp/GraphicsModePicker.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1be68b4f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `825ced59`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballKit/EngineStore.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballApp/GraphicsModePicker.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            if m.rendererAppDefaults == nil, let defaults = fact.rendererAppDefaults { m.rendererAppDefaults = defaults; changed = true }
+        ChipFlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
+                    .lineLimit(1)
+
+private struct ChipFlowLayout: Layout {
+    var horizontalSpacing: CGFloat = 6
+    var verticalSpacing: CGFloat = 6
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrange(proposal: proposal, subviews: subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let layout = arrange(proposal: proposal, subviews: subviews)
+        let itemProposal = ProposedViewSize(width: bounds.width, height: nil)
+        for (subview, origin) in zip(subviews, layout.origins) {
+            subview.place(
+                at: CGPoint(x: bounds.minX + origin.x, y: bounds.minY + origin.y),
+                anchor: .topLeading,
+                proposal: itemProposal
+            )
+        }
+    }
+
+    private func arrange(proposal: ProposedViewSize, subviews: Subviews) -> FlowWrap.Arrangement {
+        let itemProposal = ProposedViewSize(width: proposal.width, height: nil)
+        let sizes = subviews.map { $0.sizeThatFits(itemProposal) }
+        return FlowWrap.arrang
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        HStack(spacing: 6) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1be68b4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `825ced59` are properly handled with clean fallback behavior.

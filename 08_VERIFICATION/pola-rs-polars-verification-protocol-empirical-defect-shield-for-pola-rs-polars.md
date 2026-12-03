@@ -4,22 +4,22 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "07a9896f",
+  "source_version": "ce55dc88",
   "license": "MIT",
-  "timestamp": "2026-12-02T09:53:28.699Z",
+  "timestamp": "2026-12-03T12:43:51.947Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `07a9896f`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T09:53:28.699Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `ce55dc88`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T12:43:51.947Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pola-rs/polars` (Commit: `07a9896f`)
+- **Target Repository**: `pola-rs/polars` (Commit: `ce55dc88`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:53:26.441Z  
+> **Harvest Timestamp**: 2026-12-03T12:43:09.224Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40643 stars
+- **Stars / Engagement**: 40684 stars
 
 ---
 
@@ -1708,11 +1708,11 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31242** (2026-12-01): **`LazyGroupBy.having` mutates self**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  df = pl.DataFrame({"k": ['a','a','a','b','b','c'], "v": list(range(6))})  lgb = df.lazy().group_by("k", maintain_order=True)  print(lgb.head(2).collect()) # <- produces first 2 items per group  print(lgb.having(pl.len() > 2).agg(pl.len()).collect())  print(lgb.head(2).collect()) # <- produces only 2 items  ```  Output: ``` shape: (5, 2) ┌─────┬─────┐ │ k   ┆ v   │ │ --- ┆ --- │ │ str ┆ i64 │ ╞═════╪═════╡ │ a   ┆ 0   │ │ a   ┆ 1   │ │ b   ┆ 3   │ │ b   ┆ 4   │ │ c   ┆ 5   │ └─────┴─────┘ shape: (1, 2) ┌─────┬─────┐ │ k   ┆ len │ │ --- ┆ --- │ │ str ┆ u32 │ ╞═════╪═════╡ │ a   ┆ 3   │ └─────┴─────┘ shape: (2, 2) ┌─────┬─────┐ │ k   ┆ v   │ │ --- ┆ --- │ │ str ┆ i64 │ ╞═════╪═════╡ │ a   ┆ 0   │ │ a   ┆ 1   │ └─────┴─────┘ ```  I expected the last dataframe to be the same as the first.  ### Log output  ```shell (omitted, but I can provide if needed) ```  ### Issue description  I noticed that calling `.having` on a `LazyGroupBy` mutates it, so that subsequent calls return modified results.  ### Expected behavior  In the example above, I expected the first and last result to be identical. But the intervening `.having` modifies `lgb`, so the final result is different.  ### Installed versions  <details>  ``` --------Version info--------- Po
+- **Issue #31300** (2026-12-02): **The supertype of UInt64 and a negative dynamic integer literal is Int64**
+  *Symptoms*: The supertype of a `UInt64` column and a negative dynamic integer literal is `Int64`, so values above `Int64::MAX` become null or raise:  ```python lf = pl.LazyFrame({"x": pl.Series([2**64 - 1], dtype=pl.UInt64)}) lf.select(pl.col("x") + pl.lit(-1)).collect()                       # Int64 [None] lf.select(pl.coalesce("x", pl.lit(-1))).collect()                   # InvalidOperationError ```  Expected: `Int128`, as for a `UInt64` column and an `Int64` column (#28257): `18446744073709551614`. 
 
-- **Issue #31221** (2026-12-01): **Explaining `.cache()` on self-join panics**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  lf = pl.LazyFrame({   "key": [1],   "value": [1], })  lf = lf.join(lf, on="key").cache()  print(lf.explain()) ```   ### Log output  ```shell thread '<unnamed>' (8287755) panicked at crates/polars-plan/src/plans/optimizer/cse/cache_states.rs:571:35: called `Option::unwrap()` on a `None` value stack backtrace:    0: __rustc::rust_begin_unwind    1: core::panicking::panic_fmt    2: core::panicking::panic    3: core::option::unwrap_failed    4: polars_plan::plans::optimizer::cse::cache_states::narrowed_shared_subplan    5: polars_plan::plans::optimizer::cse::cache_states::set_cache_states    6: polars_plan::plans::optimizer::optimize::{closure#0}    7: polars_plan::plans::optimizer::optimize    8: <polars_lazy::frame::LazyFrame>::optimize_with_scratch    9: <polars_lazy::frame::LazyFrame>::to_alp_optimized   10: <polars_lazy::frame::LazyFrame>::describe_optimized_plan   11: <polars_python::lazyframe::PyLazyFrame>::__pymethod_describe_optimized_plan__   12: pyo3::impl_::trampoline::trampoline::<pyo3::impl_::trampoline::noargs::inner::{closure#0}, *mut pyo3_ffi::object::PyObject>   13: pyo3::impl_::trampoline::noargs::<polars_python::lazyframe::general::_::__INVENTORY::Def>   14: __TAIL_CALL_CALL   15: __PyEval_Vector   16: _PyEval_EvalCode
+- **Issue #31299** (2026-12-02): **strict=True is ignored for nested values when building a DataFrame from rows**
+  *Symptoms*: `from_dicts`, `from_records` and row-oriented `DataFrame` construction ignore `strict=True` for nested values, so a value that doesn't fit becomes null:  ```python pl.from_dicts([{"a": ["x", "y"]}], schema={"a": pl.Array(pl.Int64, 2)}, strict=True) # [{'a': [None, None]}] ```  Expected: raises, as `pl.Series([["x", "y"]], dtype=pl.Array(pl.Int64, 2), strict=True)` does. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1729,416 +1729,162 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `385ae047` (2026-12-01)
-**Commit Message**: fix: Don't panic on a cache at the root of a plan with shared subplans (#31224)
+### Incident Patch 1: `ba4141d5` (2026-12-02)
+**Commit Message**: fix: Parquet `is_in` with a null needle panics on pages without validity (#31280)
 
-**File**: `crates/polars-plan/src/plans/optimizer/cse/cache_states.rs` (modified, +50/-52)
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs` (modified, +2/-0)
 ```diff
-@@ -233,64 +233,62 @@ pub(crate) fn set_cache_states(
-         lp.copy_inputs(scratch);
+@@ -102,6 +102,8 @@ impl BinViewDecoder {
  
-         if let IR::Cache { input, id, .. } = lp {
--            if frame.parent[0].is_some() {
--                // Projection pushdown has already run and blocked on cache nodes
--                // the pushed down columns are projected just above this cache
--                // if there were no pushed down column, we just take the current
--                // nodes schema
--                // we never want to naively take parents, as a join or aggregate for instance
--                // change the schema
--
--                let v = cache_schema_and_children.get_mut(id).unwrap();
--                v.children.push(*input);
--                v.parents.push(frame.parent);
--                v.cache_nodes.push(frame.current);
--
--                let mut found_required_columns = false;
--
--                for parent_node in frame.parent.into_iter().flatten() {
--                    let keep_going = get_upper_projections(
--                        parent_node,
--                        lp_arena,
--                        expr_arena,
--                        &mut names_scratch,
--                        &mut found_required_columns,
--                    );
--                    if !names_scratch.is_empty() {
--                        v.names_union.extend(names_scratch.drain(..));
--                    }
--                    // We stop early as we want to find the first projection node above the cache.
--                    if !keep_going {
--                        break;
--                    }
-+            // Projection pushdown has already run and blocked on cache nodes
-+            // the pushed down columns are projected just above this cache
-+            // if there were no pushed down column, we just take the current
-+            // nodes schema
-+            // we never want to naively take parents, as a join or aggregate for instance
-+            // change the schema
-+
-+            let v = cache_schema_and_children.get_mut(id).unwrap();
-+            v.children.push(*input);
-+            v.parents.push(frame.parent);
-+            v.cache_nodes.push(frame.current);
-+
-+            let mut found_required_columns = false;
-+
-+            for parent_node in frame.parent.into_iter().flatten() {
-+                let keep_going = get_upper_projections(
-+                    parent_node,
-+                    lp_arena,
-+                    expr_arena,
-+                    &mut names_scratch,
-+                    &mut found_required_columns,
-+                );
-+                if !names_scratch.is_empty() {
-+                    v.names_union.extend(names_scratch.drain(..));
-+                }
-+                // We stop early as we want to find the first projection node above the cache.
-+                if !keep_going {
-+                    break;
-                 }
-+            }
- 
--                for parent_node in frame.parent.into_iter().flatten() {
--                    let keep_going = get_upper_predicates(
--                        parent_node,
--                        lp_arena,
--                        expr_arena,
--                        &mut predicates_scratch,
--                    );
--                    if !predicates_scratch.is_empty() {
--                        for pred in predicates_scratch.drain(..) {
--                            let count = v.predicate_union.entry(pred).or_insert(0);
--                            *count += 1;
--                        }
--                    }
--                    // We stop early as we want to find the first predicate node above the cache.
--                    if !keep_going {
--                        break;
-+            for parent_node in frame.parent.into_iter().flatten() {
-+                let keep_going = get_upper_predicates(
-+                    parent_node,
-+                    lp_arena,
-+                    expr_arena,
-+                    &mut predicates_scratch,
-+                );
-+                if !predicates_scratch.is_empty() {
-+                    for pred in predicates_scratch.drain(..) {
-+                        let count = v.predicate_union.entry(pred).or_insert(0);
-+                        *count += 1;
-                     }
-                 }
--
--                // There was no explicit projection and we must take
--                // all columns
--                if !found_required_columns {
--                    let schema = lp.schema(lp_arena);
--                    v.names_union.extend(schema.iter_names_cloned());
-+                // We stop early as we want to find the first predicate node above the cache.
-+                if !keep_going {
-+                    break;
-                 }
+     fn initialize_predicate_equals_one_of(&mut self, needles: &[ParquetScalar]) -> &EqualsOneOf {
+         self.equals_one_of.get_or_insert_with(|| {
++            // Only called for pages without validity, where a null needle never matches.
++            let needles: Vec<&ParquetScalar> = needles.iter().filter(|n| !n.is_null()).collect();
+             if needles.is_empty() {
+                 return Box::new(EqualsOneOf::Empty);
              }
-+
-+            // There was no explicit projection and we must take
-+            // all columns
-+            if !found_required_columns {
-+                let schema = lp.schema(lp_arena);
-+                v.names_union.extend(schema.iter_names_cloned());
-+            }
-             frame.
 ```
 
-**File**: `py-polars/tests/unit/lazyframe/test_cse.py` (modified, +19/-0)
+**File**: `crates/polars-parquet/src/arrow/read/deserialize/primitive/integer.rs` (modified, +11/-7)
 ```diff
-@@ -1949,6 +1949,25 @@ def test_cspe_nested_user_caches_28945() -> None:
-     )
- 
- 
-+@pytest.mark.parametrize("with_columns", [False, True])
-+def test_cspe_cache_at_root_31221(with_columns: bool) -> None:
-+    lf = pl.LazyFrame({"key": [1, 2], "value": [3, 4]})
-+    if with_columns:
-+        lf = lf.with_columns(value=pl.col("value") + 1)
-+    q = lf.join(lf, on="key").cache()
-+
-+    assert "CACHE[id:" in q.explain()
-+    offset = int(with_columns)
-+    expected = pl.DataFrame(
-+        {
-+            "key": [1, 2],
-+            "value": [3 + offset, 4 + offset],
-+            "value_right": [3 + offset, 4 + offset],
-+        }
-+    )
-+    assert_frame_equal(q.collect(), expected, check_row_order=False)
-+
-+
- def test_cse_single_scalar_does_not_broadcast_28407() -> None:
-     e = pl.lit(5).abs()
-     q = pl.LazyFrame({"a": [1, 2, 3]}).select((e + e).alias("o"))
+@@ -1,4 +1,3 @@
+-use bytemuck::Zeroable;
+ use polars_arrow::array::PrimitiveArray;
+ use polars_arrow::bitmap::{Bitmap, BitmapBuilder};
+ use polars_arrow::datatypes::ArrowDataType;
+@@ -274,14 +273,19 @@ where
+                 );
+             },
+             (StateTranslation::Plain(values), S::EqualOneOf(needles))
+-                if (1..=8).contains(&needles.len()) =>
++                if needles.iter().filter(|n| !n.is_null()).count() <= 8 =>
+             {
+                 let values = ArrayChunks::new(values).unwrap();
+-                let mut needles_array = [<T::AlignedBytes>::zeroed(); 8];
+-                for i in 0..8 {
+-                    needles_array[i] = needles[i.min(needles.len() - 1)]
+-                        .to_aligned_bytes::<T::AlignedBytes>()
+-                        .unwrap();
++                // This page has no validity, so a null needle can never match.
++                let mut needles = needles.iter().filter(|n| !n.is_null());
++                let Some(first) = needles.next() else {
++                    pred_true_mask.extend_constant(values.len(), false);
++                    return Ok(true);
++                };
++                let first = first.to_aligned_bytes::<T::AlignedBytes>().unwrap();
++                let mut needles_array = [first; 8];
++                for (slot, needle) in needles_array[1..].iter_mut().zip(needles) {
++                    *slot = needle.to_aligned_bytes::<T::AlignedBytes>().unwrap();
+                 }
+                 super::plain::predicate::decode_is_in(values, &needles_array, pred_true_mask);
+             },
 ```
 
----
-
-### Incident Patch 2: `9f5b16e7` (2026-12-01)
-**Commit Message**: fix: Refuse SQL CREATE TABLE AS with a query that changes a table (#31259)
-
-**File**: `crates/polars-sql/src/context.rs` (modified, +16/-7)
+**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +33/-0)
 ```diff
-@@ -780,6 +780,9 @@ impl SQLContext {
-         polars_ensure!(query.is_none() || columns.is_empty(), SQLInterface: "`CREATE TABLE ... AS SELECT` does not take column definitions");
-         polars_ensure!(query.is_some() || !columns.is_empty(), SQLInterface: "CREATE TABLE expected a query, column definitions, or LIKE clause");
-         let (schema, required) = create_table_columns(columns)?;
-+        if let Some(query) = query {
-+            ensure_query_reads_only(query, "CREATE TABLE")?;
-+        }
-         let query = query.as_deref().map(catalog_query_sql).transpose()?;
-         let location = hive_formats.as_ref().and_then(|f| f.location.as_deref());
-         let (location, properties) = create_table_options(table_options, location)?;
-@@ -11199,13 +11202,7 @@ fn insert_source(insert: &Insert, outer: Option<&Query>) -> PolarsResult<Option<
-         !matches!(source.body.as_ref(), SetExpr::Table(_)),
-         SQLInterface: "`{} ... TABLE <name>` is not supported; write `SELECT * FROM <name>`", statement
-     );
--    polars_ensure!(
--        !matches!(
--            source.body.as_ref(),
--            SetExpr::Insert(_) | SetExpr::Update(_) | SetExpr::Delete(_) | SetExpr::Merge(_)
--        ),
--        SQLInterface: "the query of {} must not change a table", statement
--    );
-+    ensure_query_reads_only(source, statement)?;
-     let mut source = (**source).clone();
-     if let Some(outer) = outer {
-         polars_ensure!(
-@@ -11438,6 +11435,18 @@ fn parse_single_statement(query: &str) -> PolarsResult<Statement> {
-     Ok(ast.into_iter().next().unwrap())
- }
- 
-+/// An error if the query of `statement` changes a table (`INSERT INTO t1 DELETE FROM t2`).
-+fn ensure_query_reads_only(query: &Query, statement: &str) -> PolarsResult<()> {
-+    polars_ensure!(
-+        !matches!(
-+            query.body.as_ref(),
-+            SetExpr::Insert(_) | SetExpr::Update(_) | SetExpr::Delete(_) | SetExpr::Merge(_)
-+        ),
-+        SQLInterface: "the query of {} must not change a table", statement
-+    );
-+    Ok(())
-+}
+@@ -7367,3 +7367,36 @@ def test_dict_strings_selected_nulls_do_not_keep_dictionary(tmp_path: Path) -> N
+     assert_frame_equal(out, df.filter(pl.col("a") == 51))
+     arr = out["s"].to_arrow(compat_level=pl.CompatLevel.newest())
+     assert sum(b.size for b in arr.buffers()[2:] if b is not None) < 1000
 +
- /// `query` as the SQL that a catalog write runs. A positional join would print as a CROSS JOIN.
- fn catalog_query_sql(query: &Query) -> PolarsResult<String> {
-     polars_ensure!(
-```
-
-**File**: `py-polars/tests/unit/sql/test_catalogs.py` (modified, +5/-0)
-```diff
-@@ -639,6 +639,10 @@ def test_create_catalog_table_options(lake: CountingCatalog, tmp_path: Path) ->
-             "CREATE TABLE t (x INT) WITH ('location' = 'relative/path')",
-             "location must be an absolute path or a URI",
-         ),
-+        (
-+            "CREATE TABLE IF NOT EXISTS t AS DELETE FROM lineitem WHERE k = 1",
-+            "the query of CREATE TABLE must not change a table",
-+        ),
-     ],
- )
- def test_create_catalog_table_errors(
-@@ -649,6 +653,7 @@ def test_create_catalog_table_errors(
-         ctx.execute(statement)
-     assert not lake.table_exists(("tpch", "t"))
-     assert ctx.tables() == []
-+    assert table_rows(lake, "tpch", "lineitem") == [(1, "a"), (2, "b")]
- 
- 
- @pytest.mark.write_disk
-```
-
----
-
-### Incident Patch 3: `0a20ba89` (2026-12-02)
-**Commit Message**: fix: Don't fail scans when the skip-batch predicate errors on statistics (#30236)
-
-Co-authored-by: Simon Lin <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-mem-engine/src/scan_predicate/mod.rs` (modified, +46/-21)
-```diff
-@@ -5,10 +5,10 @@ use core::fmt;
- use std::sync::Arc;
- 
- pub use functions::{create_scan_predicate, initialize_scan_predicate};
--use polars_arrow::bitmap::Bitmap;
-+use polars_arrow::bitmap::{Bitmap, BitmapBuilder};
- use polars_buffer::Buffer;
- use polars_core::frame::DataFrame;
--use polars_core::prelude::{PlHashSet, PlIndexMap, PlIndexSet};
-+use polars_core::prelude::{Column, PlHashSet, PlIndexMap, PlIndexSet};
- use polars_core::schema::SchemaRef;
- use polars_error::PolarsResult;
- use polars_expr::prelude::{PhysicalExpr, phys_expr_to_io_expr};
-@@ -17,6 +17,7 @@ use polars_io::predicates::{
-     ScanIOPredicate, SkipBatchPredicate, SpecializedColumnPredicate, StagedScanIOPredicate,
- };
- use polars_plan::plans::expr_ir::ExprIR;
-+use polars_utils::calc_morsel_split::PartSizesIter;
- use polars_utils::pl_str::PlSmallStr;
- 
- /// [`ScanPredicate::predicate`] split per column, see [`StagedScanIOPredicate`].
-@@ -161,28 +162,52 @@ impl SkipBatchPredicate for SkipBatchPredicateHelper {
-     }
- 
-     fn evaluate_with_stat_df(&self, df: &DataFrame) -> PolarsResult<Bitmap> {
--        if df.height() == 0 {
-+        let height = df.height();
-+        if height == 0 {
-             return Ok(Bitmap::new());
-         }
--        let array = self
--            .skip_batch_predicate
--            .evaluate(df, &Default::default())?;
--        let array = array.bool()?.rechunk();
--        let array = array.downcast_as_array();
--
--        let array = if let Some(validity) = array.validity() {
--            array.values() & validity
--        } else {
--            array.values().clone()
--        };
--
--        // @NOTE: Certain predicates like `1 == 1` will only output 1 value. We need to broadcast
--        // the result back to the dataframe length.
--        if array.len() == 1 && df.height() != 0 {
--            return Ok(Bitmap::new_with_value(array.get_bit(0), df.height()));
 +
-+        let evaluate = |df: &DataFrame| self.skip_batch_predicate.evaluate(df, &Default::default());
-+        match evaluate(df) {
-+            Ok(column) => return skip_batch_mask(column, height),
-+            Err(_) if height == 1 => return Ok(Bitmap::new_zeroed(1)),
-+            Err(_) => {},
-+        }
-+
-+        // A predicate may fail on statistics bounds, e.g. truncated strings. Read batches
-+        // from failed slices and bound retry work even for long file lists.
-+        const MAX_RETRY_SLICES: usize = 1_280;
-+        let slice_heights =
-+            PartSizesIter::new_from_total_size(height as u64, height.min(MAX_RETRY_SLICES));
-+        let mut mask = BitmapBuilder::with_capacity(height);
-+        let mut offset = 0;
-+        for len in slice_heights {
-+            let len = len as usize;
-+            match evaluate(&df.slice((offset, len))) {
-+                Ok(column) => mask.extend_from_bitmap(&skip_batch_mask(column, len)?),
-+                Err(_) => mask.extend_constant(len, false),
-+            }
-+            offset += len;
-         }
-+        Ok(mask.freeze())
-+    }
-+}
-+
-+fn skip_batch_mask(column: Column, height: usize) -> PolarsResult<Bitmap> {
-+    let array = column.bool()?.rechunk();
-+    let array = array.downcast_as_array();
- 
--        assert_eq!(array.len(), df.height());
--        Ok(array)
-+    let mask = if let Some(validity) = array.validity() {
-+        array.values() & validity
-+    } else {
-+        array.values().clone()
-+    };
-+
-+    // Predicates like `1 == 1` return one value. Broadcast it to the statistics frame height.
-+    if mask.len() == 1 {
-+        return Ok(Bitmap::new_with_value(mask.get_bit(0), height));
-     }
-+
-+    assert_eq!(mask.len(), height);
-+    Ok(mask)
- }
-```
-
-**File**: `py-polars/tests/unit/io/test_lazy_parquet.py` (modified, +62/-0)
-```diff
-@@ -2174,6 +2174,68 @@ def physical_plan(q: pl.LazyFrame) -> str:
-     assert_frame_equal(q_join.collect(engine="streaming"), expected_join)
- 
- 
-+@pytest.mark.write_disk
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+def test_scan_parquet_predicate_on_truncated_statistics_29447(
-+    tmp_path: Path, engine: EngineType
++@pytest.mark.parametrize("version", ["1.0", "2.0"])
++@pytest.mark.parametrize("required", [False, True])
++@pytest.mark.parametrize("dtype", [pa.int64(), pa.string()])
++def test_is_in_null_needle_page_without_validity(
++    tmp_path: Path, version: str, required: bool, dtype: pa.DataType
 +) -> None:
-+    # String statistics are truncated, so `min` is not a value of the row group.
++    # A nullable column whose pages hold no nulls has no validity bitmap, where the
++    # null needle must be ignored rather than unwrapped.
++    values = [1, 2, 3, 4, 5] if dtype == pa.int64() else ["a", "b", "c", "d", "e"]
++    needles: list[int | str | None] = [1, None] if dtype == pa.int64() else ["a", None]
 +    path = tmp_path / "t.parquet"
-+    df = pl.DataFrame({"s": ["5", "5", "x" * 70 + "1", "x" * 70 + "2"]})
-+    df.write_parquet(path, row_group_size=2)
-+    expr = pl.col("s").str.slice(-1).cast(pl.Int64) == 1
++    pq.write_table(
++        pa.table(
++            {"v": values},
++            schema=pa.schema([pa.field("v", dtype, nullable=not required)]),
++        ),
++        path,
++        data_page_version=version,
++        use_dictionary=False,
++    )
++    pred = pl.col("v").is_in(needles, nulls_equal=True)
++    expected = pl.read_parquet(path).filter(pred)
++    assert expected.height == 1
 +    assert_frame_equal(
-+        pl.scan_parquet(path).filter(expr).collect(engine=engine), df[2:3]
++        pl.scan_parquet(path).filter(pred).collect(engine="streaming"), expected
 +    )
-+
-+
-+def test_scan_parquet_reports_predicate_error_on_data() -> None:
-+    source = io.BytesIO()
-+    pl.DataFrame({"s": ["x" * 70 + "1", "x" * 70 + "z"]}).write_parquet(source)
-+    expr = pl.col("s").str.slice(-1).cast(pl.Int64) == 1
-+
-+    # The truncated statistics end in "x", whereas the invalid value ends in "z".
-+    with pytest.raises(ComputeError, match=r'\["z"\]'):
-+        pl.scan_parquet(source.getvalue()).filter(expr).collect(engine="streaming")
-+
-+
-+def test_scan_parquet_retries_file_statistics_in_bounded_slices(
-+    plmonkeypatch: PlMonkeyPatch, capfd: pytest.CaptureFixture[str]
-+) -> None:
-+    def parquet_bytes(value: str) -> bytes:
-+        f = io.BytesIO()
-+        pl.DataFrame({"s": [value]}).write_parquet(f)
-+        return f.getvalue()
-+
-+    # One file over the retry cap gives a pair followed by singletons. The
-+    # failed pair keeps both files, and a failed singleton keeps only itself.
-+    n = 1_281
-+    matching_value = "x" * 70 + "1"
-+    sources = [b"unreadable"] * n
-+    sources[0] = sources[5] = parquet_bytes(matching_value)
-+    sources[1] = parquet_bytes("5")
-+    sources[-1] = parquet_bytes("z1")
-+    lower = ["5"] * n
-+    upper = lower.copy()
-+    lower[0] = lower[5] = "x" * 64
-+    upper[0] = upper[5] = "y"
-+    lower[-1] = upper[-1] = "z1"
-+    stats = pl.DataFrame(
-+        {"len": [1] * n, "s_min": lower, "s_max": upper, "s_nc": [0] * n},
-+        schema_overrides={"len": pl.get_index_type(), "s_nc": pl.get_index_type()},
++    # Only null needles.
++    only_null = pl.col("v").is_in([None], nulls_equal=True)
++    assert (
++        pl.scan_parquet(path).filter(only_null).collect(engine="streaming").height == 0
 +    )
+```
+
+---
+
+### Incident Patch 2: `ce55dc88` (2026-12-03)
+**Commit Message**: chore(python): Minor typing fix for `mypy` error coming from the latest `pandas-stubs` (#31327)
+
+
+
+---
+
+### Incident Patch 3: `12b99352` (2026-12-03)
+**Commit Message**: fix: Fix evaluation of `str.json_decode` in `scan_parquet` filters on columns with nulls (#31266)
+
+**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +4/-0)
+```diff
+@@ -368,6 +368,10 @@ impl AExpr {
+                     },
+                     #[cfg(feature = "string_to_integer")]
+                     IRStringFunction::ToInteger { strict: true, .. } => true,
++                    #[cfg(feature = "extract_jsonpath")]
++                    IRStringFunction::JsonDecode(_) => {
++                        !matches!(arena.get(input[0].node()), AExpr::Literal(_))
++                    },
+                     _ => false,
+                 },
+                 _ => false,
+```
+
+**File**: `py-polars/tests/unit/functions/test_when_then.py` (modified, +8/-0)
+```diff
+@@ -1169,3 +1169,11 @@ def test_when_then_guards_fallible_arm_on_dense_condition(engine: EngineType) ->
+     q = lf.select(pl.when("m").then(pl.col("s").cast(pl.Int64)))
+     expected = pl.DataFrame({"s": [1, None] * 4})
+     assert_frame_equal(q.collect(engine=engine), expected)
 +
-+    plmonkeypatch.setenv("POLARS_VERBOSE", "1")
-+    expr = pl.col("s").str.slice(-1).cast(pl.Int64) == 1
-+    out = (
-+        pl.scan_parquet(sources, schema={"s": pl.String}, _table_statistics=stats)
-+        .filter(expr)
-+        .collect(engine="streaming")
-+    )
-+    assert_frame_equal(out, pl.DataFrame({"s": [matching_value, matching_value, "z1"]}))
-+    assert f"allows skipping {n - 4} / {n} files" in capfd.readouterr().err
 +
-+
- @pytest.mark.parametrize("engine", ["in-memory", "streaming"])
- def test_scan_parquet_is_in_imploded_series_skips_row_groups_30922(
-     tmp_path: Path,
++@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
++def test_when_then_guards_json_decode_arm_31239(engine: EngineType) -> None:
++    lf = pl.LazyFrame({"m": [True, False] * 4, "s": ["1", "bad"] * 4})
++    q = lf.select(pl.when("m").then(pl.col("s").str.json_decode(pl.Int64)))
++    expected = pl.DataFrame({"s": [1, None] * 4})
++    assert_frame_equal(q.collect(engine=engine), expected)
+```
+
+**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +1/-0)
+```diff
+@@ -4440,6 +4440,7 @@ def test_prefiltering_fallible_predicate_skips_null_slots_28521(
+         pl.col("d").str.to_date("%Y-%m-%d") > date(2021, 1, 1),
+         pl.col("n").str.to_integer() > 5,
+         pl.col("n").cast(pl.Int64) > 5,
++        pl.col("n").str.json_decode(pl.Int64) > 5,
+     ]:
+         f.seek(0)
+         q = pl.scan_parquet(f, parallel="prefiltered", use_statistics=False)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31285** (closed): fix: Don't assert on estimated capacity in datetime_range for calendar intervals (#31078) (@ArjunPakhan)
-- **PR #31284** (2026-12-02): chore: Stop dependabot PRs (@orlp)
-- **PR #31262** (2026-12-02): feat: Support FOR VERSION AS OF to name the Iceberg branch of a SQL write (@kdn36)
-- **PR #31259** (2026-12-01): fix: Refuse SQL CREATE TABLE AS with a query that changes a table (@kdn36)
-- **PR #31256** (2026-12-01): fix: LazyGroupBy.having should not mutate (@orlp)
-- **PR #31255** (closed): fix(python): Don't mutate the `LazyGroupBy` in `having` (@Kevin-Patyk)
+- **PR #31329** (2026-12-03): chore: Update pin-project-lite (@orlp)
+- **PR #31328** (2026-12-03): test(rust): Remove a stray debug file-write from the Parquet `round_trip` test (@alexander-beedie)
+- **PR #31327** (2026-12-03): chore(python): Minor typing fix for `mypy` error coming from the latest `pandas-stubs` (@alexander-beedie)
+- **PR #31313** (closed): fix: make scan_parquet integer/float upcast independent of file order (@ArjunPakhan)
+- **PR #31312** (2026-12-02): fix: Raise on SQL `CREATE TABLE` of an existing table, and support `CREATE OR REPLACE TABLE` (@kdn36)
+- **PR #31311** (2026-12-02): fix: End the `polars` CLI by SIGPIPE when the reader closes its output (@kdn36)
 
 ---
 
@@ -2158,82 +1904,32 @@ Co-authored-by: Simon Lin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Don't panic on a cache at the root of a plan with shared subplans
+## X. Parquet `is_in` with a null needle panics on pages without validity
 
 **RULE**:
-When implementing operations in `crates/polars-plan/src/plans/optimizer/cse/cache_states.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `385ae047`: Don't panic on a cache at the root of a plan with shared subplans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba4141d5`: Parquet `is_in` with a null needle panics on pages without validity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-plan/src/plans/optimizer/cse/cache_states.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // Projection pushdown has already run and blocked on cache nodes
-            // the pushed down columns are projected just above this cache
-            // if there were no pushed down column, we just take the current
-            // nodes schema
-            // we never want to naively take parents, as a join or aggregate for instance
-            // change the schema
-
-            let v = cache_schema_and_children.get_mut(id).unwrap();
-            v.children.push(*input);
-            v.parents.push(frame.parent);
-            v.cache_nodes.push(frame.current);
-
-            let mut found_required_columns = false;
-
-            for parent_node in frame.parent.into_iter().flatten() {
-                let keep_going = get_upper_projections(
-                    parent_node,
-                    lp_arena,
-                    expr_arena,
-                    &mut names_scratch,
-                    &mut found_required_columns,
-                );
-                if !names_scratch.is_empty() {
-                    v.names_union.extend(names_scratch.drain(..));
-                }
-                // We stop early as we want to find the first projection node above the cache.
-                
+            // Only called for pages without validity, where a null needle never matches.
+            let needles: Vec<&ParquetScalar> = needles.iter().filter(|n| !n.is_null()).collect();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if frame.parent[0].is_some() {
-                // Projection pushdown has already run and blocked on cache nodes
-                // the pushed down columns are projected just above this cache
-                // if there were no pushed down column, we just take the current
-                // nodes schema
-                // we never want to naively take parents, as a join or aggregate for instance
-                // change the schema
-
-                let v = cache_schema_and_children.get_mut(id).unwrap();
-                v.children.push(*input);
-                v.parents.push(frame.parent);
-                v.cache_nodes.push(frame.current);
-
-                let mut found_required_columns = false;
-
-                for parent_node in frame.parent.into_iter().flatten() {
-                    let keep_going = get_upper_projections(
-                        parent_node,
-                        lp_arena,
-                        expr_arena,
-                        &mut names_scratch,
-                        &mut found_required_columns,
-                    );
-                    if !names_scratch.is_empty() {
-                        v.names_union.extend(names_scratch.drain(..));
-  
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `385ae047` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba4141d5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

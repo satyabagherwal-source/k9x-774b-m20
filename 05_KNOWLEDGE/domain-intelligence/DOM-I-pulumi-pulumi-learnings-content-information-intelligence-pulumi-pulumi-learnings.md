@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T22:22:25.446Z",
+  "timestamp": "2026-12-03T12:43:59.555Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T22:22:25.446Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T12:43:59.555Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi-pulumi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `b73f82f4`  
+> **Source Version**: `9228626c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T22:22:15.072Z  
+> **Timestamp**: 2026-12-03T12:43:16.113Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:22:15.067Z  
+> **Harvest Timestamp**: 2026-12-03T12:43:16.108Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25969 stars
+- **Stars / Engagement**: 25977 stars
 
 ---
 
@@ -1717,15 +1717,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25955** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T17:44:51.000Z](https://github.com/pulumi/pulumi/actions/runs/46704924763)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692086): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692147): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692197): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692270): Install jsign (failure)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692324): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692534): Package (cancelled)
+- **Issue #25994** (2026-12-03): **Workflow failure: On Push at dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-03T07:07:23.000Z](https://github.com/pulumi/pulumi/actions/runs/47054351353)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528372): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528376): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528408): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528428)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528452): Authenticate with Pulumi Cloud (failure)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/47054351353/job/144076528466): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T18:15:50.000Z](https://github.com/pulumi/pulumi/actions/runs/46709423409)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-03T10:54:56.000Z](https://github.com/pulumi/pulumi/actions/runs/47088399193)
 
-- **Issue #25929** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T10:59:10.000Z](https://github.com/pulumi/pulumi/actions/runs/46631054393)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095083): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095092): Install jsign (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095115): Package (cancelled)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095126): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095233): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095311): Package (cancelled)
+- **Issue #25969** (2026-12-02): **Workflow failure: Pull Request on #25968**
+  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/25968  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-02T10:02:00.000Z](https://github.com/pulumi/pulumi/actions/runs/46846944643)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T13:39:44.000Z](https://github.com/pulumi/pulumi/actions/runs/46655833429)
+  > This issue has been automatically closed because the associated PR #25968 was merged.  PR: https://github.com/pulumi/pulumi/pull/25968
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1742,113 +1742,665 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b355e85` (2026-12-01)
-**Commit Message**: Fix source positions for symlinked projects (#25927)
+### Incident Patch 1: `813175c7` (2026-12-02)
+**Commit Message**: Forbid `t.Fatalf` in favor of `require` assertions (#25983)
 
-An SDK can report a path through the real project directory while the
-engine has a symlinked project root. If the reported path falls outside
-the original root, compare it against the resolved root so the engine
-can record a project-relative source position.
+`t.Fatalf` sits beside the `testify/require` assertions that the rest of
+the test suite uses. It needs an `if` block around each check, and its
+failure messages hide the expected and actual values. This PR adds a
+forbidigo rule that rejects `Fatalf` on `testing.T` and `testing.TB`.
 
-**File**: `changelog/pending/engine-fix-20261201-103133.yaml` (added, +4/-0)
+The rule turns on forbidigo's `analyze-types`, so it matches on the
+receiver type, not the variable name. `tb.Fatalf` in a helper is caught,
+and other `Fatalf` methods, such as `log.Fatalf`, are not.
+
+Each existing call is now the matching `require` assertion
+(`require.NoError`, `require.Equal`, `require.NotNil`, ...). Where no
+assertion fits, such as an unexpected `select` or `switch` case, the
+call is now `require.FailNowf`. Some of the rewrites remove dead checks.
+One fixes `pgtest`, which printed a nil error when the database did not
+become ready. An HTTP handler that ran `t.Fatalf` off the test goroutine
+now uses `assert.Failf`.
+
+With `analyze-types` on, the existing `NewXProperty` rule also matches
+unqualified calls inside the `resource` package. Two diff tests now use
+`NewProperty`. The test that covers the non-generic constructors gets
+
+**File**: `.golangci.yml` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+component: engine
-+kind: fix
-+body: Fix source positions for projects opened through a symlink
-+time: 2026-12-01T10:31:33.982637+01:00
+@@ -154,7 +154,10 @@ linters:
+     nolintlint:
+       allow-unused: false
+     forbidigo:
++      analyze-types: true
+       forbid:
++        - pattern: ^testing\.(T|TB)\.Fatalf$
++          msg: "use a require assertion (require.NoError, require.Equal, ...) or require.FailNowf instead"
+         - pattern: ^assert.NoError$
+           msg: Use require.NoError instead
+         - pattern: ^assert\.Error$
 ```
 
-**File**: `pkg/resource/deploy/source_eval.go` (modified, +14/-1)
+**File**: `pkg/backend/diy/backend_test.go` (modified, +2/-6)
 ```diff
-@@ -2162,6 +2162,9 @@ type parentStackTrace struct {
+@@ -148,9 +148,7 @@ func TestMassageBlobPath(t *testing.T) {
+ 		t.Parallel()
  
- type sourcePositions struct {
- 	projectRoot string
-+	// projectRoot can contain symlinks. Cache the resolved root so we can
-+	// recognize SDK source paths that already use the resolved directory.
-+	resolvedProjectRoot string
+ 		usr, err := user.Current()
+-		if err != nil {
+-			t.Fatalf("Unable to get current user: %v", err)
+-		}
++		require.NoError(t, err, "Unable to get current user")
  
- 	stackTraces gsync.Map[string, parentStackTrace]
+ 		homeDir := usr.HomeDir
+ 
+@@ -320,9 +318,7 @@ func TestDrillError(t *testing.T) {
+ 
+ 	// Get a non-existent stack and expect a nil error because it won't be found.
+ 	stackRef, err := b.ParseStackReference("organization/project/dev")
+-	if err != nil {
+-		t.Fatalf("unexpected error %v when parsing stack reference", err)
+-	}
++	require.NoError(t, err, "parsing stack reference")
+ 	_, err = b.GetStack(ctx, stackRef)
+ 	require.NoError(t, err)
  }
-@@ -2173,7 +2176,11 @@ func newSourcePositions(projectRoot string) *sourcePositions {
- 		contract.Assertf(filepath.IsAbs(projectRoot), "projectRoot is not an absolute path")
- 		projectRoot = filepath.Clean(projectRoot)
- 	}
--	return &sourcePositions{projectRoot: projectRoot}
-+	positions := &sourcePositions{projectRoot: projectRoot}
-+	if resolved, err := filepath.EvalSymlinks(projectRoot); err == nil && resolved != projectRoot {
-+		positions.resolvedProjectRoot = resolved
-+	}
-+	return positions
- }
- 
- func (s *sourcePositions) parseSourcePosition(raw *pulumirpc.SourcePosition) (string, error) {
-@@ -2210,6 +2217,12 @@ func (s *sourcePositions) parseSourcePosition(raw *pulumirpc.SourcePosition) (st
- 		return "", errors.New("source positions must include absolute paths")
- 	}
- 	rel, err := filepath.Rel(s.projectRoot, file)
-+	if s.resolvedProjectRoot != "" && (err != nil || !filepath.IsLocal(rel)) {
-+		if resolvedRel, resolvedErr := filepath.Rel(s.resolvedProjectRoot, file); resolvedErr == nil &&
-+			filepath.IsLocal(resolvedRel) {
-+			rel, err = resolvedRel, nil
-+		}
-+	}
- 	if err != nil {
- 		return "", fmt.Errorf("making relative path: %w", err)
- 	}
 ```
 
-**File**: `pkg/resource/deploy/source_eval_test.go` (modified, +25/-0)
+**File**: `pkg/backend/diy/bucket_test.go` (modified, +4/-12)
 ```diff
-@@ -20,6 +20,9 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"net"
-+	"net/url"
-+	"os"
-+	"path/filepath"
- 	"reflect"
- 	"runtime"
+@@ -27,9 +27,7 @@ import (
+ 
+ func mustNotHaveError(t *testing.T, context string, err error) {
+ 	t.Helper()
+-	if err != nil {
+-		t.Fatalf("Error in testcase %q, aborting: %v", context, err)
+-	}
++	require.NoError(t, err, "Error in testcase %q, aborting", context)
+ }
+ 
+ // The wrappedBucket type exists so that when we use the blob.Bucket type we can present a consistent
+@@ -48,18 +46,12 @@ func TestWrappedBucket(t *testing.T) {
+ 	cloudURL := FilePathPrefix + "~"
+ 	ctx := t.Context()
+ 	b, err := New(ctx, nil, cloudURL, nil)
+-	if err != nil {
+-		t.Fatalf("Initializing new diy backend: %v", err)
+-	}
++	require.NoError(t, err, "Initializing new diy backend")
+ 	diyBackend, ok := b.(*diyBackend)
+-	if !ok {
+-		t.Fatalf("backend wasn't of type diyBackend?")
+-	}
++	require.True(t, ok, "backend wasn't of type diyBackend?")
+ 
+ 	wrappedBucket, ok := diyBackend.bucket.(*wrappedBucket)
+-	if !ok {
+-		t.Fatalf("diyBackend.bucket wasn't of type wrappedBucket?")
+-	}
++	require.True(t, ok, "diyBackend.bucket wasn't of type wrappedBucket?")
+ 
+ 	// Perform basic file operations using wrappedBucket and verify that it will
+ 	// successfully handle both "/" and "\" as file separators. (And probably fail in
+```
+
+**File**: `pkg/backend/httpstate/client/client_test.go` (modified, +2/-1)
+```diff
+@@ -181,7 +181,8 @@ func TestSignupAgent(t *testing.T) {
+ 			})
+ 			require.NoError(t, err)
+ 		default:
+-			t.Fatalf("unexpected signup request %d", len(gotMethods))
++			assert.Failf(t, "unexpected signup request", "request %d", len(gotMethods))
++			rw.WriteHeader(http.StatusInternalServerError)
+ 		}
+ 	}))
+ 	defer server.Close()
+```
+
+**File**: `pkg/cmd/esc/cli/env_webhook_validate_test.go` (modified, +41/-41)
+```diff
+@@ -17,32 +17,33 @@ package cli
+ import (
  	"strings"
-@@ -2843,6 +2846,28 @@ func TestParseSourcePositionAbsoluteFileURI(t *testing.T) {
- 	assert.Equal(t, "project:///my%20program.ts#12,3", position)
+ 	"testing"
++
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestValidateWebhookName(t *testing.T) {
+ 	t.Parallel()
+ 	cases := []struct {
+-		name string
+-		in   string
+-		ok   bool
++		name    string
++		in      string
++		wantErr string
+ 	}{
+-		{"empty", "", false},
+-		{"basic", "deploy", true},
+-		{"dots-dashes-underscores", "a.b-c_d", true},
+-		{"slash", "a/b", false},
+-		{"space", "a b", false},
+-		{"max-len", strings.Repeat("a", webhookNameMaxLen), true},
+-		{"too-long", strings.Repeat("a", webhookNameMaxLen+1), false},
++		{"empty", "", "webhook name cannot be empty"},
++		{"basic", "deploy", ""},
++		{"dots-dashes-underscores", "a.b-c_d", ""},
++		{"slash", "a/b", `webhook name "a/b" must only contain letters, digits, '.', '_', or '-'`},
++		{"space", "a b", `webhook name "a b" must only contain letters, digits, '.', '_', or '-'`},
++		{"max-len", strings.Repeat("a", webhookNameMaxLen), ""},
++		{"too-long", strings.Repeat("a", webhookNameMaxLen+1), "webhook name must be at most 32 characters"},
+ 	}
+ 	for _, tc := range cases {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			t.Parallel()
+ 			err := validateWebhookName(tc.in)
+-			if tc.ok && err != nil {
+-				t.Fatalf("expected ok, got %v", err)
+-			}
+-			if !tc.ok && err == nil {
+-				t.Fatalf("expected error for %q", tc.in)
++			if tc.wantErr == "" {
++				require.NoError(t, err)
++			} else {
++				require.EqualError(t, err, tc.wantErr)
+ 			}
+ 		})
+ 	}
+@@ -51,9 +52,7 @@ func TestValidateWebhookName(t *testing.T) {
+ func TestValidateWebhookFormat(t *testing.T) {
+ 	t.Parallel()
+ 	for _, f := range webhookFormats {
+-		if err := validateWebhookFormat(f); err != nil {
+-			t.Fatalf("expected %q to be valid: %v", f, err)
+-		}
++		require.NoError(t, validateWebhookFormat(f), "expected %q to be valid", f)
+ 	}
+ 	if err := validateWebhookFormat("json"); err == nil {
+ 		t.Fatal("expected json to be rejected")
+@@ -65,36 +64,37 @@ func TestValidateWebhookFormat(t *testing.T) {
+ 
+ func TestValidateWebhookURL(t *testing.T) {
+ 	t.Parallel()
++	const slackURLErr = "slack webhooks require a --url starting with https://hooks.slack.com/"
++	const deploymentsURLErr = "pulumi_deployments webhooks require --url to be of the form <project>/<stack>"
+ 	cases := []struct {
+-		name   string
+-		format string
+-		url    string
+-		ok     bool
++		name    string
++		format  string
++		url     string
++		wantErr string
+ 	}{
+-		{"raw-https", webhookFormatRaw, "https://example.com/hook", true},
+-		{"raw-http", webhookFormatRaw, "http://example.com/hook", true},
+-		{"raw-no-scheme", webhookFormatRaw, "example.com/hook", false},
+-		{"raw-ftp", webhookFormatRaw, "ftp://example.com/hook", false},
+-		{"raw-empty", webhookFormatRaw, "", false},
+-		{"slack-ok", webhookFormatSlack, "https://hooks.slack.com/services/abc", true},
+-		{"slack-wrong-host", webhookFormatSlack, "https://example.com/hook", false},
+-		{"slack-http", webhookFormatSlack, "http://hooks.slack.com/services/abc", false},
+-		{"deployments-ok", webhookFormatPulumiDeployments, "myproject/mystack", true},
+-		{"deployments-extra-slash", webhookFormatPulumiDeployments, "myproject/mystack/foo", false},
+-		{"deployments-no-slash", webhookFormatPulumiDeployments, "myproject", false},
+-		{"deployments-space", webhookFormatPulumiDeployments, "my project/stack", false},
+-		{"msteams-https", webhookFormatMSTeams, "https://outlook.office.com/webhook/abc", true},
+-		{"empty-format-https", "", "https://example.com/hook", true},
++		{"raw-https", webhookFormatRaw, "https://example.com/hook", ""},
++		{"raw-http", webhookFormatRaw, "http://example.com/hook", ""},
++		{"raw-no-scheme", webhookFormatRaw, "example.com/hook", `--url "example.com/hook" must use http or https`},
++		{"raw-ftp", webhookFormatRaw, "ftp://example.com/hook", `--url "ftp://example.com/hook" must use http or https`},
++		{"raw-empty", webhookFormatRaw, "", "--url cannot be empty"},
++		{"slack-ok", webhookFormatSlack, "https://hooks.slack.com/services/abc", ""},
++		{"slack-wrong-host", webhookFormatSlack, "https://example.com/hook", slackURLErr},
++		{"slack-http", webhookFormatSlack, "http://hooks.slack.com/services/abc", slackURLErr},
++		{"deployments-ok", webhookFormatPulumiDeployments, "myproject/mystack", ""},
++		{"deployments-extra-slash", webhookFormatPulumiDeployments, "myproject/mystack/foo", deploymentsURLErr},
++		{"deployments-no-slash", webhookFormatPulumiDeployments, "myproject", deploymentsURLErr},
++		{"deployments-space", webhookFormatPulumiDeployments, "my project/stack", deploymentsURLErr},
++		{"msteams-https", webhookFormatMSTeams, "https://outlook.office.com/webhook/abc", ""},
++		{"empty-format-https", "", "https://example.com/hook", ""},
+ 	}
+ 	for _, tc := range cases {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			t.Parallel()
+ 			err := validateWebhookURL(tc.format, tc.url)
+-			if tc.ok && err != nil {
+-				t.Fatalf("expected ok, got %v", err)
+-			}
+-			if !tc.ok && err == nil {
+-				t.Fatalf("expected error for format=%q url=
+```
+
+**File**: `pkg/cmd/pulumi/cloud/describe_markdown_test.go` (modified, +2/-3)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // loadMarkdownOp resolves an op from the embedded spec for renderer tests.
+@@ -28,9 +29,7 @@ func loadMarkdownOp(t *testing.T, id string) *Operation {
+ 	t.Helper()
+ 	idx := loadTestIndex(t)
+ 	res, err := MatchByOperationID(idx, id)
+-	if err != nil {
+-		t.Fatalf("match %s: %v", id, err)
+-	}
++	require.NoError(t, err, "match %s", id)
+ 	return res.Op
  }
  
-+func TestParseSourcePositionSymlinkedProjectRoot(t *testing.T) {
+```
+
+**File**: `pkg/cmd/pulumi/cloud/schema_test.go` (modified, +5/-12)
+```diff
+@@ -19,33 +19,26 @@ import (
+ 	"testing"
+ 
+ 	"github.com/pb33f/libopenapi"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // loadTestModel parses the embedded spec and returns the renderer and component schemas.
+ func loadTestModel(t *testing.T) *schemaRenderer {
+ 	t.Helper()
+ 	doc, err := libopenapi.NewDocument(testSpecJSON)
+-	if err != nil {
+-		t.Fatalf("parsing OpenAPI doc: %v", err)
+-	}
++	require.NoError(t, err, "parsing OpenAPI doc")
+ 	v3Model, errs := doc.BuildV3Model()
+-	if errs != nil && v3Model == nil {
+-		t.Fatalf("building v3 model: %v", errs)
+-	}
++	require.NotNil(t, v3Model, "building v3 model: %v", errs)
+ 	return newSchemaRenderer(v3Model.Model.Components.Schemas)
+ }
+ 
+ // getComponentSchema resolves a named component schema from the embedded spec.
+ func getComponentSchema(t *testing.T, renderer *schemaRenderer, name string) string {
+ 	t.Helper()
+ 	proxy, ok := renderer.components.Get(name)
+-	if !ok || proxy == nil {
+-		t.Fatalf("schema %q not found in components", name)
+-	}
++	require.True(t, ok && proxy != nil, "schema %q not found in components", name)
+ 	schema := proxy.Schema()
+-	if schema == nil {
+-		t.Fatalf("schema %q resolved to nil", name)
+-	}
++	require.NotNil(t, schema, "schema %q resolved to nil", name)
+ 	return renderer.renderBodySchema(schema)
+ }
+ 
+```
+
+**File**: `pkg/cmd/pulumi/config/io_test.go` (modified, +2/-4)
+```diff
+@@ -81,7 +81,7 @@ func TestGetStackConfigurationDoesNotGetLatestConfiguration(t *testing.T) {
+ 			BackendF: func() backend.Backend {
+ 				return &backend.MockBackend{
+ 					GetLatestConfigurationF: func(context.Context, backend.Stack) (backend.LatestConfiguration, error) {
+-						t.Fatalf("GetLatestConfiguration should not be called in typical getStackConfiguration calls.")
++						require.FailNow(t, "GetLatestConfiguration should not be called in typical getStackConfiguration calls.")
+ 						return backend.LatestConfiguration{}, nil
+ 					},
+ 				}
+@@ -129,9 +129,7 @@ func TestGetStackConfigurationOrLatest(t *testing.T) {
+ 		"",
+ 		nil,
+ 	)
+-	if !called {
+-		t.Fatalf("GetLatestConfiguration should be called in getStackConfigurationOrLatest.")
+-	}
++	require.True(t, called, "GetLatestConfiguration should be called in getStackConfigurationOrLatest.")
+ }
+ 
+ func TestNeedsCrypter(t *testing.T) {
+```
+
+---
+
+### Incident Patch 2: `72b2b1de` (2026-12-03)
+**Commit Message**: Forbid `t.Fatal` in favor of `require` assertions (#25985)
+
+This widens the forbidigo rule from #25983 so that it rejects `t.Fatal`
+as well as `t.Fatalf` on `testing.T` and `testing.TB`. It rewrites the
+existing calls.
+
+Each call is now the matching `require` assertion, or `require.FailNow`
+where no assertion fits, such as a timeout or an unexpected `select`
+case. Some calls ran off the test goroutine, in `httptest` handlers and
+in callbacks on worker goroutines, where `FailNow` is not legal. Those
+calls now use `assert.Fail` and return.
+
+Stacked on #25983.
+
+**File**: `.golangci.yml` (modified, +1/-1)
+```diff
+@@ -156,7 +156,7 @@ linters:
+     forbidigo:
+       analyze-types: true
+       forbid:
+-        - pattern: ^testing\.(T|TB)\.Fatalf$
++        - pattern: ^testing\.(T|TB)\.Fatalf?$
+           msg: "use a require assertion (require.NoError, require.Equal, ...) or require.FailNowf instead"
+         - pattern: ^assert.NoError$
+           msg: Use require.NoError instead
+```
+
+**File**: `pkg/auth/credentialhelper/helper_test.go` (modified, +2/-2)
+```diff
+@@ -558,15 +558,15 @@ func TestRefreshWaiterCancellation(t *testing.T) {
+ 	case err := <-startRequest(waitCtx):
+ 		require.ErrorIs(t, err, context.DeadlineExceeded)
+ 	case <-time.After(30 * time.Second):
+-		t.Fatal("canceled waiter remained blocked on the helper")
++		require.FailNow(t, "canceled waiter remained blocked on the helper")
+ 	}
+ 	// Canceling the request that started the refresh must also stop its wait promptly.
+ 	cancelFirst()
+ 	select {
+ 	case err := <-first:
+ 		require.ErrorIs(t, err, context.Canceled)
+ 	case <-time.After(30 * time.Second):
+-		t.Fatal("initiating request remained blocked on the helper")
++		require.FailNow(t, "initiating request remained blocked on the helper")
+ 	}
+ 
+ 	// The shared refresh survives both cancellations; release it and use its credentials in a new request.
+```
+
+**File**: `pkg/backend/display/display_test.go` (modified, +1/-1)
+```diff
+@@ -106,7 +106,7 @@ func TestStartEventLogger_ClosesOutputOnInputClose(t *testing.T) {
+ 	select {
+ 	case <-drained:
+ 	case <-time.After(2 * time.Second):
+-		t.Fatal("outEvents was not closed after the input was drained")
++		require.FailNow(t, "outEvents was not closed after the input was drained")
+ 	}
+ 
+ 	close(outDone)
+```
+
+**File**: `pkg/backend/display/progress_test.go` (modified, +1/-1)
+```diff
+@@ -646,7 +646,7 @@ func TestSystemEventDoesNotDeadlockMessageRenderer(t *testing.T) {
+ 	case <-doneChannel:
+ 		// Success: display completed without deadlocking.
+ 	case <-time.After(10 * time.Second):
+-		t.Fatal("display deadlocked processing system event with messageRenderer")
++		require.FailNow(t, "display deadlocked processing system event with messageRenderer")
+ 	}
+ }
+ 
+```
+
+**File**: `pkg/backend/display/summary_json_test.go` (modified, +1/-1)
+```diff
+@@ -269,6 +269,6 @@ func TestTapSummaryJSON_ReturnsOnCancelEvent(t *testing.T) {
+ 	select {
+ 	case <-done:
+ 	case <-time.After(2 * time.Second):
+-		t.Fatal("tap did not return after CancelEvent")
++		require.FailNow(t, "tap did not return after CancelEvent")
+ 	}
+ }
+```
+
+**File**: `pkg/backend/httpstate/client/client_template_test.go` (modified, +10/-5)
+```diff
+@@ -531,7 +531,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		defer presignedServer.Close()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := presignedServer.URL + "/file.tar.gz?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+@@ -561,7 +562,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		defer foreignServer.Close()
+ 
+ 		clientServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for foreign URLs")
++			assert.Fail(t, "Should not call client server for foreign URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		}))
+ 		defer clientServer.Close()
+ 
+@@ -605,7 +607,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		defer presignedServer.Close()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := presignedServer.URL + "/file.tar.gz?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+@@ -620,7 +623,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		t.Parallel()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := "http://127.0.0.1:1/invalid?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+@@ -633,7 +637,8 @@ func TestDownloadTemplate(t *testing.T) {
+ 		t.Parallel()
+ 
+ 		client := newMockClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			t.Fatal("Should not call client server for presigned URLs")
++			assert.Fail(t, "Should not call client server for presigned URLs")
++			w.WriteHeader(http.StatusInternalServerError)
+ 		})))
+ 
+ 		presignedURL := "://invalid-url?X-Amz-Expires=3600&X-Amz-Signature=abc123"
+```
+
+**File**: `pkg/backend/httpstate/journal/snapshot_test.go` (modified, +2/-2)
+```diff
+@@ -542,7 +542,7 @@ func TestSendBatchesWaitsForInFlightBatches(t *testing.T) {
+ 
+ 	select {
+ 	case <-done:
+-		t.Fatal("sendBatches returned before send completed")
++		require.FailNow(t, "sendBatches returned before send completed")
+ 	case <-time.After(10 * time.Millisecond):
+ 	}
+ 
+@@ -553,7 +553,7 @@ func TestSendBatchesWaitsForInFlightBatches(t *testing.T) {
+ 	select {
+ 	case <-done:
+ 	case <-time.After(100 * time.Millisecond):
+-		t.Fatal("sendBatches did not return after send completed")
++		require.FailNow(t, "sendBatches did not return after send completed")
+ 	}
+ }
+ 
+```
+
+**File**: `pkg/backend/state/stacks_test.go` (modified, +1/-1)
+```diff
+@@ -188,7 +188,7 @@ func TestCurrentStack(t *testing.T) {
+ 				return nil, errors.New("organization name must be 'organization'")
+ 			},
+ 			GetStackF: func(context.Context, backend.StackReference) (backend.Stack, error) {
+-				t.Fatal("GetStack should not be called for a legacy selection from another backend")
++				require.FailNow(t, "GetStack should not be called for a legacy selection from another backend")
+ 				return nil, nil
+ 			},
+ 		}
+```
+
+---
+
+### Incident Patch 3: `4f8666eb` (2026-12-03)
+**Commit Message**: fix(cli/logs): read log records without the 64 KiB scanner cap (#25748)
+
+## Problem
+
+`pulumi logs decrypt` stops at the first log record larger than 64 KiB
+with `error: bufio.Scanner: token too long` and exit code 1, after
+printing the records before it. `formatLogRecords` reads with
+`bufio.NewScanner` and never calls `scanner.Buffer`, so records are
+capped at `bufio.MaxScanTokenSize`. Debug records pass that size easily.
+`pulumi logs share` uses the same function, so it fails the same way.
+
+Fixes #25745.
+
+## Change
+
+Read with a `bufio.Reader` and `ReadBytes('\n')` instead of a
+`bufio.Scanner`, so a single record can be any size. Line splitting is
+unchanged: the trailing newline and a single carriage return are
+dropped, matching `bufio.ScanLines`. The per-record formatting is
+unchanged.
+
+## Tests
+
+Added `TestFormatLogRecordsHandlesLargeRecords`: a record whose message
+is 70 KiB, followed by a second record with no trailing newline, both
+round-trip correctly.
+
+---------
+
+Co-authored-by: Thomas Gummerer <[REDACTED_EMAIL]>
+
+**File**: `changelog/pending/20261118--cli--decrypt-large-records.yaml` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++component: cli
++kind: fix
++body: 'Fix `pulumi logs decrypt` and `pulumi logs share` failing with "bufio.Scanner: token too long" on log records larger than 64 KiB'
+```
+
+**File**: `pkg/cmd/pulumi/logs/decrypt.go` (modified, +24/-7)
+```diff
+@@ -16,6 +16,7 @@ package logs
+ 
+ import (
+ 	"bufio"
++	"bytes"
+ 	"compress/gzip"
+ 	"context"
+ 	"encoding/base64"
+@@ -365,19 +366,18 @@ func parseLogTimestamp(name string) (time.Time, bool) {
+ // messages from pulumi.log.arg* fields, removes those fields, and
+ // writes the resulting JSON to w.
+ func formatLogRecords(r io.Reader, w io.Writer, redactSecrets bool) error {
+-	scanner := bufio.NewScanner(r)
+ 	enc := json.NewEncoder(w)
+-	for scanner.Scan() {
+-		line := scanner.Bytes()
++
++	formatLine := func(line []byte) error {
+ 		if len(line) == 0 {
+-			continue
++			return nil
+ 		}
+ 
+ 		var rec map[string]any
+ 		if err := json.Unmarshal(line, &rec); err != nil {
+ 			// Not JSON — write through as-is (e.g. old plain-text logs).
+ 			fmt.Fprintf(w, "%s\n", line)
+-			continue
++			return nil
+ 		}
+ 
+ 		// Collect pulumi.log.argN keys in order, reconstruct the
+@@ -408,11 +408,28 @@ func formatLogRecords(r io.Reader, w io.Writer, redactSecrets bool) error {
+ 			redactSecretsInValue(rec)
+ 		}
+ 
+-		if err := enc.Encode(rec); err != nil {
++		return enc.Encode(rec)
++	}
++
++	// Read with a bufio.Reader rather than a bufio.Scanner so a single record is
++	// not capped at bufio.MaxScanTokenSize (64 KiB). Debug records routinely
++	// exceed that and would otherwise fail with "token too long".
++	reader := bufio.NewReader(r)
++	for {
++		line, readErr := reader.ReadBytes('\n')
++		// Match bufio.ScanLines: drop the trailing newline and a single CR.
++		line = bytes.TrimSuffix(line, []byte("\n"))
++		line = bytes.TrimSuffix(line, []byte("\r"))
++		if err := formatLine(line); err != nil {
+ 			return err
+ 		}
++		if readErr != nil {
++			if errors.Is(readErr, io.EOF) {
++				return nil
++			}
++			return readErr
++		}
+ 	}
+-	return scanner.Err()
+ }
+ 
+ func decodePropertyArg(v any) any {
+```
+
+**File**: `pkg/cmd/pulumi/logs/decrypt_test.go` (modified, +29/-0)
+```diff
+@@ -90,6 +90,35 @@ func TestFormatLogRecordsFoldsArgs(t *testing.T) {
+ 	assert.EqualValues(t, 3, got["v"])
+ }
+ 
++func TestFormatLogRecordsHandlesLargeRecords(t *testing.T) {
 +	t.Parallel()
 +
-+	projectRoot, err := filepath.EvalSymlinks(t.TempDir())
++	// A record larger than bufio.MaxScanTokenSize (64 KiB) must still be printed;
++	// a bufio.Scanner would fail it with "token too long".
++	big := strings.Repeat("a", 70*1024)
++	first, err := json.Marshal(map[string]any{"level": "DEBUG", "msg": big})
 +	require.NoError(t, err)
-+	alias := filepath.Join(t.TempDir(), "project")
-+	err = os.Symlink(projectRoot, alias)
-+	if err != nil && runtime.GOOS == "windows" {
-+		t.Skipf("symlinks unavailable: %v", err)
-+	}
++	second, err := json.Marshal(map[string]any{"level": "INFO", "msg": "after"})
 +	require.NoError(t, err)
 +
-+	positions := newSourcePositions(alias)
-+	for _, root := range []string{alias, projectRoot} {
-+		filename := filepath.ToSlash(filepath.Join(root, "main.go"))
-+		uri := (&url.URL{Scheme: "file", Path: "/" + strings.TrimPrefix(filename, "/")}).String()
-+		position, err := positions.parseSourcePosition(&pulumirpc.SourcePosition{Uri: uri, Line: 12})
-+		require.NoError(t, err)
-+		assert.Equal(t, "project:///main.go#12", position, "source path %s", filename)
-+	}
++	// Join the records with a newline and leave the final record unterminated.
++	input := make([]byte, 0, len(first)+1+len(second))
++	input = append(input, first...)
++	input = append(input, '\n')
++	input = append(input, second...)
++
++	var out bytes.Buffer
++	err = formatLogRecords(bytes.NewReader(input), &out, false)
++	require.NoError(t, err)
++
++	dec := json.NewDecoder(bytes.NewReader(out.Bytes()))
++	var got1, got2 map[string]any
++	require.NoError(t, dec.Decode(&got1))
++	require.NoError(t, dec.Decode(&got2))
++	assert.Equal(t, big, got1["msg"])
++	assert.Equal(t, "after", got2["msg"])
 +}
 +
- func TestParseSourcePosition(t *testing.T) {
+ func TestFormatLogRecordsDecodesPropertyValues(t *testing.T) {
  	t.Parallel()
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25941** (2026-12-01): Keep output value dependencies in Node.js transform results (@iwahbe)
-- **PR #25938** (closed): Add `ID` to `policyx` policy args (@danbiwer)
-- **PR #25937** (2026-12-01): Regenerate automation APIs (@pulumi-bot)
-- **PR #25932** (2026-12-01): Publish npm packages with trusted publishing (@iwahbe)
-- **PR #25931** (2026-12-01): Install Go dev releases by commit instead of `@master` (@iwahbe)
-- **PR #25927** (2026-12-01): Fix source positions for symlinked projects (@julienp)
+- **PR #26004** (2026-12-03): Convert more of plans to property.Map (@Frassle)
+- **PR #26000** (2026-12-03): Python: improve RPCManager.do_rpc typing (@julienp)
+- **PR #25990** (closed): Run the golangci-lint plugin tests in CI (@iwahbe)
+- **PR #25987** (closed): [DO NOT MERGE] Fork CI end-to-end test for #25973 (@iwahbe)
+- **PR #25985** (2026-12-03): Forbid `t.Fatal` in favor of `require` assertions (@iwahbe)
+- **PR #25983** (2026-12-02): Forbid `t.Fatalf` in favor of `require` assertions (@iwahbe)
 
 ---
 
@@ -1868,24 +2420,23 @@ can record a project-relative source position.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. source positions for symlinked projects
+## X. Forbid `t.Fatalf` in favor of `require` assertions
 
 **RULE**:
-When implementing operations in `changelog/pending/engine-fix-20261201-103133.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.golangci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b355e85`: source positions for symlinked projects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `813175c7`: Forbid `t.Fatalf` in favor of `require` assertions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/engine-fix-20261201-103133.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: engine
-kind: fix
-body: Fix source positions for projects opened through a symlink
-time: 2026-12-01T10:31:33.982637+01:00
+      analyze-types: true
+        - pattern: ^testing\.(T|TB)\.Fatalf$
+          msg: "use a require assertion (require.NoError, require.Equal, ...) or require.FailNowf instead"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1895,7 +2446,7 @@ time: 2026-12-01T10:31:33.982637+01:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b355e85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `813175c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

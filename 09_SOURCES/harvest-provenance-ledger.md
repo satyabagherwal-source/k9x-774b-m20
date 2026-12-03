@@ -15689,3 +15689,6 @@ Every entry in this ledger must capture:
 | `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `de7708b2` | Multi-dimensional audit evidence | 2026-12-03T12:29:33.887Z |
 | `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `16a7d442` | Multi-dimensional audit evidence | 2026-12-03T12:29:34.725Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `6e9f1773` | Multi-dimensional audit evidence | 2026-12-03T12:29:37.190Z |
+| `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `825ced59` | Multi-dimensional audit evidence | 2026-12-03T12:43:12.135Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `9228626c` | Multi-dimensional audit evidence | 2026-12-03T12:43:17.442Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `ce55dc88` | Multi-dimensional audit evidence | 2026-12-03T12:43:51.674Z |
