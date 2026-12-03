@@ -23068,5 +23068,17 @@
     "downloads": 15,
     "qualityScore": 1495,
     "discoveredAt": "2026-12-03T16:46:02.679Z"
+  },
+  {
+    "name": "OpenUncensored/Ergo-Uncensored",
+    "fullName": "OpenUncensored/Ergo-Uncensored",
+    "url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: OpenUncensored/Ergo-Uncensored (231 likes, 1637 downloads)",
+    "likes": 231,
+    "downloads": 1637,
+    "qualityScore": 3947,
+    "discoveredAt": "2026-12-03T20:34:16.573Z"
   }
 ]

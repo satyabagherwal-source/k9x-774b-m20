@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T20:26:13.038Z",
-  "total_records": 3254,
+  "last_updated": "2026-12-03T20:38:04.693Z",
+  "total_records": 3260,
   "domains": {
     "A": {
       "total": 31,
@@ -90,7 +90,7 @@
       ]
     },
     "D": {
-      "total": 1176,
+      "total": 1179,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1267,7 +1267,10 @@
         "DOM-D-13A02C7A",
         "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm5-15b-a2-5b-core-invariants",
         "DOM-D-58891F4A",
-        "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
+        "DOM-D-72BA340E",
+        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core"
       ]
     },
     "E": {
@@ -3278,7 +3281,7 @@
       ]
     },
     "L": {
-      "total": 35,
+      "total": 38,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3314,7 +3317,10 @@
         "domain_intelligence-deployment-operations-intelligence-clastix-kamaji-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-learnings-core-invariant",
         "DOM-L-BAA30567",
-        "domain_intelligence-deployment-operations-intelligence-cockroachdb-cockroach-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-cockroachdb-cockroach-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
+        "DOM-L-613F0FE1",
+        "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants"
       ]
     },
     "M": {
@@ -16333,8 +16339,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "af0e2a22c7899607bb65dd88834fbcb6cc41b5e3676608b1187d9b814ca097da",
-      "created_at": "2026-12-03T09:17:57.988Z"
+      "content_hash": "26e345ad47ebe22ab99ebd261b9340bee97c2ce823fb343d7ced471655fb9696",
+      "created_at": "2026-12-03T20:36:52.349Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -29778,8 +29784,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-research-knowledge-intelligence-nvidi.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "content_hash": "bb14421af51cb08e8771e378d329b01feb6f0b94bb591ff4f2e74239a24cab5e",
-      "created_at": "2026-11-29T00:00:38.626Z"
+      "content_hash": "90465eac8031cf3714bd28166771d588288695e9361b965ac0a316ae1e3f9dfd",
+      "created_at": "2026-12-03T20:36:34.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn",
@@ -29787,8 +29793,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learnings-research-knowledge-intellig.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
-      "content_hash": "c9e8580596978f87f546c8c92159d4ced1134a69520ae057e4947424161cf82a",
-      "created_at": "2026-11-29T00:00:59.390Z"
+      "content_hash": "a7f8b7bcacd2b122291e395caf85031fce3d8b2479bc6ddafde342b294f0faee",
+      "created_at": "2026-12-03T20:37:26.954Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -55979,6 +55985,126 @@
       "repository": "maotoumao-musicfree-learnings",
       "content_hash": "14efd05447b6a504d5d7bb54fa5d32a4d7ebc94e137450f2035917c86ebf4427",
       "created_at": "2026-12-03T19:42:03.349Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-research-knowledge-intelligence-openuncensored.md",
+      "repository": "OpenUncensored/Ergo-Uncensored",
+      "content_hash": "04f4c8a3c643d943cb4fd665b069fb9f7c4c38270a04c06d5d84e6c60395082d",
+      "created_at": "2026-12-03T20:36:31.876Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: MariaDB/server Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mariadb-server-deployment-operations-intelligence-mariadb-server-core-invariants.md",
+      "repository": "MariaDB/server",
+      "content_hash": "e7db659dd99318430ae431728379ed3458050031cfa6cf3a1bdbd594d439e4f3",
+      "created_at": "2026-12-03T20:36:51.991Z"
+    },
+    "DOM-D-72BA340E": {
+      "record_id": "DOM-D-72BA340E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): OpenUncensored/Ergo-Uncensored",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/OpenUncensored/Ergo-Uncensored](https://huggingface.co/OpenUncensored/Ergo-Uncensored))  \n> **Source Version**: `hf-openuncen`  \n> **License**:",
+      "content_hash": "78f7b51d07db12f293ba3391d3424cf4105edf6b29012e06533f300c300650d5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md`  \n> **Source**: huggingface ([https: -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md`  \n> **Source**: huggingface ([https:",
+      "provenance": {
+        "source_uri": "project://hf-openuncensored-ergo-uncensored/hf-openuncensored-ergo-uncensored-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T20:36:55.468Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openuncensored-ergo-uncensored)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-openuncensored-ergo-uncensored"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T20:37:25.869Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-learnings-research-knowledge-intelligence-hf-o.md",
+      "repository": "hf-openuncensored-ergo-uncensored-learnings",
+      "content_hash": "6e5c48eed0e3d061db97875cc7bcd89122d3a53866c7d2e271335558d63872aa",
+      "created_at": "2026-12-03T20:37:26.328Z"
+    },
+    "DOM-L-613F0FE1": {
+      "record_id": "DOM-L-613F0FE1",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "MDEV-39091 BACKUP SERVER of ENGINE=RocksDB",
+      "content": "When implementing operations in `mysql-test/suite/backup/backup_rocksdb.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "999fbff9ef4b97cc9d583c8c630f2c3da21d4bd0fe0d6f3304a0530c4d488bfd",
+      "summary": "Prevents defects observed in production commit `f980e724`: MDEV-39091 BACKUP SERVER of ENGINE=RocksDB. Unvalidated execution paths cause run -> When implementing operations in `mysql-test/suite/backup/backup_rocksdb.result`, engineers MUST enforce rigorous boundary validation, safe s",
+      "provenance": {
+        "source_uri": "project://mariadb-server/mariadb-server-learnings.md",
+        "source_version": "f980e724",
+        "observed_at": "2026-12-03T20:36:50.012Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mariadb-server)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mariadb-server"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T20:38:03.473Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: mariadb-server-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mariadb-server-learnings-deployment-operations-intelligence-mariadb-server-learn.md",
+      "repository": "mariadb-server-learnings",
+      "content_hash": "47edaf0586f07ba01bede35c6d35d012822d6bfcd9d7d165fe5dd27e66e07a1b",
+      "created_at": "2026-12-03T20:38:04.693Z"
     }
   }
 }

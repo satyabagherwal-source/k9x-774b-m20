@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T20:26:13.583Z",
-  "total_verified_learnings": 9203,
+  "last_updated": "2026-12-03T20:38:04.965Z",
+  "total_verified_learnings": 9204,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29970,
+  "total_items": 29978,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233366,8 +233366,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "44beb79e",
-      "content_hash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
+      "source_version": "e3090a21",
+      "content_hash": "23aef95cdc639f30e9586a0b01713e817a8136ab84f7af07e96d4ce73a67776a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233855,6 +233855,11 @@
           "number": 11958,
           "title": "Draft NUC 190 List Transposition",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12098,
+          "title": "Retry failed training pairs individually",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233862,7 +233867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:17:56.841Z",
+      "verified_at": "2026-12-03T20:36:51.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233904,10 +233909,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "44beb79e",
-      "content_hash": "af0e2a22c7899607bb65dd88834fbcb6cc41b5e3676608b1187d9b814ca097da",
+      "source_version": "e3090a21",
+      "content_hash": "26e345ad47ebe22ab99ebd261b9340bee97c2ce823fb343d7ced471655fb9696",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T09:17:57.988Z"
+      "persisted_at": "2026-12-03T20:36:52.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -233916,10 +233921,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2245f9c8",
-      "content_hash": "8b670a14b4b8e0172eb231ddab34b0ef16ca556135c2455499e0f042b830665b",
+      "source_version": "e3090a21",
+      "content_hash": "b37c59d7bc57c3da960c9eac99c0e3e83870bad250fc751f2a29da336211a4b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:07:52.328Z"
+      "persisted_at": "2026-12-03T20:36:52.579Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -263913,8 +263918,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "ada1fb50",
-      "content_hash": "fb149ec809e87874ccf38da56795e7a2644a27b412a0b444bd5c75b606e89045",
+      "source_version": "f980e724",
+      "content_hash": "074ffe200b99bd3c578a2a184ed01ff76124c74599bd1e13f87050676028a91e",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -263952,6 +263957,11 @@
           "number": 11681,
           "title": "Merge 13.2 into main",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12097,
+          "title": "MDEV-39091 BACKUP SERVER of ENGINE=RocksDB",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263959,7 +263969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:56:39.391Z",
+      "verified_at": "2026-12-03T20:36:51.133Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264062,9 +264072,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mariadb-server-learnings",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b65abd1ccdfe1b4c00b8e0cf3dd3d9e540bfc538e774ce7ee922f71556fa099",
+      "content_hash": "a05fe49c285afb192ae10f27423f8d7b069a2a79b11f13783c2e9ec97dcd9f58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:56:45.474Z"
+      "persisted_at": "2026-12-03T20:38:04.965Z"
     },
     "rule-8714": {
       "learning_id": "rule-8714",
@@ -288947,7 +288957,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
-      "content_hash": "ba08ebb2f1515a102c81521d8247d26d5e433a62724de1a8fa09a0a1eb4821a1",
+      "content_hash": "960896695d2f9121acaad20abc75d0196568cc8861f72e44bcfa843d7270b51e",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
       "promoted_rules": [],
@@ -288956,7 +288966,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:00:37.972Z",
+      "verified_at": "2026-12-03T20:36:33.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288973,9 +288983,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
-      "content_hash": "bb14421af51cb08e8771e378d329b01feb6f0b94bb591ff4f2e74239a24cab5e",
+      "content_hash": "90465eac8031cf3714bd28166771d588288695e9361b965ac0a316ae1e3f9dfd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:00:38.626Z"
+      "persisted_at": "2026-12-03T20:36:34.460Z"
     },
     "rule-9036": {
       "learning_id": "rule-9036",
@@ -289011,9 +289021,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9e8580596978f87f546c8c92159d4ced1134a69520ae057e4947424161cf82a",
+      "content_hash": "a7f8b7bcacd2b122291e395caf85031fce3d8b2479bc6ddafde342b294f0faee",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:00:59.390Z"
+      "persisted_at": "2026-12-03T20:37:26.954Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -414860,6 +414870,121 @@
       "content_hash": "c63cea7529d42d72a442df91674558064e2e7850bfc43e1e2d592b97744eabb5",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T20:26:10.056Z"
+    },
+    "learn-huggingface-openuncensored-ergo-uncensored": {
+      "learning_id": "learn-huggingface-openuncensored-ergo-uncensored",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "OpenUncensored/Ergo-Uncensored",
+      "repository": "OpenUncensored/Ergo-Uncensored",
+      "slug": "hf-openuncensored-ergo-uncensored",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+      "source_version": "hf-openuncensored-ergo-uncensored",
+      "content_hash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
+      "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-03T20:36:31.285Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-research-knowledge-intelligence-openuncensored.md",
+      "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
+      "repository": "OpenUncensored/Ergo-Uncensored",
+      "source_version": "hf-openuncensored-ergo-uncensored",
+      "content_hash": "04f4c8a3c643d943cb4fd665b069fb9f7c4c38270a04c06d5d84e6c60395082d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T20:36:31.876Z"
+    },
+    "rule-12097": {
+      "learning_id": "rule-12097",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12097,
+      "title": "MDEV-39091 BACKUP SERVER of ENGINE=RocksDB",
+      "source_url": "https://github.com/MariaDB/server",
+      "source_version": "f980e724",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:36:51.133Z"
+    },
+    "rule-12098": {
+      "learning_id": "rule-12098",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12098,
+      "title": "Retry failed training pairs individually",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "e3090a21",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T20:36:51.499Z"
+    },
+    "candidate_directive-mdev-39091-backup-server-of-engine-rocksdb": {
+      "item_id": "candidate_directive-mdev-39091-backup-server-of-engine-rocksdb",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O67T-mdev-39091-backup-server-of-engine-rocksdb.md",
+      "title": "MDEV-39091 BACKUP SERVER of ENGINE=RocksDB",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d9027acba1e0c908048b00c977f63fc5e854499443aa886768983633eddfdfbe",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T20:38:04.427Z"
+    },
+    "candidate_directive-retry-failed-training-pairs-individually": {
+      "item_id": "candidate_directive-retry-failed-training-pairs-individually",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MMF6-retry-failed-training-pairs-individually.md",
+      "title": "Retry failed training pairs individually",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "e3090a21",
+      "content_hash": "e6899d3439c553fabeaa8b67d49e08b942f51dc7ca95f0c05c2ca1fe8a1f5091",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T20:36:52.099Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-ergo-uncensored-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-learnings-research-knowledge-intelligence-hf-o.md",
+      "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
+      "repository": "hf-openuncensored-ergo-uncensored-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e5c48eed0e3d061db97875cc7bcd89122d3a53866c7d2e271335558d63872aa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T20:37:26.328Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mariadb-server-learnings-deployment-operations-intelligence-mariadb-server-learn.md",
+      "title": "Deployment & Operations Intelligence: mariadb-server-learnings Core Invariants",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47edaf0586f07ba01bede35c6d35d012822d6bfcd9d7d165fe5dd27e66e07a1b",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T20:38:04.693Z"
     }
   },
   "ai-builder-brain": {

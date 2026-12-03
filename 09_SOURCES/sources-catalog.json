@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2245f9c8",
+    "sourceVersion": "e3090a21",
     "license": "Apache-2.0",
-    "contentHash": "c106adfa0ab02ed1f76b811f138a283dc157a4602c49a27024d57ec23ef7a61b",
-    "lastHarvestedAt": "2026-12-03T19:07:51.308Z",
+    "contentHash": "23aef95cdc639f30e9586a0b01713e817a8136ab84f7af07e96d4ce73a67776a",
+    "lastHarvestedAt": "2026-12-03T20:36:51.795Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5823,10 +5823,10 @@
     "repository": "MariaDB/server",
     "platform": "github",
     "sourceUrl": "https://github.com/MariaDB/server",
-    "sourceVersion": "ada1fb50",
+    "sourceVersion": "f980e724",
     "license": "GPL-2.0",
-    "contentHash": "fb149ec809e87874ccf38da56795e7a2644a27b412a0b444bd5c75b606e89045",
-    "lastHarvestedAt": "2026-12-02T02:56:39.658Z",
+    "contentHash": "074ffe200b99bd3c578a2a184ed01ff76124c74599bd1e13f87050676028a91e",
+    "lastHarvestedAt": "2026-12-03T20:36:51.425Z",
     "learningId": "learn-github-mariadb-server"
   },
   "ng-zorro-ng-zorro-antd": {
@@ -10825,8 +10825,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
     "license": "Open-Source",
-    "contentHash": "ba08ebb2f1515a102c81521d8247d26d5e433a62724de1a8fa09a0a1eb4821a1",
-    "lastHarvestedAt": "2026-11-29T00:00:38.342Z",
+    "contentHash": "960896695d2f9121acaad20abc75d0196568cc8861f72e44bcfa843d7270b51e",
+    "lastHarvestedAt": "2026-12-03T20:36:34.197Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb"
   },
   "gaurav-gosain-tuios": {
@@ -14038,5 +14038,15 @@
     "contentHash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
     "lastHarvestedAt": "2026-12-03T16:48:18.353Z",
     "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b"
+  },
+  "hf-openuncensored-ergo-uncensored": {
+    "repository": "OpenUncensored/Ergo-Uncensored",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+    "sourceVersion": "hf-openuncensored-ergo-uncensored",
+    "license": "Open-Source",
+    "contentHash": "e19b6b7b8069a0855e89af534b9fcd42f4dce5e4fc1eae5d6dedb6d4b3383954",
+    "lastHarvestedAt": "2026-12-03T20:36:31.609Z",
+    "learningId": "learn-huggingface-openuncensored-ergo-uncensored"
   }
 }

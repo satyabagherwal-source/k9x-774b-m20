@@ -15842,3 +15842,9 @@ Every entry in this ledger must capture:
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `22976b87` | Multi-dimensional audit evidence | 2026-12-03T20:26:01.789Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `fbae6103` | Multi-dimensional audit evidence | 2026-12-03T20:26:03.267Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `bf353f97` | Multi-dimensional audit evidence | 2026-12-03T20:26:05.606Z |
+| `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-03T20:36:31.609Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T20:36:34.197Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `f980e724` | Multi-dimensional audit evidence | 2026-12-03T20:36:51.425Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e3090a21` | Multi-dimensional audit evidence | 2026-12-03T20:36:51.795Z |
+| `learn-dom-d-72ba340e` | `project://hf-openuncensored-ergo-uncensored` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | 2026-12-03T20:37:25.907Z |
+| `learn-dom-l-613f0fe1` | `project://mariadb-server` | `f980e724` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md` | 2026-12-03T20:38:03.508Z |

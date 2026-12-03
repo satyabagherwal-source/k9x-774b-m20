@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T20:26:12.376Z",
+  "updated_at": "2026-12-03T20:38:03.998Z",
   "stats": {
-    "total_discovered": 13996,
-    "approved_pending_harvest": 13294,
+    "total_discovered": 14000,
+    "approved_pending_harvest": 13298,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13314,
+      "COMMUNITY_AND_EXPERT": 13318,
       "OFFICIAL_DOCUMENTATION": 389,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -303028,6 +303028,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-821AAE33C12A": {
+      "id": "SRC-821AAE33C12A",
+      "url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+      "title": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T20:37:25.970Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
+        "fileName": "hf-openuncensored-ergo-uncensored-learnings.md"
+      }
+    },
+    "SRC-EAA303B6CAF4": {
+      "id": "SRC-EAA303B6CAF4",
+      "url": "https://jira.mariadb.org/browse/MDEV-42069",
+      "title": "https://jira.mariadb.org/browse/MDEV-42069",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T20:38:03.636Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-84DE095279BF": {
+      "id": "SRC-84DE095279BF",
+      "url": "https://cla-assistant.io/MariaDB/server?pullRequest=6311",
+      "title": "https://cla-assistant.io/MariaDB/server?pullRequest=6311",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T20:38:03.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-C8B6DA365BBA": {
+      "id": "SRC-C8B6DA365BBA",
+      "url": "https://cla-assistant.io/check/MariaDB/server?pullRequest=6311",
+      "title": "https://cla-assistant.io/check/MariaDB/server?pullRequest=6311",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T20:38:03.998Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
       }
     }
   }

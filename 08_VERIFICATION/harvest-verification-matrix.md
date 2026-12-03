@@ -15809,3 +15809,9 @@
 | `CYCLE-20261203-8OMW` | `2026-12-03T20:26:01.784Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12094` | Yes (`1f521ae4...`) |
 | `CYCLE-20261203-8PRY` | `2026-12-03T20:26:03.262Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12095` | Yes (`ab2b095a...`) |
 | `CYCLE-20261203-8RKY` | `2026-12-03T20:26:05.602Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12096` | Yes (`767cfa4e...`) |
+| `CYCLE-20261203-M6LW` | `2026-12-03T20:36:31.604Z` | `OpenUncensored/Ergo-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | Yes (`e19b6b7b...`) |
+| `CYCLE-20261203-M8LR` | `2026-12-03T20:36:34.191Z` | `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | Yes (`96089669...`) |
+| `CYCLE-20261203-MLWC` | `2026-12-03T20:36:51.420Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12097` | Yes (`074ffe20...`) |
+| `CYCLE-20261203-MM6M` | `2026-12-03T20:36:51.790Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12098` | Yes (`23aef95c...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T20:37:25.907Z` | `hf-openuncensored-ergo-uncensored` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-72BA340E` [Domain D] | Yes (`78f7b51d...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T20:38:03.508Z` | `mariadb-server` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-613F0FE1` [Domain L] | Yes (`999fbff9...`) |

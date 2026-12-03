@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T18:37:26.174Z",
+  "updated_at": "2026-12-03T20:38:03.505Z",
   "statistics": {
-    "total_nodes": 702,
-    "total_edges": 275,
+    "total_nodes": 704,
+    "total_edges": 276,
     "domain_distribution": {
-      "D": 409,
+      "D": 410,
       "M": 1,
       "H": 147,
       "J": 23,
       "K": 49,
-      "L": 10,
+      "L": 11,
       "G": 1,
       "F": 38,
       "B": 5,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 268,
+      "CONSTRAINED_BY_ARCHITECTURE": 269,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15665,6 +15665,51 @@
       ],
       "created_at": "2026-12-03T18:37:26.174Z",
       "updated_at": "2026-12-03T18:37:26.174Z"
+    },
+    "DOM-D-72BA340E": {
+      "id": "DOM-D-72BA340E",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): OpenUncensored/Ergo-Uncensored",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md`  \n> **Source**: huggingface ([https: -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md`  \n> **Source**: huggingface ([https:",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-openuncensored-ergo-uncensored/hf-openuncensored-ergo-uncensored-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T20:36:55.468Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openuncensored-ergo-uncensored)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-03T20:37:25.904Z",
+      "updated_at": "2026-12-03T20:37:25.904Z"
+    },
+    "DOM-L-613F0FE1": {
+      "id": "DOM-L-613F0FE1",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "MDEV-39091 BACKUP SERVER of ENGINE=RocksDB",
+      "summary": "Prevents defects observed in production commit `f980e724`: MDEV-39091 BACKUP SERVER of ENGINE=RocksDB. Unvalidated execution paths cause run -> When implementing operations in `mysql-test/suite/backup/backup_rocksdb.result`, engineers MUST enforce rigorous boundary validation, safe s",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mariadb-server/mariadb-server-learnings.md",
+        "source_version": "f980e724",
+        "observed_at": "2026-12-03T20:36:50.012Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mariadb-server)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-03T20:38:03.504Z",
+      "updated_at": "2026-12-03T20:38:03.504Z"
     }
   },
   "edges": [
@@ -18417,6 +18462,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-CE0C5703 [H] with Domain G",
       "created_at": "2026-12-03T17:12:16.759Z"
+    },
+    {
+      "id": "EDGE-63811FC4A42C",
+      "sourceId": "DOM-L-613F0FE1",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-613F0FE1 [L] with Domain G",
+      "created_at": "2026-12-03T20:38:03.505Z"
     }
   ]
 }
