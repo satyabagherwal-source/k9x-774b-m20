@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T17:24:21.545Z",
+  "last_updated": "2026-12-03T17:34:15.231Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29865,
+  "total_items": 29873,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114261,10 +114261,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "a325b337",
-      "content_hash": "1ce3b80acbd260bc3987bb9f6f6f34498f229e5df4f5ccfcbe58f7d6f186ddb4",
+      "source_version": "d6fce043",
+      "content_hash": "41c3671db69a1e054b285641b03033584fe7a5a53a6d4e334f1f8a546b1bd9b8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:07:04.058Z"
+      "persisted_at": "2026-12-03T17:34:02.422Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook",
@@ -114273,10 +114273,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "a325b337",
-      "content_hash": "29856981aa862f05f4e6240f2528cd83b8bf873a91f55310bfee901b15593c90",
+      "source_version": "d6fce043",
+      "content_hash": "542ac1922710cbe9c7242746514cb9a1db077f0955074526ecb32e62e90b712e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:07:04.284Z"
+      "persisted_at": "2026-12-03T17:34:02.672Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114285,10 +114285,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "cb748ca9",
-      "content_hash": "65c4b78b08ed90b868cf61570fcdecb051385b16a5c78a24df076e0d368b2c2f",
+      "source_version": "d6fce043",
+      "content_hash": "afd12308b1a6a3c84decd8266c3b8a965fa1c307cbcd509770af57ac4689f8c2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:11:34.599Z"
+      "persisted_at": "2026-12-03T17:34:02.893Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114310,9 +114310,9 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5097862637c534641c52472d730b3109ef74ead2a9de7b24c30e81b81e62731",
+      "content_hash": "6bc682b4f3f43ff1d8a8b92502f95f07717d7b59f755756b66de76f51b3f7680",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:07:40.975Z"
+      "persisted_at": "2026-12-03T17:34:14.804Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings",
@@ -114322,9 +114322,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "3501e790ebc2e2c656fdeb18796cf525b0a8a0517ff9d87c2f86ab3d0b0a7e72",
+      "content_hash": "54b5028b9d1bc12bcc31281496fad23e6cc1eb3a30816e01fe0605ecceb2a15a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:07:41.239Z"
+      "persisted_at": "2026-12-03T17:34:15.039Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114334,9 +114334,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "18583dfbaebcf45ef553b3b012a3f4d628e03ad3d869b56203c6a8472076e178",
+      "content_hash": "07015d8b413a8f5bc631c2499b0f52b9a193381400426d260b91fa2ae10ea34f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:07:41.482Z"
+      "persisted_at": "2026-12-03T17:34:15.231Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -213596,8 +213596,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "0d853506",
-      "content_hash": "55bfb550973749da53caad874d10c13b493fd32d1e92e7387671d4c573e0f66b",
+      "source_version": "cf7f54eb",
+      "content_hash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -213655,6 +213655,11 @@
           "number": 11678,
           "title": "Empirical Invariant Guard in docs-check.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12057,
+          "title": "Empirical Invariant Guard in volume.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213662,7 +213667,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:47:50.981Z",
+      "verified_at": "2026-12-03T17:34:03.659Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213716,10 +213721,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "7b52d9fc",
-      "content_hash": "7e166e6ed876b40fe87e72a6b45c7776f2798b554baa7c286f058813df3a7ff7",
+      "source_version": "cf7f54eb",
+      "content_hash": "04630ee4fd9b859b6a76b302d177694909f1fce781cee0c0bcce1cc99acf48fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:05:44.226Z"
+      "persisted_at": "2026-12-03T17:34:04.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -213728,10 +213733,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "7b52d9fc",
-      "content_hash": "c50716582e1a196c746bd01e5383d983eece1bd1d00a52f8de2752465103c9c8",
+      "source_version": "cf7f54eb",
+      "content_hash": "957eced7dded7675f36f125a4ea2af4951ded19170c119615571cd6e6b6cdbe8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:05:44.498Z"
+      "persisted_at": "2026-12-03T17:34:04.937Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -236677,8 +236682,8 @@
       "slug": "apple-foundationdb",
       "platform": "github",
       "source_url": "https://github.com/apple/foundationdb",
-      "source_version": "25d8e2c0",
-      "content_hash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
+      "source_version": "e6b0e7cd",
+      "content_hash": "89f0b8e61a2e25e9d2cda0f550ec0c49d0dceeff43cdda3ef0bf6ac94faa0458",
       "dossier_path": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "promoted_rules": [
@@ -236746,6 +236751,11 @@
           "number": 11835,
           "title": "Empirical Invariant Guard in TLogServer.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12058,
+          "title": "gRPC server stop use-after-free and service deregistration UID mismatch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236753,7 +236763,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T20:38:21.283Z",
+      "verified_at": "2026-12-03T17:34:08.310Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236795,10 +236805,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "repository": "apple/foundationdb",
-      "source_version": "25d8e2c0",
-      "content_hash": "32a5f4e15e09d1d6a4ab0836c30ee3acc68a1f15c2722a5d8911c447571b580b",
+      "source_version": "e6b0e7cd",
+      "content_hash": "24244826fefa184b70a6c10ae6ab8322cfbf802b8df1ab79e9e379cdaf486c36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:22.388Z"
+      "persisted_at": "2026-12-03T17:34:09.125Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb",
@@ -236807,10 +236817,10 @@
       "relative_path": "08_VERIFICATION/apple-foundationdb-verification-protocol-empirical-defect-shield-for-apple-found.md",
       "title": "Verification Protocol: Empirical Defect Shield for apple/foundationdb",
       "repository": "apple/foundationdb",
-      "source_version": "25d8e2c0",
-      "content_hash": "71b88b1ec4d6bba16366a585643c5e85094a31d5f8a1e90788a61665f38a434d",
+      "source_version": "e6b0e7cd",
+      "content_hash": "ac9cd9b12c1a52441f12646d6386134f3eb9e1f09ea029abff78e42bf7c2d187",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:22.699Z"
+      "persisted_at": "2026-12-03T17:34:09.344Z"
     },
     "candidate_directive-tailwind-locate-classes-in-unquoted-object-keys-correctly": {
       "item_id": "candidate_directive-tailwind-locate-classes-in-unquoted-object-keys-correctly",
@@ -244255,8 +244265,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "352ce807",
-      "content_hash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
+      "source_version": "d3e00a74",
+      "content_hash": "8865e80c027ded9bfaa412dc1b4495d17d72f9a2203ad13e5932cac2df58933b",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -244344,6 +244354,11 @@
           "number": 11794,
           "title": "test(helpers): remove unused fixtures and placeholder filters no snapshot uses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12055,
+          "title": "remove unused ProjectListConfig::is_configured and fix stale references",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244351,7 +244366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T14:58:25.485Z",
+      "verified_at": "2026-12-03T17:33:55.608Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244393,10 +244408,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "352ce807",
-      "content_hash": "85dceb8bf1a686fb70859c6af998af2dc6ea9a1ca19134442e8969fa594960c4",
+      "source_version": "d3e00a74",
+      "content_hash": "7d7db5d8d178bb5ed853221281e8a8de9eab7b29c9eab085fdf62376666e544e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T14:58:26.635Z"
+      "persisted_at": "2026-12-03T17:33:56.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -244405,10 +244420,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "352ce807",
-      "content_hash": "7104ac2d886e29363c61ecc858ce7509592c5c2979f45b966dd4571cd4260254",
+      "source_version": "d3e00a74",
+      "content_hash": "7162bd2adf4b1fcac8ede9409532cf15413951f3f8664baf201f9a34bae79138",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:58:26.927Z"
+      "persisted_at": "2026-12-03T17:33:56.733Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -244430,9 +244445,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fb4e9bee4a2089c144ba88c79b93ce435a5653d6a46cac300177d2a37af7c86",
+      "content_hash": "5a9c6dd033e6225c06df35816932c462be3a07244cfdc21151e9cbccb0e7c62f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T14:58:42.501Z"
+      "persisted_at": "2026-12-03T17:34:13.145Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -244442,9 +244457,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "a56d0a1daa40614f55ba8466d2dc54cbac23754e417dfa7310c26e02f8c0b871",
+      "content_hash": "5ec3ea261eb9855985038d96efde6d3d43c32f7667ae6b126c82f5b0d4932e4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T14:58:42.798Z"
+      "persisted_at": "2026-12-03T17:34:13.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -279549,8 +279564,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "a325b337",
-      "content_hash": "df96fe452f455f5b76420ed14fca7204323b159d05a116fafd3fda03b4615d19",
+      "source_version": "d6fce043",
+      "content_hash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -279588,6 +279603,11 @@
           "number": 11552,
           "title": "Build the experimental React blocker test from the TypeScript fixture",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12056,
+          "title": "test(change-detection): make the filename cases catch the bugs they name",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279595,7 +279615,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:07:03.259Z",
+      "verified_at": "2026-12-03T17:34:01.594Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286064,7 +286084,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
       "source_version": "hf-orcarouter-orcacyber-nano-1.0",
-      "content_hash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
+      "content_hash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md",
       "promoted_rules": [],
@@ -286073,7 +286093,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:46:41.050Z",
+      "verified_at": "2026-12-03T17:33:53.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286090,9 +286110,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
       "source_version": "hf-orcarouter-orcacyber-nano-1.0",
-      "content_hash": "b4b80791cf48ffefd7940e88ca09e9b95b1ae14c9375312b3fdaf233fc4a0ee1",
+      "content_hash": "f42db784a0251176b1a59784982d0704b3063a2c57db5503cdaaeb42bc266215",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T20:46:41.484Z"
+      "persisted_at": "2026-12-03T17:33:54.464Z"
     },
     "rule-8998": {
       "learning_id": "rule-8998",
@@ -286166,9 +286186,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "3382fe90c65e7e64d31f78b0fe4e9ed94cce20ae0a26207b021141110f08dc5f",
+      "content_hash": "7ef40eb2eece15a9291c34d097920290be471caed898dcba9969d11bf940c2b7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T20:46:53.474Z"
+      "persisted_at": "2026-12-03T17:34:13.894Z"
     },
     "candidate_directive-test-deflake-quicinplaceldsintegrationtest-drain-waits": {
       "item_id": "candidate_directive-test-deflake-quicinplaceldsintegrationtest-drain-waits",
@@ -405527,10 +405547,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-quality-verification-intelligence-rook-rook-core-invariants.md",
       "title": "Quality & Verification Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "7b52d9fc",
-      "content_hash": "8cef823915d7a2c90e3e09659bf40baa9e801048c3b78de5f60b1b8e157be99d",
+      "source_version": "cf7f54eb",
+      "content_hash": "e1af3aef761924702bde4af98927feb68c3f137b661d29d60698fe0d52db938c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:05:43.915Z"
+      "persisted_at": "2026-12-03T17:34:04.494Z"
     },
     "rule-11844": {
       "learning_id": "rule-11844",
@@ -413304,6 +413324,110 @@
       "content_hash": "73f6a0d24944ff19222e8bb8fd40999bd7a0362266bbe2840d5a30ad1c36b34b",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T17:24:20.749Z"
+    },
+    "rule-12055": {
+      "learning_id": "rule-12055",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12055,
+      "title": "remove unused ProjectListConfig::is_configured and fix stale references",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "d3e00a74",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:33:55.608Z"
+    },
+    "candidate_directive-remove-unused-projectlistconfig-is_configured-and-fix-stale-references": {
+      "item_id": "candidate_directive-remove-unused-projectlistconfig-is_configured-and-fix-stale-references",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3Q9B-remove-unused-projectlistconfig-is_configured-and-fix-stale-references.md",
+      "title": "remove unused ProjectListConfig::is_configured and fix stale references",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "222bd0c0bc0f0fc9a74c7fba83514de59a2f9f278dbee591bea757a811b6cf76",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T17:34:12.916Z"
+    },
+    "rule-12056": {
+      "learning_id": "rule-12056",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12056,
+      "title": "test(change-detection): make the filename cases catch the bugs they name",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "d6fce043",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:34:01.594Z"
+    },
+    "candidate_directive-test-change-detection-make-the-filename-cases-catch-the-bugs-they-name": {
+      "item_id": "candidate_directive-test-change-detection-make-the-filename-cases-catch-the-bugs-they-name",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3RJD-test-change-detection-make-the-filename-cases-catch-the-bugs-they-name.md",
+      "title": "test(change-detection): make the filename cases catch the bugs they name",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de8421b89908e63d721f0589f5bd72cdf2bc051935690283dfd26ca6fdf83472",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T17:34:14.569Z"
+    },
+    "rule-12057": {
+      "learning_id": "rule-12057",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12057,
+      "title": "Empirical Invariant Guard in volume.go",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "cf7f54eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:34:03.659Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-volume-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-volume-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3JKQ-empirical-invariant-guard-in-volume-go.md",
+      "title": "Empirical Invariant Guard in volume.go",
+      "repository": "rook/rook",
+      "source_version": "cf7f54eb",
+      "content_hash": "8a27867a4db887d289194d9465222e55f2ba7015e9d25b64655c1249cff31f25",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T17:34:04.254Z"
+    },
+    "rule-12058": {
+      "learning_id": "rule-12058",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12058,
+      "title": "gRPC server stop use-after-free and service deregistration UID mismatch",
+      "source_url": "https://github.com/apple/foundationdb",
+      "source_version": "e6b0e7cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T17:34:08.310Z"
+    },
+    "candidate_directive-grpc-server-stop-use-after-free-and-service-deregistration-uid-mismatch": {
+      "item_id": "candidate_directive-grpc-server-stop-use-after-free-and-service-deregistration-uid-mismatch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3N51-grpc-server-stop-use-after-free-and-service-deregistration-uid-mismatch.md",
+      "title": "gRPC server stop use-after-free and service deregistration UID mismatch",
+      "repository": "apple/foundationdb",
+      "source_version": "e6b0e7cd",
+      "content_hash": "d8790fa80587d7cd9cf27efe28303813d1fd035be3b512a92c548c384240cf47",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T17:34:08.872Z"
     }
   },
   "ai-builder-brain": {

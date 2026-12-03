@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T17:24:17.922Z",
+  "updated_at": "2026-12-03T17:34:14.253Z",
   "stats": {
-    "total_discovered": 13943,
-    "approved_pending_harvest": 13242,
+    "total_discovered": 13945,
+    "approved_pending_harvest": 13243,
     "harvested_count": 0,
-    "rejected_count": 701,
+    "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13269,
+      "COMMUNITY_AND_EXPERT": 13271,
       "OFFICIAL_DOCUMENTATION": 384,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -301869,6 +301869,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
         "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-B5C4BA010EC7": {
+      "id": "SRC-B5C4BA010EC7",
+      "url": "http://localhost:{{",
+      "title": "http://localhost:{{",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T17:34:12.564Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-DCDC5F1EF009": {
+      "id": "SRC-DCDC5F1EF009",
+      "url": "https://github.com/storybookjs/storybook/pull/26634",
+      "title": "https://github.com/storybookjs/storybook/pull/26634",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T17:34:14.253Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
+        "fileName": "storybookjs-storybook-learnings.md"
       }
     }
   }

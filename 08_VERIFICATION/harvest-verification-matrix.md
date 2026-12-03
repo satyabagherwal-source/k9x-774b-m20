@@ -15740,3 +15740,8 @@
 | `CYCLE-20261203-QOGM` | `2026-12-03T17:24:04.054Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`a525cb48...`) |
 | `CYCLE-20261203-QP8I` | `2026-12-03T17:24:05.058Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12053` | Yes (`716dfd8e...`) |
 | `CYCLE-20261203-QV4N` | `2026-12-03T17:24:12.695Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12054` | Yes (`2cee2925...`) |
+| `CYCLE-20261203-3BST` | `2026-12-03T17:33:54.173Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`b5de6a78...`) |
+| `CYCLE-20261203-3D57` | `2026-12-03T17:33:55.915Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12055` | Yes (`8865e80c...`) |
+| `CYCLE-20261203-3HR2` | `2026-12-03T17:34:01.886Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12056` | Yes (`9c2468bf...`) |
+| `CYCLE-20261203-3JCO` | `2026-12-03T17:34:03.960Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12057` | Yes (`258f5ee2...`) |
+| `CYCLE-20261203-3MX4` | `2026-12-03T17:34:08.584Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12058` | Yes (`89f0b8e6...`) |

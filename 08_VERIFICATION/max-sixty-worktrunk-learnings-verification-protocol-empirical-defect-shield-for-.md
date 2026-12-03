@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:58:41.994Z",
+  "timestamp": "2026-12-03T17:34:12.759Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:58:41.994Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:34:12.759Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `352ce807`  
+> **Source Version**: `d3e00a74`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:58:24.176Z  
+> **Timestamp**: 2026-12-03T17:33:54.504Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:58:24.044Z  
+> **Harvest Timestamp**: 2026-12-03T17:33:54.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12892 stars
+- **Stars / Engagement**: 12915 stars
 
 ---
 
@@ -2041,323 +2041,359 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6852f2f7` (2026-12-02)
-**Commit Message**: test(helpers): remove unused fixtures and placeholder filters no snapshot uses (#4973)
+### Incident Patch 1: `075a57ae` (2026-12-03)
+**Commit Message**: chore: remove unused ProjectListConfig::is_configured and fix stale references (#4977)
 
-Removes test-helper code that nothing reaches. No test changes behavior.
+Small cleanups from tonight's nightly survey. None of them changes
+behavior.
 
-- **Unused fixtures in `tests/common/mod.rs`**: `pty_safe` and
-`merge_scenario_multi_commit` have no callers. The module-wide
-`#![allow(dead_code)]` hid that. PTY tests get the SIGTTIN/SIGTTOU block
-through `native_pty_system` and `open_pty`, so `ignore_tty_signals`'
-docstring now points there instead of at the deleted fixture.
-`merge_scenario_multi_commit` was also a near-copy of
-`repo_with_multi_commit_feature`.
-- **A log-name filter for a layout that no longer exists**: the
-`post-start-NAME-SHA-HHMMSS.log` filter predates `HookLog::path`'s
-`{branch}/{source}/{hook_type}/{name}.log` layout.
-- **Three docs-sync placeholders in `readme_sync.rs`**:
-`[TMPDIR]/repo.<branch>`, `[TMPDIR]/repo` and `[REPO]`. No `.snap` file
-anywhere in the repo contains these placeholders, or the
-`[TIMESTAMP].log` output of the filter above, so none of these
-replacements has fired in any accepted snapshot.
-- **A wrong step number** in `test_docs_are_in_sync`'s ordering comment
-("step 5" → "step 6").
+- **Dead code:** `ProjectListConfig::is_configured`
+(`src/config/project.rs`) was called only by two assertions in its own
+unit tests. Both are removed; the tests still check `list.url` directly.
+- **`src/commands/merge.rs`:** a comment named `prepare_merge_removal`
+as the authoritative removal guard. No function by that name exists in
+the tree or its history. The guards are in `finish_after_merge`
+(`src/commands/worktree/finish.rs`), and the comment now says so.
+- **`src/commands/picker/progressive_handler.rs`:** the
+`stashed_warnings` field doc said lines are kept in arrival order.
+`stash_warning` also drops repeats, so the doc now says distinct lines.
+- **`.config/clawpatch/features/feat_custom_hook_logs.json`:** its
+context file `src/commands/hook_commands.rs` and test file
+`tests/integration_tests/hook_show.rs` never touch log paths. They're
+replaced with `src/commands/run_pipeline.rs`, where `command_log_name`
+and `HookLog::hook` produce the names written to log paths, and
+`tests/integration_tests/config_state.rs
 
-Verified locally with `cargo clippy --tests -
-
-**File**: `tests/common/mod.rs` (modified, +2/-65)
+**File**: `.config/clawpatch/features/feat_custom_hook_logs.json` (modified, +4/-4)
 ```diff
-@@ -216,16 +216,8 @@ impl Drop for SignalJob {
- /// performs PTY operations. It's idempotent within a thread (safe to call
- /// multiple times on the same thread).
- ///
--/// **Preferred usage**: Use the `pty_safe` rstest fixture instead of calling directly:
--/// ```ignore
--/// use rstest::rstest;
--/// use crate::common::pty_safe;
--///
--/// #[rstest]
--/// fn test_something(_pty_safe: ()) {
--///     // PTY operations here won't cause SIGTTIN/SIGTTOU stops
--/// }
--/// ```
-+/// PTY tests get this through `native_pty_system` (and `open_pty`, which calls
-+/// it) rather than calling it directly.
- #[cfg(unix)]
- pub fn ignore_tty_signals() {
-     use std::cell::Cell;
-@@ -248,27 +240,6 @@ pub fn ignore_tty_signals() {
-     });
- }
- 
--/// Rstest fixture that blocks SIGTTIN/SIGTTOU signals before each test.
--///
--/// Use this for any test that performs PTY operations to prevent the test
--/// from being stopped when running in background process groups (e.g., Codex).
--///
--/// # Example
--/// ```ignore
--/// use rstest::rstest;
--/// use crate::common::pty_safe;
--///
--/// #[rstest]
--/// fn test_pty_interaction(_pty_safe: ()) {
--///     // PTY operations here are safe from SIGTTIN/SIGTTOU stops
--/// }
--/// ```
--#[cfg(unix)]
--#[rstest::fixture]
--pub fn pty_safe() {
--    ignore_tty_signals();
--}
--
- // =============================================================================
- // rstest fixtures
- // =============================================================================
-@@ -528,33 +499,6 @@ pub fn merge_scenario(mut repo: TestRepo) -> (TestRepo, PathBuf) {
-     (repo, feature_wt)
- }
- 
--/// Merge test setup with multiple commits on feature branch.
--///
--/// Creates a repo with:
--/// - Primary worktree on main (unchanged)
--/// - A feature worktree with two commits: `file1.txt` and `file2.txt`
--///
--/// Returns `(repo, feature_worktree_path)`.
--///
--/// # Example
--/// ```ignore
--/// #[rstest]
--/// fn test_squash(merge_scenario_multi_commit: (TestRepo, PathBuf)) {
--///     let (repo, feature_wt) = merge_scenario_multi_commit;
--///     // feature_wt has two commits ready to squash-merge
--/// }
--/// ```
--#[rstest::fixture]
--pub fn merge_scenario_multi_commit(mut repo: TestRepo) -> (TestRepo, PathBuf) {
--    // Create a feature worktree and make multiple commits
--    // Primary stays on main - no need for separate main worktree
--    let feature_wt = repo.add_worktree("feature");
--    repo.commit_in_worktree(&feature_wt, "file1.txt", "content 1", "feat: add file 1");
--    repo.commit_in_worktree(&feature_wt, "file2.txt", "content 2", "feat: add file 2");
--
--    (repo, feature_wt)
--}
--
- // =============================================================================
- // PTY functions
- // =============================================================================
-@@ -1259,13 +1203,6 @@ fn setup_snapshot_settings_for_paths_with_home(
- 
-     add_standard_env_redactions(&mut settings);
- 
--    // Normalize timestamps in log filenames (format: YYYYMMDD-HHMMSS)
--    // Match: post-start-NAME-SHA-HHMMSS.log
--    settings.add_filter(
--        r"post-start-[^-]+-[0-9a-f]{7,40}-\d{6}\.log",
--        "post-start-[NAME]-[TIMESTAMP].log",
--    );
--
-     add_remove_stats_byte_filter(&mut settings);
- 
-     // Normalize the platform shell basename so cross-platform snapshots match.
+@@ -30,8 +30,8 @@
+   ],
+   "contextFiles": [
+     {
+-      "path": "src/commands/hook_commands.rs",
+-      "reason": "hook command resolution that produces the names written to log paths"
++      "path": "src/commands/run_pipeline.rs",
++      "reason": "command_log_name and HookLog::hook call sites: the hook and command names written to log paths"
+     }
+   ],
+   "tests": [
+@@ -40,8 +40,8 @@
+       "command": "cargo test --test integration user_hooks"
+     },
+     {
+-      "path": "tests/integration_tests/hook_show.rs",
+-      "command": "cargo test --test integration hook_show"
++      "path": "tests/integration_tests/config_state.rs",
++      "command": "cargo test --test integration config_state"
+     }
+   ],
+   "tags": [
 ```
 
-**File**: `tests/integration_tests/readme_sync.rs` (modified, +1/-19)
+**File**: `src/commands/merge.rs` (modified, +2/-2)
 ```diff
-@@ -73,18 +73,6 @@ static DOCS_SNAPSHOT_MARKER_PATTERN: LazyLock<Regex> = LazyLock::new(|| {
- /// Regex for HASH placeholder (used by shell_wrapper tests)
- static HASH_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[HASH\]").unwrap());
+@@ -305,8 +305,8 @@ fn merge_in(
+     };
  
--/// Regex for TMPDIR paths with branch suffix (e.g., [TMPDIR]/repo.fix-auth)
--static TMPDIR_BRANCH_REGEX: LazyLock<Regex> =
--    LazyLock::new(|| Regex::new(r"\[TMPDIR\]/repo\.([^\s/]+)").unwrap());
--
--/// Regex for TMPDIR paths without branch suffix (e.g., [TMPDIR]/repo at end or followed by space/newline)
--/// Matches [TMPDIR]/repo when followed by end-of-string, whitespace, or non-word character (but not dot)
--static TMPDIR_MAIN_REGEX: LazyLock<Regex> =
--    LazyLock::new(|| Regex::new(r"\[TMPDIR\]/repo(\s|$)").unwrap());
--
--/// Regex for REPO placeholder
--static REPO_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[REPO\]").unwrap());
--
- /// Regex for _REPO_ placeholder (used in insta-cmd snapshots)
- /// Matches _REPO_ followed by optional .branch suffix
- static REPO_UNDERSCORE_REGEX: LazyLock<Regex> =
-@@ -315,16 +303,10 @@ fn extract_command_from_snapshot(content: &str) -> Option<String> {
- ///
- /// Transforms:
- /// - `[HASH]` → `a1b2c3d`
--/// - `[TMPDIR]/repo.branch` → `../repo.branch`
--/// - `[TMPDIR]/repo` → `../repo`
--/// - `[REPO]` → `../repo`
- /// - `_REPO_` → `~/repo` (worktree path; tilde so it reads as a path, not a project name)
- /// - `_REPO_.branch` → `~/repo.branch`
- fn replace_placeholders(content: &str) -> String {
-     let content = HASH_REGEX.replace_all(content, "a1b2c3d");
--    let content = TMPDIR_BRANCH_REGEX.replace_all(&content, "../repo.$1");
--    let content = TMPDIR_MAIN_REGEX.replace_all(&content, "../repo$1");
--    let content = REPO_REGEX.replace_all(&content, "../repo");
-     // Handle _REPO_.branch -> ~/repo.branch and _REPO_ -> ~/repo
-     REPO_UNDERSCORE_REGEX
-         .replace_all(&content, |caps: &regex::Captures| {
-@@ -2833,7 +2815,7 @@ fn test_docs_are_in_sync() {
-     tag("command pages", cmd_errors, cmd_files);
+     // Quick check for command approval: will removal be attempted?
+-    // The authoritative guard is prepare_merge_removal (shared with wt remove),
+-    // but we need a lightweight answer here to decide whether to include
++    // The authoritative guards are in `finish_after_merge`, which shares
++    // `wt remove`'s checks, but we need a lightweight answer here to decide whether to include
+     // pre-remove/post-remove hooks in the batch approval prompt.
+     let on_target = current_branch == target_branch;
+     let remove_requested = remove && !on_target;
+```
+
+**File**: `src/commands/picker/progressive_handler.rs` (modified, +1/-1)
+```diff
+@@ -139,7 +139,7 @@ pub(super) struct PickerHandler {
+     pub(super) summary_hint: Option<String>,
+     /// Pre-formatted warning lines stashed by `collect::collect` while skim
+     /// owns the terminal. The picker drains and emits these to stderr after
+-    /// `Skim::run_with` returns. Lines are kept in arrival order.
++    /// `Skim::run_with` returns. Distinct lines are kept in arrival order.
+     pub(super) stashed_warnings: Arc<Mutex<Vec<String>>>,
+     /// Items captured at `on_skeleton` and consumed at `on_collect_complete`
+     /// to fan out the bulk preview pre-compute for items 1..N. Set once
+```
+
+**File**: `src/config/project.rs` (modified, +0/-9)
+```diff
+@@ -123,13 +123,6 @@ pub struct ProjectForgeConfig {
+     pub hostname: Option<String>,
+ }
  
-     // Step 2: Sync standalone docs files from snapshots.
--    // README extraction in step 5 reads these, so they must be current first.
-+    // README extraction in step 6 reads these, so they must be current first.
-     let mut docs_errors: Vec<String> = Vec::new();
-     let mut docs_files: Vec<String> = Vec::new();
-     for doc_file in STANDALONE_DOC_FILES {
+-impl ProjectListConfig {
+-    /// Returns true if any list configuration is set.
+-    pub fn is_configured(&self) -> bool {
+-        self.url.is_some()
+-    }
+-}
+-
+ impl ProjectConfig {
+     /// The configured forge platform, checking `[forge]` first then `[ci]`.
+     pub fn forge_platform(&self) -> Option<&str> {
+@@ -377,7 +370,6 @@ url = "http://localhost:{{ branch | hash_port }}"
+             config.list.url.as_deref(),
+             Some("http://localhost:{{ branch | hash_port }}")
+         );
+-        assert!(config.list.is_configured());
+     }
+ 
+     #[test]
+@@ -387,7 +379,6 @@ url = "http://localhost:{{ branch | hash_port }}"
+ "#;
+         let config: ProjectConfig = toml::from_str(contents).unwrap();
+         assert!(config.list.url.is_none());
+-        assert!(!config.list.is_configured());
+     }
+ 
+     #[test]
 ```
 
 ---
 
-### Incident Patch 2: `3927e13e` (2026-12-02)
-**Commit Message**: docs: fix stale ^…± type comment, statusline command name, and relative WORKTRUNK_BIN example (#4972)
+### Incident Patch 2: `d3e00a74` (2026-12-03)
+**Commit Message**: fix(config): don't point at wt config update for object-store project config (#4976)
 
-Three documentation claims no longer match the code; each is a one-line
-correction.
+In a bare repo whose default branch is checked out in no worktree,
+project config is read from the object store (`main:.config/wt.toml`,
+#3461). From the bare root, a deprecated key in that config printed the
+deprecation warning and `To see details, run wt config show; to apply
+updates, run wt config update`. Following the hint does nothing: `wt
+config update` from the same place finds no on-disk file and reports `No
+deprecated settings found`.
 
-- **`plugins/worktrunk/types/index.d.ts`**: `Row.committed` (`^…±`) was
-documented as "committed changes since the merge base". Since #4931 the
-field (filled from v2 JSON `default_branch.diff`) measures what merging
-into the default branch would add, falling back to the merge-base diff
-only when the merge would conflict. The two differ most for
-squash-merged branches, where the merge measure is ~0.
-- **`.config/clawpatch/features/feat_custom_performance.json`**: named a
-nonexistent `wt statusline` command running "on every shell prompt". The
-command is `wt list statusline`; the summary now describes it as used by
-asynchronous statuslines such as Claude Code and tmux, without claiming
-a per-redraw frequency.
-- **Shell integration troubleshooting**
-(`docs/src/content/docs/shell-integration.md`, plus the two generated
-skill mirrors): the dev-build example `export
-WORKTRUNK_BIN=./target/debug/wt` breaks after the first `wt switch`,
-because no wrapper resolves the path and it is looked up relative to t
+`ProjectConfig::load` gated the warning only on "current worktree is not
+linked". The bare root passes that gate. The object-store branch of
+`load` now marks the config as not actionable, the same treatment a
+linked worktree's config already gets. That restores the invariant in
+`AGENTS.md`: deprecation warnings fire exactly when `wt config update`
+would change the file. The config still loads and is migrated in memory,
+so hooks are unaffected. `wt config show` reads the same object-store
+copy and also hinted `wt config update`; it now lists the deprecations
+and the proposed diff with a hint to commit them to `.config/wt.toml` on
+the default branch. The nei
 
-**File**: `.config/clawpatch/features/feat_custom_performance.json` (modified, +1/-1)
+**File**: `src/commands/config/show.rs` (modified, +24/-6)
 ```diff
-@@ -2,7 +2,7 @@
-   "schemaVersion": 1,
-   "featureId": "feat_custom_performance",
-   "title": "Startup latency and parallel status collection",
--  "summary": "`wt` runs on the interactive path: `wt list` and `wt statusline` execute constantly, statusline on every shell prompt, so time-to-first-output (TTFP) and the parallelism of worktree-status collection are first-class concerns. The collection layer fans per-worktree git queries out across worker threads; the parallelism must be correct (independent work not serialized, no over-spawn beyond the logical CPU count, cached Repository values reused rather than re-queried) and must stream results rather than buffer. Findings here are `performance` and `concurrency` category, code-level anti-patterns (needless work, blocking I/O on the hot path, missing parallelism); the benchmarks measure the actual latency. Pair with `cargo bench --bench time_to_first_output` / `--bench list` and `cargo run -p wt-perf -- timeline` for evidence.",
-+  "summary": "`wt` runs on the interactive path: users run `wt list` constantly, and asynchronous statuslines such as Claude Code and tmux run `wt list statusline`, so time-to-first-output (TTFP) and the parallelism of worktree-status collection are first-class concerns. The collection layer fans per-worktree git queries out across worker threads; the parallelism must be correct (independent work not serialized, no over-spawn beyond the logical CPU count, cached Repository values reused rather than re-queried) and must stream results rather than buffer. Findings here are `performance` and `concurrency` category, code-level anti-patterns (needless work, blocking I/O on the hot path, missing parallelism); the benchmarks measure the actual latency. Pair with `cargo bench --bench time_to_first_output` / `--bench list` and `cargo run -p wt-perf -- timeline` for evidence.",
-   "kind": "library",
-   "source": "manual",
-   "confidence": "high",
+@@ -877,7 +877,7 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
+ 
+     // Match ProjectConfig::load's on-disk then object-store source order.
+     let on_disk = repo.project_config_path()?;
+-    let (config_path, contents) = match &on_disk {
++    let (config_path, contents, from_object_store) = match &on_disk {
+         Some(path) if path.exists() => {
+             let source = format!("@ {}", format_path_for_display(path));
+             write_heading_and_identifier(out, repo, &source)?;
+@@ -888,13 +888,13 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
+                     return Ok(true);
+                 }
+             };
+-            (path.clone(), contents)
++            (path.clone(), contents, false)
+         }
+         _ => match repo.default_branch_project_config_content() {
+             Some((object_store_contents, spec)) => {
+                 let source = format!("@ {} (from object store)", spec.to_string_lossy());
+                 write_heading_and_identifier(out, repo, &source)?;
+-                (spec, object_store_contents)
++                (spec, object_store_contents, true)
+             }
+             None => {
+                 let Some(path) = on_disk else {
+@@ -932,9 +932,27 @@ fn render_project_config(out: &mut String, repo: Option<&Repository>) -> anyhow:
+     ) {
+         Ok(result) => {
+             if let Some(info) = result.info {
+-                out.push_str(&worktrunk::config::format_deprecation_details(
+-                    &info, &contents,
+-                ));
++                if from_object_store {
++                    // No file on disk for `wt config update` to rewrite: the
++                    // fix is a commit to the default branch's copy.
++                    out.push_str(&worktrunk::config::format_deprecation_warnings(&info));
++                    let branch = repo.default_branch().unwrap_or_default();
++                    let _ = writeln!(
++                        out,
++                        "{}",
++                        hint_message(cformat!(
++                            "To apply these updates, commit them to <underline>.config/wt.toml</> on <underline>{branch}</>"
++                        ))
++                    );
++                    let migrated = worktrunk::config::compute_migrated_content(&contents);
++                    out.push_str(&worktrunk::config::format_migration_diff_block(
++                        &contents, &migrated, "wt.toml",
++                    ));
++                } else {
++                    out.push_str(&worktrunk::config::format_deprecation_details(
++                        &info, &contents,
++                    ));
++                }
+                 true
+             } else {
+                 false
 ```
 
-**File**: `docs/src/content/docs/shell-integration.md` (modified, +1/-1)
+**File**: `src/config/project.rs` (modified, +9/-8)
 ```diff
-@@ -65,7 +65,7 @@ When shell integration isn't working, `wt switch` shows a warning explaining why
- **Fix**: Use `wt` without a path. For testing dev builds, set `WORKTRUNK_BIN`:
+@@ -242,7 +242,7 @@ impl ProjectConfig {
+     /// via [`crate::git::Repository::warn_if_project_config_unloadable`]) can
+     /// split the file it names from the parser's complaint.
+     pub fn load(repo: &crate::git::Repository, write_hints: bool) -> anyhow::Result<Option<Self>> {
+-        let (contents, config_path) = match repo
++        let (contents, config_path, on_disk) = match repo
+             .project_config_path()
+             .map_err(|e| ConfigError::Message(format!("Failed to get config path: {}", e)))?
+         {
+@@ -255,7 +255,7 @@ impl ProjectConfig {
+                         crate::path::format_path_for_display(&path)
+                     ))
+                 })?;
+-                (contents, path)
++                (contents, path, true)
+             }
+             // No config resolved on disk. In a bare layout with the default
+             // branch checked out in no worktree, the parked primary worktree's
+@@ -264,20 +264,21 @@ impl ProjectConfig {
+             // config and every project hook (#3461). `config_path` is then a
+             // display-only revision spec, used only for diagnostics.
+             _ => match repo.default_branch_project_config_content() {
+-                Some((contents, display_path)) => (contents, display_path),
++                Some((contents, display_path)) => (contents, display_path, false),
+                 None => return Ok(None),
+             },
+         };
  
- ```bash
--export WORKTRUNK_BIN=./target/debug/wt
-+export WORKTRUNK_BIN="$PWD/target/debug/wt"
- wt switch feature  # Now uses the dev build with shell integration
- ```
+         // Check for deprecated patterns. They are actionable only from the main
+-        // worktree, where `wt config update` rewrites the file.
++        // worktree, where `wt config update` rewrites the file — and only when
++        // there is a file: the object-store copy above has none to rewrite.
+         // emit_inline_warnings=true: print per-kind warnings inline during config load
+-        let is_main_worktree = !repo.current_worktree().is_linked().unwrap_or(true);
++        let actionable = on_disk && !repo.current_worktree().is_linked().unwrap_or(true);
+         let repo_for_hints = if write_hints { Some(repo) } else { None };
+         let migrated = super::deprecation::check_and_migrate(
+             &config_path,
+             &contents,
+-            is_main_worktree,
++            actionable,
+             super::ConfigFileKind::Project,
+             repo_for_hints,
+             true, // emit_inline_warnings
+@@ -287,10 +288,10 @@ impl ProjectConfig {
  
+         // Warn about unknown fields, from every worktree. Unlike the
+         // deprecation channel above — whose message points at `wt config
+-        // update`, which needs the primary worktree — this one just reports
++        // update`, which needs the main worktree — this one just reports
+         // that a key is being ignored, and its fix (edit the tracked file, or
+         // move the key to user config) is available from any worktree. Gating
+-        // it on the primary hid it from the commands the keys govern: `wt
++        // it on the main worktree hid it from the commands the keys govern: `wt
+         // merge` runs from the feature worktree, so a project `[merge]`
+         // section was silently dropped with nothing said (#4144).
+         //
 ```
 
-**File**: `plugins/worktrunk/skills/worktrunk/reference/shell-integration.md` (modified, +1/-1)
+**File**: `tests/integration_tests/bare_repository.rs` (modified, +79/-0)
 ```diff
-@@ -61,7 +61,7 @@ When shell integration isn't working, `wt switch` shows a warning explaining why
- **Fix**: Use `wt` without a path. For testing dev builds, set `WORKTRUNK_BIN`:
+@@ -1249,6 +1249,85 @@ fn test_bare_repo_no_project_config_when_primary_off_branch_and_none_present() {
+     );
+ }
  
- ```bash
--export WORKTRUNK_BIN=./target/debug/wt
-+export WORKTRUNK_BIN="$PWD/target/debug/wt"
- wt switch feature  # Now uses the dev build with shell integration
- ```
- 
-```
-
-**File**: `plugins/worktrunk/types/index.d.ts` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ export type Row = {
-   /** Commits ahead of and behind the default branch. */
-   ahead: number
-   behind: number
--  /** `^…±`: committed changes since the merge base. */
-+  /** `^…±`: lines merging into the default branch would add and delete (the merge-base diff when the merge would conflict). */
-   committed: Lines
-   /** `@±`: uncommitted changes, untracked files included. */
-   uncommitted: Lines
-```
-
-**File**: `skills/worktrunk/reference/shell-integration.md` (modified, +1/-1)
-```diff
-@@ -61,7 +61,7 @@ When shell integration isn't working, `wt switch` shows a warning explaining why
- **Fix**: Use `wt` without a path. For testing dev builds, set `WORKTRUNK_BIN`:
- 
- ```bash
--export WORKTRUNK_BIN=./target/debug/wt
-+export WORKTRUNK_BIN="$PWD/target/debug/wt"
- wt switch feature  # Now uses the dev build with shell integration
- ```
- 
-```
-
----
-
-### Incident Patch 3: `352ce807` (2026-12-02)
-**Commit Message**: skills(running-tend): stop claiming the statusline renders on every redraw (#4975)
-
-The weekly Statusline Cache-Check section of `running-tend` said the
-render "runs on every Claude Code prompt redraw". This PR replaces that
-frequency claim with the description the maintainer asked for on #4972:
-asynchronous statuslines such as Claude Code and tmux run `wt list
-statusline` repeatedly through a session. The section's instructions are
-unchanged.
-
-Why it matters: nightly run
-[46825896157](https://github.com/max-sixty/worktrunk/actions/runs/46825896157)
-loaded this skill and then wrote "the statusline on every Claude Code or
-tmux status redraw" into
-`.config/clawpatch/features/feat_custom_performance.json` on #4972. The
-maintainer [corrected
-it](https://github.com/max-sixty/worktrunk/pull/4972#issuecomment-7337813271),
-because tmux redraws from cached output while the job runs or if it ran
-in the same second. The PR was fixed before merge, but the skill still
-carried the same claim for future sessions to repeat.
-
-The `statusline.rs` comments that mention "every prompt redraw" refer to
-shell prompts (PS1), where the claim holds, so this PR leaves them
-alone.
-
-Evidence is logged on the r
-
-**File**: `.claude/skills/running-tend/SKILL.md` (modified, +4/-3)
-```diff
-@@ -324,9 +324,10 @@ Discovery shortcut: a recent green CI run on `main` flags cargo-install drift di
- ## Weekly Maintenance: Statusline Cache-Check
- 
- Detect new in-process cache-miss duplicates introduced by recent changes by
--profiling a real `wt list statusline --format=claude-code` trace. The render
--runs on every Claude Code prompt redraw, so duplicate git subprocesses there
--compound into measurable fseventsd / IPC load.
-+profiling a real `wt list statusline --format=claude-code` trace. Asynchronous
-+statuslines such as Claude Code and tmux run the render repeatedly through a
-+session, so duplicate git subprocesses there compound into measurable
-+fseventsd / IPC load.
- 
- ```bash
- # Run from any worktree of this repo. `jq -n` builds the stdin JSON so the
++#[test]
++fn test_bare_repo_object_store_config_deprecation_not_pointed_at_config_update() {
++    // In the #3461 state the project config is read from the object store, so
++    // there is no file for `wt config update` to rewrite. A deprecated key in
++    // that config must not produce the warning and its "run `wt config
++    // update`" hint from the bare root, which otherwise counts as the main
++    // worktree: following the hint would change nothing.
++    let test = BareRepoTest::new();
++
++    let main_worktree = test.create_worktree("main", "main");
++    test.commit_in(&main_worktree, "Initial commit");
++
++    // `main_worktree` is a deprecated template variable (renamed to `repo`).
++    let config_dir = main_worktree.join(".config");
++    fs::create_dir_all(&config_dir).unwrap();
++    fs::write(
++        config_dir.join("wt.toml"),
++        "pre-start = \"echo {{ main_worktree }}\"\n",
++    )
++    .unwrap();
++    let output = test
++        .git_command(&main_worktree)
++        .args(["add", ".config/wt.toml"])
++        .run()
++        .unwrap();
++    assert!(output.status.success());
++    test.commit_in(&main_worktree, "Add project config");
++
++    // Park the primary off the default branch, so `main` is checked out nowhere.
++    let output = test
++        .git_command(&main_worktree)
++        .args(["checkout", "-b", "feature-x"])
++        .run()
++        .unwrap();
++    assert!(
++        output.status.success(),
++        "checkout -b feature-x failed: {}",
++        String::from_utf8_lossy(&output.stderr)
++    );
++
++    let mut cmd = test.wt_command();
++    cmd.arg("list").current_dir(test.bare_repo_path());
++    let output = cmd.output().unwrap();
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert!(output.status.success(), "stderr: {stderr}");
++    assert!(
++        !stderr.contains("wt config update") && !stderr.contains("deprecated"),
++        "deprecation in the object-store config must not point at `wt config update`, got: {stderr}"
++    );
++
++    // `wt config show` still lists the deprecation, but points at the commit
++    // that fixes it rather than at `wt config update`.
++    let mut show = test.wt_command();
++    show.args(["config", "show"])
++        .current_dir(test.bare_repo_path());
++    let show_out = show.output().unwrap();
++    let show_stdout = String::from_utf8_lossy(&show_out.stdout);
++    assert!(show_out.status.success(), "stdout: {show_stdout}");
++    assert!(
++        show_stdout.contains("deprecated")
++            && show_stdout.contains("commit them to")
++            && !show_stdout.contains("wt config update"),
++        "expected `wt config show` to point at a commit on main, got: {show_stdout}"
++    );
++
++    // And indeed `wt config update` has nothing to rewrite from here.
++    let mut update = test.wt_command();
++    update
++        .args(["config", "update", "--yes"])
++        .current_dir(test.bare_repo_path());
++    let update_out = update.output().unwrap();
++    let update_stderr = String::from_utf8_lossy(&update_out.stderr);
++    assert!(update_out.status.success(), "stderr: {update_stderr}");
++    assert!(
++        update_stderr.contains("No deprecated settings found"),
++        "expected `wt config update` to find nothing to update, got: {update_stderr}"
++    );
++}
++
+ #[test]
+ fn test_bare_repo_committed_config_does_not_supersede_override() {
+     // Companion to the #3461 fix: the object-store fallback must never
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4977** (2026-12-03): chore: remove unused ProjectListConfig::is_configured and fix stale references (@worktrunk-bot)
+- **PR #4976** (2026-12-03): fix(config): don't point at wt config update for object-store project config (@worktrunk-bot)
 - **PR #4975** (2026-12-02): skills(running-tend): stop claiming the statusline renders on every redraw (@worktrunk-bot)
 - **PR #4973** (2026-12-02): test(helpers): remove unused fixtures and placeholder filters no snapshot uses (@worktrunk-bot)
 - **PR #4972** (2026-12-02): docs: fix stale ^…± type comment, statusline command name, and relative WORKTRUNK_BIN example (@worktrunk-bot)
 - **PR #4969** (2026-12-01): docs(readme): refresh status month to December 2026 (@worktrunk-bot)
-- **PR #4968** (2026-12-01): docs: correct stale comments on wt list's git commands, LLM prompt variables, and SHA cache size (@worktrunk-bot)
-- **PR #4966** (closed): fix: regenerate Cargo.lock so builds on main stop rewriting it (@worktrunk-bot)
 
 ---
 
@@ -2377,74 +2413,37 @@ Evidence is logged on the r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(helpers): remove unused fixtures and placeholder filters no snapshot uses
+## X. remove unused ProjectListConfig::is_configured and fix stale references
 
 **RULE**:
-When implementing operations in `tests/common/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.config/clawpatch/features/feat_custom_hook_logs.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6852f2f7`: test(helpers): remove unused fixtures and placeholder filters no snapshot uses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `075a57ae`: remove unused ProjectListConfig::is_configured and fix stale references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/common/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/clawpatch/features/feat_custom_hook_logs.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// PTY tests get this through `native_pty_system` (and `open_pty`, which calls
-/// it) rather than calling it directly.
+      "path": "src/commands/run_pipeline.rs",
+      "reason": "command_log_name and HookLog::hook call sites: the hook and command names written to log paths"
+      "path": "tests/integration_tests/config_state.rs",
+      "command": "cargo test --test integration config_state"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// **Preferred usage**: Use the `pty_safe` rstest fixture instead of calling directly:
-/// ```ignore
-/// use rstest::rstest;
-/// use crate::common::pty_safe;
-///
-/// #[rstest]
-/// fn test_something(_pty_safe: ()) {
-///     // PTY operations here won't cause SIGTTIN/SIGTTOU stops
-/// }
-/// ```
-/// Rstest fixture that blocks SIGTTIN/SIGTTOU signals before each test.
-///
-/// Use this for any test that performs PTY operations to prevent the test
-/// from being stopped when running in background process groups (e.g., Codex).
-///
-/// # Example
-/// ```ignore
-/// use rstest::rstest;
-/// use crate::common::pty_safe;
-///
-/// #[rstest]
-/// fn test_pty_interaction(_pty_safe: ()) {
-///     // PTY operations here are safe from SIGTTIN/SIGTTOU stops
-/// }
-/// ```
-#[cfg(unix)]
-#[rstest::fixture]
-pub fn pty_safe() {
-    ignore_tty_signals();
-}
-
-/// Merge test setup with multiple commits on feature branch.
-///
-/// Creates a repo with:
-/// - Primary worktree on main (unchanged)
-/// - A feature worktree with two commits: `file1.txt` and `file2.txt`
-///
-/// Returns `(repo, feature_worktree_path)`.
-///
-/// # Example
-/// ```ignore
-/// #[rstest]
-/// fn test_squash(merge_scenario_multi_commit: (TestRepo, 
+      "path": "src/commands/hook_commands.rs",
+      "reason": "hook command resolution that produces the names written to log paths"
+      "path": "tests/integration_tests/hook_show.rs",
+      "command": "cargo test --test integration hook_show"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6852f2f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `075a57ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

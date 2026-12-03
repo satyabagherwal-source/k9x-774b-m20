@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T17:24:12.714Z",
+  "last_updated": "2026-12-03T17:34:08.597Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
-      "verified_at": "2026-12-02T14:58:25.874Z",
+      "content_hash": "8865e80c027ded9bfaa412dc1b4495d17d72f9a2203ad13e5932cac2df58933b",
+      "verified_at": "2026-12-03T17:33:55.929Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T14:58:25.874Z"
+      "last_updated": "2026-12-03T17:33:55.929Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
-      "verified_at": "2026-12-02T20:38:21.668Z",
+      "content_hash": "89f0b8e61a2e25e9d2cda0f550ec0c49d0dceeff43cdda3ef0bf6ac94faa0458",
+      "verified_at": "2026-12-03T17:34:08.597Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:38:21.668Z"
+      "last_updated": "2026-12-03T17:34:08.597Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
-      "verified_at": "2026-12-02T22:05:43.170Z",
+      "content_hash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
+      "verified_at": "2026-12-03T17:34:03.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:05:43.170Z"
+      "last_updated": "2026-12-03T17:34:03.974Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "df96fe452f455f5b76420ed14fca7204323b159d05a116fafd3fda03b4615d19",
-      "verified_at": "2026-12-01T11:07:03.559Z",
+      "content_hash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
+      "verified_at": "2026-12-03T17:34:01.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:07:03.559Z"
+      "last_updated": "2026-12-03T17:34:01.900Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",
@@ -15681,14 +15681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-      "content_hash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
-      "verified_at": "2026-11-28T20:46:41.280Z",
+      "content_hash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
+      "verified_at": "2026-12-03T17:33:54.187Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:46:41.280Z"
+      "last_updated": "2026-12-03T17:33:54.187Z"
     },
     "Ryder-Sun/Meldwork": {
       "repository": "Ryder-Sun/Meldwork",

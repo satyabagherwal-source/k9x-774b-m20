@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "352ce807",
+    "sourceVersion": "d3e00a74",
     "license": "Apache-2.0",
-    "contentHash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
-    "lastHarvestedAt": "2026-12-02T14:58:25.863Z",
+    "contentHash": "8865e80c027ded9bfaa412dc1b4495d17d72f9a2203ad13e5932cac2df58933b",
+    "lastHarvestedAt": "2026-12-03T17:33:55.920Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "25d8e2c0",
+    "sourceVersion": "e6b0e7cd",
     "license": "Apache-2.0",
-    "contentHash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
-    "lastHarvestedAt": "2026-12-02T20:38:21.656Z",
+    "contentHash": "89f0b8e61a2e25e9d2cda0f550ec0c49d0dceeff43cdda3ef0bf6ac94faa0458",
+    "lastHarvestedAt": "2026-12-03T17:34:08.589Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "7b52d9fc",
+    "sourceVersion": "cf7f54eb",
     "license": "Apache-2.0",
-    "contentHash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
-    "lastHarvestedAt": "2026-12-02T22:05:43.159Z",
+    "contentHash": "258f5ee2667740d3c6a28d43a14bf6a11fe5ac8584f58c07ae97534e05a3c51c",
+    "lastHarvestedAt": "2026-12-03T17:34:03.965Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "a325b337",
+    "sourceVersion": "d6fce043",
     "license": "MIT",
-    "contentHash": "df96fe452f455f5b76420ed14fca7204323b159d05a116fafd3fda03b4615d19",
-    "lastHarvestedAt": "2026-12-01T11:07:03.550Z",
+    "contentHash": "9c2468bff171c1a1f7faed0ea53a3b9e2aebabad8f54d3b2f304c91c6ba291dd",
+    "lastHarvestedAt": "2026-12-03T17:34:01.892Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {
@@ -10435,8 +10435,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceVersion": "hf-orcarouter-orcacyber-nano-1.0",
     "license": "Open-Source",
-    "contentHash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
-    "lastHarvestedAt": "2026-11-28T20:46:41.274Z",
+    "contentHash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
+    "lastHarvestedAt": "2026-12-03T17:33:54.179Z",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0"
   },
   "ryder-sun-meldwork": {

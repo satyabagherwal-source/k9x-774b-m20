@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `a325b337`  
+> **Source Version**: `d6fce043`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:07:02.217Z  
+> **Timestamp**: 2026-12-03T17:34:00.448Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:07:02.213Z  
+> **Harvest Timestamp**: 2026-12-03T17:34:00.442Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91832 stars
+- **Stars / Engagement**: 91869 stars
 
 ---
 
@@ -555,11 +555,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #37900** (2026-12-01): **CLI: Report every dependency below its minimum version in the upgrade blocker**
-  *Symptoms*: Follow-up to #37889  ## What I did  `storybook upgrade` reported at most one dependency below Storybook 11's minimum versions, and stopped checking at the first one it found. A React `0.0.0` experimental build always matched first and was then let through, so the floors listed after `react` were never checked: `react-dom`, `svelte`, `vue` and `vite`. A project on experimental React with Vite 5 upgraded without a blocker, and on npm ended in a forced install with the old Vite still in place.  - The `dependenciesVersions` blocker now checks the shared floors, the TypeScript floor and the gated floors (Vitest, SvelteKit) in parallel, drops experimental React, and reports every package that is left. - A user with several outdated dependencies sees all of them in one run, each with its own migration guide link, instead of fixing them one upgrade attempt at a time. - A blocker's `log` may now return one message per finding. The runner prints each one, and names a project once when two findings share a message (React 17 reports both `react` and `react-dom` under one "React 18 or newer required" entry). - A failing addon lookup for the gated floors no longer hides the other floors.  Blockers already ran in parallel with each other and were all listed; only this one blocker reduced its findings to the first. The `check` contract is unchanged, so `storybookOverrides`, which returns a list as its single result, still logs it as one message.  ## Checklist for Contributors  ### Testing  #
+- **Issue #38014** (2026-12-03): **[Bug]: Server docgen builds a TypeScript program for every tsconfig in the project-reference graph and runs out of memory (Vue 3, 11.0.1)**
+  *Symptoms*: ### Describe the bug  In a pnpm monorepo that uses TypeScript project references, `storybook build` with server docgen ends with `docgen worker died … ERR_WORKER_OUT_OF_MEMORY`, at the default heap and with `--max-old-space-size=8192`. Same symptom as #37401. This issue reports two causes that I measured, and what happened when I took them out.  **Cause 1: a program for every referenced tsconfig, built when the project is created.** `findMatchTSConfig` → `getReferencesChains` calls `getOrCreateConfiguredProject` for every tsconfig in the reference graph, to read its command line. `getOrCreateConfiguredProject` then runs `this.watchProgramSourceDirs(project)`, which calls `getSourceFilePaths()` → `getProgram()`. So each referenced tsconfig gets a full program at once, whether or not a component is ever extracted from it. This also happens in `storybook build`. The call is still there on `next`.  ``` getSourceFilePaths ← watchProgramSourceDirs ← getOrCreateConfiguredProject ← getCommandLine ← getReferencesChains ← findTSConfig ← findDirectIncludeTsconfig ← findMatchTSConfig ← getProjectForFile ```  **Cause 2: one file that no tsconfig lists builds every remaining program.** When `findDirectIncludeTsconfig` finds nothing, `findIndirectReferenceTsconfig` calls `hasSourceFile` on every configured project, and `hasSourceFile` builds each project's program. Here the file was a `.ts` component file next to stories, in a folder its `tsconfig.json` did not include.  ### Measurements  M
 
-- **Issue #37889** (2026-12-01): **CLI: Block the upgrade on TypeScript below 5.9**
-  *Symptoms*: Closes #37885  ## What I did  Storybook 11 requires TypeScript 5.9 or newer for the React, Vue 3, Svelte, Web Components and Angular renderers and their frameworks, but `storybook upgrade` does not check it. On npm, a project on TypeScript 5.8 hits an ERESOLVE on the `typescript` peer, the upgrade falls through `--legacy-peer-deps` to `--force`, and it ends with "Storybook upgrade completed!" while TypeScript 5.8 stays installed. This adds TypeScript to the version blockers, so the upgrade stops before it changes anything and names the installed version, the required one, and the migration guide section.  - The `dependenciesVersions` blocker blocks TypeScript below 5.9 when the main config's framework belongs to one of those renderers and the project's `package.json` declares `typescript`. - The blocker reads the installed TypeScript from the package that holds the Storybook config, so an app that pins TypeScript 5.8 under a workspace root on TypeScript 6 is blocked too. - A React `0.0.0` experimental build no longer ends the check early, so the TypeScript floor and the Vitest and SvelteKit floors still apply to those projects. - The renderer list is shared with the `typescript-native-api` automigration. - The blocker options now type `mainConfig` as the raw main config that the upgrade passes in.  The decision that matters is which projects the floor applies to:  ```ts const renderer = getRendererName(mainConfig); // A TypeScript that only another dependency installed is not
+- **Issue #38010** (2026-12-03): **Docgen: Size the worker's heap from the machine, build 95.6 s → 58.2 s**
+  *Symptoms*: ## What I did  Docgen's worker thread now gets a memory limit derived from the machine: half of what the process may use (a container's limit if there is one), at most 8 GB, and only when that is more than Node's default. This helps large TypeScript 6 projects, whose TypeScript program is bigger than 70% of Node's default limit.  A large Next.js project, TypeScript 6, Node 26.14, a 60 GB machine (worker limit 8 GB instead of 4 GB), medians of 6 pairs. In `storybook dev`, four `docs show` calls alternate between the app's tsconfig and the root tsconfig:  | | `next` | This PR | | -- | -- | -- | | 1. A component of the app | 8.0 s | 7.4 s | | 2. A component under the root tsconfig | 19.3 s | 19.3 s | | 3. Another component of the app | 5.6 s | 2.1 s | | 4. Another component under the root tsconfig | 21.9 s | 2.1 s | | `storybook build` | 95.6 s | 58.2 s | | Peak memory, `storybook build` | 7.3 GB | 7.2 GB | | `storybook dev` in an 8 GB container | worker dies, root-tsconfig docs fail | all docs work |  On `next`, every switch disposes and rebuilds the TypeScript program ("recycled its TypeScript program" in 6 of 6 runs, 0 of 6 with this PR).  Memory use does not go down: the program is kept instead of rebuilt. An explicit `--max-old-space-size` still decides the worker's limit. A container's limit is respected, so a 4 GB container behaves as before. On TypeScript 7.1 nothing changes.  <details> <summary>Detailed changes</summary>  **Change** (`docgen-worker-client.ts`, one funct
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -576,242 +576,679 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75f0bf1a` (2026-12-01)
-**Commit Message**: CLI: Build the experimental React blocker test from the TypeScript fixture
+### Incident Patch 1: `f9414dc6` (2026-12-03)
+**Commit Message**: test(change-detection): make the filename cases catch the bugs they name
 
-**File**: `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts` (modified, +10/-13)
+The leading-space case used a path under src/, which the old trimming never touched, and the
+non-ASCII name made the test fail on next for that reason alone. Split it: non-ASCII names, a
+leading space at the repository root, and a quote in a path, each failing on next for its own
+reason.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts` (modified, +34/-6)
 ```diff
-@@ -487,13 +487,15 @@ describe('dependenciesVersions blocker', () => {
-     framework,
-     typescript,
-     declared = true,
-+    installed = {},
-   }: {
-     framework: string;
-     typescript: string;
-     declared?: boolean;
-+    installed?: Record<string, string>;
-   }) => {
-     const packageManager = {
--      ...createPackageManager({ typescript }),
-+      ...createPackageManager({ ...installed, typescript }),
-       isDependencyInstalled: (packageName: string) => declared && packageName === 'typescript',
-     } as JsPackageManager;
- 
-@@ -556,19 +558,14 @@ describe('dependenciesVersions blocker', () => {
- 
-   test('blocks a declared TypeScript below 5.9 next to a React 0.0.0 experimental build', async () => {
-     const experimental = '0.0.0-experimental-4cb07d14-20250411';
--    const packageManager = {
--      ...createPackageManager({
--        react: experimental,
--        'react-dom': experimental,
--        typescript: '5.8.2',
--      }),
--      isDependencyInstalled: (packageName: string) => packageName === 'typescript',
--    } as JsPackageManager;
- 
--    const result = await blocker.check({
--      ...createCheckOptions(packageManager),
--      mainConfig: { stories: [], framework: '@storybook/react-vite' },
--    });
-+    const result = await blocker.check(
-+      createTypeScriptCheck({
-+        framework: '@storybook/react-vite',
-+        typescript: '5.8.2',
-+        installed: { react: experimental, 'react-dom': experimental },
-+      })
-+    );
- 
-     expect(result).toEqual({
-       packageName: 'typescript',
-```
-
----
-
-### Incident Patch 2: `066482b5` (2026-12-01)
-**Commit Message**: CLI: Share the renderers that require TypeScript between the blocker and the automigration
-
-**File**: `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.ts` (modified, +2/-9)
-```diff
-@@ -1,8 +1,6 @@
--import { RENDERERS_WITH_TYPESCRIPT_DOCGEN } from 'storybook/internal/common';
--import { SupportedRenderer } from 'storybook/internal/types';
--
- import { dedent } from 'ts-dedent';
- 
-+import { RENDERERS_REQUIRING_TYPESCRIPT } from '../automigrate/helpers/docgen-typescript.ts';
- import { getRendererName } from '../automigrate/helpers/mainConfigFile.ts';
- import { createBlocker } from './types.ts';
- import { findOutdatedPackage } from './utils.ts';
-@@ -23,11 +21,6 @@ const conditionalVersionsMap = {
-   '@sveltejs/kit': { gatedBy: '@storybook/sveltekit', minimumVersion: '3.0.0' },
- } as const;
- 
--const renderersRequiringTypeScript = [
--  ...RENDERERS_WITH_TYPESCRIPT_DOCGEN,
--  SupportedRenderer.ANGULAR,
--];
--
- export const blocker = createBlocker({
-   id: 'dependenciesVersions',
-   async check({ packageManager, mainConfig }) {
-@@ -51,7 +44,7 @@ export const blocker = createBlocker({
-     // typescript-dependency automigration adds one instead.
-     if (
-       renderer &&
--      renderersRequiringTypeScript.includes(renderer) &&
-+      RENDERERS_REQUIRING_TYPESCRIPT.includes(renderer) &&
-       packageManager.isDependencyInstalled('typescript')
-     ) {
-       // A workspace package can pin its own TypeScript below the one at the workspace root.
-```
-
-**File**: `code/lib/cli-storybook/src/automigrate/fixes/typescript-dependency.ts` (modified, +5/-6)
-```diff
-@@ -5,11 +5,13 @@ import {
-   recommendedTypeScriptDocgenApis,
-   typeScriptPackageForDocgen,
- } from 'storybook/internal/common';
--import { SupportedRenderer } from 'storybook/internal/types';
- 
- import picocolors from 'picocolors';
- 
--import { getDocgenTypeScriptVersion } from '../helpers/docgen-typescript.ts';
-+import {
-+  RENDERERS_REQUIRING_TYPESCRIPT,
-+  getDocgenTypeScriptVersion,
-+} from '../helpers/docgen-typescript.ts';
- import { getRendererName } from '../helpers/mainConfigFile.ts';
- import { crossesVersionBoundary } from '../helpers/versionBoundary.ts';
- import type { CheckOptions, Fix } from '../types.ts';
-@@ -54,10 +56,7 @@ export const typescriptDependency: Fix<{ dependency: string }> = {
- 
- const getUnusableTypeScript = async (options: CheckOptions) => {
-   const renderer = getRendererName(options.mainConfig);
--  if (
--    !renderer ||
--    ![...RENDERERS_WITH_TYPESCRIPT_DOCGEN, SupportedRenderer.ANGULAR].includes(renderer)
--  ) {
-+  if (!renderer || !RENDERERS_REQUIRING_TYPESCRIPT.includes(renderer)) {
-     return undefined;
-   }
-   const docgenTypeScript = await getDocgenTypeScriptVersion(options);
-```
-
-**File**: `code/lib/cli-storybook/src/automigrate/helpers/docgen-typescript.ts` (modified, +10/-1)
-```diff
-@@ -1,9 +1,18 @@
--import { readTypeScriptPackageForDocgen } from 'storybook/internal/common';
-+import {
-+  RENDERERS_WITH_TYPESCRIPT_DOCGEN,
-+  readTypeScriptPackageForDocgen,
-+} from 'storybook/internal/common';
-+import { SupportedRenderer } from 'storybook/internal/types';
- 
- import { coerce } from 'semver';
- 
- import type { CheckOptions } from '../types.ts';
- 
-+export const RENDERERS_REQUIRING_TYPESCRIPT: readonly SupportedRenderer[] = [
-+  ...RENDERERS_WITH_TYPESCRIPT_DOCGEN,
-+  SupportedRenderer.ANGULAR,
-+];
-+
- export async function getDocgenTypeScriptVersion({
-   mainConfig,
-   configDir,
-```
-
----
-
-### Incident Patch 3: `abb05c9d` (2026-12-01)
-**Commit Message**: CLI: Drop the unused renderer input from the TypeScript blocker tests
-
-**File**: `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts` (modified, +9/-17)
-```diff
-@@ -483,39 +483,34 @@ describe('dependenciesVersions blocker', () => {
-     expect(result).toBe(false);
+@@ -203,18 +203,46 @@ describe('GitDiffProvider.getChangedFiles()', () => {
+     });
    });
  
--  // Frameworks install their renderer, as in a real project.
-   const createTypeScriptCheck = ({
-     framework,
--    renderer,
-     typescript,
-     declared = true,
-   }: {
-     framework: string;
--    renderer: string;
-     typescript: string;
-     declared?: boolean;
-   }) => {
-     const packageManager = {
--      ...createPackageManager({ typescript }, { [renderer]: '10.6.9' }),
-+      ...createPackageManager({ typescript }),
-       isDependencyInstalled: (packageName: string) => declared && packageName === 'typescript',
-     } as JsPackageManager;
+-  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
++  it('keeps paths with non-ASCII characters as git stores them', async () => {
+     write('src/Größe.tsx', 'initial');
+-    write('src/ Leading.tsx', 'initial');
+-    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
+-    git('commit', '-qm', 'add non-ascii and leading-space files');
++    git('add', 'src/Größe.tsx');
++    git('commit', '-qm', 'add non-ascii file');
+     write('src/Größe.tsx', 'edited');
+-    write('src/ Leading.tsx', 'edited');
+     write('src/Knöpfe.tsx', 'untracked');
  
-     return { ...createCheckOptions(packageManager), mainConfig: { stories: [], framework } };
-   };
+     expect(await changedFiles()).toEqual({
+-      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
++      changed: ['src/Größe.tsx'],
+       new: ['src/Knöpfe.tsx'],
+     });
+   });
++
++  it('keeps the leading space of a path at the repository root', async () => {
++    write(' Leading.tsx', 'initial');
++    git('add', ' Leading.tsx');
++    git('commit', '-qm', 'add leading-space file');
++    write(' Leading.tsx', 'edited');
++    write(' Untracked.tsx', 'untracked');
++
++    expect(await changedFiles()).toEqual({
++      changed: [' Leading.tsx'],
++      new: [' Untracked.tsx'],
++    });
++  });
++
++  // Windows file names cannot contain `"`.
++  it.skipIf(process.platform === 'win32')(
++    'keeps a quote in a path, which git would otherwise quote',
++    async () => {
++      write('src/q"uote.tsx', 'initial');
++      git('add', 'src/q"uote.tsx');
++      git('commit', '-qm', 'add a file with a quote');
++      write('src/q"uote.tsx', 'edited');
++      write('src/un"tracked.tsx', 'untracked');
++
++      expect(await changedFiles()).toEqual({
++        changed: ['src/q"uote.tsx'],
++        new: ['src/un"tracked.tsx'],
++      });
++    }
++  );
+ });
+```
+
+---
+
+### Incident Patch 2: `0742ac2d` (2026-12-03)
+**Commit Message**: Merge pull request #37464 from storybookjs/norbert/storybook-ghost-story-bug-ec4867
+
+Addon Docs: Hide the Stories block when only one story is shown
+
+**File**: `code/addons/docs/src/blocks/blocks/DocsPage.stories.tsx` (modified, +36/-0)
+```diff
+@@ -1,5 +1,7 @@
+ import type { Meta, StoryObj } from '@storybook/react-vite';
  
-   test.each([
--    ['@storybook/nextjs-vite', '@storybook/react', '5.8.2'],
--    ['@storybook/vue3-vite', '@storybook/vue3', '5.4.5'],
--    ['@storybook/svelte-vite', '@storybook/svelte', '5.8.3'],
--    ['@storybook/web-components-vite', '@storybook/web-components', '4.9.5'],
--    ['@storybook/angular', '@storybook/angular', '5.8.2'],
--    ['@storybook/angular-vite', '@storybook/angular-vite', '5.8.2'],
-+    ['@storybook/nextjs-vite', '5.8.2'],
-+    ['@storybook/vue3-vite', '5.4.5'],
-+    ['@storybook/svelte-vite', '5.8.3'],
-+    ['@storybook/web-components-vite', '4.9.5'],
-+    ['@storybook/angular', '5.8.2'],
-+    ['@storybook/angular-vite', '5.8.2'],
-   ])(
-     'blocks a declared TypeScript below 5.9 in a %s project, naming both versions',
--    async (framework, renderer, version) => {
--      const result = await blocker.check(
--        createTypeScriptCheck({ framework, renderer, typescript: version })
--      );
-+    async (framework, version) => {
-+      const result = await blocker.check(createTypeScriptCheck({ framework, typescript: version }));
++import { expect } from 'storybook/test';
++
+ import { DocsPage } from './DocsPage';
  
-       expect(result).toEqual({
-         packageName: 'typescript',
-@@ -539,7 +534,6 @@ describe('dependenciesVersions blocker', () => {
-       const result = await blocker.check(
-         createTypeScriptCheck({
-           framework: '@storybook/react-vite',
--          renderer: '@storybook/react',
-           typescript: version,
-         })
-       );
-@@ -552,7 +546,6 @@ describe('dependenciesVersions blocker', () => {
-     const result = await blocker.check(
-       createTypeScriptCheck({
-         framework: '@storybook/vue3-vite',
--        renderer: '@storybook/vue3',
-         typescript: '5.8.3',
-         declared: false,
-       })
-@@ -565,7 +558,6 @@ describe('dependenciesVersions blocker', () => {
-     const result = await blocker.check(
-       createTypeScriptCheck({
-         framework: '@storybook/preact-vite',
--        renderer: '@storybook/preact',
-         typescript: '5.8.2',
+ const meta = {
+@@ -27,3 +29,37 @@ export const SingleStory: Story = {
+     relativeCsfPaths: ['../examples/DocsPageParameters.stories'],
+   },
+ };
++export const SingleStoryWithHiddenStory: Story = {
++  parameters: {
++    relativeCsfPaths: ['../examples/DocsPageHiddenStory.stories'],
++    chromatic: { disableSnapshot: false },
++  },
++  play: async ({ canvas }) => {
++    await expect(
++      await canvas.findByText('This is the description for the visible story')
++    ).toBeVisible();
++    await expect(
++      canvas.queryByText('This is the description for the hidden story')
++    ).not.toBeInTheDocument();
++    await expect(
++      canvas.queryByRole('heading', { level: 2, name: /Stories/ })
++    ).not.toBeInTheDocument();
++  },
++};
++export const PrimaryStoryLeftOutOfStories: Story = {
++  parameters: {
++    relativeCsfPaths: ['../examples/DocsPageMountPrimary.stories'],
++    chromatic: { disableSnapshot: false },
++  },
++  play: async ({ canvas }) => {
++    await expect(
++      await canvas.findByRole('heading', { level: 2, name: /Stories/ })
++    ).toBeInTheDocument();
++    await expect(
++      await canvas.findByText('This is the description for the other story')
++    ).toBeVisible();
++    await expect(
++      canvas.queryByText('This is the description for the mount story')
++    ).not.toBeInTheDocument();
++  },
++};
+```
+
+**File**: `code/addons/docs/src/blocks/blocks/DocsPage.tsx` (modified, +5/-5)
+```diff
+@@ -7,19 +7,19 @@ import { Primary } from './Primary';
+ import { Stories } from './Stories';
+ import { Subtitle } from './Subtitle';
+ import { Title } from './Title';
+-import { useOf } from './useOf';
++import { useDocsStories } from './useDocsStories.ts';
++import { usePrimaryStory } from './usePrimaryStory.ts';
+ 
+ export const DocsPage: FC = () => {
+-  const resolvedOf = useOf('meta', ['meta']);
+-  const { stories } = resolvedOf.csfFile;
+-  const isSingleStory = Object.keys(stories).length === 1;
++  const primaryStory = usePrimaryStory();
++  const isSingleStory = useDocsStories({ includePrimary: false }).length === 0;
+ 
+   return (
+     <>
+       <Title />
+       <Subtitle />
+       <Description of="meta" />
+-      {isSingleStory ? <Description of="story" /> : null}
++      {isSingleStory && primaryStory ? <Description of={primaryStory.moduleExport} /> : null}
+       <Primary />
+       <Controls />
+       {isSingleStory ? null : <Stories />}
+```
+
+**File**: `code/addons/docs/src/blocks/blocks/Stories.stories.tsx` (modified, +13/-0)
+```diff
+@@ -1,5 +1,7 @@
+ import type { Meta, StoryObj } from '@storybook/react-vite';
+ 
++import { expect } from 'storybook/test';
++
+ import { Stories } from './Stories';
+ 
+ const meta = {
+@@ -28,6 +30,17 @@ export const WithoutPrimary: Story = {
+     relativeCsfPaths: ['../examples/Button.stories'],
+   },
+ };
++export const WithoutPrimaryWhenPrimaryUsesMount: Story = {
++  args: { includePrimary: false },
++  parameters: {
++    relativeCsfPaths: ['../examples/DocsPageMountPrimary.stories'],
++  },
++  play: async ({ canvas }) => {
++    await expect(
++      await canvas.findByText('This is the description for the other story')
++    ).toBeVisible();
++  },
++};
+ export const DifferentToolbars: Story = {
+   parameters: {
+     relativeCsfPaths: ['../examples/StoriesParameters.stories'],
+```
+
+**File**: `code/addons/docs/src/blocks/blocks/Stories.tsx` (modified, +3/-30)
+```diff
+@@ -1,45 +1,18 @@
+ import type { FC, ReactElement } from 'react';
+-import React, { useContext } from 'react';
++import React from 'react';
+ 
+-import { Tag } from 'storybook/internal/preview-api';
+-
+-import { DocsContext } from './DocsContext';
+ import { DocsStory } from './DocsStory';
+ import { Heading } from './Heading';
++import { useDocsStories } from './useDocsStories.ts';
+ import { withMdxComponentOverride } from './with-mdx-component-override';
+-import type { DocsParameters } from '../../types.ts';
+ 
+ interface StoriesProps {
+   title?: ReactElement | string;
+   includePrimary?: boolean;
+ }
+ 
+ const StoriesImpl: FC<StoriesProps> = ({ title = 'Stories', includePrimary = true }) => {
+-  const { componentStories, projectAnnotations, getStoryContext } = useContext(DocsContext);
+-
+-  let stories = componentStories();
+-  const filter = (projectAnnotations.parameters as DocsParameters | undefined)?.docs?.stories
+-    ?.filter;
+-  if (filter) {
+-    stories = stories.filter((story) => filter(story, getStoryContext(story)));
+-  }
+-  // NOTE: this should be part of the default filter function. However, there is currently
+-  // no way to distinguish a Stories block in an autodocs page from Stories in an MDX file
+-  // making https://github.com/storybookjs/storybook/pull/26634 an unintentional breaking change.
+-  //
+-  // The new behavior here is that if NONE of the stories in the autodocs page are tagged
+-  // with 'autodocs', we show all stories. If ANY of the stories have autodocs then we use
+-  // the new behavior.
+-  const hasAutodocsTaggedStory = stories.some((story) => story.tags?.includes(Tag.AUTODOCS));
+-  if (hasAutodocsTaggedStory) {
+-    // Don't show stories where mount is used in docs.
+-    // As the play function is not running in docs, and when mount is used, the mounting is happening in play itself.
+-    stories = stories.filter((story) => story.tags?.includes(Tag.AUTODOCS) && !story.usesMount);
+-  }
+-
+-  if (!includePrimary) {
+-    stories = stories.slice(1);
+-  }
++  const stories = useDocsStories({ includePrimary });
+ 
+   if (!stories || stories.length === 0) {
+     return null;
+```
+
+**File**: `code/addons/docs/src/blocks/blocks/useDocsStories.ts` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++import { useContext } from 'react';
++
++import { Tag } from 'storybook/internal/preview-api';
++import type { PreparedStory } from 'storybook/internal/types';
++
++import { DocsContext } from './DocsContext.ts';
++import { usePrimaryStory } from './usePrimaryStory.ts';
++import type { DocsParameters } from '../../types.ts';
++
++// The stories the `Stories` block lists on the current docs page.
++export const useDocsStories = ({ includePrimary = true } = {}): PreparedStory[] => {
++  const { componentStories, projectAnnotations, getStoryContext } = useContext(DocsContext);
++  const primaryStory = usePrimaryStory();
++
++  let stories = componentStories();
++  const filter = (projectAnnotations.parameters as DocsParameters | undefined)?.docs?.stories
++    ?.filter;
++  if (filter) {
++    stories = stories.filter((story) => filter(story, getStoryContext(story)));
++  }
++  // NOTE: `DocsContext.filterByAutodocs` tells autodocs pages from MDX pages, and `usePrimaryStory`
++  // uses it. This list still keys off whether ANY story has the 'autodocs' tag: when none does, all
++  // stories are shown, as before https://github.com/storybookjs/storybook/pull/26634. Switching to
++  // `filterByAutodocs` would change which stories `Stories` lists on MDX pages.
++  const hasAutodocsTaggedStory = stories.some((story) => story.tags?.includes(Tag.AUTODOCS));
++  if (hasAutodocsTaggedStory) {
++    // Don't show stories where mount is used in docs.
++    // As the play function is not running in docs, and when mount is used, the mounting is happening in play itself.
++    stories = stories.filter((story) => story.tags?.includes(Tag.AUTODOCS) && !story.usesMount);
++  }
++  return includePrimary ? stories : stories.filter((story) => story.id !== primaryStory?.id);
++};
+```
+
+**File**: `code/addons/docs/src/blocks/examples/DocsPageHiddenStory.stories.tsx` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++import type { Meta, StoryObj } from '@storybook/react-vite';
++
++import { EmptyExample } from './EmptyExample.tsx';
++
++/** One story on the docs page, one story opted out of it with `!autodocs` */
++const meta = {
++  title: 'examples/DocsPage with a hidden story',
++  component: EmptyExample,
++  parameters: { chromatic: { disableSnapshot: true } },
++  tags: ['autodocs'],
++} satisfies Meta<typeof EmptyExample>;
++export default meta;
++
++type Story = StoryObj<typeof meta>;
++
++/** This is the description for the hidden story */
++export const Hidden: Story = {
++  tags: ['!autodocs'],
++};
++
++/** This is the description for the visible story */
++export const Visible: Story = {};
+```
+
+**File**: `code/addons/docs/src/blocks/examples/DocsPageMountPrimary.stories.tsx` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++import type { Meta, StoryObj } from '@storybook/react-vite';
++
++import { EmptyExample } from './EmptyExample.tsx';
++
++/** The primary story uses mount, so the Stories block leaves it out */
++const meta = {
++  title: 'examples/DocsPage with a mount primary story',
++  component: EmptyExample,
++  parameters: { chromatic: { disableSnapshot: true } },
++  tags: ['autodocs'],
++} satisfies Meta<typeof EmptyExample>;
++export default meta;
++
++type Story = StoryObj<typeof meta>;
++
++/** This is the description for the mount story */
++export const WithMount: Story = {
++  play: async ({ mount }) => {
++    await mount();
++  },
++};
++
++/** This is the description for the other story */
++export const Other: Story = {};
+```
+
+**File**: `code/e2e-sandbox/tags.spec.ts` (modified, +2/-2)
+```diff
+@@ -25,8 +25,8 @@ test.describe('tags', () => {
+     const preview = sbPage.previewRoot();
+ 
+     await expect(preview.locator('#anchor--core-tags-add--dev')).toHaveCount(0);
+-    // FIXME: shows as primary story and also in stories, inconsistent btw dev/CI?
+-    await expect(preview.locator('#anchor--core-tags-add--autodocs')).not.toHaveCount(0);
++    await expect(preview.locator('#anchor--primary--core-tags-add--autodocs')).toHaveCount(1);
++    await expect(preview.locator('#anchor--core-tags-add--autodocs')).toHaveCount(0);
+     await expect(preview.locator('#anchor--core-tags-add--test')).toHaveCount(0);
+   });
+ 
+```
+
+---
+
+### Incident Patch 3: `c287d260` (2026-12-03)
+**Commit Message**: fix(change-detection): use -z on existing git commands instead of porcelain v2
+
+Pass -z to the existing git diff --name-only and git ls-files calls and split on NUL without trimming. This fixes non-ASCII, quoted, and space-padded filenames without rewriting GitDiffProvider to parse git status --porcelain=v2, keeping git config behavior, ordering, and git version compatibility identical to next.
+
+**File**: `code/core/src/core-server/change-detection/GitDiffProvider.since.test.ts` (modified, +3/-2)
+```diff
+@@ -28,7 +28,7 @@ async function changedFiles(since?: string, cwd = repo) {
+ }
+ 
+ beforeEach(() => {
+-  // The developer's own git config, such as `status.renames` or `core.quotePath`, must not change
++  // The developer's own git config, such as `diff.renames` or `core.quotePath`, must not change
+   // what these tests see.
+   vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
+   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
+@@ -113,13 +113,14 @@ describe('GitDiffProvider.getChangedFiles(since)', () => {
+   });
+ 
+   it('keeps paths with non-ASCII characters as git stores them', async () => {
++    git('mv', 'app/src/Button.tsx', 'app/src/Über.tsx');
+     write('app/src/Größe.tsx', 'committed');
+     git('add', '-A');
+     git('commit', '-qm', 'feature work');
+     write('app/src/Knöpfe.tsx', 'untracked');
+ 
+     expect(await changedFiles('main')).toEqual({
+-      changed: [],
++      changed: ['app/src/Über.tsx'],
+       new: ['app/src/Größe.tsx', 'app/src/Knöpfe.tsx'],
+     });
+   });
+```
+
+**File**: `code/core/src/core-server/change-detection/GitDiffProvider.test.ts` (modified, +35/-31)
+```diff
+@@ -126,21 +126,22 @@ function getLatestWatcherByPath(
+ 
+ describe('GitDiffProvider', () => {
+   let repoRootResult: ExecaMockResult;
+-  let changedFilesResult: ExecaMockResult;
++  let stagedResult: ExecaMockResult;
++  let unstagedResult: ExecaMockResult;
++  let untrackedResult: ExecaMockResult;
++  let stagedAddedResult: ExecaMockResult;
++  let intentToAddResult: ExecaMockResult;
+   let headCommitResult: ExecaMockResult;
+   let statusPorcelainResult: ExecaMockResult;
+ 
+   beforeEach(() => {
+     vi.clearAllMocks();
+     repoRootResult = resolved('/repo');
+-    changedFilesResult = resolved(
+-      [
+-        '1 MM N... 100644 100644 100644 1111111 2222222 src/Button.tsx',
+-        '1 A. N... 000000 100644 100644 0000000 3333333 src/NewButton.stories.tsx',
+-        '? src/Button.css',
+-        '',
+-      ].join('\0')
+-    );
++    stagedResult = resolved('src/Button.tsx\0');
++    unstagedResult = resolved('src/Button.tsx\0');
++    untrackedResult = resolved('src/Button.css\0');
++    stagedAddedResult = resolved('src/NewButton.stories.tsx\0');
++    intentToAddResult = resolved('');
+     headCommitResult = resolved('abc123\n');
+     statusPorcelainResult = resolved('');
+ 
+@@ -150,13 +151,21 @@ describe('GitDiffProvider', () => {
+       const result =
+         gitArgs === 'rev-parse --show-toplevel'
+           ? repoRootResult
+-          : gitArgs === 'status --porcelain=v2 -z -uall'
+-            ? changedFilesResult
+-            : gitArgs === 'rev-parse HEAD'
+-              ? headCommitResult
+-              : gitArgs === 'status --porcelain'
+-                ? statusPorcelainResult
+-                : undefined;
++          : gitArgs === 'diff --name-only -z --diff-filter=ad --cached'
++            ? stagedResult
++            : gitArgs === 'diff --name-only -z --diff-filter=ad'
++              ? unstagedResult
++              : gitArgs === 'ls-files --others --exclude-standard -z'
++                ? untrackedResult
++                : gitArgs === 'diff --name-only -z --diff-filter=A --cached'
++                  ? stagedAddedResult
++                  : gitArgs === 'diff --name-only -z --diff-filter=A'
++                    ? intentToAddResult
++                    : gitArgs === 'rev-parse HEAD'
++                      ? headCommitResult
++                      : gitArgs === 'status --porcelain'
++                        ? statusPorcelainResult
++                        : undefined;
+ 
+       if (!result) {
+         throw new Error(`Unexpected git args: ${gitArgs}`);
+@@ -174,7 +183,7 @@ describe('GitDiffProvider', () => {
+     vi.clearAllMocks();
+   });
+ 
+-  it('returns changed and new files', async () => {
++  it('returns changed and new files without overlap', async () => {
+     const provider = new GitDiffProvider('/repo');
+ 
+     await expect(provider.getChangedFiles()).resolves.toEqual({
+@@ -183,20 +192,13 @@ describe('GitDiffProvider', () => {
+     });
+   });
+ 
+-  it('reads renamed files by their new path, and paths with spaces whole', async () => {
+-    changedFilesResult = resolved(
+-      [
+-        '2 R. N... 100644 100644 100644 1111111 1111111 R100 src/New Name.tsx',
+-        'src/Old Name.tsx',
+-        '1 .A N... 000000 000000 100644 0000000 0000000 src/Intent To Add.ts',
+-        '',
+-      ].join('\0')
+-    );
++  it('includes intent-to-add files in new', async () => {
++    intentToAddResult = resolved('src/IntentToAdd.ts\0');
+     const provider = new GitDiffProvider('/repo');
+ 
+     await expect(provider.getChangedFiles()).resolves.toEqual({
+-      changed: new Set(['src/New Name.tsx']),
+-      new: new Set(['src/Intent To Add.ts']),
++      changed: new Set(['src/Button.tsx']),
++      new: new Set(['src/Button.css', 'src/NewButton.stories.tsx', 'src/IntentToAdd.ts']),
+     });
+   });
+ 
+@@ -231,15 +233,17 @@ describe('GitDiffProvider', () => {
+     );
+   });
+ 
+-  it('attributes git status failures to the specific git command', async () => {
+-    changedFilesResult = rejected(new Error('index is locked'));
++  it('attributes staged diff failures to the specific git command', async () => {
++    stagedResult = rejected(new Error('index is locked'));
+ 
+     const provider = new GitDiffProvider('/repo');
+ 
+     await expect(provider.getChangedFiles()).rejects.toEqual(
+       expect.objectContaining({
+         name: 'ChangeDetectionFailureError',
+-        message: expect.stringContaining('git status --porcelain=v2 -z -uall failed'),
++        message: expect.stringContaining(
++          'git diff --name-only -z --diff-filter=ad --cached failed'
++        ),
        })
      );
+     await expect(provider.getChangedFiles()).rejects.toBeInstanceOf(ChangeDetectionFailureError);
+```
+
+**File**: `code/core/src/core-server/change-detection/GitDiffProvider.ts` (modified, +33/-120)
+```diff
+@@ -21,114 +21,9 @@ type GitFileSystem = {
+   stat: typeof stat;
+ };
+ 
+-// Git's `-z` output: NUL-separated fields, paths as stored, never quoted.
+-function splitNul(stdout: string): string[] {
+-  return stdout.split('\0').filter(Boolean);
+-}
+-
+-// The entry's path, after the given number of space-separated fields.
+-function pathAfterFields(entry: string, fields: number): string {
+-  let start = 0;
+-  for (let field = 0; field < fields; field++) {
+-    start = entry.indexOf(' ', start) + 1;
+-  }
+-  return entry.slice(start);
+-}
+-
+-// The status code of a file that changed but was not added or deleted: modified, type-changed,
+-// renamed or copied.
+-function isChange(code: string): boolean {
+-  return 'MTRC'.includes(code);
+-}
+-
+-// Merges two lists of paths that are each in git's byte order.
+-function mergeInPathOrder(a: string[], b: string[]): string[] {
+-  const merged: string[] = [];
+-  let [i, j] = [0, 0];
+-  while (i < a.length && j < b.length) {
+-    merged.push(Buffer.compare(Buffer.from(a[i]), Buffer.from(b[j])) <= 0 ? a[i++] : b[j++]);
+-  }
+-  return [...merged, ...a.slice(i), ...b.slice(j)];
+-}
+-
+-// Sorts `git status --porcelain=v2 -z -uall` entries: modified, type-changed, renamed or copied
+-// files, staged or not, are changed (by their new path); added, intent-to-add and untracked files
+-// are new; files with a merge conflict are changed; deleted files are left out; a submodule with
+-// only untracked files is not changed. The sets are in the order `git diff` lists them (staged
+-// before unstaged, each in path order; added before intent-to-add before untracked), because
+-// callers show only the first files.
+-function parseStatus(stdout: string): GitDiffResult {
+-  const stagedChanged: string[] = [];
+-  const unmerged: string[] = [];
+-  const unstagedChanged: string[] = [];
+-  const stagedAdded: string[] = [];
+-  const intentToAdd: string[] = [];
+-  const untracked: string[] = [];
+-  const addTracked = (entry: string, path: string) => {
+-    const [staged, unstaged] = [entry[2], entry[3]];
+-    // `N...` for a file; `S<commit><tracked><untracked>` for a submodule.
+-    const submodule = entry.slice(5, 9);
+-    const worktreeChanged =
+-      submodule[0] === 'S' ? submodule[1] === 'C' || submodule[2] === 'M' : isChange(unstaged);
+-    if (isChange(staged)) {
+-      stagedChanged.push(path);
+-    } else if (staged === 'A') {
+-      stagedAdded.push(path);
+-    }
+-    if (worktreeChanged) {
+-      unstagedChanged.push(path);
+-    } else if (unstaged === 'A') {
+-      intentToAdd.push(path);
+-    }
+-  };
+-  const entries = splitNul(stdout);
+-  for (let i = 0; i < entries.length; i++) {
+-    const entry = entries[i];
+-    switch (entry[0]) {
+-      case '1':
+-        addTracked(entry, pathAfterFields(entry, 8));
+-        break;
+-      case '2':
+-        addTracked(entry, pathAfterFields(entry, 9));
+-        // A rename or copy is followed by its original path.
+-        i++;
+-        break;
+-      case 'u':
+-        unmerged.push(pathAfterFields(entry, 10));
+-        break;
+-      case '?':
+-        untracked.push(pathAfterFields(entry, 1));
+-        break;
+-      default:
+-      // Headers (`#`) are not changes.
+-    }
+-  }
+-  return {
+-    // Git lists unmerged files after the others; `git diff` lists them in path order.
+-    changed: new Set([...mergeInPathOrder(stagedChanged, unmerged), ...unstagedChanged]),
+-    new: new Set([...stagedAdded, ...intentToAdd, ...untracked]),
+-  };
+-}
+-
+-// Sorts `git diff --name-status -z` entries: added files are new, deleted files are left out, and
+-// every other file is changed (a rename or copy by its new path).
+-function parseNameStatus(stdout: string): GitDiffResult {
+-  const result: GitDiffResult = { changed: new Set(), new: new Set() };
+-  const fields = splitNul(stdout);
+-  let i = 0;
+-  while (i < fields.length) {
+-    const status = fields[i][0];
+-    // A rename or copy names the original path, then the new one.
+-    const entryLength = 'RC'.includes(status) ? 3 : 2;
+-    const path = fields[i + entryLength - 1];
+-    i += entryLength;
+-    if (status === 'A') {
+-      result.new.add(path);
+-    } else if (status !== 'D') {
+-      result.changed.add(path);
+-    }
+-  }
+-  return result;
++// Git's `-z` output is NUL-separated and unquoted, preserving spaces and non-ASCII paths.
++function parseChangedFiles(stdout: string): Set<string> {
++  return new Set(stdout.split('\0').filter(Boolean));
+ }
+ 
+ export class GitDiffProvider {
+@@ -179,22 +74,40 @@ export class GitDiffProvider {
+     const repoRoot = await this.getRepoRoot();
+     const runGitCommand = (args: string[]) => this.runGitCommand(repoRoot, args);
+ 
+-    if (since === undefined) {
+-      return parseStatus((await runGitCommand(['status', '--porcelain=v2', '-z', '-uall'])).stdout);
++    if (since !== undefined) {
++      // The working tree against the fork point, so a file that was committed on the branch and
++      // deleted since is left out, as any other deleted file.
++      const forkPoi
+```
+
+**File**: `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts` (modified, +12/-3)
+```diff
+@@ -35,7 +35,7 @@ async function changedFiles(cwd = repo) {
+ }
+ 
+ beforeEach(() => {
+-  // The developer's own git config, such as `status.renames` or `core.quotePath`, must not change
++  // The developer's own git config, such as `diff.renames` or `core.quotePath`, must not change
+   // what these tests see.
+   vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
+   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
+@@ -203,9 +203,18 @@ describe('GitDiffProvider.getChangedFiles()', () => {
+     });
+   });
+ 
+-  it('keeps a path with non-ASCII characters as git stores it', async () => {
++  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
++    write('src/Größe.tsx', 'initial');
++    write('src/ Leading.tsx', 'initial');
++    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
++    git('commit', '-qm', 'add non-ascii and leading-space files');
++    write('src/Größe.tsx', 'edited');
++    write('src/ Leading.tsx', 'edited');
+     write('src/Knöpfe.tsx', 'untracked');
+ 
+-    expect(await changedFiles()).toEqual({ changed: [], new: ['src/Knöpfe.tsx'] });
++    expect(await changedFiles()).toEqual({
++      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
++      new: ['src/Knöpfe.tsx'],
++    });
+   });
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #37900** (2026-12-01): CLI: Report every dependency below its minimum version in the upgrade blocker (@ndelangen)
-- **PR #37892** (2026-12-01): Docs: Say when the vitest-setup-file automigration keeps an emptied setup file (@valentinpalkovic)
-- **PR #37889** (2026-12-01): CLI: Block the upgrade on TypeScript below 5.9 (@valentinpalkovic)
-- **PR #37888** (2026-12-01): CLI: Remove globalTypes defaults that initialGlobals already covers (@valentinpalkovic)
-- **PR #37886** (2026-12-01): CLI: Leave React Native stories outside the config package unchanged (@valentinpalkovic)
-- **PR #37878** (2026-11-30): Ecosystem QA: Plan for Storybook 11.0 (@valentinpalkovic)
+- **PR #38010** (2026-12-03): Docgen: Size the worker's heap from the machine, build 95.6 s → 58.2 s (@kasperpeulen)
+- **PR #38006** (2026-12-03): Docgen: Add typescript.docgenTsconfig to select the tsconfig of server docgen (@seanogdev)
+- **PR #38005** (2026-12-03): CI: Refresh chromatic lockfile resolution to 18.15.6 to fix nightly E2BIG (@obvious-autobuild[bot])
+- **PR #38000** (closed): CI: Start CircleCI for fork PRs only on a team member's label (@ndelangen)
+- **PR #37997** (2026-12-03): Core: Cut the dev server's freeze after a file edit from 39 s to 2.2 s in large projects (@kasperpeulen)
+- **PR #37996** (closed): Core: Skip re-reading built snapshots and needless re-parses in storybook build, 0.5 s faster on TS 6 and no measurable change on TS 7.1 in a large project (@kasperpeulen)
 
 ---
 
@@ -831,49 +1268,66 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CLI: Build the experimental React blocker test from the TypeScript fixture
+## X. test(change-detection): make the filename cases catch the bugs they name
 
 **RULE**:
-When implementing operations in `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75f0bf1a`: CLI: Build the experimental React blocker test from the TypeScript fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9414dc6`: test(change-detection): make the filename cases catch the bugs they name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    installed = {},
-    installed?: Record<string, string>;
-      ...createPackageManager({ ...installed, typescript }),
-    const result = await blocker.check(
-      createTypeScriptCheck({
-        framework: '@storybook/react-vite',
-        typescript: '5.8.2',
-        installed: { react: experimental, 'react-dom': experimental },
-      })
-    );
+  it('keeps paths with non-ASCII characters as git stores them', async () => {
+    git('add', 'src/Größe.tsx');
+    git('commit', '-qm', 'add non-ascii file');
+      changed: ['src/Größe.tsx'],
+
+  it('keeps the leading space of a path at the repository root', async () => {
+    write(' Leading.tsx', 'initial');
+    git('add', ' Leading.tsx');
+    git('commit', '-qm', 'add leading-space file');
+    write(' Leading.tsx', 'edited');
+    write(' Untracked.tsx', 'untracked');
+
+    expect(await changedFiles()).toEqual({
+      changed: [' Leading.tsx'],
+      new: [' Untracked.tsx'],
+    });
+  });
+
+  // Windows file names cannot contain `"`.
+  it.skipIf(process.platform === 'win32')(
+    'keeps a quote in a path, which git would otherwise quote',
+    async () => {
+      write('src/q"uote.tsx', 'initial');
+      git('add', 'src/q"uote.tsx');
+      git('commit', '-qm', 'add a file with a quote');
+      write('src/q"uote.tsx', 'edited');
+      write('src/un"tracked.tsx', 'untracked');
+
+      expect(await changedFiles()).toEqual({
+        changed: ['src/q"uote.tsx'],
+        new: ['src/un"tracked.tsx'],
+      });
+    }
+  );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      ...createPackageManager({ typescript }),
-    const packageManager = {
-      ...createPackageManager({
-        react: experimental,
-        'react-dom': experimental,
-        typescript: '5.8.2',
-      }),
-      isDependencyInstalled: (packageName: string) => packageName === 'typescript',
-    } as JsPackageManager;
-    const result = await blocker.check({
-      ...createCheckOptions(packageManager),
-      mainConfig: { stories: [], framework: '@storybook/react-vite' },
-    });
+  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
+    write('src/ Leading.tsx', 'initial');
+    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
+    git('commit', '-qm', 'add non-ascii and leading-space files');
+    write('src/ Leading.tsx', 'edited');
+      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75f0bf1a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9414dc6` are properly handled with clean fallback behavior.

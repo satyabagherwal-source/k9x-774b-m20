@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `7b52d9fc`  
+> **Source Version**: `cf7f54eb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:05:41.869Z  
+> **Timestamp**: 2026-12-03T17:34:02.489Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:05:41.862Z  
+> **Harvest Timestamp**: 2026-12-03T17:34:02.482Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1427,737 +1427,726 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b52d9fc` (2026-12-02)
-**Commit Message**: Merge pull request #18855 from jhoblitt/test-leak-guard
+### Incident Patch 1: `cf7f54eb` (2026-12-03)
+**Commit Message**: Merge pull request #18878 from jhoblitt/osd-redact-lvm-prepare-output
 
-test: add a leak guard to the integration suites
+osd: redact the output of an lvm mode prepare
 
-**File**: `AGENTS.md` (modified, +2/-0)
+**File**: `pkg/daemon/ceph/osd/volume.go` (modified, +16/-3)
 ```diff
-@@ -20,6 +20,8 @@ Read the relevant section of the
- | write a commit message | [Commit structure](Documentation/Contributing/development-flow.md#commit-structure) |
- | fill in the pull request checklist | [the pull request template](.github/PULL_REQUEST_TEMPLATE.md), which says what each item claims |
- | write tests | [Assertions](Documentation/Contributing/rook-test-framework.md#assertions) |
-+| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
-+| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
- 
- Two of these are easy to miss. Building or testing with a bare `go` command does not necessarily
- match what CI runs, so use `make`. Changing a godoc comment under `pkg/apis` counts as changing the
-```
-
-**File**: `Documentation/Contributing/development-flow.md` (modified, +4/-4)
-```diff
-@@ -232,7 +232,7 @@ Every one of them can be run locally, and doing so before pushing saves a full C
- 
- | Check | Run it locally | Applies to |
- | ----- | -------------- | ---------- |
--| Unit tests | `make test` | Go changes under `cmd/` and `pkg/` |
-+| Unit tests | `make test` | Go changes under `cmd/`, `pkg/`, `build/` and `tests/framework/` |
- | Go linters | `make golangci-lint` | any Go change |
- | Generated client and deepcopy code | `make codegen` | any change under `pkg/apis` |
- | CRD manifests and reference docs | `make crds` | any change under `pkg/apis` |
-@@ -245,9 +245,9 @@ Every one of them can be run locally, and doing so before pushing saves a full C
-     runs. Run `make help` to see all targets.
- 
- !!! note
--    `make test` only runs the unit tests under `cmd/` and `pkg/` (the `GO_SUBDIRS`). Test files
--    elsewhere, such as under `tests/framework/`, are compiled by the linters but are never run by
--    the unit test CI.
-+    `make test` runs the unit tests under `cmd/`, `pkg/`, `build/` and `tests/framework/` (the
-+    `GO_SUBDIRS`). The integration suites under `tests/integration/` are compiled by the linters but
-+    are never run by the unit test CI.
- 
- ## Unit Tests
- 
-```
-
-**File**: `Documentation/Contributing/rook-test-framework.md` (modified, +113/-0)
-```diff
-@@ -89,6 +89,119 @@ go test -v -timeout 1800s -run CephSmokeSuite github.com/rook/rook/tests/integra
- !!! info
-     Only the golang test suites are documented to run locally. Canary and other tests have only ever been supported in the CI.
- 
-+## Leak guard
-+
-+Every integration suite runs the leak guard. From the install of Rook it captures what the cluster
-+writes, and after the uninstall it searches the capture for the cluster's secrets, so that a test
-+fails when Rook leaks one.
-+
-+### What the leak guard searches
-+
-+It watches the operator and cluster namespaces of the suite; `default`, where the bucket client
-+creates ObjectBucketClaims and Kubernetes records the Events of cluster-scoped objects such as nodes;
-+and the namespaces a test adds, such as the ones the object tests create and the external cluster's
-+namespace of the multi-cluster suite. In those namespaces it captures, from the install of Rook until
-+the check:
-+
-+* **Container logs**: the log of every container, init and ephemeral containers included, followed
-+    from the moment the container starts. After a restart the log of the instance before it is
-+    fetched as well.
-+* **Pod specs**: the annotations of each pod and, for each of its containers, the command, args,
-+    literal env values (not those from a Secret or ConfigMap reference), and the exec command and
-+    HTTP header values of its liveness, readiness and startup probes and of its postStart and preStop
-+    hooks. The spec is recorded again on every update, which is how ephemeral containers are seen.
-+* **ConfigMaps**: every `data` and `binaryData` value.
-+* **Events**: the message of each Event.
-+* **Ceph custom resources**: every field under `status`, conditions included, of every resource of
-+    every `ceph.rook.io` kind.
-+
-+ConfigMaps, Events and Ceph resource status are recorded each time they change, so an object deleted
-+before the end of the test, such as the OSD orchestration status ConfigMap, or an Event that expired,
-+is still searched.
-+
-+It searches that capture for:
-+
-+* **The cluster's secrets, by exact match**: the value of each key of every Kubernetes Secret it sees
-+    in those namespaces, each key of a keyring separately; the cephx keys `ceph auth ls` lists in the
-+    toolbox before the teardown; and the values a test registers. Each value is searched raw, base64
-+    and hex encoded, query escaped, as the body of the string Go's `%q` or JSON renders, and as Go
-+    renders its bytes; the lines of a value spanning lines, such as a PEM key's body, are searched
-+    too. Secret values shorter than 16 bytes, other values shorter than 8 bytes, and keys that are
-+    identifiers by design (see below), are not searched for.
-+* **Credential patterns**: the default rules of [betterleaks](https://github.com/betterleaks/betterleaks)
-+    and Rook's own rules for cephx keys and S3 secret keys.
-+
-+It does not search other namespaces, such as `kube-system`, the fields of an Event other than its
-+message, the pod spec fields not listed above, or the test's own output.
-+
-+### Results
-+
-+An exact-match or pattern finding fails the test, unless `LEAK_GUARD_MODE=report` is set, which
-+only reports it. The test fails in either mode if the guard captured no container log, collected no
-+secret from the cluster, found no cephx keys in the toolbox of a namespace, or hit an error.
-+
-+The evidence is under `tests/integration/_output/tests/leakguard-<test>/`, which CI uploads as the
-+job artifact on failure:
-+
-+* `logs/<namespace>_<pod>_<pod UID>_<container>_<restart count>.log` holds each container log,
-+    `specs/<namespace>_<pod>_<pod UID>.txt` each pod spec, and `snapshots/<namespace>_<kind>_<name>.txt`
-+    each ConfigMap, Event and Ceph resource status.
-+* `findings.txt` lists every finding.
-+
-+The report in the test log groups the findings by secret and shows a few locations of each.
-+Neither the report nor `findings.txt` prints a secret value, only the name of the secret, or the
-+name of the rule for a pattern finding, and the `file:line` of the finding.
-+
-+When the test had otherwise passed, a leak fails it after the uninstall, so the cluster is already
-+torn down and the usual failure-time log gathering finds nothing of it. When the test had already
-+failed, the uninstall skips the teardown and leaves the cluster as it is, and the guard still checks
-+what it captured. Either way the `leakguard-<test>/` directory is the evidence. A `go test -timeout`
-+that expires during the teardown loses the verdict.
-+
-+### Handling a finding
-+
-+The captured files hold the test cluster's real credentials. Look at a finding's line where it is,
-+and never copy a captured value into a commit, a pull request, an issue, a chat or a log: name it by
-+the secret and the `file:line`, as the report does.
-+
-+Open the named file at the named line and decide what the value is, then take the first of these
-+that applies:
-+
-+1. **A leak Rook can fix: fix it.** The lists below are never a way to pas
-```
-
-**File**: `Makefile` (modified, +3/-2)
-```diff
-@@ -118,8 +118,9 @@ ifneq ($(filter $(PLATFORM),$(SERVER_PLATFORMS)),)
- GO_STATIC_PACKAGES += $(SERVER_PACKAGES)
- endif
- 
--# build holds the toolbox manifest generator, so it belongs in the test and vet sweeps
--GO_SUBDIRS=cmd pkg build
-+# build holds the toolbox manifest generator, and tests/framework the unit-tested parts of the
-+# integration test framework, so both belong in the test and vet sweeps
-+GO_SUBDIRS=cmd pkg build tests/framework
- 
- GO_BUILDFLAGS=$(BUILDFLAGS)
- GO_LDFLAGS=$(LDFLAGS)
-```
-
-**File**: `tests/framework/installer/ceph_installer.go` (modified, +14/-0)
-```diff
-@@ -32,6 +32,7 @@ import (
- 	"github.com/rook/rook/pkg/daemon/ceph/client"
- 	"github.com/rook/rook/pkg/operator/ceph/cluster"
- 	"github.com/rook/rook/pkg/operator/ceph/cluster/mon"
-+	"github.com/rook/rook/tests/framework/leakguard"
- 	"github.com/rook/rook/tests/framework/utils"
- 	"github.com/stretchr/testify/assert"
- 	v1 "k8s.io/api/core/v1"
-@@ -91,6 +92,8 @@ type CephInstaller struct {
- 	k8sVersion       string
- 	changeHostnames  bool
- 	T                func() *testing.T
-+	leakGuard        *leakguard.Guard
-+	leakGuardCancel  context.CancelFunc
- }
- 
- func ReturnCephVersion() cephv1.CephVersionSpec {
-@@ -354,6 +357,9 @@ func (h *CephInstaller) waitForCluster() error {
- func (h *CephInstaller) CreateRookExternalCluster(externalManifests CephManifests) error {
- 	var err error
- 	externalSettings := externalManifests.Settings()
-+	if h.leakGuard != nil {
-+		h.leakGuard.AddNamespace(externalSettings.Namespace)
-+	}
- 	externalSettings.DataDirHostPath, err = h.initTestDir(externalSettings.Namespace)
- 	if err != nil {
- 		return errors.Errorf("failed to create test dir. %+v", err)
-@@ -604,6 +610,8 @@ func (h *CephInstaller) InstallRook() (bool, error) {
- 
- 	k8sversion := h.k8shelper.GetK8sServerVersion()
- 
-+	h.startLeakGuard()
-+
- 	logger.Infof("Installing rook on K8s %s", k8sversion)
- 	success, err := h.installRookOperator()
- 	if err != nil {
-@@ -694,6 +702,12 @@ func (h *CephInstaller) UninstallRookFromMultipleNS(manifests ...CephManifests)
- 
+@@ -694,7 +694,8 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
  	}
  
-+	// The toolbox, whose cephx keys the leak guard reads now, does not survive
-+	// the teardown, but the guard keeps following the cluster through it, so
-+	// the check runs on every return, once the teardown is done.
-+	checkLeaks := h.prepareLeakCheck(clusterNamespaces)
-+	defer checkLeaks()
-+
- 	// Gather logs after status checks
- 	h.GatherAllRookLogs(h.T().Name(), append([]string{h.settings.OperatorNamespace}, clusterNamespaces...)...)
+ 	// Use stdbuf to capture the python output buffer such that we can write to the pod log as the logging happens
+-	// instead of using the default buffering that will log everything after ceph-volume exits
++	// instead of using the default buffering that will log everything after ceph-volume exits. That holds for
++	// the reports only: the output of a prepare is captured, so that it is redacted before it is logged.
+ 	baseCommand := "stdbuf"
+ 	baseArgs := []string{"-oL", cephVolumeCmd, "--log-path", logPath, "lvm", "batch", "--prepare", storeFlag, "--yes"}
+ 	if a.storeConfig.EncryptedDevice {
+@@ -845,7 +846,7 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
+ 				}
  
+ 				// execute ceph-volume immediately with the device-specific setting instead of batching up multiple devices together
+-				if err := context.Executor.ExecuteCommand(baseCommand, immediateExecuteArgs...); err != nil {
++				if err := runLVMPrepare(context, baseCommand, immediateExecuteArgs...); err != nil {
+ 					cvLog := readCVLogContent(filepath.Join(cephVolumeTmpLogDir, "ceph-volume.log"))
+ 					if cvLog != "" {
+ 						logger.Errorf("%s", cvLog)
+@@ -974,14 +975,26 @@ func (a *OsdAgent) initializeDevicesLVMMode(context *clusterd.Context, devices *
+ 		}
+ 
+ 		// execute ceph-volume batching up multiple devices
+-		if err := context.Executor.ExecuteCommand(baseCommand, mdArgs...); err != nil {
++		if err := runLVMPrepare(context, baseCommand, mdArgs...); err != nil {
+ 			return errors.Wrap(err, "failed ceph-volume") // fail return here as validation provided by ceph-volume
+ 		}
+ 	}
+ 
+ 	return nil
+ }
+ 
++// runLVMPrepare runs a ceph-volume prepare and logs its output when it exits, whether or not it
++// failed. ExecuteCommand would stream the output to the log as it is written, and ceph-volume echoes
++// the output of a command that fails, which can carry a secret.
++func runLVMPrepare(context *clusterd.Context, command string, args ...string) error {
++	op, err := context.Executor.ExecuteCommandWithCombinedOutput(command, args...)
++	if op != "" {
++		logger.Infof("%s", redactCephVolumeOutput(op))
++	}
++
++	return err
++}
++
+ // findDeviceClass returns the CR-declared deviceClass for the OSD, or "" if not found.
+ func findDeviceClass(devices []DesiredDevice, blockPath, kernelName, devLinks string) string {
+ 	short := strings.TrimPrefix(blockPath, "/dev/")
 ```
 
-**File**: `tests/framework/installer/known_leaks.go` (added, +45/-0)
+**File**: `pkg/daemon/ceph/osd/volume_test.go` (modified, +101/-4)
 ```diff
-@@ -0,0 +1,45 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import "github.com/rook/rook/tests/framework/leakguard"
-+
-+const rgwLogs = "logs/*_rook-ceph-rgw-*_rgw_*.log"
-+
-+// knownLeaks are the leaks the integration tests cannot fix yet. Each names
-+// the leak it covers, and its reason says where the leak comes from. The
-+// guard's report lists an entry that matched nothing as unused, so that one
-+// whose leak is fixed is noticed and removed.
-+var knownLeaks = []leakguard.KnownLeak{
-+	{
-+		Name:    "rgw-admin-ops-access-log",
-+		Reason:  "RGW's beast access log records each admin ops request line, query string included, so the secret key Rook sends when it sets a CephObjectStoreUser's spec.keys appears in the RGW log.",
-+		What:    []string{"k8s-secret/*/*:SecretKey", "k8s-secret/*/*:AWS_SECRET_ACCESS_KEY", "rook-s3-secret-key"},
-+		File:    rgwLogs,
-+		Markers: [][]string{{" beast: ", `"PUT /admin/user?`}},
-+	},
-+	{
-+		Name:   "rgw-keystone-password-config-log",
-+		Reason: "RGW logs config values at debug level 10, rgw_keystone_admin_password included, which Rook sets in the mon config store from the keystone service user's Secret; Ceph's recent-events dump writes those lines to the log.",
-+		What:   []string{"k8s-secret/*/*:OS_PASSWORD", "k8s-secret/*/keystone-user-passwords:*", "generic-password"},
-+		File:   rgwLogs,
-+		Markers: [][]string{
-+			{"set_mon_vals rgw_keystone_admin_password = "},
-+			{"rgw_keystone_admin_password cleared (was "},
-+		},
-+	},
-+}
-```
-
-**File**: `tests/framework/installer/known_leaks_test.go` (added, +132/-0)
-```diff
-@@ -0,0 +1,132 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/rook/rook/tests/framework/leakguard"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestKnownLeaksAreValid(t *testing.T) {
-+	names := map[string]bool{}
-+	for _, k := range knownLeaks {
-+		assert.NoError(t, k.Validate())
-+		assert.False(t, names[k.Name], "known leak %q is listed twice", k.Name)
-+		names[k.Name] = true
-+	}
-+}
-+
-+// The evidence lines have the shapes of the lines CI captured each known leak
-+// on, with VALUE in place of each secret and the fields after it shortened.
-+func TestKnownLeaksMatchTheirEvidence(t *testing.T) {
-+	const (
-+		rgwLog      = "logs/object-ns_rook-ceph-rgw-sharedstore-a-79b6f44759-rzvqh_5c3e1f7a-2b4d-4e8f-9a1c-6d7e8f9a0b1c_rgw_0.log"
-+		keystoneLog = "logs/keystoneauth-ns_rook-ceph-rgw-default-a-569dfc54f5-4pvqm_8a9b0c1d-3e4f-4a5b-8c6d-7e8f9a0b1c2d_rgw_0.log"
-+		cleanupSpec = "specs/smoke-ns_cluster-cleanup-job-kind-control-plane-s547l_0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0.txt"
-+	)
-+	tests := []struct {
-+		name string
-+		what string
-+		file string
-+		line string
-+		want string
-+	}{
-+		{
-+			name: "object user keys in the RGW access log",
-+			what: "k8s-secret/test-userkeys/rook-ceph-object-user-sharedstore-test-userkeys-user1:SecretKey",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "user-provided keys in the RGW access log",
-+			what: "k8s-secret/test-userkeys/test-userkeys-secret1:AWS_SECRET_ACCESS_KEY",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:38.608+0000 7fe06012f640  1 beast: 0x7fded04091d0: 10.244.0.6 - admin [21/Nov/2026:16:00:38.605 +0000] "PUT /admin/user?key&uid=user2&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "keystone password set from the mon config store",
-+			what: "k8s-secret/keystoneauth-ns/usersecret:OS_PASSWORD",
-+			file: keystoneLog,
-+			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "keystone password cleared from the config",
-+			what: "k8s-secret/keystoneauth-ns/keystone-user-passwords:rook-user",
-+			file: keystoneLog,
-+			line: `debug   -138> 2026-11-21T16:05:15.472+0000 7f8cc143e640 10 operator() rgw_keystone_admin_password cleared (was VALUE)`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "object user keys in the RGW access log, by pattern",
-+			what: "rook-s3-secret-key",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+			want: "rgw-admin-ops-access-log",
-+		},
-+		{
-+			name: "another rule's finding in the RGW access log",
-+			what: "generic-api-key",
-+			file: rgwLog,
-+			line: `debug 2026-11-21T16:00:39.519+0000 7fe1131e2640  1 beast: 0x7fded03881d0: 10.244.0.6 - admin [21/Nov/2026:16:00:39.516 +0000] "PUT /admin/user?key&uid=user1&secret-key=VALUE&format=json HTTP/1.1" 200`,
-+		},
-+		{
-+			name: "keystone password set from the mon config store, by pattern",
-+			what: "generic-password",
-+			file: keystoneLog,
-+			line: `debug  -1845> 2026-11-21T16:04:08.899+0000 7f8ed96be980 10 set_mon_vals rgw_keystone_admin_password = VALUE`,
-+			want: "rgw-keystone-password-config-log",
-+		},
-+		{
-+			name: "keypairs in an operator log",
-+			what: "k8s-secret/smoke-ns/rook-ceph-object-user-store-user:SecretKey",
-+			file: "logs/smoke-system_rook-ceph-operator-7fb49fdb4f-bj6r9_d4c3b2a1-9f8e-4d7c-b6a5-0e1f2a3b4c5d_rook-ceph-operator_0.log",
-+			line: `2026-11-21 16:02:12.800171 D | ceph-object-store-user-controller: [smoke-ns/user] reducing user "user" keypairs to [{user a VALUE    <nil>}]`,
-+		},
-+		{
-+			name: "mon secret of the cleanup Job",
-+			what: "k8s-secret/smoke-ns/rook-ceph-mon:mon-secret",
-+			file: cleanupSpec,
-+			line: `containers.host-cleanup.env.ROOK_MON_SECRET: VALUE`,
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			detector := "exact"
-+			if !strings.Contains(tt.what, "/") {
-+				de
-```
-
-**File**: `tests/framework/installer/leak_guard.go` (added, +156/-0)
-```diff
-@@ -0,0 +1,156 @@
-+/*
-+Copyright 2026 The Rook Authors. All rights reserved.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+	http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package installer
-+
-+import (
-+	"context"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"time"
-+
-+	"github.com/pkg/errors"
-+	"github.com/rook/rook/tests/framework/leakguard"
-+	"github.com/rook/rook/tests/framework/utils"
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+const (
-+	leakGuardToolboxRetries = 3
-+	// leakGuardPrepareTimeout bounds the cephx reads before the teardown, so a
-+	// stuck API call fails the guard instead of hanging the uninstall until
-+	// the go test timeout loses the verdict.
-+	leakGuardPrepareTimeout = 5 * time.Minute
-+)
-+
-+// toolboxExec runs command with args in the toolbox of namespace until ctx is
-+// done and returns its stdout.
-+type toolboxExec func(ctx context.Context, namespace, command string, args []string) (string, error)
-+
-+// newToolboxRunner adapts exec to a leakguard.ToolboxRunner, whose first
-+// argument is the command.
-+func newToolboxRunner(exec toolboxExec) leakguard.ToolboxRunner {
-+	return func(ctx context.Context, namespace string, args ...string) (string, error) {
-+		if err := ctx.Err(); err != nil {
-+			return "", err
-+		}
-+		if len(args) == 0 {
-+			return "", errors.New("no toolbox command given")
-+		}
-+		return exec(ctx, namespace, args[0], args[1:])
-+	}
-+}
-+
-+const defaultNamespace = "default"
-+
-+// leakGuardDir is where the leak guard of the test named testName captures,
-+// under outputDir.
-+func leakGuardDir(outputDir, testName string) string {
-+	return filepath.Join(outputDir, "leakguard-"+strings.ReplaceAll(testName, "/", "_"))
-+}
-+
-+// startLeakGuard follows the operator and cluster namespaces until the guard
-+// is checked by UninstallRookFromMultipleNS.
-+func (h *CephInstaller) startLeakGuard() {
-+	dir := leakGuardDir(utils.TestOutputDir(), h.T().Name())
-+	// A capture left by an earlier run in the same directory would be scanned
-+	// as this run's.
-+	if err := os.RemoveAll(dir); err != nil {
-+		logger.Warningf("failed to clear the leak guard directory %q. %v", dir, err)
-+	}
-+	ctx, cancel := context.WithCancel(context.Background())
-+	h.leakGuardCancel = cancel
-+	// Start dedupes the namespaces, which are the same in the helm suite. The
-+	// bucket client creates ObjectBucketClaims, and so their Secrets, in
-+	// default, where Kubernetes also records the Events of cluster-scoped
-+	// objects such as nodes.
-+	h.leakGuard = leakguard.Start(ctx, h.k8shelper.Clientset, h.k8shelper.RookClientset, dir, knownLeaks,
-+		h.settings.OperatorNamespace, h.settings.Namespace, defaultNamespace)
-+	logger.Infof("leak guard capturing into %q", dir)
-+}
-+
-+// LeakGuard returns the guard InstallRook started, so a test can register the
-+// secrets it creates. It is nil before InstallRook and once the uninstall has
-+// prepared its check.
-+func (h *CephInstaller) LeakGuard() *leakguard.Guard {
-+	return h.leakGuard
-+}
-+
-+func (h *CephInstaller) leakGuardToolboxRunner() leakguard.ToolboxRunner {
-+	return newToolboxRunner(func(ctx context.Context, namespace, command string, args []string) (string, error) {
-+		return h.k8shelper.ExecToolboxWithRetryContext(ctx, leakGuardToolboxRetries, namespace, command, args)
-+	})
-+}
-+
-+// CheckLeaksNow scans what the leak guard has captured so far and keeps it
-+// running. The cephx keys are read from the toolbox of each of
-+// toolboxNamespaces.
-+func (h *CephInstaller) CheckLeaksNow(ctx context.Context, toolboxNamespaces ...string) leakguard.Result {
-+	if h.leakGuard == nil {
-+		return leakguard.Result{Err: errors.New("no leak guard is running")}
-+	}
-+	return h.leakGuard.CheckNow(ctx, h.leakGuardToolboxRunner(), toolboxNamespaces)
-+}
-+
-+// leakGuardFailure describes a failed check in one line, pointing at the full
-+// report, which the check has already logged.
-+func leakGuardFailure(r leakguard.Result) string {
-+	msg := r.Summary() + "; the report is logged above"
-+	if r.FindingsFile != "" {
-+		msg += " and every finding is listed in " + r.FindingsFile
-+	}
-+	return msg
-+}
-+
-+// prepareLeakCheck prepares the leak guard's check, reading the cephx keys
-+// from the toolbox of each of toolboxNamespaces, and returns the check, which
-+// stops the guard and fails the test on what it found. Only the first call
-+// prepares; the check it returns after that does nothing.
-+func (h *CephInstaller) prepareLeakCheck(toolboxNamespaces []string) (check func()) {
-+	guard := h.leakGuard
-+	if guard == nil {
-+		return func() {}
-+	}
-+	h.leakGuard = nil
-+	retu
+@@ -832,6 +832,7 @@ func TestInitializeBlock(t *testing.T) {
+ 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{StoreType: "bluestore"}}
+ 		context := &clusterd.Context{Executor: executor}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.NoError(t, err, "failed default behavior test")
+ 		logger.Info("success, go to next test")
+@@ -864,6 +865,7 @@ func TestInitializeBlock(t *testing.T) {
+ 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{EncryptedDevice: true, StoreType: "bluestore"}}
+ 		context := &clusterd.Context{Executor: executor}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.NoError(t, err, "failed encryption test")
+ 		logger.Info("success, go to next test")
+@@ -907,6 +909,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{EncryptedDevice: globalEncryption, StoreType: "bluestore"}}
+ 			context := &clusterd.Context{Executor: executor}
+ 
++			forwardCombinedOutput(executor)
+ 			err := a.initializeDevicesLVMMode(context, devices)
+ 			assert.NoError(t, err, "failed per-device encryption test, global encryption %t", globalEncryption)
+ 		}
+@@ -961,6 +964,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.NoError(t, err, "failed per-device encryption with metadata device test")
+ 		logger.Info("success, go to next test")
+@@ -984,6 +988,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.ErrorContains(t, err, "has more than 1 encryptedDevice value set")
+ 		logger.Info("success, go to next test")
+@@ -1022,6 +1027,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.NoError(t, err, "failed per-device encryption with metadata partition device test")
+ 		logger.Info("success, go to next test")
+@@ -1054,6 +1060,7 @@ func TestInitializeBlock(t *testing.T) {
+ 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{OSDsPerDevice: 3, StoreType: "bluestore"}}
+ 		context := &clusterd.Context{Executor: executor}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.NoError(t, err, "failed multiple osd test")
+ 		logger.Info("success, go to next test")
+@@ -1085,6 +1092,7 @@ func TestInitializeBlock(t *testing.T) {
+ 		}
+ 		a := &OsdAgent{clusterInfo: &cephclient.ClusterInfo{CephVersion: cephver.CephVersion{Major: 17, Minor: 2, Extra: 0}}, nodeName: "node1", storeConfig: config.StoreConfig{DeviceClass: "hybrid", StoreType: "bluestore"}}
+ 		context := &clusterd.Context{Executor: executor}
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		assert.NoError(t, err, "failed crush device class test")
+ 		logger.Info("success, go to next test")
+@@ -1145,6 +1153,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		if err != nil {
+ 			assert.NoError(t, err, "failed metadata test")
+@@ -1208,6 +1217,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		if err != nil {
+ 			assert.NoError(t, err, "failed metadata test")
+@@ -1278,6 +1288,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		if err != nil {
+ 			assert.NoError(t, err, "failed metadata test")
+@@ -1319,6 +1330,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		if err != nil {
+ 			assert.NoError(t, err, "failed metadata test")
+@@ -1379,6 +1391,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		if err != nil {
+ 			assert.NoError(t, err, "failed metadata test")
+@@ -1453,6 +1466,7 @@ func TestInitializeBlock(t *testing.T) {
+ 			},
+ 		}
+ 
++		forwardCombinedOutput(executor)
+ 		err := a.initializeDevicesLVMMode(context, devices)
+ 		if err != nil {
+ 			assert.NoError(t, err, "failed metadata device by-id test")
+@@ -1505,6 +1519,7 @@ func TestInitializeBlock(t *testing.T
 ```
 
 ---
 
-### Incident Patch 2: `78b3faa0` (2026-12-02)
-**Commit Message**: Merge pull request #18620 from sp98/fix-key-rotation
+### Incident Patch 2: `4944e6d5` (2026-12-02)
+**Commit Message**: Merge pull request #18900 from BlaineEXE/improve-cephx-keytype-for-mgr
 
- core: wait for osds, mgrs, mons and mds to support aes256k befor setting service cipher
+core: revise mgr cephx keyType detection and reporting
 
-**File**: `Documentation/Storage-Configuration/Advanced/cephx-key-rotation.md` (modified, +8/-0)
+**File**: `Documentation/CRDs/specification.md` (modified, +4/-1)
 ```diff
-@@ -31,6 +31,14 @@ When keys are rotated from AES to AES256K, Ceph daemons and clients will continu
- type internally for two to three hours. This is normal. Ceph refers to these as rotating service
- tokens.
- 
-+!!! note
-+    Rook only switches Ceph's rotating service tickets to AES256K once all mon, mgr, OSD, and MDS
-+    daemons run a Ceph version that supports AES256K. Key rotations from AES to AES256K are not
-+    supported while any of these daemons are not updated, e.g., due to the
-+    `ceph.rook.io/do-not-reconcile` label or a cordoned node. If daemons are unreconciled,
-+    restart the Rook operator after they are updated to trigger a reconcile that will upgrade
-+    service tickets to AES256K.
-+
- ## Key rotation overview
- 
- CephX authentication keys can be rotated when desired on a one-off basis. To provide this
+@@ -5462,6 +5462,8 @@ Supported values: aes, aes256k.</p>
+ <td></td>
+ </tr><tr><td><p>&#34;aes256k&#34;</p></td>
+ <td></td>
++</tr><tr><td><p>&#34;Multiple&#34;</p></td>
++<td></td>
+ </tr><tr><td><p>&#34;&#34;</p></td>
+ <td></td>
+ </tr></tbody>
+@@ -5524,7 +5526,8 @@ CephxKeyType
+ <td>
+ <em>(Optional)</em>
+ <p>KeyType identifies the CephX key type for the current generation&rsquo;s keys, if known.
+-If unknown, the value will be empty.</p>
++If unknown, the value will be empty.
++If multiple types are found, &ldquo;Multiple&rdquo; is shown; this is generally an error.</p>
+ </td>
+ </tr>
+ </tbody>
 ```
 
-**File**: `pkg/daemon/ceph/client/upgrade.go` (modified, +4/-0)
+**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +37/-21)
 ```diff
-@@ -270,8 +270,12 @@ func daemonMapEntry(versions *cephv1.CephDaemonsVersions, daemonType string) (ma
- 	switch daemonType {
- 	case "mon":
- 		return versions.Mon, nil
-+	case "mgr":
-+		return versions.Mgr, nil
- 	case "osd":
- 		return versions.Osd, nil
-+	case "mds":
-+		return versions.Mds, nil
- 	}
- 
- 	return nil, errors.Errorf("invalid daemonType %s", daemonType)
+@@ -683,7 +683,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -1452,7 +1453,7 @@ spec:
+                           enum:
+                             - aes
+                             - aes256k
+-                          maxLength: 7
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -1490,7 +1491,8 @@ spec:
+                       description: |-
+                         KeyType identifies the CephX key type for the current generation's keys, if known.
+                         If unknown, the value will be empty.
+-                      maxLength: 7
++                        If multiple types are found, "Multiple" is shown; this is generally an error.
++                      maxLength: 8
+                       minLength: 3
+                       type: string
+                   type: object
+@@ -4000,7 +4002,7 @@ spec:
+                             enum:
+                               - aes
+                               - aes256k
+-                            maxLength: 7
++                            maxLength: 8
+                             minLength: 3
+                             type: string
+                           maxItems: 2
+@@ -4059,7 +4061,7 @@ spec:
+                               enum:
+                                 - aes
+                                 - aes256k
+-                              maxLength: 7
++                              maxLength: 8
+                               minLength: 3
+                               type: string
+                           type: object
+@@ -4106,7 +4108,7 @@ spec:
+                               enum:
+                                 - aes
+                                 - aes256k
+-                              maxLength: 7
++                              maxLength: 8
+                               minLength: 3
+                               type: string
+                           type: object
+@@ -4155,7 +4157,7 @@ spec:
+                               enum:
+                                 - aes
+                                 - aes256k
+-                              maxLength: 7
++                              maxLength: 8
+                               minLength: 3
+                               type: string
+                           type: object
+@@ -6346,7 +6348,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -6390,7 +6393,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -6419,7 +6423,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -6448,7 +6453,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: s
 ```
 
-**File**: `pkg/daemon/ceph/client/upgrade_test.go` (modified, +5/-1)
+**File**: `deploy/examples/crds.yaml` (modified, +37/-21)
 ```diff
-@@ -128,14 +128,18 @@ func TestFindFSName(t *testing.T) {
- func TestDaemonMapEntry(t *testing.T) {
- 	dummyVersions := cephv1.CephDaemonsVersions{
- 		Mon: map[string]int{"mon": 1},
-+		Mgr: map[string]int{"mgr": 1},
- 		Osd: map[string]int{"osd": 1},
-+		Mds: map[string]int{"mds": 1},
- 	}
- 	tests := []struct {
- 		daemonType string
- 		expected   map[string]int
- 	}{
- 		{"mon", dummyVersions.Mon},
-+		{"mgr", dummyVersions.Mgr},
- 		{"osd", dummyVersions.Osd},
-+		{"mds", dummyVersions.Mds},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.daemonType, func(t *testing.T) {
-@@ -397,7 +401,7 @@ func TestLeastUptodateDaemonVersion(t *testing.T) {
- 	assert.NoError(t, err)
- 	assert.Zero(t, got)
+@@ -685,7 +685,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -1451,7 +1452,7 @@ spec:
+                           enum:
+                             - aes
+                             - aes256k
+-                          maxLength: 7
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -1489,7 +1490,8 @@ spec:
+                       description: |-
+                         KeyType identifies the CephX key type for the current generation's keys, if known.
+                         If unknown, the value will be empty.
+-                      maxLength: 7
++                        If multiple types are found, "Multiple" is shown; this is generally an error.
++                      maxLength: 8
+                       minLength: 3
+                       type: string
+                   type: object
+@@ -3998,7 +4000,7 @@ spec:
+                             enum:
+                               - aes
+                               - aes256k
+-                            maxLength: 7
++                            maxLength: 8
+                             minLength: 3
+                             type: string
+                           maxItems: 2
+@@ -4057,7 +4059,7 @@ spec:
+                               enum:
+                                 - aes
+                                 - aes256k
+-                              maxLength: 7
++                              maxLength: 8
+                               minLength: 3
+                               type: string
+                           type: object
+@@ -4104,7 +4106,7 @@ spec:
+                               enum:
+                                 - aes
+                                 - aes256k
+-                              maxLength: 7
++                              maxLength: 8
+                               minLength: 3
+                               type: string
+                           type: object
+@@ -4153,7 +4155,7 @@ spec:
+                               enum:
+                                 - aes
+                                 - aes256k
+-                              maxLength: 7
++                              maxLength: 8
+                               minLength: 3
+                               type: string
+                           type: object
+@@ -6344,7 +6346,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -6388,7 +6391,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -6417,7 +6421,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: string
+                       type: object
+@@ -6446,7 +6451,8 @@ spec:
+                           description: |-
+                             KeyType identifies the CephX key type for the current generation's keys, if known.
+                             If unknown, the value will be empty.
+-                          maxLength: 7
++                            If multiple types are found, "Multiple" is shown; this is generally an error.
++                          maxLength: 8
+                           minLength: 3
+                           type: s
+```
+
+**File**: `pkg/apis/ceph.rook.io/v1/types.go` (modified, +3/-1)
+```diff
+@@ -426,7 +426,7 @@ type CephxKeyRotationPolicy string
+ // A CephX key type represents a cipher type for CephX keys.
+ // Supported values: aes, aes256k.
+ // +kubebuilder:validation:MinLength=3
+-// +kubebuilder:validation:MaxLength=7
++// +kubebuilder:validation:MaxLength=8
+ type CephxKeyType string
  
--	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "mgr")
-+	got, err = LeastUptodateDaemonVersion(clusterCtx, &clusterInfo, "rgw")
- 	assert.Error(t, err)
- 	assert.Equal(t, cephver.CephVersion{}, got)
+ const (
+@@ -436,6 +436,7 @@ const (
+ 	CephxKeyTypeUndefined CephxKeyType = ""
+ 	CephxKeyTypeAes       CephxKeyType = "aes"
+ 	CephxKeyTypeAes256k   CephxKeyType = "aes256k"
++	CephxKeyTypeMultiple  CephxKeyType = "Multiple" // used for output only
+ )
+ 
+ // ObjectStoreSecuritySpec is spec to define security features like encryption
+@@ -902,6 +903,7 @@ type CephxStatus struct {
+ 
+ 	// KeyType identifies the CephX key type for the current generation's keys, if known.
+ 	// If unknown, the value will be empty.
++	// If multiple types are found, "Multiple" is shown; this is generally an error.
+ 	// +optional
+ 	KeyType CephxKeyType `json:"keyType,omitempty"`
  }
 ```
 
-**File**: `pkg/operator/ceph/cluster/cephx.go` (modified, +18/-0)
+**File**: `pkg/operator/ceph/cluster/mgr/mgr.go` (modified, +20/-22)
 ```diff
-@@ -143,6 +143,24 @@ func setRotatingServiceKeyType(clusterdCtx *clusterd.Context, clusterInfo *cephc
- 		return nil
+@@ -145,7 +145,8 @@ func (c *Cluster) Start() error {
+ 	metricsTLSSecretResourceVersion := ""
+ 	if c.isMetricsTLSEnabled() {
+ 		secret, err := c.context.Clientset.CoreV1().Secrets(c.clusterInfo.Namespace).Get(
+-			c.clusterInfo.Context, c.spec.Monitoring.MetricsTLS.SecretName, metav1.GetOptions{})
++			c.clusterInfo.Context, c.spec.Monitoring.MetricsTLS.SecretName, metav1.GetOptions{},
++		)
+ 		if err == nil {
+ 			metricsTLSSecretResourceVersion = secret.ResourceVersion
+ 		}
+@@ -212,8 +213,7 @@ func (c *Cluster) Start() error {
+ 		}
  	}
  
-+	// Skip setting auth_service_cipher to AES256K if any daemon that uses rotating service keys
-+	// (mon, mgr, OSD, MDS) doesn't support it yet (e.g., a daemon on a cordoned node or with the
-+	// ceph.rook.io/do-not-reconcile label). Such daemons can't use AES256K service keys and become
-+	// unreachable once their old keys expire.
-+	for _, daemonType := range []string{config.MonType, config.MgrType, config.OsdType, config.MdsType} {
-+		leastVer, err := cephclient.LeastUptodateDaemonVersion(clusterdCtx, clusterInfo, daemonType)
-+		if err != nil {
-+			return errors.Wrapf(err, "failed to determine the least-versioned %s before setting service cephx key type (auth_service_cipher)", daemonType)
-+		}
-+		if version.IsIdentical(leastVer, version.CephVersion{}) {
-+			continue // no daemons of this type are running
-+		}
-+		if !cephclient.Aes256kKeysSupported(leastVer) {
-+			logger.Warningf("not setting service cephx key type (auth_service_cipher) for cluster in namespace %q because at least one %s (low version %q) does not support AES256K keys. once all mon, mgr, osd, and mds daemons are updated, trigger a CephCluster reconcile (e.g., restart the Rook operator) to apply it", clusterInfo.Namespace, daemonType, &leastVer)
-+			return nil
-+		}
-+	}
-+
- 	keyType := cephv1.PreferredCephxKeyType()
- 	if cephxConfig.Daemon.KeyType != "" {
- 		logger.Infof("cluster in namespace %q will use the user-specified %q cephx key type (auth_service_cipher) by default instead of the Rook default %q key type", clusterInfo.Namespace, cephxConfig.Daemon.KeyType, keyType)
-```
-
-**File**: `pkg/operator/ceph/cluster/cephx_test.go` (modified, +100/-0)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"os"
- 	"slices"
- 	"testing"
-+	"time"
+-	err = updateMgrCephxStatus(c.context, c.clusterInfo, c.shouldRotateCephxKeys)
+-	if err != nil {
++	if err = c.updateMgrCephxStatus(); err != nil {
+ 		return errors.Wrap(err, "failed to update cephx status for mgr daemons")
+ 	}
  
- 	"github.com/coreos/pkg/capnslog"
- 	cephv1 "github.com/rook/rook/pkg/apis/ceph.rook.io/v1"
-@@ -1141,3 +1142,102 @@ func Test_adminRotationLock(t *testing.T) {
+@@ -668,7 +668,8 @@ func applyMonitoringLabels(c *Cluster, serviceMonitor *monitoringv1.ServiceMonit
+ 					Replacement: &managedBy,
+ 				}
+ 				serviceMonitor.Spec.Endpoints[0].RelabelConfigs = append(
+-					serviceMonitor.Spec.Endpoints[0].RelabelConfigs, relabelConfig)
++					serviceMonitor.Spec.Endpoints[0].RelabelConfigs, relabelConfig,
++				)
+ 			} else {
+ 				log.NamespacedInfo(serviceMonitor.Namespace, logger, "rook.io/managedBy not specified in monitoring labels")
+ 			}
+@@ -689,39 +690,36 @@ func shouldRotateMgrKeys(c *clusterd.Context, clusterInfo *cephclient.ClusterInf
  
- 	assert.Equal(t, map[string]struct{}{}, adminRotationInProgress)
- }
-+
-+func Test_setRotatingServiceKeyType(t *testing.T) {
-+	const (
-+		v1925 = "ceph version 19.2.5 (abc) squid (stable)"
-+		v1926 = "ceph version 19.2.6 (def) squid (stable)"
+ 	// daemon key type always takes the default from setDefaultCephxKeyType()
+ 	shouldRotateKeys, err := keyring.ShouldRotateCephxKeys(
+-		clusterObj.Spec.Security.CephX.Daemon, runningCephVersion, desiredCephVersion, clusterObj.Status.Cephx.Mgr, true, clusterInfo.Namespace)
++		clusterObj.Spec.Security.CephX.Daemon, runningCephVersion, desiredCephVersion, clusterObj.Status.Cephx.Mgr, true, clusterInfo.Namespace,
 +	)
+ 	if err != nil {
+ 		return false, errors.Wrap(err, "failed to check if mgr daemon keys should be rotated or not")
+ 	}
+ 
+ 	return shouldRotateKeys, nil
+ }
+ 
+-func updateMgrCephxStatus(c *clusterd.Context, clusterInfo *cephclient.ClusterInfo, didRotate bool) error {
++func (c *Cluster) updateMgrCephxStatus() error {
+ 	err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
+ 		cluster := &cephv1.CephCluster{}
+-		if err := c.Client.Get(clusterInfo.Context, clusterInfo.NamespacedName(), cluster); err != nil {
+-			return errors.Wrapf(err, "failed to get cluster %v to update the conditions.", clusterInfo.NamespacedName())
++		if err := c.context.Client.Get(c.clusterInfo.Context, c.clusterInfo.NamespacedName(), cluster); err != nil {
++			return errors.Wrapf(err, "failed to get cluster %v to update the conditions.", c.clusterInfo.NamespacedName())
+ 		}
+-		keyType := cephv1.CephxKeyTypeUndefined // daemon key type always takes the default from setDefaultCephxKeyType()
+-		updatedStatus := keyring.UpdatedCephxStatus(didRotate, cluster.Spec.Security.CephX.Daemon, clusterInfo.CephVersion, cluster.Status.Cephx.Mgr, keyType)
+-		cluster.Status.Cephx.Mgr = updatedStatus
+ 
+-		// Attempt to determine the authoritative key type of the mgr reported by ceph
+-		// If this fails, leave the key type as it would have been.
+-		mgrKeyType, err := keyring.DetermineCephxKeyTypesForEntityType(c, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "")
+-		if err == nil && len(mgrKeyType) == 1 {
+-			log.NamespacedDebug(clusterInfo.Namespace, logger, "determined authoritative cephx key type for mgrs is %q", mgrKeyType[0])
+-			cluster.Status.Cephx.Mgr.KeyType = cephv1.CephxKeyType(mgrKeyType[0])
+-		} else {
+-			log.NamespacedInfo(clusterInfo.Namespace, logger, "failed to determine authoritative cephx key type for mgrs having key types [%v]: %v", mgrKeyType, err)
++		keyType, err := keyring.DetermineSingleCephxKeyType(c.context, c.clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, c.getDaemonIDs()...)
++		if err != nil {
++			return err
+ 		}
+ 
+-		log.NamespacedDebug(clusterInfo.Namespace, logger, "updating mgr daemon cephx status to %+v", cluster.Status.Cephx.Mgr)
+-		if err := reporting.UpdateStatus(c.Client, cluster); err != nil {
++		updatedStatus := keyring.UpdatedCephxStatus(c.shouldRotateCephxKeys, cluster.Spec.Security.CephX.Daemon, c.clusterInfo.CephVersion, cluster.Status.Cephx.Mgr, keyType)
++		updatedStatus.KeyType = keyType
++		cluster.Status.Cephx.Mgr = updatedStatus
 +
-+	cephVersion := version.CephVersion{Major: 19, Minor: 2, Extra: 6}
++		log.NamespacedDebug(c.clusterInfo.Namespace, logger, "updating mgr daemon cephx status to %+v", cluster.Status.Cephx.Mgr)
++		if err := reporting.UpdateStatus(c.context.Client, cluster); err != nil {
+ 			return errors.Wrap(err, "failed to update cluster cephx status for mgr daemon")
+ 		}
+-		log.NamespacedInfo(clusterInfo.Namespace, logger, "successfully updated the cephx status for mgr daemon")
++		log.NamespacedInfo(c.clusterInfo.Namespace, logger, "successfully updated the cephx status for mgr daemon")
+ 
+ 		return nil
+ 	})
+```
+
+**File**: `pkg/operator/ceph/config/keyring/cephx.go` (modified, +62/-1)
+```diff
+@@ -18,6 +18,7 @@ package keyring
+ 
+ import (
+ 	"fmt"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+@@ -27,6 +28,7 @@ import (
+ 	"github.com/rook/rook/pkg/clusterd"
+ 	cephclient "github.com/rook/rook/pkg/daemon/ceph/client"
+ 	"github.com/rook/rook/pkg/operator/ceph/version"
++	"github.com/rook/rook/pkg/util/log"
+ )
+ 
+ // CephAuthRotateSupportedVersion identifies the first ceph release in which the `ceph auth rotate`
+@@ -118,7 +120,8 @@ func ShouldRotateCephxKeys(cfg v1.CephxConfig, runningCephVersion, desiredCephVe
+ 		// if keyType requested but ceph doesn't support key-type, return a useful error
+ 		return false, fmt.Errorf(
+ 			"ceph version %#v does not support key type %q; change the requested keyType or upgrade Ceph",
+-			&runningCephVersion, cfg.KeyType)
++			&runningCephVersion, cfg.KeyType,
++		)
+ 	}
+ 
+ 	if status.KeyCephVersion == v1.UninitializedCephxKeyCephVersion {
+@@ -337,3 +340,61 @@ func DetermineCephxKeyTypesForEntityType(
+ 
+ 	return outp, nil
+ }
 +
-+	tests := []struct {
-+		name          string
-+		versions      string
-+		versionsErr   error
-+		cephVersion   version.CephVersion
-+		wantErr       bool
-+		wantCipherSet bool
-+	}{
-+		{
-+			name:          "all mons, mgrs, osds, and mdses support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:2},"osd":{%q:4},"mds":{%q:2}}`, v1926, v1926, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: true,
-+		},
-+		{
-+			name:          "some osds do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:1,%q:3}}`, v1926, v1925, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mons do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:1,%q:2},"osd":{%q:4}}`, v1925, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mgrs do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"mgr":{%q:1,%q:1},"osd":{%q:4}}`, v1926, v1925, v1926, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "some mdses do not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4},"mds":{%q:1,%q:1}}`, v1926, v1926, v1925, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "no osds running",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3}}`, v1926),
-+			cephVersion:   cephVersion,
-+			wantCipherSet: true,
-+		},
-+		{
-+			name:          "ceph image does not support aes256k",
-+			versions:      fmt.Sprintf(`{"mon":{%q:3},"osd":{%q:4}}`, v1925, v1925),
-+			cephVersion:   version.CephVersion{Major: 19, Minor: 2, Extra: 5},
-+			wantCipherSet: false,
-+		},
-+		{
-+			name:          "failure to get ceph versions",
-+			versionsErr:   fmt.Errorf("induced error"),
-+			cephVersion:   cephVersion,
-+			wantErr:       true,
-+			wantCipherSet: false,
-+		},
++// DetermineSingleCephxKeyType returns the CephX key type associated with the given
++// entities. Takes a list of entities to query of a given type.
++// Returns "Multiple" with no error when multiple types are found.
++// Returns "" (Undefined) with no error when the Ceph version does not support AES256K keys.
++func DetermineSingleCephxKeyType(
++	context *clusterd.Context, clusterInfo *cephclient.ClusterInfo,
++	entityType cephclient.AuthDumpKeysEntityType,
++	entityIds ...string,
++) (v1.CephxKeyType, error) {
++	if !cephclient.Aes256kKeysSupported(clusterInfo.CephVersion) {
++		// cannot determine key types for older versions, return undefined to make output usable
++		return v1.CephxKeyTypeUndefined, nil
 +	}
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cipherSet := false
-+			executor := &exectest.MockExecutor{
-+				MockExecuteCommandWithOutput: func(command string, args ...string) (string, error) {
-+					if args[0] == "versions" {
-+						return tt.versions, tt.versionsErr
-+					}
-+					return "", fmt.Errorf("unexpected command %q %v", command, args)
-+				},
-+				MockExecuteCommandWithTimeout: func(timeout time.Duration, command string, args ...string) (string, error) {
-+					if isCommand(append([]string{command}, args...), "ceph", "mon", "set", "auth_service_cipher") {
-+						cipherSet = true
-+						return "", nil
-+					}
-+					return "", fmt.Errorf("unexpected command %q %v", command, args)
-+				},
-+			}
-+			clusterdCtx := &clusterd.Context{Executor: executor}
-+			clusterInfo := client.AdminTestClusterInfo("ns")
-+
-+			err := setRotatingServiceKeyType(clusterdCtx, clusterInfo, &tt.cephVersion, cephv1.ClusterCephxConfig{})
-+			if tt.wantErr {
-+				assert.Error(t, err)
-+			} else {
-+				assert.NoError(t, err)
-+			}
-+			assert.Equal(t, tt.wantCipherSet, cipherSet)
-+		})
++	if len(entityIds) == 0 {
++		return "", fmt.Errorf("at least one entityIds must be given")
 +	}
++
++	dump, err := cephclient.AuthDumpKeys(context, clusterInfo)
++	if err != nil {
++		return "", errors.Wrap(err, "failed to dump ceph auth keys")
++	}
++
++	seenKeyTypes := make(map[string]int)
++	for _, secret := range dump.Data.Secrets {
++		entity := secret.Entity.TypeStr
++		if entity != string(entityType) {
++			continue
++		}
++
++		if !slices.Contains(entityIds, secret.Entity.Id) {
++			continue
++		}
++
++		keyType := secret.Auth.Key.TypeStr
++		seenKeyTypes[keyType]++
++	}
++
++	if len(seenKeyTypes) == 0 {
++		return "", fmt.Errorf(`no matching cephx keys found for entities %q %v`, entityType, entityIds)
++	}
++
++	if len(seenKeyTypes) > 1 {
++		log.NamespacedInfo(clusterInfo.Namespace, logger,
++			"found multiple key types for entity type %q ids %v: %v", entityType, entityIds, seenKeyTypes)
++		// Returning an error could cause Rook to get stuck. Return "Multiple" to inform users when
++		// multiple values are found, a condition they should treat as an error. This might come up,
++		// for example, due to do-not-reconcile label on a pod.
++		return v1.CephxKeyTypeMultiple, nil
++	}
++
++	outp := v1.CephxKeyType("")
++	for t := range seenKeyTypes {
++		outp = v1.CephxKeyType(t) // fine b/c len==1
++	}
++	return outp, nil
 +}
 ```
 
+**File**: `pkg/operator/ceph/config/keyring/cephx_test.go` (modified, +60/-0)
+```diff
+@@ -358,6 +358,66 @@ func TestDetermineCephxKeyTypesForEntityType(t *testing.T) {
+ 	assert.Equal(t, []string{}, mdsTypes)
+ }
+ 
++func TestDetermineSingleCephxKeyType(t *testing.T) {
++	executor := &exectest.MockExecutor{}
++	context := &clusterd.Context{Executor: executor}
++	executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
++		logger.Infof("Command: %s %v", command, args)
++		if args[0] == "auth" && args[1] == "dump-keys" {
++			return authDumpKeysRawJsonTrimmed, nil
++		}
++		panic("should not get to here")
++	}
++
++	clusterInfo := cephclient.AdminTestClusterInfo("mycluster")
++	clusterInfo.CephVersion = version.Umbrella
++
++	osdType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeOsd, "0", "1", "2")
++	assert.NoError(t, err)
++	assert.Equal(t, v1.CephxKeyType("Multiple"), osdType)
++
++	osdType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeOsd, "1", "2")
++	assert.NoError(t, err)
++	assert.Equal(t, v1.CephxKeyType("aes"), osdType)
++
++	mgrType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "a")
++	assert.NoError(t, err)
++	assert.Equal(t, v1.CephxKeyType("aes256k"), mgrType)
++
++	mgrType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMgr, "b") // not exist
++	assert.Error(t, err)
++	assert.Equal(t, v1.CephxKeyType(""), mgrType)
++
++	mdsType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "myfs-")
++	assert.Error(t, err)
++	assert.Equal(t, v1.CephxKeyType(""), mdsType)
++
++	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "myfs-a")
++	assert.NoError(t, err)
++	assert.Equal(t, v1.CephxKeyType("aes"), mdsType)
++
++	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "otherfs-")
++	assert.Error(t, err)
++	assert.Equal(t, v1.CephxKeyType(""), mdsType)
++
++	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "otherfs-a")
++	assert.NoError(t, err)
++	assert.Equal(t, v1.CephxKeyType("aes256k"), mdsType)
++
++	mdsType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeMds, "not-present-")
++	assert.Error(t, err)
++	assert.Equal(t, v1.CephxKeyType(""), mdsType)
++
++	clientType, err := DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeClient,
++		"csi-cephfs-node.1", "csi-cephfs-provisioner.1", "csi-rbd-node.1", "csi-rbd-provisioner.1")
++	assert.NoError(t, err)
++	assert.Equal(t, v1.CephxKeyType("aes"), clientType)
++
++	clientType, err = DetermineSingleCephxKeyType(context, clusterInfo, cephclient.AuthDumpKeysEntityTypeClient)
++	assert.Error(t, err)
++	assert.Equal(t, v1.CephxKeyType(""), clientType)
++}
++
+ // rotating service key info has been trimmed from this output
+ // additional information has been trimmed from each secret as well, to keep this test definition short
+ const authDumpKeysRawJsonTrimmed = `{
+```
+
+**File**: `tests/integration/ceph_base_deploy_test.go` (modified, +2/-0)
+```diff
+@@ -81,6 +81,8 @@ func checkRookClusterCephxStatus(s *suite.Suite, k8sh *utils.K8sHelper, clusterN
+ 	require.NoError(s.T(), err)
+ 
+ 	assert.ElementsMatch(s.T(), []string{"aes", "aes256k"}, cluster.Status.Cephx.AllowedCiphers)
++
++	assert.Equal(s.T(), "aes256k", string(cluster.Status.Cephx.Mgr.KeyType))
+ }
+ 
+ func checkIfRookClusterHasHealthyIngress(s *suite.Suite, k8sh *utils.K8sHelper, clusterNamespace string) {
+```
+
 #### Recent Merged Pull Requests:
+- **PR #18911** (2026-12-03): osd: redact the output of an lvm mode prepare (backport #18878) (@mergify[bot])
+- **PR #18910** (2026-12-03): osd: redact the output of an lvm mode prepare (backport #18878) (@mergify[bot])
+- **PR #18908** (closed): core: add ceph_cluster and k8s_cluster ServiceMonitor labels (@travisn)
+- **PR #18907** (2026-12-03): test: add a leak guard to the integration suites (backport #18855) (@mergify[bot])
 - **PR #18901** (2026-12-02): ci(mergify): rename `status-success`, `status-failure` and `status-neutral` to `check-success`, `check-failure` and `check-neutral` (@mergify[bot])
-- **PR #18897** (2026-12-01): doc: clarify that RBD QoS changes apply on pod restart (backport #18886) (@mergify[bot])
-- **PR #18896** (2026-12-01): mon: remove redundant deprecated serviceAccount in floating-mon template (backport #18879) (@mergify[bot])
-- **PR #18895** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
-- **PR #18894** (2026-12-01): osd: truncate luks label to  47 characters for encryptd OSD (backport #18887) (@mergify[bot])
-- **PR #18887** (2026-11-30): osd: truncate luks label to  47 characters for encryptd OSD (@sp98)
+- **PR #18900** (2026-12-02): core: revise mgr cephx keyType detection and reporting (@BlaineEXE)
 
 ---
 
@@ -2177,29 +2166,45 @@ test: add a leak guard to the integration suites
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AGENTS.md
+## X. Empirical Invariant Guard in volume.go
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/daemon/ceph/osd/volume.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b52d9fc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cf7f54eb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/daemon/ceph/osd/volume.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| handle a leak guard finding that fails an integration test | [Handling a finding](Documentation/Contributing/rook-test-framework.md#handling-a-finding) |
-| change or debug the leak guard itself | [the leakguard package documentation](tests/framework/leakguard/doc.go) |
+	// instead of using the default buffering that will log everything after ceph-volume exits. That holds for
+	// the reports only: the output of a prepare is captured, so that it is redacted before it is logged.
+				if err := runLVMPrepare(context, baseCommand, immediateExecuteArgs...); err != nil {
+		if err := runLVMPrepare(context, baseCommand, mdArgs...); err != nil {
+// runLVMPrepare runs a ceph-volume prepare and logs its output when it exits, whether or not it
+// failed. ExecuteCommand would stream the output to the log as it is written, and ceph-volume echoes
+// the output of a command that fails, which can carry a secret.
+func runLVMPrepare(context *clusterd.Context, command string, args ...string) error {
+	op, err := context.Executor.ExecuteCommandWithCombinedOutput(command, args...)
+	if op != "" {
+		logger.Infof("%s", redactCephVolumeOutput(op))
+	}
+
+	return err
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// instead of using the default buffering that will log everything after ceph-volume exits
+				if err := context.Executor.ExecuteCommand(baseCommand, immediateExecuteArgs...); err != nil {
+		if err := context.Executor.ExecuteCommand(baseCommand, mdArgs...); err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b52d9fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cf7f54eb` are properly handled with clean fallback behavior.

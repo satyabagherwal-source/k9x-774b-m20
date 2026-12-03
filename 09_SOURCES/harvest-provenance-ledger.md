@@ -15773,3 +15773,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T17:24:04.062Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `f5ba4023` | Multi-dimensional audit evidence | 2026-12-03T17:24:05.065Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `b23e2af7` | Multi-dimensional audit evidence | 2026-12-03T17:24:12.702Z |
+| `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-03T17:33:54.179Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `d3e00a74` | Multi-dimensional audit evidence | 2026-12-03T17:33:55.920Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `d6fce043` | Multi-dimensional audit evidence | 2026-12-03T17:34:01.892Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `cf7f54eb` | Multi-dimensional audit evidence | 2026-12-03T17:34:03.965Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `e6b0e7cd` | Multi-dimensional audit evidence | 2026-12-03T17:34:08.589Z |

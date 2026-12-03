@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T17:24:21.193Z",
+  "last_updated": "2026-12-03T17:34:14.804Z",
   "total_records": 3251,
   "domains": {
     "A": {
@@ -10356,8 +10356,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "1ce3b80acbd260bc3987bb9f6f6f34498f229e5df4f5ccfcbe58f7d6f186ddb4",
-      "created_at": "2026-12-01T11:07:04.058Z"
+      "content_hash": "41c3671db69a1e054b285641b03033584fe7a5a53a6d4e334f1f8a546b1bd9b8",
+      "created_at": "2026-12-03T17:34:02.422Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -10416,8 +10416,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "e5097862637c534641c52472d730b3109ef74ead2a9de7b24c30e81b81e62731",
-      "created_at": "2026-12-01T11:07:40.975Z"
+      "content_hash": "6bc682b4f3f43ff1d8a8b92502f95f07717d7b59f755756b66de76f51b3f7680",
+      "created_at": "2026-12-03T17:34:14.804Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -17275,8 +17275,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "32a5f4e15e09d1d6a4ab0836c30ee3acc68a1f15c2722a5d8911c447571b580b",
-      "created_at": "2026-12-02T20:38:22.388Z"
+      "content_hash": "24244826fefa184b70a6c10ae6ab8322cfbf802b8df1ab79e9e379cdaf486c36",
+      "created_at": "2026-12-03T17:34:09.125Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -19208,8 +19208,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "85dceb8bf1a686fb70859c6af998af2dc6ea9a1ca19134442e8969fa594960c4",
-      "created_at": "2026-12-02T14:58:26.635Z"
+      "content_hash": "7d7db5d8d178bb5ed853221281e8a8de9eab7b29c9eab085fdf62376666e544e",
+      "created_at": "2026-12-03T17:33:56.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19217,8 +19217,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "1fb4e9bee4a2089c144ba88c79b93ce435a5653d6a46cac300177d2a37af7c86",
-      "created_at": "2026-12-02T14:58:42.501Z"
+      "content_hash": "5a9c6dd033e6225c06df35816932c462be3a07244cfdc21151e9cbccb0e7c62f",
+      "created_at": "2026-12-03T17:34:13.145Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -29204,8 +29204,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-research-knowledge-intelligence-orcarouter-orca.md",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "content_hash": "b4b80791cf48ffefd7940e88ca09e9b95b1ae14c9375312b3fdaf233fc4a0ee1",
-      "created_at": "2026-11-28T20:46:41.484Z"
+      "content_hash": "f42db784a0251176b1a59784982d0704b3063a2c57db5503cdaaeb42bc266215",
+      "created_at": "2026-12-03T17:33:54.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-",
@@ -29213,8 +29213,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-learnings-research-knowledge-intelligence-hf-or.md",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
-      "content_hash": "3382fe90c65e7e64d31f78b0fe4e9ed94cce20ae0a26207b021141110f08dc5f",
-      "created_at": "2026-11-28T20:46:53.474Z"
+      "content_hash": "7ef40eb2eece15a9291c34d097920290be471caed898dcba9969d11bf940c2b7",
+      "created_at": "2026-12-03T17:34:13.894Z"
     },
     "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants",
@@ -54827,8 +54827,8 @@
       "title": "Quality & Verification Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-quality-verification-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "8cef823915d7a2c90e3e09659bf40baa9e801048c3b78de5f60b1b8e157be99d",
-      "created_at": "2026-12-02T22:05:43.915Z"
+      "content_hash": "e1af3aef761924702bde4af98927feb68c3f137b661d29d60698fe0d52db938c",
+      "created_at": "2026-12-03T17:34:04.494Z"
     },
     "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants",
