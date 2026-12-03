@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T07:36:57.656Z",
+  "last_updated": "2026-12-03T07:45:46.111Z",
   "total_records": 3213,
   "domains": {
     "A": {
@@ -9317,10 +9317,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "9031512caecc3a4f2e8b827497ae6e5306e34fe591e469cfe29d8f2441b26340",
-      "created_at": "2026-12-03T05:34:06.939Z"
+      "content_hash": "8abf3775beb9d0f015e0e4d1fc8eb53a9c692db2d9c99e95233d73a46fab50c2",
+      "created_at": "2026-12-03T07:45:39.159Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10552,8 +10552,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "834aa7ede02b46997d826ef6d7420a8567938c90f6daf31b0e98403c32fe3529",
-      "created_at": "2026-12-03T03:12:46.714Z"
+      "content_hash": "931f68a82756de5feeda39453ee59f0f53bc81f6843e43af1211453de4d4cfe6",
+      "created_at": "2026-12-03T07:45:44.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -18863,8 +18863,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "df9bae16fa01a61c6780d352060eaf9192d42a03c1ba9d875a61b311278de1aa",
-      "created_at": "2026-12-03T07:06:26.749Z"
+      "content_hash": "16eadedd343d30b787d7ed64a044834afb6462b13139cc32c5eedabaf171a974",
+      "created_at": "2026-12-03T07:45:46.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -26784,8 +26784,8 @@
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "repository": "sveltejs/svelte",
-      "content_hash": "1c9de104f4677e9caba1f93c12faf1c895744c63c6aa9c0cdad8674f9807c65f",
-      "created_at": "2026-11-28T07:21:55.377Z"
+      "content_hash": "00f975e9cffa130d6dc81225987fa1b0cffcc195f59ec37e8e49a0645ff36654",
+      "created_at": "2026-12-03T07:45:31.258Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants",
@@ -26811,8 +26811,8 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-learnings-technical-construction-intelligence-sveltejs-svelte-le.md",
       "repository": "sveltejs-svelte-learnings",
-      "content_hash": "b94b77564ee747ab6799ec1d1522130eeee56748f9866ff64f6c0d012a480b9d",
-      "created_at": "2026-11-28T07:22:02.858Z"
+      "content_hash": "95ca36b7782d50adf4443b9b0c8909d0e6cbcc07cb3ca48ffe48da935ad2ec97",
+      "created_at": "2026-12-03T07:45:43.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari",

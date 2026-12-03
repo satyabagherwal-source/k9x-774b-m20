@@ -15625,3 +15625,5 @@ Every entry in this ledger must capture:
 | `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `3eb2da18` | Multi-dimensional audit evidence | 2026-12-03T07:36:40.757Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `d1be64fa` | Multi-dimensional audit evidence | 2026-12-03T07:36:45.584Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `a937f5e9` | Multi-dimensional audit evidence | 2026-12-03T07:36:50.100Z |
+| `learn-github-sveltejs-svelte` | `https://github.com/sveltejs/svelte` | `43ae2ffc` | Multi-dimensional audit evidence | 2026-12-03T07:45:30.671Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d142eb6f` | Multi-dimensional audit evidence | 2026-12-03T07:45:38.600Z |

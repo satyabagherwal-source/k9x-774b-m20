@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T07:06:23.223Z",
+    "lastChecked": "2026-12-03T07:45:37.166Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T07:06:23.223Z"
+    "lastVerified": "2026-12-03T07:45:37.166Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T07:36:53.564Z",
-    "lastVerified": "2026-12-03T07:36:53.564Z",
+    "lastChecked": "2026-12-03T07:45:42.107Z",
+    "lastVerified": "2026-12-03T07:45:42.107Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1053,14 +1053,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:12:34.027Z",
-    "lastVerified": "2026-12-03T03:12:34.027Z",
+    "lastChecked": "2026-12-03T07:45:37.772Z",
+    "lastVerified": "2026-12-03T07:45:37.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
+    "contentHash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2279,9 +2279,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-02T11:45:43.884Z",
+    "lastChecked": "2026-12-03T07:45:34.678Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-02T11:45:43.884Z"
+    "lastVerified": "2026-12-03T07:45:34.678Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -3206,8 +3206,8 @@
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T13:11:38.058Z",
-    "lastVerified": "2026-12-02T13:11:38.058Z",
+    "lastChecked": "2026-12-03T07:45:29.748Z",
+    "lastVerified": "2026-12-03T07:45:29.748Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -7156,9 +7156,9 @@
   "arxanas-git-branchless": {
     "name": "git-branchless",
     "officialUrl": "https://github.com/arxanas/git-branchless",
-    "lastChecked": "2026-12-02T05:24:13.236Z",
+    "lastChecked": "2026-12-03T07:45:22.188Z",
     "revisionIdentifier": "425e7c52",
-    "lastVerified": "2026-12-02T05:24:13.236Z"
+    "lastVerified": "2026-12-03T07:45:22.188Z"
   },
   "hf-liquidai-d1-3b": {
     "name": "LiquidAI/d1-3B",
@@ -10810,5 +10810,29 @@
     "lastChecked": "2026-12-03T07:36:37.828Z",
     "revisionIdentifier": "15d258ec",
     "lastVerified": "2026-12-03T07:36:37.828Z"
+  },
+  "sveltejs-svelte": {
+    "name": "sveltejs/svelte",
+    "officialUrl": "https://github.com/sveltejs/svelte",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T07:45:29.648Z",
+    "lastVerified": "2026-12-03T07:45:29.648Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sveltejs-svelte",
+    "contentHash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dodo-reach-hermes-desktop": {
+    "name": "hermes-desktop",
+    "officialUrl": "https://github.com/dodo-reach/hermes-desktop",
+    "lastChecked": "2026-12-03T07:45:27.149Z",
+    "revisionIdentifier": "3b772afa",
+    "lastVerified": "2026-12-03T07:45:27.149Z"
   }
 }

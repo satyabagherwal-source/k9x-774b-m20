@@ -4,22 +4,22 @@
 {
   "source_repository": "sveltejs/svelte",
   "source_url": "https://github.com/sveltejs/svelte",
-  "source_version": "fd610a26",
+  "source_version": "43ae2ffc",
   "license": "MIT",
-  "timestamp": "2026-11-28T07:21:55.134Z",
+  "timestamp": "2026-12-03T07:45:30.969Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sveltejs-svelte",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sveltejs/svelte](https://github.com/sveltejs/svelte) (Revision: `fd610a26`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T07:21:55.134Z`  
+> **Provenance**: Harvested from [sveltejs/svelte](https://github.com/sveltejs/svelte) (Revision: `43ae2ffc`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T07:45:30.969Z`  
 > **Learning ID**: `learn-github-sveltejs-svelte`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sveltejs/svelte` (Commit: `fd610a26`)
+- **Target Repository**: `sveltejs/svelte` (Commit: `43ae2ffc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:21:53.136Z  
+> **Harvest Timestamp**: 2026-12-03T07:45:29.648Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: web development for the rest of us
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 89854 stars
+- **Stars / Engagement**: 90174 stars
 
 ---
 
@@ -448,6 +448,115 @@ export async function with_cpu_profile(profile_dir, profile_name, fn) {
 ### Core Architecture Module: `packages/svelte/renderer.d.ts`
 ```
 import './types/index.js';
+
+```
+
+### Core Architecture Module: `packages/svelte/scripts/browser-support.worker.js`
+```
+import fs from 'node:fs';
+import path from 'node:path';
+import { parentPort, workerData } from 'node:worker_threads';
+import { rollup } from 'rollup';
+import virtual from '@rollup/plugin-virtual';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
+
+/**
+ * @typedef {{ key: string; entry_code: string; silent?: boolean }} BundleJob
+ * @typedef {{
+ *   jobs: BundleJob[];
+ *   pkg_exports: Record<string, string | { browser?: string; default?: string }>;
+ *   pkg_dir: string;
+ * }} WorkerInput
+ */
+
+const { jobs, pkg_exports, pkg_dir } = /** @type {WorkerInput} */ (workerData);
+
+const shared_node_resolve = nodeResolve({
+	exportConditions: ['production', 'import', 'browser', 'default']
+});
+
+/** @type {Map<string, string | null>} */
+const relative_cache = new Map();
+
+/** @type {import('rollup').Plugin} */
+const resolve_svelte = {
+	name: 'resolve-svelte',
+	resolveId(id, importer) {
+		if (id.startsWith('svelte')) {
+			const entry = pkg_exports[id.replace('svelte', '.')];
+			if (!entry) return;
+			if (typeof entry === 'string') return path.resolve(pkg_dir, entry);
+			const file = entry.browser ?? entry.default;
+			if (file) return path.resolve(pkg_dir, file);
+		}
+
+		if (id.startsWith('.') && importer && !importer.startsWith('\0')) {
+			const cache_key = `${importer}\0${id}`;
+			let resolved = relative_cache.get(cache_key);
+			if (resolved === undefined) {
+				const candidate = path.resolve(path.dirname(importer), id);
+				resolved = fs.existsSync(candidate) && fs.statSync(candidate).isFile() ? candidate : null;
+				relative_cache.set(cache_key, resolved);
+			}
+			if (resolved) return resolved;
+		}
+	}
+};
+
+/** @type {Map<string, import('rollup').RollupCache['modules'][number]>} */
+const cached_modules = new Map();
+
+/**
+ * @param {string} entry_code
+ * @param {boolean} silent
+ */
+async function bundle(entry_code, silent) {
+	const built = await rollup({
+		input: '__entry__',
+		cache: { modules: [...cached_modules.values()] },
+		plugins: [virtual({ __entry__: entry_code }), resolve_svelte, shared_node_resolve],
+		// Treat optional peers / Node-only branches as external so we only scan
+		// code that actually runs in the browser.
+		external: ['esm-env'],
+		onwarn: silent
+			? () => {}
+			: (warning, handler) => {
+					if (warning.code === 'CIRCULAR_DEPENDENCY') return;
+					handler(warning);
+				}
+	});
+
+	if (built.cache) {
+		for (const mod of built.cache.modules) {
+			if (!mod.id.includes('__entry__')) {
+				cached_modules.set(mod.id, mod);
+			}
+		}
+	}
+
+	const { output } = await built.generate({ format: 'esm' });
+	await built.close();
+
+	return output
+		.filter((chunk) => chunk.type === 'chunk')
+		.map((chunk) => chunk.code)
+		.join('\n');
+}
+
+/** @type {Array<{ key: string; code: string | null }>} */
+const results = [];
+
+for (const job of jobs) {
+	try {
+		const code = await bundle(job.entry_code, Boolean(job.silent));
+		results.push({ key: job.key, code });
+	} catch (err) {
+		if (!job.silent) throw err;
+		results.push({ key: job.key, code: null });
+	}
+}
+
+parentPort?.postMessage(results);
 
 ```
 
@@ -1837,145 +1946,6 @@ export default {
 	'nsub
 ```
 
-### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/utils/html.js`
-```
-import entities from './entities.js';
-
-const windows_1252 = [
-	8364, 129, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 141, 381, 143, 144, 8216,
-	8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250, 339, 157, 382, 376
-];
-
-/**
- * @param {string} entity_name
- * @param {boolean} is_attribute_value
- */
-function reg_exp_entity(entity_name, is_attribute_value) {
-	// https://html.spec.whatwg.org/multipage/parsing.html#named-character-reference-state
-	// doesn't decode the html entity which not ends with ; and next character is =, number or alphabet in attribute value.
-	if (is_attribute_value && !entity_name.endsWith(';')) {
-		return `${entity_name}\\b(?!=)`;
-	}
-	return entity_name;
-}
-
-/** @param {boolean} is_attribute_value */
-function get_entity_pattern(is_attribute_value) {
-	const reg_exp_num = '#(?:[xX][a-fA-F\\d]+|\\d+)(?:;)?';
-	const reg_exp_entities = Object.keys(entities).map(
-		/** @param {any} entity_name */ (entity_name) => reg_exp_entity(entity_name, is_attribute_value)
-	);
-
-	const entity_pattern = new RegExp(`&(${reg_exp_num}|${reg_exp_entities.join('|')})`, 'g');
-
-	return entity_pattern;
-}
-
-const entity_pattern_content = get_entity_pattern(false);
-const entity_pattern_attr_value = get_entity_pattern(true);
-
-/**
- * @param {string} html
- * @param {boolean} is_attribute_value
- */
-export function decode_character_references(html, is_attribute_value) {
-	if (html.indexOf('&') === -1) return html; // fast path
-
-	const entity_pattern = is_attribute_value ? entity_pattern_attr_value : entity_pattern_content;
-	return html.replace(
-		entity_pattern,
-		/**
-		 * @param {any} match
-		 * @param {keyof typeof entities} entity
-		 */ (match, entity) => {
-			let code;
-
-			// Handle named entities
-			if (entity[0] !== '#') {
-				code = entities[entity];
-			} else if (entity[1] === 'x' || entity[1] === 'X') {
-				code = parseInt(entity.substring(2), 16);
-			} else {
-				code = parseInt(entity.substring(1), 10);
-			}
-
-			if (!code) {
-				return match;
-			}
-
-			return String.fromCodePoint(validate_code(code, is_attribute_value));
-		}
-	);
-}
-
-const NUL = 0;
-
-// some code points are verboten. If we were inserting HTML, the browser would replace the illegal
-// code points with alternatives in some cases - since we're bypassing that mechanism, we need
-// to replace them ourselves
-//
-// Source: http://en.wikipedia.org/wiki/Character_encodings_in_HTML#Illegal_characters
-// Also see: https://en.wikipedia.org/wiki/Plane_(Unicode)
-// Also see: https://html.spec.whatwg.org/multipage/parsing.html#preprocessing-the-input-stream
-
-/**
- * @param {number} code
- * @param {boolean} is_attribute_value
- */
-function validate_code(code, is_attribute_value) {
-	// line feed becomes generic whitespace, since it is collapsed along with the
-	// surrounding whitespace anyway. In an attribute value it is significant, so it
-	// is left alone there
-	if (code === 10 && !is_attribute_value) {
-		return 32;
-	}
-
-	// ASCII range. (Why someone would use HTML entities for ASCII characters I don't know, but...)
-	if (code < 128) {
-		return code;
-	}
-
-	// code points 128-159 are dealt with leniently by browsers, but they're incorrect. We need
-	// to correct the mistake or we'll end up with missing € signs and so on
-	if (code <= 159) {
-		return windows_1252[code - 128];
-	}
-
-	// basic multilingual plane
-	if (code < 55296) {
-		return code;
-	}
-
-	// UTF-16 surrogate halves
-	if (code <= 57343) {
-		return NUL;
-	}
-
-	// rest of the basic multilingual plane
-	if (code <= 65535) {
-		return code;
-	}
-
-	// supplementary multilingual plane 0x10000 - 0x1ffff
-	if (code >= 65536 && code <= 131071) {
-		return code;
-	}
-
-	// supplementary ideographic plane 0x20000 - 0x2ffff
-	if (code >= 131072 && code <= 196607) {
-		return code;
-	}
-
-	// supplementary special-purpose plane 0xe0000 - 0xe07f and 0xe0100 - 0xe01ef
-	if ((code >= 917504 && code <= 917631) || (code >= 917760 && code <= 917999)) {
-		return code;
-	}
-
-	return NUL;
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2006,643 +1976,437 @@ function validate_code(code, is_attribute_value) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e7ef5463` (2026-11-24)
-**Commit Message**: fix: catch errors in deferred await block branches (#19028)
+### Incident Patch 1: `4d9b8071` (2026-12-02)
+**Commit Message**: fix: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing (#18912)
 
-- Deferred await branches lacked an error-routing entry point: initial
-render errors intentionally unwind the call stack, but no enclosing
-boundary was executing in the continuation.
-- Catch errors in the shared continuation and invoke the boundary from
-the restored await effect. Preserve first-render cleanup from
-[#17684](https://github.com/sveltejs/svelte/pull/17684), rather than
-weakening global error propagation.
-- Keep batch-linked branch management from
-[#16977](https://github.com/sveltejs/svelte/pull/16977) and independent
-await-state batching from
-[#18243](https://github.com/sveltejs/svelte/pull/18243) unchanged.
-- Cover pending/then/catch errors, rejection without a catch branch,
-mount/hydration, legacy/runes, late settlement, nested-boundary
-forwarding, and reset.
+Closes #17282
 
-Fixes https://github.com/sveltejs/svelte/issues/19026
+`preprocess` finds `<style>` and `<script>` tags with a regex that skips
+HTML comments but not the other kind of block. So a `<style>` inside a
+script comment or string is taken as the start of a style tag:
 
-Fixes #15803
+```svelte
+<script>
+	// a <style> tag in a comment
+	function f(x) {
+		return x;
+	}
+</script>
 
-<!--
-svelte-triage-bot:feedback-baseline:2742fdd05003623c0f99daf77f0639a462ff4f10
--->
+<p>{f(1)}</p>
 
----------
+<style>
+	p { color: red; }
+</style>
+```
 
-Co-authored-by: svelte-triage-bot <[REDACTED_EMAIL]>
-Co-authored-by: Rich Harris <[REDACTED_EMAIL]>
+The style preprocessor gets everything from the commented `<style>` to
+the real `</style>`: the rest of the script, the markup and the CSS.
+Whatever it returns replaces that whole range. With PostCSS this fails
+with a confusing `Missed semicolon` error. A preprocessor that does
+succeed can quietly rewrite the script and markup. The same happens the
+other way round with a `<script>` inside a CSS comment.
 
-**File**: `.changeset/bright-await-boundaries.md` (added, +5/-0)
+The fix adds the other kind of tag as a non-capturing alternative to
+each regex, next to the existing HTML comment one. `process_single_tag`
+already leaves capture-less matches unchanged, so those blocks are
+skipped over.
+
+### Before submitting the PR, please make sure you do the following
+
+- [x] It's really useful i
+
+**File**: `.changeset/tidy-tags-skip.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: catch errors in deferred await block branches with error boundaries
++fix: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing
 ```
 
-**File**: `packages/svelte/src/internal/client/dom/blocks/await.js` (modified, +5/-0)
+**File**: `packages/svelte/src/compiler/preprocess/index.js` (modified, +4/-2)
 ```diff
-@@ -19,6 +19,7 @@ import { BranchManager } from './branches.js';
- import { capture, merge_target, unset_context } from '../../reactivity/async.js';
- import { DEV } from 'esm-env';
- import { active_effect } from '../../runtime.js';
-+import { invoke_error_boundary } from '../../error-handling.js';
+@@ -250,10 +250,12 @@ function stringify_tag_attributes(attributes) {
+ 	return value;
+ }
  
- const PENDING = 0;
- const THEN = 1;
-@@ -161,6 +162,8 @@ export function await_block(node, get_input, pending_fn, then_fn, catch_fn) {
++// comments and the other kind of tag are matched without capturing groups, so that they are skipped over
++// and e.g. a `<style>` inside a `<script>` comment or string is not mistaken for the start of a style tag
+ const regex_style_tags =
+-	/<!--[^]*?-->|<style((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/style>)/g;
++	/<!--[^]*?-->|<script(?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*(?:\/>|>[\S\s]*?<\/script>)|<style((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/style>)/g;
+ const regex_script_tags =
+-	/<!--[^]*?-->|<script((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/script>)/g;
++	/<!--[^]*?-->|<style(?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*(?:\/>|>[\S\s]*?<\/style>)|<script((?:\s+[^=>'"/\s]+=(?:"[^"]*"|'[^']*'|[^>\s]+)|\s+[^=>'"/\s]+)*\s*)(?:\/>|>([\S\s]*?)<\/script>)/g;
  
- 					try {
- 						fn((source, v) => /** @type {Batch} */ (target).capture(source, v, source.equals(v)));
-+					} catch (error) {
-+						invoke_error_boundary(error, effect);
- 					} finally {
- 						unset_context(false);
- 						target.flush();
-@@ -186,6 +189,8 @@ export function await_block(node, get_input, pending_fn, then_fn, catch_fn) {
- 
- 				try {
- 					fn(internal_set);
-+				} catch (error) {
-+					invoke_error_boundary(error, effect);
- 				} finally {
- 					unset_context(false);
- 
+ /**
+  * Calculate the updates required to process all instances of the specified tag.
 ```
 
-**File**: `packages/svelte/tests/runtime-legacy/samples/error-boundary-await-reset/_config.js` (added, +27/-0)
+**File**: `packages/svelte/tests/preprocess/samples/tags-inside-other-tags/_config.js` (added, +10/-0)
 ```diff
-@@ -0,0 +1,27 @@
-+import { flushSync, tick } from 'svelte';
-+import { create_deferred } from '../../../helpers';
-+import { test } from '../../test';
-+
-+let deferred = create_deferred();
-+
-+export default test({
-+	before_test() {
-+		deferred = create_deferred();
-+	},
-+	get props() {
-+		return { promise: deferred.promise };
-+	},
-+	async test({ assert, target }) {
-+		assert.htmlEqual(target.innerHTML, '<p>loading</p>');
-+
-+		// The inner boundary forwards the deferred render error to the outer one.
-+		deferred.resolve('resolved');
-+		await tick();
-+		assert.htmlEqual(target.innerHTML, '<p>failed: then</p><button>reset</button>');
-+
-+		// Reset creates a new await effect with an already-settled promise.
-+		flushSync(() => target.querySelector('button')?.click());
-+		await tick();
-+		assert.htmlEqual(target.innerHTML, '<p>resolved</p>');
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-legacy/samples/error-boundary-await-reset/main.svelte` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+<script>
-+	export let promise;
-+	let broken = true;
-+
-+	function render(value) {
-+		if (broken) throw new Error('then');
-+		return value;
-+	}
-+</script>
-+
-+<svelte:boundary>
-+	<svelte:boundary onerror={(error) => { throw error; }}>
-+		{#await promise}
-+			<p>loading</p>
-+		{:then value}
-+			<p>{render(value)}</p>
-+		{/await}
-+	</svelte:boundary>
-+
-+	{#snippet failed(error, reset)}
-+		<p>failed: {error.message}</p>
-+		<button onclick={() => { broken = false; reset(); }}>reset</button>
-+	{/snippet}
-+</svelte:boundary>
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-fork-await-block-error-boundary/_config.js` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { tick } from 'svelte';
+@@ -0,0 +1,10 @@
 +import { test } from '../../test';
 +
 +export default test({
-+	mode: ['client'],
-+
-+	async test({ assert, target }) {
-+		const [fork, settle, discard, commit] = target.querySelectorAll('button');
-+		const [output] = target.querySelectorAll('output');
-+
-+		await tick();
-+		assert.htmlEqual(
-+			output.innerHTML,
-+			'<p>loading then</p><p>loading catch</p><p>loading rejection</p>'
-+		);
-+
-+		// Errors in a forked await block must not trigger the boundary before commit or when discarded
-+		fork.click();
-+		settle.click();
-+		await tick();
-+		assert.htmlEqual(
-+			output.innerHTML,
-+			'<p>loading then</p><p>loading catch</p><p>loading rejection</p>'
-+		);
-+
-+		discard.click();
-+		await tick();
-+		assert.htmlEqual(
-+			output.innerHTML,
-+			'<p>loading then</p><p>loading catch</p><p>loading rejection</p>'
-+		);
-+
-+		// Committing a fork whose await branches errored should trigger the boundaries
-+		fork.click();
-+		settle.click();
-+		await tick();
-+		assert.htmlEqual(
-+			output.innerHTML,
-+			'<p>loading then</p><p>loading catch</p><p>loading rejection</p>'
-+		);
-+
-+		commit.click();
-+		await tick();
-+		assert.htmlEqual(
-+			output.innerHTML,
-+			'<p>failed: then</p><p>failed: catch</p><p>failed: rejection</p>'
-+		);
-+	}
++	preprocess: [
++		{
++			script: ({ content }) => ({ code: content.replace(/one/g, 'two') }),
++			style: ({ content }) => ({ code: content.replace(/one/g, 'three') })
++		}
++	]
 +});
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-fork-await-block-error-boundary/main.svelte` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+<script lang="ts">
-+	import { fork, type Fork } from 'svelte';
-+
-+	let n = $state(0);
-+	let current_fork: Fork | undefined;
-+
-+	const resolvers = new Map<number, { resolve: () => void; reject: (err: Error) => void }>();
-+
-+	function create_promise(key: number) {
-+		const deferred = Promise.withResolvers<void>();
-+		resolvers.set(key, {
-+			resolve: () => deferred.resolve(),
-+			reject: (e) => deferred.reject(e)
-+		});
-+		return deferred.promise;
-+	}
-+
-+	function boom(message: string): string {
-+		throw new Error(message);
-+	}
-+
-+	function settle() {
-+		resolvers.get(1)?.resolve();
-+		resolvers.get(101)?.reject(new Error('original'));
-+		resolvers.get(201)?.reject(new Error('rejection'));
-+	}
-+</script>
-+
-+<button onclick={() => (current_fork = fork(() => n++))}>fork</button>
-+<button onclick={settle}>settle</button>
-+<button onclick={() => current_fork?.discard()}>discard</button>
-+<button onclick={() => current_fork?.commit()}>commit</button>
-+
-+<output>
-+	<svelte:boundary>
-+		{#await create_promise(n)}
-+			<p>loading then</p>
-+		{:then}
-+			<p>{boom('then')}</p>
-+		{/await}
-+		{#snippet failed(error)}
-+			<p>failed: {(error as Error).message}</p>
-+		{/snippet}
-+	</svelte:boundary>
-+
-+	<svelte:boundary>
-+		{#await create_promise(100 + n)}
-+			<p>loading catch</p>
-+		{:catch}
-+			<p>{boom('catch')}</p>
-+		{/await}
-+		{#snippet failed(error)}
-+			<p>failed: {(error as Error).message}</p>
-+		{/snippet}
-+	</svelte:boundary>
-+
-+	<svelte:boundary>
-+		{#await create_promise(200 + n)}
-+			<p>loading rejection</p>
-+		{/await}
-+		{#snippet failed(error)}
-+			<p>failed: {(error as Error).message}</p>
-+		{/snippet}
-+	</svelte:boundary>
-+</output>
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-await-pending/_config.js` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+import { tick } from 'svelte';
-+import { create_deferred } from '../../../helpers';
-+import { test } from '../../test';
-+
-+const deferred = create_deferred();
-+
-+export default test({
-+	mode: ['client'],
-+	props: { promise: deferred.promise },
-+	async test({ assert, target }) {
-+		await tick();
-+		assert.htmlEqual(target.innerHTML, '<p>failed: pending</p>');
-+
-+		// Settling a promise after its boundary failed must not render another branch.
-+		deferred.resolve();
-+		await tick();
-+		assert.htmlEqual(target.innerHTML, '<p>failed: pending</p>');
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-await-pending/main.svelte` (added, +16/-0)
+**File**: `packages/svelte/tests/preprocess/samples/tags-inside-other-tags/input.svelte` (added, +16/-0)
 ```diff
 @@ -0,0 +1,16 @@
 +<script>
-+	let { promise } = $props();
-+
-+	function boom() {
-+		throw new Error('pending');
-+	}
++	// a <style> tag in a comment
++	const tag = '<style>';
++	one
 +</script>
 +
-+<svelte:boundary>
-+	{#await promise}
-+		<p>{boom()}</p>
-+	{:then}
-+		<p>resolved</p>
-+	{/await}
-+	{#snippet failed(error)}<p>failed: {error.message}</p>{/snippet}
-+</svelte:boundary>
++<p>one</p>
++
++<style>
++	/* a <script> tag in a comment */
++	one
++</style>
++
++<script context="module">
++	one
++</script>
 ```
 
----
-
-### Incident Patch 2: `f076077c` (2026-11-26)
-**Commit Message**: fix: keep hydrating after a boundary catches an error from a mismatched block (#19021)
-
-Closes #19020
-
-When an if, each or await block or a dynamic component inside a
-`<svelte:boundary>` renders a different branch than the server did, it
-turns hydration off, renders the client branch and turns hydration back
-on afterwards. If the client branch throws, the error reaches the
-boundary with hydration still off. The boundary only skips its server
-nodes and resets the hydration position while hydrating, so it does
-neither, and everything after it is rendered as if there were no server
-HTML. A button after the boundary doesn't respond to clicks, the server
-markup is left behind after unmount, and a text expression after the
-boundary makes hydration throw a TypeError and mount the app again.
-
-`#hydrate_resolved_content` now turns hydration back on before handling
-the error when it was on at the start, with the same guard
-`svelte-head.js` uses, so the restore is dropped from client-only
-bundles. Restoring it in the boundary covers every mismatch path, while
-a try block around the item loop in `each.js` fails the hydration
-treeshakeability check.
-
-Added five `runtime-runes` hydrate samples, 
-
-**File**: `.changeset/quiet-blocks-recover.md` (added, +5/-0)
+**File**: `packages/svelte/tests/preprocess/samples/tags-inside-other-tags/output.svelte` (added, +16/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'svelte': patch
-+---
-+
-+fix: keep hydrating after a boundary catches an error from a mismatched block
-```
-
-**File**: `packages/svelte/src/internal/client/dom/blocks/boundary.js` (modified, +6/-1)
-```diff
-@@ -36,7 +36,8 @@ import {
- 	next,
- 	read_hydration_instruction,
- 	skip_nodes,
--	set_hydrate_node
-+	set_hydrate_node,
-+	set_hydrating
- } from '../hydration.js';
- import { queue_micro_task } from '../task.js';
- import * as e from '../../errors.js';
-@@ -204,9 +205,13 @@ export class Boundary {
- 	}
- 
- 	#hydrate_resolved_content() {
-+		var was_hydrating = hydrating;
-+
- 		try {
- 			this.#main_effect = branch(() => this.#children(this.#anchor));
- 		} catch (error) {
-+			// a block with a hydration mismatch may have turned hydration off before throwing
-+			if (was_hydrating) set_hydrating(true);
- 			this.error(error);
- 		}
- 	}
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/hydration-mismatch-error-boundary/_config.js` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+import { tick } from 'svelte';
-+import { test } from '../../test';
-+
-+export default test({
-+	mode: ['hydrate'],
-+	server_props: { browser: false },
-+	props: { browser: true },
-+
-+	async test({ assert, target }) {
-+		await tick();
-+		assert.htmlEqual(target.innerHTML, '<p>failed: oops</p><p>hello</p>');
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/hydration-mismatch-error-boundary/main.svelte` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,16 @@
 +<script>
-+	let { browser, message = 'hello' } = $props();
-+
-+	function boom() {
-+		throw new Error('oops');
-+	}
++	// a <style> tag in a comment
++	const tag = '<style>';
++	two
 +</script>
 +
-+<svelte:boundary>
-+	{#if browser}
-+		{boom()}
-+	{/if}
++<p>one</p>
 +
-+	{#snippet failed(error)}
-+		<p>failed: {error.message}</p>
-+	{/snippet}
-+</svelte:boundary>
++<style>
++	/* a <script> tag in a comment */
++	three
++</style>
 +
-+<p>{message}</p>
++<script context="module">
++	two
++</script>
 ```
 
 ---
 
-### Incident Patch 3: `b69c8828` (2026-11-27)
-**Commit Message**: fix: don't re-run deriveds read outside an effect exponentially while another batch is pending (#19368)
+### Incident Patch 2: `592902f5` (2026-12-02)
+**Commit Message**: fix: skip client-only special elements and avoid block markers for dev-only tags during SSR (#19538)
 
-Fixes #19366.
+Fixes the `async-event-handler-blockers (hydrate)` regression introduced
+in #19524.
 
-With `experimental.async`, while another batch is pending, a chain of
-deriveds that is read where nothing tracks it (a component's `<script>`,
-`untrack`, a prop read in a child's `<script>`) and then read again
-re-runs exponentially in the length of the chain. Since #19030 (5.58.1),
-mounting 10 rows that each own a chain of 20 deriveds next to a pending
-`<svelte:boundary>` runs 5,243,070 derived functions instead of 200. The
-issue has a playground and a bisect.
+### Problem
 
-### Cause
+1. #19524 registered an `ExpressionTag` visitor in the server transform
+(`transform-server.js`), assuming it would only run for hoisted
+`{$inspect(...)}` tags in dev mode. Because `SvelteBody`,
+`SvelteDocument`, and `SvelteWindow` are hoisted by `clean_nodes` and
+had no visitors in `transform-server.js`, `zimmerframe` walked their
+attributes into `ExpressionTag` — emitting stray statements on the
+server even in production, and emitting `$$renderer.async_block(...)`
+with extra `<!--[--><!--]-->` comments when an attribute had async
+blockers (breaking hydration for `<svelte:window {onresize} />` in
+`async-event-handler-blockers`).
+2. `ExpressionTag` (and `DebugTag`) on the server used
+`create_child_block(...)`, which wraps async/blocked calls in
+`$$renderer.async_block` / `$$renderer.child_block` and emits
+`<!--[--><!--]-->` hydration markers that have no matching block on the
+client.
 
-`get_view` only caches a derived in `view_cache` if it is `CONNECTED`.
-At the end of a run, `seen_version` looks up each derived dependency's
-version in `view_cache` and records `-1` if it isn't there. So a derived
-that read a disconnected derived gets a record whose `dv` contains `-1`,
-which `is_current` never matches. Every later `get_view` of it walks
-`is_current`, which evaluates the dependency, finds the record stale and
-re-executes the derived, which evaluates the dependency again: two
-evaluations per level.
+### Solution
 
-### Fix
+- Add no-op `SvelteBody`, `SvelteDocument`, and `SvelteWindow` visitors
+to
+`packages/svel
 
-The run knows which version it read: `get` has the entry `get_view`
-retu
-
-**File**: `.changeset/quiet-chains-wait.md` (added, +5/-0)
+**File**: `.changeset/skip-client-only-elements-ssr.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: don't re-run deriveds read outside an effect exponentially while another batch is pending
++fix: avoid walking client-only special elements or emitting block markers for dev-only tags during SSR
 ```
 
-**File**: `packages/svelte/src/internal/client/runtime.js` (modified, +35/-5)
+**File**: `packages/svelte/src/compiler/phases/3-transform/server/transform-server.js` (modified, +5/-2)
 ```diff
-@@ -137,6 +137,15 @@ export let new_deps = null;
+@@ -79,13 +79,16 @@ const template_visitors = {
+ 	SlotElement,
+ 	SnippetBlock,
+ 	SpreadAttribute,
++	SvelteBody: () => {},
++	SvelteBoundary,
+ 	SvelteComponent,
++	SvelteDocument: () => {},
+ 	SvelteElement,
+ 	SvelteFragment,
+ 	SvelteHead,
+ 	SvelteSelf,
+-	TitleElement,
+-	SvelteBoundary
++	SvelteWindow: () => {},
++	TitleElement
+ };
  
- export let skipped_deps = 0;
- 
-+/**
-+ * The versions of the disconnected deriveds that the current reaction's run read while a view of the world was
-+ * active, as `get_view` returned them. The view's cache doesn't hold disconnected deriveds, so it can't tell
-+ * afterwards which version the run saw (see `seen_version`), but the run itself knows. `-1` if it read different
-+ * versions of the same derived
-+ * @type {Map<Derived, number> | null}
-+ */
-+let view_read_versions = null;
-+
  /**
-  * Tracks writes that the effect it's executed in doesn't listen to yet,
-  * so that the dependency can be added to the effect later on if it then reads it
-@@ -523,6 +532,7 @@ export function update_reaction(reaction) {
- 	const batch = current_batch;
- 	var previous_deps = new_deps;
- 	var previous_skipped_deps = skipped_deps;
-+	var previous_view_read_versions = view_read_versions;
- 	var previous_untracked_writes = untracked_writes;
- 	var previous_reaction = active_reaction;
- 	var previous_sources = current_sources;
-@@ -534,6 +544,7 @@ export function update_reaction(reaction) {
+```
+
+**File**: `packages/svelte/src/compiler/phases/3-transform/server/visitors/DebugTag.js` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@
+ /** @import { AST } from '#compiler' */
+ /** @import { ComponentContext } from '../types.js' */
+ import * as b from '#compiler/builders';
+-import { create_child_block } from './shared/utils.js';
++import { create_child } from './shared/utils.js';
  
- 	new_deps = /** @type {null | Value[]} */ (null);
- 	skipped_deps = 0;
-+	view_read_versions = null;
- 	untracked_writes = null;
- 	active_reaction = (flags & (BRANCH_EFFECT | ROOT_EFFECT)) === 0 ? reaction : null;
+ /**
+  * @param {AST.DebugTag} node
+@@ -14,7 +14,7 @@ export function DebugTag(node, context) {
+ 		.filter((blocker) => blocker != null);
  
-@@ -639,6 +650,7 @@ export function update_reaction(reaction) {
- 		reaction.f ^= REACTION_IS_UPDATING;
- 		new_deps = previous_deps;
- 		skipped_deps = previous_skipped_deps;
-+		view_read_versions = previous_view_read_versions;
- 		untracked_writes = previous_untracked_writes;
- 		active_reaction = previous_reaction;
- 		current_sources = previous_sources;
-@@ -978,18 +990,24 @@ function keep_global_run(derived, flags) {
+ 	context.state.template.push(
+-		...create_child_block(
++		...create_child(
+ 			[
+ 				b.stmt(
+ 					b.call(
+```
+
+**File**: `packages/svelte/src/compiler/phases/3-transform/server/visitors/ExpressionTag.js` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@
+ /** @import { AST } from '#compiler' */
+ /** @import { ComponentContext } from '../types.js' */
+ import * as b from '#compiler/builders';
+-import { create_child_block } from './shared/utils.js';
++import { create_child } from './shared/utils.js';
+ 
+ /**
+  * Only called for hoisted `{$inspect(...)}` tags in dev mode.
+@@ -13,7 +13,7 @@ export function ExpressionTag(node, context) {
+ 	const expression = /** @type {Expression} */ (context.visit(node.expression));
+ 
+ 	context.state.template.push(
+-		...create_child_block(
++		...create_child(
+ 			[b.stmt(expression)],
+ 			node.metadata.expression.blockers(),
+ 			node.metadata.expression.has_await
+```
+
+**File**: `packages/svelte/src/compiler/phases/3-transform/server/visitors/shared/utils.js` (modified, +18/-11)
+```diff
+@@ -322,6 +322,23 @@ export function build_getter(node, state) {
+ 	return node;
  }
  
- /**
-- * The version of `signal` that the current run saw. Recording it never evaluates anything: a derived that
-- * isn't in the view's cache (anymore) was invalidated by a write during the run, or can't be cached —
-- * the run then doesn't count as having seen its current version, just like in the real world, where
-- * a derived that changes during the run gets a new version only once it is evaluated again
-+ * The version of `signal` that the current run saw. Recording it never evaluates anything. A derived that
-+ * isn't in the view's cache anymore was invalidated by a write during the run — the run then doesn't count
-+ * as having seen its current version, just like in the real world, where a derived that changes during the
-+ * run gets a new version only once it is evaluated again. A derived that was disconnected when the run read
-+ * it can't be cached: the run remembers the version it read instead (see `view_read_versions`)
-  * @param {Value} signal
-  */
- function seen_version(signal) {
- 	if (batch_values === null) return signal.wv;
- 
- 	if ((signal.f & DERIVED) !== 0) {
- 		var cache = /** @type {Map<Derived, Derived | DerivedRecord | BatchValue>} */ (view_cache);
--		return cache.get(/** @type {Derived} */ (signal))?.wv ?? -1;
-+		var cached = cache.get(/** @type {Derived} */ (signal));
-+		if (cached !== undefined) return cached.wv;
++/**
++ * @param {Statement[]} statements
++ * @param {ArrayExpression} blockers
++ * @param {boolean} has_await
++ */
++export function create_child(statements, blockers, has_await) {
++	if (blockers.elements.length === 0 && !has_await) {
++		return statements;
++	}
 +
-+		// the version the run read, if the derived was disconnected then: if a write invalidated it
-+		// since, it gets a new version when it's evaluated again, and the run is stale
-+		return view_read_versions?.get(/** @type {Derived} */ (signal)) ?? -1;
++	const fn = b.arrow([b.id('$$renderer')], b.block(statements), has_await);
++
++	return blockers.elements.length > 0
++		? [b.stmt(b.call('$$renderer.async', blockers, fn))]
++		: [b.stmt(b.call('$$renderer.child', fn))];
++}
++
+ /**
+  * @param {Statement[]} statements
+  * @param {ArrayExpression} blockers
+@@ -422,17 +439,7 @@ export class PromiseOptimiser {
+ 			return statements;
+ 		}
+ 
+-		const fn = b.arrow(
+-			[b.id('$$renderer')],
+-			b.block([this.#apply(), ...statements]),
+-			this.has_await
+-		);
+-
+-		const blockers = this.blockers();
+-
+-		return blockers.elements.length > 0
+-			? [b.stmt(b.call('$$renderer.async', blockers, fn))]
+-			: [b.stmt(b.call('$$renderer.child', fn))];
++		return create_child([this.#apply(), ...statements], this.blockers(), this.has_await);
  	}
  
- 	return (batch_values.get(signal) ?? signal).wv;
-@@ -1410,6 +1428,18 @@ export function get(signal) {
- 
- 		if (batch_values !== null) {
- 			view = get_view(derived);
-+
-+			// the view doesn't cache a disconnected derived, so the run that reads it
-+			// remembers which version it saw (see `seen_version`)
-+			if (
-+				(derived.f & CONNECTED) === 0 &&
-+				active_reaction !== null &&
-+				!untracking &&
-+				(active_reaction.f & REACTION_IS_UPDATING) !== 0
-+			) {
-+				var seen = (view_read_versions ??= new Map()).get(derived);
-+				view_read_versions.set(derived, seen === undefined || seen === view.wv ? view.wv : -1);
-+			}
- 		} else {
- 			update_derived(derived);
- 		}
+ 	/**
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-derived-chain-untracked-read-pending/Row.svelte` (added, +20/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-inspect-template/_config.js` (added, +21/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+<script lang="ts">
-+	import { stats } from './stats.js';
-+
-+	let n = $state(0);
-+
-+	// a chain of ten deriveds, each reading the previous one
-+	let previous = () => n;
-+	for (let i = 0; i < 10; i++) {
-+		const read = previous;
-+		const value = $derived((stats.runs++, read() + 1));
-+		previous = () => value;
-+	}
-+	const last = previous;
-+
-+	// one read in the script, where nothing tracks it...
-+	const initial = last();
-+</script>
-+
-+<!-- ...and one in the template -->
-+<p>{initial} {last()}</p>
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-derived-chain-untracked-read-pending/_config.js` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,21 @@
 +import { tick } from 'svelte';
 +import { test } from '../../test';
 +
 +export default test({
-+	async test({ assert, target }) {
-+		const [show, runs] = target.querySelectorAll('button');
++	compileOptions: {
++		dev: true
++	},
++	mode: ['client', 'hydrate', 'async-server'],
++
++	async test({ assert, target, logs }) {
++		await tick();
++
 +		const [output] = target.querySelectorAll('output');
++		assert.htmlEqual(output.innerHTML, '42');
++		assert.deepEqual(logs, ['init', 42]);
++	},
 +
-+		show.click();
-+		await tick();
-+		assert.htmlEqual(target.querySelector('p')?.innerHTML ?? '', '10 10');
-+
-+		runs.click();
-+		await tick();
-+		// each derived in the chain runs once, not once per path through the chain
-+		assert.htmlEqual(output.innerHTML, '10');
++	test_ssr({ assert, logs }) {
++		assert.deepEqual(logs, ['init', 42]);
 +	}
 +});
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-derived-chain-untracked-read-pending/main.svelte` (added, +29/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-inspect-template/main.svelte` (added, +7/-0)
 ```diff
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,7 @@
 +<script lang="ts">
-+	import Row from './Row.svelte';
-+	import { stats } from './stats.js';
++	const value = await Promise.resolve(42);
++</script>
 +
-+	let show = $state(false);
-+	let runs = $state('');
++{$inspect(value).with((type, v) => console.log(type, v))}
 +
-+	// keeps another batch pending while the row mounts
-+	const { promise } = Promise.withResolvers<void>();
++<output>{value}</output>
+```
+
+---
+
+### Incident Patch 3: `f76bd65b` (2026-12-02)
+**Commit Message**: fix: remove the value of `accessors` too when migrating `<svelte:options>` (#19036)
+
+`migrate()` removes `accessors` from `<svelte:options>` with a regex
+that only matches the attribute name. When the attribute has a value,
+the value is left behind and the output doesn't parse:
+
+```svelte
+<svelte:options accessors={true} />
+```
+
+becomes
+
+```svelte
+<svelte:options ={true} />
+```
+
+This change removes the attribute through its position in the parsed
+`<svelte:options>`, so the name and the value go together, along with
+the whitespace before it. The output for a bare `accessors` stays the
+same, as the existing `accessors` sample shows.
+
+I found this by migrating every `.svelte` file in the test suites and
+compiling the result. `hydration/samples/if-block-update` uses
+`accessors={true}` and its migrated output didn't compile.
+
+### Before submitting the PR, please make sure you do the following
+
+- [ ] It's really useful if your PR references an issue where it is
+discussed ahead of time. In many cases, features are absent for a
+reason. For large changes, please create an RFC:
+https://github.com/sveltejs/rfcs
+- [x] Prefix your PR title with `feat:`, `fix:`, `chore:`, or `docs:`.
+- [x] This 
+
+**File**: `.changeset/migrate-accessors-value.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'svelte': patch
++---
 +
-+	function mount() {
-+		stats.runs = 0;
-+		show = true;
++fix: remove the value of `accessors` too when migrating `<svelte:options>`
+```
+
+**File**: `packages/svelte/src/compiler/migrate/index.js` (modified, +10/-1)
+```diff
+@@ -158,7 +158,16 @@ export function migrate(source, { filename, use_ts } = {}) {
+ 		const analysis = analyze_component(parsed, source, combined_options);
+ 		const indent = guess_indent(source);
+ 
+-		str.replaceAll(/(<svelte:options\s.*?\s?)accessors\s?/g, (_, $1) => $1);
++		const accessors = parsed.options?.attributes.find(
++			(attribute) => attribute.type === 'Attribute' && attribute.name === 'accessors'
++		);
++
++		if (accessors) {
++			// remove the whole attribute, including a value like `accessors={true}`
++			let start = accessors.start;
++			while (start > 0 && /\s/.test(source[start - 1])) start--;
++			str.remove(start, accessors.end);
++		}
+ 
+ 		for (const content of style_contents) {
+ 			str.overwrite(content[0], content[0] + style_placeholder.length, content[1]);
+```
+
+**File**: `packages/svelte/tests/migrate/samples/accessors-with-value/input.svelte` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++<svelte:options accessors={true} immutable />
++
++<script>
++	export let count = 0;
++</script>
++
++<p>{count}</p>
+```
+
+**File**: `packages/svelte/tests/migrate/samples/accessors-with-value/output.svelte` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++<svelte:options immutable />
++
++<script>
++	/**
++	 * @typedef {Object} Props
++	 * @property {number} [count]
++	 */
++
++	/** @type {Props} */
++	let { count = 0 } = $props();
++
++	export {
++		count,
 +	}
 +</script>
 +
-+<button onclick={mount}>show</button>
-+<button onclick={() => (runs = String(stats.runs))}>runs</button>
-+
-+<svelte:boundary>
-+	{await promise}
-+	{#snippet pending()}{/snippet}
-+</svelte:boundary>
-+
-+{#if show}
-+	<Row />
-+{/if}
-+
-+<output>{runs}</output>
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-derived-chain-untracked-read-pending/stats.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+export const stats = { runs: 0 };
++<p>{count}</p>
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19461** (2026-11-27): fix: prune obsolete derived edges while other batches are pending (@svelte-triage-bot[bot])
-- **PR #19453** (2026-11-27): chore: tree-shake unused async features (@dummdidumm)
-- **PR #19450** (2026-11-25): chore: ignore CHANGELOG.md formatting (@teemingc)
-- **PR #19449** (2026-11-25): fix: `svelte/internal/init-operations` to noop file on the server (@paoloricciuti)
-- **PR #19445** (closed): fix: pass function-valued attributes from spreads to custom renderers (@ayam04)
-- **PR #19444** (2026-11-25): fix: correctly apply styles to elements with `duration: 0` transitions (@Rich-Harris)
+- **PR #19545** (2026-12-02): docs: mention `$state.snapshot` for proxied state in the v5 migration… (@shengwen0928)
+- **PR #19544** (closed): docs: note that closures must use the proxified state object (@shengwen0928)
+- **PR #19541** (2026-12-02): chore: disable Changesets auto-formatting (@Rich-Harris)
+- **PR #19538** (2026-12-02): fix: skip client-only special elements and avoid block markers for dev-only tags during SSR (@Rich-Harris)
+- **PR #19534** (2026-12-02): docs: prefer attachments to actions (@Rich-Harris)
+- **PR #19525** (closed): docs: add agent skills plugin marketplace (@GamerDubz)
 
 ---
 
@@ -2662,16 +2426,16 @@ retu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. catch errors in deferred await block branches
+## X. ignore `<style>` and `<script>` tags inside the other kind of block when preproc
 
 **RULE**:
-When implementing operations in `.changeset/bright-await-boundaries.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/tidy-tags-skip.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e7ef5463`: catch errors in deferred await block branches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d9b8071`: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/bright-await-boundaries.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/tidy-tags-skip.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
@@ -2680,7 +2444,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 'svelte': patch
 ---
 
-fix: catch errors in deferred await block branches with error boundaries
+fix: ignore `<style>` and `<script>` tags inside the other kind of block when preprocessing
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2690,7 +2454,7 @@ fix: catch errors in deferred await block branches with error boundaries
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e7ef5463` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d9b8071` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

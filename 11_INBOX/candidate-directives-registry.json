@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T07:36:57.428Z",
+  "last_updated": "2026-12-03T07:45:44.920Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,11 +1687,11 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-DRVP",
+      "id": "CD-2XXC",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DRVP-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-2XXC-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99298,6 +99298,44 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-2WVA",
+      "directive_title": "ignore `<style>` and `<script>` tags inside the other kind of block when preproc",
+      "source_repo": "sveltejs-svelte-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2WVA-ignore-style-and-script-tags-inside-the-other-kind-of-block-when-preproc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<script>\"",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9CB2C5",
+      "directive_title": "ignore `<style>` and `<script>` tags inside the other kind of block when preproc",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sveltejs-svelte",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9CB2C5-ignore-style-and-script-tags-inside-the-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-AE0EFC",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AE0EFC-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-F180FB",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F180FB-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

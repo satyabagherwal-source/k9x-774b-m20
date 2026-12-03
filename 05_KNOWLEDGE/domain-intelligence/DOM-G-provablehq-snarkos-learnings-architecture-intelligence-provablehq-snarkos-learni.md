@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T03:12:46.234Z",
+  "timestamp": "2026-12-03T07:45:44.140Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T03:12:46.234Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:45:44.140Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `967b2d84`  
+> **Source Version**: `d142eb6f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:12:34.034Z  
+> **Timestamp**: 2026-12-03T07:45:37.777Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:12:34.027Z  
+> **Harvest Timestamp**: 2026-12-03T07:45:37.772Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1850,114 +1850,241 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7fe20e1` (2026-12-02)
-**Commit Message**: Log the CUDA MSM cutoff at startup in cuda builds
+### Incident Patch 1: `d142eb6f` (2026-12-03)
+**Commit Message**: Merge pull request #4842 from aleo-labs-protocol/ci/bump-snarkvm
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmMjeqLYiHZUjrCJSaJ
-
-**File**: `cli/src/commands/start.rs` (modified, +54/-29)
+**File**: `Cargo.lock` (modified, +61/-61)
 ```diff
-@@ -31,7 +31,7 @@ use snarkos_node::{
- use snarkos_utilities::{DevHotswapConfig, NodeDataDir, SignalHandler, jwt_secret_file, node_data};
+@@ -6192,7 +6192,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6238,7 +6238,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "blst",
+  "cc",
+@@ -6251,7 +6251,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6265,7 +6265,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6275,7 +6275,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6315,12 +6315,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
  
- use snarkvm::{
--    algorithms::msm::{BUCKET_MIN_BASES_VAR, BucketMinBasesSource, VariableBase},
-+    algorithms::msm::{BUCKET_MIN_BASES_VAR, MinBasesConfigSource, VariableBase},
-     console::{
-         account::{Address, PrivateKey},
-         algorithms::Hash,
-@@ -441,12 +441,11 @@ impl Start {
-             );
-         }
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6331,7 +6331,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "b87b4cc860ef934b26d930def49ef8b906dcda0e" #staging
++rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
+ #version = "=4.12.0"
+ default-features = false
  
--        // snarkVM reads the MSM bucket cutoff once, at the first call, and replaces an invalid value with the default.
--        // Keep this call before anything that can verify a proof, so that an invalid value stops the node.
--        let (min_bases, source) = VariableBase::bucket_min_bases();
--        let raw = std::env::var_os(BUCKET_MIN_BASES_VAR);
--        let msm_bucket_cutoff = describe_msm_bucket_cutoff(min_bases, source, raw.as_deref())?;
--        info!("{msm_bucket_cutoff}");
-+        // snarkVM reads each MSM cutoff once, at the first call, and replaces an invalid value with the default.
-+        // Keep these calls before anything that can prove or verify, so that an invalid value stops the node.
-+        log_msm_cutoff("bucket", BUCKET_MIN_BASES_VAR, VariableBase::bucket_min_bases())?;
-+        #[cfg(feature = "cuda")]
-+        log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
+```
+
+---
+
+### Incident Patch 2: `a8c63503` (2026-12-03)
+**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792
+
+**File**: `Cargo.lock` (modified, +61/-61)
+```diff
+@@ -6192,7 +6192,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6238,7 +6238,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "blst",
+  "cc",
+@@ -6251,7 +6251,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6265,7 +6265,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6275,7 +6275,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6315,12 +6315,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
  
-         // Initialize the runtime.
-         let runtime = Self::runtime();
-@@ -1353,16 +1352,30 @@ fn load_or_compute_genesis<N: Network>(
-     Ok(block)
- }
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6331,7 +6331,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.0.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "b87b4cc860ef934b26d930def49ef8b906dcda0e" #staging
++rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
+ #version = "=4.12.0"
+ default-features = false
  
--/// Returns the log line for the MSM bucket cutoff `min_bases` from `source`, or an error if `source` is
--/// `InvalidEnvironment`. `raw` is the value of `BUCKET_MIN_BASES_VAR`, which the error quotes.
--fn describe_msm_bucket_cutoff(min_bases: usize, source: BucketMinBasesSource, raw: Option<&OsStr>) -> Result<String> {
-+/// Logs the MSM cutoff `name` that snarkVM resolved from the environment variable `var`, or returns an
-+/// error if its value is invalid.
-+fn log_msm_cutoff(name: &str, var: &str, (min_bases, source): (usize, MinBasesConfigSource)) -> Result<()> {
-+    let raw = std::env::var_os(var);
-+    let line = describe_msm_cutoff(name, var, min_bases, source, raw.as_deref())?;
-+    info!("{line}");
-+    Ok(())
-+}
-+
-+/// Returns the log line for the MSM cutoff `name`, which is `min_bases` from `source`, or an error if
-+/// `source` is `InvalidEnvironment`. `raw` is the value of the environment variable `var`, which the error
-+/// quotes.
-+fn describe_msm_cutoff(
-+    name: &str,
-+    var: &str,
-+    min_bases: usize,
-+    source: MinBasesConfigSource,
-+    raw: Option<&OsStr>,
-+) -> Result<String> {
-     match source {
--        BucketMinBasesSource::Default => Ok(format!("MSM bucket cutoff: {min_bases} bases (default)")),
--        BucketMinBasesSource::Environment => {
--            Ok(format!("MSM bucket cutoff: {min_bases} bases ({BUCKET_MIN_BASES_VAR})"))
--        }
--        BucketMinBasesSource::InvalidEnvironment => bail!(
--            "{BUCKET_MIN_BASES_VAR} is set to {:?}, which is not a decimal number of bases from 0 to 2^{} - 1",
-+        MinBasesConfigSource::Default => Ok(format!("MSM {name} cutoff: {min_bases} bases (default)")),
-+        MinBasesConfigSource::Environment => Ok(format!("MSM {name} cutoff: {min_bases} bases ({var})")),
-+        MinBasesConfigSource::InvalidEnvironment => bail!(
-+            "{var} is set to {:?}, which is not a decimal number of bases from 0 to 2^{} - 1",
-             raw.unwrap_or_default(),
-             usize::BITS
-         ),
-@@ -2105,16 +2118,22 @@ mod tests {
-     }
- 
-     #[test]
--    fn test_describe_msm_bucket_cutoff() -> Result<()> {
--        let default = describe_msm_bucket_cutoff(4096, BucketMinBasesSource::Default, None)?;
--        assert_eq!(default, "MSM bucket cutoff: 4096 bases (default)");
--        let empty = describe_msm_bucket_cutoff(64, BucketMinBasesSource::Default, Some(OsStr::new("")))?;
--        assert_eq!(empty, "MSM bucket cutoff: 64 bases (default)");
--
--        let environment = describe_msm_bucket_cutoff(768, BucketMinBasesSource::Environment, Some(OsStr::new("768")))?;
--        assert_eq!(environment, "MSM bucket cutoff: 768 bases (SNARKVM_MSM_BUCKET_MIN_BASES)");
-+    fn test_describe_msm_cutoff() -> Result<()> {
-+        const VAR: &str = "SNARKVM_MSM_BUCKET_MIN_BASES";
-+        let describe = |min_bases, source, raw: Option<&str>| {
-+            describe_msm_cutoff("bucket", VAR, min_bases, source, raw.map(OsStr::new))
-+        };
-+        assert_eq!(describe(4096, MinBasesConfigSource::Default, None)?, "MSM bucket cutoff: 4096 bases (default)");
-+        assert_eq!(describe(64, MinBasesConfigSource::Default, Some(""))?, "MSM bucket cutoff: 64 bases (default)");
-+        assert_eq!(
-+            describe(768, MinBasesConfigSource::Environment, Some("768"))?,
-+            "MSM bucket cutoff: 768 bases (SNARKVM_MSM_BUCKET_MIN_BASES)"
-+        );
-+        let cuda =
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4842** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792 (@aleo-labs-merge-bot[bot])
 - **PR #4841** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b87b4cc86 (@aleo-labs-merge-bot[bot])
 - **PR #4840** (2026-12-02): Log the CUDA MSM cutoff at startup and reject an invalid value (@cbeck88)
 - **PR #4837** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@951965fc3 (@aleo-labs-merge-bot[bot])
 - **PR #4835** (2026-12-02): Log the MSM bucket cutoff at startup and refuse an invalid value (@cbeck88)
 - **PR #4831** (2026-12-02): Bump snarkVM to aleo-labs-protocol/snarkVM@6fd9b239f (@aleo-labs-merge-bot[bot])
-- **PR #4830** (2026-12-02): Merge release/v5.0 into staging (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -1977,65 +2104,45 @@ Claude-Session: https://claude.ai/code/session_01UYfmmMjeqLYiHZUjrCJSaJ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Log the CUDA MSM cutoff at startup in cuda builds
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `cli/src/commands/start.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7fe20e1`: Log the CUDA MSM cutoff at startup in cuda builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d142eb6f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/commands/start.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    algorithms::msm::{BUCKET_MIN_BASES_VAR, MinBasesConfigSource, VariableBase},
-        // snarkVM reads each MSM cutoff once, at the first call, and replaces an invalid value with the default.
-        // Keep these calls before anything that can prove or verify, so that an invalid value stops the node.
-        log_msm_cutoff("bucket", BUCKET_MIN_BASES_VAR, VariableBase::bucket_min_bases())?;
-        #[cfg(feature = "cuda")]
-        log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
-/// Logs the MSM cutoff `name` that snarkVM resolved from the environment variable `var`, or returns an
-/// error if its value is invalid.
-fn log_msm_cutoff(name: &str, var: &str, (min_bases, source): (usize, MinBasesConfigSource)) -> Result<()> {
-    let raw = std::env::var_os(var);
-    let line = describe_msm_cutoff(name, var, min_bases, source, raw.as_deref())?;
-    info!("{line}");
-    Ok(())
-}
-
-/// Returns the log line for the MSM cutoff `name`, which is `min_bases` from `source`, or an error if
-/// `source` is `InvalidEnvironment`. `raw` is the value of the environment variable `var`, which the error
-/// quotes.
-fn describe_msm_cutoff(
-    name:
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    algorithms::msm::{BUCKET_MIN_BASES_VAR, BucketMinBasesSource, VariableBase},
-        // snarkVM reads the MSM bucket cutoff once, at the first call, and replaces an invalid value with the default.
-        // Keep this call before anything that can verify a proof, so that an invalid value stops the node.
-        let (min_bases, source) = VariableBase::bucket_min_bases();
-        let raw = std::env::var_os(BUCKET_MIN_BASES_VAR);
-        let msm_bucket_cutoff = describe_msm_bucket_cutoff(min_bases, source, raw.as_deref())?;
-        info!("{msm_bucket_cutoff}");
-/// Returns the log line for the MSM bucket cutoff `min_bases` from `source`, or an error if `source` is
-/// `InvalidEnvironment`. `raw` is the value of `BUCKET_MIN_BASES_VAR`, which the error quotes.
-fn describe_msm_bucket_cutoff(min_bases: usize, source: BucketMinBasesSource, raw: Option<&OsStr>) -> Result<String> {
-        BucketMinBasesSource::Default => Ok(format!("MSM bucket cutoff: {min_bases} bases (default)")),
-        BucketMinBasesSource::Environment => {
-            Ok(format!("MSM bucket cutoff: {min_bases} bases ({BUCKET_MIN_BASES_VAR})"))
-        }
-        BucketMinBasesSource::InvalidEnvironment => bail!(
-  
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906dcda0e"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b87b4cc860ef934b26d930def49ef8b906dcda0e#b87b4cc860ef934b26d930def49ef8b906
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7fe20e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d142eb6f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

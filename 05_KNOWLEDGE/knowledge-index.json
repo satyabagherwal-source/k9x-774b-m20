@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T07:36:57.870Z",
+  "last_updated": "2026-12-03T07:45:46.111Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29547,
+  "total_items": 29548,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d142eb6f",
-      "content_hash": "9031512caecc3a4f2e8b827497ae6e5306e34fe591e469cfe29d8f2441b26340",
+      "content_hash": "8abf3775beb9d0f015e0e4d1fc8eb53a9c692db2d9c99e95233d73a46fab50c2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T05:34:06.939Z"
+      "persisted_at": "2026-12-03T07:45:39.159Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d142eb6f",
-      "content_hash": "c10d3f4bbf6df0f20e0d2759ff4cd9c33fd83c4e77e6cb629dc892b345c08629",
+      "content_hash": "639bd34944035d249c99e52af33871cfc036be7d5fd1139d2397d7df34e63e41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:34:07.124Z"
+      "persisted_at": "2026-12-03T07:45:39.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "834aa7ede02b46997d826ef6d7420a8567938c90f6daf31b0e98403c32fe3529",
+      "content_hash": "931f68a82756de5feeda39453ee59f0f53bc81f6843e43af1211453de4d4cfe6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T03:12:46.714Z"
+      "persisted_at": "2026-12-03T07:45:44.519Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -216768,13 +216768,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "d142eb6f",
-      "content_hash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "content_hash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216957,7 +216957,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:34:06.251Z",
+      "verified_at": "2026-12-03T07:45:38.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216971,26 +216971,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "d142eb6f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T05:34:06.251Z"
+      "verified_at": "2026-12-03T07:45:38.351Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DRVP-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2XXC-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb0d87ca220b9776776914aca34c12c6f58bc0e1b72ff5cd2f13bf27b6b9791b",
+      "content_hash": "1d3603a317dc031868e8b2e6d01746831e5228b4aee43d08fdd9694af9fa9596",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T05:34:11.563Z"
+      "persisted_at": "2026-12-03T07:45:44.262Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -222032,9 +222032,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e04d2439599bcc72cf932a4cdd2fa8413dae24190f2c92ce0f266294391abbd",
+      "content_hash": "f5d0eff7e9b0fbeb1d005abbd3ea1971508879500c32d20d0160d3fddefa99ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:12:47.032Z"
+      "persisted_at": "2026-12-03T07:45:44.722Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -242456,9 +242456,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "df9bae16fa01a61c6780d352060eaf9192d42a03c1ba9d875a61b311278de1aa",
+      "content_hash": "16eadedd343d30b787d7ed64a044834afb6462b13139cc32c5eedabaf171a974",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:06:26.749Z"
+      "persisted_at": "2026-12-03T07:45:46.111Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -275408,11 +275408,16 @@
       "slug": "sveltejs-svelte",
       "platform": "github",
       "source_url": "https://github.com/sveltejs/svelte",
-      "source_version": "fd610a26",
-      "content_hash": "6f60a460e000b2c8ad4d4e4b76e6b716f69280e3991bae48f55814ca7a75a42f",
+      "source_version": "43ae2ffc",
+      "content_hash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
       "dossier_path": "07_PROJECT_LEARNING/sveltejs-svelte-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sveltejs-svelte-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "ignore `<style>` and `<script>` tags inside the other kind of block when preproc",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8859,
           "title": "codeblock syntax",
@@ -275439,7 +275444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T07:21:54.452Z",
+      "verified_at": "2026-12-03T07:45:30.363Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275481,10 +275486,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "repository": "sveltejs/svelte",
-      "source_version": "fd610a26",
-      "content_hash": "1c9de104f4677e9caba1f93c12faf1c895744c63c6aa9c0cdad8674f9807c65f",
+      "source_version": "43ae2ffc",
+      "content_hash": "00f975e9cffa130d6dc81225987fa1b0cffcc195f59ec37e8e49a0645ff36654",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:21:55.377Z"
+      "persisted_at": "2026-12-03T07:45:31.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte",
@@ -275493,10 +275498,10 @@
       "relative_path": "08_VERIFICATION/sveltejs-svelte-verification-protocol-empirical-defect-shield-for-sveltejs-svelt.md",
       "title": "Verification Protocol: Empirical Defect Shield for sveltejs/svelte",
       "repository": "sveltejs/svelte",
-      "source_version": "fd610a26",
-      "content_hash": "30b3a91dbf79adbfbc3aabb1e13eae19a2fe012ef9723efe40b886869ba7a14a",
+      "source_version": "43ae2ffc",
+      "content_hash": "77136ba7ba3398d4913ac8cee582d94d434e7b40bccb2217a8a79b7598a61ee5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:21:55.679Z"
+      "persisted_at": "2026-12-03T07:45:31.465Z"
     },
     "rule-8860": {
       "learning_id": "rule-8860",
@@ -275580,9 +275585,9 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "repository": "sveltejs-svelte-learnings",
       "source_version": "HEAD",
-      "content_hash": "b94b77564ee747ab6799ec1d1522130eeee56748f9866ff64f6c0d012a480b9d",
+      "content_hash": "95ca36b7782d50adf4443b9b0c8909d0e6cbcc07cb3ca48ffe48da935ad2ec97",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:22:02.858Z"
+      "persisted_at": "2026-12-03T07:45:43.156Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sveltejs-svelte-learnings",
@@ -275592,9 +275597,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sveltejs-svelte-learnings",
       "repository": "sveltejs-svelte-learnings",
       "source_version": "HEAD",
-      "content_hash": "a32f3a30e8da810180df0758d1207c0f4c821948cdc7519f59d64df6d2160b7c",
+      "content_hash": "0c3189009eaaf734c68fa3b648fedc99df98d6ce720ad58abd71df4af4925b1b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:22:03.105Z"
+      "persisted_at": "2026-12-03T07:45:43.390Z"
     },
     "candidate_directive-persist-build-txn-wal-batches-without-hollow-runs": {
       "item_id": "candidate_directive-persist-build-txn-wal-batches-without-hollow-runs",
@@ -408641,6 +408646,18 @@
       "content_hash": "5d464a45032e5a6b4ec5d4c6ec0acbe7b0e0e696ee5e034fef49b2debc69c14d",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T07:36:57.428Z"
+    },
+    "candidate_directive-ignore-style-and-script-tags-inside-the-other-kind-of-block-when-preproc": {
+      "item_id": "candidate_directive-ignore-style-and-script-tags-inside-the-other-kind-of-block-when-preproc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2WVA-ignore-style-and-script-tags-inside-the-other-kind-of-block-when-preproc.md",
+      "title": "ignore `<style>` and `<script>` tags inside the other kind of block when preproc",
+      "repository": "sveltejs-svelte-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3982853c67ee63d25be550962db62c3334f221b061a5fefaad42caffe14a1cc9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:45:42.893Z"
     }
   },
   "ai-builder-brain": {

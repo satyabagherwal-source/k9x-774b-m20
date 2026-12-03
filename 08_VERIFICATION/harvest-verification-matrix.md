@@ -15592,3 +15592,5 @@
 | `CYCLE-20261203-RAK0` | `2026-12-03T07:36:40.752Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11941` | Yes (`dc76b109...`) |
 | `CYCLE-20261203-REA3` | `2026-12-03T07:36:45.579Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11942` | Yes (`0c1cd01f...`) |
 | `CYCLE-20261203-RHRJ` | `2026-12-03T07:36:50.095Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11943` | Yes (`160c65ab...`) |
+| `CYCLE-20261203-2NFW` | `2026-12-03T07:45:30.668Z` | `sveltejs/svelte` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`5609d5aa...`) |
+| `CYCLE-20261203-2TK4` | `2026-12-03T07:45:38.596Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`87943501...`) |

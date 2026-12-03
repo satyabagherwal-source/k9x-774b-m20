@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "967b2d84",
+    "sourceVersion": "d142eb6f",
     "license": "Apache-2.0",
-    "contentHash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
-    "lastHarvestedAt": "2026-12-03T03:12:35.239Z",
+    "contentHash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
+    "lastHarvestedAt": "2026-12-03T07:45:38.600Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -9963,10 +9963,10 @@
     "repository": "sveltejs/svelte",
     "platform": "github",
     "sourceUrl": "https://github.com/sveltejs/svelte",
-    "sourceVersion": "fd610a26",
+    "sourceVersion": "43ae2ffc",
     "license": "MIT",
-    "contentHash": "6f60a460e000b2c8ad4d4e4b76e6b716f69280e3991bae48f55814ca7a75a42f",
-    "lastHarvestedAt": "2026-11-28T07:21:54.827Z",
+    "contentHash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
+    "lastHarvestedAt": "2026-12-03T07:45:30.671Z",
     "learningId": "learn-github-sveltejs-svelte"
   },
   "solidjs-solid": {

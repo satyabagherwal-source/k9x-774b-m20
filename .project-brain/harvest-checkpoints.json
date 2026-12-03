@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T07:36:50.109Z",
+  "last_updated": "2026-12-03T07:45:38.608Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
-      "verified_at": "2026-12-03T05:34:06.501Z",
+      "content_hash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
+      "verified_at": "2026-12-03T07:45:38.607Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:34:06.501Z"
+      "last_updated": "2026-12-03T07:45:38.607Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -14991,14 +14991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sveltejs-svelte",
-      "content_hash": "6f60a460e000b2c8ad4d4e4b76e6b716f69280e3991bae48f55814ca7a75a42f",
-      "verified_at": "2026-11-28T07:21:54.837Z",
+      "content_hash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
+      "verified_at": "2026-12-03T07:45:30.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:21:54.837Z"
+      "last_updated": "2026-12-03T07:45:30.719Z"
     },
     "solidjs/solid": {
       "repository": "solidjs/solid",
