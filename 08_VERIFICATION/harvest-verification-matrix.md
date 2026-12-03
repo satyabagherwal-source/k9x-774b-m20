@@ -15572,3 +15572,6 @@
 | `CYCLE-20261203-GIBQ` | `2026-12-03T06:04:18.758Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11926` | Yes (`5cebdf25...`) |
 | `CYCLE-20261203-6CZF` | `2026-12-03T06:24:24.891Z` | `digitalbazaar/pyld` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11927` | Yes (`666ac3b0...`) |
 | `CYCLE-20261203-6JP9` | `2026-12-03T06:24:33.597Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11928` | Yes (`fa8ca2c3...`) |
+| `CYCLE-20261203-IAIP` | `2026-12-03T06:33:41.569Z` | `beclab/Olares` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/beclab-olares-learnings.md` | Yes (`b9036789...`) |
+| `CYCLE-20261203-IBNP` | `2026-12-03T06:33:43.045Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11929` | Yes (`ac480fe2...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T06:34:15.392Z` | `beclab-olares` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A9C40460` [Domain D] | Yes (`2a848ecd...`) |

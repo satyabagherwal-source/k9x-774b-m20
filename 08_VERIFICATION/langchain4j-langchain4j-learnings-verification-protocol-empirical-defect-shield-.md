@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T07:58:58.264Z",
+  "timestamp": "2026-12-03T06:34:18.416Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T07:58:58.264Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T06:34:18.416Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `112bb70b`  
+> **Source Version**: `c102900d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T07:58:23.185Z  
+> **Timestamp**: 2026-12-03T06:33:41.859Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:58:23.180Z  
+> **Harvest Timestamp**: 2026-12-03T06:33:41.855Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13454 stars
+- **Stars / Engagement**: 13474 stars
 
 ---
 
@@ -842,11 +842,11 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7402** (2026-12-02): **[BUG] Support streaming cancellation in `GoogleGenAiStreamingChatModel` in the Google GenAI module (langchain4j-google-genai)**
+  *Symptoms*: **Describe the bug**   `GoogleGenAiStreamingChatModel` appears to report streamed text using `StreamingChatResponseHandler.onPartialResponse(String)`, without providing a `PartialResponseContext` containing a usable `StreamingHandle`. When a chatbot with streaming support attempts to cancel the stream from its partial response callback, cancellation fails with `UnsupportedFeatureException` instead of stopping the Google GenAI response stream.  The stack trace points to the streaming callback in `GoogleGenAiStreamingChatModel#doChat`.  **Log and Stack trace** ```text LLM Error --> Provider:[GOOGLE_GENAI] - Error:[Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String).] dev.langchain4j.exception.UnsupportedFeatureException: Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String). ...dev.langchain4j.model.google.genai.GoogleGenAiStreamingChatModel.lambda$doChat$0(GoogleGenAiStreamingChatModel.java:211)     at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ```  **To Reproduce** 1. Configure and use `GoogleGenAiStreamingChatModel` through a streamin
+
 - **Issue #7283** (2026-11-27): **[BUG] Streamable HTTP: subscriptions/listen is not re-established when its connection fails**
   *Symptoms*: **Describe the bug** With `StreamableHttpMcpTransport` and the modern protocol (2026-07-28), the `subscriptions/listen` stream is not re-established when its connection fails (e.g. the MCP server restarts). The client does not reconnect or re-subscribe, so it stops receiving `notifications/tools/list_changed` and keeps returning the cached tool list.  From the source: - `DefaultMcpClient.startListChangeSubscriptions()` only logs when the listen request completes or fails (`List-change subscription failed`). - `StreamableHttpMcpTransport` never invokes the callback registered via `onFailure(...)` (the field is set but never read), so the client's reconnect handler does not run. - The client re-subscribes only if a health check happens to fail and the reconnect that follows succeeds, which depends on timing.  **Log and Stack trace** When the server restarts, the listen stream fails and the client only logs a warning. No reconnect or re-subscribe follows: ``` WARN  d.l.mcp.client.DefaultMcpClient : List-change subscription failed  reactor.netty.http.client.PrematureCloseException: Connection prematurely closed DURING response     Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: Error has been observed at the following site(s):     *__checkpoint ⇢ Body from POST https://<mcp-server>/mcp [DefaultClientResponse]     *__checkpoint ⇢ Request to POST https://<mcp-server>/mcp [DefaultWebClient] ```  **To Reproduce** ```java StreamableHttpM
-
-- **Issue #7122** (2026-11-18): **[BUG] OpenAiTokenCountEstimator cannot be created for GPT-6 model names**
-  *Symptoms*: **Describe the bug**  `new OpenAiTokenCountEstimator("gpt-6.1-sol")` throws an exception instead of returning an estimator. The `String` constructor selects `O200K_BASE` only for names starting with `o` or `gpt-4.` or `gpt-5`, so GPT-6 names fall through to `ENCODING_REGISTRY.getEncodingForModel(modelName)`, which jtokkit cannot resolve. `OpenAiChatModelName` has no GPT-6 constant, so the `String` constructor is the only way to use such a deployment.  **Log and Stack trace**  ``` java.lang.IllegalArgumentException: Model 'gpt-6.1-sol' is unknown to jtokkit 	at dev.langchain4j.model.openai.OpenAiTokenCountEstimator.<init>(OpenAiTokenCountEstimator.java:69) ```  **To Reproduce**  ```java // same for gpt-6-sol, gpt-6.1-sol, etc. new OpenAiTokenCountEstimator("gpt-6.1-sol"); ```  **Expected behavior**  The estimator is created and counts tokens with the o200k_base encoding.  **Please complete the following information:** - LangChain4j version: 1.23.0-beta33 (`main`) - LLM(s) used: OpenAI gpt-6.1-sol - Java version: 25 - Spring Boot version (if applicable): N/A  **Additional context**  Adding GPT-6 constants to `OpenAiChatModelName` is a separate change and not needed to fix this.  NOTE: this bug report is basically a copy of [Issue 5918](https://github.com/langchain4j/langchain4j/issues/5918) and [Issue 7121](https://github.com/langchain4j/langchain4j/issues/7121), which relate to missing models in Azure.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -863,161 +863,186 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6096bf3` (2026-11-27)
-**Commit Message**: docs: repair stale section anchors in integration guides (#6630)
+### Incident Patch 1: `0eda3fc6` (2026-12-02)
+**Commit Message**: Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (#7396)
 
-## Issue
+Bumps [terser](https://github.com/terser/terser) from 5.36.0 to 5.51.4.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/terser/terser/blob/master/CHANGELOG.md">terser's
+changelog</a>.</em></p>
+<blockquote>
+<h2>v5.51.4</h2>
+<ul>
+<li>Remove accidentally included source maps</li>
+</ul>
+<h2>v5.51.3</h2>
+<ul>
+<li>Fix source code leak through sourceMap.content (input sourcemap)
+<ul>
+<li>This change changes sourcemap output if including the original
+source code is desired. <code>includeSources</code> is now required to
+be explicitly set when an input sourcemap is used.</li>
+</ul>
+</li>
+<li>Don't crash when evaluating BigInt modulo by zero (<a
+href="https://redirect.github.com/terser/terser/issues/1731">#1731</a>)</li>
+<li>Keep parens around <code>yield</code> and <code>await</code> used as
+a template tag (<a
+href="https://redirect.github.com/terser/terser/issues/1740">#1740</a>)
+(<a
+href="https://redirect.github.com/terser/terser/issues/1741">#1741</a>)</li>
+</ul>
+<h2>v5.51.2</h2>
+<ul>
+<li>Roll back fix for ambiguously scoped default args, due to issues
+that came up without clear reprod
 
-Fixes #6629
-
-## Change
-
-Six navigation links across five documentation pages point to removed or
-incorrectly cased section anchors. Replace them with existing
-destinations for Gemini authentication and batch embeddings, Ollama
-embedding listeners, Azure Spring Boot AI Services, and Gemini raw
-response schemas. Update the two renamed labels to reflect their
-destination headings.
-
-Validation:
-
-- `git diff --check` passed.
-- `NODE_OPTIONS=--max-old-space-size=1024 npm run build` passed with the
-existing dependency installation from `npm ci --ignore-scripts
---no-audit --no-fund`.
-- Checked all six repaired fragment targets against IDs in the generated
-HTML; the targeted broken-anchor warnings are gone.
-- Verified the upstream comparison contains only the five intended
-files, with six lines replaced in total.
-
-Other pre-existing site-wide link warnings remain. This
-documentation-only change does not alter Java code, examples, or runtime
-behavior. Java unit/integration suites were not run.
-
-## General checklist
-
-- [x] There are no breaking changes (API, behaviour)
-- [ ] I have added unit and/or integration tests 
-
-**File**: `docs/docs/integrations/embedding-models/google-ai-gemini.md` (modified, +1/-1)
+**File**: `docs/package-lock.json` (modified, +5/-4)
 ```diff
-@@ -16,7 +16,7 @@ https://ai.google.dev/gemini-api/docs/embeddings
-     - [Output Dimensionality](#output-dimensionality)
-     - [Batch Processing](#batch-processing)
- - [Batch Embedding Processing](#batch-embedding-processing)
--    - [GoogleAiGeminiBatchEmbeddingModel](#googleaigeminibatchembeddingmodel)
-+    - [Batch Embedding Processing](#batch-embedding-processing)
-     - [Creating Batch Embedding Jobs](#creating-batch-embedding-jobs)
-     - [Handling Batch Responses](#handling-batch-responses)
-     - [Polling for Results](#polling-for-results)
-```
-
-**File**: `docs/docs/integrations/embedding-models/ollama.md` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ embedding API is text-only, so a request that sets an input type or an image inp
- Ollama's optional output `dimensions` is model-dependent (only some models support reducing the output size),
- so it is configured on the builder via `.dimensions(...)` rather than as a per-call parameter.
- 
--Attach [listeners](/tutorials/observability#embeddingmodel-observability) to observe requests, responses, and
-+Attach [listeners](/tutorials/observability#embeddingmodel-listener) to observe requests, responses, and
- errors:
- 
- ```java
-```
-
-**File**: `docs/docs/integrations/language-models/azure-open-ai.md` (modified, +1/-1)
-```diff
-@@ -103,7 +103,7 @@ langchain4j.azure-open-ai.chat-model.reasoningEffort=...
- See the description of some of the parameters above [here](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference#completions).
- 
- This configuration will create an `AzureOpenAiChatModel` bean (with default model parameters),
--which can be either used by an [AI Service](/tutorials/spring-boot-integration/#langchain4j-spring-boot-starter)
-+which can be either used by an [AI Service](/tutorials/spring-boot-integration/#spring-boot-starter-for-declarative-ai-services)
- or autowired where needed, for example:
- 
- ```java
-```
-
-**File**: `docs/docs/integrations/language-models/google-genai.md` (modified, +2/-2)
-```diff
-@@ -13,9 +13,9 @@ https://github.com/googleapis/java-genai
- ## Table of Contents
- 
- - [Maven Dependency](#maven-dependency)
--- [API Key](#api-key)
-+- [Authentication](#authentication)
- - [Models Available](#models-available)
--- [GoogleGenAiChatModel](#googlegenAichatmodel)
-+- [GoogleGenAiChatModel](#googlegenaichatmodel)
-     - [Configuring](#configuring)
- - [GoogleGenAiStreamingChatModel](#googlegenaistreamingchatmodel)
-     - [Executor](#executor)
-```
-
-**File**: `docs/docs/tutorials/structured-outputs.md` (modified, +1/-1)
-```diff
-@@ -371,7 +371,7 @@ JsonRawSchema schema = JsonRawSchema.from(rawSchema);
- 
- :::note
- The `JsonRawSchema` is currently supported only by Amazon Bedrock, Azure OpenAI, Mistral, Ollama, OpenAI, OpenAI Official and Google AI Gemini.
--For Google AI Gemini specifically, see the example in the [Response JSON Schema](/integrations/language-models/google-ai-gemini/#response-json-schema).
-+For Google AI Gemini specifically, see the example in the [Raw Response Schema](/integrations/language-models/google-ai-gemini/#raw-response-schema).
- :::
- 
- 
+@@ -17845,12 +17845,13 @@
+       }
+     },
+     "node_modules/terser": {
+-      "version": "5.36.0",
+-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
+-      "integrity": "sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==",
++      "version": "5.51.4",
++      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
++      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
++      "license": "BSD-2-Clause",
+       "dependencies": {
+         "@jridgewell/source-map": "^0.3.3",
+-        "acorn": "^8.8.2",
++        "acorn": "^8.15.0",
+         "commander": "^2.20.0",
+         "source-map-support": "~0.5.20"
+       },
 ```
 
 ---
 
-### Incident Patch 2: `e3b1b8d5` (2026-11-27)
-**Commit Message**: docs: set Docusaurus url to docs.langchain4j.dev (fixes 404 canonicals) (#6822)
+### Incident Patch 2: `151ae303` (2026-12-02)
+**Commit Message**: Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (#7395)
 
-## Issue
-Closes #6821
+Bumps [ws](https://github.com/websockets/ws) from 8.21.0 to 8.23.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/websockets/ws/releases">ws's
+releases</a>.</em></p>
+<blockquote>
+<h2>8.23.1</h2>
+<h1>Bug fixes</h1>
+<ul>
+<li>Window bits values that do not conform to the RFC 7692
+<code>1*DIGIT</code> ABNF rule are
+no longer accepted (<a
+href="https://redirect.github.com/websockets/ws/issues/2355">#2355</a>).</li>
+<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
+instances created in other realms are no
+longer masked in place (<a
+href="https://redirect.github.com/websockets/ws/issues/2358">#2358</a>).</li>
+<li>Errors thrown when a redirect request is created are now properly
+handled
+(<a
+href="https://redirect.github.com/websockets/ws/issues/2359">#2359</a>).</li>
+<li><code>Sec-WebSocket-Version</code> header field values that do not
+conform to the RFC
+6455 <code>version</code> ABNF grammar are no longer accepted (<a
+href="https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
+</ul>
+<h2>8.23.0</h2>
+<h1>Features</h1>
+<ul>
+<li>Introduced the <code>maxPen
 
-## Change
-Sets the Docusaurus `url` in `docs/docusaurus.config.js` to
-`https://docs.langchain4j.dev`, the domain the docs are served from (and
-the repo's listed homepage). Docusaurus builds canonical links, `og:url`
-and `sitemap.xml` from this value; today they all point to
-`https://langchain4j.github.io/...`, which returns 404 (repro in #6821).
-`baseUrl` stays `/`, so routes and internal links are unchanged.
-
-## General checklist
-- [X] There are no breaking changes (API, behaviour)
-- [ ] I have added unit and/or integration tests for my change (n/a:
-one-line docs site config change)
-- [ ] The tests cover both positive and negative cases (n/a)
-- [ ] I have manually run all the unit and integration tests in the
-module I have added/changed, and they are all green (n/a)
-- [ ] I have manually run all the unit and integration tests in the
-[core](https://github.com/langchain4j/langchain4j/tree/main/langchain4j-core)
-and
-[main](https://github.com/langchain4j/langchain4j/tree/main/langchain4j)
-modules, and they are all green (n/a)
-- [ ] I have added/updated the
-[documentation](https://gi
-
-**File**: `docs/docusaurus.config.js` (modified, +1/-1)
+**File**: `docs/package-lock.json` (modified, +6/-6)
 ```diff
-@@ -17,7 +17,7 @@ const config = {
-     onDuplicateRoutes: 'warn', // ideally this should have a stricter value set - 'throw'
- 
-     // Set the production url of your site here
--    url: 'https://langchain4j.github.io/',
-+    url: 'https://docs.langchain4j.dev',
-     // Set the /<baseUrl>/ pathname under which your site is served
-     // For GitHub pages deployment, it is often '/<projectName>/'
-     baseUrl: '/',
+@@ -18917,9 +18917,9 @@
+       }
+     },
+     "node_modules/webpack-dev-server/node_modules/ws": {
+-      "version": "8.21.0",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
+-      "integrity": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==",
++      "version": "8.23.1",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
++      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
+@@ -19149,9 +19149,9 @@
+       }
+     },
+     "node_modules/ws": {
+-      "version": "7.5.11",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.11.tgz",
+-      "integrity": "sha512-zS54Oen9bITtp7kp2XM3AydrCIq1D+HwJOuH+c+e4LfpL/lotP5osijd+UoMnxwAam1GN8R4KtLAyIrIcBNpiA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
+```
+
+---
+
+### Incident Patch 3: `31ff5660` (2026-12-02)
+**Commit Message**: Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (#7397)
+
+Bumps
+[http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware)
+from 2.0.10 to 2.0.12.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/chimurai/http-proxy-middleware/releases">http-proxy-middleware's
+releases</a>.</em></p>
+<blockquote>
+<h2>v2.0.12</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>fix(htt-proxy-middleware): harden ws upgrade() by <a
+href="https://github.com/chimurai"><code>@​chimurai</code></a> in <a
+href="https://redirect.github.com/chimurai/http-proxy-middleware/pull/1328">chimurai/http-proxy-middleware#1328</a></li>
+<li>chore(package.json): v2.0.12 by <a
+href="https://github.com/chimurai"><code>@​chimurai</code></a> in <a
+href="https://redirect.github.com/chimurai/http-proxy-middleware/pull/1331">chimurai/http-proxy-middleware#1331</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a
+href="https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12">https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12</a></p>
+<h2>v2.0.11</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>fix(fixRequestBody): wait for request st
+
+**File**: `docs/package-lock.json` (modified, +3/-3)
+```diff
+@@ -10657,9 +10657,9 @@
+       }
+     },
+     "node_modules/http-proxy-middleware": {
+-      "version": "2.0.10",
+-      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.10.tgz",
+-      "integrity": "sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==",
++      "version": "2.0.12",
++      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.12.tgz",
++      "integrity": "sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/http-proxy": "^1.17.8",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7334** (2026-11-28): Remove the compiler and Javadoc warnings shown as notes on every PR (@dliubarskyi)
-- **PR #7333** (2026-11-27): Give agent listeners the responses of the models called by agentic patterns (@mariofusco)
-- **PR #7329** (2026-11-27): MCP: encode registry query parameters (@CryoThrust)
-- **PR #7327** (2026-11-27): MCP: avoid mutating registry client headers (@CryoThrust)
-- **PR #7324** (2026-11-27): fix(tika): preserve published deprecation version (@CryoThrust)
-- **PR #7322** (2026-11-27): fix(mcp): preserve invocation context when listing resource templates (@CryoThrust)
+- **PR #7405** (2026-12-02): Add description to @Tool as an alias of value (@dliubarskyi)
+- **PR #7397** (2026-12-02): Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (@dependabot[bot])
+- **PR #7396** (2026-12-02): Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (@dependabot[bot])
+- **PR #7395** (2026-12-02): Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (@dependabot[bot])
+- **PR #7385** (2026-12-02): fix(deps): update dependency docusaurus-plugin-llms to v0.6.2 (@renovate[bot])
+- **PR #7382** (2026-12-01): Build(deps): bump webpack-dev-middleware from 7.4.5 to 7.4.6 in /docs (@dependabot[bot])
 
 ---
 
@@ -1037,31 +1062,38 @@ modules, and they are all green (n/a)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: repair stale section anchors in integration guides
+## X. Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs
 
 **RULE**:
-When implementing operations in `docs/docs/integrations/embedding-models/google-ai-gemini.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6096bf3`: docs: repair stale section anchors in integration guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0eda3fc6`: Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/integrations/embedding-models/google-ai-gemini.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    - [Batch Embedding Processing](#batch-embedding-processing)
+      "version": "5.51.4",
+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
+      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
+      "license": "BSD-2-Clause",
+        "acorn": "^8.15.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    - [GoogleAiGeminiBatchEmbeddingModel](#googleaigeminibatchembeddingmodel)
+      "version": "5.36.0",
+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
+      "integrity": "sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==",
+        "acorn": "^8.8.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6096bf3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0eda3fc6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

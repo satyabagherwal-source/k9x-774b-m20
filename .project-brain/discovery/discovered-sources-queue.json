@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T06:24:40.353Z",
+  "updated_at": "2026-12-03T06:34:18.018Z",
   "stats": {
-    "total_discovered": 13444,
-    "approved_pending_harvest": 12777,
+    "total_discovered": 13457,
+    "approved_pending_harvest": 12790,
     "harvested_count": 0,
     "rejected_count": 667,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12796,
+      "COMMUNITY_AND_EXPERT": 12809,
       "OFFICIAL_DOCUMENTATION": 362,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 7,
@@ -291129,6 +291129,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/digitalbazaar-pyld-learnings.md",
         "fileName": "digitalbazaar-pyld-learnings.md"
+      }
+    },
+    "SRC-29BACA2C6BCF": {
+      "id": "SRC-29BACA2C6BCF",
+      "url": "https://x-access-token:${TOKEN",
+      "title": "https://x-access-token:${TOKEN",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:15.639Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-20209A46C413": {
+      "id": "SRC-20209A46C413",
+      "url": "https://github.com/GoogleContainerTools/distroless",
+      "title": "https://github.com/GoogleContainerTools/distroless",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:15.810Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-B836DCFC5BED": {
+      "id": "SRC-B836DCFC5BED",
+      "url": "https://redirect.github.com/terser/terser/issues/1731",
+      "title": "https://redirect.github.com/terser/terser/issues/1731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:16.615Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-C9624EE69988": {
+      "id": "SRC-C9624EE69988",
+      "url": "https://redirect.github.com/terser/terser/issues/1740",
+      "title": "https://redirect.github.com/terser/terser/issues/1740",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:16.713Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-DFD859623BFB": {
+      "id": "SRC-DFD859623BFB",
+      "url": "https://redirect.github.com/terser/terser/issues/1741",
+      "title": "https://redirect.github.com/terser/terser/issues/1741",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:16.804Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-A2E302B2A324": {
+      "id": "SRC-A2E302B2A324",
+      "url": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
+      "title": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:16.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-3B7A6D9359F8": {
+      "id": "SRC-3B7A6D9359F8",
+      "url": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:17.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-11FCAAEC6F7D": {
+      "id": "SRC-11FCAAEC6F7D",
+      "url": "https://registry.npmjs.org/ws/-/ws-7.5.11.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-7.5.11.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:17.446Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-43C317026FFB": {
+      "id": "SRC-43C317026FFB",
+      "url": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:17.542Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-18DCC99D5BB0": {
+      "id": "SRC-18DCC99D5BB0",
+      "url": "https://github.com/chimurai",
+      "title": "https://github.com/chimurai",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:17.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-AA61702716CF": {
+      "id": "SRC-AA61702716CF",
+      "url": "https://redirect.github.com/chimurai/http-proxy-middleware/pull/1328",
+      "title": "https://redirect.github.com/chimurai/http-proxy-middleware/pull/1328",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:17.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-B2C70C29A62D": {
+      "id": "SRC-B2C70C29A62D",
+      "url": "https://redirect.github.com/chimurai/http-proxy-middleware/pull/1331",
+      "title": "https://redirect.github.com/chimurai/http-proxy-middleware/pull/1331",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:17.927Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-E01076F5C22A": {
+      "id": "SRC-E01076F5C22A",
+      "url": "https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12",
+      "title": "https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T06:34:18.018Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
       }
     }
   }

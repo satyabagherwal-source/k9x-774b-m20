@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T06:24:37.099Z",
-    "lastVerified": "2026-12-03T06:24:37.099Z",
+    "lastChecked": "2026-12-03T06:33:46.590Z",
+    "lastVerified": "2026-12-03T06:33:46.590Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T05:54:42.462Z",
-    "lastVerified": "2026-12-03T05:54:42.462Z",
+    "lastChecked": "2026-12-03T06:33:38.015Z",
+    "lastVerified": "2026-12-03T06:33:38.015Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -525,8 +525,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T01:57:23.626Z",
-    "lastVerified": "2026-12-03T01:57:23.626Z",
+    "lastChecked": "2026-12-03T06:33:33.343Z",
+    "lastVerified": "2026-12-03T06:33:33.343Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -1720,14 +1720,14 @@
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-02T10:18:26.382Z",
-    "lastVerified": "2026-12-02T10:18:26.382Z",
+    "lastChecked": "2026-12-03T06:33:41.855Z",
+    "lastVerified": "2026-12-03T06:33:41.855Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "7576f7271069b71344d3d42d0eba0fcd9228994c393f5a5a70af5907bbf7af3f",
+    "contentHash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2831,14 +2831,14 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T11:55:23.175Z",
-    "lastVerified": "2026-12-02T11:55:23.175Z",
+    "lastChecked": "2026-12-03T06:33:40.681Z",
+    "lastVerified": "2026-12-03T06:33:40.681Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "7f86e4c659874914e2fac3956c27cf49149c6f627327255baed147fa3e1612c3",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6721,9 +6721,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-02T04:15:19.355Z",
+    "lastChecked": "2026-12-03T06:33:22.889Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-02T04:15:19.355Z"
+    "lastVerified": "2026-12-03T06:33:22.889Z"
   },
   "hf-jialinyyzz-humanizer": {
     "name": "jialinyyzz/humanizer",
@@ -10642,5 +10642,19 @@
     "lastChecked": "2026-12-03T06:24:21.752Z",
     "revisionIdentifier": "01c4c4f5",
     "lastVerified": "2026-12-03T06:24:21.752Z"
+  },
+  "rdfjs-namespace": {
+    "name": "namespace",
+    "officialUrl": "https://github.com/rdfjs/namespace",
+    "lastChecked": "2026-12-03T06:33:25.594Z",
+    "revisionIdentifier": "b7efbf00",
+    "lastVerified": "2026-12-03T06:33:25.594Z"
+  },
+  "kartiklabhshetwar-better-shot": {
+    "name": "better-shot",
+    "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
+    "lastChecked": "2026-12-03T06:33:27.835Z",
+    "revisionIdentifier": "0e005e9c",
+    "lastVerified": "2026-12-03T06:33:27.835Z"
   }
 }

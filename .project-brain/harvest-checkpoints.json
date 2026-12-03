@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T06:24:33.611Z",
+  "last_updated": "2026-12-03T06:33:43.060Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "7f86e4c659874914e2fac3956c27cf49149c6f627327255baed147fa3e1612c3",
-      "verified_at": "2026-12-02T11:55:24.572Z",
+      "content_hash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
+      "verified_at": "2026-12-03T06:33:41.580Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:55:24.572Z"
+      "last_updated": "2026-12-03T06:33:41.580Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "7576f7271069b71344d3d42d0eba0fcd9228994c393f5a5a70af5907bbf7af3f",
-      "verified_at": "2026-12-02T10:18:28.088Z",
+      "content_hash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
+      "verified_at": "2026-12-03T06:33:43.059Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:18:28.088Z"
+      "last_updated": "2026-12-03T06:33:43.059Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",

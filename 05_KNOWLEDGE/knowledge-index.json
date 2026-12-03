@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T06:24:43.388Z",
+  "last_updated": "2026-12-03T06:34:20.776Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29508,
+  "total_items": 29510,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217000,8 +217000,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "b6f4283d",
-      "content_hash": "7576f7271069b71344d3d42d0eba0fcd9228994c393f5a5a70af5907bbf7af3f",
+      "source_version": "c102900d",
+      "content_hash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -217074,6 +217074,11 @@
           "number": 11757,
           "title": "Build(deps): bump cross-spawn from 7.0.5 to 7.1.2 in /docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11929,
+          "title": "Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217081,7 +217086,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:18:27.691Z",
+      "verified_at": "2026-12-03T06:33:42.720Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217123,10 +217128,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "b6f4283d",
-      "content_hash": "ac3cc2973f718833325d0840f9986ea3145fc04f58b9f1e90ddb1c10b1ddfbe0",
+      "source_version": "c102900d",
+      "content_hash": "965250332416899db3d9e36774007739638cbf21819b883dd365f4ff0be54f81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:18:28.778Z"
+      "persisted_at": "2026-12-03T06:33:43.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -217135,10 +217140,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "b6f4283d",
-      "content_hash": "6605fe7083a2d94c0c7bbcf2cff0857d4391aae8559811ada426fb4e792d5638",
+      "source_version": "c102900d",
+      "content_hash": "49d22575043d2e22ce7d5a5943e15f9ceb33ff49305afb13abf76a5045945a9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:18:29.140Z"
+      "persisted_at": "2026-12-03T06:33:43.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -230970,8 +230975,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "f9075b79",
-      "content_hash": "7f86e4c659874914e2fac3956c27cf49149c6f627327255baed147fa3e1612c3",
+      "source_version": "f1f6673e",
+      "content_hash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -231051,7 +231056,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:55:24.273Z",
+      "verified_at": "2026-12-03T06:33:41.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231079,10 +231084,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "f9075b79",
-      "content_hash": "c07a0632319d1340bc9211214c3d9b5774e1df02d5d1c362102ae1de4364eff6",
+      "source_version": "f1f6673e",
+      "content_hash": "283f987f7648cbaa7953e63bd13988c48047d55f8a419308389dd1ca71c15efd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:55:25.089Z"
+      "persisted_at": "2026-12-03T06:33:41.817Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -231128,9 +231133,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "6736706b6a5b236fb29a82f500184e8f6739c570eac5361e79d2edc4e411836c",
+      "content_hash": "075080cc1bf4e8f38178f406b63a6aab7db08e4e1a478e7fc795b66c105791d4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:10:53.410Z"
+      "persisted_at": "2026-12-03T06:34:16.169Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -242426,9 +242431,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d1ac5b525d323876f887fc5c99f033dc4e118243b485d482cfada5a8d843e97",
+      "content_hash": "f776ddeb8a2aac25e8eb18a31f010af64d8269f03164af39d6743c28c00b6bf5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:14:58.010Z"
+      "persisted_at": "2026-12-03T06:34:20.776Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -288328,9 +288333,9 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "f290df4214dad5012c65d4c87349ac33d5b1a1ed52e5d759ec2fb2ade851e4ec",
+      "content_hash": "ea7c4ee561589c9b281e6257a44ccab792ffef19caa515a117b4302daf27cd4b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:58:58.631Z"
+      "persisted_at": "2026-12-03T06:34:18.831Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni",
@@ -288340,9 +288345,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4d769ad2e7f0947378979281f3f6ad7d2c191a881f7333f06ae9f85b7a18c69",
+      "content_hash": "156966fc49e58c47dc77891d99577acfe6fe0b965db6a31ea81c86dd5c72e548",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:58:58.860Z"
+      "persisted_at": "2026-12-03T06:34:19.064Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -408068,6 +408073,32 @@
       "content_hash": "589b68ce3602568b3207877d8916b6c5afe942e5f228442b46524b74090d043f",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T06:24:41.748Z"
+    },
+    "rule-11929": {
+      "learning_id": "rule-11929",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11929,
+      "title": "Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "c102900d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T06:33:42.720Z"
+    },
+    "candidate_directive-build-deps-bump-terser-from-5-36-0-to-5-51-4-in-docs": {
+      "item_id": "candidate_directive-build-deps-bump-terser-from-5-36-0-to-5-51-4-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J31A-build-deps-bump-terser-from-5-36-0-to-5-51-4-in-docs.md",
+      "title": "Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4eb74cb2cc5a46cdc224cd7e2a907d77102dee3754f086f8cbe0132d0166cf94",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T06:34:18.526Z"
     }
   },
   "ai-builder-brain": {

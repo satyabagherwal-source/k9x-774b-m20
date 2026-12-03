@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T06:24:43.139Z",
-  "total_records": 3206,
+  "last_updated": "2026-12-03T06:34:20.776Z",
+  "total_records": 3207,
   "domains": {
     "A": {
       "total": 31,
@@ -87,7 +87,7 @@
       ]
     },
     "D": {
-      "total": 1169,
+      "total": 1170,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1257,7 +1257,8 @@
         "DOM-D-886E13F0",
         "domain_intelligence-research-knowledge-intelligence-hf-lumineresearch-lumine2-learnings-core-invaria",
         "DOM-D-8B3E3DE2",
-        "DOM-D-00DDA49A"
+        "DOM-D-00DDA49A",
+        "DOM-D-A9C40460"
       ]
     },
     "E": {
@@ -11667,8 +11668,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "ac3cc2973f718833325d0840f9986ea3145fc04f58b9f1e90ddb1c10b1ddfbe0",
-      "created_at": "2026-12-02T10:18:28.778Z"
+      "content_hash": "965250332416899db3d9e36774007739638cbf21819b883dd365f4ff0be54f81",
+      "created_at": "2026-12-03T06:33:43.554Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -15590,8 +15591,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "c07a0632319d1340bc9211214c3d9b5774e1df02d5d1c362102ae1de4364eff6",
-      "created_at": "2026-12-02T11:55:25.089Z"
+      "content_hash": "283f987f7648cbaa7953e63bd13988c48047d55f8a419308389dd1ca71c15efd",
+      "created_at": "2026-12-03T06:33:41.817Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -15650,8 +15651,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "6736706b6a5b236fb29a82f500184e8f6739c570eac5361e79d2edc4e411836c",
-      "created_at": "2026-12-01T17:10:53.410Z"
+      "content_hash": "075080cc1bf4e8f38178f406b63a6aab7db08e4e1a478e7fc795b66c105791d4",
+      "created_at": "2026-12-03T06:34:16.169Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -18856,8 +18857,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "0d1ac5b525d323876f887fc5c99f033dc4e118243b485d482cfada5a8d843e97",
-      "created_at": "2026-12-03T06:14:58.010Z"
+      "content_hash": "f776ddeb8a2aac25e8eb18a31f010af64d8269f03164af39d6743c28c00b6bf5",
+      "created_at": "2026-12-03T06:34:20.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -29748,8 +29749,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "f290df4214dad5012c65d4c87349ac33d5b1a1ed52e5d759ec2fb2ade851e4ec",
-      "created_at": "2026-11-28T07:58:58.631Z"
+      "content_hash": "ea7c4ee561589c9b281e6257a44ccab792ffef19caa515a117b4302daf27cd4b",
+      "created_at": "2026-12-03T06:34:18.831Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -55144,6 +55145,48 @@
       "repository": "iplug2-iplug2-learnings",
       "content_hash": "3330db8f3df040ca01d2974a99c2900619a529a9de3b0fe99d7e77bfaf9b9df2",
       "created_at": "2026-12-03T06:04:23.601Z"
+    },
+    "DOM-D-A9C40460": {
+      "record_id": "DOM-D-A9C40460",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): beclab/Olares",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  \n> **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  \n> **Source Version**: `f1f6673e`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n>",
+      "content_hash": "2a848ecd9909c6122d5ff83cfad21d8e5262b64c3ea07e32bd9988367671df2c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  \n> **Source**: github ([https://github.com/beclab/Olare -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  \n> **Source**: github ([https://github.com/beclab/Olare",
+      "provenance": {
+        "source_uri": "project://beclab-olares/beclab-olares-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T06:33:46.726Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (beclab-olares)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of beclab-olares"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T06:34:15.351Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:24:43.592Z",
+  "last_updated": "2026-12-03T06:34:21.017Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-03T06:14:56.462Z",
+      "processed_at": "2026-12-03T06:34:19.318Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -658,9 +658,9 @@
       "staged_for_review": 1
     },
     "beclab-olares-learnings.md": {
-      "processed_at": "2026-12-01T17:10:52.796Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-03T06:34:15.392Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "taubyte-tau-learnings.md": {
       "processed_at": "2026-11-12T02:03:51.106Z",
@@ -3353,7 +3353,7 @@
       "staged_for_review": 1
     },
     "langchain4j-langchain4j-learnings.md": {
-      "processed_at": "2026-11-28T07:58:57.211Z",
+      "processed_at": "2026-12-03T06:34:16.426Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7182,
-  "total_canonical_promoted": 687,
-  "total_staged_for_review": 5420
+  "total_dossiers_evaluated": 7185,
+  "total_canonical_promoted": 688,
+  "total_staged_for_review": 5422
 }

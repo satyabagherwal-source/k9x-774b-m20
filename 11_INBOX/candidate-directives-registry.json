@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:24:42.906Z",
+  "last_updated": "2026-12-03T06:34:19.307Z",
   "directives": [
     {
       "id": "CD-001",
@@ -98962,6 +98962,35 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-762BB5-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-J31A",
+      "directive_title": "Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs",
+      "source_repo": "langchain4j-langchain4j-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J31A-build-deps-bump-terser-from-5-36-0-to-5-51-4-in-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F36616",
+      "directive_title": "Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "langchain4j-langchain4j",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F36616-build-deps-bump-terser-from-5-36-0-to-5-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-4A56F8",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4A56F8-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-03"
     }
   ]

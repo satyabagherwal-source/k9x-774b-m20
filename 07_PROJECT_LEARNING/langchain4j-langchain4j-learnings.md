@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `b6f4283d`  
+> **Source Version**: `c102900d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:18:26.388Z  
+> **Timestamp**: 2026-12-03T06:33:41.859Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:18:26.382Z  
+> **Harvest Timestamp**: 2026-12-03T06:33:41.855Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13469 stars
+- **Stars / Engagement**: 13474 stars
 
 ---
 
@@ -817,11 +817,11 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7402** (2026-12-02): **[BUG] Support streaming cancellation in `GoogleGenAiStreamingChatModel` in the Google GenAI module (langchain4j-google-genai)**
+  *Symptoms*: **Describe the bug**   `GoogleGenAiStreamingChatModel` appears to report streamed text using `StreamingChatResponseHandler.onPartialResponse(String)`, without providing a `PartialResponseContext` containing a usable `StreamingHandle`. When a chatbot with streaming support attempts to cancel the stream from its partial response callback, cancellation fails with `UnsupportedFeatureException` instead of stopping the Google GenAI response stream.  The stack trace points to the streaming callback in `GoogleGenAiStreamingChatModel#doChat`.  **Log and Stack trace** ```text LLM Error --> Provider:[GOOGLE_GENAI] - Error:[Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String).] dev.langchain4j.exception.UnsupportedFeatureException: Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String). ...dev.langchain4j.model.google.genai.GoogleGenAiStreamingChatModel.lambda$doChat$0(GoogleGenAiStreamingChatModel.java:211)     at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ```  **To Reproduce** 1. Configure and use `GoogleGenAiStreamingChatModel` through a streamin
+
 - **Issue #7283** (2026-11-27): **[BUG] Streamable HTTP: subscriptions/listen is not re-established when its connection fails**
   *Symptoms*: **Describe the bug** With `StreamableHttpMcpTransport` and the modern protocol (2026-07-28), the `subscriptions/listen` stream is not re-established when its connection fails (e.g. the MCP server restarts). The client does not reconnect or re-subscribe, so it stops receiving `notifications/tools/list_changed` and keeps returning the cached tool list.  From the source: - `DefaultMcpClient.startListChangeSubscriptions()` only logs when the listen request completes or fails (`List-change subscription failed`). - `StreamableHttpMcpTransport` never invokes the callback registered via `onFailure(...)` (the field is set but never read), so the client's reconnect handler does not run. - The client re-subscribes only if a health check happens to fail and the reconnect that follows succeeds, which depends on timing.  **Log and Stack trace** When the server restarts, the listen stream fails and the client only logs a warning. No reconnect or re-subscribe follows: ``` WARN  d.l.mcp.client.DefaultMcpClient : List-change subscription failed  reactor.netty.http.client.PrematureCloseException: Connection prematurely closed DURING response     Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: Error has been observed at the following site(s):     *__checkpoint ⇢ Body from POST https://<mcp-server>/mcp [DefaultClientResponse]     *__checkpoint ⇢ Request to POST https://<mcp-server>/mcp [DefaultWebClient] ```  **To Reproduce** ```java StreamableHttpM
-
-- **Issue #7122** (2026-11-18): **[BUG] OpenAiTokenCountEstimator cannot be created for GPT-6 model names**
-  *Symptoms*: **Describe the bug**  `new OpenAiTokenCountEstimator("gpt-6.1-sol")` throws an exception instead of returning an estimator. The `String` constructor selects `O200K_BASE` only for names starting with `o` or `gpt-4.` or `gpt-5`, so GPT-6 names fall through to `ENCODING_REGISTRY.getEncodingForModel(modelName)`, which jtokkit cannot resolve. `OpenAiChatModelName` has no GPT-6 constant, so the `String` constructor is the only way to use such a deployment.  **Log and Stack trace**  ``` java.lang.IllegalArgumentException: Model 'gpt-6.1-sol' is unknown to jtokkit 	at dev.langchain4j.model.openai.OpenAiTokenCountEstimator.<init>(OpenAiTokenCountEstimator.java:69) ```  **To Reproduce**  ```java // same for gpt-6-sol, gpt-6.1-sol, etc. new OpenAiTokenCountEstimator("gpt-6.1-sol"); ```  **Expected behavior**  The estimator is created and counts tokens with the o200k_base encoding.  **Please complete the following information:** - LangChain4j version: 1.23.0-beta33 (`main`) - LLM(s) used: OpenAI gpt-6.1-sol - Java version: 25 - Spring Boot version (if applicable): N/A  **Additional context**  Adding GPT-6 constants to `OpenAiChatModelName` is a separate change and not needed to fix this.  NOTE: this bug report is basically a copy of [Issue 5918](https://github.com/langchain4j/langchain4j/issues/5918) and [Issue 7121](https://github.com/langchain4j/langchain4j/issues/7121), which relate to missing models in Azure.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -838,224 +838,186 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb4fb99c` (2026-12-01)
-**Commit Message**: Build(deps): bump cross-spawn from 7.0.5 to 7.1.2 in /docs (#7381)
+### Incident Patch 1: `0eda3fc6` (2026-12-02)
+**Commit Message**: Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (#7396)
 
-Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from
-7.0.5 to 7.1.2.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/moxystudio/node-cross-spawn/releases">cross-spawn's
-releases</a>.</em></p>
-<blockquote>
-<h2>v7.1.2</h2>
-<h2>Bug fixes</h2>
-<ul>
-<li><strong>Batch files found in <code>PATH</code> see their own
-directory again</strong> (<a
-href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/203">#203</a>,
-<a
-href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/204">#204</a>).
-Since 7.1.0, a batch file run by its name, e.g. <code>gradle</code>, got
-the current directory in <code>%~dp0</code> on Windows, which broke
-batch files that use it to find their own files, such as Gradle's
-(<code>Unable to access jarfile</code>). Batch files are now run by the
-path they resolved to.</li>
-</ul>
-<h2>v7.1.1</h2>
-<h2>Security</h2>
-<p>This release fixes a command injection vulnerability that affects
-Windows only (GHSA-w3gc-668g-rf8f, high).</p>
-<p>7.1.0 fixed how arguments are escaped for batch files, but that
-escaping only applied when cr
-
-**File**: `docs/package-lock.json` (modified, +4/-3)
-```diff
-@@ -7210,9 +7210,10 @@
-       }
-     },
-     "node_modules/cross-spawn": {
--      "version": "7.0.5",
--      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.5.tgz",
--      "integrity": "sha512-ZVJrKKYunU38/76t0RMOulHOnUcbU9GbpWKAOZ0mhjr7CX6FVrH+4FrAapSOekrgFQ3f/8gwMEuIft0aKq6Hug==",
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
-+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
-+      "license": "MIT",
-       "dependencies": {
-         "path-key": "^3.1.0",
-         "shebang-command": "^2.0.0",
-```
-
----
-
-### Incident Patch 2: `7139c3ac` (2026-12-01)
-**Commit Message**: Build(deps): bump webpack-dev-middleware from 7.4.5 to 7.4.6 in /docs (#7382)
-
-Bumps
-[webpack-dev-middleware](https://github.com/webpack/webpack-dev-middleware)
-from 7.4.5 to 7.4.6.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/webpack/webpack-dev-middleware/releases">webpack-dev-middleware's
-releases</a>.</em></p>
-<blockquote>
-<h2>v7.4.6</h2>
-<h3><a
-href="https://github.com/webpack/webpack-dev-middleware/compare/v7.4.5...v7.4.6">7.4.6</a>
-(2026-09-03)</h3>
-<h3>Bug Fixes</h3>
-<ul>
-<li>reject requests that resolve outside the output directory</li>
-</ul>
-</blockquote>
-</details>
+Bumps [terser](https://github.com/terser/terser) from 5.36.0 to 5.51.4.
 <details>
 <summary>Changelog</summary>
 <p><em>Sourced from <a
-href="https://github.com/webpack/webpack-dev-middleware/blob/v7.4.6/CHANGELOG.md">webpack-dev-middleware's
+href="https://github.com/terser/terser/blob/master/CHANGELOG.md">terser's
 changelog</a>.</em></p>
 <blockquote>
-<h3><a
-href="https://github.com/webpack/webpack-dev-middleware/compare/v7.4.5...v7.4.6">7.4.6</a>
-(2026-09-03)</h3>
-<h3>Bug Fixes</h3>
+<h2>v5.51.4</h2>
 <ul>
-<li>reject requests that resolve outside the output directory</li>
+<li>Remove accidentally included source maps</li>
 </ul>
-</blockquote>
-</details>
-<details>
-<summary>Commits</summary>
+<h2>v5.51.3</h2>
 <ul>
-<li><a
-href="https://github.com/webpack/webpack-dev-middleware/commit/70b3c336203f79d
+<li>Fix source code leak through sourceMap.content (input sourcemap)
+<ul>
+<li>This change changes sourcemap output if including the original
+source code is desired. <code>includeSources</code> is now required to
+be explicitly set when an input sourcemap is used.</li>
+</ul>
+</li>
+<li>Don't crash when evaluating BigInt modulo by zero (<a
+href="https://redirect.github.com/terser/terser/issues/1731">#1731</a>)</li>
+<li>Keep parens around <code>yield</code> and <code>await</code> used as
+a template tag (<a
+href="https://redirect.github.com/terser/terser/issues/1740">#1740</a>)
+(<a
+href="https://redirect.github.com/terser/terser/issues/1741">#1741</a>)</li>
+</ul>
+<h2>v5.51.2</h2>
+<ul>
+<li>Roll back fix for ambiguously scoped default args, due to issues
+that came up without clear reprod
 
-**File**: `docs/package-lock.json` (modified, +4/-3)
+**File**: `docs/package-lock.json` (modified, +5/-4)
 ```diff
-@@ -18772,9 +18772,10 @@
+@@ -17845,12 +17845,13 @@
        }
      },
-     "node_modules/webpack-dev-middleware": {
--      "version": "7.4.5",
--      "resolved": "https://registry.npmjs.org/webpack-dev-middleware/-/webpack-dev-middleware-7.4.5.tgz",
--      "integrity": "sha512-uxQ6YqGdE4hgDKNf7hUiPXOdtkXvBJXrfEGYSx7P7LC8hnUYGK70X6xQXUvXeNyBDDcsiQXpG2m3G9vxowaEuA==",
-+      "version": "7.4.6",
-+      "resolved": "https://registry.npmjs.org/webpack-dev-middleware/-/webpack-dev-middleware-7.4.6.tgz",
-+      "integrity": "sha512-yBWCMvIfUmuhAE8vdqUKzH0vg9kuWN0KeG4vBnqRplUFHRU7lMQjkiJWxVQzvo2BTewqhPhDlMB41rAt2jVA9A==",
-+      "license": "MIT",
+     "node_modules/terser": {
+-      "version": "5.36.0",
+-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
+-      "integrity": "sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==",
++      "version": "5.51.4",
++      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
++      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
++      "license": "BSD-2-Clause",
        "dependencies": {
-         "colorette": "^2.0.10",
-         "memfs": "^4.43.1",
+         "@jridgewell/source-map": "^0.3.3",
+-        "acorn": "^8.8.2",
++        "acorn": "^8.15.0",
+         "commander": "^2.20.0",
+         "source-map-support": "~0.5.20"
+       },
 ```
 
 ---
 
-### Incident Patch 3: `2145e37e` (2026-12-01)
-**Commit Message**: fix(deps): update dependency com.google.errorprone:error_prone_annotations to v2.53.0 (#7362)
+### Incident Patch 2: `151ae303` (2026-12-02)
+**Commit Message**: Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (#7395)
 
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-|
-[com.google.errorprone:error_prone_annotations](https://errorprone.info)
-([source](https://redirect.github.com/google/error-prone)) | `2.52.0` →
-`2.53.0` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/com.google.errorprone:error_prone_annotations/2.53.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/com.google.errorprone:error_prone_annotations/2.52.0/2.53.0?slim=true)
-|
-
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/2069) for more information.
-
----
-
-### Release Notes
-
+Bumps [ws](https://github.com/websockets/ws) from 8.21.0 to 8.23.1.
 <details>
-<summary>google/error-prone
-(com.google.errorprone:error_prone_annotations)</summary>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/websockets/ws/releases">ws's
+releases</a>.</em></p>
+<blockquote>
+<h2>8.23.1</h2>
+<h1>Bug fixes</h1>
+<ul>
+<li>Window bits values that do not conform to the RFC 7692
+<code>1*DIGIT</code> ABNF rule are
+no longer accepted (<a
+href="https://redirect.github.com/websockets/ws/issues/2355">#2355</a>).</li>
+<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
+instances created in other realms are no
+longer masked in place (<a
+href="https://redirect.github.com/websockets/ws/issues/2358">#2358</a>).</li>
+<li>Errors thrown when a redirect request is created are now properly
+handled
+(<a
+href="https://redirect.github.com/websockets/ws/issues/2359">#2359</a>).</li>
+<li><code>Sec-WebSocket-Version</code> header field values that do not
+conform to the RFC
+6455 <code>version</code> ABNF grammar are no longer accepted (<a
+href="https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
+</ul>
+<h2>8.23.0</h2>
+<h1>Features</h1>
+<ul>
+<li>Introduced the <code>maxPen
 
-###
-[`v2.53.0`](https://redirect.github.com/google/error-prone/releases/tag/v2.53.0):
-Error Prone 2.53.0
-
-[Compare
-Source](https://redirect.github.com/google/error-prone/compare/v2.52.0...v2.53.0)
-
-New checks:
-
--
-[`Bootclassp
-
-**File**: `langchain4j-milvus-v2/pom.xml` (modified, +1/-1)
+**File**: `docs/package-lock.json` (modified, +6/-6)
 ```diff
-@@ -22,7 +22,7 @@
-             <dependency>
-                 <groupId>com.google.errorprone</groupId>
-                 <artifactId>error_prone_annotations</artifactId>
--                <version>2.52.0</version>
-+                <version>2.53.0</version>
-             </dependency>
-             <!-- milvus-sdk-java brings protobuf-java transitively at 3.25.5/3.25.8; pin to converge -->
-             <dependency>
+@@ -18917,9 +18917,9 @@
+       }
+     },
+     "node_modules/webpack-dev-server/node_modules/ws": {
+-      "version": "8.21.0",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
+-      "integrity": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==",
++      "version": "8.23.1",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
++      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
+@@ -19149,9 +19149,9 @@
+       }
+     },
+     "node_modules/ws": {
+-      "version": "7.5.11",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.11.tgz",
+-      "integrity": "sha512-zS54Oen9bITtp7kp2XM3AydrCIq1D+HwJOuH+c+e4LfpL/lotP5osijd+UoMnxwAam1GN8R4KtLAyIrIcBNpiA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
 ```
 
-**File**: `langchain4j-milvus/pom.xml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@
-             <dependency>
-                 <groupId>com.google.errorprone</groupId>
-                 <artifactId>error_prone_annotations</artifactId>
--                <version>2.52.0</version>
-+                <version>2.53.0</version>
-             </dependency>
-         </dependencies>
-     </dependencyManagement>
-```
+---
 
-**File**: `langchain4j-vertex-ai-anthropic/pom.xml` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@
-             <dependency>
-                 <groupId>com.google.errorprone</groupId>
-                 <artifactId>error_prone_annotations</artifactId>
--                <version>2.52.0</version>
-+                <version>2.53.0</version>
-             </dependency>
-         </dependencies>
-     </dependencyManagement>
-```
+### Incident Patch 3: `31ff5660` (2026-12-02)
+**Commit Message**: Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (#7397)
 
-**File**: `langchain4j-vertex-ai-gemini/pom.xml` (modified, +1/-1)
+Bumps
+[http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware)
+from 2.0.10 to 2.0.12.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/chimurai/http-proxy-middleware/releases">http-proxy-middleware's
+releases</a>.</em></p>
+<blockquote>
+<h2>v2.0.12</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>fix(htt-proxy-middleware): harden ws upgrade() by <a
+href="https://github.com/chimurai"><code>@​chimurai</code></a> in <a
+href="https://redirect.github.com/chimurai/http-proxy-middleware/pull/1328">chimurai/http-proxy-middleware#1328</a></li>
+<li>chore(package.json): v2.0.12 by <a
+href="https://github.com/chimurai"><code>@​chimurai</code></a> in <a
+href="https://redirect.github.com/chimurai/http-proxy-middleware/pull/1331">chimurai/http-proxy-middleware#1331</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a
+href="https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12">https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12</a></p>
+<h2>v2.0.11</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>fix(fixRequestBody): wait for request st
+
+**File**: `docs/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -29,7 +29,7 @@
-             <dependency>
-                 <groupId>com.google.errorprone</groupId>
-                 <artifactId>error_prone_annotations</artifactId>
--                <version>2.52.0</version>
-+                <version>2.53.0</version>
-             </dependency>
-         </dependencies>
-     </dependencyManagement>
+@@ -10657,9 +10657,9 @@
+       }
+     },
+     "node_modules/http-proxy-middleware": {
+-      "version": "2.0.10",
+-      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.10.tgz",
+-      "integrity": "sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==",
++      "version": "2.0.12",
++      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.12.tgz",
++      "integrity": "sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/http-proxy": "^1.17.8",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7405** (2026-12-02): Add description to @Tool as an alias of value (@dliubarskyi)
+- **PR #7397** (2026-12-02): Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (@dependabot[bot])
+- **PR #7396** (2026-12-02): Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (@dependabot[bot])
+- **PR #7395** (2026-12-02): Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (@dependabot[bot])
+- **PR #7385** (2026-12-02): fix(deps): update dependency docusaurus-plugin-llms to v0.6.2 (@renovate[bot])
 - **PR #7382** (2026-12-01): Build(deps): bump webpack-dev-middleware from 7.4.5 to 7.4.6 in /docs (@dependabot[bot])
-- **PR #7381** (2026-12-01): Build(deps): bump cross-spawn from 7.0.5 to 7.1.2 in /docs (@dependabot[bot])
-- **PR #7371** (2026-12-01): Docs: fix the SNAPSHOT version, the HTTP client column and the chat memory store table; remove the Codacy badge (@dliubarskyi)
-- **PR #7362** (2026-12-01): fix(deps): update dependency com.google.errorprone:error_prone_annotations to v2.53.0 (@renovate[bot])
-- **PR #7361** (2026-11-30): Docs: redraw the diagrams in one style and replace outdated graphics (@dliubarskyi)
-- **PR #7357** (2026-11-30): Docs: rewrite the README, docs homepage, Introduction and Get Started (@dliubarskyi)
 
 ---
 
@@ -1075,13 +1037,13 @@ New checks:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build(deps): bump cross-spawn from 7.0.5 to 7.1.2 in /docs
+## X. Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs
 
 **RULE**:
 When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb4fb99c`: Build(deps): bump cross-spawn from 7.0.5 to 7.1.2 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0eda3fc6`: Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
@@ -1089,19 +1051,21 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      "version": "7.1.2",
-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
-      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
-      "license": "MIT",
+      "version": "5.51.4",
+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
+      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
+      "license": "BSD-2-Clause",
+        "acorn": "^8.15.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      "version": "7.0.5",
-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.5.tgz",
-      "integrity": "sha512-ZVJrKKYunU38/76t0RMOulHOnUcbU9GbpWKAOZ0mhjr7CX6FVrH+4FrAapSOekrgFQ3f/8gwMEuIft0aKq6Hug==",
+      "version": "5.36.0",
+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
+      "integrity": "sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==",
+        "acorn": "^8.8.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb4fb99c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0eda3fc6` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "f9075b79",
+  "source_version": "f1f6673e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T11:55:24.850Z",
+  "timestamp": "2026-12-03T06:33:41.816Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `f9075b79`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T11:55:24.850Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `f1f6673e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T06:33:41.816Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:55:23.175Z  
+> **Harvest Timestamp**: 2026-12-03T06:33:40.681Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5399 stars
+- **Stars / Engagement**: 5402 stars
 
 ---
 
@@ -1066,542 +1066,548 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9075b79` (2026-12-02)
-**Commit Message**: fix(bfl): stop app watcher from requeueing orphaned items (#4552)
+### Incident Patch 1: `f1f6673e` (2026-12-02)
+**Commit Message**: cherry-pick: refactor(app-service): extract admission webhooks into a standalone service (#4559)
 
-* fix(bfl): stop app watcher from requeueing orphaned items
-
-* fix: bump bfl version v0.4.59
-
-**File**: `.github/workflows/module_bfl_publish_docker.yaml` (modified, +2/-1)
+**File**: `.github/workflows/module_appservice_publish_docker.yaml` (modified, +0/-1)
 ```diff
-@@ -33,4 +33,5 @@ jobs:
-                   file: framework/bfl/Dockerfile.api
-                   context: framework/bfl
-                   platforms: linux/amd64,linux/arm64
+@@ -51,7 +51,6 @@ jobs:
+             github_token=${{ secrets.GO_PRIVATE_TOKEN }}
+           provenance: false
+           sbom: false
 -
-+                  secrets: |
-+                      github_token=${{ secrets.GO_PRIVATE_TOKEN }}
+   publish_manifest:
+     needs:
+     - publish_dockerhub_amd64
 ```
 
-**File**: `framework/bfl/.olares/config/launcher/templates/bfl_deploy.yaml` (modified, +2/-2)
+**File**: `cli/pkg/systemcomponents/registry.go` (modified, +6/-2)
 ```diff
-@@ -265,7 +265,7 @@ spec:
+@@ -136,6 +136,7 @@ func osPlatform() []Component {
+ func osFramework() []Component {
+ 	return []Component{
+ 		{Namespace: NamespaceOsFramework, Kind: StatefulSet, Name: AppServiceName},
++		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "app-admission"},
+ 		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "authelia-backend"},
+ 		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "backup"},
+ 		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "market-deployment"},
+@@ -239,9 +240,12 @@ const (
+ 	LauncherName = "bfl"
+ )
  
+-// AppService returns the app-service component on its own.
++// AppService returns the API/controller workload and its independent admission service.
+ func AppService() []Component {
+-	return []Component{{Namespace: NamespaceOsFramework, Kind: StatefulSet, Name: AppServiceName}}
++	return []Component{
++		{Namespace: NamespaceOsFramework, Kind: StatefulSet, Name: AppServiceName},
++		{Namespace: NamespaceOsFramework, Kind: Deployment, Name: "app-admission"},
++	}
+ }
+ 
+ // Mesh returns the Linkerd control plane components on their own.
+```
+
+**File**: `framework/app-service/.olares/config/cluster/deploy/appadmission_deploy.yaml` (added, +160/-0)
+```diff
+@@ -0,0 +1,160 @@
++---
++apiVersion: v1
++kind: ConfigMap
++metadata:
++  name: app-admission-san-cnf
++  namespace: os-framework
++data:
++  san.cnf: |
++    [req]
++    distinguished_name = req_distinguished_name
++    req_extensions = v3_req
++    prompt = no
++
++    [req_distinguished_name]
++    countryName = CN
++    stateOrProvinceName = Beijing
++    localityName = Beijing
++    0.organizationName = bytetrade
++    commonName = app-admission.os-framework.svc
++
++    [v3_req]
++    basicConstraints = CA:FALSE
++    keyUsage = nonRepudiation, digitalSignature, keyEncipherment
++    subjectAltName = @bytetrade
++
++    [bytetrade]
++    DNS.1 = app-admission.os-framework.svc
++
++
++---
++apiVersion: apps/v1
++kind: Deployment
++metadata:
++  name: app-admission
++  namespace: os-framework
++spec:
++  replicas: 1
++  minReadySeconds: 5
++  strategy:
++    type: RollingUpdate
++    rollingUpdate:
++      maxUnavailable: 0
++      maxSurge: 1
++  selector:
++    matchLabels:
++      tier: app-admission
++  template:
++    metadata:
++      labels:
++        tier: app-admission
++    spec:
++      securityContext:
++        fsGroup: 65532
++      serviceAccountName: os-internal
++      priorityClassName: system-cluster-critical
++      terminationGracePeriodSeconds: 45
++      affinity:
++        nodeAffinity:
++          requiredDuringSchedulingIgnoredDuringExecution:
++            nodeSelectorTerms:
++            - matchExpressions:
++              - key: node-role.kubernetes.io/control-plane
++                operator: Exists
++      initContainers:
++      - name: generate-certs
++        image: beclab/openssl:v3
++        imagePullPolicy: IfNotPresent
++        command: [ "/bin/sh", "-c" ]
++        args:
++          - |
++            openssl genrsa -out /etc/certs/ca.key 2048
++            openssl req -new -x509 -days 36500 -key /etc/certs/ca.key -out /etc/certs/ca.crt \
++              -subj "/CN=bytetrade CA/O=bytetrade/C=CN"
++            openssl req -new -newkey rsa:2048 -nodes \
++              -keyout /etc/certs/server.key -out /etc/certs/server.csr \
++              -config /etc/san/san.cnf
++            openssl x509 -req -days 36500 -in /etc/certs/server.csr \
++              -CA /etc/certs/ca.crt -CAkey /etc/certs/ca.key \
++              -CAcreateserial -out /etc/certs/server.crt \
++              -extensions v3_req -extfile /etc/san/san.cnf
++        securityContext:
++          runAsUser: 65532
++          runAsGroup: 65532
++        volumeMounts:
++          - name: config-san
++            mountPath: /etc/san
++          - name: certs
++            mountPath: /etc/certs
++      containers:
++      - name: app-admission
++        image: beclab/app-admission:1.12.9-e4dee2512
++        ports:
++        - name: webhook
++          containerPort: 8433
++        - name: health
++          containerPort: 6081
++        resources:
++          requests:
++            cpu: 50m
++            memory: 128Mi
++          limits:
++            cpu: "1"
++            memory: 512Mi
++        startupProbe:
++          httpGet:
++            path: /readyz
++            port: health
++          periodSeconds: 2
++          failureThreshold: 120
++        readinessProbe:
++          httpGet:
++            path: /readyz
++            port: health
++          periodSeconds: 2
++          failureThreshold: 1
++        livenessProbe:
++          httpGet:
++            path: /healthz
++            port: health
++          periodSeconds: 10
++          failureThreshold: 3
++        envFrom:
++        - configMapRef:
++            name: login-olares-cli-allow-list
++        env:
++        - name: SHARED_LIB_PATH
++          value: "{{ .Values.sharedlib }}"
++        - name: BLUEZ_DBUS_PROXY_IMAGE
++          value: "beclab/bluez-dbus-proxy:0.1.0"
++        - name: MESH_IN_AGENT_IMAGE
++          value: "beclab/mesh-in-agent:1.30.0-r5"
++        - name: MESH_OUT_AGENT_IMAGE
++          value: "beclab/mesh-out-agent:1.30.0-r4"
++        volumeMounts:
++        - name: certs
++          mountPath: /etc/certs
++          readOnly: true
++      volumes:
++      - name: config-san
++        configMap:
++          name: app-admission-san-cnf
++          items:
++            - key: san.cnf
++              path: san.cnf
++      - name: certs
++        emptyDir: {}
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: app-admission
++  namespace: os-framework
++spec:
++  selector:
++    tier: app-admission
++  ports:
++  - name: webhook
++    port: 8433
++    targetPort: webhook
++    protocol: TCP
+```
+
+**File**: `framework/app-service/.olares/config/cluster/deploy/appservice_deploy.yaml` (modified, +1/-11)
+```diff
+@@ -180,13 +180,11 @@ spec:
+       priorityClassName: "system-cluster-critical"
        containers:
-       - name: api
--        image: beclab/bfl:v0.4.54
-+        image: beclab/bfl:v0.4.59
+       - name: app-service
+-        image: beclab/app-service:0.7.3
++        image: beclab/app-service:1.12.9-e4dee2512
          imagePullPolicy: IfNotPresent
-         securityContext:
-           runAsUser: 1000
-@@ -279,7 +279,7 @@ spec:
-         - -u
-         - '{{ .Values.bfl.username }}'
-         - --log-level
--        - debug
-+        - info
          ports:
-         - containerPort: 8080
-           protocol: TCP
+         - containerPort: 6755
+           name: api
+-        - containerPort: 8433
+-          name: webhook
+         - containerPort: 8444
+           name: jwks
+         securityContext:
+@@ -219,10 +217,6 @@ spec:
+           value: "beclab/bluez-dbus-proxy:0.1.0"
+         - name: JOB_IMAGE
+           value: "beclab/upgrade-job:0.1.7"
+-        - name: MESH_IN_AGENT_IMAGE
+-          value: "beclab/mesh-in-agent:1.30.0-r5"
+-        - name: MESH_OUT_AGENT_IMAGE
+-          value: "beclab/mesh-out-agent:1.30.0-r4"
+         - name: SHARED_LIB_PATH
+           value: {{ .Values.sharedlib }}
+         - name: CLUSTER_CPU_THRESHOLD
+@@ -331,10 +325,6 @@ spec:
+     port: 6755
+     targetPort: 6755
+     protocol: TCP
+-  - name: webhook
+-    port: 8433
+-    protocol: TCP
+-    targetPort: 8433
+   - name: jwks
+     port: 8444
+     protocol: TCP
 ```
 
-**File**: `framework/bfl/Dockerfile.api` (modified, +12/-2)
+**File**: `framework/app-service/Dockerfile.admission` (added, +38/-0)
 ```diff
-@@ -7,8 +7,18 @@ WORKDIR /workspace
- COPY go.mod bytetrade.io/web3os/bfl/go.mod
- COPY go.sum bytetrade.io/web3os/bfl/go.sum
- 
--
--RUN cd bytetrade.io/web3os/bfl && \
-+ENV GOPRIVATE=github.com/beclab/lldap-client \
-+    GONOSUMDB=github.com/beclab/lldap-client \
-+    GONOPROXY=github.com/beclab/lldap-client
+@@ -0,0 +1,38 @@
++# Build the manager binary
++FROM golang:1.26.0 as builder
++
++WORKDIR /workspace
++# Copy the Go Modules manifests
++COPY go.mod github.com/beclab/Olares/framework/app-service/go.mod
++COPY go.sum github.com/beclab/Olares/framework/app-service/go.sum
++
++ENV GOPRIVATE=github.com/beclab/oac \
++    GONOSUMDB=github.com/beclab/oac \
++    GONOPROXY=github.com/beclab/oac
 +
 +# Prefer GIT_CONFIG_* over `git config --global` so the PAT never lands in
 +# /root/.gitconfig (and thus never in builder image layers / cache).
 +RUN --mount=type=secret,id=github_token \
 +    TOKEN="$(cat /run/secrets/github_token)" && \
-+    cd bytetrade.io/web3os/bfl && \
++    cd github.com/beclab/Olares/framework/app-service && \
 +    GIT_CONFIG_COUNT=1 \
-+    GIT_CONFIG_KEY_0="url.https://x-access-token:${TOKEN}@github.com/beclab/.insteadof" \
-+    GIT_CONFIG_VALUE_0="https://github.com/beclab/" \
-     go mod download
- 
- # Copy the go source
++    GIT_CONFIG_KEY_0="url.https://x-access-token:${TOKEN}@github.com/.insteadof" \
++    GIT_CONFIG_VALUE_0="https://github.com/" \
++    go mod download
++
++# Copy the go source
++COPY cmd/ github.com/beclab/Olares/framework/app-service/cmd/
++COPY pkg/ github.com/beclab/Olares/framework/app-service/pkg/
++
++# Build
++RUN cd github.com/beclab/Olares/framework/app-service && \
++    CGO_ENABLED=0 go build -ldflags="-s -w" -a -o app-admission ./cmd/app-admission
++
++# Use distroless as minimal base image to package the manager binary
++# Refer to https://github.com/GoogleContainerTools/distroless for more details
++FROM beclab/distroless-static:debug
++WORKDIR /
++COPY --from=builder /workspace/github.com/beclab/Olares/framework/app-service/app-admission .
++
++ENTRYPOINT ["/app-admission"]
++USER 65532:65532
 ```
 
-**File**: `framework/bfl/pkg/apis/settings/v1alpha1/handler_application.go` (modified, +5/-5)
+**File**: `framework/app-service/Makefile` (modified, +8/-3)
 ```diff
-@@ -92,7 +92,7 @@ func (h *Handler) getAppPolicy(req *restful.Request, resp *restful.Response) {
- func (h *Handler) handleCertConfig(ctx context.Context, customDomain map[string]interface{}) error {
- 	cert, key, thirdPartyDomain := customDomain[constants.AppEntranceCertConfigMapCertKey], customDomain[constants.AppEntranceCertConfigMapKeyKey], customDomain[constants.ApplicationThirdPartyDomain]
- 	if cert == nil || key == nil || thirdPartyDomain == nil {
--		log.Infof("skip storing empty cert config, cert: %s, key: %s, thirdPartyDomain: %s", cert, key, thirdPartyDomain)
-+		log.Infof("skip storing empty cert config, hasCert: %v, hasKey: %v, thirdPartyDomain: %v", cert != nil, key != nil, thirdPartyDomain)
- 		return nil
- 	}
- 	var certData, keyData, zoneData string
-@@ -109,7 +109,7 @@ func (h *Handler) handleCertConfig(ctx context.Context, customDomain map[string]
- 		return nil
- 	}
- 	if len(certData) == 0 || len(keyData) == 0 || len(zoneData) == 0 {
--		log.Infof("skip storing empty cert config, cert: %s, key: %s, thirdPartyDomain: %s", cert, key, thirdPartyDomain)
-+		log.Infof("skip storing empty cert config, hasCert: %v, hasKey: %v, thirdPartyDomain: %s", certData != "", keyData != "", zoneData)
- 		return nil
- 	}
- 	configMapName := fmt.Sprintf(constants.AppEntranceCertConfigMapNameTpl, zoneData)
-@@ -225,7 +225,7 @@ func (h *Handler) setupAppCustomDomain(req *restful.Request, resp *restful.Respo
+@@ -61,7 +61,7 @@ test: manifests generate fmt vet envtest ## Run tests.
+ # Packages with reliable, cluster-independent tests. Other packages
+ # (pkg/kubesphere, pkg/task) require a live cluster and pkg/utils carries a
+ # pre-existing environment-dependent test, so they are excluded from CI.
+-TEST_UNIT_PKGS ?= ./controllers/... ./pkg/apiserver/... ./pkg/appcfg/... ./pkg/appinstaller/... ./pkg/compute/... ./pkg/tapr/... ./pkg/utils/app/...
++TEST_UNIT_PKGS ?= ./controllers/... ./pkg/apiserver/... ./pkg/admission/... ./pkg/systemenv/... ./pkg/webhook/... ./pkg/attachments/... ./pkg/appcfg/... ./pkg/appinstaller/... ./pkg/compute/... ./pkg/tapr/... ./pkg/utils/app/...
  
- 	var operate = h.getCustomDomainOperation(reqCustomDomain, existsAppCustomDomain)
- 	log.Infof("setAppCustomDomain: app: %s-%s, reqDomain: %s, existsDomain: %s, operate: %d, req: %s",
--		appName, entranceName, reqCustomDomain, existsAppCustomDomain, operate, utils.ToJSON(customDomain))
-+		appName, entranceName, reqCustomDomain, existsAppCustomDomain, operate, utils.RedactJSON(customDomain))
+ .PHONY: test-unit
+ test-unit: envtest handler-contract-check ## Run the curated unit + integration suite with the race detector (skips manifests/generate/fmt/vet regeneration).
+@@ -101,8 +101,9 @@ lint: handler-contract-check ## Full lint pass. Delegates to golangci-lint when
+ ##@ Build app-service
  
- 	switch operate {
- 	case constants.CustomDomainIgnore, constants.CustomDomainCheck:
-@@ -289,7 +289,7 @@ func (h *Handler) setupAppCustomDomain(req *restful.Request, resp *restful.Respo
- 		app_service.ApplicationSettingsDomainKey: customDomain,
- 	}
- 	ret, err := appServiceClient.SetupAppCustomDomain(appName, entranceName, token, settings)
--	log.Infof("setAppCustomDomain: app: %s-%s, ret: %s", appName, entranceName, utils.ToJSON(ret))
-+	log.Infof("setAppCustomDomain: app: %s-%s, ret: %s", appName, entranceName, utils.RedactJSON(ret))
- 	if err != nil {
- 		response.HandleError(resp, err)
- 		return
-@@ -413,7 +413,7 @@ func (h *Handler) finishAppCustomDomainCnameTarget(req *restful.Request, resp *r
- 		app_service.ApplicationSettingsDomainKey: entranceCustomDomainMap,
- 	}
- 	r, err := appServiceClient.SetupAppCustomDomain(appName, entranceName, token, settings)
--	log.Infof("finishAppCustomDomainCnameTarget: app: %s-%s, ret: %s", appName, entranceName, utils.ToJSON(r))
-+	log.Infof("finishAppCustomDomainCnameTarget: app: %s-%s, ret: %s", appName, entranceName, utils.RedactJSON(r))
- 	if err != nil {
- 		response.HandleError(resp, err)
- 		return
+ .PHONY: build
+-build: generate fmt vet ## Build app-service binary.
+-	go build -o bin/app-service ./cmd/app-service/main.go
++build: generate fmt vet ## Build app-service and app-admission binaries.
++	go build -o bin/app-service ./cmd/app-service
++	go build -o bin/app-admission ./cmd/app-admission
+ 
+ .PHONY: run
+ run: manifests generate fmt vet ## Run a controller from your host.
+@@ -179,3 +180,7 @@ $(CONTROLLER_GEN): $(LOCALBIN)
+ envtest: $(ENVTEST) ## Download envtest-setup locally if necessary.
+ $(ENVTEST): $(LOCALBIN)
+ 	test -s $(LOCALBIN)/setup-envtest || GOBIN=$(LOCALBIN) go install sigs.k8s.io/controller-runtime/tools/setup-envtest@$(ENVTEST_VERSION)
++
++.PHONY: build-admission
++build-admission: ## Build the standalone admission binary.
++	go build -o bin/app-admission ./cmd/app-admission
 ```
 
-**File**: `framework/bfl/pkg/utils/certmanager/certmanager.go` (modified, +2/-2)
+**File**: `framework/app-service/cmd/app-admission/main.go` (added, +107/-0)
 ```diff
-@@ -167,7 +167,7 @@ func (c *certManager) request(ctx context.Context, method, url string, body, to
- 		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", jws))
- 	}
- 
--	klog.Infof("requesting api: %s, method: %s, headers: '%s', payload: '%s'", url, method, utils.ToJSON(req.Header), string(reqBytes))
-+	klog.Infof("requesting api: %s, method: %s, headers: '%s', payload: '%s'", url, method, utils.RedactHeader(req.Header), utils.RedactJSON(reqBytes))
- 
- 	var resp *http.Response
- 	resp, err = (&http.Client{Timeout: c.httpClientTimeout}).Do(req)
-@@ -184,7 +184,7 @@ func (c *certManager) request(ctx context.Context, method, url string, body, to
- 	}
- 	defer resp.Body.Close()
- 
--	klog.Infof("request response code: %v, body: %v", resp.StatusCode, string(respBytes))
-+	klog.Infof("request response code: %v, body: %v", resp.StatusCode, utils.RedactJSON(respBytes))
- 
- 	if resp.StatusCode != http.StatusOK {
- 		return fmt.Errorf("unexpected response code: %v", resp.StatusCode)
-```
-
-**File**: `framework/bfl/pkg/utils/redact.go` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+package utils
+@@ -0,0 +1,107 @@
++package main
 +
 +import (
-+	"encoding/json"
-+	"net/http"
-+	"strings"
++	"context"
++	"errors"
++	"flag"
++	"fmt"
++	"os"
++	"os/signal"
++	"syscall"
++	"time"
++
++	"github.com/beclab/Olares/framework/app-service/pkg/admission"
++	"github.com/beclab/Olares/framework/app-service/pkg/utils"
++	"github.com/beclab/Olares/framework/app-service/pkg/webhook"
++	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
++	sysv1alpha1 "github.com/beclab/api/api/sys.bytetrade.io/v1alpha1"
++	iamv1alpha2 "github.com/beclab/api/iam/v1alpha2"
++	"k8s.io/apimachinery/pkg/runtime"
++	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
++	_ "k8s.io/client-go/plugin/pkg/client/auth"
++	"k8s.io/klog/v2"
++	ctrl "sigs.k8s.io/controller-runtime"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 +)
 +
-+const redacted = "***"
++const (
++	admissionListenAddress = ":8433"
++	healthProbeBindAddress = ":6081"
++)
 +
-+// sensitiveLogKeys are JSON keys whose values must never reach the logs:
-+// custom domain certificates and private keys, and cert-manager tokens.
-+var sensitiveLogKeys = map[string]struct{}{
-+	"cert":  {},
-+	"key":   {},
-+	"token": {},
++func main() {
++	klog.InitFlags(nil)
++	flag.Parse()
++	ctrl.SetLogger(zap.New())
++	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
++	defer cancel()
++	if err := run(ctx); err != nil {
++		klog.ErrorS(err, "app-admission failed")
++		os.Exit(1)
++	}
 +}
 +
-+// RedactJSON renders v as JSON for logging with sensitive values replaced.
-+// v may be a value to marshal or raw JSON bytes.  Sensitive keys are also
-+// redacted inside string values that hold JSON, such as the customDomain
-+// application setting.  Input that is not valid JSON is returned unchanged.
-+func RedactJSON(v any) string {
-+	var data []byte
-+	switch t := v.(type) {
-+	case []byte:
-+		data = t
-+	case string:
-+		data = []byte(t)
-+	default:
-+		b, err := json.Marshal(v)
-+		if err != nil {
-+			return ""
-+		}
-+		data = b
-+	}
-+
-+	var parsed any
-+	if err := json.Unmarshal(data, &parsed); err != nil {
-+		return string(data)
-+	}
-+	out, err := json.Marshal(redactValue(parsed))
++func run(ctx context.Context) error {
++	config, err := ctrl.GetConfig()
 +	if err != nil {
-+		return ""
++		return err
 +	}
-+	return string(out)
-+}
 +
-+// RedactHeader renders HTTP headers for logging with credentials removed.
-+func RedactHeader(h http.Header) string {
-+	c := h.Clone()
-+	for _, name := range []string{"Authorization", "X-Authorization", "Cookie"} {
-+		if c.Get(name) != "" {
-+			c.Set(name, redacted)
++	ctx, stopProcess := context.WithCancel(ctx)
++	defer stopProcess()
++	scheme := runtime.NewScheme()
++	for _, add := range []func(*runtime.Scheme) error{clientgoscheme.AddToScheme, appv1alpha1.AddToScheme, sysv1alpha1.AddToScheme, iamv1alpha2.AddToScheme} {
++		if err := add(scheme); err != nil {
++			return err
 +		}
 +	}
-+	return ToJSON(c)
-+}
-+
-+func redactValue(v any) any {
-+	switch t := v.(type) {
-+	case map[string]any:
-+		for k, val := range t {
-+			if _, ok := sensitiveLogKeys[strings.ToLower(k)]; ok {
-+				if s, isString := val.(string); !isString || s != "" {
-+					t[k] = redacted
-+				}
-+				continue
-+			}
-+			t[k] = redactValue(val)
++	c, err := client.New(config, client.Options{Scheme: scheme})
++	if err != nil {
++		return err
++	}
++	initCtx, stopInit := context.WithTimeout(ctx, 60*time.Second)
++	defer stopInit()
++	// Run the dedicated environment manager for the process lifetime; wait for successful initial reconciles.
++	envErr := make(chan error, 1)
++	envReady := make(chan struct{})
++	go func() { envErr <- admission.SyncEnvironment(ctx, config, envReady) }()
++	select {
++	case <-envReady:
++	case err := <-envErr:
++		if err == nil {
++			err = fmt.Errorf("SystemEnv manager stopped during startup")
 +		}
-+		return t
-+	case []any:
-+		for i := range t {
-+			t[i] = redactValue(t[i])
++		return err
++	case <-initCtx.Done():
++		return initCtx.Err()
++	}
++	h, err := admission.NewHandler(config, c)
++	if err != nil {
++		return err
++	}
++	s := &admission.Server{Address: admissionListenAddress, ProbeAddress: healthProbeBindAddress, CertFile: utils.EnvOrDefault("WEBHOOK_TLS_CERT", "/etc/certs/server.crt"), KeyFile: utils.EnvOrDefault("WEBHOOK_TLS_KEY", "/etc/certs/server.key"), Handler: admission.Routes(h), DrainDelay: 5 * time.Second}
++	wh, err := webhook.New(config)
++	if err != nil {
++		return err
++	}
++	s.OnStarted = func(ctx context.Context) error {
++		return admission.RegisterOnStart(ctx, wh.Register)
++	}
++	serverErr := make(chan error, 1)
++	go func() { serverErr <- s.Run(ctx) }()
++	select {
++	case err := <-serverErr:
++		stopProcess()
++		envStopErr := <-envErr
++		return errors.Join(err, envStopErr)
++	case err := <-envErr:
++		unexpected := ctx.Err() == nil
++		stopProcess()
++		serverStopErr := <-serverErr
++		if unexpected && err == nil {
++			err = fmt.Errorf("SystemEnv manager stopped unexpectedly")
 +		}
-+		return t
-+	case string:
-+		trimmed := strings.TrimSpace(t)
-+		if !strings.HasPrefix(trimmed, "{") && !strings.HasPrefix(trimmed, "[") {
-+			return t
-+		}
-+		var nested any
-+		if err := json.Unmarshal([]byte(trimmed), &nested); err != nil {
-+			return t
-+		}
-+		out, err := json.Marshal(redactValue(nested))
-+		if err != nil {
-+			return t
-+		}
-+		return string(out)
-+	default:
-+		return v
++		return errors.Join(err, serverStopErr)
 +	}
 +}
 ```
 
-**File**: `framework/bfl/pkg/watchers/apps/applications.go` (modified, +151/-25)
+**File**: `framework/app-service/cmd/app-service/main.go` (modified, +16/-35)
 ```diff
-@@ -11,7 +11,9 @@ import (
- 	"encoding/json"
- 	"encoding/pem"
- 	"fmt"
-+	"reflect"
- 	"strings"
-+	"sync"
- 	"time"
+@@ -12,6 +12,7 @@ import (
+ 	iamv1alpha2 "github.com/beclab/api/iam/v1alpha2"
  
- 	"bytetrade.io/web3os/bfl/pkg/apis/iam/v1alpha1/operator"
-@@ -41,6 +43,31 @@ type Subscriber struct {
- 	*watchers.Subscriber
- 	client        clientset.ClientInterface
- 	dynamicClient *dynamic_client.ResourceClient[appv1.Application]
-+
-+	// latest holds the most recent Application seen by this watcher, keyed by
-+	// name.  Queued checks read from it instead of a separate informer cache,
-+	// which may lag behind the event that scheduled the check.
-+	latestMu sync.Mutex
-+	latest   map[string]*appv1.Application
-+}
-+
-+// queueKey is deliberately value-based.  The shared watcher queue deduplicates
-+// equal items, while informer callbacks provide a new *Application on every
-+// update.  Queuing those pointers directly therefore lets one application
-+// build an unbounded number of independent retry chains.
-+type queueKey struct {
-+	Namespace string
-+	Name      string
-+}
-+
-+// customDomainCheckInput is the subset of a custom domain configuration that
-+// can change the result of checkcname.  cname_status is intentionally absent:
-+// it is output written by this controller and must not trigger another check.
-+type customDomainCheckInput struct {
-+	ThirdPartyDomain  string
-+	CnameTarget       string
-+	CnameTargetStatus string
-+	ReverseProxyType  string
- }
- 
- func (s *Subscriber) WithKubeConfig(config *rest.Config) *Subscriber {
-@@ -67,14 +94,11 @@ func (s *Subscriber) HandleEvent() cache.ResourceEventHandler {
- 
- 		Handler: cache.ResourceEventHandlerFuncs{
- 			AddFunc: func(obj interface{}) {
--				eobj := watchers.EnqueueObj{
--					Subscribe: s,
--					Obj:       obj,
--					Action:    watchers.ADD,
--				}
--				s.Watchers.Enqueue(eobj)
-+				s.setLatest(obj)
-+				s.enqueue(obj)
- 			},
- 			DeleteFunc: func(obj interface{}) {
-+				s.deleteLatest(obj)
- 				eobj := watchers.EnqueueObj{
- 					Subscribe: s,
- 					Obj:       obj,
-@@ -83,37 +107,143 @@ func (s *Subscriber) HandleEvent() cache.ResourceEventHandler {
- 				s.Watchers.Enqueue(eobj)
- 			},
- 			UpdateFunc: func(oldObj, newObj interface{}) {
--				eobj := watchers.EnqueueObj{
--					Subscribe: s,
--					Obj:       newObj,
--					Action:    watchers.UPDATE,
-+				s.setLatest(newObj)
-+				if !customDomainCheckInputChanged(oldObj, newObj) {
-+					return
- 				}
--				s.Watchers.Enqueue(eobj)
-+				s.enqueue(newObj)
- 			},
- 		},
- 	}
- }
- 
--func (s *Subscriber) Do(ctx context.Context, obj interface{}, action watchers.Action) error {
--	var err error
--	var request, ok = obj.(*appv1.Application)
-+// customDomainCheckInputChanged prevents unrelated Application updates and
-+// this controller's cname_status write-back from scheduling a DNS check.
-+// If either object cannot be decoded, enqueue conservatively rather than
-+// risking a missed reconciliation.
-+func customDomainCheckInputChanged(oldObj, newObj interface{}) bool {
-+	oldApp, ok := oldObj.(*appv1.Application)
- 	if !ok {
--		return errors.New("invalid object")
-+		return true
-+	}
-+	newApp, ok := newObj.(*appv1.Application)
-+	if !ok {
-+		return true
-+	}
-+
-+	oldInput, ok := customDomainCheckInputs(oldApp)
-+	if !ok {
-+		return true
-+	}
-+	newInput, ok := customDomainCheckInputs(newApp)
-+	if !ok {
-+		return true
-+	}
-+	return !reflect.DeepEqual(oldInput, newInput)
-+}
-+
-+func customDomainCheckInputs(app *appv1.Application) (map[string]customDomainCheckInput, bool) {
-+	customDomains := app.EffectiveSettings(constants.Username)[constants.ApplicationCustomDomain]
-+	if customDomains == "" {
-+		return map[string]customDomainCheckInput{}, true
+ 	"github.com/beclab/Olares/framework/app-service/controllers"
++	"github.com/beclab/Olares/framework/app-service/pkg/admission/bootstrap"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/apiserver"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/appcfg"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/appinstaller"
+@@ -37,7 +38,6 @@ import (
+ 	"github.com/beclab/Olares/framework/app-service/pkg/images"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/mesh"
+ 	"github.com/beclab/Olares/framework/app-service/pkg/middlewareinstaller"
+-	"github.com/beclab/Olares/framework/app-service/pkg/webhook"
+ 	appv1alpha1 "github.com/beclab/api/api/app.bytetrade.io/v1alpha1"
+ 	sysv1alpha1 "github.com/beclab/api/api/sys.bytetrade.io/v1alpha1"
+ 	"github.com/beclab/api/pkg/generated/clientset/versioned"
+@@ -211,7 +211,6 @@ func main() {
+ 		os.Exit(1)
  	}
  
--	if ok = s.isOwnerApp(request); !ok {
-+	var domains map[string]map[string]string
-+	if err := json.Unmarshal([]byte(customDomains), &domains); err != nil {
-+		return nil, false
-+	}
-+
-+	inputs := make(map[string]customDomainCheckInput, len(domains))
-+	for entrance, domain := range domains {
-+		inputs[entrance] = customDomainCheckInput{
-+			ThirdPartyDomain:  domain[constants.ApplicationThirdPartyDomain],
-+			CnameTarget:       domain[constants.ApplicationCustomDomainCnameTarget],
-+			CnameTargetStatus: domain[constants.ApplicationCustomDomainCnameTargetStatus],
-+			ReverseProxyType:  domain[constants.ApplicationReverseProxyType],
-+		}
-+	}
-+	return inputs, true
-+}
-+
-+func (s *Subscriber) setLatest(obj interface{}) {
-+	app, ok := obj.(*appv1.Application)
-+	if !ok {
-+		return
-+	}
-+	s.latestMu.Lock()
-+	defer s.latestMu.Unlock()
-+	if s.latest == nil {
-+		s.latest = make(map[string]*appv1.Application)
-+	}
-+	s.latest[app.Name] = app
-+}
-+
-+func (s *Subscriber) deleteLatest(obj interface{}) {
-+	app, ok := obj.(*appv1.Application)
-+	if !ok {
-+		return
-+	}
-+	s.latestMu.Lock()
-+	defer s.latestMu.Unlock()
-+	delete(s.latest, app.Name)
-+}
-+
-+// getLatest returns a copy because checkCustomDomainStatus mutates the
-+// Application before writing it back.
-+func (s *Subscriber) getLatest(name string) (*appv1.Application, bool) {
-+	s.latestMu.Lock()
-+	defer s.latestMu.Unlock()
-+	app, ok := s.latest[name]
-```
-
----
-
-### Incident Patch 2: `e640a22d` (2026-12-02)
-**Commit Message**: cherry-pick: fix(daemon): retry USB discovery for the matching serial (#4558)
-
-**File**: `daemon/internel/watcher/usb/watchers.go` (modified, +22/-19)
-```diff
-@@ -27,28 +27,37 @@ func WithSerial(ctx context.Context, serial string) context.Context {
- }
- 
- func (w *usbWatcher) Watch(ctx context.Context) {
--	retry := 3
-+	serial, _ := ctx.Value(UsbSerialKey).(string)
-+	matchesSerial := utils.FilterBySerial(serial)
-+	const maxRetries = 3
-+
- 	devs, err := utils.DetectdUsbDevices(ctx)
--	for {
-+	for retry := 0; ; retry++ {
- 		if err != nil {
- 			klog.Error("list usb devices error, ", err)
- 			return
- 		}
- 
- 		klog.Info("get usb device, ", devs)
 -
--		if len(devs) == 0 {
--			if retry > 0 {
--				delay := time.NewTimer(5 * time.Second)
--				<-delay.C
--
--				retry--
--				devs, err = utils.DetectdUsbDevices(ctx)
--				continue
+ 	// ---------------------------------------------------------------
+ 	// applifecycle Runner wiring — LIVE MODE (cutover complete).
+ 	//
+@@ -504,40 +503,22 @@ func main() {
+ 		os.Exit(1)
+ 	}
+ 
+-	// start api server and wait for webhook listener before controllers reconcile
+-	webhookReady := make(chan struct{})
+-	func(ctx context.Context, errCh chan error, ksHost string, kubeConfig *rest.Config) {
+-		go func() {
+-			if err := runAPIServer(ctx, webhookReady, ksHost, kubeConfig, mgr.GetClient()); err != nil {
+-				errCh <- err
 -			}
-+		if serial != "" {
-+			devs = utils.FilterArray(devs, matchesSerial)
+-		}()
+-	}(ictx, errCh, fmt.Sprintf("%s:%s", ksHost, ksPort), config)
+-
+-	select {
+-	case <-webhookReady:
+-		setupLog.Info("Webhook server is listening, starting controllers")
+-	case <-ictx.Done():
+-		os.Exit(1)
+-	}
++	// The API may start independently; controllers must wait for admission endpoints.
++	go func() {
++		if err := runAPIServer(ictx, fmt.Sprintf("%s:%s", ksHost, ksPort), config, mgr.GetClient()); err != nil {
++			errCh <- err
 +		}
-+		if len(devs) > 0 {
-+			break
-+		}
-+		if retry == maxRetries {
-+			klog.Infof("no USB storage device found after %d retries (serial: %q)", maxRetries, serial)
-+			return
- 		}
++	}()
  
--		break
-+		delay := time.NewTimer(5 * time.Second)
-+		select {
-+		case <-ctx.Done():
-+			delay.Stop()
-+			return
-+		case <-delay.C:
-+		}
-+		devs, err = utils.DetectdUsbDevices(ctx)
+-	// Wait until Service Endpoints/EndpointSlice point at this pod before
+-	// reconciling stop/scale paths that must pass admission webhooks.
+-	epTimeout, epInterval := webhook.ParseServiceEndpointWaitConfig()
+-	if err := webhook.WaitForServiceEndpointReady(
+-		ictx,
+-		kubeClient,
+-		"os-framework",
+-		"app-service",
+-		webhook.ResolvePodIP(),
+-		8433,
+-		epTimeout,
+-		epInterval,
+-	); err != nil {
+-		setupLog.Error(err, "Waiting for webhook service endpoint interrupted")
++	waitCtx, stopWaiting := context.WithTimeout(ictx, 3*time.Minute)
++	setupLog.Info("Waiting for admission service endpoints", "service", "os-framework/app-admission")
++	waitErr := bootstrap.WaitForServiceEndpoints(waitCtx, kubeClient, "os-framework", "app-admission", 8433)
++	stopWaiting()
++	if waitErr != nil {
++		cancelFunc()
++		setupLog.Error(waitErr, "Admission service did not become ready")
+ 		os.Exit(1)
  	}
- 
- 	if _, err := os.Stat(commands.MOUNT_BASE_DIR); err != nil {
-@@ -61,14 +70,8 @@ func (w *usbWatcher) Watch(ctx context.Context) {
- 		return
- 	}
- 
--	serial := ctx.Value(UsbSerialKey).(string)
- 	if serial != "" {
- 		klog.Info("mount usb device with serial, ", serial)
--		devs = utils.FilterArray(devs, utils.FilterBySerial(serial))
--		if len(devs) == 0 {
--			klog.Info("no usb device found with serial, ", serial)
--			return
--		}
- 	}
- 
- 	mountedPath, err := utils.MountUsbDevice(ctx, commands.MOUNT_BASE_DIR, devs)
-```
-
-**File**: `daemon/pkg/utils/drivers_linux.go` (modified, +6/-4)
-```diff
-@@ -219,10 +219,12 @@ func MountedHddPath(ctx context.Context) ([]string, error) {
- 
- func FilterBySerial(serial string) func(dev storageDevice) bool {
- 	return func(dev storageDevice) bool {
--		return strings.HasSuffix(serial, dev.IDSerial) ||
--			strings.HasSuffix(serial, dev.IDSerialShort) ||
--			strings.HasSuffix(serial, dev.IDUsbSerial) ||
--			strings.HasSuffix(serial, dev.IDUsbSerialShort)
-+		for _, candidate := range [...]string{dev.IDSerial, dev.IDSerialShort, dev.IDUsbSerial, dev.IDUsbSerialShort} {
-+			if candidate != "" && strings.HasSuffix(serial, candidate) {
-+				return true
-+			}
-+		}
-+		return false
- 	}
+-
+ 	setupLog.Info("Starting manager")
+ 	if err := mgr.Start(ictx); err != nil {
+ 		cancelFunc()
+@@ -548,7 +529,7 @@ func main() {
+ 	cancelFunc()
  }
  
-```
-
-**File**: `daemon/pkg/utils/drivers_macos.go` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ func MountedPath(ctx context.Context) ([]mountedPath, error) {
- 
- func FilterBySerial(serial string) func(dev storageDevice) bool {
- 	return func(dev storageDevice) bool {
--		return dev.IDSerial == serial || dev.IDSerialShort == serial
-+		return serial != "" && (dev.IDSerial == serial || dev.IDSerialShort == serial)
- 	}
- }
- 
-```
-
-**File**: `daemon/pkg/utils/k8s.go` (modified, +2/-2)
-```diff
-@@ -1042,12 +1042,12 @@ func GetApplicationSettings(ctx context.Context, appName, option string) (string
- 		}
- 		value, ok := app.Spec.Settings[option]
- 		if !ok {
--			return "", errors.New("option not found")
-+			return "", nil
- 		}
- 		return value, nil
+-func runAPIServer(ctx context.Context, webhookReady chan struct{}, ksHost string, kubeConfig *rest.Config, client client.Client) error {
++func runAPIServer(ctx context.Context, ksHost string, kubeConfig *rest.Config, client client.Client) error {
+ 	server, err := apiserver.New(ctx)
+ 	if err != nil {
+ 		return err
+@@ -562,6 +543,6 @@ func runAPIServer(ctx context.Context, webhookReady chan struct{}, ksHost string
+ 		return err
  	}
  
--	return "", errors.New("app not found")
-+	return "", nil
+-	err = server.Run(webhookReady)
++	err = server.Run()
+ 	return err
  }
- 
- func RestartOverlayGatewaySupportedApps(ctx context.Context, apps []OverlayGatewaySupportedApp) error {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4566** (closed): docs: initialize Google Ads with production-only tracking (@yongheng2016)
+- **PR #4564** (2026-12-02): fix(node-exporter): discover disks from sysfs and fall back when SMART is unavailable (@hysyeah)
 - **PR #4562** (2026-12-02): feat: add app-admission workflow (@hysyeah)
 - **PR #4561** (2026-12-02): feat: add app-admission workflow (@hysyeah)
 - **PR #4560** (2026-12-02): app-service, cli: sync GPU binding code from #4551 to main (@dkeven)
-- **PR #4558** (2026-12-02): fix(daemon): retry USB discovery for the matching serial (@eball)
-- **PR #4557** (2026-12-01): chore(system-apps, vault): update images to v1.13.13 (@icebergtsn)
-- **PR #4556** (2026-12-02): docs: redirect Wise index aliases to canonical URLs (@fnalways)
+- **PR #4559** (2026-12-02): refactor(app-service): extract admission webhooks into a standalone service (@hysyeah)
 
 ---
 
@@ -1615,38 +1621,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. bfl): stop app watcher from requeueing orphaned items
-
-**RULE**:
-When implementing operations in `.github/workflows/module_bfl_publish_docker.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `f9075b79`: bfl): stop app watcher from requeueing orphaned items. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/module_bfl_publish_docker.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-                  secrets: |
-                      github_token=${{ secrets.GO_PRIVATE_TOKEN }}
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9075b79` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:24:33.608Z",
-  "total_cycles_completed": 14759,
-  "total_learnings_persisted": 14759,
-  "total_rules_promoted": 12930,
+  "last_updated": "2026-12-03T06:33:43.053Z",
+  "total_cycles_completed": 14761,
+  "total_learnings_persisted": 14761,
+  "total_rules_promoted": 12931,
   "history": [
-    {
-      "timestamp": "2026-12-02T12:22:21.528Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T12:30:46.952Z",
-      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-      "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T12:30:57.374Z",
       "repository": "github/CopilotForXcode",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T06:24:33.608Z",
       "repository": "alibaba/zvec",
       "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:33:41.577Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T06:33:43.053Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

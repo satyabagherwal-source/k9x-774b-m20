@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "f9075b79",
+    "sourceVersion": "f1f6673e",
     "license": "AGPL-3.0",
-    "contentHash": "7f86e4c659874914e2fac3956c27cf49149c6f627327255baed147fa3e1612c3",
-    "lastHarvestedAt": "2026-12-02T11:55:24.564Z",
+    "contentHash": "b90367892402b3bfe8f78b962431e4acebd121de465608e08e888a82d54fff7c",
+    "lastHarvestedAt": "2026-12-03T06:33:41.572Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "b6f4283d",
+    "sourceVersion": "c102900d",
     "license": "Apache-2.0",
-    "contentHash": "7576f7271069b71344d3d42d0eba0fcd9228994c393f5a5a70af5907bbf7af3f",
-    "lastHarvestedAt": "2026-12-02T10:18:28.077Z",
+    "contentHash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
+    "lastHarvestedAt": "2026-12-03T06:33:43.048Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {

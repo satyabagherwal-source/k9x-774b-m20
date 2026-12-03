@@ -15605,3 +15605,6 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `6ddad44c` | Multi-dimensional audit evidence | 2026-12-03T06:04:18.763Z |
 | `learn-github-digitalbazaar-pyld` | `https://github.com/digitalbazaar/pyld` | `d1aa2def` | Multi-dimensional audit evidence | 2026-12-03T06:24:24.896Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `dafc8db7` | Multi-dimensional audit evidence | 2026-12-03T06:24:33.602Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `f1f6673e` | Multi-dimensional audit evidence | 2026-12-03T06:33:41.572Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `c102900d` | Multi-dimensional audit evidence | 2026-12-03T06:33:43.048Z |
+| `learn-dom-d-a9c40460` | `project://beclab-olares` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md` | 2026-12-03T06:34:15.392Z |
