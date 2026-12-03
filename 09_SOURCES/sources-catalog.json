@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "a8152154",
+    "sourceVersion": "c7c2d52a",
     "license": "MIT",
-    "contentHash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
-    "lastHarvestedAt": "2026-12-02T19:01:58.147Z",
+    "contentHash": "c5dc201c9c78fabdef748b931d1154fa747f5f62a4dcf4b7c4dedd475ea2e1fd",
+    "lastHarvestedAt": "2026-12-03T21:53:48.531Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "b1b0a302",
+    "sourceVersion": "8390a3a5",
     "license": "Apache-2.0",
-    "contentHash": "7420143a36c53b6b9585e0f49f4c38541a153a36132f41a24c94d36e0ed1dcd0",
-    "lastHarvestedAt": "2026-12-03T00:54:48.484Z",
+    "contentHash": "a9c338d6a73df47b08855ecd1f8cd89e5c71b09961c8aa07846e847c7ad0b505",
+    "lastHarvestedAt": "2026-12-03T21:54:04.188Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -11415,8 +11415,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
     "sourceVersion": "hf-openbmb-minicpm-ocr-1.0",
     "license": "Open-Source",
-    "contentHash": "3312f9217bbb74a7f57d480630961a6bb5d596ae53f48eb1d684e8923ef16e26",
-    "lastHarvestedAt": "2026-11-29T01:04:52.701Z",
+    "contentHash": "d7d04d8d7046b604e567230425b77d96a401a96079c94b7a5842cc473d3b8d1a",
+    "lastHarvestedAt": "2026-12-03T21:53:45.965Z",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0"
   },
   "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {

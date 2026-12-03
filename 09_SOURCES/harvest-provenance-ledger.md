@@ -15871,3 +15871,6 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `e6dd82ba` | Multi-dimensional audit evidence | 2026-12-03T21:32:49.833Z |
 | `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-03T21:42:38.465Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `f77eea91` | Multi-dimensional audit evidence | 2026-12-03T21:42:54.603Z |
+| `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-03T21:53:45.965Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `c7c2d52a` | Multi-dimensional audit evidence | 2026-12-03T21:53:48.531Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8390a3a5` | Multi-dimensional audit evidence | 2026-12-03T21:54:04.188Z |

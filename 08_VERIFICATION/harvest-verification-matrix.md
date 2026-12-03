@@ -15838,3 +15838,6 @@
 | `CYCLE-20261203-ML9G` | `2026-12-03T21:32:49.828Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12109` | Yes (`3ef40b97...`) |
 | `CYCLE-20261203-Z7GB` | `2026-12-03T21:42:38.459Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`71636571...`) |
 | `CYCLE-20261203-ZJWL` | `2026-12-03T21:42:54.597Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12110` | Yes (`01cbe76b...`) |
+| `CYCLE-20261203-DIHZ` | `2026-12-03T21:53:45.959Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`d7d04d8d...`) |
+| `CYCLE-20261203-DKH9` | `2026-12-03T21:53:48.525Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12111` | Yes (`c5dc201c...`) |
+| `CYCLE-20261203-DWK6` | `2026-12-03T21:54:04.182Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12112` | Yes (`a9c338d6...`) |

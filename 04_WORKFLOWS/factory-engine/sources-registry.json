@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T21:42:58.111Z",
-    "lastVerified": "2026-12-03T21:42:58.111Z",
+    "lastChecked": "2026-12-03T21:54:08.078Z",
+    "lastVerified": "2026-12-03T21:54:08.078Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T21:11:49.709Z",
+    "lastChecked": "2026-12-03T21:53:57.231Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T21:11:49.709Z"
+    "lastVerified": "2026-12-03T21:53:57.231Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -530,12 +530,12 @@
     "revisionIdentifier": "534d2f0c"
   },
   "nolabs-ai-nono": {
-    "name": "nolabs-ai/nono",
+    "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T17:01:28.705Z",
-    "lastVerified": "2026-12-03T17:01:28.705Z",
+    "lastChecked": "2026-12-03T21:53:52.374Z",
+    "lastVerified": "2026-12-03T21:53:52.374Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -544,7 +544,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ceb5c80b"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -1000,9 +1001,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-03T02:18:36.488Z",
+    "lastChecked": "2026-12-03T21:53:50.051Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-03T02:18:36.488Z"
+    "lastVerified": "2026-12-03T21:53:50.051Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -2212,9 +2213,9 @@
   "wix-react-native-navigation": {
     "name": "react-native-navigation",
     "officialUrl": "https://github.com/wix/react-native-navigation",
-    "lastChecked": "2026-12-01T15:22:09.956Z",
+    "lastChecked": "2026-12-03T21:53:47.646Z",
     "revisionIdentifier": "f5ab5e81",
-    "lastVerified": "2026-12-01T15:22:09.956Z"
+    "lastVerified": "2026-12-03T21:53:47.646Z"
   },
   "alexellis-k3sup": {
     "name": "k3sup",
@@ -2664,14 +2665,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T19:01:56.605Z",
-    "lastVerified": "2026-12-02T19:01:56.605Z",
+    "lastChecked": "2026-12-03T21:53:46.508Z",
+    "lastVerified": "2026-12-03T21:53:46.508Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
+    "contentHash": "c5dc201c9c78fabdef748b931d1154fa747f5f62a4dcf4b7c4dedd475ea2e1fd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6822,14 +6823,14 @@
     "officialUrl": "https://github.com/ClickHouse/ClickHouse",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-03T00:54:47.023Z",
-    "lastVerified": "2026-12-03T00:54:47.023Z",
+    "lastChecked": "2026-12-03T21:54:02.469Z",
+    "lastVerified": "2026-12-03T21:54:02.469Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "7420143a36c53b6b9585e0f49f4c38541a153a36132f41a24c94d36e0ed1dcd0",
+    "contentHash": "a9c338d6a73df47b08855ecd1f8cd89e5c71b09961c8aa07846e847c7ad0b505",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12749,6 +12750,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
     "contentHash": "7163657148df410967955147ed1226b866d365e918c5fbd4e029d3855e9eabc3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-ocr-1.0": {
+    "name": "openbmb/MiniCPM-OCR-1.0",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T21:53:44.923Z",
+    "lastVerified": "2026-12-03T21:53:44.923Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
+    "contentHash": "d7d04d8d7046b604e567230425b77d96a401a96079c94b7a5842cc473d3b8d1a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

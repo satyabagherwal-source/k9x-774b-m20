@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T21:42:54.612Z",
+  "last_updated": "2026-12-03T21:54:04.200Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
-      "verified_at": "2026-12-02T19:01:58.156Z",
+      "content_hash": "c5dc201c9c78fabdef748b931d1154fa747f5f62a4dcf4b7c4dedd475ea2e1fd",
+      "verified_at": "2026-12-03T21:53:48.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:01:58.156Z"
+      "last_updated": "2026-12-03T21:53:48.542Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "7420143a36c53b6b9585e0f49f4c38541a153a36132f41a24c94d36e0ed1dcd0",
-      "verified_at": "2026-12-03T00:54:48.493Z",
+      "content_hash": "a9c338d6a73df47b08855ecd1f8cd89e5c71b09961c8aa07846e847c7ad0b505",
+      "verified_at": "2026-12-03T21:54:04.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:54:48.493Z"
+      "last_updated": "2026-12-03T21:54:04.199Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -17151,14 +17151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-      "content_hash": "3312f9217bbb74a7f57d480630961a6bb5d596ae53f48eb1d684e8923ef16e26",
-      "verified_at": "2026-11-29T01:04:52.709Z",
+      "content_hash": "d7d04d8d7046b604e567230425b77d96a401a96079c94b7a5842cc473d3b8d1a",
+      "verified_at": "2026-12-03T21:53:45.977Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:04:52.709Z"
+      "last_updated": "2026-12-03T21:53:45.977Z"
     },
     "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": {
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",

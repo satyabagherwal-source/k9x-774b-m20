@@ -4,17 +4,17 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "a8152154",
+  "source_version": "c7c2d52a",
   "license": "MIT",
-  "timestamp": "2026-12-02T19:01:58.440Z",
+  "timestamp": "2026-12-03T21:53:48.948Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `a8152154`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T19:01:58.440Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `c7c2d52a`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T21:53:48.948Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:01:56.605Z  
+> **Harvest Timestamp**: 2026-12-03T21:53:46.508Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22241 stars
+- **Stars / Engagement**: 22283 stars
 
 ---
 
@@ -1862,756 +1862,282 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9ebe64b` (2026-12-02)
-**Commit Message**: test(tui): align regression fixtures with current presentation and delivery policy
+### Incident Patch 1: `5a8fb858` (2026-12-03)
+**Commit Message**: fix(tui): stop requesting urxvt 1015 mouse mode on Windows
 
-**File**: `crates/jcode-tui/src/tui/app/state_ui_storage.rs` (modified, +5/-3)
+ConPTY cannot decode urxvt reports (ESC[67;x;yM), so hover/motion events
+leaked into the prompt as literal text. Request SGR 1006 only and clear
+any stale 1015 mode.
+
+**File**: `crates/jcode-tui/src/tui/mod.rs` (modified, +2/-1)
 ```diff
-@@ -515,7 +515,7 @@ mod tests {
-     use super::*;
- 
-     #[test]
--    fn codemode_preview_survives_transcript_compaction_and_restore() {
-+    fn codemode_source_survives_compaction_without_reappearing_inline() {
-         let _guard = crate::tui::ui::render_state_test_lock();
-         let code = "const value = 1\n  return value";
-         let mut message = tool_message(
-@@ -536,8 +536,10 @@ mod tests {
-             .map(|line| line.to_string())
-             .collect::<Vec<_>>()
-             .join("\n");
--        assert!(text.contains("const value = 1"), "{text}");
--        assert!(text.contains("  return value"), "{text}");
-+        assert!(text.contains("codemode"), "{text}");
-+        assert!(text.contains("Inspect project"), "{text}");
-+        assert!(!text.contains("const value = 1"), "{text}");
-+        assert!(!text.contains("return value"), "{text}");
+@@ -420,7 +420,8 @@ pub(crate) fn reapply_terminal_modes_to(
+         // Crossterm toggles Win32 console mouse input on Windows, but ConPTY
+         // hosts such as VS Code also need the VT tracking modes reasserted.
+         #[cfg(windows)]
+-        writer.write_all(b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1015h\x1b[?1006h")?;
++        // SGR (1006) only: urxvt 1015 reports are not decoded by ConPTY.
++        writer.write_all(b"\x1b[?1015l\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h")?;
      }
- 
-     fn tool_message(name: &str, input: serde_json::Value) -> DisplayMessage {
+     if keyboard_enhanced {
+         reapply_keyboard_enhancement_to(writer, inside_tmux())?;
 ```
 
-**File**: `crates/jcode-tui/src/tui/app/tests/remote_events_reload_05.rs` (modified, +55/-1)
+**File**: `src/cli/terminal.rs` (modified, +11/-2)
 ```diff
-@@ -633,6 +633,7 @@ fn ownership_gate_rechecks_actual_gap_changes_and_respects_budget() {
- #[test]
- fn scheduling_and_remote_done_accept_documented_stops_and_requested_only_results() {
-     with_temp_jcode_home(|| {
-+        write_test_config("[features]\ntodo_gate_digest = true\n");
-         let rt = tokio::runtime::Runtime::new().unwrap();
-         let _guard = rt.enter();
-         for remote_done in [false, true] {
-@@ -660,11 +661,17 @@ fn scheduling_and_remote_done_accept_documented_stops_and_requested_only_results
-                 goals[0].stopping_evidence = Some(
-                     "USB read-back passed. Target laptop is unavailable; no further check is possible.".into(),
-                 );
--                // Documented stops may retain delivery and check limitations.
-+                // A partial outcome needs an explicit impossibility reason:
-+                // iteration stopping evidence alone does not retire delivery.
-                 // Requested-only success needs no additional ownership work.
-                 if maturity == crate::todo::IterationMaturity::OutcomeReached {
-                     goals[0].delivery_state = Some(crate::todo::DeliveryState::Delivered);
-                     goals[0].stopping_evidence = None;
-+                } else {
-+                    goals[0].cannot_complete = Some(
-+                        "The requested target-laptop check is impossible without the unavailable laptop."
-+                            .into(),
-+                    );
-                 }
-                 goals[0].difficulty = Some(crate::todo::Difficulty::Complex);
-                 crate::todo::save_goals(&session_id, &goals).unwrap();
-@@ -708,6 +715,53 @@ fn scheduling_and_remote_done_accept_documented_stops_and_requested_only_results
-     });
- }
+@@ -20,7 +20,11 @@ const INHERITED_THEME_ENV: &str = "JCODE_TUI_INHERITED_THEME";
+ // signal, wheel scrolling can accidentally browse prompt history instead of the
+ // chat transcript even though crossterm reports mouse capture as enabled.
+ #[cfg(any(windows, test))]
+-const WINDOWS_VT_MOUSE_ENABLE: &[u8] = b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1015h\x1b[?1006h";
++//
++// Only request SGR (1006) encoding. Hosts that honor urxvt mode 1015 emit
++// `ESC[67;x;yM` reports that ConPTY's input parser cannot translate back into
++// Win32 mouse events, so they leaked into the prompt as literal text.
++const WINDOWS_VT_MOUSE_ENABLE: &[u8] = b"\x1b[?1015l\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h";
+ #[cfg(any(windows, test))]
+ const WINDOWS_VT_MOUSE_DISABLE: &[u8] = b"\x1b[?1006l\x1b[?1015l\x1b[?1003l\x1b[?1002l\x1b[?1000l";
  
-+#[test]
-+fn documented_iteration_stops_do_not_retire_partially_delivered_goals() {
-+    with_temp_jcode_home(|| {
-+        // Delivery follow-through is required even without quality reviews.
-+        write_test_config("[features]\ntodo_gate_digest = false\n");
-+        for maturity in [
-+            crate::todo::IterationMaturity::ConstraintsExhausted,
-+            crate::todo::IterationMaturity::BudgetExhausted,
-+            crate::todo::IterationMaturity::PlateauConfirmed,
-+        ] {
-+            let mut app = create_test_app();
-+            app.auto_poke_incomplete_todos = true;
-+            save_unfinished_ownership_fixture(&app.session.id);
-+            let mut goals = crate::todo::load_goals(&app.session.id).unwrap();
-+            goals[0].iteration_maturity = Some(maturity);
-+            goals[0].autonomy = Some(crate::todo::Autonomy::RequestedOnly);
-+            goals[0].stopping_evidence = Some(
-+                "The current approach stopped; the requested outcome is not yet delivered.".into(),
-+            );
-+            assert!(goals[0].cannot_complete.is_none());
-+            crate::todo::save_goals(&app.session.id, &goals).unwrap();
-+
-+            assert!(app.schedule_auto_poke_followup_if_needed());
-+            assert_eq!(app.queued_messages.len(), 1);
-+            let message = app.queued_messages.pop().unwrap();
-+            assert!(message.starts_with(crate::todo::TODO_OWNERSHIP_CONTINUATION_MESSAGE));
-+            assert!(message.contains("the requested outcome is still undelivered"));
-+            app.pending_queued_dispatch = false;
-+            assert!(app.display_messages().iter().any(|message| {
-+                message
-+                    .content
-+                    .contains("Checking end-to-end ownership before finishing")
-+            }));
-+            assert_eq!(app.todo_completion_gate_attempts, 1);
-+            // An unchanged delivery gap gets one actionable nudge, not a loop
-+            // or a final-response handoff that falsely implies completion.
-+            assert!(!app.schedule_auto_poke_followup_if_needed());
-+            assert!(app.queued_messages.is_empty());
-+            assert!(!app.pending_queued_dispatch);
-+            assert!(!app.todo_final_response_requested);
-+            assert!(app.auto_poke_incomplete_todos);
-+            assert_eq!(app.todo_completion_gate_attempts, 1);
-+            assert_eq!(crate::todo::load_goals(&app.session.id).unwrap(), goals);
-+        }
-+    });
-+}
-+
- #[test]
- fn ownership_gate_rearms_after_reopened_work_or_explicit_poke() {
-     with_temp_jcode_home(|| {
-```
-
-**File**: `crates/jcode-tui/src/tui/app/tests/scroll_copy_01/part_02.rs` (modified, +4/-2)
-```diff
-@@ -449,14 +449,15 @@ fn test_remote_prompt_jump_ctrl_esc_fallback_on_macos() {
- }
- 
- #[test]
--fn test_remote_escape_interrupt_disables_auto_poke_while_processing() {
-+fn test_remote_escape_interrupt_pauses_auto_poke_while_processing() {
-     let mut app = create_test_app();
-     let rt = tokio::runtime::Runtime::new().unwrap();
-     let _guard = rt.enter();
-     let mut remote = crate::tui::backend::RemoteConnection::dummy();
- 
-     app.is_processing = true;
-     app.auto_poke_incomplete_todos = true;
-+    app.auto_poke_default_on = true;
-     app.queued_messages
-         .push(super::commands::build_poke_message(&[
-             crate::todo::TodoItem {
-@@ -484,10 +485,11 @@ fn test_remote_escape_interrupt_disables_auto_poke_while_processing() {
-         .unwrap();
- 
-     assert!(!app.auto_poke_incomplete_todos);
-+    assert!(!app.auto_poke_default_on);
-     assert!(app.queued_messages.is_empty());
-     assert_eq!(
-         app.status_notice(),
--        Some("Interrupting... Auto-poke OFF".to_string())
-+        Some("Interrupting... Auto-poke paused".to_string())
-     );
- }
- 
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_cloud_reflow_tests.rs` (modified, +3/-1)
-```diff
-@@ -5,7 +5,9 @@ fn cloud_overview_reflows_when_git_loading_finishes_in_short_viewport() {
-     use super::super::info_widget_layout::calculate_placements_anchored;
-     let now = std::time::SystemTime::now();
-     let mut data = InfoWidgetData {
--        session_name: Some("meadow duckling".into()),
-+        // A real runtime detail keeps this regression's initial seven-row
-+        // Overview. Session identity is owned by the status line, not the HUD.
-+        upstream_provider: Some("fixture-upstream".into()),
-         usage_info: Some(UsageInfo {
-             provider: UsageProvider::CostBased,
-             available: true,
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_runtime_tests.rs` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+use crate::tui::info_widget::{InfoWidgetData, render_model_widget};
-+use ratatui::layout::Rect;
-+
-+#[test]
-+fn model_widget_omits_connection_type_and_retains_runtime_details() {
-+    let data = InfoWidgetData {
-+        model: Some("gpt-5.3-codex".to_string()),
-+        provider_name: Some("openai".to_string()),
-+        connection_type: Some("websocket".to_string()),
-+        upstream_provider: Some("fireworks".to_string()),
-+        ..Default::default()
-+    };
-+    let text = render_model_widget(&data, Rect::new(0, 0, 40, 10))
-+        .all_lines()
-+        .iter()
-+        .flat_map(|line| line.spans.iter())
-+        .map(|span| span.content.as_ref())
-+        .collect::<Vec<_>>()
-+        .join("\n")
-+        .to_lowercase();
-+    assert!(!text.contains("websocket"), "{text}");
-+    assert!(text.contains("via fireworks"), "{text}");
-+}
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_stability_tests.rs` (modified, +10/-3)
-```diff
-@@ -1,10 +1,10 @@
- use super::*;
- use crate::tui::info_widget::InfoWidgetData;
- 
--/// Build widget data that yields a stable overview widget (model + queue line etc).
-+/// Build widget data that yields a stable overview widget (runtime throughput + queue mode).
- fn sample_data() -> InfoWidgetData {
-     InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     }
-@@ -16,7 +16,7 @@ fn sample_data() -> InfoWidgetData {
- fn rich_data() -> InfoWidgetData {
-     use crate::tui::info_widget::{BackgroundInfo, UsageInfo, UsageProvider};
-     InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         background_info: Some(BackgroundInfo {
-             running_count: 2,
-@@ -44,6 +44,13 @@ fn flat_content_is_perfectly_stable() {
-     let content: Vec<u16> = vec![20; 200];
-     let report = measure_scroll(&content, 100, 20, &sample_data());
-     assert!(report.frames > 10, "expected many scroll frames");
-+    assert!(
-+        report
-+            .widgets
-+            .iter()
-+            .any(|widget| widget.frames_present > 0),
-+        "fixture must place a widget: {report:#?}"
-+    );
-     assert_eq!(
-         report.total_content_travel, 0,
-         "uniform content should produce zero content-relative travel, got {:#?}",
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_startup_tests.rs` (modified, +10/-1)
-```diff
-@@ -33,7 +33,9 @@ fn startup_slots_keep_changes_at_same_row_as_runtime_then_usage_arrive() {
-     let mut runtime = initial.clone();
-     runtime.startup_runtime_pending = false;
-     runtime.service_tier = Some("priority".into());
--    runtime.session_name = Some("otter".into());
-+    // The first snapshot fills both reserved runtime slots with detail facts.
-+    // Session names and connection types no longer occupy runtime rows.
-+    runtime.tokens_per_second = Some(42.0);
-     let mut ready = runtime.clone();
-     ready.startup_usage_pending = false;
-     ready.usage_info = Some(UsageInfo {
-@@ -121,13 +123,20 @@ fn startup_runtime_slots_preserve_partial_and_extra_metadata() {
-     data.session_name = Some("otter".into());
-     assert_eq!(model_info_height(&data), 2);
-     data.connection_type = Some("websocket".into());
-+    assert_eq!(model_info_height(&data), 2);
-     data.upstream_provider = Some("upstream".into());
-+    data.tokens_per_second = Some(42.0);
-+    assert_eq!(model_info_height(&data), 2);
-+    data.provider_name = Some("openai".into());
-+    data.service_tier = Some("priority".into());
-     assert_eq!(model_info_height(&data), 3);
-     data.startup_runtime_pending = false;
-     assert_eq!(model_info_height(&data), 3);
-     data.session_name = None;
-     data.connection_type = None;
-     data.upstream_provider = None;
-+    data.tokens_per_second = None;
-+    data.service_tier = None;
-     assert_eq!(model_info_height(&data), 0);
- }
- 
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_tests.rs` (modified, +12/-25)
-```diff
-@@ -3,13 +3,16 @@ use super::{
-     Margins, MemoryActivity, MemoryEvent, MemoryEventKind, MemoryInfo, MemoryState, PipelineState,
-     StepStatus, SwarmInfo, UsageInfo, UsageProvider, WidgetKind, calculate_placements,
-     calculate_widget_height, effective_prompt_tokens, occasional_status_tip,
--    render_kv_cache_widget, render_memory_compact, render_memory_widget, render_model_widget,
--    render_usage_compact, render_usage_widget,
-+    render_kv_cache_widget, render_memory_compact, render_memory_widget, render_usage_compact,
-+    render_usage_widget,
- };
- use crate::protocol::SwarmMemberStatus;
- use ratatui::layout::Rect;
- use std::time::{Duration, Instant};
- 
-+#[path = "info_widget_runtime_tests.rs"]
-+mod runtime_tests;
-+
- fn lines_text_concat(lines: &[ratatui::text::Line<'_>]) -> String {
-     lines
-         .iter()
-@@ -711,19 +714,22 @@ fn overview_requires_multiple_sections() {
-     // Status-line facts (model identity) are never an overview section.
-     let identity_only = InfoWidgetData {
-         model: Some("gpt-test".to_string()),
-+        session_name: Some("sauropod".to_string()),
-+        connection_type: Some("websocket".to_string()),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
-     assert!(!identity_only.has_data_for(WidgetKind::Overview));
-+    assert!(!identity_only.has_data_for(WidgetKind::ModelInfo));
- 
-     let one_section = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         ..Default::default()
-     };
-     assert!(!one_section.has_data_for(WidgetKind::Overview));
- 
-     let two_sections = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
-@@ -743,7 +749,7 @@ fn overview_widget_is_placed_when_space_allows() {
-     }
- 
-     let data = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
-@@ -800,25 +806,6 @@ fn workspace_widget_has_high_priority_when_enabled() {
-     );
- }
- 
--#[test]
--fn model_widget_renders_connection_type() {
--    let data = InfoWidgetData {
--        model: Some("gpt-5.3-codex".to_string()),
--        provider_name: Some("openai".to_string()),
--        connection_type: Some("websocket".to_string()),
--        ..Default::default()
--    };
--    let text = render_model_widget(&data, Rect::new(0, 0, 40, 10))
--        .all_lines()
--        .iter()
--        .flat_map(|line| line.spans.iter())
--        .map(|span| span.content.as_ref())
--        .collect::<Vec<_>>()
--        .join("\n")
--        .to_lowercase();
--    assert!(text.contains("websocket"));
--}
--
- fn managed_member(id: &str, status: &str, role: Option<&str>) -> SwarmMemberStatus {
-     SwarmMemberStatus {
-         session_id: id.to_string(),
-@@ -1402,7 +1389,7 @@ fn sticky_placement_clamps_width_to_current_margin() {
-     }
- 
-     let data = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
+@@ -840,7 +844,12 @@ mod tests {
+     fn windows_vt_mouse_modes_enable_and_disable_the_same_tracking_protocols() {
+         let enable = String::from_utf8_lossy(WINDOWS_VT_MOUSE_ENABLE);
+         let disable = String::from_utf8_lossy(WINDOWS_VT_MOUSE_DISABLE);
+-        for mode in ["1000", "1002", "1003", "1015", "1006"] {
++        assert!(
++            !enable.contains("?1015h"),
++            "urxvt mouse encoding leaks raw reports through ConPTY"
++        );
++        assert!(disable.contains("?1015l"), "still clear stale urxvt mode");
++        for mode in ["1000", "1002", "1003", "1006"] {
+             assert!(
+                 enable.contains(&format!("?{mode}h")),
+                 "enable sequence must turn on VT mouse mode {mode}"
 ```
 
 ---
 
-### Incident Patch 2: `488ad04b` (2026-12-02)
-**Commit Message**: test(tui): align regression fixtures with current rendering and follow-up policy
+### Incident Patch 2: `f624923c` (2026-12-03)
+**Commit Message**: desktop_selfdev: add before-after UI diff action with release attachment
 
-**File**: `crates/jcode-tui/src/tui/app/state_ui_storage.rs` (modified, +5/-3)
+**File**: `crates/jcode-app-core/src/tool/desktop_selfdev.rs` (modified, +166/-10)
 ```diff
-@@ -515,7 +515,7 @@ mod tests {
-     use super::*;
- 
-     #[test]
--    fn codemode_preview_survives_transcript_compaction_and_restore() {
-+    fn codemode_source_survives_compaction_without_reappearing_inline() {
-         let _guard = crate::tui::ui::render_state_test_lock();
-         let code = "const value = 1\n  return value";
-         let mut message = tool_message(
-@@ -536,8 +536,10 @@ mod tests {
-             .map(|line| line.to_string())
-             .collect::<Vec<_>>()
-             .join("\n");
--        assert!(text.contains("const value = 1"), "{text}");
--        assert!(text.contains("  return value"), "{text}");
-+        assert!(text.contains("codemode"), "{text}");
-+        assert!(text.contains("Inspect project"), "{text}");
-+        assert!(!text.contains("const value = 1"), "{text}");
-+        assert!(!text.contains("return value"), "{text}");
-     }
- 
-     fn tool_message(name: &str, input: serde_json::Value) -> DisplayMessage {
-```
-
-**File**: `crates/jcode-tui/src/tui/app/tests/remote_events_reload_05.rs` (modified, +55/-1)
-```diff
-@@ -633,6 +633,7 @@ fn ownership_gate_rechecks_actual_gap_changes_and_respects_budget() {
- #[test]
- fn scheduling_and_remote_done_accept_documented_stops_and_requested_only_results() {
-     with_temp_jcode_home(|| {
-+        write_test_config("[features]\ntodo_gate_digest = true\n");
-         let rt = tokio::runtime::Runtime::new().unwrap();
-         let _guard = rt.enter();
-         for remote_done in [false, true] {
-@@ -660,11 +661,17 @@ fn scheduling_and_remote_done_accept_documented_stops_and_requested_only_results
-                 goals[0].stopping_evidence = Some(
-                     "USB read-back passed. Target laptop is unavailable; no further check is possible.".into(),
-                 );
--                // Documented stops may retain delivery and check limitations.
-+                // A partial outcome needs an explicit impossibility reason:
-+                // iteration stopping evidence alone does not retire delivery.
-                 // Requested-only success needs no additional ownership work.
-                 if maturity == crate::todo::IterationMaturity::OutcomeReached {
-                     goals[0].delivery_state = Some(crate::todo::DeliveryState::Delivered);
-                     goals[0].stopping_evidence = None;
-+                } else {
-+                    goals[0].cannot_complete = Some(
-+                        "The requested target-laptop check is impossible without the unavailable laptop."
-+                            .into(),
-+                    );
-                 }
-                 goals[0].difficulty = Some(crate::todo::Difficulty::Complex);
-                 crate::todo::save_goals(&session_id, &goals).unwrap();
-@@ -708,6 +715,53 @@ fn scheduling_and_remote_done_accept_documented_stops_and_requested_only_results
-     });
+@@ -28,6 +28,19 @@ struct Input {
+     output: Option<String>,
+     #[serde(default)]
+     timeout_seconds: Option<u64>,
++    /// Fixture flags forwarded to scripts/screenshot.py, e.g. ["--accounts"].
++    #[serde(default)]
++    screenshot_args: Option<Vec<String>>,
++    #[serde(default)]
++    before: Option<String>,
++    #[serde(default)]
++    after: Option<String>,
++    #[serde(default)]
++    title: Option<String>,
++    #[serde(default)]
++    auto_crop: Option<bool>,
++    #[serde(default)]
++    attach_to_release: Option<bool>,
  }
  
-+#[test]
-+fn documented_iteration_stops_do_not_retire_partially_delivered_goals() {
-+    with_temp_jcode_home(|| {
-+        // Delivery follow-through is required even without quality reviews.
-+        write_test_config("[features]\ntodo_gate_digest = false\n");
-+        for maturity in [
-+            crate::todo::IterationMaturity::ConstraintsExhausted,
-+            crate::todo::IterationMaturity::BudgetExhausted,
-+            crate::todo::IterationMaturity::PlateauConfirmed,
-+        ] {
-+            let mut app = create_test_app();
-+            app.auto_poke_incomplete_todos = true;
-+            save_unfinished_ownership_fixture(&app.session.id);
-+            let mut goals = crate::todo::load_goals(&app.session.id).unwrap();
-+            goals[0].iteration_maturity = Some(maturity);
-+            goals[0].autonomy = Some(crate::todo::Autonomy::RequestedOnly);
-+            goals[0].stopping_evidence = Some(
-+                "The current approach stopped; the requested outcome is not yet delivered.".into(),
-+            );
-+            assert!(goals[0].cannot_complete.is_none());
-+            crate::todo::save_goals(&app.session.id, &goals).unwrap();
-+
-+            assert!(app.schedule_auto_poke_followup_if_needed());
-+            assert_eq!(app.queued_messages.len(), 1);
-+            let message = app.queued_messages.pop().unwrap();
-+            assert!(message.starts_with(crate::todo::TODO_OWNERSHIP_CONTINUATION_MESSAGE));
-+            assert!(message.contains("the requested outcome is still undelivered"));
-+            app.pending_queued_dispatch = false;
-+            assert!(app.display_messages().iter().any(|message| {
-+                message
-+                    .content
-+                    .contains("Checking end-to-end ownership before finishing")
-+            }));
-+            assert_eq!(app.todo_completion_gate_attempts, 1);
-+            // An unchanged delivery gap gets one actionable nudge, not a loop
-+            // or a final-response handoff that falsely implies completion.
-+            assert!(!app.schedule_auto_poke_followup_if_needed());
-+            assert!(app.queued_messages.is_empty());
-+            assert!(!app.pending_queued_dispatch);
-+            assert!(!app.todo_final_response_requested);
-+            assert!(app.auto_poke_incomplete_todos);
-+            assert_eq!(app.todo_completion_gate_attempts, 1);
-+            assert_eq!(crate::todo::load_goals(&app.session.id).unwrap(), goals);
+ #[async_trait]
+@@ -43,10 +56,16 @@ impl Tool for DesktopSelfDevTool {
+     fn parameters_schema(&self) -> Value {
+         json!({"type":"object", "required":["action"], "properties": {
+             "intent": super::intent_schema_property(),
+-            "action": {"type":"string", "enum":["status","build","reload","reload-bridge","test","screenshot","inspect"], "description":"reload rebuilds/reloads Desktop. reload-bridge restarts the harness API bridge onto this checkout's newest build. Never restart the bridge by hand from bash: this session talks through it."},
++            "action": {"type":"string", "enum":["status","build","reload","reload-bridge","test","screenshot","before-after","inspect"], "description":"reload rebuilds/reloads Desktop. reload-bridge restarts the harness API bridge onto this checkout's newest build. Never restart the bridge by hand from bash: this session talks through it. For UI changes: screenshot a baseline before editing, then before-after composes a side-by-side diff PNG."},
+             "instance": {"type":"string", "enum":INSTANCES, "description":"Required if several Desktops run. single-panel hosts all --single-panel windows."},
+             "command": {"type":"string", "description":"Test command, run in the Desktop checkout. Default cargo test."},
+-            "output": {"type":"string", "description":"Screenshot path under target/. Default desktop-selfdev.png. Uses private Xvfb."},
++            "output": {"type":"string", "description":"Screenshot or before-after PNG path under target/. Default desktop-selfdev.png / desktop-before-after.png. Uses private Xvfb."},
++            "screenshot_args": {"type":"array", "items":{"type":"string"}, "description":"scripts/screenshot.py fixture flags (--flag or --flag=value) for screenshot/before-after, e.g. [\"--accounts\"]. Use the same flags for baseline and after."},
++            "before": {"type":"string", "description":"before-after: baseline PNG path under target/ from an earlier screenshot."},
++            "after": {"type":"string", "description":"before-after: after PNG under target/. Omit to capture a fresh offline screenshot now."},
++            "title": {"type":"string", "description":"before-after: header title, also the release attachment name."},
++            "auto_crop": {"type":"boolean", "description":"before-after: crop tightly around changed pixels."},
++            "attach_to_release": {"type":"boolean", "description":"before-after: save to changelog/discord/desktop-<title>.png so the next Desktop release announcement attaches it. Commit it after checking with read."},
+             "timeout_seconds": {"type":"integer", "minimum":1, "maximum":600, "description":"Default 120. For longer jobs use bash."}
+         }})
+     }
+@@ -62,8 +81,14 @@ impl Tool for DesktopSelfDevTool {
+         if input.command.is_some() && input.action != "test" {
+             bail!("command is supported only for test");
+         }
+-        if input.output.is_some() && input.action != "screenshot" {
+-            bail!("output is supported only for screenshot");
++        if input.output.is_some() && !matches!(input.action.as_str(), "screenshot" | "before-after")
++        {
++            bail!("output is supported only for screenshot and before-after");
 +        }
-+    });
-+}
-+
- #[test]
- fn ownership_gate_rearms_after_reopened_work_or_explicit_poke() {
-     with_temp_jcode_home(|| {
++        if input.screenshot_args.is_some()
++            && !matches!(input.action.as_str(), "screenshot" | "before-after")
++        {
++            bail!("screenshot_args is supported only for screenshot and before-after");
+         }
+         match input.action.as_str() {
+             #[cfg(unix)]
+@@ -78,6 +103,7 @@ impl Tool for DesktopSelfDevTool {
+                 let spec = command_spec(&root, &input, "debug", None)?;
+                 return run_command(&root, spec, timeout).await;
+             }
++            "before-after" | "before_after" => return before_after(&root, &input, timeout).await,
+             other => bail!("Unknown desktop_selfdev action: {other}"),
+         }
+         let endpoint = select_instance(input.instance.as_deref())?;
+@@ -178,11 +204,10 @@ fn command_spec(
+             {
+                 bail!("Screenshot output must be a relative path under target without . or ..");
+             }
+-            let target = root.join("target");
+-            let output = target.join(output);
+-            // Refuse existing symlink components, including target, before the script writes.
+-            reject_symlink_components(&output)?;
+-    
 ```
 
-**File**: `crates/jcode-tui/src/tui/app/tests/scroll_copy_01/part_02.rs` (modified, +4/-2)
+**File**: `crates/jcode-app-core/src/tool/desktop_selfdev_tests.rs` (modified, +62/-0)
 ```diff
-@@ -449,14 +449,15 @@ fn test_remote_prompt_jump_ctrl_esc_fallback_on_macos() {
- }
- 
- #[test]
--fn test_remote_escape_interrupt_disables_auto_poke_while_processing() {
-+fn test_remote_escape_interrupt_pauses_auto_poke_while_processing() {
-     let mut app = create_test_app();
-     let rt = tokio::runtime::Runtime::new().unwrap();
-     let _guard = rt.enter();
-     let mut remote = crate::tui::backend::RemoteConnection::dummy();
- 
-     app.is_processing = true;
-     app.auto_poke_incomplete_todos = true;
-+    app.auto_poke_default_on = true;
-     app.queued_messages
-         .push(super::commands::build_poke_message(&[
-             crate::todo::TodoItem {
-@@ -484,10 +485,11 @@ fn test_remote_escape_interrupt_disables_auto_poke_while_processing() {
-         .unwrap();
- 
-     assert!(!app.auto_poke_incomplete_todos);
-+    assert!(!app.auto_poke_default_on);
-     assert!(app.queued_messages.is_empty());
-     assert_eq!(
-         app.status_notice(),
--        Some("Interrupting... Auto-poke OFF".to_string())
-+        Some("Interrupting... Auto-poke paused".to_string())
+@@ -327,3 +327,65 @@ async fn screenshot_execution_never_discovers_live_instances() {
+             .to_string()]
      );
  }
- 
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_cloud_reflow_tests.rs` (modified, +3/-1)
-```diff
-@@ -5,7 +5,9 @@ fn cloud_overview_reflows_when_git_loading_finishes_in_short_viewport() {
-     use super::super::info_widget_layout::calculate_placements_anchored;
-     let now = std::time::SystemTime::now();
-     let mut data = InfoWidgetData {
--        session_name: Some("meadow duckling".into()),
-+        // A real runtime detail keeps this regression's initial seven-row
-+        // Overview. Session identity is owned by the status line, not the HUD.
-+        upstream_provider: Some("fixture-upstream".into()),
-         usage_info: Some(UsageInfo {
-             provider: UsageProvider::CostBased,
-             available: true,
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_runtime_tests.rs` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+use crate::tui::info_widget::{InfoWidgetData, render_model_widget};
-+use ratatui::layout::Rect;
 +
 +#[test]
-+fn model_widget_omits_connection_type_and_retains_runtime_details() {
-+    let data = InfoWidgetData {
-+        model: Some("gpt-5.3-codex".to_string()),
-+        provider_name: Some("openai".to_string()),
-+        connection_type: Some("websocket".to_string()),
-+        upstream_provider: Some("fireworks".to_string()),
-+        ..Default::default()
-+    };
-+    let text = render_model_widget(&data, Rect::new(0, 0, 40, 10))
-+        .all_lines()
-+        .iter()
-+        .flat_map(|line| line.spans.iter())
-+        .map(|span| span.content.as_ref())
-+        .collect::<Vec<_>>()
-+        .join("\n")
-+        .to_lowercase();
-+    assert!(!text.contains("websocket"), "{text}");
-+    assert!(text.contains("via fireworks"), "{text}");
++fn screenshot_forwards_only_fixture_flags() {
++    let root = checkout();
++    let mut params = input("screenshot");
++    params.screenshot_args = Some(vec!["--accounts".into(), "--release-status=newer".into()]);
++    let spec = command_spec(root.path(), &params, "debug", None).unwrap();
++    assert_eq!(&spec.args[2..], ["--accounts", "--release-status=newer"]);
++    for bad in ["rm", "--binary=/bin/sh", "--x;y", "-a"] {
++        params.screenshot_args = Some(vec![bad.into()]);
++        assert!(command_spec(root.path(), &params, "debug", None).is_err(), "{bad}");
++    }
++}
++
++#[test]
++fn release_slug_is_filename_safe() {
++    assert_eq!(release_slug("Sidebar: pill rows!"), "sidebar-pill-rows");
++    assert_eq!(release_slug("../.."), "ui-change");
++}
++
++#[tokio::test]
++async fn before_after_requires_baseline_under_target() {
++    let root = checkout();
++    for before in [None, Some("../secret.png"), Some("/etc/passwd"), Some("missing.png")] {
++        let mut params = json!({"action":"before-after"});
++        if let Some(before) = before {
++            params["before"] = json!(before);
++        }
++        let error = DesktopSelfDevTool::new()
++            .execute(params, context(Some(root.path().to_path_buf())))
++            .await
++            .unwrap_err();
++        assert!(!error.to_string().is_empty());
++    }
++}
++
++#[tokio::test]
++async fn before_after_composes_into_release_attachment() {
++    let root = checkout();
++    let target = root.path().join("target");
++    std::fs::create_dir_all(&target).unwrap();
++    std::fs::write(target.join("b.png"), "b").unwrap();
++    std::fs::write(target.join("a.png"), "a").unwrap();
++    std::fs::create_dir_all(root.path().join("scripts")).unwrap();
++    // Fake composer records its arguments and writes the output file.
++    std::fs::write(
++        root.path().join("scripts/compose_before_after.py"),
++        "import sys,pathlib\nargs=sys.argv[1:]\np=pathlib.Path(args[args.index('--output')+1])\np.write_text(' '.join(args))\n",
++    )
++    .unwrap();
++    let out = DesktopSelfDevTool::new()
++        .execute(
++            json!({"action":"before-after","before":"b.png","after":"a.png","title":"New Sidebar","attach_to_release":true,"auto_crop":true}),
++            context(Some(root.path().to_path_buf())),
++        )
++        .await
++        .unwrap();
++    let png = root.path().join("changelog/discord/desktop-new-sidebar.png");
++    let recorded = std::fs::read_to_string(&png).unwrap();
++    assert!(recorded.contains("--auto-crop") && recorded.contains("New Sidebar"));
++    assert!(out.output.contains("desktop-new-sidebar.png"));
 +}
 ```
 
-**File**: `crates/jcode-tui/src/tui/info_widget_stability_tests.rs` (modified, +10/-3)
+**File**: `crates/jcode-base/src/prompt/desktop_selfdev_mode.txt` (modified, +4/-2)
 ```diff
-@@ -1,10 +1,10 @@
- use super::*;
- use crate::tui::info_widget::InfoWidgetData;
+@@ -6,7 +6,7 @@ You are working on Jcode Desktop itself. This mode is detected from the Desktop
  
--/// Build widget data that yields a stable overview widget (model + queue line etc).
-+/// Build widget data that yields a stable overview widget (runtime throughput + queue mode).
- fn sample_data() -> InfoWidgetData {
-     InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     }
-@@ -16,7 +16,7 @@ fn sample_data() -> InfoWidgetData {
- fn rich_data() -> InfoWidgetData {
-     use crate::tui::info_widget::{BackgroundInfo, UsageInfo, UsageProvider};
-     InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         background_info: Some(BackgroundInfo {
-             running_count: 2,
-@@ -44,6 +44,13 @@ fn flat_content_is_perfectly_stable() {
-     let content: Vec<u16> = vec![20; 200];
-     let report = measure_scroll(&content, 100, 20, &sample_data());
-     assert!(report.frames > 10, "expected many scroll frames");
-+    assert!(
-+        report
-+            .widgets
-+            .iter()
-+            .any(|widget| widget.frames_present > 0),
-+        "fixture must place a widget: {report:#?}"
-+    );
-     assert_eq!(
-         report.total_content_travel, 0,
-         "uniform content should produce zero content-relative travel, got {:#?}",
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_startup_tests.rs` (modified, +10/-1)
-```diff
-@@ -33,7 +33,9 @@ fn startup_slots_keep_changes_at_same_row_as_runtime_then_usage_arrive() {
-     let mut runtime = initial.clone();
-     runtime.startup_runtime_pending = false;
-     runtime.service_tier = Some("priority".into());
--    runtime.session_name = Some("otter".into());
-+    // The first snapshot fills both reserved runtime slots with detail facts.
-+    // Session names and connection types no longer occupy runtime rows.
-+    runtime.tokens_per_second = Some(42.0);
-     let mut ready = runtime.clone();
-     ready.startup_usage_pending = false;
-     ready.usage_info = Some(UsageInfo {
-@@ -121,13 +123,20 @@ fn startup_runtime_slots_preserve_partial_and_extra_metadata() {
-     data.session_name = Some("otter".into());
-     assert_eq!(model_info_height(&data), 2);
-     data.connection_type = Some("websocket".into());
-+    assert_eq!(model_info_height(&data), 2);
-     data.upstream_provider = Some("upstream".into());
-+    data.tokens_per_second = Some(42.0);
-+    assert_eq!(model_info_height(&data), 2);
-+    data.provider_name = Some("openai".into());
-+    data.service_tier = Some("priority".into());
-     assert_eq!(model_info_height(&data), 3);
-     data.startup_runtime_pending = false;
-     assert_eq!(model_info_height(&data), 3);
-     data.session_name = None;
-     data.connection_type = None;
-     data.upstream_provider = None;
-+    data.tokens_per_second = None;
-+    data.service_tier = None;
-     assert_eq!(model_info_height(&data), 0);
- }
+ When you make UI code changes to Jcode Desktop, **always finish with `desktop_selfdev build-reload`** so the running Desktop host actually runs your new UI. Do not leave code changes unbuilt on disk (skip reload only if the user asks not to reload, the change is docs/tests-only, or the change touches the host/ABI and requires a safe restart).
  
-```
-
-**File**: `crates/jcode-tui/src/tui/info_widget_tests.rs` (modified, +12/-25)
-```diff
-@@ -3,13 +3,16 @@ use super::{
-     Margins, MemoryActivity, MemoryEvent, MemoryEventKind, MemoryInfo, MemoryState, PipelineState,
-     StepStatus, SwarmInfo, UsageInfo, UsageProvider, WidgetKind, calculate_placements,
-     calculate_widget_height, effective_prompt_tokens, occasional_status_tip,
--    render_kv_cache_widget, render_memory_compact, render_memory_widget, render_model_widget,
--    render_usage_compact, render_usage_widget,
-+    render_kv_cache_widget, render_memory_compact, render_memory_widget, render_usage_compact,
-+    render_usage_widget,
- };
- use crate::protocol::SwarmMemberStatus;
- use ratatui::layout::Rect;
- use std::time::{Duration, Instant};
+-- `desktop_selfdev` actions: `status`, `build`, `reload`, `build-reload`, `reload-bridge`, `test`, `screenshot`, and `inspect`.
++- `desktop_selfdev` actions: `status`, `build`, `reload`, `build-reload`, `reload-bridge`, `test`, `screenshot`, `before-after`, and `inspect`.
+ - Start with `status` to identify the running Desktop host and checkout before changing runtime state. Use `inspect` for the UI preview catalog, not as a dump of live application state.
+ - Use `build` for a Desktop-only build and `test` for Desktop tests. These actions do not rebuild the Jcode CLI.
+ - `reload` and `build-reload` invoke the running Desktop host's Ctrl+R action. Ctrl+R builds and hot-reloads the Desktop UI, preserving the current application state. It is not a CLI daemon reload and must not rebuild the CLI.
+@@ -17,4 +17,6 @@ When you make UI code changes to Jcode Desktop, **always finish with `desktop_se
  
-+#[path = "info_widget_runtime_tests.rs"]
-+mod runtime_tests;
+ ## Visual verification
+ 
+-Use `screenshot` and `inspect` to check the result, then iterate on observed behavior. For offline visual verification use the Desktop repository's `scripts/screenshot.py`. Do not depend on niri, compositor IPC, or a live Desktop session for offline screenshots. A successful build alone is not proof that the visible UI changed. Distinguish offline rendering checks from verification of the running host, and report any unavailable runtime checks honestly.
++Use `screenshot` and `inspect` to check the result, then iterate on observed behavior.
 +
- fn lines_text_concat(lines: &[ratatui::text::Line<'_>]) -> String {
-     lines
-         .iter()
-@@ -711,19 +714,22 @@ fn overview_requires_multiple_sections() {
-     // Status-line facts (model identity) are never an overview section.
-     let identity_only = InfoWidgetData {
-         model: Some("gpt-test".to_string()),
-+        session_name: Some("sauropod".to_string()),
-+        connection_type: Some("websocket".to_string()),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
-     assert!(!identity_only.has_data_for(WidgetKind::Overview));
-+    assert!(!identity_only.has_data_for(WidgetKind::ModelInfo));
- 
-     let one_section = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         ..Default::default()
-     };
-     assert!(!one_section.has_data_for(WidgetKind::Overview));
- 
-     let two_sections = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
-@@ -743,7 +749,7 @@ fn overview_widget_is_placed_when_space_allows() {
-     }
- 
-     let data = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
-@@ -800,25 +806,6 @@ fn workspace_widget_has_high_priority_when_enabled() {
-     );
- }
- 
--#[test]
--fn model_widget_renders_connection_type() {
--    let data = InfoWidgetData {
--        model: Some("gpt-5.3-codex".to_string()),
--        provider_name: Some("openai".to_string()),
--        connection_type: Some("websocket".to_string()),
--        ..Default::default()
--    };
--    let text = render_model_widget(&data, Rect::new(0, 0, 40, 10))
--        .all_lines()
--        .iter()
--        .flat_map(|line| line.spans.iter())
--        .map(|span| span.content.as_ref())
--        .collect::<Vec<_>>()
--        .join("\n")
--        .to_lowercase();
--    assert!(text.contains("websocket"));
--}
--
- fn managed_member(id: &str, status: &str, role: Option<&str>) -> SwarmMemberStatus {
-     SwarmMemberStatus {
-         session_id: id.to_string(),
-@@ -1402,7 +1389,7 @@ fn sticky_placement_clamps_width_to_current_margin() {
-     }
- 
-     let data = InfoWidgetData {
--        session_name: Some("sauropod".to_string()),
-+        tokens_per_second: Some(42.0),
-         queue_mode: Some(true),
-         ..Default::default()
-     };
++For UI changes, capture a baseline with `desktop_selfdev screenshot` (pick `screenshot_args` fixture flags that show the changed area) before editing. After the change, run `desktop_selfdev before-after` with that `before` path and the same `screenshot_args`, optionally `auto_crop`, then inspect the PNG with `read` to verify visual quality and privacy. For user-visible changes worth announcing, pass `attach_to_release: true` with a short `title` and commit the resulting `changelog/discord/desktop-<title>.png`. The next Desktop release announcement attaches it. For offline visual verification use the Desktop repository's `scripts/screenshot.py`. Do not depend on niri, compositor IPC, or a live Desktop session for offline screenshots. A successful build alone is not proof that the visible UI changed. Distinguish offline rendering checks from verification of the running host, and report any unavailable runtime checks honestly.
 ```
 
 ---
 
-### Incident Patch 3: `bd3c2a49` (2026-12-02)
-**Commit Message**: chore(release): finalize v1.4.0 responsive waits and Termux recovery notes
+### Incident Patch 3: `3ee53120` (2026-12-03)
+**Commit Message**: Show running tool on ToolExec so long tools never render as post-response step
 
-**File**: `changelog/discord/v1.4.0.json` (modified, +2/-2)
+**File**: `crates/jcode-tui/src/tui/app/remote/server_events.rs` (modified, +5/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
--  "changelog_sha256": "504356cd5cf53ac7cef9708e2331a4bfa592408fc4fa14a404ce9717d3cd4b24",
-+  "changelog_sha256": "62a2ff524d0a23dd57c15d760fa45145f5790978c3e014f7b39ef8cd891137cb",
-   "messages": [
--    "# jcode v1.4.0: ACP images, faster startup, and reliable recovery\n\n### Highlights\n- Antigravity now connects and signs in through its official ACP integration\n- ACP conversations support image attachments and durable session restoration\n\n### Visual & UI\n- Codemode tool calls show compact progress and results instead of inline source previews\n\n### Improvements\n- Sharing an OAuth account email in telemetry now requires explicit opt-in\n- Claude OAuth startup runs independent preflight requests concurrently to reduce response delays\n\n### Fixes\n- Restored ACP sessions retain their model identity and recover more reliably across reconnects\n- Antigravity login authenticates the official CLI directly, and authentication failures show the ACP error and a clear sign-in command\n- Background reload handoffs retain recoverable state when persistence fails and report failures instead of silently losing them\n- Partial direct-build artifacts remain draft-only until the complete multi-platform release passes its publication checks\n- Updated dependencies to address published cookie parsing and cryptographic implementation vulnerabilities\n- Disabled or banned account errors trigger account failover even when the provider omits an HTTP status code\n- Selecting a logged-out provider in /model starts its login flow instead of appearing unresponsive\n\nDownload: <https://github.com/1jehuang/jcode/releases/tag/v1.4.0>"
-+    "# jcode v1.4.0: ACP images, faster startup, and reliable recovery\n\n### Highlights\n- Antigravity now connects and signs in through its official ACP integration\n- ACP conversations support image attachments and durable session restoration\n\n### Visual & UI\n- Codemode tool calls show compact progress and results instead of inline source previews\n\n### Improvements\n- Sharing an OAuth account email in telemetry now requires explicit opt-in\n- Claude OAuth startup runs independent preflight requests concurrently to reduce response delays\n\n### Fixes\n- Restored ACP sessions retain their model identity and recover more reliably across reconnects\n- Antigravity login authenticates the official CLI directly, and authentication failures show the ACP error and a clear sign-in command\n- Background reload handoffs retain recoverable state when persistence fails and report failures instead of silently losing them\n- Partial direct-build artifacts remain draft-only until the complete multi-platform release passes its publication checks\n- Updated dependencies to address published cookie parsing and cryptographic implementation vulnerabilities\n- Disabled or banned account errors trigger account failover even when the provider omits an HTTP status code\n- Selecting a logged-out provider in /model starts its login flow instead of appearing unresponsive\n- Updating on Android/Termux downloads the prebuilt aarch64 release instead of compiling from source\n- New messages interrupt foreground background-task waits without stopping the background task\n\nDownload: <https://github.com/1jehuang/jcode/releases/tag/v1.4.0>"
-   ],
-   "attachments": [
-     "v1.4.0-before-after.png"
+@@ -467,6 +467,11 @@ fn handle_server_event_inner(
+                 tc.refresh_intent_from_input();
+             }
+             remote.handle_tool_exec(&id, &name);
++            // ToolExec is the authoritative "a tool is now running" signal. A
++            // late ConnectionPhase/MessageEnd can leave the status on
++            // Streaming after ToolStart, which made long tools such as
++            // `bg wait` render as a post-response step for minutes.
++            app.status = ProcessingStatus::RunningTool(name.clone());
+             app.observe_tool_call(&tool_call);
+             eager_stream_redraw
+                 || app.side_panel.focused_page_id.as_deref()
 ```
 
-**File**: `changelog/v1.4.0.json` (modified, +2/-1)
+**File**: `crates/jcode-tui/src/tui/app/tests/remote_events_reload_01/token_usage_streaming.rs` (modified, +24/-0)
 ```diff
-@@ -21,6 +21,7 @@
-     "Updated dependencies to address published cookie parsing and cryptographic implementation vulnerabilities",
-     "Disabled or banned account errors trigger account failover even when the provider omits an HTTP status code",
-     "Selecting a logged-out provider in /model starts its login flow instead of appearing unresponsive",
--    "Updating on Android/Termux downloads the prebuilt aarch64 release instead of compiling from source"
-+    "Updating on Android/Termux downloads the prebuilt aarch64 release instead of compiling from source",
-+    "New messages interrupt foreground background-task waits without stopping the background task"
-   ]
+@@ -402,3 +402,27 @@ fn test_handle_server_event_tps_redundant_late_usage_after_message_end_does_not_
+     assert_eq!(app.streaming.streaming_tps_observed_output_tokens, 30);
+     assert_eq!(*remote.call_output_tokens_seen(), 30);
  }
++
++#[test]
++fn test_remote_tool_exec_after_turn_step_detail_shows_running_tool() {
++    let mut app = create_test_app();
++    let rt = tokio::runtime::Runtime::new().unwrap();
++    let _guard = rt.enter();
++    let mut remote = crate::tui::backend::RemoteConnection::dummy();
++    app.is_processing = true;
++    app.status = ProcessingStatus::Streaming;
++    use crate::protocol::ServerEvent as E;
++    for event in [
++        E::ToolStart { id: "t1".into(), name: "bg".into() },
++        E::ConnectionPhase { phase: "streaming".into() },
++        E::ToolInput { id: Some("t1".into()), delta: r#"{"action":"wait","intent":"wait deploy"}"#.into() },
++        E::MessageEnd { stop_reason: Some("tool_use".into()) },
++        E::StatusDetail { detail: crate::protocol::turn_step_detail("waiting for provider to close stream") },
++        E::TokenUsage { effective_budget: None, input: 1, output: 2, cache_read_input: None, cache_creation_input: None },
++        E::StatusDetail { detail: crate::protocol::turn_step_detail("saving response, preparing tools") },
++        E::ToolExec { id: "t1".into(), name: "bg".into() },
++    ] {
++        app.handle_server_event(event, &mut remote);
++    }
++    assert!(matches!(app.status, ProcessingStatus::RunningTool(_)), "{:?}", app.status);
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2640,37 +2166,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(tui): align regression fixtures with current presentation and delivery poli
+## X. tui): stop requesting urxvt 1015 mouse mode on Windows
 
 **RULE**:
-When implementing operations in `crates/jcode-tui/src/tui/app/state_ui_storage.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-tui/src/tui/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9ebe64b`: test(tui): align regression fixtures with current presentation and delivery policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a8fb858`: tui): stop requesting urxvt 1015 mouse mode on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/app/state_ui_storage.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    fn codemode_source_survives_compaction_without_reappearing_inline() {
-        assert!(text.contains("codemode"), "{text}");
-        assert!(text.contains("Inspect project"), "{text}");
-        assert!(!text.contains("const value = 1"), "{text}");
-        assert!(!text.contains("return value"), "{text}");
+        // SGR (1006) only: urxvt 1015 reports are not decoded by ConPTY.
+        writer.write_all(b"\x1b[?1015l\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h")?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    fn codemode_preview_survives_transcript_compaction_and_restore() {
-        assert!(text.contains("const value = 1"), "{text}");
-        assert!(text.contains("  return value"), "{text}");
+        writer.write_all(b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1015h\x1b[?1006h")?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9ebe64b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a8fb858` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

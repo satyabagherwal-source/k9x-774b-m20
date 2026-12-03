@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T00:54:56.429Z",
+  "timestamp": "2026-12-03T21:54:11.873Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T00:54:56.429Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:54:11.873Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clickhouse-clickhouse-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `b1b0a302`  
+> **Source Version**: `8390a3a5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:54:47.029Z  
+> **Timestamp**: 2026-12-03T21:54:02.476Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:54:47.023Z  
+> **Harvest Timestamp**: 2026-12-03T21:54:02.469Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51317 stars
+- **Stars / Engagement**: 51338 stars
 
 ---
 
@@ -170,367 +170,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/DigestEngine.h`
-```
-//
-// DigestEngine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  DigestEngine
-//
-// Definition of class DigestEngine.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_DigestEngine_INCLUDED
-#define Foundation_DigestEngine_INCLUDED
-
-
-#include <vector>
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-class Foundation_API DigestEngine
-/// This class is an abstract base class
-/// for all classes implementing a message
-/// digest algorithm, like MD5Engine
-/// and SHA1Engine.
-/// Call update() repeatedly with data to
-/// compute the digest from. When done,
-/// call digest() to obtain the message
-/// digest.
-{
-public:
-    typedef std::vector<unsigned char> Digest;
-
-    DigestEngine();
-    virtual ~DigestEngine();
-
-    void update(const void * data, std::size_t length);
-    void update(char data);
-    void update(const std::string & data);
-    /// Updates the digest with the given data.
-
-    virtual std::size_t digestLength() const = 0;
-    /// Returns the length of the digest in bytes.
-
-    virtual void reset() = 0;
-    /// Resets the engine so that a new
-    /// digest can be computed.
-
-    virtual const Digest & digest() = 0;
-    /// Finishes the computation of the digest and
-    /// returns the message digest. Resets the engine
-    /// and can thus only be called once for every digest.
-    /// The returned reference is valid until the next
-    /// time digest() is called, or the engine object is destroyed.
-
-    static std::string digestToHex(const Digest & bytes);
-    /// Converts a message digest into a string of hexadecimal numbers.
-
-    static Digest digestFromHex(const std::string & digest);
-    /// Converts a string created by digestToHex back to its Digest presentation
-
-    static bool constantTimeEquals(const Digest & d1, const Digest & d2);
-    /// Compares two Digest values using a constant-time comparison
-    /// algorithm. This can be used to prevent timing attacks
-    /// (as discussed in <https://web.archive.org/web/20090901005747/http://codahale.com/a-lesson-in-timing-attacks/>).
-
-protected:
-    virtual void updateImpl(const void * data, std::size_t length) = 0;
-    /// Updates the digest with the given data. Must be implemented
-    /// by subclasses.
-
-private:
-    DigestEngine(const DigestEngine &);
-    DigestEngine & operator=(const DigestEngine &);
-};
-
-
-//
-// inlines
-//
-
-
-inline void DigestEngine::update(const void * data, std::size_t length)
-{
-    updateImpl(data, length);
-}
-
-
-inline void DigestEngine::update(char data)
-{
-    updateImpl(&data, 1);
-}
-
-
-inline void DigestEngine::update(const std::string & data)
-{
-    updateImpl(data.data(), data.size());
-}
-
-
-} // namespace Poco
-
-
-#endif // Foundation_DigestEngine_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/HMACEngine.h`
-```
-//
-// HMACEngine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  HMACEngine
-//
-// Definition of the HMACEngine class.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_HMACEngine_INCLUDED
-#define Foundation_HMACEngine_INCLUDED
-
-
-#include <cstring>
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-template <class Engine>
-class HMACEngine : public DigestEngine
-/// This class implements the HMAC message
-/// authentication code algorithm, as specified
-/// in RFC 2104. The underlying DigestEngine
-/// (MD5Engine, SHA1Engine, etc.) must be given as
-/// template argument.
-/// Since the HMACEngine is a DigestEngine, it can
-/// be used with the DigestStream class to create
-/// a HMAC for a stream.
-{
-public:
-    enum
-    {
-        BLOCK_SIZE = Engine::BLOCK_SIZE,
-        DIGEST_SIZE = Engine::DIGEST_SIZE
-    };
-
-    HMACEngine(const std::string & passphrase) { init(passphrase.data(), passphrase.length()); }
-
-    HMACEngine(const char * passphrase, std::size_t length)
-    {
-        poco_check_ptr(passphrase);
-
-        init(passphrase, length);
-    }
-
-    ~HMACEngine()
-    {
-        std::memset(_ipad, 0, BLOCK_SIZE);
-        std::memset(_opad, 0, BLOCK_SIZE);
-        delete[] _ipad;
-        delete[] _opad;
-    }
-
-    std::size_t digestLength() const { return DIGEST_SIZE; }
-
-    void reset()
-    {
-        _engine.reset();
-        _engine.update(_ipad, BLOCK_SIZE);
-    }
-
-    const DigestEngine::Digest & digest()
-    {
-        const DigestEngine::Digest & d = _engine.digest();
-        char db[DIGEST_SIZE];
-        char * pdb = db;
-        for (DigestEngine::Digest::const_iterator it = d.begin(); it != d.end(); ++it)
-            *pdb++ = *it;
-        _engine.reset();
-        _engine.update(_opad, BLOCK_SIZE);
-        _engine.update(db, DIGEST_SIZE);
-        const DigestEngine::Digest & result = _engine.digest();
-        reset();
-        return result;
-    }
-
-protected:
-    void init(const char * passphrase, std::size_t length)
-    {
-        _ipad = new char[BLOCK_SIZE];
-        _opad = new char[BLOCK_SIZE];
-        std::memset(_ipad, 0, BLOCK_SIZE);
-        std::memset(_opad, 0, BLOCK_SIZE);
-        if (length > BLOCK_SIZE)
-        {
-            _engine.reset();
-            _engine.update(passphrase, length);
-            const DigestEngine::Digest & d = _engine.digest();
-            char * ipad = _ipad;
-            char * opad = _opad;
-            int n = BLOCK_SIZE;
-            for (DigestEngine::Digest::const_iterator it = d.begin(); it != d.end() && n-- > 0; ++it)
-            {
-                *ipad++ = *it;
-                *opad++ = *it;
-            }
-        }
-        else
-        {
-            std::memcpy(_ipad, passphrase, length);
-            std::memcpy(_opad, passphrase, length);
-        }
-        for (int i = 0; i < BLOCK_SIZE; ++i)
-        {
-            _ipad[i] ^= 0x36;
-            _opad[i] ^= 0x5c;
-        }
-        reset();
-    }
-
-    void updateImpl(const void * data, std::size_t length) { _engine.update(data, length); }
-
-private:
-    HMACEngine();
-    HMACEngine(const HMACEngine &);
-    HMACEngine & operator=(const HMACEngine &);
-
-    Engine _engine;
-    char * _ipad;
-    char * _opad;
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_HMACEngine_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/MD5Engine.h`
-```
-//
-// MD5Engine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  MD5Engine
-//
-// Definition of class MD5Engine.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-//
-// MD5 (RFC 1321) algorithm:
-// Copyright (C) 1991-2, RSA Data Security, Inc. Created 1991. All
-// rights reserved.
-//
-// License to copy and use this software is granted provided that it
-// is identified as the "RSA Data Security, Inc. MD5 Message-Digest
-// Algorithm" in all material mentioning or referencing this software
-// or this function.
-//
-// License is also granted to make and use derivative works provided
-// that such works are identified as "derived from the RSA Data
-// Security, Inc. MD5 Message-Digest Algorithm" in all material
-// mentioning or referencing the derived work.
-//
-// RSA Data Security, Inc. makes no representations concerning either
-// the merchantability of this software or the suitability of this
-// software for any particular purpose. It is provided "as is"
-// without express or implied warranty of any kind.
-//
-// These notices must be retained in any copies of any part of this
-// documentation and/or software.
-//
-
-
-#ifndef Foundation_MD5Engine_INCLUDED
-#define Foundation_MD5Engine_INCLUDED
-
-
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-class Foundation_API MD5Engine : public DigestEngine
-/// This class implements the MD5 message digest algorithm,
-/// described in RFC 1321.
-{
-public:
-    enum
-    {
-        BLOCK_SIZE = 64,
-        DIGEST_SIZE = 16
-    };
-
-    MD5Engine();
-    ~MD5Engine();
-
-    std::size_t digestLength() const;
-    void reset();
-    const DigestEngine::Digest & digest();
-
-protected:
-    void updateImpl(const void * data, std::size_t length);
-
-private:
-    static void transform(UInt32 state[4], const unsigned char block[64]);
-    static void encode(unsigned char * output, const UInt32 * input, std::size_t len);
-    static void decode(UInt32 * output, const unsigned char * input, std::size_t len);
-
-    struct Context
-    {
-        UInt32 state[4]; // state (ABCD)
-        UInt32 count[2]; // number of bits, modulo 2^64 (lsb first)
-        unsigned char buffer[64]; // input buffer
-    };
-
-    Context _context;
-    DigestEngine::Digest _digest;
-
-    MD5Engine(const MD5Engine &);
-    MD5Engine & operator=(const MD5Engine &);
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_MD5Engine_INCLUDED
 
 ```
 
@@ -698,93 +337,6 @@ private:
 
 ```
 
-### Core Architecture Module: `base/poco/Foundation/include/Poco/SHA1Engine.h`
-```
-//
-// SHA1Engine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  SHA1Engine
-//
-// Definition of class SHA1Engine.
-//
-// Secure Hash Standard SHA-1 algorithm
-// (FIPS 180-1, see http://www.itl.nist.gov/fipspubs/fip180-1.htm)
-//
-// Based on the public domain implementation by Peter C. Gutmann
-// on 2 Sep 1992, modified by Carl Ellison to be SHA-1.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_SHA1Engine_INCLUDED
-#define Foundation_SHA1Engine_INCLUDED
-
-
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-class Foundation_API SHA1Engine : public DigestEngine
-/// This class implements the SHA-1 message digest algorithm.
-/// (FIPS 180-1, see http://www.itl.nist.gov/fipspubs/fip180-1.htm)
-{
-public:
-    enum
-    {
-        BLOCK_SIZE = 64,
-        DIGEST_SIZE = 20
-    };
-
-    SHA1Engine();
-    ~SHA1Engine();
-
-    std::size_t digestLength() const;
-    void reset();
-    const DigestEngine::Digest & digest();
-
-protected:
-    void updateImpl(const void * data, std::size_t length);
-
-private:
-    void transform();
-    static void byteReverse(UInt32 * buffer, int byteCount);
-
-    typedef UInt8 BYTE;
-
-    struct Context
-    {
-        UInt32 digest[5]; // Message digest
-        UInt32 countLo; // 64-bit bit count
-        UInt32 countHi;
-        UInt32 data[16]; // SHA data buffer
-        UInt32 slop; // # of bytes saved in data[]
-    };
-
-    Context _context;
-    DigestEngine::Digest _digest;
-
-    SHA1Engine(const SHA1Engine &);
-    SHA1Engine & operator=(const SHA1Engine &);
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_SHA1Engine_INCLUDED
-
-```
-
 ### Core Architecture Module: `base/poco/Foundation/include/Poco/StreamUtil.h`
 ```
 //
@@ -879,424 +431,6 @@ private:
 
 
 #endif // Foundation_StreamUtil_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/src/DigestEngine.cpp`
-```
-//
-// DigestEngine.cpp
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  DigestEngine
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#include "Poco/DigestEngine.h"
-#include "Poco/Exception.h"
-
-
-namespace Poco
-{
-
-DigestEngine::DigestEngine()
-{
-}
-
-
-DigestEngine::~DigestEngine()
-{
-}
-
-
-std::string DigestEngine::digestToHex(const Digest& bytes)
-{
-	static const char digits[] = "0123456789abcdef";
-	std::string result;
-	result.reserve(bytes.size() * 2);
-	for (Digest::const_iterator it = bytes.begin(); it != bytes.end(); ++it)
-	{
-		unsigned char c = *it;
-		result += digits[(c >> 4) & 0xF];
-		result += digits[c & 0xF];
-	}
-	return result;
-}
-
-
-DigestEngine::Digest DigestEngine::digestFromHex(const std::string& digest)
-{
-	if (digest.size() % 2 != 0)
-		throw DataFormatException();
-	Digest result;
-	result.reserve(digest.size() / 2);
-	for (std::size_t i = 0; i < digest.size(); ++i)
-	{
-		int c = 0;
-		// first upper 4 bits
-		if (digest[i] >= '0' && digest[i] <= '9')
-			c = digest[i] - '0';
-		else if (digest[i] >= 'a' && digest[i] <= 'f')
-			c = digest[i] - 'a' + 10;
-		else if (digest[i] >= 'A' && digest[i] <= 'F')
-			c = digest[i] - 'A' + 10;
-		else
-			throw DataFormatException();
-		c <<= 4;
-		++i;
-		if (digest[i] >= '0' && digest[i] <= '9')
-			c += digest[i] - '0';
-		else if (digest[i] >= 'a' && digest[i] <= 'f')
-			c += digest[i] - 'a' + 10;
-		else if (digest[i] >= 'A' && digest[i] <= 'F')
-			c += digest[i] - 'A' + 10;
-		else
-			throw DataFormatException();
-
-		result.push_back(static_cast<unsigned char>(c));
-	}
-	return result;
-}
-
-
-bool DigestEngine::constantTimeEquals(const Digest& d1, const Digest& d2)
-{
-	if (d1.size() != d2.size()) return false;
-
-	int result = 0;
-	Digest::const_iterator it1 = d1.begin();
-	Digest::const_iterator it2 = d2.begin();
-	Digest::const_iterator end1 = d1.end();
-	while (it1 != end1)
-	{
-		result |= *it1++ ^ *it2++;
-	}
-	return result == 0;
-}
-
-
-} // namespace Poco
-
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/src/MD5Engine.cpp`
-```
-//
-// MD5Engine.cpp
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  MD5Engine
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-//
-// MD5 (RFC 1321) algorithm:
-// Copyright (C) 1991-2, RSA Data Security, Inc. Created 1991. All
-// rights reserved.
-// 
-// License to copy and use this software is granted provided that it
-// is identified as the "RSA Data Security, Inc. MD5 Message-Digest
-// Algorithm" in all material mentioning or referencing this software
-// or this function.
-//
-// License is also granted to make and use derivative works provided
-// that such works are identified as "derived from the RSA Data
-// Security, Inc. MD5 Message-Digest Algorithm" in all material
-// mentioning or referencing the derived work.
-//
-// RSA Data Security, Inc. makes no representations concerning either
-// the merchantability of this software or the suitability of this
-// software for any particular purpose. It is provided "as is"
-// without express or implied warranty of any kind.
-//
-// These notices must be retained in any copies of any part of this
-// documentation and/or software.
-//
-
-
-#include "Poco/MD5Engine.h"
-#include <cstring>
-
-
-namespace Poco {
-
-
-MD5Engine::MD5Engine()
-{
-	_digest.reserve(16);
-	reset();
-}
-
-
-MD5Engine::~MD5Engine()
-{
-	reset();
-}
-
-	
-void MD5Engine::updateImpl(const void* input_, std::size_t inputLen)
-{
-	const unsigned char* input = (const unsigned char*) input_;
-	unsigned int i, index, partLen;
-
-	/* Compute number of bytes mod 64 */
-	index = (unsigned int)((_context.count[0] >> 3) & 0x3F);
-
-	/* Update number of bits */
-	if ((_context.count[0] += ((UInt32) inputLen << 3)) < ((UInt32) inputLen << 3))
-		_context.count[1]++;
-	_context.count[1] += ((UInt32) inputLen >> 29);
-
-	partLen = 64 - index;
-
-	/* Transform as many times as possible. */
-	if (inputLen >= partLen) 
-	{
-		std::memcpy(&_context.buffer[index], input, partLen);
-		transform(_context.state, _context.buffer);
-
-		for (i = partLen; i + 63 < inputLen; i += 64)
-			transform(_context.state, &input[i]);
-
-		index = 0;
-	}
-	else i = 0;
-
-	/* Buffer remaining input */
-	std::memcpy(&_context.buffer[index], &input[i],inputLen-i);
-}
-
-
-std::size_t MD5Engine::digestLength() const
-{
-	return DIGEST_SIZE;
-}
-
-
-void MD5Engine::reset()
-{
-	std::memset(&_context, 0, sizeof(_context));
-	_context.count[0] = _context.count[1] = 0;
-	_context.state[0] = 0x67452301;
-	_context.state[1] = 0xefcdab89;
-	_context.state[2] = 0x98badcfe;
-	_context.state[3] = 0x10325476;
-}
-
-
-const DigestEngine::Digest& MD5Engine::digest()
-{
-	static const unsigned char PADDING[64] = 
-	{
-		0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-	};
-	unsigned char bits[8];
-	unsigned int index, padLen;
-
-	/* Save number of bits */
-	encode(bits, _context.count, 8);
-
-	/* Pad out to 56 mod 64. */
-	index = (unsigned int)((_context.count[0] >> 3) & 0x3f);
-	padLen = (index < 56) ? (56 - index) : (120 - index);
-	update(PADDING, padLen);
-
-	/* Append length (before padding) */
-	update(bits, 8);
-
-	/* Store state in digest */
-	unsigned char digest[16];
-	encode(digest, _context.state, 16);
-	_digest.clear();
-	_digest.insert(_digest.begin(), digest, digest + sizeof(digest));
-
-	/* Zeroize sensitive information. */
-	std::memset(&_context, 0, sizeof (_context));
-	reset();
-	return _digest;
-}
-
-
-/* Constants for MD5Transform routine. */
-#define S11 7
-#define S12 12
-#define S13 17
-#define S14 22
-#define S21 5
-#define S22 9
-#define S23 14
-#define S24 20
-#define S31 4
-#define S32 11
-#define S33 16
-#define S34 23
-#define S41 6
-#define S42 10
-#define S43 15
-#define S44 21
-
-
-/* F, G, H and I are basic MD5 functions. */
-#define F(x, y, z) (((x) & (y)) | ((~x) & (z)))
-#define G(x, y, z) (((x) & (z)) | ((y) & (~z)))
-#define H(x, y, z) ((x) ^ (y) ^ (z))
-#define I(x, y, z) ((y) ^ ((x) | (~z)))
-
-
-/* ROTATE_LEFT rotates x left n bits. */
-#define ROTATE_LEFT(x, n) (((x) << (n)) | ((x) >> (32-(n))))
-
-
-/* FF, GG, HH, and II transformations for rounds 1, 2, 3, and 4.
-   Rotation is separate from addition to prevent recomputation. */
-#define FF(a, b, c, d, x, s, ac) { \
- (a) += F ((b), (c), (d)) + (x) + (UInt32)(ac); \
- (a) = ROTATE_LEFT ((a), (s)); \
- (a) += (b); \
-  }
-#define GG(a, b, c, d, x, s, ac) { \
- (a) += G ((b), (c), (d)) + (x) + (UInt32)(ac); \
- (a) = ROTATE_LEFT ((a), (s)); \
- (a) += (b); \
-  }
-#define HH(a, b, c, d, x, s, ac) { \
- (a) += H ((b), (c), (d)) + (x) + (UInt32)(ac); \
- (a) = ROTATE_LEFT ((a), (s)); \
- (a) += (b); \
-  }
-#define II(a, b, c, d, x, s, ac) { \
- (a) += I ((b), (c), (d)) + (x) + (UInt32)(ac); \
- (a) = ROTATE_LEFT ((a), (s)); \
- (a) += (b); \
-  }
-
-
-void MD5Engine::transform (UInt32 state[4], const unsigned char block[64])
-{
-	UInt32 a = state[0], b = state[1], c = state[2], d = state[3], x[16];
-
-	decode(x, block, 64);
-
-	/* Round 1 */
-	FF (a, b, c, d, x[ 0], S11, 0xd76aa478); /* 1 */
-	FF (d, a, b, c, x[ 1], S12, 0xe8c7b756); /* 2 */
-	FF (c, d, a, b, x[ 2], S13, 0x242070db); /* 3 */
-	FF (b, c, d, a, x[ 3], S14, 0xc1bdceee); /* 4 */
-	FF (a, b, c, d, x[ 4], S11, 0xf57c0faf); /* 5 */
-	FF (d, a, b, c, x[ 5], S12, 0x4787c62a); /* 6 */
-	FF (c, d, a, b, x[ 6], S13, 0xa8304613); /* 7 */
-	FF (b, c, d, a, x[ 7], S14, 0xfd469501); /* 8 */
-	FF (a, b, c, d, x[ 8], S11, 0x698098d8); /* 9 */
-	FF (d, a, b, c, x[ 9], S12, 0x8b44f7af); /* 10 */
-	FF (c, d, a, b, x[10], S13, 0xffff5bb1); /* 11 */
-	FF (b, c, d, a, x[11], S14, 0x895cd7be); /* 12 */
-	FF (a, b, c, d, x[12], S11, 0x6b901122); /* 13 */
-	FF (d, a, b, c, x[13], S12, 0xfd987193); /* 14 */
-	FF (c, d, a, b, x[14], S13, 0xa679438e); /* 15 */
-	FF (b, c, d, a, x[15], S14, 0x49b40821); /* 16 */
-
-	/* Round 2 */
-	GG (a, b, c, d, x[ 1], S21, 0xf61e2562); /* 17 */
-	GG (d, a, b, c, x[ 6], S22, 0xc040b340); /* 18 */
-	GG (c, d, a, b, x[11], S23, 0x265e5a51); /* 19 */
-	GG (b, c, d, a, x[ 0], S24, 0xe9b6c7aa); /* 20 */
-	GG (a, b, c, d, x[ 5], S21, 0xd62f105d); /* 21 */
-	GG (d, a, b, c, x[10], S22, 0x2441453); /* 22 */
-	GG (c, d, a, b, x[15], S23, 0xd8a1e681); /* 23 */
-	GG (b, c, d, a, x[ 4], S24, 0xe7d3fbc8); /* 24 */
-	GG (a, b, c, d, x[ 9], S21, 0x21e1cde6); /* 25 */
-	GG (d, a, b, c, x[14], S22, 0xc33707d6); /* 26 */
-	GG (c, d, a, b, x[ 3], S23, 0xf4d50d87); /* 27 */
-	GG (b, c, d, a, x[ 8], S24, 0x455a14ed); /* 28 */
-	GG (a, b, c, d, x[13], S21, 0xa9e3e905); /* 29 */
-	GG (d, a, b, c, x[ 2], S22, 0xfcefa3f8); /* 30 */
-	GG (c, d, a, b, x[ 7], S23, 0x676f02d9); /* 31 */
-	GG (b, c, d, a, x[12], S24, 0x8d2a4c8a); /* 32 */
-
-	/* Round 3 */
-	HH (a, b, c, d, x[ 5], S31, 0xfffa3942); /* 33 */
-	HH (d, a, b, c, x[ 8], S32, 0x8771f681); /* 34 */
-	HH (c, d, a, b, x[11], S33, 0x6d9d6122); /* 35 */
-	HH (b, c, d, a, x[14], S34, 0xfde5380c); /* 36 */
-	HH (a, b, c, d, x[ 1], S31, 0xa4beea44); /* 37 */
-	HH (d, a, b, c, x[ 4], S32, 0x4bdecfa9); /* 38 */
-	HH (c, d, a, b, x[ 7], S33, 0xf6bb4b60); /* 39 */
-	HH (b, c, d, a, x[10], S34, 0xbebfbc70); /* 40 */
-	HH (a, b, c, d, x[13], S31, 0x289b7ec6); /* 41 */
-	HH (d, a, b, c, x[ 0], S32, 0xeaa127fa); /* 42 */
-	HH (c, d, a, b, x[ 3], S33, 0xd4ef3085); /* 43 */
-	HH (b, c, d, a, x[ 6], S34, 0x4881d05); /* 44 */
-	HH (a, b, c, d, x[ 9], S31, 0xd9d4d039); /* 45 */
-	HH (d, a, b, c, x[12], S32, 0xe6db99e5); /* 46 */
-	HH (c, d, a, b, x[15], S33, 0x1fa27cf8); /* 47 */
-	HH (b, c, d, a, x[ 2], S34, 0xc4ac5665); /* 48 */
-
-	/* Round 4 */
-	II (a, b, c, d, x[ 0], S41, 0xf4292244); /* 49 */
-	II (d, a, b, c, x[ 7], S42, 0x432aff97); /* 50 */
-	II (c, d, a, b, x[14], S43, 0xab9423a7); /* 51 */
-	II (b, c, d, a, x[ 5], S44, 0xfc93a039); /* 52 */
-	II (a, b, c, d, x[12], S41, 0x655b59c3); /* 53 */
-	II (d, a, b, c, x[ 3], S42, 0x8f0ccc92); /* 54 */
-	II (c, d, a, b, x[10], S43, 0xffeff47d); /* 55 */
-	II (b, c, d, a, x[ 1], S44, 0x85845dd1); /* 56 */
-	II (a, b, c, d, x[ 8], S41, 0x6fa87e4f); /* 57 */
-	II (d, a, b, c, x[15], S42, 0xfe2ce6e0); /* 58 */
-	II (c, d, a, b, x[ 6], S43, 0xa3014314); /* 59 */
-	II (b, c, d, a, x[13], S44, 0x4e0811a1); /* 60 */
-	II (a, b, c, d, x[ 4], S41, 0xf7537e82); /* 61 */
-	II (d, a, b, c, x[11], S42, 0xbd3af235); /* 62 */
-	II (c, d, a, b, x[ 2], S43, 0x2ad7d2bb); /* 63 */
-	II (b, c, d, a, x[ 9], S44, 0xeb86d391); /* 64 */
-
-	state[0] += a;
-	state[1] += b;
-	state[2] += c;
-	state[3] += d;
-
-	/* Zeroize sensitive information. */
-	std::memset(x, 0, sizeof(x));
-}
-
-
-void MD5Engine::encode(unsigned char* output, const UInt32* input, std::size_t len)
-{
-	unsigned int i, j;
-
-	for (i = 0, j = 0; j < len; i++, j += 4) 
-	{
-		output[j]   = (unsigned char)(input[i] & 0xff);
-		output[j+1] = (unsigned char)((input[i] >> 8) & 0xff);
-		output[j+2] = (unsigned char)((input[i] >> 16) & 0xff);
-		output[j+3] = (unsigned char)((input[i] >> 24) & 0xff);
-	}
-}
-
-
-void MD5Engine::decode(UInt32* output, const unsigned char* input, std::size_t len)
-{
-	unsigned int i, j;
-
-	for (i = 0, j = 0; j < len; i++, j += 4)
-		output[i] = ((UInt32)input[j]) | (((UInt32)input[j+1]) << 8) |
-		            (((UInt32)input[j+2]) << 16) | (((UInt32)input[j+3]) << 24);
-}
-
-
-} // namespace Poco
 
 ```
 
@@ -1523,6 +657,925 @@ NotificationQueue& NotificationQueue::defaultQueue()
 
 ```
 
+### Core Architecture Module: `base/poco/Foundation/src/pcre_string_utils.c`
+```
+/*************************************************
+*      Perl-Compatible Regular Expressions       *
+*************************************************/
+
+/* PCRE is a library of functions to support regular expressions whose syntax
+and semantics are as close as possible to those of the Perl 5 language.
+
+                       Written by Philip Hazel
+           Copyright (c) 1997-2014 University of Cambridge
+
+-----------------------------------------------------------------------------
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+
+    * Neither the name of the University of Cambridge nor the names of its
+      contributors may be used to endorse or promote products derived from
+      this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+-----------------------------------------------------------------------------
+*/
+
+
+/* This module contains internal functions for comparing and finding the length
+of strings for different data item sizes. */
+
+#include "pcre_config.h"
+#include "pcre_internal.h"
+
+#ifndef COMPILE_PCRE8
+
+/*************************************************
+*           Compare string utilities             *
+*************************************************/
+
+/* The following two functions compares two strings. Basically a strcmp
+for non 8 bit characters.
+
+Arguments:
+  str1        first string
+  str2        second string
+
+Returns:      0 if both string are equal (like strcmp), 1 otherwise
+*/
+
+int
+PRIV(strcmp_uc_uc)(const pcre_uchar *str1, const pcre_uchar *str2)
+{
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *str2 != '\0')
+  {
+  c1 = *str1++;
+  c2 = *str2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#ifdef COMPILE_PCRE32
+
+int
+PRIV(strcmp_uc_uc_utf)(const pcre_uchar *str1, const pcre_uchar *str2)
+{
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *str2 != '\0')
+  {
+  c1 = UCHAR21INC(str1);
+  c2 = UCHAR21INC(str2);
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#endif /* COMPILE_PCRE32 */
+
+int
+PRIV(strcmp_uc_c8)(const pcre_uchar *str1, const char *str2)
+{
+const pcre_uint8 *ustr2 = (pcre_uint8 *)str2;
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *ustr2 != '\0')
+  {
+  c1 = *str1++;
+  c2 = (pcre_uchar)*ustr2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#ifdef COMPILE_PCRE32
+
+int
+PRIV(strcmp_uc_c8_utf)(const pcre_uchar *str1, const char *str2)
+{
+const pcre_uint8 *ustr2 = (pcre_uint8 *)str2;
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *ustr2 != '\0')
+  {
+  c1 = UCHAR21INC(str1);
+  c2 = (pcre_uchar)*ustr2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#endif /* COMPILE_PCRE32 */
+
+/* The following two functions compares two, fixed length
+strings. Basically an strncmp for non 8 bit characters.
+
+Arguments:
+  str1        first string
+  str2        second string
+  num         size of the string
+
+Returns:      0 if both string are equal (like strcmp), 1 otherwise
+*/
+
+int
+PRIV(strncmp_uc_uc)(const pcre_uchar *str1, const pcre_uchar *str2, unsigned int num)
+{
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (num-- > 0)
+  {
+  c1 = *str1++;
+  c2 = *str2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+int
+PRIV(strncmp_uc_c8)(const pcre_uchar *str1, const char *str2, unsigned int num)
+{
+const pcre_uint8 *ustr2 = (pcre_uint8 *)str2;
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (num-- > 0)
+  {
+  c1 = *str1++;
+  c2 = (pcre_uchar)*ustr2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+/* The following function returns with the length of
+a zero terminated string. Basically an strlen for non 8 bit characters.
+
+Arguments:
+  str         string
+
+Returns:      length of the string
+*/
+
+unsigned int
+PRIV(strlen_uc)(const pcre_uchar *str)
+{
+unsigned int len = 0;
+while (*str++ != 0)
+  len++;
+return len;
+}
+
+#endif /* !COMPILE_PCRE8 */
+
+/* End of pcre_string_utils.c */
+
+```
+
+### Core Architecture Module: `base/poco/NetSSL_OpenSSL/include/Poco/Net/Utility.h`
+```
+//
+// Utility.h
+//
+// Library: NetSSL_OpenSSL
+// Package: SSLCore
+// Module:  Utility
+//
+// Definition of the Utility class.
+//
+// Copyright (c) 2006-2009, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef NetSSL_Utility_INCLUDED
+#define NetSSL_Utility_INCLUDED
+
+
+#include "Poco/Net/Context.h"
+#include "Poco/Net/NetSSL.h"
+
+
+namespace Poco
+{
+namespace Net
+{
+
+
+    class NetSSL_API Utility
+    /// This class provides various helper functions for working
+    /// with the OpenSSL library.
+    {
+    public:
+        static Context::VerificationMode convertVerificationMode(const std::string & verMode);
+        /// Non-case sensitive conversion of a string to a VerificationMode enum.
+        /// If verMode is illegal an InvalidArgumentException is thrown.
+
+        static std::string convertCertificateError(long errCode);
+        /// Converts an SSL certificate handling error code into an error message.
+
+        static std::string getLastError();
+        /// Returns the last error from the error stack
+
+        static void clearErrorStack();
+        /// Clears the error stack
+    };
+
+
+}
+} // namespace Poco::Net
+
+
+#endif // NetSSL_Utility_INCLUDED
+
+```
+
+### Core Architecture Module: `base/poco/NetSSL_OpenSSL/src/Utility.cpp`
+```
+//
+// Utility.cpp
+//
+// Library: NetSSL_OpenSSL
+// Package: SSLCore
+// Module:  Utility
+//
+// Copyright (c) 2006-2009, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#include "Poco/Net/Utility.h"
+#include "Poco/String.h"
+#include "Poco/Util/OptionException.h"
+#include <openssl/err.h>
+
+
+namespace Poco {
+namespace Net {
+
+
+Context::VerificationMode Utility::convertVerificationMode(const std::string& vMode)
+{
+	std::string mode = Poco::toLower(vMode);
+	Context::VerificationMode verMode = Context::VERIFY_STRICT;
+
+	if (mode == "none")
+		verMode = Context::VERIFY_NONE;
+	else if (mode == "relaxed")
+		verMode = Context::VERIFY_RELAXED;
+	else if (mode == "strict")
+		verMode = Context::VERIFY_STRICT;
+	else if (mode == "once")
+		verMode = Context::VERIFY_ONCE;
+	else
+		throw Poco::InvalidArgumentException("Invalid verification mode. Should be relaxed, strict or once but got", vMode);
+
+	return verMode;
+}
+
+
+std::string Utility::convertCertificateError(long errCode)
+{
+	std::string errMsg(X509_verify_cert_error_string(errCode));
+	return errMsg;
+}
+
+
+std::string Utility::getLastError()
+{
+	unsigned long errCode = ERR_get_error();
+	if (errCode != 0)
+	{
+		char buffer[256];
+		ERR_error_string_n(errCode, buffer, sizeof(buffer));
+		return std::string(buffer);
+	}
+	else return "No error";
+}
+
+
+void Utility::clearErrorStack()
+{
+	ERR_clear_error();
+}
+
+
+} } // namespace Poco::Net
+
+```
+
+### Core Architecture Module: `base/poco/Util/include/Poco/Util/AbstractConfiguration.h`
+```
+//
+// AbstractConfiguration.h
+//
+// Library: Util
+// Package: Configuration
+// Module:  AbstractConfiguration
+//
+// Definition of the AbstractConfiguration class.
+//
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef Util_AbstractConfiguration_INCLUDED
+#define Util_AbstractConfiguration_INCLUDED
+
+
+#include <vector>
+#include "Poco/BasicEvent.h"
+#include "Poco/Mutex.h"
+#include "Poco/RefCountedObject.h"
+#include "Poco/Util/Util.h"
+
+
+namespace Poco
+{
+namespace Util
+{
+
+
+    class Util_API AbstractConfiguration : public Poco::RefCountedObject
+    /// AbstractConfiguration is an abstract base class for different
+    /// kinds of configuration data, such as INI files, property files,
+    /// XML configuration files or the Windows Registry.
+    ///
+    /// Configuration property keys have a hierarchical format, consisting
+    /// of names separated by periods. The exact interpretation of key names
+    /// is up to the actual subclass implementation of AbstractConfiguration.
+    /// Keys are case sensitive.
+    ///
+    /// All public methods are synchronized, so the class is safe for multithreaded use.
+    /// AbstractConfiguration implements reference counting based garbage collection.
+    ///
+    /// Subclasses must override the getRaw(), setRaw() and enumerate() methods.
+    {
+    public:
+        typedef std::vector<std::string> Keys;
+
+        class KeyValue
+        /// A key-value pair, used as event argument.
+        {
+        public:
+            KeyValue(const std::string & key, std::string & value) : _key(key), _value(value) { }
+
+            const std::string & key() const { return _key; }
+
+            const std::string & value() const { return _value; }
+
+            std::string & value() { return _value; }
+
+        private:
+            const std::string & _key;
+            std::string & _value;
+        };
+
+        Poco::BasicEvent<KeyValue> propertyChanging;
+        /// Fired before a property value is changed or
+        /// a new property is created.
+        ///
+        /// Can be used to check or fix a property value,
+        /// or to cancel the change by throwing an exception.
+        ///
+        /// The event delegate can use one of the get...() functions
+        /// to obtain the current property value.
+
+        Poco::BasicEvent<const KeyValue> propertyChanged;
+        /// Fired after a property value has been changed
+        /// or a property has been created.
+
+        Poco::BasicEvent<const std::string> propertyRemoving;
+        /// Fired before a property is removed by a
+        /// call to remove().
+        ///
+        /// Note: This will even be fired if the key
+        /// does not exist and the remove operation will
+        /// fail with an exception.
+
+        Poco::BasicEvent<const std::string> propertyRemoved;
+        /// Fired after a property has been removed by
+        /// a call to remove().
+
+        AbstractConfiguration();
+        /// Creates the AbstractConfiguration.
+
+        bool hasProperty(const std::string & key) const;
+        /// Returns true iff the property with the given key exists.
+
+        bool hasOption(const std::string & key) const;
+        /// Returns true iff the property with the given key exists.
+        ///
+        /// Same as hasProperty().
+
+        bool has(const std::string & key) const;
+        /// Returns true iff the property with the given key exists.
+        ///
+        /// Same as hasProperty().
+
+        std::string getString(const std::string & key) const;
+        /// Returns the string value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        std::string getString(const std::string & key, const std::string & defaultValue) const;
+        /// If a property with the given key exists, returns the property's string value,
+        /// otherwise returns the given default value.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        std::string getRawString(const std::string & key) const;
+        /// Returns the raw string value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// References to other properties are not expanded.
+
+        std::string getRawString(const std::string & key, const std::string & defaultValue) const;
+        /// If a property with the given key exists, returns the property's raw string value,
+        /// otherwise returns the given default value.
+        /// References to other properties are not expanded.
+
+        int getInt(const std::string & key) const;
+        /// Returns the int value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        unsigned int getUInt(const std::string & key) const;
+        /// Returns the unsigned int value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an unsigned int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        int getInt(const std::string & key, int defaultValue) const;
+        /// If a property with the given key exists, returns the property's int value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        unsigned int getUInt(const std::string & key, unsigned int defaultValue) const;
+        /// If a property with the given key exists, returns the property's unsigned int
+        /// value, otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an unsigned int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+
+        Int64 getInt64(const std::string & key) const;
+        /// Returns the Int64 value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an Int64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        UInt64 getUInt64(const std::string & key) const;
+        /// Returns the UInt64 value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an UInt64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        Int64 getInt64(const std::string & key, Int64 defaultValue) const;
+        /// If a property with the given key exists, returns the property's Int64 value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an Int64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        UInt64 getUInt64(const std::string & key, UInt64 defaultValue) const;
+        /// If a property with the given key exists, returns the property's UInt64
+        /// value, otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an UInt64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+
+        double getDouble(const std::string & key) const;
+        /// Returns the double value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a double.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        double getDouble(const std::string & key, double defaultValue) const;
+        /// If a property with the given key exists, returns the property's double value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an double.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        bool getBool(const std::string & key) const;
+        /// Returns the boolean value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a boolean.
+        /// If the value contains references to other properties (${<property>}), these
+        /// are expanded.
+
+        bool getBool(const std::string & key, bool defaultV
+```
+
+### Core Architecture Module: `base/poco/Util/include/Poco/Util/Application.h`
+```
+//
+// Application.h
+//
+// Library: Util
+// Package: Application
+// Module:  Application
+//
+// Definition of the Application class.
+//
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef Util_Application_INCLUDED
+#define Util_Application_INCLUDED
+
+
+#include "Poco/AutoPtr.h"
+#include "Poco/Logger.h"
+#include "Poco/Path.h"
+#include "Poco/Timespan.h"
+#include "Poco/Timestamp.h"
+#include "Poco/Util/LayeredConfiguration.h"
+#include "Poco/Util/OptionSet.h"
+#include "Poco/Util/Subsystem.h"
+#include "Poco/Util/Util.h"
+#include <typeinfo>
+#include <vector>
+
+
+namespace Poco
+{
+namespace Util
+{
+
+
+    class OptionSet;
+
+
+    class Util_API Application : public Subsystem
+    /// The Application class implements the main subsystem
+    /// in a process. The application class is responsible for
+    /// initializing all its subsystems.
+    ///
+    /// Subclasses can and should override the following virtual methods:
+    ///   - initialize() (the one-argument, protected variant)
+    ///   - uninitialize()
+    ///   - reinitialize()
+    ///   - defineOptions()
+    ///   - handleOption()
+    ///   - main()
+    ///
+    /// The application's main logic should be implemented in
+    /// the main() method.
+    ///
+    /// There may be at most one instance of the Application class
+    /// in a process.
+    ///
+    /// The Application class maintains a LayeredConfiguration (available
+    /// via the config() member function) consisting of:
+    ///   - a MapConfiguration (priority -100) storing application-specific
+    ///     properties, as well as properties from bound command line arguments.
+    ///   - a SystemConfiguration (priority 100)
+    ///   - the configurations loaded with loadConfiguration().
+    ///
+    /// The Application class sets a few default properties in
+    /// its configuration. These are:
+    ///   - application.path: the absolute path to application executable
+    ///   - application.name: the file name of the application executable
+    ///   - application.baseName: the file name (excluding extension) of the application executable
+    ///   - application.dir: the path to the directory where the application executable resides
+    ///   - application.configDir: the path to the directory where user specific configuration files of the application should be stored.
+    ///   - application.cacheDir: the path to the directory where user specific non-essential data files of the application should be stored.
+    ///   - application.dataDir: the path to the directory where user specific data files of the application should be stored.
+    ///   - application.tempDir: the path to the directory where user specific temporary files and other file objects of the application should be stored.
+    ///
+    /// If loadConfiguration() has never been called, application.configDir will be equal to application.dir.
+    ///
+    /// The POCO_APP_MAIN macro can be used to implement main(argc, argv).
+    /// If POCO has been built with POCO_WIN32_UTF8, POCO_APP_MAIN supports
+    /// Unicode command line arguments.
+    {
+    public:
+        typedef std::vector<std::string> ArgVec;
+        typedef Poco::AutoPtr<Subsystem> SubsystemPtr;
+        typedef std::vector<SubsystemPtr> SubsystemVec;
+
+        enum ExitCode
+        /// Commonly used exit status codes.
+        /// Based on the definitions in the 4.3BSD <sysexits.h> header file.
+        {
+            EXIT_OK = 0, /// successful termination
+            EXIT_USAGE = 64, /// command line usage error
+            EXIT_DATAERR = 65, /// data format error
+            EXIT_NOINPUT = 66, /// cannot open input
+            EXIT_NOUSER = 67, /// addressee unknown
+            EXIT_NOHOST = 68, /// host name unknown
+            EXIT_UNAVAILABLE = 69, /// service unavailable
+            EXIT_SOFTWARE = 70, /// internal software error
+            EXIT_OSERR = 71, /// system error (e.g., can't fork)
+            EXIT_OSFILE = 72, /// critical OS file missing
+            EXIT_CANTCREAT = 73, /// can't create (user) output file
+            EXIT_IOERR = 74, /// input/output error
+            EXIT_TEMPFAIL = 75, /// temp failure; user is invited to retry
+            EXIT_PROTOCOL = 76, /// remote error in protocol
+            EXIT_NOPERM = 77, /// permission denied
+            EXIT_CONFIG = 78 /// configuration error
+        };
+
+        enum ConfigPriority
+        {
+            PRIO_APPLICATION = -100,
+            PRIO_DEFAULT = 0,
+            PRIO_SYSTEM = 100
+        };
+
+        Application();
+        /// Creates the Application.
+
+        Application(int argc, char * argv[]);
+        /// Creates the Application and calls init(argc, argv).
+
+        void addSubsystem(Subsystem * pSubsystem);
+        /// Adds a new subsystem to the application. The
+        /// application immediately takes ownership of it, so that a
+        /// call in the form
+        ///     Application::instance().addSubsystem(new MySubsystem);
+        /// is okay.
+
+        void init(int argc, char * argv[]);
+        /// Processes the application's command line arguments
+        /// and sets the application's properties (e.g.,
+        /// "application.path", "application.name", etc.).
+        ///
+        /// Note that as of release 1.3.7, init() no longer
+        /// calls initialize(). This is now called from run().
+
+
+        void init(const ArgVec & args);
+        /// Processes the application's command line arguments
+        /// and sets the application's properties (e.g.,
+        /// "application.path", "application.name", etc.).
+        ///
+        /// Note that as of release 1.3.7, init() no longer
+        /// calls initialize(). This is now called from run().
+
+        bool initialized() const;
+        /// Returns true iff the application is in initialized state
+        /// (that means, has been initialized but not yet uninitialized).
+
+        void setUnixOptions(bool flag);
+        /// Specify whether command line option handling is Unix-style
+        /// (flag == true; default) or Windows/OpenVMS-style (flag == false).
+        ///
+        /// This member function should be called from the constructor of
+        /// a subclass to be effective.
+
+        int loadConfiguration(int priority = PRIO_DEFAULT);
+        /// Loads configuration information from a default location.
+        ///
+        /// The configuration(s) will be added to the application's
+        /// LayeredConfiguration with the given priority.
+        ///
+        /// The configuration file(s) must be located in the same directory
+        /// as the executable or a parent directory of it, and must have the
+        /// same base name as the executable, with one of the following extensions:
+        /// .properties, .ini or .xml.
+        ///
+        /// The .properties file, if it exists, is loaded first, followed
+        /// by the .ini file and the .xml file.
+        ///
+        /// If the application is built in debug mode (the _DEBUG preprocessor
+        /// macro is defined) and the base name of the application executable
+        /// ends with a 'd', a config file without the 'd' ending its base name is
+        /// also found.
+        ///
+        /// Example: Given the application "SampleAppd.exe", built in debug mode.
+        /// Then loadConfiguration() will automatically find a configuration file
+        /// named "SampleApp.properties" if it exists and if "SampleAppd.properties"
+        /// cannot be found.
+        ///
+        /// Returns the number of configuration files loaded, which may be zero.
+        ///
+        /// This method must not be called before init(argc, argv)
+        /// has been called.
+
+        void loadConfiguration(const std::string & path, int priority = PRIO_DEFAULT);
+        /// Loads configuration information from the file specified by
+        /// the given path. The file type is determined by the file
+        /// extension. The following extensions are supported:
+        ///   - .properties - properties file (PropertyFileConfiguration)
+        ///   - .ini        - initialization file (IniFileConfiguration)
+        ///   - .xml        - XML file (XMLConfiguration)
+        ///
+        /// Extensions are not case sensitive.
+        ///
+        /// The configuration will be added to the application's
+        /// LayeredConfiguration with the given priority.
+
+        template <class C>
+        C & getSubsystem() const;
+        /// Returns a reference to the subsystem of the class
+        /// given as template argument.
+        ///
+        /// Throws a NotFoundException if such a subsystem has
+        /// not been registered.
+
+        SubsystemVec & subsystems();
+        /// Returns a reference to the subsystem list
+
+        virtual int run();
+        /// Runs the application by performing additional (un)initializations
+        /// and calling the main() method.
+        ///
+        /// First calls initialize(), then calls main(), and
+        /// finally calls uninitialize(). The latter will be called
+        /// even if main() throws an exception. If initialize() throws
+        /// an exception, main() will not be called and the exception
+        /// will be propagated to the caller. If uninitialize() throws
+        /// an exception, the exception will be propagated to the caller.
+
+        std::string commandName() const;
+        /// Returns the command name used to invoke the application.
+
+        std::string commandPath() const;
+        /// Returns the full command path used to invoke the application.
+
+        LayeredConfiguration & config() const;
+        /// Returns the application's configuration.
+
+        Poco::Logger & logger() const;
+        /// Returns the application's logger.
+        ///
+        /// Before the logging subsystem has been initialized, the
+        /// application's logger is "ApplicationStartup", which is
+        /// connected to a ConsoleChannel.
+        ///
+        /// After the logging subsystem has been initialized, which
+   
+```
+
+### Core Architecture Module: `base/poco/Util/include/Poco/Util/ConfigurationView.h`
+```
+//
+// ConfigurationView.h
+//
+// Library: Util
+// Package: Configuration
+// Module:  ConfigurationView
+//
+// Definition of the ConfigurationView class.
+//
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef Util_ConfigurationView_INCLUDED
+#define Util_ConfigurationView_INCLUDED
+
+
+#include "Poco/Util/AbstractConfiguration.h"
+#include "Poco/Util/Util.h"
+
+
+namespace Poco
+{
+namespace Util
+{
+
+
+    class Util_API ConfigurationView : public AbstractConfiguration
+    /// This configuration implements a "view" into a sub-hierarchy
+    /// of another configuration.
+    ///
+    /// For example, given a configuration with the following properties:
+    ///     config.value1
+    ///     config.value2
+    ///     config.sub.value1
+    ///     config.sub.value2
+    /// and a ConfigurationView with the prefix "config", then
+    /// the above properties will be available via the view as
+    ///     value1
+    ///     value2
+    ///     sub.value1
+    ///     sub.value2
+    ///
+    /// A ConfigurationView is most useful in combination with a
+    /// LayeredConfiguration.
+    ///
+    /// If a property is not found in the view, it is searched in
+    /// the original configuration. Given the above example configuration,
+    /// the property named "config.value1" will still be found in the view.
+    ///
+    /// The main reason for this is that placeholder expansion (${property})
+    /// still works as expected given a ConfigurationView.
+    {
+    public:
+        ConfigurationView(const std::string & prefix, AbstractConfiguration * pConfig);
+        /// Creates the ConfigurationView. The ConfigurationView does not take
+        /// ownership of the passed configuration.
+
+    protected:
+        bool getRaw(const std::string & key, std::string & value) const;
+        void setRaw(const std::string & key, const std::string & value);
+        void enumerate(const std::string & key, Keys & range) const;
+        void removeRaw(const std::string & key);
+
+        std::string translateKey(const std::string & key) const;
+
+        ~ConfigurationView();
+
+    private:
+        ConfigurationView(const ConfigurationView &);
+        ConfigurationView & operator=(const ConfigurationView &);
+
+        std::string _prefix;
+        AbstractConfiguration * _pConfig;
+    };
+
+
+}
+} // namespace Poco::Util
+
+
+#endif // Util_ConfigurationView_INCLUDED
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1550,364 +1603,261 @@ NotificationQueue& NotificationQueue::defaultQueue()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `841af02d` (2026-12-02)
-**Commit Message**: Merge pull request #136666 from Algunenano/fix-darwin-loopback-alias-cleanup
+### Incident Patch 1: `2fdd0803` (2026-12-03)
+**Commit Message**: Merge pull request #136997 from groeneai/fix-flaky-parquet-wide-rows-insert-memory
 
-Fix Darwin fast-test timeout cleanup of loopback aliases
+Fix flaky test `test_parquet_wide_rows_insert_memory`
 
-**File**: `ci/defs/job_configs.py` (modified, +1/-1)
+**File**: `tests/integration/test_storage_s3/test.py` (modified, +3/-2)
 ```diff
-@@ -460,7 +460,7 @@ class JobConfigs:
-             # Timeout safety net only: a timed-out command is killed before its
-             # teardown runs, so drop any leaked aliases here (best-effort: a hook
-             # cannot fail the job, and a timed-out job already fails).
--            'for i in $(seq 2 16); do sudo ifconfig lo0 -alias 127.0.0.$i 2>/dev/null || true; done',
-+            "./ci/jobs/scripts/fast_test_darwin.sh --remove-aliases || true",
-             "python3 ./ci/jobs/scripts/job_hooks/clickhouse_test_cleanup_hook.py",
-             "sudo rm -rf ./ci/tmp/run* /System/Volumes/Data/System/Library/Caches/com.apple.coresymbolicationd/data /System/Volumes/Data/private/var/db/diagnostics/*",
-         ],
-```
-
-**File**: `ci/jobs/scripts/fast_test_darwin.sh` (modified, +20/-6)
-```diff
-@@ -37,12 +37,30 @@ print_host_state() {
-     fi
- }
+@@ -1647,9 +1647,10 @@ def _write_wide_parquet(instance, started_cluster, shape):
+ # Limits sit above what the reader needs on a healthy build and below the peaks
+ # these shapes used to reach. Measured on 26.2.19.43 from system.query_log:
+ # reads 1.25 GiB from one row group and 257-337 MiB from many, inserts 1.25 GiB
+-# and 871 MiB.
++# and 871 MiB. On master the inserts vary from run to run, up to 946 MiB and
++# 727 MiB, with how many of the writer's 16 MiB buffers are alive at once.
+ READ_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "512Mi"}
+-INSERT_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "720Mi"}
++INSERT_MEMORY_LIMIT = {"one_row_group": "1152Mi", "many_row_groups": "800Mi"}
  
-+# The only place that defines the alias range: the timeout post-hook calls `--remove-aliases`.
-+LAST_LOOPBACK_ALIAS=21
-+
-+remove_aliases() {
-+    local rc=0
-+    for i in $(seq 2 "$LAST_LOOPBACK_ALIAS"); do
-+        if ifconfig lo0 | grep -qF "127.0.0.$i "; then
-+            sudo ifconfig lo0 -alias 127.0.0.$i || rc=1
-+        fi
-+    done
-+    return $rc
-+}
-+
-+if [ "$1" = --remove-aliases ]; then
-+    remove_aliases
-+    exit
-+fi
-+
- print_host_state start
- 
- # SIP blocks disabling `bluetoothd`, whose restart loop makes `WirelessRadioManagerd` grow to 1-1.5 cores; it ignores SIGTERM.
- sudo killall -9 WirelessRadioManagerd
- 
--for i in $(seq 2 21); do
-+for i in $(seq 2 "$LAST_LOOPBACK_ALIAS"); do
-     ifconfig lo0 | grep -qF "127.0.0.$i " || sudo ifconfig lo0 alias 127.0.0.$i up || exit 1
- done
- 
-@@ -54,11 +72,7 @@ export TZ=Europe/Amsterdam
- python3 ./ci/jobs/fast_test.py "$@"
- rc=$?
- 
--for i in $(seq 2 21); do
--    if ifconfig lo0 | grep -qF "127.0.0.$i "; then
--        sudo ifconfig lo0 -alias 127.0.0.$i || rc=1
--    fi
--done
-+remove_aliases || rc=1
- 
- print_host_state end
- 
+ # Empty in tree: master has one Parquet reader, and
+ # `input_format_parquet_use_native_reader_v3` no longer selects between two.
 ```
 
 ---
 
-### Incident Patch 2: `49823538` (2026-12-02)
-**Commit Message**: Merge pull request #134840 from ClickHouse/bson-sync-after-error-overflow
+### Incident Patch 2: `634ada0e` (2026-12-03)
+**Commit Message**: Merge pull request #132834 from groeneai/fix-stale-normal-projection-after-lightweight-delete
 
-Fix unsigned overflow in BSONEachRowRowInputFormat::syncAfterError
+Fix lightweight-deleted rows returned by normal projection parts written by older versions
 
-**File**: `src/Processors/Formats/Impl/BSONEachRowRowInputFormat.cpp` (modified, +105/-24)
+**File**: `src/Storages/MergeTree/Compaction/PartProperties.cpp` (modified, +2/-1)
 ```diff
-@@ -42,6 +42,7 @@ namespace DB
- 
- namespace ErrorCodes
+@@ -68,8 +68,9 @@ std::set<std::string> getCalculatedProjectionNames(const MergeTreeDataPartPtr &
  {
-+    extern const int CANNOT_READ_ALL_DATA;
-     extern const int INCORRECT_DATA;
-     extern const int ILLEGAL_COLUMN;
-     extern const int TOO_LARGE_STRING_SIZE;
-@@ -92,16 +93,73 @@ inline size_t BSONEachRowRowInputFormat::columnIndex(std::string_view name, size
-     return UNKNOWN_FIELD;
+     std::set<std::string> projection_names;
+ 
++    /// A broken projection that may hold lightweight-deleted rows still counts: its part has `_row_exists`, so a merge rebuilds or drops it.
+     for (auto && [name, projection_part] : part->getProjectionParts())
+-        if (!projection_part->is_broken)
++        if (!projection_part->is_broken || !part->getProjectionPartDeletedRowsReason(*projection_part).empty())
+             projection_names.insert(name);
+ 
+     return projection_names;
+```
+
+**File**: `src/Storages/MergeTree/IMergeTreeDataPart.cpp` (modified, +29/-0)
+```diff
+@@ -159,6 +159,7 @@ namespace ErrorCodes
+     extern const int NOT_IMPLEMENTED;
+     extern const int NO_SUCH_COLUMN_IN_TABLE;
+     extern const int NUMBER_OF_COLUMNS_DOESNT_MATCH;
++    extern const int BROKEN_PROJECTION;
  }
  
-+/// `ReadBuffer::ignore`, `readNullTerminated` and `skipNullTerminated` throw `ATTEMPT_TO_READ_AFTER_EOF` on truncated data,
-+/// which is not a parse error, so a truncated document could not be skipped with `input_format_allow_errors_num`.
-+/// The following helpers throw `CANNOT_READ_ALL_DATA` instead, like `ReadBuffer::readStrict`.
-+
-+static void ignoreBSONBytes(ReadBuffer & in, size_t n)
+ namespace FailPoints
+@@ -2025,7 +2026,15 @@ void IMergeTreeDataPart::loadProjections(
+                         part->loadChecksums(require_columns_checksums);
+                     }
+                     else
++                    {
+                         part->loadColumnsChecksumsIndexes(require_columns_checksums, check_consistency);
++                        if (String reason = getProjectionPartDeletedRowsReason(*part); !reason.empty())
++                        {
++                            LOG_WARNING(storage.log, "Will consider projection broken. Reason: {}", reason);
++                            has_broken_projection = true;
++                            part->setBrokenReason(reason, ErrorCodes::BROKEN_PROJECTION);
++                        }
++                    }
+                 }
+                 catch (...)
+                 {
+@@ -4211,6 +4220,26 @@ bool IMergeTreeDataPart::hasBrokenProjection(const String & projection_name) con
+     return it->second->is_broken;
+ }
+ 
++String IMergeTreeDataPart::getProjectionPartDeletedRowsReason(const IMergeTreeDataPart & projection_part) const
 +{
-+    size_t ignored = in.tryIgnore(n);
-+    if (ignored != n)
-+        throw Exception(ErrorCodes::CANNOT_READ_ALL_DATA, "Cannot skip {} bytes in BSON data, only {} bytes are left", n, ignored);
++    /// A normal projection part without `WHERE` has one row per visible row of its parent, so one not smaller than a parent
++    /// with `_row_exists` holds deleted rows, unless the mask has no zero.
++    if (projection_part.rows_count < rows_count || !hasLightweightDelete())
++        return {};
++
++    const auto metadata_snapshot = storage.getInMemoryMetadataPtr(storage.getContext(), false);
++    const auto & projections = metadata_snapshot->getProjections();
++    if (!projections.has(projection_part.name))
++        return {};
++    const auto & projection = projections.get(projection_part.name);
++    if (projection.type != ProjectionDescription::Type::Normal || projection.where_clause_ast)
++        return {};
++
++    return fmt::format(
++        "Projection {} of part {} may contain lightweight-deleted rows written by an older version: it has as many rows as the part ({})",
++        projection_part.name, name, projection_part.rows_count);
 +}
 +
-+/// Read a null-terminated string into `out`, or skip it if `out` is null.
-+/// At most `max_size` bytes, including the terminator, are consumed: a string that does not end within them
-+/// would run past the end of the enclosing document, which is an error.
-+static void readBSONNullTerminated(ReadBuffer & in, String * out, size_t max_size = std::numeric_limits<size_t>::max())
-+{
-+    while (true)
-+    {
-+        if (max_size == 0)
-+            throw Exception(ErrorCodes::INCORRECT_DATA, "Cannot read a null-terminated string in BSON data: it runs past the end of the document");
-+
-+        if (in.eof())
-+            throw Exception(ErrorCodes::CANNOT_READ_ALL_DATA, "Cannot read a null-terminated string in BSON data: unexpected end of data");
-+
-+        char * end = in.buffer().end();
-+        if (static_cast<size_t>(end - in.position()) > max_size)
-+            end = in.position() + max_size;
-+
-+        char * next_pos = find_first_symbols<0>(in.position(), end);
-+        if (out)
-+            out->append(in.position(), next_pos);
-+
-+        if (next_pos != end)
-+        {
-+            in.position() = next_pos + 1;
-+            return;
-+        }
-+
-+        max_size -= next_pos - in.position();
-+        in.position() = next_pos;
-+    }
-+}
-+
-+/// The number of bytes left before the terminating byte of a document that starts at `document_start`
-+/// and has size `document_size`, or zero if the read position is already past it.
-+static size_t remainingInBSONDocument(const ReadBuffer & in, size_t document_start, size_t document_size)
-+{
-+    size_t document_end = document_start + document_size - sizeof(BSON_DOCUMENT_END);
-+    size_t position = in.count();
-+    return position < document_end ? document_end - position : 0;
-+}
-+
- /// Read the field name. Resulting std::string_view is valid only before next read from buf.
--static std::string_view readBSONKeyName(ReadBuffer & in, String & key_holder)
-+/// The name, including its terminator, must fit into `max_size` bytes, see `readBSONNullTerminated`.
-+static std::string_view readBSONKeyName(ReadBuffer & in, String & key_holder, size_t max_size)
+ bool IMergeTreeDataPart::hasUnloadedProjection(const String & projection_name) const
  {
-     // This is just an optimization: try to avoid copying the name into key_holder
+     return !hasProjection(projection_name) && checksums.has(projection_name + ".proj");
+```
+
+**File**: `src/Storages/MergeTree/IMergeTreeDataPart.h` (modified, +3/-0)
+```diff
+@@ -658,6 +658,9 @@ class IMergeTreeDataPart : public std::enable_shared_from_this<IMergeTreeDataPar
  
-     if (!in.eof())
-     {
--        char * next_pos = find_first_symbols<0>(in.position(), in.buffer().end());
-+        char * end = in.buffer().end();
-+        if (static_cast<size_t>(end - in.position()) > max_size)
-+            end = in.position() + max_size;
+     bool hasBrokenProjection(const String & projection_name) const;
  
--        if (next_pos != in.buffer().end())
-+        char * next_pos = find_first_symbols<0>(in.position(), end);
++    /// Returns why the projection part `projection_part` of this part may hold lightweight-deleted rows, or an empty string.
++    String getProjectionPartDeletedRowsReason(const IMergeTreeDataPart & projection_part) const;
 +
-+        if (next_pos != end)
+     /// Listed in checksums but not loaded by loadProjections, e.g. because the part was loaded with table metadata that did not have it yet.
+     bool hasUnloadedProjection(const String & projection_name) const;
+ 
+```
+
+**File**: `src/Storages/MergeTree/checkDataPart.cpp` (modified, +3/-0)
+```diff
+@@ -504,6 +504,9 @@ static IMergeTreeDataPart::Checksums checkDataPart(
+                 projection_columns, projection->getType(),
+                 projection->getFileNamesWithoutChecksums(),
+                 read_settings, require_checksums, is_cancelled, noop, /* throw_on_broken_projection */false);
++
++            if (String reason = data_part->getProjectionPartDeletedRowsReason(*projection); !reason.empty())
++                throw Exception(ErrorCodes::BROKEN_PROJECTION, "{}", reason);
+         }
+         catch (...)
          {
-             std::string_view res(in.position(), next_pos - in.position());
-             in.position() = next_pos + 1;
-@@ -110,7 +168,7 @@ static std::string_view readBSONKeyName(ReadBuffer & in, String & key_holder)
-     }
- 
-     key_holder.clear();
--    readNullTerminated(key_holder, in);
-+    readBSONNullTerminated(in, &key_holder, max_size);
-     return key_holder;
- }
- 
-@@ -376,6 +434,15 @@ static void readAndInsertUUID(ReadBuffer & in, IColumn & column, BSONType bson_t
-     assert_cast<ColumnUUID &>(column).insertValue(value);
- }
- 
-+size_t BSONEachRowRowInputFormat::nestedNameMaxSize(size_t document_start, size_t document_size) const
-+{
-+    /// A name in a nested document must end both within that document and within the top-level one,
-+    /// whose size is the only one `syncAfterError` relies on.
-+    return std::min(
-+        remainingInBSONDocument(*in, document_start, document_size),
-+        remainingInBSONDocument(*in, current_document_start, current_document_size));
-+}
-+
- void BSONEachRowRowInputFormat::readArray(IColumn & column, const DataTypePtr & data_type, BSONType bson_type)
- {
-     /// Nested Array/Tuple/Map recurse through readField; the depth is bounded by the declared column
-@@ -402,7 +469,7 @@ void BSONEachRowRowInputFormat::readArray(IColumn & column, const DataTypePtr &
-         while (in->count() - document_start + sizeof(BSON_DOCUMENT_END) != document_size)
-
 ```
 
-**File**: `src/Processors/Formats/Impl/BSONEachRowRowInputFormat.h` (modified, +4/-0)
+**File**: `tests/integration/test_backward_compatibility/test_lightweight_delete_normal_projection_upgrade.py` (added, +81/-0)
 ```diff
-@@ -76,6 +76,10 @@ class BSONEachRowRowInputFormat final : public IRowInputFormat
-     void readArray(IColumn & column, const DataTypePtr & data_type, BSONType bson_type);
-     void readMap(IColumn & column, const DataTypePtr & data_type, BSONType bson_type);
- 
-+    /// The maximum size of a field name, including its terminator, in a nested document
-+    /// that starts at `document_start` and has size `document_size`.
-+    size_t nestedNameMaxSize(size_t document_start, size_t document_size) const;
+@@ -0,0 +1,81 @@
++import pytest
 +
-     const FormatSettings format_settings;
- 
-     /// Buffer for the read from the stream field name. Used when you have to copy it.
-```
-
-**File**: `tests/queries/0_stateless/05894_bson_sync_after_truncated_document.reference` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+1
-+1
-+1
-+1
-+2
-+(2)
-+ok
-```
-
-**File**: `tests/queries/0_stateless/05894_bson_sync_after_truncated_document.sql` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+-- A truncated document makes the reader fail before the size of the document is read. `syncAfterError` then has nothing
-+-- of the document to skip, and must not compute a negative remainder (UBSan: unsigned integer overflow).
++from helpers.cluster import ClickHouseCluster
 +
-+SET input_format_parallel_parsing = 0;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('01')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0100')) SETTINGS input_format_allow_errors_num = 1;
++cluster = ClickHouseCluster(__file__)
 +
-+-- The size field is truncated, and its partial value is larger than the number of bytes read.
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('05')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0500')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('050000')) SETTINGS input_format_allow_errors_num = 1;
++# 26.2 rebuilds a normal projection after a lightweight DELETE without dropping the deleted rows.
++node = cluster.add_instance(
++    "node",
++    image="clickhouse/clickhouse-server",
++    tag="26.2",
++    with_installed_binary=True,
++    stay_alive=True,
++)
 +
-+-- The same after a valid document `{x: 1}`.
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C000000107800010000000005')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C000000107800010000000001')) SETTINGS input_format_allow_errors_num = 1;
 +
-+-- The size is read, but the body of the document is truncated.
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C00000010780001')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C0000001078000100000000' || '0C00000010780002')) SETTINGS input_format_allow_errors_num = 1;
++@pytest.fixture(scope="module")
++def started_cluster():
++    try:
++        cluster.start()
++        yield cluster
++    finally:
++        cluster.shutdown()
 +
-+-- The body of the document is truncated inside a field name, or inside a field that is skipped.
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C00000010')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C0000001078')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C000000107900' || '01')) SETTINGS input_format_allow_errors_num = 1, input_format_skip_unknown_fields = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C0000000B7900' || '61')) SETTINGS input_format_allow_errors_num = 1, input_format_skip_unknown_fields = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C00000005790005000000' || '00')) SETTINGS input_format_allow_errors_num = 1, input_format_skip_unknown_fields = 1;
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('140000001078000100000010780002')) SETTINGS input_format_allow_errors_num = 1, input_format_skip_duplicated_fields = 1;
-+-- A nested field name is truncated.
-+SELECT * FROM format(BSONEachRow, 'x Tuple(a UInt8)', unhex('140000000378000C0000001061')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x Map(String, UInt8)', unhex('140000000378000C0000001061')) SETTINGS input_format_allow_errors_num = 1;
-+SELECT * FROM format(BSONEachRow, 'x Array(UInt8)', unhex('140000000478000C0000001030')) SETTINGS input_format_allow_errors_num = 1;
-+-- The same after a valid document `{x: 1}`.
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C0000001078000100000000' || '0C0000001078')) SETTINGS input_format_allow_errors_num = 1;
 +
-+-- A field name runs past the end of the document into the next one: the reader must stop at the end of the document.
-+SELECT * FROM format(BSONEachRow, 'x UInt8', unhex('0C00000010781111111111110C0000001078000200000000')) SETTINGS input_format_allow_errors_num = 1;
-+-- The same for a nested field name that runs past the end of the nested document.
-+SELECT * FROM format(BSONEachRow, 'x Tuple(a UInt8)', unhex('0F00000003780007000000106100' || '00' || '140000000378000C000000106100020000000000')) SETTINGS input_format_allow_errors_num = 1;
++def projection_rows_per_partition():
++    return node.query(
++        "SELECT partition_id, sum(rows) FROM system.projection_parts "
++        "WHERE table = 't' AND active GROUP BY partition_id ORDER BY partition_id"
++    )
 +
-+SELECT 'ok';
++
++def projection_parts():
++    return node.query(
++        "SELECT partition_id, rows, is_broken, exception_code, exception LIKE '%may contain lightweight-deleted rows%' "
++        "FROM system.projection_parts WHERE table = 't' AND active ORDER BY partition_id, rows"
++    )
++
++
++def test_normal_projection_with_deleted_rows_after_upgrade(started_cluster):
++    node.query(
++        "CREATE TABLE t (k UInt64, g UInt8, v UInt64, PROJECTION p (SELECT * ORDER BY v)) "
++        "ENGINE = MergeTree PARTITION BY intDiv(k, 10000) ORDER BY k "
++        "SETTINGS lightweight_mutation_projection_mode = 'rebuild', index_granularity = 128"
++    )
++    node.query(
++        "INSERT INTO t SELECT number, number % 4, number % 10000 FROM numbers(20000)"
++    )
++    node.query("DELETE FROM t WHERE g <= 1")
++    assert projection_rows_per_partition() == "0\t10000\n1\t10000\n"
++    assert node.query("SELECT count() FROM t") == "10000\n"
++
++    node.restart_with_latest_version()
++
++    node.query("SYSTEM STOP MERGES t")
++    node.query("INSERT INTO t SELECT number, 2, number FROM numbers(1000)")
++    assert (
++        projection_parts()
++        == "0\t1000\t0\t0\t0\n0\t10000\t1\t713\t1\n1\t10000\t1\t713\t1\n"
++    )
++
++    query = "SELECT count() FROM t WHERE v < 1000"
++    assert node.query(query, settings={"optimize_use_projections": 0}) == "2000\n"
++    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
++    assert (
++        node.query("CHECK TABLE t SETTINGS check_query_single_value_result = 1")
++        == "0\n"
++    )
++
++    node.query("SYSTEM START MERGES t")
++    node.query("OPTIMIZE TABLE t PARTITION 0 FINAL SETTINGS optimize_throw_if_noop = 1")
++    assert projection_parts() == "0\t6000\t0\t0\t0\n1\t10000\t1\t713\t1\n"
++    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
++
++    node.query("ALTER TABLE t MATERIALIZE PROJECTION p SETTINGS mutations_sync = 2")
++    assert projection_parts() == "0\t6000\t0\t0\t0\n1\t5000\t0\t0\t0\n"
++    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
++    assert (
++        node.query("CHECK TABLE t SETTINGS check_query_single_value_result = 1")
++        == "1\n"
++    )
 ```
 
 ---
 
-### Incident Patch 3: `30f09a97` (2026-12-02)
-**Commit Message**: Merge pull request #136658 from groeneai/fix-table-function-proxy-rename-lock-order
+### Incident Patch 3: `d8d81502` (2026-12-03)
+**Commit Message**: Merge pull request #136400 from groeneai/split-debug-symbols-without-dwarf
 
-Fix a deadlock between RENAME and the first read of a table created AS a table function
+Strip debug symbols at link time in PR `amd_release` builds without ThinLTO
 
-**File**: `src/Storages/StorageTableFunction.h` (modified, +12/-6)
+**File**: `CMakeLists.txt` (modified, +2/-1)
 ```diff
-@@ -50,8 +50,11 @@ class StorageTableFunctionProxy final : public StorageProxy
+@@ -204,7 +204,8 @@ if (OS_LINUX)
  
-         auto nested_storage = get_nested();
-         nested_storage->startup();
--        nested_storage->renameInMemory(getStorageID());
--        nested = nested_storage;
-+        {
-+            std::lock_guard resolved_lock{resolved_nested_mutex};
-+            nested_storage->renameInMemory(getStorageID());
-+            nested = nested_storage;
-+        }
-         get_nested = {};
-         return nested;
-     }
-@@ -300,13 +303,14 @@ class StorageTableFunctionProxy final : public StorageProxy
-         return storage->beginWrite(query, metadata_snapshot, context, async_insert);
-     }
- 
-+    /// `RENAME` calls this with the database mutex held, so it must not take `nested_mutex`,
-+    /// which `getNestedImpl` holds while the table function looks up tables.
-     void renameInMemory(const StorageID & new_table_id) override
-     {
--        std::lock_guard lock{nested_mutex};
-+        std::lock_guard lock{resolved_nested_mutex};
-+        IStorage::renameInMemory(new_table_id); // NOLINT(bugprone-parent-virtual-call)
-         if (nested)
--            StorageProxy::renameInMemory(new_table_id);
--        else
--            IStorage::renameInMemory(new_table_id); /// NOLINT
-+            nested->renameInMemory(new_table_id);
-     }
- 
-     bool isView() const override { return false; }
-@@ -327,6 +331,8 @@ class StorageTableFunctionProxy final : public StorageProxy
-     }
- 
-     mutable std::recursive_mutex nested_mutex;
-+    /// `nested` is written holding both mutexes and read holding either.
-+    mutable std::mutex resolved_nested_mutex;
-     mutable GetNestedStorageFunc get_nested;
-     mutable StoragePtr nested;
-     const bool add_conversion;
+     # In Release builds, strip residual debug sections that may come from contrib
+     # libraries or Rust crates compiled with debug info by their own build systems.
+-    if (CMAKE_BUILD_TYPE_UC STREQUAL "RELEASE" AND NOT SPLIT_DEBUG_SYMBOLS)
++    option (STRIP_DEBUG_SYMBOLS_AT_LINK "Strip debug symbols at link time, without changing the compile commands" OFF)
++    if ((CMAKE_BUILD_TYPE_UC STREQUAL "RELEASE" AND NOT SPLIT_DEBUG_SYMBOLS) OR STRIP_DEBUG_SYMBOLS_AT_LINK)
+         set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--strip-debug")
+     endif ()
+ endif ()
 ```
 
-**File**: `tests/queries/0_stateless/05998_table_function_proxy_rename_lock_order.reference` (added, +3/-0)
+**File**: `ci/jobs/build_clickhouse.py` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+1
-+1
-+1
-```
-
-**File**: `tests/queries/0_stateless/05998_table_function_proxy_rename_lock_order.sh` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+#!/usr/bin/env bash
-+
-+# Renaming a table created `AS view(...)` after its first read must not take the lock that the first
-+# read holds while the view's query resolves a table in the same database.
-+# The view's body is stored as written, so the source table has to be qualified.
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+${CLICKHOUSE_CLIENT} --query "
-+CREATE TABLE src (x UInt8) ENGINE = Memory;
-+INSERT INTO src VALUES (1);
-+CREATE TABLE t AS view(SELECT x FROM ${CLICKHOUSE_DATABASE}.src);
-+SELECT * FROM t;
-+CREATE OR REPLACE TABLE t AS view(SELECT x FROM ${CLICKHOUSE_DATABASE}.src);
-+SELECT * FROM t;
-+RENAME TABLE t TO t2;
-+SELECT * FROM t2;
-+DROP TABLE t2;
-+DROP TABLE src;
-+"
+@@ -498,6 +498,9 @@ def main():
+         print("NOTE: no AMD performance comparison in this PR - build without ThinLTO, PGO and BOLT")
+         assert "-DENABLE_THINLTO=1" in cmake_cmd
+         cmake_cmd = cmake_cmd.replace("-DENABLE_THINLTO=1", "-DENABLE_THINLTO=0")
++        # Only official builds need debug info. `-DDISABLE_ALL_DEBUG_SYMBOLS=1` would change the
++        # compile commands and miss the compiler cache of `amd_binary`, so strip it at link time.
++        cmake_cmd += " -DSTRIP_DEBUG_SYMBOLS_AT_LINK=1"
+ 
+     cmake_cmd += flavor_cmake_options(
+         cmake_cmd,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #136753** (2026-12-03): Backport #136017 to 26.11: Run a nested pipeline executor on the CPU lease of its thread (@robot-ch-test-poll)
-- **PR #136739** (2026-12-02): Backport #117010 to 26.10: Fix dangling remote host filter references in S3 client configurations (@robot-ch-test-poll2)
-- **PR #136734** (2026-12-02): Backport #135459 to 26.9: Check serialization kind stacks of data parts (@robot-ch-test-poll2)
-- **PR #136733** (2026-12-03): Backport #135459 to 26.8: Check serialization kind stacks of data parts (@robot-ch-test-poll2)
-- **PR #136731** (2026-12-02): Backport #135898 to 26.11: Quote a definer named `CURRENT_USER` when formatting `SQL SECURITY` (@robot-ch-test-poll2)
-- **PR #136710** (2026-12-02): Backport #134857 to 26.11: Read the children of ORC lists and maps in chunks that grow with the data (@robot-ch-test-poll2)
+- **PR #137134** (2026-12-03): Backport #136515 to 26.8: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll)
+- **PR #137128** (2026-12-03): Reduce the code size of `NumericIndexedVector`: compile the bit-sliced operations once per index type (@alexey-milovidov)
+- **PR #137113** (2026-12-03): Backport #136515 to 26.11: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
+- **PR #137112** (2026-12-03): Cherry pick #136515 to 26.10: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
+- **PR #137110** (2026-12-03): Cherry pick #136515 to 26.9: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
+- **PR #137109** (2026-12-03): Cherry pick #136515 to 26.8: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
 
 ---
 
@@ -1927,31 +1877,34 @@ Fix a deadlock between RENAME and the first read of a table created AS a table f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in job_configs.py
+## X. Empirical Invariant Guard in test.py
 
 **RULE**:
-When implementing operations in `ci/defs/job_configs.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration/test_storage_s3/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `841af02d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fdd0803`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/defs/job_configs.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/test_storage_s3/test.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            "./ci/jobs/scripts/fast_test_darwin.sh --remove-aliases || true",
+# and 871 MiB. On master the inserts vary from run to run, up to 946 MiB and
+# 727 MiB, with how many of the writer's 16 MiB buffers are alive at once.
+INSERT_MEMORY_LIMIT = {"one_row_group": "1152Mi", "many_row_groups": "800Mi"}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            'for i in $(seq 2 16); do sudo ifconfig lo0 -alias 127.0.0.$i 2>/dev/null || true; done',
+# and 871 MiB.
+INSERT_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "720Mi"}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `841af02d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fdd0803` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

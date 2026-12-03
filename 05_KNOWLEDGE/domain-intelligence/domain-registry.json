@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T21:43:00.905Z",
-  "total_records": 3265,
+  "last_updated": "2026-12-03T21:54:12.361Z",
+  "total_records": 3267,
   "domains": {
     "A": {
       "total": 31,
@@ -3047,7 +3047,7 @@
       ]
     },
     "K": {
-      "total": 233,
+      "total": 235,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3281,7 +3281,9 @@
         "DOM-K-6331D64D",
         "DOM-K-A297E217",
         "DOM-K-879496B6",
-        "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-learnings-core-invariants"
       ]
     },
     "L": {
@@ -9266,8 +9268,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "5b553cd6f9daf969f1a1be86a90f8fd398d53a1a79527c584aa41823d04f847a",
-      "created_at": "2026-12-03T00:54:49.061Z"
+      "content_hash": "5229d3240aa360bf3b0024a926831d08ff18efec2cc958e4e82e28544316b509",
+      "created_at": "2026-12-03T21:54:04.898Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -19507,8 +19509,8 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-learnings-technical-construction-intelligence-clickhouse-c.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "66cdb54d82f52c236dfde86e77668ca5b938bff45491de56daa72f07a0a62cdd",
-      "created_at": "2026-12-03T00:54:56.875Z"
+      "content_hash": "d21981c4dbb1973adf10574176d4231ace3059ad1fe7f80fb7fdfb2c0bb82b61",
+      "created_at": "2026-12-03T21:54:12.361Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-",
@@ -45361,8 +45363,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-OCR-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-research-knowledge-intelligence-openbmb-minicpm-ocr-1.md",
       "repository": "openbmb/MiniCPM-OCR-1.0",
-      "content_hash": "df4f34f3f7f2d8cdcf0b5c794c8cac856436f453b783be8970c22992bd1fa0b0",
-      "created_at": "2026-11-29T01:04:52.935Z"
+      "content_hash": "168687ed9c6f9759a0590210c23f0c2fa2f199bad1ce24427d2dea5ad940fcba",
+      "created_at": "2026-12-03T21:53:46.364Z"
     },
     "DOM-D-776ABDA3": {
       "record_id": "DOM-D-776ABDA3",
@@ -45412,8 +45414,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-ocr-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-learnings-research-knowledge-intelligence-hf-openbmb-.md",
       "repository": "hf-openbmb-minicpm-ocr-1.0-learnings",
-      "content_hash": "9a24b94346cc99d6085ba4918aae4a76dc99ad27f8826673621150c78eca2c13",
-      "created_at": "2026-11-29T01:05:04.607Z"
+      "content_hash": "9a74b56110f60b1cc211d12a86c889c1b2597b86a168a7ca4cc3557680b75e32",
+      "created_at": "2026-12-03T21:54:11.015Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants",
@@ -56227,6 +56229,24 @@
       "repository": "RediSearch/RediSearch",
       "content_hash": "5a10f0db4ee92c3c7b960b00fd8b3a6efc1761e7823517029b0955da990e6a5f",
       "created_at": "2026-12-03T21:22:38.641Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: 1jehuang/jcode Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-1jehuang-jcode-quality-verification-intelligence-1jehuang-jcode-core-invariants.md",
+      "repository": "1jehuang/jcode",
+      "content_hash": "c1faf5b80e8c9e9a66bcdf81e6ef136604010aefb77bbae6ae9319c687023cd9",
+      "created_at": "2026-12-03T21:53:49.271Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: 1jehuang-jcode-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-1jehuang-jcode-learnings-quality-verification-intelligence-1jehuang-jcode-learni.md",
+      "repository": "1jehuang-jcode-learnings",
+      "content_hash": "61da51ea59421453616f5f46e12cd5d52349f07ec9f9ccec431e3c3742a647b0",
+      "created_at": "2026-12-03T21:54:09.707Z"
     }
   }
 }
