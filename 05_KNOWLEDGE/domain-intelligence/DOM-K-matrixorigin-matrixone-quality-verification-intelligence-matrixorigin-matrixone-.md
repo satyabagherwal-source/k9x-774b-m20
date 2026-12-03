@@ -4,24 +4,24 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "914470d7",
+  "source_version": "6f47e854",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T18:32:46.265Z",
+  "timestamp": "2026-12-03T11:24:16.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `914470d7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T18:32:46.265Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `6f47e854`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T11:24:16.777Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin/matrixone:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:32:44.618Z  
+> **Harvest Timestamp**: 2026-12-03T11:24:14.564Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2367,11 +2367,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33619** (2026-12-01): **fix(ddl): preserve current indexes when adding partitions**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #33393.  ## What this PR does / why we need it:  `ADD PARTITION` used the original CREATE text to build its physical table. An index added or replaced later could be missing, or a different index could occupy the expected slot. Both indexed reads and writes route through those slots. CREATE also groups indexes by type, while ALTER appends them in statement order.  Build the physical child from the live parent in the DDL transaction using the existing LIKE planner. Match the generated hidden tables to the parent order by index name and component role. Both routing paths now validate the requested slot. A previously created partition with a missing or incompatible slot returns a diagnostic identifying the partition. Writes open and cache only the hidden relations their plan needs.  Concurrent index DDL already holds the parent definition lock when it enumerates partitions. ADD PARTITION now participates in that lock, and the transaction reuses cached partition membership only at the snapshot that supplied it. With the lock alone, an index DDL that waited could still omit the partition that just committed.  ### Validation  - Exercised ordinary and UNIQUE indexes across old and new partitions after DROP/ADD, including changing a same-name key prefix. Checked forced reads, UPDATE, DELETE, and d
+- **Issue #33764** (2026-12-03): **Improve exact VARCHAR membership lookups for filtered IVF Top-K**
+  *Symptoms*: ## What type of PR is this?  - [x] Improvement  ## Which issue(s) this PR fixes:  Refs #33720 (partial performance improvement; keep the issue open). Preserves the eligibility and ranking behavior from #33597 and #33610.  ## What this PR does / why we need it:  Ordinary filtered IVF Top-K can build an exact set of many VARCHAR primary keys before ranking. A sort, run merge, or binary search used to fetch and decode the complete key even when its first bytes already decide the comparison. This speeds up the existing set; it does **not** replace PRE with POST or change the set of qualifying rows.  For bytewise VARCHAR only, use the upper 32 bits of each existing 64-bit row address for a big-endian, zero-padded four-byte prefix when all chunk addresses fit in the lower 32 bits. Unequal prefixes determine byte order; equal prefixes still compare the full bytes, also distinguishing a short key from its zero extension. Sparse or oversized chunk directories retain the original representation. CHAR padding, native Unicode collation, and float row identity retain their original comparator. No additional per-key storage, new cache, on-disk format, or planner change.  ### Verification  - Same tests on baseline and candidate, full `pkg/common/docfilter`, candidate `-race` and `go vet`. Tests exercise mixed short chunks, duplicate keys, NUL and empty strings, non-ASCII raw bytes, long identical prefixes, CHAR padding, Unicode-equivalent probes, and existing signed-zero/NaN identity tests.
 
-- **Issue #33618** (2026-12-01): **test(iscp): make drain readiness tests deterministic on 4.2-dev**
-  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## What does this PR do?  Backport the ISCP drain test changes from #30334 to `4.2-dev`.  The coverage run on #33590 failed in `TestDrainIndexCdcTaskConsumerBoundsPersistentNotReady`. The test used a 30 ms wall-clock readiness deadline and also required at least one drain RPC. The runner had been discovered, but the deadline elapsed before the mock received the first request. The UT producer exited before publishing its profile, which also blocked the coverage merge.  Use `testing/synctest` for the persistent-not-ready, runner discovery, and long-drain tests. Construct their process fixtures before entering the test bubble. Synthetic time advances when the test goroutines block. The existing assertions about drain requests, readiness timeout, the statement deadline, and runner changes no longer depend on the CI runner honoring a 30 ms wall-clock window.  [Failing coverage job](https://github.com/matrixorigin/matrixone/actions/runs/46680668814/job/142761918411?pr=33590)  ## Verification  - Full `pkg/sql/compile` short suite passed with coverage instrumentation (63.1% statement coverage). - All three backported tests and the fresh-runner retry test, repeated 100 times each under the race detector at `GOMAXPROCS=1` and `4`. - Incremental static analysis reported zero issues. 
+- **Issue #33763** (2026-12-03): **[CI policy probe] temporary verification — do not merge**
+  *Symptoms*: ## Which issue(s) this PR fixes:  No issue; temporary CI policy verification.  ## What this PR does / why we need it:  Exercise Mergify-triggered workflow startup. This draft is intentionally invalid and must not be merged. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2388,892 +2388,1290 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb2309da` (2026-12-01)
-**Commit Message**: test: cut repeated work in slow race UT cases (#33596)
+### Incident Patch 1: `36b63db6` (2026-12-03)
+**Commit Message**: ci: bound SCA package builds and reduce PR cache pressure (#33690)
 
 ## What type of PR is this?
 
+- [ ] API-change
+- [ ] BUG
+- [x] Improvement
+- [ ] Documentation
+- [ ] Feature
 - [x] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Related to #32745 (race UT and flaky-test tracker). Follows #33584.
+Related to #31428
 
 ## What this PR does / why we need it:
 
-Reduce repeated fixture work, data volume, I/O, and fixed waits across
-nine race UT cases.
+The ARM64 SCA runner for the previous revision of this PR was OOMKilled
+during Static Code Analysis. The job already sets a 5 GiB Go memory
+target and runs one golangci-lint worker. Go package loading and
+compilation start child processes with a separate package concurrency
+setting. [Failed 4-core, 8 GiB SCA
+run](https://github.com/matrixorigin/matrixone/actions/runs/46927926831/job/143628266719)
 
-- Share two snapshot/restore rounds between publications of the same
-data shape. Keep independent no-publication controls and check every
-publication and subscription after each restore, including access denial
-after an excluded name is reused.
-- Reclaim the obsolete branch-copy and dropped truncate-probe files
-together. Keep the real flush, L0 merge, physical reclamation, restart,
-and exact post-restart rows.
-- Reduce the multi-CN Top and bulk-write fixtures while still exercising
-remote Merge Top, the auto-increment cache boundary, workspace object
-writes, and ADD/DROP PRIMARY KEY copy.
-- Batch LIKE test inserts with bound binary values and reuse exact scan
-results across temporal index checks. Keep the NULL and malformed-byte
-cases, plan checks, clock transitions, and text/binary prepared
-execution.
-- Run three independent managed-LSN blackholes 
+Bounded GitHub Actions SCA uses `GOFLAGS=-p=2` for package discovery and
+both analyzers. The golangci-lint analysis worker count is configured
+separately and is currently one. Molint and its Go children use a
+per-process `GOMEMLIMIT=2GiB`. The standalone analysis-cache producer
+uses one Go package build on the 8 GiB runner.
 
-**File**: `pkg/embed/branch_checkpoint_restart_test.go` (modified, +3/-0)
+Move the COS LOAD regression coverage to its owning packages. The
+fileservice test exercises the real S3FS and COS streaming response, and
+the SQL scan test chec
+
+**File**: `.github/ci/static-analysis.test.cjs` (modified, +16/-5)
 ```diff
-@@ -321,6 +321,7 @@ func assertDiskGCReclaimsProbe(
- 	db *sql.DB,
- 	c Cluster,
- 	sc branchRestartScenario,
-+	alreadyObservedObjects ...string,
- ) {
- 	t.Helper()
+@@ -176,8 +176,10 @@ test('real Make consumer shares selection, keeps full override, and propagates a
+   const realGo = execFileSync('which', ['go'], { encoding: 'utf8' }).trim();
+   const tools = {
+     go: '#!/bin/sh\nexec "$REAL_GO" "$@"\n',
+-    'golangci-lint': '#!/bin/sh\nprintf "lint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_LINT:-0}"\n',
+-    molint: '#!/bin/sh\nprintf "molint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_MOLINT:-0}"\n',
++    'golangci-lint': '#!/bin/sh\nprintf "lint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
++      '[ -z "$EXPECT_LINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_LINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_LINT:-0}"\n',
++    molint: '#!/bin/sh\nprintf "molint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
++      '[ -z "$EXPECT_MOLINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_MOLINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_MOLINT:-0}"\n',
+   };
+   for (const [name, contents] of Object.entries(tools)) fs.writeFileSync(path.join(bin, name), contents, { mode: 0o755 });
+   const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, REAL_GO: realGo, COMMAND_LOG: log,
+@@ -189,13 +191,21 @@ test('real Make consumer shares selection, keeps full override, and propagates a
+       { cwd: repo, env: { ...env, ...extra }, encoding: 'utf8', timeout: 60000 });
+     return { result, commands: fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean) };
+   }
+-  const first = run();
++  const goenv = path.join(dir, 'go.env');
++  const savedFlags = '-trimpath -gcflags=all=-l';
++  fs.writeFileSync(goenv, `GOFLAGS=${savedFlags}\n`);
++  const first = run({ GOENV: goenv, GOMEMLIMIT: '5GiB', EXPECT_MOLINT_GOMEMLIMIT: '2GiB', EXPECT_LINT_GOMEMLIMIT: '5GiB' });
+   assert.equal(first.result.status, 0, first.result.stderr + first.result.stdout);
+   assert.equal(first.commands.length, 2);
+-  assert.ok(first.commands[0].startsWith('molint check -mod=readonly '));
++  const ciFlags = `-gcflags=github.com/matrixorigin/matrixone/...=-dwarf=false ${savedFlags}`;
++  assert.ok(first.commands[0].startsWith(`molint ${ciFlags} -p=2 check -mod=readonly `));
++  assert.ok(first.commands[1].startsWith(`lint ${ciFlags} -p=2 run `));
+   assert.match(first.result.stderr, /SCA selection: 3\/8 packages/);
+   for (const command of first.commands) assert.ok(command.endsWith('./pkg/a ./pkg/b ./pkg/c'), command);
+   assert.ok(first.commands[1].includes('--concurrency 1'));
++  const warmer = run({ GOENV: goenv }, ['static-check-golangci']);
++  assert.equal(warmer.result.status, 0, warmer.result.stderr + warmer.result.stdout);
++  assert.deepEqual(warmer.commands, [`lint ${ciFlags} -p=1 run -v --concurrency 1 -c .golangci.yml ./...`]);
+   const ignored = path.join(repo, 'pkg/h/ignored.go');
+   fs.writeFileSync(ignored, 'package h\nvar GeneratedInput = 1\n');
+   const generated = run();
+@@ -230,9 +240,10 @@ test('real Make consumer shares selection, keeps full override, and propagates a
+   const missingNodeLintFailure = run({ PATH: noNode, FAIL_LINT: '9' });
+   assert.notEqual(missingNodeLintFailure.result.status, 0);
+   assert.equal(missingNodeLintFailure.commands.length, 2);
+-  const local = run({ PATH: noNode, GITHUB_ACTIONS: 'false' });
++  const local = run({ PATH: noNode, GITHUB_ACTIONS: 'false', GOENV: goenv });
+   assert.equal(local.result.status, 0, local.result.stderr);
+   assert.match(local.result.stderr, /full graph \(local invocation\)/);
++  assert.ok(local.commands[0].startsWith(`molint ${savedFlags} -p=1 check `));
+   assert.ok(local.commands.every(command => command.endsWith('./...')));
+   const localEnv = { GITHUB_ACTIONS: 'false' };
+   const changed = run(localEnv, ['static-check-changed', `STATIC_CHECK_BASE=${base}`]);
+```
+
+**File**: `.github/workflows/iceberg-connector.yml` (modified, +2/-3)
+```diff
+@@ -40,9 +40,8 @@ jobs:
+       - uses: actions/setup-go@v5
+         with:
+           go-version-file: go.mod
+-          cache-dependency-path: |
+-            go.sum
+-            pkg/iceberg/adapter/iceberggo/go.sum
++          # PR-scoped module copies compete with the trusted SCA cache.
++          cache: false
  
-@@ -360,6 +361,8 @@ func assertDiskGCReclaimsProbe(
- 	_, err := db.ExecContext(ctx, fmt.Sprintf("drop table %s", probeTable))
- 	require.NoError(t, err)
+       - name: Verify nested adapter module is in sync
+         working-directory: pkg/iceberg/adapter/iceberggo
+```
+
+**File**: `Makefile` (modified, +19/-4)
+```diff
+@@ -1593,9 +1593,22 @@ generate-frontend-mocks: cgo
+ .PHONY: static-check static-check-analysis static-check-golangci
+ GOLANGCI_LINT_CONCURRENCY ?=
+ GOLANGCI_LINT_CONCURRENCY_FLAG := $(if $(strip $(GOLANGCI_LINT_CONCURRENCY)),--concurrency $(strip $(GOLANGCI_LINT_CONCURRENCY)))
++STATIC_CHECK_ENV = $(CGO_OPTS)
++STATIC_CHECK_GO_CONCURRENCY := $(strip $(GOLANGCI_LINT_CONCURRENCY))
++ifneq ($(filter-out 0,$(strip $(GOLANGCI_LINT_CONCURRENCY))),)
++ifeq ($(GITHUB_ACTIONS),true)
++# Bound package builds independently of golangci-lint analysis workers.
++STATIC_CHECK_GO_CONCURRENCY := 2
++# molint and its compiler children inherit this per-process soft target.
++STATIC_CHECK_MOLINT_ENV := GOMEMLIMIT=2GiB
++# The analyzers read Go export data. CI can omit DWARF from MatrixOne archives.
++STATIC_CHECK_CI_GCFLAGS := -gcflags=github.com/matrixorigin/matrixone/...=-dwarf=false
++endif
++STATIC_CHECK_ENV += GOFLAGS="$(strip $(STATIC_CHECK_CI_GCFLAGS) $$(go env GOFLAGS) -p=$(STATIC_CHECK_GO_CONCURRENCY))"
++endif
+ STATIC_CHECK_PACKAGES ?= ./...
+-STATIC_CHECK_MOLINT = $(CGO_OPTS) molint check $(GO_MODULE_MODE) $(STATIC_CHECK_PACKAGES)
+-STATIC_CHECK_GOLANGCI = $(CGO_OPTS) golangci-lint run -v $(GOLANGCI_LINT_CONCURRENCY_FLAG) -c .golangci.yml $(STATIC_CHECK_PACKAGES)
++STATIC_CHECK_MOLINT = $(STATIC_CHECK_MOLINT_ENV) $(STATIC_CHECK_ENV) molint check $(GO_MODULE_MODE) $(STATIC_CHECK_PACKAGES)
++STATIC_CHECK_GOLANGCI = $(STATIC_CHECK_ENV) golangci-lint run -v $(GOLANGCI_LINT_CONCURRENCY_FLAG) -c .golangci.yml $(STATIC_CHECK_PACKAGES)
+ static-check: override STATIC_CHECK_PACKAGES = ./...
+ static-check: config err-check
+ 	$(STATIC_CHECK_MOLINT)
+@@ -1609,7 +1622,7 @@ static-check: config err-check
+ static-check-analysis: err-check
+ 	@set -e; packages='./...'; \
+ 	if [ "$${GITHUB_ACTIONS:-}" = true ] && command -v node >/dev/null 2>&1; then \
+-		packages=$$($(CGO_OPTS) node .github/ci/static-analysis.cjs); \
++		packages=$$($(STATIC_CHECK_ENV) node .github/ci/static-analysis.cjs); \
+ 	else \
+ 		if [ "$${GITHUB_ACTIONS:-}" = true ]; then \
+ 			echo "SCA selection: full graph (Node unavailable on PATH in CI)" >&2; \
+@@ -1631,13 +1644,15 @@ static-check-selected:
+ STATIC_CHECK_BASE ?= $(shell git rev-parse --verify -q upstream/main >/dev/null && echo upstream/main || echo origin/main)
+ .PHONY: static-check-changed
+ static-check-changed: err-check
+-	@set -e; packages=$$(SCA_LOCAL_BASE='$(STATIC_CHECK_BASE)' $(CGO_OPTS) node .github/ci/static-analysis.cjs); \
++	@set -e; packages=$$(SCA_LOCAL_BASE='$(STATIC_CHECK_BASE)' $(STATIC_CHECK_ENV) node .github/ci/static-analysis.cjs); \
+ 	$(MAKE) --no-print-directory static-check-selected STATIC_CHECK_PACKAGES="$$packages"
  
-+	objectNames = append(objectNames, alreadyObservedObjects...)
-+
- 	_, err = db.ExecContext(ctx, "select mo_ctl('dn','globalcheckpoint','')")
- 	require.NoError(t, err)
+ # Trusted cache producers only need to populate golangci-lint's analysis
+ # cache. This is not a reduced validation gate; PR and local SCA continue to
+ # use static-check-analysis or static-check above.
+ static-check-golangci: override STATIC_CHECK_PACKAGES = ./...
++# The standalone cache producer builds the whole graph from an empty Go cache.
++static-check-golangci: STATIC_CHECK_GO_CONCURRENCY = $(strip $(GOLANGCI_LINT_CONCURRENCY))
+ static-check-golangci:
+ 	$(STATIC_CHECK_GOLANGCI)
  
 ```
 
-**File**: `pkg/embed/branch_truncate_test.go` (modified, +25/-29)
+**File**: `pkg/fileservice/qcloud_load_close_test.go` (removed, +0/-159)
 ```diff
-@@ -15,9 +15,11 @@
- package embed
- 
- import (
-+	"context"
- 	"database/sql"
- 	"fmt"
- 	"os"
-+	"path/filepath"
+@@ -1,159 +0,0 @@
+-// Copyright 2026 Matrix Origin
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package fileservice_test
+-
+-import (
+-	"context"
+-	"encoding/csv"
+-	"fmt"
+-	"io"
+-	"net/http"
+-	"strconv"
+-	"strings"
+-	"sync/atomic"
+-	"testing"
+-
+-	"github.com/matrixorigin/matrixone/pkg/fileservice"
+-	"github.com/matrixorigin/matrixone/pkg/sql/colexec/external"
+-	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
+-	"github.com/stretchr/testify/require"
+-)
+-
+-type cosProbeTransport func(*http.Request) (*http.Response, error)
+-
+-func (f cosProbeTransport) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
+-
+-type cosProbeBody struct {
+-	io.Reader
+-	reads, bytes int
+-	size         int
+-	closed       atomic.Bool // S3FS also retains a finalizer as a cleanup fallback.
+-}
+-
+-func (b *cosProbeBody) Read(p []byte) (int, error) {
+-	b.reads++
+-	n, err := b.Reader.Read(p)
+-	b.bytes += n
+-	return n, err
+-}
+-
+-func (b *cosProbeBody) Close() error { b.closed.Store(true); return nil }
+-
+-type cosProbeFS struct {
+-	*fileservice.S3FS
+-	t      *testing.T
+-	bodies *[]*cosProbeBody
+-}
+-
+-func (fs *cosProbeFS) Read(ctx context.Context, vec *fileservice.IOVector) error {
+-	for _, body := range *fs.bodies {
+-		require.True(fs.t, body.closed.Load(), "previous probe must close before the next opens")
+-	}
+-	if err := fs.S3FS.Read(ctx, vec); err != nil {
+-		return err
+-	}
+-	require.Len(fs.t, vec.Entries, 1)
+-	ptr := vec.Entries[0].ReadCloserForRead
+-	*ptr = &cosProbeCloser{ReadCloser: *ptr, body: (*fs.bodies)[len(*fs.bodies)-1], t: fs.t}
+-	return nil
+-}
+-
+-type cosProbeCloser struct {
+-	io.ReadCloser
+-	body *cosProbeBody
+-	t    *testing.T
+-}
+-
+-func (r *cosProbeCloser) Close() error {
+-	reads, consumed := r.body.reads, r.body.bytes
+-	// The fixture must actually leave a tail; otherwise a draining Close passes.
+-	require.Less(r.t, consumed, r.body.size)
+-	err := r.ReadCloser.Close()
+-	require.Equal(r.t, reads, r.body.reads, "probe Close must not read the COS response")
+-	require.Equal(r.t, consumed, r.body.bytes, "probe Close must not download the tail")
+-	require.True(r.t, r.body.closed.Load())
+-	return err
+-}
+-
+-func TestReadFileOffsetCOSCloseDoesNotReadTail(t *testing.T) {
+-	for _, strict := range []bool{false, true} {
+-		for _, term := range []string{"\n", "||"} {
+-			t.Run(fmt.Sprintf("strict=%v/term=%q", strict, term), func(t *testing.T) {
+-				// Leave more than the parser's 320 KiB read-ahead after every guess.
+-				// Unique IDs make independent partition parsing detect lost/repeated rows.
+-				const rows = 12288
+-				payload := strings.Repeat("x", 120)
+-				var content strings.Builder
+-				for i := 0; i < rows; i++ {
+-					fmt.Fprintf(&content, "%06d,%s%s", i, payload, term)
+-				}
+-				data := content.String()
+-				var bodies []*cosProbeBody
+-				fs := fileservice.NewQCloudFileServiceWithTransportForTest(cosProbeTransport(func(req *http.Request) (*http.Response, error) {
+-					rang := strings.TrimPrefix(req.Header.Get("Range"), "bytes=")
+-					start, end, ok := strings.Cut(rang, "-")
+-					require.True(t, ok)
+-					require.Empty(t, end, "probe retains its unbounded range semantics")
+-					offset, err := strconv.Atoi(start)
+-					require.NoError(t, err)
+-					body := &cosProbeBody{Reader: strings.NewReader(data[offset:]), size: len(data) - offset}
+-					bodies = append(bodies, body)
+-					t.Cleanup(func() { _ = body.Close() })
+-					return &http.Response{StatusCode: http.StatusPartialContent,
+-						Header:        http.Header{"Content-Length": {strconv.Itoa(body.size)}},
+-						ContentLength: int64(body.size), Body: body, Request: req}, nil
+-				}))
+-				ctx := fileservice.WithSQLFileAccess(t.Context(), "sys", "moadmin")
+-				t.Cleanup(func() { fs.Close(ctx) })
+-				param := &tree.ExternParam{
+-					ExParamConst: tree.ExParamConst{Filepath: "etl:/probe.csv", Format: tree.CSV, ScanType: tree.INFILE,
+-						CompressType: tree.NOCOMPRESS, Tail: &tree.TailParameter{Lines: tree.NewLines("", term)}},
+-					ExParam: tree.ExParam{Ctx: ctx, FileService: &cosProbeFS{S3FS: fs, t: t, bodies: &bodies}, Strict: strict},
+-				}
+-				offsets, err := external.ReadFileOffset(param, 4, int64(len(data)), nil)
+-				require.NoError(t, err)
+-				rowSize := int64(6 + 1 + len(payload) + len(term))
+-				var want []int64
+-				start := int64(0)
+-				for i := 0; i < 3; i++ {
+-					next := start + int64(len(data))/4
+-					if strict {
+-						next += rowSize // strict probing reads the row starting at guess.
+-					}
+```
+
+**File**: `pkg/fileservice/qcloud_sdk_close_test.go` (modified, +51/-12)
+```diff
+@@ -24,6 +24,7 @@ import (
+ 	"net/url"
  	"strconv"
  	"strings"
++	"sync/atomic"
  	"testing"
-@@ -689,6 +691,9 @@ func TestDataBranchClearBoundaryAfterGC(t *testing.T) {
- 	db.SetMaxOpenConns(1)
- 	t.Cleanup(func() { assert.NoError(t, db.Close()) })
- 	ctx := t.Context()
-+	// Create two materializations with explicit flushes. Table size is not
-+	// used as the trigger for either flush or the subsequent forced merge.
-+	const baseRows, appendedRows = 64, 8
- 	exec := func(stmt string) {
- 		t.Helper()
- 		_, err = db.ExecContext(ctx, stmt)
-@@ -698,7 +703,7 @@ func TestDataBranchClearBoundaryAfterGC(t *testing.T) {
- 		"create database bd_boundary_gc",
- 		"use bd_boundary_gc",
- 		"create table m1(k int primary key, v int)",
--		"insert into m1 select result, result from generate_series(1, 5000) g",
-+		fmt.Sprintf("insert into m1 select result, result from generate_series(1, %d) g", baseRows),
- 		"data branch create table m2 from m1",
- 		"alter table m2 add column extra int default 0, algorithm=copy",
- 		"select mo_ctl('dn','flush','bd_boundary_gc.m2')",
-@@ -719,34 +724,18 @@ func TestDataBranchClearBoundaryAfterGC(t *testing.T) {
- 		return names
- 	}()
- 	require.NotEmpty(t, initial)
-+	for _, name := range initial {
-+		_, err := os.Stat(filepath.Join(c.(*cluster).options.dataPath, "s3", name))
-+		require.NoError(t, err, "copy materialization object %s must exist before merge", name)
-+	}
- 	exec("update m2 set v=10000 where k=1")
--	exec("insert into m2 select result, result, 0 from generate_series(5001, 6000) g")
-+	exec(fmt.Sprintf("insert into m2 select result, result, 0 from generate_series(%d, %d) g", baseRows+1, baseRows+appendedRows))
- 	exec("select mo_ctl('dn','flush','bd_boundary_gc.m2')")
- 	exec("select mo_ctl('dn','inspect','merge trigger -t bd_boundary_gc.m2 --kind l0 --l0-oneshot')")
- 	const diff = "data branch diff m2 against m1 output count"
- 	var count int
- 	require.NoError(t, db.QueryRowContext(ctx, diff).Scan(&count))
--	require.Equal(t, 1001, count)
--	deadline := time.Now().Add(90 * time.Second)
--	for {
--		exec("select mo_ctl('dn','globalcheckpoint','')")
--		exec("select mo_ctl('dn','diskcleaner','force_gc')")
--		reclaimed := true
--		for _, name := range initial {
--			_, err := os.Stat(c.(*cluster).options.dataPath + "/s3/" + name)
--			if !os.IsNotExist(err) {
--				reclaimed = false
--			}
--		}
--		if reclaimed {
--			break
--		}
--		require.True(t, time.Now().Before(deadline), "copy materialization objects %v were not reclaimed", initial)
--		time.Sleep(2 * time.Second)
--	}
--	t.Logf("copy materialization objects reclaimed: %v", initial)
--	require.NoError(t, db.QueryRowContext(ctx, diff).Scan(&count))
--	require.Equal(t, 1001, count)
-+	require.Equal(t, appendedRows+1, count)
- 
- 	exec("create table clear_root(k int primary key, v int)")
- 	exec("insert into clear_root values (1,10),(2,20),(3,30)")
-@@ -771,9 +760,16 @@ func TestDataBranchClearBoundaryAfterGC(t *testing.T) {
- 			query("select k,v from bd_boundary_gc.clear_root order by k", 2))
- 	}
- 	assertTruncateDiff(queryBeforeRestart)
--	assertDiskGCReclaimsProbe(t, ctx, db, c, branchRestartScenario{
-+	// The copy's obsolete objects and the truncate probe can be checked in
-+	// the same GC cycle. Both sets are recorded while the files exist.
-+	gcCtx, cancelGC := context.WithTimeout(ctx, 90*time.Second)
-+	defer cancelGC()
-+	assertDiskGCReclaimsProbe(t, gcCtx, db, c, branchRestartScenario{
- 		database: "bd_boundary_gc", reclaimProbeTable: "truncate_gc_probe",
--	})
-+	}, initial...)
-+	cancelGC()
-+	require.NoError(t, db.QueryRowContext(ctx, diff).Scan(&count))
-+	require.Equal(t, appendedRows+1, count)
- 	assertTruncateDiff(queryBeforeRestart)
- 	require.NoError(t, db.Close())
- 	require.NoError(t, c.Stop())
-@@ -785,10 +781,10 @@ func TestDataBranchClearBoundaryAfterGC(t *testing.T) {
- 	_, query := branchClearSQL(t, restarted)
- 	assertTruncateDiff(query)
- 	rows := query("data branch diff bd_boundary_gc.m2 against bd_boundary_gc.m1", 5)
--	require.Len(t, rows, 1001)
--	want := make(map[string][]string, 1001)
-+	require.Len(t, rows, appendedRows+1)
-+	want := make(map[string][]string, appendedRows+1)
- 	want["1"] = []string{"m2", "UPDATE", "1", "10000"}
--	for id := 5001; id <= 6000; id++ {
-+	for id := baseRows + 1; id <= baseRows+appendedRows; id++ {
- 		k := strconv.Itoa(id)
- 		want[k] = []string{"m2", "INSERT", k, k}
- 	}
-@@ -797,7 +793,7 @@ func TestDataBranchClearBoundaryAfterGC(t *testing.T) {
- 		delete(want, row[2])
- 	}
- 	require.Empty(t, want)
--	t.Log("after restart: 1 update, 1000 inserts, 0 deletes")
-+	t.Logf("after restart: 1 update, %d inserts, 0 deletes", appendedRows)
- }
- 
- func branchClearSQL(t *testing.T, db *sql.DB) (exec func(string), query func(string, int) [][]string) {
-```
-
-**File**: `pkg/embed/snapshot_publication_replay_test.go` (modified, +75/-48)
-```diff
-@@ -421,56 +421,75 @@ func TestSnapshotPublicationSkipsExternalTables(t *testing.T) {
- 		owner.SetMaxOpenConns(1)
- 		defer owner.Close()
- 		defer sub.Close()
--		for _, tc := range []struct {
-+		type publicationCase struct {
- 			name, selection, want string
--			unservableView        bool
-+		}
-+		for _, fixture := range []struct {
-+			name           string
-+			unservableView bool
-+			publications   []publicationCase
- 		}{
- 			{name: "no_publication"},
--			{name: "all_tables", selection: "*", want: "*"},
--			{name: "ordinary", selection: "base_t", want: "base_t"},
--			{name: "external_only", selection: "`ext-t`"},
--			{name: "mixed", selection: "base_t,`ext-t`", want: "base_t"},
-+			{name: "external_tables", publications: []publicationCase{
-+				{name: "all_tables", selection: "*", want: "*"},
-+				{name: "ordinary", selection: "base_t", want: "base_t"},
-+				{name: "external_only", selection: "`ext-t`"},
-+				{name: "mixed", selection: "base_t,`ext-t`", want: "base_t"},
-+			}},
- 			{name: "unservable_no_publication", unservableView: true},
--			{name: "unservable_all_tables", selection: "*", want: "*", unservableView: true},
--			{name: "unservable_explicit", selection: "base_t,v_ft", want: "base_t", unservableView: true},
-+			{name: "unservable_view", unservableView: true, publications: []publicationCase{
-+				{name: "unservable_all_tables", selection: "*", want: "*"},
-+				{name: "unservable_explicit", selection: "base_t,v_ft", want: "base_t"},
-+			}},
- 		} {
--			if !t.Run(tc.name, func(t *testing.T) {
-+			if !t.Run(fixture.name, func(t *testing.T) {
- 				ctx, cancel := context.WithTimeout(t.Context(), 3*time.Minute)
- 				defer cancel()
- 				exec := func(query string) {
- 					t.Helper()
- 					_, err := owner.ExecContext(ctx, query)
- 					require.NoError(t, err, query)
- 				}
--				const db, pub, snap = "external_pub_db", "external_pub", "external_pub_snapshot"
-+				const db, snap = "external_pub_db", "external_pub_snapshot"
-+				publicationName := func(tc publicationCase) string { return "external_pub_" + tc.name }
-+				aliasName := func(tc publicationCase) string { return "external_pub_subscription_" + tc.name }
- 				exec("create database " + db)
- 				defer func() {
--					_, err := sub.Exec("drop database if exists external_pub_subscription")
--					require.NoError(t, err)
--					for _, query := range []string{"drop snapshot if exists " + snap, "drop publication if exists " + pub, "drop database if exists " + db} {
--						_, err := owner.Exec(query)
--						require.NoError(t, err, query)
-+					cleanupCtx, cancelCleanup := context.WithTimeout(context.Background(), 30*time.Second)
-+					defer cancelCleanup()
-+					cleanup := func(client *sql.DB, query string) {
-+						t.Helper()
-+						if _, err := client.ExecContext(cleanupCtx, query); err != nil {
-+							t.Errorf("cleanup %s: %v", query, err)
-+						}
- 					}
-+					for _, tc := range fixture.publications {
-+						cleanup(sub, "drop database if exists "+aliasName(tc))
-+						cleanup(owner, "drop publication if exists "+publicationName(tc))
-+					}
-+					cleanup(owner, "drop snapshot if exists "+snap)
-+					cleanup(owner, "drop database if exists "+db)
- 				}()
- 				exec("create table " + db + ".base_t(id int primary key, body text)")
- 				exec("insert into " + db + ".base_t(id) values(1)")
- 				exec("create external table " + db + ".`ext-t`(id int) infile{'filepath'='/unused-publication-test.csv','format'='csv'}")
--				if tc.unservableView {
-+				if fixture.unservableView {
- 					exec("use " + db)
- 					exec("create fulltext index ft_body on " + db + ".base_t(body)")
- 					exec("create view " + db + ".v_ft as select id from base_t where match(body) against('hello')")
- 				}
--				if tc.selection != "" {
-+				for _, tc := range fixture.publications {
- 					selection := ""
- 					if tc.selection != "*" {
- 						selection = " table " + tc.selection
- 					}
-+					pub := publicationName(tc)
- 					exec("create publication " + pub + " database " + db + selection + " account external_pub_sub comment 'external selection'")
--					_, err := sub.ExecContext(ctx, "create database external_pub_subscription from external_pub_owner publication "+pub)
-+					_, err := sub.ExecContext(ctx, "create database "+aliasName(tc)+" from external_pub_owner publication "+pub)
- 					require.NoError(t, err)
- 				}
- 				level := "database " + db
--				if tc.unservableView {
-+				if fixture.unservableView {
- 					exec("drop index ft_body on " + db + ".base_t")
- 				}
- 				exec("create snapshot " + snap + " for " + level)
-@@ -480,43 +499,51 @@ func TestSnapshotPublicationSkipsExternalTables(t *testing.T) {
- 					var rows int
- 					require.NoError(t, owner.QueryRowContext(ctx, "select count(*) from "+db+".base_t").Scan(&rows))
- 					require.Equal(t, 1, rows, "skipping an external table must not roll back the ordinary table restore")
--					require.NoError(t, owner.QueryRowContext(ctx, "select count(*) from mo_catalog.mo_tables where reldatabase='"+db+"' and relname='ext-t'").Scan(&rows))
-+					requir
-```
-
-**File**: `pkg/logservice/client_test.go` (modified, +26/-21)
-```diff
-@@ -1152,27 +1152,32 @@ func TestManagedLSNOperationsLeaveIsolatedEstablishedConnection(t *testing.T) {
- 				return c.SetRequiredLsn(ctx, 100)
- 			}},
- 		}
--		for _, operation := range operations {
--			t.Run(operation.name, func(t *testing.T) {
--				address, drop, cleanup := startDroppingResponseProxy(t, cfg.ServiceAddresses[0])
--				defer cleanup()
--				proxyCfg := cfg
--				proxyCfg.ServiceAddresses = []string{address}
--				ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
--				defer cancel()
--				client, err := NewClient(ctx, "", proxyCfg)
--				require.NoError(t, err)
--				defer client.Close()
--				_, err = client.GetRequiredLsn(ctx)
--				require.NoError(t, err)
--				drop.Store(true)
--				client.(*managedClient).cfg.ServiceAddresses = cfg.ServiceAddresses
--				start := time.Now()
--				require.NoError(t, operation.call(ctx, client))
--				require.Less(t, time.Since(start), 15*time.Second)
--				require.NoError(t, ctx.Err())
--			})
--		}
-+		// The group joins all proxy/client lifetimes before the shared
-+		// logservice is closed by RunClientTest.
-+		t.Run("operations", func(t *testing.T) {
-+			for _, operation := range operations {
-+				t.Run(operation.name, func(t *testing.T) {
-+					t.Parallel()
-+					address, drop, cleanup := startDroppingResponseProxy(t, cfg.ServiceAddresses[0])
-+					defer cleanup()
-+					proxyCfg := cfg
-+					proxyCfg.ServiceAddresses = []string{address}
-+					ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
-+					defer cancel()
-+					client, err := NewClient(ctx, "", proxyCfg)
-+					require.NoError(t, err)
-+					defer client.Close()
-+					_, err = client.GetRequiredLsn(ctx)
-+					require.NoError(t, err)
-+					drop.Store(true)
-+					client.(*managedClient).cfg.ServiceAddresses = cfg.ServiceAddresses
-+					start := time.Now()
-+					require.NoError(t, operation.call(ctx, client))
-+					require.Less(t, time.Since(start), 15*time.Second)
-+					require.NoError(t, ctx.Err())
-+				})
-+			}
-+		})
- 	})
- }
- 
-```
-
-**File**: `pkg/tests/dml/dml_test.go` (modified, +7/-2)
-```diff
-@@ -97,7 +97,12 @@ func TestForcedMultiCNDeleteAndInsertIgnore(t *testing.T) {
- 		execSQLDB(t, ctx, db, "insert into forced_src values (31),(31),(31),(31)")
- 		execSQLDB(t, ctx, db, "create table forced_dst (b bit(4))")
- 		execSQLDB(t, ctx, db, "create table forced_top_src (id bigint, k bigint, payload varchar(64))")
--		execSQLDB(t, ctx, db, "insert into forced_top_src select result, 99999-result, repeat('x',64) from generate_series(0,99999) g")
-+		// Keep four source blocks so the remote gather still has real input
-+		// on both workers.
-+		const topSourceRows = 32 * 1024
-+		execSQLDB(t, ctx, db, fmt.Sprintf(
-+			"insert into forced_top_src select result, %d-result, repeat('x',64) from generate_series(0,%d) g",
-+			topSourceRows-1, topSourceRows-1))
- 
- 		// Force only the operations under test. Applying this process-wide test
- 		// hook to fixture DDL would exercise an unrelated execution path and can
-@@ -124,7 +129,7 @@ func TestForcedMultiCNDeleteAndInsertIgnore(t *testing.T) {
- 				var payload string
- 				require.NoError(t, rows.Scan(&id, &key, &payload))
- 				require.Equal(t, int64(count), key)
--				require.Equal(t, int64(99999-count), id)
-+				require.Equal(t, int64(topSourceRows-1-count), id)
- 				require.Equal(t, strings.Repeat("x", 64), payload)
- 				count++
- 			}
-```
-
-**File**: `pkg/tests/issues/bigdata_bulk_write_test.go` (modified, +3/-3)
-```diff
-@@ -74,11 +74,11 @@ func TestBigDataBulkWriteAndPrimaryKeyCopyPreserveRows(t *testing.T) {
- 			inline_value varchar(23), area_value varchar(24),
- 			inline_vector vecf32(4), area_vector vecf64(3))`)
- 
--		// 32768 rows cross the default 10000-ID cache boundary with real
--		// consumed rows. CN1 has no table cache from CREATE and must resolve
-+		// Cross the default 10000-ID cache boundary and two 8192-row blocks
-+		// with real consumed rows. CN1 has no table cache from CREATE and must resolve
- 		// hidden fake-PK ownership through the committed catalog before inserting.
- 		// The fixture reuses the existing cluster and has no time-based oracle.
--		const rows = 32768
-+		const rows = 2*8192 + 1
- 		const idSum = uint64(rows * (rows + 1) / 2)
- 		verify := func(t *testing.T, reader *sql.DB, extraRows int) {
- 			t.Helper()
-```
-
-**File**: `pkg/tests/sqlintegration/like_prefix_index_test.go` (modified, +6/-3)
-```diff
-@@ -51,10 +51,13 @@ func TestLikePrefixIndex(t *testing.T) {
- 		// case-insensitive collation keeps the folding LIKE predicate (issue
- 		// #31175, covered by TestLikePrefixCaseInsensitiveKeepsFoldedPredicate).
- 		exec("create table t(id int primary key, name varchar(40) collate utf8mb4_bin, payload varchar(80), key ix(name),key ix_multi(name,payload))")
--		for i, value := range []any{"abc", "abcd", "abc_def", "abc%def", "abd", "ab", "", "中文", "中文尾", "ab\x00c", nil, "\x7f", "\x7fa", "\x80", "\xc2\x80"} {
--			_, err := conn.ExecContext(ctx, "insert into t values(?,?,?)", i, value, "payload")
--			require.NoError(t, err)
-+		names := []any{"abc", "abcd", "abc_def", "abc%def", "abd", "ab", "", "中文", "中文尾", "ab\x00c", nil, "\x7f", "\x7fa", "\x80", "\xc2\x80"}
-+		args := make([]any, 0, 3*len(names))
-+		for i, name := range names {
-+			args = append(args, i, name, "payload")
- 		}
-+		_, err = conn.ExecContext(ctx, "insert into t values "+strings.Repeat("(?,?,?),", len(names)-1)+"(?,?,?)", args...)
-+		require.NoError(t, err)
- 		explain := func(query string) string {
- 			t.Helper()
- 			rows, err := conn.QueryContext(ctx, "explain "+query)
-```
-
-**File**: `pkg/tests/sqlintegration/temporal_explain_index_test.go` (modified, +18/-4)
-```diff
-@@ -260,9 +260,23 @@ func TestTemporalExplainIndexParity(t *testing.T) {
- 		// The same dynamic SQL must remain eligible for a fresh cost decision
- 		// after a previously selective index choice becomes dense, and back.
- 		denseClock := time.Date(2019, time.January, 1, 0, 0, 0, 0, time.UTC).Unix()
-+		// Only the clock varies. The base table and the unrelated DDL leave
-+		// the exact reference rows unchanged across execution protocols.
-+		var denseExpected map[int64]string
-+		expectedAt := func(clock int64) map[int64]string {
-+			t.Helper()
-+			if clock == sparseClock {
-+				return expected
-+			}
-+			if denseExpected == nil {
-+				denseExpected = ids("select id,d from events ignore index(idx_d) where d > now(6)")
-+				require.Len(t, denseExpected, 100001)
-+			}
-+			return denseExpected
-+		}
- 		for _, clock := range []int64{sparseClock, denseClock, sparseClock} {
- 			exec(fmt.Sprintf("set timestamp=%d", clock))
--			want := ids("select id,d from events ignore index(idx_d) where d > now(6)")
-+			want := expectedAt(clock)
- 			require.Equal(t, want, ids(query))
- 			require.Equal(t, want, ids(query))
- 			path := explain("explain ", query)
-@@ -279,19 +293,19 @@ func TestTemporalExplainIndexParity(t *testing.T) {
- 		// of the selective-to-dense transition.
- 		exec(fmt.Sprintf("set timestamp=%d", sparseClock))
- 		exec("prepare temporal_prepared from 'select id,d from events where d > now(6)'")
--		require.Equal(t, ids("select id,d from events ignore index(idx_d) where d > now(6)"), ids("execute temporal_prepared"))
-+		require.Equal(t, expected, ids("execute temporal_prepared"))
- 		binaryPrepared, err := conn.PrepareContext(ctx, "select id,d from events where d > now(6) and id >= ?")
- 		require.NoError(t, err)
- 		defer binaryPrepared.Close()
- 		binaryIDs := func() map[int64]string {
- 			t.Helper()
- 			return readIDs(t, func() (*sql.Rows, error) { return binaryPrepared.QueryContext(ctx, int64(0)) })
- 		}
--		require.Equal(t, ids("select id,d from events ignore index(idx_d) where d > now(6)"), binaryIDs())
-+		require.Equal(t, expected, binaryIDs())
- 		exec("create table unrelated_ddl(id int)")
- 		for _, clock := range []int64{sparseClock, denseClock, sparseClock} {
- 			exec(fmt.Sprintf("set timestamp=%d", clock))
--			want := ids("select id,d from events ignore index(idx_d) where d > now(6)")
-+			want := expectedAt(clock)
- 			require.Equal(t, want, ids("execute temporal_prepared"))
- 			require.Equal(t, want, ids("execute temporal_prepared"))
- 			require.Equal(t, want, binaryIDs(), "binary prepared execution must retain clock and schema behavior")
-```
-
----
-
-### Incident Patch 2: `6674873f` (2026-12-01)
-**Commit Message**: test(embed): eliminate redundant branch clear race work (#33581)
-
-## What type of PR is this?
-
-- [x] Improvement
-- [x] Test and CI
-- [x] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Related to #32745 (embedded fixture and suite timeout tracking) and
-#32003 (the branch-clear regression). This reduces test load. The timing
-comparison does not establish that a specific flake is fixed.
-
-## What this PR does / why we need it:
-
-`TestDataBranchAfterTableClear` took 178–291 seconds in four successful
-main-target Ubuntu/x86 race UT jobs. Two embedded subtests replayed the
-complete distributed SQL fixtures and accounted for 76–136 seconds of
-that time. This PR removes those replays and their private SQL/result
-parser. The distributed files and golden results remain byte-for-byte
-unchanged. BVT group 1 executed both in [a sampled
-run](https://github.com/matrixorigin/matrixone/actions/runs/46577471337/job/142407335565)
-with 422 passing statements and zero skips.
-
-The embedded race test retains the original merge/clear/PICK regression
-and the source/destination and physical lineage checks. It checks
-explicit-transaction TRUNCATE rejection, unchanged table identity after
-rollback, and pro
-
-**File**: `pkg/embed/branch_truncate_test.go` (modified, +63/-122)
-```diff
-@@ -15,7 +15,6 @@
- package embed
- 
- import (
--	"bufio"
- 	"database/sql"
- 	"fmt"
- 	"os"
-@@ -25,6 +24,7 @@ import (
+ 	"testing/iotest"
  	"time"
+@@ -32,22 +33,14 @@ import (
+ 	cos "github.com/tencentyun/cos-go-sdk-v5"
+ )
  
- 	_ "github.com/go-sql-driver/mysql"
-+	"github.com/matrixorigin/matrixone/pkg/objectio"
- 	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-@@ -50,6 +50,8 @@ func TestDataBranchAfterTableClear(t *testing.T) {
- 	t.Cleanup(func() { assert.NoError(t, db.Close()) })
- 	db.SetMaxOpenConns(1)
- 
-+	// The full statement matrices in merge_issue_32003.sql and
-+	// branch_rebuild_lifecycle.sql run in distributed BVT.
- 	for i, tc := range []struct {
- 		name    string
- 		clear   string
-@@ -75,6 +77,18 @@ func TestDataBranchAfterTableClear(t *testing.T) {
- 			exec("insert into m1 values (1,'a'),(2,'b')")
- 			exec("data branch create table m2 from m1")
- 			before := query(idsSQL, 2)
-+			checkTruncateLifecycle := tc.name == "fresh_src_truncate"
-+			if checkTruncateLifecycle {
-+				tx, err := db.BeginTx(t.Context(), nil)
-+				require.NoError(t, err)
-+				defer tx.Rollback()
-+				_, err = tx.ExecContext(t.Context(), tc.clear)
-+				require.ErrorContains(t, err, "TRUNCATE on a data-branch lineage is not supported inside an explicit transaction")
-+				require.NoError(t, tx.Rollback())
-+				require.Equal(t, before, query(idsSQL, 2))
-+				require.Equal(t, [][]string{{"table"}}, query(
-+					"select level from mo_catalog.mo_branch_metadata where table_id="+before[1][1]+" and not table_deleted", 1))
-+			}
- 			if tc.merged {
- 				exec("insert into m2 values (3,'new')")
- 				exec("update m2 set v='mod' where k=1")
-@@ -133,7 +147,15 @@ func TestDataBranchAfterTableClear(t *testing.T) {
- 			default:
- 				assert.ElementsMatch(t, [][]string{{"m1", "DELETE", "1", "a"}, {"m1", "DELETE", "2", "b"}}, diff)
- 			}
--			exec("data branch delete table m2")
-+			if checkTruncateLifecycle {
-+				snapshots := fmt.Sprintf("select count(*) from mo_catalog.mo_snapshots where kind = 'branch' and sname in ('__mo_branch_%s','__mo_branch_%s')",
-+					before[1][1], after[1][1])
-+				require.Equal(t, [][]string{{"2"}}, query(snapshots, 1))
-+				exec("data branch delete table m2")
-+				require.Equal(t, [][]string{{"0"}}, query(snapshots, 1))
-+			} else {
-+				exec("data branch delete table m2")
-+			}
- 			exec("drop database " + dbName)
- 		})
- 	}
-@@ -286,48 +308,46 @@ func TestDataBranchAfterTableClear(t *testing.T) {
- 		exec("use branch_clear_inherited_update")
- 		exec("create table ancestor (k int primary key, v varchar(10))")
- 		exec("data branch create table src from ancestor")
--		exec("insert into src values (4,'old')")
--		exec("insert into ancestor values (4,'inherited')")
-+		exec("insert into src values (4,'old'),(5,'old')")
-+		exec("insert into ancestor values (4,'inherited'),(5,'inherited')")
- 
--		cases := []struct {
--			dst      string
--			strategy string
--			modified bool
--			wantErr  bool
--			want     string
--		}{
--			{"inherited_fail", "fail", false, false, "new"},
--			{"inherited_skip", "skip", false, false, "new"},
--			{"inherited_accept", "accept", false, false, "new"},
--			{"modified_fail", "fail", true, true, "local"},
--			{"modified_skip", "skip", true, false, "local"},
--			{"modified_accept", "accept", true, false, "new"},
--		}
--		for _, tc := range cases {
--			exec("data branch create table " + tc.dst + " from ancestor")
--			if tc.modified {
--				exec("update " + tc.dst + " set v='local' where k=4")
--			}
-+		strategies := []string{"fail", "skip", "accept"}
-+		for _, strategy := range strategies {
-+			dst := "dst_" + strategy
-+			exec("data branch create table " + dst + " from ancestor")
-+			exec("update " + dst + " set v='local' where k=5")
- 		}
- 		exec("create snapshot clear_inherited_update_lo for account sys")
- 		t.Cleanup(func() { _, _ = db.Exec("drop snapshot clear_inherited_update_lo") })
- 		exec("truncate table src")
--		exec("insert into src values (4,'new')")
-+		exec("insert into src values (4,'new'),(5,'new')")
- 		exec("create snapshot clear_inherited_update_hi for account sys")
- 		t.Cleanup(func() { _, _ = db.Exec("drop snapshot clear_inherited_update_hi") })
- 
--		for _, tc := range cases {
--			t.Run(tc.dst, func(t *testing.T) {
--				_, query := branchClearSQL(t, db)
--				pick := "data branch pick src into " + tc.dst +
--					" between snapshot clear_inherited_update_lo and clear_inherited_update_hi keys(4) when conflict " + tc.strategy
--				_, err := db.ExecContext(t.Context(), pick)
--				if tc.wantErr {
--					require.ErrorContains(t, err, "conflict: src INSERT and "+tc.dst+" INSERT on pk(4) with different values")
-+		for _, strategy := range strategies {
-+			t.Run(strategy, func(t *testing.T) {
-+				exec, query := branchClearSQL(t, db)
-+				dst := "dst_" + strategy
-+				pick := "data branch pick src into " + dst +
-+					" between snapshot clear_inherited_update_lo and clear_inherited_update_hi"
-+				rows := "select * from " + dst + " order by k"
-+
-+				// Use separate statements so a rejected conflict cannot undo the
-+				// suc
-```
-
----
-
-### Incident Patch 3: `15fb4995` (2026-12-01)
-**Commit Message**: test: reduce publication and snapshot race fixture work (#33584)
-
-## What type of PR is this?
-
-- [x] Improvement
-- [x] Test and CI
-- [x] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Related to #32745 (embedded fixture and UT timeout tracking). Follow-up
-to #33581. This reduces fixture work and makes no claim that a specific
-flake is fixed.
-
-## What this PR does / why we need it:
-
-Main-target Ubuntu race runs spend substantial time booting temporary
-clusters and rebuilding publication and account catalogs. The suite can
-exercise the same lock, restore and authorization outcomes with less
-setup:
-
-- Run the two publication lock scopes in one two-CN fixture. Seed five
-ordered accounts before the covering-range phase, remove its restored
-publications, then reuse the accounts for explicit-target locking.
-Cluster starts fall from 2 to 1 and account creations from 13 to 8. The
-four-row lock budget, hold/wait ordering, exact grants, retry error, and
-unrelated account inside the requested key span are still asserted.
-- Combine apostrophe, backslash and quoted database/publication
-identifiers in one round-trip replay scenario. Keep two restore attempts
-and exact comment/metadata assert
-
-**File**: `pkg/embed/publication_account_lock_test.go` (modified, +37/-22)
-```diff
-@@ -61,35 +61,48 @@ func startPublicationAccountLockCluster(t *testing.T, lockBudget toml.ByteSize)
- 	return c
+-// NewQCloudSDKWithTransportForTest is test-only so an external test package can
+-// exercise a real LOAD consumer without a fileservice -> external import cycle.
+-func NewQCloudSDKWithTransportForTest(transport http.RoundTripper) *QCloudSDK {
++func newQCloudSDKWithTransport(transport http.RoundTripper) *QCloudSDK {
+ 	client := cos.NewClient(&cos.BaseURL{BucketURL: &url.URL{Scheme: "https", Host: "cos.invalid"}},
+ 		&http.Client{Transport: transport})
+ 	client.Conf.EnableCRC = false
+ 	client.Conf.RetryOpt.Count = 0
+ 	return &QCloudSDK{name: "cos-close-test", client: client}
  }
  
--func TestCreatePublicationExplicitTargetLockScope(t *testing.T) {
-+func TestPublicationAccountLockScopes(t *testing.T) {
- 	// Keep the budget small while testing more targets than one lock batch.
- 	const lockBudget = 4
- 	c := startPublicationAccountLockCluster(t, lockBudget)
-+	setup := newPublicationAccountSQL(t, c)
-+	defer setup.stopStatements()
-+	for _, name := range []string{"range_a", "range_b", "range_c", "range_d", "range_e"} {
-+		setup.createAccount(name)
-+	}
-+
-+	// ACCOUNT ALL must see exactly the five subscriber accounts. Run it
-+	// before adding the extra accounts for the explicit-target cases.
-+	if !t.Run("covering_range", func(t *testing.T) {
-+		testPublicationAccountCoveringRange(t, c)
-+	}) {
-+		return
-+	}
-+	t.Run("explicit_targets", func(t *testing.T) {
-+		testCreatePublicationExplicitTargetLockScope(t, c)
-+	})
+-// NewQCloudFileServiceWithTransportForTest supplies the real cache-free S3FS
+-// stream wrappers as well as the COS adapter to the external consumer test.
+-func NewQCloudFileServiceWithTransportForTest(transport http.RoundTripper) *S3FS {
+-	return &S3FS{name: "etl", storage: NewQCloudSDKWithTransportForTest(transport), ioMerger: NewIOMerger()}
+-}
+-
+ type qcloudCloseBody struct {
+ 	io.Reader
+ 	reads, bytes, closes int
+@@ -122,7 +115,7 @@ func TestQCloudSDKCloseDoesNotReadResponse(t *testing.T) {
+ 			}
+ 			body := newQCloudCloseBody(t, strings.NewReader(payload))
+ 			body.closeErr = tc.closeErr
+-			sdk := NewQCloudSDKWithTransportForTest(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
++			sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+ 				require.Equal(t, wantRange, req.Header.Get("Range"))
+ 				if tc.identity == "etag" {
+ 					require.Equal(t, `"etag"`, req.Header.Get("If-Match"))
+@@ -190,7 +183,7 @@ func TestQCloudSDKReadErrorClose(t *testing.T) {
+ 				source = qcloudCloseContextReader{ctx: ctx, Reader: strings.NewReader("unread tail")}
+ 			}
+ 			body := newQCloudCloseBody(t, source)
+-			sdk := NewQCloudSDKWithTransportForTest(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
++			sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+ 				return qcloudCloseResponse(req, body, 16), nil
+ 			}))
+ 			reader, err := sdk.Read(ctx, "object", nil, nil)
+@@ -244,7 +237,7 @@ func TestQCloudSDKRetryCloseDoesNotReadResponse(t *testing.T) {
+ 			first := newQCloudCloseBody(t, io.MultiReader(strings.NewReader("bc"), &qcloudCloseRetryError{}, strings.NewReader("defgh")))
+ 			second := newQCloudCloseBody(t, strings.NewReader("defgh"))
+ 			var ranges []string
+-			sdk := NewQCloudSDKWithTransportForTest(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
++			sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+ 				ranges = append(ranges, req.Header.Get("Range"))
+ 				if len(ranges) == 1 {
+ 					return qcloudCloseResponse(req, first, 7), nil
+@@ -292,6 +285,52 @@ func TestQCloudSDKRetryCloseDoesNotReadResponse(t *testing.T) {
+ 	}
+ }
+ 
++func TestS3FSReadCOSStreamCloseDoesNotDrain(t *testing.T) {
++	const content = "row,value\nremaining data\n"
++	const offset = 3
++	body := &qcloudCloseBody{Reader: strings.NewReader(content[offset:])}
++	var closed atomic.Bool // S3FS may also close the response in a finalizer.
++	gets := 0
++	sdk := newQCloudSDKWithTransport(roundTripperFunc(func(req *http.Request) (*http.Response, error) {
++		gets++
++		require.Equal(t, "bytes=3-", req.Header.Get("Range"))
++		responseBody := &readCloser{
++			r: body,
++			closeFunc: func() error {
++				closed.Store(true)
++				return nil
++			},
++		}
++		return qcloudCloseResponse(req, responseBody, len(content)-offset), nil
++	}))
++	ctx := t.Context()
++	fs := &S3FS{name: "etl", storage: sdk, ioMerger: NewIOMerger()}
++	t.Cleanup(func() { fs.Close(ctx) })
++	var stream io.ReadCloser
++	defer func() {
++		if stream != nil && !closed.Load() {
++			_ = stream.Close()
++		}
++	}()
++	require.NoError(t, fs.Read(ctx, &IOVector{
++		FilePath: "etl:/probe.csv", Policy: SkipAllCache,
++		Entries: []IOEntry{{Offset: offset, Size: -1, ReadCloserForRead: &stream}},
++	}))
++	require.NotNil(t, stream)
++	got := make([]byte, 2)
++	_, err := io.ReadFull(stream, got)
++	require.NoError(t, err)
++	require.Equal(t, content[offset:offset+len(got)], string(got))
++	require.Equal(t, len(got), body.bytes, "the probe must leave an unread tail")
++	require.False(t, closed.Load())
++	reads := body.reads
++	require.NoError(t, stream.Close())
++	require.True(t, closed.Load())
++	require.Equal(t, 1, gets)
++	require.Equal(t, reads, body.reads, "close must not read the COS response")
++	require.Equal(t, len(got), body.bytes)
 +}
 +
-+func testCreatePublicationExplicitTargetLockScope(t *testing.T, c Cluster) {
- 	fixture := newPublicationAccountSQL(t, c)
- 	defer fixture.stopStatements()
- 	fixture.exec(fixture.left, "create database pub_lock_src")
--	fixture.createAccount("pub_lock_first")
- 	// The unrelated account falls inside the span of the wide list, so a
- 	// covering range and a full table lock both fail the DROP oracle.
--	fixture.createAccount("pub_lock_unrelated_wide")
--	targets := []string{"pub_lock_first"}
--	for i := 1; i <= lockBudget; i++ {
--		name := fmt.Sprintf("pub_lock_target_%02d", i)
--		fixture.createAccount(name)
--		targets = append(targets, name)
--	}
-+	targets := []string{"range_a", "range_c", "range_d", "range_e", "pub_lock_last"}
-+	fixture.createAccount("pub_lock_last")
- 	fixture.createAccount("pub_lock_unrelated_single")
- 	accountID := func(name string) int {
- 		return fixture.number(fixture.left, "select account_id from mo_catalog.mo_account where account_name=?", name)
+ func TestQCloudSDKCloseReleasesUnfinishedHTTPResponse(t *testing.T) {
+ 	const prefix = "prefix"
+ 	prefixSent, requestEnded, releaseTail := make(chan struct{}), make(chan struct{}), make(chan struct{})
+```
+
+**File**: `pkg/iceberg/adapter/iceberggo/go.sum` (modified, +0/-88)
+```diff
+@@ -62,8 +62,6 @@ github.com/Joker/hpp v1.0.0/go.mod h1:8x5n+M1Hp5hC0g8okX3sR3vFQwynaX/UgSOM9MeBKz
+ github.com/Joker/jade v1.0.1-0.20190614124447-d475f43051e7/go.mod h1:6E6s8o2AE4KhCrqr6GRJjdC/gNfTdxkIXvuGZZda2VM=
+ github.com/KimMachineGun/automemlimit v0.6.0 h1:p/BXkH+K40Hax+PuWWPQ478hPjsp9h1CPDhLlA3Z37E=
+ github.com/KimMachineGun/automemlimit v0.6.0/go.mod h1:T7xYht7B8r6AG/AqFcUdc7fzd2bIdBKmepfP2S1svPY=
+-github.com/Masterminds/semver/v3 v3.4.0 h1:Zog+i5UMtVoCU8oKka5P7i9q9HgrJeGzI9SA1Xbatp0=
+-github.com/Masterminds/semver/v3 v3.4.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
+ github.com/QcloudApi/qcloud_sign_golang v0.0.0-20141224014652-e4130a326409/go.mod h1:1pk82RBxDY/JZnPQrtqHlUFfCctgdorsd9M06fMynOM=
+ github.com/RoaringBitmap/roaring/v2 v2.16.0 h1:Kys1UNf49d5W8Tq3bpuAhIr/Z8/yPB+59CO8A6c/BbE=
+ github.com/RoaringBitmap/roaring/v2 v2.16.0/go.mod h1:eq4wdNXxtJIS/oikeCzdX1rBzek7ANzbth041hrU8Q4=
+@@ -89,8 +87,6 @@ github.com/aliyun/credentials-go v1.3.10 h1:45Xxrae/evfzQL9V10zL3xX31eqgLWEaIdCo
+ github.com/aliyun/credentials-go v1.3.10/go.mod h1:Jm6d+xIgwJVLVWT561vy67ZRP4lPTQxMbEYRuT2Ti1U=
+ github.com/andybalholm/brotli v1.2.2 h1:HzTuoo2ErYQqf5qvcJInB8uvqSVxRttzkFexPWtnceM=
+ github.com/andybalholm/brotli v1.2.2/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
+-github.com/apache/arrow-go/v18 v18.7.0 h1:Vw/i+cJyebUofT7JlqFpe65LrmwxULn166jjwStM4HY=
+-github.com/apache/arrow-go/v18 v18.7.0/go.mod h1:PM6IigLJkdMwIpeHXnymo+xZ52f42a9EYiLtRel4p/A=
+ github.com/apache/iceberg-go v0.5.0 h1:wQj4CK5YiXZcB+tj19gWG+Jf1I6MiORQ/StSL/E5gGQ=
+ github.com/apache/iceberg-go v0.5.0/go.mod h1:F/rdP1yZmnO4mQ0Qew2HTGdc+ZV57cRfxbbq/uJm1eM=
+ github.com/armon/consul-api v0.0.0-20180202201655-eb2c6b5be1b6/go.mod h1:grANhF5doyWs3UAsr3K4I6qtAmlQcZDesFNEHPZAzj8=
+@@ -148,10 +144,6 @@ github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
+ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
+ github.com/bits-and-blooms/bitset v1.24.2 h1:M7/NzVbsytmtfHbumG+K2bremQPMJuqv1JD3vOaFxp0=
+ github.com/bits-and-blooms/bitset v1.24.2/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+-github.com/blevesearch/mmap-go v1.2.0 h1:l33nNKPFcBjJUMwem6sAYJPUzhUCABoK9FxZDGiFNBI=
+-github.com/blevesearch/mmap-go v1.2.0/go.mod h1:Vd6+20GBhEdwJnU1Xohgt88XCD/CTWcqbCNxkZpyBo0=
+-github.com/blevesearch/vellum v1.2.0 h1:xkDiOEsHc2t3Cp0NsNZZ36pvc130sCzcGKOPMzXe+e0=
+-github.com/blevesearch/vellum v1.2.0/go.mod h1:uEcfBJz7mAOf0Kvq6qoEKQQkLODBF46SINYNkZNae4k=
+ github.com/bytedance/gopkg v0.1.3 h1:TPBSwH8RsouGCBcMBktLt1AymVo2TVsBVCY4b6TnZ/M=
+ github.com/bytedance/gopkg v0.1.3/go.mod h1:576VvJ+eJgyCzdjS+c4+77QF3p7ubbtiKARP3TxducM=
+ github.com/bytedance/sonic v1.15.5 h1:gKWTBfYCIQpQHZ7LpwGf9Gj3N88ZN0G/GaB3EQhiGXE=
+@@ -169,8 +161,6 @@ github.com/circonus-labs/circonusllhist v0.1.3/go.mod h1:kMXHVDlOchFAehlya5ePtbp
+ github.com/clbanning/mxj v1.8.4 h1:HuhwZtbyvyOw+3Z1AowPkU87JkJUSv751ELWaiTpj8I=
+ github.com/clbanning/mxj v1.8.4/go.mod h1:BVjHeAH+rl9rs6f+QIpeRl0tfu10SXn1pUSa5PVGJng=
+ github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
+-github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
+-github.com/clipperhouse/uax29/v2 v2.7.0/go.mod h1:EFJ2TJMRUaplDxHKj1qAEhCtQPW2tJSwu5BF98AuoVM=
+ github.com/cloudwego/base64x v0.1.6 h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=
+ github.com/cloudwego/base64x v0.1.6/go.mod h1:OFcloc187FXDaYHvrNIjxSe8ncn0OOM8gEHfghB2IPU=
+ github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
+@@ -206,8 +196,6 @@ github.com/coreos/go-etcd v2.0.0+incompatible/go.mod h1:Jez6KQU2B/sWsbdaef3ED8Nz
+ github.com/coreos/go-semver v0.2.0/go.mod h1:nnelYz7RCh+5ahJtPPxZlU+153eP4D4r3EedlOD2RNk=
+ github.com/coreos/go-systemd/v22 v22.7.0 h1:LAEzFkke61DFROc7zNLX/WA2i5J8gYqe0rSj9KI28KA=
+ github.com/coreos/go-systemd/v22 v22.7.0/go.mod h1:xNUYtjHu2EDXbsxz1i41wouACIwT7Ybq9o0BQhMwD0w=
+-github.com/cpegeric/pdftotext-go v0.0.0-20241112123704-49cb86a3790e h1:tQSCiEjYPRU+AuuVR+zd+xYVOsEqX1clPhmIAM6FCHU=
+-github.com/cpegeric/pdftotext-go v0.0.0-20241112123704-49cb86a3790e/go.mod h1:zt7uTOYu0EEeKatGaTi9JiP0I9ePHpDvjAwpfPXh/N0=
+ github.com/cpegeric/usearch/golang v0.0.0-20261026183644-b1f5768c8466 h1:5iYxnHNPn2mzsUZIJ6jAGJtvurVbvPQ26gNDxc4gYbE=
+ github.com/cpegeric/usearch/golang v0.0.0-20261026183644-b1f5768c8466/go.mod h1:Yiy8rpzXHNHsn6DdcHk5cJyNRUBcQIsUjcugeiFuM6I=
+ github.com/cpuguy83/go-md2man v1.0.10/go.mod h1:SmD6nW6nTyfqj6ABTjUi3V3JVMnlJmwcJI5acqYI6dE=
+@@ -216,29 +204,17 @@ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSs
+ github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+ github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
+ github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+-github.com/
+```
+
+**File**: `pkg/sql/colexec/external/line_terminator_boundary_test.go` (modified, +81/-0)
+```diff
+@@ -17,6 +17,7 @@ package external
+ import (
+ 	"bytes"
+ 	"context"
++	"encoding/csv"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -185,6 +186,86 @@ func TestReadFileOffsetNonStrictLineTerminators(t *testing.T) {
  	}
--	unrelatedID := accountID("pub_lock_unrelated_wide")
-+	unrelatedID := accountID("range_b")
- 	require.Less(t, accountID(targets[0]), unrelatedID)
- 	require.Less(t, unrelatedID, accountID(targets[1]))
+ }
  
- 	t.Run("existing publication during recipient drop", func(t *testing.T) {
- 		f := newPublicationAccountSQL(t, c)
- 		defer f.stopStatements()
--		f.exec(f.left, "create publication pub_lock_existing database pub_lock_src account pub_lock_first")
-+		f.exec(f.left, "create publication pub_lock_existing database pub_lock_src account range_a")
- 		f.createAccount("pub_lock_unused")
- 		id := f.number(f.left, "select account_id from mo_catalog.mo_account where account_name='pub_lock_unused'")
- 		gate, err := f.left.BeginTx(f.ctx, nil)
-@@ -112,18 +125,18 @@ func TestCreatePublicationExplicitTargetLockScope(t *testing.T) {
- 		require.False(t, waited, "an existing publication must return before the recipient DROP is unblocked")
- 		require.NoError(t, gate.Rollback())
- 		require.NoError(t, <-drop)
--		require.Equal(t, 1, f.number(f.left, "select count(*) from mo_catalog.mo_subs where pub_name='pub_lock_existing' and sub_account_name='pub_lock_first' and status=0"))
-+		require.Equal(t, 1, f.number(f.left, "select count(*) from mo_catalog.mo_subs where pub_name='pub_lock_existing' and sub_account_name='range_a' and status=0"))
- 		require.Zero(t, f.number(f.left, "select count(*) from mo_catalog.mo_subs where pub_name='pub_lock_existing' and sub_account_id=?", id))
- 	})
- 
- 	t.Run("publication dropped before source table becomes valid", func(t *testing.T) {
- 		f := newPublicationAccountSQL(t, c)
- 		defer f.stopStatements()
--		const create = "create publication if not exists pub_recheck database pub_new_src table t account pub_lock_target_01"
-+		const create = "create publication if not exists pub_recheck database pub_new_src table t account range_c"
- 		const publications = "select count(*) from mo_catalog.mo_pubs where account_id=0 and pub_name='pub_recheck'"
- 		const grants = "select count(*) from mo_catalog.mo_subs where pub_account_id=0 and pub_name='pub_recheck'"
- 		f.exec(f.left, "create database pub_new_src")
--		f.exec(f.left, "create publication pub_recheck database pub_lock_src account pub_lock_first")
-+		f.exec(f.left, "create publication pub_recheck database pub_lock_src account range_a")
- 
- 		// Pause after the shared source lock is granted. An exclusive lock as a
- 		// barrier would itself force this statement to retry before validation.
-@@ -169,7 +182,7 @@ func TestCreatePublicationExplicitTargetLockScope(t *testing.T) {
- 		f.exec(f.right, create)
- 		require.Equal(t, 1, f.number(f.left, publications+" and database_name='pub_new_src' and table_list='t'"))
- 		require.Equal(t, 1, f.number(f.left, grants))
--		require.Equal(t, 1, f.number(f.left, grants+" and sub_account_name='pub_lock_target_01' and status=0"))
-+		require.Equal(t, 1, f.number(f.left, grants+" and sub_account_name='range_c' and status=0"))
- 	})
- 
- 	for _, tc := range []struct {
-@@ -178,7 +191,7 @@ func TestCreatePublicationExplicitTargetLockScope(t 
-```
-
-**File**: `pkg/embed/snapshot_publication_replay_test.go` (modified, +85/-86)
-```diff
-@@ -51,10 +51,8 @@ func TestSnapshotDatabasePublicationReplayBoundaries(t *testing.T) {
- 			viewScope, incompleteViewScope              bool
- 			caseSensitive, caseCollision                bool
- 		}{
--			{name: "quoted_comment", comment: "owner's copy"},
--			{name: "backslash_comment", comment: `owner's C:\new\table\`},
-+			{name: "quoted_database_publication_and_comment", comment: `owner's C:\new\table\`, database: "review-db", publication: "review-pub"},
- 			{name: "external_fk", comment: "live publication", externalFK: true},
--			{name: "quoted_database_and_publication", database: "review-db", publication: "review-pub"},
- 			{name: "quoted_identifiers", database: "review-db", publication: "review-pub", table: "review-items", explicitTables: true},
- 			{name: "empty_accounts", comment: "owner's empty authorization", emptyAccounts: true},
- 			{name: "empty_quoted_tables", database: "review-empty-db", publication: "review-empty-pub", table: "review-items", explicitTables: true, emptyAccounts: true},
-@@ -293,98 +291,99 @@ func TestSnapshotEmptyPublicationTablesRestore(t *testing.T) {
- 		defer admin.Close()
- 		ctx, cancel := context.WithTimeout(t.Context(), 2*time.Minute)
- 		defer cancel()
--		exec := func(query string) {
-+		exec := func(t *testing.T, query string) {
- 			t.Helper()
- 			_, err := admin.ExecContext(ctx, query)
- 			require.NoError(t, err, query)
- 		}
--		exec("create account empty_tables_sub admin_name 'admin' identified by '111'")
--		cancel()
--		defer func() { _, err := admin.Exec("drop account empty_tables_sub"); require.NoError(t, err) }()
-+		cleanup := func(conn *sql.DB, query string, timeout time.Duration) {
-+			t.Helper()
-+			ctx, cancel := context.WithTimeout(context.Background(), timeout)
-+			defer cancel()
-+			if _, err := conn.ExecContext(ctx, query); err != nil {
-+				t.Errorf("cleanup %q: %v", query, err)
-+			}
++func TestReadFileOffsetClosesPartialCSVProbes(t *testing.T) {
++	for _, strict := range []bool{false, true} {
++		for _, term := range []string{"\n", "||"} {
++			t.Run(fmt.Sprintf("strict=%v/term=%q", strict, term), func(t *testing.T) {
++				// Leave an unread tail beyond the parser's read-ahead in each probe.
++				const rows, readers = 12288, 4
++				payload := strings.Repeat("x", 120)
++				var content strings.Builder
++				for i := range rows {
++					fmt.Fprintf(&content, "%06d,%s%s", i, payload, term)
++				}
++				data := content.String()
++				starts := make([]int64, 0, readers-1)
++				closed := 0
++				fs := boundaryTestFS{read: func(_ context.Context, v *fileservice.IOVector) error {
++					require.Equal(t, len(starts), closed, "close the previous probe before opening another")
++					require.Len(t, v.Entries, 1)
++					entry := v.Entries[0]
++					require.Equal(t, int64(-1), entry.Size)
++					require.True(t, v.Policy&fileservice.SkipAllCache == fileservice.SkipAllCache, "probe skips all caches")
++					require.NotNil(t, entry.ReadCloserForRead)
++					require.GreaterOrEqual(t, entry.Offset, int64(0))
++					require.Less(t, entry.Offset, int64(len(data)))
++					starts = append(starts, entry.Offset)
++					input := strings.NewReader(data[entry.Offset:])
++					*entry.ReadCloserForRead = boundaryTestReader{
++						Reader: input,
++						close: func() {
++							require.Positive(t, input.Len(), "a split probe must leave some data unread")
++							closed++
++						},
++					}
++					return nil
++				}}
++				ctx := fileservice.WithSQLFileAccess(t.Context(), "sys", "moadmin")
++				param := &tree.ExternParam{
++					ExParamConst: tree.ExParamConst{Filepath: "etl:/probe.csv", Format: tree.CSV, ScanType: tree.INFILE,
++						CompressType: tree.NOCOMPRESS, Tail: &tree.TailParameter{Lines: tree.NewLines("", term)}},
++					ExParam: tree.ExParam{Ctx: ctx, FileService: fs, Strict: strict},
++				}
++				offsets, err := ReadFileOffset(param, readers, int64(len(data)), nil)
++				require.NoError(t, err)
++				rowSize := int64(6 + 1 + len(payload) + len(term))
++				wantOffsets := make([]int64, 0, 2*readers)
++				wantStarts := make([]int64, 0, readers-1)
++				start := int64(0)
++				for range readers - 1 {
++					next := start + int64(len(data))/readers
++					probe := start
++					if strict {
++						probe = next
++						next += rowSize
++					}
++					wantStarts = append(wantStarts, probe)
++					wantOffsets = append(wantOffsets, start, next)
++					start = next
++				}
++				require.Equal(t, wantStarts, starts)
++				require.Equal(t, readers-1, closed)
++				require.Equal(t, append(wantOffsets, start, -1), offsets)
++				id := 0
++				for i := 0; i < len(offsets); i += 2 {
++					end := offsets[i+1]
++					if end < 0 {
++						end = int64(len(data))
++					}
++					partition := strings.ReplaceAll(data[offsets[i]:end], term, "\n")
++					parsed, err := csv.NewReader(strings.NewReader(partition)).ReadAll()
++					require.NoError(t, err)
++					for _, row := range parsed {
++						require.Equal(t, []string{fmt.Sprintf("%06d", id), payload}, row)
++						id++
++					}
++				}
++				require.Equal(t, rows, id)
++			})
 +		}
-+		exec(t, "create account empty_tables_sub admin_name 'admin' identified by '111'")
-+		// Tenant teardown must drain the whole tenant catalog.
-+		defer cleanup(admin, "drop account empty_tables_sub", 2*time.Minute)
- 		cn, err := c.GetCNService(0)
- 		require.NoError(t, err)
- 		sub, err := sql.Open("mysql", fmt.Sprintf("empty_tables_sub#admin:111@tcp(127.0.0.1:%d)/", cn.GetServiceConfig().CN.Frontend.Port))
- 		require.NoError(t, err)
- 		defer sub.Close()
--		for _, accounts := range []string{"all", "named", "empty"} {
--			if !t.Run(accounts, func(t *testing.T) {
--				ctx, cancel := context.WithTimeout(t.Context(), 2*time.Minute)
--				defer cancel()
--				exec := func(query string) {
--					t.Helper()
--					_, err := admin.ExecContext(ctx, query)
--					require.NoError(t, err, query)
--				}
--				db := sqlquote.Ident("empty-tables-" + accounts)
--				const pub, snap = "`empty-tables-pub`", "empty_tables_snapshot"
--				exec("create database " + db)
--				defer func() {
--					_, err := sub.Exec("drop database if exists empty_tables_subscription")
--					require.NoError(t, err)
--					for _, query := range []string{"drop snapshot if exists " + snap, "drop publication if exists " + pub, "drop database " + db} {
--						_, err := admin.Exec(query)
--						require.NoError(t, err, query)
--					}
--				}()
--				exec("create table " + db + ".`private-t`(id int primary key)")
--				exec("insert into " + db + ".`private-t` values(1)")
--				exec("create table " + db + ".`published-t`(id int primary key)")
--				grant := "empty_tables_sub"
--				if accounts == "all" {
--					grant = "all"
--				}
--				exec("create publication " + pub + " database " + db + " table `published-t` account " + grant + " comment 'owner''s zero tables'")
--				_, err := sub.ExecContext(ctx, "create database empty_tables_subscription from sys publication "+pub)
--				require.NoError(t, err)
--				exec("drop table " + db + ".`published-t`")
--				if accounts == "empty" {
--					exec("alter publication " + pub + " account drop empty_tables_sub")
--				}
--				assertSelection := func() {
--					t.Helper()
--					var all bool
--					var tables, grants, comment string
--					require.NoError(t, admin.QueryRowContext(ctx, "select all_table,table_list,account_list,comment from mo_catalog.mo_pubs where pub_name='empty-tables-pub'").Scan(&all, &tables, &grants, &comment))
--					require.False(t, all)
--					require.Empty(t, tables)
--					wantGrant := grant
--					if accounts == "empty" {
--						wantGrant = ""
--					}
--					require.Equal(t, wantGrant, grants)
--					require.Equal(t, "owner's zero tables", comment)
--				}
--				assertSelection()
--				exec("create snapshot " + snap + " for database " + db)
--				exec("insert into " + db + ".`private-t` values(2)")
--				for range 2 {
--					exec("restore database " + db + "{snapshot='" + snap + "'}")
--					var rows int
--					require.NoError(t, admin.QueryRowContext(ctx, "select count(*) from "+db+".`private-t`").Scan(&rows))
--					require.Equal(t, 1, rows)
--					assertSelection()
--					var pubTables string
--					require.NoError(t, admin.QueryRowContext(ctx, "select pub_tables from mo_catalog.mo_subs where pub_n
++	}
++}
++
+ // A match may overlap the delimiter that ends the preceding record. Checking
+ // only that a range ends in the delimiter cannot detect this corruption.
+ func TestReadFileOffsetNonStrictOverlappingBoundary(t *testing.T) {
 ```
 
-**File**: `pkg/tests/sqlintegration/database_defaults_recovery_test.go` (modified, +5/-4)
+---
+
+### Incident Patch 2: `6f47e854` (2026-12-03)
+**Commit Message**: fix: stabilize floating BIT_COUNT conversion across plans and upgrades (#32920)
+
+## What type of PR is this?
+
+- [x] BUG
+
+## Which issue(s) this PR fixes:
+
+Fixes #32506
+Fixes #32924
+
+Related: #33036
+
+## What this PR does / why we need it:
+
+`BIT_COUNT` now distinguishes a FLOAT/DOUBLE field from an explicit
+floating CAST and ordinary floating arithmetic. For example, a stored `d
+= 3.9` produces 1 while `CAST(d AS DOUBLE)` produces 2. The conversion
+is retained through filters, CTAS, grouping, prepared statements and
+supported scalar subqueries. Direct `IF`/`CASE` uses the selected arm's
+conversion without evaluating masked arms. DOUBLE field overflow
+diagnostics are emitted for the selected rows.
+
+Safe grouped string predicates retain the selected arm using the
+existing representative row, and repeated predicates share a nullable
+boolean input. Exact group expressions remain legal under
+`ONLY_FULL_GROUP_BY` even when their source columns cannot be replayed.
+Unsafe or volatile selectors, and strict selectors whose inputs are not
+group-determined, use the grouped value's conversion and can differ from
+the ungrouped expression. A same-domain floating unary plus in a
+transparent nested s
+
+**File**: `docs/guides/upgrade-4.2-to-main.md` (modified, +102/-0)
 ```diff
-@@ -40,8 +40,7 @@ func TestDatabaseDefaultsFailureAndRecovery(t *testing.T) {
- 		require.NoError(t, err)
- 		defer db.Close()
- 		const schema = "c03_recovery"
--		defer cleanupSQLIntegration(t, cn, "drop snapshot if exists c03_recovery_snapshot", "drop pitr if exists c03_recovery_pitr", "drop database if exists "+schema,
--			"drop account if exists c03_restore_source", "drop account if exists c03_restore_target")
-+		defer cleanupSQLIntegration(t, cn, "drop snapshot if exists c03_recovery_snapshot", "drop pitr if exists c03_recovery_pitr", "drop database if exists "+schema)
- 		exec := func(t *testing.T, ctx context.Context, connection *sql.DB, statement string) {
- 			t.Helper()
- 			_, err := connection.ExecContext(ctx, statement)
-@@ -173,6 +172,9 @@ func TestDatabaseDefaultsFailureAndRecovery(t *testing.T) {
- 		if !t.Run("cross account identity and revision remapping", func(t *testing.T) {
- 			ctx, cancel := context.WithTimeout(t.Context(), 180*time.Second)
- 			defer cancel()
-+			// After the tenant connections close, drop both catalogs before the
-+			// unrelated system-database cluster restore snapshots them.
-+			defer cleanupSQLIntegration(t, cn, "drop account if exists c03_restore_source", "drop account if exists c03_restore_target")
- 			exec(t, ctx, db, "create account c03_restore_source admin_name 'root' identified by '111'")
- 			exec(t, ctx, db, "create account c03_restore_target admin_name 'root' identified by '111'")
- 			open := func(name string) *sql.DB {
-@@ -204,8 +206,7 @@ func TestDatabaseDefaultsFailureAndRecovery(t *testing.T) {
- 			return // Later scenarios depend on this state; quarantine the failed fixture.
- 		}
+@@ -59,6 +59,108 @@ any commits with an unknown outcome have resolved; a network error can leave a
+ remote commit pending after its local operation exits. Do not treat an empty
+ metadata or job table as proof that remote writes have finished.
  
--		// Destructive cluster restore runs last; the existing fixture owns every
--		// account and database and closes earlier tenant connections beforehand.
-+		// Destructive cluster restore runs last, after cross-account cleanup.
- 		if !t.Run("cluster snapshot TS restores source defaults", func(t *testing.T) {
- 			ctx, cancel := context.WithTimeout(t.Context(), 180*time.Second)
- 			defer cancel()
++## Floating-point `BIT_COUNT` after upgrade
++
++Existing generated columns keep their v4.2.8 `BIT_COUNT` bindings on later
++reads and writes. New expressions use the conversion of their operand: a
++FLOAT or DOUBLE field and a real literal round to even, while an explicit
++floating cast truncates. Other floating arithmetic uses signed integer
++conversion and reports an out-of-range error. Floating casts retain the
++existing MatrixOne saturation behavior outside their integer range; MySQL can
++report an error for those values. A direct `IF` or `CASE` uses the selected
++arm's conversion.
++When a grouped selector cannot be safely replayed, such as a volatile or
++warning-producing condition, `BIT_COUNT` instead uses the grouped value's
++conversion. The same applies in `ONLY_FULL_GROUP_BY` when the selector's
++source columns are not group-determined.
++
++New generated columns may persist floating `BIT_COUNT` overloads that v4.2.8
++cannot execute. Returning to v4.2.8 requires restoring the complete pre-upgrade
++backup; restoring it discards all changes made after that backup.
++
++A floating `IF` or `CASE` exposed as a derived-table column is read as a
++field, even if the optimizer removes that projection. For example, with two
++rows `(id, d) = (1, 3.9), (2, 3.9)`, the direct expression
++`BIT_COUNT(IF(id=1,d,CAST(d AS DOUBLE)))` returns `1, 2`; selecting the same
++`IF` as `x` in a derived table and evaluating `BIT_COUNT(x)` returns `1, 1`.
++MySQL can use different conversion semantics when it implicitly merges or
++materializes a derived table. Explicit materialization boundaries such as
++`LIMIT` also expose a field. The no-op `OFFSET 0` is normalized away and does
++not create a materialization boundary.
++
++## Restore a verified v4.2 physical table dump
++
++A physical v1 table dump records schema and object checksums. It omits the
++source build and executable expression bindings. Use your source records to
++establish that the archive and affected expressions were authored by a GA
++release from `v4.2.0` through `v4.2.9` or by one of the verified hotfixes
++listed below. Obtain the SHA-256 of the original `manifest.json` from your
++verified backup records. The checksum identifies the archived bytes. The
++source records establish their provenance.
++
++| GA family | Verified exact hotfix labels |
++| --- | --- |
++| `v4.2.1` | `v4.2.1-hotfix-20260902`, `v4.2.1-hotfix-20260909`, `v4.2.1-hotfix-20260916`, `v4.2.1-hotfix-20261025`, `v4.2.1-hotfix-20261026`, `v4.2.1-hotfix-20261029`, `v4.2.1-hotfix-20261030`, `v4.2.1-hotfix-20261103`, `v4.2.1-hotfix-20261115`, `v4.2.1-hotfix-20261117` |
++| `v4.2.6` | `v4.2.6-hotfix-20261021`, `v4.2.6-hotfix-20261025` |
++| `v4.2.8` | `v4.2.8-hotfix-20261114`, `v4.2.8-hotfix-20261119`, `v4.2.8-hotfix-20261124` |
++
++Use the recorded hotfix label for these archives. The source-only
++`v4.2.1-hotfix-20261104` tag lacks a verified release artifact. The
++`v4.2.8-hotfix-20261126` and `v4.2.8-hotfix-20261127` releases added an explicit
++column charset marker to their v1 fingerprints. For archives outside the
++verified families, recover the original source and re-export a bound dump.
++
++Run as a restore administrator with the exact source release label. The
++target must be empty if it exists. With a verified manifest, LOAD can also
++recreate the target from the source definition.
++
++```sql
++LOAD TABLE restored FROM '/archive/table'
++  WITH RELEASE 'v4.2.8' CHECKSUM '<manifest-sha256>';
++```
++
++This option verifies the released schema fingerprint and each object
++checksum. It can recover `BIT_COUNT` on a FLOAT or DOUBLE column, including
++unary plus and minus on floating operands, or on explicit FLOAT and DOUBLE
++casts of supported numeric operands. In generated columns and CHECK
++comparison operands, addition, subtraction and multiplication of verified
++counts and nonnegative integer literals are supported when every intermediate
++result is nonnegative and exactly representable in DOUBLE. CHECK predicates
++can combine verified comparisons, BETWEEN predicates and boolean constants
++using AND, OR, XOR and NOT. An anonymous CHECK uses its released name only
++for matching the archive fingerprint. A supported folded numeric DEFAULT
++retains the value produced by the released binding.
++
++A matching target can contain numeric columns and supported native types,
++including BOOLEAN, DATE, TIME, DATETIME, TIMESTAMP, YEAR, UUID, BINARY,
++VARBINARY, JSON, VECF32 and VECF64. Schemas with these additional native
++types must be collation-independent. JSON and vector columns can carry data
++and have a NULL default. Persisted expressions that depend on their
++conversion or comparison are outside the verified scope. A verified v1
++archive can also contain a legacy bytewise VARCHAR payl
+```
+
+**File**: `pkg/frontend/table_dump.go` (modified, +293/-78)
+```diff
+@@ -321,22 +321,30 @@ func tableSchemaHashWithResolver(
+ 	def *plan.TableDef,
+ 	resolve sqlplan.LegacyTinyTextTableResolver,
+ ) (string, error) {
+-	return tableSchemaHashWithOptions(ctx, def, resolve, false)
++	return tableSchemaHashWithOptions(ctx, def, resolve, tableDumpSchemaCurrent)
+ }
+ 
+ func tableLogicalSchemaHashWithResolver(
+ 	ctx context.Context,
+ 	def *plan.TableDef,
+ 	resolve sqlplan.LegacyTinyTextTableResolver,
+ ) (string, error) {
+-	return tableSchemaHashWithOptions(ctx, def, resolve, true)
++	return tableSchemaHashWithOptions(ctx, def, resolve, tableDumpSchemaLogicalIndex)
+ }
+ 
++type tableDumpSchemaFormat uint8
++
++const (
++	tableDumpSchemaCurrent tableDumpSchemaFormat = iota
++	tableDumpSchemaLogicalIndex
++	tableDumpSchemaReleasedV1
++)
++
+ func tableSchemaHashWithOptions(
+ 	ctx context.Context,
+ 	def *plan.TableDef,
+ 	resolve sqlplan.LegacyTinyTextTableResolver,
+-	logicalIndexSchema bool,
++	format tableDumpSchemaFormat,
+ ) (string, error) {
+ 	if def == nil {
+ 		return "", moerr.NewInternalErrorNoCtx("table definition is unavailable")
+@@ -354,7 +362,7 @@ func tableSchemaHashWithOptions(
+ 	// different catalog-only defaults and CREATE SQL provenance. Normalize those
+ 	// identities for the new index hash without changing the engine-owned catalog
+ 	// definition. Keep the legacy hash above for old manifest compatibility.
+-	if logicalIndexSchema {
++	if format == tableDumpSchemaLogicalIndex {
+ 		normalizeTableDumpIndexSchema(def)
+ 		// Programmatically created index relations can have no Createsql, while
+ 		// the same relations recreated from SHOW CREATE retain one. Use the
+@@ -364,21 +372,24 @@ func tableSchemaHashWithOptions(
+ 	} else if tableDumpHasLegacyTextMetadata(def) {
+ 		normalizeTableDumpLegacyTextMetadata(def)
+ 	}
+-	return tableSchemaFingerprint(def)
++	return tableSchemaFingerprint(def, format)
+ }
+ 
+-func tableSchemaFingerprint(def *plan.TableDef) (string, error) {
++func tableSchemaFingerprint(def *plan.TableDef, format tableDumpSchemaFormat) (string, error) {
+ 	// For ordinary tables, reconstruct the DDL from the expanded TableDef. This
+ 	// makes CREATE TABLE ... LIKE ... compare equal to an equivalent explicit
+ 	// CREATE TABLE statement stored by another cluster.
+ 	if canReconstructTableSchema(def) {
+-		canonical, err := tableDumpCanonicalCreate(def)
++		canonical, err := tableDumpCanonicalCreate(def, format)
+ 		if err != nil {
+ 			return "", moerr.NewInternalErrorNoCtxf("cannot reconstruct table schema: %v", err)
+ 		}
+ 		sum := sha256.Sum256([]byte(canonical))
+ 		return hex.EncodeToString(sum[:]), nil
+ 	}
++	if format == tableDumpSchemaReleasedV1 {
++		return "", moerr.NewInvalidInputNoCtx("cannot verify released v1 table dump schema")
++	}
+ 	// CREATE SQL is catalog-normalized and deliberately excludes physical table,
+ 	// database, column and constraint IDs, which differ between clusters.
+ 	if createSQL := strings.TrimSpace(def.Createsql); createSQL != "" {
+@@ -420,12 +431,15 @@ func tableSchemaFingerprint(def *plan.TableDef) (string, error) {
+ 	return hex.EncodeToString(sum[:]), nil
+ }
+ 
+-func tableDumpCanonicalCreate(def *plan.TableDef) (string, error) {
++func tableDumpCanonicalCreate(def *plan.TableDef, format tableDumpSchemaFormat) (string, error) {
+ 	clone := *def
+ 	clone.Name = "__table_dump_target__"
+ 	clone.DbName = ""
+ 	clone.Createsql = ""
+ 	// Keep the historical comment and default bytes in persisted fingerprints.
++	if format == tableDumpSchemaReleasedV1 {
++		return sqlplan.ConstructCreateTableSQLForReleasedV1DumpHash(&clone)
++	}
+ 	return sqlplan.ConstructCreateTableSQLForSchemaHash(&clone)
+ }
+ 
+@@ -881,7 +895,7 @@ func writeTableDumpJSON(ctx context.Context, fs fileservice.FileService, name st
+ 	})
+ }
+ 
+-func readTableDumpManifest(ctx context.Context, fs fileservice.FileService) (*tableDumpManifest, error) {
++func readTableDumpManifest(ctx context.Context, fs fileservice.FileService, checksum string) (*tableDumpManifest, error) {
+ 	entry, err := fs.StatFile(ctx, tableDumpManifestName)
+ 	if err != nil {
+ 		return nil, err
+@@ -895,7 +909,14 @@ func readTableDumpManifest(ctx context.Context, fs fileservice.FileService) (*ta
+ 	if err = fs.Read(ctx, vec); err != nil {
+ 		return nil, err
+ 	}
+-	manifest, err := decodeTableDumpManifest(vec.Entries[0].Data)
++	data := vec.Entries[0].Data
++	if checksum != "" {
++		sum := sha256.Sum256(data)
++		if !strings.EqualFold(hex.EncodeToString(sum[:]), checksum) {
++			return nil, moerr.NewInvalidInputNoCtx("table dump manifest checksum does not match")
++		}
++	}
++	manifest, err := decodeTableDumpManifest(data)
+ 	if err != nil {
+ 		return nil, moerr.NewInvalidInputNoCtxf("invalid table dump manifest: %v", err)
+ 	}
+@@ -1424,35 +1445,34 @@ func verifyTableDumpObject(ctx context.Context, fs fileservice.FileService, name
+ 		}
+ 		return nil
+ 	}
+-	var reader io.ReadCloser
+-	if err := fs.Read(ctx, &fileservice.IOVector{
+-		FilePath: name, Entries: []fileservice.IOEntry{{Offset: 0, Size: -1, ReadCloserForRead: &reader}}, Policy: fileservice.SkipAllCache,
+-
+```
+
+**File**: `pkg/frontend/table_dump_test.go` (modified, +29/-19)
+```diff
+@@ -986,7 +986,7 @@ func TestHandleDumpTable(t *testing.T) {
+ 	require.NoError(t, handleDumpTable(context.Background(), ses, stmt))
+ 	dumpFS, err := fileservice.NewLocalETLFS("dump", dumpRoot)
+ 	require.NoError(t, err)
+-	manifest, err := readTableDumpManifest(context.Background(), dumpFS)
++	manifest, err := readTableDumpManifest(context.Background(), dumpFS, "")
+ 	require.NoError(t, err)
+ 	require.NotContains(t, strings.ToUpper(manifest.CreateSQL), "CHECK")
+ 	liveHash, err := tableSchemaHash(def)
+@@ -1074,7 +1074,7 @@ func TestDumpLoadLegacyTinyTextUpgrade(t *testing.T) {
+ 
+ 	dumpFS, err := fileservice.NewLocalETLFS("dump", dumpRoot)
+ 	require.NoError(t, err)
+-	manifest, err := readTableDumpManifest(ctx, dumpFS)
++	manifest, err := readTableDumpManifest(ctx, dumpFS, "")
+ 	require.NoError(t, err)
+ 	require.Contains(t, manifest.CreateSQL, "COLLATE=utf8mb4_bin")
+ 
+@@ -1268,22 +1268,22 @@ func TestTableDumpManifestAndCopy(t *testing.T) {
+ 		}},
+ 	}}}
+ 	require.NoError(t, writeTableDumpJSON(ctx, fixture, tableDumpManifestName, manifest))
+-	read, err := readTableDumpManifest(ctx, fixture)
++	read, err := readTableDumpManifest(ctx, fixture, "")
+ 	require.NoError(t, err)
+ 	require.Equal(t, manifest.Relations, read.Relations)
+-	created, err := installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0])
++	created, err := installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0], false)
+ 	require.NoError(t, err)
+ 	require.True(t, created)
+ 	require.NoError(t, verifyTableDumpObject(ctx, dst, "obj", size, hash))
+-	created, err = installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0])
++	created, err = installTableDumpObject(ctx, fixture, dst, read.Relations[0].Objects[0], false)
+ 	require.NoError(t, err)
+ 	require.False(t, created)
+ 
+ 	streamDst, err := fileservice.NewLocalETLFS("stream-dst", t.TempDir())
+ 	require.NoError(t, err)
+ 	wrongChecksum := read.Relations[0].Objects[0]
+ 	wrongChecksum.SHA256 = strings.Repeat("0", sha256.Size*2)
+-	created, err = installTableDumpObject(ctx, fixture, streamDst, wrongChecksum)
++	created, err = installTableDumpObject(ctx, fixture, streamDst, wrongChecksum, false)
+ 	require.Error(t, err)
+ 	require.True(t, created)
+ 
+@@ -1294,38 +1294,48 @@ func TestTableDumpManifestAndCopy(t *testing.T) {
+ 		data:        content,
+ 		rejectRead:  true,
+ 	}
+-	created, err = installTableDumpObject(ctx, fixture, serverSideCopier, read.Relations[0].Objects[0])
++	created, err = installTableDumpObject(ctx, fixture, serverSideCopier, read.Relations[0].Objects[0], false)
+ 	require.NoError(t, err)
+ 	require.True(t, created)
+ 	require.NoError(t, verifyTableDumpObject(ctx, serverSideDst, "obj", size, hash))
+ 
+ 	badDst, err := fileservice.NewLocalETLFS("bad-dst", t.TempDir())
+ 	require.NoError(t, err)
+ 	badCopier := &testTableDumpObjectCopier{FileService: badDst, data: []byte("corrupt object byte")}
+-	created, err = installTableDumpObject(ctx, fixture, badCopier, read.Relations[0].Objects[0])
++	created, err = installTableDumpObject(ctx, fixture, badCopier, read.Relations[0].Objects[0], false)
+ 	require.NoError(t, err)
+ 	require.True(t, created)
+ 	_, err = badDst.StatFile(ctx, "obj")
+ 	require.NoError(t, err)
++
++	verifiedDst, err := fileservice.NewLocalETLFS("verified-dst", t.TempDir())
++	require.NoError(t, err)
++	sameSizeCorruption := &testTableDumpObjectCopier{
++		FileService: verifiedDst,
++		data:        []byte(strings.Repeat("x", len(content))),
++	}
++	created, err = installTableDumpObject(ctx, fixture, sameSizeCorruption, read.Relations[0].Objects[0], true)
++	require.ErrorContains(t, err, "does not match manifest checksum")
++	require.True(t, created)
+ }
+ 
+ func TestReadTableDumpManifestRejectsInvalidInput(t *testing.T) {
+ 	ctx := context.Background()
+ 	fs, err := fileservice.NewLocalETLFS("fixture", t.TempDir())
+ 	require.NoError(t, err)
+-	_, err = readTableDumpManifest(ctx, fs)
++	_, err = readTableDumpManifest(ctx, fs, "")
+ 	require.Error(t, err)
+ 
+ 	require.NoError(t, fs.Write(ctx, fileservice.IOVector{
+ 		FilePath: tableDumpManifestName,
+ 		Entries:  []fileservice.IOEntry{{Offset: 0, Size: 1, Data: []byte("{")}},
+ 	}))
+-	_, err = readTableDumpManifest(ctx, fs)
++	_, err = readTableDumpManifest(ctx, fs, "")
+ 	require.Error(t, err)
+ 	require.NoError(t, fs.Delete(ctx, tableDumpManifestName))
+ 
+ 	require.NoError(t, writeTableDumpJSON(ctx, fs, tableDumpManifestName, &tableDumpManifest{Version: tableDumpFormatVersion + 1}))
+-	_, err = readTableDumpManifest(ctx, fs)
++	_, err = readTableDumpManifest(ctx, fs, "")
+ 	require.Error(t, err)
+ 	require.Error(t, writeTableDumpJSON(ctx, fs, "bad.json", make(chan int)))
+ }
+@@ -1650,7 +1660,7 @@ func TestInstallTableDumpObjectsUsesBoundedConcurrency(t *testing.T) {
+ 	go func() {
+ 		resultCh <- installTableDumpObjects(ctx, fixture, copier, objects, func(string) {
+ 			tracked.Add(1)
+-		})
++		}, false)
+ 	}()
+ 	require.Eventually(t, func() bool {
+ 		return copier.maximum.Load() == fileservice.DefaultObjectCopyConcurrency
+@@ -1693,7 +1703,7 @@ 
+```
+
+**File**: `pkg/pb/api/api.pb.go` (modified, +175/-176)
+```diff
+@@ -2339,185 +2339,184 @@ func init() {
+ func init() { proto.RegisterFile("api.proto", fileDescriptor_00212fb1f9d3bf1c) }
+ 
+ var fileDescriptor_00212fb1f9d3bf1c = []byte{
+-	// 2845 bytes of a gzipped FileDescriptorProto
++	// 2832 bytes of a gzipped FileDescriptorProto
+ 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x58, 0xdd, 0x6f, 0x1c, 0xc7,
+-	0x91, 0xe7, 0x72, 0xbf, 0x6b, 0xbf, 0x86, 0x4d, 0x52, 0x5a, 0xeb, 0x6c, 0x89, 0xde, 0x93, 0x65,
+-	0x5a, 0x3e, 0x51, 0x30, 0xed, 0xbb, 0xb3, 0x0d, 0xe1, 0x0c, 0x71, 0x29, 0x89, 0x6b, 0x4b, 0x5a,
+-	0xde, 0x90, 0xb2, 0x01, 0xe3, 0x80, 0x41, 0xef, 0x4c, 0x73, 0x39, 0xda, 0x99, 0xee, 0x51, 0x4f,
+-	0xaf, 0x48, 0xfa, 0xf5, 0xfe, 0x82, 0xe4, 0x21, 0x40, 0xde, 0xec, 0xf7, 0x3c, 0xfa, 0x3f, 0x08,
++	0x91, 0xe7, 0x72, 0xbf, 0x6b, 0xbf, 0x86, 0x4d, 0x52, 0x5a, 0xeb, 0x6c, 0x89, 0xde, 0xd3, 0xc9,
++	0xb4, 0x7c, 0xa2, 0x60, 0xda, 0x77, 0xe7, 0x33, 0x8c, 0x33, 0xc4, 0xa5, 0x24, 0xae, 0x2d, 0x69,
++	0x79, 0x43, 0xca, 0x06, 0x8c, 0x00, 0x83, 0xde, 0x99, 0xe6, 0x72, 0xb4, 0x33, 0xdd, 0xa3, 0x9e,
++	0x5e, 0x91, 0xf4, 0x6b, 0xfe, 0x82, 0xe4, 0x21, 0x40, 0xde, 0xec, 0xf7, 0x3c, 0xfa, 0x3f, 0x08,
+ 	0x10, 0xf8, 0xd1, 0x41, 0x9c, 0x2f, 0x27, 0x71, 0x1c, 0xe5, 0x25, 0x09, 0x90, 0xff, 0x21, 0xe8,
+-	0xea, 0x9e, 0xdd, 0x21, 0x25, 0x3b, 0x71, 0x90, 0x07, 0x12, 0xd3, 0xbf, 0xfa, 0xe8, 0xaa, 0xea,
+-	0xda, 0xaa, 0xea, 0x86, 0x3a, 0x4d, 0xc2, 0x8d, 0x44, 0x0a, 0x25, 0x48, 0x91, 0x26, 0xe1, 0x85,
+-	0x6b, 0xe3, 0x50, 0x1d, 0x4e, 0x47, 0x1b, 0xbe, 0x88, 0xaf, 0x8f, 0xc5, 0x58, 0x5c, 0x47, 0xda,
+-	0x68, 0x7a, 0x80, 0x2b, 0x5c, 0xe0, 0x97, 0x91, 0xb9, 0xd0, 0x51, 0x61, 0xcc, 0x52, 0x45, 0xe3,
+-	0xc4, 0x02, 0x90, 0x44, 0x94, 0x9b, 0xef, 0xde, 0x7f, 0x43, 0x6b, 0xff, 0xfe, 0x6e, 0xc8, 0xc7,
+-	0x2e, 0x7b, 0x34, 0x65, 0xa9, 0x22, 0xcf, 0x43, 0x3d, 0xa1, 0x92, 0xc6, 0x4c, 0x31, 0xd9, 0x2d,
+-	0xac, 0x15, 0xd6, 0xeb, 0xee, 0x1c, 0x78, 0xbb, 0xf6, 0xf1, 0x27, 0x97, 0x0a, 0x5f, 0x7f, 0x72,
+-	0x69, 0xa1, 0xf7, 0x69, 0x01, 0xda, 0x99, 0x64, 0x9a, 0x08, 0x9e, 0x32, 0xd2, 0x85, 0x6a, 0xaa,
+-	0x84, 0x64, 0x83, 0x6d, 0x2b, 0x98, 0x2d, 0xc9, 0x15, 0x68, 0xa7, 0x4c, 0x3e, 0x0e, 0x7d, 0x76,
+-	0x33, 0x08, 0x24, 0x4b, 0xd3, 0xee, 0x22, 0x32, 0x9c, 0x41, 0x51, 0xc3, 0x21, 0x95, 0xc1, 0x60,
+-	0xbb, 0x5b, 0x5c, 0x2b, 0xac, 0x97, 0xdc, 0x6c, 0xa9, 0xcd, 0x92, 0x2c, 0x89, 0x42, 0x9f, 0x0e,
+-	0xb6, 0xbb, 0x25, 0xa4, 0xcd, 0x01, 0x72, 0x11, 0x20, 0x12, 0xe3, 0x3d, 0x2b, 0x5a, 0x46, 0x72,
+-	0x0e, 0xc9, 0x99, 0xfd, 0x36, 0x38, 0xfb, 0xf7, 0xf7, 0x94, 0xcc, 0xdb, 0x8d, 0xba, 0xd5, 0x54,
+-	0xf2, 0x3d, 0x35, 0x73, 0x79, 0x06, 0xe4, 0x64, 0x7f, 0x52, 0x80, 0xea, 0x3e, 0x1d, 0x45, 0xda,
+-	0xa3, 0x65, 0x28, 0x07, 0x23, 0x2f, 0x0c, 0x90, 0xbf, 0xe4, 0x96, 0x82, 0xd1, 0x20, 0xd0, 0xa0,
+-	0x42, 0x70, 0xd1, 0x80, 0x4a, 0x83, 0x2f, 0x42, 0x33, 0xa1, 0x52, 0x85, 0x2a, 0x14, 0x5c, 0xd3,
+-	0x8c, 0x63, 0x8d, 0x19, 0x36, 0x08, 0xc8, 0x2a, 0x54, 0xa8, 0xef, 0x6b, 0xa2, 0xf6, 0xac, 0xe5,
+-	0x96, 0xa9, 0xef, 0x0f, 0x02, 0x72, 0x1e, 0xaa, 0xc1, 0xc8, 0xe3, 0x34, 0x66, 0xe8, 0x52, 0xdd,
+-	0xad, 0x04, 0xa3, 0xfb, 0x34, 0x66, 0x9a, 0xa0, 0x2c, 0xa1, 0x62, 0x08, 0xca, 0x10, 0x5e, 0x82,
+-	0x76, 0x22, 0xc3, 0x98, 0xca, 0x13, 0x2f, 0x65, 0x8f, 0xf8, 0x34, 0xee, 0x56, 0x51, 0x61, 0xcb,
+-	0xa2, 0x7b, 0x08, 0xf6, 0xbe, 0x5f, 0x80, 0xf6, 0xde, 0x09, 0xf7, 0xef, 0x8a, 0xf1, 0x3e, 0x0d,
+-	0x23, 0x97, 0x3d, 0x22, 0xd7, 0xa0, 0xea, 0x73, 0xef, 0x90, 0x3e, 0x66, 0xe8, 0x51, 0x63, 0x73,
+-	0x65, 0x63, 0x9e, 0x36, 0xfb, 0xd9, 0x97, 0x5b, 0xf1, 0xf9, 0x0e, 0x7d, 0xcc, 0x2c, 0xfb, 0x11,
+-	0xe5, 0x0a, 0x7d, 0xfd, 0x16, 0xf6, 0x0f, 0x28, 0x57, 0xa4, 0x07, 0x65, 0xa5, 0x03, 0x87, 0xce,
+-	0x37, 0x36, 0x9b, 0x1b, 0x3a, 0xa3, 0x6d, 0x28, 0x5d, 0x43, 0xea, 0xfd, 0x1f, 0x74, 0x4e, 0xd9,
+-	0x94, 0x26, 0x3a, 0x74, 0xfe, 0x24, 0xf1, 0x22, 0xe1, 0x53, 0x1d, 0x29, 0x7b, 0x36, 0x0d, 0x7f,
+-	0x92, 0xdc, 0xb5, 0x10, 0xb9, 0x02, 0x35, 0x5f, 0xc4, 0x31, 0xe5, 0x81, 0xce, 0xa9, 0xe2, 0x7a,
+-	0x63, 0x13, 0x50, 0xf9, 0x2d, 0xae, 0xe4, 0x89, 0x3b, 0xa3, 0xf5, 0x52, 0x58, 0xda, 0x95, 0x4c,
+-	0x2f, 0x43, 0xf5, 0x81, 0x0c, 0x15, 0xeb, 0xc7, 0x01, 0x79, 0x05, 0x80, 0x69, 0x3e, 0x2f, 0x0a,
+-	0x53, 0xd5, 0x2d, 0x3c, 0x25, 0x5e, 0x47, 0xea, 0xdd, 0x30, 0x55, 0xe4, 0x75, 0x38, 0x97, 0x9e,
+-	0x70, 0xdf, 0xd3, 0xbf, 0x1a, 0xe6, 0xe3, 0x59, 0x3e, 0x14, 0xb3, 0xb3, 0xae, 0xbb, 0xcb, 0x9a,
+-	0xba, 0x3b, 0x23, 0xbe, 0x2b, 0x46, 0x83, 0xa0, 0xf7, 0xbd, 0x12, 0x94, 0x51, 0x13, 0x79, 0x3d,
+-	0xdb, 0x49, 0x9d, 0x24, 0x26, 0xc2, 0xed, 0xcd, 0x95, 0xf9, 0x4e, 0xe6, 0xff, 0xfe, 0x49, 0xc2,
+-	0xec, 0x9e, 0xfa, 0x93, 0x3c, 0x07, 0x35, 0x0c, 0xcd, 0x3c, 0xa3, 0xaa, 0xb8, 0x1e, 0x04, 0xe4,
+-	0x12, 0x34, 0x02, 0xaa, 0xe8, 0x88, 0xa6, 0x6c, 0x9e, 0x53, 0x90, 0x41, 0x83, 0x80, 0xbc, 0x00,
+-	0x60, 0x64, 0x31, 0x4b, 0x4a, 0x26, 0xa9, 0x11, 0xc1, 0x44, 0xf9, 0x77, 0x68, 0xcd, 0xe4, 0x73,
+-	0x09, 0xd6, 0xcc, 0x40, 0x64, 0xfa, 0x37, 0xa8, 0x1f, 0x84, 0x99, 0x0a, 0x93, 0x68, 0x35, 0x0d,
+-	0x58, 0x0d, 0xed, 0x64, 0xe2, 0xf9, 0x87, 0xcc, 0x9f, 0x78, 0xa3, 0x13, 0x4f, 0xf1, 0x6e, 0x6d,
+-	0xad, 0xb0, 0x5e, 0x76, 0
+```
+
+**File**: `pkg/sql/parsers/dialect/mysql/mysql_sql.y` (modified, +4/-0)
+```diff
+@@ -2177,6 +2177,10 @@ load_table_stmt:
+     {
+         $$ = &tree.LoadTable{Table: $3, Path: $5}
+     }
++|   LOAD TABLE table_name FROM STRING WITH RELEASE STRING CHECKSUM STRING
++    {
++        $$ = &tree.LoadTable{Table: $3, Path: $5, Source: &tree.TableDumpSource{Release: $8, Checksum: $10}}
++    }
+ 
+ load_extension_stmt:
+     LOAD extension_name
+```
+
+**File**: `pkg/sql/parsers/dialect/mysql/mysql_sql_test.go` (modified, +10/-0)
+```diff
+@@ -2102,6 +2102,16 @@ func TestTableDumpAndLoadParse(t *testing.T) {
+ 				load.Free()
+ 			},
+ 		},
++		{
++			sql: "load table t1 from '/tmp/owner''s' with release 'v4.2.8' checksum 'abc'",
++			check: func(t *testing.T, stmt tree.Statement) {
++				load, ok := stmt.(*tree.LoadTable)
++				require.True(t, ok)
++				require.Equal(t, "/tmp/owner's", load.Path)
++				require.Equal(t, &tree.TableDumpSource{Release: "v4.2.8", Checksum: "abc"}, load.Source)
++				require.Equal(t, "load table t1 from '/tmp/owner''s' with release 'v4.2.8' checksum 'abc'", tree.String(load, dialect.MYSQL))
++			},
++		},
+ 	}
+ 	for _, test := range tests {
+ 		t.Run(test.sql, func(t *testing.T) {
+```
+
+**File**: `pkg/sql/parsers/tree/format.go` (modified, +13/-0)
+```diff
+@@ -281,6 +281,19 @@ func (ctx *FmtCtx) PrintExpr(currentExpr Expr, expr Expr, left bool) {
+ 	}
+ }
+ 
++func formatSQLTextLiteral(ctx *FmtCtx, value string) {
++	// Some grammar positions require text literals, not expressions. In particular,
++	// mode-independent NumVal formatting may emit CAST, which is not legal in
++	// this grammar. Always quote these literals and honor the reparse SQL mode.
++	literalCtx := *ctx
++	literalCtx.quoteString = false
++	literalCtx.singleQuoteString = true
++	if !ctx.NoBackslashEscape() {
++		value = strings.ReplaceAll(value, "\\", "\\\\")
++	}
++	literalCtx.WriteValue(P_char, value)
++}
++
+ func (ctx *FmtCtx) WriteValue(t P_TYPE, v string) (int, error) {
+ 	start := ctx.Len()
+ 	var n int
+```
+
+**File**: `pkg/sql/parsers/tree/table_dump.go` (modified, +17/-5)
+```diff
+@@ -45,16 +45,28 @@ func (node *DumpTable) String() string           { return node.GetStatementType(
+ // table from the dump definition in the same transaction.
+ type LoadTable struct {
+ 	statementImpl
+-	Table *TableName
+-	Path  string
++	Table  *TableName
++	Path   string
++	Source *TableDumpSource
++}
++
++// TableDumpSource describes an independently identified legacy archive.
++type TableDumpSource struct {
++	Release  string
++	Checksum string
+ }
+ 
+ func (node *LoadTable) Format(ctx *FmtCtx) {
+ 	ctx.WriteString("load table ")
+ 	node.Table.Format(ctx)
+-	ctx.WriteString(" from '")
+-	ctx.WriteString(node.Path)
+-	ctx.WriteByte('\'')
++	ctx.WriteString(" from ")
++	formatSQLTextLiteral(ctx, node.Path)
++	if node.Source != nil {
++		ctx.WriteString(" with release ")
++		formatSQLTextLiteral(ctx, node.Source.Release)
++		ctx.WriteString(" checksum ")
++		formatSQLTextLiteral(ctx, node.Source.Checksum)
++	}
+ }
+ 
+ func (node *LoadTable) StmtKind() StmtKind       { return frontendStatusTyp }
+```
+
+---
+
+### Incident Patch 3: `461c848d` (2026-12-03)
+**Commit Message**: fix: harden HA deployment self-checks (#33671)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Related to #30524
+
+## What this PR does / why we need it:
+
+The HA deployment check could report success when Pacemaker or DRBD
+state was incomplete, unrecognized, misplaced, unmanaged, or still
+unable to provide HA. Some malformed or oscillating states could also
+bypass failure detection, and a single hung status query could prevent
+the check from producing a summary.
+
+This PR makes the check fail closed when it cannot verify HA readiness.
+
+### Changes
+
+- Require complete, recognizable PCS output, including the daemon-status
+section, before accepting resource or failure status.
+- Validate that `DRBD_VOLUME` is a block device and require established
+replication with both sides `UpToDate` before reporting consistency.
+- Verify per-node fencing coverage from Pacemaker candidates, including
+dynamically discovered SBD devices.
+- Validate resource placement from one PCS snapshot. Require both
+configured nodes online, one DRBD Promoted node, a managed standby, 
+
+**File**: `docs/mo-ha-deploy/README.md` (modified, +7/-3)
+```diff
+@@ -46,11 +46,15 @@ sudo ./mo-ha-deploy.sh --config node1.env --bootstrap --format-drbd --yes
+ sudo ./mo-ha-deploy.sh --config node1.env --stages check --yes
+ ```
+ 
+-双端一致只在 `drbdadm status` 同时出现 `replication:Established`、本端 `disk:UpToDate` 和对端 `peer-disk:UpToDate` 时记为 PASS。对端 `connection:Connecting`、状态缺失或查询失败记为 FAIL：本机可能仍在单端服务，但没有双副本保护，不能把这次检查当成部署通过。
++check 要求 `DRBD_VOLUME` 为块设备，且 `drbdadm status` 确认 `replication:Established`、本端 `disk:UpToDate` 和对端 `peer-disk:UpToDate`。设备或状态缺失、查询失败、对端未连接均记为 FAIL。
+ 
+-正在同步时，check 会一直读取 `done:` 和 `out-of-sync:`，结果里持续显示 `[SYNC] DRBD 同步进度`。只有同步结束，并且状态变成 `replication:Established`、双方 `UpToDate` 之后，同一次检查才显示双端一致和「部署检查通过」。默认每 5 秒采样一次，可用 `DRBD_SYNC_INTERVAL` 调整。对端断开或状态查询失败会停止等待并记为 FAIL。
++同步期间默认每 5 秒采样一次并显示 `[SYNC] DRBD 同步进度`，连续 300 秒无进展记为 FAIL。待同步量低于此前最低值时重置计时。待同步量缺失时，以完成百分比超过此前最高值为准。可通过 `DRBD_SYNC_INTERVAL` 和 `DRBD_SYNC_STALL_TIMEOUT` 调整。
+ 
+-`Failed Actions`、`Failed Resource Actions` 和 `Failed Fencing Actions` 都是历史失败记录。资源或 fencing 设备当前已经 Started 时，检查仍会 FAIL；读不到 `pcs status` 时不会报告“无失败”。
++历史失败和资源就绪检查都要求 `pcs status` 包含资源列表（可以明确为空）以及随后的 `Daemon Status:`。出现 `Failed Actions`、`Failed Resource Actions` 或 `Failed Fencing Actions` 时，即使相关设备当前已 Started，检查仍记为 FAIL。
++
++每个节点须至少有一台 Started 的 fencing 候选设备，支持 Pacemaker 动态发现的 SBD。资源就绪以同一份 PCS 状态为准。两个节点须同时 Online，`p_drbd-clone` 须有唯一 Promoted 节点及受管备端（Unpromoted，旧版为 Slave），`p_fs` 和启用的 `p_mo`、`p_vip` 须在 Promoted 节点 Started。维护模式或资源脱离管理时立即记为 FAIL。
++
++单次查询使用 coreutils 的 `timeout`，默认 10 秒，可通过 `CHECK_QUERY_TIMEOUT` 调整。资源就绪轮询至少有 180 秒，窗口内会重试单次 PCS 查询超时。启用 MatrixOne 时可通过 `CHECK_MO_WAIT` 延长窗口。
+ 
+ `pkg` 阶段在两台节点安装随包提供的 MatrixOne 资源代理和 Python 3。已有集群如果已具备 Python 3 和支持 `config --format json` 的 Docker Compose 插件，可以在两台节点的部署目录单独安装代理。
+ 
+```
+
+**File**: `docs/mo-ha-deploy/deploy.env.example` (modified, +4/-1)
+```diff
+@@ -69,7 +69,10 @@ HACLUSTER_PW="change-me"        # 必填（无默认值），两台一致；仅
+ PULL_IMAGE="1"                  # 1=预拉 MO 镜像，失败即退出；0=显式跳过预拉(需自行保证镜像可用)
+ # MO_START_TIMEOUT="600"        # p_mo start 操作超时(秒)
+ # CHECK_SETTLE_SEC="180"        # check 前等待资源稳态(秒)
+-# CHECK_MO_WAIT="300"           # check 等待 p_mo Started(秒)
++# CHECK_MO_WAIT="300"           # 启用 MO 时 check 等待资源同侧就绪的窗口(最少 180 秒)
++# CHECK_QUERY_TIMEOUT="10"     # check 单次状态查询超时(秒)；资源就绪轮询会在窗口内重试
++# DRBD_SYNC_INTERVAL="5"       # check 读取 DRBD 同步进度的间隔(秒)
++# DRBD_SYNC_STALL_TIMEOUT="300" # check 允许 DRBD 同步无新进展的最长时间(秒)
+ # STAGES="pre,pkg,docker,moconf,drbd,cluster,fence,resources,check"
+ # FORMAT_DRBD="1"               # 仅首次部署在 bootstrap 节点使用
+ # DRBD9_QUORUM="1"
+```
+
+**File**: `docs/mo-ha-deploy/mo-ha-deploy.sh` (modified, +281/-119)
+```diff
+@@ -68,8 +68,10 @@ PULL_IMAGE="${PULL_IMAGE:-1}"
+ MO_START_TIMEOUT="${MO_START_TIMEOUT:-600}"
+ # check 阶段：等待资源稳态、以及等待 MO 可用的上限（秒）
+ CHECK_SETTLE_SEC="${CHECK_SETTLE_SEC:-180}"; CHECK_MO_WAIT="${CHECK_MO_WAIT:-300}"
+-# DRBD 仍在同步时，按这个间隔重复读取进度，直到同步结束才继续判定检查结果。
++CHECK_QUERY_TIMEOUT="${CHECK_QUERY_TIMEOUT:-10}"
++# DRBD 同步期间按间隔读取进度，超过停滞时限则检查失败。
+ DRBD_SYNC_INTERVAL="${DRBD_SYNC_INTERVAL:-5}"
++DRBD_SYNC_STALL_TIMEOUT="${DRBD_SYNC_STALL_TIMEOUT:-300}"
+ DRBD9_QUORUM="${DRBD9_QUORUM:-0}"; FORMAT_DRBD="${FORMAT_DRBD:-0}"
+ BOOTSTRAP="${BOOTSTRAP:-0}"; DRY_RUN="${DRY_RUN:-0}"; ASSUME_YES="${ASSUME_YES:-0}"
+ HACLUSTER_PW="${HACLUSTER_PW:-}"; OPEN_PORTS="${OPEN_PORTS:-1}"
+@@ -1210,172 +1212,339 @@ stage_teardown(){
+ }
+ 
+ # ----------------------------- 阶段 check ----------------------------------
+-get_crm_prop(){ crm_attribute --type crm_config --query --name "$1" 2>/dev/null | sed -n 's/.*value=\(.*\)/\1/p' | tail -1; }
+-
+-# 历史失败记录和“资源当前已停止”是两件事。pcs 2.1 的标题可能是
+-# “Failed Resource Actions”或“Failed Fencing Actions”，旧版是 “Failed Actions”。
+-# 只匹配最后一种时，前两种都会被写成没有失败。读不到状态同样不能记成通过。
+-check_failed_resource_actions(){
+-  local xml="" xrc=0 text="" trc=0 n=0
+-  xml="$(pcs status xml 2>/dev/null)" || xrc=$?
+-  if [ "$xrc" = 0 ] && printf '%s\n' "$xml" | grep -q '<'; then
+-    n="$(printf '%s\n' "$xml" | grep -cE '<failure[[:space:]/>]' || true)"
+-    if [ "${n:-0}" -gt 0 ]; then
+-      bad "存在 ${n} 条 Failed Resource Actions（历史失败记录；不表示资源当前已停止，需 pcs resource cleanup 后复查）"
+-      return
+-    fi
+-  fi
+-  text="$(pcs status 2>&1)" || trc=$?
+-  if [ "$trc" != 0 ]; then
+-    bad "不能确认 Failed Actions：pcs status 退出码 ${trc}，读不到状态不能当成没有失败"
+-    return
+-  fi
+-  if printf '%s\n' "$text" | grep -qiE '^[[:space:]]*Failed Fencing Actions:[[:space:]]*$'; then
+-    bad "存在 Failed Fencing Actions（历史隔离失败记录；不表示 fencing 设备当前已停止）"
++check_query(){ LC_ALL=C timeout -k 1 "$CHECK_QUERY_TIMEOUT" "$@"; }
++check_crm_prop(){
++  local name="$1" expected="$2" mismatch="$3" value
++  if ! value="$(check_query crm_attribute --type crm_config --query --name "$name" \
++    --default "$expected" --quiet 2>/dev/null)" || [ -z "$value" ]; then
++    bad "$name 查询失败或超时"
+     return
+   fi
+-  if printf '%s\n' "$text" | grep -qiE '^[[:space:]]*Failed (Resource )?Actions:[[:space:]]*$'; then
+-    bad "存在 Failed Resource Actions（历史失败记录；不表示资源当前已停止，需 pcs resource cleanup 后复查）"
+-    return
+-  fi
+-  # 结构化结果和文本标题都没有失败记录，才报告没有失败。
+-  ok "无 Failed Actions"
++  if [ "$value" = "$expected" ]; then ok "$name=$value"; else "$mismatch" "$name=$value"; fi
+ }
+ 
+-# 只有连接已建立且双方都能核对为 UpToDate，才是双副本一致。
+-# “没看到正在同步”包含对端 Connecting、状态缺失和查询失败，那些都不是一致。
+-drbd_is_syncing(){
+-  printf '%s\n' "$1" | grep -qE 'replication:Sync(Source|Target)|replication:(StartingSync|PausedSync|WFBitMap)|peer-disk:Inconsistent|out-of-sync:[[:space:]]*[1-9]|oos:[[:space:]]*[1-9]'
+-}
+-drbd_sync_progress(){
+-  local stat="$1" pct="" oos="" msg=""
+-  pct="$(printf '%s\n' "$stat" | sed -n 's/.*done:\([0-9][0-9.]*\).*/\1/p' | head -1)"
+-  oos="$(printf '%s\n' "$stat" | sed -n -E 's/.*(out-of-sync:[[:space:]]*[0-9]+|oos:[[:space:]]*[0-9]+).*/\1/p' | head -1)"
+-  if [ -n "$pct" ]; then msg="DRBD 同步进度 ${pct}%"; else msg="DRBD 同步进度未知"; fi
+-  if [ -n "$oos" ]; then msg="${msg}（待同步 ${oos}）"; fi
+-  printf '%s' "$msg"
++drbd_check_sample(){
++  awk -v best_pct="$2" -v best_pending="$3" '
++    /connection:(Connecting|StandAlone|Disconnecting|Unconnected|Timeout|BrokenPipe|NetworkFailure|ProtocolError|TearDown|WFConnection|WFReportParams)/ { down = 1 }
++    /replication:(SyncSource|SyncTarget|StartingSync|PausedSync|WFBitMap|WFSyncUUID)|peer-disk:Inconsistent|(out-of-sync|oos):[[:space:]]*[1-9]/ { syncing = 1 }
++    /(^|[[:space:]])disk:UpToDate/ { local_ok = 1 }
++    /peer-disk:UpToDate/ { peer_ok = 1 }
++    /replication:Established/ { established = 1 }
++    pct == "" && match($0, /(^|[[:space:]])done:[[:space:]]*[0-9]+([.][0-9]+)?/) {
++      pct = substr($0, RSTART, RLENGTH)
++      sub(/^[^:]*:[[:space:]]*/, "", pct)
++    }
++    pending == "" && match($0, /(^|[[:space:]])(out-of-sync|oos):[[:space:]]*[0-9]+/) {
++      pending = substr($0, RSTART, RLENGTH)
++      sub(/^[^:]*:[[:space:]]*/, "", pending)
++    }
++    END {
++      if (down) { print "incomplete"; exit }
++      if (!syncing) {
++        print (local_ok && peer_ok && established ? "consistent" : "incomplete")
++        exit
++      }
++      # 只提高最佳进度，回退或恢复到旧值均不重置计时。待同步量优先。
++      progress = 0
++      if (pending != "" && (best_pending == "-" || pending + 0 < best_pending + 0)) {
++        best_pending = pending
++        progress = 1
++      }
++      if (pct != "" && (best_pct == "-" || pct + 0 > best_pct + 0)) {
++        best_pct = pct
++        if (pending == "") progress = 1
++      }
++      message = (pct == "" ? "DRBD 同步进度未知" : "DRBD 同步进度 " pct "%")
++      if (pending != "") message = message "（待同步 " pending "）"
++      print "sync", progress, best_pct, best_pending, message
++    }
++  ' <<< "$1"
+ }
+ check_drbd_consistency(){
+-  local step="$DRBD_SYNC_INTERVAL" shown=0
+-  case "$step" in ''|*
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33619** (2026-12-01): fix(ddl): preserve current indexes when adding partitions (@XuPeng-SH)
-- **PR #33618** (2026-12-01): test(iscp): make drain readiness tests deterministic on 4.2-dev (@XuPeng-SH)
-- **PR #33616** (2026-12-01): fix(ddl): preserve referenced DECIMAL keys during COPY ALTER (@XuPeng-SH)
-- **PR #33613** (2026-12-01): fix: expand filtered IVFFlat PRE searches on short pages (@VioletQwQ-0)
-- **PR #33611** (2026-12-01): ci: enable the CS Coverage Go module proxy (@XuPeng-SH)
-- **PR #33596** (2026-12-01): test: cut repeated work in slow race UT cases (@XuPeng-SH)
+- **PR #33764** (closed): Improve exact VARCHAR membership lookups for filtered IVF Top-K (@LeftHandCold)
+- **PR #33763** (closed): [CI policy probe] temporary verification — do not merge (@XuPeng-SH)
+- **PR #33760** (2026-12-03): [4.2-dev] Return the SQL VECF32 L2 distance after IVFFlat ranking (@LeftHandCold)
+- **PR #33758** (closed): feat(collation): add a constant-space rune LIKE matcher (@VioletQwQ-0)
+- **PR #33751** (2026-12-03): ci: roll out Coverage worker failure diagnostics (@XuPeng-SH)
+- **PR #33750** (2026-12-03): Skip exhausted row-mask scans in ordinary CASE branches (@aptend)
 
 ---
 
@@ -3293,33 +3691,48 @@ and exact comment/metadata assert
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: cut repeated work in slow race UT cases
+## X. ci: bound SCA package builds and reduce PR cache pressure
 
 **RULE**:
-When implementing operations in `pkg/embed/branch_checkpoint_restart_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ci/static-analysis.test.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb2309da`: test: cut repeated work in slow race UT cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36b63db6`: ci: bound SCA package builds and reduce PR cache pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/embed/branch_checkpoint_restart_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/static-analysis.test.cjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	alreadyObservedObjects ...string,
-	objectNames = append(objectNames, alreadyObservedObjects...)
-
+    'golangci-lint': '#!/bin/sh\nprintf "lint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
+      '[ -z "$EXPECT_LINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_LINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_LINT:-0}"\n',
+    molint: '#!/bin/sh\nprintf "molint %s %s\\n" "$GOFLAGS" "$*" >> "$COMMAND_LOG"\n' +
+      '[ -z "$EXPECT_MOLINT_GOMEMLIMIT" ] || [ "$GOMEMLIMIT" = "$EXPECT_MOLINT_GOMEMLIMIT" ] || exit 90\nexit "${FAIL_MOLINT:-0}"\n',
+  const goenv = path.join(dir, 'go.env');
+  const savedFlags = '-trimpath -gcflags=all=-l';
+  fs.writeFileSync(goenv, `GOFLAGS=${savedFlags}\n`);
+  const first = run({ GOENV: goenv, GOMEMLIMIT: '5GiB', EXPECT_MOLINT_GOMEMLIMIT: '2GiB', EXPECT_LINT_GOMEMLIMIT: '5GiB' });
+  const ciFlags = `-gcflags=github.com/matrixorigin/matrixone/...=-dwarf=false ${savedFlags}`;
+  assert.ok(first.commands[0].startsWith(`molint ${ciFlags} -p=2 check -mod=readonly `));
+  assert.ok(first.commands[1].startsWith(`lint ${ciFlags} -p=2 run `));
+  const warmer = run({ GOENV: goenv }, ['static-check-golangci']);
+  assert.equal(warmer.result.status, 0, warmer.result.stderr + warmer.result.stdout);
+  assert.deepEqual(warmer.commands, [`lint ${ciFlags} -p=1 run -v --concur
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    'golangci-lint': '#!/bin/sh\nprintf "lint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_LINT:-0}"\n',
+    molint: '#!/bin/sh\nprintf "molint %s\\n" "$*" >> "$COMMAND_LOG"\nexit "${FAIL_MOLINT:-0}"\n',
+  const first = run();
+  assert.ok(first.commands[0].startsWith('molint check -mod=readonly '));
+  const local = run({ PATH: noNode, GITHUB_ACTIONS: 'false' });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb2309da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36b63db6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

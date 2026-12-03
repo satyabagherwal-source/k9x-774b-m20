@@ -15637,3 +15637,5 @@
 | `CYCLE-20261203-0VF6` | `2026-12-03T11:00:05.010Z` | `sweetpad-dev/sweetpad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11976` | Yes (`9480abe5...`) |
 | `CYCLE-20261203-GFJ7` | `2026-12-03T11:12:10.915Z` | `goodnight000/api-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11977` | Yes (`851e86a8...`) |
 | `CYCLE-20261203-GMZS` | `2026-12-03T11:12:20.584Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11633` | Yes (`e934d04f...`) |
+| `CYCLE-20261203-VNAK` | `2026-12-03T11:24:00.812Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11978` | Yes (`16cc0fd7...`) |
+| `CYCLE-20261203-VZAB` | `2026-12-03T11:24:16.355Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11979` | Yes (`ff53c36f...`) |

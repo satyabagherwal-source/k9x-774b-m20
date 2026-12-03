@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:12:20.595Z",
-  "total_cycles_completed": 14819,
-  "total_learnings_persisted": 14819,
-  "total_rules_promoted": 12983,
+  "last_updated": "2026-12-03T11:24:16.369Z",
+  "total_cycles_completed": 14821,
+  "total_learnings_persisted": 14821,
+  "total_rules_promoted": 12985,
   "history": [
-    {
-      "timestamp": "2026-12-02T18:18:01.115Z",
-      "repository": "zeronsh/zeron",
-      "learningId": "learn-github-zeronsh-zeron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T18:18:07.214Z",
-      "repository": "crossplane/crossplane",
-      "learningId": "learn-github-crossplane-crossplane",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T18:27:57.139Z",
       "repository": "meshery/meshery",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T11:12:20.595Z",
       "repository": "wcandillon/react-native-skia",
       "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:24:00.825Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:24:16.369Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

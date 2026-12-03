@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "6302cd4e",
+    "sourceVersion": "6f47e854",
     "license": "Apache-2.0",
-    "contentHash": "77fb5e270029296bee29d035735080ae46b4507745e7809c04ee43d14d8b89ff",
-    "lastHarvestedAt": "2026-12-02T14:47:46.915Z",
+    "contentHash": "ff53c36fb66b1a4d8eb09aa475d13ffd3e6b3980d605308c10ff744822e9803d",
+    "lastHarvestedAt": "2026-12-03T11:24:16.361Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "5deff76b",
+    "sourceVersion": "2bd04a25",
     "license": "Apache-2.0",
-    "contentHash": "3551471491de139685703e0259122254c24b6e6f0d9fbb818a99853c969798e5",
-    "lastHarvestedAt": "2026-12-02T08:12:07.202Z",
+    "contentHash": "16cc0fd757be50d9c5b08f772b36503cfd28f6008388d73adbd57272c59c6f9c",
+    "lastHarvestedAt": "2026-12-03T11:24:00.817Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

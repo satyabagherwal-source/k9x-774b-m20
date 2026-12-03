@@ -15670,3 +15670,5 @@ Every entry in this ledger must capture:
 | `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `729c2afa` | Multi-dimensional audit evidence | 2026-12-03T11:00:05.015Z |
 | `learn-github-goodnight000-api-anything` | `https://github.com/goodnight000/api-anything` | `1960a2c3` | Multi-dimensional audit evidence | 2026-12-03T11:12:10.921Z |
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `b3530ee6` | Multi-dimensional audit evidence | 2026-12-03T11:12:20.589Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2bd04a25` | Multi-dimensional audit evidence | 2026-12-03T11:24:00.817Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `6f47e854` | Multi-dimensional audit evidence | 2026-12-03T11:24:16.361Z |

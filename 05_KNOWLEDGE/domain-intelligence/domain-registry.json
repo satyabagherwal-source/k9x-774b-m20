@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T11:12:30.594Z",
+  "last_updated": "2026-12-03T11:24:26.705Z",
   "total_records": 3227,
   "domains": {
     "A": {
@@ -8997,8 +8997,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ef4d682ba1d38b3629c735ea323c21d7197cbaa6506186d5ace29f5acfcfed07",
-      "created_at": "2026-12-03T10:46:21.636Z"
+      "content_hash": "510f2ec5608c947f21ef6e77ed51321e63315d8ec8473938fd1804d61ae5c413",
+      "created_at": "2026-12-03T11:24:26.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -22797,8 +22797,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "fdb1603a309e7b27ce34a3b99c7cdd0d6981af737e54d632ff4601687fb64a79",
-      "created_at": "2026-12-01T18:32:46.500Z"
+      "content_hash": "831da332c14a12e9a3c539fc0a555b7026e05c8041fe17ca43fbe1852d80785d",
+      "created_at": "2026-12-03T11:24:17.161Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -22806,8 +22806,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "6da68af26c1f4058e1de44ac2caca08a502d1b0f175dd2d46ed28c264e12c948",
-      "created_at": "2026-12-01T18:32:52.043Z"
+      "content_hash": "0b719d0d7ed21fc3f357f8888df9c837af845eb479116eeababfab6b9e17ff0f",
+      "created_at": "2026-12-03T11:24:24.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -34543,8 +34543,8 @@
       "title": "Design Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-biomejs-biome-design-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "2ab8a712bd6ffd62c376130675345c06d13fe0043f8a71c89d0d825776e4d9b8",
-      "created_at": "2026-11-26T08:26:35.683Z"
+      "content_hash": "ac10ee69acde2e23738be3b548720b35cb979b335b4a8d938c6fd5ab62dd5b76",
+      "created_at": "2026-12-03T11:24:01.607Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-learnings-core-invariants",
@@ -34552,8 +34552,8 @@
       "title": "Design Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-biomejs-biome-learnings-design-intelligence-biomejs-biome-learnings-core-invaria.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "da20d476650eabc868cfb5832f3b9039492f2a30670584afff107b55c009a819",
-      "created_at": "2026-11-26T08:26:40.705Z"
+      "content_hash": "cc7c0fc40a069be0b4c8d0bdd5d1c0da5c95f3c4da3da07768ac5e92fd8ea453",
+      "created_at": "2026-12-03T11:24:23.069Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshtastic-meshtastic-android-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-meshtastic-meshtastic-android-core-invariants",
