@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T18:05:19.712Z",
+  "last_updated": "2026-12-03T18:14:25.789Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29888,
+  "total_items": 29894,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -66187,14 +66187,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 3992,
       "title": "Bump crates with security advisories",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "3d7d6ae0",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "c1bba2cd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T15:46:55.729Z"
+      "verified_at": "2026-12-03T18:14:18.530Z"
     },
     "rule-3993": {
       "learning_id": "rule-3993",
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "3d7d6ae0",
-      "content_hash": "d138cb9c9f96372259b66816e017ed34f3ede5036ebb0df65fe091dab81038f2",
+      "source_version": "c1bba2cd",
+      "content_hash": "10f4508c0a669d4febddeb7cc25e9eea3fcd771616850427abe285eea2525823",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:46:56.663Z"
+      "persisted_at": "2026-12-03T18:14:19.268Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "3d7d6ae0",
-      "content_hash": "00d77900f3ec10518310854a5f4b9f4125baa1097b3d2e86ae011a75e12477fb",
+      "source_version": "c1bba2cd",
+      "content_hash": "48ca7cfce80ad1d1c48ac0734d1898bc148f91b8abee0c0d69908bd7a581f234",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:46:56.916Z"
+      "persisted_at": "2026-12-03T18:14:19.665Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114837,10 +114837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "e36de6ba",
-      "content_hash": "7ee3f01d8fdd9afffd3dee5db04888d528ee4f985f482110da439b58058be182",
+      "source_version": "9142736d",
+      "content_hash": "6cca64072e22d6b6e8519da0e4a7a6d3754795b8967ad06fd4150695675a257e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:54:13.952Z"
+      "persisted_at": "2026-12-03T18:14:14.883Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114849,10 +114849,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "e36de6ba",
-      "content_hash": "e8849b7598c0bdd741d6bcb940b1c0518a8db34aaeaf7033e784dbb80c4a9053",
+      "source_version": "9142736d",
+      "content_hash": "9b800e8581816e5ceb84fae7a12d8f280fbb87892971e385e494a0c3218326ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:54:14.297Z"
+      "persisted_at": "2026-12-03T18:14:15.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114898,9 +114898,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea092691553c5cd6ee442391f7f6b31b376b6c0ea2040eb9a55815757773ac65",
+      "content_hash": "70ac4a0a1524f1cd2287953a98f78cce3dfbbce1986890f47d7f16a0d802c6a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:54:26.892Z"
+      "persisted_at": "2026-12-03T18:14:25.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114910,9 +114910,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f99379a9bf6ef95b9d0b0d4fdb577a4438ab8c8f514a6d272a8ed9e7908f042",
+      "content_hash": "b3eed5cdeeb724be3aef30b33125c665c8456eb4fbd634a2789b65ac4e538f9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:54:27.207Z"
+      "persisted_at": "2026-12-03T18:14:25.789Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -215461,8 +215461,8 @@
       "slug": "linkerd-linkerd2",
       "platform": "github",
       "source_url": "https://github.com/linkerd/linkerd2",
-      "source_version": "11d42580",
-      "content_hash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
+      "source_version": "23417f48",
+      "content_hash": "ac02fbbb6dcf0611512f73bde85c6faafe545d27883363dfefab3ab1d9c05f90",
       "dossier_path": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "promoted_rules": [
@@ -215515,6 +215515,11 @@
           "number": 11685,
           "title": "JSON-escape patch metadata values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12066,
+          "title": "add better error types to help with observability.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215522,7 +215527,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:45:57.606Z",
+      "verified_at": "2026-12-03T18:14:15.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215564,10 +215569,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "repository": "linkerd/linkerd2",
-      "source_version": "11d42580",
-      "content_hash": "c06a6c0bf52d2e2674b8242c53b67d648d8ff32f79affa5c24b6ecfd0c5dda91",
+      "source_version": "23417f48",
+      "content_hash": "d0de39dc562c8a65aad5b33bf73dac498b109a0454807f731ebef1ebcc0a9ee5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:45:58.507Z"
+      "persisted_at": "2026-12-03T18:14:16.229Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2",
@@ -215576,10 +215581,10 @@
       "relative_path": "08_VERIFICATION/linkerd-linkerd2-verification-protocol-empirical-defect-shield-for-linkerd-linke.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkerd/linkerd2",
       "repository": "linkerd/linkerd2",
-      "source_version": "11d42580",
-      "content_hash": "00eeb95a53c5cff0abfac47c143319db89e8cc95de7649bc47a8025ef68e4b7e",
+      "source_version": "23417f48",
+      "content_hash": "ed5a6cf981232661b4ae54e1bbb13a8a586c4dadc0cda7dadefeab69b901d797",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:45:58.761Z"
+      "persisted_at": "2026-12-03T18:14:16.434Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants",
@@ -216798,13 +216803,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "3d7d6ae0",
-      "content_hash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "c1bba2cd",
+      "content_hash": "704cf14d07517fe6d89b613aaa270581aa76b48dc400dbea867028d21072f132",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216987,7 +216992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:46:55.729Z",
+      "verified_at": "2026-12-03T18:14:18.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245471,8 +245476,8 @@
       "slug": "sharkdp-fd",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/fd",
-      "source_version": "c7b1b2ea",
-      "content_hash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
+      "source_version": "84821c4f",
+      "content_hash": "1c424ed30470a2f4d42b49af24f6db6465d092bc8f488d25205b447d00403eeb",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "promoted_rules": [
@@ -245490,6 +245495,11 @@
           "number": 11801,
           "title": "build(deps): bump clap_complete from 4.6.11 to 4.6.12",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12064,
+          "title": "Empirical Invariant Guard in walk.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245497,7 +245507,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T15:44:33.168Z",
+      "verified_at": "2026-12-03T18:14:06.842Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245539,10 +245549,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-fd-verification-protocol-empirical-defect-shield-for-sharkdp-fd.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/fd",
       "repository": "sharkdp/fd",
-      "source_version": "c7b1b2ea",
-      "content_hash": "8581f6603fccb63f6a30b916f14dce137bae9144671ba0d94924254ab49070be",
+      "source_version": "84821c4f",
+      "content_hash": "6acc646e7026a527f3c83ff57da6119f8b163906cbcc0dd48c20d300c05f53fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:44:34.650Z"
+      "persisted_at": "2026-12-03T18:14:07.778Z"
     },
     "learn-github-mikepenz-aboutlibraries": {
       "learning_id": "learn-github-mikepenz-aboutlibraries",
@@ -245695,9 +245705,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-fd-learnings",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "9abc77dc60459baacefa78807b89bb9cc45bc1d7b7d44f622dd6afb20ebc3c76",
+      "content_hash": "a9392121265c1eaca8fc02abf042c5ea502b47ab39e6737056fa80c79251eae5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:44:39.908Z"
+      "persisted_at": "2026-12-03T18:14:23.473Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -273362,13 +273372,13 @@
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/aleo-labs-protocol-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/provablehq-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-speciali.md",
       "title": "Agent Contract: aleo-labs-protocol/snarkOS Autonomous Specialist Persona",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "27da81ce",
-      "content_hash": "cb9289f91178f7fe8832edca608d735845c8427f61922c0521c2a8aced9f4378",
+      "source_version": "c1bba2cd",
+      "content_hash": "a8c368476f3f28219616340ac81169a1521904a52bcee6c5d132e43e2ce20e4c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T03:35:22.062Z"
+      "persisted_at": "2026-12-03T18:14:19.475Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -280363,8 +280373,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "e36de6ba",
-      "content_hash": "a9fb74c52f86ec77e8fda4d9b64b55391d31d10836339b0c0e0665402b7f0af4",
+      "source_version": "9142736d",
+      "content_hash": "e3193bbd20485eb2d2ef2bd7f63b759b48d3080f805bc91ea4984afdfa1b4699",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -280407,6 +280417,11 @@
           "number": 11561,
           "title": "Bump postcss-selector-parser from 6.1.2 to 6.1.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12065,
+          "title": "[expo-build-properties][expo] Add ios.swiftPackages to link Swift packages under",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280414,7 +280429,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:54:12.809Z",
+      "verified_at": "2026-12-03T18:14:14.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286819,7 +286834,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "3e985263d93b4a2f50a2e1f44fb969f2a0b7f07efe5de25d739eca5f0f615692",
+      "content_hash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "promoted_rules": [],
@@ -286828,7 +286843,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:27:59.898Z",
+      "verified_at": "2026-12-03T18:14:03.861Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286845,9 +286860,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-14B Core Invariants",
       "repository": "Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "4f5917a621cd2bca5976abca48c40c3a04fe1e48c556b06bcc1ea6088258252f",
+      "content_hash": "abd1221771b93a0058f12c5c2bcec9d1f49805265a6a1ef1432b9b07c21160f8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:28:00.403Z"
+      "persisted_at": "2026-12-03T18:14:04.394Z"
     },
     "learn-github-margelo-react-native-vision-camera": {
       "learning_id": "learn-github-margelo-react-native-vision-camera",
@@ -286971,9 +286986,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-14b-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc184267e477eb0d976a306cb0c727570bf2a5a1f5be63e0a0ba16b317a6c524",
+      "content_hash": "2e8d0371dd737f44ca15d064fe2ac05aeaf5c106b291fc3a42eaa3833b6b21c1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T21:28:21.831Z"
+      "persisted_at": "2026-12-03T18:14:23.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings": {
       "item_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings",
@@ -299054,10 +299069,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-fd-quality-verification-intelligence-sharkdp-fd-core-invariants.md",
       "title": "Quality & Verification Intelligence: sharkdp/fd Core Invariants",
       "repository": "sharkdp/fd",
-      "source_version": "b80cd53e",
-      "content_hash": "c4c78f9ad482b2a2911a6dd02d483569974c1a52b8e9f3dfcd4e5cbdf723cc0f",
+      "source_version": "84821c4f",
+      "content_hash": "7ce708e43aade2c445f321f3ffbe592af5419db187da13293eff616e2cc1e2ea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T12:16:00.037Z"
+      "persisted_at": "2026-12-03T18:14:07.573Z"
     },
     "rule-9215": {
       "learning_id": "rule-9215",
@@ -299093,9 +299108,9 @@
       "title": "Quality & Verification Intelligence: sharkdp-fd-learnings Core Invariants",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "075748f0c4fab8a244d2ae74811a5fb029310497b46053e0cc42e52b859fb11a",
+      "content_hash": "16961dcd39c436659afcb1273ae2f6d23b96cc6daea791a20f7b5d4d70398daf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T12:16:16.570Z"
+      "persisted_at": "2026-12-03T18:14:23.266Z"
     },
     "candidate_directive-sidebar-avoid-unsupported-array-at-lookup": {
       "item_id": "candidate_directive-sidebar-avoid-unsupported-array-at-lookup",
@@ -335236,13 +335251,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9RSI-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JAUK-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "3d7d6ae0",
-      "content_hash": "b02097ffae2f0f21eb384b3b1e2c4ec6e7ad5f3149d7ac0479210a0d36f3699c",
+      "source_version": "c1bba2cd",
+      "content_hash": "7c0a2cdf079e09b549f8ab1ed00ed8a60239cf8a6fd470a8764e90badb692057",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:46:56.376Z"
+      "persisted_at": "2026-12-03T18:14:19.059Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -413643,6 +413658,84 @@
       "content_hash": "3e7012ff5dbb85de80842b87b5c3d4462ec560acced21c0c4dd482f30bc1e5bb",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T18:05:19.081Z"
+    },
+    "rule-12064": {
+      "learning_id": "rule-12064",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12064,
+      "title": "Empirical Invariant Guard in walk.rs",
+      "source_url": "https://github.com/sharkdp/fd",
+      "source_version": "84821c4f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:14:06.842Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-walk-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-walk-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JDVM-empirical-invariant-guard-in-walk-rs.md",
+      "title": "Empirical Invariant Guard in walk.rs",
+      "repository": "sharkdp-fd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "beafad8ee870c0f06098f7c9d62376b9de4167d5d88179f54ceaf46cca6baf7d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T18:14:22.979Z"
+    },
+    "rule-12065": {
+      "learning_id": "rule-12065",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12065,
+      "title": "[expo-build-properties][expo] Add ios.swiftPackages to link Swift packages under",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "9142736d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:14:14.031Z"
+    },
+    "candidate_directive-expo-build-properties-expo-add-ios-swiftpackages-to-link-swift-packages-under": {
+      "item_id": "candidate_directive-expo-build-properties-expo-add-ios-swiftpackages-to-link-swift-packages-under",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JFOJ-expo-build-properties-expo-add-ios-swiftpackages-to-link-swift-packages-under.md",
+      "title": "[expo-build-properties][expo] Add ios.swiftPackages to link Swift packages under",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d0503c0d719ebd27071b485fca3989cc15fda997d7a7e4ad190991fd74570283",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T18:14:25.321Z"
+    },
+    "rule-12066": {
+      "learning_id": "rule-12066",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12066,
+      "title": "add better error types to help with observability.",
+      "source_url": "https://github.com/linkerd/linkerd2",
+      "source_version": "23417f48",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:14:15.464Z"
+    },
+    "candidate_directive-add-better-error-types-to-help-with-observability": {
+      "item_id": "candidate_directive-add-better-error-types-to-help-with-observability",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J8I5-add-better-error-types-to-help-with-observability.md",
+      "title": "add better error types to help with observability.",
+      "repository": "linkerd/linkerd2",
+      "source_version": "23417f48",
+      "content_hash": "964c86fee6f186d45ae500a9d2a5460122a78efe1816c4c1d35ae9e4580fe73f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:14:16.014Z"
     }
   },
   "ai-builder-brain": {

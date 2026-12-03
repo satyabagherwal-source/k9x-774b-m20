@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "c7b1b2ea",
+    "sourceVersion": "84821c4f",
     "license": "Apache-2.0",
-    "contentHash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
-    "lastHarvestedAt": "2026-12-02T15:44:33.599Z",
+    "contentHash": "1c424ed30470a2f4d42b49af24f6db6465d092bc8f488d25205b447d00403eeb",
+    "lastHarvestedAt": "2026-12-03T18:14:07.090Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "d142eb6f",
+    "sourceVersion": "c1bba2cd",
     "license": "Apache-2.0",
-    "contentHash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
-    "lastHarvestedAt": "2026-12-03T07:45:38.600Z",
+    "contentHash": "704cf14d07517fe6d89b613aaa270581aa76b48dc400dbea867028d21072f132",
+    "lastHarvestedAt": "2026-12-03T18:14:18.782Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "11d42580",
+    "sourceVersion": "23417f48",
     "license": "Apache-2.0",
-    "contentHash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
-    "lastHarvestedAt": "2026-12-02T22:45:57.935Z",
+    "contentHash": "ac02fbbb6dcf0611512f73bde85c6faafe545d27883363dfefab3ab1d9c05f90",
+    "lastHarvestedAt": "2026-12-03T18:14:15.753Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "e36de6ba",
+    "sourceVersion": "9142736d",
     "license": "MIT",
-    "contentHash": "a9fb74c52f86ec77e8fda4d9b64b55391d31d10836339b0c0e0665402b7f0af4",
-    "lastHarvestedAt": "2026-12-01T11:54:13.232Z",
+    "contentHash": "e3193bbd20485eb2d2ef2bd7f63b759b48d3080f805bc91ea4984afdfa1b4699",
+    "lastHarvestedAt": "2026-12-03T18:14:14.292Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
@@ -10525,8 +10525,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceVersion": "hf-qwen-qwen3-14b",
     "license": "Open-Source",
-    "contentHash": "3e985263d93b4a2f50a2e1f44fb969f2a0b7f07efe5de25d739eca5f0f615692",
-    "lastHarvestedAt": "2026-11-28T21:28:00.164Z",
+    "contentHash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
+    "lastHarvestedAt": "2026-12-03T18:14:04.134Z",
     "learningId": "learn-huggingface-qwen-qwen3-14b"
   },
   "solaceproducts-solace-agent-mesh": {

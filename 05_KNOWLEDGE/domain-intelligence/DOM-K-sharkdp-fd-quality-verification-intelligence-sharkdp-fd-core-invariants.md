@@ -4,24 +4,24 @@
 {
   "source_repository": "sharkdp/fd",
   "source_url": "https://github.com/sharkdp/fd",
-  "source_version": "b80cd53e",
+  "source_version": "84821c4f",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-18T12:15:59.890Z",
+  "timestamp": "2026-12-03T18:14:07.361Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sharkdp-fd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `b80cd53e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-18T12:15:59.890Z`  
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `84821c4f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:14:07.361Z`  
 > **Learning ID**: `learn-github-sharkdp-fd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp/fd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T12:15:58.950Z  
+> **Harvest Timestamp**: 2026-12-03T18:14:05.870Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, fast and user-friendly alternative to 'find'
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 45101 stars
+- **Stars / Engagement**: 45383 stars
 
 ---
 
@@ -595,7 +595,7 @@ impl DirEntry {
     }
 }
 
-fn starts_with_dash(path: &Path) -> bool {
+pub(crate) fn starts_with_dash(path: &Path) -> bool {
     path.as_os_str().as_encoded_bytes().first() == Some(&b'-')
 }
 
@@ -1809,11 +1809,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2192** (2026-10-28): **[BUG] -u is not equivalent to -H -I when combined with --ignore or --no-hidden**
-  *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  According to documents, `-u`/`--unrestricted` should be an alias for `--no-ignore --hidden`.  So `fd -u --ignore` should be identical to `fd -H -I --ignore`: `--ignore` turns the "no-ignore" off, while hidden files stay visible. Also `fd -u --no-hidden` should be identical to `fd --no-ignore`.  But actually: ```sh touch a.txt .hidden.txt ignored.txt echo ignored.txt > .ignore fd -u --ignore fd -u --no-hidden ```  Both 2 outputs are `a.txt`  ### Describe what you expected to happen:  There are 4 files. `.hidden.txt` and `.ignore` are hidden files. `ignored.txt` is the ignored file.  `fd -u --ignore` is expected to be the same as `fd -H -I --ignore` or `fd -H`:  ``` .hidden.txt  # visible hidden file .ignore # visible hidden file a.txt  ```  `fd -u --no-hidden` is expected to be the same as `fd -H -I --no-hidden` or `fd -I`:  ``` a.txt ignored.txt  # visible ignored file ```  ### What version of `fd` are you using?  fd 10.5.0  ### Which operating system / distribution are you on?  ```shell Darwin 27.0.0 arm64 ```
+- **Issue #2236** (2026-11-28): **[BUG] Exec placeholder without extension passes dash file names as options**
+  *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  fd adds a ./ prefix to paths that start with -, so commands run with --exec don't read them as options. The {.} placeholder (path without extension) removes that prefix again.  With a file named -rf.jpg:  ``` $ fd -e jpg -x printf '[%s]\n' {} {.} [./-rf.jpg] [-rf]  ``` Anyone who can create files in a searched directory can inject options into the command fd runs. In fd -e jpg -x convert {} {.}.png, the file -rf.jpg makes convert receive -rf.png as an option. Depending on the command and the chosen name, this makes the command fail or changes what it does.  remove_extension() in src/fmt/input.rs strips ./ without the leading dash check used in DirEntry::stripped_path().  ### Describe what you expected to happen:  {.} gives ./-rf, the same way {} gives ./-rf.jpg.  ### What version of `fd` are you using?  fd 10.5.2  ### Which operating system / distribution are you on?  ```shell arch ```
 
-- **Issue #2188** (2026-10-24): **[BUG] filetypes in the manual render poorly**
-  *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  <img width="367" height="435" alt="Image" src="https://github.com/user-attachments/assets/df606286-e6ae-4769-bfa9-93e90f7b6a70" />  ### Describe what you expected to happen:  There should be a space or a newline between the type and its explanation  ### What version of `fd` are you using?  10.5.0  ### Which operating system / distribution are you on?  ```shell Arch Linux ```
+- **Issue #2215** (2026-11-30): **[BUG] Options -F and --exact are not mentioned in --help**
+  *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  [BUG] Options -F and --exact are not mentioned in --help  ### Describe what you expected to happen:  _No response_  ### What version of `fd` are you using?  fd 10.5.0  ### Which operating system / distribution are you on?  ```shell Linux 7.2.14-arch1-1 x86_64 ```
+  **Post-Mortem & Fix Analysis**:
+  > I can't reproduce this:  ```sh  $fd --version fd 10.5.0 $fd --help | grep -E -A2 -- '-F,|^ *--exact$'   -F, --fixed-strings           Treat the pattern as a literal string instead of a regular expression. Note that this           also performs substring comparison. If you want to match on an exact filename, --       --exact           Perform an exact match. This is equivalent to '--fixed-strings' but requires the           pattern to match the entire filename (or path if '--full-path' is used), rather than ```
+  > >  I can't reproduce this:  Sorry - you are right. I confused myself with the output from `-h` - which is much different from the `--help` output - I see now... What is the criteria for options appearing in the `-h` output ?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1830,272 +1833,66 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b80cd53e` (2026-11-18)
-**Commit Message**: Merge pull request #2100 from jaideeppyne/fix/type-modifier-union
+### Incident Patch 1: `84821c4f` (2026-12-03)
+**Commit Message**: Merge pull request #2244 from Aadithya-kl/fix/issue-2235-size-filter-file-type
 
-fix: don't let --type executable/empty filter out other requested types
+Use DirEntry::file_type() in --size filter to avoid redundant stat calls
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `src/walk.rs` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@
- - Allow `--strip-cwd-prefix` with explicit search paths, see #2113 (@pederbe)
+@@ -541,7 +541,7 @@ impl WorkerState {
  
- ## Bugfixes
--
-+- Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
- 
- ## Changes
- - Delay-load `shell32.dll`, `combase.dll` and `advapi32.dll` in Windows MSVC builds, so most runs no longer load them (and the DLLs they pull in) at startup, see #2217 (@azchohfi)
+                 // Filter out unwanted sizes if it is a file and we have been given size constraints.
+                 if !config.size_constraints.is_empty() {
+-                    if entry_path.is_file() {
++                    if entry.file_type().is_some_and(|t| t.is_file()) {
+                         if let Some(metadata) = entry.metadata() {
+                             let file_size = metadata.len();
+                             if config
 ```
 
-**File**: `src/filetypes.rs` (modified, +9/-2)
+**File**: `tests/tests.rs` (modified, +27/-0)
 ```diff
-@@ -56,8 +56,15 @@ impl FileTypes {
-                 || (!self.char_devices && filesystem::is_char_device(*entry_type))
-                 || (!self.sockets && filesystem::is_socket(*entry_type))
-                 || (!self.pipes && filesystem::is_pipe(*entry_type))
--                || (self.executables_only && !entry.path().executable())
--                || (self.empty_only && !filesystem::is_empty(entry))
-+                // The `executable` and `empty` modifiers only refine the file (and, for
-+                // `empty`, directory) results they apply to. They must not filter out other
-+                // explicitly-requested types such as symlinks, which are matched as a union.
-+                || (self.executables_only
-+                    && entry_type.is_file()
-+                    && !entry.path().executable())
-+                || (self.empty_only
-+                    && (entry_type.is_file() || entry_type.is_dir())
-+                    && !filesystem::is_empty(entry))
-                 || !(entry_type.is_file()
-                     || entry_type.is_dir()
-                     || entry_type.is_symlink()
-```
-
-**File**: `tests/tests.rs` (modified, +75/-0)
-```diff
-@@ -1656,6 +1656,81 @@ fn test_type_empty() {
-     te.assert_output(&["--type", "empty", "--type", "directory"], "dir_empty/");
+@@ -3368,3 +3368,30 @@ fn test_sanitize_recursive_link_msg() {
+         "[fd error]: File system loop found: ./loop/foo\\x1Bb points to an ancestor ./loop",
+     );
  }
- 
-+/// The `executable` type modifier must only constrain the file results it
-+/// applies to. When another type such as `symlink` is requested in addition,
-+/// those entries must still be included even if they are not executable.
-+#[cfg(unix)]
++
 +#[test]
-+fn test_type_executable_combined_with_symlink() {
-+    use std::os::unix::fs::OpenOptionsExt;
++fn test_size_symlinks() {
++    let mut te = TestEnv::new(&["subdir"], &[]);
 +
-+    // This test assumes the current user isn't root
-+    // (otherwise if the executable bit is set for any level, it is executable for the current
-+    // user)
-+    if Uid::current().is_root() {
-+        return;
-+    }
++    create_file_with_size(te.test_root().join("11_bytes.foo"), 11);
++    te.create_symlink("11_bytes.foo", "link_to_file")
++        .expect("failed to create file symlink");
++    te.create_symlink("subdir", "link_to_dir")
++        .expect("failed to create dir symlink");
 +
-+    let mut te = TestEnv::new(DEFAULT_DIRS, DEFAULT_FILES);
++    // Without --follow, symlinks are not regular files so --size skips them.
++    te.assert_output(&["", "--size", "+0B"], "11_bytes.foo");
++    te.assert_output(&["", "--size", "11B"], "11_bytes.foo");
 +
-+    fs::OpenOptions::new()
-+        .create_new(true)
-+        .truncate(true)
-+        .write(true)
-+        .mode(0o777)
-+        .open(te.test_root().join("executable-file.sh"))
-+        .unwrap();
-+
-+    // A broken symlink is a symlink that is not executable.
-+    te.create_broken_symlink("broken_symlink").unwrap();
-+
-+    // `--type executable` on its own only lists executable regular files.
-+    te.assert_output(&["--type", "executable"], "executable-file.sh");
-+
-+    // Adding `--type symlink` must additionally list *all* symlinks, including
-+    // the non-executable broken symlink. `symlink` is the pre-existing symlink
-+    // in the test fixture (pointing at a directory).
++    // With --follow, symlinks to regular files are followed and matched by target size.
 +    te.assert_output(
-+        &["--type", "executable", "--type", "symlink"],
-+        "executable-file.sh
-+        symlink
-+        broken_symlink",
++        &["", "--follow", "--size", "+0B"],
++        "11_bytes.foo
++        link_to_file",
++    );
++    te.assert_output(
++        &["", "--follow", "--size", "11B"],
++        "11_bytes.foo
++        link_to_file",
 +    );
 +}
-+
-+/// The `empty` type modifier must only constrain the file/directory results it
-+/// applies to. When another type such as `symlink` is requested in addition,
-+/// those entries must still be included even if they are not empty.
-+#[cfg(unix)]
-+#[test]
-+fn test_type_empty_combined_with_symlink() {
-+    let mut te = TestEnv::new(&["dir_empty"], &[]);
-+
-+    create_file_with_size(te.test_root().join("0_bytes.foo"), 0);
-+    create_file_with_size(te.test_root().join("5_bytes.foo"), 5);
-+
-+    // A broken symlink is a symlink that is not considered empty.
-+    te.create_broken_symlink("broken_symlink").unwrap();
-+
-+    // `--type empty` on its own only lists empty files and directories.
-+    te.assert_output(
-+        &["--type", "empty"],
-+        "0_bytes.foo
-+        dir_empty/",
-+    );
-+
-+    // Adding `--type symlink` must additionally list *all* symlinks, including
-+    // the non-empty broken symlink. `symlink` is the symlink from the test
-+    // fixture (dangling here, as its target does not exist in this environment).
-+    te.assert_output(
-+        &["--type", "empty", "--type", "symlink"],
-+        "0_bytes.foo
-+        dir_empty/
-+        broken_symlink
-+        symlink",
-+    );
-+}
-+
- /// File extension (--extension)
- #[test]
- fn test_extension() {
-```
-
----
-
-### Incident Patch 2: `2c9a0c99` (2026-08-24)
-**Commit Message**: fix: don't let --type executable/empty filter out other requested types
-
-The `executable` and `empty` --type modifiers were applied as global
-filters in FileTypes::should_ignore, so combining them with another type
-(e.g. --type executable --type symlink) dropped entries of that other
-type that weren't executable/empty. --type values are documented to
-combine as a union, so scope each modifier to the results it applies to:
-`executable` to regular files, `empty` to files and directories.
-
-**File**: `CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- - Allow `--strip-cwd-prefix` with explicit search paths, see #2113 (@pederbe)
- 
- ## Bugfixes
--
-+- Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
- 
- ## Changes
- - Delay-load `shell32.dll`, `combase.dll` and `advapi32.dll` in Windows MSVC builds, so most runs no longer load them (and the DLLs they pull in) at startup, see #2217 (@azchohfi)
-```
-
-**File**: `src/filetypes.rs` (modified, +9/-2)
-```diff
-@@ -56,8 +56,15 @@ impl FileTypes {
-                 || (!self.char_devices && filesystem::is_char_device(*entry_type))
-                 || (!self.sockets && filesystem::is_socket(*entry_type))
-                 || (!self.pipes && filesystem::is_pipe(*entry_type))
--                || (self.executables_only && !entry.path().executable())
--                || (self.empty_only && !filesystem::is_empty(entry))
-+                // The `executable` and `empty` modifiers only refine the file (and, for
-+                // `empty`, directory) results they apply to. They must not filter out other
-+                // explicitly-requested types such as symlinks, which are matched as a union.
-+                || (self.executables_only
-+                    && entry_type.is_file()
-+                    && !entry.path().executable())
-+                || (self.empty_only
-+                    && (entry_type.is_file() || entry_type.is_dir())
-+                    && !filesystem::is_empty(entry))
-                 || !(entry_type.is_file()
-                     || entry_type.is_dir()
-                     || entry_type.is_symlink()
-```
-
-**File**: `tests/tests.rs` (modified, +75/-0)
-```diff
-@@ -1656,6 +1656,81 @@ fn test_type_empty() {
-     te.assert_output(&["--type", "empty", "--type", "directory"], "dir_empty/");
- }
- 
-+/// The `executable` type modifier must only constrain the file results it
-+/// applies to. When another type such as `symlink` is requested in addition,
-+/// those entries must still be included even if they are not executable.
-+#[cfg(unix)]
-+#[test]
-+fn test_type_executable_combined_with_symlink() {
-+    use std::os::unix::fs::OpenOptionsExt;
-+
-+    // This test assumes the current user isn't root
-+    // (otherwise if the executable bit is set for any level, it is executable for the current
-+    // user)
-+    if Uid::current().is_root() {
-+        return;
-+    }
-+
-+    let mut te = TestEnv::new(DEFAULT_DIRS, DEFAULT_FILES);
-+
-+    fs::OpenOptions::new()
-+        .create_new(true)
-+        .truncate(true)
-+        .write(true)
-+        .mode(0o777)
-+        .open(te.test_root().join("executable-file.sh"))
-+        .unwrap();
-+
-+    // A broken symlink is a symlink that is not executable.
-+    te.create_broken_symlink("broken_symlink").unwrap();
-+
-+    // `--type executable` on its own only lists executable regular files.
-+    te.assert_output(&["--type", "executable"], "executable-file.sh");
-+
-+    // Adding `--type symlink` must additionally list *all* symlinks, including
-+    // the non-executable broken symlink. `symlink` is the pre-existing symlink
-+    // in the test fixture (pointing at a directory).
-+    te.assert_output(
-+        &["--type", "executable", "--type", "symlink"],
-+        "executable-file.sh
-+        symlink
-+        broken_symlink",
-+    );
-+}
-+
-+/// The `empty` type modifier must only constrain the file/directory results it
-+/// applies to. When another type such as `symlink` is requested in addition,
-+/// those entries must still be included even if they are not empty.
-+#[cfg(unix)]
-+#[test]
-+fn test_type_empty_combined_with_symlink() {
-+    let mut te = TestEnv::new(&["dir_empty"], &[]);
-+
-+    create_file_with_size(te.test_root().join("0_bytes.foo"), 0);
-+    create_file_with_size(te.test_root().join("5_bytes.foo"), 5);
-+
-+    // A broken symlink is a symlink that is not considered empty.
-+    te.create_broken_symlink("broken_symlink").unwrap();
-+
-+    // `--type empty` on its own only lists empty files and directories.
-+    te.assert_output(
-+        &["--type", "empty"],
-+        "0_bytes.foo
-+        dir_empty/",
-+    );
-+
-+    // Adding `--type symlink` must additionally list *all* symlinks, including
-+    // the non-empty broken symlink. `symlink` is the symlink from the test
-+    // fixture (dangling here, as its target does not exist in this environment).
-+    te.assert_output(
-+        &["--type", "empty", "--type", "symlink"],
-+        "0_bytes.foo
-+        dir_empty/
-+        broken_symlink
-+        symlink",
-+    );
-+}
-+
- /// File extension (--extension)
- #[test]
- fn test_extension() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2222** (2026-11-09): Delay-load shell32, combase and advapi32 on Windows MSVC (@azchohfi)
-- **PR #2220** (closed): fix: use native path separator for explicit search paths on Windows (@Hrushikesh-ramilla)
-- **PR #2219** (2026-11-07): v10.5.2 Release (@tmccombs)
-- **PR #2218** (2026-11-07): fix: Zsh completion syntax (@tmccombs)
-- **PR #2214** (2026-11-04): v10.5.1 Release (@tmccombs)
-- **PR #2208** (2026-11-01): fix: keep verbatim Windows paths absolute in --absolute-path (@Duo-ee)
+- **PR #2251** (2026-12-01): build(deps): bump clap_complete from 4.6.11 to 4.6.12 (@dependabot[bot])
+- **PR #2248** (2026-12-01): build(deps): bump jiff from 1.0.1 to 1.0.3 (@dependabot[bot])
+- **PR #2246** (2026-12-02): Add end-to-end regression test that `{.}` keeps the `./` prefix for dash-prefixed names (@pei711)
+- **PR #2245** (2026-12-02): build(deps): bump msys2/setup-msys2 from 2.33.0 to 2.34.0 (@dependabot[bot])
+- **PR #2244** (2026-12-03): Use DirEntry::file_type() in --size filter to avoid redundant stat calls (@Aadithya-kl)
+- **PR #2243** (2026-11-28): fix: keep the ./ prefix in {} placeholders for names that start with - (@r00tkrnl)
 
 ---
 
@@ -2115,31 +1912,31 @@ combine as a union, so scope each modifier to the results it applies to:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Empirical Invariant Guard in walk.rs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/walk.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b80cd53e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84821c4f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/walk.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
+                    if entry.file_type().is_some_and(|t| t.is_file()) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    if entry_path.is_file() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b80cd53e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84821c4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

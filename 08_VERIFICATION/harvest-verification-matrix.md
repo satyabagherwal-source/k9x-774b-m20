@@ -15755,3 +15755,8 @@
 | `CYCLE-20261203-7DEE` | `2026-12-03T18:05:02.486Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`e60653c3...`) |
 | `CYCLE-20261203-7EIC` | `2026-12-03T18:05:03.924Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`ede63a2a...`) |
 | `CYCLE-20261203-7KTR` | `2026-12-03T18:05:12.111Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12063` | Yes (`ccfd767c...`) |
+| `CYCLE-20261203-IZC2` | `2026-12-03T18:14:04.130Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`a94d79c9...`) |
+| `CYCLE-20261203-J1M6` | `2026-12-03T18:14:07.086Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12064` | Yes (`1c424ed3...`) |
+| `CYCLE-20261203-J769` | `2026-12-03T18:14:14.289Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12065` | Yes (`e3193bbd...`) |
+| `CYCLE-20261203-J8AT` | `2026-12-03T18:14:15.749Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12066` | Yes (`ac02fbbb...`) |
+| `CYCLE-20261203-JAMY` | `2026-12-03T18:14:18.778Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`704cf14d...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T18:05:12.128Z",
+  "last_updated": "2026-12-03T18:14:18.790Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "09930ba5988b6146c65108275a810695cccb8a470549c2c31746c144ef05d81c",
-      "verified_at": "2026-12-03T15:46:56.041Z",
+      "content_hash": "704cf14d07517fe6d89b613aaa270581aa76b48dc400dbea867028d21072f132",
+      "verified_at": "2026-12-03T18:14:18.789Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:46:56.041Z"
+      "last_updated": "2026-12-03T18:14:18.789Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "291144aaeab93e75fa23d70e0a360e007bc373c64d232b65fd080a5b611c0569",
-      "verified_at": "2026-12-02T15:44:33.610Z",
+      "content_hash": "1c424ed30470a2f4d42b49af24f6db6465d092bc8f488d25205b447d00403eeb",
+      "verified_at": "2026-12-03T18:14:07.097Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T15:44:33.610Z"
+      "last_updated": "2026-12-03T18:14:07.097Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",
@@ -9441,14 +9441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkerd-linkerd2",
-      "content_hash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
-      "verified_at": "2026-12-02T22:45:57.989Z",
+      "content_hash": "ac02fbbb6dcf0611512f73bde85c6faafe545d27883363dfefab3ab1d9c05f90",
+      "verified_at": "2026-12-03T18:14:15.763Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:45:57.989Z"
+      "last_updated": "2026-12-03T18:14:15.763Z"
     },
     "tursodatabase/libsql": {
       "repository": "tursodatabase/libsql",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "a9fb74c52f86ec77e8fda4d9b64b55391d31d10836339b0c0e0665402b7f0af4",
-      "verified_at": "2026-12-01T11:54:13.244Z",
+      "content_hash": "e3193bbd20485eb2d2ef2bd7f63b759b48d3080f805bc91ea4984afdfa1b4699",
+      "verified_at": "2026-12-03T18:14:14.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:54:13.244Z"
+      "last_updated": "2026-12-03T18:14:14.303Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",
@@ -15816,14 +15816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-14b",
-      "content_hash": "3e985263d93b4a2f50a2e1f44fb969f2a0b7f07efe5de25d739eca5f0f615692",
-      "verified_at": "2026-11-28T21:28:00.172Z",
+      "content_hash": "a94d79c91ceb11928c728678c6fcb5c23169d78a0029499ada6dec6e17002bc4",
+      "verified_at": "2026-12-03T18:14:04.141Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:28:00.172Z"
+      "last_updated": "2026-12-03T18:14:04.141Z"
     },
     "SolaceProducts/solace-agent-mesh": {
       "repository": "SolaceProducts/solace-agent-mesh",

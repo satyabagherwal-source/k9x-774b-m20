@@ -15788,3 +15788,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-03T18:05:02.492Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `4a27eafb` | Multi-dimensional audit evidence | 2026-12-03T18:05:03.931Z |
 | `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `805e1a07` | Multi-dimensional audit evidence | 2026-12-03T18:05:12.117Z |
+| `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-03T18:14:04.134Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `84821c4f` | Multi-dimensional audit evidence | 2026-12-03T18:14:07.090Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `9142736d` | Multi-dimensional audit evidence | 2026-12-03T18:14:14.292Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `23417f48` | Multi-dimensional audit evidence | 2026-12-03T18:14:15.753Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `c1bba2cd` | Multi-dimensional audit evidence | 2026-12-03T18:14:18.782Z |

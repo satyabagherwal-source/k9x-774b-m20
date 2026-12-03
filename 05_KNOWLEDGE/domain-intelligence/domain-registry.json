@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T18:05:19.416Z",
+  "last_updated": "2026-12-03T18:14:25.588Z",
   "total_records": 3251,
   "domains": {
     "A": {
@@ -9355,10 +9355,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "d138cb9c9f96372259b66816e017ed34f3ede5036ebb0df65fe091dab81038f2",
-      "created_at": "2026-12-03T15:46:56.663Z"
+      "content_hash": "10f4508c0a669d4febddeb7cc25e9eea3fcd771616850427abe285eea2525823",
+      "created_at": "2026-12-03T18:14:19.268Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10722,8 +10722,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "7ee3f01d8fdd9afffd3dee5db04888d528ee4f985f482110da439b58058be182",
-      "created_at": "2026-12-01T11:54:13.952Z"
+      "content_hash": "6cca64072e22d6b6e8519da0e4a7a6d3754795b8967ad06fd4150695675a257e",
+      "created_at": "2026-12-03T18:14:14.883Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -10749,8 +10749,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "ea092691553c5cd6ee442391f7f6b31b376b6c0ea2040eb9a55815757773ac65",
-      "created_at": "2026-12-01T11:54:26.892Z"
+      "content_hash": "70ac4a0a1524f1cd2287953a98f78cce3dfbbce1986890f47d7f16a0d802c6a5",
+      "created_at": "2026-12-03T18:14:25.588Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -11415,8 +11415,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "c06a6c0bf52d2e2674b8242c53b67d648d8ff32f79affa5c24b6ecfd0c5dda91",
-      "created_at": "2026-12-02T22:45:58.507Z"
+      "content_hash": "d0de39dc562c8a65aad5b33bf73dac498b109a0454807f731ebef1ebcc0a9ee5",
+      "created_at": "2026-12-03T18:14:16.229Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -29363,8 +29363,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-14B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-14b-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants.md",
       "repository": "Qwen/Qwen3-14B",
-      "content_hash": "4f5917a621cd2bca5976abca48c40c3a04fe1e48c556b06bcc1ea6088258252f",
-      "created_at": "2026-11-28T21:28:00.403Z"
+      "content_hash": "abd1221771b93a0058f12c5c2bcec9d1f49805265a6a1ef1432b9b07c21160f8",
+      "created_at": "2026-12-03T18:14:04.394Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-core-inva",
@@ -29381,8 +29381,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-14b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-14b-le.md",
       "repository": "hf-qwen-qwen3-14b-learnings",
-      "content_hash": "bc184267e477eb0d976a306cb0c727570bf2a5a1f5be63e0a0ba16b317a6c524",
-      "created_at": "2026-11-28T21:28:21.831Z"
+      "content_hash": "2e8d0371dd737f44ca15d064fe2ac05aeaf5c106b291fc3a42eaa3833b6b21c1",
+      "created_at": "2026-12-03T18:14:23.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings",
@@ -32302,8 +32302,8 @@
       "title": "Quality & Verification Intelligence: sharkdp/fd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-fd-quality-verification-intelligence-sharkdp-fd-core-invariants.md",
       "repository": "sharkdp/fd",
-      "content_hash": "c4c78f9ad482b2a2911a6dd02d483569974c1a52b8e9f3dfcd4e5cbdf723cc0f",
-      "created_at": "2026-11-18T12:16:00.037Z"
+      "content_hash": "7ce708e43aade2c445f321f3ffbe592af5419db187da13293eff616e2cc1e2ea",
+      "created_at": "2026-12-03T18:14:07.573Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -32311,8 +32311,8 @@
       "title": "Quality & Verification Intelligence: sharkdp-fd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-fd-learnings-quality-verification-intelligence-sharkdp-fd-learnings-core.md",
       "repository": "sharkdp-fd-learnings",
-      "content_hash": "075748f0c4fab8a244d2ae74811a5fb029310497b46053e0cc42e52b859fb11a",
-      "created_at": "2026-11-18T12:16:16.570Z"
+      "content_hash": "16961dcd39c436659afcb1273ae2f6d23b96cc6daea791a20f7b5d4d70398daf",
+      "created_at": "2026-12-03T18:14:23.266Z"
     },
     "domain_intelligence-content-information-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-codewhale-hq-codewhale-core-invariants",
