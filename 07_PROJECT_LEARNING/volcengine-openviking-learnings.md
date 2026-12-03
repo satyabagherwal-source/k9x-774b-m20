@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `5ae5f363`  
+> **Source Version**: `ed367d76`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:57:30.612Z  
+> **Timestamp**: 2026-12-03T22:58:16.411Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:57:30.606Z  
+> **Harvest Timestamp**: 2026-12-03T22:58:16.405Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43154 stars
+- **Stars / Engagement**: 43180 stars
 
 ---
 
@@ -1490,1163 +1490,789 @@ class AsyncProgressTracker:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ae5f363` (2026-12-02)
-**Commit Message**: fix(compile): allow owner_user_id task ownership for one-off runs (#8750)
+### Incident Patch 1: `f94a0bc7` (2026-12-03)
+**Commit Message**: [codex] Fix Jev rerank endpoint configuration (#8857)
 
-* fix(compile): allow owner_user_id task ownership for one-off runs
+* fix(rerank): support custom Jev endpoint URLs
 
-- Accept args.owner_user_id for ordinary compile runs, scoping task
-  storage and idempotency recovery to the task owner while filesystem
-  operations keep the submitting caller's identity.
-- Track the executor separately from the task owner so async compile
-  targets still use the caller's credentials and permissions.
-- Update lifecycle run records and docs; extend regression tests for
-  saved and one-off delegated executions.
+* fix(rerank): reject Jev URLs for other providers
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+* ci: run rerank regressions for API changes
 
-* fix(compile): allow changing the output directory in config update
+* test: allow Windows asyncio loopback socketpairs
 
-Remove the immutability check on 'to', switch the configuration to the requested directory, and clear the incremental baseline so the next run is full. The previous target keeps its generated outputs and compile_target tag.
+* test: fix Windows Lite shell and cover offline network guard
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+* test: assert HTTP guards independently of socket rejection
 
-* fix(compile): clean up file-provider compile state on user deletion
+* test: preserve Windows loopback while asserting HTTP interception
 
-Add delete_config to the file-based CompileStateStore and wire it into compile_config_cleanup so removing a user or account also deletes their Compile configurations a
+* test: keep Jev endpoint changes scoped to reranking
 
-**File**: `docs/en/api/08-admin.md` (modified, +1/-0)
+* docs(rerank): 移除配置指南中独立 Jev 声明并精简 #8857 单测 (#8873)
+
+移除 docs/{en,zh}/guides/01-configuration.md 中独立的 Jev 章节，在 Supported providers 列表保留指向 configuration/01-server.md#rerank 的链接；并将 PR #8857 新增的 api_url 契约合并进既有单测函数，无运行时行为变化。
+
+Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: bot-of-qin-ctx <[REDACTED_EMAIL]>
+Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+**File**: `docs/en/configuration/01-server.md` (modified, +6/-0)
 ```diff
-@@ -1898,6 +1898,7 @@ Remove a user from a workspace. The user's API key is revoked immediately, and o
- - ADMIN can only remove users in their own account
- - Cannot delete the last admin user of an account
- - After deletion starts, the user key is invalid and list_users omits the user
-+- Compile configurations and run history owned by the user are also removed for every `compile_store` provider
- - Vector deletion succeeds when the delete requests succeed, without waiting for remote index synchronization; counts and queries may briefly lag after the Task completes
+@@ -247,6 +247,7 @@ discard source restrictions. Empty does not mean unknown or inapplicable.
+ | Field | Type / values | Default | Purpose |
+ |---|---|---|---|
+ | `provider` | `vikingdb`, `cohere`, `openai`, `litellm`, `jev` / `null` | `null` | Rerank service; inferred from credentials when omitted |
++| `api_url` | string / `null` | `null` | Jev only: complete request URL, used unchanged and taking precedence over `api_base`; `null` retains the existing suffix behavior |
+ | `model` | string / `null` | `null` | OpenAI-compatible, LiteLLM, or Jev rerank model |
+ | `mode` | `noul`, `choice`, or `null` | `noul` | Jev rerank mode; `null` also uses `noul` |
+ | `threshold` | number | `0.1` | Minimum rerank score considered relevant; filters only model rerank scores, never vector scores, and a request `score_threshold` overrides it |
+@@ -257,6 +258,11 @@ Rerank has no separate `enabled` field. It becomes available when the required p
  
- #### 3. Usage Examples
+ `jev` supports direct TypeSafe access (`https://api.typesafe.ai/v1/systemone`, model `jev-latest`) and Vercel AI Gateway's TypeSafe-compatible endpoint (`https://ai-gateway.vercel.sh/typesafe/v1/systemone`, model `typesafe-ai/jev`) through the existing `api_base` and `model` fields; both speak the same protocol. For rerank, `api_base` may be either the service root or the complete System One URL; `/v1/systemone` is appended when absent. Its default `noul` mode scores each candidate independently. The optional `choice` mode compares all candidates and returns relative probabilities; set `threshold` to `0` when using it. Setting `provider` explicitly requires the credentials that provider needs: `ak` and `sk` for `vikingdb`, `api_key` for `cohere` and `jev`, `api_key` and `api_base` for `openai`, `model` for `litellm`. An incomplete block is rejected when the configuration loads.
+ 
++For other System One-compatible paths, such as OpenRouter Decisions, explicitly
++set `"provider": "jev"` and use
++`"api_url": "https://openrouter.ai/api/alpha/decisions"` with the desired model.
++This avoids appending `/v1/systemone` to that endpoint.
++
+ ## Retrieval Settings
+ 
+ ```json
 ```
 
-**File**: `docs/en/api/23-agent-runtime.md` (modified, +5/-5)
+**File**: `docs/en/guides/01-configuration.md` (modified, +3/-77)
 ```diff
-@@ -53,7 +53,7 @@ The response is `200 OK`:
- 
- Missing or invalid `compile_name` is rejected; the server never generates a fallback name. Duplicate names, including concurrent creation attempts by the same user within one account, return a conflict without replacing configuration or its baseline. Different users can create configurations with the same name. Configuration names cannot be changed.
- 
--`args.owner_user_id` optionally selects the configuration owner within the current account; omission defaults to the authenticated user. Creation, updates, and named execution use this same parameter. It only selects configuration ownership or location: it does not change execution identity, grant data permissions, or enter saved Runtime arguments. `args.owner_id` does not select a configuration owner.
-+`args.owner_user_id` optionally selects the owner within the current account and defaults to the authenticated user. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
- 
- Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
- 
-@@ -114,7 +114,7 @@ Every accepted execution returns `202 Accepted` with the ordinary TaskRecord:
+@@ -1221,81 +1221,6 @@ OpenAI-compatible APIs, LiteLLM, and Jev.
  }
  ```
  
--Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's identity and connection; it does not borrow the schedule's credentials.
-+Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A one-off run may set `args.owner_user_id` to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
+-**Jev (TypeSafe System One) provider:**
+-
+-```json
+-{
+-  "rerank": {
+-    "provider": "jev",
+-    "api_key": "your-typesafe-api-key",
+-    "model": "jev-latest",
+-    "mode": "noul",
+-    "candidates_visible": false,
+-    "timeout": 120,
+-    "log_payloads": false,
+-    "threshold": 0.1
+-  }
+-}
+-```
+-
+-To use Jev through Vercel AI Gateway, point `api_base` at Vercel's
+-[TypeSafe-compatible endpoint](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe)
+-and use Vercel's model ID. The request and response formats are identical to
+-TypeSafe direct access; the adapter does not special-case Vercel:
+-
+-```json
+-{
+-  "rerank": {
+-    "provider": "jev",
+-    "api_key": "your-vercel-ai-gateway-api-key",
+-    "api_base": "https://ai-gateway.vercel.sh/typesafe/v1/systemone",
+-    "model": "typesafe-ai/jev",
+-    "threshold": 0.1
+-  }
+-}
+-```
+-
+-Notes for Vercel:
+-
+-- Use a long-lived AI Gateway API key created with
+-  `vercel ai-gateway api-keys create`, not the OIDC token from `vercel env pull`,
+-  which expires after 12 hours.
+-- The Vercel team must have a credit card on file for AI Gateway; otherwise
+-  requests fail with 403 `customer_verification_required`.
+-- `api_base` must include the `/typesafe` suffix. `https://ai-gateway.vercel.sh/v1`
+-  is Vercel's own evaluate protocol and is not supported by the adapter.
+-
+-The Jev adapter supports two scoring modes:
+-
+-- `noul` (default): one independent relevance question per document, using its returned yes
+-  probability as the score. All questions are sent in one HTTP request, and document
+-  scores do not have to sum to 1.
+-- `choice`: one question compares all candidate documents, with `candidate_{index}`
+-  mapped to input indices. Scores come from `probabilities` in document order.
+-
+-For Noul, candidate visibility is controlled by `rerank.candidates_visible`:
+-
+-- `false` (default, Noul only): shared `state` contains only the query; each question
+-  carries its own document in `instructions.candidate_document`. Other candidates are
+-  not included in that question or in shared state. All questions still use one HTTP
+-  request, and scores retain the original document order.
+-- `true`: the query and all candidate documents are in shared `state`.
+-  Independent Noul answers do not mean the candidates are hidden from each other.
+-
+-For Noul, omitting `candidates_visible` now enables isolation. To retain shared
+-candidate context, set `"candidates_visible": true` explicitly.
+-
+-Choice ignores this Noul-only option and always compares the full candidate set in
+-shared `state`. With `"mode": "choice"`, omitting `candidates_visible` or setting it
+-to either `false` or `true` produces the same request and scoring behavior.
+-
+-Select the mode with `rerank.mode`; omitting it or setting it to `null` keeps the
+-default `noul` behavior. Choice scores are relative probabilities summing to 1 within
+-the candidate pool, not absolute relevance probabilities, so they are unsuitable for
+-absolute score filtering. When enabling Choice, set `"threshold": 0`. The MCP `find`
+-and `search` `min_score` argument overrides that setting, so pass `min_score=0` when
+-using Choice through MCP.
+-
+ **Parameters**
  
- If a source directory has been deleted or moved, a new execution returns HTTP `404` / `NOT_FOUND` before creating a task. The error identifies the missing Viking URI with `details.type="compile source directory"` and asks the caller to update the configuration's source directories before retrying. Permission errors remain separate. Recovering an existing submission with the same `Idempotency-Key` does not revalidate its source directories.
+ | Parameter | Type | Description |
+@@ -1305,7 +1230,8 @@ using Choice through MCP.
+ | `sk` | str | VikingDB Secret Key (vikingdb provider only) |
+ | `model_name` | str | Model name (vikingdb provider only, default: `doubao-seed-rerank`) |
+ | `api_key` | str | API key (for `openai`, `cohere`, or `jev` providers) |
+-| `api_base` | str | Complete endpoint URL (for `openai` or `jev`; Jev defaults to `https://api.typesafe.ai/v1/systemone`, Vercel uses `https://ai-gateway.vercel.sh/typesafe/v1/systemone`; custom Jev URLs are used unchanged) |
++| `api_base` | str | Endpoint base (for `openai` or `jev`; Jev defaults to `https://api.typesafe.ai` and appends `/v1/systemone` when absent; Vercel uses `https://ai-gateway.vercel.sh/typesafe/v1/systemone`) |
++| `api_url` | str or `null` | Jev only: complete request URL, used unchanged and taking precedence over `api_base`. Omission or `null` retains `api_base` behavior |
+ | `model` | str | Model name for OpenAI-compatible, LiteLLM, or Jev providers |
+ | `mode` | `"noul"`, `"choice"`, or `null` | Jev rerank mode. `null` and omission use `"noul"` |
+ | `candidates_visible` | bool | Jev Noul only. Default: `false`, isolating each candidate in its own question. Explicit `true` shares candidates in state. Choice ignores this option. |
+@@ -1320,7 +1246,7 @@ using Choice through MCP.
+ - `cohere`: Cohere Rerank API
+ - `openai`: OpenAI-compatible Rerank API
+ - `litellm`: LiteLLM Rerank API
+-- `jev`: Jev (TypeSafe System One) structured-decision API with Choice comparison and independent Noul scoring
++- `jev`: Jev (TypeSafe System One) structured-decision API (see [Server Configuration](../configuration/01-server.md#rerank) for endpoint and mode details)
  
-@@ -182,11 +182,11 @@ Run history is scoped to the current account and user and is queried by `compile
- 
- List endpoints accept `limit` (1–100, default 20) and an optional `cursor`. Pass `next_cursor` unchanged; null ends pagination. Output items contain `uri`, `snapshot_id`, `latest_snapshot_id` and `change_type`. `snapshot_id` is the run's output snapshot; `latest_snapshot_id` is the file's latest change version at query time (null if no history). It may identify a later deletion, in which case reading that version returns `404`.
- 
--Configuration updates require `compile_name`, `from`, `skill`, and top-level `auto_update`. Optional `instruction` and `args` replace their saved values. Omit `to` or pass null to keep the saved output directory. Providing a different directory returns `400 INVALID_ARGUMENT` and leaves the configuration unchanged.
-+Configuration updates require `compile_name`, `from`, `skill`, and top-level `auto_update`. Optional `instruction` and `args` replace their saved values. Omit `to` or pass null to keep the saved output directory; providing a different directory switches the configuration to it. The old directory keeps its generated outputs and `compile_target=true` tag, and the new directory must not be an ancestor or descendant of the old one.
- 
- Omit top-level `update_schedule` or pass null to keep the saved plan. Enabling automatic updates requires a supplied or saved plan. Disabling automatic updates preserves the plan and clears the next trigger time. Do not put scheduling controls in update `args`.
- 
--Updating configuration does not start Compile, reset invocation times, or discard the last successful incremental baseline. Changing the instruction, Skill, Skill version, or `model_name` requires a full run. During an incremental run, newly added source directories are processed in full.
-+Updating configuration does not start Compile or reset invocation times. Changes to inputs other than `to` keep the last successful incremental baseline; changing `to` clears the baseline, so the next run is a full run. Changing the instruction, Skill, Skill version, or `model_name` requires a full run. During an incremental run, newly added source directories are processed in full.
- 
- Configuration list entries include `updated_by`. It starts as the configuration owner's user ID. On 
+ If rerank is not c
 ```
 
-**File**: `docs/en/guides/01-configuration.md` (modified, +3/-1)
+**File**: `docs/zh/configuration/01-server.md` (modified, +6/-0)
 ```diff
-@@ -1528,7 +1528,9 @@ Compile configurations and their run history; Task/Work storage is configured se
- The file provider retains the original configuration and Run paths. Named
- executions persist their snapshots and outcomes in the selected Compile store;
- one-off executions retain private recovery checkpoints in Task. Switching
--providers does not migrate existing configurations or runs.
-+providers does not migrate existing configurations or runs. Deleting a user or
-+account removes that identity's Compile configurations and run history from
-+every provider.
+@@ -241,6 +241,7 @@ Compiler 会优先忠实提炼原文中的对象、操作、前提和场景，
+ | 字段 | 类型 / 可选值 | 默认值 | 作用 |
+ |---|---|---|---|
+ | `provider` | `vikingdb`、`cohere`、`openai`、`litellm`、`jev` / `null` | `null` | Rerank 服务类型；省略时根据凭证字段推断 |
++| `api_url` | string / `null` | `null` | 仅用于 Jev：完整请求地址，原样使用并优先于 `api_base`；`null` 时保留现有后缀拼接行为 |
+ | `model` | string / `null` | `null` | OpenAI 兼容、LiteLLM 或 Jev Rerank 模型 |
+ | `mode` | `noul`、`choice` 或 `null` | `noul` | Jev Rerank 模式；`null` 同样使用 `noul` |
+ | `threshold` | number | `0.1` | 判定结果相关的最低 Rerank 分数；只过滤模型产出的 Rerank 分数，不过滤向量分数；请求中的 `score_threshold` 优先 |
+@@ -251,6 +252,11 @@ Rerank 没有单独的 `enabled` 字段；配置了对应 provider 所需的凭
  
- | `provider` | Setup |
- |------------|-------|
+ `jev` 通过现有 `api_base` 和 `model` 字段同时支持 TypeSafe 直连（`https://api.typesafe.ai/v1/systemone`，模型 `jev-latest`）和 Vercel AI Gateway 的 TypeSafe 兼容端点（`https://ai-gateway.vercel.sh/typesafe/v1/systemone`，模型 `typesafe-ai/jev`），两者协议相同。Rerank 的 `api_base` 可以是服务根地址或完整 System One URL；缺少 `/v1/systemone` 时会自动追加。默认 `noul` 模式独立评估每个候选；可选的 `choice` 模式横向比较所有候选并返回相对概率，使用时应将 `threshold` 设为 `0`。显式指定 `provider` 时必须提供该 provider 所需的凭证：`vikingdb` 需要 `ak` 和 `sk`，`cohere` 和 `jev` 需要 `api_key`，`openai` 需要 `api_key` 和 `api_base`，`litellm` 需要 `model`。凭证不全的配置在加载时即被拒绝。
+ 
++对于 OpenRouter Decisions 等其他 System One 兼容路径，显式设置
++`"provider": "jev"`，并用
++`"api_url": "https://openrouter.ai/api/alpha/decisions"` 指定端点及所需模型，
++避免在端点后追加 `/v1/systemone`。
++
+ ## 检索配置
+ 
+ ```json
 ```
 
-**File**: `docs/zh/api/08-admin.md` (modified, +1/-0)
+**File**: `docs/zh/guides/01-configuration.md` (modified, +3/-73)
 ```diff
-@@ -1733,6 +1733,7 @@ ov admin list-users acme --limit 50 --page 2
- - ADMIN 只能移除自己所属的 account 中的用户
- - 不能删除账户的最后一个 admin 用户
- - 删除开始后，用户 key 立即失效，list_users 不再返回该用户
-+- 该用户拥有的 Compile 配置和运行历史也会被清理，适用于所有 `compile_store` provider
- - 向量删除以删除接口成功为准，不等待远程索引同步；Task 完成后，Count 或查询结果仍可能短暂滞后
- 
- #### 3. 使用示例
-```
-
-**File**: `docs/zh/api/23-agent-runtime.md` (modified, +5/-5)
-```diff
-@@ -53,7 +53,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
- 
- 缺少 `compile_name` 或名称非法时直接报错，服务端不会生成备用名称。同一 account 的同一用户重名创建（包括并发创建）返回冲突，不覆盖配置或增量基线；不同用户可以创建同名配置。配置名称不支持修改。
- 
--`args.owner_user_id` 可选，用于选择当前 account 内的配置归属用户，省略时使用当前认证用户。创建、更新和按名称执行统一使用该参数；它只决定配置归属或定位，不改变执行身份、不授予数据访问权限，也不进入保存的 Runtime 参数。`args.owner_id` 不再用于选择配置归属用户。
-+`args.owner_user_id` 可选，用于选择当前 account 内的归属用户，省略时使用当前认证用户。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
- 
- 创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
- 
-@@ -113,7 +113,7 @@ POST /api/v1/compile
+@@ -1230,77 +1230,6 @@ Account 已配置时，远端认证失败不会回退到 Cluster Key。普通 ad
  }
  ```
  
--执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。
-+执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。一次性执行可通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
+-**Jev (TypeSafe System One) 提供方:**
+-
+-```json
+-{
+-  "rerank": {
+-    "provider": "jev",
+-    "api_key": "your-typesafe-api-key",
+-    "model": "jev-latest",
+-    "mode": "noul",
+-    "candidates_visible": false,
+-    "timeout": 120,
+-    "log_payloads": false,
+-    "threshold": 0.1
+-  }
+-}
+-```
+-
+-通过 Vercel AI Gateway 使用 Jev 时，把 `api_base` 指向 Vercel 的
+-[TypeSafe 兼容端点](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe)，
+-`model` 使用 Vercel 模型 ID。请求和响应格式与 TypeSafe 直连完全相同，适配器
+-不做任何区分：
+-
+-```json
+-{
+-  "rerank": {
+-    "provider": "jev",
+-    "api_key": "your-vercel-ai-gateway-api-key",
+-    "api_base": "https://ai-gateway.vercel.sh/typesafe/v1/systemone",
+-    "model": "typesafe-ai/jev",
+-    "threshold": 0.1
+-  }
+-}
+-```
+-
+-走 Vercel 时注意：
+-
+-- `api_key` 用 `vercel ai-gateway api-keys create` 生成的长期 AI Gateway API
+-  key，不要用 `vercel env pull` 拉取的 OIDC token，后者 12 小时过期。
+-- Vercel 团队须先在 AI Gateway 页面绑定信用卡，否则请求返回 403
+-  `customer_verification_required`。
+-- `api_base` 必须带 `/typesafe` 后缀；`https://ai-gateway.vercel.sh/v1` 是
+-  Vercel 自有的 evaluate 协议，适配器不支持。
+-
+-Jev 适配器支持两种评分模式：
+-
+-- `noul`（默认）：为每篇文档提出独立的相关性问题，返回的 yes 概率作为分数。
+-  所有问题放在一次 HTTP 请求中，各文档分数不要求总和为 1。
+-- `choice`：用一个问题横向比较所有候选文档，以 `candidate_{index}` 对应输入
+-  下标，并按原文档顺序读取 `probabilities` 作为分数。
+-
+-Noul 的候选可见性由 `rerank.candidates_visible` 控制：
+-
+-- `false`（默认，仅限 Noul）：共享 `state` 只保留 query，每个问题通过
+-  `instructions.candidate_document` 携带自己的文档；该问题及共享 state
+-  不包含其他候选。所有问题仍在一次 HTTP 请求中发送，分数保持原文档顺序。
+-- `true`：query 和所有候选文档都放在共享 `state` 中。
+-  Noul 独立评分不代表候选互相不可见。
+-
+-Noul 现在省略 `candidates_visible` 即默认隔离。要保留共享候选上下文，需显式
+-设置 `"candidates_visible": true`。
+-
+-Choice 不受这个 Noul 专用开关影响，始终将全部候选放入共享 `state` 进行比较。
+-配置 `"mode": "choice"` 时，省略 `candidates_visible`、设置为 `false` 或 `true`，
+-请求结构和评分行为均相同。
+-
+-通过 `rerank.mode` 选择模式；未配置或配置为 `null` 时默认使用 `noul`。Choice
+-返回候选池内总和为 1 的相对概率，不是绝对相关概率，不适合使用绝对分数阈值。
+-启用 Choice 时建议同时设置 `"threshold": 0`。MCP `find` 和 `search` 的
+-`min_score` 会覆盖该配置，因此通过 MCP 使用 Choice 时还需要显式传入
+-`min_score=0`。
+-
+ **参数**
  
- 源目录被删除或移动后，新执行在创建任务前返回 HTTP `404` / `NOT_FOUND`。错误标明缺失的 Viking URI，`details.type="compile source directory"`，并提示修改配置中的源目录后重试；权限错误保持独立。使用相同 `Idempotency-Key` 恢复已有提交时，不重新校验源目录。
+ | 参数 | 类型 | 说明 |
+@@ -1310,7 +1239,8 @@ Choice 不受这个 Noul 专用开关影响，始终将全部候选放入共享
+ | `sk` | str | VikingDB Secret Key（仅 `vikingdb` 提供方使用） |
+ | `model_name` | str | 模型名称（仅 `vikingdb` 提供方使用，默认：`doubao-seed-rerank`） |
+ | `api_key` | str | API Key（用于 `openai`、`cohere` 或 `jev` 提供方） |
+-| `api_base` | str | 完整接口地址（用于 `openai` 或 `jev`；Jev 默认为 `https://api.typesafe.ai/v1/systemone`，Vercel 使用 `https://ai-gateway.vercel.sh/typesafe/v1/systemone`；自定义 Jev URL 会原样使用） |
++| `api_base` | str | 接口基础地址（用于 `openai` 或 `jev`；Jev 默认为 `https://api.typesafe.ai`，缺少 `/v1/systemone` 时自动追加；Vercel 使用 `https://ai-gateway.vercel.sh/typesafe/v1/systemone`） |
++| `api_url` | str 或 `null` | 仅用于 Jev：完整请求地址，原样使用并优先于 `api_base`；未配置或 `null` 时保留 `api_base` 行为 |
+ | `model` | str | 模型名称（用于 OpenAI 兼容、LiteLLM 或 `jev` 提供方） |
+ | `mode` | `"noul"`、`"choice"` 或 `null` | Jev Rerank 模式；省略或 `null` 时使用 `"noul"` |
+ | `candidates_visible` | bool | 仅用于 Jev Noul；默认 `false`，每个候选隔离到自己的问题中。显式 `true` 可共享候选上下文；Choice 忽略此选项。 |
+@@ -1325,7 +1255,7 @@ Choice 不受这个 Noul 专用开关影响，始终将全部候选放入共享
+ - `cohere`: Cohere Rerank API
+ - `openai`: OpenAI 兼容的 Rerank 接口
+ - `litellm`: LiteLLM Rerank 接口
+-- `jev`: Jev (TypeSafe System One) 结构化判定接口，支持 Choice 横向比较和 Noul 独立评分
++- `jev`: Jev (TypeSafe System One) 结构化判定接口（端点与模式说明见[服务端配置](../configuration/01-server.md#rerank)）
  
-@@ -181,11 +181,11 @@ Python 示例使用 `SyncHTTPClient`；使用 `AsyncHTTPClient` 时添加 `await
- 
- 列表接受 `limit`（1–100，默认 20）及可选 `cursor`。原样传递 `next_cursor`；null 表示结束。产出项包含 `uri`、`snapshot_id`、`latest_snapshot_id`、`change_type`。`snapshot_id` 是本次运行的产出快照；`latest_snapshot_id` 为查询时该文件的最新变更版本，无历史时为 null。最近变更可能是后续删除，此时读取该版本正文返回 `404`。
- 
--配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`。可选的 `instruction` 和 `args` 替换已保存的值。省略 `to` 或传 null 时沿用已保存的目标目录。传入不同的目录会返回 `400 INVALID_ARGUMENT`，配置保持不变。
-+配置更新必填 `compile_name`、`from`、`skill` 和顶层 `auto_update`。可选的 `instruction` 和 `args` 替换已保存的值。省略 `to` 或传 null 时沿用已保存的目标目录；传入不同的目录会把配置切换到该目录。旧目录保留已生成的产物和 `compile_target=true` 标签，新目录不能是旧目录的祖先或后代。
- 
- 省略顶层 `update_schedule` 或传 null 时保留已有计划。开启自动更新需要本次提供或已保存的计划；关闭自动更新会保留计划并清除下次触发时间。更新时不要在 `args` 中传调度参数。
- 
--更新配置不会启动 Compile、重置调用时间或丢弃上次成功的增量基线。指令、Skill、Skill 版本或 `model_name` 变化时，下一次运行需要全量编译。增量运行中新加入的来源目录会完整处理。
-+更新配置不会启动 Compile 或重置调用时间。除 `to` 外的输入变化会保留上次成功的增量基线；修改 `to` 会清空基线，下一次运行需要全量编译。指令、Skill、Skill 版本或 `model_name` 变化时，下一次运行需要全量编译。增量运行中新加入的来源目录会完整处理。
- 
- 配置列表返回 `updated_by`，初始值为配置归属用户的 ID。更新时可在请求体顶层传入字符串 `updated_by`，最多 255 个 Unicode 字符；省略时记录当前认证用户的 ID。
- 
-@@ -271,7 +271,7 @@ curl http://localhost:1933/api/v1/compile/submissions/studio-compile-001 \
- 
- 返回 `200 OK`，其中 `status` 为 `"ok"`，`result` 为已有的 OV 任务记录，结构与上方创建任务响应一致。查询范围限定为当前账号和用户，不会创建任务。提交不存在（包括键仅被其他用户使用）时返回 `404`；键格式不合法时返回 `400 INVALID_ARGUMENT`。
- 
--需要安全重试创建请求时，应复用相同的 `Idempotency-Key` 和请求参数。使用同一键提交不同参数会返回 `409`。未传入该请求头的创建请求，不提供用于此查询的提交键。
-+用任务归属用户的凭据查询提交键。重试创建请求时，复用相同的调用身份、`Idempotency-Key` 和请求参数。同一任务归属下，使用同一键提交不同参数会返回 `409`。未传入该请求头的创建请求，不提供用于此查询的提交键。
- 
- ### 查询任务
+ 如果未配置 Rerank，搜索仅使用向量相似度。
  
 ```
 
-**File**: `docs/zh/guides/01-configuration.md` (modified, +1/-0)
+**File**: `openviking/models/jev.py` (modified, +8/-3)
 ```diff
-@@ -1525,6 +1525,7 @@ Task 表结构变更通过 `openviking/service/sql/changes/` 下的独立文件
- File 后端沿用原有配置和 Run 路径。命名执行的快照和结果保存在选定的
- Compile 存储中，一次性执行在 Task 中保留私有恢复检查点。
- 切换 provider 不会自动迁移已有配置或运行记录。
-+删除用户或账号时，所有 provider 都会清理对应身份的 Compile 配置和运行历史。
+@@ -3,6 +3,9 @@
+ """Shared primitives for Jev-compatible System One endpoints."""
  
- | `provider` | 部署方式 |
- |------------|----------|
-```
-
-**File**: `openviking/service/compile_service.py` (modified, +59/-36)
-```diff
-@@ -55,6 +55,7 @@
-     UnauthenticatedError,
-     UnavailableError,
- )
-+from openviking_cli.session.user_id import UserIdentifier
- from openviking_cli.utils.config.open_viking_config import CompileApiConfig
- from openviking_cli.utils.logger import get_logger
- 
-@@ -164,7 +165,7 @@ class CompileRequest(BaseModel):
-     instruction: str | None = None
-     args: dict[str, Any] | None = Field(
-         default=None,
--        description="Named runs use only owner_user_id; other args are ignored.",
-+        description="Ordinary runs accept owner_user_id as the task owner. Named runs use only this argument.",
-     )
- 
-     @property
-@@ -191,36 +192,41 @@ def _normalize(cls, data: Any) -> Any:
-             if args is not None:
-                 if not isinstance(args, Mapping):
-                     raise ValueError("Named Compile args must be a JSON object")
--                if "owner_user_id" in args:
--                    error = validate_user_id(args["owner_user_id"])
--                    if error:
--                        raise ValueError(f"Invalid args.owner_user_id: {error}")
-                 data = {**data, "args": {k: args[k] for k in ("owner_user_id",) if k in args}}
--            return data
--        inputs = CompileInputs.model_validate(data)
--        if "owner_user_id" in (inputs.args or {}):
--            raise ValueError("args.owner_user_id requires compile_name")
--        scheduling = {"auto_update", "update_schedule"}.intersection(inputs.args or {})
--        if scheduling:
--            raise ValueError(
--                f"ov compile (POST /api/v1/compile) does not accept scheduling options "
--                f"{', '.join(sorted(scheduling))}. Remove them from args for a one-off run. "
--                "To schedule a new configuration, use 'ov compile create --compile-name <name>' "
--                "or POST /api/v1/compile/create with these options in args. "
--                "For an existing configuration, send them as top-level fields "
--                "to POST /api/v1/compile/config/update. "
--                "See https://docs.openviking.ai/en/api/23-agent-runtime"
--            )
--        return inputs.model_dump(by_alias=True)
-+        else:
-+            inputs = CompileInputs.model_validate(data)
-+            args = inputs.args
-+            if inputs.is_memory_mode and "owner_user_id" in (args or {}):
-+                raise ValueError("args.owner_user_id requires compile_name")
-+            scheduling = {"auto_update", "update_schedule"}.intersection(args or {})
-+            if scheduling:
-+                raise ValueError(
-+                    f"ov compile (POST /api/v1/compile) does not accept scheduling options "
-+                    f"{', '.join(sorted(scheduling))}. Remove them from args for a one-off run. "
-+                    "To schedule a new configuration, use 'ov compile create --compile-name <name>' "
-+                    "or POST /api/v1/compile/create with these options in args. "
-+                    "For an existing configuration, send them as top-level fields "
-+                    "to POST /api/v1/compile/config/update. "
-+                    "See https://docs.openviking.ai/en/api/23-agent-runtime"
-+                )
-+            data = inputs.model_dump(by_alias=True)
-+        if args is not None and "owner_user_id" in args:
-+            error = validate_user_id(args["owner_user_id"])
-+            if error:
-+                raise ValueError(f"Invalid args.owner_user_id: {error}")
-+        return data
- 
- 
- class CompileConfigUpdate(CompileCreateRequest):
--    """Replace a named configuration while keeping its output directory and execution timestamps."""
-+    """Replace a named configuration while keeping its execution timestamps."""
- 
-     to: str | None = Field(
-         default=None,
-         min_length=1,
--        description="Output directory; omission or null preserves the saved directory.",
-+        description=(
-+            "Output directory; omission or null preserves the saved directory. "
-+            "A different directory switches the configuration and resets its incremental baseline."
-+        ),
-     )
-     auto_update: bool
-     update_schedule: UpdateSchedule | None = None
-@@ -733,21 +739,35 @@ async def create(
-                 {key: record[key] for key in ("from", "to", "skill", "instruction", "args")}
-             )
-             submitted, submitted_private = {"compile_name": compile_name}, {}
--            # Omitted and explicit self owners share a retry identity.
--            if owner_user_id != ctx.user.user_id:
--                submitted["args"] = {"owner_user_id": owner_user_id}
-         else:
-             record = None
-             inputs = self._normalize_request_uris(request, ctx)
-+            if inputs.args and "owner_user_id" in inputs.args:
-+                args = dict(inputs.args)
-+                args.pop("owner_user_id")
-+                inputs = inputs.model_copy(update={"args": args or None})
-             submitted, submitted_private = self._
-```
-
-**File**: `openviking/service/compile_targets.py` (modified, +94/-12)
-```diff
-@@ -44,8 +44,11 @@
- from openviking.pyagfs.async_client import fs_ctx_from_agfs_path
- from openviking.pyagfs.exceptions import (
-     AGFSAlreadyExistsError,
-+    AGFSConnectionError,
-+    AGFSNetworkError,
-     AGFSNotFoundError,
-     AGFSNotSupportedError,
-+    AGFSTimeoutError,
-     GitConcurrentCommitError,
-     GitRestoreWritebackPartialError,
- )
-@@ -72,6 +75,20 @@
- LOCK_TIMEOUT_SECONDS = 30.0
- ROLLBACK_LOCK_MAX_RETRIES = 60
- _ROLLBACK_LOCK_EXHAUSTED = "COMPILE_ROLLBACK_LOCK_EXHAUSTED"
-+_FINALIZE_FAILED = "COMPILE_FINALIZE_FAILED"
+ from typing import Dict, Tuple
++from urllib.parse import urlsplit
 +
-+
-+def _is_retryable_finalize_error(error: BaseException) -> bool:
-+    """Return True for transient finalize errors that must stay retryable."""
-+    if isinstance(error, OSError) and not isinstance(error, PermissionError):
-+        return True  # transient I/O; an explicit PermissionError stays permanent
-+    if isinstance(error, (AGFSConnectionError, AGFSNetworkError, AGFSTimeoutError)):
-+        return True
-+    if isinstance(error, GitConcurrentCommitError):
-+        return True
-+    return isinstance(error, Exception) and is_compile_lock_conflict(error)
-+
-+
- # Pin the supported Unified_Ideograph ranges and 〇 so schema consumers need no Unicode property tables.
- _HAN = (
-     "〇\u3400-\u4dbf\u4e00-\u9fff\ufa0e-\ufa0f\ufa11\ufa13-\ufa14\ufa1f\ufa21\ufa23-\ufa24\ufa27-\ufa29"
-@@ -322,6 +339,9 @@ async def delete_run(
-     ) -> bool:
-         """Delete a run only if expected fields match."""
++from openviking_cli.utils.jev import resolve_jev_api_url
  
-+    async def delete_config(self, account_id: str, owner_user_id: Optional[str] = None) -> None:
-+        """Delete one owner's configurations and runs, or all in an account."""
-+
- 
- class CompileStateStore:
-     """Persist creator-scoped names and run records under AGFS path locks."""
-@@ -454,6 +474,19 @@ async def delete_run(
-                 return False
-             return await self._delete_file(path, lease)
- 
-+    async def delete_config(self, account_id: str, owner_user_id: Optional[str] = None) -> None:
-+        """Delete one owner's configs and runs, or all configs in an account."""
-+        root = self.root(account_id, owner_user_id)
-+        try:
-+            await self._agfs.rm(root, recursive=True, auto_pathlock=False)
-+        except (AGFSNotFoundError, FileNotFoundError):
-+            return
-+        try:
-+            await self._agfs.stat(root)
-+        except (AGFSNotFoundError, FileNotFoundError):
-+            return
-+        raise RuntimeError("Compile state directory still exists after deletion")
-+
-     @staticmethod
-     def root(account_id: str, owner_user_id: Optional[str] = None) -> str:
-         """Return the account or creator directory, rejecting unsafe user path segments."""
-@@ -759,11 +792,17 @@ def _params(request: Mapping[str, Any]) -> dict:
-     }
- 
- 
--def new_run(task: Any) -> dict:
-+def _executor_user_id(task: Any) -> str:
-+    """Read the filesystem executor saved in the private connection for an assigned task."""
-+    connection = (task.auth or {}).get("openviking_connection") or {}
-+    return connection.get("executor_user_id") or task.user_id
-+
-+
-+def new_run(task: Any, executor_user_id: str | None = None) -> dict:
-     """Freeze public inputs and execution identity; private checkpoints stay on the Task."""
-     return {
-         "task_id": task.task_id,
--        "actor": task.user_id,
-+        "actor": executor_user_id or _executor_user_id(task),
-         "status": "queued",
-         "created_at": task.created_at,
-         "started_at": None,
-@@ -833,6 +872,10 @@ async def create_config(
-     ) -> None:
-         if isinstance(self._store, CompileStateStore):
-             # Hold the legacy state.json lease through preparation and publication.
-+            if self.creation_guard is not None and await self.creation_guard(
-+                account_id, owner_user_id
-+            ):
-+                raise FailedPreconditionError("Compile configuration owner is unavailable")
-             await self._store.create(
-                 account_id,
-                 owner_user_id,
-@@ -971,9 +1014,14 @@ async def delete_expired(self, now: float, limit: int) -> int:
-                         or finished >= cutoff
-                     ):
-                         continue
--                    task = await get_task_tracker().get_durable_task(
--                        scope[3], account_id=scope[0], user_id=run["actor"]
-+                    tracker = get_task_tracker()
-+                    task = await tracker.get_durable_task(
-+                        scope[3], account_id=scope[0], user_id=scope[1]
-                     )
-+                    if task is None and run["actor"] != scope[1]:
-+                        task = await tracker.get_durable_task(
-+                            scope[3], account_id=scope[0], user_id=run["actor"]
-+                        )
-                     if task is not None and task.task_type == "compile" and not task.is_terminal():
-                         continue
-                     if await self._store.delete_run(
-@@ -991,13 +1039,14 @@ a
-```
-
----
-
-### Incident Patch 2: `78581e04` (2026-12-02)
-**Commit Message**: fix(content): bypass queued tasks for synchronous and deferred writes (#8796)
-
-* fix(content): run synchronous and deferred writes without queued tasks
-
-* test(content): exercise the directory writer through its constructor
-
-* docs(content): restore the original wait parameter description
-
-* docs(content): restore the defer_processing parameter description
-
-* refactor(content): keep synchronous indexing with single-file plan execution
-
-* fix(types): reference the embedding writer directly in semantic processing
-
-* fix(content): share worker handlers and refresh parent directories in the background
-
-* fix(content): submit parent refresh through the existing semantic queue
-
-* fix(content): reject writes to indexed Skill packages before locking
-
-* fix(types): reference the semantic processor in the queue manager annotation
-
-**File**: `docs/en/api/12-content.md` (modified, +8/-18)
-```diff
-@@ -227,15 +227,16 @@ Write a file and automatically refresh related semantics and vectors.
- 
- **Notes**
- 
-+- Use the Skill API to edit an installed Skill, including files inside its `resources/` and `memories/` directories. This applies to every combination of `wait` and `defer_processing`.
- - `replace`, `append`, and the `create` compatibility alias create a missing target file. `append` uses the supplied content as the initial file content in that case; `create` otherwise behaves exactly like `replace`. Directories are always rejected.
- - Creating a missing file with any mode only accepts text-writable extensions: `.md`, `.txt`, `.json`, `.yaml`, `.yml`, `.toml`, `.py`, `.js`, `.ts`. Parent directories are created automatically for every write mode.
- - Existing `.abstract.md` and `.overview.md` bodies may be updated, but public APIs cannot create them. A body-only request preserves stored OKF metadata; a full-OKF request must match the stored metadata. Unknown metadata fields are silently dropped. A sidecar body write rebuilds only the directory's existing L0/L1 vectors and does not regenerate semantics.
--- File content is updated before the API returns. `wait` only controls whether the call waits for semantic/vector refresh to finish.
--- For indexed namespaces, `defer_processing=true` saves the content and, with `use_snapshot=true`, records a snapshot under the same write lock. It reports `semantic_status` and `vector_status` as `deferred`, and schedules no `ContentWrite`, `Semantic`, or `Embedding` QueueFS work. The persistent Task is completed directly: `wait=false` returns its already-terminal `task_id`, while `wait=true` reads the terminal result and omits `task_id`. Run `reindex()` for the URI before relying on search. Deferral cannot be combined with an effective tags/ACL update or `resolve_conflicts=true`.
--- FILE_ONLY namespaces such as `viking://system/` retain their existing processing behavior with either value of `defer_processing`: semantic/vector statuses are `skipped`, and a `ContentWrite` root message completes the Task without indexing. `wait=false` returns after enqueue; `wait=true` waits for that Task. FILE_ONLY namespaces do not support reindex. Existing namespace and parameter validation still applies.
--- Once file content is committed, a failure to enqueue the file's own semantic or vector work returns an error and preserves the saved content. Explicit writes always recommit their final bytes, so retries remain safe while the vector index lags the file.
--- The public API no longer accepts `regenerate_semantics` or `revectorize`; write automatically schedules related semantic and vector processing.
--- `wait=true` waits for the file's own semantic and vector work. Parent L0/L1 refreshes run in independent, best-effort background tasks. The write result reflects the file's own processing. First refreshes and small directories run immediately. Larger directories use the existing change threshold.
-+- A single write creates a persistent content-write task only when both flags are false. In that case it returns a `task_id` after saving the file.
-+- With `wait=true`, the request saves the file and completes its summaries and search index updates before returning. Directory summaries follow the existing change threshold. Eligible parents are submitted as independent semantic refresh tasks. The write waits for submission, and the worker updates the directory summaries in the background.
-+- `defer_processing=true` takes precedence over `wait`. It saves the file and, if requested, its snapshot under the same lock. Indexed namespaces report `deferred` for the semantic and vector statuses. Run `reindex()` when the new content should be searchable. Deferral cannot be combined with an effective tags or ACL update or with `resolve_conflicts=true`.
-+- Both direct modes omit `task_id`. File-only namespaces such as `viking://system/` report `skipped` for both indexing statuses and do not support reindexing.
-+- Use `processing_mode` to select the indexing work. The public API rejects the removed `regenerate_semantics` and `revectorize` flags.
-+- If indexing the file fails after the content is committed, the API returns an error and the saved content remains readable.
- - When non-empty `tags` are supplied, tags are included in the file's first vector upsert rather than updated after processing. Omitting `tags`, or using `tags: []` with `tag_mode: "replace"`, preserves existing tags. Use `tag_mode: "clear"` to remove all existing tags; `clear` ignores any supplied tag values.
- - `resolve_conflicts=true` indicates that the edit is intended to resolve conflicts.
- 
-@@ -323,18 +324,7 @@ ov write viking://resources/docs/api.md \
-     "content_updated": true,
-     "semantic_status": "complete",
-     "vector_status": "complete",
--    "queue_status": {
--      "Semantic": {
--        "processed": 1,
--        "error_count": 0,
--        "errors": []
--      },
--      "Embedding": {
--        "processed": 2,
--        "
-```
-
-**File**: `docs/zh/api/12-content.md` (modified, +8/-18)
-```diff
-@@ -227,15 +227,16 @@ ov read viking://resources/docs/api.md
- 
- **说明**
- 
-+- 已安装 Skill 的文件通过 Skill 专用接口修改，包括包内 `resources/` 和 `memories/` 目录下的文件。此规则适用于 `wait` 和 `defer_processing` 的全部组合。
- - `replace`、`append` 和作为兼容别名的 `create` 都会在目标缺失时创建文件；`append` 会以传入内容作为新文件的初始内容，其他情况下 `create` 与 `replace` 完全相同。目录始终会被拒绝。
- - 使用任意模式创建缺失文件时，都只允许以下文本类扩展名：`.md`、`.txt`、`.json`、`.yaml`、`.yml`、`.toml`、`.py`、`.js`、`.ts`。所有写入模式都会自动创建父目录。
- - 已存在的 `.abstract.md` / `.overview.md` 可以修改正文，但不能通过公共 API 创建；只提交正文时会保留现有 OKF metadata，提交完整 OKF 时 metadata 必须与存量值一致。未知 metadata 字段会静默丢弃。sidecar 正文写入只重建该目录实际存在的 L0/L1 向量，不触发语义重新生成。
--- 文件内容会在 API 返回前完成更新；`wait` 只控制是否等待语义/向量刷新完成。
--- 对支持索引的命名空间，设置 `defer_processing=true` 后仍会保存正文；同时设置 `use_snapshot=true` 时，会在同一写锁内记录快照。`semantic_status` / `vector_status` 返回 `deferred`，但不会向 QueueFS 派发 `ContentWrite`、`Semantic` 或 `Embedding` 消息。持久化 Task 会被直接完成：`wait=false` 返回已经处于终态的 `task_id`，`wait=true` 读取终态结果并移除 `task_id`。依赖搜索前，应对该 URI 执行 `reindex()`。延迟处理不能与实际的 tags/ACL 更新或 `resolve_conflicts=true` 同时使用。
--- `viking://system/` 等 FILE_ONLY 命名空间在 `defer_processing` 为 true 或 false 时都保持原有处理行为：语义/向量状态为 `skipped`，仍通过一条 `ContentWrite` 根消息完成 Task，不执行索引处理。`wait=false` 在入队后返回，`wait=true` 等待该 Task 完成。FILE_ONLY 命名空间不支持 reindex；原有命名空间及参数校验仍然生效。
--- 正文提交后，文件自身的语义或向量任务入队失败时，接口会返回错误，已写正文会保留。显式 write 始终重新提交最终字节，因此在向量索引暂时落后于文件时也能安全重试。
--- 公共 API 已不再接受 `regenerate_semantics` 或 `revectorize`；写入后会自动调度相关语义与向量处理。
--- `wait=true` 等待文件自身的语义和向量处理。父目录 L0/L1 由独立任务尽力刷新，写入结果以文件自身的处理结果为准。首次生成和小目录立即刷新，大目录沿用累计变化阈值。
-+- 只有 `wait=false` 且 `defer_processing=false` 时，单文件写入才会登记文件写入任务。接口保存正文后返回任务编号 `task_id`。
-+- 设置 `wait=true` 后，接口在本次请求内保存文件、生成该文件的摘要并更新搜索索引，完成后返回。目录摘要沿用原有的累计变化阈值。达到阈值时，接口将父目录刷新作为独立任务提交到语义队列。入队后即可返回，由后台更新目录摘要。
-+- `defer_processing=true` 优先于 `wait`。接口只保存正文，并在指定 `use_snapshot=true` 时在同一写锁内保存快照。支持索引的目录会返回 `semantic_status=deferred` 和 `vector_status=deferred`。需要通过搜索找到新内容时，可执行 `reindex()`。推迟处理不能与实际生效的标签或访问权限更新、`resolve_conflicts=true` 合用。
-+- 两种直接写入方式都省略 `task_id`。`viking://system/` 等只保存文件的目录会将两项索引状态都标记为 `skipped`，此类目录不支持重建索引。
-+- 可通过 `processing_mode` 选择要执行的索引工作。接口会拒绝已经移除的 `regenerate_semantics` 和 `revectorize` 参数。
-+- 如果正文已保存，随后刷新文件自身的索引失败，接口会返回错误，已写入的正文仍可读取。
- - 提供非空 `tags` 时，标签会在该文件首次向量 upsert 时写入，而非在处理完成后再单独更新。省略 `tags`，或显式传 `tags: []` 配合 `tag_mode: "replace"`，都不会修改已有标签。使用 `tag_mode: "clear"` 可清空全部已有标签，且 `clear` 会忽略同时传入的标签值。
- - `resolve_conflicts=true` 表示编辑目的是进行冲突解决。
- 
-@@ -323,18 +324,7 @@ ov write viking://resources/docs/api.md \
-     "content_updated": true,
-     "semantic_status": "complete",
-     "vector_status": "complete",
--    "queue_status": {
--      "Semantic": {
--        "processed": 1,
--        "error_count": 0,
--        "errors": []
--      },
--      "Embedding": {
--        "processed": 2,
--        "error_count": 0,
--        "errors": []
--      }
--    }
-+    "queue_status": null
-   }
- }
- ```
-```
-
-**File**: `openviking/service/core.py` (modified, +3/-0)
-```diff
-@@ -813,6 +813,9 @@ async def _initialize(self) -> None:
-             privacy_config_service=self._privacy_config_service,
-             privacy_sanitizer=self._privacy_sanitizer,
-             watch_manager=self._watch_manager,
-+            semantic_processor=self._queue_manager.semantic_processor
-+            if self._queue_manager
-+            else None,
+ MODE_NOUL = "noul"
+ MODE_CHOICE = "choice"
+@@ -19,9 +22,11 @@ def resolve_jev_target(config) -> Tuple[str, str, Dict[str, str]]:
+             config.resolved_extra_headers(),
          )
-         self._pack_service.set_dependencies(
-             viking_fs=self._viking_fs,
+ 
+-    api_base = config.api_base or DEFAULT_SYSTEM_ONE_API_BASE
+-    default_model = "typesafe-ai/jev" if "ai-gateway.vercel.sh" in api_base else "jev-latest"
+-    return api_base, config.model or default_model, dict(config.extra_headers or {})
++    api_url = resolve_jev_api_url(config.api_base or DEFAULT_SYSTEM_ONE_API_BASE, config.api_url)
++    default_model = (
++        "typesafe-ai/jev" if urlsplit(api_url).hostname == "ai-gateway.vercel.sh" else "jev-latest"
++    )
++    return api_url, config.model or default_model, dict(config.extra_headers or {})
+ 
+ 
+ def validate_jev_probability(value: object, *, label: str = "Jev probability") -> float:
 ```
 
-**File**: `openviking/service/fs_service.py` (modified, +6/-0)
+**File**: `openviking/models/rerank/jev_rerank.py` (modified, +7/-7)
 ```diff
-@@ -133,6 +133,7 @@ def _visible_grep_content(content: str, uri: str) -> str:
- if TYPE_CHECKING:
-     from openviking.resource.watch_manager import WatchManager
-     from openviking.storage import VikingDBManager
-+    from openviking.storage.queuefs.semantic_processor import SemanticProcessor
+@@ -11,6 +11,7 @@
+ Speaks only the TypeSafe System One protocol. Vercel AI Gateway exposes a
+ TypeSafe-compatible endpoint (https://ai-gateway.vercel.sh/typesafe/v1/systemone),
+ so routing through Vercel is just a different api_base and model id.
++Set api_url to use a complete System One-compatible endpoint with a different path.
  
- 
- class FSService:
-@@ -145,6 +146,7 @@ def __init__(
-         privacy_config_service: Optional[UserPrivacyConfigService] = None,
-         privacy_sanitizer: Optional[PrivacySanitizer] = None,
-         watch_manager: Optional["WatchManager"] = None,
-+        semantic_processor: Optional["SemanticProcessor"] = None,
-     ):
-         self._viking_fs = viking_fs
-         self._vikingdb = vikingdb
-@@ -153,6 +155,7 @@ def __init__(
-             PrivacySanitizer(privacy_config_service) if privacy_config_service is not None else None
-         )
-         self._watch_manager = watch_manager
-+        self._semantic_processor = semantic_processor
- 
-     def set_dependencies(
-         self,
-@@ -161,6 +164,7 @@ def set_dependencies(
-         privacy_config_service: Optional[UserPrivacyConfigService] = None,
-         privacy_sanitizer: Optional[PrivacySanitizer] = None,
-         watch_manager: Optional["WatchManager"] = None,
-+        semantic_processor: Optional["SemanticProcessor"] = None,
-     ) -> None:
-         """Set service dependencies (for deferred initialization)."""
-         self._viking_fs = viking_fs
-@@ -170,6 +174,7 @@ def set_dependencies(
-             PrivacySanitizer(privacy_config_service) if privacy_config_service is not None else None
-         )
-         self._watch_manager = watch_manager
-+        self._semantic_processor = semantic_processor
- 
-     def _ensure_initialized(self) -> VikingFS:
-         """Ensure VikingFS is initialized."""
-@@ -1767,6 +1772,7 @@ async def write(
-             vikingdb=self._vikingdb,
-             privacy_sanitizer=self._privacy_sanitizer,
-             commit_content=commit_content,
-+            semantic_processor=self._semantic_processor,
-         )
-         write = partial(
-             coordinator.write,
-```
-
-**File**: `openviking/session/memory/memory_updater.py` (modified, +9/-2)
-```diff
-@@ -19,6 +19,7 @@
- 
- if TYPE_CHECKING:
-     from openviking.session.memory.memory_isolation_handler import MemoryIsolationHandler
-+    from openviking.utils.embedding_utils import EmbeddingWriter
- 
- from openviking.core.namespace import context_type_for_uri
- from openviking.message import Message
-@@ -938,8 +939,11 @@ async def refresh_file_embedding(
-         ctx: RequestContext,
-         strict: bool = False,
-         ingest_options=None,
-+        write_embedding: EmbeddingWriter | None = None,
-     ) -> bool:
--        if not vikingdb or not bool(getattr(vikingdb, "has_queue_manager", False)):
-+        if not vikingdb or (
-+            write_embedding is None and not getattr(vikingdb, "has_queue_manager", False)
-+        ):
-             return False
-         try:
-             from openviking.session.memory.memory_type_registry import get_default_registry
-@@ -954,6 +958,7 @@ async def refresh_file_embedding(
-                 uri_memory_type_map={uri: memory_type} if memory_type else {},
-                 ingest_options=ingest_options,
-                 raise_on_enqueue_failure=True,
-+                write_embedding=write_embedding,
-             )
-             return attempted > 0
-         except Exception:
-@@ -2118,6 +2123,7 @@ async def _vectorize_memories(
-         search_tags_by_uri: Dict[str, List[str]] = None,
-         ingest_options: Any = None,
-         raise_on_enqueue_failure: bool = False,
-+        write_embedding: EmbeddingWriter | None = None,
-     ) -> int:
-         """Vectorize written and edited memory files.
- 
-@@ -2238,7 +2244,8 @@ async def _vectorize_memories(
-                                 embedding_msg.context_data["_upsert_options"][
-                                     "extracted_memory_type"
-                                 ] = memory_type
--                    enqueued = await self._vikingdb.enqueue_embedding_msg(embedding_msg)
-+                    submit = write_embedding or self._vikingdb.enqueue_embedding_msg
-+                    enqueued = await submit(embedding_msg)
-                     if not enqueued:
-                         message = f"Failed to enqueue memory for vectorization: {uri}"
-                         if raise_on_enqueue_failure:
-```
-
-**File**: `openviking/storage/collection_schemas.py` (modified, +53/-31)
-```diff
-@@ -37,7 +37,7 @@
-     missing_initial_record_fields,
+ Same interface as the other rerank clients:
+ rerank_batch(query, documents) -> List[float]
+@@ -30,6 +31,7 @@
  )
- from openviking.storage.queuefs.named_queue import DequeueHandlerBase
--from openviking.storage.queuefs.process_result import ProcessResult
-+from openviking.storage.queuefs.process_result import ProcessOutcome, ProcessResult
- from openviking.storage.vector_ids import vector_record_id
- from openviking.storage.viking_vector_index_backend import (
-     VIKINGDB_CONTENT_MAX_SIZE,
-@@ -701,15 +701,34 @@ async def on_dequeue(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
-         if not data:
-             return ProcessResult.success()
+ from openviking.models.rerank.base import RerankBase
+ from openviking_cli.utils import get_logger
++from openviking_cli.utils.jev import resolve_jev_api_url
  
--        embedding_msg: Optional[EmbeddingMsg] = None
-+        try:
-+            message = EmbeddingMsg.from_json(data["data"])
-+        except Exception as exc:
-+            return self._embedding_failed(None, f"Invalid embedding message: {exc}")
-+        return await self._apply_message(message, delivery=data)
-+
-+    async def write_embedding(self, message: EmbeddingMsg) -> bool:
-+        """Apply a vector mutation in the caller, including any model call."""
-+        result = await self._apply_message(message)
-+        if result.outcome is not ProcessOutcome.SUCCESS:
-+            from openviking_cli.exceptions import OpenVikingError
-+
-+            raise OpenVikingError(
-+                result.error or f"Inline embedding ended with {result.outcome.value}",
-+                code="PROCESSING_ERROR",
-+                details={"errors": list(result.errors or ())},
-+            )
-+        return True
-+
-+    async def _apply_message(self, embedding_msg: EmbeddingMsg, *, delivery=None) -> ProcessResult:
-+        queue_stats_id = embedding_msg.telemetry_id if delivery is not None else ""
-         request_failed_message: Optional[str] = None
-         execute_started_at: float | None = None
-         queue_wait_ms = 0.0
-         execute_status = "ok"
-         try:
--            embedding_msg = EmbeddingMsg.from_json(data["data"])
-             execute_started_at = time.perf_counter()
--            if embedding_msg.queue_enqueued_at > 0:
-+            if delivery is not None and embedding_msg.queue_enqueued_at > 0:
-                 queue_wait_ms = max((time.time() - embedding_msg.queue_enqueued_at) * 1000.0, 0.0)
-             inserted_data = dict(embedding_msg.context_data)
-             inserted_data.pop("_write_source", None)  # Ignore sources in already queued messages.
-@@ -731,29 +750,31 @@ async def on_dequeue(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
- 
-             with telemetry_ctx:
-                 if self._vikingdb.is_closing:
-+                    if delivery is None:
-+                        raise RuntimeError("Vector store is closing")
-                     logger.debug("Skip embedding dequeue during shutdown")
--                    self._merge_request_stats(embedding_msg.telemetry_id, processed=1)
-+                    self._merge_request_stats(queue_stats_id, processed=1)
-                     return ProcessResult.success()
- 
-                 if embedding_msg.action is IndexAction.NONE:
--                    self._merge_request_stats(embedding_msg.telemetry_id, processed=1)
-+                    self._merge_request_stats(queue_stats_id, processed=1)
-                     logger.debug(
-                         "Skipping no-op embedding message: %s", type(embedding_msg.id).__name__
-                     )
-                     return ProcessResult.success()
- 
-                 if embedding_msg.action not in {IndexAction.UPSERT, IndexAction.MERGE}:
-                     result = await self._apply_non_embedding_operation(embedding_msg, ctx)
--                    self._merge_request_stats(embedding_msg.telemetry_id, processed=1)
-+                    self._merge_request_stats(queue_stats_id, processed=1)
-                     return ProcessResult.success(result)
- 
-                 if not isinstance(embedding_msg.message, (str, list)):
-                     logger.debug(
-                         "Skipping unsupported message type: %s",
-                         type(embedding_msg.message).__name__,
-                     )
--                    self._merge_request_stats(embedding_msg.telemetry_id, processed=1)
--                    return ProcessResult.success(data)
-+                    self._merge_request_stats(queue_stats_id, processed=1)
-+                    return ProcessResult.success(delivery)
- 
-                 # Circuit breaker: if API is known-broken, re-enqueue and wait
-                 provider = self._embedding_provider
-@@ -795,22 +816,22 @@ async def on_dequeue(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
-                         except Exception:
-                             pass
-                     except CircuitBreakerOpen as embed_err:
--                        if self._vikingdb.has_queue_manager:
-+                        if delivery is not None and self._vikingdb.has_queue_manager:
-                             self._log_breaker_open_reenqueue_summary(account_id)
-                             execute_s
-```
-
-**File**: `openviking/storage/content_write.py` (modified, +265/-205)
-```diff
-@@ -14,7 +14,7 @@
- from copy import deepcopy
- from dataclasses import dataclass, field, replace
- from functools import partial
--from typing import Any, Awaitable, Callable, Dict, Optional
-+from typing import TYPE_CHECKING, Any, Awaitable, Callable, Dict, Optional
- from uuid import uuid4
- 
- from openviking.core.context import ContextLevel
-@@ -134,6 +134,11 @@
-     }
- )
- 
-+if TYPE_CHECKING:
-+    from openviking.storage.queuefs.semantic_processor import SemanticProcessor
-+    from openviking.utils.embedding_utils import EmbeddingWriter
-+
-+
- # Subtrees directly under a user root that OpenViking manages itself; only
- # memories/, resources/, and plain files may be written under a user root.
- _USER_MANAGED_SUBTREES = frozenset({"skills", "peers", "privacy", "sessions"})
-@@ -233,12 +238,19 @@ def __init__(
-         privacy_sanitizer: PrivacySanitizer | None = None,
-         commit_content: Callable[..., Awaitable[Any]] | None = None,
-         commit_batch: Callable[..., Awaitable[None]] | None = None,
-+        semantic_processor: SemanticProcessor | None = None,
-     ):
-         self._viking_fs = viking_fs
-         self._vikingdb = vikingdb
-         self._privacy_sanitizer = privacy_sanitizer
-         self._content_commit = commit_content
-         self._batch_commit = commit_batch
-+        self._semantic_processor = semantic_processor
-+
-+    def _require_semantic_processor(self) -> SemanticProcessor:
-+        if self._semantic_processor is None:
-+            raise RuntimeError("Synchronous content indexing is not initialized")
-+        return self._semantic_processor
- 
-     async def _commit_content(self, uris: list[str], lease: Any, write) -> Any:
-         """Write bytes and managed versions under the lease before refresh."""
-@@ -300,6 +312,23 @@ async def write(
-         resolve_conflicts: bool = False,
-         defer_processing: bool = False,
-     ) -> Dict[str, Any]:
-+        write = partial(
-+            self._write,
-+            uri=uri,
-+            content=content,
-+            ctx=ctx,
-+            mode=mode,
-+            wait=wait,
-+            processing_mode=processing_mode,
-+            tags=tags,
-+            tag_mode=tag_mode,
-+            acl=acl,
-+            resolve_conflicts=resolve_conflicts,
-+            defer_processing=defer_processing,
-+        )
-+        if wait or defer_processing:
-+            return await write()
-+
-         task = None
-         task_id = None
- 
-@@ -323,21 +352,7 @@ async def create_root_task() -> Any:
- 
-         with defer_file_changes() as pending_file_changes:
-             try:
--                result = await self._write(
--                    uri=uri,
--                    content=content,
--                    ctx=ctx,
--                    mode=mode,
--                    wait=wait,
--                    processing_mode=processing_mode,
--                    tags=tags,
--                    tag_mode=tag_mode,
--                    acl=acl,
--                    resolve_conflicts=resolve_conflicts,
--                    defer_processing=defer_processing,
--                    root_operation="content_write",
--                    root_task_factory=create_root_task,
--                )
-+                result = await write(root_task_factory=create_root_task)
-             except BaseException as exc:
-                 if task_id is not None and not _root_owns_failure(exc):
-                     await self._fail_content_write_task(
-@@ -585,6 +600,11 @@ async def _write(
-                 root_task_factory=root_task_factory,
-             )
- 
-+        if context_type == "skill":
-+            raise InvalidArgumentError(
-+                f"generic content writes cannot modify Skills; use the Skill API instead: {normalized_uri}"
-+            )
-+
-         root_uri = await self._resolve_root_uri(
-             normalized_uri,
-             ctx=ctx,
-@@ -1854,15 +1874,15 @@ async def _write_direct_with_refresh(
-             )
- 
-         lock_path = self._viking_fs._uri_to_path(uri, ctx=ctx)
--        acquire_lock = self._viking_fs._async_agfs.pathlock_acquire_exact
-         try:
--            lease = await acquire_lock(lock_path)
-+            lease = await self._viking_fs._async_agfs.pathlock_acquire_exact(lock_path)
-         except LockAcquisitionError as exc:
-             raise ResourceBusyError(
-                 f"resource is busy and cannot be written now: {uri}",
-                 uri=uri,
-             ) from exc
- 
-+        ingest_options = ingest_options or IngestOptions()
-         lock_settled = False
-         lock_guard = PathLockGuard(self._viking_fs._async_agfs, lease)
-         try:
-@@ -1926,89 +1946,104 @@ async def _write_direct_with_refresh(
-             if resolve_conflicts and not final_bytes.strip() and conflict_tags is not None:
-                 # Empty bodies can skip vector upserts, leaving stale tags.
-                 await self._upsert_uri_tags(uri=uri, tags=conflict_tags, mode="append", ctx=ctx)
--            has_async_work = bool(
-+            has_index_work = bool(
-            
-```
-
-**File**: `openviking/storage/context_update_execution.py` (modified, +25/-29)
-```diff
-@@ -19,19 +19,26 @@
- 
- from collections import Counter
- from dataclasses import dataclass
--from typing import Any, Optional
-+from functools import partial
-+from typing import TYPE_CHECKING, Any, Optional
- 
- from openviking.core.context import ContextLevel
- from openviking.core.namespace import context_type_for_uri
- from openviking.observability.log_safety import safe_uri_for_log
- from openviking.server.identity import RequestContext
- from openviking.storage.acl import AclUpdate
--from openviking.storage.context_update_plan import ContextUpdatePlan, execute_content_tree_actions
-+from openviking.storage.context_update_plan import (
-+    ContextUpdatePlan,
-+    execute_content_tree_actions,
-+)
- from openviking.storage.index_action import FieldPatch, IndexAction
- from openviking.utils.ingest_options import IngestOptions
- from openviking.utils.log_correlation import log_correlation
- from openviking_cli.utils import VikingURI, get_logger
- 
-+if TYPE_CHECKING:
-+    from openviking.utils.embedding_utils import EmbeddingWriter
-+
  logger = get_logger(__name__)
  
+@@ -136,6 +138,7 @@ def __init__(
+         mode: str = MODE_NOUL,
+         extra_headers: Optional[Dict[str, str]] = None,
+         candidates_visible: bool = False,
++        api_url: Optional[str] = None,
+     ):
+         super().__init__()
+         if mode not in (MODE_NOUL, MODE_CHOICE):
+@@ -150,11 +153,7 @@ def __init__(
+         self.api_key = api_key
+         self.model_name = model_name
+         self.api_base = api_base.rstrip("/")
+-        self.api_url = (
+-            self.api_base
+-            if self.api_base.endswith("/v1/systemone")
+-            else f"{self.api_base}/v1/systemone"
+-        )
++        self.api_url = resolve_jev_api_url(self.api_base, api_url)
+         self.timeout = timeout
+         self.log_payloads = log_payloads
+         self.provider = "jev"
+@@ -260,14 +259,15 @@ def from_config(cls, config) -> Optional["JevRerankClient"]:
+         """Create JevRerankClient from RerankConfig."""
+         if not config or not config.is_available():
+             return None
+-        api_base, model, extra_headers = resolve_jev_target(config)
++        api_url, model, extra_headers = resolve_jev_target(config)
+         return cls(
+             api_key=config.api_key,
+             model_name=model,
+-            api_base=api_base,
++            api_base=config.api_base or DEFAULT_SYSTEM_ONE_API_BASE,
+             timeout=config.timeout,
+             log_payloads=config.log_payloads,
+             mode=getattr(config, "mode", None) or MODE_NOUL,
+             extra_headers=extra_headers,
+             candidates_visible=config.candidates_visible,
++            api_url=api_url,
+         )
+```
+
+**File**: `openviking_cli/utils/config/rerank_config.py` (modified, +16/-1)
+```diff
+@@ -2,7 +2,9 @@
+ # SPDX-License-Identifier: AGPL-3.0
+ from typing import Dict, Optional
  
-@@ -52,8 +59,9 @@ async def enqueue_direct_index_actions(
-     *,
-     ctx: RequestContext,
-     acl_update: AclUpdate | None = None,
-+    write_embedding: EmbeddingWriter | None = None,
- ) -> bool:
--    """Enqueue plan-level direct index actions (delete / upsert / field update).
-+    """Apply plan-level index mutations through the supplied writer or background queue.
- 
-     This is the inline-file counterpart of ``ResourceProcessor``'s richer
-     artifact executor. Deletes are coalesced into one message, file L2 upserts
-@@ -68,8 +76,14 @@ async def enqueue_direct_index_actions(
-     from openviking.telemetry import get_current_telemetry
-     from openviking.utils.embedding_utils import _enqueue_embedding_message
- 
--    queue_manager = get_queue_manager()
--    embedding_queue = queue_manager.get_queue(queue_manager.EMBEDDING, allow_create=True)
-+    submit: EmbeddingWriter
-+    if write_embedding is None:
-+        manager = get_queue_manager()
-+        queue = manager.get_queue(manager.EMBEDDING, allow_create=True)
+-from pydantic import BaseModel, Field, model_validator
++from pydantic import BaseModel, Field, field_validator, model_validator
 +
-+        submit = partial(_enqueue_embedding_message, queue)
-+    else:
-+        submit = write_embedding
-     telemetry_id = get_current_telemetry().telemetry_id
-     action_counts = Counter(action.action.value for action in actions)
-     enqueued_any = False
-@@ -85,14 +99,7 @@ async def enqueue_direct_index_actions(
-             },
-             telemetry_id=telemetry_id,
-         )
--        enqueued_any = (
--            await _enqueue_embedding_message(
--                embedding_queue,
--                message,
--                failure_message="Failed to enqueue planned vector deletes",
--            )
--            or enqueued_any
--        )
-+        enqueued_any = await submit(message) or enqueued_any
-     for action in actions:
-         if action.action in {IndexAction.UPSERT, IndexAction.MERGE}:
-             if action.level != int(ContextLevel.DETAIL):
-@@ -109,6 +116,7 @@ async def enqueue_direct_index_actions(
-                 summary=action.summary,
-                 action=action.action.value,
-                 field_patch=action.field_patch,
-+                write_embedding=write_embedding,
-             )
-             if vector_enqueued:
-                 enqueued_any = True
-@@ -125,14 +133,7 @@ async def enqueue_direct_index_actions(
-                     },
-                     telemetry_id=telemetry_id,
-                 )
--                enqueued_any = (
--                    await _enqueue_embedding_message(
--                        embedding_queue,
--                        delete_message,
--                        failure_message=f"Failed to enqueue stale vector delete for {action.uri}",
--                    )
--                    or enqueued_any
--                )
-+                enqueued_any = await submit(delete_message) or enqueued_any
-             continue
-         if action.action != IndexAction.UPDATE_FIELDS:
-             continue
-@@ -148,14 +149,7 @@ async def enqueue_direct_index_actions(
-             },
-             telemetry_id=telemetry_id,
-         )
--        enqueued_any = (
--            await _enqueue_embedding_message(
--                embedding_queue,
--                message,
--                failure_message=f"Failed to enqueue scalar update for {action.uri}",
--            )
--            or enqueued_any
--        )
-+        enqueued_any = await submit(message) or enqueued_any
-     logger.debug(
-         "%s root=%s action_counts=%s action_count=%d",
-         log_correlation(),
-@@ -176,6 +170,7 @@ async def vectorize_resource_file(
-     field_patch: FieldPatch | None = None,
-     summary: str = "",
-     action: str = "merge",
-+    write_embedding: EmbeddingWriter | None = None,
- ) -> bool:
-     """Enqueue a single file's L2 vector using the standard file text policy.
++from openviking_cli.utils.jev import validate_jev_api_url
  
-@@ -210,6 +205,7 @@ async def vectorize_resource_file(
-         scalar_override=scalar_override,
-         field_patch=field_patch,
-         action=action
+ 
+ class RerankConfig(BaseModel):
+@@ -27,6 +29,10 @@ class RerankConfig(BaseModel):
+         default=None, description="API key for Cohere, OpenAI-compatible, or Jev providers"
+     )
+     api_base: Optional[str] = Field(default=None, description="Custom endpoint URL")
++    api_url: Optional[str] = Field(
++        default=None,
++        description="Jev only: complete request URL, used unchanged instead of api_base",
++    )
+     model: Optional[str] = Field(
+         default=None, description="Model name for OpenAI-compatible, LiteLLM, or Jev providers"
+     )
+@@ -76,6 +82,13 @@ class RerankConfig(BaseModel):
+         ),
+     )
+ 
++    @field_validator("api_url")
++    @classmethod
++    def validate_api_url(cls, value: Optional[str]) -> Optional[str]:
++        if value is None:
++            return None
++        return validate_jev_api_url(value)
++
+     def _effective_provider(self) -> Optional[str]:
+         """Auto-detect provider from config fields when not explicitly set."""
+         if self.provider:
+@@ -96,6 +109,8 @@ def validate_provider_fields(self) -> "RerankConfig":
+             raise ValueError("Rerank max_input_tokens must be 0 or at least 128")
+ 
+         provider = self._effective_provider()
++        if self.api_url is not None and provider != "jev":
++            raise ValueError('Rerank api_url is only supported with provider="jev"')
+         if provider == "jev" and self.mode is not None:
+             self.mode = self.mode.strip().lower()
+             if self.mode not in ("noul", "choice"):
+```
+
+**File**: `openviking_cli/utils/jev.py` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++# SPDX-License-Identifier: AGPL-3.0
++"""Endpoint helpers shared by Jev configuration and clients."""
++
++from typing import Optional
++from urllib.parse import urlsplit
++
++
++def validate_jev_api_url(value: str) -> str:
++    """Validate a complete request URL without changing its spelling."""
++    try:
++        url = urlsplit(value)
++        if (
++            url.scheme not in {"http", "https"}
++            or not url.hostname
++            or any(character.isspace() for character in value)
++        ):
++            raise ValueError
++        # Accessing port rejects malformed and out-of-range values.
++        _ = url.port
++    except ValueError:
++        raise ValueError(
++            "Jev api_url must be a complete http:// or https:// URL "
++            "with a host and valid port, without whitespace"
++        ) from None
++    return value
++
++
++def resolve_jev_api_url(api_base: str, api_url: Optional[str] = None) -> str:
++    """Prefer a complete URL, retaining legacy base-path suffix behavior."""
++    if api_url is not None:
++        return validate_jev_api_url(api_url)
++    base = api_base.rstrip("/")
++    return base if base.endswith("/v1/systemone") else f"{base}/v1/systemone"
 ```
 
 ---
 
-### Incident Patch 3: `2ced8d6a` (2026-12-02)
-**Commit Message**: fix(redis)!: require finite positive command timeouts (#8806)
+### Incident Patch 2: `bf8d3647` (2026-12-03)
+**Commit Message**: fix(storage): enable AWS SDK retries for S3FS and Git S3 clients (#8828)
 
-**File**: `crates/ragfs-python/src/binding/config.rs` (modified, +2/-3)
+* fix(storage): enable AWS SDK retries for S3FS and Git S3 clients
+
+Bare Config::builder() does not load retry defaults, so transient
+DispatchFailure / SlowDown / 5xx errors failed compiles and ingests on
+the first try. Attach RetryConfig and plumb configurable attempt/backoff.
+
+* chore: drop unrelated system_assets manifest hash churn
+
+* fix(storage): enable AWS SDK standard retries on S3 clients
+
+Bare Config::builder() does not load retry defaults. Attach
+RetryConfig::standard() for S3FS and Git S3, and route GetObject*
+errors through the existing format_sdk_s3_error helper.
+
+---------
+
+Co-authored-by: Lucas Arruda <[REDACTED_EMAIL]>
+
+**File**: `crates/ragfs/src/git/backends/s3.rs` (modified, +13/-3)
 ```diff
-@@ -213,7 +213,7 @@ impl Default for RedisCacheConfig {
-             db: 0,
-             pool_size: 32,
-             connect_timeout_ms: 10_000,
--            command_timeout_ms: 0,
-+            command_timeout_ms: 5_000,
-             default_ttl_seconds: 300,
-             tls_insecure_skip_verify: false,
-         }
-@@ -771,8 +771,7 @@ fn parse_redis_config(
-     config.db = i64_field(redis, "db", config.db)?;
-     config.pool_size = usize_field(redis, "pool_size", config.pool_size)?;
-     config.connect_timeout_ms = u64_field(redis, "connect_timeout_ms", config.connect_timeout_ms)?;
--    config.command_timeout_ms =
--        u64_field_allow_zero(redis, "command_timeout_ms", config.command_timeout_ms)?;
-+    config.command_timeout_ms = u64_field(redis, "command_timeout_ms", config.command_timeout_ms)?;
-     config.default_ttl_seconds =
-         u64_field_allow_zero(redis, "default_ttl_seconds", config.default_ttl_seconds)?;
-     config.tls_insecure_skip_verify = bool_field(
+@@ -4,6 +4,7 @@ use std::sync::Arc;
+ use std::time::{Duration, Instant, SystemTime};
+ 
+ use async_trait::async_trait;
++use aws_sdk_s3::config::retry::RetryConfig;
+ use aws_sdk_s3::config::BehaviorVersion;
+ use aws_sdk_s3::config::Credentials;
+ use aws_sdk_s3::config::Region;
+@@ -87,10 +88,13 @@ impl S3ObjectStore {
+ 
+     /// Create a new S3ObjectStore from configuration
+     pub async fn from_config(config: S3Config) -> Result<Self, ObjectStoreError> {
++        // Bare Config::builder() does not enable retries; attach the SDK standard
++        // strategy so transient DispatchFailure / 5xx / SlowDown are retried.
+         let mut s3_config_builder = aws_sdk_s3::Config::builder()
+             .behavior_version(BehaviorVersion::latest())
+             .region(Region::new(config.region))
+-            .force_path_style(config.use_path_style);
++            .force_path_style(config.use_path_style)
++            .retry_config(RetryConfig::standard());
+ 
+         // Set endpoint if provided (MinIO, LocalStack, TOS)
+         if let Some(ep) = config.endpoint {
+@@ -652,10 +656,13 @@ impl S3RefStore {
+ 
+     /// Create a new S3RefStore from configuration
+     pub async fn from_config(config: S3Config) -> Result<Self, RefStoreError> {
++        // Bare Config::builder() does not enable retries; attach the SDK standard
++        // strategy so transient DispatchFailure / 5xx / SlowDown are retried.
+         let mut s3_config_builder = aws_sdk_s3::Config::builder()
+             .behavior_version(BehaviorVersion::latest())
+             .region(Region::new(config.region))
+-            .force_path_style(config.use_path_style);
++            .force_path_style(config.use_path_style)
++            .retry_config(RetryConfig::standard());
+ 
+         // Set endpoint if provided (MinIO, LocalStack, TOS)
+         if let Some(ep) = config.endpoint {
+@@ -920,10 +927,13 @@ impl S3IndexStore {
+     /// Create a new `S3IndexStore` from configuration. Reuses the same
+     /// credential / endpoint setup as [`S3ObjectStore::from_config`].
+     pub async fn from_config(config: S3Config) -> Result<Self, IndexStoreError> {
++        // Bare Config::builder() does not enable retries; attach the SDK standard
++        // strategy so transient DispatchFailure / 5xx / SlowDown are retried.
+         let mut s3_config_builder = aws_sdk_s3::Config::builder()
+             .behavior_version(BehaviorVersion::latest())
+             .region(Region::new(config.region))
+-            .force_path_style(config.use_path_style);
++            .force_path_style(config.use_path_style)
++            .retry_config(RetryConfig::standard());
+ 
+         if let Some(ep) = config.endpoint {
+             s3_config_builder = s3_config_builder.endpoint_url(ep);
 ```
 
-**File**: `crates/ragfs-python/src/tests/test_cache_config.rs` (modified, +15/-0)
+**File**: `crates/ragfs/src/plugins/s3fs/client.rs` (modified, +29/-13)
 ```diff
-@@ -117,6 +117,21 @@ fn canonical_cache_instances_accept_omitted_params() {
-         instances["default"].redis.endpoints,
-         RedisCacheConfig::default().endpoints
-     );
-+    assert_eq!(instances["default"].redis.command_timeout_ms, 5_000);
-+}
+@@ -5,6 +5,7 @@
+ 
+ use crate::core::{ConfigValue, Error, Result};
+ use aws_sdk_s3::config::http::HttpResponse;
++use aws_sdk_s3::config::retry::RetryConfig;
+ use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
+ use aws_sdk_s3::error::ProvideErrorMetadata;
+ use aws_sdk_s3::error::SdkError;
+@@ -534,7 +535,10 @@ impl S3Client {
+         let mut s3_config_builder = aws_sdk_s3::Config::builder()
+             .behavior_version(BehaviorVersion::latest())
+             .region(Region::new(region))
+-            .force_path_style(use_path_style);
++            .force_path_style(use_path_style)
++            // Bare Config::builder() does not enable retries; use the SDK standard
++            // strategy (same defaults aws_config::defaults would load).
++            .retry_config(RetryConfig::standard());
+ 
+         // Set endpoint if provided (MinIO, LocalStack, TOS)
+         if let Some(ep) = endpoint {
+@@ -593,14 +597,18 @@ impl S3Client {
+         {
+             Ok(resp) => resp,
+             Err(sdk_err) => {
+-                let service_err = sdk_err.into_service_error();
+-                if service_err.is_no_such_key() || is_s3_compatible_not_found_code(&service_err) {
++                if sdk_err
++                    .as_service_error()
++                    .is_some_and(|err| {
++                        err.is_no_such_key() || is_s3_compatible_not_found_code(err)
++                    })
++                {
+                     return Err(Error::NotFound(key.to_string()));
+                 }
+-                return Err(format_s3_service_error(
++                return Err(format_sdk_s3_error(
+                     "GetObject",
+                     &format!("bucket={} key={}", self.bucket, key),
+-                    &service_err,
++                    &sdk_err,
+                 ));
+             }
+         };
+@@ -626,14 +634,18 @@ impl S3Client {
+         {
+             Ok(resp) => resp,
+             Err(sdk_err) => {
+-                let service_err = sdk_err.into_service_error();
+-                if service_err.is_no_such_key() || is_s3_compatible_not_found_code(&service_err) {
++                if sdk_err
++                    .as_service_error()
++                    .is_some_and(|err| {
++                        err.is_no_such_key() || is_s3_compatible_not_found_code(err)
++                    })
++                {
+                     return Ok(None);
+                 }
+-                return Err(format_s3_service_error(
++                return Err(format_sdk_s3_error(
+                     "GetObjectWithEtag",
+                     &format!("bucket={} key={}", self.bucket, key),
+-                    &service_err,
++                    &sdk_err,
+                 ));
+             }
+         };
+@@ -673,14 +685,18 @@ impl S3Client {
+         {
+             Ok(resp) => resp,
+             Err(sdk_err) => {
+-                let service_err = sdk_err.into_service_error();
+-                if service_err.is_no_such_key() || is_s3_compatible_not_found_code(&service_err) {
++                if sdk_err
++                    .as_service_error()
++                    .is_some_and(|err| {
++                        err.is_no_such_key() || is_s3_compatible_not_found_code(err)
++                    })
++                {
+                     return Err(Error::NotFound(key.to_string()));
+                 }
+-                return Err(format_s3_service_error(
++                return Err(format_sdk_s3_error(
+                     "GetObjectRange",
+                     &format!("bucket={} key={}", self.bucket, key),
+-                    &service_err,
++                    &sdk_err,
+                 ));
+             }
+         };
+```
+
+---
+
+### Incident Patch 3: `ed367d76` (2026-12-03)
+**Commit Message**: fix(search): limit Item Search to VikingDB (#8872)
+
+* fix(search): limit Item Search to VikingDB
+
+* test(mcp): check unsupported Item response on the wire
+
+* test(search): cover unsupported Item entry points
+
+**File**: `crates/ov_cli/README.md` (modified, +1/-1)
+```diff
+@@ -174,7 +174,7 @@ ov cp -r viking://resources/docs viking://resources/docs-backup
+ 
+ `search --mode list` (the default) returns ranked hits. `search --mode context` assembles context using server defaults and prints its text; use `-o json` to retain the complete `entries`, `rendered`, `digest`, and `stats` result. Context mode supports `--events-time-decay-protection`, but rejects `--uri` and `--read-content`; `--level` is ignored by the server. Context-specific options such as `max_tokens` and `detail` are not exposed as CLI flags yet.
+ 
+-Use `--search-as-item` with `find` or `search --mode list` to return [Item roots](../../docs/en/api/06-retrieval.md#item-search-preview).
++On commercial VikingDB, use `--search-as-item` with `find` or `search --mode list` to return [Item roots](../../docs/en/api/06-retrieval.md#item-search-preview).
+ 
+ ### Sessions And Memory
+ 
+```
+
+**File**: `crates/ov_cli/README_CN.md` (modified, +1/-1)
+```diff
+@@ -174,7 +174,7 @@ ov cp -r viking://resources/docs viking://resources/docs-backup
+ 
+ `search --mode list`（默认）返回排序命中列表。`search --mode context` 按服务端默认配置组装上下文并输出文本；使用 `-o json` 可保留完整的 `entries`、`rendered`、`digest` 和 `stats` 结果。context 模式支持 `--events-time-decay-protection`，但拒绝 `--uri` 和 `--read-content`，服务端会忽略 `--level`。CLI 暂未提供 `max_tokens`、`detail` 等 context 专用选项。
+ 
+-`find` 和 `search --mode list` 可用 `--search-as-item` 返回 [Item 根](../../docs/zh/api/06-retrieval.md#item-search-preview)。
++连接商业版 VikingDB 时，`find` 和 `search --mode list` 可用 `--search-as-item` 返回 [Item 根](../../docs/zh/api/06-retrieval.md#item-search-preview)。
+ 
+ ### Session 与记忆
+ 
+```
+
+**File**: `crates/ov_cli/src/cli/mod.rs` (modified, +3/-3)
+```diff
+@@ -39,7 +39,7 @@ pub(crate) struct ItemSearchArgs {
+         help_heading = "Advanced options"
+     )]
+     pub(crate) filter: Option<serde_json::Value>,
+-    /// Group matching chunks by their declared Item root
++    /// Group matching chunks by Item root (commercial VikingDB only)
+     #[arg(
+         long = "search-as-item",
+         conflicts_with_all = ["read_content", "events_time_decay_protection"],
+@@ -348,7 +348,7 @@ pub(crate) enum Commands {
+             help_heading = "Common options"
+         )]
+         tag_mode: String,
+-        /// Declare the imported resource root as an Item
++        /// Declare the imported resource root as an Item (commercial VikingDB only)
+         #[arg(
+             long = "as-item",
+             conflicts_with = "manifest",
+@@ -611,7 +611,7 @@ pub(crate) enum Commands {
+         /// Initial directory description
+         #[arg(long, value_name = "text", help_heading = "Common options")]
+         description: Option<String>,
+-        /// Declare this directory as an Item
++        /// Declare this directory as an Item (commercial VikingDB only)
+         #[arg(long = "as-item", help_heading = "Common options")]
+         as_item: bool,
+         /// Immutable Item attributes as a flat JSON string map
+```
+
+**File**: `docs/en/api/02-resources.md` (modified, +1/-1)
+```diff
+@@ -181,7 +181,7 @@ This endpoint is the core entry point for resource management. It supports vario
+ | temp_file_id | string | No | - | Temporary upload file ID. Mutually exclusive with `path` |
+ | to | string | No | - | Final location for this import. If the target already exists, it is refreshed. Mutually exclusive with `parent` |
+ | parent | string | No | - | Parent Viking URI (resource placed under this directory). Mutually exclusive with `to` |
+-| as_item | bool | No | False | Import into a new directory as an [Item](06-retrieval.md#item-search-preview) or reuse an existing Item root. Requires a directory target |
++| as_item | bool | No | False | Import into a new directory as an [Item](06-retrieval.md#item-search-preview) or reuse an existing Item root. Requires a directory target on commercial VikingDB |
+ | item_attrs | object | No | omitted | String map on the Item root. Requires `as_item=true` |
+ | create_parent | bool | No | False | Automatically create parent directory if it does not exist (server-side flag) |
+ | add_type | string | No | None | Explicit connector type; requires `path` and exact `to`, and cannot be combined with `parent` or `temp_file_id` |
+```
+
+**File**: `docs/en/api/03-filesystem.md` (modified, +1/-1)
+```diff
+@@ -608,7 +608,7 @@ Create a directory.
+ |-----------|------|----------|---------|-------------|
+ | uri | str | Yes | - | Viking URI for the new directory |
+ | description | str | No | `null` | Initial directory description. When omitted, the directory name is used as the default L0; when provided, this description is used. Both forms write `.abstract.md` and queue L0 vectorization. |
+-| as_item | bool | No | False | Declare a new directory as an [Item](06-retrieval.md#item-search-preview) or retry an existing declaration |
++| as_item | bool | No | False | Declare a new directory as an [Item](06-retrieval.md#item-search-preview) or retry an existing declaration on commercial VikingDB |
+ | item_attrs | object | No | omitted | String map on the Item root. Requires `as_item=true` |
+ 
+ 
+```
+
+**File**: `docs/en/api/06-retrieval.md` (modified, +3/-1)
+```diff
+@@ -23,6 +23,8 @@ For ordinary retrieval, `score_threshold` sets the minimum returned score. Witho
+ 
+ ## Item Search (preview)
+ 
++Item Search is available on commercial VikingDB backends with an Item-enabled collection. Local indexes reject Item requests with HTTP 501.
 +
-+#[test]
-+fn canonical_cache_rejects_nonpositive_command_timeout() {
-+    for timeout in [0, -1] {
-+        let cache = serde_json::json!({
-+            "instances": {"default": {"provider": "redis",
-+                "params": {"command_timeout_ms": timeout}}}
-+        });
-+        let error = parse_canonical_cache_instances(cache.as_object().unwrap())
-+            .err()
-+            .expect("nonpositive command timeout must fail");
-+        assert!(error.contains("command_timeout_ms"), "{error}");
-+    }
- }
+ Item Search groups file hits by declared directory. When a video's subtitles and shot notes both match, the video directory appears once.
  
- /// Accept canonical provider values normalized by the Python config layer.
-```
-
-**File**: `crates/ragfs/src/cache_runtime/redis/client.rs` (modified, +2/-5)
-```diff
-@@ -636,8 +636,8 @@ async fn terminate_connection_task(
-     task: ConnectHandle,
-     timeout_duration: Duration,
- ) -> CacheResult<()> {
--    // Disabling ordinary command timeouts must not make connection shutdown
--    // wait forever for an unresponsive peer before aborting the connection task.
-+    // Always bound shutdown before aborting the connection task, even if an
-+    // internal caller supplies a zero duration.
-     let timeout_duration = if timeout_duration.is_zero() {
-         Duration::from_secs(5)
-     } else {
-@@ -670,9 +670,6 @@ async fn run_with_command_timeout<T, F>(
- where
-     F: Future<Output = CacheResult<T>>,
- {
--    if timeout_duration.is_zero() {
--        return future.await;
--    }
-     tokio::time::timeout(timeout_duration, future)
-         .await
-         .map_err(|_| {
-```
-
-**File**: `crates/ragfs/src/cache_runtime/redis/config.rs` (modified, +24/-2)
-```diff
-@@ -42,7 +42,7 @@ pub struct RedisProviderConfig {
-     pub pool_size: usize,
-     /// Connection timeout in milliseconds.
-     pub connect_timeout_ms: u64,
--    /// Command timeout in milliseconds; zero disables command timeouts.
-+    /// Positive command timeout in milliseconds.
-     pub command_timeout_ms: u64,
-     /// Default TTL in seconds; zero disables expiration.
-     pub default_ttl_seconds: u64,
-@@ -65,7 +65,7 @@ impl Default for RedisProviderConfig {
-             db: 0,
-             pool_size: 32,
-             connect_timeout_ms: 10_000,
--            command_timeout_ms: 0,
-+            command_timeout_ms: 5_000,
-             default_ttl_seconds: 300,
-             tls_insecure_skip_verify: false,
-         }
-@@ -133,6 +133,11 @@ impl RedisProviderConfig {
-                 "Redis connect_timeout_ms must be greater than zero".into(),
-             ));
-         }
-+        if self.command_timeout_ms == 0 {
-+            return Err(CacheError::InvalidArgument(
-+                "Redis command_timeout_ms must be greater than zero".into(),
-+            ));
-+        }
-         if self.default_ttl_seconds.checked_mul(1_000).is_none() {
-             return Err(CacheError::InvalidArgument(
-                 "Redis default TTL is too large".into(),
-@@ -236,3 +241,20 @@ pub(super) fn parse_endpoint(endpoint: &str) -> CacheResult<(String, u16, bool)>
-     }
-     Ok((host.to_string(), port, url.scheme() == "rediss"))
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn command_timeout_has_a_positive_default_and_rejects_zero() {
-+        let mut config = RedisProviderConfig::default();
-+        assert_eq!(config.command_timeout_ms, 5_000);
-+        config.validate().unwrap();
-+        config.command_timeout_ms = 0;
-+        assert!(matches!(
-+            config.validate(),
-+            Err(CacheError::InvalidArgument(_))
-+        ));
-+    }
-+}
-```
-
-**File**: `docs/en/gateway/13-configuration.md` (modified, +1/-1)
-```diff
-@@ -108,7 +108,7 @@ The default is local SQLite, with no external service. `storage.kernel` and `sto
+ Declare the directory with `as_item=true` in [`mkdir`](03-filesystem.md#mkdir) or [`add_resource`](02-resources.md#add-resource). `item_attrs` is an optional string map on the root. Backends with Item support declare newly installed Skills by default. An Item keeps its UUID on reimport or when moved between indexed directories. Moving it to `viking://system` clears the source subtree's declarations.
+@@ -42,7 +44,7 @@ Pass `search_as_item=true` to `find` or list-mode `search` over HTTP, SDK, or MC
  
- `OPENVIKING_GATEWAY_STORAGE` accepts the same `storage` object as JSON. Inject the password through the named environment variable, for example from a Kubernetes Secret. `key_prefix` defaults to `ovgw:` and cannot contain `{`, `}`, `*`, `?`, `[`, `]` or `\`; every key starts with that prefix plus `v1:`. Give separate deployments different prefixes.
+ In Item mode, each requested tag can match a member search tag or an attribute of its own Item root. All requested tags must match. Root attributes match the literal `key=value` stored on the root. VikingDB currently supports root-attribute tag matching for filter-only queries. Vector and BM25 queries depend on platform support for root-aware filtering.
  
--`storage.redis` reuses OpenViking's `RedisCacheConfig`: `mode`, `endpoints`, `username`, `password_env`, legacy `password`, `db`, `pool_size`, `connect_timeout_ms`, `command_timeout_ms`, `default_ttl_seconds`, `tls_insecure_skip_verify`, and the Sentinel fields `master_name`, `sentinel_username`, `sentinel_password_env`, `sentinel_password`. The gateway overrides the command timeout default from 20 to 5000 ms for large conversation values; `default_ttl_seconds` does not set gateway retention. URLs contain only a scheme, host and port; use the dedicated credentials and `db` fields. For Cluster use `mode: "cluster"`, multiple seed endpoints and `db: 0`. TLS follows the `rediss://` scheme. For a private CA, mount its certificate and set `SSL_CERT_FILE` to its path (with Helm, use `extraVolumes` and `extraVolumeMounts`).
-+`storage.redis` reuses OpenViking's `RedisCacheConfig`: `mode`, `endpoints`, `username`, `password_env`, legacy `password`, `db`, `pool_size`, `connect_timeout_ms`, `command_timeout_ms`, `default_ttl_seconds`, `tls_insecure_skip_verify`, and the Sentinel fields `master_name`, `sentinel_username`, `sentinel_password_env`, `sentinel_password`. The shared command timeout defaults to 5000 ms and must be greater than zero; `default_ttl_seconds` does not set gateway retention. URLs contain only a scheme, host and port; use the dedicated credentials and `db` fields. For Cluster use `mode: "cluster"`, multiple seed endpoints and `db: 0`. TLS follows the `rediss://` scheme. For a private CA, mount its certificate and set `SSL_CERT_FILE` to its path (with Helm, use `extraVolumes` and `extraVolumeMounts`).
+-For VikingDB, shard the collection by `account_id` and use a path field for `uri`. Both Item fields use `list<string>`. Inherit `item_uuids` by `uri` in `union` mode and store `item_attrs` on roots. The first Item import must build L0 with `semantic_and_vectors`. Filters on `item_attrs` use `key=value` conditions. The local engine checks Item roots. VikingDB checks candidate records, so root attributes can exclude matching L2 files.
++For VikingDB, shard the collection by `account_id` and use a path field for `uri`. Both Item fields use `list<string>`. Inherit `item_uuids` by `uri` in `union` mode and store `item_attrs` on roots. The first Item import must build L0 with `semantic_and_vectors`. Filters on `item_attrs` use `key=value` conditions. VikingDB checks candidate records, so root attributes can exclude matching L2 files.
  
- Give the gateway its own Redis instance with `volatile-lru` eviction and AOF; the `redis.conf` settings and what to monitor are in [Redis memory policy](../guides/22-gateway-operations.md#redis-memory-policy).
+ Filter-only Item Search on VikingDB pages through all matching members. `limit` caps the number of Items returned. Even with `limit=1`, more pages of matching members require more requests.
  
 ```
 
-**File**: `docs/en/guides/14-ragfs-cache.md` (modified, +4/-2)
+**File**: `docs/en/guides/06-mcp-integration.md` (modified, +1/-1)
 ```diff
-@@ -198,13 +198,15 @@ Redis configuration:
- | `password_env` | `""` | Environment variable that stores the Redis password |
- | `pool_size` | `32` | Command concurrency |
- | `connect_timeout_ms` | `10000` | Connection timeout in milliseconds |
--| `command_timeout_ms` | `0` | Command timeout in milliseconds; `0` disables command timeouts |
-+| `command_timeout_ms` | `5000` | Command timeout in milliseconds; must be greater than `0` |
- | `default_ttl_seconds` | `300` | Runtime default TTL used by CacheFS query buckets; `0` means no TTL |
- | `tls_insecure_skip_verify` | `false` | Skip certificate verification for `rediss://`; intended only for controlled test environments |
+@@ -128,7 +128,7 @@ The built-in MCP tools are listed below. Use the connected server's `tools/list`
  
- All Redis reads are sent to the primary node so QueueFS does not observe stale queue state. CacheRuntime relies on Redis transport security when required and does not add a separate application-layer value encryption format.
+ <div v-pre>
  
--With `command_timeout_ms=0`, CacheRuntime does not time out slow Redis commands. It also does not automatically fall back after a fixed interval.
-+Slow Redis commands are bounded by `command_timeout_ms`; a timeout does not imply automatic fallback.
-+
-+**Breaking configuration change:** Server Redis cache/account-store settings and native RAGFS previously defaulted to `command_timeout_ms=0`, which disabled command timeouts. The new default is `5000` ms and explicit `0` is rejected. Gateway already defaulted to `5000` ms but also accepted explicit `0`; it now rejects `0` as well. Before upgrading, replace `command_timeout_ms: 0` with a positive value such as `5000` in each affected Redis configuration. If normal commands can take longer, choose a larger finite timeout. Deployments omitting this field now use a five-second command deadline.
+-In list mode, pass `search_as_item=true` to `find` or `search` to return [Item roots](../api/06-retrieval.md#item-search-preview). `add_resource` accepts `as_item` and `item_attrs`.
++On commercial VikingDB, pass `search_as_item=true` in list mode to `find` or `search` to return [Item roots](../api/06-retrieval.md#item-search-preview). `add_resource` accepts `as_item` and `item_attrs`.
  
- DynamicProvider configuration:
- 
+ | Tool | Description | Key Parameters |
+ |------|-------------|----------------|
 ```
 
-**File**: `docs/en/guides/22-gateway-operations.md` (modified, +1/-1)
+**File**: `docs/en/guides/23-data-organize.md` (modified, +1/-1)
 ```diff
-@@ -361,7 +361,7 @@ config:
+@@ -44,7 +44,7 @@ The other category directories may sit directly below a Resource root or inside
+ | `inbox/` | Resources not yet classified by the current identity | Recommended only under `viking://~/resources/`; not a durable account-shared category |
+ | `projects/<project>/` | Project collaboration context | Optional container; when a project genuinely needs one, continue using the categories in this table below it |
  
- For a headless per-key deployment, add `management_api: false`, `openviking_keys: true`, `tenancy: key`, `default_upstreams` and `request_log_sink: stdout`; see [Use an OpenViking API key directly](../gateway/09-gateway-keys.md#openviking-keys) and [Deployment default upstreams](../gateway/07-upstreams.md#deployment-default-upstreams). Without the management API, deleting a user in OpenViking does not reach the gateway; that user's gateway data expires through [retention](../gateway/11-security-and-data.md#retention). A service in front of such a deployment follows the [host integration contract](#host-integration-contract).
+-Choose collection directory names for the domain, such as `items/`, `people/`, or `companies/`. To retrieve one entity as a unit, declare its directory with `as_item=true` and use [Item Search](../api/06-retrieval.md#item-search-preview).
++Choose collection directory names for the domain, such as `items/`, `people/`, or `companies/`. On commercial VikingDB, to retrieve one entity as a unit, declare its directory with `as_item=true` and use [Item Search](../api/06-retrieval.md#item-search-preview).
  
--Redis `mode: standalone` covers a single endpoint, including a managed proxy; `mode: cluster` uses Redis Cluster endpoints and database 0. Use `rediss://` for TLS and never embed credentials in endpoint URLs. `pool_size` caps the Redis commands in flight per process; further commands wait for a free connection. Each command, that wait included, has at most `connect_timeout_ms + command_timeout_ms` (no limit when `command_timeout_ms` is `0`). Redis is in the authentication path: during a total outage requests get `503 store_unavailable` (JSON) with `Retry-After: 1` and `X-OpenViking-Upstream-Attempted: 0`, within `connect_timeout_ms + command_timeout_ms`. A turn that cannot be saved while the store fails is written by the conversation's next finished turn. Use replication and automatic failover for availability, and configure memory and persistence as described in [Redis memory policy](#redis-memory-policy).
-+Redis `mode: standalone` covers a single endpoint, including a managed proxy; `mode: cluster` uses Redis Cluster endpoints and database 0. Use `rediss://` for TLS and never embed credentials in endpoint URLs. `pool_size` caps the Redis commands in flight per process; further commands wait for a free connection. Each command, that wait included, has at most `connect_timeout_ms + command_timeout_ms`; `command_timeout_ms` defaults to `5000` and must be greater than zero. Redis is in the authentication path: during a total outage requests get `503 store_unavailable` (JSON) with `Retry-After: 1` and `X-OpenViking-Upstream-Attempted: 0`, within `connect_timeout_ms + command_timeout_ms`. A turn that cannot be saved while the store fails is written by the conversation's next finished turn. Use replication and automatic failover for availability, and configure memory and persistence as described in [Redis memory policy](#redis-memory-policy).
- 
- Redis deployments use `RollingUpdate` with `maxUnavailable: 0`, `maxSurge: 1`, and a PDB with `maxUnavailable: 1` when there are multiple replicas. Use `affinity` to spread replicas across nodes. Management changes and issued-key revocations can take up to **2 seconds** to reach another replica because each process caches management records.
- 
-```
-
-**File**: `docs/zh/gateway/13-configuration.md` (modified, +1/-1)
-```diff
-@@ -108,7 +108,7 @@ description: 查询 OpenViking 网关的配置字段、环境变量、上下文
- 
- `OPENVIKING_GATEWAY_STORAGE` 接受相同 `storage` 对象的 JSON。密码通过指定的环境变量注入，例如来自 Kubernetes Secret。`key_prefix` 默认为 `ovgw:`，不能包含 `{`、`}`、`*`、`?`、`[`、`]` 或 `\`；所有键都以该前缀加 `v1:` 开头。不同部署使用不同前缀。
- 
--`storage.redis` 复用 OpenViking 的 `RedisCacheConfig`：`mode`、`endpoints`、`username`、`password_env`、旧式 `password`、`db`、`pool_size`、`connect_timeout_ms`、`command_timeout_ms`、`default_ttl_seconds`、`tls_insecure_skip_verify`，以及 Sentinel 字段 `master_name`、`sentinel_username`、`sentinel_password_env`、`sentinel_password`。为容纳较大的对话值，网关把命令超时默认值从 20 改为 5000 毫秒；`default_ttl_seconds` 不控制网关保留期限。URL 只包含协议、主机和端口，凭据和数据库使用专门字段。Cluster 使用 `mode: "cluster"`、多个种子地址和 `db: 0`。TLS 由 `rediss://` 协议决定；私有 CA 通过证书卷和指向证书的 `SSL_CERT_FILE` 配置（Helm 使用 `extraVolumes`、`extraVolumeMounts`）。
-+`storage.redis` 复用 OpenViking 的 `RedisCacheConfig`：`mode`、`endpoints`、`username`、`password_env`、旧式 `password`、`db`、`pool_size`、`connect_timeout_ms`、`command_timeout_ms`、`default_ttl_seconds`、`tls_insecure_skip_verify`，以及 Sentinel 字段 `master_name`、`sentinel_username`、`sentinel_password_env`、`sentinel_password`。共享命令超时默认值为 5000 毫秒，必须大于零；`default_ttl_seconds` 不控制网关保留期限。URL 只包含协议、主机和端口，凭据和数据库使用专门字段。Cluster 使用 `mode: "cluster"`、多个种子地址和 `db: 0`。TLS 由 `rediss://` 协议决定；私有 CA 通过证书卷和指向证书的 `SSL_CERT_FILE` 配置（Helm 使用 `extraVolumes`、`extraVolumeMounts`）。
- 
- 为网关单独准备 Redis 实例，使用 `volatile-lru` 驱逐策略并启用 AOF；`redis.conf` 设置和监控项见 [Redis 内存策略](../guides/22-gateway-operations.md#redis-memory-policy)。
+ For time-series material (daily reports, email archives, periodic reports), layer it by date inside the category rather than creating a category per date. Path variables can be used directly in the URI: `viking://resources/docs/{calendar:ym}/` renders to `docs/2026/05/`. Common variables include `{calendar:today}`, `{calendar:ym}`, `{calendar:yq}`, and `{calendar:yw}`; the CLI, SDK, and MCP pass the template as-is and the server resolves it. See [Viking URI path variables](../concepts/04-viking-uri.md#path-variables).
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8823** (2026-12-02): docs(blog): split OpenViking vs SuperAgent example into two clear paths and polish Chinese copy (@ZaynJarvis)
-- **PR #8815** (2026-12-02): fix(storage): preserve S3 cache configuration in native plugins (@chuanbao666)
-- **PR #8814** (2026-12-02): fix(privacy): enumerate complete version histories (@chuanbao666)
-- **PR #8813** (closed): fix(content): support single byte ranges on downloads (@chuanbao666)
-- **PR #8811** (2026-12-02): fix(pi): align extension with SDK 1.7 strict types (@zhanglistar)
-- **PR #8809** (2026-12-02): fix(superagent): scope runtime card settings to the selected runtime (@PapriKey)
+- **PR #8873** (2026-12-03): docs(rerank): 移除配置指南中独立 Jev 声明并精简 #8857 单测 (@qin-ptr)
+- **PR #8872** (2026-12-03): fix(search): limit Item Search to VikingDB (@cocolord)
+- **PR #8869** (2026-12-03): fix(connector): accept literal TOS object keys (@duyuxuan0518)
+- **PR #8868** (closed): fix(connector): accept literal TOS object keys (@duyuxuan0518)
+- **PR #8864** (2026-12-03): docs(mcp,skills): add a model prompt for MCP-only clients and align the MCP-only skill (@t0saki)
+- **PR #8861** (2026-12-03): chore(superagent): move the pinned Pi and pi-durable to 1.7.0 (@openviking-superagent)
 
 ---
 
@@ -2666,21 +2292,26 @@ Add delete_config to the file-based CompileStateStore and wire it into compile_c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile): allow owner_user_id task ownership for one-off runs
+## X. [codex] Fix Jev rerank endpoint configuration
 
 **RULE**:
-When implementing operations in `docs/en/api/08-admin.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/en/configuration/01-server.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ae5f363`: compile): allow owner_user_id task ownership for one-off runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f94a0bc7`: [codex] Fix Jev rerank endpoint configuration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/api/08-admin.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/configuration/01-server.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Compile configurations and run history owned by the user are also removed for every `compile_store` provider
+| `api_url` | string / `null` | `null` | Jev only: complete request URL, used unchanged and taking precedence over `api_base`; `null` retains the existing suffix behavior |
+For other System One-compatible paths, such as OpenRouter Decisions, explicitly
+set `"provider": "jev"` and use
+`"api_url": "https://openrouter.ai/api/alpha/decisions"` with the desired model.
+This avoids appending `/v1/systemone` to that endpoint.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2690,4 +2321,4 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ae5f363` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f94a0bc7` are properly handled with clean fallback behavior.

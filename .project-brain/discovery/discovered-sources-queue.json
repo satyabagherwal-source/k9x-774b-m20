@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T22:47:37.812Z",
+  "updated_at": "2026-12-03T22:58:24.119Z",
   "stats": {
-    "total_discovered": 14067,
-    "approved_pending_harvest": 13365,
+    "total_discovered": 14072,
+    "approved_pending_harvest": 13370,
     "harvested_count": 0,
     "rejected_count": 702,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13382,
+      "COMMUNITY_AND_EXPERT": 13387,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -304590,6 +304590,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
         "fileName": "invertase-react-native-firebase-learnings.md"
+      }
+    },
+    "SRC-A5ABC20C066B": {
+      "id": "SRC-A5ABC20C066B",
+      "url": "https://github.com/orf/gping",
+      "title": "https://github.com/orf/gping",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:58:21.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-8307DA44E947": {
+      "id": "SRC-8307DA44E947",
+      "url": "https://superuser.com/questions/270083/linux-ping-show-time-out",
+      "title": "https://superuser.com/questions/270083/linux-ping-show-time-out",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:58:21.695Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-FD2BE28617BE": {
+      "id": "SRC-FD2BE28617BE",
+      "url": "https://github.com/orf/gping/releases",
+      "title": "https://github.com/orf/gping/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:58:21.811Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-84D412D7E8D6": {
+      "id": "SRC-84D412D7E8D6",
+      "url": "https://copr.fedorainfracloud.org/coprs/atim/gping",
+      "title": "https://copr.fedorainfracloud.org/coprs/atim/gping",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:58:21.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-59675D0DEE5B": {
+      "id": "SRC-59675D0DEE5B",
+      "url": "https://github.com/nats-io/nats-server/pull/5101",
+      "title": "https://github.com/nats-io/nats-server/pull/5101",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T22:58:24.119Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
+        "fileName": "nats-io-nats-server-learnings.md"
       }
     }
   }

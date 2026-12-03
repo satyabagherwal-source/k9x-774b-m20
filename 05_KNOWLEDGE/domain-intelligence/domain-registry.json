@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T22:47:38.374Z",
-  "total_records": 3267,
+  "last_updated": "2026-12-03T22:58:24.846Z",
+  "total_records": 3270,
   "domains": {
     "A": {
       "total": 31,
@@ -1977,7 +1977,7 @@
       ]
     },
     "H": {
-      "total": 794,
+      "total": 796,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2772,7 +2772,9 @@
         "DOM-H-CE0C5703",
         "DOM-H-2F4C5675",
         "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants"
       ]
     },
     "I": {
@@ -3287,7 +3289,7 @@
       ]
     },
     "L": {
-      "total": 39,
+      "total": 40,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3327,7 +3329,8 @@
         "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
         "DOM-L-613F0FE1",
         "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
-        "DOM-L-16BC2142"
+        "DOM-L-16BC2142",
+        "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants"
       ]
     },
     "M": {
@@ -13681,8 +13684,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "459f68891228f44dd711881fb13095397df2895e37a9bbc61200d172b31c27e1",
-      "created_at": "2026-12-03T03:22:30.812Z"
+      "content_hash": "e301693af7cd4b2e6b54c9c22c1a527be6281a8cd231306f95485de1c98c8d57",
+      "created_at": "2026-12-03T22:58:13.470Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -13792,8 +13795,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "ddf8ebc8370d34f6ff6a3527ca8ab635ea4d6232d173acb20617898fa51969de",
-      "created_at": "2026-12-03T03:22:39.354Z"
+      "content_hash": "afc18c1f079805c6921095c5390341528d3683d37ba56f2bb905dacca5c77eef",
+      "created_at": "2026-12-03T22:58:24.846Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -23056,8 +23059,8 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-research-knowledge-intelligence-diffuspace-.md",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "content_hash": "80171d8a8b9f19a65ab663070b597bbdedf8787abea1f464e00d98cdc19c14ca",
-      "created_at": "2026-11-29T02:12:05.363Z"
+      "content_hash": "7fb8b3842ed776391e5f2a2687ee0d9b5132a869d7e95587863033a0821329cf",
+      "created_at": "2026-12-03T22:58:02.847Z"
     },
     "DOM-D-CBBB279C": {
       "record_id": "DOM-D-CBBB279C",
@@ -23107,8 +23110,8 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
-      "content_hash": "78eccd72db0c67b70e3ed83eba96be81eb429e08f377667d8b5f8954576c8d6f",
-      "created_at": "2026-11-29T02:12:18.620Z"
+      "content_hash": "cbfd4107f63e2cc6357f42e03307d98a83d14375413844987d7a1b03c35ca8d5",
+      "created_at": "2026-12-03T22:58:23.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants",
@@ -56247,6 +56250,33 @@
       "repository": "1jehuang-jcode-learnings",
       "content_hash": "61da51ea59421453616f5f46e12cd5d52349f07ec9f9ccec431e3c3742a647b0",
       "created_at": "2026-12-03T21:54:09.707Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: orf/gping Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-orf-gping-technical-construction-intelligence-orf-gping-core-invariants.md",
+      "repository": "orf/gping",
+      "content_hash": "37e915be2a933a2652e981799ef5b78e91d7e1c4f79ae400e099eb91d410c7fc",
+      "created_at": "2026-12-03T22:58:05.667Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: volcengine/OpenViking Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-volcengine-openviking-deployment-operations-intelligence-volcengine-openviking-c.md",
+      "repository": "volcengine/OpenViking",
+      "content_hash": "f52b252863097bd1d2e3c6dedd21e3de66e61e993b65d2f6db19127e5fad373c",
+      "created_at": "2026-12-03T22:58:18.370Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: orf-gping-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-orf-gping-learnings-technical-construction-intelligence-orf-gping-learnings-core.md",
+      "repository": "orf-gping-learnings",
+      "content_hash": "6c0432e114903b005bc9cbabc87d1692b79752aa99a6681b3cc6c674b7c2248f",
+      "created_at": "2026-12-03T22:58:22.517Z"
     }
   }
 }

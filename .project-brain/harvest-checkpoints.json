@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T22:47:29.710Z",
+  "last_updated": "2026-12-03T22:58:17.833Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
-      "verified_at": "2026-12-03T01:57:31.887Z",
+      "content_hash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
+      "verified_at": "2026-12-03T22:58:17.832Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:57:31.887Z"
+      "last_updated": "2026-12-03T22:58:17.832Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -6036,14 +6036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orf-gping",
-      "content_hash": "d57df5fc815798b7672c19f2a4afb61c6412f85d30a82076992cfe634a515c94",
-      "verified_at": "2026-10-19T00:16:30.685Z",
+      "content_hash": "dbba643fa65c0b6b1699c686e13133e87950ab8e7ec4f953880690d7234bbf69",
+      "verified_at": "2026-12-03T22:58:05.155Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T00:16:30.685Z"
+      "last_updated": "2026-12-03T22:58:05.155Z"
     },
     "leecade/react-native-swiper": {
       "repository": "leecade/react-native-swiper",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "4f03539368f304da4fe80926ee34c62fdb9f054024191d0f4f366fdb2c679daf",
-      "verified_at": "2026-12-03T03:22:30.213Z",
+      "content_hash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
+      "verified_at": "2026-12-03T22:58:12.926Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:22:30.213Z"
+      "last_updated": "2026-12-03T22:58:12.926Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",
@@ -17301,14 +17301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "7883c60a862ad3b360ff6187e1008d7cefd5c67806aade7036889c1f534134b7",
-      "verified_at": "2026-11-29T02:12:05.107Z",
+      "content_hash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
+      "verified_at": "2026-12-03T22:58:02.585Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:12:05.107Z"
+      "last_updated": "2026-12-03T22:58:02.585Z"
     },
     "CherryHQ/cherry-studio": {
       "repository": "CherryHQ/cherry-studio",

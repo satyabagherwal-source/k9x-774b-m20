@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
   "source_version": "hf-diffuspace-clover-35b-a3b-preview",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:12:05.362Z",
+  "timestamp": "2026-12-03T22:58:02.846Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Diffuspace/Clover-35B-A3B-Preview](https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview) (Revision: `hf-diffusp`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:12:05.362Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T22:58:02.846Z`  
 > **Learning ID**: `learn-huggingface-diffuspace-clover-35b-a3b-preview`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview](https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:12:04.349Z  
+> **Harvest Timestamp**: 2026-12-03T22:58:01.739Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5473 downloads | 284 likes
+- **Stars / Engagement**: 4095 downloads | 272 likes
 
 ---
 

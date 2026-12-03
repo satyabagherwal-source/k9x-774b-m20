@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T22:47:38.623Z",
-  "total_verified_learnings": 9205,
+  "last_updated": "2026-12-03T22:58:25.095Z",
+  "total_verified_learnings": 9206,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30031,
+  "total_items": 30043,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113553,10 +113553,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "5ae5f363",
-      "content_hash": "1f70c94886bb2e5111141b463197dc0eb758704ab539586cb7f792d8cd1a37b1",
+      "source_version": "ed367d76",
+      "content_hash": "1be34ffcf2c11e160818313ad238a2d4b32ff653646dacac24de68b803b42f0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:57:32.564Z"
+      "persisted_at": "2026-12-03T22:58:18.597Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -224521,8 +224521,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "3cd35429",
-      "content_hash": "4f03539368f304da4fe80926ee34c62fdb9f054024191d0f4f366fdb2c679daf",
+      "source_version": "6fd14f6d",
+      "content_hash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -224595,6 +224595,11 @@
           "number": 11900,
           "title": "[FIXED] Message scheduling, consumer state & NRG startup fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12120,
+          "title": "[FIXED] Route slow consumers overcounted in server and account stats",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224602,7 +224607,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:22:29.862Z",
+      "verified_at": "2026-12-03T22:58:12.607Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224644,10 +224649,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "3cd35429",
-      "content_hash": "459f68891228f44dd711881fb13095397df2895e37a9bbc61200d172b31c27e1",
+      "source_version": "6fd14f6d",
+      "content_hash": "e301693af7cd4b2e6b54c9c22c1a527be6281a8cd231306f95485de1c98c8d57",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:22:30.812Z"
+      "persisted_at": "2026-12-03T22:58:13.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -224656,10 +224661,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "3cd35429",
-      "content_hash": "bdcc82cb4742d41192453e28c9696bd4c2c7f47f8d700ee0345f7068ff1b8476",
+      "source_version": "6fd14f6d",
+      "content_hash": "f8ef22cdb9c197140a479ae326a4755758a71bd73eaee1646e25891a1f36cf29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:22:31.113Z"
+      "persisted_at": "2026-12-03T22:58:13.719Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -224693,9 +224698,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddf8ebc8370d34f6ff6a3527ca8ab635ea4d6232d173acb20617898fa51969de",
+      "content_hash": "afc18c1f079805c6921095c5390341528d3683d37ba56f2bb905dacca5c77eef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:22:39.354Z"
+      "persisted_at": "2026-12-03T22:58:24.846Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -224705,9 +224710,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e1a5af01cc3982ea6e8eca04b88cda4e22971a86e22fc3443914321ea4b631b",
+      "content_hash": "9f12db040eb669bd8c48bea8ecd9bcbe8273653ae0bb4c30aa8b6c596b3eac84",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:22:39.623Z"
+      "persisted_at": "2026-12-03T22:58:25.095Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -247146,8 +247151,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "5ae5f363",
-      "content_hash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
+      "source_version": "ed367d76",
+      "content_hash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -247215,6 +247220,11 @@
           "number": 11885,
           "title": "allow owner_user_id task ownership for one-off runs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12121,
+          "title": "[codex] Fix Jev rerank endpoint configuration",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247222,7 +247232,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T01:57:31.620Z",
+      "verified_at": "2026-12-03T22:58:17.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257584,7 +257594,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "7883c60a862ad3b360ff6187e1008d7cefd5c67806aade7036889c1f534134b7",
+      "content_hash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
       "dossier_path": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "promoted_rules": [
@@ -257609,7 +257619,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:12:04.787Z",
+      "verified_at": "2026-12-03T22:58:02.266Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257626,9 +257636,9 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "80171d8a8b9f19a65ab663070b597bbdedf8787abea1f464e00d98cdc19c14ca",
+      "content_hash": "7fb8b3842ed776391e5f2a2687ee0d9b5132a869d7e95587863033a0821329cf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:12:05.363Z"
+      "persisted_at": "2026-12-03T22:58:02.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c",
@@ -257638,9 +257648,9 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "78eccd72db0c67b70e3ed83eba96be81eb429e08f377667d8b5f8954576c8d6f",
+      "content_hash": "cbfd4107f63e2cc6357f42e03307d98a83d14375413844987d7a1b03c35ca8d5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T02:12:18.620Z"
+      "persisted_at": "2026-12-03T22:58:23.294Z"
     },
     "learn-huggingface-pyannote-speaker-diarization-3-1": {
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
@@ -415781,6 +415791,177 @@
       "content_hash": "051fa3794d0ac8ec30b20f044cc1ef0a376c14be873f238755c500ac25fa56ea",
       "domain_letter": "B",
       "persisted_at": "2026-12-03T22:47:34.821Z"
+    },
+    "learn-github-orf-gping": {
+      "learning_id": "learn-github-orf-gping",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "orf/gping",
+      "repository": "orf/gping",
+      "slug": "orf-gping",
+      "platform": "github",
+      "source_url": "https://github.com/orf/gping",
+      "source_version": "32c80e01",
+      "content_hash": "dbba643fa65c0b6b1699c686e13133e87950ab8e7ec4f953880690d7234bbf69",
+      "dossier_path": "07_PROJECT_LEARNING/orf-gping-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/orf-gping-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12119,
+          "title": "Add openSUSE installation instructions",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-03T22:58:04.851Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12119": {
+      "learning_id": "rule-12119",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12119,
+      "title": "Add openSUSE installation instructions",
+      "source_url": "https://github.com/orf/gping",
+      "source_version": "32c80e01",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:58:04.851Z"
+    },
+    "candidate_directive-add-opensuse-installation-instructions": {
+      "item_id": "candidate_directive-add-opensuse-installation-instructions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OLH6-add-opensuse-installation-instructions.md",
+      "title": "Add openSUSE installation instructions",
+      "repository": "orf-gping-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82b6741723e075303fef94d870f649787762966b5e13178bd7976203b8f372d6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:58:22.270Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-orf-gping-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-orf-gping-technical-construction-intelligence-orf-gping-core-invariants.md",
+      "title": "Technical Construction Intelligence: orf/gping Core Invariants",
+      "repository": "orf/gping",
+      "source_version": "32c80e01",
+      "content_hash": "37e915be2a933a2652e981799ef5b78e91d7e1c4f79ae400e099eb91d410c7fc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:58:05.667Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-orf-gping": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-orf-gping",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/orf-gping-verification-protocol-empirical-defect-shield-for-orf-gping.md",
+      "title": "Verification Protocol: Empirical Defect Shield for orf/gping",
+      "repository": "orf/gping",
+      "source_version": "32c80e01",
+      "content_hash": "ae3456b7a85aaf5b24a37f49f9a27c7b2aacbc450f7951af860332b55364eb86",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T22:58:05.910Z"
+    },
+    "rule-12120": {
+      "learning_id": "rule-12120",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12120,
+      "title": "[FIXED] Route slow consumers overcounted in server and account stats",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "6fd14f6d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:58:12.607Z"
+    },
+    "candidate_directive-fixed-route-slow-consumers-overcounted-in-server-and-account-stats": {
+      "item_id": "candidate_directive-fixed-route-slow-consumers-overcounted-in-server-and-account-stats",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ON9X-fixed-route-slow-consumers-overcounted-in-server-and-account-stats.md",
+      "title": "[FIXED] Route slow consumers overcounted in server and account stats",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "820219ca5815de8769b5e9808435301e47c821c72009188eb4cd339af91f135d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:58:24.601Z"
+    },
+    "rule-12121": {
+      "learning_id": "rule-12121",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12121,
+      "title": "[codex] Fix Jev rerank endpoint configuration",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "ed367d76",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T22:58:17.523Z"
+    },
+    "candidate_directive-codex-fix-jev-rerank-endpoint-configuration": {
+      "item_id": "candidate_directive-codex-fix-jev-rerank-endpoint-configuration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OI9Q-codex-fix-jev-rerank-endpoint-configuration.md",
+      "title": "[codex] Fix Jev rerank endpoint configuration",
+      "repository": "volcengine/OpenViking",
+      "source_version": "ed367d76",
+      "content_hash": "afa4651315a8456ded2b128716c63b8fcfcbf8abd0e9b78c55e570eea550a4be",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T22:58:18.114Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-volcengine-openviking-deployment-operations-intelligence-volcengine-openviking-c.md",
+      "title": "Deployment & Operations Intelligence: volcengine/OpenViking Core Invariants",
+      "repository": "volcengine/OpenViking",
+      "source_version": "ed367d76",
+      "content_hash": "f52b252863097bd1d2e3c6dedd21e3de66e61e993b65d2f6db19127e5fad373c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T22:58:18.370Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-orf-gping-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-orf-gping-learnings-technical-construction-intelligence-orf-gping-learnings-core.md",
+      "title": "Technical Construction Intelligence: orf-gping-learnings Core Invariants",
+      "repository": "orf-gping-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c0432e114903b005bc9cbabc87d1692b79752aa99a6681b3cc6c674b7c2248f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T22:58:22.517Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-orf-gping-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-orf-gping-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/orf-gping-learnings-verification-protocol-empirical-defect-shield-for-orf-gping-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for orf-gping-learnings",
+      "repository": "orf-gping-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6048492cbc7da9268d63c1b3027b12583fb70b0378529237c9c1a7b4270604b7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T22:58:22.771Z"
     }
   },
   "ai-builder-brain": {

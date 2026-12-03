@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `3cd35429`  
+> **Source Version**: `6fd14f6d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:22:28.693Z  
+> **Timestamp**: 2026-12-03T22:58:11.456Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:22:28.562Z  
+> **Harvest Timestamp**: 2026-12-03T22:58:11.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21296 stars
+- **Stars / Engagement**: 21307 stars
 
 ---
 
@@ -2726,1138 +2726,802 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbf34fe7` (2026-12-02)
-**Commit Message**: [FIXED] Message scheduling, consumer state & NRG startup fixes (#8942)
+### Incident Patch 1: `e258834b` (2026-12-03)
+**Commit Message**: [FIXED] Route slow consumers overcounted in server and account stats (#8985)
 
-Fixes found while adding checksums:
+Since https://github.com/nats-io/nats-server/pull/5101
+`handleWriteTimeout` counts a route's Slow Consumer event once in
+`scStats.routes`, but every write timeout of a route that stayed a slow
+consumer was still added to the server's `slow_consumers` and the
+account's stats. Those now count it once as well.
 
-- Leafnode meta peer state was written to `js.config.StoreDir` instead
-of the meta group's directory, so it was never read back.
-- Message schedules: recovering an outdated `sched.db` ignored
-`Nats-Schedule-Next`, so repeating schedules fired again. A schedule
-replaced on its subject could still fire, and any load error removed it.
-The schedule must now consistently be the last message on its subject,
-which reverts https://github.com/nats-io/nats-server/pull/8055, but is
-consistent with how the ADR is intended and documented.
-- `decodeConsumerState` trusted corrupt pending/redelivered counts.
-- Filestore: a compressed block with a corrupt record was truncated at
-an offset into the decompressed data, it's now rewritten with the
-records before it. An encrypted block truncated to zero bytes kept its
-old keystream position, so later writes to it were lost after a restart.
-- Deleting a stream while an earlier delete of the same name was still
-being removed failed, leaving its data behind for a recreated stream to
-pick up.
-- Consumer snapshot entries were skipped while leader, eve
-
-**File**: `server/filestore.go` (modified, +88/-62)
+**File**: `server/client.go` (modified, +7/-3)
 ```diff
-@@ -52,6 +52,7 @@ import (
- 	"github.com/nats-io/nats-server/v2/server/gsl"
- 	"github.com/nats-io/nats-server/v2/server/stree"
- 	"github.com/nats-io/nats-server/v2/server/thw"
-+	"github.com/nats-io/nuid"
- 	"golang.org/x/crypto/chacha20"
- 	"golang.org/x/crypto/chacha20poly1305"
- )
-@@ -1261,10 +1262,8 @@ func (fs *fileStore) initMsgBlock(index uint32) *msgBlock {
- 	mdir := filepath.Join(fs.fcfg.StoreDir, msgDir)
- 	mb.mfn = filepath.Join(mdir, fmt.Sprintf(blkScan, index))
+@@ -2048,8 +2048,12 @@ func (c *client) handleWriteTimeout(written, attempted int64, numChunks int) boo
+ 		scState = "State"
+ 	}
  
--	if mb.hh == nil {
--		key := sha256.Sum256(fs.hashKeyForBlock(index))
--		mb.hh, _ = highwayhash.NewDigest64(key[:])
--	}
-+	key := sha256.Sum256(fs.hashKeyForBlock(index))
-+	mb.hh, _ = highwayhash.NewDigest64(key[:])
- 	return mb
- }
- 
-@@ -1800,9 +1799,20 @@ func (mb *msgBlock) rebuildStateFromBufLocked(buf []byte, allowTruncate bool) (*
- 
- 	var le = binary.LittleEndian
- 
--	// There are cases where we're not allowed to truncate, like for an encrypted or compressed
--	// block since the index will be the decrypted and decompressed index.
-+	// There are cases where we're not allowed to truncate, like when converting the block's cipher.
- 	truncate := func(index uint32) error {
-+		// The index is into the decrypted and decompressed block, so rewrite it with the records before it.
-+		// That also restarts the block's keystream at its new end.
-+		if mb.cmp != NoCompression || mb.bek != nil {
-+			// An empty block can't be compressed, it's written empty.
-+			if err := mb.atomicOverwriteFile(buf[:index], mb.cmp != NoCompression && index > 0); err != nil {
-+				return err
-+			}
-+			if index >= checksumSize {
-+				copy(mb.lchk[0:], buf[index-checksumSize:index])
-+			}
-+			return nil
-+		}
- 		var fd *os.File
- 		if mb.mfd != nil {
- 			fd = mb.mfd
-@@ -1901,27 +1911,25 @@ func (mb *msgBlock) rebuildStateFromBufLocked(buf []byte, allowTruncate bool) (*
- 		// Check for checksum failures before additional processing.
- 		data := buf[index+msgHdrSize : index+rl]
- 		subj := data[:slen]
--		if hh := mb.hh; hh != nil {
--			hh.Reset()
--			hh.Write(hdr[4:20])
--			hh.Write(subj)
--			if hasHeaders {
--				hh.Write(data[slen+4 : dlen-recordHashSize])
--			} else {
--				hh.Write(data[slen : dlen-recordHashSize])
--			}
--			checksum := hh.Sum(hb[:0])
--			if !bytes.Equal(checksum, data[len(data)-recordHashSize:]) {
--				err = errBadMsg{mb.mfn, "invalid checksum"}
--				if allowTruncate {
--					if err = truncate(index); err != nil {
--						return nil, nil, err
--					}
-+		mb.hh.Reset()
-+		mb.hh.Write(hdr[4:20])
-+		mb.hh.Write(subj)
-+		if hasHeaders {
-+			mb.hh.Write(data[slen+4 : dlen-recordHashSize])
-+		} else {
-+			mb.hh.Write(data[slen : dlen-recordHashSize])
-+		}
-+		checksum := mb.hh.Sum(hb[:0])
-+		if !bytes.Equal(checksum, data[len(data)-recordHashSize:]) {
-+			err = errBadMsg{mb.mfn, "invalid checksum"}
-+			if allowTruncate {
-+				if err = truncate(index); err != nil {
-+					return nil, nil, err
- 				}
--				return gatherLost(lbuf - index), tombstones, err
- 			}
--			copy(mb.lchk[0:], checksum)
-+			return gatherLost(lbuf - index), tombstones, err
- 		}
-+		copy(mb.lchk[0:], checksum)
- 
- 		// Grab our sequence and timestamp.
- 		seq := le.Uint64(hdr[4:])
-@@ -2575,12 +2583,6 @@ func (fs *fileStore) recoverPerMessageState() error {
- 						fs.ttls.Add(seq, int64(expires))
- 					}
- 				}
--				if schedRecover && seq >= schedSeq {
--					if schedule, apiErr := nextMessageSchedule(msg.hdr, msg.ts); apiErr == nil && !schedule.IsZero() {
--						// Copy the subject, as it's stored in the scheduling maps and the backing cache could be reused in the meantime.
--						fs.scheduling.init(seq, copyString(msg.subj), schedule.UnixNano())
--					}
--				}
- 				if sourcesRecover && seq >= sourcesSeq {
- 					if ss := sliceHeader(JSStreamSource, msg.hdr); len(ss) > 0 {
- 						streamName, iName, sseq, ident := streamAndSeq(bytesToString(ss))
-@@ -2598,6 +2600,10 @@ func (fs *fileStore) recoverPerMessageState() error {
- 					}
- 				}
- 			}
-+			// Apply every message like when it was stored, a fired schedule then keeps its next time.
-+			if schedRecover && seq >= schedSeq {
-+				fs.trackMsgSchedule(seq, msg.subj, msg.hdr, msg.ts)
-+			}
- 			mb.finishedWithCache()
- 			mb.mu.Unlock()
- 		}
-@@ -5502,6 +5508,31 @@ func (fs *fileStore) genEncryptionKeysForBlock(mb *msgBlock) error {
- 	return nil
- }
- 
-+// Applies a stored message to the message scheduling state, when storing or recovering it.
-+// Returns whether it's a schedule or a message the schedule produced.
-+// Lock should be held.
-+func (fs *fileStore) trackMsgSchedule(seq uint64, subj string, hdr []byte, ts int64) bool {
-+	var tracked bool
-+	if schedule, apiErr := nextMessageSchedule(hdr, ts); apiErr == nil && !schedule.IsZero() {
-+		// Copy the subject, as it's kept and could point into a reused cache.
-+		fs.scheduling.add(seq, copyString(subj), schedule.UnixNano())
-+		tracked = true
-+	} else {
-+		// Any other message replaces the schedule, also one a schedule produced.
-+		fs.scheduling.removeSubject(subj)
+-	// Aggregate slow consumers.
+-	atomic.AddInt64(&c.srv.slowConsumers, 1)
++	// Aggregate slow consumers, a route only counts each Slow Consumer event once.
++	var count int64
++	if c.kind != ROUTER || !alreadySC {
++		count = 1
 +	}
-+
-+	// Check for a repeating schedule and update 
++	atomic.AddInt64(&c.srv.slowConsumers, count)
+ 	switch c.kind {
+ 	case CLIENT:
+ 		c.srv.scStats.clients.Add(1)
+@@ -2065,7 +2069,7 @@ func (c *client) handleWriteTimeout(written, attempted int64, numChunks int) boo
+ 	}
+ 	if c.acc != nil {
+ 		c.acc.stats.Lock()
+-		c.acc.stats.slowConsumers++
++		c.acc.stats.slowConsumers += count
+ 		c.acc.stats.Unlock()
+ 	}
+ 	c.Noticef("Slow Consumer %s: WriteDeadline of %v exceeded with %d chunks of %d total bytes.",
 ```
 
-**File**: `server/filestore_test.go` (modified, +410/-1)
+**File**: `server/client_test.go` (modified, +21/-0)
 ```diff
-@@ -2408,6 +2408,231 @@ func TestFileStoreInvalidIndexesRebuilt(t *testing.T) {
- 	})
+@@ -2743,6 +2743,27 @@ func TestFlushOutboundPartialWriteKeepsPoolBufferCapacity(t *testing.T) {
+ 	}
  }
  
-+func TestFileStoreRebuildStateRewritesCompressedBlock(t *testing.T) {
-+	for _, test := range []struct {
-+		title string
-+		bad   int // Index of the corrupt record.
-+		lost  []uint64
-+	}{
-+		{title: "Second", bad: 1, lost: []uint64{2, 3}},
-+		// No record is left, so the block is written empty.
-+		{title: "First", bad: 0, lost: []uint64{1, 2, 3}},
-+	} {
-+		t.Run(test.title, func(t *testing.T) {
-+			fs, err := newFileStore(
-+				FileStoreConfig{StoreDir: t.TempDir(), Compression: S2Compression},
-+				StreamConfig{Name: "zzz", Subjects: []string{">"}, Storage: FileStorage})
-+			require_NoError(t, err)
-+			defer fs.Stop()
-+			for range 3 {
-+				_, _, err = fs.StoreMsg("foo", nil, []byte("bar"), 0)
-+				require_NoError(t, err)
-+			}
++func TestFlushOutboundRouteSlowConsumerCountedOnce(t *testing.T) {
++	opts := DefaultOptions()
++	s := &Server{opts: opts}
 +
-+			fs.mu.RLock()
-+			mb := fs.blks[0]
-+			fs.mu.RUnlock()
-+			mb.mu.Lock()
-+			defer mb.mu.Unlock()
-+			_, err = mb.flushPendingMsgsLocked()
-+			require_NoError(t, err)
-+			buf, err := mb.loadBlock(nil)
-+			require_NoError(t, err)
++	fakeConn := &testConnPartialWriteTimeout{maxWrite: 10}
++	c := &client{srv: s, kind: ROUTER, nc: fakeConn}
++	c.initClient()
 +
-+			// Corrupt the record's subject and store the block compressed.
-+			// Every record has the same length.
-+			rl := msgHdrSize + len("foo") + len("bar") + recordHashSize
-+			buf[test.bad*rl+msgHdrSize] ^= 1
-+			cbuf, err := S2Compression.Compress(buf)
-+			require_NoError(t, err)
-+			meta := &CompressionInfo{Algorithm: S2Compression, OriginalSize: uint64(len(buf))}
-+			cbuf = append(meta.MarshalMetadata(), cbuf...)
-+			require_NoError(t, os.WriteFile(mb.mfn, cbuf, defaultFilePerms))
++	c.mu.Lock()
++	defer c.mu.Unlock()
 +
-+			// The offset of the bad record is into the decompressed block, so the block is rewritten with the records before it.
-+			ld, _, err := mb.rebuildStateLocked()
-+			require_NoError(t, err)
-+			require_NotNil(t, ld)
-+			require_True(t, slices.Equal(ld.Msgs, test.lost))
-+			got, err := os.ReadFile(mb.mfn)
-+			require_NoError(t, err)
-+			got, alg, err := mb.decode(got)
-+			require_NoError(t, err)
-+			if test.bad > 0 {
-+				require_Equal(t, alg, S2Compression)
-+			}
-+			require_True(t, bytes.Equal(got, buf[:test.bad*rl]))
-+		})
++	// Each flush times out after a partial write, the route stays a slow consumer.
++	c.queueOutbound(make([]byte, 100))
++	for range 2 {
++		c.flushOutbound()
 +	}
++	require_False(t, c.isClosed())
++	require_Equal(t, atomic.LoadInt64(&s.slowConsumers), 1)
++	require_Equal(t, s.scStats.routes.Load(), 1)
 +}
 +
-+// A record corrupted before its block was compressed must only lose the records from it onwards.
-+func TestFileStoreCorruptRecordKeepsPriorRecords(t *testing.T) {
-+	testFileStoreAllPermutations(t, func(t *testing.T, fcfg FileStoreConfig) {
-+		fcfg.BlockSize = 256
-+		cfg := StreamConfig{Name: "zzz", Subjects: []string{"foo"}, Storage: FileStorage}
-+		// The first record leaves no records in the block.
-+		for _, bad := range []uint64{2, 0} {
-+			t.Run(fmt.Sprintf("Record%d", bad), func(t *testing.T) {
-+				fcfg.StoreDir = t.TempDir()
-+				open := func() *fileStore {
-+					fs, err := newFileStoreWithCreated(fcfg, cfg, time.Now(), prf(&fcfg), nil)
-+					require_NoError(t, err)
-+					return fs
-+				}
-+				fs := open()
-+				defer func() { fs.Stop() }()
-+				for i := range 5 {
-+					_, _, err := fs.StoreMsg("foo", nil, fmt.Appendf(nil, "hello-%d", i), 0)
-+					require_NoError(t, err)
-+				}
-+				fs.mu.RLock()
-+				mb := fs.blks[0]
-+				fs.mu.RUnlock()
-+				require_NoError(t, mb.flushPendingMsgs())
-+
-+				// Flip a bit of the record's length on disk, the block isn't compressed yet.
-+				// A record is 22 header bytes, "foo", "hello-N" and an 8 byte checksum.
-+				buf, err := os.ReadFile(mb.mfn)
-+				require_NoError(t, err)
-+				require_Equal(t, len(buf), 5*40)
-+				buf[bad*40+2] ^= 0x10
-+				require_NoError(t, os.WriteFile(mb.mfn, buf, defaultFilePerms))
-+
-+				// Roll to a new block, and compress the old one if configured.
-+				for i := 5; fs.numMsgBlocks() < 2; i++ {
-+					_, _, err = fs.StoreMsg("foo", nil, fmt.Appendf(nil, "hello-%d", i), 0)
-+					require_NoError(t, err)
-+				}
-+				mb.mu.Lock()
-+				require_NoError(t, mb.recompressOnDiskIfNeeded())
-+				require_Equal(t, mb.cmp, fcfg.Compression)
-+				mb.clearCacheAndOffset()
-+				mb.mu.Unlock()
-+				// The first message of the next block stays readable.
-+				fs.mu.RLock()
-+				next := atomic.LoadUint64(&fs.blks[1].first.seq)
-+				fs.mu.RUnlock()
-+
-+				check := func() {
-+					t.Helper()
-+					for seq := uint64(1); seq <= next; seq++ {
-+						sm, err := fs.LoadMsg(seq, nil)
-+						if seq <= bad || seq == next {
-+							require_NoError(t, err)
-+							require_Equal(t, string(sm.msg), fmt.Sprintf("hello-%d", seq-1))
-+						} else {
-+							require_Error(t, err, ErrStoreMsgNotFound)
-+						}
-+					}
-+				}
-+				check()
-+				// Loading again uses the rewritten block.
-+				mb.mu.Lock()
-+				mb.clearCacheAndOffset()
-+				mb.mu.Unlock()
-+				check()
-+
-+				// Also after a restart, with and without the stream state file.
-+				require_NoError(t, fs.Stop())
-+				fs = open()
-+				check()
-+				require_NoError(t, fs.Stop())
-+				require_NoError(t, os.Remove(filepath.Join(fcfg.StoreDir, msgDir, streamStreamStateFile)))
-+				fs = open()
-+				check()
-+			})
-+		}
-+	})
-+}
-+
-+// Messages stored after the last block was truncated at a corrupt record must stay readable.
-+func TestFileStoreCorruptLastBlockThenWrite(t *tes
-```
-
-**File**: `server/jetstream_cluster.go` (modified, +105/-64)
-```diff
-@@ -5194,7 +5194,7 @@ func (js *jetStream) switchStreamWriteMode(mset *stream, sa *streamAssignment, n
- 		js.mu.RUnlock()
- 		// The desired state was dropped, for example by an old meta leader, revert back to replicated.
- 		if !mset.IsClustered() {
--			if err := js.switchStreamToReplicated(mset, n, leaderTerm, true); err != nil {
-+			if err := js.switchStreamToReplicated(mset, n, leaderTerm, true, apply); err != nil {
- 				if errors.Is(err, ErrStoreClosed) {
- 					return mstat(MigrationStatusUnavailable, "shutting down"), nil
- 				}
-@@ -5212,10 +5212,11 @@ func (js *jetStream) switchStreamWriteMode(mset *stream, sa *streamAssignment, n
- 	// A snapshot is required. Automatically sends a snapshot for a R1 scaleup.
- 	// Also when growing from one after a restart, our store can hold writes our log doesn't.
- 	if (growing && (local || !n.SnapshotInCurrentTerm())) || (!local && n.NeedSnapshot()) {
--		if err := js.switchStreamToReplicated(mset, n, leaderTerm, local || (growing && !n.NeedSnapshot())); err != nil {
--			if errors.Is(err, ErrStoreClosed) {
--				return mstat(MigrationStatusUnavailable, "shutting down"), nil
--			}
-+		if err := js.switchStreamToReplicated(mset, n, leaderTerm, local || (growing && !n.NeedSnapshot()), apply); err == errMonitorExit {
-+			return nil, err
-+		} else if errors.Is(err, ErrStoreClosed) || err == errStreamClosed {
-+			return mstat(MigrationStatusUnavailable, "shutting down"), nil
-+		} else if err != nil {
- 			return mstat(MigrationStatusSnapshot, "waiting to install snapshot").withErr(err), nil
- 		}
- 	} else if !growing && replicas == 1 && onlyPeer && !n.MembershipChangeInProgress() {
-@@ -5495,16 +5496,8 @@ func (js *jetStream) switchStreamToLocal(mset *stream, n RaftNode, term uint64,
- 	mset.writeMu.Lock()
- 	defer mset.writeMu.Unlock()
- 	// This is bounded, since we're the only member and nothing new is proposed while writes are held.
--	for {
--		// Stop if we lost leadership, proposals of our term could still be committed later.
--		if drained, derr := n.LogDrained(term); derr != nil {
--			return derr
--		} else if drained {
--			break
--		}
--		if err = apply(); err != nil {
--			return err
--		}
-+	if err = mset.waitForLogDrained(n, term, apply); err != nil {
-+		return err
- 	}
- 	// Sync and snapshot the store so recovery doesn't truncate local writes when replaying the log.
- 	if err = mset.flushForScaleDown(); err != nil {
-@@ -5530,11 +5523,34 @@ func (js *jetStream) switchStreamToLocal(mset *stream, n RaftNode, term uint64,
- 	return nil
- }
- 
-+// waitForLogDrained applies the log until everything proposed in our term was committed and processed.
-+// Writes should be held, so nothing new is proposed meanwhile.
-+func (mset *stream) waitForLogDrained(n RaftNode, term uint64, apply func() error) error {
-+	for {
-+		// Stop if we lost leadership, proposals of our term could still be committed later.
-+		if drained, err := n.LogDrained(term); err != nil {
-+			return err
-+		} else if drained {
-+			return nil
-+		}
-+		if err := apply(); err != nil {
-+			return err
-+		}
-+	}
-+}
-+
- // switchStreamToReplicated snapshots the store and switches writes to go through the log.
- // If our store can hold writes the log doesn't, the snapshot is sent through the log so all peers catch up to them.
--func (js *jetStream) switchStreamToReplicated(mset *stream, n RaftNode, term uint64, send bool) error {
-+func (js *jetStream) switchStreamToReplicated(mset *stream, n RaftNode, term uint64, send bool, apply func() error) error {
- 	mset.writeMu.Lock()
- 	defer mset.writeMu.Unlock()
-+	// A sent snapshot is applied after everything in the log, so it must include all of it.
-+	// This is bounded, since we only send when growing as the only member, and nothing new is proposed while writes are held.
-+	if send && mset.IsClustered() {
-+		if err := mset.waitForLogDrained(n, term, apply); err != nil {
-+			return err
-+		}
-+	}
- 	if err := mset.flushAllPending(); err != nil {
- 		return err
- 	}
-@@ -8613,7 +8629,7 @@ func (js *jetStream) monitorConsumer(o *consumer, ca *consumerAssignment) {
- 					}
- 				}
- 			}
--			if err := js.applyConsumerEntries(o, ce, isLeader); err == nil {
-+			if err := js.applyConsumerEntries(o, ce); err == nil {
- 				var ne, nb uint64
- 				// We can't guarantee writes are flushed while we're shutting down. Just rely on replay during recovery.
- 				if !js.isShuttingDown() {
-@@ -8773,7 +8789,7 @@ func (js *jetStream) switchConsumerWriteMode(o *consumer, ca *consumerAssignment
- 		js.mu.RUnlock()
- 		// The desired state was dropped, for example by an old meta leader, revert back to replicated.
- 		if !o.IsClustered() {
--			if err := js.switchConsumerToReplicated(o, n, leaderTerm, true); err != nil {
-+			if err := js.switchConsumerToReplicated(o, n, leaderTerm, true, apply); err != nil {
- 				if errors.Is(err, ErrStoreClosed) {
- 					return mstat(MigrationStatusUnavailable, "shutting down"), nil
- 				}
-@@ -8796,10 +8812,11 @@ func (js *jetStream) switchConsumerWriteMode(o *consumer, ca *consumerAssignment
- 	// A s
-```
-
-**File**: `server/jetstream_cluster_4_test.go` (modified, +140/-2)
-```diff
-@@ -4736,6 +4736,52 @@ func TestJetStreamClusterConsumerDontSendSnapshotOnLeaderChange(t *testing.T) {
- 	}
- }
- 
-+func TestJetStreamClusterConsumerAppliesSnapshotWhileLeader(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3})
-+	require_NoError(t, err)
-+	for range 10 {
-+		_, err = js.Publish("foo", nil)
-+		require_NoError(t, err)
-+	}
-+	_, err = js.AddConsumer("TEST", &nats.ConsumerConfig{Durable: "CONSUMER", AckPolicy: nats.AckExplicitPolicy, Replicas: 3})
-+	require_NoError(t, err)
-+
-+	// Right after stepping down, the snapshot from the new leader can be applied while we still think we're leader.
-+	sl := c.randomNonConsumerLeader(globalAccountName, "TEST", "CONSUMER")
-+	mset, err := sl.globalAccount().lookupStream("TEST")
-+	require_NoError(t, err)
-+	o := mset.lookupConsumer("CONSUMER")
-+	require_NotNil(t, o)
-+
-+	apply := func(seq uint64) {
-+		t.Helper()
-+		state := &ConsumerState{Delivered: SequencePair{Consumer: seq, Stream: seq}, AckFloor: SequencePair{Consumer: seq, Stream: seq}}
-+		ce := newCommittedEntry(100, []*Entry{newEntry(EntrySnapshot, encodeConsumerState(state))})
-+		require_NoError(t, sl.getJetStream().applyConsumerEntries(o, ce))
-+	}
-+	requireState := func(seq uint64) {
-+		t.Helper()
-+		state, err := o.store.State()
-+		require_NoError(t, err)
-+		require_Equal(t, state.Delivered.Stream, seq)
-+		require_Equal(t, state.AckFloor.Stream, seq)
-+	}
-+
-+	// A newer snapshot is applied.
-+	apply(5)
-+	requireState(5)
-+
-+	// An older snapshot is ignored.
-+	apply(3)
-+	requireState(5)
-+}
-+
- func TestJetStreamClusterDontInstallSnapshotWhenStoppingStream(t *testing.T) {
- 	c := createJetStreamClusterExplicit(t, "R3S", 3)
- 	defer c.shutdown()
-@@ -9541,7 +9587,7 @@ func TestJetStreamClusterApplyEntriesRejectEmptyNormal(t *testing.T) {
- 	if _, err := js.applyStreamEntries(&stream{}, nil, ce, false, nil); err != errBadEntryOp {
- 		t.Fatalf("expected errBadEntryOp from applyStreamEntries, got %v", err)
- 	}
--	if err := js.applyConsumerEntries(&consumer{}, ce, false); err != errBadEntryOp {
-+	if err := js.applyConsumerEntries(&consumer{}, ce); err != errBadEntryOp {
- 		t.Fatalf("expected errBadEntryOp from applyConsumerEntries, got %v", err)
- 	}
- }
-@@ -13062,7 +13108,7 @@ func TestJetStreamClusterSwitchConsumerToReplicatedWithoutTeardown(t *testing.T)
- 
- 	// Switching back keeps leading without a teardown, like the stream.
- 	// Being local, the snapshot is sent through the log.
--	require_NoError(t, sjs.switchConsumerToReplicated(o, n, term, true))
-+	require_NoError(t, sjs.switchConsumerToReplicated(o, n, term, true, waitApply))
- 	require_True(t, o.IsClustered())
- 	o.mu.RLock()
- 	sameQch := o.qch == qch
-@@ -13086,6 +13132,98 @@ func TestJetStreamClusterSwitchConsumerToReplicatedWithoutTeardown(t *testing.T)
- 	})
- }
- 
-+func TestJetStreamClusterSwitchToReplicatedSendsSnapshotAfterDrainingLog(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3})
-+	require_NoError(t, err)
-+	for range 3 {
-+		_, err = js.Publish("foo", nil)
-+		require_NoError(t, err)
-+	}
-+	_, err = js.AddConsumer("TEST", &nats.ConsumerConfig{Durable: "C", AckPolicy: nats.AckExplicitPolicy, Replicas: 3})
-+	require_NoError(t, err)
-+	sub, err := js.PullSubscribe("foo", "C")
-+	require_NoError(t, err)
-+	msgs, err := sub.Fetch(3)
-+	require_NoError(t, err)
-+	require_Len(t, len(msgs), 3)
-+
-+	// Switches while the entry is in the log but not yet committed, and returns the snapshot sent after it.
-+	switchWithUncommitted := func(n RaftNode, entry []byte, switchToReplicated func(apply func() error) error) []byte {
-+		t.Helper()
-+		// Followers can't store the entry while their lock is held, so it isn't committed.
-+		var followers []*raft
-+		for _, s := range c.servers {
-+			if fn := s.lookupRaftNode(n.Group()).(*raft); fn != n {
-+				fn.Lock()
-+				followers = append(followers, fn)
-+			}
-+		}
-+		release := sync.OnceFunc(func() {
-+			for _, fn := range followers {
-+				fn.Unlock()
-+			}
-+		})
-+		defer release()
-+
-+		index, _, _ := n.Progress()
-+		index++
-+		require_NoError(t, n.Propose(n.Term(), entry))
-+		checkFor(t, 2*time.Second, 10*time.Millisecond, func() error {
-+			if pindex, _, _ := n.Progress(); pindex < index {
-+				return fmt.Errorf("index %d, expected %d", pindex, index)
-+			}
-+			return nil
-+		})
-+		// Draining releases the followers, and waits for the entry to be applied.
-+		require_NoError(t, switchToReplicated(func() error {
-+			release()
-+			checkFor(t, 2*time.Second, 10*time.Millisecond, func() error {
-+				if _, _, applied := n.Progress(); applied < index {
-+					return fmt.Errorf("applied %d, expected %d", applied, index)
-+				}
-+				return nil
-+			
-```
-
-**File**: `server/jetstream_leafnode_test.go` (modified, +29/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"os"
-+	"path/filepath"
- 	"regexp"
- 	"runtime"
- 	"strings"
-@@ -1440,6 +1441,34 @@ func TestJetStreamLeafNodeJSClusterMigrateRecoveryWithDelay(t *testing.T) {
- 	lnc.waitOnStreamLeader(globalAccountName, "TEST")
- }
- 
-+func TestJetStreamLeafNodeNotExtendedPeerStateInMetaDir(t *testing.T) {
-+	tmpl := strings.Replace(jsClusterTempl, "store_dir:", `domain: "HUB", store_dir:`, 1)
-+	c := createJetStreamClusterWithTemplate(t, tmpl, "HUB", 3)
-+	defer c.shutdown()
-+
-+	lc := c.createLeafNodes("LEAF", 3, "LEAF")
-+	defer lc.shutdown()
-+	lc.waitOnPeerCount(3)
-+
-+	// The domains differ, so the meta group leaves observer mode and remembers it wasn't extended.
-+	for _, s := range lc.servers {
-+		meta := s.getJetStream().getMetaGroup().(*raft)
-+		checkFor(t, 5*time.Second, 100*time.Millisecond, func() error {
-+			ps, err := readPeerState(s.diskIOSemaphore(), meta.sd)
-+			if err != nil {
-+				return err
-+			}
-+			if ps.domainExt != extNotExtended {
-+				return fmt.Errorf("expected domain to not be extended, got %v", ps.domainExt)
-+			}
-+			return nil
-+		})
-+		// Nothing is written outside the meta group's directory.
-+		_, err := os.Stat(filepath.Join(s.JetStreamConfig().StoreDir, peerStateFile))
-+		require_True(t, os.IsNotExist(err))
-+	}
-+}
-+
- func TestJetStreamLeafNodeJSClusterMigrateClearObserverOnRemoteRemoval(t *testing.T) {
- 	tmpl := strings.Replace(jsClusterAccountsTempl, "store_dir:", "domain: hub, store_dir:", 1)
- 	c := createJetStreamCluster(t, tmpl, "hub", _EMPTY_, 3, 12232, true)
-```
-
-**File**: `server/jetstream_test.go` (modified, +15/-12)
-```diff
-@@ -25204,7 +25204,7 @@ func TestJetStreamScheduledMessageNotDeactivated(t *testing.T) {
- 	}
- }
- 
--func TestJetStreamScheduledMessageDeliveryPreservesTargetSchedule(t *testing.T) {
-+func TestJetStreamScheduledMessageDeliveryReplacesTargetSchedule(t *testing.T) {
- 	for _, storageType := range []StorageType{FileStorage, MemoryStorage} {
- 		t.Run(storageType.String(), func(t *testing.T) {
- 			s := RunBasicJetStreamServer(t)
-@@ -25232,26 +25232,29 @@ func TestJetStreamScheduledMessageDeliveryPreservesTargetSchedule(t *testing.T)
- 			_, err = js.PublishMsg(mA)
- 			require_NoError(t, err)
- 
--			// Independent schedule on foo.B fires later and delivers onto foo.C.
--			// Storing the fired delivery from foo.A onto foo.B must not tear
--			// down foo.B's own schedule.
-+			// Schedule on foo.B would fire later and deliver onto foo.C.
- 			mB := nats.NewMsg("foo.B")
- 			mB.Header.Set("Nats-Schedule", delay(2*time.Second))
- 			mB.Header.Set("Nats-Schedule-Target", "foo.C")
- 			_, err = js.PublishMsg(mB)
- 			require_NoError(t, err)
-+			firesAt := time.Now().Add(2 * time.Second)
- 
--			// Wait for the foo.A schedule to fire onto foo.B.
-+			// Wait for the foo.A schedule to deliver onto foo.B.
- 			checkFor(t, 2*time.Second, 200*time.Millisecond, func() error {
--				_, err = js.GetLastMsg("TEST", "foo.B")
--				return err
-+				rsm, err := js.GetLastMsg("TEST", "foo.B")
-+				if err != nil {
-+					return err
-+				} else if scheduler := rsm.Header.Get(JSScheduler); scheduler != "foo.A" {
-+					return fmt.Errorf("expected delivery from foo.A, got scheduler %q", scheduler)
-+				}
-+				return nil
- 			})
- 
--			// foo.B's schedule must still fire onto foo.C.
--			checkFor(t, 4*time.Second, 200*time.Millisecond, func() error {
--				_, err = js.GetLastMsg("TEST", "foo.C")
--				return err
--			})
-+			// The delivery is now the last message on foo.B, so it replaced foo.B's schedule.
-+			time.Sleep(time.Until(firesAt.Add(time.Second)))
-+			_, err = js.GetLastMsg("TEST", "foo.C")
-+			require_Error(t, err, nats.ErrMsgNotFound)
- 		})
- 	}
- }
-```
-
-**File**: `server/leafnode.go` (modified, +4/-1)
-```diff
-@@ -2208,7 +2208,10 @@ func (s *Server) addLeafNodeConnection(c *client, srvName, clusterName string, c
- 				meta.setObserver(false, extNotExtended)
- 				c.Debugf("Turning JetStream metadata controller Observer Mode off")
- 				// Take note that the domain was not extended to avoid this state from startup.
--				writePeerState(c.srv.diskIOSemaphore(), js.config.StoreDir, meta.currentPeerState())
-+				// Write under the node's lock, so it can't race the node's own writes.
-+				meta.Lock()
-+				meta.writePeerState(meta.currentPeerStateLocked())
-+				meta.Unlock()
- 				// Meta controller can't be leader yet.
- 				// Yet it is possible that due to observer mode every server already stopped campaigning.
- 				// Therefore this server needs to be kicked into campaigning gear explicitly.
-```
-
-**File**: `server/memstore.go` (modified, +3/-11)
-```diff
-@@ -356,7 +356,8 @@ func (ms *memStore) storeRawMsg(subj string, hdr, msg []byte, seq uint64, ts, tt
- 	if ms.scheduling != nil {
- 		if schedule, apiErr := nextMessageSchedule(hdr, ts); apiErr == nil && !schedule.IsZero() {
- 			ms.scheduling.add(seq, subj, schedule.UnixNano())
--		} else if getMessageScheduler(hdr) == _EMPTY_ {
-+		} else {
-+			// Any other message replaces the schedule, also one a schedule produced.
- 			ms.scheduling.removeSubject(subj)
- 		}
- 
-@@ -1568,16 +1569,7 @@ func (ms *memStore) runMsgScheduling() {
- 	}
- 	ms.scheduling.running = true
- 
--	scheduledMsgs := ms.scheduling.getScheduledMessages(
--		func(seq uint64, smv *StoreMsg) *StoreMsg {
--			sm, _ := ms.loadMsgLocked(seq, smv, false)
--			return sm
--		},
--		func(subj string, smv *StoreMsg) *StoreMsg {
--			sm, _ := ms.loadLastLocked(subj, smv)
--			return sm
--		},
--	)
-+	scheduledMsgs := ms.scheduling.getScheduledMessages(ms.loadLastLocked)
- 	if len(scheduledMsgs) > 0 {
- 		ms.mu.Unlock()
- 		for _, msg := range scheduledMsgs {
+ type captureNoticeLogger struct {
+ 	DummyLogger
+ 	notices []string
 ```
 
 ---
 
-### Incident Patch 2: `0ae3b673` (2026-12-02)
-**Commit Message**: [FIXED] Route read loop stalling on JS lock during consumer updates (#8972)
+### Incident Patch 2: `6fd14f6d` (2026-12-03)
+**Commit Message**: Multi-operator mode fixes (#8989)
 
-Since https://github.com/nats-io/nats-server/pull/8570 every `$JSC.ARU`
-message took the JS lock in `remoteUpdateUsage`, inline on the route
-read loop. A slow consumer update holding the JS lock stalled the route,
-including its Raft traffic, and Raft groups lost quorum. The JS lock is
-now only taken for new remote usage entries.
+A few fixes to better support multi-operator systems:
 
-Consumer config updates also no longer hold the JS lock, as
-`updateConfig` doesn't write to the assignment's config anymore.
+- Build resolver trust from all configured operators instead of only the
+first, while preserving strict signing-key requirements per-operator.
 
-Resolves https://github.com/nats-io/nats-server/issues/8965
+- Allow trusted keys from any operator to authorize account deletion.
 
-**File**: `server/consumer.go` (modified, +20/-13)
+- Allow multiple operators to share a system account, rejecting
+conflicting declarations and enabling resolver bootstrap and
+system-account fetching with more than one operator.
+
+**File**: `server/accounts.go` (modified, +24/-23)
 ```diff
-@@ -614,6 +614,20 @@ const (
- 	JsDefaultPinnedTTL = 2 * time.Minute
- )
- 
-+// normalizeConsumerConfig sets the defaults that only depend on the config itself,
-+// so they can also be applied to replicated consumer assignments.
-+func normalizeConsumerConfig(config *ConsumerConfig) {
-+	// Ephemerals always have an inactive threshold.
-+	if config.InactiveThreshold == 0 && !isDurableConsumer(config) {
-+		config.InactiveThreshold = JsDeleteWaitTimeDefault
-+	}
-+	// Always store PauseUntil in UTC, only replaced if needed so normalized configs aren't written to.
-+	if config.PauseUntil != nil && config.PauseUntil.Location() != time.UTC {
-+		utc := config.PauseUntil.UTC()
-+		config.PauseUntil = &utc
-+	}
-+}
-+
- // Helper function to set consumer config defaults from above.
- func setConsumerConfigDefaults(config *ConsumerConfig, streamCfg *StreamConfig, lim *JSLimitOpts, accLim *JetStreamAccountLimits, pedantic bool) *ApiError {
- 	// Setup default of -1, meaning no limit for MaxDeliver.
-@@ -700,6 +714,7 @@ func setConsumerConfigDefaults(config *ConsumerConfig, streamCfg *StreamConfig,
- 		}
- 		config.InactiveThreshold = streamCfg.ConsumerLimits.InactiveThreshold
+@@ -4477,24 +4477,25 @@ func handleDeleteRequest(store *DirJWTStore, s *Server, msg []byte, reply string
  	}
-+	normalizeConsumerConfig(config)
- 	// Set proper default for max ack pending if we are ack explicit and none has been set.
- 	if config.MaxAckPending == 0 && config.AckPolicy != AckNone {
- 		ackPending := JsDefaultMaxAckPending
-@@ -1518,20 +1533,16 @@ func (mset *stream) addConsumerWithAssignmentAndMode(config *ConsumerConfig, ona
- 	return o, nil
  }
  
--// Updates the consumer `dthresh` delete timer duration and set
--// cfg.InactiveThreshold to JsDeleteWaitTimeDefault for ephemerals
--// if not explicitly already specified by the user.
-+// Updates the consumer `dthresh` delete timer duration.
- // Lock should be held.
- func (o *consumer) updateInactiveThreshold(cfg *ConsumerConfig) {
- 	// Ephemerals will always have inactive thresholds.
- 	if !o.isDurable() && cfg.InactiveThreshold <= 0 {
- 		// Add in 1 sec of jitter above and beyond the default of 5s.
- 		o.dthresh = JsDeleteWaitTimeDefault + 100*time.Millisecond + time.Duration(rand.Int64N(900))*time.Millisecond
--		// Only stamp config with default sans jitter.
--		cfg.InactiveThreshold = JsDeleteWaitTimeDefault
- 	} else if cfg.InactiveThreshold > 0 {
--		// Add in up to 1 sec of jitter if pull mode.
--		if o.isPullMode() {
-+		// Add in up to 1 sec of jitter if pull mode or an ephemeral with the default threshold.
-+		if o.isPullMode() || (!o.isDurable() && cfg.InactiveThreshold == JsDeleteWaitTimeDefault) {
- 			o.dthresh = cfg.InactiveThreshold + 100*time.Millisecond + time.Duration(rand.Int64N(900))*time.Millisecond
- 		} else {
- 			o.dthresh = cfg.InactiveThreshold
-@@ -2660,12 +2671,6 @@ func (o *consumer) updateConfig(cfg *ConsumerConfig) error {
+-func getOperatorKeys(s *Server) (string, map[string]struct{}, bool, error) {
+-	var op string
+-	var strict bool
++func getOperatorKeys(s *Server) (map[string]struct{}, error) {
+ 	keys := make(map[string]struct{})
+-	if opts := s.getOpts(); opts != nil && len(opts.TrustedOperators) > 0 {
+-		op = opts.TrustedOperators[0].Subject
+-		strict = opts.TrustedOperators[0].StrictSigningKeyUsage
+-		if !strict {
+-			keys[opts.TrustedOperators[0].Subject] = struct{}{}
+-		}
+-		for _, key := range opts.TrustedOperators[0].SigningKeys {
+-			keys[key] = struct{}{}
++	if opts := s.getOpts(); opts != nil {
++		for _, op := range opts.TrustedOperators {
++			// Encode strict signing key usage in the trusted key set. A strict
++			// operator's identity key is excluded, while all of its signing keys
++			// remain trusted. This supports operators with different strictness.
++			if !op.StrictSigningKeyUsage {
++				keys[op.Subject] = struct{}{}
++			}
++			for _, key := range op.SigningKeys {
++				keys[key] = struct{}{}
++			}
+ 		}
+ 	}
+ 	if len(keys) == 0 {
+-		return _EMPTY_, nil, false, fmt.Errorf("no operator key found")
++		return nil, fmt.Errorf("no operator key found")
+ 	}
+-	return op, keys, strict, nil
++	return keys, nil
+ }
+ 
+ func claimValidate(claim *jwt.AccountClaims) error {
+@@ -4618,7 +4619,7 @@ func removeCb(s *Server, pubKey string) {
+ }
+ 
+ func (dr *DirAccResolver) Start(s *Server) error {
+-	op, opKeys, strict, err := getOperatorKeys(s)
++	opKeys, err := getOperatorKeys(s)
+ 	if err != nil {
  		return err
  	}
+@@ -4672,8 +4673,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
+ 			} else if claim.Subject != pubKey {
+ 				err := errors.New("subject does not match jwt content")
+ 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
+-			} else if claim.Issuer == op && strict {
+-				err := errors.New("operator requires issuer to be a signing key")
++			} else if _, ok := opKeys[claim.Issuer]; !ok {
++				err := errors.New("account JWT issuer is not trusted")
+ 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
+ 			} else if err := dr.save(pubKey, string(msg)); err != nil {
+ 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
+@@ -4690,8 +4691,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
+ 		_, msg = c.msgParts(msg)
+ 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
+ 			respondToUpdate(s, resp, "n/a", "jwt update resulted in error", err)
+-		} else if claim.Issuer == op && strict {
+-			err := errors.New("operator requires issuer to be a signing key")
++		} else if _, ok := opKeys[claim.Issuer]; !ok {
++			err := errors.New("account JWT issuer is not trusted")
+ 			respondToUpdate(s, resp, claim.Subject, "jwt update resulted in error", err)
+ 		} else if err := claimValidate(claim); err != nil {
+ 			respondToUpdate(s, resp, claim.Subject, "jwt validation failed", err)
+@@ -4958,7 +4959,7 @@ func NewCacheDirAccResolver(path string, limit int64, ttl time.Duration, opts ..
+ }
  
--	// Make sure we always store PauseUntil in UTC.
--	if cfg.PauseUntil != nil {
--		utc := (*cfg.PauseUntil).UTC()
--		cfg.PauseUntil = &utc
--	}
--
- 	if o.store != nil {
- 		// Update local state always.
- 		if err := o.store.UpdateConfig(cfg); err != nil {
-@@ -7170,6 +7175,8 @@ func deliveryFormsCycle(cfg *StreamConfig, deliverySubject string) bool {
- func (o *consumer) switchToEphemeral() {
- 	o.mu.Lock()
- 	o.cfg.Durable = _EMPTY_
-+	// Recovered as a durable, so the ephemeral defaults weren't applied yet.
-+	normalizeConsumerConfig(&o.cfg)
- 	store := o.store
- 	interest := o.acc.sl.HasInterest(o.cfg.DeliverSubject)
- 	// Setup dthresh.
-```
-
-**File**: `server/jetstream.go` (modified, +9/-2)
-```diff
-@@ -2176,12 +2176,19 @@ func (jsa *jsAccount) remoteUpdateUsage(sub *subscription, c *client, _ *Account
- 		return
+ func (dr *CacheDirAccResolver) Start(s *Server) error {
+-	op, opKeys, strict, err := getOperatorKeys(s)
++	opKeys, err := getOperatorKeys(s)
+ 	if err != nil {
+ 		return err
  	}
- 
--	// Capture the meta group before the usage lock so we do not invert lock ordering.
--	meta := jsa.js.getMetaGroup()
- 	jsa.usageMu.Lock()
- 	defer jsa.usageMu.Unlock()
- 
-+	var meta RaftNode
- 	rUsage, ok := jsa.rusage[rnode]
-+	if !ok {
-+		// Capture the meta group without the usage lock so we do not invert lock ordering.
-+		// Only new entries need it, steady-state updates must not wait on the JetStream lock.
-+		jsa.usageMu.Unlock()
-+		meta = jsa.js.getMetaGroup()
-+		jsa.usageMu.Lock()
-+		rUsage, ok = jsa.rusage[rnode]
-+	}
- 	if !ok {
- 		// Once a server has been removed from the meta group, a usage update that
- 		// was already in flight must not recreate its remote usage entry. Only do
+@@ -4995,8 +4996,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
+ 			} else if claim.Subject != pubKey {
+ 				err := errors.New("subject does not match jwt content")
+ 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
+-			} else if claim.Issuer == op && strict {
+-				err := errors.New("operator requires issuer to be a signing key")
++			} else if _, ok := opKeys[claim.Issuer]; !ok {
++				err := errors.New("account JWT issuer is not trusted")
+ 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
+ 			} else if _, ok := s.accounts.Load(pubKey); !ok {
+ 				respondToUpdate(s, resp, pubKey, "jwt update cache skipped", nil)
+@@ -5017,8 +5018,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
+ 		_, msg = c.msgParts(msg)
+ 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
+ 			respondToUpdate(s, resp, "n/a", "jwt update cache resulted in error", err)
+-		} else if claim.Issuer == op && strict {
+-			err := errors.New("operator requires issuer to be a signing key")
++		} else if _, ok := opKeys[claim.Issuer]; !ok {
++			err := errors.New("account JWT issuer is not trusted")
+ 			respondToUpdate(s, resp, claim.Subject, "jwt update cache resulted in error", err)
+ 		} else if _, ok := s.accounts.Load(claim.Subject); !ok {
+ 			respondToUpdate(s, resp, claim.Subject, "jwt update cache skipped", nil)
 ```
 
-**File**: `server/jetstream_cluster.go` (modified, +6/-3)
+**File**: `server/jwt.go` (modified, +15/-15)
 ```diff
-@@ -7624,6 +7624,11 @@ func (js *jetStream) processConsumerAssignment(ca *consumerAssignment) {
+@@ -100,23 +100,23 @@ func validateTrustedOperators(o *Options) error {
+ 	if len(o.TrustedOperators) > 0 && len(o.TrustedKeys) > 0 {
+ 		return fmt.Errorf("conflicting options for 'TrustedKeys' and 'TrustedOperators'")
+ 	}
+-	if o.SystemAccount != _EMPTY_ {
+-		foundSys := false
+-		foundNonEmpty := false
+-		for _, op := range o.TrustedOperators {
+-			if op.SystemAccount != _EMPTY_ {
+-				foundNonEmpty = true
+-			}
+-			if op.SystemAccount == o.SystemAccount {
+-				foundSys = true
+-				break
+-			}
++	operatorSystemAccount := _EMPTY_
++	for _, op := range o.TrustedOperators {
++		if op.SystemAccount == _EMPTY_ {
++			continue
  		}
- 	}
- 
-+	// Normalize before storing, older proposers may not have applied all defaults.
-+	if ca.Config != nil && ca.unsupported == nil {
-+		normalizeConsumerConfig(ca.Config)
+-		if foundNonEmpty && !foundSys {
+-			return fmt.Errorf("system_account in config and operator JWT must be identical")
++		if operatorSystemAccount != _EMPTY_ && op.SystemAccount != operatorSystemAccount {
++			return fmt.Errorf("system_account in operator JWTs must be identical")
+ 		}
+-	} else if o.TrustedOperators[0].SystemAccount == _EMPTY_ {
+-		// In case the system account is neither defined in config nor in the first operator.
++		operatorSystemAccount = op.SystemAccount
 +	}
-+
- 	// Capture the optional state. We will pass it along if we are a member to apply.
- 	// This is only applicable when restoring a stream with consumers.
- 	state := ca.State
-@@ -7893,10 +7898,8 @@ func (js *jetStream) processClusterCreateConsumer(oca, ca *consumerAssignment, s
- 		if isConfigUpdate = !reflect.DeepEqual(&cfg, ca.Config); isConfigUpdate {
- 			// Call into update, ignore consumer exists error here since this means an old deliver subject is bound
- 			// which can happen on restart etc.
--			// JS lock needed as this can mutate the consumer assignments and race with updateInactivityThreshold.
--			js.mu.Lock()
-+			// No JS lock needed, the update doesn't write to the config.
- 			err := o.updateConfig(ca.Config)
--			js.mu.Unlock()
- 			if err != nil && err != NewJSConsumerNameExistError() {
- 				// This is essentially an update that has failed. Respond back to metaleader if we are not recovering.
- 				js.mu.RLock()
++	if o.SystemAccount != _EMPTY_ && operatorSystemAccount != _EMPTY_ && o.SystemAccount != operatorSystemAccount {
++		return fmt.Errorf("system_account in config and operator JWT must be identical")
++	} else if o.SystemAccount == _EMPTY_ {
++		o.SystemAccount = operatorSystemAccount
++	}
++	if o.SystemAccount == _EMPTY_ {
++		// In case the system account is not defined in config or shared by all operators.
+ 		// If it would be needed due to the nats account resolver, raise an error.
+ 		switch o.AccountResolver.(type) {
+ 		case *DirAccResolver, *CacheDirAccResolver:
 ```
 
-**File**: `server/jetstream_cluster_4_test.go` (modified, +149/-0)
+**File**: `server/jwt_test.go` (modified, +88/-0)
 ```diff
-@@ -13121,3 +13121,152 @@ func TestJetStreamClusterR1StreamWriteErrFailsHealthz(t *testing.T) {
- 	require_Equal(t, hs.StatusCode, 503)
- 	require_Contains(t, hs.Error, "'$G > TEST'", "stream write error", "mock write error")
+@@ -6407,6 +6407,94 @@ func TestJWTStrictSigningKeys(t *testing.T) {
+ 	})
  }
-+
-+func TestJetStreamClusterRemoteUsageNoMetaLockWait(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3, Storage: nats.MemoryStorage})
+ 
++func TestJWTMultipleOperatorResolverTrust(t *testing.T) {
++	sysKP, err := nkeys.CreateAccount()
 +	require_NoError(t, err)
-+	sl := c.streamLeader(globalAccountName, "TEST")
-+
-+	// Wait for the remote usage entries to exist, so updates are steady-state.
-+	_, err = js.Publish("foo", nil)
++	sysPub, err := sysKP.PublicKey()
 +	require_NoError(t, err)
-+	jsa := sl.getJetStream().lookupAccount(sl.globalAccount())
-+	require_NotNil(t, jsa)
-+	checkFor(t, 5*time.Second, 100*time.Millisecond, func() error {
-+		jsa.usageMu.RLock()
-+		defer jsa.usageMu.RUnlock()
-+		if n := len(jsa.rusage); n != len(c.servers)-1 {
-+			return fmt.Errorf("expected %d remote usage entries, got %d", len(c.servers)-1, n)
++	sysCreds := newUserEx(t, sysKP, false, sysPub)
++
++	op1, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	op1Pub, err := op1.PublicKey()
++	require_NoError(t, err)
++	op1Claim := jwt.NewOperatorClaims(op1Pub)
++	op1JWT, err := op1Claim.Encode(op1)
++	require_NoError(t, err)
++
++	op2, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	op2Pub, err := op2.PublicKey()
++	require_NoError(t, err)
++	op2SigningKey, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	op2SigningKeyPub, err := op2SigningKey.PublicKey()
++	require_NoError(t, err)
++	op2Claim := jwt.NewOperatorClaims(op2Pub)
++	op2Claim.SystemAccount = sysPub
++	op2Claim.StrictSigningKeyUsage = true
++	op2Claim.SigningKeys.Add(op2SigningKeyPub)
++	op2JWT, err := op2Claim.Encode(op2)
++	require_NoError(t, err)
++	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{op1Claim, op2Claim}, sysPub), op2SigningKeyPub)
++
++	// A strict operator without signing keys cannot issue an account JWT. Verify
++	// that issuer selection falls through to a usable operator instead.
++	strictWithoutSigningKeys := jwt.NewOperatorClaims(op2Pub)
++	strictWithoutSigningKeys.StrictSigningKeyUsage = true
++	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{strictWithoutSigningKeys, op1Claim}, sysPub), op1Pub)
++
++	// The second operator names the system account. Verify that it is inferred and
++	// can bootstrap an empty full resolver without an explicit system_account.
++	dir := t.TempDir()
++	conf := createConfFile(t, fmt.Appendf(nil, `
++		listen: 127.0.0.1:-1
++		operator: [%s, %s]
++		resolver: {
++			type: full
++			dir: '%s'
++			allow_delete: true
 +		}
-+		return nil
-+	})
++	`, op1JWT, op2JWT, dir))
++	s, opts := RunServerWithConfig(conf)
++	defer s.Shutdown()
++	require_Equal(t, opts.SystemAccount, sysPub)
++	require_Equal(t, s.SystemAccount().Issuer, op2SigningKeyPub)
 +
-+	// Hold the JetStream lock on the stream leader, usage updates read on the routes must not wait on it.
-+	const ackWait = 2 * time.Second
-+	sjs := sl.getJetStream()
-+	sjs.mu.Lock()
-+	released := make(chan struct{})
-+	go func() {
-+		defer close(released)
-+		time.Sleep(usageTick + ackWait + time.Second)
-+		sjs.mu.Unlock()
-+	}()
-+	defer func() { <-released }()
-+
-+	// After a usage update came in over the routes, Raft traffic on them must still be read.
-+	time.Sleep(usageTick + 500*time.Millisecond)
-+	_, err = js.Publish("foo", nil, nats.AckWait(ackWait))
++	// A signing key belonging to the strict second operator is trusted for pushes.
++	accountKP, err := nkeys.CreateAccount()
 +	require_NoError(t, err)
++	accountPub, err := accountKP.PublicKey()
++	require_NoError(t, err)
++	accountClaim := jwt.NewAccountClaims(accountPub)
++	accountJWT, err := accountClaim.Encode(op2SigningKey)
++	require_NoError(t, err)
++	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, accountJWT, 1), 1)
++
++	// An unrelated operator must not be able to replace the stored account JWT.
++	untrustedOperator, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	untrustedClaim := jwt.NewAccountClaims(accountPub)
++	untrustedClaim.IssuedAt = time.Now().Add(time.Second).Unix()
++	untrustedJWT, err := untrustedClaim.Encode(untrustedOperator)
++	require_NoError(t, err)
++	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, untrustedJWT, 1), 0)
++	storedJWT, err := s.AccountResolver().(*DirAccResolver).LoadAcc(accountPub)
++	require_NoError(t, err)
++	require_Equal(t, storedJWT, accountJWT)
++
++	// The second operator's signing key is also trusted for account deletion.
++	nc := natsConnect(t, s.ClientURL(), nats.UserCredentials(sysCreds))
++	defer nc.Close()
++	deleteClaim := jwt.NewGenericClaims(op2SigningKeyPub)
++	deleteClaim.Data["accounts"] = []string{accountPub}
++	deleteJWT, err := deleteClaim.Encode(op2SigningKey)
++	require_NoError(t, err)
++	resp, err := nc.Request(accDeleteReqSubj, []byte(deleteJWT), time.Second)
++	require_NoError(t, err)
++	require_Contains(t, string(resp.Data), "deleted 1 accounts")
 +}
 +
-+func TestJetStreamClusterConsumerUpdateNoJSLock(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo.>"}, Replicas: 3})
-+	require_NoError(t, err)
-+
-+	// Paused, since applying a pause used to write to the config.
-+	pause := time.Now().Add(time.Hour)
-+	cfg := ConsumerConfig{Name: "CONSUMER", AckPolicy: AckExplicit, FilterSubject: "foo.a", PauseUntil: &pause}
-+	jsTestPause_CreateOrUpdateConsumer(t, nc, ActionCreate, "TEST", cfg)
-+
-+	// Updates don't hold the JS lock, so -race reports if they write to the configs read here.
-+	done := make(chan struct{})
-+	var wg sync.WaitGroup
-+	for _, s := range c.servers {
-+		sjs := s.getJetStream()
-+		wg.Go(func() {
-+			for {
-+				select {
-+				case <-done:
-+					return
-+				default:
+ func TestJWTAccountProtectedImport(t *testing.T) {
+ 	srvFmt := `
+ 		port: -1
+```
+
+**File**: `server/opts.go` (modified, +13/-3)
+```diff
+@@ -1562,9 +1562,19 @@ func (o *Options) processConfigFileLine(k string, v any, errors *[]error, warnin
+ 					o.AccountResolver, _ = NewURLAccResolver(accUrl.String() + "/accounts")
+ 				}
+ 			}
+-			// In case "system_account" is defined as well, it takes precedence
+-			if o.SystemAccount == _EMPTY_ {
+-				o.SystemAccount = o.TrustedOperators[0].SystemAccount
++		}
++		// In case "system_account" is defined as well, it takes precedence.
++		// Multiple operators may share a system account, but they must agree on it.
++		if o.SystemAccount == _EMPTY_ {
++			for _, op := range o.TrustedOperators {
++				if op.SystemAccount == _EMPTY_ {
++					continue
 +				}
-+				sjs.mu.RLock()
-+				if ca := sjs.consumerAssignment(globalAccountName, "TEST", "CONSUMER"); ca != nil {
-+					_, _ = json.Marshal(ca.Config)
++				if o.SystemAccount != _EMPTY_ && op.SystemAccount != o.SystemAccount {
++					o.SystemAccount = _EMPTY_
++					break
 +				}
-+				sjs.mu.RUnlock()
++				o.SystemAccount = op.SystemAccount
+ 			}
+ 		}
+ 	case "resolver", "account_resolver", "accounts_resolver":
+```
+
+**File**: `server/server.go` (modified, +34/-3)
+```diff
+@@ -390,6 +390,37 @@ type Server struct {
+ 	proxiedConns    map[string]map[uint64]*client
+ }
+ 
++func getSystemAccountIssuer(operators []*jwt.OperatorClaims, systemAccount string) string {
++	// Return an issuer that the operator may use for account JWTs. Strict
++	// operators must use a signing key; all others may use their identity key.
++	accountIssuer := func(op *jwt.OperatorClaims) string {
++		if op.StrictSigningKeyUsage {
++			if len(op.SigningKeys) > 0 {
++				return op.SigningKeys[0]
 +			}
-+		})
++			return _EMPTY_
++		}
++		return op.Subject
 +	}
-+	// The response is only sent once the update is applied.
-+	cfg.FilterSubject = "foo.b"
-+	jsTestPause_CreateOrUpdateConsumer(t, nc, ActionUpdate, "TEST", cfg)
-+	close(done)
-+	wg.Wait()
++	// Prefer an operator that explicitly declares the selected system account.
++	for _, op := range operators {
++		if op.SystemAccount == systemAccount {
++			if issuer := accountIssuer(op); issuer != _EMPTY_ {
++				return issuer
++			}
++		}
++	}
++	// An explicitly configured system account may not be declared by any
++	// operator, so fall back to the first usable issuer in the flat trust set.
++	for _, op := range operators {
++		if issuer := accountIssuer(op); issuer != _EMPTY_ {
++			return issuer
++		}
++	}
++	// Validation will report the absence of any trusted operator key.
++	return _EMPTY_
 +}
 +
-+func TestJetStreamClusterConsumerAssignmentNormalizedOnApply(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3})
-+	require_NoError(t, err)
-+	pause := time.Now().Add(time.Hour).UTC()
-+	jsTestPause_CreateOrUpdateConsumer(t, nc, ActionCreate, "TEST", ConsumerConfig{Name: "CONSUMER", PauseUntil: &pause})
-+
-+	// Re-propose the assignment like an older meta leader would, without the ephemeral
-+	// inactive threshold and with a non-UTC pause.
-+	mjs := c.leader().getJetStream()
-+	mjs.mu.Lock()
-+	var nca *consumerAssignment
-+	if ca := mjs.consumerAssignment(globalAccountName, "TEST", "CONSUMER"); ca != nil {
-+		nca = ca.copyGroup()
-+	}
-+	cc := mjs.cluster
-+	meta, term := cc.meta, cc.term
-+	mjs.mu.Unlock()
-+	require_NotNil(t, nca)
-+
-+	ncfg := *nca.Config
-+	npause := pause.In(time.FixedZone("UTC+1", 3600))
-+	ncfg.Description, ncfg.InactiveThreshold, ncfg.PauseUntil = "old", 0, &npause
-+	nca.Config = &ncfg
-+	require_NoError(t, meta.Propose(term, encodeAddConsumerAssignment(nca)))
-+
-+	checkFor(t, 2*time.Second, 50*time.Millisecond, func() error {
-+		for _, s := range c.servers {
-+			sjs := s.getJetStream()
-+			sjs.mu.RLock()
-+			var ccfg ConsumerConfig
-+			if ca := sjs.consumerAssignment(globalAccountName, "TEST", "CONSUMER"); ca != nil {
-+				ccfg = *ca.Config
-+			}
-+			sjs.mu.RUnlock()
-+			if ccfg.Description != "old" {
-+				return fmt.Errorf("re-proposed assignment not applied on %s", s)
-+			}
-+			if ccfg.InactiveThreshold != JsDeleteWaitTimeDefault {
-+				return fmt.Errorf("expected inactive threshold %v on %s, got %v", JsDeleteWaitTimeDefault, s, ccfg.InactiveThreshold)
-+			}
-+			if ccfg.PauseUntil == nil || ccfg.PauseUntil.Location() != time.UTC {
-+				return fmt.Errorf("expected pause in UTC on %s, got %v", s, ccfg.P
-```
-
-**File**: `server/jetstream_consumer_test.go` (modified, +5/-5)
-```diff
-@@ -544,15 +544,15 @@ func TestJetStreamConsumerActions(t *testing.T) {
- 	}, ActionCreate, false)
- 	require_NoError(t, err)
- 
--	// Trying to create it again right away. Should error as it already exists (and hasn't been cleaned up yet)
-+	// Create it again right away. Should be ok as the config is exactly the same.
- 	_, err = mset.addConsumerWithAction(&ConsumerConfig{
- 		Name:           "EPH",
- 		FilterSubjects: []string{"one"},
- 		AckPolicy:      AckExplicit,
- 		DeliverPolicy:  DeliverAll,
- 		AckWait:        time.Second * 30,
- 	}, ActionCreate, false)
--	require_Error(t, err)
-+	require_NoError(t, err)
- }
- 
- func TestJetStreamConsumerActionsOnWorkQueuePolicyStream(t *testing.T) {
-@@ -731,7 +731,7 @@ func TestJetStreamConsumerActionsViaAPI(t *testing.T) {
- 	err = json.Unmarshal(resp.Data, &ccResp)
- 	require_NoError(t, err)
- 
--	// re-create existing consumer - which should be an error.
-+	// re-create existing consumer with the same config - which should be fine.
- 	ccResp.Error = nil
- 	request, err = json.Marshal(&CreateConsumerRequest{
- 		Action: ActionCreate,
-@@ -746,8 +746,8 @@ func TestJetStreamConsumerActionsViaAPI(t *testing.T) {
- 	require_NoError(t, err)
- 	err = json.Unmarshal(resp.Data, &ccResp)
- 	require_NoError(t, err)
--	if ccResp.Error == nil {
--		t.Fatalf("expected err, got nil")
-+	if ccResp.Error != nil {
-+		t.Fatalf("expected nil, got %v", ccResp.Error)
- 	}
- }
- 
-```
-
-**File**: `server/jetstream_test.go` (modified, +1/-1)
-```diff
-@@ -24281,7 +24281,7 @@ func TestJetStreamInvalidConfigValues(t *testing.T) {
- 			name:         "inactive_threshold",
- 			setValue:     func(value int) { ccfg.InactiveThreshold = time.Duration(value) },
- 			getValue:     func() int { return int(ccfg.InactiveThreshold) },
--			defaultValue: 0,
-+			defaultValue: int(JsDeleteWaitTimeDefault),
- 		},
- 		{
- 			name:         "priority_timeout",
+ // For tracking JS nodes.
+ type nodeInfo struct {
+ 	name            string
+@@ -940,7 +971,7 @@ func NewServer(opts *Options) (*Server, error) {
+ 	// For other resolver:
+ 	// In operator mode, when the account resolver depends on an external system and
+ 	// the system account can't be fetched, inject a temporary one.
+-	if ar := s.accResolver; len(opts.TrustedOperators) == 1 && ar != nil &&
++	if ar := s.accResolver; len(opts.TrustedOperators) > 0 && ar != nil &&
+ 		opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
+ 		if _, ok := ar.(*MemAccResolver); !ok {
+ 			s.mu.Unlock()
+@@ -952,7 +983,7 @@ func NewServer(opts *Options) (*Server, error) {
+ 			s.mu.Lock()
+ 			if a == nil {
+ 				sac := NewAccount(opts.SystemAccount)
+-				sac.Issuer = opts.TrustedOperators[0].Issuer
++				sac.Issuer = getSystemAccountIssuer(opts.TrustedOperators, opts.SystemAccount)
+ 				sac.signingKeys = map[string]jwt.Scope{}
+ 				sac.signingKeys[opts.SystemAccount] = nil
+ 				s.registerAccountNoLock(sac)
+@@ -2437,7 +2468,7 @@ func (s *Server) Start() {
+ 		}
+ 		// In operator mode, when the account resolver depends on an external system and
+ 		// the system account is the bootstrapping account, start fetching it.
+-		if len(opts.TrustedOperators) == 1 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
++		if len(opts.TrustedOperators) > 0 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
+ 			opts := s.getOpts()
+ 			_, isMemResolver := ar.(*MemAccResolver)
+ 			if v, ok := s.accounts.Load(opts.SystemAccount); !isMemResolver && ok && v.(*Account).claimJWT == _EMPTY_ {
 ```
 
 ---
 
-### Incident Patch 3: `2f74b65a` (2026-12-01)
-**Commit Message**: [FIXED] Remote usage updates stalling route read loop on JS lock
+### Incident Patch 3: `53853744` (2026-12-03)
+**Commit Message**: Multi-operator mode fixes
 
-Signed-off-by: Maurice van Veen <[REDACTED_EMAIL]>
+A few fixes to better support multi-operator systems:
 
-**File**: `server/jetstream.go` (modified, +9/-2)
+- Build resolver trust from all configured operators instead of only the
+first, while preserving strict signing-key requirements per-operator.
+
+- Allow trusted keys from any operator to authorize account deletion.
+
+- Allow multiple operators to share a system account, rejecting conflicting
+declarations and enabling resolver bootstrap and system-account fetching
+with more than one operator.
+
+Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
+
+**File**: `server/accounts.go` (modified, +24/-23)
 ```diff
-@@ -2176,12 +2176,19 @@ func (jsa *jsAccount) remoteUpdateUsage(sub *subscription, c *client, _ *Account
- 		return
+@@ -4477,24 +4477,25 @@ func handleDeleteRequest(store *DirJWTStore, s *Server, msg []byte, reply string
  	}
+ }
  
--	// Capture the meta group before the usage lock so we do not invert lock ordering.
--	meta := jsa.js.getMetaGroup()
- 	jsa.usageMu.Lock()
- 	defer jsa.usageMu.Unlock()
+-func getOperatorKeys(s *Server) (string, map[string]struct{}, bool, error) {
+-	var op string
+-	var strict bool
++func getOperatorKeys(s *Server) (map[string]struct{}, error) {
+ 	keys := make(map[string]struct{})
+-	if opts := s.getOpts(); opts != nil && len(opts.TrustedOperators) > 0 {
+-		op = opts.TrustedOperators[0].Subject
+-		strict = opts.TrustedOperators[0].StrictSigningKeyUsage
+-		if !strict {
+-			keys[opts.TrustedOperators[0].Subject] = struct{}{}
+-		}
+-		for _, key := range opts.TrustedOperators[0].SigningKeys {
+-			keys[key] = struct{}{}
++	if opts := s.getOpts(); opts != nil {
++		for _, op := range opts.TrustedOperators {
++			// Encode strict signing key usage in the trusted key set. A strict
++			// operator's identity key is excluded, while all of its signing keys
++			// remain trusted. This supports operators with different strictness.
++			if !op.StrictSigningKeyUsage {
++				keys[op.Subject] = struct{}{}
++			}
++			for _, key := range op.SigningKeys {
++				keys[key] = struct{}{}
++			}
+ 		}
+ 	}
+ 	if len(keys) == 0 {
+-		return _EMPTY_, nil, false, fmt.Errorf("no operator key found")
++		return nil, fmt.Errorf("no operator key found")
+ 	}
+-	return op, keys, strict, nil
++	return keys, nil
+ }
  
-+	var meta RaftNode
- 	rUsage, ok := jsa.rusage[rnode]
-+	if !ok {
-+		// Capture the meta group without the usage lock so we do not invert lock ordering.
-+		// Only new entries need it, steady-state updates must not wait on the JetStream lock.
-+		jsa.usageMu.Unlock()
-+		meta = jsa.js.getMetaGroup()
-+		jsa.usageMu.Lock()
-+		rUsage, ok = jsa.rusage[rnode]
-+	}
- 	if !ok {
- 		// Once a server has been removed from the meta group, a usage update that
- 		// was already in flight must not recreate its remote usage entry. Only do
+ func claimValidate(claim *jwt.AccountClaims) error {
+@@ -4618,7 +4619,7 @@ func removeCb(s *Server, pubKey string) {
+ }
+ 
+ func (dr *DirAccResolver) Start(s *Server) error {
+-	op, opKeys, strict, err := getOperatorKeys(s)
++	opKeys, err := getOperatorKeys(s)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -4672,8 +4673,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
+ 			} else if claim.Subject != pubKey {
+ 				err := errors.New("subject does not match jwt content")
+ 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
+-			} else if claim.Issuer == op && strict {
+-				err := errors.New("operator requires issuer to be a signing key")
++			} else if _, ok := opKeys[claim.Issuer]; !ok {
++				err := errors.New("account JWT issuer is not trusted")
+ 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
+ 			} else if err := dr.save(pubKey, string(msg)); err != nil {
+ 				respondToUpdate(s, resp, pubKey, "jwt update resulted in error", err)
+@@ -4690,8 +4691,8 @@ func (dr *DirAccResolver) Start(s *Server) error {
+ 		_, msg = c.msgParts(msg)
+ 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
+ 			respondToUpdate(s, resp, "n/a", "jwt update resulted in error", err)
+-		} else if claim.Issuer == op && strict {
+-			err := errors.New("operator requires issuer to be a signing key")
++		} else if _, ok := opKeys[claim.Issuer]; !ok {
++			err := errors.New("account JWT issuer is not trusted")
+ 			respondToUpdate(s, resp, claim.Subject, "jwt update resulted in error", err)
+ 		} else if err := claimValidate(claim); err != nil {
+ 			respondToUpdate(s, resp, claim.Subject, "jwt validation failed", err)
+@@ -4958,7 +4959,7 @@ func NewCacheDirAccResolver(path string, limit int64, ttl time.Duration, opts ..
+ }
+ 
+ func (dr *CacheDirAccResolver) Start(s *Server) error {
+-	op, opKeys, strict, err := getOperatorKeys(s)
++	opKeys, err := getOperatorKeys(s)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -4995,8 +4996,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
+ 			} else if claim.Subject != pubKey {
+ 				err := errors.New("subject does not match jwt content")
+ 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
+-			} else if claim.Issuer == op && strict {
+-				err := errors.New("operator requires issuer to be a signing key")
++			} else if _, ok := opKeys[claim.Issuer]; !ok {
++				err := errors.New("account JWT issuer is not trusted")
+ 				respondToUpdate(s, resp, pubKey, "jwt update cache resulted in error", err)
+ 			} else if _, ok := s.accounts.Load(pubKey); !ok {
+ 				respondToUpdate(s, resp, pubKey, "jwt update cache skipped", nil)
+@@ -5017,8 +5018,8 @@ func (dr *CacheDirAccResolver) Start(s *Server) error {
+ 		_, msg = c.msgParts(msg)
+ 		if claim, err := jwt.DecodeAccountClaims(string(msg)); err != nil {
+ 			respondToUpdate(s, resp, "n/a", "jwt update cache resulted in error", err)
+-		} else if claim.Issuer == op && strict {
+-			err := errors.New("operator requires issuer to be a signing key")
++		} else if _, ok := opKeys[claim.Issuer]; !ok {
++			err := errors.New("account JWT issuer is not trusted")
+ 			respondToUpdate(s, resp, claim.Subject, "jwt update cache resulted in error", err)
+ 		} else if _, ok := s.accounts.Load(claim.Subject); !ok {
+ 			respondToUpdate(s, resp, claim.Subject, "jwt update cache skipped", nil)
 ```
 
-**File**: `server/jetstream_cluster_4_test.go` (modified, +43/-0)
+**File**: `server/jwt.go` (modified, +15/-15)
 ```diff
-@@ -13121,3 +13121,46 @@ func TestJetStreamClusterR1StreamWriteErrFailsHealthz(t *testing.T) {
- 	require_Equal(t, hs.StatusCode, 503)
- 	require_Contains(t, hs.Error, "'$G > TEST'", "stream write error", "mock write error")
+@@ -100,23 +100,23 @@ func validateTrustedOperators(o *Options) error {
+ 	if len(o.TrustedOperators) > 0 && len(o.TrustedKeys) > 0 {
+ 		return fmt.Errorf("conflicting options for 'TrustedKeys' and 'TrustedOperators'")
+ 	}
+-	if o.SystemAccount != _EMPTY_ {
+-		foundSys := false
+-		foundNonEmpty := false
+-		for _, op := range o.TrustedOperators {
+-			if op.SystemAccount != _EMPTY_ {
+-				foundNonEmpty = true
+-			}
+-			if op.SystemAccount == o.SystemAccount {
+-				foundSys = true
+-				break
+-			}
++	operatorSystemAccount := _EMPTY_
++	for _, op := range o.TrustedOperators {
++		if op.SystemAccount == _EMPTY_ {
++			continue
+ 		}
+-		if foundNonEmpty && !foundSys {
+-			return fmt.Errorf("system_account in config and operator JWT must be identical")
++		if operatorSystemAccount != _EMPTY_ && op.SystemAccount != operatorSystemAccount {
++			return fmt.Errorf("system_account in operator JWTs must be identical")
+ 		}
+-	} else if o.TrustedOperators[0].SystemAccount == _EMPTY_ {
+-		// In case the system account is neither defined in config nor in the first operator.
++		operatorSystemAccount = op.SystemAccount
++	}
++	if o.SystemAccount != _EMPTY_ && operatorSystemAccount != _EMPTY_ && o.SystemAccount != operatorSystemAccount {
++		return fmt.Errorf("system_account in config and operator JWT must be identical")
++	} else if o.SystemAccount == _EMPTY_ {
++		o.SystemAccount = operatorSystemAccount
++	}
++	if o.SystemAccount == _EMPTY_ {
++		// In case the system account is not defined in config or shared by all operators.
+ 		// If it would be needed due to the nats account resolver, raise an error.
+ 		switch o.AccountResolver.(type) {
+ 		case *DirAccResolver, *CacheDirAccResolver:
+```
+
+**File**: `server/jwt_test.go` (modified, +88/-0)
+```diff
+@@ -6407,6 +6407,94 @@ func TestJWTStrictSigningKeys(t *testing.T) {
+ 	})
  }
-+
-+func TestJetStreamClusterRemoteUsageNoMetaLockWait(t *testing.T) {
-+	c := createJetStreamClusterExplicit(t, "R3S", 3)
-+	defer c.shutdown()
-+
-+	nc, js := jsClientConnect(t, c.randomServer())
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{Name: "TEST", Subjects: []string{"foo"}, Replicas: 3, Storage: nats.MemoryStorage})
+ 
++func TestJWTMultipleOperatorResolverTrust(t *testing.T) {
++	sysKP, err := nkeys.CreateAccount()
 +	require_NoError(t, err)
-+	sl := c.streamLeader(globalAccountName, "TEST")
-+
-+	// Wait for the remote usage entries to exist, so updates are steady-state.
-+	_, err = js.Publish("foo", nil)
++	sysPub, err := sysKP.PublicKey()
 +	require_NoError(t, err)
-+	jsa := sl.getJetStream().lookupAccount(sl.globalAccount())
-+	require_NotNil(t, jsa)
-+	checkFor(t, 5*time.Second, 100*time.Millisecond, func() error {
-+		jsa.usageMu.RLock()
-+		defer jsa.usageMu.RUnlock()
-+		if n := len(jsa.rusage); n != len(c.servers)-1 {
-+			return fmt.Errorf("expected %d remote usage entries, got %d", len(c.servers)-1, n)
++	sysCreds := newUserEx(t, sysKP, false, sysPub)
++
++	op1, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	op1Pub, err := op1.PublicKey()
++	require_NoError(t, err)
++	op1Claim := jwt.NewOperatorClaims(op1Pub)
++	op1JWT, err := op1Claim.Encode(op1)
++	require_NoError(t, err)
++
++	op2, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	op2Pub, err := op2.PublicKey()
++	require_NoError(t, err)
++	op2SigningKey, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	op2SigningKeyPub, err := op2SigningKey.PublicKey()
++	require_NoError(t, err)
++	op2Claim := jwt.NewOperatorClaims(op2Pub)
++	op2Claim.SystemAccount = sysPub
++	op2Claim.StrictSigningKeyUsage = true
++	op2Claim.SigningKeys.Add(op2SigningKeyPub)
++	op2JWT, err := op2Claim.Encode(op2)
++	require_NoError(t, err)
++	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{op1Claim, op2Claim}, sysPub), op2SigningKeyPub)
++
++	// A strict operator without signing keys cannot issue an account JWT. Verify
++	// that issuer selection falls through to a usable operator instead.
++	strictWithoutSigningKeys := jwt.NewOperatorClaims(op2Pub)
++	strictWithoutSigningKeys.StrictSigningKeyUsage = true
++	require_Equal(t, getSystemAccountIssuer([]*jwt.OperatorClaims{strictWithoutSigningKeys, op1Claim}, sysPub), op1Pub)
++
++	// The second operator names the system account. Verify that it is inferred and
++	// can bootstrap an empty full resolver without an explicit system_account.
++	dir := t.TempDir()
++	conf := createConfFile(t, fmt.Appendf(nil, `
++		listen: 127.0.0.1:-1
++		operator: [%s, %s]
++		resolver: {
++			type: full
++			dir: '%s'
++			allow_delete: true
 +		}
-+		return nil
-+	})
++	`, op1JWT, op2JWT, dir))
++	s, opts := RunServerWithConfig(conf)
++	defer s.Shutdown()
++	require_Equal(t, opts.SystemAccount, sysPub)
++	require_Equal(t, s.SystemAccount().Issuer, op2SigningKeyPub)
 +
-+	// Hold the JetStream lock on the stream leader, usage updates read on the routes must not wait on it.
-+	const ackWait = 2 * time.Second
-+	sjs := sl.getJetStream()
-+	sjs.mu.Lock()
-+	released := make(chan struct{})
-+	go func() {
-+		defer close(released)
-+		time.Sleep(usageTick + ackWait + time.Second)
-+		sjs.mu.Unlock()
-+	}()
-+	defer func() { <-released }()
-+
-+	// After a usage update came in over the routes, Raft traffic on them must still be read.
-+	time.Sleep(usageTick + 500*time.Millisecond)
-+	_, err = js.Publish("foo", nil, nats.AckWait(ackWait))
++	// A signing key belonging to the strict second operator is trusted for pushes.
++	accountKP, err := nkeys.CreateAccount()
 +	require_NoError(t, err)
++	accountPub, err := accountKP.PublicKey()
++	require_NoError(t, err)
++	accountClaim := jwt.NewAccountClaims(accountPub)
++	accountJWT, err := accountClaim.Encode(op2SigningKey)
++	require_NoError(t, err)
++	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, accountJWT, 1), 1)
++
++	// An unrelated operator must not be able to replace the stored account JWT.
++	untrustedOperator, err := nkeys.CreateOperator()
++	require_NoError(t, err)
++	untrustedClaim := jwt.NewAccountClaims(accountPub)
++	untrustedClaim.IssuedAt = time.Now().Add(time.Second).Unix()
++	untrustedJWT, err := untrustedClaim.Encode(untrustedOperator)
++	require_NoError(t, err)
++	require_Equal(t, updateJwt(t, s.ClientURL(), sysCreds, untrustedJWT, 1), 0)
++	storedJWT, err := s.AccountResolver().(*DirAccResolver).LoadAcc(accountPub)
++	require_NoError(t, err)
++	require_Equal(t, storedJWT, accountJWT)
++
++	// The second operator's signing key is also trusted for account deletion.
++	nc := natsConnect(t, s.ClientURL(), nats.UserCredentials(sysCreds))
++	defer nc.Close()
++	deleteClaim := jwt.NewGenericClaims(op2SigningKeyPub)
++	deleteClaim.Data["accounts"] = []string{accountPub}
++	deleteJWT, err := deleteClaim.Encode(op2SigningKey)
++	require_NoError(t, err)
++	resp, err := nc.Request(accDeleteReqSubj, []byte(deleteJWT), time.Second)
++	require_NoError(t, err)
++	require_Contains(t, string(resp.Data), "deleted 1 accounts")
 +}
++
+ func TestJWTAccountProtectedImport(t *testing.T) {
+ 	srvFmt := `
+ 		port: -1
+```
+
+**File**: `server/opts.go` (modified, +13/-3)
+```diff
+@@ -1562,9 +1562,19 @@ func (o *Options) processConfigFileLine(k string, v any, errors *[]error, warnin
+ 					o.AccountResolver, _ = NewURLAccResolver(accUrl.String() + "/accounts")
+ 				}
+ 			}
+-			// In case "system_account" is defined as well, it takes precedence
+-			if o.SystemAccount == _EMPTY_ {
+-				o.SystemAccount = o.TrustedOperators[0].SystemAccount
++		}
++		// In case "system_account" is defined as well, it takes precedence.
++		// Multiple operators may share a system account, but they must agree on it.
++		if o.SystemAccount == _EMPTY_ {
++			for _, op := range o.TrustedOperators {
++				if op.SystemAccount == _EMPTY_ {
++					continue
++				}
++				if o.SystemAccount != _EMPTY_ && op.SystemAccount != o.SystemAccount {
++					o.SystemAccount = _EMPTY_
++					break
++				}
++				o.SystemAccount = op.SystemAccount
+ 			}
+ 		}
+ 	case "resolver", "account_resolver", "accounts_resolver":
+```
+
+**File**: `server/server.go` (modified, +34/-3)
+```diff
+@@ -390,6 +390,37 @@ type Server struct {
+ 	proxiedConns    map[string]map[uint64]*client
+ }
+ 
++func getSystemAccountIssuer(operators []*jwt.OperatorClaims, systemAccount string) string {
++	// Return an issuer that the operator may use for account JWTs. Strict
++	// operators must use a signing key; all others may use their identity key.
++	accountIssuer := func(op *jwt.OperatorClaims) string {
++		if op.StrictSigningKeyUsage {
++			if len(op.SigningKeys) > 0 {
++				return op.SigningKeys[0]
++			}
++			return _EMPTY_
++		}
++		return op.Subject
++	}
++	// Prefer an operator that explicitly declares the selected system account.
++	for _, op := range operators {
++		if op.SystemAccount == systemAccount {
++			if issuer := accountIssuer(op); issuer != _EMPTY_ {
++				return issuer
++			}
++		}
++	}
++	// An explicitly configured system account may not be declared by any
++	// operator, so fall back to the first usable issuer in the flat trust set.
++	for _, op := range operators {
++		if issuer := accountIssuer(op); issuer != _EMPTY_ {
++			return issuer
++		}
++	}
++	// Validation will report the absence of any trusted operator key.
++	return _EMPTY_
++}
++
+ // For tracking JS nodes.
+ type nodeInfo struct {
+ 	name            string
+@@ -940,7 +971,7 @@ func NewServer(opts *Options) (*Server, error) {
+ 	// For other resolver:
+ 	// In operator mode, when the account resolver depends on an external system and
+ 	// the system account can't be fetched, inject a temporary one.
+-	if ar := s.accResolver; len(opts.TrustedOperators) == 1 && ar != nil &&
++	if ar := s.accResolver; len(opts.TrustedOperators) > 0 && ar != nil &&
+ 		opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
+ 		if _, ok := ar.(*MemAccResolver); !ok {
+ 			s.mu.Unlock()
+@@ -952,7 +983,7 @@ func NewServer(opts *Options) (*Server, error) {
+ 			s.mu.Lock()
+ 			if a == nil {
+ 				sac := NewAccount(opts.SystemAccount)
+-				sac.Issuer = opts.TrustedOperators[0].Issuer
++				sac.Issuer = getSystemAccountIssuer(opts.TrustedOperators, opts.SystemAccount)
+ 				sac.signingKeys = map[string]jwt.Scope{}
+ 				sac.signingKeys[opts.SystemAccount] = nil
+ 				s.registerAccountNoLock(sac)
+@@ -2437,7 +2468,7 @@ func (s *Server) Start() {
+ 		}
+ 		// In operator mode, when the account resolver depends on an external system and
+ 		// the system account is the bootstrapping account, start fetching it.
+-		if len(opts.TrustedOperators) == 1 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
++		if len(opts.TrustedOperators) > 0 && opts.SystemAccount != _EMPTY_ && opts.SystemAccount != DEFAULT_SYSTEM_ACCOUNT {
+ 			opts := s.getOpts()
+ 			_, isMemResolver := ar.(*MemAccResolver)
+ 			if v, ok := s.accounts.Load(opts.SystemAccount); !isMemResolver && ok && v.(*Account).claimJWT == _EMPTY_ {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8989** (2026-12-03): Multi-operator mode fixes (@neilalexander)
+- **PR #8988** (2026-12-03): [IMPROVED] Leafnode interest updates from gateway RS+ and gateway close (@MauriceVanVeen)
+- **PR #8985** (2026-12-03): [FIXED] Route slow consumers overcounted in server and account stats (@MauriceVanVeen)
+- **PR #8980** (2026-12-03): Fix propagation of messages to isolated leafs when the hub has interest (@neilalexander)
+- **PR #8979** (2026-12-03): [IMPROVED] Skip over deleted spans in memstore LoadNextMsg (@sciascid)
 - **PR #8974** (2026-12-02): [FIXED] Async meta snapshot drops recreated consumer after stale delete (@MauriceVanVeen)
-- **PR #8973** (2026-12-02): (2.15) [FIXED] Wrong domain in $JSC.R V2 reply subject (@MauriceVanVeen)
-- **PR #8972** (2026-12-02): [FIXED] Route read loop stalling on JS lock during consumer updates (@MauriceVanVeen)
-- **PR #8971** (2026-12-02): Cherry-picks for 2.14.11-RC.2 (@neilalexander)
-- **PR #8970** (2026-12-02): Cherry-picks for 2.15.4-RC.2 (@neilalexander)
-- **PR #8968** (2026-12-01): Report Windows process CPU above 100% when using several cores (@suvvvv)
 
 ---
 
@@ -3877,88 +3541,36 @@ Signed-off-by: Maurice van Veen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Message scheduling, consumer state & NRG startup fixes
+## X. [FIXED] Route slow consumers overcounted in server and account stats
 
 **RULE**:
-When implementing operations in `server/filestore.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbf34fe7`: [FIXED] Message scheduling, consumer state & NRG startup fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e258834b`: [FIXED] Route slow consumers overcounted in server and account stats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/filestore.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/nats-io/nuid"
-	key := sha256.Sum256(fs.hashKeyForBlock(index))
-	mb.hh, _ = highwayhash.NewDigest64(key[:])
-	// There are cases where we're not allowed to truncate, like when converting the block's cipher.
-		// The index is into the decrypted and decompressed block, so rewrite it with the records before it.
-		// That also restarts the block's keystream at its new end.
-		if mb.cmp != NoCompression || mb.bek != nil {
-			// An empty block can't be compressed, it's written empty.
-			if err := mb.atomicOverwriteFile(buf[:index], mb.cmp != NoCompression && index > 0); err != nil {
-				return err
-			}
-			if index >= checksumSize {
-				copy(mb.lchk[0:], buf[index-checksumSize:index])
-			}
-			return nil
-		}
-		mb.hh.Reset()
-		mb.hh.Write(hdr[4:20])
-		mb.hh.Write(subj)
-		if hasHeaders {
-			mb.hh.Write(data[slen+4 : dlen-recordHashSize])
-		} else {
-			mb.hh.Write(data[slen : dlen-recordHashSize])
-		}
-		checksum := mb.hh.Sum(hb[:0])
-		if !bytes.Equal(checksum, data[len(data)-recordHashSize:]) {
-			err = errBadMsg{mb.mfn, "invalid checksum"}
-			if allowTruncate {
-				if err = truncate(index); err != nil {
-					return nil, nil, err
-			return gatherLost(lbuf - index), tombstones, err
-	
+	// Aggregate slow consumers, a route only counts each Slow Consumer event once.
+	var count int64
+	if c.kind != ROUTER || !alreadySC {
+		count = 1
+	}
+	atomic.AddInt64(&c.srv.slowConsumers, count)
+		c.acc.stats.slowConsumers += count
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if mb.hh == nil {
-		key := sha256.Sum256(fs.hashKeyForBlock(index))
-		mb.hh, _ = highwayhash.NewDigest64(key[:])
-	}
-	// There are cases where we're not allowed to truncate, like for an encrypted or compressed
-	// block since the index will be the decrypted and decompressed index.
-		if hh := mb.hh; hh != nil {
-			hh.Reset()
-			hh.Write(hdr[4:20])
-			hh.Write(subj)
-			if hasHeaders {
-				hh.Write(data[slen+4 : dlen-recordHashSize])
-			} else {
-				hh.Write(data[slen : dlen-recordHashSize])
-			}
-			checksum := hh.Sum(hb[:0])
-			if !bytes.Equal(checksum, data[len(data)-recordHashSize:]) {
-				err = errBadMsg{mb.mfn, "invalid checksum"}
-				if allowTruncate {
-					if err = truncate(index); err != nil {
-						return nil, nil, err
-					}
-				return gatherLost(lbuf - index), tombstones, err
-			copy(mb.lchk[0:], checksum)
-				if schedRecover && seq >= schedSeq {
-					if schedule, apiErr := nextMessageSchedule(msg.hdr, msg.ts); apiErr == nil && !schedule.IsZero() {
-						// Copy the subject, as it's stored in the scheduling maps and the backing cache could be reused in the meantime.
-						fs.scheduling.init(seq, copyString(msg.subj), schedule.UnixNano())
-					}
-				}
+	// Aggregate slow consumers.
+	atomic.AddInt64(&c.srv.slowConsumers, 1)
+		c.acc.stats.slowConsumers++
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbf34fe7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e258834b` are properly handled with clean fallback behavior.

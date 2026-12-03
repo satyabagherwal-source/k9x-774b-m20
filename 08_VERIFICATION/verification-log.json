@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-N97P",
-    "timestamp": "2026-12-02T10:05:50.053Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "47dcd0ab9038741c1243c79d8230e897bc527e5b15884ce4ad58d953f9286c1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-NAPR",
-    "timestamp": "2026-12-02T10:05:51.999Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-    "contentHash": "3e550b94d98769154373cb49200e596d946f331adbc88587e97ba6e3bcf495c6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-NEXX",
-    "timestamp": "2026-12-02T10:05:57.478Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "00e380125c7338f672ceb4e20cb16a556e4685f0b3e9752844cdcd187431c881",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-NHSP",
-    "timestamp": "2026-12-02T10:06:01.177Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "a3ee282038b42cb6440943998fe276968e76f646072513088b086a38d921447b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-NIBP",
     "timestamp": "2026-12-02T10:06:01.861Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7430,66 @@
     "repository": "invertase/react-native-firebase",
     "learningId": "learn-github-invertase-react-native-firebase",
     "contentHash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-O6A2",
+    "timestamp": "2026-12-03T22:58:02.571Z",
+    "repository": "Diffuspace/Clover-35B-A3B-Preview",
+    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
+    "contentHash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-O89I",
+    "timestamp": "2026-12-03T22:58:05.142Z",
+    "repository": "orf/gping",
+    "learningId": "learn-github-orf-gping",
+    "contentHash": "dbba643fa65c0b6b1699c686e13133e87950ab8e7ec4f953880690d7234bbf69",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-OE9A",
+    "timestamp": "2026-12-03T22:58:12.910Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-OI1M",
+    "timestamp": "2026-12-03T22:58:17.818Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

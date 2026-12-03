@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "5ae5f363",
+    "sourceVersion": "ed367d76",
     "license": "AGPL-3.0",
-    "contentHash": "a66b06937b7738bf73a870c4df5b80ef4dcc8ad3f93a20a2c320d44591ab387a",
-    "lastHarvestedAt": "2026-12-03T01:57:31.880Z",
+    "contentHash": "7ad06689bcc6e5e54b2170ac09094c8321f105c8126aa744462ae59ca3518da5",
+    "lastHarvestedAt": "2026-12-03T22:58:17.823Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -3943,10 +3943,10 @@
     "repository": "orf/gping",
     "platform": "github",
     "sourceUrl": "https://github.com/orf/gping",
-    "sourceVersion": "fad1ee3c",
+    "sourceVersion": "32c80e01",
     "license": "MIT",
-    "contentHash": "d57df5fc815798b7672c19f2a4afb61c6412f85d30a82076992cfe634a515c94",
-    "lastHarvestedAt": "2026-10-19T00:16:30.681Z",
+    "contentHash": "dbba643fa65c0b6b1699c686e13133e87950ab8e7ec4f953880690d7234bbf69",
+    "lastHarvestedAt": "2026-12-03T22:58:05.147Z",
     "learningId": "learn-github-orf-gping"
   },
   "leecade-react-native-swiper": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "3cd35429",
+    "sourceVersion": "6fd14f6d",
     "license": "Apache-2.0",
-    "contentHash": "4f03539368f304da4fe80926ee34c62fdb9f054024191d0f4f366fdb2c679daf",
-    "lastHarvestedAt": "2026-12-03T03:22:30.203Z",
+    "contentHash": "1b6cd76db28bad1b75ec951160049b6bd37278b7ca8baac559f452ea9a6dba31",
+    "lastHarvestedAt": "2026-12-03T22:58:12.916Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -11505,8 +11505,8 @@
     "sourceUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceVersion": "hf-diffuspace-clover-35b-a3b-preview",
     "license": "Open-Source",
-    "contentHash": "7883c60a862ad3b360ff6187e1008d7cefd5c67806aade7036889c1f534134b7",
-    "lastHarvestedAt": "2026-11-29T02:12:05.099Z",
+    "contentHash": "319f783a2385fa474e8082d04236cff9248b369f15039bfd44780638d6fd84f4",
+    "lastHarvestedAt": "2026-12-03T22:58:02.576Z",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview"
   },
   "cherryhq-cherry-studio": {

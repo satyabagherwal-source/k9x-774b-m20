@@ -15885,3 +15885,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-03T22:47:21.698Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `8ebc8521` | Multi-dimensional audit evidence | 2026-12-03T22:47:23.088Z |
 | `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `77a8177a` | Multi-dimensional audit evidence | 2026-12-03T22:47:29.701Z |
+| `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-12-03T22:58:02.576Z |
+| `learn-github-orf-gping` | `https://github.com/orf/gping` | `32c80e01` | Multi-dimensional audit evidence | 2026-12-03T22:58:05.147Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `6fd14f6d` | Multi-dimensional audit evidence | 2026-12-03T22:58:12.916Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `ed367d76` | Multi-dimensional audit evidence | 2026-12-03T22:58:17.823Z |

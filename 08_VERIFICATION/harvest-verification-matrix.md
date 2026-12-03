@@ -15852,3 +15852,7 @@
 | `CYCLE-20261203-AFRX` | `2026-12-03T22:47:21.693Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`5ac1a91e...`) |
 | `CYCLE-20261203-AGUJ` | `2026-12-03T22:47:23.083Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12117` | Yes (`8cfa3e9e...`) |
 | `CYCLE-20261203-ALY8` | `2026-12-03T22:47:29.696Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12118` | Yes (`5134f259...`) |
+| `CYCLE-20261203-O6A2` | `2026-12-03T22:58:02.571Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`319f783a...`) |
+| `CYCLE-20261203-O89I` | `2026-12-03T22:58:05.142Z` | `orf/gping` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12119` | Yes (`dbba643f...`) |
+| `CYCLE-20261203-OE9A` | `2026-12-03T22:58:12.910Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12120` | Yes (`1b6cd76d...`) |
+| `CYCLE-20261203-OI1M` | `2026-12-03T22:58:17.818Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12121` | Yes (`7ad06689...`) |
