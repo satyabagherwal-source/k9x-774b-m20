@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T12:19:38.278Z",
+  "last_updated": "2026-12-03T12:29:45.676Z",
   "total_records": 3229,
   "domains": {
     "A": {
@@ -9422,8 +9422,8 @@
       "title": "Quality & Verification Intelligence: Saffsanity/sill Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-quality-verification-intelligence-saffsanity-sill-core-invariant.md",
       "repository": "Saffsanity/sill",
-      "content_hash": "bca63c1ac4aaa547e6dad5814141244ad38717f69c8e90952024c9bd686b589a",
-      "created_at": "2026-11-21T03:15:36.807Z"
+      "content_hash": "82be9b732db7ad6754f95e82af00039f9e8db73153d99e98d674c1a3c0daea0a",
+      "created_at": "2026-12-03T12:29:35.378Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-core-invariants",
@@ -9500,8 +9500,8 @@
       "title": "Quality & Verification Intelligence: saffsanity-sill-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-learnings-quality-verification-intelligence-saffsanity-sill-lear.md",
       "repository": "saffsanity-sill-learnings",
-      "content_hash": "e4ceefe695647b06f337e08a2cba36bd2b0cc1c50e177b70181340b417f1f0cb",
-      "created_at": "2026-11-21T03:15:44.837Z"
+      "content_hash": "b60fc2b3afe6511897e99d23a308471a5c86cf4b3977046da4503d73ece37afd",
+      "created_at": "2026-12-03T12:29:45.676Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian",
@@ -18006,8 +18006,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "b3a2379157314fd60d6cf2c03a64f9e146d81ea14d4ba94f19e4720deb50cdbe",
-      "created_at": "2026-12-02T09:38:52.276Z"
+      "content_hash": "63abcfc81c54b03f9d22c0128f0953c73c84324927f627ff5517fe8a2bb4ce01",
+      "created_at": "2026-12-03T12:29:30.374Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -18033,8 +18033,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "dccb7379d92bdd40ce04e2e4d4823824e4044b37a9effe2d56ff6e4ba530f0a5",
-      "created_at": "2026-12-02T09:39:12.525Z"
+      "content_hash": "94eb0442321da41346ef6a51af7b3e6c7696c3e5831123b9186533611dbdbe99",
+      "created_at": "2026-12-03T12:29:42.102Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -18591,8 +18591,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "2e3d736a86ff7acbee1a4605653ac445c3772e27c8824022757da12730717a5f",
-      "created_at": "2026-12-02T17:14:28.441Z"
+      "content_hash": "3aa565e189aeab23bab23e5b079c70f2d124e7c26674b67d3eeb2857d35c081d",
+      "created_at": "2026-12-03T12:29:37.832Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -28023,8 +28023,8 @@
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "repository": "faker-js/faker",
-      "content_hash": "79972f6496e7bcbe22648f8462a68dc5bfcca9bd39bb66cdb1463a6aa0ab7e1a",
-      "created_at": "2026-11-28T14:46:43.198Z"
+      "content_hash": "140eb74a41202dbb79d0dc77123a95b86eb11930459ee4f9d34b2129273a2fe8",
+      "created_at": "2026-12-03T12:29:34.503Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants",
@@ -28092,8 +28092,8 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-learnings-architecture-intelligence-faker-js-faker-learnings-core.md",
       "repository": "faker-js-faker-learnings",
-      "content_hash": "1204cc507ef114d8af5cf27ed6020a6b2596961ee801efbab9abe13f118f8146",
-      "created_at": "2026-11-28T14:47:34.285Z"
+      "content_hash": "d2843aac8744fa134e0549c91b7563ac98619c582b81f295e32e357756833ed5",
+      "created_at": "2026-12-03T12:29:44.373Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T12:19:38.029Z",
+  "last_updated": "2026-12-03T12:29:45.395Z",
   "directives": [
     {
       "id": "CD-001",
@@ -100525,6 +100525,79 @@
       "source_repo": "iliyami-macsai",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4A3E2B-keep-the-update-feed-answering-between-a.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-841M",
+      "directive_title": "Require the wheel-variants preview only for locks with variant wheels",
+      "source_repo": "astral-sh-uv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-841M-require-the-wheel-variants-preview-only-for-locks-with-variant-wheels.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7YBV",
+      "directive_title": "remove free_email domains without mail servers",
+      "source_repo": "faker-js/faker",
+      "source_commit": "de7708b2",
+      "staged_file": "11_INBOX/candidate-directives/CD-7YBV-remove-free_email-domains-without-mail-servers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-86Y5",
+      "directive_title": "vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found",
+      "source_repo": "saffsanity-sill-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-86Y5-vd-apps-check-its-random-seed-a-uint64-literal-swift-reads-ci-s-run-all-found.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-80VK",
+      "directive_title": "accept numeric cpu and memory in ECS container definitions",
+      "source_repo": "aquasecurity/trivy",
+      "source_commit": "6e9f1773",
+      "staged_file": "11_INBOX/candidate-directives/CD-80VK-accept-numeric-cpu-and-memory-in-ecs-container-definitions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-290788",
+      "directive_title": "Require the wheel-variants preview only for locks with variant wheels",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-uv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-290788-require-the-wheel-variants-preview-only-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-85VN",
+      "directive_title": "locale): remove free_email domains without mail servers",
+      "source_repo": "faker-js-faker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-85VN-locale-remove-free_email-domains-without-mail-servers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-050984",
+      "directive_title": "vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "saffsanity-sill",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-050984-vd-apps-check-its-random-seed-a-uint64-l.md",
       "staged_date": "2026-12-03"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T12:19:28.179Z",
+  "last_updated": "2026-12-03T12:29:37.200Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2556,14 +2556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saffsanity-sill",
-      "content_hash": "41d1169e908e4b2ce60fc6f720ff7135cc823d369612814f88818498c05a4eec",
-      "verified_at": "2026-11-26T12:20:04.224Z",
+      "content_hash": "7a21c90f91ea70681ada4b71e57c801b6bcb5a6952bc419e79fd0577a01478b1",
+      "verified_at": "2026-12-03T12:29:34.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T12:20:04.224Z"
+      "last_updated": "2026-12-03T12:29:34.735Z"
     },
     "textbee/textbee": {
       "repository": "textbee/textbee",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "281a815e9adbce9b21db01d0a81638050e3cbf82ddaa6f5656eda7076c2f95f2",
-      "verified_at": "2026-12-02T17:14:27.791Z",
+      "content_hash": "be854dc9569987b00948dc8d37f3957d89de70b00ab9d3943c3bd949ef34effe",
+      "verified_at": "2026-12-03T12:29:37.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:14:27.791Z"
+      "last_updated": "2026-12-03T12:29:37.199Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "3b77de07c8061a841420f431d8966e542034992133efb08851672e00caedb408",
-      "verified_at": "2026-12-02T09:38:51.675Z",
+      "content_hash": "4c832ce9f4a647bd58d9edd33a3c64a818a4b4bc34aa93d8a4c908df1bf87928",
+      "verified_at": "2026-12-03T12:29:29.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:38:51.675Z"
+      "last_updated": "2026-12-03T12:29:29.716Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -15441,14 +15441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-faker-js-faker",
-      "content_hash": "89d57ba8dd1e2f916aee7cbe825742dbd3a621fc2def26d128322b1a23615e1d",
-      "verified_at": "2026-11-28T14:46:42.544Z",
+      "content_hash": "95f52b7e21c31f1d283c1b0aa97a054372d5b1f54d671e73f4813db0f2c67b63",
+      "verified_at": "2026-12-03T12:29:33.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T14:46:42.544Z"
+      "last_updated": "2026-12-03T12:29:33.899Z"
     },
     "storybookjs/storybook": {
       "repository": "storybookjs/storybook",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T12:19:38.503Z",
+  "last_updated": "2026-12-03T12:29:45.930Z",
   "total_verified_learnings": 9199,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29690,
+  "total_items": 29698,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112929,10 +112929,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-quality-verification-intelligence-saffsanity-sill-core-invariant.md",
       "title": "Quality & Verification Intelligence: Saffsanity/sill Core Invariants",
       "repository": "Saffsanity/sill",
-      "source_version": "c33d1057",
-      "content_hash": "bca63c1ac4aaa547e6dad5814141244ad38717f69c8e90952024c9bd686b589a",
+      "source_version": "16a7d442",
+      "content_hash": "82be9b732db7ad6754f95e82af00039f9e8db73153d99e98d674c1a3c0daea0a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T03:15:36.807Z"
+      "persisted_at": "2026-12-03T12:29:35.378Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill",
@@ -112941,10 +112941,10 @@
       "relative_path": "08_VERIFICATION/saffsanity-sill-verification-protocol-empirical-defect-shield-for-saffsanity-sil.md",
       "title": "Verification Protocol: Empirical Defect Shield for Saffsanity/sill",
       "repository": "Saffsanity/sill",
-      "source_version": "22ab5a3e",
-      "content_hash": "1464aed28a44452129bf58bb02168c02784c63932882687dc8466063e2635f34",
+      "source_version": "16a7d442",
+      "content_hash": "24ba3b4dacf6732a8d01d22fc91ad1b8cc3c544364b8ae355fa75a5bdf63e37b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:20:04.866Z"
+      "persisted_at": "2026-12-03T12:29:35.634Z"
     },
     "candidate_directive-general-harden-request-error-logging-7795": {
       "item_id": "candidate_directive-general-harden-request-error-logging-7795",
@@ -113050,9 +113050,9 @@
       "title": "Quality & Verification Intelligence: saffsanity-sill-learnings Core Invariants",
       "repository": "saffsanity-sill-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4ceefe695647b06f337e08a2cba36bd2b0cc1c50e177b70181340b417f1f0cb",
+      "content_hash": "b60fc2b3afe6511897e99d23a308471a5c86cf4b3977046da4503d73ece37afd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T03:15:44.837Z"
+      "persisted_at": "2026-12-03T12:29:45.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill-learnings",
@@ -113062,9 +113062,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for saffsanity-sill-learnings",
       "repository": "saffsanity-sill-learnings",
       "source_version": "HEAD",
-      "content_hash": "bea4ca78a5237c0ad34b50e580f340716fadf39c03965b55f4bb64f1f377b06a",
+      "content_hash": "5ea979ca83e285ed422c53df8b0b4bded9ab072788cbf3a113b19fd91d4b7d07",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:20:21.812Z"
+      "persisted_at": "2026-12-03T12:29:45.930Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian",
@@ -238983,8 +238983,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "47f5c59c",
-      "content_hash": "3b77de07c8061a841420f431d8966e542034992133efb08851672e00caedb408",
+      "source_version": "68d13fb9",
+      "content_hash": "4c832ce9f4a647bd58d9edd33a3c64a818a4b4bc34aa93d8a4c908df1bf87928",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -239037,6 +239037,11 @@
           "number": 11748,
           "title": "Render venv activator templates correctly even when using unusual substitutions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11992,
+          "title": "Require the wheel-variants preview only for locks with variant wheels",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239044,7 +239049,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:38:51.317Z",
+      "verified_at": "2026-12-03T12:29:29.374Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239086,10 +239091,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "47f5c59c",
-      "content_hash": "b3a2379157314fd60d6cf2c03a64f9e146d81ea14d4ba94f19e4720deb50cdbe",
+      "source_version": "68d13fb9",
+      "content_hash": "63abcfc81c54b03f9d22c0128f0953c73c84324927f627ff5517fe8a2bb4ce01",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T09:38:52.276Z"
+      "persisted_at": "2026-12-03T12:29:30.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -239098,10 +239103,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "47f5c59c",
-      "content_hash": "060f4d599e5e1adf4779007b8028215dbdf81804373563522f25829ca223bca7",
+      "source_version": "68d13fb9",
+      "content_hash": "27753d3c8f748bf467983778406bd56ad47dd6cd8950fd868daac8e45be23259",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:38:52.574Z"
+      "persisted_at": "2026-12-03T12:29:30.654Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -239399,9 +239404,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "dccb7379d92bdd40ce04e2e4d4823824e4044b37a9effe2d56ff6e4ba530f0a5",
+      "content_hash": "94eb0442321da41346ef6a51af7b3e6c7696c3e5831123b9186533611dbdbe99",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T09:39:12.525Z"
+      "persisted_at": "2026-12-03T12:29:42.102Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -239411,9 +239416,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d015afc313a0d15598d55406d753300849724da67de60e092abc47f32788783",
+      "content_hash": "9a1bd2a32ac8c6bc523738c321439361ec43d9472ed8caf6bffa7f20356474cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:39:12.829Z"
+      "persisted_at": "2026-12-03T12:29:42.405Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -241561,8 +241566,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "3af761ef",
-      "content_hash": "281a815e9adbce9b21db01d0a81638050e3cbf82ddaa6f5656eda7076c2f95f2",
+      "source_version": "6e9f1773",
+      "content_hash": "be854dc9569987b00948dc8d37f3957d89de70b00ab9d3943c3bd949ef34effe",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -241630,6 +241635,11 @@
           "number": 11644,
           "title": "ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11995,
+          "title": "accept numeric cpu and memory in ECS container definitions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241637,7 +241647,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:14:27.351Z",
+      "verified_at": "2026-12-03T12:29:36.879Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241679,10 +241689,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "3af761ef",
-      "content_hash": "2e3d736a86ff7acbee1a4605653ac445c3772e27c8824022757da12730717a5f",
+      "source_version": "6e9f1773",
+      "content_hash": "3aa565e189aeab23bab23e5b079c70f2d124e7c26674b67d3eeb2857d35c081d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:14:28.441Z"
+      "persisted_at": "2026-12-03T12:29:37.832Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -241691,10 +241701,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "3af761ef",
-      "content_hash": "79e629404bce53c857473678a78f62c50017670836670fa4e9c2d5c797bba7fd",
+      "source_version": "6e9f1773",
+      "content_hash": "349d982a739b9d70774b1aa4d7cad075a1fc1dc78f48940a057852992eb56f56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:14:28.847Z"
+      "persisted_at": "2026-12-03T12:29:38.092Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -281474,8 +281484,8 @@
       "slug": "faker-js-faker",
       "platform": "github",
       "source_url": "https://github.com/faker-js/faker",
-      "source_version": "56242050",
-      "content_hash": "89d57ba8dd1e2f916aee7cbe825742dbd3a621fc2def26d128322b1a23615e1d",
+      "source_version": "de7708b2",
+      "content_hash": "95f52b7e21c31f1d283c1b0aa97a054372d5b1f54d671e73f4813db0f2c67b63",
       "dossier_path": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "promoted_rules": [
@@ -281493,6 +281503,11 @@
           "number": 11111,
           "title": "fix test timeouts in CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11993,
+          "title": "remove free_email domains without mail servers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281500,7 +281515,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T14:46:42.205Z",
+      "verified_at": "2026-12-03T12:29:33.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281516,10 +281531,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "repository": "faker-js/faker",
-      "source_version": "56242050",
-      "content_hash": "79972f6496e7bcbe22648f8462a68dc5bfcca9bd39bb66cdb1463a6aa0ab7e1a",
+      "source_version": "de7708b2",
+      "content_hash": "140eb74a41202dbb79d0dc77123a95b86eb11930459ee4f9d34b2129273a2fe8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T14:46:43.198Z"
+      "persisted_at": "2026-12-03T12:29:34.503Z"
     },
     "rule-8940": {
       "learning_id": "rule-8940",
@@ -281670,9 +281685,9 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "1204cc507ef114d8af5cf27ed6020a6b2596961ee801efbab9abe13f118f8146",
+      "content_hash": "d2843aac8744fa134e0549c91b7563ac98619c582b81f295e32e357756833ed5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T14:47:34.285Z"
+      "persisted_at": "2026-12-03T12:29:44.373Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",
@@ -321419,10 +321434,10 @@
       "relative_path": "08_VERIFICATION/faker-js-faker-verification-protocol-empirical-defect-shield-for-faker-js-faker.md",
       "title": "Verification Protocol: Empirical Defect Shield for faker-js/faker",
       "repository": "faker-js/faker",
-      "source_version": "56242050",
-      "content_hash": "bbd992a1cc418cc58ed8746492a6b392e7f890324171d402e48dfa891c128eef",
+      "source_version": "de7708b2",
+      "content_hash": "aa80ebaebe6f6bbb59f09aa247a51b7b016106a09cc10bc2d39c80865ba4cfbd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:46:43.471Z"
+      "persisted_at": "2026-12-03T12:29:34.772Z"
     },
     "rule-9711": {
       "learning_id": "rule-9711",
@@ -321508,9 +321523,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for faker-js-faker-learnings",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "9643ce4f7a103e05556be12afdcdb0226eaeedee81a2e5e217b80588b2005a76",
+      "content_hash": "f9966acad6b6a6d9173e7838b043aac46f5a80cf59bdb85ece42585720f09178",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:47:34.596Z"
+      "persisted_at": "2026-12-03T12:29:44.692Z"
     },
     "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ": {
       "item_id": "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ",
@@ -410723,6 +410738,108 @@
       "content_hash": "b6a31974d5cbd3723f6d9bc90fab2d802e03e092e17443284a2dc20e60fafa94",
       "domain_letter": "B",
       "persisted_at": "2026-12-03T12:19:37.064Z"
+    },
+    "rule-11992": {
+      "learning_id": "rule-11992",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11992,
+      "title": "Require the wheel-variants preview only for locks with variant wheels",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "68d13fb9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:29:29.374Z"
+    },
+    "candidate_directive-require-the-wheel-variants-preview-only-for-locks-with-variant-wheels": {
+      "item_id": "candidate_directive-require-the-wheel-variants-preview-only-for-locks-with-variant-wheels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-841M-require-the-wheel-variants-preview-only-for-locks-with-variant-wheels.md",
+      "title": "Require the wheel-variants preview only for locks with variant wheels",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2bec72b734e67e38bfcadfdb349768f1826925cfc7189451c3f73821a2845480",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T12:29:41.632Z"
+    },
+    "rule-11993": {
+      "learning_id": "rule-11993",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11993,
+      "title": "remove free_email domains without mail servers",
+      "source_url": "https://github.com/faker-js/faker",
+      "source_version": "de7708b2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:29:33.499Z"
+    },
+    "candidate_directive-remove-free_email-domains-without-mail-servers": {
+      "item_id": "candidate_directive-remove-free_email-domains-without-mail-servers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7YBV-remove-free_email-domains-without-mail-servers.md",
+      "title": "remove free_email domains without mail servers",
+      "repository": "faker-js/faker",
+      "source_version": "de7708b2",
+      "content_hash": "c9866be10f064d1f42b9d025abe031ae41377eef17550df274faf5ec6f179d32",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T12:29:34.220Z"
+    },
+    "candidate_directive-vd-apps-check-its-random-seed-a-uint64-literal-swift-reads-ci-s-run-all-found": {
+      "item_id": "candidate_directive-vd-apps-check-its-random-seed-a-uint64-literal-swift-reads-ci-s-run-all-found",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-86Y5-vd-apps-check-its-random-seed-a-uint64-literal-swift-reads-ci-s-run-all-found.md",
+      "title": "vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found",
+      "repository": "saffsanity-sill-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e8aaf8055c3b7d962b844426355336856b9ef6ba18a174a2b59ad42f4eb765e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T12:29:45.395Z"
+    },
+    "rule-11995": {
+      "learning_id": "rule-11995",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11995,
+      "title": "accept numeric cpu and memory in ECS container definitions",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "6e9f1773",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:29:36.879Z"
+    },
+    "candidate_directive-accept-numeric-cpu-and-memory-in-ecs-container-definitions": {
+      "item_id": "candidate_directive-accept-numeric-cpu-and-memory-in-ecs-container-definitions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-80VK-accept-numeric-cpu-and-memory-in-ecs-container-definitions.md",
+      "title": "accept numeric cpu and memory in ECS container definitions",
+      "repository": "aquasecurity/trivy",
+      "source_version": "6e9f1773",
+      "content_hash": "f15bdfa3c1aa22c122a0b0536318a9040aa82453cf15a8fad47efd18c597c3c6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:29:37.521Z"
+    },
+    "candidate_directive-locale-remove-free_email-domains-without-mail-servers": {
+      "item_id": "candidate_directive-locale-remove-free_email-domains-without-mail-servers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-85VN-locale-remove-free_email-domains-without-mail-servers.md",
+      "title": "locale): remove free_email domains without mail servers",
+      "repository": "faker-js-faker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c037812f58aabdc8aa2bcb069ecb0b944d868a210e5ccbd91ad8d7ef08fea4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T12:29:44.004Z"
     }
   },
   "ai-builder-brain": {

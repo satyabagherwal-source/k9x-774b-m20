@@ -15685,3 +15685,7 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `eb788fcf` | Multi-dimensional audit evidence | 2026-12-03T12:19:25.181Z |
 | `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `034b1ca5` | Multi-dimensional audit evidence | 2026-12-03T12:19:27.060Z |
 | `learn-github-iliyami-macsai` | `https://github.com/iliyami/MacSai` | `afc252e8` | Multi-dimensional audit evidence | 2026-12-03T12:19:28.170Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `68d13fb9` | Multi-dimensional audit evidence | 2026-12-03T12:29:29.706Z |
+| `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `de7708b2` | Multi-dimensional audit evidence | 2026-12-03T12:29:33.887Z |
+| `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `16a7d442` | Multi-dimensional audit evidence | 2026-12-03T12:29:34.725Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `6e9f1773` | Multi-dimensional audit evidence | 2026-12-03T12:29:37.190Z |

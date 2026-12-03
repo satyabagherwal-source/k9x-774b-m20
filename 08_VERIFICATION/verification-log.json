@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-5FCT",
-    "timestamp": "2026-12-01T22:12:07.805Z",
-    "repository": "openai/gpt-oss-20b",
-    "learningId": "learn-huggingface-openai-gpt-oss-20b",
-    "contentHash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-5HT2",
-    "timestamp": "2026-12-01T22:12:10.982Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-5N1K",
-    "timestamp": "2026-12-01T22:12:17.768Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-5RS6",
-    "timestamp": "2026-12-01T22:12:23.910Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-I7VW",
     "timestamp": "2026-12-01T22:22:04.652Z",
     "repository": "bigscience/bloom",
@@ -7490,6 +7430,66 @@
     "repository": "iliyami/MacSai",
     "learningId": "learn-github-iliyami-macsai",
     "contentHash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7UUE",
+    "timestamp": "2026-12-03T12:29:29.702Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "4c832ce9f4a647bd58d9edd33a3c64a818a4b4bc34aa93d8a4c908df1bf87928",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7Y2J",
+    "timestamp": "2026-12-03T12:29:33.883Z",
+    "repository": "faker-js/faker",
+    "learningId": "learn-github-faker-js-faker",
+    "contentHash": "95f52b7e21c31f1d283c1b0aa97a054372d5b1f54d671e73f4813db0f2c67b63",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7YPS",
+    "timestamp": "2026-12-03T12:29:34.720Z",
+    "repository": "Saffsanity/sill",
+    "learningId": "learn-github-saffsanity-sill",
+    "contentHash": "7a21c90f91ea70681ada4b71e57c801b6bcb5a6952bc419e79fd0577a01478b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-80M9",
+    "timestamp": "2026-12-03T12:29:37.185Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "be854dc9569987b00948dc8d37f3957d89de70b00ab9d3943c3bd949ef34effe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

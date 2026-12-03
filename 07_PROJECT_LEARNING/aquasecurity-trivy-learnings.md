@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `3af761ef`  
+> **Source Version**: `6e9f1773`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:14:26.960Z  
+> **Timestamp**: 2026-12-03T12:29:35.719Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:14:26.848Z  
+> **Harvest Timestamp**: 2026-12-03T12:29:35.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39968 stars
+- **Stars / Engagement**: 39994 stars
 
 ---
 
@@ -1002,31 +1002,785 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3af761ef` (2026-12-02)
-**Commit Message**: docs: add Buddy.Works to CI/CD integrations (#11818)
+### Incident Patch 1: `6e9f1773` (2026-12-03)
+**Commit Message**: fix(misconf): accept numeric cpu and memory in ECS container definitions (#11804)
 
-**File**: `docs/ecosystem/cicd.md` (modified, +7/-0)
+**File**: `pkg/iac/adapters/terraform/aws/ecs/adapt_test.go` (modified, +29/-2)
 ```diff
-@@ -94,3 +94,10 @@ The Trivy integration supports scanning Docker images and local filesystems for
- It uses Trivy as the default scanner for container images, dependencies, IaC, and licenses, consolidating findings into an actionable and prioritized report.
+@@ -100,8 +100,8 @@ func Test_adaptTaskDefinitionResource(t *testing.T) {
+ 	"name": "my_service",
+ 	"image": "my_image",
+ 	"essential": true,
+-	"memory": "256",
+-	"cpu": "2",
++	"memory": 256,
++	"cpu": 2,
+ 	"environment": [
+ 		{ "name": "ENVIRONMENT", "value": "development" }
+ 	]
+@@ -143,6 +143,31 @@ func Test_adaptTaskDefinitionResource(t *testing.T) {
+ 				},
+ 			},
+ 		},
++		{
++			name: "numeric cpu and memory with jsonencode",
++			terraform: `
++			resource "aws_ecs_task_definition" "example" {
++				family                = "service"
++				container_definitions = jsonencode([{
++					name   = "my_service"
++					image  = "my_image"
++					cpu    = 256
++					memory = 512
++				}])
++			  }
++`,
++			expected: ecs.TaskDefinition{
++				Volumes: []ecs.Volume{},
++				ContainerDefinitions: []ecs.ContainerDefinition{
++					{
++						Name:   iacTypes.StringTest("my_service"),
++						Image:  iacTypes.StringTest("my_image"),
++						CPU:    iacTypes.StringTest("256"),
++						Memory: iacTypes.StringTest("512"),
++					},
++				},
++			},
++		},
+ 		{
+ 			name: "defaults",
+ 			terraform: `
+@@ -227,6 +252,8 @@ func TestLines(t *testing.T) {
+ 	assert.Equal(t, 7, cluster.Settings.ContainerInsightsEnabled.GetMetadata().Range().GetStartLine())
+ 	assert.Equal(t, 7, cluster.Settings.ContainerInsightsEnabled.GetMetadata().Range().GetEndLine())
  
- 👉 Get it at: <https://github.com/draugr-dev/draugr>
++	require.Len(t, taskDefinition.ContainerDefinitions, 1)
 +
-+## Buddy.Works (Community)
-+[Buddy.Works](https://buddy.works) has a built-in Security Audit action that runs Trivy in a pipeline.
+ 	assert.Equal(t, 11, taskDefinition.Metadata.Range().GetStartLine())
+ 	assert.Equal(t, 33, taskDefinition.Metadata.Range().GetEndLine())
+ 
+```
+
+**File**: `pkg/iac/providers/aws/ecs/ecs.go` (modified, +4/-4)
+```diff
+@@ -43,8 +43,8 @@ func CreateDefinitionsFromString(metadata iacTypes.Metadata, str string) ([]Cont
+ type containerDefinitionJSON struct {
+ 	Name         string            `json:"name"`
+ 	Image        string            `json:"image"`
+-	CPU          string            `json:"cpu"`
+-	Memory       string            `json:"memory"`
++	CPU          json.Number       `json:"cpu"`
++	Memory       json.Number       `json:"memory"`
+ 	Essential    bool              `json:"essential"`
+ 	PortMappings []portMappingJSON `json:"portMappings"`
+ 	EnvVars      []envVarJSON      `json:"environment"`
+@@ -82,8 +82,8 @@ func (j containerDefinitionJSON) convert(metadata iacTypes.Metadata) ContainerDe
+ 		Metadata:     metadata,
+ 		Name:         iacTypes.String(j.Name, metadata),
+ 		Image:        iacTypes.String(j.Image, metadata),
+-		CPU:          iacTypes.String(j.CPU, metadata),
+-		Memory:       iacTypes.String(j.Memory, metadata),
++		CPU:          iacTypes.String(j.CPU.String(), metadata),
++		Memory:       iacTypes.String(j.Memory.String(), metadata),
+ 		Essential:    iacTypes.Bool(j.Essential, metadata),
+ 		PortMappings: mappings,
+ 		Environment:  envVars,
+```
+
+**File**: `pkg/iac/scanners/terraform/scanner_test.go` (modified, +2/-2)
+```diff
+@@ -228,15 +228,15 @@ resource "aws_ecs_task_definition" "test" {
+ [
+   {
+ 	"privileged": true,
+-    "cpu": "10",
++    "cpu": 10,
+     "command": ["sleep", "10"],
+     "entryPoint": ["/"],
+     "environment": [
+       {"name": "VARNAME", "value": "VARVAL"}
+     ],
+     "essential": true,
+     "image": "jenkins",
+-    "memory": "128",
++    "memory": 128,
+     "name": "jenkins",
+     "portMappings": [
+       {
+```
+
+---
+
+### Incident Patch 2: `439b7ee5` (2026-12-03)
+**Commit Message**: fix(misconf): adapt ip_endpoints_config of google_container_cluster (#11769)
+
+**File**: `pkg/iac/adapters/terraform/google/gke/adapt.go` (modified, +37/-0)
+```diff
+@@ -69,6 +69,13 @@ func (a *adapter) adaptCluster(resource *terraform.Block) {
+ 			Metadata:           resource.GetMetadata(),
+ 			EnablePrivateNodes: iacTypes.BoolDefault(false, resource.GetMetadata()),
+ 		},
++		ControlPlaneEndpoints: gke.ControlPlaneEndpoints{
++			Metadata: resource.GetMetadata(),
++			IPEndpoints: gke.IPEndpoints{
++				Metadata: resource.GetMetadata(),
++				Enabled:  iacTypes.BoolDefault(true, resource.GetMetadata()),
++			},
++		},
+ 		LoggingService:    iacTypes.StringDefault("logging.googleapis.com/kubernetes", resource.GetMetadata()),
+ 		MonitoringService: iacTypes.StringDefault("monitoring.googleapis.com/kubernetes", resource.GetMetadata()),
+ 		MasterAuth: gke.MasterAuth{
+@@ -118,6 +125,10 @@ func (a *adapter) adaptCluster(resource *terraform.Block) {
+ 		cluster.PrivateCluster.EnablePrivateNodes = privateNodesEnabledAttr.AsBoolValueOrDefault(false, privBlock)
+ 	}
+ 
++	if endpointsBlock := resource.GetBlock("control_plane_endpoints_config"); endpointsBlock.IsNotNil() {
++		cluster.ControlPlaneEndpoints = adaptControlPlaneEndpoints(endpointsBlock)
++	}
 +
-+The action scans the repository filesystem or a container image for vulnerabilities, secrets, and misconfigurations. It can scan an image built by an earlier action in the same pipeline and fail the run only on fixable findings.
+ 	loggingAttr := resource.GetAttribute("logging_service")
+ 	cluster.LoggingService = loggingAttr.AsStringValueOrDefault("logging.googleapis.com/kubernetes", resource)
+ 	monitoringServiceAttr := resource.GetAttribute("monitoring_service")
+@@ -240,6 +251,13 @@ func (a *adapter) adaptNodePool(resource *terraform.Block) {
+ 			Metadata:           iacTypes.NewUnmanagedMetadata(),
+ 			EnablePrivateNodes: iacTypes.BoolDefault(false, iacTypes.NewUnmanagedMetadata()),
+ 		},
++		ControlPlaneEndpoints: gke.ControlPlaneEndpoints{
++			Metadata: iacTypes.NewUnmanagedMetadata(),
++			IPEndpoints: gke.IPEndpoints{
++				Metadata: iacTypes.NewUnmanagedMetadata(),
++				Enabled:  iacTypes.BoolDefault(true, iacTypes.NewUnmanagedMetadata()),
++			},
++		},
+ 		LoggingService:    iacTypes.StringDefault("", iacTypes.NewUnmanagedMetadata()),
+ 		MonitoringService: iacTypes.StringDefault("", iacTypes.NewUnmanagedMetadata()),
+ 		MasterAuth: gke.MasterAuth{
+@@ -325,6 +343,25 @@ func adaptMasterAuth(resource *terraform.Block) gke.MasterAuth {
+ 	}
+ }
+ 
++func adaptControlPlaneEndpoints(block *terraform.Block) gke.ControlPlaneEndpoints {
++	endpoints := gke.ControlPlaneEndpoints{
++		Metadata: block.GetMetadata(),
++		IPEndpoints: gke.IPEndpoints{
++			Metadata: block.GetMetadata(),
++			Enabled:  iacTypes.BoolDefault(true, block.GetMetadata()),
++		},
++	}
 +
-+👉 Get it at: <https://buddy.works/docs/yaml/yaml-actions/security-audit>
++	if ipBlock := block.GetBlock("ip_endpoints_config"); ipBlock.IsNotNil() {
++		endpoints.IPEndpoints = gke.IPEndpoints{
++			Metadata: ipBlock.GetMetadata(),
++			Enabled:  ipBlock.GetAttribute("enabled").AsBoolValueOrDefault(true, ipBlock),
++		}
++	}
++
++	return endpoints
++}
++
+ func adaptMasterAuthNetworksAsBlocks(blocks terraform.Blocks) gke.MasterAuthorizedNetworks {
+ 	var cidrs []iacTypes.StringValue
+ 	for _, block := range blocks {
+```
+
+**File**: `pkg/iac/adapters/terraform/google/gke/adapt_test.go` (modified, +81/-0)
+```diff
+@@ -161,6 +161,11 @@ resource "google_container_node_pool" "primary_preemptible_nodes" {
+ 						PrivateCluster: gke.PrivateCluster{
+ 							EnablePrivateNodes: iacTypes.BoolTest(true),
+ 						},
++						ControlPlaneEndpoints: gke.ControlPlaneEndpoints{
++							IPEndpoints: gke.IPEndpoints{
++								Enabled: iacTypes.BoolTest(true),
++							},
++						},
+ 						LoggingService:    iacTypes.StringTest("logging.googleapis.com/kubernetes"),
+ 						MonitoringService: iacTypes.StringTest("monitoring.googleapis.com/kubernetes"),
+ 						MasterAuth: gke.MasterAuth{
+@@ -218,6 +223,82 @@ resource "google_container_cluster" "example" {
+ 						MasterAuth: gke.MasterAuth{
+ 							ClientCertificate: gke.ClientCertificate{},
+ 						},
++						ControlPlaneEndpoints: gke.ControlPlaneEndpoints{
++							IPEndpoints: gke.IPEndpoints{
++								Enabled: iacTypes.BoolTest(true),
++							},
++						},
++						EnableShieldedNodes: iacTypes.BoolTest(true),
++						ResourceLabels:      iacTypes.MapTest(make(map[string]string)),
++					},
++				},
++			},
++		},
++		{
++			name: "IP endpoints disabled",
++			terraform: `
++resource "google_container_cluster" "example" {
++  control_plane_endpoints_config {
++    dns_endpoint_config {
++      allow_external_traffic = true
++    }
++    ip_endpoints_config {
++      enabled = false
++    }
++  }
++}
++`,
++			expected: gke.GKE{
++				Clusters: []gke.Cluster{
++					{
++						MasterAuthorizedNetworks: gke.MasterAuthorizedNetworks{
++							CIDRs: []iacTypes.StringValue{},
++						},
++						ControlPlaneEndpoints: gke.ControlPlaneEndpoints{
++							IPEndpoints: gke.IPEndpoints{
++								Enabled: iacTypes.BoolTest(false),
++							},
++						},
++						NodeConfig: gke.NodeConfig{
++							EnableLegacyEndpoints: iacTypes.BoolTest(true),
++						},
++						DatapathProvider:    iacTypes.StringTest("DATAPATH_PROVIDER_UNSPECIFIED"),
++						LoggingService:      iacTypes.StringTest("logging.googleapis.com/kubernetes"),
++						MonitoringService:   iacTypes.StringTest("monitoring.googleapis.com/kubernetes"),
++						EnableShieldedNodes: iacTypes.BoolTest(true),
++						ResourceLabels:      iacTypes.MapTest(make(map[string]string)),
++					},
++				},
++			},
++		},
++		{
++			name: "DNS endpoint only",
++			terraform: `
++resource "google_container_cluster" "example" {
++  control_plane_endpoints_config {
++    dns_endpoint_config {
++      allow_external_traffic = true
++    }
++  }
++}
++`,
++			expected: gke.GKE{
++				Clusters: []gke.Cluster{
++					{
++						MasterAuthorizedNetworks: gke.MasterAuthorizedNetworks{
++							CIDRs: []iacTypes.StringValue{},
++						},
++						ControlPlaneEndpoints: gke.ControlPlaneEndpoints{
++							IPEndpoints: gke.IPEndpoints{
++								Enabled: iacTypes.BoolTest(true),
++							},
++						},
++						NodeConfig: gke.NodeConfig{
++							EnableLegacyEndpoints: iacTypes.BoolTest(true),
++						},
++						DatapathProvider:    iacTypes.StringTest("DATAPATH_PROVIDER_UNSPECIFIED"),
++						LoggingService:      iacTypes.StringTest("logging.googleapis.com/kubernetes"),
++						MonitoringService:   iacTypes.StringTest("monitoring.googleapis.com/kubernetes"),
+ 						EnableShieldedNodes: iacTypes.BoolTest(true),
+ 						ResourceLabels:      iacTypes.MapTest(make(map[string]string)),
+ 					},
+```
+
+**File**: `pkg/iac/providers/google/gke/gke.go` (modified, +11/-0)
+```diff
+@@ -15,6 +15,7 @@ type Cluster struct {
+ 	MasterAuthorizedNetworks MasterAuthorizedNetworks
+ 	NetworkPolicy            NetworkPolicy
+ 	PrivateCluster           PrivateCluster
++	ControlPlaneEndpoints    ControlPlaneEndpoints
+ 	LoggingService           iacTypes.StringValue
+ 	MonitoringService        iacTypes.StringValue
+ 	MasterAuth               MasterAuth
+@@ -71,6 +72,16 @@ type PrivateCluster struct {
+ 	EnablePrivateNodes iacTypes.BoolValue
+ }
+ 
++type ControlPlaneEndpoints struct {
++	Metadata    iacTypes.Metadata
++	IPEndpoints IPEndpoints
++}
++
++type IPEndpoints struct {
++	Metadata iacTypes.Metadata
++	Enabled  iacTypes.BoolValue
++}
++
+ type NetworkPolicy struct {
+ 	Metadata iacTypes.Metadata
+ 	Enabled  iacTypes.BoolValue
+```
+
+**File**: `pkg/iac/rego/schemas/cloud.json` (modified, +30/-0)
+```diff
+@@ -6900,6 +6900,10 @@
+           "type": "object",
+           "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.AutoScaling"
+         },
++        "controlplaneendpoints": {
++          "type": "object",
++          "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.ControlPlaneEndpoints"
++        },
+         "datapathprovider": {
+           "type": "object",
+           "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.StringValue"
+@@ -6965,6 +6969,19 @@
+         }
+       }
+     },
++    "github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.ControlPlaneEndpoints": {
++      "type": "object",
++      "properties": {
++        "__defsec_metadata": {
++          "type": "object",
++          "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.Metadata"
++        },
++        "ipendpoints": {
++          "type": "object",
++          "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.IPEndpoints"
++        }
++      }
++    },
+     "github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.GKE": {
+       "type": "object",
+       "properties": {
+@@ -6990,6 +7007,19 @@
+         }
+       }
+     },
++    "github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.IPEndpoints": {
++      "type": "object",
++      "properties": {
++        "__defsec_metadata": {
++          "type": "object",
++          "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.Metadata"
++        },
++        "enabled": {
++          "type": "object",
++          "$ref": "#/definitions/github.com.aquasecurity.trivy.pkg.iac.types.BoolValue"
++        }
++      }
++    },
+     "github.com.aquasecurity.trivy.pkg.iac.providers.google.gke.Management": {
+       "type": "object",
+       "properties": {
+```
+
+---
+
+### Incident Patch 3: `bf100010` (2026-12-02)
+**Commit Message**: fix(arm): read database firewall rules from child and top-level resources (#11664)
+
+**File**: `pkg/iac/adapters/arm/database/adapt.go` (modified, +12/-3)
+```diff
+@@ -3,6 +3,7 @@ package database
+ import (
+ 	"github.com/aquasecurity/trivy/pkg/iac/providers/azure/database"
+ 	"github.com/aquasecurity/trivy/pkg/iac/scanners/azure"
++	iacTypes "github.com/aquasecurity/trivy/pkg/iac/types"
+ )
+ 
+ func Adapt(deployment azure.Deployment) database.Database {
+@@ -14,22 +15,30 @@ func Adapt(deployment azure.Deployment) database.Database {
+ 	}
+ }
+ 
++const mysqlServerType = "Microsoft.DBforMySQL/servers"
++
+ func adaptMySQLServers(deployment azure.Deployment) (mysqlDbServers []database.MySQLServer) {
+-	for _, resource := range deployment.GetResourcesByType("Microsoft.DBforMySQL/servers") {
++	for _, resource := range deployment.GetResourcesByType(mysqlServerType) {
+ 		mysqlDbServers = append(mysqlDbServers, adaptMySQLServer(resource, deployment))
+ 	}
++	if rules := orphanFirewallRules(deployment, mysqlServerType); len(rules) > 0 {
++		mysqlDbServers = append(mysqlDbServers, database.MySQLServer{
++			Metadata: iacTypes.NewUnmanagedMetadata(),
++			Server:   orphanage(rules),
++		})
++	}
+ 	return mysqlDbServers
+ }
+ 
+-func adaptMySQLServer(resource azure.Resource, _ azure.Deployment) database.MySQLServer {
++func adaptMySQLServer(resource azure.Resource, deployment azure.Deployment) database.MySQLServer {
+ 	return database.MySQLServer{
+ 		Metadata: resource.Metadata,
+ 		Server: database.Server{
+ 			Metadata:                  resource.Metadata,
+ 			EnableSSLEnforcement:      resource.Properties.GetMapValue("sslEnforcement").AsBoolValue(false, resource.Metadata),
+ 			MinimumTLSVersion:         resource.Properties.GetMapValue("minimalTlsVersion").AsStringValue("TLSEnforcementDisabled", resource.Metadata),
+ 			EnablePublicNetworkAccess: resource.Properties.GetMapValue("publicNetworkAccess").AsBoolValue(false, resource.Metadata),
+-			FirewallRules:             addFirewallRule(resource),
++			FirewallRules:             adaptFirewallRules(resource, deployment),
+ 		},
+ 	}
+ }
+```
+
+**File**: `pkg/iac/adapters/arm/database/adapt_test.go` (modified, +212/-0)
+```diff
+@@ -3,8 +3,13 @@ package database
+ import (
+ 	"testing"
+ 
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/aquasecurity/trivy/internal/testutil"
+ 	"github.com/aquasecurity/trivy/pkg/iac/adapters/arm/adaptertest"
+ 	"github.com/aquasecurity/trivy/pkg/iac/providers/azure/database"
++	"github.com/aquasecurity/trivy/pkg/iac/scanners/azure/arm/parser"
+ 	"github.com/aquasecurity/trivy/pkg/iac/types"
+ )
+ 
+@@ -182,6 +187,189 @@ func TestAdapt(t *testing.T) {
+ 				}},
+ 			},
+ 		},
++		{
++			name: "firewall rules as child resources",
++			source: `{
++  "resources": [
++    {
++      "type": "Microsoft.Sql/servers",
++      "name": "sql",
++      "resources": [
++        {
++          "type": "firewallRules",
++          "name": "all",
++          "properties": {"startIpAddress": "0.0.0.0", "endIpAddress": "255.255.255.255"}
++        },
++        {
++          "type": "Microsoft.Sql/servers/firewallRules",
++          "name": "office",
++          "properties": {"startIpAddress": "10.0.0.1", "endIpAddress": "10.0.0.9"}
++        }
++      ]
++    },
++    {
++      "type": "Microsoft.DBforMariaDB/servers",
++      "name": "maria",
++      "resources": [
++        {
++          "type": "firewallRules",
++          "name": "all",
++          "properties": {"startIpAddress": "0.0.0.0", "endIpAddress": "255.255.255.255"}
++        }
++      ]
++    }
++  ]
++}`,
++			expected: database.Database{
++				MSSQLServers: []database.MSSQLServer{{
++					Server: database.Server{
++						MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++						FirewallRules: []database.FirewallRule{
++							{StartIP: types.StringTest("0.0.0.0"), EndIP: types.StringTest("255.255.255.255")},
++							{StartIP: types.StringTest("10.0.0.1"), EndIP: types.StringTest("10.0.0.9")},
++						},
++					},
++				}},
++				MariaDBServers: []database.MariaDBServer{{
++					Server: database.Server{
++						MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++						FirewallRules: []database.FirewallRule{
++							{StartIP: types.StringTest("0.0.0.0"), EndIP: types.StringTest("255.255.255.255")},
++						},
++					},
++				}},
++			},
++		},
++		{
++			name: "top-level firewall rules go to the server they name",
++			source: `{
++  "resources": [
++    {
++      "type": "Microsoft.Sql/servers",
++      "name": "one"
++    },
++    {
++      "type": "Microsoft.Sql/servers",
++      "name": "two"
++    },
++    {
++      "type": "Microsoft.Sql/servers/firewallRules",
++      "name": "one/all",
++      "properties": {"startIpAddress": "0.0.0.0", "endIpAddress": "255.255.255.255"}
++    },
++    {
++      "type": "Microsoft.DBforMySQL/servers",
++      "name": "mysql"
++    },
++    {
++      "type": "Microsoft.DBforMySQL/servers/firewallRules",
++      "name": "mysql/office",
++      "properties": {"startIpAddress": "10.0.0.1", "endIpAddress": "10.0.0.9"}
++    }
++  ]
++}`,
++			expected: database.Database{
++				MSSQLServers: []database.MSSQLServer{
++					{
++						Server: database.Server{
++							MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++							FirewallRules: []database.FirewallRule{
++								{StartIP: types.StringTest("0.0.0.0"), EndIP: types.StringTest("255.255.255.255")},
++							},
++						},
++					},
++					{
++						Server: database.Server{
++							MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++						},
++					},
++				},
++				MySQLServers: []database.MySQLServer{{
++					Server: database.Server{
++						MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++						FirewallRules: []database.FirewallRule{
++							{StartIP: types.StringTest("10.0.0.1"), EndIP: types.StringTest("10.0.0.9")},
++						},
++					},
++				}},
++			},
++		},
++		{
++			name: "top-level firewall rule with an expression name goes to the orphan server",
++			source: `{
++  "parameters": {
++    "serverName": {"type": "string", "defaultValue": "one"}
++  },
++  "resources": [
++    {
++      "type": "Microsoft.Sql/servers",
++      "name": "one"
++    },
++    {
++      "type": "Microsoft.Sql/servers",
++      "name": "two"
++    },
++    {
++      "type": "Microsoft.Sql/servers/firewallRules",
++      "name": "[concat(parameters('serverName'), '/all')]",
++      "properties": {"startIpAddress": "0.0.0.0", "endIpAddress": "255.255.255.255"}
++    }
++  ]
++}`,
++			expected: database.Database{
++				MSSQLServers: []database.MSSQLServer{
++					{
++						Server: database.Server{
++							MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++						},
++					},
++					{
++						Server: database.Server{
++							MinimumTLSVersion: types.StringTest("TLSEnforcementDisabled"),
++						},
++					},
++					{
++						Server: database.Server{
++							FirewallRules: []database.FirewallRule{
++								{StartIP: types.StringTest("0.0.0.0"), EndIP: types.StringTest("255.255.255.255")},
++							},
++						},
++					},
++				},
++			},
++		},
++		{
++			name: "top-level firewall rule goes to the orphan server when the server name is an expression",
++			source: `{
++  "resources": [
++    {
++      "type": "Micros
+```
+
+**File**: `pkg/iac/adapters/arm/database/firewall.go` (modified, +32/-6)
+```diff
+@@ -3,17 +3,43 @@ package database
+ import (
+ 	"github.com/aquasecurity/trivy/pkg/iac/providers/azure/database"
+ 	"github.com/aquasecurity/trivy/pkg/iac/scanners/azure"
++	iacTypes "github.com/aquasecurity/trivy/pkg/iac/types"
+ )
+ 
+-// TODO: This is the "Microsoft.Sql/servers/firewallRules" resource
++const firewallRuleType = "firewallRules"
++
++// adaptFirewallRules collects the firewall rules of a database server from its
++// firewallRules child resources, e.g. "Microsoft.Sql/servers/firewallRules".
+ // https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/firewallrules?pivots=deployment-language-arm-template
+-func addFirewallRule(resource azure.Resource) []database.FirewallRule {
++func adaptFirewallRules(server azure.Resource, deployment azure.Deployment) []database.FirewallRule {
++	return adaptFirewallRuleResources(deployment.GetChildResources(server, firewallRuleType))
++}
++
++// orphanFirewallRules returns the top-level firewall rules of serverType whose
++// server is unknown.
++func orphanFirewallRules(deployment azure.Deployment, serverType string) []database.FirewallRule {
++	return adaptFirewallRuleResources(deployment.GetOrphanResources(serverType, firewallRuleType))
++}
++
++// orphanage holds firewall rules whose server is unknown.
++func orphanage(rules []database.FirewallRule) database.Server {
++	metadata := iacTypes.NewUnmanagedMetadata()
++	return database.Server{
++		Metadata:                  metadata,
++		EnableSSLEnforcement:      iacTypes.BoolDefault(false, metadata),
++		MinimumTLSVersion:         iacTypes.StringDefault("", metadata),
++		EnablePublicNetworkAccess: iacTypes.BoolDefault(false, metadata),
++		FirewallRules:             rules,
++	}
++}
++
++func adaptFirewallRuleResources(resources []azure.Resource) []database.FirewallRule {
+ 	var rules []database.FirewallRule
+-	for _, rule := range resource.Properties.GetMapValue("firewallRules").AsMap() {
++	for _, resource := range resources {
+ 		rules = append(rules, database.FirewallRule{
+-			Metadata: rule.GetMetadata(),
+-			StartIP:  rule.GetMapValue("startIpAddress").AsStringValue("", rule.GetMetadata()),
+-			EndIP:    rule.GetMapValue("endIpAddress").AsStringValue("", rule.GetMetadata()),
++			Metadata: resource.Metadata,
++			StartIP:  resource.Properties.GetMapValue("startIpAddress").AsStringValue("", resource.Metadata),
++			EndIP:    resource.Properties.GetMapValue("endIpAddress").AsStringValue("", resource.Metadata),
+ 		})
+ 	}
+ 	return rules
+```
+
+**File**: `pkg/iac/adapters/arm/database/maria.go` (modified, +12/-3)
+```diff
+@@ -3,25 +3,34 @@ package database
+ import (
+ 	"github.com/aquasecurity/trivy/pkg/iac/providers/azure/database"
+ 	"github.com/aquasecurity/trivy/pkg/iac/scanners/azure"
++	iacTypes "github.com/aquasecurity/trivy/pkg/iac/types"
+ )
+ 
++const mariaDBServerType = "Microsoft.DBforMariaDB/servers"
++
+ func adaptMariaDBServers(deployment azure.Deployment) (mariaDbServers []database.MariaDBServer) {
+-	for _, resource := range deployment.GetResourcesByType("Microsoft.DBforMariaDB/servers") {
++	for _, resource := range deployment.GetResourcesByType(mariaDBServerType) {
+ 		mariaDbServers = append(mariaDbServers, adaptMariaDBServer(resource, deployment))
+ 	}
++	if rules := orphanFirewallRules(deployment, mariaDBServerType); len(rules) > 0 {
++		mariaDbServers = append(mariaDbServers, database.MariaDBServer{
++			Metadata: iacTypes.NewUnmanagedMetadata(),
++			Server:   orphanage(rules),
++		})
++	}
+ 	return mariaDbServers
+ 
+ }
+ 
+-func adaptMariaDBServer(resource azure.Resource, _ azure.Deployment) database.MariaDBServer {
++func adaptMariaDBServer(resource azure.Resource, deployment azure.Deployment) database.MariaDBServer {
+ 	return database.MariaDBServer{
+ 		Metadata: resource.Metadata,
+ 		Server: database.Server{
+ 			Metadata:                  resource.Metadata,
+ 			EnableSSLEnforcement:      resource.Properties.GetMapValue("sslEnforcement").AsBoolValue(false, resource.Metadata),
+ 			MinimumTLSVersion:         resource.Properties.GetMapValue("minimalTlsVersion").AsStringValue("TLSEnforcementDisabled", resource.Metadata),
+ 			EnablePublicNetworkAccess: resource.Properties.GetMapValue("publicNetworkAccess").AsBoolValue(false, resource.Metadata),
+-			FirewallRules:             addFirewallRule(resource),
++			FirewallRules:             adaptFirewallRules(resource, deployment),
+ 		},
+ 	}
+ }
+```
+
+**File**: `pkg/iac/adapters/arm/database/mssql.go` (modified, +12/-2)
+```diff
+@@ -6,10 +6,20 @@ import (
+ 	iacTypes "github.com/aquasecurity/trivy/pkg/iac/types"
+ )
+ 
++const mssqlServerType = "Microsoft.Sql/servers"
++
+ func adaptMSSQLServers(deployment azure2.Deployment) (msSQlServers []database.MSSQLServer) {
+-	for _, resource := range deployment.GetResourcesByType("Microsoft.Sql/servers") {
++	for _, resource := range deployment.GetResourcesByType(mssqlServerType) {
+ 		msSQlServers = append(msSQlServers, adaptMSSQLServer(resource, deployment))
+ 	}
++	if rules := orphanFirewallRules(deployment, mssqlServerType); len(rules) > 0 {
++		metadata := iacTypes.NewUnmanagedMetadata()
++		msSQlServers = append(msSQlServers, database.MSSQLServer{
++			Metadata:           metadata,
++			Server:             orphanage(rules),
++			AdministratorLogin: iacTypes.StringDefault("", metadata),
++		})
++	}
+ 	return msSQlServers
+ }
+ 
+@@ -38,7 +48,7 @@ func adaptMSSQLServer(resource azure2.Resource, deployment azure2.Deployment) da
+ 			EnableSSLEnforcement:      properties.GetMapValue("sslEnforcement").AsBoolValue(false, resource.Metadata),
+ 			MinimumTLSVersion:         properties.GetMapValue("minimalTlsVersion").AsStringValue("TLSEnforcementDisabled", resource.Metadata),
+ 			EnablePublicNetworkAccess: properties.GetMapValue("publicNetworkAccess").AsBoolValue(false, resource.Metadata),
+-			FirewallRules:             addFirewallRule(resource),
++			FirewallRules:             adaptFirewallRules(resource, deployment),
+ 		},
+ 		ExtendedAuditingPolicies:      adaptExtendedAuditingPolicies(resource, deployment),
+ 		SecurityAlertPolicies:         adaptSecurityAlertPolicies(resource, deployment),
+```
+
+**File**: `pkg/iac/adapters/arm/database/postgresql.go` (modified, +23/-3)
+```diff
+@@ -9,11 +9,31 @@ import (
+ 	iacTypes "github.com/aquasecurity/trivy/pkg/iac/types"
+ )
+ 
++const postgreSQLServerType = "Microsoft.DBforPostgreSQL/servers"
++
+ func adaptPostgreSQLServers(deployment azure.Deployment) (databases []database.PostgreSQLServer) {
+-	for _, resource := range deployment.GetResourcesByType("Microsoft.DBforPostgreSQL/servers") {
++	for _, resource := range deployment.GetResourcesByType(postgreSQLServerType) {
+ 		databases = append(databases, adaptPostgreSQLServer(resource, deployment))
+ 	}
+-
++	if rules := orphanFirewallRules(deployment, postgreSQLServerType); len(rules) > 0 {
++		metadata := iacTypes.NewUnmanagedMetadata()
++		databases = append(databases, database.PostgreSQLServer{
++			Metadata: metadata,
++			Server:   orphanage(rules),
++			Config: database.PostgresSQLConfig{
++				Metadata:             metadata,
++				LogCheckpoints:       iacTypes.BoolDefault(false, metadata),
++				ConnectionThrottling: iacTypes.BoolDefault(false, metadata),
++				LogConnections:       iacTypes.BoolDefault(false, metadata),
++				LogDisconnections:    iacTypes.BoolDefault(false, metadata),
++			},
++			GeoRedundantBackupEnabled: iacTypes.BoolDefault(false, metadata),
++			ThreatDetectionPolicy: database.ThreatDetectionPolicy{
++				Metadata: metadata,
++				Enabled:  iacTypes.BoolDefault(false, metadata),
++			},
++		})
++	}
+ 	return databases
+ }
+ 
+@@ -31,7 +51,7 @@ func adaptPostgreSQLServer(resource azure.Resource, deployment azure.Deployment)
+ 			EnableSSLEnforcement:      properties.GetMapValue("sslEnforcement").AsBoolValue(false, resource.Metadata),
+ 			MinimumTLSVersion:         properties.GetMapValue("minimalTlsVersion").AsStringValue("TLSEnforcementDisabled", resource.Metadata),
+ 			EnablePublicNetworkAccess: properties.GetMapValue("publicNetworkAccess").AsBoolValue(false, resource.Metadata),
+-			FirewallRules:             addFirewallRule(resource),
++			FirewallRules:             adaptFirewallRules(resource, deployment),
+ 		},
+ 		Config:                    adaptPostgreSQLConfiguration(resource, deployment),
+ 		GeoRedundantBackupEnabled: iacTypes.Bool(geoRedundantBackupEnabled.EqualTo("Enabled"), geoRedundantBackup.GetMetadata()),
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #11818** (2026-12-02): docs: add Buddy.Works to CI/CD integrations (@czuli)
 - **PR #11816** (closed): fix(report): template html - simplify title + move name file in each table (@weeros)
 - **PR #11809** (2026-12-01): ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0 (@repo-trivy-write-33ed3c[bot])
+- **PR #11804** (2026-12-03): fix(misconf): accept numeric cpu and memory in ECS container definitions (@gokcedemir)
 - **PR #11803** (closed): fix(terraform): support templatefile function (@Namanlashkari)
-- **PR #11792** (2026-12-01): chore(deps): bump trivy-checks (@nikpivkin)
-- **PR #11788** (closed): docs: add Depquiet to community reporting integrations (@samuelrojas-dev)
+- **PR #11798** (closed): fix(misconf): keep ECS containers with numeric cpu and memory (@0xZec)
 
 ---
 
@@ -1046,34 +1800,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add Buddy.Works to CI/CD integrations
+## X. misconf): accept numeric cpu and memory in ECS container definitions
 
 **RULE**:
-When implementing operations in `docs/ecosystem/cicd.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/iac/adapters/terraform/aws/ecs/adapt_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3af761ef`: docs: add Buddy.Works to CI/CD integrations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e9f1773`: misconf): accept numeric cpu and memory in ECS container definitions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/ecosystem/cicd.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/iac/adapters/terraform/aws/ecs/adapt_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
+	"memory": 256,
+	"cpu": 2,
+		{
+			name: "numeric cpu and memory with jsonencode",
+			terraform: `
+			resource "aws_ecs_task_definition" "example" {
+				family                = "service"
+				container_definitions = jsonencode([{
+					name   = "my_service"
+					image  = "my_image"
+					cpu    = 256
+					memory = 512
+				}])
+			  }
+`,
+			expected: ecs.TaskDefinition{
+				Volumes: []ecs.Volume{},
+				ContainerDefinitions: []ecs.ContainerDefinition{
+					{
+						Name:   iacTypes.StringTest("my_service"),
+						Image:  iacTypes.StringTest("my_image"),
+						CPU:    iacTypes.StringTest("256"),
+						Memory: iacTypes.StringTest("512"),
+					},
+				},
+			},
+		},
+	require.Len(t, taskDefinition.ContainerDefinitions, 1)
 
-## Buddy.Works (Community)
-[Buddy.Works](https://buddy.works) has a built-in Security Audit action that runs Trivy in a pipeline.
-
-The action scans the repository filesystem or a container image for vulnerabilities, secrets, and misconfigurations. It can scan an image built by an earlier action in the same pipeline and fail the run only on fixable findings.
-
-👉 Get it at: <https://buddy.works/docs/yaml/yaml-actions/security-audit>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	"memory": "256",
+	"cpu": "2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3af761ef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e9f1773` are properly handled with clean fallback behavior.

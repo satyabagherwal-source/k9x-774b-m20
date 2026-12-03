@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T12:19:38.702Z",
+  "last_updated": "2026-12-03T12:29:46.162Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -93,7 +93,7 @@
       "staged_for_review": 1
     },
     "astral-sh-uv-learnings.md": {
-      "processed_at": "2026-12-02T09:39:11.671Z",
+      "processed_at": "2026-12-03T12:29:41.097Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1948,7 +1948,7 @@
       "staged_for_review": 0
     },
     "saffsanity-sill-learnings.md": {
-      "processed_at": "2026-11-26T12:20:21.109Z",
+      "processed_at": "2026-12-03T12:29:44.983Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3273,9 +3273,9 @@
       "staged_for_review": 0
     },
     "faker-js-faker-learnings.md": {
-      "processed_at": "2026-11-28T14:47:32.614Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-03T12:29:42.673Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md": {
       "processed_at": "2026-11-29T19:38:04.523Z",
@@ -4308,7 +4308,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7272,
+  "total_dossiers_evaluated": 7275,
   "total_canonical_promoted": 692,
-  "total_staged_for_review": 5505
+  "total_staged_for_review": 5508
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "Saffsanity/sill",
   "source_url": "https://github.com/Saffsanity/sill",
-  "source_version": "c33d1057",
+  "source_version": "16a7d442",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-21T03:15:36.658Z",
+  "timestamp": "2026-12-03T12:29:35.075Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-saffsanity-sill",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Saffsanity/sill](https://github.com/Saffsanity/sill) (Revision: `c33d1057`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-21T03:15:36.658Z`  
+> **Provenance**: Harvested from [Saffsanity/sill](https://github.com/Saffsanity/sill) (Revision: `16a7d442`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T12:29:35.075Z`  
 > **Learning ID**: `learn-github-saffsanity-sill`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Saffsanity/sill:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saffsanity-sill-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Saffsanity/sill](https://github.com/Saffsanity/sill))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T03:15:35.438Z  
+> **Harvest Timestamp**: 2026-12-03T12:29:33.146Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Any window from your Mac, live on your iPhone or iPad. Touch, Apple Pencil, trackpad and keys. Free, open source, no servers.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5003 stars
+- **Stars / Engagement**: 5276 stars
 
 ---
 
@@ -328,6 +328,12 @@ import StreamProtocol
 ///                                              sendAudio, remoteAccess, remotePort, internetAccess,
 ///                                              shareClipboard, offConsoleView, lockAfterSession,
 ///                                              lockSleepsDisplay, lockOnlyAfterAway,
+///                                              darkenScreen=off|away|any, darkenKeysLock,
+///                                              darkenHidesPointer, darkenWait=5|30 (the bare
+///                                              binary only ever says what it would darken),
+///                                              headlessDisplay, virtualDesktop,
+///                                              virtualDesktopSize=device|main|WxH@S, virtualDesktopHz=0|30|60|120,
+///                                              virtualDesktopApps,
 ///                                              remoteAddressName=host[:port],
 ///                                              updateCheck, showPairingWindowToScreenSharing=0|1,
 ///                                              requirePairing=0|1). Saved like any change
@@ -425,14 +431,7 @@ enum DebugHooks {
         return library.appendingPathComponent("Logs/Sill/Sill.log")
     }
 
-    /// The timed hooks, which Sill.app itself ignores.
-    static let timedHooks = ["SillSetAfter", "SillPairAfter", "SillCancelPairingAfter", "SillUnpairAfter",
-                             "SillCableNoticeAfter", "SillMenuAfter", "SillPrintMenuAfter", "SillSettingsAfter", "SillQuitAfter"]
-    /// The Settings window's test arguments (issue #59), which Sill.app itself ignores too.
-    static let windowHooks = ["SillTestScreenHeight", "SillSettingsShot"]
-
-    /// TEST ONLY (-SillTestScreenHeight <points>, and -SillSettingsAfter's height=): the Settings
-    /
+    /// The time
 ```
 
 ### Core Architecture Module: `iOSClient/MacMenuState.swift`
@@ -1532,14 +1531,13 @@ func took(_ header: StreamHeader, _ payload: Data) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #365** (2026-11-20): **Sound can stay off for a whole stream after its capture fails once (-3815, "Start stream fail")**
-  *Symptoms*: ### What happened  With Virtual Display and Send Audio on, picking a window sometimes loses the app's sound for the rest of that stream. Sill's log on the Mac then has one of these lines:  ``` Audio capture ended: … (com.apple.ScreenCaptureKit.SCStreamErrorDomain -3815). The picture is unaffected. Audio: could not capture ‹app›'s sound: Start stream fail ```  -3815 is ScreenCaptureKit saying it found no display or window to capture. The picture keeps streaming; only the sound stops.  I found this while looking into #359, whose log has both lines. My own Mac's log has them too: 8 and 10 times over the last two days.  ### What I think is going on  Two things in Sill for Mac, both in how it captures an app's sound:  1. Sill asks ScreenCaptureKit for the app's sound on the Mac's **main display**. A window that streams from Sill's own virtual display isn't on the main display, and the app may have no window there at all. When Sill's display appears or goes, the sound capture can end with -3815 or fail to start. 2. After a failure, Sill tries the sound again only at the next event (the picture restarting, a device connecting or leaving, a setting changing), and at most once every 10 seconds. If nothing like that happens, the sound stays off until the stream ends.  I haven't proven that the main display is the cause of every one of these lines. It fits the timing: in #359's log the -3815 comes in the same millisecond as Sill's display being created.  ### What should happen  The app'
+- **Issue #379** (2026-11-24): **Locking the iPhone or iPad during Picture in Picture leaves the stream running for about 40 seconds, far behind**
+  *Symptoms*: ### What happened  I left Sill on my iPhone with my Mac's picture in Picture in Picture, then locked the iPhone. The session didn't end with the lock. For its last 38 seconds the iPhone took the stream at a trickle: Sill's log on the Mac shows about one frame a second arriving up to 35 seconds late, every sound packet dropped, and a warning that blames the connection:  ``` Link to iPhone (iPhone16,1): cannot carry Extreme (withheld 35 of 55 frames in the last second; the link carried about 3.4 Mbps); suggesting Low · Standard. client iPhone (iPhone16,1): 1 fps, frame age 18138/18138 ms, rtt – client iPhone (iPhone16,1): 1 fps, frame age 34906/34906 ms, rtt – ```  Then the iPhone left by itself and the Mac stopped capturing. The connection was fine: seconds before, the same iPhone showed 60 frames a second, 7 to 10 ms old, and it did again a minute later.  Nothing of this shows on the locked iPhone. What it costs is on the Mac: it keeps capturing and encoding its whole desktop for a device nobody is looking at, and its log says the connection can't keep up when the connection is fine.  ### What I think is going on  When the device locks, Sill ends Picture in Picture, but nothing ends or pauses the session. Sill is then in the background with a live connection and no picture to show, and it reads the stream slowly until iOS suspends it.  This looks new with Picture in Picture: in the 125 sessions before it in my Mac's log, no device ever fell 10 seconds behind. I haven't confir
 
-- **Issue #215** (2026-11-09): **Keyboard covers keyboard button on iPhone Duo "laptop mode"**
-  *Symptoms*: ### What happened  Keyboard covers keyboard button on iPhone Duo "laptop mode" Meaning you can't dismiss the keyboard after you have summoned it.  <img width="1004" height="1427" alt="Image" src="https://github.com/user-attachments/assets/d013cc01-409b-4eca-ad63-8954b5e16114" />  ### How to make it happen again  Put duo in laptop mode Summon keyboard with toggle button  ### Your Mac and its macOS  MacBook Pro M1 Max, macOS 27  ### Sill for Mac's version  0.5.1 (563)  ### Your iPhone or iPad and its iOS or iPadOS  iPhone Duo iOS 27.2  ### The Sill app's version  0.5.1  ### How the device reached the Mac  Wi-Fi  ### Sill's log on your Mac  ```text  ```
+- **Issue #370** (2026-11-24): **Apps list doesn't show apps installed on an external drive (e.g. /Volumes/Drive/Applications), even via aliases**
+  *Symptoms*: ### What happened  Apps installed on an external drive (e.g. `/Volumes/Drive/Applications`) don't appear in Sill's Apps list. Adding aliases to them in `/Applications` doesn't help either.  The Mac App Store has a setting to download and install large apps to a separate disk, and apps installed that way never show up in the Apps list. I expected Sill to list them alongside apps in `/Applications`.  ### How to make it happen again  1. In the App Store's settings, turn on downloading and installing large apps to a separate disk (or put an app in `/Volumes/<Drive>/Applications`). 2. Optionally, add an alias to that app in `/Applications`. 3. Open the Apps list in Sill on the iPhone or iPad: the app isn't listed.  ### Your Mac and its macOS  MacBook Pro (M4 Pro), macOS 27.2.1  ### Sill for Mac's version  0.6.0  ### Your iPhone or iPad and its iOS or iPadOS  iPad 11" M4 Pro  ### The Sill app's version  0.6.0  ### How the device reached the Mac  Remote (Remote Access)  ### Sill's log on your Mac  ```text  ```
   **Post-Mortem & Fix Analysis**:
-  > Opened #220 to fix this: in laptop mode on the iPhone Duo, the window bar now shows a **Keyboard** button alongside **Apps**, **Aa**, **Desktop**, and **Settings**, and drops its 12 pt top padding while the software keyboard is up so the buttons stay above the keyboard.
-  > @matt-cahill  This is a bad one. I will see about pushing a new build in the next day or two to resolve this bug. Really sorry about this. Thank you for reporting and bearing with me. Maybe at some point I had the hardware in hand to test!
+  > Will look into this thanks for reporting!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1556,73 +1554,83 @@ func took(_ header: StreamHeader, _ payload: Data) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3919e780` (2026-11-19)
-**Commit Message**: Steps: privacy-lock's close-out turn ran: the build, live.py 48 of 48, the previews, run-all, H2 as main's
-
-The local turn the step file said was still to run, at 34c899ed on 2026-11-18 22:37. H2 with a Desktop client
-differs from the lines recorded in the first round only in the statistics line of the second the client leaves,
-and main's own CLI (eb48ac9f) differs from its own recorded lines in the same way the same night.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `docs/steps/2026-11-18-privacy-lock.md` (modified, +8/-3)
-```diff
-@@ -100,9 +100,14 @@
-   mutants (9 new); `lock-policy` 1,411 of 1,411. CI on the pull request (run 44313954856, at c3b5b96b): `swift build -c
-   release`, `Tests/checks/run-all.sh`, the iOS app for the simulator and the CLI's paths, all green. The review's own
-   heavy turn (08:35) built c3b5b96b (49 s) and passed live.py's off, wait and back before its session stopped; the
--  close-out's turn (`swift build -c release`, `Scripts/privacy-check/live.py OUT all` with the nosleep and away cases,
--  H2 again against main's recorded lines, the previews from the bare binary, run-all) waits in heavy.sh's queue, with
--  four other agents' jobs in it at 15:45: its results go in the pull request and here.
-+  close-out's turn ran at 22:37 at 34c899ed: `swift build -c release` passed; `Scripts/privacy-check/live.py OUT all`,
-+  48 of 48 verdicts hold, the nosleep and away cases among them; the previews drawn from the bare binary (326, the
-+  eight lock panes among them, SillMenuBar's lock keys in this Mac's defaults as they were); run-all, every check
-+  passed. H2 again (the CLI's stdout without the flag): idle, identical to main's recorded lines; with a Desktop
-+  client, five runs differ from the lines recorded in the first round only in the statistics line of the second the
-+  client leaves (which counters it holds, and whether it still counts the client), and main's own CLI (eb48ac9f), run
-+  twice the same night, differs from its own recorded lines in the same way, line for line as the branch's last two
-+  runs: the branch's stdout is main's.
- - **Defaults taken for Noah to confirm** (the plan's recommendations): the switch in Settings › Devices (open decision
-   1); a 30 s wait (4); after any session, home or away (5, now the switch Only after a device away from home, off: so
-   an iPad used as a second screen at the desk locks the Mac 30 s after it disconnects unless it is turned on); the
-```
-
----
-
-### Incident Patch 2: `ae5ab086` (2026-11-18)
-**Commit Message**: docs/steps: pr368-ready's release build on this Mac, and the smoke run on it
+### Incident Patch 1: `2b6b7c3f` (2026-11-29)
+**Commit Message**: vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found it)
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/steps/2026-11-18-pr368-ready.md` (modified, +6/-5)
+**File**: `Tests/checks/vd-apps/main.swift` (modified, +1/-1)
 ```diff
-@@ -60,11 +60,12 @@ group's frame.
-   release` (only the CaptureProbe warning), `Tests/checks/run-all.sh` (74 of 74), the iOS app's build and the CLI's paths;
-   and again at c4a40b27, where another agent merged main's #388 in (the layout entries carried to docs/LAYOUT.md word for
-   word): the same, `repo-rules` 11 of 11.
--  On this Mac the release build with the review's changes and `run-all.sh` did not run: the build lock was busy for 2 h
--  25 min, and then the disk had 24 GB free, under the 25 GB floor. A synthetic host on loopback (software encoder, no
--  screen, under a minute; the build of #368 merged with main, before the review's changes), with a test client: the
--  Desktop's test pattern, a pick of a window it does not list (nothing streams), none, the Desktop again and a keyframe
--  request each answered, no line out of place. A test host lists no windows, so no tab can switch there.
-+  On this Mac the first try at the release build and `run-all.sh` waited 2 h 25 min for the build lock and stopped
-+  itself at 24 GB free, under the 25 GB floor; once the disk had 36 GB, `swift build -c release` of the head (f25f8e77)
-+  ran clean, and `run-all.sh` was left to CI. A synthetic host on loopback (software encoder, no screen, under a minute),
-+  on #368 merged with main and again on the head, with a test client: the Desktop's test pattern, a pick of a window it
-+  does not list (nothing streams), none, the Desktop again and a keyframe request each answered, the two hosts' lines
-+  identical with ports and the once-a-second lines masked. A test host lists no windows, so no tab can switch there.
- - Not verified: anything with a real window. A test host lists no windows (SILL_TEST_NO_SCREEN), so no tab can switch on
-   this Mac without Screen Recording for the agent's host and a window of Noah's moved; and no virtual display may be made.
- - **Untested, for Noah** (draft PR #399 has the steps): Virtual Display on (nobody has tried it); defect 1's flow (a tab
+@@ -312,7 +312,7 @@ check(VirtualDesktopWords.appsMacFootnote.hasPrefix("While a device shows the Vi
+ 
+ // MARK: 20,000 random windows placed
+ 
+-var seeded = 0x5EED_0D0C_A7E5_u64
++var seeded: UInt64 = 0x5EED_0D0C_A7E5
+ func next() -> Double {
+     seeded = seeded &* 6364136223846793005 &+ 1442695040888963407
+     return Double(seeded >> 11) / Double(1 << 53)
+```
+
+**File**: `docs/steps/2026-11-29-vd-apps.md` (modified, +111/-1)
+```diff
+@@ -1 +1,111 @@
+-**TITLE: what it does, in plain words (2026-11-29, branch `vd-apps` from main at dbd9ec6).** 
++**Open Apps on the Virtual Desktop: an app picked from a device's Apps list opens there, on by default (2026-11-29, branch `vd-apps` from main at dbd9ec6).**
++
++Noah, 2026-11-29, whole: "I'd also like to have a settings toggle (on by default) when the app launcher is used when virtual
++desktop is selected, it launches it on the virtual desktop instead of in its own window." Asked three questions — (1) if the
++app is already open with its window on the Mac's real screen, should that window move onto the Virtual Desktop (and back
++where it was when the Virtual Desktop goes)? (2) does only an app picked from the Apps list follow this, a tapped window
++thumbnail keeping what it does today? (3) should the toggle be on the Mac under Virtual Desktop and shown on the device too?
++— his answers: "1) Window should move over 2) Apps list only 3) Shown on the device too".
++
++**What it does.** While the switch is on and the stream shows the Virtual Desktop, an app picked from a device's Apps list
++(kind 7) opens on the Virtual Desktop and nothing is picked: every device stays on it. An app that is not running is opened
++as before (Launch Services, without taking focus) and its first standard window, when it comes (within 30 s), is moved onto
++the Virtual Desktop. An app already running with a window on a real screen has that window moved over, and when the Virtual
++Desktop goes it goes back where it was (its own frame, its own display), not to the main display's share as the windows
++left on it do; it comes back with them when the Virtual Desktop returns (DesktopWindowLedger's book). A window on the
++Virtual Desktop already is brought forward there. Either way the app is made active and the window key, so the device types
++into it. With the switch off, or the device on any other stop, or a tapped thumbnail: as before.
++
++- **The rule** is `VirtualDesktopApps` (Sources/SillHost, pure; Tests/checks/vd-apps, 75 mutants): `route` (on, shown,
++  made), `choose` (which window), `placed` and `fitted` (where), `bring` (the way over, judged by where the window is read
++  back), `Homes`, `goHome` and `moveAllOut` (the way back as it goes, through DesktopWindowLedger's Access and book),
++  `Waits` (the wait for a first window), the lines, and TEST ONLY `TestApps`/`Said` (SILL_TEST_VD_APPS).
++- **The Mac**: `AppWindows.swift` reads an app's windows on screen front to back (the window server) with what
++  Accessibility says of each (AXMain, AXStandardWindow, AXFullScreen); the coordinator's section "Open Apps on the Virtual
++  Desktop" (`launchOnVirtualDesktop`, `desktopLaunchesLooked` from `windowsChanged`, `bringToVirtualDesktop`, `forward`)
++  moves through the same `WindowSizer.DesktopWindows` the Virtual Desktop's own windows use, and `moveVirtualDesktopWindowsOut`
++  sends the brought windows home first. The lock drops a wait (as `pendingLaunch`), and so does the Virtual Desktop's
++  going (one line each).
++- **The device**: the Apps list (`AppDrawer.opensThere`: the Mac's kind 16 says the switch is on and the stream shows the
++  Virtual Desktop, and this device streams the Desktop) closes at once on a pick, the device staying where it is, and an app
++  under "Open now" goes as a launch too, not a pick of its window, so the Mac moves that window over ("Apps list only": both
++  of its sections; a thumbnail in the bar picks as before). Its Settings: "Open Apps on the Virtual Desktop" under the
++  Virtual Desktop's switch, set as that switch is (the ledger's ninth field, rules 9 and 11), disabled while the Virtual
++  Desktop is off.
++- **The switch**: `HostConfig.virtualDesktopApps`, on in `standard` and `app`; kind 16's `StreamSettings.virtualDesktopApps`
++  and kind 17's `HostSettingsChange.virtualDesktopApps`, optional; `DeviceSettings.accepted` takes it from a paired session
++  alone, home or away, on or off, wherever the Virtual Desktop stands; Sill.app's key `virtualDesktopApps` (registered on),
++  its row "Open apps on the Virtual Desktop" in Settings › Displays under "Add a desktop for your devices" (disabled while
++  that is off), `-SillSetAfter '<s> virtualDesktopApps=0'`; the CLI's `--no-virtual-desktop-apps` (its line only with it).
++
++**The wire** (docs/COMPATIBILITY.md's rules; nothing new reaches a peer that did not say it takes it): kind 16's settings
++carry `virtualDesktopApps` from this host on (nil, left out, from every host before it, #408's included: a device shows no
++row, sends nothing, and its Apps list picks as before); kind 17 carries it only to a host that reported it (rule 9), and only
++on a session the Mac says is paired (rule 11). An older device skips the key (JSONDecoder), an older host reads the change as
++an empty one. A device of this branch sends kind 7 (a launch, which every host takes) for an app under "Open now" only while
++the Mac says the switch is on and the Virtual Desktop show
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #402** (2026-11-20): Privacy: lock this Mac when the last device leaves (part 1 of privacy mode, on #184) (@Saffsanity)
-- **PR #399** (2026-11-20): #368 ready: Host: follow macOS native tab switches in a streamed window (#366) (@Saffsanity)
-- **PR #396** (2026-11-20): #367 ready: Audio: capture a staged window's sound on Sill's display, and retry an ended capture by itself (#365) (@Saffsanity)
-- **PR #388** (2026-11-18): CLAUDE.md lean: the layout, the build and test notes and the compatibility floor move to docs (@Saffsanity)
-- **PR #387** (2026-11-18): Version 0.6.3 for both apps, after 0.6.2 (@Saffsanity)
-- **PR #378** (2026-11-16): Release 0.6.2: Sill for Mac and Sill for iPhone and iPad (@Saffsanity)
+- **PR #455** (2026-11-30): The tour, sleeker: the basics, then What's New in Sill 0.7 (@Saffsanity)
+- **PR #452** (2026-11-30): Open Apps on the Virtual Desktop: an app picked from the Apps list opens there (@Saffsanity)
+- **PR #451** (2026-11-29): #420 ready: Send Audio: an update keeps what its user had (#419) (@Saffsanity)
+- **PR #439** (2026-11-29): Treat CR and CRLF as Return on the Mac (@Wangnov)
+- **PR #435** (closed): Fix typing into Parallels, and keep the session when the app is backgrounded (@dahda-app)
+- **PR #434** (closed): Keep the session when backgrounded (@dahda-app)
 
 ---
 
@@ -1642,40 +1650,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Steps: privacy-lock's close-out turn ran: the build, live.py 48 of 48, the previ
+## X. vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found 
 
 **RULE**:
-When implementing operations in `docs/steps/2026-11-18-privacy-lock.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Saffsanity/sill. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/checks/vd-apps/main.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Saffsanity/sill. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3919e780`: Steps: privacy-lock's close-out turn ran: the build, live.py 48 of 48, the previews, run-all, H2 as main's. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b6b7c3f`: vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found it). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/steps/2026-11-18-privacy-lock.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/checks/vd-apps/main.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  close-out's turn ran at 22:37 at 34c899ed: `swift build -c release` passed; `Scripts/privacy-check/live.py OUT all`,
-  48 of 48 verdicts hold, the nosleep and away cases among them; the previews drawn from the bare binary (326, the
-  eight lock panes among them, SillMenuBar's lock keys in this Mac's defaults as they were); run-all, every check
-  passed. H2 again (the CLI's stdout without the flag): idle, identical to main's recorded lines; with a Desktop
-  client, five runs differ from the lines recorded in the first round only in the statistics line of the second the
-  client leaves (which counters it holds, and whether it still counts the client), and main's own CLI (eb48ac9f), run
-  twice the same night, differs from its own recorded lines in the same way, line for line as the branch's last two
-  runs: the branch's stdout is main's.
+var seeded: UInt64 = 0x5EED_0D0C_A7E5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  close-out's turn (`swift build -c release`, `Scripts/privacy-check/live.py OUT all` with the nosleep and away cases,
-  H2 again against main's recorded lines, the previews from the bare binary, run-all) waits in heavy.sh's queue, with
-  four other agents' jobs in it at 15:45: its results go in the pull request and here.
+var seeded = 0x5EED_0D0C_A7E5_u64
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3919e780` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b6b7c3f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/uv",
   "source_url": "https://github.com/astral-sh/uv",
-  "source_version": "47f5c59c",
+  "source_version": "68d13fb9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T09:38:51.985Z",
+  "timestamp": "2026-12-03T12:29:30.039Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-uv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `47f5c59c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T09:38:51.985Z`  
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `68d13fb9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T12:29:30.039Z`  
 > **Learning ID**: `learn-github-astral-sh-uv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/uv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:38:50.123Z  
+> **Harvest Timestamp**: 2026-12-03T12:29:28.076Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 92866 stars
+- **Stars / Engagement**: 92935 stars
 
 ---
 
@@ -1509,11 +1509,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23447** (2026-11-30): **Preserve the version when inserting a missing dot before `*`**
-  *Symptoms*: With `requests==2.32.3*` in `pyproject.toml`, uv rewrites the requirement to `requests==2.3.*` and can end up installing `2.3.0`. The capture group matches `2.3` twice, but only the last capture makes it into the replacement.  We only need to match the last two version components before `*`. This PR captures them once and allows multiple digits in either, so `==2.32.3*` becomes `==2.32.3.*` and `!=12.34*` becomes `!=12.34.*`.  When parsing fails, we already apply this fixup to the whole requirement, including [quoted marker values](https://github.com/astral-sh/uv/pull/23447#discussion_r4739094659). Today we can rewrite `'6.1*'` in a marker. With this change we can also rewrite `'6.12*'`. We'll address that separately.  Fixes #23406. 
+- **Issue #23515** (2026-12-02): **Reuse locks after removing redundant `exclude-newer-package` overrides**
+  *Symptoms*: Removing an absolute `exclude-newer-package` override forces a new resolution even after the global `exclude-newer` cutoff has caught up with it. This can make `uv lock --check --offline` fail when registry metadata is unavailable.  uv already allows lock reuse when an absolute global or package cutoff moves forward, since every previously eligible upload stays eligible (astral-sh/uv#19571). Apply the same reasoning to the cutoffs that take effect when a package override is removed.  Removing the override can expose a stricter index cutoff, so use the resolver's URL lookup to find the cutoff for the package on each known index. Reuse the lock if the global cutoff and every enabled index cutoff for the package are absolute and at least as late as the removed override. 
 
-- **Issue #23394** (2026-11-24): **Ignore pins with unsatisfiable markers in `uv pip compile --universal`**
-  *Symptoms*: We reuse pins from the existing output file to allow yanked versions. A pin whose marker can never match should not opt us into a yanked version.
+- **Issue #23512** (2026-12-02): **Compare relative `exclude-newer` cutoffs by span during lock validation**
+  *Symptoms*: An unchanged relative `exclude-newer-package` override can cause `uv lock --check` to miss a tighter cutoff for another package. uv reads the clock separately for the locked and configured spans. If the clock advances between reads, the package comparison returns `RelativeTimestampChanged` before checking the next override. Lock validation discards that result and can accept a stale lockfile.  The original skip in lock validation lets uv reuse a lockfile when only the clock has advanced (astral-sh/uv#16814). The skip in the global cutoff comparison lets uv continue to the package overrides when the global span is unchanged (astral-sh/uv#19022).  Comparing relative cutoffs by span preserves both behaviors and lets the package comparison continue past an unchanged override. Equal spans now yield no change, eliminating the only case that produced `RelativeTimestampChanged` and the need for its filters. Changing a span, switching between relative and absolute cutoffs, or tightening an absolute cutoff still produces a mismatch. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1530,622 +1530,493 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58be5c1e` (2026-12-01)
-**Commit Message**: Render venv activator templates correctly even when using unusual substitutions (#23278)
-
-Previously if a template contained `{{ a }} {{ b }}` and we had
-replacements of `{{ a }}` to `{{ b }}` and `{{ b }}` to `foo` then the
-result could end up as `{{ b }} foo` or `foo foo` depending on which
-order we did the replacements. Using regex with `replace_all` avoids
-this corner case.
-
-Nobody does this, but it's not hard to fix and it avoids someone
-claiming this as some kind of security issue.
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -8203,6 +8203,7 @@ dependencies = [
-  "itertools 0.14.0",
-  "owo-colors",
-  "pathdiff",
-+ "regex",
-  "thiserror",
-  "tracing",
-  "uv-console",
-```
-
-**File**: `crates/uv-virtualenv/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -34,5 +34,6 @@ fs-err = { workspace = true }
- itertools = { workspace = true }
- owo-colors = { workspace = true }
- pathdiff = { workspace = true }
-+regex = { workspace = true }
- thiserror = { workspace = true }
- tracing = { workspace = true }
-```
-
-**File**: `crates/uv-virtualenv/src/virtualenv.rs` (modified, +24/-15)
-```diff
-@@ -11,6 +11,7 @@ use console::Term;
- use fs_err::File;
- use itertools::Itertools;
- use owo_colors::OwoColorize;
-+use regex::{Captures, regex};
- 
- use tracing::{debug, trace};
- 
-@@ -43,6 +44,17 @@ const ACTIVATE_TEMPLATES: &[(&str, &str)] = &[
- ];
- const VIRTUALENV_PATCH: &str = include_str!("_virtualenv.py");
- 
-+/// Replace `{{ NAME }}` placeholders.
-+fn render_template<'a>(template: &'a str, replacements: &[(&str, &str)]) -> Cow<'a, str> {
-+    regex!(r"\{\{ ([A-Z0-9_]+) \}\}").replace_all(template, |captures: &Captures<'_>| {
-+        let (placeholder, [key]) = captures.extract();
-+        match replacements.iter().find(|(name, _)| *name == key) {
-+            Some((_, value)) => Cow::Borrowed(*value),
-+            None => Cow::Owned(placeholder.to_owned()),
-+        }
-+    })
-+}
-+
- /// Python 3.10 and later already ignore the distutils install config keys this hook guards
- /// against, while the last pip release supporting Python 3.9 still needs the workaround.
- ///
-@@ -525,21 +537,18 @@ pub(crate) fn create(
-             _ => Cow::Borrowed(bin_name),
-         };
- 
--        let template = if *name == "activate" {
--            Cow::Owned(template.replace(
--                "{{ RELOCATABLE }}",
--                if relocatable { "true" } else { "false" },
--            ))
--        } else {
--            Cow::Borrowed(*template)
--        };
--        let activator = template
--            .replace("{{ VIRTUAL_ENV_DIR }}", &virtual_env_dir)
--            .replace("{{ BIN_NAME }}", &bin_name)
--            .replace("{{ VIRTUAL_PROMPT }}", &virtual_prompt)
--            .replace("{{ PATH_SEP }}", path_sep)
--            .replace("{{ RELATIVE_SITE_PACKAGES }}", &relative_site_packages);
--        fs_err::write(scripts.join(name), activator)?;
-+        let activator = render_template(
-+            template,
-+            &[
-+                ("RELOCATABLE", if relocatable { "true" } else { "false" }),
-+                ("VIRTUAL_ENV_DIR", &virtual_env_dir),
-+                ("BIN_NAME", &bin_name),
-+                ("VIRTUAL_PROMPT", &virtual_prompt),
-+                ("PATH_SEP", path_sep),
-+                ("RELATIVE_SITE_PACKAGES", &relative_site_packages),
-+            ],
-+        );
-+        fs_err::write(scripts.join(name), activator.as_bytes())?;
-     }
- 
-     let mut pyvenv_cfg_data: Vec<(String, String)> = vec![
-```
-
-**File**: `crates/uv/tests/python/venv.rs` (modified, +32/-0)
-```diff
-@@ -2202,6 +2202,38 @@ fn create_venv_apostrophe_bat() {
-     assert!(!activate_bat.contains("'\"'\"'"));
- }
- 
-+/// A placeholder in the venv path or prompt should survive template substitution literally.
-+///
-+/// This is a weird corner case to cater for, but it's easy to cater for and catering for it is
-+/// easier than trying to come up with rules for what users should be able to pass here and what
-+/// they should not without breaking some weird existing workflow.
-+#[test]
-+#[cfg(unix)]
-+fn create_venv_placeholders_as_params() {
-+    let context = uv_test::test_context_with_versions!(&["3.12"]);
-+    context
-+        .venv()
-+        .arg("{{ VIRTUAL_PROMPT }}")
-+        .arg("--prompt")
-+        .arg("{{ VIRTUAL_ENV_DIR }}")
-+        .arg("--python")
-+        .arg("3.12")
-+        .assert()
-+        .success();
-+
-+    uv_snapshot!(context.filters(), context.external_command("sh")
-+        .arg("-c")
-+        .arg(indoc! {r#"
-+            . './{{ VIRTUAL_PROMPT }}/bin/activate'
-+            printf '%s\n' "$VIRTUAL_ENV" "$VIRTUAL_ENV_PROMPT"
-+        "#}), @"
-+    exit_code: 0 (success)
-+    ----- stdout -----
-+    [TEMP_DIR]/{{ VIRTUAL_PROMPT }}
-+    {{ VIRTUAL_ENV_DIR }}
-+    ");
-+}
-+
- /// Emulate a ksh without ksh93's `${.sh.file}` parameter using a POSIX shell.
- #[test]
- #[cfg(unix)]
-```
-
----
-
-### Incident Patch 2: `2ef4b63a` (2026-12-01)
-**Commit Message**: Respect required preview features in uv.lock (#23382)
+### Incident Patch 1: `c5ed24e1` (2026-12-02)
+**Commit Message**: Require the wheel-variants preview only for locks with variant wheels (#23383)
 
 ## Summary
 
-If a lockfile depends on a preview feature, using it without that
-preview can give a different result. uv now checks
-`requires-preview-features` before using the locked resolution,
-including with `--frozen`. For a known feature, uv tells you how to
-enable it; for an unknown one, it tells you to upgrade uv.
+A lockfile that contains a variant wheel now records:
 
-To go back to a stable lockfile, disable the preview and run `uv sync
---refresh`. uv resolves again with the same version preferences and hash
-checks as an ordinary re-lock. If uv can't read the locked packages, use
-`uv sync --refresh --upgrade` to regenerate the lockfile without the
-locked hashes.
+```toml
+requires-preview-features = ["wheel-variants"]
+```
 
-**File**: `crates/uv-lock-operations/src/error.rs` (modified, +9/-1)
+Enabling `wheel-variants` alone doesn't change the lockfile. uv checks
+the wheels that remain in the lock, so a project that uses only ordinary
+wheels still produces a lock anyone can use without the preview.
+
+Stacked on #23382, which checks the requirement when reading the
+lockfile.
+
+**File**: `crates/uv-lock/src/lock/mod.rs` (modified, +14/-5)
 ```diff
-@@ -14,7 +14,9 @@ use uv_distribution_types::{
-     ExtraBuildRequiresError, IndexCredentialsError, IndexUrlError, RequiresPython,
- };
- use uv_errors::{Hinted, Hints};
--use uv_lock::{Lock, LockError as LockDataError, LockParseError, LockSatisfactionError};
-+use uv_lock::{
-+    Lock, LockError as LockDataError, LockParseError, LockPreviewError, LockSatisfactionError,
-+};
- use uv_macros::DebugNoInline;
- use uv_normalize::{GroupName, PackageName};
- use uv_pep440::VersionSpecifiers;
-@@ -147,6 +149,9 @@ pub enum LockError {
-     )]
-     UnsupportedLockVersion(u32, u32),
- 
-+    #[error(transparent)]
-+    Preview(#[from] LockPreviewError),
-+
-     #[error(
-         "Failed to parse `uv.lock`, which uses an unsupported schema version (v{1}, but only v{0} is supported). Downgrade to a compatible uv version, or remove the `uv.lock` prior to running `uv lock` or `uv sync`."
-     )]
-@@ -244,6 +249,7 @@ impl From<LockParseError> for LockError {
-                 version,
-                 source,
-             } => Self::UnparsableLockVersion(supported, version, source),
-+            LockParseError::Preview(err) => Self::Preview(err),
-             LockParseError::Toml(source) => Self::UvLockParse(source),
-         }
-     }
-@@ -253,6 +259,7 @@ impl From<LockError> for UvError {
-     fn from(error: LockError) -> Self {
-         match error {
-             error @ (LockError::LockMismatch { .. }
-+            | LockError::Preview(_)
-             | LockError::LockFormat(..)
-             | LockError::MissingLockfile(..)
-             | LockError::LockWorkspaceMismatch(..)) => Self::user(error),
-@@ -300,6 +307,7 @@ impl Hinted for LockError {
-             Self::OverlappingMarkers(_, rhs, replacement) => {
-                 Hints::from(format!("replace `{rhs}` with `{replacement}`"))
+@@ -2718,6 +2718,7 @@ impl Lock {
+         let lock = Self::new(
+             VERSION,
+             REVISION,
++            BTreeSet::new(),
+             packages,
+             requires_python,
+             options,
+@@ -2746,6 +2747,7 @@ impl Lock {
+     fn new(
+         version: u32,
+         revision: u32,
++        mut requires_preview_features: BTreeSet<String>,
+         mut packages: Vec<Package>,
+         requires_python: RequiresPython,
+         options: ResolverOptions,
+@@ -2885,10 +2887,18 @@ impl Lock {
              }
-+            Self::Preview(error) => error.hints(),
-             Self::Resolve(error) => error.hints(),
-             Self::Lock(error) => error.hints(),
-             Self::PythonSelection(error) => error.hints(),
-```
-
-**File**: `crates/uv-lock-operations/src/lock.rs` (modified, +21/-2)
-```diff
-@@ -88,6 +88,7 @@ pub struct LockOperation<'env> {
-     constraints: Vec<NameRequirementSpecification>,
-     first_party_exclusions: BTreeSet<PackageName>,
-     refresh: Option<&'env Refresh>,
-+    allow_preview_downgrade: bool,
-     check_lockfile_contents: bool,
-     settings: &'env ResolverSettings,
-     client_builder: &'env BaseClientBuilder<'env>,
-@@ -119,6 +120,7 @@ impl<'env> LockOperation<'env> {
-             constraints: vec![],
-             first_party_exclusions: BTreeSet::new(),
-             refresh: None,
-+            allow_preview_downgrade: false,
-             check_lockfile_contents: false,
-             settings,
-             client_builder,
-@@ -150,6 +152,13 @@ impl<'env> LockOperation<'env> {
-     #[must_use]
-     pub fn with_refresh(mut self, refresh: &'env Refresh) -> Self {
-         self.refresh = Some(refresh);
-+        self.with_preview_downgrade(matches!(refresh, Refresh::All(_)))
-+    }
-+
-+    /// Only an explicit, full refresh can discard a lockfile that requires disabled previews.
-+    #[must_use]
-+    pub fn with_preview_downgrade(mut self, enabled: bool) -> Self {
-+        self.allow_preview_downgrade = enabled;
-         self
-     }
- 
-@@ -174,7 +183,8 @@ impl<'env> LockOperation<'env> {
-             LockMode::Locked(interpreter, lock_source) => {
-                 // Read the existing lockfile.
-                 let lock_filename = target.lock_filename();
--                let Some((existing, existing_contents)) = target.read_with_contents().await? else {
-+                let Some((existing, existing_contents)) = target.read_with_contents(false).await?
-+                else {
-                     return Err(LockError::MissingLockfile(
-                         lock_source.into(),
-                         lock_filename,
-@@ -229,11 +239,20 @@ impl<'env> LockOperation<'env> {
-             }
-             LockMode::Write(interpreter) | LockMode::DryRun(interpreter) => {
-                 // Read the existing lockfile.
--                let (existing, existing_contents) = match target.read_with_contents().await {
-+                let (existing, existing_contents) = match target
-+                    .read_with_contents(self.allow_preview_downgrade)
-+                    .await
-+                {
-                     Ok(Some((existing, existing_contents))) => {
-                         (Some(existing), Some(existing_contents))
-                     }
-                     Ok(None) => (None, None),
-+                    Err(LockError::Preview(err))
-+                        if self.allow_preview_downgrade && self.settings.upgrade.is_all() =>
-+                    {
-+                        warn_user!("{err}. Regenerating the lockfile without locked hashes.");
-+                        (None, None)
-+                    }
-                     Err(LockError::Lock(err)) => {
-                         warn_user!(
-                             "Failed to read existing lockfile; ignoring locked requirements: {err}"
-```
-
-**File**: `crates/uv-lock-operations/src/lock_target.rs` (modified, +9/-3)
-```diff
-@@ -356,7 +356,7 @@ impl<'lock> LockTarget<'lock> {
-     /// Returns `Ok(None)` if the lockfile does not exist.
-     pub async fn read(self) -> Result<Option<Lock>, LockError> {
-         Ok(self
--            .read_with_contents()
-+            .read_with_contents(false)
-             .await?
-             .map(|(lock, _contents)| lock))
-     }
-@@ -386,12 +386,18 @@ impl<'lock> LockTarget<'lock> {
-     /// Read the lockfile and return the exact contents that were parsed.
-     ///
-     /// Returns `Ok(None)` if the lockfile does not exist.
--    pub(crate) async fn read_with_contents(self) -> Result<Option<(Lock, String)>, LockError> {
-+    pub(crate) async fn read_with_contents(
-+        self,
-+        allow_preview_downgrade: bool,
-+    ) -> Result<Option<(Lock, String)>, LockError> {
-         let lock_path = self.lock_path();
-         match fs_err::tokio::read_to_string(&lock_path).await {
-             Ok(encoded) => {
-                 let lock = info_span!("parse uv lock", path = %lock_path.display())
--                    .in_scope(|| Lock::from_toml(&encoded))?;
-+                    .in_scope(|| Lock::from_toml_for_inspection(&encoded))?;
-+                if !allow_preview_downgrade {
-+                    lock.check_preview_features()?;
-+                }
-                 Ok(Some((lock, encoded)))
-             }
-             Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
-```
-
-**File**: `crates/uv-lock-operations/src/lockfile.rs` (modified, +6/-1)
-```diff
-@@ -63,6 +63,11 @@ impl FrozenWorkspace {
-                         return Ok(None);
-                     }
-                 }
-+                // Only enforce the ancestor's requirements once we know it owns this member.
-+                workspace
-+                    .lock
-+                    .check_preview_features()
-+                    .with_context(|| format!("Cannot use frozen lockfile `{}`", path.display()))?;
-                 if workspace.lock.configured_member_default_groups().is_none() {
-                     bail!(
-                         "Frozen lockfile discovery requires a lockfile with revision 5 or later; run `uv lock` to update it"
-@@ -91,7 +96,7 @@ impl FrozenWorkspace {
-         let contents = fs_err::tokio::read_to_string(&path)
-             .await
-             .with_context(|| format!("Failed to read lockfile `{}`", path.display()))?;
--        let lock = Lock::from_toml(&contents)
-+        let lock = Lock::from_toml_for_inspection(&contents)
-             .with_context(|| format!("Failed to parse lockfile `{}`", path.display()))?;
-         Ok(Self { root, lock })
-     }
-```
-
-**File**: `crates/uv-lock-operations/src/validated_lock.rs` (modified, +5/-0)
-```diff
-@@ -99,6 +99,11 @@ impl ValidatedLock {
-             };
-             return Ok(Self::Unusable(lock, reason));
          }
-+        if let Err(err) = lock.check_preview_features() {
-+            // Recompute the forks without the preview, preferring compatible locked versions.
-+            debug!("Regenerating lockfile: {err}");
-+            return Ok(Self::Versions(lock, LockMismatchReason::Refresh));
-+        }
-         // Stored cutoffs can belong to packages considered during backtracking. New cutoffs for
-         // packages outside the lock take effect when another change triggers resolution.
-         let exclude_newer = lock.filter_exclude_newer(options.exclude_newer.clone());
-```
-
-**File**: `crates/uv-lock/src/lib.rs` (modified, +4/-3)
-```diff
-@@ -5,7 +5,8 @@ mod lock;
- pub use lock::{
-     CanonicalLockError, DependencySelection, DependencySelectionConflict, GroupMetadata,
-     Installable, InstallableRootKind, Lock, LockError, LockHashError, LockParseError,
--    LockSatisfaction, LockSatisfactionError, Metadata, Package, PackageMap, PylockToml,
--    PylockTomlError, PylockTomlErrorKind, PythonReport, RequirementsTxtExport, ResolverManifest,
--    SelectedDependency, TreeDisplay, TreeJsonTarget, cyclonedx_json, implicit_constraints_marker,
-+    LockPreviewError, LockSatisfaction, LockSatisfactionError, Metadata, Package, PackageMap,
-+    PylockToml, PylockTomlError, PylockTomlErrorKind, PythonReport, RequirementsTxtExport,
-+    ResolverManifest, SelectedDependency, TreeDisplay, TreeJsonTarget, cyclonedx_json,
-+    implicit_constraints_marker,
- };
-```
-
-**File**: `crates/uv-lock/src/lock/deserialize.rs` (modified, +12/-1)
-```diff
-@@ -2,6 +2,7 @@
- //! to the general TOML parser.
  
- use std::borrow::Cow;
-+use std::collections::BTreeSet;
- use std::fmt;
- 
- use memchr::memchr3;
-@@ -13,12 +14,13 @@ use smallvec::SmallVec;
- use toml_parser::decoder::{Encoding, IntegerRadix, ScalarKind};
- use toml_parser::{Raw, Span};
- 
--use super::{Lock, LockParseError, VERSION};
-+use super::{Lock, LockParseError, LockPreviewError, VERSION, check_preview_features};
- 
- /// Parse noncanonical TOML once, retaining the header for diagnostics if deserializing fails.
- pub(super) fn from_general_toml(input: &str) -> Result<Lock, LockParseError> {
-     let document = toml::de::DeTable::parse(input)?;
-     let version = document.get_ref().get("version").cloned();
-+    let previews = document.get_ref().get("requires-preview-features").cloned();
- 
-     Lock::deserialize(toml::Deserializer::from(document)).map_err(|mut source| {
-         source.set_input(Some(input));
-@@ -34,6 +36,15 @@ pub(super) fn from_general_toml(input: &str) -> Result<Lock, LockParseError> {
-                 source,
-             };
-         }
-+        if let Some(previews) = previews
-+            && let Ok(features) = BTreeSet::deserialize(toml::de::ValueDeserializer::from(previews))
-+            && let Err(reason) = check_preview_features(&features)
++        if packages
++            .iter()
++            .flat_map(|package| &package.wheels)
++            .any(|wheel| wheel.filename.variant().is_some())
 +        {
-+            return LockParseError::Preview(LockPreviewError {
-+                reason,
-+                unreadable: true,
-+            });
++            requires_preview_features.insert(PreviewFeature::WheelVariants.to_string());
 +        }
-         LockParseError::Toml(source)
-     })
- }
-```
-
-**File**: `crates/uv-lock/src/lock/mod.rs` (modified, +91/-9)
-```diff
-@@ -100,9 +100,52 @@ mod windows_emulation_tests;
- /// The current version of the lockfile format.
- const VERSION: u32 = 1;
- 
-+/// A lockfile requires a preview that is unavailable in the current configuration.
-+#[derive(Debug, thiserror::Error)]
-+#[error("{reason}")]
-+pub struct LockPreviewError {
-+    reason: PreviewRequirement,
-+    /// The preview header was readable, but the full lockfile failed to deserialize.
-+    unreadable: bool,
-+}
-+
-+#[derive(Debug, thiserror::Error)]
-+enum PreviewRequirement {
-+    #[error(
-+        "The lockfile requires {}: `{}`",
-+        if .0.len() == 1 { "an unknown preview feature" } else { "unknown preview features" },
-+        .0.join("`, `")
-+    )]
-+    Unknown(Vec<String>),
-+    #[error("The lockfile requires preview features that are not enabled: `{}`", .0.join("`, `"))]
-+    Disabled(Vec<String>),
-+}
-+
-+impl uv_errors::Hinted for LockPreviewError {
-+    fn hints(&self) -> uv_errors::Hints<'_> {
-+        let regenerate = if self.unreadable {
-+            "run `uv sync --refresh --upgrade` to regenerate the lockfile without the locked hashes"
-+        } else {
-+            "run `uv sync --refresh` to regenerate the lockfile"
-+        };
-+        uv_errors::Hints::from(match &self.reason {
-+            PreviewRequirement::Unknown(_) => format!(
-+                "Upgrade to a version of uv that supports the required preview features, or {regenerate}."
-+            ),
-+            PreviewRequirement::Disabled(features) => format!(
-+                "Pass `--preview-features {}` to use this lockfile, or {regenerate}.",
-+                features.join(",")
-+            ),
-+        })
-+    }
-+}
-+
- /// An error returned when parsing a lockfile.
- #[derive(Debug, thiserror::Error)]
- pub enum LockParseError {
-+    #[error(transparent)]
-+    Preview(#[from] LockPreviewError),
-+
-     /// The lockfile uses an unsupported schema version.
-     #[error("unsupported lockfile schema version (v{version}, but only v{supported} is supported)")]
-     UnsupportedVersion { supported: u32, version: u32 },
-@@ -328,6 +371,8 @@ pub struct Lock {
-     /// In other words, versions of uv that only support revision 1 _will_ be able to read lockfiles
-     /// with a revision greater than 1 (though they may ignore newer fields).
-     revision: u32,
-+    /// Names, rather than enum values, so an unknown feature also prevents reuse.
-+    requires_preview_features: BTreeSet<String>,
-     /// If this lockfile was built from a forking resolution with non-identical forks, store the
-     /// forks in the lockfile so we can recreate them in subsequent resolutions.
-     fork_markers: Vec<UniversalMarker>,
-@@ -2835,9 +2880,11 @@ impl Lock {
-                 }
-             }
-         }
 +
          let lock = Self {
              version,
              revision,
-+            requires_preview_features: BTreeSet::new(),
+-            requires_preview_features: BTreeSet::new(),
++            requires_preview_features,
              fork_markers,
              conflicts,
              supported_environments,
-@@ -3788,18 +3835,22 @@ impl Lock {
- 
-     /// Parses a canonical lockfile without falling back to the general TOML parser.
-     ///
--    /// Use [`Self::from_toml`] when reading lockfiles that might not use uv's
--    /// canonical format.
-+    /// Use [`Self::from_toml`] before using the resolution: it also checks schema
-+    /// compatibility and required previews, and accepts noncanonical TOML.
-     pub fn from_canonical_toml(input: &str) -> Result<Self, CanonicalLockError> {
-         deserialize::from_str(input)
+@@ -7114,9 +7124,10 @@ impl TryFrom<LockWire> for Lock {
+             minimum_libc_version: options_wire.minimum_libc_version,
+             exclude_newer: options_wire.exclude_newer.into(),
+         };
+-        let mut lock = Self::new(
++        Self::new(
+             wire.version,
+             wire.revision.unwrap_or(0),
++            wire.requires_preview_features,
+             packages,
+             wire.requires_python,
+             options,
+@@ -7125,9 +7136,7 @@ impl TryFrom<LockWire> for Lock {
+             supported_environments,
+             required_environments,
+             fork_markers,
+-        )?;
+-        lock.requires_preview_features = wire.requires_preview_features;
+-        Ok(lock)
++        )
      }
+ }
  
--    /// Parses a lockfile, using the canonical fast path when possible.
--    ///
--    /// Lockfiles not written in uv's canonical layout fall back to the general
--    /// TOML parser, preserving its compatibility and error reporting. Lockfiles
--    /// that use an unsupported schema version are rejected.
-+    /// Parse a lockfile, rejecting unsupported schema versions and inactive previews.
-     pub fn from_toml(input: &str) -> Result<Self, LockParseError> {
-+        let lock = Self::from_toml_for_inspection(input)?;
-+        lock.check_preview_features()?;
-+        Ok(lock)
-+    }
-+
-+    /// Inspect workspace membership or recorded hashes even if a required preview is disabled.
-+    /// Call [`Self::check_preview_features`] before using the locked resolution.
-+    pub fn from_toml_for_inspection(input: &str) -> Result<Self, LockParseError> {
-         let lock = match Self::from_canonical_toml(input) {
-             Ok(lock) => lock,
-             Err(_) => deserialize::from_general_toml(input)?,
-@@ -3815,6 +3866,14 @@ impl Lock {
-         Ok(lock)
-     }
+```
+
+**File**: `crates/uv/tests/pip_install/wheel_variants.rs` (modified, +10/-1)
+```diff
+@@ -896,12 +896,21 @@ fn universal_lock_excludes_variant_wheels() -> Result<()> {
+         "#);
+     });
  
-+    /// Check that the required previews are active before using the locked resolution.
-+    pub fn check_preview_features(&self) -> Result<(), LockPreviewError> {
-+        check_preview_features(&self.requires_preview_features).map_err(|reason| LockPreviewError {
-+            reason,
-+            unreadable: false,
-+        })
-+    }
+-    // A lockfile containing a variant wheel must not make it installable.
++    // A lockfile containing a variant wheel requires the preview.
+     let lock = context.read("uv.lock").replace(
+         "ok-1.0.0-py3-none-any.whl",
+         "ok-1.0.0-9-py3-none-any-cpu.whl",
+     );
+     context.temp_dir.child("uv.lock").write_str(&lock)?;
++    uv_snapshot!(context.filters(), context.sync().arg("--frozen"), @"
++    exit_code: 1 (failure)
++    ----- stderr -----
++    error: The lockfile requires preview features that are not enabled: `wheel-variants`
 +
-     /// Returns the TOML representation of this lockfile.
-     pub fn to_toml(&self) -> Result<String, toml
++    hint: Pass `--preview-features wheel-variants` to use this lockfile, or run `uv sync --refresh` to regenerate the lockfile.
++    ");
++
++    // Enabling the preview must not make the variant installable.
+     uv_snapshot!(context.filters(), context.sync()
+         .arg("--frozen")
+         .arg("--preview-features")
 ```
 
 ---
 
-### Incident Patch 3: `6245c017` (2026-12-01)
-**Commit Message**: Build `uv` and `uv-build` sdists in separate jobs (#23497)
+### Incident Patch 2: `88244d2f` (2026-12-02)
+**Commit Message**: Require the metadata-free preview when omitting package metadata (#23385)
 
-A transient `maturin` download failure while packaging the `uv-build`
-sdist requires rerunning the `uv` sdist build too. Give each package its
-own job so either source distribution can be retried independently, as
-with the wheel builds.
+## Summary
 
-Co-authored-by: zaniebot <[REDACTED_EMAIL]>
+When `lock-without-metadata` removes a `[package.metadata]` table, uv
+now records `requires-preview-features = ["lock-without-metadata"]` in
+`uv.lock`. Someone running `uv sync --frozen` without the preview gets
+an error explaining how to enable it. To restore the metadata, turn the
+preview off and run `uv sync --refresh`.
 
-**File**: `.github/workflows/build-release-binaries.yml` (modified, +23/-7)
+The requirement tracks what uv removed, not which flags were passed. If
+the packages had no metadata to omit, the lockfile stays byte-for-byte
+the same.
+
+Stacked on #23383.
+
+**File**: `crates/uv-lock/src/lock/mod.rs` (modified, +6/-0)
 ```diff
-@@ -36,8 +36,8 @@ permissions:
-   contents: read
+@@ -2985,6 +2985,7 @@ impl Lock {
+     #[must_use]
+     fn without_package_metadata(mut self) -> Self {
+         let workspace_root = self.root().map(|package| package.id.clone());
++        let mut omitted_metadata = false;
+         for package in &mut self.packages {
+             if matches!(package.id.source, Source::Direct(..) | Source::Git(..)) {
+                 continue;
+@@ -3002,8 +3003,13 @@ impl Lock {
+                     package.dependency_groups.entry(group.clone()).or_default();
+                 }
+             }
++            omitted_metadata |= package.has_metadata();
+             package.metadata = PackageMetadata::default();
+         }
++        if omitted_metadata {
++            self.requires_preview_features
++                .insert(PreviewFeature::LockWithoutMetadata.to_string());
++        }
  
- jobs:
--  sdist:
--    name: sdist
-+  sdist-uv:
-+    name: "uv sdist"
-     runs-on: depot-ubuntu-24.04-4
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-@@ -49,7 +49,6 @@ jobs:
-           cache: ""
-           python-version: ${{ env.PYTHON_VERSION }}
+         self
+     }
+```
+
+**File**: `crates/uv/tests/lock/lock.rs` (modified, +19/-9)
+```diff
+@@ -103,6 +103,7 @@ fn lock_without_package_metadata(lock: &str) -> Result<toml_edit::DocumentMut> {
+     let Some(packages) = lock["package"].as_array_of_tables_mut() else {
+         anyhow::bail!("lockfile did not contain a package array");
+     };
++    let mut omitted_metadata = false;
+     for package in packages.iter_mut() {
+         let extras = package
+             .get("metadata")
+@@ -126,7 +127,11 @@ fn lock_without_package_metadata(lock: &str) -> Result<toml_edit::DocumentMut> {
+                     .or_insert(toml_edit::value(toml_edit::Array::new()));
+             }
+         }
+-        package.remove("metadata");
++        omitted_metadata |= package.remove("metadata").is_some();
++    }
++    if omitted_metadata {
++        lock["requires-preview-features"] =
++            toml_edit::value(toml_edit::Array::from_iter(["lock-without-metadata"]));
+     }
+     Ok(lock)
+ }
+@@ -24190,6 +24195,7 @@ fn lock_writes_without_package_metadata() -> Result<()> {
+     version = 1
+     revision = 5
+     requires-python = ">=3.12"
++    requires-preview-features = ["lock-without-metadata"]
  
--      # uv
-       - name: "Prep README.md"
-         run: python scripts/transform_readme.py --target pypi
-       - name: "Check Cargo.lock"
-@@ -73,20 +72,37 @@ jobs:
-           name: build-sdist-uv
-           path: dist
+     [options]
+     exclude-newer = "2024-03-25T00:00:00Z"
+@@ -24218,7 +24224,7 @@ fn lock_writes_without_package_metadata() -> Result<()> {
+     ");
  
--      # uv-build
--      - name: "Build sdist uv-build"
-+  sdist-uv-build:
-+    name: "uv-build sdist"
-+    runs-on: depot-ubuntu-24.04-4
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
+     // Re-lock without the preview feature, restoring the package metadata.
+-    uv_snapshot!(context.filters(), context.lock().arg("--offline"), @"
++    uv_snapshot!(context.filters(), context.lock().args(["--refresh", "--no-index"]), @"
+     exit_code: 0 (success)
+     ----- stderr -----
+     Resolved 1 package in [TIME]
+@@ -24664,7 +24670,7 @@ fn lock_metadata_free_frozen_empty_extra() -> Result<()> {
+     ");
+ 
+     uv_snapshot!(context.filters(), context.export()
+-        .arg("--frozen")
++        .args(["--frozen", "--preview-features", "lock-without-metadata"])
+         .arg("--package")
+         .arg("provider")
+         .arg("--extra")
+@@ -25173,7 +25179,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
+ 
+     uv_snapshot!(context.filters(), context.sync()
+         .arg("--preview-features")
+-        .arg("package-conflicts")
++        .arg("package-conflicts,lock-without-metadata")
+         .arg("--frozen")
+         .arg("--only-group")
+         .arg("nested")
+@@ -25189,7 +25195,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
+ 
+     uv_snapshot!(context.filters(), context.sync()
+         .arg("--preview-features")
+-        .arg("package-conflicts")
++        .arg("package-conflicts,lock-without-metadata")
+         .arg("--frozen")
+         .arg("--only-group")
+         .arg("nested")
+@@ -25206,7 +25212,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
+ 
+     uv_snapshot!(context.filters(), context.sync()
+         .arg("--preview-features")
+-        .arg("package-conflicts")
++        .arg("package-conflicts,lock-without-metadata")
+         .arg("--frozen")
+         .arg("--only-group")
+         .arg("other")
+@@ -25259,7 +25265,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
+ 
+     uv_snapshot!(context.filters(), context.sync()
+         .arg("--preview-features")
+-        .arg("package-conflicts")
++        .arg("package-conflicts,lock-without-metadata")
+         .arg("--frozen")
+         .arg("--only-group")
+         .arg("other")
+@@ -25927,9 +25933,8 @@ fn lock_metadata_free_frozen_preserves_recorded_selections() -> Result<()> {
+ 
+     // Locks without package metadata must likewise preserve the recorded empty selections.
+     pyproject_toml.write_str(original_pyproject)?;
++    let context = context.with_env(EnvVars::UV_PREVIEW_FEATURES, "lock-without-metadata");
+     uv_snapshot!(context.filters(), context.lock()
+-        .arg("--preview-features")
+-        .arg("lock-without-metadata")
+         .arg("--upgrade")
+         .arg("--offline"), @"
+     exit_code: 0 (success)
+@@ -48859,6 +48864,7 @@ fn lock_resolution_inputs_recursive_extra_constraints() -> Result<()> {
+         version = 1
+         revision = 5
+         requires-python = ">=3.12"
++        requires-preview-features = ["lock-without-metadata"]
+ 
+         [options]
+         exclude-newer = "2024-03-25T00:00:00Z"
+@@ -48986,6 +48992,7 @@ fn lock_resolution_inputs_constraint_markers() -> Result<()> {
+         version = 1
+         revision = 5
+         requires-python = ">=3.12"
++        requires-preview-features = ["lock-without-metadata"]
+         resolution-markers = [
+             "sys_platform == 'linux'",
+             "sys_platform != 'linux'",
+@@ -49071,6 +49078,7 @@ fn lock_resolution_inputs_constraint_markers() -> Result<()> {
+         version = 1
+         revision = 5
+         requires-python = ">=3.12"
++        requires-preview-features = ["lock-without-metadata"]
+         resolution-markers = [
+             "sys_platform == 'linux'",
+             "sys_platform != 'linux'",
+@@ -49309,6 +49317,7 @@ fn lock_resolution_inputs_source_constraints() -> Result<()> {
+```
+
+**File**: `crates/uv/tests/project/export.rs` (modified, +5/-3)
+```diff
+@@ -13331,6 +13331,7 @@ fn frozen_lockfile_empty_member_group() -> Result<()> {
+     fs_err::remove_file(context.temp_dir.join("dep/pyproject.toml"))?;
+ 
+     uv_snapshot!(context.filters(), frozen_export(&context)
++        .args(["--preview-features", "lock-without-metadata"])
+         .args(["--package", "member", "--only-group", "shared"]), @"exit_code: 0 (success)");
+ 
+     Ok(())
+@@ -13386,14 +13387,15 @@ fn frozen_lockfile_metadata_free_default_groups() -> Result<()> {
+     fs_err::remove_file(context.temp_dir.join("pyproject.toml"))?;
+     fs_err::remove_file(context.temp_dir.join("dep/pyproject.toml"))?;
+ 
+-    uv_snapshot!(context.filters(), frozen_export(&context), @"
++    uv_snapshot!(context.filters(), frozen_export(&context)
++        .args(["--preview-features", "lock-without-metadata"]), @"
+     exit_code: 0 (success)
+     ----- stdout -----
+     -e ./dep
+     ");
+ 
+     uv_snapshot!(context.filters(), context.tree()
+-        .args(["--frozen", "--universal", "--preview-features", "frozen-lockfile"]), @"
++        .args(["--frozen", "--universal", "--preview-features", "frozen-lockfile,lock-without-metadata"]), @"
+     exit_code: 0 (success)
+     ----- stdout -----
+     root v1.0.0
+@@ -13402,7 +13404,7 @@ fn frozen_lockfile_metadata_free_default_groups() -> Result<()> {
+     ");
+ 
+     uv_snapshot!(context.filters(), context.sync()
+-        .args(["--frozen", "--offline", "--dry-run", "--no-install-workspace", "--preview-features", "frozen-lockfile"]), @"
++        .args(["--frozen", "--offline", "--dry-run", "--no-install-workspace", "--preview-features", "frozen-lockfile,lock-without-metadata"]), @"
+     exit_code: 0 (success)
+     ----- stderr -----
+     Would use project environment at: .venv
+```
+
+**File**: `crates/uv/tests/project/lock.rs` (modified, +1/-0)
+```diff
+@@ -919,6 +919,7 @@ fn metadata_free_group_python_requirements_in_lockfile() -> Result<()> {
+     version = 1
+     revision = 5
+     requires-python = ">=3.12"
++    requires-preview-features = ["lock-without-metadata"]
+ 
+     [options]
+     exclude-newer = "2024-03-25T00:00:00Z"
+```
+
+---
+
+### Incident Patch 3: `584f4149` (2026-12-02)
+**Commit Message**: Preserve environment markers when fixing invalid requirements (#23454)
+
+Given `requests!=3.0*; platform_release < '6.12*'`, we insert a dot
+before both stars. On Linux with `platform_release` set to `6.12+`, that
+flips the comparison from false to true and pulls in `requests`.
+Inserting a missing comma can have the opposite effect. We turn
+`'6.12~rc1'` into `'6.12,~rc1'` and skip a dependency that should have
+matched.
+
+This PR limits all specifier fixups to the part of the requirement
+before the first `;`, as we already do when removing stray quotes. The
+one exception is removing a trailing comma, since it can come after the
+marker, as in `pyzmq>=3.6; sys_platform == 'linux',`.
+
+Follow-up to
+[#23447](https://github.com/astral-sh/uv/pull/23447#discussion_r4739094659).
+
+**File**: `crates/uv-pypi-types/src/lenient_requirement.rs` (modified, +79/-29)
+```diff
+@@ -9,72 +9,87 @@ use uv_pep508::{Pep508Error, Pep508Url, Requirement};
+ 
+ use crate::VerbatimParsedUrl;
+ 
+-// Search and replace functions that fix invalid specifiers.
+-type FixUp = for<'a> fn(&'a str) -> Cow<'a, str>;
++enum FixUp {
++    Specifier(fn(&str) -> Cow<'_, str>),
++    TrailingComma,
++}
 +
-+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-+        with:
-+          cache: ""
-+          python-version: ${{ env.PYTHON_VERSION }}
++impl FixUp {
++    fn apply<'a>(&self, input: &'a str) -> Cow<'a, str> {
++        let replace = match self {
++            Self::Specifier(replace) => replace,
++            // A trailing comma can follow the marker.
++            Self::TrailingComma => return regex!(r",\s*$").replace(input, ""),
++        };
 +
-+      - name: "Prep README.md"
-+        run: python scripts/transform_readme.py --target pypi
-+      - name: "Check Cargo.lock"
-+        # `maturin sdist` resolves the workspace without --locked.
-+        run: cargo metadata --locked --format-version 1 > /dev/null
-+      - name: "Build sdist"
-         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-         with:
-           sccache: false
-           maturin-version: v1.16.0
-           command: sdist
-           args: --out crates/uv-build/dist -m crates/uv-build/Cargo.toml
--      - name: "Fix Cargo.lock in sdist uv-build"
-+      - name: "Fix Cargo.lock in sdist"
-         run: |
-           # Ensure maturin did not update the workspace Cargo.lock.
-           git diff --exit-code -- Cargo.lock
-           python scripts/repair-sdist-cargo-lock.py crates/uv-build/dist/${PACKAGE_NAME}_build-*.tar.gz
--      - name: "Upload sdist uv-build"
-+      - name: "Upload sdist"
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
-           name: build-sdist-uv_build
++        // Quoted marker values can look like invalid version specifiers.
++        let Some(marker_start) = input.find(';') else {
++            return replace(input);
++        };
++        let (requirement, marker) = input.split_at(marker_start);
++        let patched = replace(requirement);
++        if patched == requirement {
++            return Cow::Borrowed(input);
++        }
++        let mut patched = patched.into_owned();
++        patched.push_str(marker);
++        Cow::Owned(patched)
++    }
++}
+ 
+ /// A list of fixups with a corresponding message about what was fixed.
+ static FIXUPS: &[(FixUp, &str)] = &[
+     // Given `>=7.2.0<8.0.0`, rewrite to `>=7.2.0,<8.0.0`.
+     (
+-        |input| regex!(r"(\d)([<>=~^!])").replace_all(input, r"$1,$2"),
++        FixUp::Specifier(|input| regex!(r"(\d)([<>=~^!])").replace_all(input, r"$1,$2")),
+         "inserting missing comma",
+     ),
+     // Given `!=~5.0,>=4.12`, rewrite to `!=5.0.*,>=4.12`.
+     (
+-        |input| regex!(r"!=~((?:\d\.)*\d)").replace_all(input, r"!=${1}.*"),
++        FixUp::Specifier(|input| regex!(r"!=~((?:\d\.)*\d)").replace_all(input, r"!=${1}.*")),
+         "replacing invalid tilde with wildcard",
+     ),
+     // Given `>=1.9.*`, rewrite to `>=1.9`.
+     (
+-        |input| regex!(r"(<=|>=|<|>)\s*(\d+(\.\d+)*)\.\*").replace_all(input, r"${1}${2}"),
++        FixUp::Specifier(|input| {
++            regex!(r"(<=|>=|<|>)\s*(\d+(\.\d+)*)\.\*").replace_all(input, r"${1}${2}")
++        }),
+         "removing star after comparison operator other than equal and not equal",
+     ),
+     // Given `!=3.0*`, rewrite to `!=3.0.*`.
+     (
+-        |input| regex!(r"(\d+\.\d+)\*").replace_all(input, r"${1}.*"),
++        FixUp::Specifier(|input| regex!(r"(\d+\.\d+)\*").replace_all(input, r"${1}.*")),
+         "inserting missing dot",
+     ),
+     // Given `>=3.6,`, rewrite to `>=3.6`
+-    (
+-        |input| regex!(r",\s*$").replace_all(input, r"${1}"),
+-        "removing trailing comma",
+-    ),
++    (FixUp::TrailingComma, "removing trailing comma"),
+     // Given `>dev`, rewrite to `>0.0.0dev`
+     (
+-        |input| regex!(r">dev").replace_all(input, r">0.0.0dev"),
++        FixUp::Specifier(|input| regex!(r">dev").replace_all(input, r">0.0.0dev")),
+         "assuming 0.0.0dev",
+     ),
+     // Given `>=9.0.0a1.0`, rewrite to `>=9.0.0a1`
+     (
+-        |input| regex!(r"(\d+(\.\d)*(a|b|rc|post|dev)\d+)\.0").replace_all(input, r"${1}"),
++        FixUp::Specifier(|input| {
++            regex!(r"(\d+(\.\d)*(a|b|rc|post|dev)\d+)\.0").replace_all(input, r"${1}")
++        }),
+         "removing trailing zero",
+     ),
+-    (remove_stray_quotes, "removing stray quotes"),
++    // Given `>= 2.7'`, rewrite to `>= 2.7`.
++    (
++        FixUp::Specifier(|input| regex!(r#"['"]"#).replace_all(input, "")),
++        "removing stray quotes",
++    ),
+ ];
+ 
+-// Given `>= 2.7'`, rewrite to `>= 2.7`
+-fn remove_stray_quotes(input: &str) -> Cow<'_, str> {
+-    // Ex) `'>= 2.7'`, `>=3.6'`
+-    let stray_quotes = regex!(r#"['"]"#);
+-
+-    // make sure not to touch markers, which can have quotes (e.g. `python_version >= '3.7'`)
+-    match input.find(';') {
+-        Some(markers) => {
+-            let requirement = stray_quotes.replace_all(&input[..markers], "");
+-            format!("{}{}", requirement, &input[markers..]).into()
+-        }
+-        None => stray_quotes.replace_all(input, ""),
+-    }
+-}
+-
+ fn parse_with_fixups<Err, T: FromStr<Err = Err>>(input: &str, type_name: &str) -> Result<T, Err> {
+     match T::from_str(input) {
+         Ok(requirement) => Ok(requirement),
+         Err(err) => {
+             let mut patched_input = input.to_string();
+             let mut messages = Vec::new();
+             for (fixup, message) in FIXUPS {
+-                let patched = fixup(patched_input.as_ref());
++                let patched = fixup.apply(&patched_input);
+                 if patched != patched_input {
+                     messages.push(*message);
+ 
+@@ -177,6 +192,18 @@ mod tests {
+         assert_eq!(actual, expected);
+     }
+ 
++    /// A digit followed by `~` in a kernel release doesn't separate two version specifiers.
++    #[test]
++    fn requirement_missing_comma_preserves_marker() {
++        let actual: Requirement =
++            LenientRequirement::from_str("requests>=2.0<3.0; platform_release == '6.12~rc1'")
++                .unwrap()
++                .into();
++        l
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23499** (2026-12-01): Name release wheel test steps by package (@astral-automations-bot[bot])
-- **PR #23498** (2026-12-01): Bump version to 0.13.12 (@astral-automations-bot[bot])
-- **PR #23497** (2026-12-01): Build `uv` and `uv-build` sdists in separate jobs (@astral-automations-bot[bot])
-- **PR #23496** (2026-12-01): Update Rooster to 0.2.0 (@zaniebot)
-- **PR #23495** (2026-12-01): Split `uv` and `uv-build` release wheel jobs (@astral-automations-bot[bot])
-- **PR #23494** (2026-12-01): Sync latest Python releases, pbs 20261201 including OpenSSL 3.5.10 (@astral-automations-bot[bot])
+- **PR #23524** (closed): Ignore empty or invalid .venv redirect files when preview feature is disabled (@theluckystrike)
+- **PR #23522** (closed): Fix `python_find_search_path` filter matching parent directory names (@Pakheria)
+- **PR #23521** (2026-12-02): Update copyright notices (@woodruffw)
+- **PR #23518** (2026-12-02): Redact CloudFront and Google Cloud Storage signatures in `SafeUrl` (@woodruffw)
+- **PR #23517** (2026-12-02): Reject invalid HTTP status codes in the shared client middleware (@woodruffw)
+- **PR #23515** (2026-12-02): Reuse locks after removing redundant `exclude-newer-package` overrides (@astral-automations-bot[bot])
 
 ---
 
@@ -2165,31 +2036,48 @@ Co-authored-by: zaniebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Render venv activator templates correctly even when using unusual substitutions
+## X. Require the wheel-variants preview only for locks with variant wheels
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-lock/src/lock/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58be5c1e`: Render venv activator templates correctly even when using unusual substitutions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5ed24e1`: Require the wheel-variants preview only for locks with variant wheels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-lock/src/lock/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "regex",
+            BTreeSet::new(),
+        mut requires_preview_features: BTreeSet<String>,
+        if packages
+            .iter()
+            .flat_map(|package| &package.wheels)
+            .any(|wheel| wheel.filename.variant().is_some())
+        {
+            requires_preview_features.insert(PreviewFeature::WheelVariants.to_string());
+        }
+
+            requires_preview_features,
+        Self::new(
+            wire.requires_preview_features,
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            requires_preview_features: BTreeSet::new(),
+        let mut lock = Self::new(
+        )?;
+        lock.requires_preview_features = wire.requires_preview_features;
+        Ok(lock)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58be5c1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5ed24e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

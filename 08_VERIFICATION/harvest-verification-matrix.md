@@ -15652,3 +15652,7 @@
 | `CYCLE-20261203-UWDZ` | `2026-12-03T12:19:25.175Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11989` | Yes (`cb3f5bff...`) |
 | `CYCLE-20261203-UXU7` | `2026-12-03T12:19:27.055Z` | `dubzzz/fast-check` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11990` | Yes (`cdfbf90a...`) |
 | `CYCLE-20261203-UYP1` | `2026-12-03T12:19:28.165Z` | `iliyami/MacSai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11991` | Yes (`ef0b5226...`) |
+| `CYCLE-20261203-7UUE` | `2026-12-03T12:29:29.702Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11992` | Yes (`4c832ce9...`) |
+| `CYCLE-20261203-7Y2J` | `2026-12-03T12:29:33.883Z` | `faker-js/faker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11993` | Yes (`95f52b7e...`) |
+| `CYCLE-20261203-7YPS` | `2026-12-03T12:29:34.720Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11994` | Yes (`7a21c90f...`) |
+| `CYCLE-20261203-80M9` | `2026-12-03T12:29:37.185Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11995` | Yes (`be854dc9...`) |

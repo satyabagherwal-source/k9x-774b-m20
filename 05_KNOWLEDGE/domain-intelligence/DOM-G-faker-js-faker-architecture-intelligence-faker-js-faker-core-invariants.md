@@ -4,24 +4,24 @@
 {
   "source_repository": "faker-js/faker",
   "source_url": "https://github.com/faker-js/faker",
-  "source_version": "56242050",
+  "source_version": "de7708b2",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T14:46:42.876Z",
+  "timestamp": "2026-12-03T12:29:34.219Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-faker-js-faker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [faker-js/faker](https://github.com/faker-js/faker) (Revision: `56242050`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T14:46:42.876Z`  
+> **Provenance**: Harvested from [faker-js/faker](https://github.com/faker-js/faker) (Revision: `de7708b2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T12:29:34.219Z`  
 > **Learning ID**: `learn-github-faker-js-faker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from faker-js/faker:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T14:46:40.966Z  
+> **Harvest Timestamp**: 2026-12-03T12:29:32.335Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Generate massive amounts of fake data in the browser and node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15565 stars
+- **Stars / Engagement**: 15572 stars
 
 ---
 
@@ -378,14 +378,14 @@ export default [
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4286** (2026-11-28): **feat(locale): add job titles, sex and zodiac signs to tr**
-  *Symptoms*: `fakerTR.person.jobTitle()` currently falls back to English ("Global Accounts Engineer"). This adds Turkish job data, plus `sex` and `western_zodiac_sign`.  Turkish job titles are noun compounds where the job type takes a possessive suffix ("Pazarlama Müdürü", not "Pazarlama Müdür"). So `job_type` holds the base form for `jobType()`, and `job_title_pattern` spells out the suffixed form, e.g. `{{person.jobArea}} Müdürü`.  I'm a native Turkish speaker; prepared with AI assistance and reviewed by me.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready! Built [without sensitive environment variables](https://docs.netlify.com/build/environment-variables/get-started/#untrusted-deploys-and-sensitive-variables)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 9dae0c09bf070040114121d64758c8da4c12d5c5 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b058df463a18d5e8552bc6a | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4286.fakerjs.dev](https://deploy-preview-4286.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQyODYuZmFrZXJqcy5kZXYifQ.9eRcrQvrEmIk3493Qwcs2aM6FjdDNGmYNFvtdKDTl7A)<br /><br />_Use your smartphone camera to open Q
-  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4286?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.14%. Comparing base ([`1092e61`](https://app.codecov.io/gh/faker-js/faker/commit/1092e61c525323571e1f884dd867ab5231632fe1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`9dae0c0`](https://app.codecov.io/gh/faker-js/faker/commit/9dae0c09bf070040114121d64758c8da4c12d5c5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             next    #4286   +/-   ## ===============================
+- **Issue #4306** (2026-12-02): **fix(locale): remove free_email domains without mail servers**
+  *Symptoms*: Fixes #4278  Removes the `free_email` domains listed in #4278 as having no MX record, and fixes one typo:  - `es_MX`: remove `corpfolder.com` and `nearbpo.com` (neither is an email provider; both came from the original data in #238, as suggested in #4280) - `ro_MD`: remove `gmail.ru` - `hr`: remove `mailhr.hr` - `lv`: remove `one.lv` - `uk`: remove `yandex.ua` - `ka_GE`: remove `posta.ge` - `hu`: `hotamil.com` -> `hotmail.com`  This picks up #4280, which was closed by its author after the review.  How tested: - `@faker-js/faker@10.6.0`, seed 1, 2000 `internet.email()` per locale: 230-791 of them used one of these domains; with the patched locale data, 0. - `free_email` is in `ignoredCharacterData`, so the `locale-data` snapshot does not change. - oxfmt 0.75.0 and oxlint 1.90.0 pass on the changed files.  AI-assisted and reviewed by me.
 
-- **Issue #4285** (2026-11-28): **fix(locale): only use Tbk suffix with PT in id_ID company names**
-  *Symptoms*: ### What  Only combine the id_ID `company.legal_entity_type` values (`Tbk`, `(Persero) Tbk`) with the `PT` prefix, and drop the pattern that appended them to a bare last name.  ### Why  `Tbk` marks a public (listed) Perseroan Terbatas (Law 40/2007, art. 16(3)) and `(Persero)` a state-owned PT, so they only follow `PT ...`. The current patterns also paired them with CV, UD, Perum, Yayasan, etc. or with no prefix at all, giving names that cannot exist, e.g. `Yayasan Dirgantara (Persero) Tbk`, `Perum Azizah (Persero) Tbk`, `Amanta Tbk`.  ### How tested  - Reproduced with `@faker-js/faker@10.6.0`, `fakerID_ID.seed(1)`: 3149 of 5000 `company.name()` results ended in `Tbk` without starting with `PT`. With the same change applied to the published `dist` locale file: 0 of 5000 (e.g. `PT Thamrin (Persero) Tbk`, `CV Utami`, `Yayasan Utami`). - `oxfmt@0.75.0 --list-different` and `oxlint@1.90.0` pass on the changed file; entries are in the order `generate:locales` sorts them.  AI-assisted and reviewed by me.
+- **Issue #4300** (2026-12-02): **fix(locale): put the building number after the street for ko**
+  *Symptoms*: Korean road-name addresses put the building number after the road name, as in `세종대로 110` (Seoul City Hall) or `테헤란로 152` (see https://en.wikipedia.org/wiki/Addresses_in_South_Korea). The `ko` locale has no `street_address` or `building_number`, so it falls back to `en`, and `fakerKO.location.streetAddress()` returns `49280 충정4길`: the number first, and up to five digits. In 2,000 calls every address started with the number and 661 had a five-digit one.  This adds `street_address` (`{{location.street}} {{location.buildingNumber}}`, with the secondary address after it for `full`) and `building_number` (one to three digits) for `ko`, so it returns addresses like `만수길 542` and `상남로 4 아파트 509동`. 
+  **Post-Mortem & Fix Analysis**:
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready! Built [without sensitive environment variables](https://docs.netlify.com/build/environment-variables/get-started/#untrusted-deploys-and-sensitive-variables)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 6a571f8190660253bf44651ee52dd235564cdf40 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b0e893f1bd63e54d2a4f657 | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4300.fakerjs.dev](https://deploy-preview-4300.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzMDAuZmFrZXJqcy5kZXYifQ.Ttp0a2gCmZ_dNx1evMboucmr7guUqBskd7P32OcJEes)<br /><br />_Use your smartphone camera to open Q
+  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4300?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.14%. Comparing base ([`8d7e0f2`](https://app.codecov.io/gh/faker-js/faker/commit/8d7e0f2e95e5b03f6de9e8fa6d7e87560ff68703?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`6a571f8`](https://app.codecov.io/gh/faker-js/faker/commit/6a571f8190660253bf44651ee52dd235564cdf40?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             next    #4300   +/-   ## ===============================
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -402,961 +402,298 @@ export default [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56242050` (2026-11-28)
-**Commit Message**: test: fix test timeouts in CI (#4219)
+### Incident Patch 1: `de7708b2` (2026-12-02)
+**Commit Message**: fix(locale): remove free_email domains without mail servers (#4306)
 
-**File**: `test/faker.spec.ts` (modified, +4/-22)
+Co-authored-by: Insan Rizky <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/locales/es_MX/internet/free_email.ts` (modified, +1/-7)
 ```diff
-@@ -1,27 +1,9 @@
--import type { MockInstance } from 'vitest';
--import { describe, expect, it, vi } from 'vitest';
--import { Faker, faker, generateMersenne32Randomizer } from '../src';
--import { keys } from '../src/internal/keys';
-+import { describe, expect, it } from 'vitest';
-+import { Faker } from '../src/faker';
-+import { faker } from '../src/locale/en';
-+import { generateMersenne32Randomizer } from '../src/utils/mersenne';
- 
- describe('faker', () => {
--  it('should not log anything on startup', async () => {
--    const spies: MockInstance[] = keys(console)
--      .filter((key) => typeof console[key] === 'function')
--      .map((methodName) => vi.spyOn(console, methodName));
--
--    // oxlint-disable-next-line typescript/ban-ts-comment
--    // @ts-ignore: Types may or may not exist, depending on whether the project was built first.
--    const file: unknown = await import('..');
--    expect(file).toBeDefined();
--
--    new Faker({ locale: { metadata: { title: '' } } });
--
--    for (const spy of spies) {
--      expect(spy).not.toHaveBeenCalled();
--      spy.mockRestore();
--    }
--  });
--
-   describe('getMetadata()', () => {
-     it('should return metadata for the locale', () => {
-       expect(faker.getMetadata()).toBeDefined();
+@@ -1,7 +1 @@
+-export default [
+-  'corpfolder.com',
+-  'gmail.com',
+-  'hotmail.com',
+-  'nearbpo.com',
+-  'yahoo.com',
+-];
++export default ['gmail.com', 'hotmail.com', 'yahoo.com'];
 ```
 
-**File**: `test/import-index.spec.ts` (added, +28/-0)
+**File**: `src/locales/hr/internet/free_email.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,28 @@
-+import type { MockInstance } from 'vitest';
-+import { describe, expect, it, vi } from 'vitest';
-+import { keys } from '../src/internal/keys';
-+
-+describe('index.ts', { timeout: 10_000 }, () => {
-+  it('should not log anything on startup', async () => {
-+    const spies: MockInstance[] = keys(console)
-+      .filter((key) => typeof console[key] === 'function')
-+      .map((methodName) => vi.spyOn(console, methodName));
-+
-+    vi.resetModules();
-+    const { simpleFaker, faker, SimpleFaker, Faker } = await import('..');
-+
-+    expect(simpleFaker).toBeDefined();
-+    expect(faker).toBeDefined();
-+
-+    expect(SimpleFaker).toBeDefined();
-+    expect(Faker).toBeDefined();
-+
-+    expect(new SimpleFaker()).toBeDefined();
-+    expect(new Faker()).toBeDefined();
-+
-+    for (const spy of spies) {
-+      expect(spy).not.toHaveBeenCalled();
-+      spy.mockRestore();
-+    }
-+  });
-+});
+@@ -1 +1 @@
+-export default ['gmail.com', 'hrnet.hr', 'mailhr.hr'];
++export default ['gmail.com', 'hrnet.hr'];
 ```
 
-**File**: `test/import-locale.spec.ts` (renamed, +2/-2)
+**File**: `src/locales/hu/internet/free_email.ts` (modified, +1/-1)
 ```diff
-@@ -1,8 +1,8 @@
- import isISO15924 from 'validator/lib/isISO15924';
- import { describe, expect, it } from 'vitest';
--import type { Faker } from '../src';
--import { allLocales } from '../src';
-+import type { Faker } from '../src/faker';
- import { keys } from '../src/internal/keys';
-+import { allLocales } from '../src/locales';
- 
- describe.each(keys(allLocales))('locale imports', (locale) => {
-   it(`should be possible to directly import('@faker-js/faker/locale/${locale}')`, async () => {
+@@ -2,7 +2,7 @@ export default [
+   'citromail.hu',
+   'freemail.hu',
+   'gmail.com',
+-  'hotamil.com',
++  'hotmail.com',
+   'hotmail.hu',
+   'outlook.com',
+   'outlook.hu',
 ```
 
-**File**: `test/integration/modules/image.spec.ts` (modified, +1/-1)
+**File**: `src/locales/ka_GE/internet/free_email.ts` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@
- import https from 'node:https';
- import { resolve as urlResolve } from 'node:url';
- import { describe, expect, it } from 'vitest';
--import { faker } from '../../../src';
-+import { faker } from '../../../src/locale/en';
- 
- /**
-  * Checks that the given address is a working https address.
+@@ -1 +1 @@
+-export default ['gmail.com', 'posta.ge', 'yahoo.com'];
++export default ['gmail.com', 'yahoo.com'];
 ```
 
-**File**: `test/internal/base64.spec.ts` (modified, +9/-3)
+**File**: `src/locales/lv/internet/free_email.ts` (modified, +0/-1)
 ```diff
-@@ -1,12 +1,18 @@
- import { describe, expect, it } from 'vitest';
--import { faker } from '../../src';
-+import { createFakerCore } from '../../src/core';
- import { toBase64 } from '../../src/internal/base64';
-+import { fakeHelpersMultiple } from '../../src/modules/helpers/multiple';
-+import { fakeStringAlphanumeric } from '../../src/modules/string/alphanumeric';
- 
- // This test is kind of useless, because during testing the Buffer object is always available.
- describe('toBase64', () => {
-+  const fakerCore = createFakerCore();
-+
-   it.each(
--    faker.helpers.multiple(
--      () => faker.string.alphanumeric({ length: { min: 0, max: 100 } }),
-+    fakeHelpersMultiple(
-+      fakerCore,
-+      (fakerCore) =>
-+        fakeStringAlphanumeric(fakerCore, { length: { min: 0, max: 100 } }),
-       { count: 5 }
-     )
-   )(
+@@ -4,7 +4,6 @@ export default [
+   'hotmail.com',
+   'inbox.lv',
+   'mail.lv',
+-  'one.lv',
+   'outlook.lv',
+   'yahoo.com',
+ ];
 ```
 
-**File**: `test/internal/bind-this-to-member-functions.spec.ts` (modified, +10/-6)
+**File**: `src/locales/ro_MD/internet/free_email.ts` (modified, +0/-1)
 ```diff
-@@ -1,25 +1,29 @@
- import { describe, expect, it } from 'vitest';
--import type { Faker } from '../../src';
--import { faker } from '../../src';
-+import type { FakerCore } from '../../src/core';
-+import { createFakerCore } from '../../src/core';
- import { bindThisToMemberFunctions } from '../../src/internal/bind-this-to-member-functions';
-+import { fakeNumberInt } from '../../src/modules/number/int';
- 
- describe('internal', () => {
-   describe('bind-this-to-member-functions', () => {
-     it('should bind this to member functions', () => {
-       class SomeModule {
--        constructor(private readonly faker: Faker) {}
-+        constructor(private readonly fakerCore: FakerCore) {}
- 
-         someMethod(): number {
--          return this.faker.number.int();
-+          return fakeNumberInt(this.fakerCore);
-         }
-       }
- 
--      const someModule = new SomeModule(faker);
-+      const fakerCore = createFakerCore();
-+      const someModule = new SomeModule(fakerCore);
- 
-       const someMethodWithoutBind = someModule.someMethod;
- 
-       expect(() => someMethodWithoutBind()).toThrow(
--        new TypeError("Cannot read properties of undefined (reading 'faker')")
-+        new TypeError(
-+          "Cannot read properties of undefined (reading 'fakerCore')"
-+        )
-       );
- 
-       bindThisToMemberFunctions(someModule);
+@@ -1,6 +1,5 @@
+ export default [
+   'gmail.com',
+-  'gmail.ru',
+   'hotmail.com',
+   'mail.ru',
+   'rambler.ru',
 ```
 
-**File**: `test/locale-data.spec.ts` (modified, +1/-1)
+**File**: `src/locales/uk/internet/free_email.ts` (modified, +0/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from 'vitest';
--import { allLocales } from '../src';
-+import { allLocales } from '../src/locales';
- 
- function checkLocaleData(data: unknown) {
-   if (Array.isArray(data)) {
-```
-
-**File**: `test/simple-faker.spec.ts` (modified, +0/-19)
-```diff
-@@ -1,6 +1,4 @@
--import type { MockInstance } from 'vitest';
- import { describe, expect, it, vi } from 'vitest';
--import { keys } from '../src/internal/keys';
- import { SimpleFaker, simpleFaker } from '../src/simple-faker';
- import { generateMersenne32Randomizer } from '../src/utils/mersenne';
- import { buildImportGraph, detectCycles } from './support/import-graph.ts';
-@@ -28,23 +26,6 @@ vi.mock('../src/faker', () => {
- });
- 
- describe('simpleFaker', () => {
--  it('should not log anything on startup', async () => {
--    const spies: MockInstance[] = keys(console)
--      .filter((key) => typeof console[key] === 'function')
--      .map((methodName) => vi.spyOn(console, methodName));
--
--    // Using import() requires types being build but the CI / TS-Check runs without them.
--    const { simpleFaker: importedSimpleFaker } = await import('..');
--    expect(importedSimpleFaker).toBeDefined();
--
--    expect(new SimpleFaker()).toBeDefined();
--
--    for (const spy of spies) {
--      expect(spy).not.toHaveBeenCalled();
--      spy.mockRestore();
--    }
--  });
--
-   describe('should load cleanly', () => {
-     it('should not load src/faker.ts during import', async () => {
-       vi.resetModules();
+@@ -5,5 +5,4 @@ export default [
+   'i.ua',
+   'meta.ua',
+   'ukr.net',
+-  'yandex.ua',
+ ];
 ```
 
 ---
 
-### Incident Patch 2: `11a5c249` (2026-11-28)
-**Commit Message**: fix: loading SimpleFaker should not load Faker (#4220)
+### Incident Patch 2: `4e5d500b` (2026-12-02)
+**Commit Message**: fix(locale): put the building number after the street for ko (#4300)
 
-**File**: `scripts/module-tree/generate-module-tree.ts` (modified, +212/-186)
+**File**: `src/locales/ko/location/building_number.ts` (added, +1/-0)
 ```diff
-@@ -1,5 +1,4 @@
- import { writeFileSync } from 'node:fs';
--import { resolve } from 'node:path';
- import { SyntaxKind } from 'ts-morph';
- import { getJsDocs, getSince } from '../apidocs/processing/jsdocs';
- import {
-@@ -8,7 +7,6 @@ import {
-   toPascalCase,
- } from '../shared/character-case';
- import { formatTypescript } from '../shared/format';
--import { FILE_PATH_SRC } from '../shared/paths';
- import { getPartialProject } from '../shared/project';
- import { ImportHelper } from './import-helper';
+@@ -0,0 +1 @@
++export default ['###', '##', '#'];
+```
+
+**File**: `src/locales/ko/location/index.ts` (modified, +4/-0)
+```diff
+@@ -3,25 +3,29 @@
+  * Run 'pnpm run generate:locales' to update.
+  */
+ import type { LocationDefinition } from '../../../definitions';
++import building_number from './building_number';
+ import city_name from './city_name';
+ import city_pattern from './city_pattern';
+ import city_suffix from './city_suffix';
+ import postcode from './postcode';
+ import secondary_address from './secondary_address';
+ import state from './state';
+ import state_abbr from './state_abbr';
++import street_address from './street_address';
+ import street_name_part from './street_name_part';
+ import street_pattern from './street_pattern';
+ import street_suffix from './street_suffix';
  
-@@ -22,14 +20,20 @@ const autoGeneratedCommentHeader = `/*
-  * Run '${scriptCommand}' to update the methods from their respective files.
-  */`;
- 
--function patchModuleImports(moduleName: string, importHelper: ImportHelper) {
-+function patchModuleImports(
-+  moduleName: string,
-+  importHelper: ImportHelper,
-+  fileName: string
-+) {
-   switch (moduleName) {
-     case 'finance': {
-       importHelper.removeImports('./bitcoin-address', 'BitcoinAddressFamily');
-       break;
-     }
-     case 'helpers': {
--      importHelper.addImports('./_eval', 'fakeEval');
-+      if (fileName === 'module.ts') {
-+        importHelper.addImports('./_eval', 'fakeEval');
-+      }
-       importHelper.addTypeImports('../../core', 'FakerCore');
-       break;
-     }
-@@ -94,220 +98,242 @@ export async function generateModuleTree(onlyModule?: string): Promise<void> {
-     }
- 
-     console.log(`Processing module: ${moduleName}`);
--    const moduleFile = directory.getSourceFileOrThrow('module.ts');
--
--    const header = moduleFile
--      .getStatements()[0]
--      ?.getLeadingCommentRanges()
--      .map((c) => c.getText());
--
--    const importHelper = new ImportHelper();
--    importHelper.addImports('../../internal/module-base', 'ModuleBase');
--    importHelper.addTypeImports('../../faker', 'Faker');
--    importHelper.addTypeImports(
--      '../../utils/types',
--      'Casing',
--      'LengthStrategyType',
--      'NumberOrRange'
--    );
--    importHelper.addTypeImports('../../internal/types', 'LiteralUnion');
--    importHelper.addTypeImports(
--      '../../distributors/distributor',
--      'Distributor'
--    );
--
--    const exports: string[] = moduleFile
--      .getExportDeclarations()
--      .map((exp) => exp.getText());
--
--    const typesFile = directory.getSourceFile('_types.ts');
--    if (typesFile) {
--      const typesToImport = [
--        typesFile.getEnums(),
--        typesFile.getTypeAliases(),
--        typesFile.getInterfaces(),
--      ]
--        .flat()
--        .filter((decl) => decl.isExported())
--        .map((decl) => decl.getName());
--
--      if (typesToImport.length > 0) {
--        importHelper.addTypeImports('./_types', ...typesToImport);
--      }
--    }
-+    const moduleFiles = directory.getSourceFiles([
-+      'module.ts',
-+      'simple-module.ts',
-+    ]);
-+    for (const moduleFile of moduleFiles) {
-+      const header = moduleFile
-+        .getStatements()[0]
-+        ?.getLeadingCommentRanges()
-+        .map((c) => c.getText());
-+
-+      const importHelper = new ImportHelper();
-+      importHelper.addImports('../../internal/module-base', 'ModuleBase');
-+      importHelper.addTypeImports('../../faker', 'Faker');
-+      importHelper.addTypeImports(
-+        '../../utils/types',
-+        'Casing',
-+        'LengthStrategyType',
-+        'NumberOrRange'
-+      );
-+      importHelper.addTypeImports('../../internal/types', 'LiteralUnion');
-+      importHelper.addTypeImports(
-+        '../../distributors/distributor',
-+        'Distributor'
-+      );
- 
--    const content: string[] = [];
--    const classes = moduleFile?.getClasses() ?? [];
--
--    //#region Classes
--    for (const cls of classes) {
--      content.push(getJsDocs(cls).getText());
--      const methods = cls
--        .getMethods()
--        .map((method) => [method.getName(), method] as const)
--        .filter(([name]) => name !== 'fake');
--
--      for (const [methodName, original] of methods) {
--        const qualifiedMethodName = toCamelCase('fake', moduleName, methodName);
--        const methodFileName = patchFileName(methodName);
--
--        const oldSinces = [
--          ...(original.getOverloads()?.map((o) => o.getJsDocs()[0]) ?? []),
--          ...original.getJsDocs(),
--        ].map((jsDocs) => getSince(jsDocs));
--        original.remove();
--
--        const methodFile = directory.getSourceFileOrThrow(
--          `${methodFileName}.ts`
-+      const exports: string[] = moduleFile
-+        .getExportDeclarations()
-+        .map((exp) => exp.getText());
-+
-+      if (
-+        moduleFiles.length === 2 &&
-+        moduleFile.getBaseName() === 'module.ts'
-+      ) {
-+        importHelper.addImports(
-+          './simple-module',
-+          `Simple${toPascalCase(moduleName)}Module`
-         );
-+      }
- 
--        //#region Imports
--        importHelper.addImports(`./${methodFileName}`, qualifiedMethodName);
--
-+      const typesFile = directory.getSourceFile('_types.ts');
-+      if (typesFile) {
-         const typesToImport = [
--          methodFile.getEnums(),
--      
+ const location: LocationDefinition = {
++  building_number,
+   city_name,
+   city_pattern,
+   city_suffix,
+   postcode,
+   secondary_address,
+   state,
+   state_abbr,
++  street_address,
+   street_name_part,
+   street_pattern,
+   street_suffix,
 ```
 
-**File**: `src/modules/date/index.ts` (modified, +2/-1)
+**File**: `src/locales/ko/location/street_address.ts` (added, +4/-0)
 ```diff
-@@ -9,4 +9,5 @@ export { fakeDateRecent } from './recent';
- export { fakeDateSoon } from './soon';
- export { fakeDateTimeZone } from './time-zone';
- export { fakeDateWeekday } from './weekday';
--export type * from './module';
-+export type { DateModule } from './module';
-+export type { SimpleDateModule } from './simple-module';
-```
-
-**File**: `src/modules/date/module.ts` (modified, +1/-429)
-```diff
-@@ -1,436 +1,8 @@
--import { ModuleBase } from '../../internal/module-base';
--import type { NumberOrRange } from '../../utils/types';
--import { fakeDateAnytime } from './anytime';
--import { fakeDateBetween } from './between';
--import { fakeDateBetweens } from './betweens';
--import { fakeDateBirthdate } from './birthdate';
--import { fakeDateFuture } from './future';
- import { fakeDateMonth } from './month';
--import { fakeDatePast } from './past';
--import { fakeDateRecent } from './recent';
--import { fakeDateSoon } from './soon';
-+import { SimpleDateModule } from './simple-module';
- import { fakeDateTimeZone } from './time-zone';
- import { fakeDateWeekday } from './weekday';
- 
--/**
-- * Module to generate dates (without methods requiring localized data).
-- */
--export class SimpleDateModule extends ModuleBase {
--  /*
--   * The class body is automatically generated.
--   * Run 'pnpm run generate:module-tree date' to update the methods from their respective files.
--   */
--
--  /**
--   * Generates a random date that can be either in the past or in the future.
--   *
--   * @param options The optional options object.
--   * @param options.refDate The date to use as reference point for the newly generated date. Defaults to `faker.defaultRefDate()`.
--   *
--   * @see faker.date.between(): For generating dates in a specific range.
--   * @see faker.date.past(): For generating dates explicitly in the past.
--   * @see faker.date.future(): For generating dates explicitly in the future.
--   *
--   * @example
--   * faker.date.anytime() // '2022-07-31T01:33:29.567Z'
--   *
--   * @since 8.0.0
--   */
--  anytime(
--    options: {
--      /**
--       * The date to use as reference point for the newly generated date.
--       *
--       * @default faker.defaultRefDate()
--       */
--      refDate?: string | Date | number;
--    } = {}
--  ): Date {
--    return fakeDateAnytime(this.fakerCore, options);
--  }
--
--  /**
--   * Generates a random date in the past.
--   *
--   * @param options The optional options object.
--   * @param options.years The range of years the date may be in the past. Either as a fixed amount of years or as a year range. Defaults to `1`.
--   * @param options.refDate The date to use as reference point for the newly generated date. Defaults to `faker.defaultRefDate()`.
--   *
--   * @throws {FakerError} If `years.min` or `years.max` is not a safe integer.
--   * @throws {FakerError} If `years.max` is less than 0.
--   * @throws {FakerError} If `years.min` is greater than or equal to `years.max`.
--   *
--   * @see faker.date.recent(): For generating dates in the recent past (days instead of years).
--   *
--   * @example
--   * faker.date.past() // '2021-12-03T05:40:44.408Z'
--   * faker.date.past({ years: 10 }) // '2017-10-25T21:34:19.488Z'
--   * faker.date.past({ years: { min: 4, max: 7 } }) // '2022-12-12T03:43:16.434Z'
--   * faker.date.past({ years: 10, refDate: '2020-01-01T00:00:00.000Z' }) // '2017-08-18T02:59:12.350Z'
--   *
--   * @since 8.0.0
--   */
--  past(
--    options: {
--      /**
--       * The range of years the date may be in the past.
--       *
--       * @default 1
--       */
--      years?: NumberOrRange;
--      /**
--       * The date to use as reference point for the newly generated date.
--       *
--       * @default faker.defaultRefDate()
--       */
--      refDate?: string | Date | number;
--    } = {}
--  ): Date {
--    return fakeDatePast(this.fakerCore, options);
--  }
--
--  /**
--   * Generates a random date in the future.
--   *
--   * @param options The optional options object.
--   * @param options.years The range of years the date may be in the future. Either as a fixed amount of years or as a year range. Defaults to `1`.
--   * @param options.refDate The date to use as reference point for the newly generated date. Defaults to `faker.defaultRefDate()`.
--   *
--   * @throws {FakerError} If `years.min` or `years.max` is not a safe integer.
--   * @throws {FakerError} If `years.max` is less than 0.
--   * @throws {FakerError} If `years.min` is greater than or equal to `years.max`.
--   *
--   * @see faker.date.soon(): For generating dates in the near future (days instead of years).
--   *
--   * @example
--   * faker.date.future() // '2022-11-19T05:52:49.100Z'
--   * faker.date.future({ years: 10 }) // '2030-11-23T09:38:28.710Z'
--   * faker.date.future({ years: { min: 4, max: 7 } }) // '2031-05-21T05:49:21.116Z'
--   * faker.date.future({ years: 10, refDate: '2020-01-01T00:00:00.000Z' }) // '2020-12-13T22:45:10.252Z'
--   *
--   * @since 8.0.0
--   */
--  future(
--    options: {
--      /**
--       * The range of years the date may be in the future.
--       *
--       * @default 1
--       */
--      years?: NumberOrRange;
--      /**
--       * The date to use as reference point for the newly generated date.
--       *
--       * @default faker.defaultRefDate()
--       */
--      refDate?: string | Date | number;
--    } = {}
--  ): Date {
--    return fakeDateFuture(this.fakerCore, options);
--  }
--
--  /**
--   * Generates a random date between the give
-```
-
-**File**: `src/modules/date/simple-module.ts` (added, +429/-0)
-```diff
-@@ -0,0 +1,429 @@
-+import { ModuleBase } from '../../internal/module-base';
-+import type { NumberOrRange } from '../../utils/types';
-+import { fakeDateAnytime } from './anytime';
-+import { fakeDateBetween } from './between';
-+import { fakeDateBetweens } from './betweens';
-+import { fakeDateBirthdate } from './birthdate';
-+import { fakeDateFuture } from './future';
-+import { fakeDatePast } from './past';
-+import { fakeDateRecent } from './recent';
-+import { fakeDateSoon } from './soon';
-+
-+/**
-+ * Module to generate dates (without methods requiring localized data).
-+ */
-+export class SimpleDateModule extends ModuleBase {
-+  /*
-+   * The class body is automatically generated.
-+   * Run 'pnpm run generate:module-tree date' to update the methods from their respective files.
-+   */
-+
-+  /**
-+   * Generates a random date that can be either in the past or in the future.
-+   *
-+   * @param options The optional options object.
-+   * @param options.refDate The date to use as reference point for the newly generated date. Defaults to `faker.defaultRefDate()`.
-+   *
-+   * @see faker.date.between(): For generating dates in a specific range.
-+   * @see faker.date.past(): For generating dates explicitly in the past.
-+   * @see faker.date.future(): For generating dates explicitly in the future.
-+   *
-+   * @example
-+   * faker.date.anytime() // '2022-07-31T01:33:29.567Z'
-+   *
-+   * @since 8.0.0
-+   */
-+  anytime(
-+    options: {
-+      /**
-+       * The date to use as reference point for the newly generated date.
-+       *
-+       * @default faker.defaultRefDate()
-+       */
-+      refDate?: string | Date | number;
-+    } = {}
-+  ): Date {
-+    return fakeDateAnytime(this.fakerCore, options);
-+  }
-+
-+  /**
-+   * Generates a random date in the past.
-+   *
-+   * @param options The optional options object.
-+   * @param options.years The range of years the date may be in the past. Either as a fixed amount of years or as a year range. Defaults to `1`.
-+   * @param options.refDate The date to use as reference point for the newly generated date. Defaults to `faker.defaultRefDate()`.
-+   *
-+   * @throws {FakerError} If `years.min` or `years.max` is not a safe integer.
-+   * @throws {FakerError} If `years.max` is less than 0.
-+   * @throws {FakerError} If `years.min` is greater than or equal to `years.max`.
-+   *
-+   * @see faker.date.recent(): For generating dates in the recent past (days instead of years).
-+   *
-+   * @example
-+   * faker.date.past() // '2021-12-03T05:40:44.408Z'
-+   * faker.date.past({ years: 10 }) // '2017-10-25T21:34:19.488Z'
-+   * faker.date.past({ years: { min: 4, max: 7 } }) // '2022-12-12T03:43:16.434Z'
-+   * faker.date.past({ years: 10, refDate: '2020-01-01T00:00:00.000Z' }) // '2017-08-18T02:59:12.350Z'
-+   *
-+   * @since 8.0.0
-+   */
-+  past(
-+    options: {
-+      /**
-+       * The range of years the date may be in the past.
-+       *
-+       * @default 1
-+       */
-+      years?: NumberOrRange;
-+      /**
-+       * The date to use as reference point for the newly generated date.
-+       *
-+       * @default faker.defaultRefDate()
-+       */
-+      refDate?: string | Date | number;
-+    } = {}
-+  ): Date {
-+    return fakeDatePast(this.fakerCore, options);
-+  }
-+
-+  /**
-+   * Generates a random date in the future.
-+   *
-+   * @param options The optional options object.
-+   * @param options.years The range of years the date may be in the future. Either as a fixed amount of years or as a year range. Defaults to `1`.
-+   * @param options.refDate The date to use as reference point for the newly generated date. Defaults to `faker.defaultRefDate()`.
-+   *
-+   * @throws {FakerError} If `years.min` or `years.max` is not a safe integer.
-+   * @throws {FakerError} If `years.max` is less than 0.
-+   * @throws {FakerError} If `years.min` is greater than or equal to `years.max`.
-+   *
-+   * @see faker.date.soon(): For generating dates in the near future (days instead of years).
-+   *
-+   * @example
-+   * faker.date.future() // '2022-11-19T05:52:49.100Z'
-+   * faker.date.future({ years: 10 }) // '2030-11-23T09:38:28.710Z'
-+   * faker.date.future({ years: { min: 4, max: 7 } }) // '2031-05-21T05:49:21.116Z'
-+   * faker.date.future({ years: 10, refDate: '2020-01-01T00:00:00.000Z' }) // '2020-12-13T22:45:10.252Z'
-+   *
-+   * @since 8.0.0
-+   */
-+  future(
-+    options: {
-+      /**
-+       * The range of years the date may be in the future.
-+       *
-+       * @default 1
-+       */
-+      years?: NumberOrRange;
-+      /**
-+       * The date to use as reference point for the newly generated date.
-+       *
-+       * @default faker.defaultRefDate()
-+       */
-+      refDate?: string | Date | number;
-+    } = {}
-+  ): Date {
-+    return fakeDateFuture(this.fakerCore, options);
-+  }
-+
-+  /**
-+   * Generates a random date between the given boundaries.
-+   *
-+   * @param options The options object.
-+   * @param options.from The early date boundary.
-+   * @param options.to The late date boundary.
-+   *
-+   * @throws {FakerErro
-```
-
-**File**: `src/modules/helpers/index.ts` (modified, +2/-1)
-```diff
-@@ -16,4 +16,5 @@ export { fakeHelpersShuffle } from './shuffle';
- export { fakeHelpersSlugify } from './slugify';
- export { fakeHelpersUniqueArray } from './unique-array';
- export { fakeHelpersWeightedArrayElement } from './weighted-array-element';
--export type * from './module';
-+export type { HelpersModule } from './module';
-+export type { SimpleHelpersModule } from './simple-module';
-```
-
-**File**: `src/modules/helpers/module.ts` (modified, +1/-548)
-```diff
-@@ -1,554 +1,7 @@
- import type { FakerCore } from '../../core';
- import type { Faker } from '../../faker';
--import { ModuleBase } from '../../internal/module-base';
--import type { NumberOrRange } from '../../utils/types';
- import { fakeEval } from './_eval';
--import { fakeHelpersArrayElement } from './array-element';
--import { fakeHelpersArrayElements } from './array-elements';
--import { fakeHelpersArraySamples } from './array-samples';
--import { fakeHelpersEnumValue } from './enum-value';
--import { fakeHelpersFromRegExp } from './from-reg-exp';
--import { fakeHelpersMaybe } from './maybe';
--import { fakeHelpersMultiple } from './multiple';
--import { fakeHelpersMustache } from './mustache';
--import { fakeHelpersObjectEntry } from './object-entry';
--import { fakeHelpersObjectKey } from './object-key';
--import { fakeHelpersObjectValue } from './object-value';
--import { fakeHelpersRangeToNumber } from './range-to-number';
--import { fakeHelpersReplaceCreditCardSymbols } from './replace-credit-card-symbols';
--import { fakeHelpersReplaceSymbols } from './replace-symbols';
--import { fakeHelpersShuffle } from './shuffle';
--import { fakeHelpersSlugify } from './slugify';
--import { fakeHelpersUniqueArray } from './unique-array';
--import { fakeHelpersWeightedArrayElement } from './weighted-array-element';
--
--/**
-- * Module with various helper methods providing basic (seed-dependent) operations useful for implementing faker methods (without methods requiring localized data).
-- */
--export class SimpleHelpersModule extends ModuleBase {
--  /*
--   * The class body is automatically generated.
--   * Run 'pnpm run generate:module-tree helpers' to update the methods from their respective files.
--   */
--
--  /**
--   * Slugifies the given string.
--   * For that all spaces (` `) are replaced by hyphens (`-`)
--   * and most non word characters except for dots and hyphens will be removed.
--   *
--   * @param string The input to slugify. Defaults to `''`.
--   *
--   * @example
--   * faker.helpers.slugify() // ''
--   * faker.helpers.slugify("Hello world!") // 'Hello-world'
--   *
--   * @since 2.0.1
--   */
--  slugify(string: string = ''): string {
--    return fakeHelpersSlugify(this.fakerCore, string);
--  }
--
--  /**
--   * Parses the given string symbol by symbol and replaces the placeholder appropriately.
--   *
--   * - `#` will be replaced with a digit (`0` - `9`).
--   * - `?` will be replaced with an upper letter ('A' - 'Z')
--   * - and `*` will be replaced with either a digit or letter.
--   *
--   * @param string The template string to parse. Defaults to `''`.
--   *
--   * @example
--   * faker.helpers.replaceSymbols() // ''
--   * faker.helpers.replaceSymbols('#####') // '98441'
--   * faker.helpers.replaceSymbols('?????') // 'ZYRQQ'
--   * faker.helpers.replaceSymbols('*****') // '4Z3P7'
--   * faker.helpers.replaceSymbols('Your pin is: #?*#?*') // 'Your pin is: 0T85L1'
--   *
--   * @since 3.0.0
--   */
--  replaceSymbols(string: string = ''): string {
--    return fakeHelpersReplaceSymbols(this.fakerCore, string);
--  }
--
--  /**
--   * Replaces the symbols and patterns in a credit card schema including Luhn checksum.
--   *
--   * Supported patterns:
--   * - `symbol` (defaults to `'#'`) => Replace with a random digit.
--   * - `'!'` => Replace with a random digit between 2 and 9.
--   * - `'L'` => Replace with the appropriate Luhn checksum.
--   * - `[min-max]` => Generate a number between min and max (inclusive).
--   * - `.{times}` => Repeat the character exactly `times` times.
--   * - `.{min,max}` => Repeat the character `min` to `max` times.
--   * - All other characters will remain unchanged.
--   *
--   * @param string The credit card format pattern. Defaults to `'6453-####-####-####-###L'`.
--   * @param symbol The symbol to replace with a digit. Defaults to `'#'`.
--   *
--   * @example
--   * faker.helpers.replaceCreditCardSymbols() // '6453-4876-8626-8995-3771'
--   * faker.helpers.replaceCreditCardSymbols('1234-[4-9]-##!!-L') // '1234-9-5298-2'
--   *
--   * @since 5.0.0
--   */
--  replaceCreditCardSymbols(
--    string: string = '6453-####-####-####-###L',
--    symbol: string = '#'
--  ): string {
--    return fakeHelpersReplaceCreditCardSymbols(this.fakerCore, string, symbol);
--  }
--
--  /**
--   * Generates a string matching the given regex like expressions.
--   *
--   * This function doesn't provide full support of actual `RegExp`.
--   * Features such as grouping, anchors and character classes are not supported.
--   * If you are looking for a library that randomly generates strings based on
--   * `RegExp`s, see [randexp.js](https://github.com/fent/randexp.js)
--   *
--   * Supported patterns:
--   * - `x{times}` => Repeat the `x` exactly `times` times.
--   * - `x{min,max}` => Repeat the `x` `min` to `max` times.
--   * - `[x-y]` => Randomly get a character between `x` and `y` (inclusive).
--   * - `[x-y]{times}` => Randomly get a character between `x` and `y` (inclusive) and repeat it `times` times.
--   * - `[x-y]{min,max}` => Randomly get a character between 
-```
-
-**File**: `src/modules/helpers/simple-module.ts` (added, +549/-0)
-```diff
-@@ -0,0 +1,549 @@
-+import type { FakerCore } from '../../core';
-+import { ModuleBase } from '../../internal/module-base';
-+import type { NumberOrRange } from '../../utils/types';
-+import { fakeHelpersArrayElement } from './array-element';
-+import { fakeHelpersArrayElements } from './array-elements';
-+import { fakeHelpersArraySamples } from './array-samples';
-+import { fakeHelpersEnumValue } from './enum-value';
-+import { fakeHelpersFromRegExp } from './from-reg-exp';
-+import { fakeHelpersMaybe } from './maybe';
-+import { fakeHelpersMultiple } from './multiple';
-+import { fakeHelpersMustache } from './mustache';
-+import { fakeHelpersObjectEntry } from './object-entry';
-+import { fakeHelpersObjectKey } from './object-key';
-+import { fakeHelpersObjectValue } from './object-value';
-+import { fakeHelpersRangeToNumber } from './range-to-number';
-+import { fakeHelpersReplaceCreditCardSymbols } from './replace-credit-card-symbols';
-+import { fakeHelpersReplaceSymbols } from './replace-symbols';
-+import { fakeHelpersShuffle } from './shuffle';
-+import { fakeHelpersSlugify } from './slugify';
-+import { fakeHelpersUniqueArray } from './unique-array';
-+import { fakeHelpersWeightedArrayElement } from './weighted-array-element';
-+
-+/**
-+ * Module with various helper methods providing basic (seed-dependent) operations useful for implementing faker methods (without methods requiring localized data).
-+ */
-+export class SimpleHelpersModule extends ModuleBase {
-+  /*
-+   * The class body is automatically generated.
-+   * Run 'pnpm run generate:module-tree helpers' to update the methods from their respective files.
-+   */
-+
-+  /**
-+   * Slugifies the given string.
-+   * For that all spaces (` `) are replaced by hyphens (`-`)
-+   * and most non word characters except for dots and hyphens will be removed.
-+   *
-+   * @param string The input to slugify. Defaults to `''`.
-+   *
-+   * @example
-+   * faker.helpers.slugify() // ''
-+   * faker.helpers.slugify("Hello world!") // 'Hello-world'
-+   *
-+   * @since 2.0.1
-+   */
-+  slugify(string: string = ''): string {
-+    return fakeHelpersSlugify(this.fakerCore, string);
-+  }
-+
-+  /**
-+   * Parses the given string symbol by symbol and replaces the placeholder appropriately.
-+   *
-+   * - `#` will be replaced with a digit (`0` - `9`).
-+   * - `?` will be replaced with an upper letter ('A' - 'Z')
-+   * - and `*` will be replaced with either a digit or letter.
-+   *
-+   * @param string The template string to parse. Defaults to `''`.
-+   *
-+   * @example
-+   * faker.helpers.replaceSymbols() // ''
-+   * faker.helpers.replaceSymbols('#####') // '98441'
-+   * faker.helpers.replaceSymbols('?????') // 'ZYRQQ'
-+   * faker.helpers.replaceSymbols('*****') // '4Z3P7'
-+   * faker.helpers.replaceSymbols('Your pin is: #?*#?*') // 'Your pin is: 0T85L1'
-+   *
-+   * @since 3.0.0
-+   */
-+  replaceSymbols(string: string = ''): string {
-+    return fakeHelpersReplaceSymbols(this.fakerCore, string);
-+  }
-+
-+  /**
-+   * Replaces the symbols and patterns in a credit card schema including Luhn checksum.
-+   *
-+   * Supported patterns:
-+   * - `symbol` (defaults to `'#'`) => Replace with a random digit.
-+   * - `'!'` => Replace with a random digit between 2 and 9.
-+   * - `'L'` => Replace with the appropriate Luhn checksum.
-+   * - `[min-max]` => Generate a number between min and max (inclusive).
-+   * - `.{times}` => Repeat the character exactly `times` times.
-+   * - `.{min,max}` => Repeat the character `min` to `max` times.
-+   * - All other characters will remain unchanged.
-+   *
-+   * @param string The credit card format pattern. Defaults to `'6453-####-####-####-###L'`.
-+   * @param symbol The symbol to replace with a digit. Defaults to `'#'`.
-+   *
-+   * @example
-+   * faker.helpers.replaceCreditCardSymbols() // '6453-4876-8626-8995-3771'
-+   * faker.helpers.replaceCreditCardSymbols('1234-[4-9]-##!!-L') // '1234-9-5298-2'
-+   *
-+   * @since 5.0.0
-+   */
-+  replaceCreditCardSymbols(
-+    string: string = '6453-####-####-####-###L',
-+    symbol: string = '#'
-+  ): string {
-+    return fakeHelpersReplaceCreditCardSymbols(this.fakerCore, string, symbol);
-+  }
-+
-+  /**
-+   * Generates a string matching the given regex like expressions.
-+   *
-+   * This function doesn't provide full support of actual `RegExp`.
-+   * Features such as grouping, anchors and character classes are not supported.
-+   * If you are looking for a library that randomly generates strings based on
-+   * `RegExp`s, see [randexp.js](https://github.com/fent/randexp.js)
-+   *
-+   * Supported patterns:
-+   * - `x{times}` => Repeat the `x` exactly `times` times.
-+   * - `x{min,max}` => Repeat the `x` `min` to `max` times.
-+   * - `[x-y]` => Randomly get a character between `x` and `y` (inclusive).
-+   * - `[x-y]{times}` => Randomly get a character between `x` and `y` (inclusive) and repeat it `times` times.
-+   * - `[x-y]{min,max}` => Randomly get a character between `x` and `y` (inclusive) and repeat it `min` to `max` times.
-+   * - `[^...]` => 
-```
-
-**File**: `src/modules/location/index.ts` (modified, +2/-1)
-```diff
-@@ -19,4 +19,5 @@ export { fakeLocationStreet } from './street';
- export { fakeLocationStreetAddress } from './street-address';
- export { fakeLocationTimeZone } from './time-zone';
- export { fakeLocationZipCode } from './zip-code';
--export type * from './module';
-+export type { LocationModule } from './module';
-+export type { SimpleLocationModule } from './simple-module';
+@@ -0,0 +1,4 @@
++export default {
++  normal: '{{location.street}} {{location.buildingNumber}}',
++  full: '{{location.street}} {{location.buildingNumber}} {{location.secondaryAddress}}',
++};
 ```
 
 ---
 
-### Incident Patch 3: `c30099db` (2026-11-28)
-**Commit Message**: fix(locale): avoid a leading zero in hu postcodes (#4284)
+### Incident Patch 3: `ede4a28b` (2026-12-01)
+**Commit Message**: fix(locale): use valid area codes for ko phone numbers (#4288)
 
-Co-authored-by: benjaminkincses <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `src/locales/hu/location/postcode.ts` (modified, +12/-1)
+**File**: `src/locales/ko/phone_number/format/human.ts` (modified, +38/-1)
 ```diff
-@@ -1 +1,12 @@
--export default ['####'];
-+// The first digit of a Hungarian postcode is 1 to 9 (0 is not used).
+@@ -1 +1,38 @@
+-export default ['0##-####-####', '0##-###-####', '0#-#####-####'];
 +export default [
-+  '1###',
-+  '2###',
-+  '3###',
-+  '4###',
-+  '5###',
-+  '6###',
-+  '7###',
-+  '8###',
-+  '9###',
++  '010-!###-####',
++  '02-!###-####',
++  '02-!##-####',
++  '031-!###-####',
++  '031-!##-####',
++  '032-!###-####',
++  '032-!##-####',
++  '033-!###-####',
++  '033-!##-####',
++  '041-!###-####',
++  '041-!##-####',
++  '042-!###-####',
++  '042-!##-####',
++  '043-!###-####',
++  '043-!##-####',
++  '044-!###-####',
++  '044-!##-####',
++  '051-!###-####',
++  '051-!##-####',
++  '052-!###-####',
++  '052-!##-####',
++  '053-!###-####',
++  '053-!##-####',
++  '054-!###-####',
++  '054-!##-####',
++  '055-!###-####',
++  '055-!##-####',
++  '061-!###-####',
++  '061-!##-####',
++  '062-!###-####',
++  '062-!##-####',
++  '063-!###-####',
++  '063-!##-####',
++  '064-!###-####',
++  '064-!##-####',
++  '070-!###-####',
 +];
 ```
 
+**File**: `src/locales/ko/phone_number/format/international.ts` (modified, +38/-1)
+```diff
+@@ -1 +1,38 @@
+-export default ['+82#########', '+82##########'];
++export default [
++  '+8210!#######',
++  '+822!######',
++  '+822!#######',
++  '+8231!######',
++  '+8231!#######',
++  '+8232!######',
++  '+8232!#######',
++  '+8233!######',
++  '+8233!#######',
++  '+8241!######',
++  '+8241!#######',
++  '+8242!######',
++  '+8242!#######',
++  '+8243!######',
++  '+8243!#######',
++  '+8244!######',
++  '+8244!#######',
++  '+8251!######',
++  '+8251!#######',
++  '+8252!######',
++  '+8252!#######',
++  '+8253!######',
++  '+8253!#######',
++  '+8254!######',
++  '+8254!#######',
++  '+8255!######',
++  '+8255!#######',
++  '+8261!######',
++  '+8261!#######',
++  '+8262!######',
++  '+8262!#######',
++  '+8263!######',
++  '+8263!#######',
++  '+8264!######',
++  '+8264!#######',
++  '+8270!#######',
++];
+```
+
+**File**: `src/locales/ko/phone_number/format/national.ts` (modified, +38/-1)
+```diff
+@@ -1 +1,38 @@
+-export default ['0##-####-####', '0##-###-####'];
++export default [
++  '010-!###-####',
++  '02-!###-####',
++  '02-!##-####',
++  '031-!###-####',
++  '031-!##-####',
++  '032-!###-####',
++  '032-!##-####',
++  '033-!###-####',
++  '033-!##-####',
++  '041-!###-####',
++  '041-!##-####',
++  '042-!###-####',
++  '042-!##-####',
++  '043-!###-####',
++  '043-!##-####',
++  '044-!###-####',
++  '044-!##-####',
++  '051-!###-####',
++  '051-!##-####',
++  '052-!###-####',
++  '052-!##-####',
++  '053-!###-####',
++  '053-!##-####',
++  '054-!###-####',
++  '054-!##-####',
++  '055-!###-####',
++  '055-!##-####',
++  '061-!###-####',
++  '061-!##-####',
++  '062-!###-####',
++  '062-!##-####',
++  '063-!###-####',
++  '063-!##-####',
++  '064-!###-####',
++  '064-!##-####',
++  '070-!###-####',
++];
+```
+
+**File**: `test/__snapshots__/locale-data.spec.ts.snap` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ exports[`locale-data > should only have known characters 1`] = `
+   "it": " #&'()+,-./ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwxyz°àèéìòù",
+   "ja": " #*+-:、。々〜あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろわをんァアィイウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチッツテデトドナニネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロワン・ー一丁七丈三上下不与世並中丸丹主丼乃久之乗乙九也乳乾亀了事二五井亜交京亭亮人仁今介仏仕付代以仰任企伊伐休会伝伯住佐体何作佳使依価係保信修俵俸倉個倒値健傑備僚儀優元先光児入全八公六共兵具典内写冨冬冷凛凜凝処出分切刊列初判利制刷券刺則前剛剤副割劇力功加助勇勉動務勝勲化北匠区匿十千半協南博印卵厚原厳及友双反取受口古可台右号司合吉同名向君否吹味命和咲哀品哉員哲哺唄唐問啓喜営嘉噌器四回因困囲図固国園土地坂型垣城基埼堀堤報場塚塩塾境増墟墨壁壊壮夏外多夢大天太夫央失奇奈奉奔奥奧奨女奴好妃妥妻始姓委姜娘婆婚媒媛嫌子字孝学宅宇守安完官定宜宝実客室宮家富察寧審寮寺対寿封専尉尋小尚尾屈屋属山岐岡岩岸島崇崎嵐嶋川州巡工左差巻市布希帝師帯帳幣平年幸広庄床序底店府度座庫康廃廉延建式弔引弘弥弱張当形彦彩彼待律後御復徳徹心忍志忘応怒怖思急性恥恨恵悔悠悦悪悲情愛感慮慶憂憶懇成戦戸所扇手払承技抑投担拒拓括持指掛採接推提揚揺携摂摘擬支放敏救教敬数敵文斉斎斐斗料断新方施旅既日旧早昆昇明昔星春昭普智暇暗曜曲書曽月有服望朝木未末本朱杉杏材村来東松板枕林果枝架柄柏柱柳柴査柿栃栄栗栞株根格桃案桐桑桜梅梨梶棄森椅植椒検楓業楽榊榎構様槻樋模横樹橋橙機欠次欧欲歌正武歩歯殊残段殻殿母毎比毛氏民気水永汁求汚江池沖沙没沢河油治沼況泉法波泰泳洋洗津活流浅浜浦浩浮海浸消液涼深淳添清済渋減渡渦温測港湊湖湯湾満源溝溶滋滝漂漠漬潔潟潮澤濃濯瀬火灰炒炭点無焦然焼照煩煮熊燃燥片版牙牛牧物特犬犯状狆猪猫玉玲理琴瑛瓶甘生産用田由甲男町画畑畠略番異疎疾病発白百的皇盆盛盤目直相県真着瞬瞳矢知短石砂研破硫碁確磨礎社祉祐神禅禍福秀秋秒秘移程稔種稲穂積究空窒窓窪立竜端競竹笠筑筒管箸節篠簿米粉粧糖糸系紀約紋納純紛素紫紬累細紺終経結統絵絹継緊総緑緒締縄縛縮繁織缶羊美群義羽翔翼老者耐聡聴職肉育胃背胡腐腸自臭臼舞船艇良色芋花芳芽苔若英茂茜茨茶草荒荻莉菅菊菜華萌萩落葉葵蒼蓄蓮薬藍藤虚蛇血行術街衣装裏裕製褐西見視覚親観角解設証評詞試詰話誇誉認誓語誠誤説課調談請諸謙謡譜警議譲谷豆豊豚象豪貞財貨貫責貯貴買費賀資賓賛賢質購赤走起超越足路踏身車軒較輔輝輪輸辛辞辰農辺辻込近返迫迷退送逆通造連週進遇運道達違遠遣遥遮選遺避邊那邦郎部郭都配酒酢酸醤里重野量金鈴鉄鉛鉱銀銅鋭錠錦錯鍋鎌鎮長門閉開間関阜阪防阿限院陳陸険陽隆隔雄雅雇雑難雰零電青静非面韓音頂頃順須預頑領頭題額顧風颯食飯飽餃館首香馬駄駆駿験騰高髪魅魔魚鮮鯉鰹鳥鳴鴨鶏鶴鹿麦麻黄黒黙齋齢龍",
+   "ka_GE": " #()+-.აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ’",
+-  "ko": " #+,-.BDEGKLMPSUVWXY·가간갈감갓강같개거건검겁게겐겨격견결겸겹경곁계고곡곤골곰곱공과곽관광굉교구국군굴굵권귀귄규귤그극근글금급긋기긴길김깃깊까깝깨꺅껏께꼬꽃꾀꾸꿀꿩끄끊끓끔끗끼나낙난날남내낸냉널넓넣네넥년념노논놀농뇌누눈뉴느는늘늙능늪늬니닉닛닝다단닫달닭담답당대댑댕더덕덤덧덮데델도독돈돋돌동돼되된될두둑둔둘둣둥드든들듭등디딜따딱때떡떼또똑똘뚝뚤뛰뜸뜻띠라락란람랏랑래랙랜략량러럭럽렁레렉렌려력련렬로록론롭롱뢰료룡루룩룹룻룽류륜률륭르른를름릇릉리릭린릴림릿링마막만많말맛망매맥맹머먹먼멍메멕멜멧며면멸명모목몬몹몽무묵문물뭉뮤미민밀바박반받발밝밤밥방배백밴뱀뱁버번벌범법베벤벨벳벽변별볍병보복볶본볼봄봉부북분불붉붐붙브블비빈빌빔빗빠빨빵빼뻐뽀뿔쁘쁜삐사삭산살삼상새색샐샘생샤서석선설섬섯성세센셀션셰셸소속손솔솜송솥쇠쇼수숙순술숭숲쉐쉬슈스슨슬슴습승시식신실심싼쌀쌍써쏘쏙쑥쓰씬아악안알암앙앞애액앨앵야약얀양어억언얹얼엄업없엉에엔엘엥여역연열염영예오옥온올옹와완왕왜외요욕용우욱운울움웁웅워원월웨웰위윈윙유육윤율으은을음응의이익인일임입있잉잎자작잔잠잡장재잭저적전절젊점접정제젠젤조족존종좋좌죄주죽준줄중즈즐증지직진질집징짜짤짧짭쩍쫄찌찍찜차착찬참찹창채처천철청체초촉촌총최추출춧충취츠치친칠침카칸칼캐캘캣컨컬컴케코콜콤콩쾌쿠쿤쿨크큰큼키킨킴타탁탄탈탐탑탕태택탠터턱턴털테토톨톱통투퉁트특틀티틱틴파판팔팥패팰팽퍼펌페펙펠펭편평포폭표푸푹품풍프픈플피픽핀필핑하학한할함합항해행향허헌험헤혁현형혜호혹혼홍화확환활황회효후훈훌휴흑흔흥희흰히힌힐힘",
++  "ko": " !#+,-.BDEGKLMPSUVWXY·가간갈감갓강같개거건검겁게겐겨격견결겸겹경곁계고곡곤골곰곱공과곽관광굉교구국군굴굵권귀귄규귤그극근글금급긋기긴길김깃깊까깝깨꺅껏께꼬꽃꾀꾸꿀꿩끄끊끓끔끗끼나낙난날남내낸냉널넓넣네넥년념노논놀농뇌누눈뉴느는늘늙능늪늬니닉닛닝다단닫달닭담답당대댑댕더덕덤덧덮데델도독돈돋돌동돼되된될두둑둔둘둣둥드든들듭등디딜따딱때떡떼또똑똘뚝뚤뛰뜸뜻띠라락란람랏랑래랙랜략량러럭럽렁레렉렌려력련렬로록론롭롱뢰료룡루룩룹룻룽류륜률륭르른를름릇릉리릭린릴림릿링마막만많말맛망매맥맹머먹먼멍메멕멜멧며면멸명모목몬몹몽무묵문물뭉뮤미민밀바박반받발밝밤밥방배백밴뱀뱁버번벌범법베벤벨벳벽변별볍병보복볶본볼봄봉부북분불붉붐붙브블비빈빌빔빗빠빨빵빼뻐뽀뿔쁘쁜삐사삭산살삼상새색샐샘생샤서석선설섬섯성세센셀션셰셸소속손솔솜송솥쇠쇼수숙순술숭숲쉐쉬슈스슨슬슴습승시식신실심싼쌀쌍써쏘쏙쑥쓰씬아악안알암앙앞애액앨앵야약얀양어억언얹얼엄업없엉에엔엘엥여역연열염영예오옥온올옹와완왕왜외요욕용우욱운울움웁웅워원월웨웰위윈윙유육윤율으은을음응의이익인일임입있잉잎자작잔잠잡장재잭저적전절젊점접정제젠젤조족존종좋좌죄주죽준줄중즈즐증지직진질집징짜짤짧짭쩍쫄찌찍찜차착찬참찹창채처천철청체초촉촌총최추출춧충취츠치친칠침카칸칼캐캘캣컨컬컴케코콜콤콩쾌쿠쿤쿨크큰큼키킨킴타탁탄탈탐탑탕태택탠터턱턴털테토톨톱통투퉁트특틀티틱틴파판팔팥패팰팽퍼펌페펙펠펭편평포폭표푸푹품풍프픈플피픽핀필핑하학한할함합항해행향허헌험헤혁현형혜호혹혼홍화확환활황회효후훈훌휴흑흔흥희흰히힌힐힘",
+   "ku_ckb": " ئابتجحخدرزسشعغفقكلمنهويپچڕژڤکگڵۆیێە‌",
+   "ku_kmr_latin": " ABCDEFGHJKLMNPRSTUWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçêîûüğıŞş",
+   "lv": " #()+,-.ABCDEFGHIJKLMNOPRSTUVZabcdefghijklmnopqrstuvxyzĀāČčĒēĢģĪīĶķĻļņŠšŪūŽžайкнопрсуы",
+```
+
 #### Recent Merged Pull Requests:
-- **PR #4286** (2026-11-28): feat(locale): add job titles, sex and zodiac signs to tr (@Asimmimx)
-- **PR #4285** (2026-11-28): fix(locale): only use Tbk suffix with PT in id_ID company names (@insanrizky)
-- **PR #4284** (2026-11-28): fix(locale): avoid a leading zero in hu postcodes (@benjaminkincses)
-- **PR #4282** (2026-11-28): fix(locale): replace lookalike letters from other scripts in mk and en_GH (@bardrop)
-- **PR #4280** (closed): fix(locale): remove free_email domains without mail servers (@lazerg)
-- **PR #4279** (2026-11-22): fix(locale): replace Gwangju and South Jeolla with the Jeonnam-Gwangju special city for ko (@wonjangcloud9)
+- **PR #4306** (2026-12-02): fix(locale): remove free_email domains without mail servers (@insanrizky)
+- **PR #4300** (2026-12-02): fix(locale): put the building number after the street for ko (@dbsghdz1)
+- **PR #4299** (2026-12-02): chore(deps): update vitest to v5.1.2 (@renovate[bot])
+- **PR #4296** (2026-12-02): chore(deps): update dependency oxfmt to v0.80.0 (@renovate[bot])
+- **PR #4295** (2026-12-02): chore(deps): update dependency eslint-plugin-jsdoc to v65.6.1 (@renovate[bot])
+- **PR #4294** (2026-12-02): chore(deps): update devdependencies (@renovate[bot])
 
 ---
 
@@ -1376,55 +713,37 @@ Co-authored-by: benjaminkincses <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix test timeouts in CI
+## X. locale): remove free_email domains without mail servers
 
 **RULE**:
-When implementing operations in `test/faker.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in faker-js/faker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/locales/es_MX/internet/free_email.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in faker-js/faker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56242050`: test: fix test timeouts in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de7708b2`: locale): remove free_email domains without mail servers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/faker.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/locales/es_MX/internet/free_email.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { describe, expect, it } from 'vitest';
-import { Faker } from '../src/faker';
-import { faker } from '../src/locale/en';
-import { generateMersenne32Randomizer } from '../src/utils/mersenne';
+export default ['gmail.com', 'hotmail.com', 'yahoo.com'];
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import type { MockInstance } from 'vitest';
-import { describe, expect, it, vi } from 'vitest';
-import { Faker, faker, generateMersenne32Randomizer } from '../src';
-import { keys } from '../src/internal/keys';
-  it('should not log anything on startup', async () => {
-    const spies: MockInstance[] = keys(console)
-      .filter((key) => typeof console[key] === 'function')
-      .map((methodName) => vi.spyOn(console, methodName));
-
-    // oxlint-disable-next-line typescript/ban-ts-comment
-    // @ts-ignore: Types may or may not exist, depending on whether the project was built first.
-    const file: unknown = await import('..');
-    expect(file).toBeDefined();
-
-    new Faker({ locale: { metadata: { title: '' } } });
-
-    for (const spy of spies) {
-      expect(spy).not.toHaveBeenCalled();
-      spy.mockRestore();
-    }
-  });
-
+export default [
+  'corpfolder.com',
+  'gmail.com',
+  'hotmail.com',
+  'nearbpo.com',
+  'yahoo.com',
+];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56242050` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de7708b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

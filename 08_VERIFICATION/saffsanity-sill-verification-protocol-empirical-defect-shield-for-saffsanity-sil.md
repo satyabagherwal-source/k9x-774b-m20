@@ -4,22 +4,22 @@
 {
   "source_repository": "Saffsanity/sill",
   "source_url": "https://github.com/Saffsanity/sill",
-  "source_version": "22ab5a3e",
+  "source_version": "16a7d442",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T12:20:04.464Z",
+  "timestamp": "2026-12-03T12:29:35.080Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-saffsanity-sill",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Saffsanity/sill](https://github.com/Saffsanity/sill) (Revision: `22ab5a3e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T12:20:04.464Z`  
+> **Provenance**: Harvested from [Saffsanity/sill](https://github.com/Saffsanity/sill) (Revision: `16a7d442`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T12:29:35.080Z`  
 > **Learning ID**: `learn-github-saffsanity-sill`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Saffsanity/sill` (Commit: `22ab5a3e`)
+- **Target Repository**: `Saffsanity/sill` (Commit: `16a7d442`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saffsanity-sill-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Saffsanity/sill](https://github.com/Saffsanity/sill))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:20:02.978Z  
+> **Harvest Timestamp**: 2026-12-03T12:29:33.146Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Any window from your Mac, live on your iPhone or iPad. Touch, Apple Pencil, trackpad and keys. Free, open source, no servers.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5120 stars
+- **Stars / Engagement**: 5276 stars
 
 ---
 
@@ -325,6 +325,12 @@ import StreamProtocol
 ///                                              sendAudio, remoteAccess, remotePort, internetAccess,
 ///                                              shareClipboard, offConsoleView, lockAfterSession,
 ///                                              lockSleepsDisplay, lockOnlyAfterAway,
+///                                              darkenScreen=off|away|any, darkenKeysLock,
+///                                              darkenHidesPointer, darkenWait=5|30 (the bare
+///                                              binary only ever says what it would darken),
+///                                              headlessDisplay, virtualDesktop,
+///                                              virtualDesktopSize=device|main|WxH@S, virtualDesktopHz=0|30|60|120,
+///                                              virtualDesktopApps,
 ///                                              remoteAddressName=host[:port],
 ///                                              updateCheck, showPairingWindowToScreenSharing=0|1,
 ///                                              requirePairing=0|1). Saved like any change
@@ -422,14 +428,7 @@ enum DebugHooks {
         return library.appendingPathComponent("Logs/Sill/Sill.log")
     }
 
-    /// The timed hooks, which Sill.app itself ignores.
-    static let timedHooks = ["SillSetAfter", "SillPairAfter", "SillCancelPairingAfter", "SillUnpairAfter",
-                             "SillCableNoticeAfter", "SillMenuAfter", "SillPrintMenuAfter", "SillSettingsAfter", "SillQuitAfter"]
-    /// The Settings window's test arguments (issue #59), which Sill.app itself ignores too.
-    static let windowHooks = ["SillTestScreenHeight", "SillSettingsShot"]
-
-    /// TEST ONLY (-SillTestScreenHeight <points>, and -SillSettingsAfter's height=): the Settings
-    /
+    /// The time
 ```
 
 ### Core Architecture Module: `iOSClient/MacMenuState.swift`
@@ -1552,456 +1551,83 @@ func took(_ header: StreamHeader, _ payload: Data) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `597aadbe` (2026-11-23)
-**Commit Message**: Revert "Settings: the scroll view places the rows' column by its content margins"
-
-This reverts commit b3a9029b. It built (GitHub's CI passed on it), but it
-could not be photographed: harness-photos refuses to build under 25 GB
-free, and the Mac stayed at 23.9 to 24.4 GB from 19:20 to 20:40 with no
-heavy job running. A layout change that no photo has shown does not go to
-Noah, so the view code is again 0fe6f77a's, which the photos show (iOSClient,
-Tests and Scripts are byte for byte 0fe6f77a's).
-
-What that leaves, in the plan and the step file: padded into the column
-inside the page-wide scroll view, Full Screen's footnote, which fitted its
-line with about a point to spare, breaks "them back." onto a second line on
-the Duo's inner display upright and on the iPads; every other line of text
-is where it was. The content margins are the likely way back, for when the
-photos can be taken.
+### Incident Patch 1: `2b6b7c3f` (2026-11-29)
+**Commit Message**: vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found it)
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/LAYOUT.md` (modified, +1/-2)
+**File**: `Tests/checks/vd-apps/main.swift` (modified, +1/-1)
 ```diff
-@@ -939,8 +939,7 @@ Below, "this file" means CLAUDE.md, and "Build and run below" means docs/BUILD-A
-   with Disconnect under the Mac's; each scroll view across its page, the
-   whole screen in one column, out to the screen's edges through the safe area
-   beside it (`ignoresSafeArea`), the header, the rows and Disconnect in their
--  column inside it (`inColumn`; the rows that scroll by their scroll view's
--  content margins), so a drag anywhere scrolls; DEBUG
-+  column inside it (`inColumn`), so a drag anywhere scrolls; DEBUG
-   `-SillSettingsScrollArea 1` outlines them; a feature's group
-   goes into the part whose it is), `SettingsPane` (where the pane's two parts
-   go: one column on every screen without a fold to keep to, an iPad's and an
-```
-
-**File**: `docs/settings-pane-plan.md` (modified, +6/-3)
-```diff
-@@ -68,9 +68,12 @@ panel's rows, the same views in one place (`HostSettingsPanel`), unchanged in me
-   and bounce only when they do not fit. Each scroll view spans its page, the whole screen in one column, out
-   to the screen's edges through the safe area beside it (the pane is laid out in the safe area and each
-   scroll view reaches past it, `ignoresSafeArea`, as far as the pane's own reader says the safe area goes),
--  and the rows keep to their column inside it (`SettingsPane.Layout`'s `macScroll` and `deviceScroll`; the
--  column is the scroll view's content margins, so the rows are laid out at its width as before), so a drag
--  beside them scrolls them as a drag on them does; a tap there does nothing. Their edges fade over 12 pt
-+  and the rows keep to their column inside it (`SettingsPane.Layout`'s `macScroll` and `deviceScroll`), so a
-+  drag beside them scrolls them as a drag on them does; a tap there does nothing. Padded into their column
-+  inside the wider scroll view, the rows' text can be laid out a pixel narrower where the column's edge falls
-+  between two pixels (34.5 pt on the Duo's inner display upright, on a 3x screen): there Full Screen's
-+  footnote, which fitted its line with about a point to spare, breaks its last two words onto a second line,
-+  and so it does on an iPad. Their edges fade over 12 pt
-   where rows go out of sight under the header, Disconnect or the fold (the panel cut them sharply, which at the
-   laptop pose's fold left a sliver of a line); the fade runs the scroll view's width, which holds nothing
-   beside the column, so it reads as before. The scroll indicator is the scroll view's, so it sits at the
-```
-
-**File**: `docs/steps/2026-11-18-settings-pane.md` (modified, +7/-4)
-```diff
-@@ -103,10 +103,13 @@
-   to the fold's band, the laptop pose's page the screen's width, out to the screen's edges through the safe
-   area beside the stream screen (an iPhone on its side: 44 to 62 pt by its sensor housing and as much on the
-   other side; the Duo's cover: its camera's 84), and the header, the rows and Disconnect keep to their column
--  inside it (HostSettingsPanel's `inColumn`; the rows that scroll by their scroll view's content margins, so the
--  scroll view lays them out at the column's width as it did when it was the column's: padded inside it instead,
--  Full Screen's footnote, which fitted its line with a point to spare, broke "them back." onto a second line in
--  the first photos, b3a9029b). The pane is laid out in the safe area as before; each scroll view
-+  inside it (HostSettingsPanel's `inColumn`). Padded into the column inside the wider scroll view, Full
-+  Screen's footnote, which fitted its line with about a point to spare, breaks "them back." onto a second line
-+  (the Duo's inner display upright, the iPads; every other line of text is where it was): the rows' text is laid
-+  out a pixel narrower where the column's edge falls between pixels. b3a9029b kept the column as the scroll
-+  view's content margins instead, which should lay the rows out as before; it built (CI) but could not be
-+  photographed (the disk stayed at 24 GB, under harness-photos' 25), so a later commit reverts it, and the view
-+  code is the photographed 0fe6f77a's. The pane is laid out in the safe area as before; each scroll view
-   reaches past it with `ignoresSafeArea(edges: .horizontal)`, as far as the pane's own reader says the safe
-   area goes (`geo.safeAreaInsets`, in the same layout, so a turn moves both at once), and its rows are placed
-   from its reached edge. The pure rule says both (`Layout.macScroll`, `deviceScroll`, `page(_:)`, the column
-```
-
-**File**: `iOSClient/HostSettingsPanel.swift` (modified, +8/-12)
-```diff
-@@ -248,7 +248,7 @@ struct HostSettingsPanel: View {
-     /// below it. Nothing on the fold's band. Each part is laid out on its page (`page(macScroll)`, the whole
-     /// screen in one column) and its scroll view goes on into the safe area beside the screen, so it takes a drag
-     /// anywhere on the pane (`macScroll`, `deviceScroll`); the header, the rows and Disconnect keep to their
--    /// column inside it (`inColumn`, and the scroll view's content margins).
-+    /// column inside it (`inColumn`).
-     @ViewBuilder private func arranged(_ l: SettingsPane.Layout) -> some View {
-         let macPage = l.page(l.macScroll), devicePage = l.page(l.deviceScroll)
-         switch l.arrangement {
-@@ -322,28 +322,24 @@ struct HostSettingsPanel: View {
-     /// scrolls them too (Noah, 2026-11-23: "on iPad in landscape, you have to touch the middle 3rd of the display
-     /// to scroll instead of anywhere on the screen"). The pane lays the scroll view out on its page and
-     /// `ignoresSafeArea` takes it on to the screen's edge wherever the page meets one: inside, no safe area is
--    /// left, so the column's place is measured from `scroll`'s leading edge, as the scroll view's content margins.
--    /// Its indicator is at its trailing edge, as in a system list whose rows keep a readable width. `bottom`: the room kept under the rows where the scroll view
-+    /// left, so the rows are placed from `scroll`'s leading edge. Its indicator is at its trailing edge, as in a
-+    /// system list whose rows keep a readable width. `bottom`: the room kept under the rows where the scroll view
-     /// reaches the screen's bottom edge (the home indicator's), so they scroll under it and their last line rests
-     /// above it. Its edges fade (`ScrollEdgeFade`), so a row cut by the header, Disconnect or the fold reads as
-     /// scrolled away; the rows begin under the top's fade.
-     private func part<Content: View>(bottom: CGFloat, column: CGRect, scroll: CGRect,
-                                      @ViewBuilder _ content: () -> Content) -> some View {
-         let rows = content()
--        // The column as the scroll view's content margins at its sides, not as padding round the rows: the scroll
--        // view lays the rows out at the column's width and places them, as it did when it was the column's width
--        // (with padding inside the scroll view, a footnote line that fitted with a point to spare broke a word early).
--        let margins = EdgeInsets(top: 0, leading: max(0, column.minX - scroll.minX), bottom: bottom,
--                                 trailing: max(0, scroll.maxX - column.maxX))
-         return ScrollViewReader { reader in
-             ScrollView {
-                 VStack(alignment: .leading, spacing: 0) { rows }
-                     .padding(.top, ScrollEdgeFade.height)
-+                    .inColumn(x: column.minX - scroll.minX, width: column.width)
-             }
-             .scrollIndicatorsFlash(onAppear: true)
-             .scrollBounceBehavior(.basedOnSize)
-             .modifier(StartAnchor(atEnd: Self.startsAtEnd))
--            .contentMargins([.leading, .bottom, .trailing], margins, for: .scrollContent)
-+            .contentMargins(.bottom, bottom, for: .scrollContent)
-             .modifier(ScrollEdgeFade())
-             .modifier(ScrollAreaOutline())
-             .ignoresSafeArea(edges: .horizontal)
-@@ -1475,9 +1471,9 @@ private extension View {
-     }
+@@ -312,7 +312,7 @@ check(VirtualDesktopWords.appsMacFootnote.hasPrefix("While a device shows the Vi
  
-     /// This view as wide as a column `x` from its container's leading edge, the container's whole width taken
--    /// (SettingsPane.Layout's column on its part's page): the header, Disconnect, and the rows where they fit
--    /// without scrolling keep to the column while the part spans its page (the rows that scroll keep to it by
--    /// their scroll view's content margins, `part`). From the leading edge, so right to left mirrors it.
-+    /// (SettingsPane.Layout's column inside its part's scroll view): the rest is empty, so the scroll view around
-+    /// it spans its page while the rows, the header and Disconnect keep to the column. From the leading edge,
-+    /// so right to left mirrors it.
-     func inColumn(x: CGFloat, width: CGFloat) -> some View {
-         frame(width: max(0, width))
-             .padding(.leading, max(0, x))
-```
-
----
-
-### Incident Patch 2: `d8d6f57f` (2026-11-23)
-**Commit Message**: Steps: ready-292's 2026-11-23 results: the checks, mutants, build, run-all, CI and the Duo's photos
-
-The first hold's tour check found the one stale case c100e7de fixed; on c100e7de touch-hold
-51 and 29 of 29 mutants, tour 740,388 checks and its 12 picture-card mutants, the rig compiled,
-the iOS app built, run-all 76 of 76, CI green. The Duo's 5 changed cases against main: 2 as
-main's, the rest only where designed, and the default's photos byte for byte 11-19's with the
-switch on by name. The iPad's wait for the disk's floor. Noah's steps rewritten, shortest first.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/steps/2026-11-19-ready-292.md` (modified, +43/-1)
-```diff
-@@ -158,4 +158,46 @@ and the review's list done on top; its pull request is a draft, "#292 ready: …
-   a window by its title bar, a slider or a selection of text. Touching and holding without moving still right-clicks,
-   now when you lift your finger. To have a hold right-click at once again, turn off Hold, Then Drag under This iPad
-   (This iPhone) in the settings panel."
--- **Verified (2026-11-23):** in progress; the holds of tools/heavy.sh wait for the quiet flag (Noah's probes).
-+- **Verified (2026-11-23).** The checks in two holds of tools/heavy.sh, 16:31 and 16:49 (the first stopped at the tour
-+  check, below); the photos in a hold of slot A of their own, 17:04.
-+  - The first hold's tour check failed one case of 740,388 (line 1165, "a row is spoken as it reads"): it still named
-+    the right click's words for the default card. CI's run on 8fc800ea failed on the same line. c100e7de holds the
-+    default to the drag's words and the switch off to the right click's; TourPolicy did not change.
-+  - On c100e7de: touch-hold 51 passed, its mutants 29 of 29 caught (G1, the default off, among them). tour 740,388
-+    checks, 0 failed. The tour's mutants: the 12 whose patterns sit on the picture card or in TourFeatures, run and
-+    caught, 12 of 12 (the new one, TourFeatures' default off, with 1,542 FAIL lines); the other 120 not run, each
-+    pattern found exactly once in the text (this change only flipped their cases' expectations on the picture card).
-+  - The touch rig compiled as run.sh compiles it, now with `-D HOLD` (`-D GESTURES -D ZOOM -D HOLD -D REVEAL`):
-+    0 errors, 0 warnings; not run.
-+  - The iOS app for the simulator as CI builds it (Debug, arm64, Xcode 27.1): BUILD SUCCEEDED in 30 s, its one
-+    warning main's (StreamClient.swift:4539, from 3c1bd97d).
-+  - run-all: 76 of 76 (692 s), repo-rules 11 of 11.
-+  - CI's Build and check on c100e7de (run 45161494273): green.
-+  - Harness photos of c100e7de against main e0f222a0, the 8 cases whose arguments changed. The Duo (iOS 27.1, 168 s):
-+    5 cases, 2 identical to main pixel for pixel (`duo-tour-holddrag-off`, `duo-stream-holddrag-on`). The 3 that
-+    differ were looked at and differ only where they should: the row Hold, Then Drag off with
-+    `-Sill.holdThenDrag 0`, the row on with no argument, and the tour's drag row with no argument. Against the photos
-+    of 8578740c (2026-11-19), `duo-holddrag-on`, `duo-tour-holddrag-on`, `duo-tour-holddrag-off` and
-+    `duo-stream-holddrag-on` are byte for byte the same: with no argument the default draws what
-+    `-Sill.holdThenDrag 1` drew then. `duo-holddrag-off` differs from its 11-19 photo in 53 pixels, a channel by at
-+    most 3, in a 71×12 box of the bar's first thumbnail, not in the panel.
-+- **Not verified:** the touch rig's run (it needs a simulator of its own, and the rules keep agents to the harness
-+  photos' pair), so neither `RIG_ONLY=hold`'s events nor compare.py's new rule on real logs; `swift build -c release`
-+  here (no Mac source changed; CI built each head); anything on glass: a fresh install's default, an update that
-+  never touched the switch, a switch turned off staying off after an update, the cancels mid-drag, the Pencil.
-+- **Defaults for Noah to confirm (today's):** the tour's drag row stays unmarked, not "New:" (which of 0.7's rows get
-+  the mark is the 0.7 tour's question); the footnote as it was; the support page's and README's new words; the
-+  What's New words above. The 11-19 list's first item, the default off, is gone: Noah decided it.
-+- **For Noah, on his devices** (a build of this head, a Mac window with something to drag), shortest first; the drag
-+  itself he has done:
-+  1. The default: on a device where the switch was never touched, Settings › This iPhone (This iPad) shows Hold, Then
-+     Drag on.
-+  2. Touch and hold a spot and lift without moving: the right-click menu opens as the finger lifts.
-+  3. Turn the switch off: a hold right-clicks at about half a second with the finger still down, and moving then
-+     drags nothing, as in 0.6. Turn it back on.
-+  4. Settings › Take the Tour: the picture card says "…or hold, then drag, to move a window or select text"; with the
-+     switch off, "Touch and hold to right-click."
-+  5. Mid-drag, two more fingers down, or Control Center pulled with another finger: the button comes up and nothing is
-+     clicked (a click on the Mac's own trackpad shows no button held).
-+  6. On the iPad, the Pencil: unchanged, it drags as a mouse and its hold does not right-click.
-+  7. The defaults above, then the merge word, or not.
-```
-
----
-
-### Incident Patch 3: `287927b4` (2026-11-24)
-**Commit Message**: Revert "Settings: the rows' column in its scroll view from a whole pixel"
-
-This reverts commit 15a947a9. Its photos (run "the blur", 2026-11-24) show
-Full Screen's footnote breaking "them back." onto a second line on the Duo's
-inner display upright however the rows are placed in their scroll view: at
-the column's own 34.5 pt, from a whole pixel (34.33 pt) or from a whole point
-(34 pt). So the placement is not why it breaks: the footnote needs a little
-more than the 572 pt a 600 pt column gives its words. On feda62ff only that
-one layout gave them more (its scroll view was the column's own width at a
-half-pixel place; its cards' edges straddle pixels 103 and 1903, where
-Disconnect's card is crisp from 104 to 1903); its laptop pose, the same
-column, broke the footnote as now, and so does every 600 pt column of the
-iPads.
-
-Rounding down also put the rows' cards a pixel left of Disconnect's (from 103
-against 104 px), where the column's own place, which SwiftUI rounds as it does
-the header's and Disconnect's, keeps them over it. The tree is d02c139b's
-again, which both devices' photos cover.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Scripts/harness-photos/settings-pane-duo.cases` (modified, +0/-5)
-```diff
-@@ -6,15 +6,11 @@
- # `-system-edge`: iOS 26's own scroll edge effect left on (`-SillSettingsSystemEdge 1`), which the pane turns off on every
- # edge since 2026-11-24, on the Duo's own displays: beside the inner display's status bar strip, the cover's camera strip,
- # over the home indicator under the laptop and book poses' pages; the same as without it where it draws nothing.
--# `-grid-exact`, `-grid-points`: the rows' column in its scroll view at its own place (34.5 pt, as on 2026-11-23) or on whole
--# points, instead of the display's pixels (`-SillSettingsColumnGrid`), for what each does to the rows' text.
- #   Scripts/harness-photos.sh Scripts/harness-photos/settings-pane-duo.cases --baseline origin/main
- # Open flat, upright (the default pose): the inner display, and an iPhone's 393x852 upright.
- flat-portrait              -SillLayout 669x951 -SillHinge flat -SillSettings 1
- flat-portrait-end          -SillLayout 669x951 -SillHinge flat -SillSettings 1 -SillSettingsEnd 1
- flat-portrait-system-edge  -SillLayout 669x951 -SillHinge flat -SillSettings 1 -SillSettingsSystemEdge 1
--flat-portrait-grid-exact   -SillLayout 669x951 -SillHinge flat -SillSettings 1 -SillSettingsColumnGrid exact
--flat-portrait-grid-points  -SillLayout 669x951 -SillHinge flat -SillSettings 1 -SillSettingsColumnGrid points
- flat-portrait-long         -SillLayout 669x951 -SillHinge flat -SillSettings 1 -SillSettingsCase linkbehind -SillPiPSupported 1 -SillClipboardNote sent
- flat-portrait-stream       -SillLayout 669x951 -SillHinge flat
- phone-upright              -SillLayout 393x852 -SillSafeArea 59,0,34,0 -SillSettings 1
-@@ -25,7 +21,6 @@ phone-upright-stream       -SillLayout 393x852 -SillSafeArea 59,0,34,0
- laptop                     -SillLayout 669x951 -SillHinge half -SillSettings 1 --pose=laptop
- laptop-end                 -SillLayout 669x951 -SillHinge half -SillSettings 1 -SillSettingsEnd 1 --pose=laptop
- laptop-end-system-edge     -SillLayout 669x951 -SillHinge half -SillSettings 1 -SillSettingsEnd 1 -SillSettingsSystemEdge 1 --pose=laptop
--laptop-grid-exact          -SillLayout 669x951 -SillHinge half -SillSettings 1 -SillSettingsColumnGrid exact --pose=laptop
- laptop-ax3                 -SillLayout 669x951 -SillHinge half -SillSettings 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXL --pose=laptop
- laptop-area                -SillLayout 669x951 -SillHinge half -SillSettings 1 -SillSettingsScrollArea 1 --pose=laptop
- laptop-stream              -SillLayout 669x951 -SillHinge half --pose=laptop
-```
-
-**File**: `Tests/checks/settings-pane/README.md` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- # `settings-pane`
+ // MARK: 20,000 random windows placed
  
--**Checks:** Settings as a whole-screen pane on every device (Noah, 2026-11-18; docs/settings-pane-plan.md): where its two parts go (the Mac's: the header with Done, its groups and Disconnect; this device's: This iPad's group, Take the Tour, the version) at the real sizes, every iPhone upright and on its side, the iPads either way round and in their narrow windows (one column on each), the iPhone Duo in every pose (the book pose a column on each page, the laptop pose a page above and a page below the fold, open flat and the cover one column as any screen), right to left too; then a grid of every width from 200 to 1,400 pt at heights from 240 to 1,400, each without a fold, with a book band down it (centred and off centre) and a laptop band across it, both ways round: every part inside the screen and 16 pt from its sides, none wider than 600, nothing on a fold's band, the Mac's part leading or above, one column on every screen without a fold kept to, however wide and whichever way round (both parts, centred; Noah, 2026-11-23: "Settings should not be 2 columns, please make it 1 column"), two columns or pages only around a fold, a fold kept to only where its pages hold a column (300 pt on a book page), each scroll view across its page with its column inside it, out to the screen's edges through the safe area beside the stream screen (an iPhone's sensor housing's strips, the Duo's cover's camera strip; laid out on its page, the stream screen's part of it) (in one column one scroll view, the whole screen, so a drag anywhere scrolls the rows; in the book pose each page up to the fold's band, never on it; in the laptop pose the screen's width above and below the fold; Noah, 2026-11-23: "on iPad in landscape, you have to touch the middle 3rd of the display to scroll instead of anywhere on the screen"), the header over the Mac's part (in the book pose across the fold to Done, its words the leading page's column), Disconnect clear of the home indicator (its room under it, 16 pt at least; 12 over the laptop pose's fold), iOS's own scroll edge effect off all four edges of both scroll views on every screen and in every arrangement (the pane's own fade their only edge; 2026-11-24: left on, it blurred all but the last rows of the 13-inch iPad's sideways harness photos), each part's rows in their scroll view from a whole pixel at 2x and 3x, at most a pixel short of the column's place and the column's whole width between the margins (2026-11-24: half a pixel off the grid, Full Screen's footnote broke a line early), right to left the mirror of left to right; the console's lines, with the scroll views and the bottom the pane was given; and what each way of closing it brings (back to the stream, the keyboard and VoiceOver's reading, only for Done and the harness's stand-in; only the tour and full screen wait for its motion)
-+**Checks:** Settings as a whole-screen pane on every device (Noah, 2026-11-18; docs/settings-pane-plan.md): where its two parts go (the Mac's: the header with Done, its groups and Disconnect; this device's: This iPad's group, Take the Tour, the version) at the real sizes, every iPhone upright and on its side, the iPads either way round and in their narrow windows (one column on each), the iPhone Duo in every pose (the book pose a column on each page, the laptop pose a page above and a page below the fold, open flat and the cover one column as any screen), right to left too; then a grid of every width from 200 to 1,400 pt at heights from 240 to 1,400, each without a fold, with a book band down it (centred and off centre) and a laptop band across it, both ways round: every part inside the screen and 16 pt from its sides, none wider than 600, nothing on a fold's band, the Mac's part leading or above, one column on every screen without a fold kept to, however wide and whichever way round (both parts, centred; Noah, 2026-11-23: "Settings should not be 2 columns, please make it 1 column"), two columns or pages only around a fold, a fold kept to only where its pages hold a column (300 pt on a book page), each scroll view across its page with its column inside it, out to the screen's edges through the safe area beside the stream screen (an iPhone's sensor housing's strips, the Duo's cover's camera strip; laid out on its page, the stream screen's part of it) (in one column one scroll view, the whole screen, so a drag anywhere scrolls the rows; in the book pose each page up to the fold's band, never on it; in the laptop pose the screen's width above and below the fold; Noah, 2026-11-23: "on iPad in landscape, you have to touch the middle 3rd of the display to scroll instead of anywhere on the screen"), the header over the Mac's part (in the book pose across the fold to Done, its words the leading page's column), Disconnect clear of the home indicator (its room under it, 16 pt at least; 12 over the laptop pose's fold), iOS's own scroll edge effect off all four edges of both scroll 
+-var seeded = 0x5EED_0D0C_A7E5_u64
++var seeded: UInt64 = 0x5EED_0D0C_A7E5
+ func next() -> Double {
+     seeded = seeded &* 6364136223846793005 &+ 1442695040888963407
+     return Double(seeded >> 11) / Double(1 << 53)
 ```
 
-**File**: `Tests/checks/settings-pane/main.swift` (modified, +1/-27)
+**File**: `docs/steps/2026-11-29-vd-apps.md` (modified, +111/-1)
 ```diff
-@@ -39,26 +39,6 @@ typealias Edges = SettingsPane.Edges
- let fourEdges: Edges = [.top, .leading, .bottom, .trailing]
- check("a scroll view's four edges, each its own: top, leading, bottom, trailing",
-       [Edges.top, .leading, .bottom, .trailing].map(\.rawValue) == [1, 2, 4, 8] && Edges.all == fourEdges)
--/// The rows' column in its scroll view (`contentMargins`) at `scale` pixels a point: from a whole pixel, at most a pixel
--/// short of the column's own place (never past it), and the column's whole width between the two margins.
--func marginsHold(_ column: CGRect, _ scroll: CGRect, scale: CGFloat) -> Bool {
--    let (lead, trail) = Layout.contentMargins(column: column, in: scroll, scale: scale)
--    let exact = column.minX - scroll.minX, px = lead * scale
--    return abs(px - px.rounded()) < 1e-6 && exact - lead > -1e-9 && exact - lead < 1 / scale - 1e-9
--        && near(lead + column.width + trail, scroll.width, 1e-6)
--}
--let upright3 = Layout.contentMargins(column: rect(34.5, 0, 600, 951), in: rect(0, 0, 669, 951), scale: 3)
--let upright2 = Layout.contentMargins(column: rect(34.5, 0, 600, 951), in: rect(0, 0, 669, 951), scale: 2)
--let uprightExact = Layout.contentMargins(column: rect(34.5, 0, 600, 951), in: rect(0, 0, 669, 951), scale: 0)
--check("the Duo open flat upright (669 pt, the column at 34.5): its rows from 103 px at 3x (34.33 pt, 34.67 beyond), from 69 px at 2x "
--        + "(34.5, 34.5 beyond); with no grid at 34.5 (2026-11-24: half a pixel off the grid, Full Screen's footnote broke a line early)",
--      near(upright3.leading, 103.0 / 3, 1e-9) && near(upright3.trailing, 669 - 103.0 / 3 - 600, 1e-9)
--        && upright2.leading == 34.5 && upright2.trailing == 34.5 && uprightExact.leading == 34.5 && uprightExact.trailing == 34.5)
--check("the column on the grid already stays: an iPhone 15 Pro on its side, 126 pt into its scroll view (59 of it the island's strip)",
--      [CGFloat(2), 3].allSatisfy { s in
--          let m = Layout.contentMargins(column: rect(67, 0, 600, 393), in: rect(-59, 0, 852, 393), scale: s)
--          return m.leading == 126 && m.trailing == 126
--      })
- 
- // MARK: - The real sizes
- //
-@@ -184,8 +164,6 @@ for c in cases {
-         check("\(c.name)\(dir): the bottom inset kept, \(c.bottom)", l.bottom == c.bottom)
-         check("\(c.name)\(dir): iOS's own scroll edge effect off all four edges of both scroll views",
-               l.systemEdgeEffectHidden == fourEdges)
--        check("\(c.name)\(dir): each part's rows in their scroll view from a whole pixel at 2x and 3x, the column's width between the margins",
--              [CGFloat(2), 3].allSatisfy { s in marginsHold(l.mac, l.macScroll, scale: s) && marginsHold(l.device, l.deviceScroll, scale: s) })
-         // Disconnect clear of the home indicator (its room, 16 pt at least), or 12 pt over the laptop pose's fold.
-         let foot: CGFloat = c.arrangement == .twoPages ? 12 : max(16, c.bottom)
-         check("\(c.name)\(dir): \(String(format: "%g", Double(foot))) pt under Disconnect, "
-@@ -296,9 +274,7 @@ let scrolls = Rule("each scroll view across its page, out to the screen's edges
-                    + "the laptop pose the screen's width above the band and below it; laid out on its page, the stream screen's part of it")
- let systemEdge = Rule("iOS's own scroll edge effect off all four edges of both scroll views, in every arrangement, on every screen, "
-                       + "either way round and right to left (the pane's own fade their only edge; 2026-11-24)")
--let onGrid = Rule("each part's rows in their scroll view from a whole pixel at 2x and 3x, at most a pixel short of the column's place, the "
--                  + "column's whole width between the margins (2026-11-24)")
--let rules = [inside, widest, decided, offFold, leadingMac, foldsOnly, single, headerRule, mirrored, footRule, scrolls, systemEdge, onGrid]
-+let rules = [inside, widest, decided, offFold, leadingMac, foldsOnly, single, headerRule, mirrored, footRule, scrolls, systemEdge]
- 
- 
- var gridLayouts = 0
-@@ -345,8 +321,6 @@ for w in stride(from: 200, through: 1400, by: 1) {
-                 footRule.expect(l.arrangement == .twoPages ? l.footBottom == 12 : l.footBottom == max(16, bottom) && l.footBottom >= bottom,
-                                 at + ", \(l.footBottom) under Disconnect")
-                 systemEdge.expect(l.systemEdgeEffectHidden == fourEdges, at + ", the system's edge effect hidden at \(l.systemEdgeEffectHidden.rawValue)")
--                onGrid.expect([CGFloat(2), 3].allSatisfy { s in marginsHold(l.mac, l.macScroll, scale: s) && marginsHold(l.device, l.deviceScroll, scale: s) },
--                              at + ", the margins at 3x \(Layout.contentMargins(column: l.mac, in: l.macScroll, scale: 3))")
-                 // The scroll views, in the leading-edge space (the mirror rule below holds them right to left): each
-                 // holds its column, spans its page and goes on into the safe area beside the screen where the 
-```
-
-**File**: `Tests/checks/settings-pane/mutants.py` (modified, +0/-8)
-```diff
-@@ -99,14 +99,6 @@
-         "var systemEdgeEffectHidden: SettingsPane.Edges { arrangement == .oneColumn ? .all : [] }"),
-     "M53 every edge without the sides": ("static let all: Edges = [.top, .leading, .bottom, .trailing]",
-                                          "static let all: Edges = [.top, .bottom]"),
--    # The rows' column in its scroll view from a whole pixel (2026-11-24: half a pixel off the grid, Full Screen's footnote
--    # broke a line early): off the grid, a pixel past the column's place, or the trailing margin the column's own, must fail.
--    "M54 the rows' column in its scroll view off the pixel grid": (
--        "let leading = scale > 0 ? (abs(pixels - pixels.rounded()) < 0.001 ? pixels.rounded() : pixels.rounded(.down)) / scale : exact",
--        "let leading = exact"),
--    "M55 the rows' column rounded up, past its place": ("pixels.rounded(.down)) / scale", "pixels.rounded(.up)) / scale"),
--    "M56 the trailing margin from the column's own place": ("return (leading, max(0, scroll.width - leading - column.width))",
--                                                            "return (leading, max(0, scroll.maxX - column.maxX))"),
-     # Closing.
-     "M27 the overlay puts the keyboard back":("var backToStream: Bool { self == .done || self == .harness }",
-                                                "var backToStream: Bool { self == .done || self == .harness || self == .overlay }"),
-```
-
-**File**: `docs/BUILD-AND-RUN.md` (modified, +1/-3)
-```diff
-@@ -356,9 +356,7 @@ views outlined in orange: where a drag scrolls the rows, the whole screen in one
- to its edges, each page around the fold; none where the rows fit), `-SillSettingsSystemEdge 1`
- (Settings' scroll views keep iOS 26's own scroll edge effect, which the pane turns off on every
- edge: on the 13-inch iPad's sideways screen, drawn a quarter turn round, it blurs all but the
--last rows; for photos of what it does, never a device's look), `-SillSettingsColumnGrid points|exact`
--(Settings' rows placed in their scroll view from a whole point, or at the column's own place, instead of
--from a whole pixel: half a pixel off on a 3x screen, Full Screen's footnote breaks a line early), `-SillSettingsScroll gestures` (the pane scrolled to its
-+last rows; for photos of what it does, never a device's look), `-SillSettingsScroll gestures` (the pane scrolled to its
- This iPad group; the mock Mac takes gestures in every case but `legacy`; `reverse`
- to its Reverse Scrolling switch; `hold` to its Hold to Show Window Controls stepper),
- `-Sill.trackpadGestures 0` (the device's Three-Finger Gestures off for one run,
-```
-
-**File**: `docs/LAYOUT.md` (modified, +2/-4)
-```diff
-@@ -943,8 +943,7 @@ Below, "this file" means CLAUDE.md, and "Build and run below" means docs/BUILD-A
-   content margins), so a drag anywhere scrolls; DEBUG
-   `-SillSettingsScrollArea 1` outlines them; their edges the pane's own
-   12 pt fade (`ScrollEdgeFade`), iOS 26's scroll edge effect kept off them
--  (`SystemEdgeEffect`; DEBUG `-SillSettingsSystemEdge 1` leaves it on); the
--  rows from a whole pixel in their scroll view (DEBUG `-SillSettingsColumnGrid`); a feature's group
-+  (`SystemEdgeEffect`; DEBUG `-SillSettingsSystemEdge 1` leaves it on); a feature's group
-   goes into the part whose it is), `SettingsPane` (where the pane's two parts
-   go: one column on every screen without a fold to keep to, an iPad's and an
-   iPhone's either way round (Noah, 2026-11-23), a column on each page of the
-@@ -953,8 +952,7 @@ Below, "this file" means CLAUDE.md, and "Build and run below" means docs/BUILD-A
-   whole screen in one column, the side strips of the safe area included), nothing
-   on the fold, right to left mirrored, the room under Disconnect, the home
-   indicator's (`footBottom`), iOS's own scroll edge effect off every edge of
--  each scroll view (`systemEdgeEffectHidden`, `Edges`), the column in its scroll
--  view from a whole pixel (`contentMargins`); and `Close`, what each way of closing it
-+  each scroll view (`systemEdgeEffectHidden`, `Edges`); and `Close`, what each way of closing it
-   brings; pure, `Tests/checks/settings-pane`; pbxproj A5E1/F5E1), `AwayCopy` (every
-   string of away from home and the link on the device, which callout shows,
-   and `LinkLine`, the stream screen's line over time; pure,
-```
-
-**File**: `iOSClient/ContentView.swift` (modified, +0/-4)
-```diff
-@@ -239,10 +239,6 @@ struct ContentView: View {
- ///   edge effect (iOS 26 and later), which the pane otherwise turns off on every edge
- ///   (`SettingsPane.Layout.systemEdgeEffectHidden`), so a photo shows what it does: on the 13-inch iPad's
- ///   sideways screen, drawn a quarter turn round (below), a blur over all but the last rows.
--/// * `-SillSettingsColumnGrid points|exact` — with `-SillSettings 1`: Settings' rows placed in their scroll
--///   view from a whole point, or at their column's own place, instead of from a whole pixel
--///   (`SettingsPane.Layout.contentMargins`), so a photo shows what each does to their text (`exact` at
--///   34.5 pt on a 3x screen: Full Screen's footnote breaks "them back." onto a second line).
- /// * `-SillSettingsCase <case>` — what the mock Mac's settings look like: `default` (Sill.app),
- ///   `cli`, `software`, `custom`, `vdproblem`, `vdstream`, `legacy`, `pending`, `timeout`,
- ///   `direct`, `directlink` (connected over it), `nodirect` (a host without it), `wired` or
-```
-
-**File**: `iOSClient/HostSettingsPanel.swift` (modified, +5/-21)
-```diff
-@@ -116,8 +116,6 @@ struct HostSettingsPanel: View {
-     @Environment(\.duoFold) private var duoFold
-     /// Right to left (Arabic, Hebrew): the Mac's part is still on the leading side, and a fold's pages swap.
-     @Environment(\.layoutDirection) private var layoutDirection
--    /// Pixels a point, for the rows' column inside its scroll view (`part`).
--    @Environment(\.displayScale) private var displayScale
- 
-     private var mac: String { client.macName.isEmpty ? "the Mac" : client.macName }
-     /// DEBUG `-SillSettingsEnd 1`: the rows start scrolled to their end, so a photo of a short
-@@ -132,19 +130,6 @@ struct HostSettingsPanel: View {
-         return false
-         #endif
-     }
--    /// The grid the rows' column keeps to inside its scroll view: the display's pixels (`displayScale`). DEBUG
--    /// `-SillSettingsColumnGrid points` keeps it to whole points instead, `exact` to none (the column's own place, as
--    /// on 2026-11-23), for photos of what each does to the rows' text.
--    private static func columnGrid(_ displayScale: CGFloat) -> CGFloat {
--        #if DEBUG
--        switch UserDefaults.standard.string(forKey: "SillSettingsColumnGrid") {
--        case "points"?: return 1
--        case "exact"?: return 0
--        default: break
--        }
--        #endif
--        return displayScale
--    }
-     /// DEBUG `-SillSettingsScroll gestures`: the rows start scrolled to the This iPad group, so a
-     /// photo of a short screen shows its switches and rows, which the footnote under them pushes out
-     /// of `-SillSettingsEnd`'s view; `sound`, to the Send Audio row; `mute`, to the Mute row
-@@ -353,12 +338,11 @@ struct HostSettingsPanel: View {
-     private func part<Content: View>(bottom: CGFloat, column: CGRect, scroll: CGRect, systemEdges: SettingsPane.Edges,
-                                      @ViewBuilder _ content: () -> Content) -> some View {
-         let rows = content()
--        // The column as the scroll view's content margins at its sides, its leading one on the display's pixel grid
--        // (SettingsPane.Layout.contentMargins): the scroll view lays the rows out the column's whole width from a whole
--        // pixel, as when it was the column's own width (half a pixel off it, a footnote that needs all of its 572 pt
--        // broke its last two words onto a second line).
--        let side = SettingsPane.Layout.contentMargins(column: column, in: scroll, scale: Self.columnGrid(displayScale))
--        let margins = EdgeInsets(top: 0, leading: side.leading, bottom: bottom, trailing: side.trailing)
-+        // The column as the scroll view's content margins at its sides, not as padding round the rows: the scroll
-+        // view lays the rows out at the column's width and places them, as it did when it was the column's width
-+        // (with padding inside the scroll view, a footnote line that fitted with a point to spare broke a word early).
-+        let margins = EdgeInsets(top: 0, leading: max(0, column.minX - scroll.minX), bottom: bottom,
-+                                 trailing: max(0, scroll.maxX - column.maxX))
-         return ScrollViewReader { reader in
-             ScrollView {
-                 VStack(alignment: .leading, spacing: 0) { rows }
+@@ -1 +1,111 @@
+-**TITLE: what it does, in plain words (2026-11-29, branch `vd-apps` from main at dbd9ec6).** 
++**Open Apps on the Virtual Desktop: an app picked from a device's Apps list opens there, on by default (2026-11-29, branch `vd-apps` from main at dbd9ec6).**
++
++Noah, 2026-11-29, whole: "I'd also like to have a settings toggle (on by default) when the app launcher is used when virtual
++desktop is selected, it launches it on the virtual desktop instead of in its own window." Asked three questions — (1) if the
++app is already open with its window on the Mac's real screen, should that window move onto the Virtual Desktop (and back
++where it was when the Virtual Desktop goes)? (2) does only an app picked from the Apps list follow this, a tapped window
++thumbnail keeping what it does today? (3) should the toggle be on the Mac under Virtual Desktop and shown on the device too?
++— his answers: "1) Window should move over 2) Apps list only 3) Shown on the device too".
++
++**What it does.** While the switch is on and the stream shows the Virtual Desktop, an app picked from a device's Apps list
++(kind 7) opens on the Virtual Desktop and nothing is picked: every device stays on it. An app that is not running is opened
++as before (Launch Services, without taking focus) and its first standard window, when it comes (within 30 s), is moved onto
++the Virtual Desktop. An app already running with a window on a real screen has that window moved over, and when the Virtual
++Desktop goes it goes back where it was (its own frame, its own display), not to the main display's share as the windows
++left on it do; it comes back with them when the Virtual Desktop returns (DesktopWindowLedger's book). A window on the
++Virtual Desktop already is brought forward there. Either way the app is made active and the window key, so the device types
++into it. With the switch off, or the device on any other stop, or a tapped thumbnail: as before.
++
++- **The rule** is `VirtualDesktopApps` (Sources/SillHost, pure; Tests/checks/vd-apps, 75 mutants): `route` (on, shown,
++  made), `choose` (which window), `placed` and `fitted` (where), `bring` (the way over, judged by where the window is read
++  back), `Homes`, `goHome` and `moveAllOut` (the way back as it goes, through DesktopWindowLedger's Access and book),
++  `Waits` (the wait for a first window), the lines, and TEST ONLY `TestApps`/`Said` (SILL_TEST_VD_APPS).
++- **The Mac**: `AppWindows.swift` reads an app's windows on screen front to back (the window server) with what
++  Accessibility says of each (AXMain, AXStandardWindow, AXFullScreen); the coordinator's section "Open Apps on the Virtual
++  Desktop" (`launchOnVirtualDesktop`, `desktopLaunchesLooked` from `windowsChanged`, `bringToVirtualDesktop`, `forward`)
++  moves through the same `WindowSizer.DesktopWindows` the Virtual Desktop's own windows use, and `moveVirtualDesktopWindowsOut`
++  sends the brought windows home first. The lock drops a wait (as `pendingLaunch`), and so does the Virtual Desktop's
++  going (one line each).
++- **The device**: the Apps list (`AppDrawer.opensThere`: the Mac's kind 16 says the switch is on and the stream shows the
++  Virtual Desktop, and this device streams the Desktop) closes at once on a pick, the device staying where it is, and an app
++  under "Open now" goes as a launch too, not a pick of its window, so the Mac moves that window over ("Apps list only": both
++  of its sections; a thumbnail in the bar picks as before). Its Settings: "Open Apps on the Virtual Desktop" under the
++  Virtual Desktop's switch, set as that switch is (the ledger's ninth field, rules 9 and 11), disabled while the Virtual
++  Desktop is off.
++- **The switch**: `HostConfig.virtualDesktopApps`, on in `standard` and `app`; kind 16's `StreamSettings.virtualDesktopApps`
++  and kind 17's `HostSettingsChange.virtualDesktopApps`, optional; `DeviceSettings.accepted` takes it from a paired session
++  alone, home or away, on or off, wherever the Virtual Desktop stands; Sill.app's key `virtualDesktopApps` (registered on),
++  its row "Open apps on the Virtual Desktop" in Settings › Displays under "Add a desktop for your devices" (disabled while
++  that is off), `-SillSetAfter '<s> virtualDesktopApps=0'`; the CLI's `--no-virtual-desktop-apps` (its line only with it).
++
++**The wire** (docs/COMPATIBILITY.md's rules; nothing new reaches a peer that did not say it takes it): kind 16's settings
++carry `virtualDesktopApps` from this host on (nil, left out, from every host before it, #408's included: a device shows no
++row, sends nothing, and its Apps list picks as before); kind 17 carries it only to a host that reported it (rule 9), and only
++on a session the Mac says is paired (rule 11). An older device skips the key (JSONDecoder), an older host reads the change as
++an empty one. A device of this branch sends kind 7 (a launch, which every host takes) for an app under "Open now" only while
++the Mac says the switch is on and the Virtual Desktop show
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #455** (2026-11-30): The tour, sleeker: the basics, then What's New in Sill 0.7 (@Saffsanity)
+- **PR #452** (2026-11-30): Open Apps on the Virtual Desktop: an app picked from the Apps list opens there (@Saffsanity)
+- **PR #451** (2026-11-29): #420 ready: Send Audio: an update keeps what its user had (#419) (@Saffsanity)
+- **PR #439** (2026-11-29): Treat CR and CRLF as Return on the Mac (@Wangnov)
+- **PR #435** (closed): Fix typing into Parallels, and keep the session when the app is backgrounded (@dahda-app)
 - **PR #434** (closed): Keep the session when backgrounded (@dahda-app)
-- **PR #433** (closed): Fix typing into Parallels (@dahda-app)
-- **PR #418** (2026-11-23): Keep the modifier keys above any keyboard on an iPhone held upright (@Saffsanity)
-- **PR #414** (2026-11-24): #292 ready: iOS: hold, then drag, on the picture in Direct Touch (#178) (@Saffsanity)
-- **PR #410** (2026-11-24): #315 ready: iPhone: arrow keys in a scrolling key row (#287) (@Saffsanity)
-- **PR #406** (2026-11-24): Picture in Picture: the stream stops when it ends in the background (#379) (@Saffsanity)
 
 ---
 
@@ -2021,32 +1647,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Settings: the scroll view places the rows' column by its content margins
+## X. vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found 
 
 **RULE**:
-When implementing operations in `docs/LAYOUT.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Saffsanity/sill. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/checks/vd-apps/main.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Saffsanity/sill. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `597aadbe`: Revert "Settings: the scroll view places the rows' column by its content margins". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b6b7c3f`: vd-apps check: its random seed a UInt64 literal Swift reads (CI's run-all found it). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/LAYOUT.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/checks/vd-apps/main.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  column inside it (`inColumn`), so a drag anywhere scrolls; DEBUG
+var seeded: UInt64 = 0x5EED_0D0C_A7E5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  column inside it (`inColumn`; the rows that scroll by their scroll view's
-  content margins), so a drag anywhere scrolls; DEBUG
+var seeded = 0x5EED_0D0C_A7E5_u64
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `597aadbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b6b7c3f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
