@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T19:35:24.614Z",
+  "timestamp": "2026-12-03T10:07:45.620Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trufflesecurity-trufflehog-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trufflesecurity-trufflehog-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T19:35:24.614Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T10:07:45.620Z`  
 > **Learning ID**: `LEARN-EVO-trufflesecurity-trufflehog-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `122c692c`  
+> **Source Version**: `8b570972`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T19:35:18.882Z  
+> **Timestamp**: 2026-12-03T10:07:38.017Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:35:18.698Z  
+> **Harvest Timestamp**: 2026-12-03T10:07:38.012Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29851 stars
+- **Stars / Engagement**: 29854 stars
 
 ---
 
@@ -1165,233 +1165,289 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `122c692c` (2026-12-02)
-**Commit Message**: Make file handlers close the reader they read (#5627)
+### Incident Patch 1: `8b570972` (2026-12-03)
+**Commit Message**: fix(s3): only skip access denials in role scans (#5628)
 
-**File**: `pkg/handlers/apk.go` (modified, +1/-0)
+- Skip a listing error in role mode only when AWS returns AccessDenied
+- Report other listing errors, such as network failures, as unit errors
+- Add table cases for denied, network and other API errors
+
+**File**: `pkg/sources/s3/s3.go` (modified, +20/-12)
 ```diff
-@@ -157,6 +157,7 @@ func (h *apkHandler) HandleFile(ctx logContext.Context, input fileReader) chan D
+@@ -19,6 +19,7 @@ import (
+ 	"github.com/aws/aws-sdk-go-v2/service/s3"
+ 	s3types "github.com/aws/aws-sdk-go-v2/service/s3/types"
+ 	"github.com/aws/aws-sdk-go-v2/service/sts"
++	"github.com/aws/smithy-go"
+ 	"github.com/go-errors/errors"
+ 	"golang.org/x/sync/errgroup"
+ 	"google.golang.org/protobuf/proto"
+@@ -510,11 +511,10 @@ func (s *Source) scanBucket(
+ 			case ctx.Err() != nil:
+ 				// A pause or stop cuts the listing off; that is not a failure of the bucket.
+ 				ctx.Logger().V(4).Info("Skipping bucket", "reason", "scan cancelled")
+-			case s.listErrorsAreExpected(role):
+-				// Our documentation blesses specifying a role to assume without specifying buckets to scan, which will
+-				// often cause this to happen a lot (because in that case the scanner tries to scan every bucket in the
+-				// account, but the role probably doesn't have access to all of them). This makes it expected behavior
+-				// and therefore not an error.
++			case s.listErrorIsExpected(role, err):
++				// Our documentation blesses specifying a role to assume without specifying buckets to scan. The
++				// scanner then tries every bucket in the account, and the role probably can't list all of them, so
++				// those denials are expected and not an error.
+ 				ctx.Logger().V(4).Info("Skipping bucket", "reason", "role cannot list objects", "error", err)
+ 			default:
+ 				// This can also be a failure to assume the role itself: role credentials
+@@ -566,14 +566,22 @@ func (s *Source) scanBucket(
+ 	return objectCount
+ }
  
- 	go func() {
- 		defer close(apkChan)
-+		defer func() { _ = input.Close() }()
+-// listErrorsAreExpected reports whether a failure to list a bucket's objects
+-// should be suppressed rather than logged as an error. When a role is assumed
++// listErrorIsExpected reports whether a failure to list a bucket's objects
++// should be skipped rather than reported as an error. When a role is assumed
+ // without an explicit bucket list, the scanner attempts every bucket in the
+-// account and is expected to be denied on some of them. When buckets are
+-// explicitly configured, a listing failure means a configured target is being
+-// silently skipped, so it is always an error, even under an assumed role.
+-func (s *Source) listErrorsAreExpected(role string) bool {
+-	return role != "" && len(s.conn.GetBuckets()) == 0
++// account and is expected to be denied on some of them. Only a denial is
++// expected there; any other failure, such as a network error, still means the
++// bucket went unscanned. When buckets are explicitly configured, a listing
++// failure means a configured target is being skipped, so it is always an
++// error, even under an assumed role.
++func (s *Source) listErrorIsExpected(role string, err error) bool {
++	return role != "" && len(s.conn.GetBuckets()) == 0 && isAccessDenied(err)
++}
++
++// isAccessDenied reports whether err is an S3 API error with the AccessDenied code.
++func isAccessDenied(err error) bool {
++	var apiErr smithy.APIError
++	return errors.As(err, &apiErr) && apiErr.ErrorCode() == "AccessDenied"
+ }
  
- 		// Defer a panic recovery to handle any panics that occur during the APK processing.
- 		defer func() {
+ // Chunks emits chunks of bytes over a channel.
 ```
 
-**File**: `pkg/handlers/apk_test.go` (modified, +0/-1)
+**File**: `pkg/sources/s3/s3_test.go` (modified, +26/-4)
 ```diff
-@@ -43,7 +43,6 @@ func TestAPKHandler(t *testing.T) {
- 			if err != nil {
- 				t.Errorf("error creating reusable reader: %s", err)
- 			}
--			defer func() { _ = newReader.Close() }()
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/base64"
+ 	"encoding/json"
+ 	"fmt"
++	"io"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"os"
+@@ -16,6 +17,7 @@ import (
+ 	"github.com/aws/aws-sdk-go-v2/aws"
+ 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
+ 	s3types "github.com/aws/aws-sdk-go-v2/service/s3/types"
++	"github.com/aws/smithy-go"
+ 	"github.com/kylelemons/godebug/pretty"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -50,31 +52,51 @@ func TestSource_Init_IncludeAndIgnoreBucketsError(t *testing.T) {
+ 	assert.Error(t, err)
+ }
  
- 			archiveChan := handler.HandleFile(context.Background(), newReader)
+-func TestSource_ListErrorsAreExpected(t *testing.T) {
++func TestSource_ListErrorIsExpected(t *testing.T) {
++	const role = "arn:aws:iam::123456789012:role/some-role"
++	accessDenied := fmt.Errorf("operation error S3: ListObjectsV2: %w", &smithy.GenericAPIError{Code: "AccessDenied"})
++
+ 	tests := []struct {
+ 		name    string
+ 		role    string
+ 		buckets []string
++		err     error
+ 		want    bool
+ 	}{
+ 		{
+ 			name: "no role, no explicit buckets",
++			err:  accessDenied,
+ 			want: false,
+ 		},
+ 		{
+ 			name:    "no role, explicit buckets",
+ 			buckets: []string{"bucket-a"},
++			err:     accessDenied,
+ 			want:    false,
+ 		},
+ 		{
+ 			name: "role without explicit buckets, denials are expected",
+-			role: "arn:aws:iam::123456789012:role/some-role",
++			role: role,
++			err:  accessDenied,
+ 			want: true,
+ 		},
++		{
++			name: "role without explicit buckets, network errors are not expected",
++			role: role,
++			err:  fmt.Errorf("operation error S3: ListObjectsV2: %w", io.EOF),
++			want: false,
++		},
++		{
++			name: "role without explicit buckets, other API errors are not expected",
++			role: role,
++			err:  &smithy.GenericAPIError{Code: "NoSuchBucket"},
++			want: false,
++		},
+ 		{
+ 			name:    "role with explicit buckets, denials are errors",
+-			role:    "arn:aws:iam::123456789012:role/some-role",
++			role:    role,
+ 			buckets: []string{"bucket-a"},
++			err:     accessDenied,
+ 			want:    false,
+ 		},
+ 	}
+@@ -96,7 +118,7 @@ func TestSource_ListErrorsAreExpected(t *testing.T) {
+ 			s := Source{}
+ 			require.NoError(t, s.Init(context.Background(), "s3 test source", 0, 0, false, conn, 1))
+ 
+-			assert.Equal(t, tt.want, s.listErrorsAreExpected(tt.role))
++			assert.Equal(t, tt.want, s.listErrorIsExpected(tt.role, tt.err))
+ 		})
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 2: `34634846` (2026-12-03)
+**Commit Message**: Make --debug log level 5 and deprecate --trace (#5620)
+
+--debug set level 2 and --trace set level 5, while per-source debug and
+the source logging docs already treat level 5 as debug. Users have been
+warned about this switch since #5446. --debug now sets level 5. --trace
+is kept as a hidden alias so existing scripts don't break, and logs a
+warning to use --debug. Docs, the man page, CONTRIBUTING and the bug
+report template now say "debug" for level 5.
+
+**File**: `.github/ISSUE_TEMPLATE/bug_report.md` (modified, +2/-2)
+```diff
+@@ -11,12 +11,12 @@ Please review the [Community Note](https://github.com/trufflesecurity/trufflehog
+ ### TruffleHog Version
+ <!--- Please run `trufflehog --version` to show the version. If you are not running the latest version, please upgrade because your issue may have already been fixed. --->
+ 
+-### Trace Output
++### Debug Output
+ 
+ <!---
+ Please provide a link to a GitHub Gist containing the complete debug output. Please do NOT paste the debug output in the issue; just paste a link to the Gist.
+ 
+-To obtain the trace output, run trufflehog with the --log-level=5 flag.
++To obtain the debug output, run trufflehog with the --debug flag (same as --log-level=5).
+ --->
+ 
+ ### Expected Behavior
+```
+
+**File**: `CONTRIBUTING.md` (modified, +2/-2)
+```diff
+@@ -30,10 +30,10 @@ Limit log levels to _**info**_ (indicate normal or expected operation) and _**er
+ ```
+ 0. — logs we always want to see
+ 1. — logs we could possibly want to turn off
+-2. — logs that are useful for debugging
++2. — logs that add detail, such as one line per unit of work
+ 3. — frequently called logs that may produce a lot of output
+ 4. — extremely verbose logs (never log secrets or credentials at any level)
+-5. — ultimate verbosity
++5. — debug: the most verbose level, turned on by `--debug` or per-source debug
+ ```
+ Example: `Logger().V(2).Info("skipping file: extension is ignored", "ext", mimeExt)`
  
 ```
 
-**File**: `pkg/handlers/ar.go` (modified, +15/-8)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -8,6 +8,7 @@ import (
+@@ -461,7 +461,7 @@ TruffleHog is a tool for finding credentials.
  
- 	"pault.ag/go/debian/deb"
+ Flags:
+   -h, --[no-]help                Show context-sensitive help (also try --help-long and --help-man).
+-      --log-level=0              Logging verbosity on a scale of 0 (info) to 5 (trace). Can be
++      --log-level=0              Logging verbosity on a scale of 0 (info) to 5 (debug). Can be
+                                  disabled with "-1".
+       --[no-]profile             Enables profiling and sets a pprof and fgprof server on :18066.
+   -j, --[no-]json                Output in JSON format.
+@@ -634,7 +634,7 @@ sources:
+   debug: true
+ ```
  
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
- 	logContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/feature"
- )
-@@ -34,29 +35,31 @@ func (h *arHandler) HandleFile(ctx logContext.Context, input fileReader) chan Da
- 	dataOrErrChan := make(chan DataOrErr, defaultBufferSize)
+-To turn on debug logs for every source, use `--log-level=5` instead.
++To turn on debug logs for every source, use `--debug` (same as `--log-level=5`) instead.
  
- 	if feature.ForceSkipArchives.Load() {
-+		_ = input.Close()
- 		close(dataOrErrChan)
- 		return dataOrErrChan
+ ## S3
+ 
+```
+
+**File**: `docs/man/trufflehog.1` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ options.
+ Show context-sensitive help (also try --help-long and --help-man).
+ .TP
+ \fB--log-level=0\fR
+-Logging verbosity on a scale of 0 (info) to 5 (trace). Can be disabled with "-1".
++Logging verbosity on a scale of 0 (info) to 5 (debug). Can be disabled with "-1".
+ .TP
+ \fB--profile\fR
+ Enables profiling and sets a pprof and fgprof server on :18066.
+```
+
+**File**: `main.go` (modified, +5/-12)
+```diff
+@@ -47,9 +47,9 @@ var (
+ 	cli = kingpin.New("trufflehog", "TruffleHog is a tool for finding credentials. Run without a command for interactive mode.")
+ 	cmd string
+ 	// https://github.com/trufflesecurity/trufflehog/blob/main/CONTRIBUTING.md#logging-in-trufflehog
+-	logLevel            = cli.Flag("log-level", `Logging verbosity on a scale of 0 (info) to 5 (trace). Can be disabled with "-1".`).Default("0").Int()
+-	debug               = cli.Flag("debug", "Run in debug mode.").Hidden().Bool()
+-	trace               = cli.Flag("trace", "Run in trace mode.").Hidden().Bool()
++	logLevel            = cli.Flag("log-level", `Logging verbosity on a scale of 0 (info) to 5 (debug). Can be disabled with "-1".`).Default("0").Int()
++	debug               = cli.Flag("debug", "Run in debug mode (same as --log-level=5).").Hidden().Bool()
++	trace               = cli.Flag("trace", "Deprecated: use --debug.").Hidden().Bool() // TODO: remove; deprecated alias for --debug.
+ 	profile             = cli.Flag("profile", "Enables profiling and sets a pprof and fgprof server on :18066.").Bool()
+ 	localDev            = cli.Flag("local-dev", "Hidden feature to disable overseer for local dev.").Hidden().Bool()
+ 	jsonOut             = cli.Flag("json", "Output in JSON format.").Short('j').Bool()
+@@ -378,10 +378,8 @@ func init() {
+ 
+ 	// Configure logging.
+ 	switch {
+-	case *trace:
++	case *debug, *trace:
+ 		log.SetLevel(5)
+-	case *debug:
+-		log.SetLevel(2)
+ 	default:
+ 		l := int8(*logLevel)
+ 		if l < -1 || l > 5 {
+@@ -465,13 +463,8 @@ func run(state overseer.State, logSync func() error) {
+ 	logger := ctx.Logger()
+ 	logFatal := logFatalFunc(logger, logSync)
+ 
+-	// --debug and --trace still work the same, but in a future release --debug
+-	// takes over --trace's level 5 and --trace goes away. Warn users now.
+ 	if *trace {
+-		logger.Info("--trace is deprecated and will be replaced by --debug in a future release. Use --log-level=5 instead.")
+-	}
+-	if *debug {
+-		logger.Info("--debug will switch from log level 2 to 5 (what --trace does today) in a future release. Use --log-level=2 to keep the current output.")
++		logger.Info("--trace is deprecated and now does the same as --debug (log level 5). Use --debug instead.")
  	}
  
- 	go func() {
- 		defer close(dataOrErrChan)
-+		defer func() { _ = input.Close() }()
- 
- 		// Defer a panic recovery to handle any panics that occur during the AR processing.
- 		defer func() {
- 			if r := recover(); r != nil {
- 				panicErr := recoveredPanicError(ctx, r, "Panic occurred when handling ar archive")
--				dataOrErrChan <- DataOrErr{
-+				_ = common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
- 					Err: fmt.Errorf("%w: panic error: %v", ErrProcessingFatal, panicErr),
--				}
-+				})
- 			}
- 		}()
- 
- 		start := time.Now()
- 		arReader, err := deb.LoadAr(input)
- 		if err != nil {
--			dataOrErrChan <- DataOrErr{
-+			_ = common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
- 				Err: fmt.Errorf("%w: loading AR error: %v", ErrProcessingFatal, err),
--			}
-+			})
- 			return
- 		}
- 
-@@ -92,18 +95,22 @@ func (h *arHandler) processARFiles(ctx logContext.Context, reader *deb.Ar, dataO
- 
- 			rdr, err := newMimeTypeReader(arEntry.Data)
- 			if err != nil {
--				dataOrErrChan <- DataOrErr{
-+				h.metrics.incErrors()
-+				if writeErr := common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
- 					Err: fmt.Errorf("%w: error creating AR mime-type reader: %v", ErrProcessingWarning, err),
-+				}); writeErr != nil {
-+					return writeErr
- 				}
--				h.metrics.incErrors()
- 				continue
- 			}
- 
- 			if err := h.handleNonArchiveContent(fileCtx, rdr, dataOrErrChan); err != nil {
--				dataOrErrChan <- DataOrErr{
-+				h.metrics.incErrors()
-+				if writeErr := common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
- 					Err: fmt.Errorf("%w: error handling archive content in AR: %v", ErrProcessingWarning, err),
-+				}); writeErr != nil {
-+					return writeErr
- 				}
--				h.metrics.incErrors()
- 				continue
- 			}
- 
-```
-
-**File**: `pkg/handlers/ar_test.go` (modified, +0/-1)
-```diff
-@@ -20,7 +20,6 @@ func TestHandleARFile(t *testing.T) {
- 
- 	rdr, err := newFileReader(ctx, file)
- 	assert.NoError(t, err)
--	defer func() { _ = rdr.Close() }()
- 
- 	handler := newARHandler()
- 	dataOrErrChan := handler.HandleFile(context.AddLogger(ctx), rdr)
-```
-
-**File**: `pkg/handlers/archive.go` (modified, +4/-2)
-```diff
-@@ -65,21 +65,23 @@ func (h *archiveHandler) HandleFile(ctx logContext.Context, input fileReader) ch
- 	dataOrErrChan := make(chan DataOrErr, defaultBufferSize)
- 
- 	if feature.ForceSkipArchives.Load() {
-+		_ = input.Close()
- 		close(dataOrErrChan)
- 		return dataOrErrChan
- 	}
- 
- 	go func() {
- 		defer close(dataOrErrChan)
-+		defer func() { _ = input.Close() }()
- 
- 		// Archive libraries can panic on malformed input. Recover so that only
- 		// this file is skipped, and log the stack so the failing frame is known.
- 		defer func() {
- 			if r := recover(); r != nil {
- 				panicErr := recoveredPanicError(ctx, r, "Panic occurred when handling archive")
--				dataOrErrChan <- DataOrErr{
-+				_ = common.CancellableWrite(ctx, dataOrErrChan, DataOrErr{
- 					Err: fmt.Errorf("%w: panic error: %v", ErrProcessingFatal, panicErr),
--				}
-+				})
- 			}
- 		}()
- 
-```
-
-**File**: `pkg/handlers/archive_test.go` (modified, +0/-4)
-```diff
-@@ -97,7 +97,6 @@ func TestArchiveHandler(t *testing.T) {
- 			if err != nil {
- 				t.Errorf("error creating reusable reader: %s", err)
- 			}
--			defer func() { _ = newReader.Close() }()
- 
- 			dataOrErrChan := handler.HandleFile(logContext.Background(), newReader)
- 			if testCase.expectErr {
-@@ -297,7 +296,6 @@ func handleArchive(t *testing.T, data []byte) (chunks [][]byte, errs []error) {
- 	ctx := logContext.Background()
- 	rdr, err := newFileReader(ctx, io.NopCloser(bytes.NewReader(data)))
- 	require.NoError(t, err)
--	defer func() { _ = rdr.Close() }()
- 
- 	for dataOrErr := range newArchiveHandler().HandleFile(ctx, rdr) {
- 		if dataOrErr.Err != nil {
-@@ -399,7 +397,6 @@ func TestArchiveHandler7zEmptyFolder(t *testing.T) {
- 	ctx := logContext.Background()
- 	rdr, err := newFileReader(ctx, io.NopCloser(bytes.NewReader(sevenZipWithEmptyFolder(files))))
- 	assert.NoError(t, err)
--	defer func() { _ = rdr.Close() }()
- 
- 	var got []string
- 	for dataOrErr := range newArchiveHandler().HandleFile(ctx, rdr) {
-@@ -417,7 +414,6 @@ func TestArchiveHandlerRar5ZeroHeaderSize(t *testing.T) {
- 	ctx := logContext.Background()
- 	rdr, err := newFileReader(ctx, io.NopCloser(bytes.NewReader(data)))
- 	assert.NoError(t, err)
--	defer func() { _ = rdr.Close() }()
- 
- 	for dataOrErr := range newArchiveHandler().HandleFile(ctx, rdr) {
- 		if dataOrErr.Err != nil {
-```
-
-**File**: `pkg/handlers/default.go` (modified, +9/-1)
-```diff
-@@ -62,6 +62,7 @@ func (h *defaultHandler) HandleFile(ctx logContext.Context, input fileReader) ch
- 
- 	go func() {
- 		defer close(dataOrErrChan)
-+		defer func() { _ = input.Close() }()
- 
- 		start := time.Now()
- 		err := h.handleNonArchiveContent(ctx, newMimeTypeReaderFromFileReader(input), dataOrErrChan)
-@@ -130,7 +131,14 @@ func (h *defaultHandler) handleNonArchiveContent(
- 	// Track the current line number (1-indexed) across chunks.
- 	// This allows accurate line number reporting for secrets found in later chunks.
- 	currentLine := int64(1)
--	for chunkResult := range h.chunkReader(ctx, reader) {
-+	chunks := h.chunkReader(ctx, reader)
-+	// The chunk reader reads on its own goroutine. On an early return, wait for
-+	// it to stop, so the caller can close the reader once this returns.
-+	defer func() {
-+		for range chunks {
-+		}
-+	}()
-+	for chunkResult := range chunks {
- 		dataOrErr := DataOrErr{}
- 		if err := chunkResult.Error(); err != nil {
- 			h.metrics.incErrors()
-```
-
-**File**: `pkg/handlers/default_test.go` (modified, +0/-1)
-```diff
-@@ -23,7 +23,6 @@ func TestHandleNonArchiveFile(t *testing.T) {
- 
- 	rdr, err := newFileReader(ctx, file)
- 	assert.NoError(t, err)
--	defer func() { _ = rdr.Close() }()
- 
- 	handler := newDefaultHandler(defaultHandlerType)
- 	dataOrErrChan := handler.HandleFile(context.AddLogger(ctx), rdr)
+ 	killSignal := make(chan os.Signal, 1)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5628** (2026-12-03): Skip only access denials when an S3 role scans every bucket (@Ahmer-Zuberi)
 - **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
 - **PR #5621** (closed): CircleCI Commit (@kashifkhan0771)
+- **PR #5620** (2026-12-03): Make --debug log level 5 and deprecate --trace (@kashifkhan0771)
 - **PR #5617** (2026-12-01): Report S3 bucket region and list failures (@Ahmer-Zuberi)
 - **PR #5600** (2026-12-01): Add okta[._-]password to keywords (@jordanTunstill)
-- **PR #5599** (2026-11-24): Stop detector integration tests from panicking (@kashifkhan0771)
-- **PR #5593** (2026-11-23): Update github-actions (@renovate[bot])
 
 ---
 
@@ -1411,31 +1467,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make file handlers close the reader they read
+## X. s3): only skip access denials in role scans
 
 **RULE**:
-When implementing operations in `pkg/handlers/apk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sources/s3/s3.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `122c692c`: Make file handlers close the reader they read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b570972`: s3): only skip access denials in role scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/handlers/apk.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/s3/s3.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		defer func() { _ = input.Close() }()
+	"github.com/aws/smithy-go"
+			case s.listErrorIsExpected(role, err):
+				// Our documentation blesses specifying a role to assume without specifying buckets to scan. The
+				// scanner then tries every bucket in the account, and the role probably can't list all of them, so
+				// those denials are expected and not an error.
+// listErrorIsExpected reports whether a failure to list a bucket's objects
+// should be skipped rather than reported as an error. When a role is assumed
+// account and is expected to be denied on some of them. Only a denial is
+// expected there; any other failure, such as a network error, still means the
+// bucket went unscanned. When buckets are explicitly configured, a listing
+// failure means a configured target is being skipped, so it is always an
+// error, even under an assumed role.
+func (s *Source) listErrorIsExpected(role string, err error) bool {
+	return role != "" && len(s.conn.GetBuckets()) == 0 && isAccessDenied(err)
+}
+
+// isAccessDenied reports whether err is an S3 API error with the AccessDenied code.
+func isAccessDenied(err error) bool {
+	var apiErr smithy.APIError
+	return errors.As(err, &apiErr) && apiErr.ErrorCode() == "AccessDenied"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			case s.listErrorsAreExpected(role):
+				// Our documentation blesses specifying a role to assume without specifying buckets to scan, which will
+				// often cause this to happen a lot (because in that case the scanner tries to scan every bucket in the
+				// account, but the role probably doesn't have access to all of them). This makes it expected behavior
+				// and therefore not an error.
+// listErrorsAreExpected reports whether a failure to list a bucket's objects
+// should be suppressed rather than logged as an error. When a role is assumed
+// account and is expected to be denied on some of them. When buckets are
+// explicitly configured, a listing failure means a configured target is being
+// silently skipped, so it is always an error, even under an assumed role.
+func (s *Source) listErrorsAreExpected(role string) bool {
+	return role != "" && len(s.conn.GetBuckets()) == 0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `122c692c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b570972` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

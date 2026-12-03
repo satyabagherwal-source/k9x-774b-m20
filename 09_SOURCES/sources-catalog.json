@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "122c692c",
+    "sourceVersion": "8b570972",
     "license": "AGPL-3.0",
-    "contentHash": "cad5abc6299669f8e0bb440f54b52db993e78910a820dd0c04b6bb5e664909bf",
-    "lastHarvestedAt": "2026-12-02T19:35:20.217Z",
+    "contentHash": "8a9a0853dd69a02750f0d0dc59c039483e88cde2cc28f530a1da53ece17642d7",
+    "lastHarvestedAt": "2026-12-03T10:07:39.399Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -10093,10 +10093,10 @@
     "repository": "QwikDev/qwik",
     "platform": "github",
     "sourceUrl": "https://github.com/QwikDev/qwik",
-    "sourceVersion": "5b80fdec",
+    "sourceVersion": "2ca1e617",
     "license": "MIT",
-    "contentHash": "42ccd6ab806ba907b3a27074e777bebf76d605e4ae9583d48cd89905c4cd758c",
-    "lastHarvestedAt": "2026-11-28T10:36:10.777Z",
+    "contentHash": "979cb780125510560619ff85b47d3c52acd044830a3c42f05c24b549ea0473d5",
+    "lastHarvestedAt": "2026-12-03T10:07:32.595Z",
     "learningId": "learn-github-qwikdev-qwik"
   },
   "typewhisper-typewhisper-mac": {

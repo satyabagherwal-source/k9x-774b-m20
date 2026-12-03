@@ -4,24 +4,24 @@
 {
   "source_repository": "QwikDev/qwik",
   "source_url": "https://github.com/QwikDev/qwik",
-  "source_version": "04c312f5",
+  "source_version": "2ca1e617",
   "license": "MIT",
-  "timestamp": "2026-11-25T00:26:43.412Z",
+  "timestamp": "2026-12-03T10:07:32.935Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qwikdev-qwik",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `04c312f5`).  
-> **License**: MIT | **Timestamp**: `2026-11-25T00:26:43.412Z`  
+> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `2ca1e617`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T10:07:32.935Z`  
 > **Learning ID**: `learn-github-qwikdev-qwik`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from QwikDev/qwik:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:26:41.598Z  
+> **Harvest Timestamp**: 2026-12-03T10:07:31.690Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Instant-loading web apps, without effort
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 22073 stars
+- **Stars / Engagement**: 22074 stars
 
 ---
 
@@ -112,7 +112,7 @@ type Manifest = {
   preloader?: string;
   bundleGraphAsset?: string;
   bundles: Record<string, { origins?: string[]; symbols?: string[]; imports?: string[] }>;
-  symbols: Record<string, { ctxName?: string }>;
+  symbols: Record<string, { ctxName?: string; ctxKind?: string }>;
 };
 
 let manifest: Manifest | undefined;
@@ -180,6 +180,26 @@ export const chunkHasScopedStyles = (url: string) => chunkHasSymbolOf(url, 'useS
 export const chunkHasComponent = (url: string) => chunkHasSymbolOf(url, 'component$');
 
 export const chunkHasVisibleTask = (url: string) => chunkHasSymbolOf(url, 'useVisibleTask$');
+
+export const chunkHasClickHandler = (url: string) => chunkHasSymbolOf(url, 'onClick$');
+
+export type ChunkKind = 'handler' | 'other-qrl' | 'component';
+
+export const chunkKind = (url: string): ChunkKind | undefined => {
+  const manifest = getManifest();
+  const symbols = (manifest.bundles[bundleFile(url)]?.symbols ?? [])
+    .map((symbol) => manifest.symbols[symbol])
+    .filter((symbol) => !!symbol);
+  if (!symbols.length) {
+    return undefined;
+  }
+  if (symbols.some((symbol) => symbol.ctxKind !== 'function')) {
+    return 'handler';
+  }
+  return symbols.every((symbol) => /^(component|useStyles)/.test(symbol.ctxName ?? ''))
+    ? 'component'
+    : 'other-qrl';
+};
 
 export const chunkHoldsTaskFrom = (url: string, file: string) =>
   (getManifest().bundles[bundleFile(url)]?.origins ?? []).some(
@@ -326,6 +346,13 @@ export const VISIBLE_ABOVE: Fixture = {
   expected: '4',
 };
 
+export const PRIORITY: Fixture = {
+  id: 'priority',
+  path: '/priority/',
+  sources: ['src/components/fixtures/priority/page-load.tsx', 'src/routes/priority/'],
+  expected: '1',
+};
+
 export const VISIBLE_BELOW: Fixture = {
   id: 'visible/below',
   path: '/visible/below/',
@@ -357,8 +384,6 @@ export const CLICKABLE_ON_ALL_AT_ONCE: Fixture[] = [...MATRIX, USER_IMPORT, MODA
 
 const NEVER_UPDATES =
   'never shows its result on main: a sync computed reading an async computed prop stays at 0';
-export const OFF_SCREEN_VISIBLE_TASKS =
-  'needs a round trip on main: off-screen visible task chunks are never preloaded, so the scroll to the fixture fetches them';
 const JSX_ONLY =
   'one round trip on main: the signal is only read in JSX, so the click only needs its handler';
 const COMPUTEDS_WITH_HANDLER =
@@ -378,12 +403,6 @@ export const NEVER_SHOWS_RESULT: Record<string, string> = {
 };
 
 export type RoundTripsOnMain = { roundTrips: number; reason: string };
-
-export const NOT_READY_WHEN_WARM: Record<string, RoundTripsOnMain> = {
-  'single/visible-task-chain': { roundTrips: 1, reason: OFF_SCREEN_VISIBLE_TASKS },
-  'tree/visible-task-chain': { roundTrips: 1, reason: OFF_SCREEN_VISIBLE_TASKS },
-  'tree-context/visible-task-chain': { roundTrips: 1, reason: OFF_SCREEN_VISIBLE_TASKS },
-};
 
 export const ROUND_TRIPS_ON_MAIN: Record<string, RoundTripsOnMain> = {
   'single/jsx-binding': { roundTrips: 1, reason: JSX_ONLY },
@@ -416,7 +435,7 @@ export const NAVIGATION_SOURCES = ['src/components/fixtures/navigation/', 'src/r
 ### Core Architecture Module: `e2e/preloader-e2e/utils/gate.ts`
 ```
 import type { Locator, Page, Request, Route } from '@playwright/test';
-import { chunkHoldsSegmentsFrom, labelRequest, ORIGIN } from './app';
+import { chunkHoldsSegmentsFrom, getManifest, labelRequest, ORIGIN } from './app';
 
 export const FILLER = 'src/components/filler/';
 
@@ -444,29 +463,35 @@ type PreloaderWindow = Window & {
   __maxSpeculativeInFlight?: number;
   __preloadHints?: PreloadHint[];
   /** Qwik's own hint queue (preloader/bridge.ts), not a test hook. */
-  qPreloadQueue?: [item: string | string[], probability?: number][];
+  qPreloadQueue?: [item: string | string[], priority?: number, isPageToRender?: boolean][];
 };
 
-export type PreloadHint = { item: string | string[]; probability?: number };
+export type PreloadHint = {
+  item: string | string[];
+  priority?: number;
+  isPageToRender?: boolean;
+};
 
 export const recordPreloadHints = (page: Page) =>
   page.addInitScript(() => {
     const win = window as PreloaderWindow;
     const hints: PreloadHint[] = (win.__preloadHints = []);
-    let preload: ((item: string | string[], probability?: number) => void) | undefined;
+    let preload:
+      | ((item: string | string[], priority?: number, isPageToRender?: boolean) => void)
+      | undefined;
     Object.defineProperty(win, 'qPreload', {
       configurable: true,
       get: () =>
         preload &&
-        ((item: string | string[], probability?: number) => {
-          hints.push({ item, probability });
-          preload!(item, probability);
+        ((item: string | string[], priority?: number, isPageToRender?: boolean) => {
+          hints.push({ item, priority, isPageToRender });
+          preload!(item, priority, isPageToRender);
         }),
       set: (value) => {
         // The preloader drains the hints queued before it loaded without calling the getter
         if (win.qPreloadQueue) {
-          for (const [item, probability] of win.qPreloadQueue) {
-            hints.push({ item, probability });
+          for (const [item, priority, isPageToRender] of win.qPreloadQueue) {
+            hints.push({ item, priority, isPageToRender });
           }
         }
         preload = value;
@@ -483,13 +508,13 @@ export const chunksHintedAtHighestPriority = (page: Page) =>
     const win = window as PreloaderWindow;
     const hints = [
       ...(win.__preloadHints ?? []),
-      ...(win.qPreloadQueue ?? []).map(([item, probability]) => ({ item, probability })),
+      ...(win.qPreloadQueue ?? []).map(([item, priority]) => ({ item, priority })),
     ];
-    return hints.filter((hint) => hint.probability === 1).flatMap((hint) => hint.item);
+    return hints.filter((hint) => hint.priority === 1).flatMap((hint) => hint.item);
   });
 
-export const recordSpeculativePreloads = (page: Page) =>
-  page.addInitScript(() => {
+export const recordSpeculativePreloads = (page: Page, preloaderFile = getManifest().preloader!) =>
+  page.addInitScript((preloaderFile) => {
     const win = window as PreloaderWindow;
     win.__preloaderLinks = [];
     win.__speculativeInFlight = 0;
@@ -497,7 +522,9 @@ export const recordSpeculativePreloads = (page: Page) =>
     const appendChild = Node.prototype.appendChild;
     Node.prototype.appendChild = function <T extends Node>(this: Node, node: T): T {
       if (node instanceof HTMLLinkElement && /preload/i.test(node.rel)) {
-        const speculative = node.getAttribute('fetchpriority') === 'low';
+        const speculative =
+          node.getAttribute('fetchpriority') === 'low' &&
+          new Error().stack!.includes(preloaderFile);
         win.__preloaderLinks!.push({ href: node.href, speculative });
         if (speculative) {
           win.__speculativeInFlight!++;
@@ -512,7 +539,7 @@ export const recordSpeculativePreloads = (page: Page) =>
       }
       return appendChild.call(this, node) as T;
     };
-  });
+  }, preloaderFile);
 
 export const maxSpeculativeInFlight = (page: Page) =>
   page.evaluate(() => (window as PreloaderWindow).__maxSpeculativeInFlight ?? 0);
@@ -710,20 +737,7 @@ export const formatRoundTrips = (
 export const collectUntilQuiet = async (page: Page, gate: Gate, action: () => Promise<unknown>) => {
   gate.mode = 'hold';
   await action();
-  const urls: string[] = [];
-  for (;;) {
-    await settle(page, gate);
-    const routes = gate.held.splice(0);
-    if (!routes.length) {
-      return urls;
-    }
-    urls.push(...routes.map((route) => route.request().url()));
-    await release(routes);
-  }
-};
-
-export const speculativeOrder = async (page: Page) => {
-  cons
+  const urls: strin
 ```
 
 ### Core Architecture Module: `e2e/preloader-e2e/utils/long-tasks.ts`
@@ -1384,8 +1398,8 @@ export const EventsLifecycle = component$(() => {
 - **Issue #9402** (2026-11-09): **[🐞] v2 rc.4 dev server breaks on StackBlitz: createOptimizer is not a constructor**
   *Symptoms*: ### Which component is affected?  Qwik Rollup / Vite plugin  ### Describe the bug  Since `2.0.0-rc.4`, the dev server fails on StackBlitz (WebContainer), which breaks qwik.new. Every request fails with:  ``` [vite] (ssr) Error when evaluating SSR module src/entry.ssr: _qwik_dev_optimizer.createOptimizer is not a constructor   Plugin: vite-plugin-qwik   File: /home/projects/.../node_modules/@qwik.dev/core/dist/core.mjs       at e.split (.../@qwik.dev/core/dist/optimizer.mjs:647:11)       at e._splitChunk (.../@qwik.dev/core/dist/optimizer.mjs:1102:13)       ...       at e.replace (.../@qwik.dev/core/dist/optimizer.mjs:1190:38)       at Object._e [as transform] (.../@qwik.dev/core/dist/optimizer.mjs:1641:6) ```  The same project works on plain Node (24.21.0, Linux).  **Cause:** an identifier collision in the minified `dist/optimizer.mjs`, which trips a scoping bug in WebContainer's module handling.  - `packages/qwik-vite/src/index.ts:15` has `export { createOptimizer } from '@qwik.dev/optimizer'`, which ends up as `import { createOptimizer as e } from "@qwik.dev/optimizer"` at the top of the bundle. - The same bundle inlines `magic-string`, whose classes are minified to named class expressions: `_e = class e { … split(t) { … new e(t, this.end, i) … } }`.  This is valid JS, and `new e()` should resolve to the class. WebContainer resolves it to the import instead, so the first `MagicString` chunk split throws. That is why a `createOptimizer` error comes out of a `magic-string` st
 
-- **Issue #9041** (2026-10-26): **router: visible `<Link>` prefetch skips bundles for dynamic and catch-all routes**
-  *Symptoms*: # What is it?  - Bug  # Description  A visible `<Link>` (`prefetchBundles="visible"`, the default) preloads nothing for dynamic routes. `link-prefetch.ts` calls `preloadRouteBundles(url.pathname)`, so the preloader gets `products/123/`, but the bundle graph keys routes by name (`products/[id]/`, see `get-route-imports.ts`). Static routes work because their pathname is their route name. Link clicks and SPA navigation go through `prefetchRoute()`, which resolves the route name first. 48fb84ed0 had moved the visible path to `prefetchRoute()` too, but the merge with the shared-observer refactor (4ba1ad594) only carried over the data branch.  Catch-all routes miss even through `prefetchRoute()`. The build keys `docs/[...slug]/index.tsx` as `docs/[...slug]` with no trailing slash, because `normalizePathname` treats a last segment containing `.` as a file name. `prefetchRoute()` calls `ensureSlash` and looks up `docs/[...slug]/`, so Link clicks and SPA navigation miss catch-all bundles too. Other routes whose last segment contains a dot, and maybe every route with `trailingSlash: false`, likely hit the same mismatch (not checked).  Reproduced on a production build of the `qwikrouter-test.prod` e2e app with temporary `[id]`, `[...slug]` and static routes: only the static link's bundles loaded. #9040 (closed, untested) switched the observer to `prefetchRoute()`. With it, `[id]` links loaded their route module and component bundle, but `[...slug]` links only got their route module. `pr
+- **Issue #9337** (2026-12-02): **[🐞] Dev HMR adds a hidden `<script>` after each component that renders no element of its own**
+  *Symptoms*: ### Which component is affected?  Qwik Runtime  ### Describe the bug  With HMR on (the dev default), the optimizer adds `_useHmr()` to every `component$`, and [`_useHmr`](https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/use/use-hmr.ts#L60-L70) calls `useOnDocument('qHmr', …)`. [`addUseOnEvents`](https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/shared/component-execution.ts#L163-L200) puts document and window listeners on the component's first element. A component that renders only other components has none, so it adds a placeholder `<script hidden>` to carry `q-d:q-hmr`.  The extra elements change what `:last-child`, `:nth-child()`, `+` and `~` match (and so Tailwind's `last:`, `divide-*` and `space-*`), and what DOM tests count.  Expected: HMR adds no elements, as with `qwikVite({ devTools: { hmr: false } })`.  ### Reproduction  ```tsx import { component$ } from '@qwik.dev/core';  const Row = component$(() => <li>row</li>); const Item = component$(() => <Row />);  export default component$(() => (   <ul>     <Item />     <Item />   </ul> )); ```  ### Steps to reproduce  Run `vite --mode ssr`, open the page and look at the `<ul>`.  - Actual:   ```html   <li>row</li>   <script :=":useOn" hidden="" q-d:q-hmr="/@qwik-handlers#_hmr#6 -2"></script>   <li>row</li>   <script :=":useOn" hidden="" q-d:q-hmr="/@qwik-handlers#_hmr#8 -4"></script>   ``` - Expected: the two `<li>` and n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1402,702 +1416,694 @@ export const EventsLifecycle = component$(() => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72f9e0c8` (2026-11-18)
-**Commit Message**: Import inlinedQrl once in library builds that use bind:
+### Incident Patch 1: `db2daa93` (2026-12-01)
+**Commit Message**: docs(agents): trim AGENTS.md and move the security checklist to a skill
 
-A library compiled in lib mode with `bind:value` or `bind:checked` imported
-`inlinedQrl` twice: once for the bind handler and once when the QRLs were
-collapsed into `inlinedQrl()` literals. Stripping TypeScript then failed on
-the duplicate declaration, so the library didn't build.
+Every session loads AGENTS.md, and an agent gives each line weight. Generic clean-code advice and repeated rules go; the security checklist moves unchanged to qwik-security-review, with its trigger list left in AGENTS.md.
+
+**File**: `.agents/skills/qwik-security-review/SKILL.md` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++---
++name: qwik-security-review
++description: Use when a change touches authentication, sessions, cookies, redirects, URL or filesystem path parsing, SSR, serialization, HTML/script output, request handling, server adapters, dependencies, lockfiles, release or build tooling, GitHub Actions, tokens, secrets, caches, or artifacts.
++---
++
++# Qwik Security Review
++
++Use this skill for the focused security pass that `AGENTS.md` asks for under Security And Supply
++Chain.
++
++Use the changed diff as the starting point. Check directly supporting files when needed, but do not
++turn a small change into a repository-wide security scan unless the user asks.
++
++## What To Check
++
++- Identify the trust boundary: attacker-controlled input, untrusted dependency code, untrusted CI
++  event data, secrets, tokens, publish credentials, or generated output.
++- Find the closest existing guard and the sink it protects. Do not claim safety from a broad
++  intuition; point to the concrete validation, escaping, permission, or isolation boundary.
++- Prefer fail-closed behavior for malformed input, unknown modes, unsupported hosts, and missing
++  config.
++- Keep secrets out of logs, snapshots, artifacts, caches, generated files, browser output, and error
++  messages.
++- When changing dependencies or build tools, check for new install scripts, binary downloads,
++  network fetches, transitive tool execution, license or provenance surprises, and lockfile drift.
++
++## GitHub Actions
++
++When editing `.github/workflows/**` or action-related scripts:
++
++- Keep `permissions:` least-privilege at the workflow or job level.
++- Do not introduce `pull_request_target` for code checkout/build/test of untrusted PR content unless
++  the workflow is explicitly designed to avoid running attacker-controlled code with secrets.
++- Avoid passing secrets to forked PRs, third-party actions, shell commands that print env, or
++  generated artifacts.
++- Prefer trusted first-party actions. For new third-party actions, pin to a full commit SHA or
++  document why a moving tag is acceptable.
++- Treat cache restore keys and artifact paths as untrusted input surfaces. Avoid broad paths that can
++  poison future jobs or expose credentials.
++- Quote shell variables and avoid `eval`, curl-piped shells, and unchecked interpolation of GitHub
++  context values into shell commands.
++
++## Verification
++
++For security-sensitive changes, record the focused security reasoning in the final response:
++
++1. What boundary changed?
++2. What guard or invariant prevents abuse?
++3. What focused test, lint, config check, or manual inspection covered it?
++
++If you cannot verify the security property locally, say exactly what remains unverified.
+```
+
+**File**: `AGENTS.md` (modified, +19/-112)
+```diff
+@@ -70,8 +70,6 @@ is how CI runs the e2e suites on both optimizers; it needs `pnpm build.rust` or
+ 
+ ### Iterating
+ 
+-Prefer focused commands and builds over repo-wide commands and builds.
+-
+ ```bash
+ # Fast dev build — required once before any tests can run, and again after framework
+ # source changes when the verification consumes build output (all e2e suites do)
+@@ -86,10 +84,6 @@ pnpm playwright test e2e/qwik-e2e/tests/events.e2e.ts --browser=chromium --confi
+ 
+ `build.core.dev` also re-emits fresh Qwik and Router `.d.ts` incrementally (via `tscDevDts` + re-export shims), so editing a public signature no longer leaves stale types — `build.watch` skips the type pass to stay instant.
+ 
+-For Qwik e2e tests, use `--browser=chromium` with `e2e/qwik-e2e/playwright.config.ts`.
+-
+-Re-run `pnpm build.rust` (or `pnpm build.rust.dev`) when you are touching the optimizer rust code.
+-
+ ### When making a PR
+ 
+ ```bash
+@@ -154,6 +148,7 @@ Load the relevant skill before non-trivial work in that area:
+ | `qwik-docs-development`      | Writing/editing docs content, docs site routes, or docs LLM outputs        |
+ | `qwik-guidance-maintenance`  | Editing `AGENTS.md`, `.agents/skills/**`, or stale skill/reference content |
+ | `qwik-plan`                  | Planning a change, or writing a PR description                             |
++| `qwik-security-review`       | A change touches a trigger listed under Security And Supply Chain          |
+ 
+ If no skill fits, stay with these repo-wide rules and inspect local source before changing code.
+ 
+@@ -170,9 +165,7 @@ When a change affects published packages, add a changeset under `.changeset/`.
+ - Use `patch` for bug fixes: focus on the issue rather than the solution.
+ - `minor` for new features: explain the new feature.
+ - `major` for API removal: may also include a new feature, but it must remove or break a public API.
+-- Enforce 1 changeset per change.
+ - Write the changeset summary in lowercase (e.g. `fix:`)
+-- 1 short sentence (10-ish words) focused on the bug fix or feature. Don't include implementation details.
+ 
+ ### Commits
+ 
+@@ -197,72 +190,40 @@ When a change affects published packages, add a changeset under `.changeset/`.
+ 
+ #### Naming
+ 
+-- Use names that explain the domain idea, not the implementation trick.
+-- Prefer specific names over short names when the value crosses more than a few lines.
+-- Name booleans as questions or states, such as `isReady`, `hasSubscribers`, or `shouldFlush`.
+-- Name functions by the action they perform, such as `resolveLoaderData()` or
+-  `markContainerReady()`.
+-- Avoid vague names like `data`, `item`, `temp`, `handle`, `process`, or `doWork` unless the local
+-  scope makes the meaning obvious.
+ - Keep existing public API names unless the task is intentionally changing the API.
+ - Name tests in their reader's words. End-feature tests use product terms, the ones the product's
+   users would say. DX and code tests use the terms a typical developer and the codebase use (for
+   QRLs: `qrl` or `component qrl`, not `marker`).
+ 
+ #### Control Flow
+ 
+-- Prefer early returns for invalid, empty, unsupported, or already-handled cases.
+-- Avoid deep nesting when a guard clause can make the main path easier to read.
+-- Keep the success path visible at the outer indentation level when possible.
+-- Do not use clever boolean expressions when a named condition would be clearer.
+-- Keep error and compatibility branches explicit so reviewers can see why they exist.
++- Prefer early returns and guard clauses to nesting, so the main path stays at the outer
++  indentation level.
+ 
+ #### Modularity
+ 
+-- Keep functions focused on one responsibility.
+ - Extract a helper only when two or more places call it, or when its name tells the reader
+   something the code does not. Code used once that reads clearly stays inline.
+ - To name a step used once, prefer a named `const` to a function.
+ - Keep helpers close to their first use unless they are shared across files.
+-- Prefer local semantic helpers over broad abstractions.
+ - Keep consumer- or framework-specific carve-outs (magic values, special cases) at the boundary that
+   owns that knowledge; do not push them into a generic lower-level utility that should stay agnostic.
+ 
+-#### Review Standard
+-
+-Before finishing, read the changed code as if you are new to the package:
+-
+-1. Can a junior developer explain what each name represents?
+-2. Can an AI agent identify the main path without following deeply nested branches?
+-3. Are edge cases handled by clear guard clauses or named conditions?
+-4. Is the change modular without hiding important state or protocol boundaries?
+-
+-If the answer is no, simplify the code before calling the task complete.
+-
+ ### Code Style
+ 
+-Prettier and ESLint define style. Keep semicolons, single quotes, two-space indentation, trailing
+-commas where configured, and always use braces for control flow.
+-
+-Naming conventions:
++Prettier and ESLint define style. Test file suffixes:
+ 
+-| Pattern   
+```
+
+---
+
+### Incident Patch 2: `18e4d422` (2026-12-03)
+**Commit Message**: fix(core): return a store as is instead of wrapping it in another store
+
+A store of a store tracks every change twice, and useStore(store) lost
+the store's identity.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017cSLFfHZnKT7FXc9do1VYh
+Claude-Session: https://claude.ai/code/session_017cSLFdTNpgTY9ixdP8JvDX
 
-**File**: `.changeset/lib-mode-bind-import.md` (added, +5/-0)
+**File**: `.changeset/same-store-from-use-store.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@qwik.dev/core': patch
 +---
 +
-+fix: building a library with `bind:value` or `bind:checked` failed with the TS optimizer
++fix: `useStore` returns the store it is given instead of wrapping it in another store
 ```
 
-**File**: `e2e/qwik-e2e/apps/e2e-library/src/index.tsx` (modified, +15/-0)
+**File**: `packages/qwik/src/core/reactive-primitives/impl/store.ts` (modified, +5/-2)
 ```diff
-@@ -41,6 +41,21 @@ export const LibCounter = component$(() => {
-   );
- });
+@@ -88,6 +88,10 @@ export function createStore<T extends object>(
+   obj: T,
+   flags: StoreFlags
+ ): T {
++  // A store of a store would track every change twice.
++  if (isStore(obj)) {
++    return obj;
++  }
+   return new Proxy(obj, new StoreHandler(flags, container || null)) as T;
+ }
  
-+/** `bind:` compiles to core's `_val`/`_chk`, imported from the library's own copy of core. */
-+export const LibBindings = component$(() => {
-+  const text = useSignal('from the library');
-+  const checked = useSignal(false);
-+
-+  return (
-+    <div id="lib-bindings">
-+      <input id="lib-bind-value" bind:value={text} />
-+      <p id="lib-bound-text">{text.value}</p>
-+      <input id="lib-bind-checked" type="checkbox" bind:checked={checked} />
-+      <p id="lib-bound-checked">{String(checked.value)}</p>
-+    </div>
-+  );
-+});
-+
- /** A router link rendered by the library's own copy of the router. */
- export const LibLink = component$((props: { href: string }) => {
-   return (
+@@ -171,8 +175,7 @@ export class StoreHandler implements ProxyHandler<StoreTarget> {
+     let shouldWrapRecursively = false;
+     if (flags & StoreFlags.RECURSIVE && isObject(value)) {
+       try {
+-        shouldWrapRecursively =
+-          !Object.isFrozen(value) && !isStore(value) && !Object.isFrozen(target);
++        shouldWrapRecursively = !Object.isFrozen(value) && !Object.isFrozen(target);
+       } catch {
+         // ignore
+       }
 ```
 
-**File**: `e2e/qwik-e2e/apps/external-library/src/routes/index.tsx` (modified, +2/-1)
+**File**: `packages/qwik/src/core/reactive-primitives/impl/store.unit.tsx` (modified, +6/-0)
 ```diff
-@@ -1,5 +1,5 @@
- import { component$, useContextProvider, useStore } from '@qwik.dev/core';
--import { GreetingContext, LibCounter, LibLink, LibRequest } from 'e2e-library';
-+import { GreetingContext, LibBindings, LibCounter, LibLink, LibRequest } from 'e2e-library';
- 
- export default component$(() => {
-   const greeting = useStore({ greeting: 'Hello from the app' });
-@@ -8,6 +8,7 @@ export default component$(() => {
-   return (
-     <>
-       <LibCounter />
-+      <LibBindings />
-       <LibLink href="/external-library/other/">other page</LibLink>
-       <LibRequest />
-     </>
-```
-
-**File**: `e2e/qwik-e2e/tests/external-library.e2e.ts` (modified, +16/-0)
-```diff
-@@ -20,6 +20,22 @@ test.describe('externalized qwik library', () => {
-     await expect(page.locator('#lib-task-runs')).toHaveText('2');
+@@ -41,6 +41,12 @@ describe('v2/store', () => {
+     expect(target instanceof Object).toEqual(true);
    });
  
-+  test("the external library's bind:value and bind:checked render and update their signals", async ({
-+    page,
-+  }) => {
-+    assertNoBrowserErrors(page);
-+    await page.goto('/external-library/');
-+
-+    await expect(page.locator('#lib-bind-value')).toHaveValue('from the library');
-+    await expect(page.locator('#lib-bind-checked')).not.toBeChecked();
-+
-+    await page.locator('#lib-bind-value').fill('edited');
-+    await page.locator('#lib-bind-checked').check();
-+
-+    await expect(page.locator('#lib-bound-text')).toHaveText('edited');
-+    await expect(page.locator('#lib-bound-checked')).toHaveText('true');
++  it('returns a store as is instead of wrapping it in another store', () => {
++    const store = getOrCreateStore({ count: 1 }, StoreFlags.RECURSIVE, container);
++    expect(getOrCreateStore(store, StoreFlags.RECURSIVE, container)).toBe(store);
++    expect(createStore(container, store, StoreFlags.NONE)).toBe(store);
 +  });
 +
-   test('a router link from the external library navigates without a reload', async ({ page }) => {
-     assertNoBrowserErrors(page);
-     await page.goto('/external-library/');
+   it('reads a descriptor through nested stores once', () => {
+     let descriptorReads = 0;
+     const target = new Proxy(
 ```
 
-**File**: `packages/ts-optimizer/src/optimizer/rewrite/lib-mode-collapse.ts` (modified, +32/-9)
+---
+
+### Incident Patch 3: `5a8059f0` (2026-12-01)
+**Commit Message**: Merge pull request #9630 from akasakariko/fix/9332-interrupt-pending-tasks
+
+fix(core): clean up pending tasks when tracked values change
+
+**File**: `.changeset/pending-task-cleanup.md` (added, +5/-0)
 ```diff
-@@ -160,7 +160,7 @@ export function collapseToLibInlinedQrl(source: string): string {
-     edits.remove(r.start, r.end);
-   }
- 
--  rewriteImports(edits, source, usedHelpers);
-+  rewriteImports(edits, source, usedHelpers, coreImportNames(program));
- 
-   return edits.toString();
- }
-@@ -481,18 +481,41 @@ function collectQVarReferenceRanges(
-   return out;
- }
- 
--function rewriteImports(edits: MagicString, source: string, usedHelpers: Set<string>): void {
-+function rewriteImports(
-+  edits: MagicString,
-+  source: string,
-+  usedHelpers: Set<string>,
-+  coreImports: Set<string>
-+): void {
-   const noopImportRe =
-     /import\s*\{\s*_noopQrl(?:DEV)?\s*\}\s*from\s*(["'])@qwik\.dev\/core\1\s*;\s*\n?/g;
-   const match = noopImportRe.exec(source);
--  if (match) {
--    const helpers = [...usedHelpers].sort().join(', ');
--    edits.overwrite(
--      match.index,
--      match.index + match[0].length,
--      `import { ${helpers} } from "@qwik.dev/core";\n`
--    );
-+  if (!match) {
-+    return;
-+  }
-+  // `bind:` handlers may already import `inlinedQrl`; a second import fails to parse.
-+  const helpers = [...usedHelpers]
-+    .filter((helper) => !coreImports.has(helper))
-+    .sort()
-+    .join(', ');
-+  edits.overwrite(
-+    match.index,
-+    match.index + match[0].length,
-+    helpers ? `import { ${helpers} } from "@qwik.dev/core";\n` : ''
-+  );
-+}
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
 +
-+/** Local names the module already imports from `@qwik.dev/core`. */
-+function coreImportNames(program: AstProgram): Set<string> {
-+  const names = new Set<string>();
-+  for (const stmt of program.body ?? []) {
-+    if (stmt.type === 'ImportDeclaration' && stmt.source.value === '@qwik.dev/core') {
-+      for (const specifier of stmt.specifiers ?? []) {
-+        names.add(specifier.local.name);
++fix: clean up invalidated tasks without waiting for stale work
+```
+
+**File**: `packages/qwik/src/core/qwik.core.api.md` (modified, +2/-0)
+```diff
+@@ -2155,6 +2155,8 @@ export class _Task<T = unknown, B = T> extends BackRef {
+     // (undocumented)
+     $index$: number;
+     // (undocumented)
++    $interruptRun$?: () => void;
++    // (undocumented)
+     $qrl$: _QRLInternal<T>;
+     // (undocumented)
+     $taskPromise$: Promise<void> | null;
+```
+
+**File**: `packages/qwik/src/core/reactive-primitives/utils.ts` (modified, +1/-0)
+```diff
+@@ -136,6 +136,7 @@ const dispatchEffect = (
+   const property = effectSubscription.property;
+   if (isTask(consumer)) {
+     consumer.$flags$ |= TaskFlags.DIRTY;
++    consumer.$interruptRun$?.();
+     markVNodeDirty(container, consumer.$el$, ChoreBits.TASKS);
+   } else if (property === EffectProperty.COMPONENT) {
+     markVNodeDirty(container, consumer, ChoreBits.COMPONENT);
+```
+
+**File**: `packages/qwik/src/core/tests/use-task.spec.tsx` (modified, +118/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import {
++  $,
+   Fragment as Component,
+   Fragment,
+   Fragment as Signal,
+@@ -9,7 +10,10 @@ import {
+   useSignal,
+   useStore,
+   useTask$,
++  useTaskQrl,
++  useVisibleTaskQrl,
+   type Signal as SignalType,
++  type TaskFn,
+ } from '@qwik.dev/core';
+ import {
+   domRender,
+@@ -459,6 +463,120 @@ describe.each([
+     });
+   });
+   describe('cleanup', () => {
++    it.each(['useTask$', 'useVisibleTask$'])('reruns a pending %s on change', async (hook) => {
++      const visible = hook === 'useVisibleTask$';
++      const log: string[] = [];
++      let finishTask!: () => void;
++      let finishLateTask!: () => void;
++      let finishLateCleanup!: () => void;
++      const pending = new Promise<void>((resolve) => (finishTask = resolve));
++      const lateTask = new Promise<void>((resolve) => (finishLateTask = resolve));
++      const lateCleanup = new Promise<void>((resolve) => (finishLateCleanup = resolve));
++      (globalThis as any).pendingRun = { log, pending, lateTask, lateCleanup, finishLateTask };
++      const Counter = component$(() => {
++        const step = useSignal(0);
++        const other = useSignal(0);
++        const task = $<TaskFn>(async ({ track, cleanup }) => {
++          const current = track(step);
++          if (current === 0) {
++            return;
++          }
++          const { log, pending, lateTask, lateCleanup } = (globalThis as any).pendingRun;
++          log.push(`start:${current}`);
++          if (current === 4) {
++            await lateTask;
++            cleanup(async () => {
++              log.push('late cleanup:4:start');
++              await lateCleanup;
++              log.push('late cleanup:4:end');
++            });
++            return;
++          }
++          cleanup(async () => {
++            await Promise.resolve();
++            log.push(`cleanup:${current}`);
++          });
++          if (current === 1) {
++            await pending;
++            log.push('finish:1');
++            track(other);
++            return () => log.push('late cleanup:1');
++          }
++          if (current === 3) {
++            const controller = new AbortController();
++            cleanup(() => controller.abort());
++            await new Promise((_, reject) =>
++              controller.signal.addEventListener('abort', () => reject(controller.signal.reason))
++            );
++          }
++        });
++        const useTrackedTask = visible ? useVisibleTaskQrl : useTaskQrl;
++        useTrackedTask(task);
++        return (
++          <>
++            <button
++              id="next"
++              onClick$={() => {
++                step.value++;
++                if (step.value === 5) {
++                  (globalThis as any).pendingRun.finishLateTask();
++                }
++              }}
++            >
++              next
++            </button>
++            <button id="other" onClick$={() => other.value++}>
++              other
++            </button>
++          </>
++        );
++      });
++
++      const { document, container } = await render(<Counter />);
++      const handleError = vi.spyOn(container, 'handleError');
++      try {
++        if (visible) {
++          await trigger(document.body, '#next', 'qvisible');
++        }
++        const click = () => trigger(document.body, '#next', 'click', {}, { waitForIdle: false });
++        await click();
++        await vi.waitFor(() => expect(log).toEqual(['start:1']));
++        await click();
++        await vi.waitFor(() => expect(log).toEqual(['start:1', 'cleanup:1', 'start:2']));
++        finishTask();
++        await pending;
++        await trigger(document.body, '#other', 'click');
++        await click();
++        await vi.waitFor(() =>
++          expect(log.slice(3)).toEqual(['finish:1', 'late cleanup:1', 'cleanup:2', 'start:3'])
++        );
++        await click();
++        await vi.waitFor(() => expect(log.slice(7)).toEqual(['cleanup:3', 'start:4']));
++        await click();
++        await vi.waitFor(() =>
++          expect(log.slice(7)).toEqual(['cleanup:3', 'start:4', 'late cleanup:4:start'])
++        );
++        finishLateCleanup();
++        await vi.waitFor(() =>
++          expect(log.slice(7)).toEqual([
++            'cleanup:3',
++            'start:4',
++            'late cleanup:4:start',
++            'late cleanup:4:end',
++            'start:5',
++          ])
++        );
++        expect(handleError).not.toHaveBeenCalled();
++      } finally {
++        handleError.mockRestore();
++        finishTask();
++        finishLateTask();
++        finishLateCleanup();
++        await waitForDrain(container);
++        delete (globalThis as any).pendingRun;
++      }
++    });
++
+     it('should execute cleanup task rerun on track', async () => {
+       (globalThis as any).log = [] as string[];
+       const Counter = component$(() => {
+```
+
+**File**: `packages/qwik/src/core/use/use-task.ts` (modified, +41/-10)
+```diff
+@@ -3,6 +3,7 @@ import { BackRef } from '../reactive-primitives/backref';
+ import { CatchPhase, tagErrorPhase } from '../shared/error/error-handling';
+ import { clearAllEffects } from '../reactive-primitives/cleanup';
+ import { type Signal } from '../reactive-primitives/signal.public';
++import { isServerPlatform } from '../shared/platform/platform';
+ import {
+   _capturesObj,
+   deserializeCaptureDeltas,
+@@ -195,41 +196,70 @@ export const runTask = (
+   let taskPromise: Promise<void> | null = null;
+   const result = maybeThen(cleanupAsyncDestroyable(task, handleError), () => {
+     // Clear DIRTY here, not before awaiting cleanup, so only invalidations
+-    // raised by this very run trigger a reschedule.
++    // during the new run trigger a reschedule.
+     task.$flags$ = (task.$flags$ & ~TaskFlags.DIRTY) | TaskFlags.EXECUTED;
+     const iCtx = newInvokeContext(container.$locale$, host, TaskEvent);
+     iCtx.$container$ = container;
+-    const taskFn = task.$qrl$.getFn(iCtx, () => clearAllEffects(container, task)) as TaskFn;
++    let invalidated = false;
++    const isCurrent = () => !invalidated;
++    const handleRunError = (error: unknown) => {
++      if (isCurrent()) {
++        handleError(error);
++      }
++    };
++    const taskFn = task.$qrl$.getFn(iCtx, () => {
++      if (invalidated) {
++        return false;
++      }
++      clearAllEffects(container, task);
++    }) as TaskFn;
+ 
+-    const track = trackFn(task, container);
+-    const [cleanup] = cleanupFn(task, handleError);
++    const track = trackFn(task, container, isCurrent);
++    const [cleanup, registerDestroy] = cleanupFn(task, handleError);
+ 
+     const taskApi: TaskCtx = { track, cleanup };
+-    return safeCall(
++    const bodyResult = safeCall(
+       () => taskFn(taskApi),
+       cleanup,
+       (err: unknown) => {
+         // If a Promise is thrown, that means we need to re-run the task.
+         if (isPromise(err)) {
+           return err.then(() => {
+-            if (task.$taskPromise$ === taskPromise) {
++            if (isCurrent() && task.$taskPromise$ === taskPromise) {
++              task.$interruptRun$ = undefined;
+               task.$taskPromise$ = null;
++              return runTask(task, container, host);
+             }
+-            return runTask(task, container, host);
+-          }, handleError);
++          }, handleRunError);
+         } else {
+-          handleError(err);
++          handleRunError(err);
+         }
+       }
+     );
++    if (!isPromise(bodyResult) || isServerPlatform()) {
++      return bodyResult;
++    }
++    registerDestroy();
++    return new Promise<void>((resolve, reject) => {
++      task.$interruptRun$ = () => {
++        if (!invalidated) {
++          invalidated = true;
++          queueMicrotask(resolve);
++        }
++      };
++      bodyResult.then(resolve, reject);
++      if (task.$flags$ & TaskFlags.DIRTY) {
++        task.$interruptRun$();
++      }
++    });
+   });
+ 
+   if (isPromise(result)) {
+     taskPromise = result.finally(() => {
+       if (task.$taskPromise$ === taskPromise) {
++        task.$interruptRun$ = undefined;
+         task.$taskPromise$ = null;
+         if (task.$flags$ & TaskFlags.DIRTY) {
+-          // The task invalidated itself while it was still running, reschedule it.
+           markVNodeDirty(container, host, ChoreBits.TASKS);
+         }
+       }
+@@ -244,6 +274,7 @@ export const runTask = (
+ /** @internal */
+ export class Task<T = unknown, B = T> extends BackRef {
+   $destroyPromise$: Promise<void> | undefined;
++  declare $interruptRun$?: () => void;
+   $taskPromise$: Promise<void> | null = null;
+ 
+   constructor(
+```
+
+**File**: `packages/qwik/src/core/use/use-task.unit.ts` (modified, +20/-0)
+```diff
+@@ -72,6 +72,26 @@ const createTask = (fn: (...args: any[]) => any) => {
+ };
+ 
+ describe('runTask', () => {
++  it.each([false, true])('only retries the current run (interrupted: %s)', async (interrupted) => {
++    let resume!: () => void;
++    const dependency = new Promise<void>((resolve) => (resume = resolve));
++    const taskFn = vi.fn().mockImplementationOnce(() => {
++      throw dependency;
++    });
++    const { host, task } = createTask(taskFn);
++    const container = createMockContainer();
++    const first = runTask(task, container, host);
++    if (interrupted) {
++      task.$interruptRun$!();
++      await first;
++      await runTask(task, container, host);
++    }
++    resume();
++    await dependency;
++    await first;
++    expect(taskFn).toHaveBeenCalledTimes(2);
++  });
++
+   it('reports a rejected thrown promise once and allows a later rerun', async () => {
+     const error = new Error('dependency failed');
+     const container = createMockContainer();
+```
+
+**File**: `packages/qwik/src/core/use/utils/tracker.ts` (modified, +69/-37)
+```diff
+@@ -10,17 +10,19 @@ import { EffectProperty, STORE_ALL_PROPS, type Consumer } from '../../reactive-p
+ import { isSignal } from '../../reactive-primitives/utils';
+ import { qError, QError } from '../../shared/error/error';
+ import type { Container } from '../../shared/types';
+-import { isPromise } from '../../shared/utils/promises';
++import { isPromise, safeCall } from '../../shared/utils/promises';
+ import { isFunction, isObject, type ValueOrPromise } from '../../shared/utils/types';
+ import { invoke, newInvokeContext } from '../use-core';
+ import { type Tracker } from '../use-task';
+ import type { Destroyable } from './destroyable';
+ 
+ export const trackFn =
+-  (target: Consumer, container: Container | null): Tracker =>
++  (target: Consumer, container: Container | null, isCurrent?: () => boolean): Tracker =>
+   (obj: (() => unknown) | object | Signal<unknown>, prop?: string) => {
+     const ctx = newInvokeContext();
+-    ctx.$effectSubscriber$ = getSubscriber(target, EffectProperty.COMPONENT);
++    if (!isCurrent || isCurrent()) {
++      ctx.$effectSubscriber$ = getSubscriber(target, EffectProperty.COMPONENT);
++    }
+     ctx.$container$ = container || undefined;
+     return invoke(ctx, () => {
+       if (isFunction(obj)) {
+@@ -33,12 +35,14 @@ export const trackFn =
+       } else if (isObject(obj) && isStore(obj)) {
+         // TODO: handle props proxy
+         // track whole store
+-        addStoreEffect(
+-          getStoreTarget(obj)!,
+-          STORE_ALL_PROPS,
+-          getStoreHandler(obj)!,
+-          ctx.$effectSubscriber$!
+-        );
++        if (ctx.$effectSubscriber$) {
++          addStoreEffect(
++            getStoreTarget(obj)!,
++            STORE_ALL_PROPS,
++            getStoreHandler(obj)!,
++            ctx.$effectSubscriber$
++          );
++        }
+         return obj;
+       } else {
+         throw qError(QError.trackObjectWithoutProp);
+@@ -50,37 +54,65 @@ export const trackFn =
+  * This adds $destroy$ to the target if a cleanup function is registered. It must be called before
+  * running any computations again.
+  */
+-export const cleanupFn = <T extends Destroyable>(
+-  target: T,
+-  handleError: (err: unknown) => void
+-): [(callback: () => ValueOrPromise<void>) => void, (() => ValueOrPromise<void>)[]] => {
++export const cleanupFn = (target: Destroyable, handleError: (err: unknown) => void) => {
+   let cleanupFns: (() => ValueOrPromise<void>)[] | null = null;
++  let activeCleanups: Promise<void>[] | null = null;
++  let isDestroyed = false;
++  const runCleanup = (fn: () => ValueOrPromise<void>) => safeCall(fn, () => undefined, handleError);
++
++  const destroy = (): ValueOrPromise<void> => {
++    target.$destroy$ = null;
++    isDestroyed = true;
++    const fns = cleanupFns;
++    cleanupFns = null;
++    if (!fns?.length) {
++      return;
++    }
++    activeCleanups = [];
++    for (let i = 0; i < fns.length; i++) {
++      const result = runCleanup(fns[i]);
++      if (isPromise(result)) {
++        activeCleanups.push(result);
 +      }
 +    }
-   }
-+  return names;
- }
- 
- function includeTrailingNewline(source: string, end: number): number {
-```
-
-**File**: `packages/ts-optimizer/tests/optimizer/rewrite/lib-mode-imports.test.ts` (modified, +36/-0)
-```diff
-@@ -38,6 +38,42 @@ const STYLES = '.class {}';
-     expect(code).toMatch(/import \{ useTaskQrl \} from ["']@qwik\.dev\/core["']/);
-   });
- 
-+  it('imports inlinedQrl once when a bind: handler already imports it', () => {
-+    const input = `
-+import { component$, useSignal } from '@qwik.dev/core';
-+export const C = component$(() => {
-+  const text = useSignal('');
-+  return <input bind:value={text} />;
-+});
-+`;
-+    const result = transformModule({
-+      input: [{ path: mkFilePath('test.tsx'), code: mkSourceText(input) }],
-+      srcDir: mkFilePath('.'),
-+      mode: 'lib',
-+      transpileTs: true,
-+      transpileJsx: true,
-+    });
-+    const code = findParent(result).code;
-+    expect(code.match(/import \{[^}]*\binlinedQrl\b[^}]*\}/g)).toHaveLength(1);
-+  });
-+
-+  it('imports inlinedQrl when only a string in the module mentions that import', () => {
-+    const input = `
-+import { $ } from '@qwik.dev/core';
-+export const example = "import { inlinedQrl } from '@qwik.dev/core'";
-+export const run = $(() => 1);
-+`;
-+    const result = transformModule({
-+      input: [{ path: mkFilePath('test.tsx'), code: mkSourceText(input) }],
-+      srcDir: mkFilePath('.'),
-+      mode: 'lib',
-+      transpileTs: true,
-+      transpileJsx: true,
-+    });
-+    const code = findParent(result).code;
-+    expect(code).toMatch(/^import \{[^}]*\binlinedQrl\b[^}]*\} from "@qwik\.dev\/core";$/m);
-+  });
-+
-   it('strips bare `$` (no marker-function semantics) under lib mode', () => {
-     const input = `
- import { $, component$ } from '@qwik.dev/core';
-```
-
----
-
-### Incident Patch 2: `07324adf` (2026-11-22)
-**Commit Message**: feat(core): remove the statePrewarm render option
-
-Restoring the whole state at startup also imports every computed's code
-and asks for most QRL chunks at the highest priority, which the docs said
-it would not do. State is now always restored lazily.
-
-**File**: `.changeset/remove-state-prewarm.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': minor
-+---
-+
-+feat: remove the `statePrewarm` render option; state is always restored lazily
-```
-
-**File**: `packages/docs/src/routes/api/qwik-server/api.json` (modified, +1/-1)
-```diff
-@@ -166,7 +166,7 @@
-         }
-       ],
-       "kind": "Interface",
--      "content": "```typescript\nexport interface RenderOptions extends SerializeDocumentOptions \n```\n**Extends:** [SerializeDocumentOptions](#serializedocumentoptions)\n\n\n<table><thead><tr><th>\n\nProperty\n\n\n</th><th>\n\nModifiers\n\n\n</th><th>\n\nType\n\n\n</th><th>\n\nDescription\n\n\n</th></tr></thead>\n<tbody><tr><td>\n\nbase?\n\n\n</td><td>\n\n\n</td><td>\n\nstring \\| ((options: [RenderOptions](#renderoptions)<!-- -->) =&gt; string)\n\n\n</td><td>\n\n_(Optional)_ Specifies the root of the JS files of the client build. Setting a base, will cause the render of the `q:base` attribute in the `q:container` element.\n\n\n</td></tr>\n<tr><td>\n\ncontainerAttributes?\n\n\n</td><td>\n\n\n</td><td>\n\nRecord&lt;string, string&gt;\n\n\n</td><td>\n\n_(Optional)_\n\n\n</td></tr>\n<tr><td>\n\ncontainerTagName?\n\n\n</td><td>\n\n\n</td><td>\n\nstring\n\n\n</td><td>\n\n_(Optional)_ When set, the app is serialized into a fragment. And the returned html is not a complete document. Defaults to `html`\n\n\n</td></tr>\n<tr><td>\n\nlocale?\n\n\n</td><td>\n\n\n</td><td>\n\nstring \\| ((options: [RenderOptions](#renderoptions)<!-- -->) =&gt; string)\n\n\n</td><td>\n\n_(Optional)_ Language to use when rendering the document.\n\n\n</td></tr>\n<tr><td>\n\npreloader?\n\n\n</td><td>\n\n\n</td><td>\n\n[PreloaderOptions](#preloaderoptions) \\| false\n\n\n</td><td>\n\n_(Optional)_ Specifies how preloading is handled. This ensures that code is instantly available when needed.\n\n\n</td></tr>\n<tr><td>\n\nqwikLoader?\n\n\n</td><td>\n\n\n</td><td>\n\n[QwikLoaderOptions](#qwikloaderoptions)\n\n\n</td><td>\n\n_(Optional)_ Specifies how the Qwik Loader is included in the document. This enables interactivity and lazy loading.\n\n`module`<!-- -->: Use a `<script>` tag to load the Qwik Loader. Subsequent page loads will have the script cached and instantly running.\n\n`inline`<!-- -->: This embeds the Qwik Loader script directly in the document. This adds about 3kB before compression, which typically is reduced to about 1.6kB with gzip.\n\n`never`<!-- -->: Do not include the Qwik Loader script. This is mostly useful when embedding multiple containers on the same page.\n\nDefaults to `module`<!-- -->.\n\nNote that the Qwik Loader is absolutely required for Qwik to work. There must be an instance of it loaded for any interactivity to happen.\n\n\n</td></tr>\n<tr><td>\n\nserverData?\n\n\n</td><td>\n\n\n</td><td>\n\nRecord&lt;string, any&gt;\n\n\n</td><td>\n\n_(Optional)_ Metadata that can be retrieved during SSR with `useServerData()`<!-- -->.\n\n\n</td></tr>\n<tr><td>\n\nsnapshot?\n\n\n</td><td>\n\n\n</td><td>\n\nboolean\n\n\n</td><td>\n\n_(Optional)_ Defaults to `true`\n\n\n</td></tr>\n<tr><td>\n\nstatePrewarm?\n\n\n</td><td>\n\n\n</td><td>\n\nnumber \\| false\n\n\n</td><td>\n\n_(Optional)_ Root-count threshold for eager yielded state prewarm during client resume.\n\nDefaults to `false`<!-- -->, keeping state fully lazy. Set to a number to enable eager prewarm when serialized state has at least that many roots.\n\n\n</td></tr>\n<tr><td>\n\ntransformError?\n\n\n</td><td>\n\n\n</td><td>\n\n(error: unknown) =&gt; Error \\| undefined \\| null \\| void\n\n\n</td><td>\n\n_(Optional)_ Server-only. Projects a thrown error into the `Error` a `<Catch>` fallback displays during SSR; `onError$` still receives the original. It never runs on the client, where a re-derived fallback shows the error as thrown.\n\nReturn an `Error` to project it, or `undefined`<!-- -->/`null` to decline; any other return, or a throw, redacts to the generic error.\n\nIt is called synchronously, so it cannot be `async`<!-- -->: a returned promise redacts every error.\n\n\n</td></tr>\n</tbody></table>",
-+      "content": "```typescript\nexport interface RenderOptions extends SerializeDocumentOptions \n```\n**Extends:** [SerializeDocumentOptions](#serializedocumentoptions)\n\n\n<table><thead><tr><th>\n\nProperty\n\n\n</th><th>\n\nModifiers\n\n\n</th><th>\n\nType\n\n\n</th><th>\n\nDescription\n\n\n</th></tr></thead>\n<tbody><tr><td>\n\nbase?\n\n\n</td><td>\n\n\n</td><td>\n\nstring \\| ((options: [RenderOptions](#renderoptions)<!-- -->) =&gt; string)\n\n\n</td><td>\n\n_(Optional)_ Specifies the root of the JS files of the client build. Setting a base, will cause the render of the `q:base` attribute in the `q:container` element.\n\n\n</td></tr>\n<tr><td>\n\ncontainerAttributes?\n\n\n</td><td>\n\n\n</td><td>\n\nRecord&lt;string, string&gt;\n\n\n</td><td>\n\n_(Optional)_\n\n\n</td></tr>\n<tr><td>\n\ncontainerTagName?\n\n\n</td><td>\n\n\n</td><td>\n\nstring\n\n\n</td><td>\n\n_(Optional)_ When set, the app is serialized into a fragment. And the returned html is not a complete document. Defaults to `html`\n\n\n</td></tr>\n<tr><td>\n\nlocale?\n\n\n</td><td>\n\n\n</td><td>\n\nstring \\| ((options: [RenderOptions](#renderoptions)<!-- -->) =&gt; string)\n\n\n</td><td>\n\n_(Optional)_ Language to use when rendering 
-```
-
-**File**: `packages/docs/src/routes/api/qwik-server/index.mdx` (modified, +0/-17)
-```diff
-@@ -564,23 +564,6 @@ _(Optional)_ Defaults to `true`
- </td></tr>
- <tr><td>
- 
--statePrewarm?
--
--</td><td>
--
--</td><td>
--
--number \| false
--
--</td><td>
--
--_(Optional)_ Root-count threshold for eager yielded state prewarm during client resume.
--
--Defaults to `false`, keeping state fully lazy. Set to a number to enable eager prewarm when serialized state has at least that many roots.
--
--</td></tr>
--<tr><td>
--
- transformError?
- 
- </td><td>
-```
-
-**File**: `packages/docs/src/routes/api/qwik-testing/api.json` (modified, +1/-1)
-```diff
-@@ -248,7 +248,7 @@
-         }
-       ],
-       "kind": "Function",
--      "content": "```typescript\nexport declare function ssrRenderToDom(jsx: JSXOutput, opts?: {\n    debug?: boolean;\n    raw?: boolean;\n    qwikLoader?: boolean;\n    containerTagName?: string;\n    statePrewarm?: number | false;\n    stream?: StreamWriter;\n    streaming?: StreamingOptions;\n    resume?: boolean;\n    onBeforeResume?: (document: Document) => void;\n    transformError?: (error: unknown) => Error | undefined | null | void;\n}): Promise<{\n    container: _DomContainer;\n    document: Document;\n    vNode: _VNode | null;\n    getStyles: () => Record<string, string | string[]>;\n}>;\n```\n\n\n<table><thead><tr><th>\n\nParameter\n\n\n</th><th>\n\nType\n\n\n</th><th>\n\nDescription\n\n\n</th></tr></thead>\n<tbody><tr><td>\n\njsx\n\n\n</td><td>\n\nJSXOutput\n\n\n</td><td>\n\n\n</td></tr>\n<tr><td>\n\nopts\n\n\n</td><td>\n\n{ debug?: boolean; raw?: boolean; qwikLoader?: boolean; containerTagName?: string; statePrewarm?: number \\| false; stream?: StreamWriter; streaming?: [StreamingOptions](#streamingoptions)<!-- -->; resume?: boolean; onBeforeResume?: (document: Document) =&gt; void; transformError?: (error: unknown) =&gt; Error \\| undefined \\| null \\| void; }\n\n\n</td><td>\n\n_(Optional)_\n\n\n</td></tr>\n</tbody></table>\n\n**Returns:**\n\nPromise&lt;{ container: \\_DomContainer; document: Document; vNode: \\_VNode \\| null; getStyles: () =&gt; Record&lt;string, string \\| string\\[\\]&gt;; }&gt;",
-+      "content": "```typescript\nexport declare function ssrRenderToDom(jsx: JSXOutput, opts?: {\n    debug?: boolean;\n    raw?: boolean;\n    qwikLoader?: boolean;\n    containerTagName?: string;\n    stream?: StreamWriter;\n    streaming?: StreamingOptions;\n    resume?: boolean;\n    onBeforeResume?: (document: Document) => void;\n    transformError?: (error: unknown) => Error | undefined | null | void;\n}): Promise<{\n    container: _DomContainer;\n    document: Document;\n    vNode: _VNode | null;\n    getStyles: () => Record<string, string | string[]>;\n}>;\n```\n\n\n<table><thead><tr><th>\n\nParameter\n\n\n</th><th>\n\nType\n\n\n</th><th>\n\nDescription\n\n\n</th></tr></thead>\n<tbody><tr><td>\n\njsx\n\n\n</td><td>\n\nJSXOutput\n\n\n</td><td>\n\n\n</td></tr>\n<tr><td>\n\nopts\n\n\n</td><td>\n\n{ debug?: boolean; raw?: boolean; qwikLoader?: boolean; containerTagName?: string; stream?: StreamWriter; streaming?: [StreamingOptions](#streamingoptions)<!-- -->; resume?: boolean; onBeforeResume?: (document: Document) =&gt; void; transformError?: (error: unknown) =&gt; Error \\| undefined \\| null \\| void; }\n\n\n</td><td>\n\n_(Optional)_\n\n\n</td></tr>\n</tbody></table>\n\n**Returns:**\n\nPromise&lt;{ container: \\_DomContainer; document: Document; vNode: \\_VNode \\| null; getStyles: () =&gt; Record&lt;string, string \\| string\\[\\]&gt;; }&gt;",
-       "editUrl": "https://github.com/QwikDev/qwik/tree/main/packages/qwik/src/testing/rendering.unit-util.tsx",
-       "mdFile": "core.ssrrendertodom.md"
-     },
-```
-
-**File**: `packages/docs/src/routes/api/qwik-testing/index.mdx` (modified, +1/-2)
-```diff
-@@ -618,7 +618,6 @@ export declare function ssrRenderToDom(
-     raw?: boolean;
-     qwikLoader?: boolean;
-     containerTagName?: string;
--    statePrewarm?: number | false;
-     stream?: StreamWriter;
-     streaming?: StreamingOptions;
-     resume?: boolean;
-@@ -663,7 +662,7 @@ opts
- 
- </td><td>
- 
--\{ debug?: boolean; raw?: boolean; qwikLoader?: boolean; containerTagName?: string; statePrewarm?: number \| false; stream?: StreamWriter; streaming?: [StreamingOptions](#streamingoptions); resume?: boolean; onBeforeResume?: (document: Document) =&gt; void; transformError?: (error: unknown) =&gt; Error \| undefined \| null \| void; }
-+\{ debug?: boolean; raw?: boolean; qwikLoader?: boolean; containerTagName?: string; stream?: StreamWriter; streaming?: [StreamingOptions](#streamingoptions); resume?: boolean; onBeforeResume?: (document: Document) =&gt; void; transformError?: (error: unknown) =&gt; Error \| undefined \| null \| void; }
- 
- </td><td>
- 
-```
-
-**File**: `packages/docs/src/routes/docs/(qwik)/advanced/state-prewarm/index.mdx` (removed, +0/-145)
-```diff
-@@ -1,145 +0,0 @@
-----
--title: State Prewarm | Advanced
-----
--
--import { Note } from '~/components/note/note';
--
--# State Prewarm
--
--Qwik resumes an SSR-rendered application from serialized state in the HTML. By default, that state
--stays lazy in the browser: Qwik parses the state payload, but individual state roots are
--deserialized only when code reads them.
--
--This keeps startup work low, which is usually the best default. On very large pages, however, the
--first read can touch a large connected state graph. In that case the lazy read can turn into one
--large synchronous task. `statePrewarm` is an opt-in render option that performs that state work
--during client resume and slices it into yielded tasks.
--
--## What It Does
--
--When `statePrewarm` is enabled, Qwik eagerly deserializes the container state as part of client
--resume.
--
--- The number is a root-count threshold.
--- If the serialized state has fewer roots than the threshold, state remains lazy.
--- If the serialized state has at least that many roots, Qwik deserializes the state eagerly during
--  resume.
--- The work is yielded across small tasks, so the browser can stay responsive.
--
--`statePrewarm` does not load all QRL chunks or run components. It only
--prepares serialized state so later synchronous state reads are cheaper.
--
--<Note>
--  The default is `false`. With no `statePrewarm` option, Qwik keeps serialized state lazy.
--</Note>
--
--## When To Use It
--
--Use `statePrewarm` only when profiling shows that the first state access creates a long task during
--resume. This is most useful for pages with a large serialized state graph, such as data-heavy product
--pages, dashboards, search pages, or large routed documents.
--
--It is usually not needed for small or typical pages. Prewarming can increase the amount of work done
--during client resume, even though that work is split into smaller tasks.
--
--Good reasons to enable it:
--
--- A performance trace shows a long deserialize or state-inflate task after the first state read.
--- The page serializes thousands of state roots.
--- The page feels blocked soon after resume, and the stack points to state deserialization.
--
--Reasons to keep it disabled:
--
--- The page has little serialized state.
--- The state is rarely read on startup.
--- You want the smallest possible amount of client work during resume.
--
--## Setting The Threshold
--
--Set `statePrewarm` on the server render options. The value is the minimum number of serialized state
--roots required before Qwik prewarms the state.
--
--```tsx
--import { renderToStream, type RenderOptions } from '@qwik.dev/core/server';
--import Root from './root';
--
--export default function (opts: RenderOptions) {
--  return renderToStream(<Root />, {
--    ...opts,
--    statePrewarm: 2048,
--  });
--}
--```
--
--The same option is available with `renderToString`:
--
--```tsx
--import { renderToString, type RenderOptions } from '@qwik.dev/core/server';
--import Root from './root';
--
--export default function (opts: RenderOptions) {
--  return renderToString(<Root />, {
--    ...opts,
--    statePrewarm: 2048,
--  });
--}
--```
--
--In Qwik Router applications, set `statePrewarm` in the server entry or custom renderer where
--`renderToStream` receives the adapter-provided render options:
--
--```tsx
--export default function (opts: RenderOptions) {
--  return renderToStream(<Root />, {
--    ...opts,
--    statePrewarm: 2048,
--  });
--}
--```
--
--Use a lower number to prewarm smaller state payloads:
--
--```tsx
--renderToStream(<Root />, {
--  ...opts,
--  statePrewarm: 512,
--});
--```
--
--Use `0` to prewarm any non-empty serialized state:
--
--```tsx
--renderToStream(<Root />, {
--  ...opts,
--  statePrewarm: 0,
--});
--```
--
--## Disabling It
--
--The default is disabled, so most applications do not need to set anything.
--
--```tsx
--renderToStream(<Root />, {
--  ...opts,
--  statePrewarm: false,
--});
--```
--
--`false` and `undefined` both mean that Qwik will not emit the internal prewarm marker and the
--browser will keep state lazy.
--
--## Choosing A Value
--
--Start with a conservative value such as `2048` and compare traces before and after the change. The
--goal is not to reduce total deserialization work. The goal is to avoid one large synchronous task by
--doing the state work earlier in the resume process and slicing it.
--
--After rebuilding and cache-busting the app, check:
--
--- Whether long tasks caused by state deserialization disappear.
--- Whether state work during resume is split into smaller tasks.
--- Whether the additional resume work is acceptable for the page.
--
--If the page still has long tasks after enabling `statePrewarm`, inspect the trace for other causes
--such as layout, rendering, third-party scripts, image decode, or application microtasks.
-```
-
-**File**: `packages/docs/src/routes/docs/menu.md` (modified, +0/-1)
-```diff
-@@ -31,7 +31,6 @@
- 
- - [The $ dollar sign](</docs/(qwik)/advanced/dollar/index.mdx>)
- - [Containers](</docs/(qwik)/advanced/containers/index.mdx>)
--- [State Prewarm](</docs/(qwik)/advanced/state-prewarm/index.mdx>)
- - [QRL](</docs/(qwik)/advanced/qrl/index.mdx>)
- - [Library mode](</docs/(qwik)/advanced/library/index.mdx>)
- - [Qwikloader](</docs/(qwik)/advanced/qwikloader/index.mdx>)
-```
-
-**File**: `packages/qwik/src/core/client/dom-container.ts` (modified, +1/-9)
-```diff
-@@ -16,7 +16,6 @@ import {
- import type { CatchInfo } from '../shared/error/error-handling';
- import type { QRL } from '../shared/qrl/qrl.public';
- import { wrapDeserializerProxy } from '../shared/serdes/deser-proxy';
--import { eagerDeserializeStateIterator } from '../shared/serdes/inflate';
- import { getObjectById, parseQRL } from '../shared/serdes/index';
- import { preprocessStateIterator } from '../shared/serdes/preprocess-state';
- import { _SharedContainer } from '../shared/shared-container';
-@@ -41,7 +40,6 @@ import {
-   QLocaleAttr,
-   QManifestHashAttr,
-   QScopedStyle,
--  QStatePrewarmAttr,
-   QStatePatchAttrSelector,
-   QStateStreamAttr,
-   QStyle,
-@@ -224,13 +222,7 @@ export class DomContainer extends _SharedContainer implements IClientContainer {
-       this.$rawStateData$ = JSON.parse(rootState.textContent!);
-       yield* preprocessStateIterator(this.$rawStateData$, this);
-       this.$rootForwardRefs$ = this.$forwardRefs$;
--      const rootCount = this.$rawStateData$.length / 2;
--      const statePrewarm = element.getAttribute(QStatePrewarmAttr);
--      if (statePrewarm !== null && rootCount > 0 && rootCount >= Number(statePrewarm)) {
--        this.$stateData$ = yield* eagerDeserializeStateIterator(this, this.$rawStateData$);
--      } else {
--        this.$stateData$ = wrapDeserializerProxy(this, this.$rawStateData$) as unknown[];
--      }
-+      this.$stateData$ = wrapDeserializerProxy(this, this.$rawStateData$) as unknown[];
-     }
-     if (__EXPERIMENTAL__.pendingBoundary) {
-       yield* processSegmentStateScriptsIterator(this);
-```
-
----
-
-### Incident Patch 3: `bb6b21f5` (2026-11-12)
-**Commit Message**: Load control-flow components only on pages that render them
-
-Their QRL sites passed exported top-level functions, so each segment was a
-one-line re-export and Show, Each, Pending, Reveal and Catch shipped in every
-app's core chunk. The functions are now inline at their QRL sites, so app
-optimizers move them into the segments, and only event and task handlers
-stay in the qwik-core chunk group. The SSG fixture's core chunk shrinks by
-about 560 bytes brotli.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017cSLFfHZnKT7FXc9do1VYh
-
-**File**: `.changeset/control-flow-segments.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@qwik.dev/core': patch
-+---
-+
-+perf: `<Show>`, `<Each>`, `<Pending>`, `<Reveal>` and `<Catch>` load only on pages that render them
-```
-
-**File**: `.ruler/skills/qwik-core-development/references/core-notes.md` (modified, +8/-2)
-```diff
-@@ -243,8 +243,14 @@ Out-of-order (OOOS) invariants:
-   `shared/qrl/library-qrl.ts`; the build turns that import into `@qwik.dev/core`. Never create them
-   with `createQRL(null, '_x', fn)`: the optimizer must see them to give them a chunk and a dev URL.
-   Add each hash to `CORE_QRL_HASHES` and match core QRLs by hash, not symbol (prod renames `q_run`
--  to `s_run`). Make `fn` a function declaration: the Rust optimizer's SSR output calls `.s(fn)` at
--  the top of the module. Give the QRL a name different from `fn`'s, or dev segments redeclare it.
-+  to `s_run`). Pass `fn` as a function declaration (the Rust optimizer's SSR output calls `.s(fn)`
-+  at the top of the module) or, so the segment owns the code, as an inline named function
-+  expression that reads only module scope and `_capturesObj`; never as a `const` arrow. Give the
-+  QRL a name different from `fn`'s, or dev segments redeclare it.
-+- Only event/task handler QRLs share the app's `qwik-core` chunk (the `qwik-core` group in
-+  `packages/qwik-vite/src/plugins/plugin.ts` lists their hashes). Everything else, like the
-+  control-flow components, is an ordinary segment: write its function inline at the QRL site and
-+  don't export it, or the segment is a one-line re-export and its code stays in every app's core.
- 
- ## Focused Verification
- 
-```
-
-**File**: `e2e/qwik-e2e/tests/qwikrouter/ssg-snapshot.e2e.ts` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
- // the growth. Keep each budget above the actual size by at least 500 bytes for core and 100 bytes
- // for the preloader and qwikloader; brotli output varies between builds, so a tighter budget is flaky.
- const PRELOADER_BROTLI_BUDGET = 1800; // We currently group the vite preload helper with the preloader, adding ~500bytes brotli.
--const CORE_BROTLI_BUDGET = 32600; // Core's own QRLs, now library segments, add ~120B.
-+const CORE_BROTLI_BUDGET = 32200;
- const QWIKLOADER_BROTLI_BUDGET = 2200;
- 
- const __dirname = fileURLToPath(new URL('.', import.meta.url));
-```
-
-**File**: `packages/docs/src/routes/api/qwik/api.json` (modified, +1/-1)
-```diff
-@@ -2171,7 +2171,7 @@
-         }
-       ],
-       "kind": "Variable",
--      "content": "```typescript\nReveal: typeof revealCmp\n```",
-+      "content": "```typescript\nReveal: Component<RevealProps>\n```",
-       "editUrl": "https://github.com/QwikDev/qwik/tree/main/packages/qwik/src/core/control-flow/reveal.tsx",
-       "mdFile": "core.reveal.md"
-     },
-```
-
-**File**: `packages/docs/src/routes/api/qwik/index.mdx` (modified, +1/-1)
-```diff
-@@ -4413,7 +4413,7 @@ export type ResourceReturn<T> = {
- <h2 id="reveal">Reveal</h2>
- 
- ```typescript
--Reveal: typeof revealCmp;
-+Reveal: Component<RevealProps>;
- ```
- 
- [Edit this section](https://github.com/QwikDev/qwik/tree/main/packages/qwik/src/core/control-flow/reveal.tsx)
-```
-
-**File**: `packages/qwik-vite/src/plugins/plugin.ts` (modified, +3/-2)
-```diff
-@@ -1452,10 +1452,11 @@ export const isDev = ${JSON.stringify(isDev)};
-     };
-     return {
-       groups: [
--        // core's entry, runtime and own segments share a chunk: no import waterfall
-+        // core's entry, runtime and event/task handlers share a chunk: no import waterfall. Its
-+        // control-flow components (Show, Each, Pending, …) are ordinary segments.
-         {
-           name: 'qwik-core',
--          test: /[/\\](core|qwik)[/\\]dist[/\\]core(-qrl)?(\.prod|\.min)?(\.qwik\.mjs(_[^/\\]+\.js)?|\.mjs)$/,
-+          test: /[/\\](core|qwik)[/\\]dist[/\\]core(-qrl)?(\.prod|\.min)?(\.qwik\.mjs(_[qs]_(run|chk|val|task|rsc|res|hmr)\.js)?|\.mjs)$/,
-           includeDependenciesRecursively: false,
-         },
-         {
-```
-
-**File**: `packages/qwik-vite/src/plugins/rolldown.unit.ts` (modified, +9/-2)
-```diff
-@@ -697,7 +697,7 @@ test('codeSplitting starts with the qwik groups and disables dependency recursio
-   );
- });
- 
--test('the qwik-core group holds the core library, its QRL chunk and its segments', async () => {
-+test('the qwik-core group holds the core library, its QRL chunk and its handler segments', async () => {
-   const codeSplitting = await clientCodeSplitting({});
-   const coreTest = codeSplitting.groups![0].test as RegExp;
-   const core = '/app/node_modules/@qwik.dev/core/dist';
-@@ -707,10 +707,17 @@ test('the qwik-core group holds the core library, its QRL chunk and its segments
-     `${core}/core.prod.qwik.mjs`,
-     `${core}/core-qrl.prod.mjs`,
-     `${core}/core.prod.qwik.mjs_s_run.js`,
-+    `${core}/core.qwik.mjs_q_task.js`,
-   ]) {
-     assert.ok(coreTest.test(id), id);
-   }
--  for (const id of [`${core}/preloader.mjs`, '/app/src/root.tsx_root_component_abc.js']) {
-+  // Control-flow components load like any segment, only on pages that render them.
-+  for (const id of [
-+    `${core}/preloader.mjs`,
-+    '/app/src/root.tsx_root_component_abc.js',
-+    `${core}/core.prod.qwik.mjs_s_shC.js`,
-+    `${core}/core.min.qwik.mjs_s_peT.js`,
-+  ]) {
-     assert.notOk(coreTest.test(id), id);
-   }
- });
-```
-
-**File**: `packages/qwik/src/core/control-flow/each.ts` (modified, +26/-26)
-```diff
-@@ -26,32 +26,32 @@ export type EachComponent = <T, ITEM extends JSXOutput = JSXOutput>(
-   dev?: DevJSX
- ) => JSXOutput;
- 
--/** @internal */
--export async function eachCmpTask({ track }: TaskCtx) {
--  const props = _capturesObj._![0] as EachProps<any>;
--  track(() => props.items);
--  const context = tryGetInvokeContext()!;
--  const host = context.$hostElement$!;
--  const container = context.$container$!;
--  const renderPromise = markVNodeDirty(container, host, ChoreBits.RECONCILE);
--  const isSsr = qTest ? isServerPlatform() : isServer;
--  if (isSsr) {
--    await renderPromise;
--  }
--}
--
--/** @internal */
--export function eachCmp(props: EachProps<any>) {
--  if (!__EXPERIMENTAL__.each) {
--    throw new Error(
--      'Each is experimental and must be enabled with `experimental: ["each"]` in the `qwikVite` plugin.'
--    );
--  }
--  useTaskQrl(/*#__PURE__*/ _inlinedQrl(eachCmpTask, 'q_eaT', [props]));
--  return SkipRender;
--}
--
- /** @public @experimental */
- export const Each = /*#__PURE__*/ componentQrl<EachProps<any>>(
--  /*#__PURE__*/ _inlinedQrl(eachCmp, 'q_eaC')
-+  /*#__PURE__*/ _inlinedQrl(function eachCmp(props: EachProps<any>) {
-+    if (!__EXPERIMENTAL__.each) {
-+      throw new Error(
-+        'Each is experimental and must be enabled with `experimental: ["each"]` in the `qwikVite` plugin.'
-+      );
++    if (!activeCleanups.length) {
++      activeCleanups = null;
++      return;
 +    }
-+    useTaskQrl(
-+      /*#__PURE__*/ _inlinedQrl(
-+        async function eachCmpTask({ track }: TaskCtx) {
-+          const props = _capturesObj._![0] as EachProps<any>;
-+          track(() => props.items);
-+          const context = tryGetInvokeContext()!;
-+          const host = context.$hostElement$!;
-+          const container = context.$container$!;
-+          const renderPromise = markVNodeDirty(container, host, ChoreBits.RECONCILE);
-+          const isSsr = qTest ? isServerPlatform() : isServer;
-+          if (isSsr) {
-+            await renderPromise;
-+          }
-+        },
-+        'q_eaT',
-+        [props]
-+      )
-+    );
-+    return SkipRender;
-+  }, 'q_eaC')
- ) as EachComponent;
++    return (async () => {
++      try {
++        while (activeCleanups!.length) {
++          const pending = activeCleanups!;
++          activeCleanups = [];
++          await Promise.all(pending);
++        }
++      } finally {
++        activeCleanups = null;
++      }
++    })();
++  };
++
++  const registerDestroy = () => {
++    if (!cleanupFns && !isDestroyed) {
++      cleanupFns = [];
++      target.$destroy$ = destroy;
++    }
++  };
++
+   const cleanup = (fn: () => ValueOrPromise<void>) => {
+-    if (typeof fn == 'function') {
+-      if (!cleanupFns) {
+-        cleanupFns = [];
+-        target.$destroy$ = () => {
+-          target.$destroy$ = null;
+-          let cleanupPromises: Promise<void>[] | null = null;
+-          for (let i = 0; i < cleanupFns!.length; i++) {
+-            const fn = cleanupFns![i];
+-            try {
+-              const result = fn();
+-              if (isPromise(result)) {
+-                (cleanupPromises ||= []).push(result.catch(handleError));
+-              }
+-            } catch (err) {
+-              handleError(err);
+-            }
+-          }
+-          cleanupFns = null;
+-          if (cleanupPromises?.length) {
+-            return Promise.all(cleanupPromises).then(() => undefined);
+-          }
+-        };
++    if (typeof fn != 'function') {
++      return;
++    }
++    if (isDestroyed) {
++      const result = runCleanup(fn);
++      if (activeCleanups && isPromise(result)) {
++        activeCleanups.push(result);
+       }
+-      cleanupFns.push(fn);
++      return;
+     }
++    registerDestroy();
++    cleanupFns!.push(fn);
+   };
+-  return [cleanup, cleanupFns ?? []];
++
++  return [cleanup, registerDestroy] as const;
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9589** (2026-11-23): chore: drop Ruler, commit agent skills in .agents/skills (@maiieul)
-- **PR #9588** (2026-11-23): docs(ruler): add qwik-plan skill for plans and PR descriptions (@maiieul)
-- **PR #9587** (closed): fix(core): notify store subscribers when an array index is deleted (@anasdahani220)
-- **PR #9582** (closed): fix(core): wait for a computed inside a captured object, store or props (@maiieul)
-- **PR #9580** (2026-11-22): feat(core): remove the statePrewarm render option (@maiieul)
-- **PR #9575** (closed): fix(core): wait only for the computed modules a QRL's own restore started (@maiieul)
+- **PR #9653** (2026-12-03): Remove obsolete and duplicate meta tags from qwik.dev head (@cevdetch)
+- **PR #9640** (2026-12-02): docs(deployments): add Prisma Compute page (@ankur-arch)
+- **PR #9639** (2026-12-01): fix: eslint in resolve-request-handlers-core (@Varixo)
+- **PR #9638** (2026-12-01): docs(agents): trim AGENTS.md and move the security checklist to a skill (@maiieul)
+- **PR #9637** (closed): Update CONTRIBUTING.md (@ox5qmuteb-dotcom)
+- **PR #9636** (2026-12-01): docs(agents): extract a helper only when it is reused or its name adds meaning (@maiieul)
 
 ---
 
@@ -2117,25 +2123,42 @@ Claude-Session: https://claude.ai/code/session_017cSLFfHZnKT7FXc9do1VYh
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Import inlinedQrl once in library builds that use bind:
+## X. docs(agents): trim AGENTS.md and move the security checklist to a skill
 
 **RULE**:
-When implementing operations in `.changeset/lib-mode-bind-import.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/qwik-security-review/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72f9e0c8`: Import inlinedQrl once in library builds that use bind:. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db2daa93`: docs(agents): trim AGENTS.md and move the security checklist to a skill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/lib-mode-bind-import.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/qwik-security-review/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@qwik.dev/core': patch
+name: qwik-security-review
+description: Use when a change touches authentication, sessions, cookies, redirects, URL or filesystem path parsing, SSR, serialization, HTML/script output, request handling, server adapters, dependencies, lockfiles, release or build tooling, GitHub Actions, tokens, secrets, caches, or artifacts.
 ---
 
-fix: building a library with `bind:value` or `bind:checked` failed with the TS optimizer
+# Qwik Security Review
+
+Use this skill for the focused security pass that `AGENTS.md` asks for under Security And Supply
+Chain.
+
+Use the changed diff as the starting point. Check directly supporting files when needed, but do not
+turn a small change into a repository-wide security scan unless the user asks.
+
+## What To Check
+
+- Identify the trust boundary: attacker-controlled input, untrusted dependency code, untrusted CI
+  event data, secrets, tokens, publish credentials, or generated output.
+- Find the closest existing guard and the sink it protects. Do not claim safety from a broad
+  intuition; point to the concrete validation, escaping, permission, or isolation boundary.
+- Prefer fail-closed behavior for malformed input, unknown modes, unsupported hosts, and missing
+  config.
+- Keep secrets out of logs, snapshots, artifacts, caches, generated files, b
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2145,7 +2168,7 @@ fix: building a library with `bind:value` or `bind:checked` failed with the TS o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72f9e0c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db2daa93` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

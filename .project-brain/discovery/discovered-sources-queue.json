@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T09:57:36.668Z",
+  "updated_at": "2026-12-03T10:07:45.455Z",
   "stats": {
-    "total_discovered": 13543,
-    "approved_pending_harvest": 12859,
+    "total_discovered": 13547,
+    "approved_pending_harvest": 12863,
     "harvested_count": 0,
     "rejected_count": 684,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12887,
+      "COMMUNITY_AND_EXPERT": 12891,
       "OFFICIAL_DOCUMENTATION": 369,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -293188,6 +293188,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/budibase-budibase-learnings.md",
         "fileName": "budibase-budibase-learnings.md"
+      }
+    },
+    "SRC-6CB86623D7F7": {
+      "id": "SRC-6CB86623D7F7",
+      "url": "https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/use/use-hmr.ts",
+      "title": "https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/use/use-hmr.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:07:43.238Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-E173E730DCDE": {
+      "id": "SRC-E173E730DCDE",
+      "url": "https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/shared/component-execution.ts",
+      "title": "https://github.com/QwikDev/qwik/blob/d7693f511b33c18d3b7ef84b267bc11bd1db7f99/packages/qwik/src/core/shared/component-execution.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:07:43.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-CE3179E72C14": {
+      "id": "SRC-CE3179E72C14",
+      "url": "https://claude.ai/code/session_017cSLFdTNpgTY9ixdP8JvDX",
+      "title": "https://claude.ai/code/session_017cSLFdTNpgTY9ixdP8JvDX",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:07:43.467Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-0BD212327BB1": {
+      "id": "SRC-0BD212327BB1",
+      "url": "https://github.com/trufflesecurity/trufflehog/blob/main/CONTRIBUTING.md",
+      "title": "https://github.com/trufflesecurity/trufflehog/blob/main/CONTRIBUTING.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T10:07:45.455Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
+        "fileName": "trufflesecurity-trufflehog-learnings.md"
       }
     }
   }

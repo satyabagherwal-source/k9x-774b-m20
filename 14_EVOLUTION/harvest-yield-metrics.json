@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T09:57:31.254Z",
-  "total_cycles_completed": 14806,
-  "total_learnings_persisted": 14806,
-  "total_rules_promoted": 12971,
+  "last_updated": "2026-12-03T10:07:39.404Z",
+  "total_cycles_completed": 14808,
+  "total_learnings_persisted": 14808,
+  "total_rules_promoted": 12972,
   "history": [
-    {
-      "timestamp": "2026-12-02T17:04:43.724Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T17:14:27.788Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T17:14:34.233Z",
       "repository": "HelixDB/helix-db",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T09:57:31.254Z",
       "repository": "Tencent/loopforge-cr1725-1203",
       "learningId": "learn-github-tencent-loopforge-cr1725-1203",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T10:07:32.656Z",
+      "repository": "QwikDev/qwik",
+      "learningId": "learn-github-qwikdev-qwik",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T10:07:39.404Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

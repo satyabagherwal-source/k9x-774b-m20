@@ -15623,3 +15623,5 @@
 | `CYCLE-20261203-M4Y7` | `2026-12-03T09:52:38.287Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11964` | Yes (`88c95313...`) |
 | `CYCLE-20261203-M5WH` | `2026-12-03T09:52:39.521Z` | `Budibase/budibase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11965` | Yes (`30458dc9...`) |
 | `CYCLE-20261203-SEZU` | `2026-12-03T09:57:31.242Z` | `Tencent/loopforge-cr1725-1203` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11966` | Yes (`b2689679...`) |
+| `CYCLE-20261203-5AZY` | `2026-12-03T10:07:32.590Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md` | Yes (`979cb780...`) |
+| `CYCLE-20261203-5G8Y` | `2026-12-03T10:07:39.394Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11967` | Yes (`8a9a0853...`) |

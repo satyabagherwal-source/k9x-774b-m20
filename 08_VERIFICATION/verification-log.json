@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-4I19",
-    "timestamp": "2026-12-01T19:51:26.541Z",
-    "repository": "Comfy-Org/MiniMax-H3",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-4QE3",
-    "timestamp": "2026-12-01T19:51:37.371Z",
-    "repository": "argoproj/argo-events",
-    "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "4827ced41ffb8e2cb05c8fae60c00976e639988e4e10d094f84ce20676bd4b26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-4RSA",
     "timestamp": "2026-12-01T19:51:39.178Z",
     "repository": "wcandillon/react-native-skia",
@@ -7490,6 +7460,36 @@
     "repository": "Tencent/loopforge-cr1725-1203",
     "learningId": "learn-github-tencent-loopforge-cr1725-1203",
     "contentHash": "b2689679a1ca38d75cc97ee77cb621777061cedba6f3d2e077e7744def7ba81a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-5AZY",
+    "timestamp": "2026-12-03T10:07:32.590Z",
+    "repository": "QwikDev/qwik",
+    "learningId": "learn-github-qwikdev-qwik",
+    "contentHash": "979cb780125510560619ff85b47d3c52acd044830a3c42f05c24b549ea0473d5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-5G8Y",
+    "timestamp": "2026-12-03T10:07:39.394Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "8a9a0853dd69a02750f0d0dc59c039483e88cde2cc28f530a1da53ece17642d7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
