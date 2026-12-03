@@ -11465,8 +11465,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceVersion": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
     "license": "Open-Source",
-    "contentHash": "bbfd425a66da7179c708791af87c35410f9762d7a83f2b44e035d28af2cab6ae",
-    "lastHarvestedAt": "2026-11-29T01:54:14.019Z",
+    "contentHash": "aed5ca119e1e9ae0c28622935b049fe0e4810be9fd60601ffc76bd5c6f27ddb4",
+    "lastHarvestedAt": "2026-12-03T22:37:43.150Z",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf"
   },
   "liketrek-trek": {

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-OXC9",
-    "timestamp": "2026-12-02T09:39:08.361Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-    "contentHash": "17595651529f61ade3b6edae55b0708aa2200e372ae642e58934ed69fac376ed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-7CUU",
     "timestamp": "2026-12-02T09:53:28.278Z",
     "repository": "pola-rs/polars",
@@ -7490,6 +7475,21 @@
     "repository": "LiquidAI/LFM3-VL-2B",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
     "contentHash": "060127d8599ea62a50a1ab77013924425d8e3e527852ce50e31288ab19b594c3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-Y1D5",
+    "timestamp": "2026-12-03T22:37:43.145Z",
+    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
+    "contentHash": "aed5ca119e1e9ae0c28622935b049fe0e4810be9fd60601ffc76bd5c6f27ddb4",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

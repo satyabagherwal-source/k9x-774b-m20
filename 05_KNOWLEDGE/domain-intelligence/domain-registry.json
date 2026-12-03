@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T22:28:10.835Z",
+  "last_updated": "2026-12-03T22:37:57.613Z",
   "total_records": 3267,
   "domains": {
     "A": {
@@ -10000,8 +10000,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "732531a4db168bcd44a74179161d8be30804dbb7a37364e91870c5711365dd4b",
-      "created_at": "2026-12-03T22:28:09.443Z"
+      "content_hash": "2fd280545fedc1827ab90d8f16fd2d24aaa52e146ce34f69393802751129aa2d",
+      "created_at": "2026-12-03T22:37:56.233Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -22654,8 +22654,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-research-knowledge-intelligence-uns.md",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "content_hash": "7c7c345b865d0595f2d71e318101d9e99bdd5007c21659a5b8f38a7c85977c7e",
-      "created_at": "2026-11-29T01:54:14.352Z"
+      "content_hash": "0b3799fb20a43681e594a5fc03ce3ae7205bee6f27bdd67696a737ae74331aa3",
+      "created_at": "2026-12-03T22:37:43.429Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants",
@@ -22714,8 +22714,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
-      "content_hash": "9d782d78d2eeaabfb0582dd905e8eb0b74740a1639345c5906f6c23b94c8b049",
-      "created_at": "2026-11-29T01:54:26.164Z"
+      "content_hash": "d2e00b56b5b536d1b3dee5af2405f9d6ceeed3cc2e12ed10cf1d9ec007a538a3",
+      "created_at": "2026-12-03T22:37:55.289Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants",
@@ -47214,8 +47214,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "75acbd8602d66432681b54a925bb9e1e9823eebdb4b7930497a778fee89f001c",
-      "created_at": "2026-12-03T22:28:10.835Z"
+      "content_hash": "c1a4534882358eebec456a7f37d122c535d20d6fb8daa6f9e9642575fcab0ec7",
+      "created_at": "2026-12-03T22:37:57.613Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

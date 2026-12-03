@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T22:28:11.283Z",
+  "last_updated": "2026-12-03T22:37:58.057Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-03T22:28:09.963Z",
+      "processed_at": "2026-12-03T22:37:56.750Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-03T22:28:08.748Z",
+      "processed_at": "2026-12-03T22:37:55.565Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3008,7 +3008,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md": {
-      "processed_at": "2026-11-29T01:54:25.804Z",
+      "processed_at": "2026-12-03T22:37:54.948Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4333,7 +4333,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7437,
+  "total_dossiers_evaluated": 7440,
   "total_canonical_promoted": 702,
-  "total_staged_for_review": 5625
+  "total_staged_for_review": 5627
 }

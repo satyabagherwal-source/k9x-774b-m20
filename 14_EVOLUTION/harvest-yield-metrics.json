@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T22:27:56.201Z",
-  "total_cycles_completed": 15020,
-  "total_learnings_persisted": 15020,
+  "last_updated": "2026-12-03T22:37:43.156Z",
+  "total_cycles_completed": 15021,
+  "total_learnings_persisted": 15021,
   "total_rules_promoted": 13132,
   "history": [
-    {
-      "timestamp": "2026-12-03T11:24:16.369Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T11:34:09.304Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T22:27:56.201Z",
       "repository": "LiquidAI/LFM3-VL-2B",
       "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T22:37:43.156Z",
+      "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
