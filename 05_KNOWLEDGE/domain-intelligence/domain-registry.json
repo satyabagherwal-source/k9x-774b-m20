@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T23:58:16.256Z",
+  "last_updated": "2026-12-03T00:09:11.836Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -10702,8 +10702,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "0e4c150570a39728e075060392d80019c5639dd11e330977dd16fe0ff90f0fc7",
-      "created_at": "2026-12-01T21:42:52.676Z"
+      "content_hash": "0a40ef2a0e8a6b5b2e26f2ce8a2954af34fa6fc75dd2958c98cf1d0803ac0ef4",
+      "created_at": "2026-12-03T00:08:49.215Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -10771,8 +10771,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "91bd9d19004c664fe47c4802dd067a72c6f212149a1e54f8283ddb0803f1c21b",
-      "created_at": "2026-12-01T21:43:01.911Z"
+      "content_hash": "5d0a05096825c77465eb42f9fc6083ece68b4d7ef90ffa88ec63b560d81b696f",
+      "created_at": "2026-12-03T00:09:08.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -19056,8 +19056,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "1fb280ac37a37b1513805d35dd8cbdb12bc9b1f001c22a79a53b7c01598d9959",
-      "created_at": "2026-12-02T03:25:10.056Z"
+      "content_hash": "7cd03315cdf2da12af78f9944369c904e16dd8edcac08352bc98868db457cb19",
+      "created_at": "2026-12-03T00:09:00.655Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -33866,8 +33866,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "48c1c1e71636c8aeea7660730108e137e9384147aefc84a58971b690baba36a6",
-      "created_at": "2026-12-02T03:25:15.896Z"
+      "content_hash": "017c311b332a3f4f3aeca31d058c9b00c2f3ee5a9a0ca99b3bae45a5028d246c",
+      "created_at": "2026-12-03T00:09:11.836Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",
@@ -38026,10 +38026,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "a2ba227380cc37acd7c4ac13adcebf028a0b1bb6828ee07639bda64b18e71b2f",
-      "created_at": "2026-12-02T13:53:35.044Z"
+      "content_hash": "15afbfb1e4ea5e11ffb189efd8ca2be2a806ef9bacd98b44ec9f9dfaa91adbac",
+      "created_at": "2026-12-03T00:08:56.692Z"
     },
     "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants",
@@ -38037,8 +38037,8 @@
       "title": "Technical Construction Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-learnings-technical-construction-intelligence-dosco-deeporg-learni.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "993ae04dfa76f13f863c84deac33b93ca6f06a3a5348189483605fb6532645f8",
-      "created_at": "2026-11-26T17:15:11.312Z"
+      "content_hash": "994ffa8dd9831003715bb51850e2bbf538b01b1a89e5089dcb2a7742d9cb8656",
+      "created_at": "2026-12-03T00:09:09.624Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-core-invariants",

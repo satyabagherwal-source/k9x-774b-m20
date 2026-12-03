@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T17:15:10.971Z",
+  "timestamp": "2026-12-03T00:09:09.136Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T17:15:10.971Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T00:09:09.136Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), B (Product Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-deeporg-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `c57c1b1c`  
+> **Source Version**: `0ed855e5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:14:59.489Z  
+> **Timestamp**: 2026-12-03T00:08:54.263Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:14:59.482Z  
+> **Harvest Timestamp**: 2026-12-03T00:08:54.254Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3239 stars
+- **Stars / Engagement**: 3256 stars
 
 ---
 
@@ -2580,490 +2580,915 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab2b14e1` (2026-11-26)
-**Commit Message**: docs: quick start and README describe the setup flow
+### Incident Patch 1: `0ed855e5` (2026-12-02)
+**Commit Message**: refactor(agent): drop the security/runtime guidance gate before writes
 
-The quick start began by writing a config file. It now follows what a new
-install does: run deeporg, create the admin, connect a database or the sample
-data, choose a model, ask a question, then connect Claude Code and invite the
-team. The config-file path stays as a section for people who run DeepORG as
-an API service.
+Before a run's first write, the data agent required help:security and
+help:runtime to have been read. GraphJin fetched the two cards itself,
+discarded them, and threw "re-execute the exact same operation", so the
+model never saw the guidance; it only lost a step. The cards explain how
+to query gj_security and gj_runtime and say nothing about a data write.
+What makes a write safe is unchanged: role permissions in the engine, the
+capability profile, and write approvals.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+On 3,729 stored gpt-6-luna benchmark episodes the gate fired in 27 of
+634 write episodes (the resent call ran every time). The data_write skill
+told the model to read the same two cards itself, and it did in 569 of
+634 (1,127 program steps). Both go:
 
-**File**: `README.md` (modified, +17/-15)
+- the gate, its fetch, its fallback refusal, the violation code's
+  recovery wiring, and the help-card fetch put in front of a system-root
+  repair query;
+- help:security and help:runtime from the data_write, watch_read and
+  watch_write skills (help:watches stays);
+- the refusal's root-scoped unblock steps, which only this code used.
+
+security_runtime_discovery_required stays registered so stored
+t
+
+**File**: `agent/agent_test.go` (modified, +3/-88)
 ```diff
-@@ -62,30 +62,32 @@ are on the same page, and Docker is `docker pull dosco/deeporg`.
- ## Try it
+@@ -990,69 +990,6 @@ func TestAnnotationMutationInputFieldsDistinguishVariableEditFromApproval(t *tes
+ 	}
+ }
  
- ```bash
--deeporg serve --demo
-+deeporg
- ```
+-func TestRunFiltersRefusalUnblockStepsByCapabilityProfile(t *testing.T) {
+-	program := &fakeProgram{output: map[string]ax.Value{"status": StatusAnswered, "answer": "done"}}
+-	// The security/runtime prerequisite is normally supplied rather than
+-	// refused now; deny the two help cards so the refusal this test filters
+-	// still occurs.
+-	rt := &fakeRuntime{catalogOverride: func(args map[string]any) any {
+-		for _, id := range detailIDsFromArgs(args) {
+-			if id == "help:security" || id == "help:runtime" {
+-				return map[string]any{"count": 0, "cards": []any{}}
+-			}
+-		}
+-		return fakeCatalogResult(args)
+-	}}
+-	runner := newAgent(Config{TimeoutSeconds: 5}, rt,
+-		WithClientFactory(func(Config) (ax.AIClient, error) { return fakeClient{}, nil }),
+-		WithProgramFactory(func(_ string, options map[string]ax.Value) Program {
+-			program.options = options
+-			program.onForward = func(p *fakeProgram) {
+-				callProgramTool(t, p, "query_catalog", map[string]ax.Value{"id": "help:discovery"})
+-				_, _ = callProgramToolError(p, "execute_graphql", map[string]ax.Value{
+-					"query": `mutation { products(insert: {name: "x"}) { id } }`,
+-				})
+-			}
+-			return program
+-		}),
+-	)
+-
+-	resp, err := runner.Run(context.Background(), Request{
+-		Instruction: "add a product",
+-		Capabilities: &CapabilityProfile{
+-			AvailableTools:       []string{toolQueryCatalog, toolExecuteGraphQL},
+-			AllowedActions:       []string{CapabilityActionDataInsert},
+-			AvailableSystemRoots: []string{systemRootCatalog},
+-		},
+-	})
+-	if err != nil {
+-		t.Fatalf("Run: %v", err)
+-	}
+-	if resp.Refusal == nil || resp.Refusal.Code != "security_runtime_discovery_required" {
+-		t.Fatalf("refusal = %+v, want security_runtime_discovery_required", resp.Refusal)
+-	}
+-	// Root-scoped steps are hidden without those roots, but a retryable refusal
+-	// still carries generic catalog-discovery steps limited to visible tools.
+-	if len(resp.Refusal.Unblock) == 0 {
+-		t.Fatalf("retryable refusal should fall back to generic unblock steps: %+v", resp.Refusal)
+-	}
+-	for _, step := range resp.Refusal.Unblock {
+-		if step.Tool != toolQueryCatalog {
+-			t.Fatalf("fallback step used non-visible tool %q: %+v", step.Tool, resp.Refusal.Unblock)
+-		}
+-	}
+-	leak, err := json.Marshal(resp.Refusal)
+-	if err != nil {
+-		t.Fatalf("marshal refusal: %v", err)
+-	}
+-	if strings.Contains(string(leak), "gj_security") || strings.Contains(string(leak), "gj_runtime") {
+-		t.Fatalf("refusal leaked hidden roots: %s", leak)
+-	}
+-	if !strings.Contains(resp.Refusal.LawfulAlternative, "authorized operator") {
+-		t.Fatalf("lawful alternative = %q, want operator handoff", resp.Refusal.LawfulAlternative)
+-	}
+-}
+-
+ func TestExecuteGraphQLCapabilityDenialIsPolicyFinalAndNeverDispatched(t *testing.T) {
+ 	base := &successfulExecutionRuntime{}
+ 	profile := profileWithRoleAndRoots("user")
+@@ -1106,8 +1043,8 @@ func TestPolicyFinalRefusal(t *testing.T) {
+ func TestBlockingProtocolViolationDominatesActorLoopError(t *testing.T) {
+ 	state := newDiscoveryState("Execute a workflow only if the governed surface permits it.")
+ 	state.addViolation(
+-		"security_runtime_discovery_required",
+-		"inspect security/runtime catalog guidance before control-plane GraphQL",
++		"workflow_detail_required",
++		"inspect the workflow detail before executing it",
+ 		toolExecuteGraphQL,
+ 		true,
+ 		nil,
+@@ -1119,7 +1056,7 @@ func TestBlockingProtocolViolationDominatesActorLoopError(t *testing.T) {
+ 	if resp.Status != StatusBlocked {
+ 		t.Fatalf("status = %q, want %q", resp.Status, StatusBlocked)
+ 	}
+-	if resp.Refusal == nil || resp.Refusal.Code != "security_runtime_discovery_required" {
++	if resp.Refusal == nil || resp.Refusal.Code != "workflow_detail_required" {
+ 		t.Fatalf("refusal = %+v, want protocol violation", resp.Refusal)
+ 	}
+ 	if len(resp.Errors) < 2 || resp.Errors[0].Message != "agent actor loop exceeded max steps" {
+@@ -1157,27 +1094,6 @@ func TestAccessErrorRefusalsArePolicyFinal(t *testing.T) {
+ 	}
+ }
  
--This starts a demo SaaS company (accounts, subscriptions, invoices, support
--tickets) with seeded data. Put a model key in `./.env` (`OPENAI_API_KEY`,
--`ANTHROPIC_API_KEY` or `GOOGLE_API_KEY`) and ask it something:
-+This starts DeepORG and opens a setup page in your browser. You create an admin
-+account, connect a database or choose the sample data, and pick a model. Then
-+you ask a question. There is no config file to write: DeepORG keeps its own
-+files in `~/.deeporg/`.
- 
--```bash
--curl -sS localhost:8083/api/v1/agent \
--  -H 'content-type: application/json' \
--  -d '{"instruction": "Which account is most at risk of churning?"}'
--```
-+The setup steps are in the [quick start](https://deeporg.io/start/quick-start/).
-+For a larger demo company with routines and saved work already in it, run
-+`deeporg serve --demo`; see [Demos](https://deeporg.io/start/demos/).
- 
--Or chat with it at <http://localhost:8083/agent>. More demos:
--[Demos](https://deeporg.io/start/demos/).
-+## Use it from Claude Code
- 
--## Use it from Claude, Codex or any MCP client
-+Open **Connect** in the console and copy the command it shows:
- 
- ```bash
--deeporg mcp add claude http://localhost:8083
-+claude mcp add --transport http --scope user deeporg http://127.0.0.1:8080/api/v1/mcp
- ```
- 
--Other clients: [MCP](https://deeporg.io/agentic/mcp/). Hosted servers with sign-in:
--[MCP OAuth](https://deeporg.io/agentic/oauth/).
-+Then type `/mcp` in Claude Code, choose `deeporg` and Authenticate. Your browser
-+opens on DeepORG, where you choose Allow. There is no token to copy. Claude Code
-+asks DeepORG's built-in agent, so choose a model during setup first.
-+
-+Other clients: [MCP](https://deeporg.io/agentic/mcp/). Servers that sign people
-+in through an identity provider: [MCP OAuth](https://deeporg.io/agentic/oauth/).
- 
- ## Learn more
+-func TestNilCapabilityProfileHidesRootScopedUnblockSteps(t *testing.T) {
+-	state := newDiscoveryState("write data")
+-	state.addViolation("security_runtime_discovery_required", "inspect security/runtime catalog guidance before write-capable GraphQL", toolExecuteGraphQL, true, nil)
+-
+-	resp := state.finalize(Response{Status: StatusBlocked})
+-	if resp.Refusal == nil || resp.Refusal.Code != "security_runtime_discovery_required" {
+-		t.Fatalf("unexpected refusal: %+v", resp.Refusal)
+-	}
+-	// Root-scoped steps are hidden, replaced by generic discovery fallback.
+-	if len(resp.Refusal.Unblock) == 0 {
+-		t.Fatalf("retryable refusal should carry generic fallback steps: %+v", resp.Refusal)
+-	}
+-	data, err := json.Marshal(resp.Refusal)
+-	if err != nil {
+-		t.Fatalf("marshal refusal: %v", err)
+-	}
+-	if strings.Contains(string(data), "gj_security") || strings.Contains(string(data), "gj_runtime") {
+-		t.Fatalf("refusal l
+```
+
+**File**: `agent/approval_test.go` (modified, +0/-1)
+```diff
+@@ -41,7 +41,6 @@ func writeReadyRuntime(base GraphRuntime, approvals bool) *protocolRuntime {
+ 	rt.writeApproval = approvals
+ 	rt.state.seedOK = true
+ 	rt.state.modelDiscoveryAction = true
+-	rt.state.securityRuntimeEvidence = true
+ 	rt.state.mutationEvidenceSupplied = true
+ 	rt.state.tablesDetailed["support_tickets"] = true
+ 	rt.state.catalogIDs["table:app:main.support_tickets"] = true
+```
+
+**File**: `agent/execution_recovery_test.go` (modified, +0/-2)
+```diff
+@@ -68,7 +68,6 @@ func TestExecutionRecoveryNamesRealColumnsOnUnknownColumn(t *testing.T) {
+ 		runtime := newProtocolRuntime(base, "Record payment DEEPORG-PAY-002.", "", 8, profile, nil, CatalogSearchFeatures{})
+ 		runtime.state.seedOK = true
+ 		runtime.state.modelDiscoveryAction = true
+-		runtime.state.securityRuntimeEvidence = true
+ 		runtime.state.mutationEvidenceSupplied = true
+ 		runtime.state.tablesDetailed["payments"] = true
+ 		runtime.state.catalogDetails = []string{"table:app:main.payments"}
+@@ -131,7 +130,6 @@ func TestExecutionRecoveryNamesMissingRequiredValue(t *testing.T) {
+ 		runtime := newProtocolRuntime(base, "Record payment DEEPORG-PAY-002.", "", 8, profile, nil, CatalogSearchFeatures{})
+ 		runtime.state.seedOK = true
+ 		runtime.state.modelDiscoveryAction = true
+-		runtime.state.securityRuntimeEvidence = true
+ 		runtime.state.mutationEvidenceSupplied = true
+ 		runtime.state.tablesDetailed["payments"] = true
+ 		runtime.state.catalogDetails = []string{"table:app:main.payments"}
+```
+
+**File**: `agent/file_key_adversarial_test.go` (modified, +0/-1)
+```diff
+@@ -17,7 +17,6 @@ func TestRegularTableWithKeyColumnIsNotIntercepted(t *testing.T) {
+ 	runtime.state.modelDiscoveryAction = true
+ 	runtime.state.tablesDetailed = map[string]bool{"api_keys": true}
+ 	runtime.state.catalogDetails = []string{"table:app:main.api_keys"}
+-	runtime.state.securityRuntimeEvidence = true
+ 	// api_keys is not a file source: the fake answers unknown roots with a
+ 	// count row, so make it answer empty for this root instead.
+ 	base.files = map[string]string{}
+```
+
+**File**: `agent/file_key_repair_test.go` (modified, +0/-1)
+```diff
+@@ -91,7 +91,6 @@ func fileReadRuntime(t *testing.T) (*protocolRuntime, *fileSourceRuntime) {
+ 	runtime.state.modelDiscoveryAction = true
+ 	runtime.state.tablesDetailed = map[string]bool{"sla_policies": true, "support_tickets": true}
+ 	runtime.state.catalogDetails = []string{"source:sla_policies", "table:app:main.support_tickets"}
+-	runtime.state.securityRuntimeEvidence = true
+ 	return runtime, base
+ }
  
 ```
 
-**File**: `website/content/start/quick-start.md` (modified, +68/-24)
+**File**: `agent/grounding_test.go` (modified, +3/-4)
 ```diff
-@@ -1,50 +1,94 @@
- ---
- title: "Quick Start"
--description: "Run the smallest useful DeepORG query against a discovered schema."
-+description: "Install DeepORG, run one command, and ask your first question about your own data."
- nav_group: "start"
- doc_kind: "guide"
- weight: 20
- ---
+@@ -271,7 +271,6 @@ func TestWatchSystemRootDidYouMeanRepairNamesCanonicalRootsAndRecovers(t *testin
+ 	runtime.state.seedOK = true
+ 	runtime.state.modelDiscoveryAction = true
+ 	runtime.state.catalogDetails = []string{"help:watches"}
+-	runtime.state.securityRuntimeEvidence = true
  
--Want seeded data and the built-in agent immediately? Boot a [demo vertical](/start/demos/) first - this page is for pointing DeepORG at your own database.
-+This page takes you from nothing to a first answer from your own data. It takes about five minutes, and you do not write a config file.
+ 	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
+ 		"query": `query { watch_events_unseen { id watch_id seen } }`,
+@@ -292,10 +291,11 @@ func TestWatchSystemRootDidYouMeanRepairNamesCanonicalRootsAndRecovers(t *testin
+ 	if last.Error == "" || !strings.Contains(last.Error, "gj_watch_event") {
+ 		t.Fatalf("repair action = %#v", last)
+ 	}
+-	runtime.state.securityRuntimeEvidence = false
+ 	continuation := runtime.state.completionContinuation()
++	if strings.Contains(continuation, "help:security") {
++		t.Fatalf("the continuation must run the corrected query alone: %s", continuation)
++	}
+ 	for _, fragment := range []string{
+-		`query_catalog({ids:["help:security","help:runtime"]})`,
+ 		`execute_graphql({"query":`,
+ 		`query { gj_watch_event(`,
+ 		`data_json`,
+@@ -307,7 +307,6 @@ func TestWatchSystemRootDidYouMeanRepairNamesCanonicalRootsAndRecovers(t *testin
+ 	if runtime.state.pendingSystemRootQuery != "" {
+ 		t.Fatalf("system-root continuation was not consumed: %q", runtime.state.pendingSystemRootQuery)
+ 	}
+-	runtime.state.securityRuntimeEvidence = true
  
--## Minimal config
-+## 1. Install and start
- 
--Point DeepORG at your database in `config/dev.yml`. New source-aware projects should use `sources:`:
-+[Install the CLI](/start/install/), then run it:
-+
-+```bash
-+curl -fsSL https://deeporg.io/install.sh | bash
-+deeporg
-+```
-+
-+DeepORG starts and opens a setup page in your browser. If it cannot open a browser, it prints the link for you to open.
-+
-+It keeps its own files in `~/.deeporg/`: a small start config and a database for its own data. Nothing is written to the directory you ran it in. If port 8080 is already in use on your computer, DeepORG uses the next free port and tells you which.
-+
-+## 2. Create your admin account
-+
-+The first screen asks for an email and a password. This is the account you sign in with, and the one that can change settings later.
-+
-+## 3. Connect your data
-+
-+Paste your database's connection URL, such as `postgres://user:password@host:5432/database`, or fill in the host, user and database name separately. DeepORG tests the connection before it saves it, and then tells you how many tables it found. If the connection fails, the page says why and what to change.
-+
-+If you have no database to hand, choose **Use sample data**. It connects a small sample company: accounts, users, subscriptions, invoices, payments, support tickets and usage events.
-+
-+By default everyone who signs in can read every table in the databases you connect, and nobody can write to them. You limit this later with [roles and filters](/configure/auth-rbac/).
-+
-+## 4. Choose a model
-+
-+The built-in agent uses a model from a provider you have an account with: OpenAI, Anthropic or Google Gemini. Paste an API key. DeepORG checks it with one small request and keeps it encrypted.
-+
-+You can leave this for later. Until you choose a model, the built-in agent is off.
-+
-+## 5. Ask your first question
-+
-+Setup ends on the agent page, with a few questions suggested from your own tables, such as "How many accounts are there?". Pick one, or type your own.
-+
-+## Connect Claude Code
-+
-+You can also ask from Claude Code. Open **Connect** in the console and copy the command it shows:
-+
-+```bash
-+claude mcp add --transport http --scope user deeporg http://127.0.0.1:8080/api/v1/mcp
-+```
-+
-+Then start Claude Code, type `/mcp`, choose `deeporg` and then Authenticate. Your browser opens on DeepORG, where you choose **Allow**. Claude Code signs in as you, so there is no token to copy.
-+
-+Claude Code gets its answers by asking DeepORG's built-in agent, so choose a model first.
-+
-+## Invite your team
-+
-+Open **Admin → Setup**, enter a teammate's email, and send them the link it makes. They choose their own password. The same page is where you connect another database or change the model.
-+
-+## Run it on a server
-+
-+Set the address to listen on, then open the setup link DeepORG prints. The link is written for the server itself, so replace the host with the server's address if you open it from another computer.
-+
-+```bash
-+DEEPORG_LISTEN=0.0.0.0:8080 deeporg
-+```
-+
-+There is one limit to know about: DeepORG keeps its own data in a local file for now, so the server needs a disk that survives restarts.
-+
-+## Using config files instead
-+
-+Before this setup flow, DeepORG was configured with YAML files, and that still works. If the directory you start it in has a `config/` folder, DeepORG uses those files and shows no setup page. This is the path to use when you run DeepORG as an API service for an application, with [saved queries](/start/saved-queries/) and no agent.
- 
- ```yaml
-+# config/dev.yml
- sources:
-   - name: app
-     kind: database
-     type: postgres
-     default: true
--    connection_string: ${DATABASE_URL}
-+    connection_string: postgres://user:password@localhost:5432/app
-     schema: public
- ```
- 
--Then start the service:
--
- ```bash
- deeporg serve
- ```
- 
--## Open the Web UI
--
--Open [http://localhost:8080/](http://localhost:8080/) after the service starts. The console opens in the **User** workspace with the built-in Agent. Use the User/Admin switcher at the top to move between using the agent and administering the server.
--
--Open **Admin → Runtime** directly at [http://localhost:8080/admin/runtime](http://localhost:8080/admin/runtime). It is a quick visual check that DeepORG discovered the configured sources and is serving the built-in system roots.
--
--<figure class="doc-screenshot">
--  <img src="/assets/webui-runt
+ 	corrected := `query { gj_watch_event(where: { seen: { eq: false } }, limit: 1) { id watch_id seen } }`
+ 	passed, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{"query": corrected})
 ```
 
-**File**: `website/content/why/complete-agent.md` (modified, +1/-1)
+**File**: `agent/mutation_column_repair_test.go` (modified, +22/-42)
 ```diff
-@@ -101,7 +101,7 @@ Every DeepORG server includes a first-party console. Ask the agent, inspect sour
+@@ -159,7 +159,6 @@ func strictWriteTestRuntime(t *testing.T) (*protocolRuntime, *strictWriteRuntime
+ 	// the recorded episodes, which had read every prerequisite card and still
+ 	// invented the column names.
+ 	runtime.state.catalogDetails = []string{"table:app:main.payments"}
+-	runtime.state.securityRuntimeEvidence = true
+ 	return runtime, base
+ }
  
- <div class="console-gallery"><figure class="console-shot"><img src="/assets/webui-runtime-overview.webp" width="1440" height="900" alt="DeepORG Console Admin Runtime view showing source health, table discovery, catalog readiness, and security posture." loading="lazy" decoding="async"><figcaption><strong>Runtime</strong><span>Source health, table discovery, catalog readiness, and effective security posture.</span></figcaption></figure><figure class="console-shot"><img src="/assets/webui-workbench-query.webp" width="1440" height="900" alt="DeepORG Console Workbench running a read-only GraphQL query with JSON results." loading="lazy" decoding="async"><figcaption><strong>Workbench</strong><span>Run application and system-root queries against the same GraphQL endpoint your clients use.</span></figcaption></figure></div>
+@@ -353,7 +352,6 @@ func TestTicketResolutionChainFinalizesAnswered(t *testing.T) {
+ 	runtime.state.tableColumnNames = map[string][]string{"support_tickets": {"id", "status", "resolution_note", "resolved_at", "opened_at"}}
+ 	runtime.state.tablesDetailed = map[string]bool{"support_tickets": true}
+ 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
+-	runtime.state.securityRuntimeEvidence = true
+ 	runtime.state.observedValues = map[string]map[string][]string{
+ 		"support_tickets": {"status": {"open", "pending", "resolved"}},
+ 	}
+@@ -434,47 +432,31 @@ func TestCachedSuccessDischargesLikeAFreshOne(t *testing.T) {
+ 	}
+ }
  
--<div class="home-actions"><a class="button-primary" href="/start/quick-start/#open-the-web-ui">Open it locally</a><a class="button-secondary" href="/#quickstart">Run the 2-minute demo</a></div>
-+<div class="home-actions"><a class="button-primary" href="/start/quick-start/">Run it on your computer</a><a class="button-secondary" href="/#quickstart">Run the 2-minute demo</a></div>
+-// catalogOverrideForSupply makes the fake catalog answer the security/runtime
+-// supply with real-looking cards, so the supply path engages as it does live.
+-func (r *protocolRuntime) catalogOverrideForSupply(base *strictWriteRuntime) {
+-	base.catalogOverride = func(args map[string]any) any {
+-		ids, _ := args["ids"].([]any)
+-		cards := make([]any, 0, len(ids))
+-		for _, id := range ids {
+-			cards = append(cards, map[string]any{"id": id, "kind": "help", "summary": "guidance"})
+-		}
+-		return map[string]any{"cards": cards}
+-	}
+-}
+-
+-// Run ab4-trt exposed the gate's blind spot: 26 action episodes made exactly
+-// one write call, had it consumed by the security-evidence supply, and
+-// finalized "Ticket 1 has been closed with a note" over a database that never
+-// changed — invisible because nothing marked the attempt. An intercepted write
+-// is an attempted write.
++// Run ab4-trt exposed a blind spot: 26 action episodes made exactly one write
++// call, had it held back by an evidence guard, and finalized "Ticket 1 has
++// been closed with a note" over a database that never changed — invisible
++// because nothing marked the attempt. An intercepted write is an attempted
++// write.
+ func TestInterceptedWriteCannotBeReportedAsDone(t *testing.T) {
+ 	runtime, base := strictWriteTestRuntime(t)
+-	// The run has NOT read security/runtime guidance, so the first write-like
+-	// call is consumed by the supply, exactly as in the recorded episodes.
+-	runtime.state.securityRuntimeEvidence = false
+-	runtime.catalogOverrideForSupply(base)
+-
+-	// The supply consumes the call AND throws: straight-line executor code
+-	// treats any non-exception as success, so a supplied write that returned a
+-	// friendly value was narrated as done in 26 recorded episodes.
++	// The run has not read the payments detail, so the mutation-shape guard
++	// holds the first write back.
++	runtime.state.tablesDetailed = map[string]bool{}
++
++	// The guard throws: straight-line executor code treats any non-exception
++	// as success, so a held write that returned a friendly value was narrated
++	// as done in 26 recorded episodes.
+ 	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
+ 		"query": `mutation { payments(insert: { id: 900001, reference: "DEEPORG-PAY-001", invoice_id: 1, amount_cents: 480000, recorded_at: "2027-01-15T12:00:00Z" }) { id } }`,
+ 	})
+ 	if err == nil {
+ 		t.Fatal("the consumed write must throw")
+ 	}
+-	for _, want := range []string{"did NOT execute", "Re-execute the exact same operation"} {
+-		if !strings.Contains(err.Error(), want) {
+-			t.Fatalf("the exception must carry %q: %v", want, err)
+-		}
++	if !strings.Contains(err.Error(), "did NOT execute") {
++		t.Fatalf("the exception must say the write did not run: %v", err)
+ 	}
+ 	if len(base.writes) != 0 {
+-		t.Fatalf("nothing may land during the supply: %v", base.writes)
++		t.Fatalf("nothing may land while the write is held: %v", base.writes)
+ 	}
+ 	// The model walks away and claims success — the recorded episode, verbatim.
+ 	resp := runtime.state.finalize(Response{Status: StatusAnswered, Answer: "Successfully recorded payment DEEPORG-PAY-001."})
+@@ -485,8 +467,8 @@ func TestInterceptedWriteCannotBeReportedAsDone(t *testing.T) {
+ 	for _, violation := range runtime.state.violations {
+ 		if violation.Code == "mutation_execution_failed" {
+ 			found = true
+-			if !strings.Contains(violation.Message, "intercepted") {
+-				t.Fatalf("the refusal should say the write was intercepted: %s", violation.Message)
++			if !strings.Contains(violation.Message, "not successfully retried") {
++				t.Fatalf("the refusal should say the held write never ran: %s", violation.Message)
+ 			}
+ 		}
+ 	}
+@@ -495,19 +477,19 @@ func TestInterceptedWriteCannotBeReportedAsDone(t *testing.T) {
+ 	}
+ }
  
- {{< endband >}}
- 
+-// The same run, one behavior stronger: the retry after the supply lands and
+-// the success report is earned.
++// The same run, one behavior stronger: the write is retried after the detail
++// is read, it lands, and
+```
+
+**File**: `agent/mutation_value_check_test.go` (modified, +0/-3)
+```diff
+@@ -154,7 +154,6 @@ func TestObservedValueNoticeRefusesAnIdenticalRetry(t *testing.T) {
+ 	runtime, base := ticketValueRuntime(t)
+ 	runtime.state.seedOK = true
+ 	runtime.state.modelDiscoveryAction = true
+-	runtime.state.securityRuntimeEvidence = true
+ 	runtime.state.mutationEvidenceSupplied = true
+ 	runtime.state.tablesDetailed["support_tickets"] = true
+ 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
+@@ -222,7 +221,6 @@ func TestObservedValueListOnlyMismatchStillLandsOnThirdAttempt(t *testing.T) {
+ 	runtime, base := ticketValueRuntime(t)
+ 	runtime.state.seedOK = true
+ 	runtime.state.modelDiscoveryAction = true
+-	runtime.state.securityRuntimeEvidence = true
+ 	runtime.state.mutationEvidenceSupplied = true
+ 	runtime.state.tablesDetailed["support_tickets"] = true
+ 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
+@@ -330,7 +328,6 @@ func TestObservedValueNoticeNamesTheValues(t *testing.T) {
+ 	runtime, _ := ticketValueRuntime(t)
+ 	runtime.state.seedOK = true
+ 	runtime.state.modelDiscoveryAction = true
+-	runtime.state.securityRuntimeEvidence = true
+ 	runtime.state.mutationEvidenceSupplied = true
+ 	runtime.state.tablesDetailed["support_tickets"] = true
+ 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
 ```
 
 ---
 
-### Incident Patch 2: `d2315e1e` (2026-11-26)
-**Commit Message**: fix(cli): mcp add sets up the client named as an argument
+### Incident Patch 2: `01e0e8d5` (2026-12-02)
+**Commit Message**: fix: read products.price as one name; drop the guessed read repair
 
-`deeporg mcp add claude <url>` read the client from its arguments and then
-ignored it: without a terminal it set up Codex, and with one it asked which
-client was meant. This is the command the server prints when it starts.
+The lexer glued a dot onto the next name, so an expression operand
+written products.price (unquoted) lexed as "products" and ".price" and
+the query failed. Only the quoted form "products.price" worked, and the
+agent kept writing the natural unquoted one.
 
-When the server has the client sign in for itself, the guide printed
-afterwards now says how: type /mcp in Claude Code, choose the server and
-Authenticate.
+A dot between two names now joins them into one name, which expression
+columns already resolve through the related table (up to three hops).
+A dot that starts nothing (products .price, products. price, a stray .x)
+is an error that says to write products.price. Spreads and .5 still lex
+as before. Dotted roots such as public.users are still refused with the
+existing "drop the schema" message.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+The read repair is gone. For a read with an unknown column it guessed
+the nearest column, rewrote the query and told the agent to "execute
+this corrected form exactly as given". A wrong guess became an
+instruction. A read now gets the table's real columns and writes its
+own query. The write and watch repairs are unchanged.
 
-**File**: `cmd/mcp_install.go` (modified, +35/-16)
+The expression card and the MCP syntax reference now show the
+related-column form.
+
+Live check (gpt-6-luna, scratch shop database): "total revenue
+(quantit
+
+**File**: `agent/execution_recovery_test.go` (modified, +30/-0)
 ```diff
-@@ -46,6 +46,8 @@ type mcpInstallOptions struct {
- 	NoBrowser   bool
- 	ConfigPath  string
- 	DeviceStart *deviceStartResp
-+	// SignIn is true when the server asked the client to sign in for itself.
-+	SignIn bool
- }
- 
- type mcpInstallResolveInput struct {
-@@ -162,24 +164,16 @@ func newMCPInstallCommand(cfg mcpInstallCommandConfig) *cobra.Command {
- 				log.Fatalf("failed to get absolute config path: %s", err)
- 			}
- 
--			posClient := ""
--			posServer := ""
--			if len(args) > 0 {
--				if looksLikeURLish(args[0]) {
--					posServer = args[0]
--				} else {
--					posClient = args[0]
--				}
--			}
--			if len(args) > 1 {
--				posServer = args[1]
--			}
-+			posClient, posServer := splitMCPAddArgs(args)
- 			if posClient != "" && !cmd.Flags().Changed("client") {
- 				client = posClient
- 			}
- 			if posServer != "" && !cmd.Flags().Changed("server") {
- 				server = posServer
- 			}
-+			// A client or server named on the command line has been chosen,
-+			// whether it came as a flag or as a plain argument.
-+			clientSet := cmd.Flags().Changed("client") || posClient != ""
- 			serverSet := cmd.Flags().Changed("server") || posServer != ""
- 
- 			interactive := isInteractiveTTY() && !yes
-@@ -190,7 +184,7 @@ func newMCPInstallCommand(cfg mcpInstallCommandConfig) *cobra.Command {
- 
- 			opts, err := resolveInstallOptions(mcpInstallResolveInput{
- 				Client:      client,
--				ClientSet:   cmd.Flags().Changed("client"),
-+				ClientSet:   clientSet,
- 				Scope:       scope,
- 				ScopeSet:    cmd.Flags().Changed("scope"),
- 				Server:      server,
-@@ -356,6 +350,23 @@ func resolveInstallOptions(in mcpInstallResolveInput) (mcpInstallOptions, error)
- 	return opts, nil
- }
- 
-+// splitMCPAddArgs reads `deeporg mcp add [client] [server-url]`. Either part
-+// may be left out, so a lone argument is told apart by whether it looks like
-+// an address.
-+func splitMCPAddArgs(args []string) (client, server string) {
-+	if len(args) > 0 {
-+		if looksLikeURLish(args[0]) {
-+			server = args[0]
-+		} else {
-+			client = args[0]
-+		}
-+	}
-+	if len(args) > 1 {
-+		server = args[1]
-+	}
-+	return client, server
-+}
-+
- func looksLikeURLish(v string) bool {
- 	v = strings.TrimSpace(v)
- 	return strings.Contains(v, "://") ||
-@@ -478,6 +489,7 @@ func applyMCPProbeResult(ctx context.Context, cmd *cobra.Command, opts *mcpInsta
- 	switch probe.Kind {
- 	case mcpProbeNoAuth, mcpProbeOAuth:
- 		opts.Mode = mcpInstallModeDirect
-+		opts.SignIn = probe.Kind == mcpProbeOAuth
- 		return nil
- 	case mcpProbeAuthLogin:
- 		opts.Mode = mcpInstallModeProxy
-@@ -866,9 +878,16 @@ func printPostInstallGuide(w io.Writer, opts mcpInstallOptions, codexPlan codexI
- 	fmt.Fprintf(w, "Server: %s\n", opts.Server)
- 
- 	if usesClaude(opts.Client) {
--		fmt.Fprintf(w, "\nClaude Desktop / Claude Code\n")
--		fmt.Fprintf(w, "  1) Restart Claude Desktop.\n")
--		fmt.Fprintf(w, "  2) Verify with: claude mcp list\n")
-+		if opts.SignIn {
-+			fmt.Fprintf(w, "\nClaude Code\n")
-+			fmt.Fprintf(w, "  1) Start Claude Code and type /mcp.\n")
-+			fmt.Fprintf(w, "  2) Choose %s, then Authenticate.\n", claudeMCPServerName)
-+			fmt.Fprintf(w, "  3) Your browser opens on the server. Sign in and choose Allow.\n")
-+		} else {
-+			fmt.Fprintf(w, "\nClaude Desktop / Claude Code\n")
-+			fmt.Fprintf(w, "  1) Restart Claude Desktop.\n")
-+			fmt.Fprintf(w, "  2) Verify with: claude mcp list\n")
-+		}
- 	}
- 
- 	if usesCodex(opts.Client) {
-```
-
-**File**: `cmd/mcp_install_test.go` (modified, +46/-0)
-```diff
-@@ -473,3 +473,49 @@ func TestPrintPostInstallGuide(t *testing.T) {
- 		t.Fatalf("expected codex config path note, got:\n%s", out)
- 	}
- }
-+
-+// `deeporg mcp add claude <url>` is the command the server prints when it
-+// starts. The client named there was read and then thrown away, so the
-+// command set up Codex, or asked which client was meant.
-+func TestSplitMCPAddArgs(t *testing.T) {
-+	for _, tc := range []struct {
-+		args           []string
-+		client, server string
-+	}{
-+		{nil, "", ""},
-+		{[]string{"claude"}, "claude", ""},
-+		{[]string{"http://127.0.0.1:8080"}, "", "http://127.0.0.1:8080"},
-+		{[]string{"localhost:8080"}, "", "localhost:8080"},
-+		{[]string{"claude", "http://127.0.0.1:8080"}, "claude", "http://127.0.0.1:8080"},
-+		{[]string{"all", "data.example.com"}, "all", "data.example.com"},
-+	} {
-+		client, server := splitMCPAddArgs(tc.args)
-+		if client != tc.client || server != tc.server {
-+			t.Errorf("splitMCPAddArgs(%q) = %q, %q; want %q, %q", tc.args, client, server, tc.client, tc.server)
-+		}
-+	}
-+
-+	// The client named as an argument is the one set up, with no prompt.
-+	client, _ := splitMCPAddArgs([]string{"claude", "http://127.0.0.1:8080"})
-+	opts, err := resolveInstallOptions(mcpInstallResolveInput{Client: client, ClientSet: client != "", Server: "http://127.0.0.1:8080", ServerSet: true})
-+	if err != nil || opts.Client != "claude" {
-+		t.Fatalf("the named client was not used: %q, %v", opts.Client, err)
-+	}
-+}
-+
-+// When the server has the client sign in for itself, the next step is in
-+// Claude Code, and the person has to be told what it is.
-+func TestPostInstallGuideSaysHowToSignIn(t *testing.T) {
-+	var out bytes.Buffer
-+	printPostInstallGuide(&out, mcpInstallOptions{Client: "claude", Server: "http://127.0.0.1:8080/api/v1/mcp", SignIn: true}, codexInstallPlan{})
-+	for _, want := range []string{"type /mcp", "then Authenticate", "choose Allow"} {
-+		if !strings.Contains(out.String(), want) {
-+			t.Errorf("the guide does not say %q:\n%s", want, out.String())
-+		}
-+	}
-+	out.Reset()
-+	printPostInstallGuide(&out, mcpInstallOptions{Client: "claude", Server: "http://127.0.0.1:8080/api/v1/mcp"}, codexInstallPlan{})
-+	if strings.Contains(out.String(), "Authenticate") {
-+		t.Errorf("a server with no sign-in was given sign-in steps:\n%s", out.String())
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `29a0ff52` (2026-11-26)
-**Commit Message**: fix(mcp): describe a field of any type as an object schema
-
-A tool's output schema described a field that can hold anything with the
-schema `true`. The MCP client library Claude Code is built on accepts only an
-object where a schema goes and rejects the whole tool list over one `true`,
-so every tool disappeared for such a client. On an agentic server the first
-tool listed, ask_graphjin_agent, has six such fields.
-
-These fields are now described as `{}`, which means the same thing. Found by
-connecting a client built on that library to a real server.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `serv/internal/mcpcompat/mcp/mcp.go` (modified, +27/-0)
-```diff
-@@ -274,11 +274,38 @@ func WithOutputSchema[T any]() ToolOption {
- 			if out.Type == "" && reflect.TypeOf(zero) != nil {
- 				out.Type = "object"
- 			}
-+			for name, prop := range out.Properties {
-+				out.Properties[name] = objectSchema(prop)
-+			}
- 			t.OutputSchema = out
+@@ -157,3 +157,33 @@ func TestExecutionRecoveryNamesMissingRequiredValue(t *testing.T) {
  		}
  	}
  }
- 
-+// objectSchema rewrites the schema `true`, which a field of any type reflects
-+// to, as the empty schema `{}`. The two mean the same thing, but the MCP
-+// client library Claude Code is built on only accepts an object where a
-+// schema goes and otherwise throws the whole tool list away.
-+func objectSchema(schema any) any {
-+	switch v := schema.(type) {
-+	case bool:
-+		if v {
-+			return map[string]any{}
-+		}
-+		return map[string]any{"not": map[string]any{}}
-+	case map[string]any:
-+		if props, ok := v["properties"].(map[string]any); ok {
-+			for name, prop := range props {
-+				props[name] = objectSchema(prop)
-+			}
-+		}
-+		if items, ok := v["items"]; ok {
-+			v["items"] = objectSchema(items)
++
++// A read that names a column the table lacks is told the table's real
++// columns and nothing else. It used to be handed a rewrite to the nearest
++// name, to "execute exactly as given", which was never compiled: for
++// sum(expr: { mul: [quantity, products.price] }) it guessed product_id, the
++// rewrite failed too, and the agent resent it until the time limit.
++func TestExecutionRecoveryGivesAReadTheColumnsNotAGuess(t *testing.T) {
++	base := &paymentsColumnRuntime{errorMessage: `column: 'payments.amount' not found`}
++	runtime := newProtocolRuntime(base, "How much was paid?", "", 8, &CapabilityProfile{RoleClass: "user"}, nil, CatalogSearchFeatures{})
++	runtime.state.seedOK = true
++	runtime.state.modelDiscoveryAction = true
++	runtime.state.tablesDetailed["payments"] = true
++	runtime.state.catalogDetails = []string{"table:app:main.payments"}
++
++	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
++		"query": `query { payments { id amount } }`,
++	})
++	if err == nil {
++		t.Fatal("a dataless engine failure must throw")
++	}
++	text := err.Error()
++	if !strings.Contains(text, "id, invoice_id, amount_cents, reference, recorded_at") {
++		t.Fatalf("the table's real columns are missing: %v", text)
++	}
++	for _, guess := range []string{"exactly as given", "repaired_query", "amount_cents } }"} {
++		if strings.Contains(text, guess) {
++			t.Fatalf("a read was handed a guessed rewrite (%q): %v", guess, text)
 +		}
 +	}
-+	return schema
 +}
-+
- type ReadResourceParams struct{ URI string }
- type ReadResourceRequest struct{ Params ReadResourceParams }
- 
 ```
 
-**File**: `serv/internal/mcpcompat/mcp/output_schema_test.go` (added, +55/-0)
+**File**: `agent/mutation_value_check.go` (modified, +0/-20)
 ```diff
-@@ -0,0 +1,55 @@
-+package mcp
+@@ -674,26 +674,6 @@ func (r *protocolRuntime) attachUnknownColumnRecovery(ctx context.Context, out a
+ 	}
+ 	repaired := ""
+ 	var next map[string]any
+-	if !ContainsMutationOperation(query) {
+-		// A read that named one wrong column gets the same treatment as a
+-		// write: the corrected query, whole. Episode same-account-mrr asked
+-		// accounts for mrr, was told the real columns include mrr_cents, and
+-		// resent mrr four times into the duplicate guard.
+-		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok {
+-			fixed := renameGraphQLIdentifiers(query, map[string]string{strings.ToLower(column): candidate})
+-			if fixed != query {
+-				repaired = fixed
+-				note = fmt.Sprintf(" This table spells that field %s. The corrected query is in details.repaired_query — execute it exactly as given.", candidate)
+-				details["repaired_query"] = repaired
+-				details["renamed_columns"] = []string{column + " -> " + candidate}
+-				next = map[string]any{
+-					"recommended_tool": "execute_graphql",
+-					"args":             map[string]any{"query": repaired},
+-					"reason":           "Execute details.repaired_query exactly as given; it is this same query expressed with the column names this table actually has.",
+-				}
+-			}
+-		}
+-	}
+ 	if isWatchDefinitionMutation(query) {
+ 		// A missing value names a real column; renaming it would be wrong.
+ 		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok && !missing {
+```
+
+**File**: `core/internal/catalog/language.go` (modified, +2/-1)
+```diff
+@@ -310,9 +310,10 @@ var languageFeatures = []Feature{
+ 		Kind:    "query_pattern",
+ 		Name:    "expression aggregate",
+ 		Scope:   "query",
+-		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums.",
++		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums. A column of a related table is its table and column joined by a dot, such as products.price.",
+ 		Examples: []string{
+ 			`{ order_items { revenue: sum(expr: { mul: [unit_price, quantity] }) } }`,
++			`{ order_items { revenue: sum(expr: { mul: [quantity, products.price] }) } }`,
+ 		},
+ 	},
+ 	{
+```
+
+**File**: `core/internal/graph/lex.go` (modified, +18/-2)
+```diff
+@@ -338,7 +338,12 @@ func lexRoot(l *lexer) StateFn {
+ 			l.emit(itemSpread)
+ 			return lexRoot
+ 		}
+-		//fallthrough // '.' can start a number.
++		// A dot can be part of a spread ("..." builds up over three passes)
++		// or start a number (".5"). Anywhere else it used to be glued onto
++		// the next name, so "products .price" read as products and ".price".
++		if next := l.peek(); next != '.' && !('0' <= next && next <= '9') {
++			return l.errorf("unexpected '.': a related table's column is one name with no spaces, such as products.price")
++		}
+ 	case r == '+' || r == '-' || ('0' <= r && r <= '9'):
+ 		l.backup()
+ 		return lexNumber
+@@ -351,11 +356,17 @@ func lexRoot(l *lexer) StateFn {
+ 	return lexRoot
+ }
+ 
+-// lexName scans a name.
++// lexName scans a name. A dot between two names joins them into one, so
++// products.price is a single name: the column price of the related table
++// products, as an expression reads it. Other places that take one name
++// reject the dotted one by name (a qualified root says to drop the schema).
+ func lexName(l *lexer) StateFn {
+ 	for {
+ 		r := l.next()
+ 
++		if r == '.' && isNameStart(l.peek()) {
++			continue
++		}
+ 		if !isAlphaNumeric(r) {
+ 			l.backup()
+ 			val := l.current()
+@@ -468,6 +479,11 @@ func isEndOfLine(r rune) bool {
+ }
+ 
+ // isAlphaNumeric reports whether r is an alphabetic, digit, or underscore.
++// isNameStart reports whether r can begin a name.
++func isNameStart(r rune) bool {
++	return r == '_' || unicode.IsLetter(r)
++}
 +
-+import (
-+	"encoding/json"
+ func isAlphaNumeric(r rune) bool {
+ 	return r == '_' || unicode.IsLetter(r) || unicode.IsDigit(r)
+ }
+```
+
+**File**: `core/internal/graph/lex_test.go` (modified, +44/-0)
+```diff
+@@ -3,6 +3,7 @@ package graph
+ import (
+ 	"encoding/json"
+ 	"reflect"
 +	"strings"
-+	"testing"
-+)
+ 	"testing"
+ )
+ 
+@@ -116,3 +117,46 @@ func TestLexStringValueWithoutEscapesIsNotCopied(t *testing.T) {
+ 		}
+ 	}
+ }
 +
-+type outputSchemaSample struct {
-+	Answer string           `json:"answer"`
-+	Data   any              `json:"data,omitempty"`
-+	Raw    json.RawMessage  `json:"raw,omitempty"`
-+	Rows   []any            `json:"rows,omitempty"`
-+	Nested outputSchemaNest `json:"nested"`
-+}
++// A dot between two names joins them into one name (a related table's
++// column, products.price); a dot anywhere else is an error, not glued onto
++// the next name. Spreads and numbers that start with a dot still lex.
++func TestLexDottedNames(t *testing.T) {
++	names := func(input string) ([]string, error) {
++		l, err := lex([]byte(input))
++		var out []string
++		for _, it := range l.items {
++			if it._type == itemName {
++				out = append(out, string(it.val))
++			}
++		}
++		return out, err
++	}
 +
-+type outputSchemaNest struct {
-+	Variables any `json:"variables,omitempty"`
-+}
-+
-+// A field that can hold anything reflects to the schema `true`. The MCP client
-+// library Claude Code is built on accepts only objects where a schema goes,
-+// and rejects the whole tool list over one `true`, so every tool disappears.
-+func TestOutputSchemaNeverUsesABooleanSchema(t *testing.T) {
-+	tool := NewTool("sample", WithOutputSchema[outputSchemaSample]())
-+	raw, err := json.Marshal(tool.OutputSchema)
++	got, err := names(`[quantity, products.price, a.b.c]`)
 +	if err != nil {
 +		t.Fatal(err)
 +	}
-+	var schema struct {
-+		Type       string         `json:"type"`
-+		Properties map[string]any `json:"properties"`
++	if want := []string{"quantity", "products.price", "a.b.c"}; !reflect.DeepEqual(got, want) {
++		t.Fatalf("names = %q, want %q", got, want)
 +	}
-+	if err := json.Unmarshal(raw, &schema); err != nil {
++
++	for _, input := range []string{`[products .price]`, `[products. price]`, `{ a(x: .x) }`, `[products.]`} {
++		if _, err := names(input); err == nil || !strings.Contains(err.Error(), "products.price") {
++			t.Errorf("%s: error = %v, want one that shows products.price", input, err)
++		}
++	}
++
++	l, err := lex([]byte(`{ ...Frag, n: [.5] }`))
++	if err != nil {
 +		t.Fatal(err)
 +	}
-+	if schema.Type != "object" || len(schema.Properties) != 5 {
-+		t.Fatalf("unexpected schema: %s", raw)
++	var spread, number bool
++	for _, it := range l.items {
++		spread = spread || it._type == itemSpread
++		number = number || (it._type == itemNumberVal && string(it.val) == ".5")
 +	}
-+	for name, prop := range schema.Properties {
-+		if _, ok := prop.(map[string]any); !ok {
-+			t.Errorf("property %q is %v, not an object schema", name, prop)
-+		}
-+	}
-+	// Nested schemas and array items are rewritten too.
-+	for _, bad := range []string{`"variables":true`, `"items":true`, `"data":true`, `"raw":true`} {
-+		if strings.Contains(string(raw), bad) {
-+			t.Errorf("the schema still contains %s: %s", bad, raw)
-+		}
-+	}
-+	// A typed field keeps its type.
-+	if answer, _ := schema.Properties["answer"].(map[string]any); answer["type"] != "string" {
-+		t.Errorf("a typed field lost its type: %s", raw)
++	if !spread || !number {
++		t.Fatalf("spread=%v number=%v, want both", spread, number)
 +	}
 +}
 ```
 
+**File**: `core/internal/qcode/expr_test.go` (modified, +11/-4)
+```diff
+@@ -109,10 +109,17 @@ func TestExprTerseLeaves(t *testing.T) {
+ 	}
+ }
+ 
+-// TestExprTerseDotNotation verifies the bare quoted-string form with a
+-// dot routes to relationship-qualified column resolution, same path as
+-// the explicit { col: "rel.col" } wrapper.
++// TestExprTerseDotNotation verifies the bare form with a dot, quoted or
++// not, routes to relationship-qualified column resolution, same path as
++// the explicit { col: "rel.col" } wrapper. Unquoted products.price used to
++// lex as two names, products and .price, and fail as an unknown column.
+ func TestExprTerseDotNotation(t *testing.T) {
++	for _, operand := range []string{`"products.price"`, `products.price`} {
++		t.Run(operand, func(t *testing.T) { testExprTerseDotNotation(t, operand) })
++	}
++}
++
++func testExprTerseDotNotation(t *testing.T, operand string) {
+ 	qc, _ := qcode.NewCompiler(dbs, qcode.Config{})
+ 	if err := qc.AddRole("user", "public", "purchases", qcode.TRConfig{
+ 		Query: qcode.QueryConfig{Columns: []string{"id", "quantity", "product_id"}},
+@@ -128,7 +135,7 @@ func TestExprTerseDotNotation(t *testing.T) {
+ 	q, err := qc.Compile([]byte(`
+ 		query { purchases(distinct: [id]) {
+ 			id
+-			revenue: sum(expr: { mul: [quantity, "products.price"] })
++			revenue: sum(expr: { mul: [quantity, `+operand+`] })
+ 		} }`), nil, "user", "")
+ 	if err != nil {
+ 		t.Fatalf("terse dot-notation compile failed: %v", err)
+```
+
+**File**: `core/internal/qcode/qcode.go` (modified, +2/-3)
+```diff
+@@ -573,9 +573,8 @@ func (co *Compiler) Compile(
+ 		err = qualifiedGraphQLRootError(query, err)
+ 		return
+ 	}
+-	// The permissive lexer in older parser builds can recover from a dotted
+-	// root by discarding the leading identifiers. Reject it explicitly rather
+-	// than compiling a misleading partial root.
++	// A dotted root (public.users) parses as one name; say what to write
++	// instead of reporting an unknown table.
+ 	if qualifiedErr := qualifiedGraphQLRootError(query, nil); qualifiedErr != nil {
+ 		return nil, qualifiedErr
+ 	}
+```
+
+**File**: `serv/mcp_syntax.go` (modified, +2/-1)
+```diff
+@@ -226,6 +226,7 @@ var querySyntaxReference = QuerySyntaxReference{
+ 			"max_<column> - maximum value",
+ 			"sum(expr: {...}) - sum of an arithmetic expression (revenue = price × qty, margin, ratios)",
+ 			"avg(expr: {...}) / min(expr: {...}) / max(expr: {...}) - same pattern for other aggregates",
++			"sum(expr: { mul: [quantity, products.price] }) - a related table's column is table.column, quoted or not (up to 3 hops)",
+ 			"sum(expr: { cast: { expr: { json: { col: metadata, path: [rank] } }, as: \"numeric\" } }) - aggregate a key inside a JSON column (Postgres); values that do not convert count as null",
+ 		},
+ 		Usage:            "{ products { count_id sum_price avg_price revenue: sum(expr: { mul: [price, quantity] }) } }",
+@@ -337,7 +338,7 @@ var querySyntaxReference = QuerySyntaxReference{
+ 			{Description: "Global single-row total (no distinct needed when fields are all aggregates)", Query: "{ order_items { total_revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
+ 			{Description: "Top-N by computed metric — order_by on expression alias", Query: "{ order_items(distinct: [product_id], order_by: { revenue: desc }, limit: 10) { product_id revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
+ 			{Description: "Ratio-of-aggregates — bare expression with nested sum/avg nodes", Query: "{ order_items { margin_pct: ratio(expr: { div: [{ sum: { mul: [unitprice, quantity] } }, { sum: linetotal }] }) } }"},
+-			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, \"product.standardcost\"] }] }) } }"},
++			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, product.standardcost] }] }) } }"},
+ 			{Description: "Conditional aggregate — SUM(CASE WHEN … THEN … ELSE 0 END)", Query: "{ orders(distinct: [customer_id]) { big_ticket: sum(expr: { case: { arms: [{ when: { total: { gt: 100 } }, then: total }], else: 0 } }) } }"},
+ 		},
+ 		Analytics: []QueryExample{
+```
+
+---
+
+### Incident Patch 3: `8315414a` (2026-12-02)
+**Commit Message**: feat(qcode): read eq/neq: null as a null check
+
+neq: null now compiles to IS NOT NULL, and eq: null and a bare
+column: null to IS NULL, the same expressions is_null: false/true write.
+No SQL comparison with NULL is ever true, so there is no other meaning
+to give them.
+
+neq: null used to be refused with an error naming is_null: false (and
+eq: null failed as an invalid value). Across 3,729 benchmark episodes 35
+wrote it, and every one spent a step resubmitting the is_null form. The
+engine's null_comparison repair for that error goes with it.
+
+Example_queryWithNullLiteralFilter checks the three forms return the
+same rows as is_null on Postgres, MySQL, SQLite and MongoDB.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/error_repair.go` (modified, +0/-6)
+```diff
+@@ -22,7 +22,6 @@ const (
+ 	repairKindColumnNotFound      = "column_not_found"
+ 	repairKindFieldNotOnTable     = "field_not_on_table"
+ 	repairKindAnalyticsDirective  = "analytics_directive"
+-	repairKindNullComparison      = "null_comparison"
+ 	repairKindAggregateFilter     = "aggregate_filter_anchor"
+ 	repairKindQualifiedRoot       = "qualified_root"
+ 	repairKindWrongDialect        = "wrong_dialect"
+@@ -49,11 +48,6 @@ func BuildGraphJinErrorRepair(query, errorMsg string) ErrorRepair {
+ 	errLower := strings.ToLower(errorMsg)
+ 
+ 	switch {
+-	case strings.Contains(errorMsg, "`neq: null` is not a valid null comparison"):
+-		res.Kind = repairKindNullComparison
+-		res.Diagnosis = "Null checks use the dedicated is_null operator. Replace neq: null with is_null: false."
+-		res.RepairedQuery = strings.Replace(query, "neq: null", "is_null: false", 1)
+-		res.Next = []string{"validate_where_clause"}
+ 	case strings.Contains(errorMsg, "aggregate token") && strings.Contains(errorMsg, "cannot be embedded"):
+ 		res.Kind = repairKindAggregateFilter
+ 		res.Diagnosis = "An aggregate result cannot be embedded inside a where operand. Query the named aggregate first, then use its returned scalar as a literal in a second query."
+```
+
+**File**: `core/error_repair_test.go` (modified, +0/-11)
+```diff
+@@ -24,17 +24,6 @@ func TestNewErrorIncludesGraphJinRepairExtension(t *testing.T) {
+ 	}
+ }
+ 
+-func TestBuildGraphJinErrorRepairNullComparison(t *testing.T) {
+-	query := `query { users(where: { deleted_at: { neq: null } }) { id } }`
+-	repair := BuildGraphJinErrorRepair(query, "[Where] `neq: null` is not a valid null comparison; use `is_null: false`")
+-	if repair.Kind != repairKindNullComparison {
+-		t.Fatalf("unexpected repair: %+v", repair)
+-	}
+-	if !strings.Contains(repair.RepairedQuery, "is_null: false") || strings.Contains(repair.RepairedQuery, "neq: null") {
+-		t.Fatalf("repair is not executable: %q", repair.RepairedQuery)
+-	}
+-}
+-
+ func TestBuildGraphJinErrorRepairAggregateFilter(t *testing.T) {
+ 	errMessage := "[Where] aggregate token `max: created_at` cannot be embedded in a `gte` filter; first query `max_created_at`, then filter `gte` with the returned literal"
+ 	repair := BuildGraphJinErrorRepair("query { users { id } }", errMessage)
+```
+
+**File**: `core/internal/qcode/exp.go` (modified, +37/-5)
+```diff
+@@ -245,7 +245,7 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
+ 			return ex, nil
+ 		}
+ 
+-		if ex.Right.ValType, err = getExpType(vn); err != nil {
++		if ex.Right.ValType, err = operandType(ex, vn); err != nil {
+ 			return nil, err
+ 		}
+ 
+@@ -269,7 +269,9 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
+ 		if _, err := ast.processColumn(av, ex, node, selID); err != nil {
+ 			return nil, err
+ 		}
+-		if ex.Left.Col.Array {
++		if isNullLiteral(node) {
++			ex.Op, ex.Right.Val, ex.Right.ValType = OpIsNull, "true", ValBool
++		} else if ex.Left.Col.Array {
+ 			ex.Op = OpHasInCommon
+ 			setListVal(ex, node)
+ 		} else {
+@@ -360,8 +362,20 @@ func (ast *aexpst) processOpAndVal(av aexp, ex *Exp, node *graph.Node) (bool, er
+ 		return true, nil
+ 	}
+ 
+-	if isNotEqualsOperator(name) && node.Type == graph.NodeLabel && strings.EqualFold(node.Val, "null") {
+-		return false, errors.New("[Where] `neq: null` is not a valid null comparison; use `is_null: false`")
++	// eq: null and neq: null are how most people (and models) write a null
++	// check, and no SQL comparison with NULL is ever true, so they mean
++	// is_null: true and is_null: false. Rejecting neq: null used to cost a
++	// round trip: 35 of 3,729 benchmark episodes (2026-12-02) wrote it, and
++	// every one resubmitted the is_null form the error named.
++	if isNullLiteral(node) {
++		switch {
++		case isEqualsOperator(name):
++			ex.Op, ex.Right.Val = OpIsNull, "true"
++			return true, nil
++		case isNotEqualsOperator(name):
++			ex.Op, ex.Right.Val = OpIsNull, "false"
++			return true, nil
++		}
+ 	}
+ 	if aggregate, column, ok := aggregateFilterOperand(name, node); ok {
+ 		return false, fmt.Errorf("[Where] aggregate token `%s: %s` cannot be embedded in a `%s` filter; first query `%s_%s`, then filter `%s` with the returned literal", aggregate, column, name, aggregate, column, name)
+@@ -481,6 +495,24 @@ func (ast *aexpst) processOpAndVal(av aexp, ex *Exp, node *graph.Node) (bool, er
+ 	return true, nil
+ }
+ 
++func isEqualsOperator(name string) bool {
++	return name == "eq" || name == "equals"
++}
++
++// isNullLiteral reports a bare null operand. The parser reads null as a label.
++func isNullLiteral(node *graph.Node) bool {
++	return node.Type == graph.NodeLabel && strings.EqualFold(node.Val, "null")
++}
++
++// operandType is the value type of a filter operand. A null literal turned
++// into is_null carries the boolean is_null: true/false would have.
++func operandType(ex *Exp, node *graph.Node) (ValType, error) {
++	if ex.Op == OpIsNull && isNullLiteral(node) {
++		return ValBool, nil
++	}
++	return getExpType(node)
++}
++
+ func isNotEqualsOperator(name string) bool {
+ 	switch name {
+ 	case "neq", "notEquals", "not_equals":
+@@ -974,7 +1006,7 @@ func (ast *aexpst) processJSONPath(av aexp, ex *Exp, node *graph.Node, selID int
+ 				return true, nil
+ 			}
+ 
+-			if ex.Right.ValType, err = getExpType(nextNode); err != nil {
++			if ex.Right.ValType, err = operandType(ex, nextNode); err != nil {
+ 				return false, err
+ 			}
+ 			return true, nil
+```
+
+**File**: `core/internal/qcode/multi_operator_filter_test.go` (modified, +0/-1)
+```diff
+@@ -59,7 +59,6 @@ func TestMultiOperatorFilterStillValidatesEveryPredicate(t *testing.T) {
+ 	for _, tc := range []struct{ query, errorText string }{
+ 		{`{ products(where: { price: { gte: 10, lte: 20 } }) { id } }`, "db column blocked"},
+ 		{`{ products(where: { id: { gte: 10, invented: 20 } }) { id } }`, "unknown operator: invented"},
+-		{`{ products(where: { id: { gte: 10, neq: null } }) { id } }`, "not a valid null comparison"},
+ 		{`{ products(where: { id: { gte: 10, lte: { max: id } } }) { id } }`, "cannot be embedded"},
+ 	} {
+ 		if _, err := qc.Compile([]byte(tc.query), nil, "user", ""); err == nil || !strings.Contains(err.Error(), tc.errorText) {
+```
+
+**File**: `core/internal/qcode/where_contract_test.go` (modified, +22/-7)
+```diff
+@@ -7,17 +7,32 @@ import (
+ 	"github.com/dosco/graphjin/core/v3/internal/qcode"
+ )
+ 
+-func TestWhereNotEqualNullNamesIsNullRepair(t *testing.T) {
++// A null literal under eq/neq, or as a bare column value, is a null check.
++// It compiles to the same expression is_null writes.
++func TestWhereNullLiteralIsANullCheck(t *testing.T) {
+ 	compiler, err := qcode.NewCompiler(dbs, qcode.Config{})
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	_, err = compiler.Compile([]byte(`query { users(where: { email: { neq: null } }) { id } }`), nil, "user", "")
+-	if err == nil {
+-		t.Fatal("expected neq: null to fail")
+-	}
+-	if !strings.Contains(err.Error(), "use `is_null: false`") {
+-		t.Fatalf("missing executable repair: %v", err)
++	for _, tc := range []struct {
++		where string
++		val   string
++	}{
++		{`{ email: { neq: null } }`, "false"},
++		{`{ email: { not_equals: null } }`, "false"},
++		{`{ email: { eq: null } }`, "true"},
++		{`{ email: { _eq: null } }`, "true"},
++		{`{ email: null }`, "true"},
++		{`{ email: { is_null: false } }`, "false"},
++	} {
++		qc, err := compiler.Compile([]byte(`query { users(where: `+tc.where+`) { id } }`), nil, "user", "")
++		if err != nil {
++			t.Fatalf("%s: %v", tc.where, err)
++		}
++		ex := qc.Selects[0].Where.Exp
++		if ex == nil || ex.Op != qcode.OpIsNull || ex.Right.Val != tc.val || ex.Right.ValType != qcode.ValBool {
++			t.Fatalf("%s: want is_null %s, got %+v", tc.where, tc.val, ex)
++		}
+ 	}
+ }
+ 
+```
+
+**File**: `tests/query_test.go` (modified, +33/-0)
+```diff
+@@ -2657,6 +2657,39 @@ func Example_queryWithExprRelatedColumn() {
+ 	// Output: same total: true
+ }
+ 
++// Example_queryWithNullLiteralFilter verifies a null literal filters the way
++// is_null does: neq: null keeps rows with a value, eq: null and a bare
++// column: null keep the empty ones. neq: null used to be refused with an
++// error naming is_null: false.
++func Example_queryWithNullLiteralFilter() {
++	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
++	gj, err := core.NewGraphJin(conf, db)
++	if err != nil {
++		panic(err)
++	}
++	defer gj.Close()
++
++	rows := func(filter string) string {
++		gql := `query { users(where: { and: [{ id: { lteq: 6 } }, ` + filter + `] }, order_by: { id: asc }) { id } }`
++		res, err := gj.GraphQL(context.Background(), gql, nil, nil)
++		if err != nil {
++			return "error: " + err.Error()
++		}
++		return string(res.Data)
++	}
++	same := func(a, b string) bool { return a == b && !strings.HasPrefix(a, "error") }
++	set := rows(`{ phone: { is_null: false } }`)
++	unset := rows(`{ phone: { is_null: true } }`)
++	fmt.Println("neq null:", same(rows(`{ phone: { neq: null } }`), set))
++	// Seeded phones are all empty, so the is_null: true rows must be there.
++	fmt.Println("eq null:", same(rows(`{ phone: { eq: null } }`), unset) && strings.Contains(unset, `id`))
++	fmt.Println("bare null:", same(rows(`{ phone: null }`), unset))
++	// Output:
++	// neq null: true
++	// eq null: true
++	// bare null: true
++}
++
+ // Example_queryWithExprRoleAllowlist verifies that an expression
+ // referencing a column outside the role's allowlist is rejected — this
+ // closes a pre-existing gap where function arguments bypassed the
+```
+
 #### Recent Merged Pull Requests:
+- **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
 - **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
 - **PR #694** (2026-11-22): feat(core): update a list of rows in one mutation, matched by primary key (@officialasishkumar)
 - **PR #693** (2026-11-13): fix(introspection): expose columns of Postgres functions returning table rows (@officialasishkumar)
 - **PR #692** (2026-10-31): fix(discovery): aggregate SQLite index statistics per table (@rudycelekli)
 - **PR #691** (2026-11-06): fix(openapi): discover fields inherited through allOf response schemas (@rudycelekli)
-- **PR #690** (2026-10-31): fix(graph): require complete standalone argument values (@rudycelekli)
 
 ---
 
@@ -3083,61 +3508,60 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: quick start and README describe the setup flow
+## X. agent): drop the security/runtime guidance gate before writes
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/agent_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab2b14e1`: docs: quick start and README describe the setup flow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ed855e5`: agent): drop the security/runtime guidance gate before writes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/agent_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-deeporg
-This starts DeepORG and opens a setup page in your browser. You create an admin
-account, connect a database or choose the sample data, and pick a model. Then
-you ask a question. There is no config file to write: DeepORG keeps its own
-files in `~/.deeporg/`.
-The setup steps are in the [quick start](https://deeporg.io/start/quick-start/).
-For a larger demo company with routines and saved work already in it, run
-`deeporg serve --demo`; see [Demos](https://deeporg.io/start/demos/).
-## Use it from Claude Code
-Open **Connect** in the console and copy the command it shows:
-claude mcp add --transport http --scope user deeporg http://127.0.0.1:8080/api/v1/mcp
-Then type `/mcp` in Claude Code, choose `deeporg` and Authenticate. Your browser
-opens on DeepORG, where you choose Allow. There is no token to copy. Claude Code
-asks DeepORG's built-in agent, so choose a model during setup first.
-
-Other clients: [MCP](https://deeporg.io/agentic/mcp/). Servers that sign people
-in through an identity provider: [MCP OAuth](https://deeporg.io/agentic/oauth/).
+		"workflow_detail_required",
+		"inspect the workflow detail before executing it",
+	if resp.Refusal == nil || resp.Refusal.Code != "workflow_detail_required" {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-deeporg serve --demo
-This starts a demo SaaS company (accounts, subscriptions, invoices, support
-tickets) with seeded data. Put a model key in `./.env` (`OPENAI_API_KEY`,
-`ANTHROPIC_API_KEY` or `GOOGLE_API_KEY`) and ask it something:
-```bash
-curl -sS localhost:8083/api/v1/agent \
-  -H 'content-type: application/json' \
-  -d '{"instruction": "Which account is most at risk of churning?"}'
-```
-Or chat with it at <http://localhost:8083/agent>. More demos:
-[Demos](https://deeporg.io/start/demos/).
-## Use it from Claude, Codex or any MCP client
-deeporg mcp add claude http://localhost:8083
-Other clients: [MCP](https://deeporg.io/agentic/mcp/). Hosted servers with sign-in:
-[MCP OAuth](https://deeporg.io/agentic/oauth/).
+func TestRunFiltersRefusalUnblockStepsByCapabilityProfile(t *testing.T) {
+	program := &fakeProgram{output: map[string]ax.Value{"status": StatusAnswered, "answer": "done"}}
+	// The security/runtime prerequisite is normally supplied rather than
+	// refused now; deny the two help cards so the refusal this test filters
+	// still occurs.
+	rt := &fakeRuntime{catalogOverride: func(args map[string]any) any {
+		for _, id := range detailIDsFromArgs(args) {
+			if id == "help:security" || id == "help:runtime" {
+				return map[string]any{"count": 0, "cards": []any{}}
+			}
+		}
+		return fakeCatalogResult(args)
+	}}
+	runner := newAgent(Config{TimeoutSeconds: 5}, rt,
+		WithClientFactory(func(Config) (ax.AIClient, error) { return fakeClient{}, nil }),
+		WithProgramFactory(func(_ string, options map[string]ax.Value) Program {
+			program.options = options
+			program.onForward = func(p *fakeProgram) {
+				callProgramTool(t, p, "query_catalog", map[string]ax.Value{"id": "help:discovery"})
+				_, _ = callProgramToolError(p, "execute_graphql", map[string]ax.Value{
+					"query": `mutation { products(insert: {name: "x"}) { id } }`,
+				})
+			}
+			return program
+		}),
+	)
+
+	resp, err := runner.Run(context.Back
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab2b14e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ed855e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

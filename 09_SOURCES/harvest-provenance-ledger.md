@@ -15519,3 +15519,6 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `5c16aa7c` | Multi-dimensional audit evidence | 2026-12-02T23:37:47.316Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `441ca4e4` | Multi-dimensional audit evidence | 2026-12-02T23:48:33.561Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9ab90a4d` | Multi-dimensional audit evidence | 2026-12-02T23:58:09.076Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `3f7ceee9` | Multi-dimensional audit evidence | 2026-12-03T00:08:48.477Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `0ed855e5` | Multi-dimensional audit evidence | 2026-12-03T00:08:55.958Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `3c1eac4c` | Multi-dimensional audit evidence | 2026-12-03T00:08:59.912Z |

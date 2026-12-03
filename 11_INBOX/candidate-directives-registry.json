@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:58:16.020Z",
+  "last_updated": "2026-12-03T00:09:11.511Z",
   "directives": [
     {
       "id": "CD-001",
@@ -97087,6 +97087,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D867FE-send-custom-email-fix-crash-when-sending.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-RQQP",
+      "directive_title": "build(deps): bump rand from 0.10.3 to 0.10.4",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RQQP-build-deps-bump-rand-from-0-10-3-to-0-10-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RHUU",
+      "directive_title": "drop the security/runtime guidance gate before writes",
+      "source_repo": "dosco/deeporg",
+      "source_commit": "0ed855e5",
+      "staged_file": "11_INBOX/candidate-directives/CD-RHUU-drop-the-security-runtime-guidance-gate-before-writes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RTJL",
+      "directive_title": "go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API",
+      "source_repo": "genkit-ai-genkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RTJL-go-plugins-systemone-add-googleai-for-the-gemini-decisions-api.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8315E7",
+      "directive_title": "build(deps): bump rand from 0.10.3 to 0.10.4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "actix-actix-web",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8315E7-build-deps-bump-rand-from-0-10-3-to-0-10.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-RRUK",
+      "directive_title": "agent): drop the security/runtime guidance gate before writes",
+      "source_repo": "dosco-deeporg-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RRUK-agent-drop-the-security-runtime-guidance-gate-before-writes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-637FE6",
+      "directive_title": "go/plugins/systemone): add `GoogleAI()` for the Gemini Decisions API",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "genkit-ai-genkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-637FE6-go-plugins-systemone-add-googleai-for-th.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

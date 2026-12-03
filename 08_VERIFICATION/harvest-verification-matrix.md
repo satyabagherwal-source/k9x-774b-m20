@@ -15486,3 +15486,6 @@
 | `CYCLE-20261202-NFOV` | `2026-12-02T23:37:47.311Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11858` | Yes (`5b441ad3...`) |
 | `CYCLE-20261202-1AC3` | `2026-12-02T23:48:33.555Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8529` | Yes (`de69672c...`) |
 | `CYCLE-20261202-DMEN` | `2026-12-02T23:58:09.071Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11859` | Yes (`29920140...`) |
+| `CYCLE-20261203-RBRR` | `2026-12-03T00:08:48.471Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11860` | Yes (`2083ecfa...`) |
+| `CYCLE-20261203-RHJL` | `2026-12-03T00:08:55.953Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11861` | Yes (`31f08061...`) |
+| `CYCLE-20261203-RKLF` | `2026-12-03T00:08:59.907Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11862` | Yes (`99b423a7...`) |

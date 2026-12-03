@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:58:09.082Z",
-  "total_cycles_completed": 14676,
-  "total_learnings_persisted": 14676,
-  "total_rules_promoted": 12856,
+  "last_updated": "2026-12-03T00:08:59.920Z",
+  "total_cycles_completed": 14679,
+  "total_learnings_persisted": 14679,
+  "total_rules_promoted": 12859,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:35:10.501Z",
-      "repository": "microsoft/react-native-windows",
-      "learningId": "learn-github-microsoft-react-native-windows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:35:17.965Z",
-      "repository": "run-llama/llama_index",
-      "learningId": "learn-github-run-llama-llama_index",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:44:37.842Z",
-      "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:44:44.863Z",
       "repository": "CrossPaste/crosspaste-desktop",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T23:58:09.082Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:08:48.484Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:08:55.965Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:08:59.920Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

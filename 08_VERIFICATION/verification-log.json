@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-2LXG",
-    "timestamp": "2026-12-01T11:54:04.804Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "99e68ab78e1500e2fd250029505509e097ffa0adde149ad6cc14277312c51db0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-2SFE",
-    "timestamp": "2026-12-01T11:54:13.226Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "a9fb74c52f86ec77e8fda4d9b64b55391d31d10836339b0c0e0665402b7f0af4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-2XNG",
-    "timestamp": "2026-12-01T11:54:19.996Z",
-    "repository": "qdrant/qdrant",
-    "learningId": "learn-github-qdrant-qdrant",
-    "contentHash": "058122a869b7486aa60a2a1cdea6114d1c66b2b51dd9eec800e250e750eb683c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-F224",
     "timestamp": "2026-12-01T12:03:45.580Z",
     "repository": "black-forest-labs/FLUX.1-dev",
@@ -7490,6 +7445,51 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RBRR",
+    "timestamp": "2026-12-03T00:08:48.471Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "2083ecfa604d3a3044cf96ba0f46f570a370878bb309efeb0dd60cc364d24465",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RHJL",
+    "timestamp": "2026-12-03T00:08:55.953Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "31f0806172def55e1bc72efe6853a5e1a47a127cc5725d610cfaf78bc0a9e9cb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RKLF",
+    "timestamp": "2026-12-03T00:08:59.907Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "99b423a7e5908141551d8f65a1bc8af86c39b8ef2921958fafbf9bc9e7ecc16c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

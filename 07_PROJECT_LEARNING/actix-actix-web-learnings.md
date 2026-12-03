@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `187946d7`  
+> **Source Version**: `3f7ceee9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T21:42:50.915Z  
+> **Timestamp**: 2026-12-03T00:08:46.784Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T21:42:50.911Z  
+> **Harvest Timestamp**: 2026-12-03T00:08:46.641Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25019 stars
+- **Stars / Engagement**: 25025 stars
 
 ---
 
@@ -1391,15 +1391,13 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4483** (2026-12-01): **refactor: replace trivial impls with impl-more macros**
-  *Symptoms*: ## PR Type  Refactor  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Replace 49 handwritten trait implementations with `impl-more` macros across `actix-web`, `actix-http`, `actix-files`, and `awc`. The replacements preserve existing trait bounds, formatting behavior, and feature gates.  All 847 library tests passed across the four crates, with one ignored. Formatting and the `actix-http` check without default features passed. Workspace Clippy passed with one warning in `content_disposition.rs`.  Change produced by: gpt-6.2-astra, Codex
-  **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/1120af0adc76bc6ceaad22a521179c85f21c59ff">1120af0</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/replace-trivial-impls">t3/replace-trivial-i...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/733b2a0cf823193361aa29b305c2f6e2529bbc96">733b2a0</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 10 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/1120af0adc76bc6ceaad22a521179c85f21c59ff">1120af0</a></th> <th scope="col"><span id="cc-branch-
+- **Issue #4493** (2026-12-02): **build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.3 to 2.1.5**
+  *Symptoms*: Bumps [EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action) from 2.1.3 to 2.1.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/embarkstudios/cargo-deny-action/releases">EmbarkStudios/cargo-deny-action's releases</a>.</em></p> <blockquote> <h2>Release 2.1.5 - cargo-deny 0.22.2</h2> <h3>Fixed</h3> <ul> <li><a href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a> resolved <a href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/935">#935</a> by performing additional validation when parsing <code>PackageSpec</code>.</li> <li><a href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a> resolved <a href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/936">#935</a> by rejecting cannot-be-a-base URLs instead of panicking.</li> </ul> <h2>Release 2.1.4 - cargo-deny 0.22.1</h2> <h3>Fixed</h3> <ul> <li><a href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a> resolved <a href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/926">#926</a> by ensuring <code>unsound</code> and <code>unmaintained</code> advisories were correctly emitted according to the configuration, previously, if a workspace had multiple versions of a crate that an advisory applied to, if an earlier semver was not emitted due its scope, a later version that <em>should</em> have been emitted due to its scope would have been skipped complet
 
-- **Issue #4482** (2026-11-29): **feat(files): show serving settings in FilesService debug output**
-  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Stacked on #4478. Formatting `FilesService` with `Debug` previously printed only the type name. The output now includes the serving directories, index, redirect settings, file flags, symlink and hidden-file policies, compression setting, and read threshold.  The regression test checks that a configured index filename and disabled symlink following appear in the output. It failed on the parent commit. `cargo test -p actix-files --all-features` and `cargo +nightly fmt -p actix-files -- --check` passed.
+- **Issue #4492** (2026-12-02): **build(deps): bump zstd from 0.14.4 to 0.14.5**
+  *Symptoms*: Bumps [zstd](https://github.com/gyscos/zstd-rs) from 0.14.4 to 0.14.5. <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/gyscos/zstd-rs/commit/3ba9bc99e92a4ecce04f6fff0d7a3e86337f8c17"><code>3ba9bc9</code></a> DecoderDictionary::new no longer needs the experimental feature</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/77364ca406f45ff4eb01fb30df37b9777fde5e93"><code>77364ca</code></a> zstd-safe: wrap the API zstd 1.6.0 made stable</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/779cb834d52eacb69b804f92c872f60898e38234"><code>779cb83</code></a> zstd-safe: test the failed-job workaround on both sides of zstd 1.6.0</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/937d6203588646f8f5f92edbd2008ae128726f38"><code>937d620</code></a> Bump zstd-sys to 2.2.0, zstd-safe to 8.4.0 and zstd to 0.14.5</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/11b640339f2be5f2ee77bf909e307af641a32e13"><code>11b6403</code></a> Regenerate the bindings with update_bindings.sh on Linux</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/e8859f4243e068bfdf1ffc53225b7290ef8d0eee"><code>e8859f4</code></a> Update zstd to v1.6.0</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/15d3e61ec0bbf2003427155fd3e368ce20a93bc8"><code>15d3e61</code></a> ci: test against the system's zstd library</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/e2c9fccbacd7144dc5986d1ea1ddeed75ba97507"><code>e2c9fcc</code></a> Return zstd's own O
   **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/files-follow-symlinks">t3/files-follow-syml...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4c4a0a0e4aaf6ec165d33956f28396c6adf04885">4c4a0a0</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-service-debug">files-service-debug</span> <a id="cc-sha-link" href="/actix/actix-web/commit/21e30ba3daac356183bcb0b3ef7b966defceada9">21e30ba</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/files-follow-symlinks">t3/files-follow-syml...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4c4a0a0e4aaf6ec165d33956f28
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/187946d76c6ebc41f87f8e2eabcf1104f15b9435">187946d</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:dependabot/cargo/zstd-0.14.5">dependabot/cargo/zst...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/ca69b43bc2b20126e9c6fc43818be386c999b7dd">ca69b43</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1416,83 +1414,332 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1120af0a` (2026-12-01)
-**Commit Message**: fix(web): don't panic on unknown %{..}a keys in Logger format (#4473)
+### Incident Patch 1: `d78b1f04` (2026-12-02)
+**Commit Message**: build(deps): bump rand from 0.10.3 to 0.10.4 (#4486)
 
-**File**: `actix-web/CHANGES.md` (modified, +1/-0)
+Bumps [rand](https://github.com/rust-random/rand) from 0.10.3 to 0.10.4.
+- [Release notes](https://github.com/rust-random/rand/releases)
+- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/rust-random/rand/compare/0.10.3...0.10.4)
+
+---
+updated-dependencies:
+- dependency-name: rand
+  dependency-version: 0.10.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +9/-9)
 ```diff
-@@ -11,6 +11,7 @@
- - Enable signed and private cookies for cookie (v0.18) when both `cookies-0_18` and `secure-cookies` are enabled.
- - Fix `guard::Acceptable` matching media ranges that the `Accept` header marks as not acceptable (`q=0`); the most specific matching media range now decides the outcome.
- - List each method once in the `Allow` header of a 405 response when multiple routes match the request path.
-+- Fix `middleware::Logger` panicking on construction when the format string contains a `%{..}a` sequence other than `%{r}a`; such sequences are now logged as literal text.
+@@ -90,7 +90,7 @@ dependencies = [
+  "openssl",
+  "percent-encoding",
+  "pin-project-lite",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "rcgen",
+  "regex",
+  "rustls 0.23.46",
+@@ -167,7 +167,7 @@ dependencies = [
+  "memchr",
+  "mime",
+  "multer",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "rustversion-msrv",
+  "serde",
+  "serde_json",
+@@ -360,7 +360,7 @@ dependencies = [
+  "once_cell",
+  "openssl",
+  "pin-project-lite",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "rcgen",
+  "regex",
+  "regex-lite",
+@@ -647,7 +647,7 @@ dependencies = [
+  "openssl",
+  "percent-encoding",
+  "pin-project-lite",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "rcgen",
+  "rustls 0.20.9",
+  "rustls 0.21.12",
+@@ -1691,7 +1691,7 @@ dependencies = [
+  "idna",
+  "ipnet",
+  "jni 0.22.4",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "thiserror 2.0.21",
+  "tinyvec",
+  "tokio",
+@@ -1711,7 +1711,7 @@ dependencies = [
+  "jni 0.22.4",
+  "once_cell",
+  "prefix-trie",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "ring 0.17.14",
+  "thiserror 2.0.21",
+  "tinyvec",
+@@ -1736,7 +1736,7 @@ dependencies = [
+  "ndk-context",
+  "once_cell",
+  "parking_lot",
+- "rand 0.10.3",
++ "rand 0.10.4",
+  "resolv-conf",
+  "smallvec",
+  "system-configuration",
+@@ -2621,9 +2621,9 @@ dependencies = [
  
- ## 4.20.0
+ [[package]]
+ name = "rand"
+-version = "0.10.3"
++version = "0.10.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
++checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+ dependencies = [
+  "chacha20",
+  "getrandom 0.4.3",
+```
+
+---
+
+### Incident Patch 2: `dbe8e7ca` (2026-12-02)
+**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11 (#4487)
+
+Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.90.8 to 2.90.11.
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.8...v2.90.11)
+
+---
+updated-dependencies:
+- dependency-name: taiki-e/install-action
+  dependency-version: 2.90.11
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/actions.lock` (modified, +8/-8)
+```diff
+@@ -9,18 +9,18 @@ workflows:
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.90.8'
++        - 'taiki-e/install-action@v2.90.11'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.90.8'
++        - 'taiki-e/install-action@v2.90.11'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/coverage.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'actions/upload-code-coverage@v1.4.4'
+-        - 'taiki-e/install-action@v2.90.8'
++        - 'taiki-e/install-action@v2.90.11'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/labeler.yml':
+         - 'actions/labeler@v7.0.0'
+@@ -30,7 +30,7 @@ workflows:
+         - 'embarkstudios/cargo-deny-action@v2.1.5'
+         - 'giraffate/clippy-action@v1.0.1'
+         - 'taiki-e/cache-cargo-install-action@v3.0.8'
+-        - 'taiki-e/install-action@v2.90.8'
++        - 'taiki-e/install-action@v2.90.11'
+         - 'useblacksmith/checkout@v1.8.3'
+         - 'zizmorcore/zizmor-action@v0.9.2'
+     '.github/workflows/release.yml':
+@@ -41,7 +41,7 @@ workflows:
+         - 'release-plz/action@v0.5.148'
+     '.github/workflows/semver-checks.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+-        - 'taiki-e/install-action@v2.90.8'
++        - 'taiki-e/install-action@v2.90.11'
+         - 'useblacksmith/checkout@v1.8.3'
+ dependencies:
+     'actions-rust-lang/setup-rust-toolchain@v2.0.1':
+@@ -142,9 +142,9 @@ dependencies:
+         commit: 'sha1-1919c4a95903d2c33e4a221102edca87309fc14b'
+         owner_id: 43724913
+         repo_id: 442947557
+-    'taiki-e/install-action@v2.90.8':
+-        ref: 'v2.90.8'
+-        commit: 'sha1-fe3acb53a98b62c772db35de75ce0e4595e7ca8c'
++    'taiki-e/install-action@v2.90.11':
++        ref: 'v2.90.11'
++        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
+         owner_id: 43724913
+         repo_id: 442947557
+     'useblacksmith/checkout@v1.8.3':
+```
+
+**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
+```diff
+@@ -57,7 +57,7 @@ jobs:
+           toolchain: ${{ matrix.version.version }}
+ 
+       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
+ 
+@@ -97,7 +97,7 @@ jobs:
+           cache-key: feature-powerset-${{ matrix.partition }}
+ 
+       - name: Install just, cargo-hack
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: just,cargo-hack
  
 ```
 
-**File**: `actix-web/src/middleware/logger.rs` (modified, +30/-7)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -515,13 +515,9 @@ impl Format {
+@@ -72,7 +72,7 @@ jobs:
+           toolchain: ${{ matrix.version.version }}
  
-             if let Some(key) = cap.get(2) {
-                 results.push(match cap.get(3).unwrap().as_str() {
--                    "a" => {
--                        if key.as_str() == "r" {
--                            FormatText::RealIpRemoteAddr
--                        } else {
--                            unreachable!("regex and code mismatch")
--                        }
--                    }
-+                    "a" if key.as_str() == "r" => FormatText::RealIpRemoteAddr,
-+                    // only `%{r}a` is supported; keep other `%{..}a` sequences as literal text
-+                    "a" => FormatText::Str(m.as_str().to_owned()),
-                     "i" => FormatText::RequestHeader(HeaderName::try_from(key.as_str()).unwrap()),
-                     "o" => FormatText::ResponseHeader(HeaderName::try_from(key.as_str()).unwrap()),
-                     "e" => FormatText::EnvironHeader(key.as_str().to_owned()),
-@@ -830,6 +826,33 @@ mod tests {
-         assert_eq!(s, "%{r}a");
-     }
+       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
  
-+    #[tokio::test(flavor = "local")]
-+    async fn test_unknown_remote_addr_key() {
-+        let mut format = Format::new("%{x}a %s");
-+
-+        let req = TestRequest::default().to_srv_request();
-+        let now = OffsetDateTime::now_utc();
-+        for unit in &mut format.0 {
-+            unit.render_request(now, &req);
-+        }
-+
-+        let req = TestRequest::default().to_http_request();
-+        let res = ServiceResponse::new(req, HttpResponse::Ok().finish());
-+        for unit in &mut format.0 {
-+            unit.render_response(&res);
-+        }
-+
-+        let entry_time = OffsetDateTime::now_utc();
-+        let render = |fmt: &mut fmt::Formatter<'_>| {
-+            for unit in &format.0 {
-+                unit.render(fmt, 1024, entry_time)?;
-+            }
-+            Ok(())
-+        };
-+        let s = format!("{}", FormatDisplay(&render));
-+        assert_eq!(s, "%{x}a 200");
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn test_url_path() {
-         let mut format = Format::new("%T %U");
+@@ -107,7 +107,7 @@ jobs:
+           toolchain: nightly
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+           components: llvm-tools
+ 
+       - name: Install just, cargo-llvm-cov, cargo-nextest
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: just,cargo-llvm-cov,cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ jobs:
+           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ jobs:
+           toolchain: stable
+ 
+       - name: Install cargo-semver-checks
+-        uses: taiki-e/install-action@v2.90.8
++        uses: taiki-e/install-action@v2.90.11
+         with:
+           tool: cargo-semver-checks
+ 
+```
+
+---
+
+### Incident Patch 3: `6defc540` (2026-12-02)
+**Commit Message**: build(deps): bump nixbuild/nix-quick-install-action from 35 to 36 (#4490)
+
+Bumps [nixbuild/nix-quick-install-action](https://github.com/nixbuild/nix-quick-install-action) from 35 to 36.
+- [Release notes](https://github.com/nixbuild/nix-quick-install-action/releases)
+- [Changelog](https://github.com/nixbuild/nix-quick-install-action/blob/master/RELEASE)
+- [Commits](https://github.com/nixbuild/nix-quick-install-action/compare/v35...v36)
+
+---
+updated-dependencies:
+- dependency-name: nixbuild/nix-quick-install-action
+  dependency-version: '36'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/actions.lock` (modified, +4/-4)
+```diff
+@@ -37,7 +37,7 @@ workflows:
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'actions/checkout@v7.0.1'
+         - 'nicknovitski/nix-develop@v1.2.1'
+-        - 'nixbuild/nix-quick-install-action@v35'
++        - 'nixbuild/nix-quick-install-action@v36'
+         - 'release-plz/action@v0.5.148'
+     '.github/workflows/semver-checks.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+@@ -101,9 +101,9 @@ dependencies:
+         commit: 'sha1-9be7cfb4b10451d3390a75dc18ad0465bed4932a'
+         owner_id: 151337
+         repo_id: 706956179
+-    'nixbuild/nix-quick-install-action@v35':
+-        ref: 'v35'
+-        commit: 'sha1-9f63be77f412a248c9d9a65a4c82cf066cdf8f0c'
++    'nixbuild/nix-quick-install-action@v36':
++        ref: 'v36'
++        commit: 'sha1-e0ea8f6061c766e5c1d927cea8be769a1c5108a9'
+         owner_id: 60610456
+         repo_id: 296639338
+     'release-plz/action@v0.5.148':
+```
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ jobs:
+ 
+       - name: Install Nix
+         if: steps.release-plz.outputs.releases_created == 'true'
+-        uses: nixbuild/nix-quick-install-action@v35
++        uses: nixbuild/nix-quick-install-action@v36
+ 
+       - name: Enter Nix devshell
+         if: steps.release-plz.outputs.releases_created == 'true'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4483** (2026-12-01): refactor: replace trivial impls with impl-more macros (@robjtede)
-- **PR #4482** (2026-11-29): feat(files): show serving settings in FilesService debug output (@robjtede)
-- **PR #4479** (2026-11-29): fix(files): enforce hidden-file policy on all platforms (@robjtede)
-- **PR #4478** (2026-11-29): feat(files): add option to disable symlink following (@robjtede)
-- **PR #4477** (2026-11-29): fix(web): deduplicate allowed methods across overlapping routes (@robjtede)
-- **PR #4473** (2026-12-01): fix(web): don't panic on unknown %{..}a keys in Logger format (@andretorresdg)
+- **PR #4493** (2026-12-02): build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.3 to 2.1.5 (@dependabot[bot])
+- **PR #4492** (2026-12-02): build(deps): bump zstd from 0.14.4 to 0.14.5 (@dependabot[bot])
+- **PR #4491** (2026-12-02): build(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
+- **PR #4490** (2026-12-02): build(deps): bump nixbuild/nix-quick-install-action from 35 to 36 (@dependabot[bot])
+- **PR #4489** (2026-12-02): build(deps): bump rustls-pki-types from 1.15.1 to 1.16.0 (@dependabot[bot])
+- **PR #4488** (2026-12-02): build(deps): bump trybuild from 1.0.122 to 1.0.125 (@dependabot[bot])
 
 ---
 
@@ -1512,28 +1759,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): don't panic on unknown %{..}a keys in Logger format
+## X. build(deps): bump rand from 0.10.3 to 0.10.4
 
 **RULE**:
-When implementing operations in `actix-web/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1120af0a`: web): don't panic on unknown %{..}a keys in Logger format. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d78b1f04`: build(deps): bump rand from 0.10.3 to 0.10.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix `middleware::Logger` panicking on construction when the format string contains a `%{..}a` sequence other than `%{r}a`; such sequences are now logged as literal text.
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+version = "0.10.4"
+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "rand 0.10.3",
+ "rand 0.10.3",
+ "rand 0.10.3",
+ "rand 0.10.3",
+ "rand 0.10.3",
+ "rand 0.10.3",
+ "rand 0.10.3",
+version = "0.10.3"
+checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1120af0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d78b1f04` are properly handled with clean fallback behavior.

@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "187946d7",
+    "sourceVersion": "3f7ceee9",
     "license": "Apache-2.0",
-    "contentHash": "a01efe093efd0b07c20d70083039a6e73f106523796bc6c7f4dcbf90bb56eb90",
-    "lastHarvestedAt": "2026-12-01T21:42:52.187Z",
+    "contentHash": "2083ecfa604d3a3044cf96ba0f46f570a370878bb309efeb0dd60cc364d24465",
+    "lastHarvestedAt": "2026-12-03T00:08:48.477Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "32277280",
+    "sourceVersion": "3c1eac4c",
     "license": "Apache-2.0",
-    "contentHash": "a2fba9eb86f6344078a25c45ff4a517a4859c89250645a508a8d564ae53a7692",
-    "lastHarvestedAt": "2026-12-02T03:25:09.554Z",
+    "contentHash": "99b423a7e5908141551d8f65a1bc8af86c39b8ef2921958fafbf9bc9e7ecc16c",
+    "lastHarvestedAt": "2026-12-03T00:08:59.912Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "5cfc5e56",
+    "sourceVersion": "0ed855e5",
     "license": "Apache-2.0",
-    "contentHash": "8d9458ee15db081c78b101df59985885f26a9d8b21f482881e32eb2fd3f1d92f",
-    "lastHarvestedAt": "2026-12-02T04:43:34.553Z",
+    "contentHash": "31f0806172def55e1bc72efe6853a5e1a47a127cc5725d610cfaf78bc0a9e9cb",
+    "lastHarvestedAt": "2026-12-03T00:08:55.958Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {
