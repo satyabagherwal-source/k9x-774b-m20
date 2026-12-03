@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:15:26.547Z",
-  "total_cycles_completed": 14732,
-  "total_learnings_persisted": 14732,
-  "total_rules_promoted": 12907,
+  "last_updated": "2026-12-03T04:25:04.214Z",
+  "total_cycles_completed": 14733,
+  "total_learnings_persisted": 14733,
+  "total_rules_promoted": 12908,
   "history": [
-    {
-      "timestamp": "2026-12-02T10:20:24.476Z",
-      "repository": "black-forest-labs/flux-3-image-klein",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T10:29:17.429Z",
       "repository": "pyannote/speaker-diarization-community-1",
@@ -1403,6 +1396,13 @@
       "repository": "kubearmor/KubeArmor",
       "learningId": "learn-github-kubearmor-kubearmor",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T04:25:04.214Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

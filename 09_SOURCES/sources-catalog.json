@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "cbf4fdaf",
+    "sourceVersion": "e6ae3053",
     "license": "NOASSERTION",
-    "contentHash": "0827e9aa76f48abd083095e2b78b78ba47b8164b7cd1a456efb27a6663115a0f",
-    "lastHarvestedAt": "2026-12-02T02:09:23.720Z",
+    "contentHash": "6e18c7ea799beae9ed94d2412e9b675811c761f386332d53bbcb936d63bc3713",
+    "lastHarvestedAt": "2026-12-03T04:25:04.208Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {

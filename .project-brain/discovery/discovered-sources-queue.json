@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T03:55:16.245Z",
+  "updated_at": "2026-12-03T04:25:14.859Z",
   "stats": {
-    "total_discovered": 13369,
-    "approved_pending_harvest": 12704,
+    "total_discovered": 13373,
+    "approved_pending_harvest": 12708,
     "harvested_count": 0,
     "rejected_count": 665,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12728,
+      "COMMUNITY_AND_EXPERT": 12732,
       "OFFICIAL_DOCUMENTATION": 357,
       "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
@@ -289493,6 +289493,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
         "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-925AD039C462": {
+      "id": "SRC-925AD039C462",
+      "url": "https://github.com/Dicklesworthstone/destructive_command_guard/issues/677",
+      "title": "https://github.com/Dicklesworthstone/destructive_command_guard/issues/677",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T04:25:14.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
+      }
+    },
+    "SRC-3D96F9D98068": {
+      "id": "SRC-3D96F9D98068",
+      "url": "https://positron.posit.co/assistant",
+      "title": "https://positron.posit.co/assistant",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T04:25:14.644Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
+      }
+    },
+    "SRC-E5C513BFF659": {
+      "id": "SRC-E5C513BFF659",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/925",
+      "title": "https://github.com/google-antigravity/antigravity-cli/issues/925",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T04:25:14.751Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
+      }
+    },
+    "SRC-2E8F8433230B": {
+      "id": "SRC-2E8F8433230B",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1358",
+      "title": "https://github.com/google-antigravity/antigravity-cli/issues/1358",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T04:25:14.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
       }
     }
   }

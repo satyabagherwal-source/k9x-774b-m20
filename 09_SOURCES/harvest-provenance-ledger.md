@@ -15577,3 +15577,4 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `dfb98ab8` | Multi-dimensional audit evidence | 2026-12-03T03:55:11.865Z |
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `b65ce188` | Multi-dimensional audit evidence | 2026-12-03T04:05:51.508Z |
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `0745763c` | Multi-dimensional audit evidence | 2026-12-03T04:15:26.486Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `e6ae3053` | Multi-dimensional audit evidence | 2026-12-03T04:25:04.208Z |

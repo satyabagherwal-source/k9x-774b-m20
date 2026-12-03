@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T04:15:39.792Z",
+  "last_updated": "2026-12-03T04:25:18.291Z",
   "total_records": 3201,
   "domains": {
     "A": {
@@ -9016,8 +9016,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "da6023e1004180f6bf50f48d67cd6e991ab2836e19adad4a2184daf1357fd13f",
-      "created_at": "2026-12-03T03:44:24.975Z"
+      "content_hash": "ffc95669cdf85b0cdf8c7b2a15cd12beffc14baa2289d3fa0be6673bdbf4f60b",
+      "created_at": "2026-12-03T04:25:18.291Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9934,8 +9934,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bb2cc448d3d9c71acc5693f9914b86c38bc2905caa7f05d6843e463e90588d49",
-      "created_at": "2026-12-03T04:15:39.792Z"
+      "content_hash": "bfc220b6e20d53fc3de6239c67e011254ca7a60ab8e041f863adf770a6985ddb",
+      "created_at": "2026-12-03T04:25:16.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -23632,8 +23632,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "eba90684cca121013e069ea0c20f37793dbae195aa55e800c4d1336b53b3780a",
-      "created_at": "2026-12-02T02:09:24.284Z"
+      "content_hash": "e2387cda4362a886007fd48e122ab84bb7a3aadd02a079e48128f1f5453c47e2",
+      "created_at": "2026-12-03T04:25:04.727Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -23650,8 +23650,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "18648a81409699a46251bff3e206eca97eee06cfa7e422dc10f4cb68189b1da1",
-      "created_at": "2026-12-02T02:09:33.574Z"
+      "content_hash": "37a780991719546608193968b88a2018f321d6498d0653840b1b1782eedb0403",
+      "created_at": "2026-12-03T04:25:15.587Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",

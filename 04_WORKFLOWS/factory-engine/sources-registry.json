@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T03:44:07.779Z",
+    "lastChecked": "2026-12-03T04:25:14.025Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T03:44:07.779Z"
+    "lastVerified": "2026-12-03T04:25:14.025Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T04:15:36.211Z",
-    "lastVerified": "2026-12-03T04:15:36.211Z",
+    "lastChecked": "2026-12-03T04:25:14.033Z",
+    "lastVerified": "2026-12-03T04:25:14.033Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -716,9 +716,9 @@
   "topoteretes-cognee": {
     "name": "cognee",
     "officialUrl": "https://github.com/topoteretes/cognee",
-    "lastChecked": "2026-12-02T07:22:32.112Z",
+    "lastChecked": "2026-12-03T04:25:11.522Z",
     "revisionIdentifier": "f63e43e4",
-    "lastVerified": "2026-12-02T07:22:32.112Z"
+    "lastVerified": "2026-12-03T04:25:11.522Z"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -1605,12 +1605,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "zama-ai/tfhe-rs",
+    "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T23:37:45.810Z",
-    "lastVerified": "2026-12-02T23:37:45.810Z",
+    "lastChecked": "2026-12-03T04:25:09.044Z",
+    "lastVerified": "2026-12-03T04:25:09.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -1619,7 +1619,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5c16aa7c"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -1941,9 +1942,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-02T09:16:26.812Z",
+    "lastChecked": "2026-12-03T04:25:06.661Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-02T09:16:26.812Z"
+    "lastVerified": "2026-12-03T04:25:06.661Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
@@ -5893,14 +5894,14 @@
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T02:09:22.299Z",
-    "lastVerified": "2026-12-02T02:09:22.299Z",
+    "lastChecked": "2026-12-03T04:25:02.737Z",
+    "lastVerified": "2026-12-03T04:25:02.737Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "0827e9aa76f48abd083095e2b78b78ba47b8164b7cd1a456efb27a6663115a0f",
+    "contentHash": "6e18c7ea799beae9ed94d2412e9b675811c761f386332d53bbcb936d63bc3713",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10348,5 +10349,19 @@
     "lastChecked": "2026-12-03T04:15:26.212Z",
     "revisionIdentifier": "4d5e732c",
     "lastVerified": "2026-12-03T04:15:26.212Z"
+  },
+  "sindresorhus-got": {
+    "name": "got",
+    "officialUrl": "https://github.com/sindresorhus/got",
+    "lastChecked": "2026-12-03T04:25:01.526Z",
+    "revisionIdentifier": "c196ad00",
+    "lastVerified": "2026-12-03T04:25:01.526Z"
+  },
+  "blackjacx-wwdc": {
+    "name": "WWDC",
+    "officialUrl": "https://github.com/Blackjacx/WWDC",
+    "lastChecked": "2026-12-03T04:25:04.054Z",
+    "revisionIdentifier": "4973be7a",
+    "lastVerified": "2026-12-03T04:25:04.054Z"
   }
 }
