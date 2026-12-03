@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T08:41:52.111Z",
+  "last_updated": "2026-12-03T08:54:54.905Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-OFKS",
+      "id": "CD-JWL4",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OFKS-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JWL4-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99382,11 +99382,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-D59E",
+      "id": "CD-JU76",
       "directive_title": "search): deduplicate nested code entities in ranked results",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D59E-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JU76-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99563,6 +99563,33 @@
       "source_repo": "dosco-graphjin",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B1F772-agent-drop-the-security-runtime-guidance.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-35F133",
+      "directive_title": "search): deduplicate nested code entities in ranked results",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-35F133-search-deduplicate-nested-code-entities-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-F9C92D",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F9C92D-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-D5140C",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5140C-bump-version-number.md",
       "staged_date": "2026-12-03"
     }
   ]

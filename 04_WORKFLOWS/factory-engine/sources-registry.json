@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T08:41:47.779Z",
-    "lastVerified": "2026-12-03T08:41:47.779Z",
+    "lastChecked": "2026-12-03T08:54:50.979Z",
+    "lastVerified": "2026-12-03T08:54:50.979Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:54:26.822Z",
-    "lastVerified": "2026-12-03T07:54:26.822Z",
+    "lastChecked": "2026-12-03T08:54:50.971Z",
+    "lastVerified": "2026-12-03T08:54:50.971Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1463,9 +1463,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-03T04:05:56.134Z",
+    "lastChecked": "2026-12-03T08:54:45.987Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-03T04:05:56.134Z"
+    "lastVerified": "2026-12-03T08:54:45.987Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2606,9 +2606,9 @@
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
-    "lastChecked": "2026-12-02T12:41:53.790Z",
+    "lastChecked": "2026-12-03T08:54:48.469Z",
     "revisionIdentifier": "0afa01aa",
-    "lastVerified": "2026-12-02T12:41:53.790Z"
+    "lastVerified": "2026-12-03T08:54:48.469Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -3544,9 +3544,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-02T14:03:08.239Z",
+    "lastChecked": "2026-12-03T08:54:43.487Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-02T14:03:08.239Z"
+    "lastVerified": "2026-12-03T08:54:43.487Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -7396,9 +7396,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-02T06:14:56.497Z",
+    "lastChecked": "2026-12-03T08:54:35.977Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-02T06:14:56.497Z"
+    "lastVerified": "2026-12-03T08:54:35.977Z"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -10933,5 +10933,19 @@
     "lastChecked": "2026-12-03T08:41:35.109Z",
     "revisionIdentifier": "cad737af",
     "lastVerified": "2026-12-03T08:41:35.109Z"
+  },
+  "evanw-esbuild": {
+    "name": "esbuild",
+    "officialUrl": "https://github.com/evanw/esbuild",
+    "lastChecked": "2026-12-03T08:54:38.471Z",
+    "revisionIdentifier": "f6058f83",
+    "lastVerified": "2026-12-03T08:54:38.471Z"
+  },
+  "mikeroyal-apple-silicon-guide": {
+    "name": "Apple-Silicon-Guide",
+    "officialUrl": "https://github.com/mikeroyal/Apple-Silicon-Guide",
+    "lastChecked": "2026-12-03T08:54:40.984Z",
+    "revisionIdentifier": "7e58c7d7",
+    "lastVerified": "2026-12-03T08:54:40.984Z"
   }
 }
