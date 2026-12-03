@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T15:10:52.557Z",
+  "last_updated": "2026-12-03T15:25:57.176Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3231,14 +3231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autogluon-chronos-2",
-      "content_hash": "2078def9b62a702bd12c514283506d7910682710d8914844fc84a8bca6cff644",
-      "verified_at": "2026-11-28T18:36:13.684Z",
+      "content_hash": "e86f8d00b5e3b9613681c617bf5d36616e65fa335818621bdf127c9cb37bc85c",
+      "verified_at": "2026-12-03T15:25:43.103Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:36:13.684Z"
+      "last_updated": "2026-12-03T15:25:43.103Z"
     },
     "deeplethe/solid-glass": {
       "repository": "deeplethe/solid-glass",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "c0f02eed75b1c7ee3403198d006d9ea640ae7b99a78ab17e35a16a88a4d3c301",
-      "verified_at": "2026-12-03T10:19:49.299Z",
+      "content_hash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
+      "verified_at": "2026-12-03T15:25:57.175Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T10:19:49.299Z"
+      "last_updated": "2026-12-03T15:25:57.176Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -19086,14 +19086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metrolistgroup-metrolist",
-      "content_hash": "895f6eb3ff8357ef1868f8ad398e2a7239c0bcfd2c8a92c5e691e897c258288a",
-      "verified_at": "2026-11-28T21:17:18.695Z",
+      "content_hash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
+      "verified_at": "2026-12-03T15:25:52.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:17:18.695Z"
+      "last_updated": "2026-12-03T15:25:52.797Z"
     },
     "GanymedeNil/document.ai": {
       "repository": "GanymedeNil/document.ai",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
-      "verified_at": "2026-12-02T12:51:37.192Z",
+      "content_hash": "53556664922f4cb191c27999978cb5484258bcaa76bc9f181b07dd8fe4252487",
+      "verified_at": "2026-12-03T15:25:48.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:51:37.192Z"
+      "last_updated": "2026-12-03T15:25:48.808Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

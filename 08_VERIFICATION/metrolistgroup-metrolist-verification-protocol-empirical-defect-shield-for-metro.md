@@ -4,22 +4,22 @@
 {
   "source_repository": "MetrolistGroup/Metrolist",
   "source_url": "https://github.com/MetrolistGroup/Metrolist",
-  "source_version": "dd8d66ae",
+  "source_version": "3a454ea1",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-28T21:17:18.914Z",
+  "timestamp": "2026-12-03T15:25:53.187Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metrolistgroup-metrolist",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) (Revision: `dd8d66ae`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-28T21:17:18.914Z`  
+> **Provenance**: Harvested from [MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) (Revision: `3a454ea1`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T15:25:53.187Z`  
 > **Learning ID**: `learn-github-metrolistgroup-metrolist`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `MetrolistGroup/Metrolist` (Commit: `dd8d66ae`)
+- **Target Repository**: `MetrolistGroup/Metrolist` (Commit: `3a454ea1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:17:17.602Z  
+> **Harvest Timestamp**: 2026-12-03T15:25:51.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Material Design YouTube Music client for Android, iOS and desktop
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15384 stars
+- **Stars / Engagement**: 15655 stars
 
 ---
 
@@ -227,6 +227,7 @@ data class PersistPlayerState(
     val radioQueueFinite: Boolean? = null,
     val radioQueue: Boolean = false,
     val explicitRadioQueue: Boolean? = null,
+    val radioQueueBootstrapPending: Boolean = false,
     val queueSessionId: Long? = null,
     val radioQueueChips: List<PersistRadioQueueChip> = emptyList(),
     val radioQueueSelectedChipId: String? = null,
@@ -235,6 +236,7 @@ data class PersistPlayerState(
     val radioQueueParams: String? = null,
     val radioQueueExplicitFeed: Boolean? = null,
     val revision: String? = null,
+    val recommendationLocked: Boolean = false,
 ) : java.io.Serializable
 
 internal class PlaybackPersistenceWriter(
@@ -257,6 +259,40 @@ internal class PlaybackPersistenceWriter(
 
     private var lastState: PersistPlayerState? = null
     private var lastCheckpoint: PlayerPositionCheckpoint? = null
+
+    fun currentRevision(): Long = revision.get()
+
+    fun consumePlayWhenReady(
+        expectedWriterRevision: Long,
+        expectedStateRevision: String?,
+        readState: () -> String,
+        readPosition: () -> String,
+        shouldCommit: () -> Boolean = { true },
+    ): Boolean {
+        synchronized(lock) {
+            if (revision.get() != expectedWriterRevision || !shouldCommit()) return false
+            val rawState = readState()
+            if (rawState.isBlank()) return true
+            val state =
+                runCatching {
+                    playbackPersistenceJson.decodeFromString(PersistPlayerState.serializer(), rawState)
+                }.getOrNull() ?: return true
+            if (state.revision != expectedStateRevision) return true
+            val checkpoint = state.validCheckpointOrNull(readPosition())
+            if (checkpoint != null) {
+                if (checkpoint.playWhenReady) {
+                    val updated = checkpoint.copy(playWhenReady = false, playbackState = 1)
+                    writePosition(playbackPersistenceJson.encodeToString(PlayerPositionCheckpoint.serializer(), updated))
+                    if (lastCheckpoint == checkpoint) lastCheckpoint = updated
+                }
+            } else if (state.playWhenReady) {
+                val updated = state.copy(playWhenReady = false, playbackState = 1)
+                writeStoredValue(playbackPersistenceJson.encodeToString(PersistPlayerState.serializer(), updated))
+                if (lastState == state) lastState = updated
+            }
+            return true
+        }
+    }
 
     fun write(request: Request) {
         synchronized(lock) {
@@ -326,19 +362,24 @@ internal data class PlayerPositionCheckpoint(
     val volume: Float,
 )
 
+private fun PersistPlayerState.validCheckpointOrNull(position: String): PlayerPositionCheckpoint? =
+    runCatching {
+        if (position.isBlank()) {
+            null
+        } else {
+            playbackPersistenceJson.decodeFromString(PlayerPositionCheckpoint.serializer(), position)
+        }
+    }.getOrNull()?.takeIf {
+        it.revision == revision &&
+            it.currentIndex in (queueSnapshot?.displayedItems ?: queueSongs).indices
+    }
+
 internal fun decodePersistPlayerState(
     raw: String,
     position: String,
 ): PersistPlayerState {
     val state = playbackPersistenceJson.decodeFromString(PersistPlayerState.serializer(), raw)
-    val checkpoint =
-        runCatching {
-            playbackPersistenceJson.decodeFromString(PlayerPositionCheckpoint.serializer(), position)
-        }.getOrNull()?.takeIf {
-            it.revision == state.revision &&
-                it.currentIndex in (state.queueSnapshot?.displayedItems ?: state.queueSongs).indices
-        }
-            ?: return state
+    val checkpoint = state.validCheckpointOrNull(position) ?: return state
     return state.copy(
         currentPosition = checkpoint.positionMs,
         currentMediaItemIndex = checkpoint.currentIndex,
@@ -369,6 +410,7 @@ import com.metrolist.shared.cast.CastState
 import com.metrolist.shared.cast.forQueueEntry
 import com.metrolist.shared.deviceconnect.DcPlaybackAction
 import com.metrolist.shared.deviceconnect.DcPlaybackCommand
+import com.metrolist.shared.deviceconnect.DcRepeatMode
 import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.RadioQueuePage
 import com.metrolist.shared.model.RadioRecommendationHistory
@@ -380,7 +422,6 @@ import com.metrolist.shared.model.selectRadioQueueChip
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackSeekSource
-import com.metrolist.shared.playback.QUEUE_SOURCE_ADDED_MANUALLY
 import com.metrolist.shared.playback.QUEUE_SOURCE_AUTO_MIX
 import com.metrolist.shared.playback.QUEUE_SOURCE_RECOMMENDED
 import com.metrolist.shared.playback.isAutoMixQueueSource
@@ -394,20 +435,21 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.getString
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class AndroidQueueCoordinator(
     private val context: Context,
@@ -419,10 +461,13 @@ internal class AndroidQueueCoordinator(
     private val onSessionReset: () -> Unit,
     private val onVideoSelected: (SongItem) -> Unit = {},
     private val castState: () -> CastState = { CastState() },
+    private val onRemotePlay: () -> Unit = {},
 ) {
     companion object {
         private const val TAG = "MusicService"
         private const val MAX_RADIO_CONTINUATION_PAGES = 10
+        private const val MAX_RADIO_BOOTSTRAP_ATTEMPTS = 3
+        private const val RADIO_BOOTSTRAP_RETRY_DELAY_MS = 1_000L
     }
 
     lateinit var transitions: AndroidQueueTransitions
@@ -448,16 +493,22 @@ internal class AndroidQueueCoordinator(
     private var radioQueuePlaylistId: String? = null
     private var radioQueueParams: String? = null
     private var isRadioQueue = false
+
+    @Volatile
     private var isExplicitRadioQueue = false
     val explicitRadioQueue: Boolean get() = isExplicitRadioQueue
     private val queuedSongIds = linkedSetOf<String>()
     private val recommendationHistory = RadioRecommendationHistory()
     private val queueSessionLock = Any()
+
+    @Volatile
     var isFiniteQueue = false
         private set
     private var recommendationRequestGeneration = 0L
     var recommendationBootstrapJob: Job? = null
         private set
+
+    @Volatile private var pendingRadioBootstrapSeedId: String? = null
     private var autoLoadMoreJob: Job? = null
     private val _playlistPage = MutableStateFlow<PlaylistPage?>(null)
     val playlistPageState = _playlistPage.asStateFlow()
@@ -467,6 +518,8 @@ internal class AndroidQueueCoordinator(
             _playlistPage.value = value
         }
     private var playlistPageJob: Job? = null
+    private var playlistSkipJob: Job? = null
+    private var playlistSkipEntryKey: Long? = null
     private var lastAutoLoadedSongId: String? = null
 
     @Volatile
@@ -474,6 +527,100 @@ internal class AndroidQueueCoordinator(
         private set
     private val pendingRestorePosition = PendingQueueRestorePosition()
     private var remoteLoadGeneration = 0L
+
+    @Volatile
+    var recommendationLockedSessionId: Long? = null
+
+    @Volatile
+    private var radioSeedLockedSessionId: Long? = null
+    val recommendationsLocked: Boolean get() = recommendationLockedSessionId == queueSessionId
+
+    fun lockRecommendationsForSelectedSong() {
+        synchronized(queueSessionLock) {
+            recommendationLockedSessionId = queueSessionId
+        }
+    }
+
+    fun lockRecommendationsForRadioSeed() {
+        synchronized(queueSessionLock) {
+            radioSeedLockedSessionId = queueSessionId
+        }
+    }
+
+    fun applyRemoteRecommendationLock(locked: Boolean) {
+        val wasLocked =
+            synchronized(queueSessionLock) {
+                val wasLocked = recommendationLockedSessionId == queueSessionId
+                recommendationLockedSessionId = queueSessionId.takeIf { locked }
+                wasLocked
+            }
+        if (wasLocked && !locked && !AndroidDeviceConnect.manager.remote.isFollowing) rearmAutoLoadMore()
+    }
+
+    fun rearmAutoLoadMore() {
+        lastAutoLoadedSongId = null
+        scheduleAutoLoadMore(currentAutoLoadMoreTrigger())
+    }
+
+    private fun currentAutoLoadMoreTrigger(sessionId: Long = queueSessionId): AutoLoadMoreTrigger {
+        val currentIndex = player.currentMediaItemIndex.value
+        val queue = player.songQueue.value
+        return AutoLoadMoreTrigger(
+            sessionId = sessionId,
+            currentIndex = currentIndex,
+            queueSize = queue.size,
+            currentSongId = queue.getOrNull(currentIndex)?.id,
+            shouldLoadMore =
+                shouldAutoLoadMore(
+                    currentIndex = currentIndex,
+                    queue = queue,
+                    autoLoadMore = Settings.shared.autoLoadMore,
+                    repeatMode = repeatMode.value,
+                ),
+        )
+    }
+
+    fun releaseRadioSeedLock(
+        sessionId: Long? = null,
+        rearmAutoLoad: Boolean = true,
+    ) {
+        val releasedSessionId =
+            synchronized(queueSessionLock) {
+                val lockedSessionId = radioSeedLockedSessionId
+                if (lockedSessionId != null && (sessionId == null || lockedSessionId == sessionId)) {
+                    radioSeedLockedSessionId = null
+                    lockedSessionId
+                } else {
+                    null
+                }
+            } ?: return
+        onSave()
+        if (!rearmAutoLoad || releasedSessionId != queueSessionId) return
+        lastAutoLoadedSongId = null
+        scheduleAutoLoadMore(currentAutoLoadMoreTrigger(releasedSessionId))
+    }
+
+    fun releaseRadioSeedLockKeepingSeed() {
+        val lockedSessionId =
+            synchronized(queueSessionLock) {
+                val locked = radioSeedLockedSessionId
+                if (locked == queueSessionId) {
+                    recommendationSeedSongId?.let { seed ->
+                        pendingRadioBootstrapSeedId = seed
+                        isRadioQueue = true
+                        isExplicitRadioQueue = true
+                        isFiniteQueue = false
+                        _repeatMode.value = Player.REPEAT_MODE_OFF
+                    }
+                }
+                locked
+            }
+        if (lockedSessionId != null) releaseRadioSeedLock(lockedSessionId)
+    }
+
+    fun clearPendingRadioBootstrapSeed() {
+        synchronized(queueSessionLock) { pendingRadioBootstrapSeedId = null }
+    }
 
     fun saveShuffleMode() {
         val queue = player.queueSnapshots.value
@@ -490,81 +637,7 @@ internal class AndroidQueueCoordinator(
         val queue = player.queueSnapshots.value
         if (queue.displayedItems.isEmpty()) return null
         val currentIndex = queue.currentIndex.coerceIn(queue.displayedItems.indices)
-        val persistedQueue = queue.copy(currentIndex = currentIndex)
-
-        val remote = castState().takeIf { it.isConnected }?.forQueueEntry(player.queueState.value)
-        val playing = remote?.isPlaying ?: player.isPlaying.value
-        return PersistPlayerState(
-            playWhenReady = playing,
-            currentMediaItemIndex = currentIndex,
-            currentPosition = remote?.positionMs ?: player.getRealtimePositionMs(),
-            queueSnapshot = persistedQueue,
-            playbackState = if (playing) 3 else 1,
-            repeatMode = repeatMode.value,
-            shuffleModeEnabled = persistedQueue.isShuffled,
-            volume = 1.0f,
-            queueTitle = queueTitleState.value,
-            radioQueueSeedSongId = recommendationSeedSongId,
-            radioQueueFinite = isFiniteQueue,
-            radioQueue = isRadioQueue,
-            explicitRadioQueue = isExplicitRadioQueue,
-            queueSessionId = queueSessionId.takeIf { isRadioQueue },
-            radioQueueChips =
-                queueChipsState.value.map { chip ->
-                    PersistRadioQueueChip(chip.id, chip.title, chip.playlistId, chip.params, chip.isSelected)
-                },
-            radioQueueSelectedChipId =
-                queueChipsState.value
-                    .firstOrNull { it.isSelected }
-                    ?.id,
-            radioQueueContinuation = radioQueueContinuation,
-            radioQueuePlaylistId = radioQueuePlaylistId,
-            radioQueueParams = radioQueueParams,
-            radioQueueExplicitFeed = radioQueueExplicitFeed,
-        )
-    }
-
-    fun restorePersistedQueue(
-        state: PersistPlayerState,
-        restoredQueue: MusicQueueSnapshot,
-        expectedQueueSessionId: Long,
-        restoreModes: Boolean,
-    ): Boolean =
-        synchronized(queueSessionLock) {
-            if (queueSessionId != expectedQueueSessionId || player.songQueue.value.isNotEmpty()) return@synchronized false
-            val restoredSongs = restoredQueue.displayedItems
-            val restoredSeed =
-                restoredQueue.originalItems.firstOrNull { !it.queueSourceTitle.isRecommendationGeneratedQueueSource() }
-                    ?: restoredSongs.getOrNull(restoredQueue.currentIndex)
-            val restoredMix = restoredQueue.originalItems.any { it.queueSourceTitle.isAutoMixQueueSource() }
-            resetQueueSession(
-                seedSongId = state.radioQueueSeedSongId ?: restoredSeed?.id,
-                queueTitle =
-                    state.queueTitle
-                        ?: restoredSeed?.title?.takeIf { restoredMix }?.let { context.getString(R.string.song_mix_title, it) },
-                finite = state.radioQueueFinite ?: !restoredMix,
-                sessionId = state.queueSessionId,
-            )
-            val restoredPosition = state.currentPosition
-            isRadioQueue = state.radioQueue || restoredMix
-            isExplicitRadioQueue = state.explicitRadioQueue ?: false
-            radioQueueContinuation = null
-            // A persisted continuation's recommendations mode is not stored, so after a
-            // restart its mode is unknown: discard it and let autoplay fetch a fresh page.
-            radioQueuePlaylistId = state.radioQueuePlaylistId
-            radioQueueParams = state.radioQueueParams
-            radioQueueExplicitFeed = state.radioQueueExplicitFeed ?: (
-                radioQueueParams != null ||
-                    radioQueuePlaylistId?.let { it != "RDAMVM$recommendationSeedSongId" } == true
-            )
-            queueChipsState.value =
-                state.radioQueueChips.map { chip ->
-                    RadioQueueChip(
-                        chip.id,
-                        chip.title,
-                        chip.playlistId,
-                        chip.params,
-                        state.radio
+        val persistedQu
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AndroidQueueTransitions.kt`
@@ -785,11 +858,20 @@ import androidx.media3.common.Player
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import com.metrolist.innertubex.extraction.StreamResolveException
+import com.metrolist.shared.deviceconnect.DcRepeatMode
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.playback.MusicQueueEntry
 import com.metrolist.shared.playback.PlaybackFailureCategory
 import com.metrolist.shared.playback.PlaybackFailureClassifier
+import com.metrolist.shared.playback.QueuePlaybackRequest
+import com.metrolist.shared.settings.AutomotiveSongPlaybackMode
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import timber.log.Timber
 
 internal fun nextMediaSessionRepeatMode(mode: Int): Int =
@@ -900,6 +982,105 @@ internal suspend fun addAutomotiveSongToQueue(
         Timber.e(error, "Automotive queue addition failed")
         SessionResult(SessionError.ERROR_IO)
     }
+}
+
+internal suspend fun resolveAutomotiveSearchSongQueue(
+    item: MediaItem,
+    library: AutomotiveMediaLibrary,
+    mode: AutomotiveSongPlaybackMode,
+): AutomotiveSongQueue? {
+    val isSearchSong =
+        AutomotiveMediaIds
+            .browseSong(item.mediaId)
+            ?.parentId
+            ?.startsWith("auto:search:") == true
+
+    if (isSearchSong && mode != AutomotiveSongPlaybackMode.QUEUE) {
+        return library.resolveSong(item)?.let { song ->
+            val effectiveMode =
+                if (
+                    mode == AutomotiveSongPlaybackMode.RADIO &&
+                    (song.isLocal || song.isPodcast || song.id.startsWith("local_"))
+                ) {
+                    AutomotiveSongPlaybackMode.SINGLE_SONG
+                } else {
+                    mode
+                }
+            AutomotiveSongQueue(songs = listOf(song), startIndex = 0, songPlaybackMode = effectiveMode)
+        } ?: library.resolveSongQueue(item)
+    }
+    return library.resolveSongQueue(item)
+}
+
+internal data class AutomotivePlaybackIntent(
+    val selectedSongOnly: Boolean,
+    val radioSeed: Boolean,
+    val remoteRepeatMode: DcRepeatMode?,
+)
+
+internal fun automotivePlaybackIntent(mode: AutomotiveSongPlaybackMode?): AutomotivePlaybackIntent =
+    AutomotivePlaybackIntent(
+        selectedSongOnly = mode == AutomotiveSongPlaybackMode.SINGLE_SONG,
+        radioSeed = mode == AutomotiveSongPlaybackMode.RADIO,
+        remoteRepeatMode = DcRepeatMode.OFF.takeIf { mode == AutomotiveSongPlaybackMode.RADIO },
+    )
+
+private data class AutomotiveRadioSeedState(
+    val request: QueuePlaybackRequest,
+    val currentIsSeed: Boolean,
+    val playing: Boolean,
+    val transitionPending: Boolean,
+)
+
+internal suspend fun awaitAutomotiveRadioSeed(
+    song: SongItem,
+    initialRequestId: Long,
+    requests: SharedFlow<QueuePlaybackRequest>,
+    currentSong: StateFlow<SongItem?>,
+    isPlaying: Flow<Boolean>,
+    isPlayingNow: () -> Boolean,
+    transitionPending: StateFlow<Boolean>,
+    latestRequestId: () -> Long,
+    isCurrentSession: () -> Boolean,
+    onAbandoned: () -> Unit,
+    playMix: (SongItem, Boolean) -> Unit,
+) {
+    val selectedId = song.originalQueueItemId ?: song.id
+
+    fun isSeedSong(candidate: SongItem): Boolean = candidate.id == song.id || (candidate.originalQueueItemId ?: candidate.id) == selectedId
+
+    var unrelatedSelection = false
+    combine(requests, currentSong, isPlaying, transitionPending) { request, current, playing, pending ->
+        AutomotiveRadioSeedState(request, current?.let { isSeedSong(it) } == true, playing, pending)
+    }.first { state ->
+        when {
+            state.request.requestId <= initialRequestId -> {
+                false
+            }
+
+            !isSeedSong(state.request.song) -> {
+                unrelatedSelection = true
+                true
+            }
+
+            else -> {
+                state.currentIsSeed && state.playing && !state.transitionPending
+            }
+        }
+    }
+    // A seek or resume can supersede the seed request while it is still resolving;
+    // follow the newest request instead of the one that started the wait.
+    val newest = requests.replayCache.lastOrNull()?.takeIf { it.requestId > initialRequestId }
+    val committed = currentSong.value
+    if (newest == null || unrelatedSelection || !isSeedSong(newest.song) ||
+        newest.requestId != latestRequestId() || !isCurrentSession() ||
+        committed == null || !isSeedSong(committed)
+    ) {
+        onAbandoned()
+        return
+    }
+    // A pause after readiness must not re-enable playback inside playMix.
+    playMix(committed, isPlayingNow())
 }
 
 ```
@@ -1080,11 +1261,16 @@ internal fun queuePlaybackResolveBudget(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5434** (2026-11-28): **Statistics does not sync from Windows to Android**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Windows, Android  ### Version  14.0.1  ### Issue  Works :  1. Listen to a music on Android 2. Open Metrolist on Windows 3. Go to statistics, set time to "from today to today" 4. Music you just listened to on Android _shows up_  What doesnt work :  1. Listen to a music on Windows 2. Open Metrolist on Android 3. Go to statistics, set time to "from today to today" 4. Music you just listened to on Windows **doesn't** show up  ### Logs  ```shell  ```
+- **Issue #5698** (2026-12-03): **Wrapped is Missing**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Android  ### Version  14.0.1  ### Issue  Wrapped does not show up, and it also does not appear when I go into Statistics. It just seems to be completely missing from my app.  It is also December 3, so it should appear.  ### Logs  ```shell  ```
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/MetrolistGroup/Metrolist/issues/5668 </dd> </dl> </details> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  MetrolistGroup/Metrolist#5180 - feat(stats): add Metrolist Wrapped [merged] MetrolistGroup/Metrolist#5667 - feat(statistics): add clipped galleries and collapsing header [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by sele
+  > To answer the bot, it is past Dec 3 and it still does not appear anywhere on the app for me.
 
-- **Issue #5421** (2026-11-28): **Sign-in session cleanup failed**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Windows  ### Version  14.0.1  ### Issue  I elected not to sign in into my Google account and this window showed up and now I have to kill the whole app. It won't close  <img width="586" height="693" alt="Screenshot 2026-11-26 185914" src="https://github.com/user-attachments/assets/0bbbb2f3-d94b-4ec6-9123-bed1885e2cde" />  ### Logs  ```shell  ```
+- **Issue #5695** (2026-12-03): **Can't add albums or songs to library**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Android  ### Version  14.0.1  ### Issue  Can't add songs or albums to library. And even after removing songs some songs still remain in library   ### Logs  ```shell  ```
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/MetrolistGroup/Metrolist/issues/4851 </dd> </dl> </details> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  MetrolistGroup/Metrolist#5686 - feat(library): allow removing albums from library item menus [closed] MetrolistGroup/Metrolist#4537 - Add Track Number to CSV Import/Export & Fix Duplicate Resources Build Error [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   Y
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1101,275 +1287,478 @@ internal fun queuePlaybackResolveBudget(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f326a4b` (2026-11-28)
-**Commit Message**: fix(desktop): skip shared WebView2 cleanup when cancelling Windows login (#5423)
+### Incident Patch 1: `bb7a34aa` (2026-12-03)
+**Commit Message**: fix(crash): draw the crash logs screen on a themed surface (#5688)
 
-* fix(desktop): skip shared WebView2 cleanup on Windows login cancel and allow closing on cleanup failure
+The crash logs screen showed black text on a dark background on Android. CrashLogsScreen drew no Surface, and the Android crash activity and iOS host give it no background, so its text used the default black content color. The screen now wraps its content in a Surface, which supplies the theme's surface and on-surface colors.
 
-* fix(desktop): keep failed cookie cleanup blocking on non-Windows platforms
+AI usage: Claude Opus 5.5
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/LoginDialog.kt` (modified, +2/-2)
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/crash/CrashLogsScreen.kt` (modified, +42/-38)
 ```diff
-@@ -152,9 +152,9 @@ fun LoginDialog(
-     var cleanupAttempt by remember { mutableStateOf(0) }
-     val defaultCleanupError = stringResource(Res.string.webview_cleanup_failed)
-     val requestDismiss: () -> Unit = {
--        if (loginCompleted || isSwitchingChannel) {
-+        if (loginCompleted || isSwitchingChannel || OsUtil.isWindows) {
-             onDismissRequest()
--        } else {
-+        } else if (!cleanupRequested || cleanupError != null) {
-             cleanupRequested = true
-             cleanupError = null
-             cleanupAttempt += 1
-```
-
----
-
-### Incident Patch 2: `f05377f1` (2026-11-28)
-**Commit Message**: fix(desktop): sync playbackDuration before currentTrack changes (#5422)
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/playback/PlayerState.kt` (modified, +10/-1)
-```diff
-@@ -1285,7 +1285,16 @@ object PlayerState {
-         newTrack: SongItem?,
-         startArtworkFetch: Boolean = true,
-     ) {
--        currentTrack = newTrack?.let(SongMetadataState::apply)
-+        val nextTrack = newTrack?.let(SongMetadataState::apply)
-+        if (currentTrack?.id != nextTrack?.id) {
-+            playbackDuration.value =
-+                if (!castManager.state.value.isConnected && player.currentSong.value?.id == nextTrack?.id) {
-+                    player.duration.value.takeIf { it > 0L } ?: ((nextTrack?.duration ?: 0L) * 1000L)
-+                } else {
-+                    (nextTrack?.duration ?: 0L) * 1000L
-+                }
-+        }
-+        currentTrack = nextTrack
-         artworkPreview = artworkPreview.forTrack(currentTrack?.id, currentArtworkUrl)
-         artwork.updateTrack(currentTrack, startArtworkFetch)
-     }
-```
-
----
-
-### Incident Patch 3: `a4012630` (2026-11-28)
-**Commit Message**: fix(lyrics): accept LRCLIB candidates that only have a Lyricsfile (#5431)
-
-* fix(lyrics): accept word-synced lyricsfile-only LRCLIB candidates
-
-* test(lyrics): include second word in lyricsfile-only fixture
-
-* fix(lyrics): fall back when ranked lyricsfile fails conversion
-
-* fix(lyrics): fall back to plain lyrics when synced LRC is empty
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/api/lyrics/LrcLibLyricsProvider.kt` (modified, +36/-31)
-```diff
-@@ -44,44 +44,45 @@ class LrcLibLyricsProvider(
-     ): String? {
-         val knownDuration = duration?.takeIf { it > 0 }
-         val trimmedAlbum = album?.trim()?.takeIf { it.isNotEmpty() }
--        val primary = searchBestCandidate(title, artist, knownDuration, trimmedAlbum)
--        val best =
--            primary
--                ?: run {
--                    val fallbackTitle = stripFeatAndDecorators(title)
--                    if (trimmedAlbum != null || fallbackTitle != title) {
--                        searchBestCandidate(fallbackTitle, artist, knownDuration, album = null)
--                    } else {
--                        null
--                    }
+@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
+ import androidx.compose.material3.ButtonDefaults
+ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextButton
+ import androidx.compose.runtime.Composable
+@@ -67,47 +68,50 @@ fun CrashLogsScreen(
+         onCopy = if (reportToShare == null) null else ({ scope.launch { clipboard.setText(reportToShare.text) } }),
+         onShare = reportToShare?.let { report -> { onShare(report.text) } },
+     )
+-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+-        Text(stringResource(Res.string.crash_logs), style = MaterialTheme.typography.headlineSmall)
+-        CrashScreenshotHintText()
+-        Row {
+-            TextButton(onClick = {
+-                if (selected !=
+-                    null
+-                ) {
+-                    selected = null
+-                } else {
+-                    onClose()
 -                }
--                ?: return null
-+        searchCandidates(title, artist, knownDuration, trimmedAlbum)
-+            .firstNotNullOfOrNull { candidateToMlx(it, title, artist) }
-+            ?.let { return it }
- 
--        if (best.hasWordSync) {
--            best.lyricsfile
--                ?.let { runCatching { lyricsfileToMlx(it, title, artist, sourceId = best.id.toString()) }.getOrNull() }
-+        val fallbackTitle = stripFeatAndDecorators(title)
-+        if (trimmedAlbum == null && fallbackTitle == title) return null
-+        return searchCandidates(fallbackTitle, artist, knownDuration, album = null)
-+            .firstNotNullOfOrNull { candidateToMlx(it, title, artist) }
-+    }
-+
-+    private fun candidateToMlx(
-+        candidate: LrcLibResponse,
-+        title: String,
-+        artist: String,
-+    ): String? {
-+        if (candidate.hasWordSync) {
-+            candidate.lyricsfile
-+                ?.let { runCatching { lyricsfileToMlx(it, title, artist, sourceId = candidate.id.toString()) }.getOrNull() }
-                 ?.takeIf(MlxParser::isMlxFormat)
-                 ?.let { return it }
-         }
--        val synced = best.syncedLyrics?.takeIf { it.isNotBlank() }
--        return if (synced != null) {
--            lrcToMlx(synced, title, artist, source = "LrcLib", sourceId = best.id.toString())
--        } else {
--            val plain = best.plainLyrics?.takeIf { it.isNotBlank() } ?: return null
--            MlxBuilder()
--                .meta("LrcLib", sourceId = best.id.toString())
--                .song(title = title, artist = artist)
--                .apply { plain.lines().forEach { line -> if (line.isNotBlank()) unsyncedLine(line.trim()) } }
--                .build()
+-            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_close)) }
+-            TextButton(onClick = {
+-                selected = null
+-                scope.launch { state.clear() }
+-            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_clear)) }
 -        }
-+        candidate.syncedLyrics
-+            ?.takeIf { it.isNotBlank() }
-+            ?.let { lrcToMlx(it, title, artist, source = "LrcLib", sourceId = candidate.id.toString()) }
-+            ?.let { return it }
-+        val plain = candidate.plainLyrics?.takeIf { it.isNotBlank() } ?: return null
-+        return MlxBuilder()
-+            .meta("LrcLib", sourceId = candidate.id.toString())
-+            .song(title = title, artist = artist)
-+            .apply { plain.lines().forEach { line -> if (line.isNotBlank()) unsyncedLine(line.trim()) } }
-+            .build()
-     }
- 
--    private suspend fun searchBestCandidate(
-+    private suspend fun searchCandidates(
-         queryTitle: String,
-         artist: String,
-         knownDuration: Long?,
-         album: String?,
--    ): LrcLibResponse? {
-+    ): List<LrcLibResponse> {
-         val responseText =
-             httpClient
-                 .prepareGet("$baseUrl/search") {
-@@ -90,7 +91,7 @@ class LrcLibLyricsProvider(
-                     if (artist.isNotBlank()) parameter("artist_name", artist)
-                     if (album != null) parameter("album_name", album)
-                     if (knownDuration != null) parameter("duration", knownDuration / 1000)
--                }.readLyricsText() ?: return null
-+                }.readLyricsText() ?: return emptyList()
- 
-         val response = json.decodeFromString<List<LrcLibResponse>>(responseText)
-         val normTitle = MusicVideoMatcher.normalizeTitle(queryTitle)
-@@ -105,7 +106,11 @@ class LrcLibLyricsProvider(
-                     titleMatchesCandidate(queryTitle, normTitle, coreTitle, candidate.name) &&
-                     artistMatchesCandidate(normArtist, artistTokens, candidate.artistName) &&
-                     (knownDuration == null || abs(candidate.duration * 1000 - knownDuration) <= 10_000) &&
--                    (!candidate.syncedLyrics.isNullOrBlank() || !candidate.plainLyrics.isNullOrBlank())
-+                    (
-+                        (candidate.hasWordSync && !candidate.lyricsfile.isNullOrBlank()) ||
-+                            !candidate.syncedLyrics.isNullOrBlank() ||
-+                            !candidate.plainLyrics.isNullOrBlank()
-+                    )
-             }.sortedWith(
-                 compareByDescending<LrcLibResponse> { candidate ->
-                     MusicVideoMatcher.normalizeTitle(candidate.name) == normTitle
-@@ -117,7 +122,7 @@ class LrcLibLyricsProvider(
-                 }.thenBy { candidate -> knownDuration?.let { abs(candidate.duration * 1000 - it) } ?: 0f }
-                     .thenByDe
+-        val report = selected
+-        if (report != null) {
++    // The Android and iOS hosts draw no background, so without a Surface the text falls back to black.
++    Surface(Modifier.fillMaxSize()) {
++        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
++            Text(stringResource(Res.string.crash_logs), style = MaterialTheme.typography.headlineSmall)
++            CrashScreenshotHintText()
+             Row {
+-                TextButton(
+-                    onClick = { scope.launch { clipboard.setText(report.text) } },
+-                    shapes = ButtonDefaults.shapes(),
+-                ) { Text(stringResource(Res.string.crash_copy_logs)) }
+-                TextButton(
+-                    onClick = { onShare(report.text) },
+-                    shapes = ButtonDefaults.shapes(),
+-                ) { Text(stringResource(Res.string.crash_share_logs)) }
++                TextButton(onClick = {
++                    if (selected !=
++                        null
++                    ) {
++                        selected = null
++                    } else {
++                        onClose()
++                    }
++                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_close)) }
++                TextButton(onClick = {
++                    selected = null
++                    scope.launch { state.clear() }
++                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_clear)) }
+             }
+-            SelectionContainer(Modifier.weight(1f)) {
+-                DragScrollableColumn {
+-                    items(chunks.size) { index -> Text(chunks[index].removeSuffix("\n")) }
++            val report = selected
++            if (report != null) {
++                Row {
++                    TextButton(
++                        onClick = { scope.launch { clipboard.setText(report.text) } },
++                        shapes = ButtonDefaults.shapes(),
++                    ) { Text(stringResource(Res.string.crash_copy_logs)) }
++                    TextButton(
++                        onClick = { onShare(report.text) },
++                        shapes = ButtonDefaults.shapes(),
++                    ) { Text(stringResource(Res.string.crash_share_logs)) }
+                 }
+-            }
+-        } else {
+-            if (reports.isEmpty()) Text(stringResource(Res.string.crash_no_log))
+-            DragScrollableColumn {
+-                items(reports, key = { it.id }) { entry ->
+-                    TextButton(onClick = { selected = entry }, shapes = ButtonDefaults.shapes()) {
+-                        Text("${Instant.fromEpochMilliseconds(entry.timestamp)} ·\u00a0${entry.version}")
++                SelectionContainer(Modifier.weight(1f)) {
++                    DragScrollableColumn {
++                        items(chunks.size) { index -> Text(chunks[index].removeSuffix("\n")) }
++                    }
++                }
++            } else {
++                if (reports.isEmpty()) Text(stringResource(Res.string.crash_no_log))
++                DragScrollableColumn {
++                    items(reports, key = { it.id }) { entry ->
++                        TextButton(onClick = { selected = entry }, shapes = ButtonDefaults.shapes()) {
++                            Text("${Instant.fromEpochMilliseconds(entry.timestamp)} ·\u00a0${entry.version}")
++                        }
+                     }
+                 }
+             }
 ```
 
-**File**: `shared/src/commonTest/kotlin/com/metrolist/shared/api/lyrics/LrcLibLyricsProviderTest.kt` (modified, +87/-0)
+---
+
+### Incident Patch 2: `e493a2a3` (2026-12-03)
+**Commit Message**: fix(stats): count synced YouTube copies of local plays once (#5691)
+
+Statistics counted a song played in Metrolist and the same play pulled in from YouTube history as two plays, while Wrapped keeps only the larger of the two counts per song and day. YouTube history has no recorded durations, so both screens showed the same listening time but different play counts (8285 vs 7958 in the report). Song, artist and album statistics, the daily chart and most-played songs now use the same per-day merge as Wrapped. Hourly buckets are unchanged because they already exclude YouTube rows without a precise time.
+
+AI usage: Claude Opus 5.5 (claude-opus-5-5)
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/db/HistoryStats.kt` (modified, +9/-8)
 ```diff
-@@ -170,4 +170,91 @@ class LrcLibLyricsProviderTest {
-                 client.close()
+@@ -241,7 +241,6 @@ private suspend fun MusicDatabase.statGroups(
+     untilMs: Long,
+     catalogArtistIds: Boolean,
+     songsOnly: Boolean = false,
+-    mergeSourcesByDay: Boolean = false,
+     groupByDay: Boolean = false,
+     includeExcluded: Boolean = false,
+ ): List<HistoryStatGroup> =
+@@ -269,7 +268,8 @@ private suspend fun MusicDatabase.statGroups(
+                         (if (groupByDay) ", strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime')" else "") +
+                         " ORDER BY lastPlayedAt DESC"
+                 },
+-                mergeSourcesByDay = mergeSourcesByDay,
++                // Statistics and Wrapped share one play count, so a local play and its synced YouTube copy count once.
++                mergeSourcesByDay = true,
+                 includeExcluded = includeExcluded,
+             ),
+         )
+@@ -396,6 +396,7 @@ private suspend fun MusicDatabase.timeBuckets(
+                 untilMs,
+                 catalogArtistIds,
+                 "$precisionFilter GROUP BY bucket ORDER BY bucket",
++                mergeSourcesByDay = !hourly,
+             ),
+         )
+     }
+@@ -507,27 +508,27 @@ suspend fun MusicDatabase.historyStatisticsSnapshot(
+     catalogArtistIds: Boolean = false,
+     localTime: Boolean = true,
+     lastFm: List<LastFmListen> = emptyList(),
+-): HistoryStatisticsSnapshot = statisticsSnapshot(sinceMs, untilMs, catalogArtistIds, localTime, mergeSourcesByDay = false, lastFm = lastFm)
++): HistoryStatisticsSnapshot = statisticsSnapshot(sinceMs, untilMs, catalogArtistIds, localTime, wrapped = false, lastFm = lastFm)
+ 
+ suspend fun MusicDatabase.wrappedStatisticsSnapshot(
+     sinceMs: Long,
+     untilMs: Long,
+     lastFm: List<LastFmListen> = emptyList(),
+ ): HistoryStatisticsSnapshot =
+-    statisticsSnapshot(sinceMs, untilMs, catalogArtistIds = true, localTime = true, mergeSourcesByDay = true, lastFm = lastFm)
++    statisticsSnapshot(sinceMs, untilMs, catalogArtistIds = true, localTime = true, wrapped = true, lastFm = lastFm)
+ 
+ private suspend fun MusicDatabase.statisticsSnapshot(
+     sinceMs: Long,
+     untilMs: Long,
+     catalogArtistIds: Boolean,
+     localTime: Boolean,
+-    mergeSourcesByDay: Boolean,
++    wrapped: Boolean,
+     lastFm: List<LastFmListen> = emptyList(),
+ ): HistoryStatisticsSnapshot =
+     withContext(Dispatchers.Default) {
+         withHistoryStatExclusions(sinceMs, untilMs) {
+             val stored =
+-                statGroups(sinceMs, untilMs, catalogArtistIds, mergeSourcesByDay = mergeSourcesByDay, groupByDay = lastFm.isNotEmpty())
++                statGroups(sinceMs, untilMs, catalogArtistIds, groupByDay = lastFm.isNotEmpty())
+             val storedMetadata = artistMetadata(stored)
+             val allGroups = if (lastFm.isEmpty()) stored else statGroups(sinceMs, untilMs, catalogArtistIds, includeExcluded = true)
+             val visibleGroups = if (lastFm.isEmpty()) stored else statGroups(sinceMs, untilMs, catalogArtistIds)
+@@ -569,7 +570,7 @@ private suspend fun MusicDatabase.statisticsSnapshot(
+                 artistStatistics(groups, metadata),
+                 albumStatistics(groups, metadata.groupBy({ it.songId }, { it.name }), catalogArtistIds),
+                 HistoryTotals(groups.sumOf { it.playCount }, groups.sumOf { it.playTimeMs }),
+-                if (mergeSourcesByDay) {
++                if (wrapped) {
+                     wrappedDays(sinceMs, untilMs, catalogArtistIds, merged.includedPlays)
+                 } else {
+                     timeBuckets(sinceMs, untilMs, false, localTime, catalogArtistIds).withPlays(merged.addedPlayTimes, localTime)
+@@ -579,7 +580,7 @@ private suspend fun MusicDatabase.statisticsSnapshot(
+                 songItems = statisticsSongs(songs.filterNot { it.songId.startsWith("lastfm:") }.take(500)).distinctBy { it.id },
+                 lastFmPlays = merged.included,
+                 lastFmAmbiguousPlays = merged.ambiguous,
+-                longestSession = if (mergeSourcesByDay) longestSession(sinceMs, untilMs, catalogArtistIds) else null,
++                longestSession = if (wrapped) longestSession(sinceMs, untilMs, catalogArtistIds) else null,
+             )
+         }
+     }
+```
+
+---
+
+### Incident Patch 3: `595ab535` (2026-12-03)
+**Commit Message**: fix: steady library reorder, center landscape controls and drop Wrapped notes (#5687)
+
+- Library manual reorder now saves the order once the drag ends. Saving on every swap changed `manualOrder`, which restarted the async list preparation during the drag and made rows and the scroll position jump.
+- The phone landscape player centers the title, seek bar and transport controls as one group in the right pane, as TV and tall windows already did. Before, short windows pinned them to the top.
+- The Wrapped summary no longer shows the source, merge and Last.fm notes under "Share your summary". Their four base strings are removed.
+
+fixes: #5398
+fixes: #5404
+
+AI usage: Claude Opus 5.5 (claude-opus-5-5)
+
+**File**: `docs/development.md` (modified, +2/-2)
+```diff
+@@ -169,7 +169,7 @@ Android and the shared iOS host keep the mini player and full player in one pers
+ 
+ Android and iOS full players show Cast in the top bar when available and Queue and Lyrics at the bottom. Android TV hides Cast and player Share controls in every layout. Song menus on TV omit Share and divide the primary row between the remaining actions. Standard and Vintage put Sleep timer, Shuffle and Repeat in connected bottom buttons. Classic puts Repeat, Previous, Play/Pause, Next and Like in its main row, Sleep timer between Queue and Lyrics, and Shuffle in the queue. Tablet layouts and the narrow pane beside a landscape queue use the connected buttons, omitting Shuffle for Classic. All timer buttons open the same dialog and control the same session state. The iOS host disables casting.
+ 
+-Touch windows at least 600 dp wide and 320 dp tall use the two-pane player when wider than tall, including tablets whose height exceeds 600 dp. Artwork and bottom actions occupy the left pane; metadata, the seek bar, transport controls and overflow occupy the right. Artwork fits the space above the action row. In touch windows at least 600 dp tall, metadata, the seek bar and transport controls form one vertically centered group. Short landscape windows keep their previous spacing. The phone sheet background fills the cutout area, with safe insets on content and the mini player. TV keeps its existing layout selection. Landscape and tablet layouts reserve the bottom row outside the scrolling player content. Connected buttons overflow when the row is too narrow; Classic measures its labels and fits an active countdown into the remaining space. Rotation resets layout-dependent visibility offsets, and cancelled sheet drags return to the current anchor dimensions.
++Touch windows at least 600 dp wide and 320 dp tall use the two-pane player when wider than tall, including tablets whose height exceeds 600 dp. Artwork and bottom actions occupy the left pane; metadata, the seek bar, transport controls and overflow occupy the right. Artwork fits the space above the action row. In touch windows, metadata, the seek bar and transport controls form one vertically centered group, with a smaller gap in windows under 520 dp tall. The phone sheet background fills the cutout area, with safe insets on content and the mini player. TV keeps its existing layout selection. Landscape and tablet layouts reserve the bottom row outside the scrolling player content. Connected buttons overflow when the row is too narrow; Classic measures its labels and fits an active countdown into the remaining space. Rotation resets layout-dependent visibility offsets, and cancelled sheet drags return to the current anchor dimensions.
+ 
+ The portrait player moves one animated album-cover renderer between the artwork and lyrics thumbnail inside the shared element. Static and animated artwork keep the same bounds transition. Lyrics thumbnails use `ComponentShapes.SmallThumbnailShape`, and lyrics action buttons have transparent containers. The collapsed phone queue toolbar keeps its drag and tap region without a visible handle.
+ 
+@@ -319,7 +319,7 @@ Metrolist Wrapped opens from Statistics throughout the year and covers the curre
+ 
+ When Last.fm is signed in, Wrapped pages through `user.getRecentTracks` with fixed calendar-year timestamp bounds and 200 scrobbles per page. It verifies the page totals and limits the combined response size to 64 MiB. If the limit is exceeded or refresh fails, it keeps the last complete result in the current screen session. Scrobbles match by case-folded artist and complete title, preserving version labels. A uniquely matched song uses the largest daily count across Last.fm and the existing combined history. Unmatched Last.fm tracks add separate plays; ambiguous matches are excluded and counted in the source note. Exclusions still apply. Scrobbles add no measured time and are never written to the history database or used as YouTube playback IDs. For additional Last.fm plays, album rankings use each retained scrobble's own album metadata. The daily maximum keeps the newest extra scrobbles; missing album metadata contributes to song and artist totals only. Metadata differences can leave overlap undetected.
+ 
+-Wrapped uses history saved on the device, including retained imports. Historic local plays do not reliably identify an account, so the recap is not account-specific. Date groups can represent a day or a broader imported period. Wrapped makes no streak or exact-hour claims from them. Time includes recorded durations only; older imports can have incomplete duration metadata. Refresh respects YouTube history sync and privacy settings, and the recap remains usable from saved history when a refresh fails. The YouTube recent-history feed does not establish full-year coverage. Wrapped's summary chapter warns that older YouTube plays can be missing and explains the sources. The summary PNG carries the period, totals and a compact coverage
+```
+
+**File**: `docs/wrapped-research.md` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ The native recap uses a different authentication path. An observed request in th
+ 
+ The observed official recap described a seasonal period, not the selected current calendar year. Its prepared totals cannot be relabeled as annual totals or added to saved-event totals. General YouTube watch history is also not automatically a YouTube Music event ledger. Unclassified video records must not enter music rankings just because they are older.
+ 
+-[Google's history guidance](https://support.google.com/youtubemusic/answer/6364666) directs Music users to Manage watch history and confirms that watch-history settings are shared with YouTube. Google My Activity is a possible source of retained activity, but the existing YouTube cookie bundle produced its signed-out page in the desktop probe. An HTTP 200, bootstrap script or activity callback name does not establish an authenticated response. The application's embedded desktop WebView was also opened with its existing profile and reported the signed-out My Activity bundle, without activity cards. A full-year Music retrieval path remains unverified. The in-app report and its PNG warn that older YouTube plays can be missing; the PNG places a compact coverage note beneath the rankings.
++[Google's history guidance](https://support.google.com/youtubemusic/answer/6364666) directs Music users to Manage watch history and confirms that watch-history settings are shared with YouTube. Google My Activity is a possible source of retained activity, but the existing YouTube cookie bundle produced its signed-out page in the desktop probe. An HTTP 200, bootstrap script or activity callback name does not establish an authenticated response. The application's embedded desktop WebView was also opened with its existing profile and reported the signed-out My Activity bundle, without activity cards. A full-year Music retrieval path remains unverified. The PNG places a compact coverage note beneath the rankings.
+ 
+ The maintainer confirmed that the saved desktop YouTube session belongs to the phone account. Subsequent account-menu reads through `WEB_REMIX` and `WEB` returned the same account name and email. These identity checks do not establish equivalent history coverage between the feeds.
+ 
+```
+
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +0/-4)
+```diff
+@@ -5770,24 +5770,20 @@
+     <string name="wrapped_short">Wrapped</string>
+     <string name="wrapped_cover_heading">You pressed play.</string>
+     <string name="wrapped_time_heading">Time well spent</string>
+-    <string name="wrapped_history_scope">Saved Metrolist and YouTube history, plus Last.fm when connected and loaded. The recent YouTube feed may omit older plays.</string>
+     <string name="wrapped_year">Your %1$s Wrapped</string>
+     <string name="wrapped_chapter">%1$s of %2$s</string>
+     <string name="wrapped_summary">Your year in music</string>
+     <string name="wrapped_empty">There are no saved plays for this year yet. Listen to music or sync your YouTube history to build your Wrapped.</string>
+     <string name="wrapped_measured_time">Measured listening time</string>
+     <string name="wrapped_time_coverage">Based on %1$s plays with recorded durations, out of %2$s combined plays. Imported durations may be incomplete.</string>
+-    <string name="wrapped_merge_note">Includes saved Metrolist and YouTube history, plus Last.fm when connected and loaded. Uniquely matched artist and title pairs use the largest daily count. Unmatched Last.fm songs add plays; ambiguous matches are excluded. This can undercount separate plays. Listening time includes recorded durations only.</string>
+     <string name="wrapped_share_summary">Share your summary</string>
+     <string name="wrapped_soundtrack">Soundtrack</string>
+-    <string name="wrapped_lastfm_loading">Loading this year of Last.fm history…</string>
+     <string name="wrapped_share_history_note">Saved history; older YouTube plays may be missing. Daily overlap may undercount.</string>
+     <string name="wrapped_share_sync_failed">YouTube refresh failed.</string>
+     <string name="wrapped_share_lastfm_loading">Last.fm history is still loading.</string>
+     <string name="wrapped_share_lastfm_failed">Last.fm refresh failed; saved results may be used.</string>
+     <string name="wrapped_share_lastfm_included">Last.fm included; ambiguous matches are excluded.</string>
+     <string name="wrapped_lastfm_failed">Last.fm could not refresh. This recap uses the last complete result from this visit, if available.</string>
+-    <string name="wrapped_lastfm_coverage">%1$s Last.fm scrobbles included; %2$s ambiguous scrobbles excluded. Metadata differences can leave some overlap undetected.</string>
+     <string name="wrapped_sync_failed">YouTube history could not refresh. This recap uses history already saved on this device.</string>
+     <string name="wrapped_top_song">Your top song</string>
+     <string name="wrapped_top_artist">Your top artist</string>
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/player/PlayerLayout.kt` (modified, +2/-2)
+```diff
+@@ -949,7 +949,7 @@ internal fun LandscapePlayerContent(
+                 .landscapePlayerInsets(),
+     ) {
+         val compactHeight = maxHeight < 520.dp
+-        val centerControls = !isTv && maxHeight >= 600.dp
++        val centerControls = !isTv
+         val primaryControlSize = if (compactHeight) 64.dp else 104.dp
+         val horizontalPadding = if (compactHeight) 16.dp else LandscapePlayerHorizontalPadding
+         val verticalPadding = if (compactHeight) 8.dp else LandscapePlayerVerticalPadding
+@@ -1517,7 +1517,7 @@ internal fun LandscapePlayerContent(
+                             )
+ 
+                             if (centerControls) {
+-                                Spacer(Modifier.height(24.dp))
++                                Spacer(Modifier.height(if (compactHeight) 12.dp else 24.dp))
+                             } else if (!isTv) {
+                                 Spacer(Modifier.weight(1f))
+                             }
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/screens/LibraryContent.kt` (modified, +21/-3)
+```diff
+@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextButton
+ import androidx.compose.material3.ToggleButton
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.Immutable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+@@ -296,7 +297,18 @@ fun LibraryContent(
+                 emptyList()
              }
          }
-+
-+    @Test
-+    fun selectsWordSyncedLyricsfileWhenLegacyLyricsAreAbsent() =
-+        runTest {
-+            val lyricsfile =
-+                """
-+                version: '1.0'
-+                metadata:
-+                  title: Track
-+                  artist: Artist
-+                  duration_ms: 180000
-+                  instrumental: false
-+                lines:
-+                - text: Word line
-+                  start_ms: 1000
-+                  end_ms: 2000
-+                  words:
-+                  - text: 'Word '
-+                    start_ms: 1000
-+                    end_ms: 1500
-+                  - text: line
-+                    start_ms: 1500
-+                    end_ms: 2000
-+                """.trimIndent()
-+            val body =
-+                buildJsonArray {
-+                    addJsonObject {
-+                        put("id", 42)
-+                        put("name", "Track")
-+                        put("artistName", "Artist")
-+                        put("duration", 180)
-+                        put("instrumental", false)
-+                        put("hasWordSync", true)
-+                        put("lyricsfile", lyricsfile)
-+                    }
-+                }.toString()
-+            val client = HttpClient(MockEngine { respond(body) })
-+            try {
-+                val lyrics = assertNotNull(LrcLibLyricsProvider(client).getLyrics("Track", "Artist", 180_000))
-+                val document = MlxParser.parse(lyrics)
-+                assertEquals("42", document.meta.sourceId)
-+                assertEquals("Word line", document.lines.single().text)
-+            } finally {
-+                client.close()
-+            }
+-    var reorderOrder by remember(manualOrder) { mutableStateOf(manualOrder) }
++    val reorderOrderState = remember(manualOrder) { mutableStateOf(manualOrder) }
++    var reorderOrder by reorderOrderState
++    val pendingOrderState by rememberUpdatedState(reorderOrderState)
++    val savedManualOrder by rememberUpdatedState(manualOrder)
++    val saveManualOrder by rememberUpdatedState(onManualOrderChange)
++    // Drags save on release; keep swaps from a drag cut short by leaving the screen.
++    DisposableEffect(Unit) {
++        onDispose {
++            val pending = pendingOrderState.value
++            if (pending != savedManualOrder) saveManualOrder(pending)
 +        }
-+
-+    @Test
-+    fun fallsBackWhenWordSyncedLyricsfileIsUnsupported() =
-+        runTest {
-+            val unsupportedLyricsfile =
-+                """
-+                version: '2.0'
-+                lines:
-+                - text: Unsupported
-+                  start_ms: 1000
-+                """.trimIndent()
-+            val body =
-+                buildJsonArray {
-+                    addJsonObject {
-+                        put("id", 43)
-+                        put("name", "Track")
-+                        put("artistName", "Artist")
-+                        put("duration", 180)
-+                        put("instrumental", false)
-+                        put("hasWordSync", true)
-+                        put("lyricsfile", unsupportedLyricsfile)
++    }
+     val reorderEnabled = effectiveSortType == LibrarySortType.MANUAL && searchQuery.isBlank()
+     val artistAliases =
+         if (effectiveSortType == LibrarySortType.NAME && (effectiveFilter == null || effectiveFilter == LibraryFilter.ARTISTS)) {
+@@ -402,6 +414,7 @@ fun LibraryContent(
+         fun moveItem(
+             from: YTItem,
+             to: YTItem,
++            persist: Boolean = true,
+         ) {
+             scrollState.requestScrollToItem(scrollState.firstVisibleItemIndex, scrollState.firstVisibleItemScrollOffset)
+             reorderOrder =
+@@ -413,7 +426,7 @@ fun LibraryContent(
+                     HiddenLibraryItem.from(to).key,
+                 )
+             haptics.perform(HapticEvent.DRAG_SNAP)
+-            onManualOrderChange(reorderOrder)
++            if (persist) onManualOrderChange(reorderOrder)
+         }
+         val sizedGrid = isGridView && useGridItemSize && pinchColumns == 0
+         val gridGap = if (isGridView) (14 - (if (pinchColumns > 0) pinchColumns else gridColumns) * 2).dp else 8.dp
+@@ -463,9 +476,14 @@ fun LibraryContent(
+                             if (reorderEnabled) {
+                                 val fromItem = searchedItems.firstOrNull { it.libraryReorderKey == from.key }
+                                 val toItem = searchedItems.firstOrNull { it.libraryReorderKey == to.key }
+-                                if (fromItem != null && toItem != null) moveItem(fromItem, toItem)
++                                if (fromItem != null && toItem != null) moveItem(fromItem, toItem, persist = false)
+                             }
+                         }
++                    // Saving on every swap re-prepares the list mid-drag and makes the rows jump, so save once the drag ends.
++                    val dragging = reorderState.isAnyItemDragging
++                    LaunchedEffect(dragging) {
++                        if (!dragging && reorderOrder != manualOrder) onManualOrderChange(reorderOrder)
 +                    }
-+                    addJsonObject {
-+                        put("id", 44)
-+                        put("name", "Track")
-+                        put("artistName", "Artist")
-+                        put("duration", 180)
-+                        put("instrumental", false)
-+                        put("plainLyrics", "Fallback plain line")
-+                    }
-+                }.toString()
-+            val client = HttpClient(MockEngine { respond(body) })
-+            try {
-+                val lyrics = assertNotNull(LrcLibLyricsProvider(client).getLyrics("Track", "Artist", 180_000))
-+                val document = MlxParser.parse(lyrics)
-+                assertEquals("44", document.meta.sourceId)
-+                assertEquals("Fallback plain line", document.lines.single().text)
-+            } finally {
-+                client.close()
-+            }
-+        }
- }
+                     val reorderScrollConnection =
+                         remember(reorderState) { LibraryReorderScrollConnection { reorderState.isAnyItemDragging } }
+                     DragScrollableGrid(
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/wrapped/WrappedScreen.kt` (modified, +1/-40)
+```diff
+@@ -146,18 +146,14 @@ import com.metrolist.shared.generated.resources.wrapped_biggest_day
+ import com.metrolist.shared.generated.resources.wrapped_chapter
+ import com.metrolist.shared.generated.resources.wrapped_cover_heading
+ import com.metrolist.shared.generated.resources.wrapped_empty
+-import com.metrolist.shared.generated.resources.wrapped_history_scope
+ import com.metrolist.shared.generated.resources.wrapped_home_card_dismissed
+-import com.metrolist.shared.generated.resources.wrapped_lastfm_coverage
+ import com.metrolist.shared.generated.resources.wrapped_lastfm_failed
+-import com.metrolist.shared.generated.resources.wrapped_lastfm_loading
+ import com.metrolist.shared.generated.resources.wrapped_listening_age_detail
+ import com.metrolist.shared.generated.resources.wrapped_listening_age_eyebrow
+ import com.metrolist.shared.generated.resources.wrapped_listening_age_headline
+ import com.metrolist.shared.generated.resources.wrapped_longest_session
+ import com.metrolist.shared.generated.resources.wrapped_longest_streak
+ import com.metrolist.shared.generated.resources.wrapped_measured_time
+-import com.metrolist.shared.generated.resources.wrapped_merge_note
+ import com.metrolist.shared.generated.resources.wrapped_minutes_listened
+ import com.metrolist.shared.generated.resources.wrapped_peak_hour
+ import com.metrolist.shared.generated.resources.wrapped_share_history_note
+@@ -322,7 +318,6 @@ fun WrappedScreen(
+     showBackButton: Boolean = false,
+     onHomeCardRetired: (message: String) -> Unit = {},
+ ) {
+-    val formatter = rememberStatisticsFormatter()
+     val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
+     val range = remember(today) { StatisticsDateRange(LocalDate(today.year, 1, 1), today) }
+     val lastFmUser =
+@@ -444,31 +439,6 @@ fun WrappedScreen(
+                     }
+                 }
+             } else {
+-                val notes =
+-                    listOfNotNull(
+-                        stringResource(Res.string.wrapped_sync_failed).takeIf { syncFailed },
+-                        when {
+-                            lastFmLoading || (lastFmLoaded && appliedLastFm !== lastFm) -> {
+-                                stringResource(Res.string.wrapped_lastfm_loading)
+-                            }
+-
+-                            lastFmFailed -> {
+-                                stringResource(Res.string.wrapped_lastfm_failed)
+-                            }
+-
+-                            lastFmLoaded -> {
+-                                stringResource(
+-                                    Res.string.wrapped_lastfm_coverage,
+-                                    formatter.number(result.lastFmPlays.toLong()),
+-                                    formatter.number(result.lastFmAmbiguousPlays.toLong()),
+-                                )
+-                            }
+-
+-                            else -> {
+-                                null
+-                            }
+-                        },
+-                    )
+                 WrappedReport(
+                     result,
+                     database,
+@@ -480,7 +450,6 @@ fun WrappedScreen(
+                     bottomContentPadding,
+                     onBack,
+                     showBackButton,
+-                    notes,
+                     listOfNotNull(
+                         stringResource(Res.string.wrapped_share_history_note),
+                         stringResource(Res.string.wrapped_share_sync_failed).takeIf { syncFailed },
+@@ -535,7 +504,6 @@ private fun WrappedReport(
+     bottomContentPadding: Dp,
+     onBack: () -> Unit,
+     showBackButton: Boolean,
+-    notes: List<String>,
+     shareFooter: String,
+     onHomeCardRetired: (message: String) -> Unit,
+ ) {
+@@ -809,7 +777,6 @@ private fun WrappedReport(
+                                     listeningAge,
+                                     title,
+                                     measuredPlays,
+-                                    notes,
+                                     true,
+                                     motionEnabled,
+                                     Modifier.padding(28.dp),
+@@ -918,7 +885,6 @@ private fun WrappedReport(
+                             listeningAge,
+                             title,
+                             measuredPlays,
+-                            notes,
+                             visible,
+                             motionEnabled,
+                             Modifier
+@@ -1074,7 +1040,6 @@ private fun WrappedChapterContent(
+     listeningAge: ListeningAgeData?,
+     title: String,
+     measuredPlays: Int,
+-    notes: List<String>,
+     visible: Boolean,
+     motionEnabled: Boolean,
+     modifier: Modifier = Modifier,
+@@ -1093,7 +1058,7 @@ private fun WrappedChapterContent(
+                 WrappedChapter.DAY -> WrappedBiggestDay(snapshot, palette, visible, motionEnabled, spin)
+                 WrappedChapter.MIX -> WrappedMix(state, snapshot, palette, visible, motionEnabled, spin)
+                 Wrappe
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5463** (closed): feat(player): show the lyrics view beside the artwork (@xonha)
-- **PR #5452** (closed): fix(updates): surface install status and launch prompt in foreground … (@toohiggh)
-- **PR #5440** (2026-11-28): fix(ios): keep the prepared track during crossfade (@hehbveh)
-- **PR #5437** (2026-11-28): fix(android): sync YouTube history when loading statistics (@sahuadarsh0)
-- **PR #5435** (2026-11-28): feat(lyrics): add setting to always show background vocals (@MetaPixxl)
-- **PR #5431** (2026-11-28): fix(lyrics): accept LRCLIB candidates that only have a Lyricsfile (@toohiggh)
+- **PR #5704** (2026-12-03): revert(player): remove bottom button customization (@nyxiereal)
+- **PR #5703** (2026-12-03): fix(settings): preserve saved palette choices across updates (@nyxiereal)
+- **PR #5694** (2026-12-03): fix(wrapped): log statistics snapshot failures (@nyxiereal)
+- **PR #5692** (2026-12-03): fix(artist): filter uncredited videos from artist pages (@nyxiereal)
+- **PR #5691** (2026-12-03): fix(stats): count synced YouTube copies of local plays once (@nyxiereal)
+- **PR #5690** (2026-12-03): fix(settings): match Android settings row text to the shared settings pages (@nyxiereal)
 
 ---
 
@@ -1389,33 +1778,80 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): skip shared WebView2 cleanup when cancelling Windows login
+## X. crash): draw the crash logs screen on a themed surface
 
 **RULE**:
-When implementing operations in `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/LoginDialog.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/kotlin/com/metrolist/shared/ui/crash/CrashLogsScreen.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f326a4b`: desktop): skip shared WebView2 cleanup when cancelling Windows login. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb7a34aa`: crash): draw the crash logs screen on a themed surface. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/LoginDialog.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/com/metrolist/shared/ui/crash/CrashLogsScreen.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        if (loginCompleted || isSwitchingChannel || OsUtil.isWindows) {
-        } else if (!cleanupRequested || cleanupError != null) {
+import androidx.compose.material3.Surface
+    // The Android and iOS hosts draw no background, so without a Surface the text falls back to black.
+    Surface(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+            Text(stringResource(Res.string.crash_logs), style = MaterialTheme.typography.headlineSmall)
+            CrashScreenshotHintText()
+                TextButton(onClick = {
+                    if (selected !=
+                        null
+                    ) {
+                        selected = null
+                    } else {
+                        onClose()
+                    }
+                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_close)) }
+                TextButton(onClick = {
+                    selected = null
+                    scope.launch { state.clear() }
+                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_clear)) }
+            val report = selected
+            if (report != null) {
+                Row {
+                    TextButton(
+                        onClick = { scope.launch { clipboard.setTex
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        if (loginCompleted || isSwitchingChannel) {
-        } else {
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+        Text(stringResource(Res.string.crash_logs), style = MaterialTheme.typography.headlineSmall)
+        CrashScreenshotHintText()
+        Row {
+            TextButton(onClick = {
+                if (selected !=
+                    null
+                ) {
+                    selected = null
+                } else {
+                    onClose()
+                }
+            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_close)) }
+            TextButton(onClick = {
+                selected = null
+                scope.launch { state.clear() }
+            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_clear)) }
+        }
+        val report = selected
+        if (report != null) {
+                TextButton(
+                    onClick = { scope.launch { clipboard.setText(report.text) } },
+                    shapes = ButtonDefaults.shapes(),
+                ) { Text(stringResource(Res.string.crash_copy_logs)) }
+                TextButton(
+                    onClick = { onShare(report.text) },
+                    shapes = Butt
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f326a4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb7a34aa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

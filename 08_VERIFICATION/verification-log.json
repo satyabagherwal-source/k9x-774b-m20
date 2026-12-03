@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-0RLK",
-    "timestamp": "2026-12-02T00:56:28.088Z",
-    "repository": "sentence-transformers/all-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-    "contentHash": "7a545c7ddce5ffd6d94d6c572024cf2315c32cdd37807c467825b778171b9158",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-13WG",
-    "timestamp": "2026-12-02T00:56:44.032Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "342162f61b51a0c2b03778644a0d6814898909af632807624c0f53f0bed130af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-DYTA",
-    "timestamp": "2026-12-02T01:06:43.966Z",
-    "repository": "BAAI/bge-reranker-v2-m3",
-    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-    "contentHash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-E14X",
-    "timestamp": "2026-12-02T01:06:46.977Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-Q0J9",
     "timestamp": "2026-12-02T01:16:06.069Z",
     "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -7490,6 +7430,66 @@
     "repository": "trufflesecurity/trufflehog",
     "learningId": "learn-github-trufflesecurity-trufflehog",
     "contentHash": "f3f3f9feab7a84b2eb082e97b99062dc19c21b98d4ee5a82aff6c5aac6a6ffbd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-IHBH",
+    "timestamp": "2026-12-03T15:25:43.085Z",
+    "repository": "autogluon/chronos-2",
+    "learningId": "learn-huggingface-autogluon-chronos-2",
+    "contentHash": "e86f8d00b5e3b9613681c617bf5d36616e65fa335818621bdf127c9cb37bc85c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-ILPW",
+    "timestamp": "2026-12-03T15:25:48.788Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "53556664922f4cb191c27999978cb5484258bcaa76bc9f181b07dd8fe4252487",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-IOSR",
+    "timestamp": "2026-12-03T15:25:52.779Z",
+    "repository": "MetrolistGroup/Metrolist",
+    "learningId": "learn-github-metrolistgroup-metrolist",
+    "contentHash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-IS6E",
+    "timestamp": "2026-12-03T15:25:57.158Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

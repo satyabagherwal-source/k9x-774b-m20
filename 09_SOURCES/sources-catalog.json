@@ -2065,8 +2065,8 @@
     "sourceUrl": "https://huggingface.co/autogluon/chronos-2",
     "sourceVersion": "hf-autogluon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "2078def9b62a702bd12c514283506d7910682710d8914844fc84a8bca6cff644",
-    "lastHarvestedAt": "2026-11-28T18:36:13.676Z",
+    "contentHash": "e86f8d00b5e3b9613681c617bf5d36616e65fa335818621bdf127c9cb37bc85c",
+    "lastHarvestedAt": "2026-12-03T15:25:43.091Z",
     "learningId": "learn-huggingface-autogluon-chronos-2"
   },
   "deeplethe-solid-glass": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "08caf267",
+    "sourceVersion": "94f41e98",
     "license": "BSD-3-Clause",
-    "contentHash": "c0f02eed75b1c7ee3403198d006d9ea640ae7b99a78ab17e35a16a88a4d3c301",
-    "lastHarvestedAt": "2026-12-03T10:19:49.288Z",
+    "contentHash": "921d63101c6a71dc119013403b6aa263cb1433d5a74ce88c8f55eadb96f18669",
+    "lastHarvestedAt": "2026-12-03T15:25:57.164Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -12663,10 +12663,10 @@
     "repository": "MetrolistGroup/Metrolist",
     "platform": "github",
     "sourceUrl": "https://github.com/MetrolistGroup/Metrolist",
-    "sourceVersion": "dd8d66ae",
+    "sourceVersion": "3a454ea1",
     "license": "GPL-3.0",
-    "contentHash": "895f6eb3ff8357ef1868f8ad398e2a7239c0bcfd2c8a92c5e691e897c258288a",
-    "lastHarvestedAt": "2026-11-28T21:17:18.688Z",
+    "contentHash": "0c00a63fc6fe9f5955da144d74d29ddd24e7d34898dcf8cc3401c5dfb416b7d9",
+    "lastHarvestedAt": "2026-12-03T15:25:52.784Z",
     "learningId": "learn-github-metrolistgroup-metrolist"
   },
   "ganymedenil-document.ai": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "f04a4f90",
+    "sourceVersion": "9ac2f058",
     "license": "Apache-2.0",
-    "contentHash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
-    "lastHarvestedAt": "2026-12-02T12:51:37.183Z",
+    "contentHash": "53556664922f4cb191c27999978cb5484258bcaa76bc9f181b07dd8fe4252487",
+    "lastHarvestedAt": "2026-12-03T15:25:48.794Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

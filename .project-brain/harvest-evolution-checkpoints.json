@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T15:11:02.302Z",
+  "last_updated": "2026-12-03T15:26:05.837Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -1413,7 +1413,7 @@
       "staged_for_review": 1
     },
     "hf-autogluon-chronos-2-learnings.md": {
-      "processed_at": "2026-11-28T18:36:35.159Z",
+      "processed_at": "2026-12-03T15:26:03.170Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3093,7 +3093,7 @@
       "staged_for_review": 1
     },
     "metrolistgroup-metrolist-learnings.md": {
-      "processed_at": "2026-11-28T21:17:23.405Z",
+      "processed_at": "2026-12-03T15:26:03.957Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3703,7 +3703,7 @@
       "staged_for_review": 0
     },
     "apache-maka-learnings.md": {
-      "processed_at": "2026-12-02T12:51:43.573Z",
+      "processed_at": "2026-12-03T15:26:01.317Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4313,7 +4313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7320,
+  "total_dossiers_evaluated": 7323,
   "total_canonical_promoted": 694,
-  "total_staged_for_review": 5550
+  "total_staged_for_review": 5552
 }

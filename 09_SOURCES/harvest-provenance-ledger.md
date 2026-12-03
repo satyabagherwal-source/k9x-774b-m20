@@ -15735,3 +15735,7 @@ Every entry in this ledger must capture:
 | `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `1272eac2` | Multi-dimensional audit evidence | 2026-12-03T15:10:46.295Z |
 | `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `ccb0ee62` | Multi-dimensional audit evidence | 2026-12-03T15:10:49.466Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `02cfdef9` | Multi-dimensional audit evidence | 2026-12-03T15:10:52.548Z |
+| `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-12-03T15:25:43.091Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `9ac2f058` | Multi-dimensional audit evidence | 2026-12-03T15:25:48.794Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `3a454ea1` | Multi-dimensional audit evidence | 2026-12-03T15:25:52.784Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `94f41e98` | Multi-dimensional audit evidence | 2026-12-03T15:25:57.164Z |

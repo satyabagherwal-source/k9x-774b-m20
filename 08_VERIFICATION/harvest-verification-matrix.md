@@ -15702,3 +15702,7 @@
 | `CYCLE-20261203-Z9CI` | `2026-12-03T15:10:46.290Z` | `meta/docusaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12031` | Yes (`db861dc1...`) |
 | `CYCLE-20261203-ZBSK` | `2026-12-03T15:10:49.460Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12032` | Yes (`aab33b98...`) |
 | `CYCLE-20261203-ZE68` | `2026-12-03T15:10:52.544Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12033` | Yes (`f3f3f9fe...`) |
+| `CYCLE-20261203-IHBH` | `2026-12-03T15:25:43.085Z` | `autogluon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md` | Yes (`e86f8d00...`) |
+| `CYCLE-20261203-ILPW` | `2026-12-03T15:25:48.788Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12034` | Yes (`53556664...`) |
+| `CYCLE-20261203-IOSR` | `2026-12-03T15:25:52.779Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12035` | Yes (`0c00a63f...`) |
+| `CYCLE-20261203-IS6E` | `2026-12-03T15:25:57.158Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12036` | Yes (`921d6310...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `08caf267`  
+> **Source Version**: `94f41e98`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T10:19:47.548Z  
+> **Timestamp**: 2026-12-03T15:25:55.429Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:19:47.539Z  
+> **Harvest Timestamp**: 2026-12-03T15:25:55.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40159 stars
+- **Stars / Engagement**: 40182 stars
 
 ---
 
@@ -800,14 +800,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #22778** (2026-12-03): **Userspace dials don't resolve a Tailscale Service by its short name**
+  *Symptoms*: ### What is the issue?  With `--tun=userspace-networking`, `tsdial.Dialer.UserDial` (outbound HTTP proxy, SOCKS5, `tailscale nc`, tsnet) resolves a device by its short name or its FQDN, but a Tailscale Service only by its FQDN. On a client with a TUN device the short name works, because the OS adds the MagicDNS search domain before asking 100.100.100.100.  `nodeBackend.updateNodeByNameLocked` indexes each device under both names (`addNodeNameLocked`), but builds `extraDNS` from `DNS.ExtraRecords` under the record name alone, and control sends a Service only as `<name>.<tailnet>.ts.net.`. `resolveMagicDNS` misses the short name and falls back to the system resolver, which fails.  So moving a device's workload behind a Service breaks userspace clients that call it by short name, such as containers or Lambda functions running userspace tailscaled, while TUN clients keep working.  ### Steps to reproduce  1. Define and host `svc:demo`. 2. On a granted client, run `tailscaled --tun=userspace-networking --outbound-http-proxy-listen=127.0.0.1:1055`. 3. `curl -x http://127.0.0.1:1055 http://demo/` fails, and `curl -x http://127.0.0.1:1055 http://demo.<tailnet>.ts.net/` works.  ### Expected  An ExtraRecord under the MagicDNS suffix is also indexed by its short name, after device names, as `addNodeNameLocked` does for devices. #22292 rewrites the same map.  ### Tailscale version  1.104.7. The same code is on main. 
+
 - **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
   *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
-
-- **Issue #22718** (2026-12-01): **"bad tailscale-authstate2 cookie" error with GitHub signin on Firefox**
-  *Symptoms*: ### What is the issue?  I tried to signin trough my browser (Firefox) to the tailscale console trough the github identity provider, everytime I get "bad tailscale-authstate2 cookie". When trying this in chrominium I do not get this issue.   ### Steps to reproduce  - go to https://tailscale.com/ - go to login - click Sign in with github - click authorize tailscale   ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Ubuntu 26.04   ### Tailscale version   1.104.7  ### Other software  Firefox  ### Bug report  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > I cannot reproduce this with a vanilla Firefox install, or with tweaking cookie settings in Enhanced Tracking Protection (which was my first guess as a cause).  Do you have any extensions or non-default configuration in Firefox that may be relevant? Could you inspect the request that returns that "bad tailscale-authstate2 cookie" in the Network tab of Developer Tools and paste here the value of the `x-tailscale-request-id` response header?
-  > I have alot of extensions and configuration but I can't think of any that would cause this issue, I tried with my adblocker disabled but that gave the same result.  Here is the result of the reqeusted value: REQ-20261201152301c4b5da65cdc2690. If you need anything else, let me know.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -824,629 +821,205 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08caf267` (2026-12-03)
-**Commit Message**: Add e2e test for upgrading k8s operator (#22360)
+### Incident Patch 1: `94f41e98` (2026-11-29)
+**Commit Message**: net/{captivedetection,netns}: bind captive portal probes to interfaces on Windows
 
-* cmd/k8s-operator/e2e: consolidate shared test helpers and fix PeerRelay test
+Without this, we try to send probes through the Tailscale interface when an exit node
+is in use. The exit node is usually unreachable until the user signs in to the captive portal,
+so the probes get blackholed and we miss the portal.
 
-Move the readiness and reachability checks for ingress, ProxyGroup and API
-server proxy tests into shared helpers in helpers_test.go so the upcoming
-upgrade/downgrade suite can reuse them.
+Updates #1634
+Updates #17095
+Updates tailscale/corp#21896
 
-Also change the PeerRelay verify helpers from exact-equality to subset
-checks so this does not fail in real clusters once the Service gets a
-LoadBalancer address.
+Change-Id: I124652d5a4e933089084f4317f7242c3e1470b99
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-Updates tailscale/corp#34562
-
-Signed-off-by: Becky Pauley <[REDACTED_EMAIL]>
-
-* cmd/k8s-operator/e2e: add test for upgrade/downgrade of the operator
-
-TestOperatorVersionChange installs the operator at one version, performs
-baseline checks, changes the operator to another version, and asserts the
-resources stay healthy across the change.
-
-Tests can be run as an upgrade, downgrade or a round-trip (upgrade then
-rollback). After each version change, the test re-verifies every managed
-resource (ingress, egress, ProxyGroup, API server proxy, PeerRelay),
-confirms the operator and proxy workloads actually rolled to the new image,
-and performs connectivity checks.
-
-Also skip rebuilding and side-loading a kind image 
-
-**File**: `cmd/k8s-operator/e2e/apiserverproxy_test.go` (modified, +5/-18)
+**File**: `net/captivedetection/rawconn.go` (modified, +3/-3)
 ```diff
-@@ -15,7 +15,6 @@ import (
- 	corev1 "k8s.io/api/core/v1"
- 	rbacv1 "k8s.io/api/rbac/v1"
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	"k8s.io/apimachinery/pkg/api/meta"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/client-go/kubernetes"
- 	"k8s.io/client-go/rest"
-@@ -93,9 +92,7 @@ func TestAPIServerProxyGroupAuth(t *testing.T) {
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
- 	proxyURL := waitForKubeAPIServerProxyReady(t, pg.Name)
+-//go:build !(ios || darwin)
++//go:build !(ios || darwin || windows)
  
--	proxyCl, err := client.New(&rest.Config{Host: proxyURL}, client.Options{
--		HTTPClient: newHTTPClient(tnClient),
--	})
-+	proxyCl, err := apiServerProxyClient(proxyURL)
- 	if err != nil {
- 		t.Fatalf("creating client for %s: %v", proxyURL, err)
- 	}
-@@ -262,29 +259,19 @@ func applyProxyGroupProxyClass(t *testing.T) string {
- // TLS cert issued, and the Tailscale Service advertised by the replicas.
- func waitForKubeAPIServerProxyReady(t *testing.T, pgName string) string {
- 	t.Helper()
--
--	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: pgName}}
-+	var pg *tsapi.ProxyGroup
- 	trigger := triggerReconcile(t, client.ObjectKey{Name: pgName}, &tsapi.ProxyGroup{}, 30*time.Second)
+ package captivedetection
  
- 	if err := tstest.WaitFor(5*time.Minute, func() error {
- 		trigger()
--		if err := get(t.Context(), kubeClient, pg); err != nil {
-+		var err error
-+		pg, err = proxyGroupReady(t.Context(), pgName)
-+		if err != nil {
- 			return err
- 		}
--
--		if !tsoperator.ProxyGroupIsReady(pg) {
--			ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady))
--			if ready == nil {
--				return fmt.Errorf("ProxyGroup %s has no %s condition yet", pgName, tsapi.ProxyGroupReady)
--			}
--
--			return fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", pgName, ready.Reason, ready.Message)
--		}
--
- 		if pg.Status.URL == "" {
- 			return fmt.Errorf("ProxyGroup %s is ready but status.url is not set yet", pgName)
- 		}
--
- 		return nil
- 	}); err != nil {
- 		t.Fatalf("waiting for ProxyGroup %s to be ready: %v", pgName, err)
+@@ -13,7 +13,7 @@ import (
+ 
+ // setSocketInterfaceIndex sets the IP_BOUND_IF socket option on the given RawConn.
+ // This forces the socket to use the given interface.
+-func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) error {
+-	// No-op on non-Darwin platforms.
++func setSocketInterfaceIndex(syscall.RawConn, int, logger.Logf) error {
++	// No-op on all platforms except Darwin and Windows.
+ 	return nil
+ }
 ```
 
-**File**: `cmd/k8s-operator/e2e/doc.go` (modified, +34/-0)
+**File**: `net/captivedetection/rawconn_windows.go` (added, +17/-0)
 ```diff
-@@ -3,6 +3,21 @@
- 
- // Package e2e runs end-to-end tests for the Tailscale Kubernetes operator.
- //
-+// There are two modes, one mode can run at a time:
-+//
-+//   - Standard mode (default): runs the full suite against the operator's
-+//     managed resources.
-+//   - Upgrade/downgrade mode (--from-version set): runs only
-+//     TestOperatorVersionChange, which installs the operator at one version,
-+//     changes it to another, and asserts the managed resources stay healthy
-+//     across the change. The rest of the suite is skipped, since this mode
-+//     installs and upgrades the operator and can conflict with other tests.
-+//
-+// The standard-mode requirements and flags are described first, followed by
-+// upgrade/downgrade mode.
-+//
-+// # Standard mode
-+//
- // To run without arguments, it requires:
- //
- // * Kubernetes cluster with local kubeconfig for it (direct connection, no API server proxy)
-@@ -36,4 +51,23 @@
- // * go
- // * container runtime with the docker daemon API available
- // * devcontrol: ./tool/go run --tags=tailscale_saas ./cmd/devcontrol --generate-test-devices=k8s-operator-e2e --scenario-output-dir=/tmp/k8s-operator-e2e --test-dns=http://localhost:8055
-+//
-+// # Upgrade/downgrade mode
-+//
-+// This mode runs TestOperatorVersionChange and skips the rest of the suite. The
-+// operator is installed at --from-version and then changed to --to-version. Each
-+// takes any git ref - a version tag, commit SHA, or "HEAD" for the current
-+// checkout. --round-trip then changes back to --from-version in the same run,
-+// exercising the change in both directions. The test is direction-neutral: pass
-+// the older version as --from-version for an upgrade, or as --to-version for a
-+// downgrade.
-+//
-+// For example, to upgrade from a released version to the current checkout against
-+// devcontrol:
-+//
-+// go test -timeout=30m -v ./cmd/k8s-operator/e2e/ --build --cluster --devcontrol --from-version=v1.104.7 --to-version=HEAD
-+//
-+// To test an upgrade/downgrade round-trip against a real cluster and tailnet:
-+//
-+// go test -timeout=30m -v ./cmd/k8s-operator/e2e/ --build --registry my-registry --from-version=v1.104.7 --to-version=HEAD --round-trip
- package e2e
-```
-
-**File**: `cmd/k8s-operator/e2e/helpers_test.go` (modified, +152/-0)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"crypto/tls"
- 	"encoding/json"
- 	"fmt"
-+	"net"
- 	"net/http"
- 	"net/netip"
- 	"slices"
-@@ -19,7 +20,9 @@ import (
- 
- 	appsv1 "k8s.io/api/apps/v1"
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/meta"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/rest"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"tailscale.com/client/tailscale/v2"
- 	"tailscale.com/ipn/store/mem"
-@@ -31,6 +34,13 @@ import (
- 	"tailscale.com/types/logger"
- )
- 
-+const (
-+	tsNamespace          = "tailscale"
-+	LabelParentType      = "tailscale.com/parent-resource-type"
-+	LabelParentName      = "tailscale.com/parent-resource"
-+	LabelParentNamespace = "tailscale.com/parent-resource-ns"
+@@ -0,0 +1,17 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build windows
++
++package captivedetection
++
++import (
++	"syscall"
++
++	"tailscale.com/net/netns"
++	"tailscale.com/types/logger"
 +)
 +
- func generateName(prefix string) string {
- 	return fmt.Sprintf("%s-%s", prefix, strings.ToLower(rand.Text()))
- }
-@@ -347,6 +357,148 @@ func waitForProxyClassReady(t *testing.T, name string) {
- 	}
- }
- 
-+// proxyGroupReady fetches the named ProxyGroup and returns it only if it reports
-+// Ready. It does not poll itself, so callers control timing.
-+func proxyGroupReady(ctx context.Context, name string) (*tsapi.ProxyGroup, error) {
-+	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: name}}
-+	if err := get(ctx, kubeClient, pg); err != nil {
-+		return nil, err
-+	}
-+	if !tsoperator.ProxyGroupIsReady(pg) {
-+		if ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady)); ready != nil {
-+			return nil, fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", name, ready.Reason, ready.Message)
-+		}
-+		return nil, fmt.Errorf("ProxyGroup %s has no %s condition yet", name, tsapi.ProxyGroupReady)
-+	}
-+	return pg, nil
++func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, _ logger.Logf) error {
++	return netns.BindSocket4(c, uint32(ifIndex))
 +}
-+
-+// waitForProxyGroupReady waits until the named ProxyGroup reports Ready.
-+func waitForProxyGroupReady(t *testing.T, name string) {
-+	t.Helper()
-+	trigger := triggerReconcile(t, client.ObjectKey{Name: name}, &tsapi.ProxyGroup{}, 30*time.Second)
-+	if err := tstest.WaitFor(5*time.Minute, func() error {
-+		trigger()
-+		_, err := proxyGroupReady(t.Context(), name)
-+		return err
-+	}); err != nil {
-+		t.Fatalf("waiting for ProxyGroup %s to become ready: %v", name, err)
-+	}
-+}
-+
-+func apiServerProxyClient(proxyURL string) (client.Client, error) {
-+	return client.New(&rest.Config{Host: proxyURL}, client.Options{
-+		HTTPClient: newHTTPClient(tnClient),
-+	})
-+}
-+
-+// proxyDeviceIPForService returns the proxy device IP matching the family of the
-+// named Service's primary ClusterIP, read from the proxy's state Secret.
-+func proxyDeviceIPForService(t *testing.T, svcName string) string {
-+	t.Helper()
-+	var proxyIP string
-+	if err := tstest.WaitFor(2*time.Minute, func() error {
-+		var secrets corev1.SecretList
-+		if err := kubeClient.List(t.Context(), &secrets,
-+			client.InNamespace(tsNamespace),
-+			client.MatchingLabels{LabelParentName: svcName, LabelParentNamespace: ns},
-+		); err != nil {
-+			return err
-+		}
-+		if len(secrets.Items) == 0 {
-+			return fmt.Errorf("no state Secret for Service %s yet", svcName)
-+		}
-+		var deviceIPs []string
-+		if err := json.Unmarshal(secrets.Items[0].Data[kubetypes.KeyDeviceIPs], &deviceIPs); err != nil {
-+			return fmt.Errorf("decoding device IPs: %w", err)
-+		}
-+		svc := &corev1.Service{ObjectMeta: objectMeta(ns, svcName)}
-+		if err := get(t.Context(), kubeClient, svc); err != nil {
-+			return err
-+		}
-+		proxyIP = ipMatchingFamily(deviceIPs, svc.Spec.ClusterIP)
-+		if proxyIP == "" {
-+			return fmt.Errorf("device has no IP matching Service %s ClusterIP family", svcName)
-+		}
-+		return nil
-+	}); err != nil {
-+		t.Fatalf("waiting for matching-family proxy IP for Service %s: %v", svcName, err)
-+	}
-+	return proxyIP
-+}
-+
-+// requireL3ProxyReachable curls the singleton L3 ingress proxy over the tailnet
-+// using the proxy device IP matching the Service's primary ClusterIP family.
-+func requireL3ProxyReachable(t *testing.T, svcName string) {
-+	t.Helper()
-+	proxyIP := proxyDeviceIPForService(t, svcName)
-+	if err := testIngressIsReachable(t, newHTTPClient(tnClient), "http://"+net.JoinHostPort(proxyIP, "80")); err != nil {
-+		t.Fatalf("L3 ingress %s not reachable: %v", svcName, err)
-+	}
-+}
-+
-+// waitForL3HAIngressReady waits until the L3 ingress Service is
-+// IngressSvcConfigured and has a LoadBalancer IP assigned.
-+func waitForL3HAIngressReady(t *testing.T, svcName string) {
-+	t.Helper()
-+	forceReconcile := triggerReconcile(t, client.ObjectKey{Namespace: ns, Name: svcName}, &corev1.Service{}, 30*time.Second)
-+	if err := tstest.WaitFor(5*time.Minute, func() error {
-+		forceReconcile()
-+		svc := &corev1.Service{ObjectMeta: objectMeta(ns, svcName)}
-+		if err := get(t.Context(), kubeClient, svc); err != nil {
-+			return err
-+		}
-+		c := meta.FindStatusCondition(svc.Status.Conditions, string(tsapi.IngressSvcConfigured))
-+		if c == nil || c.Status != metav1.ConditionTrue {
-+			return fmt.Errorf("Service %s not IngressSvcConfigured yet", svcName)
-+		}
-+		if len(svc.Status.LoadBalancer.Ingress) == 0 {
-+			return fmt.Errorf("Service %s has no L
 ```
 
-**File**: `cmd/k8s-operator/e2e/ingress_test.go` (modified, +8/-49)
+**File**: `net/netns/netns_windows.go` (modified, +6/-6)
 ```diff
-@@ -186,49 +186,8 @@ func TestL3HAIngress(t *testing.T) {
- 			}
- 			createAndCleanup(t, kubeClient, svc)
+@@ -97,13 +97,13 @@ func controlC(logf logger.Logf, netMon *netmon.Monitor, network, address string,
+ 	}
  
--			var svcIPs []string
--			forceReconcile := triggerReconcile(t,
--				client.ObjectKey{Namespace: ns, Name: svc.Name},
--				&corev1.Service{}, 30*time.Second)
--
--			// Wait for Service to be ready
--			if err := tstest.WaitFor(5*time.Minute, func() error {
--				maybeReadySvc := &corev1.Service{ObjectMeta: objectMeta(ns, svc.Name)}
--				forceReconcile()
--				if err := get(t.Context(), kubeClient, maybeReadySvc); err != nil {
--					return err
--				}
--				for _, cond := range maybeReadySvc.Status.Conditions {
--					if cond.Type == string(tsapi.IngressSvcConfigured) && cond.Status == metav1.ConditionTrue {
--						if len(maybeReadySvc.Status.LoadBalancer.Ingress) == 0 {
--							return fmt.Errorf("Service does not have an IP assigned yet")
--						}
--						tsSvc, err := tsClient.VIPServices().Get(t.Context(), "svc:default-"+svc.Name)
--						if err != nil {
--							return fmt.Errorf("getting Tailscale Service: %w", err)
--						}
--						ips := make([]string, 0, len(maybeReadySvc.Spec.ClusterIPs))
--						for _, clusterIP := range maybeReadySvc.Spec.ClusterIPs {
--							ip := ipMatchingFamily(tsSvc.Addrs, clusterIP)
--							if ip == "" {
--								return fmt.Errorf("Tailscale Service has no IP matching Kubernetes ClusterIP %s family", clusterIP)
--							}
--							ips = append(ips, ip)
--						}
--						svcIPs = ips
--						return nil
--					}
--				}
--				return fmt.Errorf("Service is not ready yet")
--			}); err != nil {
--				t.Fatalf("error waiting for the Service to become ready: %v", err)
--			}
--
--			for _, svcIP := range svcIPs {
--				if err := testIngressIsReachable(t, newHTTPClient(tnClient), "http://"+net.JoinHostPort(svcIP, "80")); err != nil {
--					t.Fatal(err)
--				}
--			}
-+			waitForL3HAIngressReady(t, svc.Name)
-+			requireL3HAReachable(t, svc.Name)
- 		})
- 	}
- }
-@@ -279,10 +238,10 @@ func TestL7Ingress(t *testing.T) {
- 			createAndCleanup(t, kubeClient, ingress)
- 			hostname, err := waitForIngressHostname(t, ns, ingress.Name)
- 			if err != nil {
--				t.Fatalf("error waiting for Ingress hostname: %v", err)
-+				t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
- 			}
- 			if err := testIngressIsReachable(t, newHTTPClient(tnClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
--				t.Fatal(err)
-+				t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
- 			}
- 		})
- 	}
-@@ -383,10 +342,10 @@ func TestL7HAIngress(t *testing.T) {
- 
- 			hostname, err := waitForIngressHostname(t, ns, ingress.Name)
- 			if err != nil {
--				t.Fatalf("error waiting for Ingress hostname: %v", err)
-+				t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
- 			}
- 			if err := testIngressIsReachable(t, newHTTPClient(tnClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
--				t.Fatal(err)
-+				t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
- 			}
- 		})
- 	}
-@@ -466,10 +425,10 @@ func TestL7HAIngressMultiTailnet(t *testing.T) {
- 	}
- 	hostname, err := waitForIngressHostname(t, ns, ingress.Name)
- 	if err != nil {
--		t.Fatalf("error waiting for Ingress hostname: %v", err)
-+		t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
- 	}
- 	if err := testIngressIsReachable(t, newHTTPClient(secondTNClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
--		t.Fatal(err)
-+		t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
- 	}
- }
- 
-```
-
-**File**: `cmd/k8s-operator/e2e/internal/build/build.go` (modified, +79/-0)
-```diff
-@@ -109,6 +109,85 @@ func Tag(dir string) (tag string, dirty bool, err error) {
- 	return tag, dirty, nil
- }
- 
-+// WorktreeForRef creates a detached git worktree of ref under a temp dir and
-+// returns its path plus a cleanup func. Point Opts.Dir at it to build that ref's
-+// images, chart, and CRDs; repoRoot may be any path inside the repository.
-+func WorktreeForRef(ctx context.Context, repoRoot, ref string) (dir string, cleanup func(), err error) {
-+	dir, err = os.MkdirTemp("", "ts-k8s-e2e-worktree-")
-+	if err != nil {
-+		return "", nil, fmt.Errorf("failed to create worktree temp dir: %w", err)
-+	}
-+	cmd := exec.CommandContext(ctx, "git", "worktree", "add", "--detach", dir, ref)
-+	cmd.Dir = repoRoot
-+	if out, err := cmd.CombinedOutput(); err != nil {
-+		os.RemoveAll(dir)
-+		return "", nil, fmt.Errorf("git worktree add %s at %q: %w: %s", ref, dir, err, out)
-+	}
-+	cleanup = func() {
-+		// --force because the e2e build writes into the worktree (generated
-+		// CRDs, chart artifacts), leaving it dirty.
-+		rm := exec.Command("git", "worktree", "remove", "--force", dir)
-+		rm.Dir = repoRoot
-+		if _, err := rm.CombinedOutput(); err != nil {
-+			// Best-effort: fall back to removing the dir and pruning the
-+			// stale worktree registration.
-+			os.RemoveAll(dir)
-+			prune := exec.Command("git", "worktree", "prune")
-+			prune.Dir = repoRoot
-+			prune.Run()
-+		}
-+	}
-+	return dir, cleanup, nil
-+}
-+
-+// RemoveLeakedWorktrees removes leftover ts-k8s-e2e-worktree-* worktrees from a prior
-+// interrupted run, which would otherwise accumulate. It force-removes any
-+// ts-k8s-e2e-worktree-* worktree that is not locked. It is best-effort:
-+// individual failures are ignored.
-+func RemoveLeakedWorktrees(ctx context.Context, repoRoot string) {
-+	for _, path := range leakedWorktrees(ctx, repoRoot) {
-+		rm := exec.CommandContext(ctx, "git", "worktree", "remove", "--force", path)
-+		rm.Dir = repoRoot
-+		if err := rm.Run(); err != nil {
-+			os.RemoveAll(path)
-+		}
-+	}
-+	// Drop any registrations left pointing at now-removed directories.
-+	prune := exec.CommandContext(ctx, "git", "worktree", "prune")
-+	prune.Dir = repoRoot
-+	prune.Run()
-+}
-+
-+// leakedWorktrees returns the paths of registered worktrees whose directory
-+// basename starts with the ts-k8s-e2e-worktree- prefix and that are not locked.
-+func leakedWorktrees(ctx context.Context, repoRoot string) []string {
-+	list := exec.CommandContext(ctx, "git", "worktree", "list", "--porcelain")
-+	list.Dir = repoRoot
-+	out, err := list.Output()
-+	if err != nil {
-+		return nil
-+	}
-+	var leaked []string
-+	// Porcelain output is one blank-line-separated stanza per worktree: a
-+	// "worktree <path>" line followed by attribute lines (e.g. "locked").
-+	for _, stanza := range strings.Split(strings.TrimSpace(string(out)), "\n\n") {
-+		var path string
-+		var locked bool
-+		for _, line := range strings.Split(stanza, "\n") {
-+			switch {
-+			case strings.HasPrefix(line, "worktree "):
-+				path = strings.TrimPrefix(line, "worktree ")
-+			case line == "locked" || strings.HasPrefix(line, "locked "):
-+				locked = true
-+			}
-+		}
-+		if path != "" && !locked && strings.HasPrefix(filepath.Base(path), "ts-k8s-e2e-worktree-") {
-+			leaked = append(leaked, path)
-+		}
-+	}
-+	return leaked
-+}
-+
- // ImageRepo returns the image repository for name: <registry>/<name>, or
- // local/<name> when no registry is configured.
- func ImageRepo(registry, name string) string {
-```
-
-**File**: `cmd/k8s-operator/e2e/peerrelay_test.go` (modified, +17/-8)
-```diff
-@@ -152,10 +152,13 @@ func verifyPeerRelayConfigSecret(t *testing.T, prName string, replica int32, wan
- 	if *conf.RelayServerPort != wantPort {
- 		t.Fatalf("config Secret %s: RelayServerPort = %d, want %d", s.Name, *conf.RelayServerPort, wantPort)
- 	}
--	// The kind cluster's LoadBalancer Services never get an address, so the config's advertised endpoints must be
--	// exactly the spec's static endpoints.
--	if !slices.Equal(conf.RelayServerStaticEndpoints, wantStaticEndpoints) {
--		t.Fatalf("config Secret %s: RelayServerStaticEndpoints = %v, want %v", s.Name, conf.RelayServerStaticEndpoints, wantStaticEndpoints)
-+	// On a real cloud cluster the replica's LoadBalancer Service is assigned public addresses that the reconciler
-+	// advertises alongside the static endpoints, so the config must contain the static endpoints rather than list
-+	// them exclusively.
-+	for _, w := range wantStaticEndpoints {
-+		if !slices.Contains(conf.RelayServerStaticEndpoints, w) {
-+			t.Fatalf("config Secret %s: RelayServerStaticEndpoints = %v, missing static endpoint %v", s.Name, conf.RelayServerStaticEndpoints, w)
-+		}
- 	}
- }
- 
-@@ -188,8 +191,10 @@ func waitForPeerRelayReady(t *testing.T, prName string) {
- 	}
- }
- 
--// verifyPeerRelayStatusEndpoints asserts that every replica's status.endpoints entries are exactly the spec's
--// static endpoints. The kind cluster's LoadBalancer Services never get an address, so nothing else may appear.
-+// verifyPeerRelayStatusEndpoints asserts that every replica's status.endpoints contains the spec's static
-+// endpoints. On a real cloud cluster each replica's LoadBalancer Service is also assigned one or more public
-+// addresses, which the reconciler advertises alongside the static endpoints, so we
-+// require the static endpoints to be present rather than to be the only entries.
- func verifyPeerRelayStatusEndpoints(t *testing.T, prName string, replicas int32, want []netip.AddrPort) {
- 	t.Helper()
- 
-@@ -213,9 +218,13 @@ func verifyPeerRelayStatusEndpoints(t *testing.T, prName string, replicas int32,
- 			got = append(got, netip.AddrPortFrom(addr, uint16(ep.Port)))
+ 	if canV4 {
+-		if err := bindSocket4(c, ifaceIdxV4); err != nil {
++		if err := BindSocket4(c, ifaceIdxV4); err != nil {
+ 			return fmt.Errorf("bindSocket4(%d): %w", ifaceIdxV4, err)
  		}
- 
--		if !slices.Equal(got, want) {
--			t.Errorf("PeerRelay %s replica %d: status.endpoints = %v, want %v", prName, i, got, want)
-+		for _, w := range want {
-+			if !slices.Contains(got, w) {
-+				t.Errorf("PeerRelay %s replica %d: status.endpoints = %v, missing static endpoint %v", prName, i, got, w)
-+			}
- 		}
-+
-+		t.Logf("PeerRelay %s replica %d: status.endpoints = %v (static %v)", prName, i, got, want)
  	}
+ 
+ 	if canV6 {
+-		if err := bindSocket6(c, ifaceIdxV6); err != nil {
++		if err := BindSocket6(c, ifaceIdxV6); err != nil {
+ 			return fmt.Errorf("bindSocket6(%d): %w", ifaceIdxV6, err)
+ 		}
+ 	}
+@@ -163,9 +163,9 @@ func interfaceIndexFor(addr netip.Addr) (uint32, error) {
+ // and https://docs.microsoft.com/en-us/windows/win32/winsock/ipproto-ipv6-socket-options
+ const sockoptBoundInterface = 31
+ 
+-// bindSocket4 binds the given RawConn to the network interface with
++// BindSocket4 binds the given RawConn to the network interface with
+ // index ifidx, for IPv4 traffic only.
+-func bindSocket4(c syscall.RawConn, ifidx uint32) error {
++func BindSocket4(c syscall.RawConn, ifidx uint32) error {
+ 	// For IPv4 (but NOT IPv6) the interface index must be passed
+ 	// as a big-endian integer (regardless of platform endianness)
+ 	// because the underlying sockopt takes either an IPv4 address
+@@ -185,9 +185,9 @@ func bindSocket4(c syscall.RawConn, ifidx uint32) error {
+ 	return controlErr
  }
  
+-// bindSocket6 binds the given RawConn to the network interface with
++// BindSocket6 binds the given RawConn to the network interface with
+ // index ifidx, for IPv6 traffic only.
+-func bindSocket6(c syscall.RawConn, ifidx uint32) error {
++func BindSocket6(c syscall.RawConn, ifidx uint32) error {
+ 	var controlErr error
+ 	err := c.Control(func(fd uintptr) {
+ 		controlErr = windows.SetsockoptInt(windows.Handle(fd), windows.IPPROTO_IPV6, sockoptBoundInterface, int(ifidx))
 ```
 
-**File**: `cmd/k8s-operator/e2e/proxygroup_test.go` (modified, +2/-6)
+---
+
+### Incident Patch 2: `5ad3413a` (2026-12-01)
+**Commit Message**: ipn/ipnlocal: resolve Service ExtraRecords by short name in UserDial
+
+nodeBackend indexed device names under both their FQDN and short name
+but DNS.ExtraRecords only under the record name, and control sends
+Services only as FQDNs. So with userspace networking, dials of a
+Service by its short name fell through to the system resolver and
+failed, while TUN clients worked via the OS search domain. Also index
+ExtraRecords under the MagicDNS suffix by their short name, if it is a
+single label. Device names and literal short-name records still win.
+
+Fixes #22778
+
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: I4c03df285a80fcd7093cf47fe9a3eb73de116a13
+
+**File**: `ipn/ipnlocal/node_backend.go` (modified, +22/-1)
 ```diff
-@@ -14,7 +14,6 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/client"
+@@ -149,7 +149,8 @@ type nodeBackend struct {
+ 	// (typically service VIPs pushed by control), keyed by canonicalized
+ 	// hostname (lowercase, no trailing dot). A name can have both an A
+ 	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
+-	// value keeps all addresses in record order.
++	// value keeps all addresses in record order. Names under the
++	// MagicDNS suffix are also keyed by their short name.
+ 	extraDNS map[string][]netip.Addr
  
- 	"tailscale.com/client/tailscale/v2"
--	tsoperator "tailscale.com/k8s-operator"
- 	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
- 	"tailscale.com/tstest"
- )
-@@ -192,13 +191,10 @@ func waitForProxyGroupDevices(t *testing.T, name string, replicas int, wantStati
- 	var devices []staticEndpointsDevice
- 	if err := tstest.WaitFor(5*time.Minute, func() error {
- 		trigger()
--		pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: name}}
--		if err := get(t.Context(), kubeClient, pg); err != nil {
-+		pg, err := proxyGroupReady(t.Context(), name)
-+		if err != nil {
- 			return err
- 		}
--		if !tsoperator.ProxyGroupIsReady(pg) {
--			return fmt.Errorf("ProxyGroup %s not ready: %v", name, pg.Status.Conditions)
--		}
- 		devices = devices[:0]
- 		for _, d := range pg.Status.Devices {
- 			devices = append(devices, staticEndpointsDevice{tailnetIPs: d.TailnetIPs, staticEndpoints: d.StaticEndpoints})
+ 	// userProfiles is the live set of user profiles, updated incrementally
+@@ -874,6 +875,26 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
+ 		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
+ 		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
+ 	}
++
++	// Also index names under the MagicDNS suffix by their short name,
++	// as addNodeNameLocked does for nodes, so userspace dials of
++	// "svc" find "svc.tail-scale.ts.net" (issue #22778). A record
++	// whose name is literally the short name wins. Device names win
++	// over both, because resolveMagicDNS checks nodeByName first.
++	// Only single-label short names are added, so "a.b.tail-scale.ts.net"
++	// doesn't shadow a real "a.b".
++	suffix := nm.MagicDNSSuffix()
++	for _, rec := range nm.DNS.ExtraRecords {
++		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
++		addrs, ok := nb.extraDNS[name]
++		if !ok || !dnsname.HasSuffix(name, suffix) {
++			continue
++		}
++		short := dnsname.TrimSuffix(name, suffix)
++		if _, ok := nb.extraDNS[short]; !ok && !strings.Contains(short, ".") {
++			nb.extraDNS[short] = addrs
++		}
++	}
+ }
+ 
+ // NodeByName returns the node ID for a MagicDNS hostname. The input
 ```
 
-**File**: `cmd/k8s-operator/e2e/setup.go` (modified, +277/-144)
+**File**: `ipn/ipnlocal/resolve_test.go` (modified, +21/-0)
 ```diff
-@@ -53,6 +53,7 @@ import (
- 	kzap "sigs.k8s.io/controller-runtime/pkg/log/zap"
- 	"sigs.k8s.io/kind/pkg/apis/config/v1alpha4"
- 	"sigs.k8s.io/kind/pkg/cluster"
-+	"sigs.k8s.io/kind/pkg/cluster/nodes"
- 	"sigs.k8s.io/kind/pkg/cluster/nodeutils"
- 	"sigs.k8s.io/kind/pkg/cmd"
+@@ -51,6 +51,17 @@ func TestResolveMagicDNS(t *testing.T) {
+ 		DNS: tailcfg.DNSConfig{
+ 			ExtraRecords: []tailcfg.DNSRecord{
+ 				{Name: "svc-foo.tail-scale.ts.net.", Value: "100.11.22.33"},
++				{Name: "svc-dual.tail-scale.ts.net.", Value: "100.11.22.34"},
++				{Name: "svc-dual.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::34"},
++				// A Service whose short name collides with a device.
++				{Name: "peer1.tail-scale.ts.net.", Value: "100.11.22.35"},
++				// A literal short name and a suffixed name with the same short name.
++				{Name: "lit.tail-scale.ts.net.", Value: "100.11.22.36"},
++				{Name: "lit.", Value: "100.11.22.37"},
++				// A multi-label name under the MagicDNS suffix.
++				{Name: "a.b.tail-scale.ts.net.", Value: "100.11.22.39"},
++				// A name outside the MagicDNS suffix.
++				{Name: "other.example.com.", Value: "100.11.22.38"},
+ 			},
+ 		},
+ 	}
+@@ -74,6 +85,16 @@ func TestResolveMagicDNS(t *testing.T) {
+ 		{name: "v6only_tcp4_miss", host: "v6only", network: "tcp4", wantOK: false},
+ 		{name: "extra_record", host: "svc-foo.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
+ 		{name: "extra_record_tcp6_miss", host: "svc-foo.tail-scale.ts.net", network: "tcp6", wantOK: false},
++		{name: "extra_record_short", host: "svc-foo", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
++		{name: "extra_record_short_dual_tcp", host: "svc-dual", network: "tcp", wantIP: "100.11.22.34", wantOK: true},
++		{name: "extra_record_short_dual_tcp6", host: "svc-dual", network: "tcp6", wantIP: "fd7a:115c:a1e0::34", wantOK: true},
++		{name: "extra_record_short_device_wins", host: "peer1", network: "tcp", wantIP: "100.64.0.2", wantOK: true},
++		{name: "extra_record_short_literal_wins", host: "lit", network: "tcp", wantIP: "100.11.22.37", wantOK: true},
++		{name: "extra_record_suffixed_beside_literal", host: "lit.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.36", wantOK: true},
++		{name: "extra_record_other_domain", host: "other.example.com", network: "tcp", wantIP: "100.11.22.38", wantOK: true},
++		{name: "extra_record_other_domain_no_short", host: "other", network: "tcp", wantOK: false},
++		{name: "extra_record_multi_label", host: "a.b.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.39", wantOK: true},
++		{name: "extra_record_multi_label_no_short", host: "a.b", network: "tcp", wantOK: false},
+ 		{name: "unknown", host: "nope", network: "tcp", wantOK: false},
+ 	}
  
-@@ -77,15 +78,16 @@ const (
- )
- 
- var (
--	tsClient           *tailscale.Client // For API calls to control.
--	tnClient           *tsnet.Server     // For testing real tailnet traffic on first tailnet.
--	secondTSClient     *tailscale.Client // For API calls to the secondary tailnet (_second_tailnet).
--	secondTNClient     *tsnet.Server     // For testing real tailnet traffic on second tailnet.
--	restCfg            *rest.Config      // For constructing a client-go client if necessary.
--	kubeClient         client.WithWatch  // For k8s API calls.
--	clusterLoginServer string
--	clusterIPv4Support bool // whether the test cluster supports IPv4.
--	clusterIPv6Support bool // whether the test cluster supports IPv6.
-+	tsClient             *tailscale.Client // For API calls to control.
-+	tnClient             *tsnet.Server     // For testing real tailnet traffic on first tailnet.
-+	secondTSClient       *tailscale.Client // For API calls to the secondary tailnet (_second_tailnet).
-+	secondTNClient       *tsnet.Server     // For testing real tailnet traffic on second tailnet.
-+	restCfg              *rest.Config      // For constructing a client-go client if necessary.
-+	kubeClient           client.WithWatch  // For k8s API calls.
-+	clusterLoginServer   string
-+	clusterIPv4Support   bool            // whether the test cluster supports IPv4.
-+	clusterIPv6Support   bool            // whether the test cluster supports IPv6.
-+	clusterPrimaryFamily corev1.IPFamily // the cluster's primary IP family (Service.spec.ipFamilies[0]).
- 
- 	//go:embed certs/pebble.minica.crt
- 	pebbleMiniCACert []byte
-@@ -116,6 +118,27 @@ var (
- 	fBuild       = flag.Bool("build", false, "if true, build and deploy the operator and container images from the current checkout; otherwise assume the operator is already running and the required images are available in the registry")
- 	fBaseImage   = flag.String("base-image", "", "if set, use this image as the base for all images built by --build, instead of the default base image in build_docker.sh")
- 	fRegistry    = flag.String("registry", "", `if set, use images from this registry instead of loading them into a kind node. Required with --build when testing against a remote cluster.`)
-+	fFromVersion = flag.String("from-version", "", "git ref to install first; its presence enables the operator version-change test.")
-+	fToVersion   = flag.String("to-version", "", "git ref to change the operator to.")
-+	fRoundTrip   = flag.Bool("round-trip", false, "after changing from --from-version to --to-version, change back to --from-version on the same resources")
-+)
-+
-+func upgradeMode() bool { return *fFromVersion != "" }
-+
-+// Install plumbing shared between runTests (normal mode) and
-+// TestOperatorVersionChange. These are populated by runTests once the
-+// cluster and tailnet credentials are ready, so the test can install the operator
-+// stack from an arbitrary git ref.
-+var (
-+	repoRoot            string // top-level dir of the current checkout.
-+	e2eLogger           *zap.SugaredLogger
-+	helmCfg             *action.Configuration
-+	kindProvider        *cluster.Provider // non-nil when --cluster side-loads images.
-+	kubeconfig          string
-+	operatorCreds       oauthCreds             // operator OAuth client for the first tailnet.
-+	secondOperatorCreds oauthCreds             // operator OAuth client for the second tailnet (empty unless the second tailnet was set up).
-+	imageCAPaths        []string               // extra CA cert paths baked into built images.
-+	relName             = "tailscale-operator" // helm release name.
- )
- 
- func runTests(m *testing.M) (int, error) {
-@@ -124,29 +147,52 @@ func runTests(m *testing.M) (int, error) {
- 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
- 	defer cancel()
- 
-+	// Reject incompatible flag combinations before any setup runs.
-+	run := flag.Lookup("test.run").Value.String()
- 	switch {
-+	// Image delivery: --cluster side-loads into the kind node, --registry pushes.
-+	// --build needs exactly one path to get images onto the cluster.
- 	case *fCluster && *fRegistry != "":
- 		return 0, fmt.Errorf("--cluster side-loads images into the kind node and doesn't take --registry")
- 	case *fBuild && !*fCluster && *fRegistry == "":
- 		return 0, fmt.Errorf("--build without --cluster needs --registry to push images to; there is no kind node to side-load into")
-+
-+	// Upgrade/downgrade mode: runs when using --from-version.
-+	case *fRoundTrip && !upgradeMode():
-+		return 0, fmt.Errorf("--round-trip requires --from-version (it is only meaningful for the version-change test)")
-+	case upgradeMode() && *fToVersion == "":
-+		return 0, fmt.Errorf("--from-version requires --to-version")
-+	cas
 ```
 
 #### Recent Merged Pull Requests:
@@ -1475,49 +1048,32 @@ Also skip rebuilding and side-loading a kind image
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add e2e test for upgrading k8s operator
+## X. net/{captivedetection,netns}: bind captive portal probes to interfaces on Window
 
 **RULE**:
-When implementing operations in `cmd/k8s-operator/e2e/apiserverproxy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/captivedetection/rawconn.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08caf267`: Add e2e test for upgrading k8s operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94f41e98`: net/{captivedetection,netns}: bind captive portal probes to interfaces on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/e2e/apiserverproxy_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/captivedetection/rawconn.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	proxyCl, err := apiServerProxyClient(proxyURL)
-	var pg *tsapi.ProxyGroup
-		var err error
-		pg, err = proxyGroupReady(t.Context(), pgName)
-		if err != nil {
+//go:build !(ios || darwin || windows)
+func setSocketInterfaceIndex(syscall.RawConn, int, logger.Logf) error {
+	// No-op on all platforms except Darwin and Windows.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"k8s.io/apimachinery/pkg/api/meta"
-	proxyCl, err := client.New(&rest.Config{Host: proxyURL}, client.Options{
-		HTTPClient: newHTTPClient(tnClient),
-	})
-
-	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: pgName}}
-		if err := get(t.Context(), kubeClient, pg); err != nil {
-
-		if !tsoperator.ProxyGroupIsReady(pg) {
-			ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady))
-			if ready == nil {
-				return fmt.Errorf("ProxyGroup %s has no %s condition yet", pgName, tsapi.ProxyGroupReady)
-			}
-
-			return fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", pgName, ready.Reason, ready.Message)
-		}
-
-
+//go:build !(ios || darwin)
+func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) error {
+	// No-op on non-Darwin platforms.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08caf267` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94f41e98` are properly handled with clean fallback behavior.

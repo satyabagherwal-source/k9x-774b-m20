@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T15:11:01.394Z",
+  "updated_at": "2026-12-03T15:26:04.443Z",
   "stats": {
-    "total_discovered": 13892,
-    "approved_pending_harvest": 13191,
+    "total_discovered": 13895,
+    "approved_pending_harvest": 13194,
     "harvested_count": 0,
     "rejected_count": 701,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13221,
+      "COMMUNITY_AND_EXPERT": 13224,
       "OFFICIAL_DOCUMENTATION": 381,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -300747,6 +300747,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
         "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-359094143580": {
+      "id": "SRC-359094143580",
+      "url": "https://github.com/MetrolistGroup/Metrolist/issues/5668",
+      "title": "https://github.com/MetrolistGroup/Metrolist/issues/5668",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:26:04.151Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
+        "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-EBAB0488D7C1": {
+      "id": "SRC-EBAB0488D7C1",
+      "url": "https://github.com/MetrolistGroup/Metrolist/issues/4851",
+      "title": "https://github.com/MetrolistGroup/Metrolist/issues/4851",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:26:04.299Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
+        "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-CB647C8F93AE": {
+      "id": "SRC-CB647C8F93AE",
+      "url": "https://support.google.com/youtubemusic/answer/6364666",
+      "title": "https://support.google.com/youtubemusic/answer/6364666",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T15:26:04.443Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
+        "fileName": "metrolistgroup-metrolist-learnings.md"
       }
     }
   }

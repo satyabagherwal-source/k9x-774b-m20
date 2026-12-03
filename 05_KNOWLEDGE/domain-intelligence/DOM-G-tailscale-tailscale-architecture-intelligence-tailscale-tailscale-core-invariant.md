@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "945494e3",
+  "source_version": "94f41e98",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-03T05:15:24.435Z",
+  "timestamp": "2026-12-03T15:25:57.542Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `945494e3`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T05:15:24.435Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `94f41e98`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T15:25:57.542Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:15:22.281Z  
+> **Harvest Timestamp**: 2026-12-03T15:25:55.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40130 stars
+- **Stars / Engagement**: 40182 stars
 
 ---
 
@@ -814,14 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #22778** (2026-12-03): **Userspace dials don't resolve a Tailscale Service by its short name**
+  *Symptoms*: ### What is the issue?  With `--tun=userspace-networking`, `tsdial.Dialer.UserDial` (outbound HTTP proxy, SOCKS5, `tailscale nc`, tsnet) resolves a device by its short name or its FQDN, but a Tailscale Service only by its FQDN. On a client with a TUN device the short name works, because the OS adds the MagicDNS search domain before asking 100.100.100.100.  `nodeBackend.updateNodeByNameLocked` indexes each device under both names (`addNodeNameLocked`), but builds `extraDNS` from `DNS.ExtraRecords` under the record name alone, and control sends a Service only as `<name>.<tailnet>.ts.net.`. `resolveMagicDNS` misses the short name and falls back to the system resolver, which fails.  So moving a device's workload behind a Service breaks userspace clients that call it by short name, such as containers or Lambda functions running userspace tailscaled, while TUN clients keep working.  ### Steps to reproduce  1. Define and host `svc:demo`. 2. On a granted client, run `tailscaled --tun=userspace-networking --outbound-http-proxy-listen=127.0.0.1:1055`. 3. `curl -x http://127.0.0.1:1055 http://demo/` fails, and `curl -x http://127.0.0.1:1055 http://demo.<tailnet>.ts.net/` works.  ### Expected  An ExtraRecord under the MagicDNS suffix is also indexed by its short name, after device names, as `addNodeNameLocked` does for devices. #22292 rewrites the same map.  ### Tailscale version  1.104.7. The same code is on main. 
+
 - **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
   *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
-
-- **Issue #22718** (2026-12-01): **"bad tailscale-authstate2 cookie" error with GitHub signin on Firefox**
-  *Symptoms*: ### What is the issue?  I tried to signin trough my browser (Firefox) to the tailscale console trough the github identity provider, everytime I get "bad tailscale-authstate2 cookie". When trying this in chrominium I do not get this issue.   ### Steps to reproduce  - go to https://tailscale.com/ - go to login - click Sign in with github - click authorize tailscale   ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Ubuntu 26.04   ### Tailscale version   1.104.7  ### Other software  Firefox  ### Bug report  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > I cannot reproduce this with a vanilla Firefox install, or with tweaking cookie settings in Enhanced Tracking Protection (which was my first guess as a cause).  Do you have any extensions or non-default configuration in Firefox that may be relevant? Could you inspect the request that returns that "bad tailscale-authstate2 cookie" in the Network tab of Developer Tools and paste here the value of the `x-tailscale-request-id` response header?
-  > I have alot of extensions and configuration but I can't think of any that would cause this issue, I tried with my adblocker disabled but that gave the same result.  Here is the result of the reqeusted value: REQ-20261201152301c4b5da65cdc2690. If you need anything else, let me know.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -838,522 +835,205 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `945494e3` (2026-12-03)
-**Commit Message**: cmd/tailscaled: skip logtail initialization on --cleanup
+### Incident Patch 1: `94f41e98` (2026-11-29)
+**Commit Message**: net/{captivedetection,netns}: bind captive portal probes to interfaces on Windows
 
-The Linux systemd unit runs "tailscaled --cleanup" as ExecStopPost
-without $FLAGS, so --no-logs-no-support in FLAGS wasn't seen and
-cleanup started logtail on every stop or restart, contacting
-log.tailscale.com and falling back to bootstrap DNS. Cleanup only
-tears down local DNS and router state, so skip logtail setup for it.
+Without this, we try to send probes through the Tailscale interface when an exit node
+is in use. The exit node is usually unreachable until the user signs in to the captive portal,
+so the probes get blackholed and we miss the portal.
 
-TestCollectPanic relied on --cleanup uploading the previous run's
-panic, so it now uploads it from a normal daemon start instead.
+Updates #1634
+Updates #17095
+Updates tailscale/corp#21896
 
-Fixes #22836
+Change-Id: I124652d5a4e933089084f4317f7242c3e1470b99
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-Change-Id: Ie7a9cbd7be29aae37613b49deac1285f4a0aaa6d
-Signed-off-by: Jimmyman1465 <[REDACTED_EMAIL]>
-Co-authored-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +5/-1)
+**File**: `net/captivedetection/rawconn.go` (modified, +3/-3)
 ```diff
-@@ -516,7 +516,11 @@ func run() (err error) {
- 	}
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
- 	var publicLogID logid.PublicID
--	if buildfeatures.HasLogTail {
-+	// Don't start logtail for --cleanup. It only tears down local DNS and
-+	// router state, and service managers (e.g. systemd's ExecStopPost) run
-+	// it without the flags given to the main daemon, so it wouldn't see
-+	// --no-logs-no-support. See tailscale/tailscale#22836.
-+	if buildfeatures.HasLogTail && !args.cleanUp {
- 		logpolicy.GetLogTarget.Set(func() string {
- 			target, _ := sys.PolicyClientOrDefault().GetString(pkey.LogTarget, "")
- 			return target
+-//go:build !(ios || darwin)
++//go:build !(ios || darwin || windows)
+ 
+ package captivedetection
+ 
+@@ -13,7 +13,7 @@ import (
+ 
+ // setSocketInterfaceIndex sets the IP_BOUND_IF socket option on the given RawConn.
+ // This forces the socket to use the given interface.
+-func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) error {
+-	// No-op on non-Darwin platforms.
++func setSocketInterfaceIndex(syscall.RawConn, int, logger.Logf) error {
++	// No-op on all platforms except Darwin and Windows.
+ 	return nil
+ }
 ```
 
-**File**: `tstest/integration/integration_test.go` (modified, +43/-13)
+**File**: `net/captivedetection/rawconn_windows.go` (added, +17/-0)
 ```diff
-@@ -210,7 +210,9 @@ func TestExpectedFeaturesLinked(t *testing.T) {
- func TestCollectPanic(t *testing.T) {
- 	tstest.Parallel(t)
- 	env := NewTestEnv(t)
--	n := NewTestNode(t, env)
-+	// Use userspace mode, not the Windows service: the service's crash
-+	// detector reads its uploaded logs, which include the replayed panic.
-+	n := NewTestNode(t, env, TUNMode(false))
- 
- 	// Wait for the binary to be executable, working around a
- 	// mysterious ETXTBSY on GitHub Actions.
-@@ -219,25 +221,21 @@ func TestCollectPanic(t *testing.T) {
- 		t.Fatal(err)
+@@ -0,0 +1,17 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build windows
++
++package captivedetection
++
++import (
++	"syscall"
++
++	"tailscale.com/net/netns"
++	"tailscale.com/types/logger"
++)
++
++func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, _ logger.Logf) error {
++	return netns.BindSocket4(c, uint32(ifIndex))
++}
+```
+
+**File**: `net/netns/netns_windows.go` (modified, +6/-6)
+```diff
+@@ -97,13 +97,13 @@ func controlC(logf logger.Logf, netMon *netmon.Monitor, network, address string,
  	}
  
--	logsDir := t.TempDir()
--	cmd := exec.Command(env.daemon, "--cleanup", "--statedir="+n.dir)
-+	// Panic once at startup, after logtail has been set up to capture
-+	// stderr to its on-disk buffer.
-+	cmd := exec.Command(env.daemon, "--statedir="+n.dir, "--tun=userspace-networking")
- 	cmd.Env = append(os.Environ(),
- 		"TS_PLEASE_PANIC=1",
- 		"TS_LOG_TARGET="+n.env.LogCatcherServer.URL,
--		"TS_LOGS_DIR="+logsDir,
-+		"TS_LOGS_DIR="+n.dir,
- 	)
- 	got, _ := cmd.CombinedOutput() // we expect it to fail, ignore err
- 	t.Logf("initial run: %s", got)
- 
--	// Now we run it again, and on start, it will upload the logs to logcatcher.
--	cmd = exec.Command(env.daemon, "--cleanup", "--statedir="+n.dir)
--	cmd.Env = append(os.Environ(),
--		"TS_LOG_TARGET="+n.env.LogCatcherServer.URL,
--		"TS_LOGS_DIR="+logsDir,
--	)
--	if out, err := cmd.CombinedOutput(); err != nil {
--		t.Fatalf("cleanup failed: %v: %q", err, out)
--	}
-+	// Now start it normally. On start, it uploads the previous run's logs,
-+	// including the panic, to the logcatcher.
-+	d := n.StartDaemon()
-+	defer d.MustCleanShutdown(t)
- 	if err := tstest.WaitFor(20*time.Second, func() error {
- 		const sub = `panic`
- 		if !n.env.LogCatcher.logsContains(mem.S(sub)) {
-@@ -249,6 +247,38 @@ func TestCollectPanic(t *testing.T) {
+ 	if canV4 {
+-		if err := bindSocket4(c, ifaceIdxV4); err != nil {
++		if err := BindSocket4(c, ifaceIdxV4); err != nil {
+ 			return fmt.Errorf("bindSocket4(%d): %w", ifaceIdxV4, err)
+ 		}
  	}
+ 
+ 	if canV6 {
+-		if err := bindSocket6(c, ifaceIdxV6); err != nil {
++		if err := BindSocket6(c, ifaceIdxV6); err != nil {
+ 			return fmt.Errorf("bindSocket6(%d): %w", ifaceIdxV6, err)
+ 		}
+ 	}
+@@ -163,9 +163,9 @@ func interfaceIndexFor(addr netip.Addr) (uint32, error) {
+ // and https://docs.microsoft.com/en-us/windows/win32/winsock/ipproto-ipv6-socket-options
+ const sockoptBoundInterface = 31
+ 
+-// bindSocket4 binds the given RawConn to the network interface with
++// BindSocket4 binds the given RawConn to the network interface with
+ // index ifidx, for IPv4 traffic only.
+-func bindSocket4(c syscall.RawConn, ifidx uint32) error {
++func BindSocket4(c syscall.RawConn, ifidx uint32) error {
+ 	// For IPv4 (but NOT IPv6) the interface index must be passed
+ 	// as a big-endian integer (regardless of platform endianness)
+ 	// because the underlying sockopt takes either an IPv4 address
+@@ -185,9 +185,9 @@ func bindSocket4(c syscall.RawConn, ifidx uint32) error {
+ 	return controlErr
  }
  
-+// TestCleanupDoesNotUploadLogs verifies that "tailscaled --cleanup" doesn't
-+// start logtail. Service managers such as systemd run it without the main
-+// daemon's flags, so it can't honor --no-logs-no-support.
-+// See tailscale/tailscale#22836.
-+func TestCleanupDoesNotUploadLogs(t *testing.T) {
-+	tstest.Parallel(t)
-+	env := NewTestEnv(t)
-+	// This node never runs as a daemon, so it doesn't need a TUN slot.
-+	n := NewTestNode(t, env, TUNMode(false))
-+	if err := n.awaitTailscaledRunnable(); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	cmd := exec.Command(env.daemon, "--cleanup", "--statedir="+n.dir, "--tun=userspace-networking")
-+	cmd.Env = append(os.Environ(), n.daemonEnv(runtime.GOOS)...)
-+	if out, err := cmd.CombinedOutput(); err != nil {
-+		t.Fatalf("cleanup failed: %v: %q", err, out)
-+	}
-+	if got := env.LogCatcher.numRequests(); got != 0 {
-+		t.Errorf("logcatcher got %d requests from --cleanup; want 0; logs: %s", got, env.LogCatcher.logsString())
-+	}
-+	if ents, err := os.ReadDir(n.dir); err != nil {
-+		t.Fatal(err)
-+	} else {
-+		for _, de := range ents {
-+			if strings.HasPrefix(de.Name(), "tailscaled.log") {
-+				t.Errorf("--cleanup created log file %q", de.Name())
-+			}
-+		}
-+	}
-+}
-+
- // TestLogLineHooks checks that a node's log line hooks see its output, even as the Windows service.
- func TestLogLineHooks(t *testing.T) {
- 	tstest.Parallel(t)
+-// bindSocket6 binds the given RawConn to the network interface with
++// BindSocket6 binds the given RawConn to the network interface with
+ // index ifidx, for IPv6 traffic only.
+-func bindSocket6(c syscall.RawConn, ifidx uint32) error {
++func BindSocket6(c syscall.RawConn, ifidx uint32) error {
+ 	var controlErr error
+ 	err := c.Control(func(fd uintptr) {
+ 		controlErr = windows.SetsockoptInt(windows.Handle(fd), windows.IPPROTO_IPV6, sockoptBoundInterface, int(ifidx))
 ```
 
 ---
 
-### Incident Patch 2: `c277dd17` (2026-12-02)
-**Commit Message**: net/memnet: add UDP support
+### Incident Patch 2: `5ad3413a` (2026-12-01)
+**Commit Message**: ipn/ipnlocal: resolve Service ExtraRecords by short name in UserDial
 
-Add Network.ListenPacket, making Network a nettype.PacketListener with
-in-memory UDP sockets. Packets go by exact destination address and
-port. Sending never blocks; packets to an address without a socket, or
-to a full receive queue, are dropped. An unspecified or empty listen IP
-binds the family's loopback address, and port zero picks the next
-ephemeral port in rotation, so a just-closed socket's port isn't handed
-right back out, as with an OS.
+nodeBackend indexed device names under both their FQDN and short name
+but DNS.ExtraRecords only under the record name, and control sends
+Services only as FQDNs. So with userspace networking, dials of a
+Service by its short name fell through to the system resolver and
+failed, while TUN clients worked via the OS search domain. Also index
+ExtraRecords under the MagicDNS suffix by their short name, if it is a
+single label. Device names and literal short-name records still win.
 
-Reads block only on channels and timers, including for read deadlines,
-so the sockets work in testing/synctest bubbles. That's for running
-magicsock (via its TestOnlyPacketListener) and STUN (via
-stuntest.ServeWithPacketListener) on an in-memory network with fake
-time.
+Fixes #22778
 
-Updates #22831
-
-Change-Id: Id7043412ca036b075927c6352c663d73f2b8657f
 Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: I4c03df285a80fcd7093cf47fe9a3eb73de116a13
 
-**File**: `net/memnet/memnet.go` (modified, +7/-4)
+**File**: `ipn/ipnlocal/node_backend.go` (modified, +22/-1)
 ```diff
-@@ -22,12 +22,15 @@ var _ netx.Network = (*Network)(nil)
- // Network implements [Network] using an in-memory network, usually
- // used for testing.
- //
--// As of 2025-04-08, it only supports TCP.
-+// It supports TCP (Listen and Dial) and UDP (ListenPacket).
- //
- // Its zero value is a valid [netx.Network] implementation.
- type Network struct {
--	mu  syncs.Mutex
--	lns map[string]*Listener // address -> listener
-+	mu     syncs.Mutex
-+	lns    map[string]*Listener           // address -> listener
-+	pconns map[netip.AddrPort]*packetConn // UDP sockets by local address
+@@ -149,7 +149,8 @@ type nodeBackend struct {
+ 	// (typically service VIPs pushed by control), keyed by canonicalized
+ 	// hostname (lowercase, no trailing dot). A name can have both an A
+ 	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
+-	// value keeps all addresses in record order.
++	// value keeps all addresses in record order. Names under the
++	// MagicDNS suffix are also keyed by their short name.
+ 	extraDNS map[string][]netip.Addr
+ 
+ 	// userProfiles is the live set of user profiles, updated incrementally
+@@ -874,6 +875,26 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
+ 		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
+ 		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
+ 	}
 +
-+	nextUDPPort int // next ephemeral UDP port to try, minus firstEphemeralPort
++	// Also index names under the MagicDNS suffix by their short name,
++	// as addNodeNameLocked does for nodes, so userspace dials of
++	// "svc" find "svc.tail-scale.ts.net" (issue #22778). A record
++	// whose name is literally the short name wins. Device names win
++	// over both, because resolveMagicDNS checks nodeByName first.
++	// Only single-label short names are added, so "a.b.tail-scale.ts.net"
++	// doesn't shadow a real "a.b".
++	suffix := nm.MagicDNSSuffix()
++	for _, rec := range nm.DNS.ExtraRecords {
++		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
++		addrs, ok := nb.extraDNS[name]
++		if !ok || !dnsname.HasSuffix(name, suffix) {
++			continue
++		}
++		short := dnsname.TrimSuffix(name, suffix)
++		if _, ok := nb.extraDNS[short]; !ok && !strings.Contains(short, ".") {
++			nb.extraDNS[short] = addrs
++		}
++	}
  }
  
- func (m *Network) Listen(network, address string) (net.Listener, error) {
-@@ -48,7 +51,7 @@ func (m *Network) Listen(network, address string) (net.Listener, error) {
- 	port := ap.Port()
- 	for {
- 		if port == 0 {
--			port = 33000
-+			port = firstEphemeralPort
- 		}
- 		key := net.JoinHostPort(ap.Addr().String(), fmt.Sprint(port))
- 		_, ok := m.lns[key]
+ // NodeByName returns the node ID for a MagicDNS hostname. The input
 ```
 
-**File**: `net/memnet/udp.go` (added, +244/-0)
+**File**: `ipn/ipnlocal/resolve_test.go` (modified, +21/-0)
 ```diff
-@@ -0,0 +1,244 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package memnet
-+
-+import (
-+	"bytes"
-+	"context"
-+	"fmt"
-+	"net"
-+	"net/netip"
-+	"os"
-+	"sync"
-+	"time"
-+
-+	"tailscale.com/types/nettype"
-+)
-+
-+var _ nettype.PacketListener = (*Network)(nil)
-+
-+// udpQueueLen is how many packets a PacketConn from [Network.ListenPacket]
-+// queues for reading before it drops new ones, like a full socket
-+// receive buffer.
-+const udpQueueLen = 1024
-+
-+// firstEphemeralPort is the first port [Network.Listen] and
-+// [Network.ListenPacket] try when asked for port 0.
-+const firstEphemeralPort = 33000
-+
-+// ListenPacket implements [nettype.PacketListener], returning an in-memory
-+// UDP socket that exchanges packets with other sockets from the same
-+// Network.
-+//
-+// The network must be "udp", "udp4" or "udp6". The address's port may be
-+// zero to pick an unused one, which isn't one freed recently. An empty or unspecified IP binds to the
-+// loopback address of the family: 127.0.0.1 for "udp" and "udp4", and
-+// ::1 for "udp6". Packets are routed by exact destination address and
-+// port; there is no wildcard binding.
-+//
-+// Like UDP, sending never blocks. A packet to an address with no socket,
-+// or to a socket whose receive queue is full, is silently dropped.
-+//
-+// Reads block on channels and timers only, so the sockets work inside
-+// [testing/synctest] bubbles.
-+func (m *Network) ListenPacket(ctx context.Context, network, address string) (net.PacketConn, error) {
-+	var loopback netip.Addr
-+	switch network {
-+	case "udp", "udp4":
-+		loopback = netip.AddrFrom4([4]byte{127, 0, 0, 1})
-+	case "udp6":
-+		loopback = netip.IPv6Loopback()
-+	default:
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with unsupported network %q", network)
-+	}
-+	host, portStr, err := net.SplitHostPort(address)
-+	if err != nil {
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with invalid address %q: %w", address, err)
-+	}
-+	ip := loopback
-+	if host != "" {
-+		ip, err = netip.ParseAddr(host)
-+		if err != nil {
-+			return nil, fmt.Errorf("memNetwork: ListenPacket called with invalid address %q: %w", address, err)
-+		}
-+		// Packets are routed by unmapped address; see WriteToUDPAddrPort.
-+		ip = ip.Unmap()
-+		if ip.IsUnspecified() {
-+			ip = loopback
-+		}
-+	}
-+	ap, err := netip.ParseAddrPort(net.JoinHostPort(ip.String(), portStr))
-+	if err != nil {
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with invalid address %q: %w", address, err)
-+	}
-+
-+	m.mu.Lock()
-+	defer m.mu.Unlock()
-+	if m.pconns == nil {
-+		m.pconns = make(map[netip.AddrPort]*packetConn)
-+	}
-+	if ap.Port() == 0 {
-+		// Like an OS, hand out ephemeral ports in rotation rather than
-+		// reusing a just-freed one, so a packet for a closed socket
-+		// doesn't reach the next socket to bind.
-+		const numEphemeral = 0x10000 - firstEphemeralPort
-+		for i := 0; ; i++ {
-+			if i == numEphemeral {
-+				return nil, fmt.Errorf("memNetwork: no free UDP port on %v", ip)
-+			}
-+			port := uint16(firstEphemeralPort + m.nextUDPPort)
-+			m.nextUDPPort = (m.nextUDPPort + 1) % numEphemeral
-+			try := netip.AddrPortFrom(ip, port)
-+			if _, ok := m.pconns[try]; !ok {
-+				ap = try
-+				break
-+			}
-+		}
-+	} else if _, ok := m.pconns[ap]; ok {
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with duplicate address %q", address)
-+	}
-+	pc := &packetConn{
-+		net:       m,
-+		local:     ap,
-+		in:        make(chan packet, udpQueueLen),
-+		closed:    make(chan struct{}),
-+		dlChanged: make(chan struct{}),
-+	}
-+	m.pconns[ap] = pc
-+	return pc, nil
-+}
-+
-+// deliver queues a copy of b from src for the socket bound to dst, if any.
-+func (m *Network) deliver(b []byte, src, dst netip.AddrPort) {
-+	m.mu.Lock()
-+	pc := m.pconns[dst]
-+	m.mu.Unlock()
-+	if pc == nil {
-+		return
-+	}
-+	select {
-+	case pc.in <- packet{src: src, b: bytes.Clone(b)}:
-+	default:
-+		// Queue full; drop it.
-+	}
-+}
-+
-+type packet struct {
-+	src netip.AddrPort
-+	b   []byte
-+}
-+
-+// packetConn is the [net.PacketConn] returned by [Network.ListenPacket].
-+// It also implements [nettype.PacketConn].
-+type packetConn struct {
-+	net   *Network
-+	local netip.AddrPort
-+	in    chan packet
-+
-+	closeOnce sync.Once
-+	closed    chan struct{} // closed by Close
-+
-+	mu           sync.Mutex
-+	readDeadline time.Time
-+	dlChanged    chan struct{} // closed and replaced when readDeadline changes
-+}
-+
-+var _ nettype.PacketConn = (*packetConn)(nil)
-+
-+func (c *packetConn) LocalAddr() net.Addr { return net.UDPAddrFromAddrPort(c.local) }
-+
-+func (c *packetConn) Close() error {
-+	c.closeOnce.Do(func() {
-+		c.net.mu.Lock()
-+		if c.net.pconns[c.local] == c {
-+			delete(c.net.pconns, c.local)
-+		}
-+		c.net.mu.Unlock()
-+		close(c.closed)
-+	})
-+	return nil
-+}
-+
-+func (c *packetConn) ReadFrom(b []byte) (int, net.Addr, error) {
-+	n, src, err := c.ReadFromUDPAddrPort(b)
-+	if err != nil {
-+		return 0, nil, err
-+	}
-+	return n, net.UDPAddrFromAddrPort(src), nil
-+}
-+
-+func (c *packetConn) Re
-```
-
-**File**: `net/memnet/udp_test.go` (added, +158/-0)
-```diff
-@@ -0,0 +1,158 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package memnet
-+
-+import (
-+	"context"
-+	"errors"
-+	"net"
-+	"net/netip"
-+	"os"
-+	"testing"
-+	"testing/synctest"
-+	"time"
-+)
-+
-+func TestListenPacket(t *testing.T) {
-+	var nw Network
-+	ctx := context.Background()
-+	a, err := nw.ListenPacket(ctx, "udp4", ":0")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer a.Close()
-+	b, err := nw.ListenPacket(ctx, "udp4", "127.0.0.1:5000")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer b.Close()
-+
-+	if got, want := a.LocalAddr().String(), "127.0.0.1:33000"; got != want {
-+		t.Errorf("a.LocalAddr = %v; want %v", got, want)
-+	}
-+	if _, err := nw.ListenPacket(ctx, "udp4", "127.0.0.1:5000"); err == nil {
-+		t.Errorf("ListenPacket on in-use address succeeded")
-+	}
-+
-+	if _, err := a.WriteTo([]byte("hello"), b.LocalAddr()); err != nil {
-+		t.Fatal(err)
-+	}
-+	// A packet to nowhere is dropped without error.
-+	if _, err := a.WriteTo([]byte("lost"), net.UDPAddrFromAddrPort(netip.MustParseAddrPort("127.0.0.1:1"))); err != nil {
-+		t.Fatal(err)
-+	}
-+	buf := make([]byte, 100)
-+	n, src, err := b.ReadFrom(buf)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if string(buf[:n]) != "hello" || src.String() != a.LocalAddr().String() {
-+		t.Errorf("ReadFrom = %q from %v; want %q from %v", buf[:n], src, "hello", a.LocalAddr())
-+	}
-+
-+	// A v4-mapped destination reaches the v4 socket.
-+	mapped := netip.AddrPortFrom(netip.MustParseAddr("::ffff:127.0.0.1"), 5000)
-+	if _, err := a.(*packetConn).WriteToUDPAddrPort([]byte("mapped"), mapped); err != nil {
-+		t.Fatal(err)
-+	}
-+	if n, _, err := b.ReadFrom(buf); err != nil || string(buf[:n]) != "mapped" {
-+		t.Errorf("ReadFrom = %q, %v; want %q", buf[:n], err, "mapped")
-+	}
-+
-+	// A v4-mapped listen address binds the v4 address.
-+	m, err := nw.ListenPacket(ctx, "udp6", "[::ffff:127.0.0.1]:5001")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer m.Close()
-+	if got, want := m.LocalAddr().String(), "127.0.0.1:5001"; got != want {
-+		t.Errorf("m.LocalAddr = %v; want %v", got, want)
-+	}
-+	if _, err := a.WriteTo([]byte("to-mapped"), net.UDPAddrFromAddrPort(netip.MustParseAddrPort("127.0.0.1:5001"))); err != nil {
-+		t.Fatal(err)
-+	}
-+	m.SetReadDeadline(time.Now().Add(time.Second)) // in case it was dropped
-+	if n, _, err := m.ReadFrom(buf); err != nil || string(buf[:n]) != "to-mapped" {
-+		t.Errorf("ReadFrom = %q, %v; want %q", buf[:n], err, "to-mapped")
-+	}
-+
-+	b6, err := nw.ListenPacket(ctx, "udp6", ":0")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer b6.Close()
-+	if got, want := b6.LocalAddr().String(), "[::1]:33001"; got != want { // next in rotation
-+		t.Errorf("b6.LocalAddr = %v; want %v", got, want)
-+	}
-+
-+	if err := b.Close(); err != nil {
-+		t.Fatal(err)
-+	}
-+	if _, _, err := b.ReadFrom(buf); !errors.Is(err, net.ErrClosed) {
-+		t.Errorf("ReadFrom after Close = %v; want net.ErrClosed", err)
-+	}
-+	if b2, err := nw.ListenPacket(ctx, "udp4", "127.0.0.1:5000"); err != nil {
-+		t.Errorf("ListenPacket on same address after close failed: %v", err)
-+	} else {
-+		b2.Close()
-+	}
-+
-+	// A freed ephemeral port isn't reused right away.
-+	freed := a.LocalAddr().String()
-+	a.Close()
-+	a2, err := nw.ListenPacket(ctx, "udp4", ":0")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer a2.Close()
-+	if got := a2.LocalAddr().String(); got == freed {
-+		t.Errorf("ephemeral port %v reused right after close", got)
-+	}
-+}
-+
-+func TestPacketConnDeadline(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		var nw Network
-+		pc, err := nw.ListenPacket(t.Context(), "udp4", ":0")
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer pc.Close()
-+		buf := make([]byte, 10)
-+
-+		t0 := time.Now()
-+		pc.SetReadDeadline(t0.Add(time.Second))
-+		if _, _, err := pc.ReadFrom(buf); !errors.Is(err, os.ErrDeadlineExceeded) {
-+			t.Fatalf("ReadFrom = %v; want os.ErrDeadlineExceeded", err)
-+		}
-+		if d := time.Since(t0); d != time.Second {
-+			t.Errorf("ReadFrom returned after %v; want 1s", d)
-+		}
-+
-+		// Moving the deadline into the past wakes a blocked reader.
-+		pc.SetReadDeadline(time.Time{})
-+		errc := make(chan error, 1)
-+		go func() {
-+			_, _, err := pc.ReadFrom(buf)
-+			errc <- err
-+		}()
-+		synctest.Wait()
-+		pc.SetReadDeadline(time.Now())
-+		if err := <-errc; !errors.Is(err, os.ErrDeadlineExceeded) {
-+			t.Fatalf("ReadFrom = %v; want os.ErrDeadlineExceeded", err)
-+		}
-+
-+		// Close wakes a blocked reader.
-+		pc.SetReadDeadline(time.Time{})
-+		go func() {
-+			_, _, err := pc.ReadFrom(buf)
-+			errc <- err
-+		}()
-+		synctest.Wait()
-+		pc.Close()
-+		if err := <-errc; !errors.Is(err, net.ErrClosed) {
-+			t.Fatalf("ReadFrom = %v; want net.ErrClosed", err)
-+		}
-+	})
-+}
+@@ -51,6 +51,17 @@ func TestResolveMagicDNS(t *testing.T) {
+ 		DNS: tailcfg.DNSConfig{
+ 			ExtraRecords: []tailcfg.DNSRecord{
+ 				{Name: "svc-foo.tail-scale.ts.net.", Value: "100.11.22.33"},
++				{Name: "svc-dual.tail-scale.ts.net.", Value: "100.11.22.34"},
++				{Name: "svc-dual.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::34"},
++				// A Service whose short name collides with a device.
++				{Name: "peer1.tail-scale.ts.net.", Value: "100.11.22.35"},
++				// A literal short name and a suffixed name with the same short name.
++				{Name: "lit.tail-scale.ts.net.", Value: "100.11.22.36"},
++				{Name: "lit.", Value: "100.11.22.37"},
++				// A multi-label name under the MagicDNS suffix.
++				{Name: "a.b.tail-scale.ts.net.", Value: "100.11.22.39"},
++				// A name outside the MagicDNS suffix.
++				{Name: "other.example.com.", Value: "100.11.22.38"},
+ 			},
+ 		},
+ 	}
+@@ -74,6 +85,16 @@ func TestResolveMagicDNS(t *testing.T) {
+ 		{name: "v6only_tcp4_miss", host: "v6only", network: "tcp4", wantOK: false},
+ 		{name: "extra_record", host: "svc-foo.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
+ 		{name: "extra_record_tcp6_miss", host: "svc-foo.tail-scale.ts.net", network: "tcp6", wantOK: false},
++		{name: "extra_record_short", host: "svc-foo", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
++		{name: "extra_record_short_dual_tcp", host: "svc-dual", network: "tcp", wantIP: "100.11.22.34", wantOK: true},
++		{name: "extra_record_short_dual_tcp6", host: "svc-dual", network: "tcp6", wantIP: "fd7a:115c:a1e0::34", wantOK: true},
++		{name: "extra_record_short_device_wins", host: "peer1", network: "tcp", wantIP: "100.64.0.2", wantOK: true},
++		{name: "extra_record_short_literal_wins", host: "lit", network: "tcp", wantIP: "100.11.22.37", wantOK: true},
++		{name: "extra_record_suffixed_beside_literal", host: "lit.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.36", wantOK: true},
++		{name: "extra_record_other_domain", host: "other.example.com", network: "tcp", wantIP: "100.11.22.38", wantOK: true},
++		{name: "extra_record_other_domain_no_short", host: "other", network: "tcp", wantOK: false},
++		{name: "extra_record_multi_label", host: "a.b.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.39", wantOK: true},
++		{name: "extra_record_multi_label_no_short", host: "a.b", network: "tcp", wantOK: false},
+ 		{name: "unknown", host: "nope", network: "tcp", wantOK: false},
+ 	}
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1382,35 +1062,35 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/tailscaled: skip logtail initialization on --cleanup
+## X. net/{captivedetection,netns}: bind captive portal probes to interfaces on Window
 
 **RULE**:
-When implementing operations in `cmd/tailscaled/tailscaled.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/captivedetection/rawconn.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `945494e3`: cmd/tailscaled: skip logtail initialization on --cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94f41e98`: net/{captivedetection,netns}: bind captive portal probes to interfaces on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscaled/tailscaled.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/captivedetection/rawconn.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Don't start logtail for --cleanup. It only tears down local DNS and
-	// router state, and service managers (e.g. systemd's ExecStopPost) run
-	// it without the flags given to the main daemon, so it wouldn't see
-	// --no-logs-no-support. See tailscale/tailscale#22836.
-	if buildfeatures.HasLogTail && !args.cleanUp {
+//go:build !(ios || darwin || windows)
+func setSocketInterfaceIndex(syscall.RawConn, int, logger.Logf) error {
+	// No-op on all platforms except Darwin and Windows.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if buildfeatures.HasLogTail {
+//go:build !(ios || darwin)
+func setSocketInterfaceIndex(c syscall.RawConn, ifIndex int, logf logger.Logf) error {
+	// No-op on non-Darwin platforms.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `945494e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94f41e98` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

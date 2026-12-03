@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T15:11:01.904Z",
+  "last_updated": "2026-12-03T15:26:05.238Z",
   "total_records": 3239,
   "domains": {
     "A": {
@@ -9126,8 +9126,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "161b27b2ad26d66d15687b6ef510d8720093ad9712c41a492e6004ffbedf4392",
-      "created_at": "2026-12-03T05:15:24.776Z"
+      "content_hash": "24e413d88db83e1b923cfa73bdfdf19486f4e0053b1104be3570e30d1618f4c8",
+      "created_at": "2026-12-03T15:25:57.876Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -23984,8 +23984,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "efd52b55e657e4524785af8751a164f8b4313100b4751c64f59bffa986817f54",
-      "created_at": "2026-11-28T21:17:19.140Z"
+      "content_hash": "201c0bd17d2761d449be034b2f2239ab7cadacfe6178642036e1afb46b81a90f",
+      "created_at": "2026-12-03T15:25:53.557Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -24011,8 +24011,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "c4b3b3812e5f51295f092a38ff6513c0456879f052e28d7a9311bfec3352e526",
-      "created_at": "2026-11-28T21:17:23.980Z"
+      "content_hash": "aca77ccc9ad0ee1ad5aab9c7ccd174749e54e25dd91ea0c87e737089ec271af9",
+      "created_at": "2026-12-03T15:26:05.238Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -28799,8 +28799,8 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-research-knowledge-intelligence-autogluon-chronos-2-core-.md",
       "repository": "autogluon/chronos-2",
-      "content_hash": "53c04367769450639248d8fd8834e9952a33f6b6ccef49e558d5ffbf40afe41a",
-      "created_at": "2026-11-28T18:36:13.924Z"
+      "content_hash": "0b63fcfab05227cf72046963d811a07476fcb3438afc56c5aecf30530743f01b",
+      "created_at": "2026-12-03T15:25:43.462Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants",
@@ -28808,8 +28808,8 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-learnings-research-knowledge-intelligence-hf-autogluon-ch.md",
       "repository": "hf-autogluon-chronos-2-learnings",
-      "content_hash": "080b3dfd17bebfd40fb39627d052f04ab831b4a4365c649ffd076144678d63d2",
-      "created_at": "2026-11-28T18:36:35.413Z"
+      "content_hash": "ce2d20dc5720f05cd05dcd85998d0fd2c73045b7b62e7034e49a6e1eb3d13b42",
+      "created_at": "2026-12-03T15:26:03.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants",
@@ -40280,8 +40280,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "a3e85c3f78d64fd22a219c2d7ab2ca80ba7fa08f3fd2033a3d0846ccad5afbe5",
-      "created_at": "2026-12-02T12:51:37.711Z"
+      "content_hash": "06da40615bdfd9701bd674844a65f215ab7194c4ae1c3407dfbc2637f929f073",
+      "created_at": "2026-12-03T15:25:49.627Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -40289,8 +40289,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "c0096bd346171eb46329d520e0d8d8521d2ac96a917f6b9ff324af8c7fb128a1",
-      "created_at": "2026-12-02T12:51:45.095Z"
+      "content_hash": "3202e52a73d1760e5911169fc2094c05bcd187064f599e9e44e9dee2fa2432e9",
+      "created_at": "2026-12-03T15:26:02.243Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
