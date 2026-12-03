@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T19:52:28.516Z",
+  "last_updated": "2026-12-03T20:03:30.564Z",
   "total_records": 3254,
   "domains": {
     "A": {
@@ -9987,8 +9987,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8de7c50858f118bcc95aa0d08888500bc9f16f2ea12266d86f597ab1b4468d4a",
-      "created_at": "2026-12-03T16:49:08.436Z"
+      "content_hash": "62ba5a39074950473d9674b8b37f0da7c054cc29af6e533543411237c2a61dfd",
+      "created_at": "2026-12-03T20:03:30.564Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25986,8 +25986,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "fdd27f2ce21ea780380539c021b29ef526f844b097fdfe9e4ccf0d2795a78c8c",
-      "created_at": "2026-12-01T15:01:16.257Z"
+      "content_hash": "c8734f0f10f7380554bc7134674095162568cf47d9dee289e00c2c02f9e0c027",
+      "created_at": "2026-12-03T20:03:17.685Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -26004,8 +26004,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "4ded1b105a2bdf619e43452c8059d9e600de006344edcbae008f8e1c27b59820",
-      "created_at": "2026-12-01T15:01:31.373Z"
+      "content_hash": "52ebfa0dbc549b5fc7909a2e889d937933d0931894f86713733c3dd93311aa2c",
+      "created_at": "2026-12-03T20:03:28.323Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -38933,8 +38933,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-research-knowledge-intelligence-nanbeige-nanbeige4-3.md",
       "repository": "Nanbeige/Nanbeige4.3-33B",
-      "content_hash": "3f6a33db39e37687a84a192b8d7a951123baa323245e9cd3adfb69812c64d16e",
-      "created_at": "2026-11-28T23:18:51.723Z"
+      "content_hash": "99af8434a0db8c2ac834071ed610995233752937d154d28683770667b5232fbe",
+      "created_at": "2026-12-03T20:03:15.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar",
@@ -38942,8 +38942,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-learnings-research-knowledge-intelligence-hf-nanbeig.md",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
-      "content_hash": "31cf13f4edad361e2942467d9d51aaaff6ce08e3f3717b4e3c689ce8a368cea9",
-      "created_at": "2026-11-28T23:19:10.370Z"
+      "content_hash": "3b111ec52e8ba1f9cb80e41042930bbc7014f64b046eec3020e238a91b71836e",
+      "created_at": "2026-12-03T20:03:29.325Z"
     },
     "DOM-H-D7B01097": {
       "record_id": "DOM-H-D7B01097",

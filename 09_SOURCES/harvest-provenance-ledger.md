@@ -15831,3 +15831,5 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `86e2311e` | Multi-dimensional audit evidence | 2026-12-03T19:52:12.782Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a09c39a1` | Multi-dimensional audit evidence | 2026-12-03T19:52:17.633Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `34fb513d` | Multi-dimensional audit evidence | 2026-12-03T19:52:22.177Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-03T20:03:15.118Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `397a54fa` | Multi-dimensional audit evidence | 2026-12-03T20:03:16.897Z |

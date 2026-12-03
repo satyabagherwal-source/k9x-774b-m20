@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "509885e3",
+    "sourceVersion": "397a54fa",
     "license": "MIT",
-    "contentHash": "5d1fbfb21901dec69179466ec5d15dee9ca89602db8badecc9be95a76ef93819",
-    "lastHarvestedAt": "2026-12-02T17:25:28.170Z",
+    "contentHash": "b2e0c23c0b98151afa259f57843aa0fbb2394cfcc839ee127bc3d6e3d7cad585",
+    "lastHarvestedAt": "2026-12-03T20:03:16.897Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -10705,8 +10705,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-33b",
     "license": "Open-Source",
-    "contentHash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
-    "lastHarvestedAt": "2026-11-28T23:18:51.487Z",
+    "contentHash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
+    "lastHarvestedAt": "2026-12-03T20:03:15.118Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b"
   },
   "kajisho5-ffmpeg-skill": {

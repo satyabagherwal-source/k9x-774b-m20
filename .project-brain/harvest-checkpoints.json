@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T19:52:22.186Z",
+  "last_updated": "2026-12-03T20:03:16.981Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "5d1fbfb21901dec69179466ec5d15dee9ca89602db8badecc9be95a76ef93819",
-      "verified_at": "2026-12-02T17:25:28.251Z",
+      "content_hash": "b2e0c23c0b98151afa259f57843aa0fbb2394cfcc839ee127bc3d6e3d7cad585",
+      "verified_at": "2026-12-03T20:03:16.980Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:25:28.251Z"
+      "last_updated": "2026-12-03T20:03:16.980Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -16086,14 +16086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "content_hash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
-      "verified_at": "2026-11-28T23:18:51.495Z",
+      "content_hash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
+      "verified_at": "2026-12-03T20:03:15.129Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:18:51.495Z"
+      "last_updated": "2026-12-03T20:03:15.129Z"
     },
     "kajisho5/ffmpeg-skill": {
       "repository": "kajisho5/ffmpeg-skill",

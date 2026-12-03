@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T19:52:28.993Z",
+  "last_updated": "2026-12-03T20:03:31.134Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T19:52:26.499Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-03T16:49:07.545Z",
+      "processed_at": "2026-12-03T20:03:29.677Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -448,7 +448,7 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-02T17:25:44.200Z",
+      "processed_at": "2026-12-03T20:03:26.798Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1628,7 +1628,7 @@
       "staged_for_review": 0
     },
     "hf-nanbeige-nanbeige4.3-33b-learnings.md": {
-      "processed_at": "2026-11-28T23:19:10.108Z",
+      "processed_at": "2026-12-03T20:03:28.926Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4323,7 +4323,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7395,
+  "total_dossiers_evaluated": 7398,
   "total_canonical_promoted": 698,
-  "total_staged_for_review": 5600
+  "total_staged_for_review": 5602
 }

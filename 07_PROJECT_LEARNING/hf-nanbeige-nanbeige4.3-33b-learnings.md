@@ -3,7 +3,7 @@
 > **Source Version**: `hf-nanbeige-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:18:50.911Z  
+> **Timestamp**: 2026-12-03T20:03:14.230Z  
 > **Learning ID**: `learn-huggingface-nanbeige-nanbeige4-3-33b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Nanbeige/Nanbeige4.3-33B](https://huggingface.co/Nanbeige/Nanbeige4.3-33B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:18:50.761Z  
+> **Harvest Timestamp**: 2026-12-03T20:03:14.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 16189 downloads | 1116 likes
+- **Stars / Engagement**: 12329 downloads | 999 likes
 
 ---
 

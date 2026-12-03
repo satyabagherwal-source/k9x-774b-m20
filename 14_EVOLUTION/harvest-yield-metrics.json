@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T19:52:22.183Z",
-  "total_cycles_completed": 14974,
-  "total_learnings_persisted": 14974,
+  "last_updated": "2026-12-03T20:03:16.977Z",
+  "total_cycles_completed": 14976,
+  "total_learnings_persisted": 14976,
   "total_rules_promoted": 13104,
   "history": [
-    {
-      "timestamp": "2026-12-03T07:36:40.763Z",
-      "repository": "google/closure-compiler",
-      "learningId": "learn-github-google-closure-compiler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T07:36:45.589Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T07:36:50.106Z",
       "repository": "paradedb/paradedb",
@@ -1403,6 +1389,20 @@
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T20:03:15.125Z",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T20:03:16.977Z",
+      "repository": "fallow-rs/fallow",
+      "learningId": "learn-github-fallow-rs-fallow",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

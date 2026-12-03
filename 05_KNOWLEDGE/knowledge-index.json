@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T19:52:28.777Z",
+  "last_updated": "2026-12-03T20:03:30.864Z",
   "total_verified_learnings": 9203,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29953,
+  "total_items": 29955,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8de7c50858f118bcc95aa0d08888500bc9f16f2ea12266d86f597ab1b4468d4a",
+      "content_hash": "62ba5a39074950473d9674b8b37f0da7c054cc29af6e533543411237c2a61dfd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T16:49:08.436Z"
+      "persisted_at": "2026-12-03T20:03:30.564Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e1d00b0892ca99e4d738419d3453b20febedfce39b5e48a554535c126f51c05",
+      "content_hash": "ba2e3269c18102c5103712b526ee0495ca6e1d2d866a9c8643b75ea4ca8c395b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:49:08.780Z"
+      "persisted_at": "2026-12-03T20:03:30.864Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -248631,8 +248631,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "509885e3",
-      "content_hash": "5d1fbfb21901dec69179466ec5d15dee9ca89602db8badecc9be95a76ef93819",
+      "source_version": "397a54fa",
+      "content_hash": "b2e0c23c0b98151afa259f57843aa0fbb2394cfcc839ee127bc3d6e3d7cad585",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -248697,7 +248697,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:25:27.762Z",
+      "verified_at": "2026-12-03T20:03:16.495Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248737,10 +248737,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "509885e3",
-      "content_hash": "062e92666170cf12559e5db73f9b2d714c6789f47aa9fba9dee02fe68c8ec39e",
+      "source_version": "397a54fa",
+      "content_hash": "854fee89c7ca03169e6868e45a390118d6251fdb70a6c877673e74dbcf8a2d4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:25:29.279Z"
+      "persisted_at": "2026-12-03T20:03:18.003Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -248864,9 +248864,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "c615a1edd542d269e1d9a5c8f44b621c42f593cc7c56bc9bffb08750dc720a0f",
+      "content_hash": "8445ed627c4291f33403bc313d9f8e5f8d8ea4f2248654de9e4b18984cd473cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:25:46.239Z"
+      "persisted_at": "2026-12-03T20:03:28.630Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -271623,10 +271623,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "e95f838f",
-      "content_hash": "fdd27f2ce21ea780380539c021b29ef526f844b097fdfe9e4ccf0d2795a78c8c",
+      "source_version": "397a54fa",
+      "content_hash": "c8734f0f10f7380554bc7134674095162568cf47d9dee289e00c2c02f9e0c027",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:01:16.257Z"
+      "persisted_at": "2026-12-03T20:03:17.685Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -271777,9 +271777,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ded1b105a2bdf619e43452c8059d9e600de006344edcbae008f8e1c27b59820",
+      "content_hash": "52ebfa0dbc549b5fc7909a2e889d937933d0931894f86713733c3dd93311aa2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:01:31.373Z"
+      "persisted_at": "2026-12-03T20:03:28.323Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -288536,7 +288536,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
+      "content_hash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
       "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "promoted_rules": [
@@ -288561,7 +288561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:18:51.218Z",
+      "verified_at": "2026-12-03T20:03:14.724Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325543,9 +325543,9 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "3f6a33db39e37687a84a192b8d7a951123baa323245e9cd3adfb69812c64d16e",
+      "content_hash": "99af8434a0db8c2ac834071ed610995233752937d154d28683770667b5232fbe",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:18:51.723Z"
+      "persisted_at": "2026-12-03T20:03:15.489Z"
     },
     "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks": {
       "item_id": "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks",
@@ -325567,9 +325567,9 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "source_version": "HEAD",
-      "content_hash": "31cf13f4edad361e2942467d9d51aaaff6ce08e3f3717b4e3c689ce8a368cea9",
+      "content_hash": "3b111ec52e8ba1f9cb80e41042930bbc7014f64b046eec3020e238a91b71836e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T23:19:10.370Z"
+      "persisted_at": "2026-12-03T20:03:29.325Z"
     },
     "rule-9808": {
       "learning_id": "rule-9808",
@@ -366938,13 +366938,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HR7G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FPR1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "945c85307144ccaf1ec17495ce0b7f79a959e8567c9ee7922207d72489014a2b",
+      "content_hash": "f56b92f5d70ceb23103463c1537c89ac19629c4c40178d14f9c1df7efe73e0f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T16:49:08.101Z"
+      "persisted_at": "2026-12-03T20:03:30.211Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -414614,6 +414614,30 @@
       "content_hash": "9f3b9119057db3192a5b5a5fa565bfd1cca786debfb09de37a22d397e75113f6",
       "domain_letter": "B",
       "persisted_at": "2026-12-03T19:52:28.259Z"
+    },
+    "candidate_directive-support-vite-1-9-vp-run-flags-and-lazyplugins-configs": {
+      "item_id": "candidate_directive-support-vite-1-9-vp-run-flags-and-lazyplugins-configs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FFUA-support-vite-1-9-vp-run-flags-and-lazyplugins-configs.md",
+      "title": "support Vite+ 1.9 vp run flags and lazyPlugins configs",
+      "repository": "fallow-rs/fallow",
+      "source_version": "397a54fa",
+      "content_hash": "c91c746b2c8d9ba74f8d300aecff499f28cb02993914a09a7ac5d6ba464d5140",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T20:03:17.369Z"
+    },
+    "candidate_directive-plugins-support-vite-1-9-vp-run-flags-and-lazyplugins-configs": {
+      "item_id": "candidate_directive-plugins-support-vite-1-9-vp-run-flags-and-lazyplugins-configs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FO1O-plugins-support-vite-1-9-vp-run-flags-and-lazyplugins-configs.md",
+      "title": "plugins): support Vite+ 1.9 vp run flags and lazyPlugins configs",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8fa91ef6a43d453f2c9ae36a3c1457a726babb3c83405466f8e1955ad56c21bf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T20:03:27.998Z"
     }
   },
   "ai-builder-brain": {
