@@ -2143,10 +2143,10 @@
     "repository": "meta/docusaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/docusaurus",
-    "sourceVersion": "f42dfa23",
+    "sourceVersion": "1272eac2",
     "license": "MIT",
-    "contentHash": "f08141720022f939d3820bb21f21d8836a76d0f2b771a86b6e772bd5fcf7c1c6",
-    "lastHarvestedAt": "2026-11-28T18:27:34.539Z",
+    "contentHash": "db861dc1c712f5d927728e873d86241e8fe8acb357676b7c739aa74378a7f2d3",
+    "lastHarvestedAt": "2026-12-03T15:10:46.295Z",
     "learningId": "learn-github-meta-docusaurus"
   },
   "tabbyml-tabby": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "8b570972",
+    "sourceVersion": "02cfdef9",
     "license": "AGPL-3.0",
-    "contentHash": "8a9a0853dd69a02750f0d0dc59c039483e88cde2cc28f530a1da53ece17642d7",
-    "lastHarvestedAt": "2026-12-03T10:07:39.399Z",
+    "contentHash": "f3f3f9feab7a84b2eb082e97b99062dc19c21b98d4ee5a82aff6c5aac6a6ffbd",
+    "lastHarvestedAt": "2026-12-03T15:10:52.548Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -12643,10 +12643,10 @@
     "repository": "chocoford/ExcalidrawZ",
     "platform": "github",
     "sourceUrl": "https://github.com/chocoford/ExcalidrawZ",
-    "sourceVersion": "19216eb2",
+    "sourceVersion": "ccb0ee62",
     "license": "MIT",
-    "contentHash": "ebddf28b5523f4864d6594d9e4282ab11fc2a7d252894e9ad4bd2f084f227c5a",
-    "lastHarvestedAt": "2026-11-15T17:03:54.418Z",
+    "contentHash": "aab33b98e75cedf7492ce0e2c92aa9236417fbaf21f9d7264ffcd873cae0ec21",
+    "lastHarvestedAt": "2026-12-03T15:10:49.466Z",
     "learningId": "learn-github-chocoford-excalidrawz"
   },
   "searchsolved-search-solved-public-seo": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "8562904b",
+    "sourceVersion": "128a7345",
     "license": "Apache-2.0",
-    "contentHash": "7e836785bb45c46b20605ef5d9c7b3ea74057fc337d97fa20abf7024b0d0676a",
-    "lastHarvestedAt": "2026-12-01T02:11:13.855Z",
+    "contentHash": "b1080df723a445d6636ec9a8704c9b2cfe35995e13697b4f52f5be21c82c3d55",
+    "lastHarvestedAt": "2026-12-03T15:10:44.620Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

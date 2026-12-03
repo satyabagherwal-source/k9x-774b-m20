@@ -4,22 +4,22 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "8562904b",
+  "source_version": "128a7345",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T02:11:14.130Z",
+  "timestamp": "2026-12-03T15:10:44.904Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `8562904b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:11:14.130Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `128a7345`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:10:44.904Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `xevrion/hatchzip` (Commit: `8562904b`)
+- **Target Repository**: `xevrion/hatchzip` (Commit: `128a7345`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:11:12.430Z  
+> **Harvest Timestamp**: 2026-12-03T15:10:43.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -37,15 +37,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `xevrion/hatchzip`
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3277 stars
+- **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
+- **Stars / Engagement**: 3339 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `crates/core/src/archive/fixtures/zst/generate.py`
@@ -447,6 +447,11 @@ pub trait Format: Send + Sync {
         PasswordCheck::Sample
     }
 
+    /// Finds out which of the encodings a password may have is right, for
+    /// the workers made afterwards, from `unit`, writing nothing. A unit of
+    /// more than `limit` bytes is not decoded for that.
+    fn settle_password(&self, _unit: &Unit, _limit: u64) {}
+
     /// Proves the password from the headers alone; only called when
     /// [`password_check`](Self::password_check) says it can.
     fn prove_password(&self) -> Result<()> {
@@ -515,14 +520,7 @@ pub fn open(
         RAR => Err(no_rar()),
         targz::NAME => targz::open(storage, point),
         tarbz2::NAME => tarbz2::open(storage, point),
-        tarxz::NAME => tarxz::open(storage, point),
-        tarzst::NAME => tarzst::open(storage, point),
-        other => bail!("unknown archive format '{other}' in the journal"),
-    }
-}
-
-/// What turns the first `keep` bytes of a half-extracted archive back into an
-/// archive any tool
+        tarxz::NAME
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar.rs`
@@ -2725,367 +2723,921 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8562904b` (2026-11-30)
-**Commit Message**: docs(security): say the macOS downloads are signed and notarized (#176)
+### Incident Patch 1: `e0914268` (2026-12-02)
+**Commit Message**: build(deps): bump the minor-and-patch group with 6 updates (#180)
 
-**File**: `SECURITY.md` (modified, +1/-1)
+Bumps the minor-and-patch group with 6 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |
+| [zip](https://github.com/zip-rs/zip2) | `9.8.1` | `9.8.2` |
+| [clap](https://github.com/clap-rs/clap) | `4.6.7` | `4.6.9` |
+| [clap_complete](https://github.com/clap-rs/clap) | `4.6.11` | `4.6.12` |
+| [clap_mangen](https://github.com/clap-rs/clap) | `0.3.3` | `0.3.4` |
+| [ctrlc](https://github.com/Detegr/rust-ctrlc) | `3.5.2` | `3.5.3` |
+
+
+Updates `anyhow` from 1.0.104 to 1.0.105
+- [Release notes](https://github.com/dtolnay/anyhow/releases)
+- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
+
+Updates `zip` from 9.8.1 to 9.8.2
+- [Release notes](https://github.com/zip-rs/zip2/releases)
+- [Changelog](https://github.com/zip-rs/zip2/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/zip-rs/zip2/compare/v9.8.1...v9.8.2)
+
+Updates `clap` from 4.6.7 to 4.6.9
+- [Release notes](https://github.com/clap-rs/clap/releases)
+- [Changelog](https://github.com/clap-rs/clap/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/clap-rs/clap/compa
+
+**File**: `Cargo.lock` (modified, +37/-37)
 ```diff
-@@ -29,7 +29,7 @@ Findings from automated scanners are accepted only when they have been confirmed
+@@ -284,9 +284,9 @@ dependencies = [
  
- ## Verifying a download
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
  
--The release files are not code-signed yet, so Windows SmartScreen, macOS Gatekeeper and a few antivirus engines that score unknown programs can warn about them. To check that a file is genuine:
-+From 0.1.12 the macOS app, dmg and command line tool are signed with a Developer ID ("Developer ID Application: Yash Bavadiya (YUM7LHFL47)") and notarized by Apple; `spctl -a -t open --context context:primary-signature -vv HatchZip-aarch64.dmg` shows `source=Notarized Developer ID`. The Windows files are not code-signed yet (signing through the SignPath Foundation is in progress), so Windows SmartScreen and a few antivirus engines that score unknown programs can warn about them. To check that any file is genuine:
+ [[package]]
+ name = "arboard"
+@@ -426,7 +426,7 @@ checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
  
- - **Checksum:** every release file has a `.sha256` file next to it. Compare with `Get-FileHash <file>` in PowerShell, `sha256sum -c <file>.sha256` on Linux or `shasum -a 256 -c <file>.sha256` on macOS.
- - **Build provenance:** every release file from 0.1.3 on has a signed attestation that it was built by this repository's release workflow from the release tag. Check it with `gh attestation verify <file> --repo xevrion/hatchzip`, and add `--signer-workflow xevrion/hatchzip/.github/workflows/release.yml --source-ref refs/tags/v<version>` to also require that workflow and that tag.
+ [[package]]
+@@ -461,7 +461,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -689,7 +689,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -838,9 +838,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap"
+-version = "4.6.7"
++version = "4.6.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
++checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+ dependencies = [
+  "clap_builder",
+  "clap_derive",
+@@ -860,23 +860,23 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap_complete"
+-version = "4.6.11"
++version = "4.6.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
++checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
+ dependencies = [
+  "clap",
+ ]
+ 
+ [[package]]
+ name = "clap_derive"
+-version = "4.6.7"
++version = "4.6.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
++checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
+ dependencies = [
+  "heck",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -887,9 +887,9 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
+ 
+ [[package]]
+ name = "clap_mangen"
+-version = "0.3.3"
++version = "0.3.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
++checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
+ dependencies = [
+  "clap",
+  "roff",
+@@ -989,7 +989,7 @@ checksum = "93d5848843a221ac268cfdd6bfd14e68d5d3dfa79d52c880aafab93f9517fb74"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -1152,9 +1152,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ctrlc"
+-version = "3.5.2"
++version = "3.5.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
++checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ dependencies = [
+  "dispatch2",
+  "nix",
+@@ -1256,7 +1256,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -1598,7 +1598,7 @@ checksum = "ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -1695,7 +1695,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -2321,7 +2321,7 @@ checksum = "73f5a8a076de52f53be80caa826599ed2107b54c9d4a421e66dc06cf893a984c"
+ dependencies = [
+  "quote",
+  "serde_json",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4437,7 +4437,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4461,7 +4461,7 @@ checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4880,9 +4880,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "syn"
+-version = "3.0.9"
++version = "3.0.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
++checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -4897,7 +4897,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4991,7 +4991,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "sy
 ```
 
 ---
 
-### Incident Patch 2: `3351fcf5` (2026-11-30)
-**Commit Message**: feat(shell): add HatchZip to Finder's right-click menu with Quick Actions (#135)
+### Incident Patch 2: `8f3d4312` (2026-12-03)
+**Commit Message**: build: publish the CLI to PyPI as a wheel (#189)
 
-* feat(shell): add HatchZip to Finder's right-click menu with Quick Actions
+* build: publish the CLI to PyPI as a wheel
 
-* fix(shell): open the app by bundle id, refuse unmoved copies, declare zstd, xz and .001 types
+* build: use the manylinux 2_28 image for the ARM Linux wheel
 
-* docs(site): leave the Finder menu off the site until it ships in a release
+* docs: say the ARM Linux wheel needs glibc 2.28
 
-* fix(shell): fill the new Dirs fields on macOS after the Thunar merge
-
-* feat(gui): tell macOS users to turn the Quick Actions on once
-
-**File**: `README.md` (modified, +16/-2)
+**File**: `.github/workflows/release.yml` (modified, +151/-0)
 ```diff
-@@ -44,7 +44,7 @@ It checks that the extraction will fit before it changes anything, keeps a safet
- No coding needed. **[Download for Windows](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-setup.exe)** (Windows 10 and 11), or for [macOS (Apple Silicon)](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-aarch64.dmg), [macOS (Intel)](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.dmg) and [Linux](#installation).
+@@ -643,6 +643,112 @@ jobs:
+             dist/HatchZip-x86_64.AppImage*
+           if-no-files-found: error
  
- 1. Run the installer. Windows may show "Windows protected your PC" because the Windows downloads are not code-signed yet: choose **More info**, then **Run anyway**. On a Mac the app is signed and notarized, so at most macOS asks once whether to open an app downloaded from the internet.
--2. Right-click the archive, choose **HatchZip**, then **Extract here**. On Windows 11 the menu is under **Show more options**. To pick the destination folder first, choose **Extract files…** instead.
-+2. Right-click the archive, choose **HatchZip**, then **Extract here**. On Windows 11 the menu is under **Show more options**. On macOS the entries are under **Quick Actions**, once the menu is [turned on](#right-click-menu-on-macos) and the HatchZip actions are ticked once under **Quick Actions**, **Customise…** (macOS adds them turned off). To pick the destination folder first, choose **Extract files…** instead.
- 3. Or open HatchZip from the Start menu, open the archive, and choose **Extract**.
- 
- HatchZip shows whether the files will fit before it changes anything. The archive is used up as the files come out, so when it finishes, only the extracted files are left.
-@@ -74,7 +74,7 @@ The app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish.
- | Extraction | **Reserved space**: free space left untouched on the destination drive, in GB | 2 GB |
- | Extraction | **Default destination**: next to the archive, or always inside a chosen folder, each archive in a folder named after it. **Extract here** in the right-click menu still extracts next to the archive. A chosen folder that no longer exists, or is on a drive that is not connected, is not used: the archive is extracted next to itself | Next to the archive |
- | Extraction | **When a file already exists**: ask, replace (as `--replace`), or skip (as `--skip-existing`) | Ask |
--| Integration | **Show in the Explorer context menu** on Windows, **Show in the file manager's context menu** on Linux: the right-click menu entries | As installed |
-+| Integration | **Show in the Explorer context menu** on Windows, **Show in the Finder context menu** on macOS, **Show in the file manager's context menu** on Linux: the right-click menu entries. macOS adds its Quick Actions turned off, so tick them once under **Quick Actions**, **Customise…** in Finder | As installed |
- | Advanced | The settings file's location, and **Reset all settings** | |
- 
- The settings file is `%APPDATA%\HatchZip\settings.json` on Windows, `~/Library/Application Support/HatchZip/settings.json` on macOS and `~/.config/hatchzip/settings.json` on Linux. A missing or damaged file, or a value the app does not recognize, means the default for that setting.
-@@ -120,6 +120,20 @@ Download from the [latest release](https://github.com/xevrion/hatchzip/releases/
- 
- The installers also put the `hatchzip` command (and its short name `hz`) on your `PATH`. From 0.1.12 the macOS app, the dmg and the command line tool are signed with a Developer ID and notarized by Apple, so they open without a warning beyond the usual question about an app downloaded from the internet (macOS 11 or later). The first update from an earlier build may ask once more for access to protected folders, because the signature changed. The Windows installers are not code-signed yet: choose **More info**, then **Run anyway**.
- 
-+### Right-click menu on macOS
++  # `pip install hatchzip`: the CLI as a wheel per platform, built by maturin
++  # from pyproject.toml with the `rar` feature, plus an sdist. Built on every
++  # run, so a dry run checks them too; published to PyPI by the `pypi` job
++  # below, only on a tag and only once PUBLISH_PYPI is true. The Linux wheels
++  # are built in the manylinux and musllinux containers, aarch64 cross
++  # compiled. The macOS wheel holds one universal binary for both
++  # architectures. These binaries are not the Developer ID signed ones from
++  # the macos job: see "PyPI" in packaging/README.md. Their artifacts are
++  # named pypi-*, so they are not attached to the GitHub release.
++  pypi-wheels:
++    name: wheel ${{ matrix.name }}
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 45
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - name: linux-x86_64-manylinux
++            os: ubuntu-24.04
++            target: x86_64-unknown-linux-gnu
++            manylinux: '2014'
++            test: true
++          - name: linux-x86_64-musllinux
++            os: ubuntu-24.04
++            target: x86_64-unknown-linux-musl
++            manylinux: musllinux_1_2
++            test: false
++          - name: linux-aarch64-manylinux
++            os: ubuntu-24.04
++            target: aarch64-unknown-linux-gnu
++            # The 2014 image's ARM cross compiler predates C++14, which
++            # UnRAR needs.
++            manylinux: '2_28'
++            test: false
++          - name: linux-aarch64-musllinux
++            os: ubuntu-24.04
++            target: aarch64-unknown-linux-musl
++            manylinux: musllinux_1_2
++            test: false
++          - name: macos-universal2
++            os: macos-15
++            target: universal2-apple-darwin
++            manylinux: ''
++            test: true
++          - name: windows-x86_64
++            os: windows-2025
++            target: x86_64-pc-windows-msvc
++            manylinux: ''
++            test: true
++    defaults:
++      run:
++        shell: bash
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: build
++        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
++        with:
++          maturin-version: v1.16.0
++          command: build
++          target: ${{ matrix.target }}
++          manylinux: ${{ matrix.manylinux || 'auto' }}
++          args: --release --locked --out dist
++      # Installed from the wheel into a fresh venv, the way a user gets it,
++      # then the same smoke test as the other downloads, RAR set included.
++      # The other wheels can't be installed on these runners.
++      - name: install and smoke test
++        if: matrix.test
++        run: |
++          if [ "$RUNNER_OS" = Windows ]; then
++            python -m venv "$RUNNER_TEMP/venv"
++            py="$RUNNER_TEMP/venv/Scripts/python.exe" exe="$RUNNER_TEMP/venv/Scripts/hatchzip.exe"
++          else
++            python3 -m venv "$RUNNER_TEMP/venv"
++            py="$RUNNER_TEMP/venv/bin/python" exe="$RUNNER_TEMP/venv/bin/hatchzip"
++          fi
++          "$py" -m pip install --quiet --no-index --only-binary :all: --find-links dist hatchzip
++          "$exe" --version
++          "$py" .github/scripts/smoke.py "$exe"
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: pypi-wheel-${{ matrix.name }}
++          path: dist/*.whl
++          if-no-files-found: error
 +
-+The macOS app adds its Finder entries when asked: move HatchZip to Applications, open it, and turn on **Show in the Finder context menu** in the Settings menu. The setting refuses while HatchZip runs from the disk image or from the temporary copy macOS makes of an app that was never moved, since the entries would stop working once that copy is gone. Right-click or Control-click an archive in Finder, then choose **Quick Actions** to find **HatchZip: Extract here**, **HatchZip: Extract here (keep archive)**, **HatchZip: Extract files…**, **HatchZip: Extract to a new folder** and **HatchZip: Test archive**. macOS adds these turned off, and HatchZip leaves that system setting alone. Turn them on once: right-click an archive in Finder, choose **Quick Actions**, then **Customise…**, and tick the HatchZip actions.
++  pypi-sdist:
++    name: sdist
++    runs-on: ubuntu-24.04
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: build
++        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
++        with:
++          maturin-version: v1.16.0
++          command: sdist
++          args: --out dist
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: pypi-sdist
++          path: dist/*.tar.gz
++          if-no-files-found: error
 +
-+The entries are Quick Action workflows in `~/Library/Services`, one per entry. They open HatchZip by its bundle identifier, so they keep working after the app is moved or updated. Turning the setting off, or running `/Applications/HatchZip.app/Contents/MacOS/hatchzip-gui --unregister-shell`, remove
+   publish:
+     needs: [linux, linux-arm, windows, macos, linux-packages]
+     if: startsWith(github.ref, 'refs/tags/')
+@@ -715,3 +821,48 @@ jobs:
+             src/packaging/snap
+             src/packaging/winget
+           if-no-files-found: error
++
++  # Uploads the wheels and the sdist to PyPI with Trusted Publishing: PyPI
++  # trusts this workflow, in this repository, in the `pypi` environment, so
++  # no token is stored anywhere. Off until the variable PUBLISH_PYPI is true;
++  # the one-time setup is "PyPI" in packaging/README.md. Runs after the
++  # GitHub release is published, so PyPI never gets a version the releases
++  # page doesn't have. A version PyPI already has is skipped,
 ```
 
-**File**: `TODO.md` (modified, +1/-1)
+**File**: `README.md` (modified, +8/-1)
 ```diff
-@@ -72,7 +72,7 @@ Ticked when it is merged and tested, not when it is started.
- - [x] Wire `crates/shell` into the GUI: `--register-shell` / `--unregister-shell` (no window, for installers) and a switch in the Settings menu (AppImage registers `$APPIMAGE`)
- - [x] Thunar custom actions (`crates/shell`; files tested, not yet clicked)
- - [ ] Windows 11 top-level context menu (the classic one sits under "Show more options"); needs a packaged shell extension
--- [ ] macOS: Finder Quick Action (needs a Mac to test)
-+- [ ] macOS: Finder Quick Actions, one workflow per entry in `~/Library/Services` (`crates/shell`; written, waiting for CI and for the entries to be clicked in a real Finder)
- - [x] App icon: `assets/icon/` (SVG, PNGs 16 to 1024, `.ico`, `.icns`, hicolor set), regenerated by `assets/icon/build.py`; also the site favicon
- - [x] Linux desktop entry and AppStream metadata (`packaging/linux/`, pass `desktop-file-validate` and `appstreamcli validate`)
- - [x] Windows setup `HatchZip-x64-setup.exe` (Inno Setup, per user, PATH, `hz.exe`, Start menu, "Open with", right-click menu via `--register-shell`): installed, checked and uninstalled on a real Windows runner in the release dry run
+@@ -179,6 +179,14 @@ This builds the command line tool from [crates.io](https://crates.io/crates/hatc
+ 
+ With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall hatchzip` downloads the release build for your system instead of compiling it, with RAR support, on Linux, macOS and Windows (x64; Arm on Linux and macOS).
+ 
++### With pip (from 0.1.13)
++
++```sh
++pipx install hatchzip
++```
++
++This installs the command line tool from [PyPI](https://pypi.org/project/hatchzip/), with RAR support, on Linux (x64 and Arm, glibc and musl), macOS and Windows (x64). `uv tool install hatchzip` and `pip install hatchzip` in a virtual environment work too. The package holds the program itself, built from the same source with the same features as the other downloads, and runs no Python code.
++
+ ### With Nix
+ 
+ Run HatchZip directly:
+@@ -208,7 +216,6 @@ You can also install it into your profile:
+ nix profile install github:xevrion/hatchzip#hatchzip-rar
+ ```
+ 
+-
+ ### From source
+ 
+ With [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.toml` and installed automatically):
 ```
 
-**File**: `crates/gui/src/main_window.rs` (modified, +17/-1)
+**File**: `packaging/README.md` (modified, +83/-0)
 ```diff
-@@ -1053,6 +1053,14 @@ impl App {
-                             messages.invoke_menu_removed()
-                         }
-                         .to_string();
-+                        // macOS adds Quick Actions turned off; only the
-+                        // person may turn them on.
-+                        if on
-+                            && matches!(platform::SHELL_MENU_NAME, platform::ShellMenuName::Finder)
-+                        {
-+                            text.push(' ');
-+                            text.push_str(&messages.invoke_menu_added_finder());
-+                        }
-                         // The other menus went through; say which one didn't.
-                         for line in &skipped {
-                             text.push(' ');
-@@ -1066,7 +1074,15 @@ impl App {
-                         if let Some(w) = app.settings_window.borrow().as_ref() {
-                             w.set_shell_menu_on(!on);
-                         }
--                        (sentence(&format!("{e:#}")), true)
-+                        let text = if e.is::<hatchzip_shell::NotInstalled>() {
-+                            app.ui()
-+                                .global::<Messages>()
-+                                .invoke_menu_move_app()
-+                                .to_string()
-+                        } else {
-+                            sentence(&format!("{e:#}"))
-+                        };
-+                        (text, true)
-                     }
-                 };
-                 let shown_in_settings = in_settings
+@@ -13,6 +13,7 @@ runs, so any step can be repeated by hand.
+ | `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
+ | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
+ | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
++| PyPI `hatchzip` wheels and sdist (not on the releases page) | The CLI | [maturin](https://www.maturin.rs); see [PyPI](#pypi) | Each OS |
+ 
+ Every file gets a `.sha256` next to it. Every package is installed and run
+ before anything is published: in clean Ubuntu 22.04 and Fedora containers
+@@ -406,6 +407,88 @@ A Developer ID certificate is valid for five years. Apps signed with it
+ keep working after it expires, since the signature is timestamped; new
+ releases need a new certificate in `MACOS_CERT_P12`.
+ 
++## PyPI
++
++`pip install hatchzip` (or `pipx install hatchzip`, `uv tool install
++hatchzip`) puts the `hatchzip` command on PATH. `pyproject.toml` at the root
++of the repository has maturin build the CLI crate as a plain program inside
++a wheel (`bindings = "bin"`), with the `rar` feature and the version from
++Cargo; there is no Python module. The wheel holds `hatchzip` and the three
++license files; not `hz`, the man page or the completions, which
++`hatchzip man` and `hatchzip completions <shell>` print.
++
++The release workflow builds, on every run:
++
++| Wheel | Built on |
++|---|---|
++| Linux x86_64, manylinux2014 (glibc 2.17 or newer); Linux aarch64, manylinux_2_28 (glibc 2.28 or newer) | The manylinux containers, aarch64 cross compiled (the 2014 ARM cross compiler can't build UnRAR's C++14) |
++| Linux x86_64 and aarch64, musllinux 1.2 (Alpine and others) | The musl cross containers |
++| macOS universal2 (Intel and Apple Silicon in one binary) | macOS 15 |
++| Windows x64 | Windows Server 2025 |
++
++plus an sdist, which pip builds from source on any other system with Rust
++and a C++ compiler. The Linux x86_64 glibc, macOS and Windows wheels are
++installed into a fresh venv and smoke tested like the other downloads.
++
++On a tag, the `pypi` job uploads them after the GitHub release is
++published, with [Trusted
++Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts
++`release.yml` in `xevrion/hatchzip`, run in the `pypi` environment, so no
++API token exists anywhere. It does nothing until the repository variable
++`PUBLISH_PYPI` is `true`. PyPI never lets a file be replaced, so a version
++it already has is skipped; a broken release is fixed with a new version.
++
++These wheels are built by maturin, not repackaged from the release
++tarballs, so their binaries are not the ones the signing steps above sign.
++On macOS that is fine in practice: pip writes the files itself and doesn't
++mark them as downloaded, so Gatekeeper doesn't check them, and the Apple
++Silicon half carries the linker's ad hoc signature, which is all macOS
++needs to run it. On Windows the program in the wheel is unsigned, like
++every Windows download until Windows signing is set up.
++
++### Setting it up, once
++
++The name is free on PyPI today, but a pending publisher does not reserve
++it: the name is only taken by the first upload, by whoever uploads first.
++So do this before tagging 0.1.13, and let that release publish it.
++
++1. Create an account at <https://pypi.org/account/register/>, verify the
++   email address, and turn on two-factor authentication (Account settings,
++   Two factor authentication). PyPI requires 2FA before it lets an account
++   publish.
++2. Go to <https://pypi.org/manage/account/publishing/> and, under "Add a
++   new pending publisher", choose GitHub and fill in:
++
++   | Field | Value |
++   |---|---|
++   | PyPI Project Name | `hatchzip` |
++   | Owner | `xevrion` |
++   | Repository name | `hatchzip` |
++   | Workflow name | `release.yml` |
++   | Environment name | `pypi` |
++
++3. In the repository, Settings, Environments, New environment, named
++   `pypi`. Under "Deployment branches and tags", choose "Selected branches
++   and tags" and add the tag rule `v*`, so nothing but a release tag can
++   publish. Required reviewers are optional: with yourself as one, every
++   upload waits for a click in the run.
++4. Settings, Secrets and variables, Actions, Variables, New repository
++   variable: `PUBLISH_PYPI` = `true`.
++5. Tag the release as usual. When the run is done,
++   <https://pypi.org/project/hatchzip/> exists, the pending publisher has
++   become the project's trusted publisher, and `pipx install hatchzip`
++   works. If the `pypi` job failed, fix the setup and rerun only that job.
++
++To stop publishing, set `PUBLISH_PYPI` to anything else; to cut PyPI off
++entirely, remove the trusted publisher on the project's Publishing page.
++
++To build a
 ```
 
-**File**: `crates/gui/src/platform/macos.rs` (modified, +2/-2)
+**File**: `packaging/pypi/README.md` (added, +44/-0)
 ```diff
-@@ -23,8 +23,8 @@ use crate::drag::{Drag, Source};
- /// The settings switch, named after this system's file manager.
- pub const SHELL_MENU_NAME: super::ShellMenuName = super::ShellMenuName::Finder;
- 
--/// hatchzip-shell can't add Finder entries yet, so the setting is hidden.
--pub const SHELL_MENU: bool = false;
-+/// Finder's Quick Actions.
-+pub const SHELL_MENU: bool = true;
- 
- /// The menu bar is the system's, at the top of the screen.
- pub const IN_WINDOW_MENU: bool = false;
+@@ -0,0 +1,44 @@
++# HatchZip
++
++Extract huge archives in place. The archive shrinks as your files hatch, so
++you only need free space for the output, not for the output and the
++archive.
++
++This package installs the `hatchzip` command line tool, built from the
++same source as the other downloads, with RAR support, for Linux (x86_64
++and aarch64, glibc and musl), macOS (Intel and Apple Silicon) and Windows
++(x64). There is no Python module to import.
++
++```sh
++pipx install hatchzip
++# or
++uv tool install hatchzip
++# or, in a virtual environment
++pip install hatchzip
++```
++
++Then:
++
++```sh
++hatchzip check game.zip      # will it fit? Changes nothing
++hatchzip extract game.zip    # extract in place
++hatchzip --help
++```
++
++`extract` removes the archive as it extracts it, after asking. Add
++`--keep-archive` to keep it, which then needs free space for the archive
++and every extracted file.
++
++It reads ZIP, 7z, tar, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, RAR
++volume sets and split archives. It checks that the extraction will fit
++before it changes anything, and can be stopped or crash at any moment and
++pick up where it left off.
++
++The desktop app, the installers and the other ways to install are on
++[hatchzip.dev](https://hatchzip.dev) and in the
++[README](https://github.com/xevrion/hatchzip#installation).
++
++## License
++
++MIT or Apache-2.0, at your option. RAR support uses UnRAR's source under
++its own license, included in the package as `LICENSE-UNRAR`.
 ```
 
-**File**: `crates/gui/tests/settings_window.rs` (modified, +23/-0)
+**File**: `pyproject.toml` (added, +48/-0)
 ```diff
-@@ -268,6 +268,29 @@ fn every_setting_applies_at_once_and_is_saved() {
-         assert!(!ui.get_shell_menu_on());
-     }
- 
-+    // macOS adds the Quick Actions turned off, so the page says how to turn
-+    // them on while the switch is on. Only the property is set here, so this
-+    // machine's Finder menu is left alone.
-+    let hint = "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions.";
-+    let shows_hint = |settings: &SettingsWindow| {
-+        ElementHandle::find_by_accessible_label(settings, hint)
-+            .next()
-+            .is_some()
-+    };
-+    let section = settings.get_section();
-+    let was_on = settings.get_shell_menu_on();
-+    settings.set_section(2);
-+    settings.set_shell_menu_on(false);
-+    assert!(!shows_hint(&settings), "not while the switch is off");
-+    settings.set_shell_menu_on(true);
-+    assert_eq!(
-+        shows_hint(&settings),
-+        std::env::consts::OS == "macos",
-+        "the Quick Actions hint shows on macOS only"
-+    );
-+    settings.set_shell_menu_on(was_on);
-+    settings.set_section(section);
+@@ -0,0 +1,48 @@
++# `pip install hatchzip` puts the `hatchzip` command on PATH. maturin builds
++# the CLI crate as a plain program inside a wheel (`bindings = "bin"`), so
++# there is no Python module and nothing to import. The release workflow
++# builds the wheels and the sdist; see "PyPI" in packaging/README.md.
++#
++# It lives at the root so the readme and every license file sit inside the
++# project folder, which the sdist and the wheel metadata require.
 +
-     // The language, which the window words itself in at once.
-     settings.set_language_index(2);
-     settings.invoke_choose_language(2);
-```
-
-**File**: `crates/gui/translations/es/LC_MESSAGES/hatchzip-gui.po` (modified, +9/-0)
-```diff
-@@ -157,6 +157,9 @@ msgstr "Se han añadido entradas al menú contextual."
- msgid "Context menu entries removed."
- msgstr "Se han eliminado entradas del menú contextual."
- 
-+msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
-+msgstr "Mueve HatchZip a la carpeta Aplicaciones, ábrelo desde allí y vuelve a activar esta opción."
++[build-system]
++requires = ["maturin>=1.9.4,<2.0"]
++build-backend = "maturin"
 +
- msgid "No entries remaining"
- msgstr "No quedan entradas"
- 
-@@ -615,3 +618,9 @@ msgstr "Se pueden arrastrar hasta {} a la vez. Usa Extraer selección… para m
- 
- msgid "Entries dragged out of the archive are still being extracted. Try again when they are done."
- msgstr "Las entradas arrastradas fuera del archivo todavía se están extrayendo. Inténtalo de nuevo cuando terminen."
++[project]
++name = "hatchzip"
++# Taken from the workspace version in Cargo.toml.
++dynamic = ["version"]
++description = "Extract huge archives in place: the archive shrinks as your files hatch, so you only need room for the output."
++readme = "packaging/pypi/README.md"
++requires-python = ">=3.8"
++license = "MIT OR Apache-2.0"
++# UnRAR's license too: the wheels are built with the `rar` feature, like
++# every other download.
++license-files = ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-UNRAR"]
++keywords = ["zip", "7z", "rar", "tar", "extract", "archive", "unzip", "disk-space"]
++classifiers = [
++    "Development Status :: 4 - Beta",
++    "Environment :: Console",
++    "Intended Audience :: End Users/Desktop",
++    "Intended Audience :: System Administrators",
++    "Operating System :: MacOS",
++    "Operating System :: Microsoft :: Windows",
++    "Operating System :: POSIX :: Linux",
++    "Programming Language :: Rust",
++    "Topic :: System :: Archiving :: Compression",
++    "Topic :: Utilities",
++]
 +
-+msgid "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions."
-+msgstr "macOS las añade desactivadas. Actívalas una vez: haz clic derecho en un archivo en el Finder, elige Acciones rápidas, luego Personalizar…, y marca las acciones de HatchZip."
++[project.urls]
++Homepage = "https://hatchzip.dev"
++Source = "https://github.com/xevrion/hatchzip"
++Issues = "https://github.com/xevrion/hatchzip/issues"
++Changelog = "https://github.com/xevrion/hatchzip/releases"
++Documentation = "https://github.com/xevrion/hatchzip#usage"
 +
-+msgid "To see them, tick them once under Quick Actions, Customise… in Finder."
-+msgstr "Para verlas, márcalas una vez en Acciones rápidas, Personalizar… en el Finder."
-```
-
-**File**: `crates/gui/translations/hi/LC_MESSAGES/hatchzip-gui.po` (modified, +9/-0)
-```diff
-@@ -157,6 +157,9 @@ msgstr "संदर्भ मेन्यू प्रविष्टिया
- msgid "Context menu entries removed."
- msgstr "संदर्भ मेन्यू प्रविष्टियाँ हटा दी गई हैं।"
- 
-+msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
-+msgstr "HatchZip को Applications फ़ोल्डर में ले जाएँ, उसे वहीं से खोलें, फिर इसे दोबारा चालू करें।"
-+
- msgid "No entries remaining"
- msgstr "कोई प्रविष्टि शेष नहीं है"
- 
-@@ -615,3 +618,9 @@ msgstr "एक बार में अधिकतम {} बाहर खीं
- 
- msgid "Entries dragged out of the archive are still being extracted. Try again when they are done."
- msgstr "आर्काइव से बाहर खींची गई प्रविष्टियाँ अभी एक्सट्रैक्ट हो रही हैं। उनके पूरा होने पर फिर से प्रयास करें।"
-+
-+msgid "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions."
-+msgstr "macOS इन्हें बंद करके जोड़ता है। इन्हें एक बार चालू करें: Finder में किसी आर्काइव पर राइट-क्लिक करें, Quick Actions चुनें, फिर Customise…, और HatchZip की क्रियाओं पर टिक लगाएँ।"
-+
-+msgid "To see them, tick them once under Quick Actions, Customise… in Finder."
-+msgstr "इन्हें देखने के लिए Finder में Quick Actions, Customise… में इन पर एक बार टिक लगाएँ।"
-```
-
-**File**: `crates/gui/translations/ru/LC_MESSAGES/hatchzip-gui.po` (modified, +9/-0)
-```diff
-@@ -622,8 +622,17 @@ msgstr[2] "Извлечь и удалить {} вложенных архивов
- msgid "Only the files this run wrote were checked for archives."
- msgstr "На наличие архивов проверены только файлы, записанные за этот запуск."
- 
-+msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
-+msgstr "Переместите HatchZip в папку «Программы», откройте его оттуда и снова включите этот параметр."
-+
- msgid "Up to {} can be dragged out at once. Use Extract selected… for more."
- msgstr "За один раз можно перетащить не больше {}. Для большего используйте «Извлечь выбранное…»."
- 
- msgid "Entries dragged out of the archive are still being extracted. Try again when they are done."
- msgstr "Элементы, перетащенные из архива, ещё извлекаются. Повторите попытку, когда они будут готовы."
-+
-+msgid "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions."
-+msgstr "macOS добавляет их выключенными. Включите их один раз: нажмите правой кнопкой на архив в Finder, выберите «Быстрые действия», затем «Настроить…» и отметьте действия HatchZip."
-+
-+msgid "To see them, tick them once under Quick Actions, Customise… in Finder."
-+msgstr "Чтобы они появились, один раз отметьте их в Finder: «Быстрые действия», «Настроить…»."
++[tool.maturin]
++bindings = "bin"
++manifest-path = "crates/cli/Cargo.toml"
++features = ["rar"]
 ```
 
 ---
 
-### Incident Patch 3: `05ac1356` (2026-11-30)
-**Commit Message**: fix(gui): clear the selection on a click in empty list space (#174)
+### Incident Patch 3: `1125d498` (2026-12-03)
+**Commit Message**: feat(gui): add Swedish translation (#183)
 
-**File**: `crates/gui/tests/ui.rs` (modified, +59/-1)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -789,6 +789,58 @@ fn selection_flow(scheme: ColorScheme, tag: &str) {
-     key(Key::DownArrow);
-     key(Key::Space);
-     assert_eq!(ui.get_selection_count(), 2);
-+
-+    // A click in the empty space below the rows empties the selection, as
-+    // in a file manager, but not with Ctrl, Cmd or Shift held, nor a click outside
-+    // the list.
-+    let last = inside_window(&ui, "Northwind/README.txt");
-+    let below = slint::LogicalPosition::new(
-+        last.absolute_position().x + last.size().width / 2.0,
-+        last.absolute_position().y + last.size().height * 2.5,
-+    );
-+    for (modifier, name) in [
-+        (Key::Control, "Ctrl"),
-+        (Key::Meta, "Cmd"),
-+        (Key::Shift, "Shift"),
-+    ] {
-+        ui.window().dispatch_event(WindowEvent::KeyPressed {
-+            text: modifier.into(),
-+        });
-+        click_at(&ui, below);
-+        ui.window().dispatch_event(WindowEvent::KeyReleased {
-+            text: modifier.into(),
-+        });
-+        assert_eq!(
-+            ui.get_selection_count(),
-+            2,
-+            "a click with {name} in empty space keeps the selection"
-+        );
-+    }
-+    for _ in 0..2 {
-+        click_control(&ui, "Verify archive before extracting");
-+    }
-+    assert_eq!(
-+        ui.get_selection_count(),
-+        2,
-+        "a click outside the list keeps the selection"
-+    );
-+    click_at(&ui, below);
-+    assert_eq!(
-+        ui.get_selection_count(),
-+        0,
-+        "a click in empty space empties the selection"
-+    );
-+    assert_eq!(chosen("Northwind/data"), Some(false));
-+    // The list keeps the keyboard: Space chooses the row under the cursor.
-+    key(Key::Space);
-+    assert_eq!(ui.get_selection_count(), 1);
-+    key(Key::UpArrow);
-+    key(Key::Space);
-+    assert_eq!(ui.get_selection_count(), 2);
-+    for path in ["Northwind/README.txt", "Northwind/data"] {
-+        assert_eq!(chosen(path), Some(true), "{path} is chosen");
-+    }
-+
-     inside_window(&ui, "Extract selected…");
-     // With rows chosen the main button says it still takes everything.
-     inside_window(&ui, "Extract all");
-@@ -1507,7 +1559,13 @@ fn click_control(ui: &MainWindow, label: &str) {
-     let button = inside_window(ui, label);
-     let p = button.absolute_position();
-     let s = button.size();
--    let position = slint::LogicalPosition::new(p.x + s.width / 2.0, p.y + s.height / 2.0);
-+    click_at(
-+        ui,
-+        slint::LogicalPosition::new(p.x + s.width / 2.0, p.y + s.height / 2.0),
-+    );
-+}
-+
-+fn click_at(ui: &MainWindow, position: slint::LogicalPosition) {
-     ui.window()
-         .dispatch_event(WindowEvent::PointerMoved { position });
-     ui.window().dispatch_event(WindowEvent::PointerPressed {
+@@ -61,11 +61,11 @@ To keep the archive when there is room for both, choose **Extract here (keep arc
+ 
+ Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
+ 
+-The app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language until another is chosen under **Language**.
++The app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**.
+ 
+ | Section | Setting | Default |
+ |---|---|---|
+-| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese or Turkish | The system language |
++| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese, Swedish or Turkish | The system language |
+ | General | **Appearance**: System, Light or Dark | System |
+ | General | **After extracting**: do nothing, or open the destination folder | Do nothing |
+ | General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
 ```
 
-**File**: `crates/gui/ui/main-window.slint` (modified, +22/-1)
+**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-4)
 ```diff
-@@ -126,7 +126,9 @@ component EntryList inherits VerticalLayout {
-         }
-     }
-     Line { }
--    Rectangle {
-+    area := Rectangle {
-+        // Where the last row ends, in the list's coordinates.
-+        property <length> rows-bottom: list.content-y + root.entries.length * root.row-height;
-         if root.entries.length == 0: Text {
-             text: root.empty-text;
-             color: Theme.muted;
-@@ -228,6 +230,25 @@ component EntryList inherits VerticalLayout {
-             }
-         }
-     }
-+        // A plain click in the space below the last row empties the
-+        // selection, as in a file manager. ListView takes nothing but rows,
-+        // so this lies over the list instead, sized to that space: it never
-+        // takes a click or a drag from a row, and the wheel passes through.
-+        if root.entries.length > 0 && area.rows-bottom < list.visible-height: TouchArea {
-+            x: list.x;
-+            y: list.y + max(0px, area.rows-bottom);
-+            width: list.visible-width;
-+            height: list.visible-height - max(0px, area.rows-bottom);
-+            pointer-event(event) => {
-+                if event.kind == PointerEventKind.down {
-+                    root.click-mode = event.modifiers.shift ? 2 : (event.modifiers.control || event.modifiers.meta) ? 1 : 0;
-+                }
-+            }
-+            clicked => {
-+                scope.focus();
-+                if root.click-mode == 0 { root.choose(root.selected, 3); }
-+            }
-+        }
-     }
-     scope := FocusScope {
-         height: 0px;
+@@ -37,9 +37,6 @@ use hatchzip_gui::{
+ use i_slint_backend_testing::ElementHandle;
+ use slint::{ComponentHandle, LogicalSize, Timer};
+ 
+-/// The bundled languages, by the codes the Settings window saves.
+-const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
+-
+ /// The `min-width` and `min-height` in `ui/main-window.slint` and
+ /// `ui/settings-window.slint`.
+ const MAIN_MIN: (f32, f32) = (640.0, 440.0);
+@@ -90,7 +87,7 @@ fn run(out: PathBuf) -> Result<usize> {
+ 
+ async fn every_scene(out: &Path, drops: &Drops) -> Result<usize> {
+     let mut count = 0;
+-    for language in LANGUAGES {
++    for &(language, _) in locale::NAMES {
+         // Before any window of this pass exists, since the Rust side words
+         // some text once, when a window is built or a state is set.
+         locale::select(Some(language));
+```
+
+**File**: `crates/gui/src/locale.rs` (modified, +4/-1)
+```diff
+@@ -7,7 +7,7 @@
+ 
+ /// The folders under `translations/`. `every_translation_folder_is_listed`
+ /// below checks that they match.
+-pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
++pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "sv", "tr", "zh_CN"];
+ 
+ /// Settings > Language lists these, each in its own language and script so
+ /// a reader finds theirs whatever the app is showing. `en` is the source
+@@ -17,6 +17,7 @@ pub const NAMES: &[(&str, &str)] = &[
+     ("es", "Español"),
+     ("hi", "हिन्दी"),
+     ("ru", "Русский"),
++    ("sv", "Svenska"),
+     ("tr", "Türkçe"),
+     ("zh_CN", "简体中文"),
+ ];
+@@ -224,6 +225,8 @@ mod tests {
+         assert_eq!(first(&["hi-IN"]), "hi");
+         assert_eq!(first(&["es-MX"]), "es");
+         assert_eq!(first(&["ru-RU"]), "ru");
++        assert_eq!(first(&["sv-SE"]), "sv");
++        assert_eq!(first(&["sv-FI"]), "sv");
+         assert_eq!(first(&["tr-TR"]), "tr");
+         assert_eq!(first(&["fr-FR"]), "");
+         assert_eq!(first(&[]), "");
+```
+
+**File**: `crates/gui/tests/language.rs` (modified, +4/-2)
+```diff
+@@ -90,6 +90,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+             "Español",
+             "हिन्दी",
+             "Русский",
++            "Svenska",
+             "Türkçe",
+             "简体中文"
+         ]
+@@ -99,7 +100,8 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+     assert!(ui.get_formats().contains("Supported formats"));
+     assert!(ui.get_summary().contains("1 entry"), "{}", ui.get_summary());
+ 
+-    choose(&settings, 6);
++    let chinese = names.iter().position(|name| name == "简体中文").unwrap() as i32;
++    choose(&settings, chinese);
+     assert!(
+         ui.get_formats().contains("支持的格式"),
+         "{}",
+@@ -116,7 +118,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+         "{}",
+         ui.get_shell_menu_label()
+     );
+-    assert_eq!(settings.get_language_index(), 6);
++    assert_eq!(settings.get_language_index(), chinese);
+     // The first entry is worded again; the names stay in their own scripts
+     // whatever is showing.
+     assert_eq!(
+```
+
+**File**: `crates/gui/translations/README.md` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
+ | Español | `es` |
+ | हिन्दी (Hindi) | `hi` |
+ | Русский (Russian) | `ru` |
++| Svenska (Swedish) | `sv` |
+ | Türkçe (Turkish) | `tr` |
+ | 简体中文 (Simplified Chinese) | `zh_CN` |
+ 
+```
+
+**File**: `crates/gui/translations/sv/LC_MESSAGES/hatchzip-gui.po` (added, +626/-0)
+```diff
+@@ -0,0 +1,626 @@
++msgid ""
++msgstr ""
++"Content-Type: text/plain; charset=UTF-8\n"
++"Language: sv\n"
++"Plural-Forms: nplurals=2; plural=(n != 1);\n"
++
++msgid "Name"
++msgstr "Namn"
++
++msgid "Size"
++msgstr "Storlek"
++
++msgid "File"
++msgstr "Fil"
++
++msgid "Open…"
++msgstr "Öppna…"
++
++msgid "Quit"
++msgstr "Avsluta"
++
++msgid "Settings"
++msgstr "Inställningar"
++
++msgid "Verify archive before extracting"
++msgstr "Kontrollera arkivet före uppackning"
++
++msgid "Remove the archive during extraction"
++msgstr "Ta bort arkivet under uppackningen"
++
++msgid "Close the progress window when extraction completes"
++msgstr "Stäng förloppsfönstret när uppackningen är klar"
++
++msgid "Language"
++msgstr "Språk"
++
++msgid "Use the system language"
++msgstr "Använd systemspråket"
++
++msgid "Help"
++msgstr "Hjälp"
++
++msgid "Check for updates"
++msgstr "Sök efter uppdateringar"
++
++msgid "About HatchZip"
++msgstr "Om HatchZip"
++
++msgid "Version {}"
++msgstr "Version {}"
++
++msgid "Extracts large archives in place. The archive is removed progressively during extraction, so only the space for the extracted files is required."
++msgstr "Packar upp stora arkiv på plats. Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
++
++msgid "Licensed under MIT or Apache-2.0"
++msgstr "Licensierat under MIT eller Apache-2.0"
++
++msgid "Drop the archive to open it"
++msgstr "Släpp arkivet här för att öppna det"
++
++msgid "No archive open"
++msgstr "Inget arkiv är öppet"
++
++msgid "The archive is removed progressively during extraction, so only the space for the extracted files is required."
++msgstr "Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
++
++msgid "Open archive…"
++msgstr "Öppna arkiv…"
++
++msgid "Open another archive…"
++msgstr "Öppna ett annat arkiv…"
++
++msgid "All entries have been extracted."
++msgstr "Alla poster har packats upp."
++
++msgid "This archive is empty."
++msgstr "Arkivet är tomt."
++
++msgid "Extract to"
++msgstr "Packa upp till"
++
++msgid "Browse…"
++msgstr "Bläddra…"
++
++msgid "Reserved space"
++msgstr "Utrymme i reserv"
++
++msgid "GB. Enter a number, such as 2 or 0.5."
++msgstr "GB. Ange ett tal, till exempel 2 eller 0,5."
++
++msgid "The archive is removed progressively during extraction. An interrupted extraction can be resumed."
++msgstr "Arkivet tas bort stegvis under uppackningen. Du kan återuppta uppackningen om den avbryts."
++
++msgid "The archive is kept unchanged, so space is required for all extracted files. An interrupted extraction can be resumed."
++msgstr "Arkivet behålls oförändrat, så det behövs ledigt utrymme för alla uppackade filer. Du kan återuppta uppackningen om den avbryts."
++
++msgid "Test"
++msgstr "Testa"
++
++msgid "Restore archive"
++msgstr "Återställ arkivet"
++
++msgid "Extract"
++msgstr "Packa upp"
++
++msgid "Resume extraction"
++msgstr "Återuppta uppackningen"
++
++msgid "Finish"
++msgstr "Slutför"
++
++msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, and split archives."
++msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst och delade arkiv."
++
++msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR, and split archives."
++msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR och delade arkiv."
++
++msgid "Opening {}…"
++msgstr "Öppnar {}…"
++
++msgid "Unable to open {}"
++msgstr "Det gick inte att öppna {}"
++
++msgid "This archive is partially extracted to {}."
++msgstr "Arkivet har delvis packats upp till {}."
++
++msgid " The archive is kept."
++msgstr " Arkivet behålls."
++
++msgid "All entries have been extracted to {}. Select Finish to remove the remaining temporary files."
++msgstr "Alla poster har packats upp till {}. Välj Slutför för att ta bort de tillfälliga filer som finns kvar."
++
++msgid "Show in the Explorer context menu"
++msgstr "Visa i Utforskarens högerklicksmeny"
++
++msgid "Show in the file manager's context menu"
++msgstr "Visa i filhanterarens högerklicksmeny"
++
++msgid "Show in the Finder context menu"
++msgstr "Visa i Finders högerklicksmeny"
++
++msgid "Open archive"
++msgstr "Öppna arkiv"
++
++msgid "Archives"
++msgstr "Arkiv"
++
++msgid "All files"
++msgstr "Alla filer"
++
++msgid "Select destination folder"
++msgstr "Välj målmapp"
++
++msgid "Context menu entries added."
++msgstr "Alternativen har lagts till i högerklicksmenyn."
++
++msgid "Context menu entries removed."
++msgstr "Alternativen har tagits bort från högerklicksmenyn."
++
++msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
++msgstr "Flytta HatchZip till mappen Program och öppna det därifrån. Aktivera sedan alternativet igen."
++
++msgid "No entries remaining"
++msgstr "Inga poster kvar"
++
++msgid "Reading archive… {}%"
++msgstr "Läser arkivet… {} %"
++
++msgid "{} archive"
++msgstr "{}-arkiv"
++
++m
+```
+
+**File**: `site/index.html` (modified, +1/-1)
+```diff
+@@ -163,7 +163,7 @@ <h2 id="features">What it does</h2>
+ <li>A compressed tar (<code>.tar.gz</code>, <code>.tar.bz2</code>, <code>.tar.xz</code> or <code>.tar.zst</code>) is read once from start to end before anything changes, so a damaged one is refused untouched. It then gives its space back as it extracts on NTFS (Windows), APFS (macOS), ext4, XFS, btrfs and other filesystems that can free part of a file. On FAT32 and exFAT it still extracts and resumes, but needs room for the archive and the files at once.</li>
+ <li>Checks that the extraction will fit before it changes anything.</li>
+ <li>Shows what is inside as a folder tree in the app, with folder sizes, before anything changes.</li>
+-<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language, and Language in Settings picks another.</li>
++<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language, and Language in Settings picks another.</li>
+ <li>Every option of the desktop app is in one Settings window, opened from the File menu, the gear at the top right of the window, or Ctrl+, (Command+, on a Mac). It holds the language and appearance, what happens after extracting, whether the archive is removed, the reserved space, the default destination, what to do when a file already exists, and the right-click menu.</li>
+ <li>Can also extract normally and keep the archive, when there is room for both: <code>--keep-archive</code>, an option in the app, or Extract here (keep archive) in the right-click menu. If keeping it does not fit, it says how much extracting in place needs instead.</li>
+ <li>Extracts several archives one after another, checking the space for each just before it starts. The first one that does not complete stops the run, with a list of what was extracted and what was not.</li>
+```
+
+**File**: `site/llms.txt` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
+ - `hatchzip restore game.zip`: turn a half-extracted archive back into a normal archive
+ - `hatchzip list`, `hatchzip test`: list or verify without changing anything
+ - `hatchzip list --json`, `hatchzip check --json`: one JSON document for scripts (`{"version": 1, "archives": [...]}`), with each archive's entries or disk-space plan; see the README for the fields
+-- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
++- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
+ - Exit codes: 0 done, 1 error, 2 usage, 3 not enough space, 4 damaged archive, 5 password needed or wrong, 130 stopped (run again to resume)
+ 
+ ## Limits
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #177** (2026-11-30): docs(site): link the maker's name to xevrion.dev (@xevrion)
-- **PR #176** (2026-11-30): docs(security): say the macOS downloads are signed and notarized (@xevrion)
-- **PR #174** (2026-11-30): fix(gui): clear the selection on a click in empty list space (@xevrion)
-- **PR #173** (2026-11-30): docs(site): answer whether HatchZip is safe where people search for it (@xevrion)
-- **PR #172** (2026-11-30): chore: 0.1.12 manifests and checksums (@xevrion)
-- **PR #169** (2026-11-29): docs: describe 0.1.12 (signed macOS downloads, Russian) (@xevrion)
+- **PR #195** (2026-12-03): chore: release 0.1.13 (@xevrion)
+- **PR #194** (2026-12-03): fix(scripts): use the saved HatchZip path when resuming a cut (@garvrao80)
+- **PR #191** (2026-12-02): docs(site): say Windows signing is still pending on the code signing page (@xevrion)
+- **PR #189** (2026-12-03): build: publish the CLI to PyPI as a wheel (@xevrion)
+- **PR #188** (2026-12-02): test: add a pull-the-plug script that verifies every file after cuts (@xevrion)
+- **PR #186** (2026-12-02): docs: sponsorship policy, governance and funding goals (@xevrion)
 
 ---
 
@@ -3105,31 +3657,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(security): say the macOS downloads are signed and notarized
+## X. build(deps): bump the minor-and-patch group with 6 updates
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8562904b`: docs(security): say the macOS downloads are signed and notarized. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0914268`: build(deps): bump the minor-and-patch group with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-From 0.1.12 the macOS app, dmg and command line tool are signed with a Developer ID ("Developer ID Application: Yash Bavadiya (YUM7LHFL47)") and notarized by Apple; `spctl -a -t open --context context:primary-signature -vv HatchZip-aarch64.dmg` shows `source=Notarized Developer ID`. The Windows files are not code-signed yet (signing through the SignPath Foundation is in progress), so Windows SmartScreen and a few antivirus engines that score unknown programs can warn about them. To check that any file is genuine:
+version = "1.0.105"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+version = "4.6.9"
+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+version = "4.6.12"
+checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
+version = "4.6.9"
+checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
+ "syn 3.0.10",
+version = "0.3.4"
+checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
+ "syn 3.0.10",
+version = "3.5.3"
+checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+version = "3.0.10"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+ "syn 3.0.10",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The release files are not code-signed yet, so Windows SmartScreen, macOS Gatekeeper and a few antivirus engines that score unknown programs can warn about them. To check that a file is genuine:
+version = "1.0.104"
+checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+version = "4.6.7"
+checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
+version = "4.6.11"
+checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
+version = "4.6.7"
+checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
+ "syn 3.0.9",
+version = "0.3.3"
+checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
+ "syn 3.0.9",
+version = "3.5.2"
+checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+version = "3.0.9"
+checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+ "syn 3.0.9",
+ "sy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8562904b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0914268` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

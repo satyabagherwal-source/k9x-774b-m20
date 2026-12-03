@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T15:00:48.812Z",
+  "last_updated": "2026-12-03T15:10:52.557Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "8a9a0853dd69a02750f0d0dc59c039483e88cde2cc28f530a1da53ece17642d7",
-      "verified_at": "2026-12-03T10:07:39.407Z",
+      "content_hash": "f3f3f9feab7a84b2eb082e97b99062dc19c21b98d4ee5a82aff6c5aac6a6ffbd",
+      "verified_at": "2026-12-03T15:10:52.556Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T10:07:39.407Z"
+      "last_updated": "2026-12-03T15:10:52.556Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -17466,14 +17466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-docusaurus",
-      "content_hash": "f08141720022f939d3820bb21f21d8836a76d0f2b771a86b6e772bd5fcf7c1c6",
-      "verified_at": "2026-11-28T18:27:34.563Z",
+      "content_hash": "db861dc1c712f5d927728e873d86241e8fe8acb357676b7c739aa74378a7f2d3",
+      "verified_at": "2026-12-03T15:10:46.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:27:34.564Z"
+      "last_updated": "2026-12-03T15:10:46.304Z"
     },
     "krishhgg/Insomnia": {
       "repository": "krishhgg/Insomnia",
@@ -19056,14 +19056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chocoford-excalidrawz",
-      "content_hash": "ebddf28b5523f4864d6594d9e4282ab11fc2a7d252894e9ad4bd2f084f227c5a",
-      "verified_at": "2026-11-15T17:03:54.428Z",
+      "content_hash": "aab33b98e75cedf7492ce0e2c92aa9236417fbaf21f9d7264ffcd873cae0ec21",
+      "verified_at": "2026-12-03T15:10:49.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-15T17:03:54.428Z"
+      "last_updated": "2026-12-03T15:10:49.475Z"
     },
     "searchsolved/search-solved-public-seo": {
       "repository": "searchsolved/search-solved-public-seo",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "7e836785bb45c46b20605ef5d9c7b3ea74057fc337d97fa20abf7024b0d0676a",
-      "verified_at": "2026-12-01T02:11:13.864Z",
+      "content_hash": "b1080df723a445d6636ec9a8704c9b2cfe35995e13697b4f52f5be21c82c3d55",
+      "verified_at": "2026-12-03T15:10:44.629Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T02:11:13.864Z"
+      "last_updated": "2026-12-03T15:10:44.629Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

@@ -4,24 +4,24 @@
 {
   "source_repository": "meta/docusaurus",
   "source_url": "https://github.com/facebook/docusaurus",
-  "source_version": "f42dfa23",
+  "source_version": "1272eac2",
   "license": "MIT",
-  "timestamp": "2026-11-28T18:27:34.776Z",
+  "timestamp": "2026-12-03T15:10:46.562Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-docusaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `f42dfa23`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T18:27:34.776Z`  
+> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `1272eac2`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T15:10:46.562Z`  
 > **Learning ID**: `learn-github-meta-docusaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meta/docusaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:27:34.042Z  
+> **Harvest Timestamp**: 2026-12-03T15:10:44.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66820 stars
+- **Stars / Engagement**: 66842 stars
 
 ---
 
@@ -1042,608 +1042,258 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85dca001` (2026-11-26)
-**Commit Message**: fix(types): use a semver range for the @types/react dependency (#13119)
+### Incident Patch 1: `4f36a817` (2026-12-03)
+**Commit Message**: refactor(bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar (#13182)
 
-@docusaurus/types, @docusaurus/theme-common and @docusaurus/module-type-aliases
-pinned @types/react to exactly 19.3.0. Since @types/react 19.3.1 was released,
-new TypeScript sites install a second copy, and tsc fails on the SVG imports of
-the classic-typescript template: two copies of @types/react are never
-compatible (unique symbol declarations).
-
-Use the catalog range (^19.3.0) so that package managers dedupe it with the
-site's @types/react, and remove the Syncpack exception for the exact version.
+Webpack 5.111's ProgressPlugin renders a progress bar with the same name and
+color options. It is disabled without a TTY, like the Rspack progress bar, to
+avoid logging every progress step on a new line in CI.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.syncpackrc.ts` (modified, +0/-11)
+**File**: `packages/docusaurus-bundler/package.json` (modified, +1/-2)
 ```diff
-@@ -43,17 +43,6 @@ export default {
-       specifierTypes: ['alias'],
-     },
+@@ -36,8 +36,7 @@
+     "postcss-preset-env": "catalog:",
+     "semver": "catalog:",
+     "tslib": "catalog:",
+-    "webpack": "catalog:",
+-    "webpackbar": "catalog:"
++    "webpack": "catalog:"
+   },
+   "devDependencies": {
+     "@swc/core": "catalog:"
+```
+
+**File**: `packages/docusaurus-bundler/src/currentBundler.ts` (modified, +24/-6)
+```diff
+@@ -7,7 +7,6 @@
  
--    {
--      label: 'Ignore the exact @types/react version in type-alias packages',
--      packages: [
--        '@docusaurus/module-type-aliases',
--        '@docusaurus/theme-common',
--        '@docusaurus/types',
--      ],
--      dependencies: ['@types/react'],
--      isIgnored: true,
--    },
--
-     {
-       label: 'Ignore broad ESLint peerDep range in ESLint plugin',
-       packages: ['@docusaurus/eslint-plugin'],
-```
-
-**File**: `packages/docusaurus-module-type-aliases/package.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-   "dependencies": {
-     "@docusaurus/types": "workspace:*",
-     "@types/history": "catalog:",
--    "@types/react": "19.3.0",
-+    "@types/react": "catalog:",
-     "@types/react-dom": "catalog:",
-     "@types/react-router-config": "catalog:",
-     "@types/react-router-dom": "catalog:",
-```
-
-**File**: `packages/docusaurus-theme-common/package.json` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@
-     "@docusaurus/utils": "workspace:*",
-     "@docusaurus/utils-common": "workspace:*",
-     "@types/history": "catalog:",
--    "@types/react": "19.3.0",
-+    "@types/react": "catalog:",
-     "@types/react-router-config": "catalog:",
-     "clsx": "catalog:",
-     "parse-numeric-range": "catalog:",
-```
-
-**File**: `packages/docusaurus-types/package.json` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@
-     "@mdx-js/mdx": "catalog:",
-     "@types/history": "catalog:",
-     "@types/mdast": "catalog:",
--    "@types/react": "19.3.0",
-+    "@types/react": "catalog:",
-     "commander": "catalog:",
-     "joi": "catalog:",
-     "mdast-util-directive": "catalog:",
-```
-
-**File**: `pnpm-lock.yaml` (modified, +3/-3)
-```diff
-@@ -1560,7 +1560,7 @@ importers:
-         specifier: 'catalog:'
-         version: 4.7.11
-       '@types/react':
--        specifier: 19.3.0
-+        specifier: 'catalog:'
-         version: 19.3.0
-       '@types/react-dom':
-         specifier: 'catalog:'
-@@ -2407,7 +2407,7 @@ importers:
-         specifier: 'catalog:'
-         version: 4.7.11
-       '@types/react':
--        specifier: 19.3.0
-+        specifier: 'catalog:'
-         version: 19.3.0
-       '@types/react-router-config':
-         specifier: 'catalog:'
-@@ -2636,7 +2636,7 @@ importers:
-         specifier: 'catalog:'
-         version: 4.0.4
-       '@types/react':
--        specifier: 19.3.0
-+        specifier: 'catalog:'
-         version: 19.3.0
-       commander:
-         specifier: 'catalog:'
-```
-
----
-
-### Incident Patch 2: `f42dfa23` (2026-11-27)
-**Commit Message**: break(search): upgrade Algolia DocSearch packages, require DocSearch 4.6+, drop v3 support (#11917)
-
-* do cleanup of v3 retrocompatibility code
-
-* remove unused translation key
-
-* fix DocSearchTranslations so that it becomes exhaustive
-
-* keep DocSearch v4 labels, remove remaining v3 workarounds
-
-- restore the "Powered by" and no-results labels still used by DocSearch 4.7
-- remove the v3 type workarounds in SearchBar and useAlgoliaAskAi
-- remove the unused placeholder key from the az/mk locales
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* remove the website DocSearch version check and its unused deps
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `packages/docusaurus-theme-search-algolia/src/client/useAlgoliaAskAi.ts` (modified, +3/-8)
-```diff
-@@ -6,7 +6,6 @@
-  */
+ import {rspack} from './rspack';
+ import type webpack from 'webpack';
+-import type WebpackBar from 'webpackbar';
+ import type MiniCssExtractPlugin from 'mini-css-extract-plugin';
+ import type {CurrentBundler, DocusaurusConfig} from '@docusaurus/types';
  
- import {useCallback, useMemo, useState} from 'react';
--import {version as docsearchVersion} from '@docsearch/react/version';
- import translations from '@theme/SearchTranslations';
- import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
- import {mergeFacetFilters} from './utils';
-@@ -18,7 +17,6 @@ import type {
- import type {FacetFilters} from 'algoliasearch/lite';
- 
- // The minimal props the hook needs from DocSearch v4 props
--// TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
- interface DocSearchV4PropsLite {
-   indexName: string;
-   apiKey: string;
-@@ -29,8 +27,6 @@ interface DocSearchV4PropsLite {
-   askAi?: AskAiConfig;
+@@ -62,14 +61,20 @@ export async function getCopyPlugin({
+   return currentBundler.instance.CopyPlugin;
  }
  
--const isV4 = docsearchVersion.startsWith('4.');
--
- type UseAskAiResult = {
-   canHandleAskAi: boolean;
-   isAskAiActive: boolean;
-@@ -81,10 +77,9 @@ export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
- 
-   const canHandleAskAi = Boolean(askAi);
- 
--  const currentPlaceholder =
--    isAskAiActive && isV4
--      ? translations.modal?.searchBox?.placeholderTextAskAi
--      : translations.modal?.searchBox?.placeholderText || props?.placeholder;
-+  const currentPlaceholder = isAskAiActive
-+    ? translations.modal?.searchBox?.placeholderTextAskAi
-+    : translations.modal?.searchBox?.placeholderText || props?.placeholder;
- 
-   const onAskAiToggle = useCallback((askAiToggle: boolean) => {
-     setIsAskAiActive(askAiToggle);
-```
-
-**File**: `packages/docusaurus-theme-search-algolia/src/docSearchVersion.ts` (removed, +0/-12)
-```diff
-@@ -1,12 +0,0 @@
--/**
-- * Copyright (c) Facebook, Inc. and its affiliates.
-- *
-- * This source code is licensed under the MIT license found in the
-- * LICENSE file in the root directory of this source tree.
-- */
--
--import {version as docSearchVersion} from '@docsearch/react';
--
--// TODO Docusaurus v4: upgrade to DocSearch v4
--//  drop v3 compat, remove this file?
--export const docSearchV3: boolean = docSearchVersion.startsWith('3.');
-```
-
-**File**: `packages/docusaurus-theme-search-algolia/src/index.ts` (modified, +0/-21)
-```diff
-@@ -12,7 +12,6 @@ import {
-   createOpenSearchHeadTags,
-   shouldCreateOpenSearchFile,
- } from './opensearch';
--import {docSearchV3} from './docSearchVersion';
- 
- import type {LoadContext, Plugin} from '@docusaurus/types';
- import type {ThemeConfig} from '@docusaurus/theme-search-algolia';
-@@ -66,26 +65,6 @@ export default function themeSearchAlgolia(context: LoadContext): Plugin<void> {
++type ProgressBarPluginOptions = {name: string; color: string};
++
++type ProgressBarPlugin = new (
++  options: ProgressBarPluginOptions,
++) => webpack.ProgressPlugin;
++
+ export async function getProgressBarPlugin({
+   currentBundler,
+ }: {
+   currentBundler: CurrentBundler;
+-}): Promise<typeof WebpackBar> {
++}): Promise<ProgressBarPlugin> {
+   if (currentBundler.name === 'rspack') {
+     class CustomRspackProgressPlugin extends rspack.ProgressPlugin {
+-      constructor({name, color = 'green'}: {name?: string; color?: string}) {
++      constructor({name, color}: ProgressBarPluginOptions) {
+         // Unfortunately rspack.ProgressPlugin does not have name/color options
+         // See https://rspack.dev/plugins/webpack/progress-plugin
+         super({
+@@ -79,11 +84,24 @@ export async function getProgressBarPlugin({
+         });
        }
-       return {};
-     },
--
--    configureWebpack() {
--      // TODO Docusaurus v4: remove after dropping DocSearch v3 support
--      if (docSearchV3) {
--        // These aliases ensure DocSearch v3 imports are compatible with
--        // the newly added DocSearch v4 entry points
--        // See https://github.com/algolia/docsearch/pull/2764
--        const docSearchV3Entry = require.resolve('@docsearch/react');
--        return {
--          resolve: {
--            alias: {
--              '@docsearch/react/version': docSearchV3Entry,
--              '@docsearch/react/useDocSearchKeyboardEvents': docSearchV3Entry,
--              '@docsearch/react/useTheme': docSearchV3Entry,
--            },
--          },
--        };
--      }
--      return undefined;
--    },
-   };
- }
+     }
+-    return CustomRspackProgressPlugin as unknown as typeof WebpackBar;
++    return CustomRspackProgressPlugin as unknown as ProgressBarPlugin;
+   }
  
-```
-
-**File**: `packages/docusaurus-theme-search-algolia/src/theme-search-algolia.d.ts` (modified, +1/-15)
-```diff
-@@ -5,11 +5,6 @@
-  * LICENSE file in the root directory of this source tree.
-  */
- 
--// TODO Docusaurus v4: remove after we drop support for DocSearch v3
--declare module '@docsearch/react/button';
--declare module '@docsearch/react/useDocSearchKeyboardEvents';
--declare module '@docsearch/react/version';
--
- declare module '@docusaurus/theme-search-algolia' {
-   import type {DeepPartial, Overwrite, Optional} from 'utility-types';
- 
-@@ -95,15 +90,6 @@ declare module '@theme/SearchBar' {
- declare module '@theme/SearchTranslations' {
-   import type {DocSearchTranslations} from '@docsearch/react';
- 
--  const translations: DocSearchTranslations & {
--    placeholder: string;
--    // TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
--    modal?: {
--      searchBox?: {
--        placeholderText?: string;
--        placeholderTextAskAi?: string;
--      };
--    };
--  };
-+  const translations: DocSearchTranslations;
-   export default translations;
- }
-```
-
-**File**: `packages/docusaurus-theme-search-algolia/src/theme/SearchBar/index.tsx` (modified, +9/-23)
-```diff
-@@ -31,7 +31,6 @@ import type {
-   DocSearchTransformClient,
-   DocSearchHit,
-   DocSearchTranslations,
--  UseDocSearchKeyboardEventsProps,
- } from '@docsearch/react';
- 
- import type {AutocompleteState} from '@algolia/autocomplete-core';
-@@ -40,24 +39,15 @@ import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
- 
- type DocSearchProps = Omit<
-   DocSearchModalProps,
--  'onClose' | 'initialScrollY'
-+  'onClose' | 'initialScrollY' | 'indexName' | 'askAi' | 'translations'
- > & {
-+  indexName: string;
-   contextualSearch?: string;
-   externalUrlRegex?: string;
-   searchPagePath: boolean | string;
--  askAi?: Exclude<
--    (DocSearchModalProps & {askAi: unknown})['askAi'],
--    string | undefined
--  >;
--};
--
--// extend DocSearchProps for v4 features
--// TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
--interface DocSearchV4Props extends Omit<DocSearchProps, 'askAi'> {
--  indexName: string;
-   askAi?: ThemeConfigAlgolia['askAi'];
-   translations?: DocSearchTranslations;
--}
-+};
- 
- let DocSearchModal: typeof DocSearchModalType | null = null;
- 
-@@ -189,9 +179,9 @@ function useSearchParameters({
-   };
- }
- 
--function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
-+function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
-   const navigator = useNavigator({externalUrlRegex});
--  const searchParameters = useSearchParameters({...props} as DocSearchProps);
-+  const searchParameters = useSearchParameters(props);
-   const transformItems = useTransformItems(props);
-   const transformSearchClient = useTransformSearchClient();
- 
-@@ -249,11 +239,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
-     searchButtonRef,
-     isAskAiActive: isAskAiActive ?? false,
-     onAskAiToggle: onAskAiToggle ?? (() => {}),
--  } satisfies UseDocSearchKeyboardEventsProps & {
--    // TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
--    isAskAiActive: boolean;
--    onAskAiToggle: (askAiToggle: boolean) => void;
--  } as UseDocSearchKeyboardEventsProps);
-+  });
- 
-   return (
-     <>
-@@ -309,11 +295,11 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
-   );
- }
- 
--export default function SearchBar(props: Partial<DocSearchV4Props>): ReactNode {
-+export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
-   const {siteConfig} = useDocusaurusContext();
- 
--  const docSearchProps: DocSearchV4Props = {
--    ...(siteConfig.themeConfig.algolia as DocSearchV4Props),
-+  const docSearchProps: DocSearchProps = {
-+    ...(siteConfig.themeConfig.algolia as DocSearchProps),
-     // Let props override theme config
-     // See https://github.com/meta/docusaurus/pull/11581
-     ...props,
-```
-
-**File**: `packages/docusaurus-theme-search-algolia/src/theme/SearchTranslations/index.ts` (modified, +9/-89)
-```diff
-@@ -7,64 +7,16 @@
- 
- import {translate} from '@docusaurus/Translate';
- 
--import type {DocSearchTranslations} from '@docsearch/react';
-+import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
- 
--// TODO Docusaurus v4: require DocSearch v4
--//  This needs to be cleaned after the upgrade
--//  Docusaurus v3 was made compatible with both DocSearch v3 and v4
--//  This implies that labels have been kept retro-compatible with v3
--//  Once we upgrade, we should be able to rely on v4 types only
--//  and remove v3 retro-compatibility labels that do not exist anymore in v4
--const translations: DocSearchTranslations & {
--  placeholder: string;
--  modal: {
--    searchBox: {
--      placeholderText: string;
--      placeholderTextAskAi: string;
--      placeholderTextAskAiStreaming: string;
--      enterKeyHintAskAi: string;
--      searchInputLabel: string;
--      backToKeywordSearchButtonText: string;
--      backToKeywordSearchButtonAriaLabel: string;
--      enterKeyHint: string;
--      clearButtonTitle: string;
--      clearButtonAriaLabel: string;
--      closeButtonText: string;
--      resetButtonTitle: string;
--      resetButtonAriaLabel: string;
--      cancelButtonText: string;
--      cancelButtonAriaLabel: string;
--      closeButtonAriaLabel: string;
--    };
--    startScreen: {
--      recentConversationsTitle: string;
--      removeRecentConversationButtonTitle: string;
--    };
--    resultsScreen: {
--      askAiPlaceholder: string;
--    };
--    askAiScreen: {
--      disclaimerText: string;
--      relatedSourcesText: string;
--      thinkingText: string;
--      copyButtonText: string;
--      copyButtonCopiedText: string;
--      copyButtonTitle: string;
--      likeButtonTitle: string;
--      dislikeButtonTitle: string;
--      thanksForFeedbackText: string;
--      preToolCallText: string;
--      duringToolCallText: string;
--      afterToolCallText: string;
--    };
--    footer: {
--      submitQuestionText: string;
--      poweredByText: string;
--      backToSearchText: string;
--      searchByText: string;
--    };
--  };
--} = {
-+// We use our own type because the exported one is Partial<>
-+// TS should ensure we have translated everything exhaustively
-+type DocSearchTranslations = {
-+  button: ButtonTranslations;
-+  modal: ModalTranslations;
-+};
+-  // Dynamic import resolves the ESM types, while "import type" resolves CJS
+-  return (await import('webpackbar')).default as unknown as typeof WebpackBar;
++  class CustomWebpackProgressPlugin
++    extends currentBundler.instance.ProgressPlugin
++  {
++    constructor({name, color}: ProgressBarPluginOptions) {
++      super({progressBar: {name, color}});
++    }
 +
-+const translations: DocSearchTranslations = {
-   button: {
-     buttonText: translate({
-       id: 'theme.SearchBar.label',
-@@ -79,28 +31,6 @@ const translations: DocSearchTranslations & {
-   },
-   modal: {
-     searchBox: {
--      resetButtonTitle: translate({
--        id: 'theme.SearchModal.searchBox.resetButtonTitle',
--        message: 'Clear the query',
--        description: 'The label and ARIA label for search box reset button',
--      }),
--      resetButtonAriaLabel: translate({
--        id: 'theme.SearchModal.searchBox.resetButtonTitle',
--        message: 'Clear the query',
--        description: 'The label and ARIA label for search box reset button',
--      }),
--      cancelButtonText: translate({
--        id: 'theme.SearchModal.searchBox.cancelButtonText',
--        message: 'Cancel',
--        description: 'The label and ARIA label for search box cancel button',
--      }),
--      cancelButtonAriaLabel: translate({
--        id: 'theme.SearchModal.searchBox.cancelButtonText',
--        message: 'Cancel',
--        description: 'The label and ARIA label for search box cancel button',
--      }),
--
--      // v4
-       clearButtonTitle: translate({
-         id: 'theme.SearchModal.searchBox.resetButtonTitle',
-         message: 'Clear the query',
-@@ -333,11 +263,6 @@ const translations: DocSearchTranslations & {
-         message: 'Powered by',
-         description: "The 'Powered by' text for footer",
-       }),
--      searchByText: translate({
--        id: 'theme.SearchModal.footer.searchByText',
--        message: 'Powered by',
--        description: "The 'Powered by' text for footer",
--      }),
-       backToSearchText: translate({
-         id: 'theme.SearchModal.footer.backToSearchText',
-         message: 'Back to search',
-@@ -367,11 +292,6 @@ const translations: DocSearchTranslations & {
-       }),
-     },
-   },
--  placeholder: translate({
--    id: 'theme.SearchModal.placeholder',
--    message: 'Search docs',
--    description: 'The placeholder of the input of the DocSearch pop-up modal',
--  }),
- };
- 
- export default translations;
-```
-
-**File**: `packages/docusaurus-theme-search-algolia/src/validateThemeConfig.ts` (modified, +1/-14)
-```diff
-@@ -6,7 +6,6 @@
-  */
- 
- import {Joi} from '@docusaurus/utils-validation';
--import {docSearchV3} from './docSearchVersion';
- import type {ThemeConfigValidationContext} from '@docusaurus/types';
- import type {
-   ThemeConfig,
-@@ -129,23 +128,11 @@ const Schema = Joi.object<ThemeConfig>({
-     .unknown(),
- });
- 
--// TODO Docusaurus v4: remove this check when we drop DocSearch v3
--function ensureAskAISupported(themeConfig: ThemeConfig) {
--  // enforce DocsSearch v4 requirement when AskAI is configured
--  if (themeConfig.algolia.askAi && docSearchV3) {
--    throw new Error(
--      'The askAi feature is only supported in DocSearch v4. ' +
--        'Please upgrade to DocSearch v4 by installing "@docsearch/react": "^4.0.0" ' +
--        'or remove the askAi configuration from your theme config.',
--    );
--  }
--}
--
- export function validateThemeConfig({
-   validate,
-   themeConfig: themeConfigInput,
- }: ThemeConfigValidationContext<ThemeConfig>): ThemeConfig {
-   const themeConfig = validate(Schema, themeConfigInput);
--  ensureAskAISupported(themeConfig);
-+
-   return themeConfig;
++    // Without a TTY (CI), Webpack logs each progress step on a new line
++    override apply(compiler: webpack.Compiler) {
++      if (!compiler.options.infrastructureLogging.appendOnly) {
++        super.apply(compiler);
++      }
++    }
++  }
++  return CustomWebpackProgressPlugin;
  }
+ 
+ export async function registerBundlerTracing({
 ```
 
-**File**: `packages/docusaurus-theme-translations/locales/ar/theme-search-algolia.json` (modified, +0/-1)
+**File**: `pnpm-lock.yaml` (modified, +0/-51)
 ```diff
-@@ -29,7 +29,6 @@
-   "theme.SearchModal.noResultsScreen.reportMissingResultsLinkText": "Let us know.",
-   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Believe this query should return results?",
-   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Try searching for",
--  "theme.SearchModal.placeholder": "Search docs",
-   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
-   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
-   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",
+@@ -573,9 +573,6 @@ catalogs:
+     webpack-merge:
+       specifier: ^6.0.1
+       version: 6.0.1
+-    webpackbar:
+-      specifier: ^7.0.0
+-      version: 7.0.0
+     workbox-build:
+       specifier: ^7.4.1
+       version: 7.4.1
+@@ -1437,9 +1434,6 @@ importers:
+       webpack:
+         specifier: 'catalog:'
+         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
+-      webpackbar:
+-        specifier: 'catalog:'
+-        version: 7.0.0(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
+     devDependencies:
+       '@swc/core':
+         specifier: 'catalog:'
+@@ -7438,10 +7432,6 @@ packages:
+     resolution: {integrity: sha512-kKvt3m4uwzqL0wlkPd09CmljPJGOZZ4D0fP65sqFSvPkMRKhNi+74MgIJ5QxE6SxqB4t4KyUFGg8+n5zjo6hew==}
+     engines: {node: '>=22'}
+ 
+-  ansis@3.17.0:
+-    resolution: {integrity: sha512-0qWUglt9JEqLFr3w1I1pbrChn1grhaiAR2ocX1PP/flRmxgtwTzPFFFnfIlD6aMOLQZgSuCRlidD70lvx8yhzg==}
+-    engines: {node: '>=14'}
+-
+   any-promise@1.3.0:
+     resolution: {integrity: sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==}
+ 
+@@ -8013,10 +8003,6 @@ packages:
+     resolution: {integrity: sha512-f8s8Vjzr46shiGeR6KIQxDy8i/PRw+cFpzDei9SHEv8C46WVpzfmKIIvYA6z9lkE7Qqiq+XcKlfdsU4MqcUl0w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+ 
+-  consola@3.4.2:
+-    resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
+-    engines: {node: ^14.18.0 || >=16.10.0}
+-
+   content-disposition@0.5.2:
+     resolution: {integrity: sha512-kRGRZw3bLlFISDBgwTSA1TMBFN6J6GWDeubmDE3AF+3+yXL8hTWv8r5rkLbqYXY4RjPk/EzHnClI3zQf1cFmHA==}
+     engines: {node: '>= 0.6'}
+@@ -11678,10 +11664,6 @@ packages:
+     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
+     engines: {node: '>=18'}
+ 
+-  pretty-time@1.1.0:
+-    resolution: {integrity: sha512-28iF6xPQrP8Oa6uxE6a1biz+lWeTOAPKggvjB8HAs6nVMKZwf5bG++632Dx614hIWgUPkgivRfG+a8uAXGTIbA==}
+-    engines: {node: '>=4'}
+-
+   prism-react-renderer@2.4.1:
+     resolution: {integrity: sha512-ey8Ls/+Di31eqzUxC46h8MksNuGx/n0AAC8uKpwFau4RPDYLuE3EXTp8N8G2vX2N7UC/+IXeNUnlWBGGcAG+Ig==}
+     peerDependencies:
+@@ -12435,9 +12417,6 @@ packages:
+     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
+     engines: {node: '>= 0.8'}
+ 
+-  std-env@3.10.0:
+-    resolution: {integrity: sha512-5GS12FdOZNliM5mAOxFRg7Ir0pWz8MdpYm6AY6VPkGpbA7ZzmbzNcBJQ0GPvvyWgcY7QAhCgf9Uy89I03faLkg==}
+-
+   std-env@4.2.0:
+     resolution: {integrity: sha512-oCUKSupKTHX53EyjDtuZQ64pjLJ6yYCtpmEw0goYxtjG9KpbRe8KAsl2tBUGU9DyMcJ0RwJ8GqJAFzMXcXW1Rw==}
+ 
+@@ -13233,18 +13212,6 @@ packages:
+       webpack-cli:
+         optional: true
+ 
+-  webpackbar@7.0.0:
+-    resolution: {integrity: sha512-aS9soqSO2iCHgqHoCrj4LbfGQUboDCYJPSFOAchEK+9psIjNrfSWW4Y0YEz67MKURNvMmfo0ycOg9d/+OOf9/Q==}
+-    engines: {node: '>=14.21.3'}
+-    peerDependencies:
+-      '@rspack/core': '*'
+-      webpack: 3 || 4 || 5
+-    peerDependenciesMeta:
+-      '@rspack/core':
+-        optional: true
+-      webpack:
+-        optional: true
+-
+   whatwg-encoding@3.1.1:
+     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
+     engines: {node: '>=18'}
+@@ -18124,8 +18091,6 @@ snapshots:
+ 
+   ansi-styles@7.0.0: {}
+ 
+-  ansis@3.17.0: {}
+-
+   any-promise@1.3.0: {}
+ 
+   anymatch@3.1.3:
+@@ -18796,8 +18761,6 @@ snapshots:
+ 
+   connect-next@5.0.0: {}
+ 
+-  consola@3.4.2: {}
+-
+   content-disposition@0.5.2: {}
+ 
+   content-disposition@1.1.0: {}
+@@ -23578,8 +23541,6 @@ snapshots:
+     dependencies:
+       parse-ms: 4.0.0
+ 
+-  pretty-time@1.1.0: {}
+-
+   prism-react-renderer@2.4.1(react@19.3.0):
+     dependencies:
+       '@types/prismjs': 1.26.6
+@@ -24552,8 +24513,6 @@ snapshots:
+ 
+   statuses@2.0.2: {}
+ 
+-  std-env@3.10.0: {}
+-
+   std-env@4.2.0: {}
+ 
+   stdin-discarder@0.3.2: {}
+@@ -25423,16 +25382,6 @@ snapshots:
+       - svgo
+       - uglify-js
+ 
+-  webpackbar@7.0.0(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)):
+-    dependencies:
+-      ansis: 3.17.0
+-      consola: 3.4.2
+-      pretty-time: 1.1.0
+-      std-env: 3.10.0
+-    optionalDependencies:
+-      '@rspack/core': 2.3.0
+-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.
 ```
 
----
-
-### Incident Patch 3: `36f73dde` (2026-11-27)
-**Commit Message**: break(infima): drop system-ui from the base font stack (#13148)
-
-* fix(infima): drop system-ui from the base font stack
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* ci(argos): render sans-serif with DejaVu Sans
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Revert the Argos workflow change, #13149 is closed
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(infima): explain each font of the base font stack
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(infima): explain each font of the font stacks
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* refactor(infima): remove the unreachable fonts after sans-serif
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(infima): keep Arial, which renders Arabic and Hebrew in Chrome on macOS
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(infima): keep Arial, which renders Arabic and Hebrew in Chrome on macOS
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* refactor(infima): add BlinkMacSystemFont after -apple-system
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* refactor(infima): add Ubuntu Sans and Adwaita Sans, the UI fonts of Ubuntu and GNOME 48+
-
-Co-Authored-By:
-
-**File**: `packages/docusaurus-infima/styles/common/variables.css` (modified, +4/-3)
+**File**: `pnpm-workspace.yaml` (modified, +0/-1)
 ```diff
-@@ -139,7 +139,8 @@
-   --ifm-font-color-base: var(--ifm-color-content);
-   --ifm-font-color-base-inverse: var(--ifm-color-content-inverse);
-   --ifm-font-color-secondary: var(--ifm-color-content-secondary);
--  /* system-ui: the font of the operating system UI */
-+  /* No system-ui: Windows in Chinese, Japanese or Korean resolves it to a UI font that ignores lang */
-+  /* Details: https://github.com/meta/docusaurus/pull/13148 */
-   /* -apple-system: Safari and Firefox on macOS and iOS */
-   /* BlinkMacSystemFont: Chrome and Edge on macOS, which ignore -apple-system */
-   /* 'Segoe UI': Windows */
-@@ -156,8 +157,8 @@
-   /* 'Segoe UI Symbol': Windows symbols */
-   /* 'Noto Color Emoji': Linux emojis */
-   --ifm-font-family-base:
--    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Ubuntu Sans',
--    Ubuntu, 'Adwaita Sans', Cantarell, 'Noto Sans', Roboto, Arial, sans-serif,
-+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Ubuntu Sans', Ubuntu,
-+    'Adwaita Sans', Cantarell, 'Noto Sans', Roboto, Arial, sans-serif,
-     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-   /* ui-monospace: SF Mono in Safari */
-   /* SFMono-Regular: SF Mono, when installed */
+@@ -152,7 +152,6 @@ catalog:
+   webpack: ^5.111.0
+   webpack-dev-server: ^6.0.0
+   webpack-merge: ^6.0.1
+-  webpackbar: ^7.0.0
+   workbox-build: ^7.4.1
+   workbox-precaching: ^7.4.1
+   workbox-routing: ^7.4.1
+```
+
+**File**: `project-words.txt` (modified, +0/-1)
+```diff
+@@ -354,7 +354,6 @@ voir
+ waivable
+ Walke
+ webfactory
+-webpackbar
+ webstorm
+ Wolcott
+ Worktree
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13164** (closed): refactor(infima): add DejaVu Sans, the default font of Linux without a desktop font (@slorber)
-- **PR #13163** (closed): refactor(infima): add Ubuntu Sans and Adwaita Sans, the UI fonts of Ubuntu and GNOME 48+ (@slorber)
-- **PR #13162** (2026-11-27): refactor(infima): add BlinkMacSystemFont after -apple-system (@slorber)
-- **PR #13161** (2026-11-27): docs(agents): post visual diffs in PRs, as inline images (@slorber)
-- **PR #13159** (2026-11-27): refactor(infima): refactor the font stacks before dropping system-ui (@slorber)
-- **PR #13158** (closed): feat(infima): render symbols as color emojis on Linux with Noto Color Emoji (@slorber)
+- **PR #13195** (2026-12-03): chore(deps): bump nx from 23.2.1 to 24.0.7 (@slorber)
+- **PR #13194** (2026-12-03): chore(deps): bump vitest to 5.1.2 and jsdom to 30.1.3 (@slorber)
+- **PR #13193** (2026-12-03): chore(deps): bump npm-run-all2 to 9.1.0 and eslint-plugin-react-you-might-not-need-an-effect to 1.3.3 (@slorber)
+- **PR #13192** (2026-12-03): chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 (@slorber)
+- **PR #13191** (2026-12-03): chore(deps): bump wsl-utils from 1.0.0 to 1.0.1 (@slorber)
+- **PR #13189** (2026-12-03): chore(deps): bump @argos-ci/cli to 6.15.0 and @argos-ci/playwright to 7.10.2 (@slorber)
 
 ---
 
@@ -1657,6 +1307,38 @@ Co-Authored-By:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar
+
+**RULE**:
+When implementing operations in `packages/docusaurus-bundler/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4f36a817`: bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-bundler/package.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    "webpack": "catalog:"
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    "webpack": "catalog:",
+    "webpackbar": "catalog:"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4f36a817` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

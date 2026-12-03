@@ -15698,3 +15698,7 @@
 | `CYCLE-20261203-9PRK` | `2026-12-03T14:50:54.512Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12027` | Yes (`f49f87a5...`) |
 | `CYCLE-20261203-MBEV` | `2026-12-03T15:00:42.439Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12028` | Yes (`64cdf43f...`) |
 | `CYCLE-20261203-MGBH` | `2026-12-03T15:00:48.797Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12029` | Yes (`04f1f808...`) |
+| `CYCLE-20261203-Z81Z` | `2026-12-03T15:10:44.615Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12030` | Yes (`b1080df7...`) |
+| `CYCLE-20261203-Z9CI` | `2026-12-03T15:10:46.290Z` | `meta/docusaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12031` | Yes (`db861dc1...`) |
+| `CYCLE-20261203-ZBSK` | `2026-12-03T15:10:49.460Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12032` | Yes (`aab33b98...`) |
+| `CYCLE-20261203-ZE68` | `2026-12-03T15:10:52.544Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12033` | Yes (`f3f3f9fe...`) |

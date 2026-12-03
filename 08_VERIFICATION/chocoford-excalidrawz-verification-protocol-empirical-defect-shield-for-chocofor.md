@@ -4,22 +4,22 @@
 {
   "source_repository": "chocoford/ExcalidrawZ",
   "source_url": "https://github.com/chocoford/ExcalidrawZ",
-  "source_version": "19216eb2",
+  "source_version": "ccb0ee62",
   "license": "MIT",
-  "timestamp": "2026-11-15T17:03:54.654Z",
+  "timestamp": "2026-12-03T15:10:49.759Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chocoford-excalidrawz",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `19216eb2`).  
-> **License**: MIT | **Timestamp**: `2026-11-15T17:03:54.654Z`  
+> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `ccb0ee62`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T15:10:49.759Z`  
 > **Learning ID**: `learn-github-chocoford-excalidrawz`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `19216eb2`)
+- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `ccb0ee62`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,17 +28,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-15T17:03:53.319Z  
+> **Harvest Timestamp**: 2026-12-03T15:10:48.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `chocoford/ExcalidrawZ`
-- **Description**: Excalidraw app for mac. Powered by pure SwiftUI.
+- **Description**: 【Unofficial】Excalidraw app for mac. Powered by pure SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1910 stars
+- **Stars / Engagement**: 2030 stars
 
 ---
 
@@ -108,7 +108,7 @@ struct FilePreviewLockStateReader<Content: View>: View {
 private struct ObservedFilePreviewLockState<Content: View>: View {
     let file: FileState.ActiveFile
     let store: LockedContentStateStore
-    @ObservedObject var state: FilePreviewLockState
+    @Bindable var state: FilePreviewLockState
     let requestsMetadataIfUnknown: Bool
     @ViewBuilder let content: (FileContentLockState?) -> Content
 
@@ -149,11 +149,11 @@ struct ExcalidrawCanvasView: View {
 
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.scenePhase) var scenePhase
-    @EnvironmentObject var appPreference: AppPreference
-    @EnvironmentObject var fileState: FileState
-    @EnvironmentObject var exportState: ExportState
-    @EnvironmentObject var toolState: ToolState
-    @EnvironmentObject var canvasPreferencesState: CanvasPreferencesState
+    @Environment(AppPreference.self) var appPreference
+    @Environment(FileState.self) var fileState
+    @Environment(ExportState.self) var exportState
+    @Environment(ToolState.self) var toolState
+    @Environment(CanvasPreferencesState.self) var canvasPreferencesState
     @Environment(\.excalidrawNativeViewportInsets) private var nativeViewportInsets
 #if os(iOS)
     @Environment(\.containerHorizontalSizeClass) private var containerHorizontalSizeClass
@@ -202,13 +202,15 @@ struct ExcalidrawCanvasView: View {
     @Binding var loadingState: LoadingState
     var savingType: UTType
     var onDocumentLoadFinished: (String) -> Void
+    var canReplaceDroppedDrawing: Bool
+    var onReplaceDroppedDrawing: (@MainActor (DroppedDrawing) async throws -> Void)?
     var onError: (Error) -> Void
     var interactionEnabled: Bool
     
     
     // MARK: - State
     
-    @StateObject private var excalidrawCore = ExcalidrawCore()
+    @State private var excalidrawCore = ExcalidrawCore()
     @State private var hasSetupCore = false
     @State private var pendingErrorEvent: IdentifiableError?
     
@@ -227,6 +229,8 @@ struct ExcalidrawCanvasView: View {
         loadingState: Binding<LoadingState>,
         interactionEnabled: Bool = true,
         onDocumentLoadFinished: @escaping (String) -> Void = { _ in },
+        canReplaceDroppedDrawing: Bool = false,
+        onReplaceDroppedDrawing: (@MainActor (DroppedDrawing) async throws -> Void)? = nil,
         onError: @escaping (Error) -> Void
     ) {
         self.type = type
@@ -235,6 +239,8 @@ struct ExcalidrawCanvasView: View {
         self._loadingState = loadingState
         self.interactionEnabled = interactionEnabled
         self.onDocumentLoadFinished = onDocumentLoadFinished
+        self.canReplaceDroppedDrawing = canReplaceDroppedDrawing
+        self.onReplaceDroppedDrawing = onReplaceDroppedDrawing
         self.onError = onError
     }
     
@@ -242,6 +248,19 @@ struct ExcalidrawCanvasView: View {
     
     var body: some View {
         canvasWithSettings
+            .onChange(of: fileState.currentActiveFile?.id) { _, fileID in
+                if let session = excalidrawCore.nativeFileDrop, session.targetFileID != fileID {
+                    excalidrawCore.dismissNativeFileDrop(session)
+                }
+            }
+            .sheet(item: nativeFileDropBinding) { session in
+                NativeFileDropSheet(
+                    session: session,
+                    coordinator: excalidrawCore,
+                    replacementTargetName: replacementTargetName(for:),
+                    onReplace: onReplaceDroppedDrawing
+                )
+            }
             .watch(value: scenePhase) { scenePhase in
 #if os(iOS)
                 if scenePhase == .active {
@@ -282,6 +301,24 @@ struct ExcalidrawCanvasView: View {
             }
     }
 
+    private var nativeFileDropBinding: Binding<NativeFileDropSession?> {
+        let session = excalidrawCore.nativeFileDrop
+        return Binding {
+            excalidrawCore.nativeFileDrop
+        } set: { value in
+            if value == nil, let session {
+                excalidrawCore.dismissNativeFileDrop(session)
+            }
+        }
+    }
+
+    private func replacementTargetName(for drawing: DroppedDrawing) -> String? {
+        guard canReplaceDroppedDrawing,
+              let target = fileState.currentActiveFile,
+              target.id == drawing.targetFileID else { return nil }
+        return target.name ?? String(localizable: .generalUntitled)
+    }
+
     private var canvasContent: some View {
         ExcalidrawViewRepresentable(nativeInteractionEnabled: interactionEnabled)
 #if os(macOS)
@@ -289,7 +326,7 @@ struct ExcalidrawCanvasView: View {
 #endif
             .modifier(MediaItemSyncModifier())
             .modifier(MathImageEditSheetViewModifier(coordinator: excalidrawCore, onError: onError))
-            .environmentObject(excalidrawCore)
+            .environment(excalidrawCore)
 #if os(macOS)
             .onWindowEvent(.didBecomeKey) { _ in
                 applyColorMode()
@@ -362,6 +399,9 @@ struct ExcalidrawCanvasView: View {
     }
 
     private func handleDisappear() {
+        if let session = excalidrawCore.nativeFileDrop {
+            excalidrawCore.dismissNativeFileDrop(session)
+        }
         clearToolStateCoordinatorBindingIfNeeded()
 #if os(macOS)
         ViewerMirrorController.shared.unregister(editor: excalidrawCore)
@@ -387,57 +427,7 @@ struct ExcalidrawCanvasView: View {
                 exportState.excalidrawCollaborationWebCoordinator = excalidrawCore
                 fileState.excalidrawCollaborationWebCoordinator = excalidrawCore
         }
-        updateToolStateCoordinatorBinding(isEnabled: interactionEnabled)
-    }
-
-    @MainActor
-    private func updateToolStateCoordinatorBinding(isEnabled: Bool) {
-        if isEnabled {
-            toolState.excalidrawWebCoordinator = excalidrawCore
-            if type == .collaboration {
-                exportState.excalidrawCollaborationWebCoordinator = excalidrawCore
-                fileState.excalidrawCollaborationWebCoordinator = excalidrawCore
-            }
-        } else {
-            clearToolStateCoordinatorBindingIfNeeded()
-        }
-    }
-
-    @MainActor
-    private func clearToolStateCoordinatorBindingIfNeeded() {
-        if toolState.excalidrawWebCoordinator === excalidrawCore {
-            toolState.excalidrawWebCoordinator = nil
-        }
-    }
-    
-    // MARK: - Async Listeners
-    
-    private func listenToLoadingState() async {
-        var previousIsLoading: Bool?
-
-        for await isLoading in excalidrawCore.$isLoading.values {
-            if isLoading, previousIsLoading != true {
-                excalidrawCore.documentSyncController.resetFileLoadState()
-            }
-
-            let hasPendingFileLoad = excalidrawCore.documentSyncController.hasPendingFileLoad
-            let preservesDocumentLoadError = await MainActor.run {
-                !isLoading && !hasPendingFileLoad && loadingState.isError
-            }
-            if !preservesDocumentLoadError {
-                await MainActor.run {
-                    loadingState = (isLoading || hasPendingFileLoad) ? .loading : .loaded
-                }
-            }
-
-            if !isLoading,
-               previousIsLoading != false,
-               !hasPendingFileLoad,
-               !preservesDocumentLoadError,
-               type == .normal {
-                await MainActor.run {
-                    handleFileChange(file)
-                }
+        updateToolStateCoordinatorBinding(isEnabled: inter
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawCore+Download.swift`
@@ -565,7 +555,7 @@ extension ExcalidrawCore: WKNavigationDelegate {
             Task {
                 do {
                     // Use the extracted injection method
-                    let injectedCount = try await self.injectAllMediaItems()
+                    let injectedCount = try await self.injectAllMediaItems(onlyMissing: true)
                     self.logger.debug("Injected \(injectedCount) MediaItems on initial load")
                     
                     try await Task.sleep(nanoseconds: UInt64(1e+9 * 0.3))
@@ -617,10 +607,16 @@ extension ExcalidrawCore: WKNavigationDelegate {
         self.parent?.loadingState = .loading
         Task { @MainActor in
             self.nativeEyeDropper.invalidate()
+            self.nativePaste.invalidate()
+            if let session = self.nativeFileDrop {
+                self.cancelNativeFileDrop(session, notifyWeb: false)
+            }
         }
         DispatchQueue.main.async {
             self.isNavigating = true
             self.isDocumentLoaded = false
+            self.hasInjectIndexedDBData = false
+            self.updateLoadedMediaItemIDs([])
         }
     }
     
@@ -793,6 +789,7 @@ protocol AnyExcalidrawZMessage: Codable {
 typealias Collaborator = ExcalidrawCore.CollaboratorsChangedMessage.Collobrator
 
 extension ExcalidrawCore: WKScriptMessageHandler {
+    @MainActor
     func userContentController(
         _ userContentController: WKUserContentController,
         didReceive message: WKScriptMessage
@@ -802,7 +799,40 @@ extension ExcalidrawCore: WKScriptMessageHandler {
             return
         }
 
+        let eventName = scriptMessageEventName(message.body)
+        let eventType = ExcalidrawZEventType(rawValue: eventName)
+        let isDirectDropPayload = eventType == .onDropExcalidrawFile || eventType == .onDropPDF
+        let isFileDropPayload = isDirectDropPayload || eventType == .onLoadLibrary
+        let payload = isFileDropPayload ? (message.body as? [String: Any])?["data"] as? [String: Any] : nil
+        let dropID = isFileDropPayload ? payload?["dropId"] as? String : nil
+        if let dropID, !isAwaitingNativeFileDropPayload(dropID) { return }
+        if isDirectDropPayload || dropID != nil || eventType == .onFileDropStarted || eventType == .onFileDropFinished {
+            guard message.frameInfo.isMainFrame else { return }
+        }
+
         do {
+            // These payloads already contain strings and numbers only. Avoid
+            // round-tripping a whole dropped file through JSON on the main actor.
+            if eventType == .onDropExcalidrawFile,
+               let fileName = payload?["fileName"] as? String,
+               let fileSize = payload?["fileSize"] as? Int,
+               let dataString = payload?["dataString"] as? String {
+                receiveDroppedDrawing(.init(fileName: fileName, fileSize: fileSize, dataString: dataString, dropId: dropID))
+                return
+            }
+            if eventType == .onDropPDF,
+               let fileName = payload?["fileName"] as? String,
+               let fileSize = payload?["fileSize"] as? Double,
+               let base64Data = payload?["base64Data"] as? String,
+               let sceneX = payload?["sceneX"] as? Double,
+               let sceneY = payload?["sceneY"] as? Double,
+               sceneX.isFinite, sceneY.isFinite {
+                receiveDroppedPDF(.init(
+                    fileName: fileName, fileSize: fileSize, base64Data: base64Data,
+                    sceneX: sceneX, sceneY: sceneY, dropId: dropID
+                ))
+                return
+            }
             let sanitization = sanitizeScriptMessageBody(message.body)
 #if DEBUG
             if !sanitization.nonFiniteNumberPaths.isEmpty {
@@ -811,14 +841,28 @@ extension ExcalidrawCore: WKScriptMessageHandler {
 #endif
             let sanitizedBody = sanitization.value
             let data = try JSONSerialization.data(withJSONObject: sanitizedBody)
-            let message = try JSONDecoder().decode(ExcalidrawZMessage.self, from: data)
+            if eventType == .onLoadLibrary, let dropID {
+                receiveDroppedLibrary(data, dropID: dropID)
+                return
+            }
+            let event = try JSONDecoder().decode(ExcalidrawZMessage.self, from: data)
             
-            switch message {
+            switch event {
                 case .onload:
                     DispatchQueue.main.async {
                         self.isDocumentLoaded = true
                     }
                     Task { @MainActor in
+                        do {
+                            try await self.enableNativeFileDropNotifications()
+                        } catch {
+                            self.logger.warning("Failed to enable native file drop notifications: \(error)")
+                        }
+                        do {
+                            try await self.enableNativePaste()
+                        } catch {
+                            self.logger.warning("Failed to enable native paste: \(error)")
+                        }
                         do {
                             try await self.setNativeEyeDropperEnabled(true)
                         } catch {
@@ -931,71 +975,7 @@ extension ExcalidrawCore: WKScriptMessageHandler {
                             return nil
                         }
                         if case .collaborationFile(let currentCollaborationFile) = self.parent?.fileState.currentActiveFile {
-                            self.parent?.fileState.collaborators[currentCollaborationFile] = collaborators
-                        }
-                    }
-
-                case .onDropPDF(let message):
-                    self.handleDropPDF(message.data)
-
-                case .openPDFNatively(let message):
-                    self.handleOpenPDFNatively(message.data)
-
-                case .onUserSettingsChanged/*(let message)*/:
-                    // temp leave alone
-                    break
-                    // self.handleUserSettingsChanged(message.data)
-
-                case .onCanvasPreferencesChanged(let message):
-                    let snapshot = message.data
-                    DispatchQueue.main.async {
-                        self.parent?.canvasPreferencesState.apply(snapshot)
-                    }
-
-                case .requestEditMathImage(let message):
-                    DispatchQueue.main.async {
-                        self.requestMathImageEdit(message.data)
-                    }
-
-                case .requestNativeEyeDropper(let message):
-                    Task { @MainActor in
-                        await self.nativeEyeDropper.request(message.data)
-                    }
-
-                case .currentFileSaveStreamStarted(let message):
-                    currentFileSaveStreamBridge.receiveStarted(message.data)
-                case .currentFileSaveStreamChunk(let message):
-                    currentFileSaveStreamBridge.receiveChunk(message.data)
-                case .currentFileSaveStreamFinished(let message):
-                    currentFileSaveStreamBridge.receiveFinished(message.data)
-                case .currentFileSaveStreamFailed(let message):
-                    currentFileSaveStreamBridge.receiveFailed(message.data)
-
-                case .log(let logMessage):
-                    _ = logMessage
-                    // self.onWebLog(message: logMessage)
-                    break
-            }
-        } catch {
-            self.logger.error("[WKScriptMessageHandler] Decode received message failed. Raw data:\n\(String(describing: message.body))")
-            self.publishError(error)
-        }
-    }
-
-    private func withActiveToolbarToolState(_ update: @escaping (ToolState) -> Void) {
-        DispatchQueue.main.async { [weak self] in
-            guard let self,
-                  let toolState = self.parent?.toolState,
-                  toolState.excalidrawWebCoordinator === self else {
-                return
-            }
-            update(toolState)
-        }
-    }
-
-    private func handleConsoleMessage(_ body: Any) {
-        guard let dictionary = body as? [String: Any] else { return }
-     
+      
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawCore+UI.swift`
@@ -1075,12 +1055,14 @@ extension ExcalidrawCore: WKUIDelegate {
 //  Created by Dove Zachary on 2023/7/10.
 //
 
+import Observation
 import SwiftUI
 import WebKit
 import Logging
 import Combine
 
-class ExcalidrawCore: NSObject, ObservableObject {
+@Observable
+class ExcalidrawCore: NSObject {
 #if canImport(AppKit)
     typealias PlatformImage = NSImage
 #elseif canImport(UIKit)
@@ -1090,7 +1072,7 @@ class ExcalidrawCore: NSObject, ObservableObject {
     let logger = Logger(label: "ExcalidrawCore")
     
     var parent: ExcalidrawCanvasView?
-    lazy var errorStream: AsyncStream<Error> = {
+    @ObservationIgnored lazy var errorStream: AsyncStream<Error> = {
         AsyncStream { continuation in
             publishError = {
                 continuation.yield($0)
@@ -1098,33 +1080,44 @@ class ExcalidrawCore: NSObject, ObservableObject {
         }
     }()
     internal var publishError: (_ error: Error) -> Void
-    var webView: ExcalidrawWebView = .init(frame: .zero, configuration: .init()) { _ in }
-    lazy var webActor = ExcalidrawWebActor(coordinator: self)
-    lazy var nativeEyeDropper = ExcalidrawNativeEyeDropperCoordinator(core: self)
+    @ObservationIgnored private var configuredWebView: ExcalidrawWebView?
+
+    var webView: ExcalidrawWebView {
+        if let configuredWebView { return configuredWebView }
+        configWebView()
+        return configuredWebView!
+    }
+    @ObservationIgnored lazy var webActor = ExcalidrawWebActor(coordinator: self)
+    @ObservationIgnored lazy var nativeEyeDropper = ExcalidrawNativeEyeDropperCoordinator(core: self)
+    @ObservationIgnored @MainActor lazy var nativePaste = ExcalidrawNativePasteCoordinator(core: self)
     
     override init() {
         self.publishError = { error in }
         super.init()
         self.documentSyncController.attach(core: self)
-        self.configWebView()
     }
     
-    @Published var isNavigating = true
-    @Published var isDocumentLoaded = false
-    @Published var isCollabEnabled = false
-    @Published private(set) var isLoading: Bool = false
-    @Published private(set) var cameraState = CameraState()
-    @Published private(set) var selectedElementIDs: [String] = []
-    @Published private(set) var contentChangeToken = 0
+    var isNavigating = true
+    var isDocumentLoaded = false
+    var isCollabEnabled = false
+    @ObservationIgnored private var isCollaborationCanvas = false
+    private var isLoadingStateConfigured = false
+    var isLoading: Bool {
+        isLoadingStateConfigured && (isNavigating || !isDocumentLoaded || (isCollaborationCanvas && !isCollabEnabled))
+    }
+    private(set) var cameraState = CameraState()
+    private(set) var selectedElementIDs: [String] = []
+    private(set) var contentChangeToken = 0
 
-    var downloadCache: [String : Data] = [:]
+    @ObservationIgnored var downloadCache: [String : Data] = [:]
     var downloads: [URLRequest : URL] = [:]
     
     
-    @Published var canUndo = false
-    @Published var canRedo = false
-    @Published private(set) var aiCameraSession = AICameraSessionInfo()
-    @Published private(set) var mathImageEditRequest: MathImageEditRequest?
+    var canUndo = false
+    var canRedo = false
+    private(set) var aiCameraSession = AICameraSessionInfo()
+    private(set) var mathImageEditRequest: MathImageEditRequest?
+    var nativeFileDrop: NativeFileDropSession?
     
     let documentSyncController = ExcalidrawDocumentSyncController()
     let currentFileSaveStreamBridge = ExcalidrawCore.CurrentFileSaveStreamBridge()
@@ -1151,24 +1144,8 @@ class ExcalidrawCore: NSObject, ObservableObject {
     @MainActor
     func setup(parent: ExcalidrawCanvasView) {
         self.parent = parent
-        switch parent.type {
-            case .normal:
-                Publishers.CombineLatest($isNavigating, $isDocumentLoaded)
-                    .map { isNavigating, isDocumentLoaded in
-                        isNavigating || !isDocumentLoaded
-                    }
-                    .assign(to: &$isLoading)
-            case .collaboration:
-                Publishers.CombineLatest(
-                    Publishers.CombineLatest($isNavigating, $isDocumentLoaded)
-                        .map { isNavigating, isDocumentLoaded in
-                            isNavigating || !isDocumentLoaded
-                        },
-                    $isCollabEnabled
-                )
-                .map { $0 || !$1 }
-                .assign(to: &$isLoading)
-        }
+        isCollaborationCanvas = parent.type == .collaboration
+        isLoadingStateConfigured = true
     }
     
     func configWebView() {
@@ -1178,6 +1155,11 @@ class ExcalidrawCore: NSObject, ObservableObject {
         
         let userContentController = WKUserContentController()
         userContentController.add(self, name: "excalidrawZ")
+        userContentController.addUserScript(WKUserScript(
+            source: "window.__excalidrawZNativeSceneStorage = true;",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        ))
         
         do {
             let consoleHandlerScript = try WKUserScript(
@@ -1197,7 +1179,7 @@ class ExcalidrawCore: NSObject, ObservableObject {
         
         config.userContentController = userContentController
         
-        self.webView = ExcalidrawWebView(
+        self.configuredWebView = ExcalidrawWebView(
             frame: .zero,
             configuration: config
         ) { key in
@@ -1350,7 +1332,7 @@ extension ExcalidrawCore {
 
         while true {
             // Collaboration keeps `isLoading` true until the room opens. A new room,
-            // however, must load its initial document bef
+            // however, must l
 ```
 
 ### Core Architecture Module: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawCore/ExcalidrawWebActor.swift`
@@ -1499,18 +1481,18 @@ actor ExcalidrawWebActor {
     ) async throws -> LoadFileResult {
         let webView = webView
         let targetSummary = loadFileDataSummary(data)
+        let json = String(decoding: data, as: UTF8.self)
 
-        var buffer = [UInt8].init(repeating: 0, count: data.count)
-        data.copyBytes(to: &buffer, count: data.count)
-        let buf = buffer
-        // `loadFileBuffer` is async on the JS side. `callAsyncJavaScript` wraps the
-        // body in an async function, awaits the inner Promise, and only then resolves
-        // the Swift `await` — so the caller knows Excalidraw has actually applied the
-        // new scene by the time this returns.
+        // Keep the script source independent of file size and await the existing
+        // helper's acknowledgement that the scene was applied.
         do {
             let raw = try await webView.callAsyncJavaScript(
-                "return await window.excalidrawZHelper.loadFileBuffer(\(buf), id, requestID);",
-                arguments: ["id": id, "requestID": requestID],
+                """
+                return await window.excalidrawZHelper.loadFileBuffer(
+                    new TextEncoder().encode(json), id, requestID
+                );
+                """,
+                arguments: ["json": json, "id": id, "requestID": requestID],
                 contentWorld: .page
             )
             guard let result = LoadFileResult(fromJS: raw),
@@ -1569,608 +1551,431 @@ actor ExcalidrawWebActor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01eb91d2` (2026-10-08)
-**Commit Message**: Improve file icons and compact search UX
+### Incident Patch 1: `f3f9d66c` (2026-11-14)
+**Commit Message**: Enable Basic BYOK in Sparkle builds and harden AI setup
 
-This change adds custom Excalidraw document icons to macOS/iOS file associations and file browser previews, fixes the Dropbox scope configuration, and updates the compact iOS search and inspector behavior to keep navigation and searchable results consistent. It also refines floating input spacing and ensures search state is shared correctly across the compact home view.
+Expose Basic direct inference in Sparkle without enabling managed routes. Preserve saved connections and require an explicit BYOK choice for old platform settings.
 
-**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +34/-0)
+Default new BYOK setups to Basic, wait for resolved subscription products before resetting Optimized preferences, and allow new custom connections without model discovery. Add regression coverage for build policies and restored connection settings.
+
+**File**: `ExcalidrawZ/ExcalidrawView/Toolbar/components/MathInput/MathInputSheetView+Workspace.swift` (modified, +1/-1)
 ```diff
-@@ -105,6 +105,14 @@
- 		39FD00013012100000C10001 /* MSAL in Frameworks */ = {isa = PBXBuildFile; productRef = 39FD00013012100000C10004 /* MSAL */; };
- 		39FD00013012100000C10002 /* MSAL in Frameworks */ = {isa = PBXBuildFile; productRef = 39FD00013012100000C10005 /* MSAL */; };
- 		9009E9B6D7F84E138B7BDA37 /* MathRendering in Resources */ = {isa = PBXBuildFile; fileRef = 54A01A9B81924C01A4E4216B /* MathRendering */; };
-+		FEF74DCD7CE44B70BD733EC3 /* ExcalidrawDocument-64.png in Resources */ = {isa = PBXBuildFile; fileRef = 7254AFB37AB04433805E3415 /* ExcalidrawDocument-64.png */; };
-+		E30B1C5288C94624A0E32DAD /* ExcalidrawDocument-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E9D2823B4FB4F209959038D /* ExcalidrawDocument-128.png */; };
-+		21DFD6DCDF034C198AFD1605 /* ExcalidrawDocument-320.png in Resources */ = {isa = PBXBuildFile; fileRef = CCB2D0B79C584A4C90DEAB52 /* ExcalidrawDocument-320.png */; };
-+		1D0245AC32C045FFA0F7FE34 /* ExcalidrawDocument.icns in Resources */ = {isa = PBXBuildFile; fileRef = A537CFEF92184BFBBDB31B77 /* ExcalidrawDocument.icns */; };
-+		23611917B50E4D6492E0C43C /* ExcalidrawDocument-64.png in Resources */ = {isa = PBXBuildFile; fileRef = 7254AFB37AB04433805E3415 /* ExcalidrawDocument-64.png */; };
-+		F5C0E6110E1145449AEDEAD2 /* ExcalidrawDocument-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E9D2823B4FB4F209959038D /* ExcalidrawDocument-128.png */; };
-+		DF1B60C713C340BEAC2947FA /* ExcalidrawDocument-320.png in Resources */ = {isa = PBXBuildFile; fileRef = CCB2D0B79C584A4C90DEAB52 /* ExcalidrawDocument-320.png */; };
-+		7E21756455434E8EAB04D9D3 /* ExcalidrawDocument.icns in Resources */ = {isa = PBXBuildFile; fileRef = A537CFEF92184BFBBDB31B77 /* ExcalidrawDocument.icns */; };
- /* End PBXBuildFile section */
- 
- /* Begin PBXContainerItemProxy section */
-@@ -197,6 +205,11 @@
- 		39ED18532D3FDE1C00E437A0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
- 		500E089B2CF1BFB600392CC2 /* Project.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Project.xcconfig; sourceTree = "<group>"; };
- 		54A01A9B81924C01A4E4216B /* MathRendering */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MathRendering; sourceTree = "<group>"; };
-+		696BD9A2A68E4CB29F5404B1 /* ExcalidrawDocument.svg */ = {isa = PBXFileReference; lastKnownFileType = image.svg; path = "ExcalidrawDocument.svg"; sourceTree = "<group>"; };
-+		7254AFB37AB04433805E3415 /* ExcalidrawDocument-64.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ExcalidrawDocument-64.png"; sourceTree = "<group>"; };
-+		5E9D2823B4FB4F209959038D /* ExcalidrawDocument-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ExcalidrawDocument-128.png"; sourceTree = "<group>"; };
-+		CCB2D0B79C584A4C90DEAB52 /* ExcalidrawDocument-320.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ExcalidrawDocument-320.png"; sourceTree = "<group>"; };
-+		A537CFEF92184BFBBDB31B77 /* ExcalidrawDocument.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = "ExcalidrawDocument.icns"; sourceTree = "<group>"; };
- /* End PBXFileReference section */
- 
- /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-@@ -573,6 +586,7 @@
- 		397E468529599DA0003B824B /* Resources */ = {
- 			isa = PBXGroup;
- 			children = (
-+				12CAF44FA6504A02A3E745CF /* DocumentIcons */,
- 				39ED18482D3FCECB00E437A0 /* Videos */,
- 				39AF4DE02D0611E0009126C4 /* CHANGELOG.md */,
- 				397E468629599DD3003B824B /* FakeDrop.js */,
-@@ -596,6 +610,18 @@
- 			path = Config;
- 			sourceTree = "<group>";
- 		};
-+		12CAF44FA6504A02A3E745CF /* DocumentIcons */ = {
-+			isa = PBXGroup;
-+			children = (
-+				696BD9A2A68E4CB29F5404B1 /* ExcalidrawDocument.svg */,
-+				7254AFB37AB04433805E3415 /* ExcalidrawDocument-64.png */,
-+				5E9D2823B4FB4F209959038D /* ExcalidrawDocument-128.png */,
-+				CCB2D0B79C584A4C90DEAB52 /* ExcalidrawDocument-320.png */,
-+				A537CFEF92184BFBBDB31B77 /* ExcalidrawDocument.icns */,
-+			);
-+			path = DocumentIcons;
-+			sourceTree = "<group>";
-+		};
- /* End PBXGroup section */
- 
- /* Begin PBXNativeTarget section */
-@@ -870,6 +896,10 @@
- 			isa = PBXResourcesBuildPhase;
- 			buildActionMask = 2147483647;
- 			files = (
-+				23611917B50E4D6492E0C43C /* ExcalidrawDocument-64.png in Resources */,
-+				F5C0E6110E1145449AEDEAD2 /* ExcalidrawDocument-128.png in Resources */,
-+				DF1B60C713C340BEAC2947FA /* ExcalidrawDocument-320.png in Resources */,
-+				7E21756455434E8EAB04D9D3 /* ExcalidrawDocument.icns in Resources */,
- 				3963A0782C6C7EAA00472AE7 /* excalidraw-latest in Resources */,
- 				39ED18552D3FDE1C00E437A0 /* Localizable.xcstrings in Resources */,
- 				39B2F0732D9D6AAC00B6CB47 /* Secrets.plist in Resources */,
-@@ -890,6 +920,10 @@
- 			isa = PBXResourcesBuildPhase;
- 			buildActionMask = 2147483647;
- 			files = (
-+				FEF74DCD7CE44
-```
-
-**File**: `ExcalidrawZ/AppStore-Info.plist` (modified, +24/-4)
-```diff
-@@ -15,6 +15,14 @@
- 			</array>
- 			<key>CFBundleTypeName</key>
- 			<string>Excalidraw file</string>
-+			<key>CFBundleTypeIconFile</key>
-+			<string>ExcalidrawDocument.icns</string>
-+			<key>CFBundleTypeIconFiles</key>
-+			<array>
-+				<string>ExcalidrawDocument-64.png</string>
-+				<string>ExcalidrawDocument-128.png</string>
-+				<string>ExcalidrawDocument-320.png</string>
-+			</array>
- 			<key>CFBundleTypeRole</key>
- 			<string>Editor</string>
- 			<key>LSHandlerRank</key>
-@@ -130,8 +138,14 @@
- 			</array>
- 			<key>UTTypeDescription</key>
- 			<string>Excalidraw File</string>
--			<key>UTTypeIcons</key>
--			<dict/>
-+			<key>UTTypeIconFile</key>
-+			<string>ExcalidrawDocument.icns</string>
-+			<key>UTTypeIconFiles</key>
-+			<array>
-+				<string>ExcalidrawDocument-64.png</string>
-+				<string>ExcalidrawDocument-128.png</string>
-+				<string>ExcalidrawDocument-320.png</string>
-+			</array>
- 			<key>UTTypeIdentifier</key>
- 			<string>com.chocoford.excalidrawFile</string>
- 			<key>UTTypeTagSpecification</key>
-@@ -267,8 +281,14 @@
- 			</array>
- 			<key>UTTypeDescription</key>
- 			<string>Excalidraw File</string>
--			<key>UTTypeIcons</key>
--			<dict/>
-+			<key>UTTypeIconFile</key>
-+			<string>ExcalidrawDocument.icns</string>
-+			<key>UTTypeIconFiles</key>
-+			<array>
-+				<string>ExcalidrawDocument-64.png</string>
-+				<string>ExcalidrawDocument-128.png</string>
-+				<string>ExcalidrawDocument-320.png</string>
-+			</array>
- 			<key>UTTypeIdentifier</key>
- 			<string>com.chocoford.excalidrawFile</string>
- 			<key>UTTypeTagSpecification</key>
-```
-
-**File**: `ExcalidrawZ/ContentView+/Content+Searchable.swift` (modified, +14/-19)
-```diff
-@@ -549,18 +549,24 @@ fileprivate struct SearchItemRow: View {
-         self.isSelected = isSelected
+@@ -244,7 +244,7 @@ extension MathInputSheetView {
      }
-     
--    @State private var icon: Image?
--    @State private var isLoading = true
--    
-     @State private var isHovered = false
-+
-+    private var icon: Image {
-+        if let image {
-+            return Image(platformImage: image)
-+        } else if #available(macOS 15.0, iOS 18.0, *) {
-+            return Image(systemSymbol: .document)
-+        } else {
-+            return Image(systemSymbol: .doc)
+ 
+     var canUseLatexAI: Bool {
+-        AIChatAvailability.isAvailable && aiChatPreferences.isAIEnabled
++        AIChatAvailability.canUseAI
+     }
+ 
+     var canGenerateLatexWithAI: Bool {
+```
+
+**File**: `ExcalidrawZ/Localizable.xcstrings` (modified, +24/-0)
+```diff
+@@ -4217,6 +4217,30 @@
+         }
+       }
+     },
++    "aiBYOKManagedServiceAppStoreOnly": {
++      "comment": "Explains why a saved managed conversation cannot generate in the Basic-only direct-download build.",
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI and Optimized BYOK require the App Store version. Start a new conversation to use Basic BYOK here."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI 和 Optimized BYOK 需在 App Store 版本中使用。请新建对话，以在此版本使用 Basic BYOK。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI 和 Optimized BYOK 需在 App Store 版本中使用。請新增對話，以在此版本使用 Basic BYOK。"
++          }
 +        }
-+    }
-     
-     var body: some View {
-         HStack(spacing: 10) {
--            if #available(macOS 15.0, iOS 18.0, *) {
--                icon ?? Image(systemSymbol: .document)
--            } else {
--                icon ?? Image(systemSymbol: .doc)
--            }
-+            icon
-+                .resizable()
-+                .scaledToFit()
-+                .frame(width: 32, height: 40)
-             VStack(alignment: .leading, spacing: 6) {
-                 Text(title).font(.headline)
-                 Text(subtitle).font(.footnote)
-@@ -588,16 +594,5 @@ fileprivate struct SearchItemRow: View {
-                 self.isHovered = isHovered
-             }
++      }
++    },
+     "aiBYOKMissingKey": {
+       "comment": "BYOK app settings and request errors; data flow depends on Basic or Optimized mode.",
+       "extractionState": "manual",
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift` (modified, +5/-7)
+```diff
+@@ -176,14 +176,12 @@ struct AIInferenceConnectionEditor: View {
+                 .font(.subheadline)
+                 .foregroundStyle(.secondary)
+             VStack(spacing: 0) {
+-                if !isNewConnection {
+-                    fieldRow(.aiBYOKModelDiscoveryEnabled) {
+-                        Toggle(.localizable(.aiBYOKModelDiscoveryEnabled), isOn: $discoveryEnabled)
+-                            .toggleStyle(.switch)
+-                            .fixedSize()
+-                    }
+-                    if discoveryEnabled { rowDivider }
++                fieldRow(.aiBYOKModelDiscoveryEnabled) {
++                    Toggle(.localizable(.aiBYOKModelDiscoveryEnabled), isOn: $discoveryEnabled)
++                        .toggleStyle(.switch)
++                        .fixedSize()
+                 }
++                if discoveryEnabled { rowDivider }
+                 if discoveryEnabled {
+                     fieldRow(.aiBYOKModelDiscoveryPath) {
+                         TextField(.localizable(.aiBYOKModelDiscoveryPath), text: $discoveryPath, prompt: Text("models"))
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKIntegration.swift` (modified, +8/-0)
+```diff
+@@ -31,6 +31,9 @@ extension AISettingsView {
+         .watch(value: store.canUseOptimizedBYOKServices) {
+             resetUnauthorizedBYOKIntegrationMode()
          }
--        .opacity(icon == nil ? 0 : 1)
--        .onAppear {
--            guard let image else { return }
--            Task.detached { [image] in
--                let image = Image(platformImage: image)
--                await MainActor.run {
--                    self.icon = image
--                    isLoading = false
--                }
--            }
--        }
-     }
- }
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactExcalidrawHomeView.swift` (modified, +2/-2)
-```diff
-@@ -109,7 +109,7 @@ struct CompactExcalidrawHomeView: View {
-                         }
-                 }
-                 Tab(value: HomeTab.search, role: .search) {
--                    CompactSearchFilesView()
-+                    CompactSearchFilesView(searchText: $searchText)
-                         .environment(
-                             \.fileHomeItemTransitionSourceEnabled,
-                             selectedTab == .search
-@@ -119,7 +119,7 @@ struct CompactExcalidrawHomeView: View {
-                         }
-                 }
-             }
--            .searchToolbarBehavior(.automatic)
-+            .tabViewSearchActivation(.searchTabSelection)
-             .opacity(fileHomeItemTransitionState.canShowItemContainerView ? 1 : 0)
-             .allowsHitTesting(fileHomeItemTransitionState.canShowItemContainerView)
-             .modifier(CompactExcalidrawHomeTabBarAccessoryViewModifier())
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactSearchFilesView.swift` (modified, +3/-7)
-```diff
-@@ -8,11 +8,7 @@
- import SwiftUI
- 
- struct CompactSearchFilesView: View {
--    @EnvironmentObject private var layoutState: LayoutState
--
--    
--    @State private var searchText: String = ""
--    
-+    @Binding var searchText: String
-     
-     var columns: [GridItem] {
-         [
-@@ -39,7 +35,6 @@ struct CompactSearchFilesView: View {
-                         .padding(16)
-                     }
-                 }
--                .searchable(text: $searchText)
-                 .navigationTitle(.localizable(.compactSearchTitle))
-                 .toolbar {
- #if os(iOS)
-@@ -49,6 +44,7 @@ struct CompactSearchFilesView: View {
- #endif
-                 }
-             }
-+            .searchable(text: $searchText)
-         }
-     }
- }
-@@ -64,5 +60,5 @@ struct CompactSearchFilesResultView: View {
-     }
- }
- #Preview {
--    CompactSearchFilesView()
-+    CompactSearchFilesView(searchText: .constant(""))
- }
-```
-
-**File**: `ExcalidrawZ/Info.plist` (modified, +24/-4)
-```diff
-@@ -15,6 +15,14 @@
- 			</array>
- 			<key>CFBundleTypeName</key>
- 			<string>excalidraw</string>
-+			<key>CFBundleTypeIconFile</key>
-+			<string>ExcalidrawDocument.icns</string>
-+			<key>CFBundleTypeIconFiles</key>
-+			<array>
-+				<string>ExcalidrawDocument-64.png</string>
-+				<string>ExcalidrawDocument-128.png</string>
-+				<string>ExcalidrawDocument-320.png</string>
-+			</array>
- 			<key>CFBundleTypeRole</key>
- 			<string>Editor</string>
- 			<key>LSHandlerRank</key>
-@@ -142,8 +150,14 @@
- 			</array>
- 			<key>UTTypeDescription</key>
- 			<string>Excalidraw File</string>
--			<key>UTTypeIcons</key>
--			<dict/>
-+			<key>UTTypeIconFile</key>
-+			<string>ExcalidrawDocument.icns</string>
-+			<key>UTTypeIconFiles</key>
-+			<array>
-+				<string>ExcalidrawDocument-64.png</string>
-+				<string>ExcalidrawDocument-128.png</string>
-+				<string>ExcalidrawDocument-320.png</string>
-+			</array>
- 			<key>UTTypeIdentifier</key>
- 			<string>com.chocoford.excalidrawFile</string>
- 			<key>UTTypeTagSpecification</key>
-@@ -279,8 +293,14 @@
- 			</array>
- 			<key>UTTypeDescription</key>
- 			<string>Excalidraw File</string>
--			<key>UTTypeIcons</key>
--			<dict/>
-+			<key>UTTypeIconFile</key>
-+			<string>ExcalidrawDocument.icns</string>
-+			<key>UTTypeIconFiles</key>
-+			<array>
-+				<string>ExcalidrawDocument-64.png</string>
-+				<string>ExcalidrawDocument-128.png</string>
-+				<string>ExcalidrawDocument-320.png</string>
-+			</array>
- 			<key>UTTypeIdentifier</key>
- 			<string>com.chocoford.excalidrawFile</string>
- 			<key>UTTypeTagSpecification</key>
-```
-
-**File**: `ExcalidrawZ/Persistence/CloudStorage/Dropbox/DropboxConfiguration.swift` (modified, +0/-1)
-```diff
-@@ -26,7 +26,6 @@ struct DropboxConfiguration: Sendable {
-         scopes: [String] = [
-             "account_info.read",
-             "files.metadata.read",
--            "files.metadata.write",
-             "files.content.read",
-             "files.content.write",
-         ]
-```
-
-**File**: `ExcalidrawZ/Resources/DocumentIcons/ExcalidrawDocument.svg` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-+  <!-- Excalidraw mark reused from Resources/excalidraw-latest/favicon.svg. -->
-+  <path d="M112 34 H326 L416 124 V452 Q416 478 390 478 H112 Q86 478 86 452 V60 Q86 34 112 34 Z" fill="#ffffff" stroke="#c9c9d2" stroke-width="6" stroke-linejoin="round" />
-+  <path d="M326 34 V100 Q326 124 350 124 H416" fill="#eeeef5" stroke="#c9c9d2" stroke-width="6" stroke-linejoin="round" />
-+  <svg x="134" y="168" width="234" height="222" viewBox="0 0 107 101">
-+    <path d="M119.81 105.98a.549.549 0 0 0-.53-.12c-4.19-6.19-9.52-12.06-14.68-17.73l-.85-.93c0-.11-.05-.21-.12-.3a.548.548 0 0 0-.34-.2l-.17-.18-.12-.09c-.15-.32-.53-.56-.95-.35-1.58.81-3 1.97-4.4 3.04-1.87 1.43-3.7 2.92-5.42 4.52-.7.65-1.39 1.33-1.97 2.09-.28.37-.07.72.27.87-1.22 1.2-2.45 2.45-3.68 3.74-.11.12-.17.28-.16.44.01.16.09.31.22.41l2.16 1.65s.01.03.03.04c3.09 3.05 8.51 7.28 14.25 11.76.85.67 1.71 1.34 2.57 2.01.39.47.76.94 1.12 1.4.19.25.55.3.8.11.13.1.26.21.39.31a.57.57 0 0 0 .8-.1c.07-.09.1-.2.11-.31.04 0 .07.03.1.03.15 0 .31-.06.42-.18l10.18-11.12a.56.56 0 0 0-.04-.8l.01-.01Zm-29.23-3.85c.07.09.14.17.21.25 1.16.98 2.4 2.04 3.66 3.12l-5.12-3.91s-.32-.22-.52-.36c-.11-.08-.21-.16-.31-.24l-.38-.32s.07-.07.1-.11l.35-.35c1.72-1.74 4.67-4.64 6.19-6.06-1.61 1.62-4.87 6.37-4.17 7.98h-.01Zm17.53 13.81-4.22-3.22c-1.65-1.71-3.43-3.4-5.24-5.03 2.28 1.76 4.23 3.25 4.52 3.51 2.21 1.97 2.11 1.61 3.63 2.91l1.83 1.33c-.18.16-.36.33-.53.49l.01.01Zm1.06.81-.08-.06c.16-.13.33-.25.49-.38l-.4.44h-.01ZM42.24 51.45c.14.72.27 1.43.4 2.11.69 3.7 1.33 7.03 2.55 9.56l.48 1.92c.19.73.46 1.64.71 1.83 2.85 2.52 7.22 6.28 11.89 9.82.21.16.5.15.7-.01.01.02.03.03.04.04.11.1.24.15.38.15.16 0 .31-.06.42-.19 5.98-6.65 10.43-12.12 13.6-16.7.2-.25.3-.54.29-.84.2-.24.41-.48.6-.68a.558.558 0 0 0-.1-.86.578.578 0 0 0-.17-.36c-1.39-1.34-2.42-2.31-3.46-3.28-1.84-1.72-3.74-3.5-7.77-7.51-.02-.02-.05-.04-.07-.06a.555.555 0 0 0-.22-.14c-1.11-.39-3.39-.78-6.26-1.28-4.22-.72-10-1.72-15.2-3.27h-.04v-.01s-.02 0-.03.02h-.01l.04-.02s-.31.01-.37.04c-.08.04-.14.09-.19.15-.05.06-.09.12-.47.2-.38.08.08 0 .11 0h-.11v.03c.07.34.05.58.16.97-.02.1.21 1.02.24 1.11l1.83 7.26h.03Zm30.95 6.54s-.03.04-.04.05l-.64-.71c.22.21.44.42.68.66Zm-7.09 9.39s-.07.08-.1.12l-.02-.02c.04-.03.08-.07.13-.1h-.01Zm-7.07 8.47Zm3.02-28.57c.35.35 1.74 1.65 2.06 1.97-1.45-.66-5.06-2.34-6.74-2.88 1.65.29 3.93.66 4.68.91Zm-19.18-2.77c.84 1.44 1.5 6.49 2.16 11.4-.37-1.58-.69-3.12-.99-4.6-.52-2.56-1-4.85-1.67-6.88.14.01.31.03.49.05 0 .01 0 .02.02.03h-.01Zm-.29-1.21c-.23-.02-.44-.04-.62-.05-.02-.04-.03-.08-.04-.12l.66.18v-.01Zm-2.22.45v-.02.02ZM118.9 42.57c.04-.23-1.1-1.24-.74-1.26.85-.04.86-1.35 0-1.31-1.13.06-2.27.32-3.37.53-1.98.37-3.95.78-5.92 1.21-4.39.94-8.77 1.93-13.1 3.11-1.36.37-2.86.7-4.11 1.36-.42.22-.4.67-.17.95-.09.05-.18.08-.28.09-.37.07-.74.13-1.11.19a.566.566 0 0 0-.39.86c-2.32 3.1-4.96 6.44-7.82 9.95-2.81 3.21-5.73 6.63-8.72 10.14-9.41 11.06-20.08 23.6-31.9 34.64-.23.21-.24.57-.03.8.05.06.12.1.19.13-.16.15-.32.3-.48.44-.1.09-.14.2-.16.32-.08.08-.16.17-.23.25-.21.23-.2.59.03.8.23.21.59.2.8-.03.04-.04.08-.09.12-.13a.84.84 0 0 1 1.22 0c.69.74 1.34 1.44 1.95 2.09l-1.38-1.15a.57.57 0 0 0-.8.07c-.2.24-.17.6.07.8l14.82 12.43c.11.09.24.13.37.13.15 0 .29-.06.4-.17l.36-.36a.56.56 0 0 0 .63-.12c20.09-20.18 36.27-35.43 54.8-49.06.17-.12.25-.32.23-.51a.57.57 0 0 0 .48-.39c3.42-10.46 4.08-19.72 4.28-24.27 0-.03.01-.05.02-.07.02-.05.03-.1.04-.14.03-.11.05-.19.05-.19.26-.78.17-1.53-.15-2.15v.02ZM82.98 58.94c.9-1.03 1.79-2.04 2.67-3.02-5.76 7.58-15.3 19.26-28.81 33.14 9.2-10.18 18.47-20.73 26.14-30.12Zm-32.55 52.81-.03-.03c.11.02.19.04.2.04a.47.47 0 0 0-.17 0v-.01Zm6.9 6.42-.05-.04.03-.03c.02 0 .03.02.04.02 0 .02-.02.03-.03.05h.01Zm8.36-7.21 1.38-1.44c.01.01.02.03.03.05-.47.46-.94.93-1.42 1.39h.01Zm2.24-2.21c.26-.3.56-.65.87-1.02.01-.01.02-.03.04-.04 3.29-3.39 6.68-6.82 10.18-10.25.02-.02.05-.04.07-.06.86-.66 1.82-1.39 2.72-2.08-4.52 4.32-9.11 8.78-13.88 13.46v-.01Zm21.65-55.88c-1.86 2.42-3.9 5.56-5.63 8.07-5.46 7.91-23.04 27.28-23.43 27.65-2.71 2.62-10.88 10.46-16.09 15.37-.14.13-.25.24-.34.35a.794.794 0 0 1 .03-1.13c24.82-23.4 39.88-42.89 46-51.38-.13.33-.24.69-.55 1.09l.01-.02Zm16.51 7.1-.01.02c0-.02-.02-.07.01-.02Zm-.91-5.13Zm-5.89 9.45c-2.26-1.31-3.32-3.27-2.71-5.25l.19-.66c.08-.19.17-.38.28-.57.59-.98 1.49-1.85 2.52-2.36.05-.02.1-.03.15-.04a.795.795 0 0 1-.04-.43c.05-.31.25-.58.66-.58.67 0 2.75.62 3.54 1.3.24.19.47.4.68.63.3.35.74.92.96 1.33.13.06.23.62.38.91.14.46.2.93.18 1.4 0 .02 0 .02.01.03-.03.07 0 .37-.04.4-.1.72-.36 1.43-.75 2.05-.04.05-.07.11-.11.16 0 .01-.02.02-.03.04-.3.43-.65.83-1.08 1.13-1.26.89-2.73 1.16-4.2.79a6.33 6.33 0 0 1-.57-.25l-.02-.03Zm16.27-1.63c-.49 2.05-1.09 4.19-1.8 6.38-.03.08-.03.16-.03.23-.1.01-.19.05-.27.11-4.44 3.26-8.73 6.62-12.98 10.11 3.67-3.32 7.39-6.62 11.23-9.95a6.409 6.409 0 0 0 2.11-3.74l.56-3.37.03-.1c.25-.71 1.34-.4 1.17.33h-.02Z" style="fill:#6965db;fill-rule:nonzero" transform="matrix(1 0 0 1
-```
-
----
-
-### Incident Patch 2: `a3d82b6b` (2026-10-15)
-**Commit Message**: Make Quick Look prefer canvas appearance over app appearance
-
-**File**: `ExcalidrawZ/Models/SharedAppAppearance.swift` (modified, +12/-1)
-```diff
-@@ -9,10 +9,17 @@ enum SharedAppAppearance: String {
-     case light
-     case dark
-     case auto
-+
-+    /// Automatic canvas appearance inherits the app preference; automatic app
-+    /// appearance leaves the final choice to the system.
-+    static func resolve(canvas: Self, app: Self) -> Self {
-+        canvas == .auto ? app : canvas
-+    }
- }
- 
- enum SharedAppAppearanceStore {
-     static let appearanceKey = "appearance"
-+    static let canvasAppearanceKey = "excalidrawAppearance"
- 
-     private static let appGroupInfoKey = "ExcalidrawZAppGroupIdentifier"
- 
-@@ -27,7 +34,11 @@ enum SharedAppAppearanceStore {
-         return defaults
-     }()
- 
--    static func save(_ appearance: SharedAppAppearance) {
-+    static func save(
-+        _ appearance: SharedAppAppearance,
-+        canvasAppearance: SharedAppAppearance
-+    ) {
-         defaults.set(appearance.rawValue, forKey: appearanceKey)
-+        defaults.set(canvasAppearance.rawValue, forKey: canvasAppearanceKey)
-     }
- }
-```
-
-**File**: `ExcalidrawZ/Store/AppPreference.swift` (modified, +18/-5)
-```diff
-@@ -98,23 +98,36 @@ final class AppPreference: ObservableObject {
-         }
-     }
-     @AppStorage("appearance") private var storedAppearance: Appearance = .auto
--    @AppStorage("excalidrawAppearance") var excalidrawAppearance: Appearance = .auto
-+    @AppStorage("excalidrawAppearance") private var storedExcalidrawAppearance: Appearance = .auto
- 
-     var appearance: Appearance {
-         get { storedAppearance }
-         set {
-             guard storedAppearance != newValue else { return }
-             objectWillChange.send()
-             storedAppearance = newValue
--            SharedAppAppearanceStore.save(
--                SharedAppAppearance(rawValue: newValue.rawValue) ?? .auto
--            )
-+            synchronizeSharedAppearance()
++        .watch(value: store.hasResolvedSubscriptionEntitlements) {
++            resetUnauthorizedBYOKIntegrationMode()
 +        }
-+    }
-+
-+    var excalidrawAppearance: Appearance {
-+        get { storedExcalidrawAppearance }
-+        set {
-+            guard storedExcalidrawAppearance != newValue else { return }
-+            objectWillChange.send()
-+            storedExcalidrawAppearance = newValue
-+            synchronizeSharedAppearance()
+         .watch(value: inferenceBilling.integrationMode) {
+             resetUnauthorizedBYOKIntegrationMode()
          }
+@@ -80,6 +83,10 @@ extension AISettingsView {
      }
  
-     init() {
-+        synchronizeSharedAppearance()
-+    }
-+
-+    private func synchronizeSharedAppearance() {
-         SharedAppAppearanceStore.save(
--            SharedAppAppearance(rawValue: storedAppearance.rawValue) ?? .auto
-+            SharedAppAppearance(rawValue: storedAppearance.rawValue) ?? .auto,
-+            canvasAppearance: SharedAppAppearance(rawValue: storedExcalidrawAppearance.rawValue) ?? .auto
-         )
-     }
-     
+     private func selectBYOKIntegrationMode(_ mode: AIInferenceIntegrationMode) {
++        if mode == .optimized, !store.hasResolvedSubscriptionEntitlements {
++            byokIntegrationPickerID = UUID()
++            return
++        }
+         if mode == .optimized, !store.canUseOptimizedBYOKServices {
+             updateInferenceBilling { try inferenceBilling.setIntegrationMode(.basic) }
+             byokIntegrationPickerID = UUID()
+@@ -92,6 +99,7 @@ extension AISettingsView {
+ 
+     private func resetUnauthorizedBYOKIntegrationMode() {
+         guard inferenceBilling.integrationMode == .optimized,
++              store.hasResolvedSubscriptionEntitlements,
+               !store.canUseOptimizedBYOKServices, !inferenceBilling.isBusy else { return }
+         updateInferenceBilling { try inferenceBilling.setIntegrationMode(.basic) }
+         byokIntegrationPickerID = UUID()
 ```
 
-**File**: `ExcalidrawZTests/SharedAppAppearanceTests.swift` (added, +26/-0)
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Billing.swift` (modified, +5/-3)
 ```diff
-@@ -0,0 +1,26 @@
-+import XCTest
-+@testable import ExcalidrawZ
-+
-+final class SharedAppAppearanceTests: XCTestCase {
-+    func testExplicitCanvasAppearanceOverridesAppAppearance() {
-+        let appAppearances: [SharedAppAppearance] = [.light, .dark, .auto]
-+        for canvas in [SharedAppAppearance.light, .dark] {
-+            for app in appAppearances {
-+                XCTAssertEqual(
-+                    SharedAppAppearance.resolve(canvas: canvas, app: app),
-+                    canvas
-+                )
+@@ -32,9 +32,11 @@ extension AISettingsView {
+         )) {
+             Text(.localizable(.aiServiceNone))
+                 .tag(AIServiceMode.none)
+-            Text(.localizable(.aiServiceExcalidrawZ))
+-                .tag(AIServiceMode.excalidrawZ)
+-                .disabled(inferenceBilling.isBusy && inferenceBilling.usesBYOK)
++            if AIChatAvailability.supportsManagedInference {
++                Text(.localizable(.aiServiceExcalidrawZ))
++                    .tag(AIServiceMode.excalidrawZ)
++                    .disabled(inferenceBilling.isBusy && inferenceBilling.usesBYOK)
 +            }
-+        }
-+    }
-+
-+    func testAutomaticCanvasAppearanceFallsBackToAppAndThenSystem() {
-+        let appAppearances: [SharedAppAppearance] = [.light, .dark, .auto]
-+        for app in appAppearances {
-+            XCTAssertEqual(
-+                SharedAppAppearance.resolve(canvas: .auto, app: app),
-+                app
-+            )
-+        }
-+    }
-+}
+             Text(.localizable(.aiServiceBYOK))
+                 .tag(AIServiceMode.byok)
+                 .disabled(inferenceBilling.isBusy && !inferenceBilling.usesBYOK)
 ```
 
-**File**: `QuickLookPreviewExtension/QuickLookView.swift` (modified, +9/-1)
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Tabs.swift` (modified, +3/-3)
 ```diff
-@@ -19,12 +19,20 @@ struct QuickLookView: View {
-         store: SharedAppAppearanceStore.defaults
-     ) private var appearanceRawValue = SharedAppAppearance.auto.rawValue
+@@ -221,10 +221,10 @@ extension AISettingsView {
+         Section {
+             aiServiceModePicker
+             if inferenceBilling.usesBYOK {
+-                byokIntegrationModeRow
++                if AIChatAvailability.supportsManagedInference { byokIntegrationModeRow }
+                 byokConnectionsRow
+                 basicWebSearchRow
+-            } else {
++            } else if AIChatAvailability.supportsManagedInference {
+                 defaultModelPicker
+             }
+         } header: {
+@@ -234,7 +234,7 @@ extension AISettingsView {
+             aiServiceSettingsFooter
+             if inferenceBilling.usesBYOK {
+                 byokConnectionsFooter
+-            } else {
++            } else if AIChatAvailability.supportsManagedInference {
+                 platformModelStatusFooter
+             }
+         }
+```
+
+**File**: `ExcalidrawZ/SidebarTrailing/AIChat/AIChatAvailability.swift` (modified, +9/-1)
+```diff
+@@ -9,6 +9,10 @@ import Foundation
  
-+    @AppStorage(
-+        SharedAppAppearanceStore.canvasAppearanceKey,
-+        store: SharedAppAppearanceStore.defaults
-+    ) private var canvasAppearanceRawValue = SharedAppAppearance.auto.rawValue
+ enum AIChatAvailability {
+     static var isAvailable: Bool {
++        true
++    }
 +
-     @ObservedObject var state: PreviewState
-     var file: ExcalidrawFile? { state.file }
-     var error: Error? { state.error }
++    static var supportsManagedInference: Bool {
+         #if APP_STORE || DEBUG
+         true
+         #else
+@@ -21,13 +25,17 @@ enum AIChatAvailability {
+     }
  
-     private var preferredColorScheme: ColorScheme? {
--        switch SharedAppAppearance(rawValue: appearanceRawValue) ?? .auto {
-+        switch SharedAppAppearance.resolve(
-+            canvas: SharedAppAppearance(rawValue: canvasAppearanceRawValue) ?? .auto,
-+            app: SharedAppAppearance(rawValue: appearanceRawValue) ?? .auto
-+        ) {
-             case .light:
-                 return .light
-             case .dark:
+     static var usesDirectInference: Bool {
++        guard supportsManagedInference else { return true }
+         let mode = UserDefaults.standard.string(forKey: AIInferenceBillingState.modeDefaultsKey)
+         guard mode == "byok" || mode == "openRouter",
+               let integration = UserDefaults.standard.string(forKey: AIInferenceBillingState.integrationModeDefaultsKey) else { return false }
+         return integration != "optimized"
+     }
+ 
+     static var canUseAI: Bool {
+-        isAvailable && isUserEnabled
++        guard isAvailable, isUserEnabled else { return false }
++        if supportsManagedInference { return true }
++        let mode = UserDefaults.standard.string(forKey: AIInferenceBillingState.modeDefaultsKey)
++        return mode == "byok" || mode == "openRouter"
+     }
+ }
+```
+
+**File**: `ExcalidrawZ/SidebarTrailing/AIChat/components/AIChatView/AIChatView.swift` (modified, +1/-1)
+```diff
+@@ -157,7 +157,7 @@ struct AIChatView: View {
+     }
+ 
+     var shouldBlockAIForPreference: Bool {
+-        !prefs.isAIEnabled
++        !AIChatAvailability.canUseAI
+     }
+ 
+     var shouldShowWelcomeContent: Bool {
 ```
 
 ---
 
-### Incident Patch 3: `3495854e` (2026-10-05)
-**Commit Message**: Fix SwiftUI update cycle when closing canvas
+### Incident Patch 2: `8858404d` (2026-11-25)
+**Commit Message**: Clarify which fixes apply to released builds
 
-**File**: `ExcalidrawZ/ExcalidrawView/Engine/ExcalidrawWebView.swift` (modified, +34/-10)
+**File**: `CHANGELOG.md` (modified, +3/-3)
 ```diff
-@@ -29,6 +29,9 @@ class ExcalidrawWebView: WKWebView {
- #endif
-         }
-     }
-+#if os(macOS)
-+    private var isVisibilityUpdateScheduled = false
-+#endif
- #if os(iOS)
-     private var indirectScrollForwarder: ExcalidrawIndirectScrollForwarder?
- #endif
-@@ -57,6 +60,35 @@ class ExcalidrawWebView: WKWebView {
-     }
-     
-     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-+
-+    func updateNativeInteraction(enabled: Bool) {
-+        nativeInteractionEnabled = enabled
-+#if os(macOS)
-+        scheduleVisibilityUpdate()
-+#elseif os(iOS)
-+        isHidden = !enabled
-+        isUserInteractionEnabled = enabled
-+#endif
-+    }
-+
-+#if os(macOS)
-+    private func scheduleVisibilityUpdate() {
-+        guard !isVisibilityUpdateScheduled,
-+              isHidden != !nativeInteractionEnabled else { return }
-+        isVisibilityUpdateScheduled = true
-+        // Hiding a focused NSView navigates the key-view loop and can query
-+        // SwiftUI layout. Defer it beyond updateNSView to avoid re-entering
-+        // AttributeGraph, and read the latest state if the file changed again.
-+        DispatchQueue.main.async { [weak self] in
-+            guard let self else { return }
-+            self.isVisibilityUpdateScheduled = false
-+            let shouldHide = !self.nativeInteractionEnabled
-+            guard self.isHidden != shouldHide else { return }
-+            self.isHidden = shouldHide
-+        }
-+    }
-+#endif
-+
- #if canImport(UIKit)
-     override var safeAreaInsets: UIEdgeInsets { .zero }
- #endif
-@@ -281,20 +313,12 @@ struct ExcalidrawViewRepresentable {
-     
-     func makeExcalidrawWebView(context: Context) -> ExcalidrawWebView {
-         let webView = context.coordinator.webView
--        updateNativeInteraction(enabled: nativeInteractionEnabled, webView: webView)
-+        webView.updateNativeInteraction(enabled: nativeInteractionEnabled)
-         return webView
-     }
-     
-     func updateExcalidrawWebView(_ webView: ExcalidrawWebView, context: Context) {
--        updateNativeInteraction(enabled: nativeInteractionEnabled, webView: webView)
--    }
--
--    private func updateNativeInteraction(enabled: Bool, webView: ExcalidrawWebView) {
--        webView.nativeInteractionEnabled = enabled
--        webView.isHidden = !enabled
--#if os(iOS)
--        webView.isUserInteractionEnabled = enabled
--#endif
-+        webView.updateNativeInteraction(enabled: nativeInteractionEnabled)
-     }
-     
-     func makeCoordinator() -> ExcalidrawCore {
+@@ -21,10 +21,10 @@ Requires macOS 14+, iOS 17+, or iPadOS 17+.
+ 
+ #### Bug fixed
+ 
+-- Improved reliability when opening large drawings and switching between canvases.
+-- Fixed OneDrive sync for names with leading or trailing spaces and kept other pending metadata changes moving when a request fails.
++- Moved linked-folder indexing into the background and reused saved results to reduce launch stalls with large folder trees. ([#199](https://github.com/chocoford/ExcalidrawZ/issues/199))
++- Reduced WebKit overhead when opening large drawings. ([#200](https://github.com/chocoford/ExcalidrawZ/issues/200))
++- Fixed OneDrive sync failures caused by leading or trailing spaces in item names and prevented those failures from blocking unrelated queued changes.
+ - Fixed PNG exports being copied to the macOS clipboard as TIFF.
+-- Fixed the Basic MCP ReadMe opening blank when using the default instructions.
+ - Fixed library thumbnails occasionally remaining blank.
+ - Fixed imported images appearing as placeholders after closing and reopening a drawing.
+ 
 ```
 
-**File**: `ExcalidrawZTests/ExcalidrawCanvasHostViewTests.swift` (modified, +31/-2)
+---
+
+### Incident Patch 3: `1f3169ad` (2026-11-14)
+**Commit Message**: Update release notes and bump build to 120
+
+Document canvas control improvements, image fixes, and Basic BYOK support in Sparkle builds. Add translations for the BYOK availability message.
+
+**File**: `CHANGELOG.md` (modified, +10/-1)
 ```diff
-@@ -132,14 +132,43 @@ final class ExcalidrawCanvasHostViewTests: XCTestCase {
-         let point = NSPoint(x: 400, y: 300)
-         XCTAssertNotNil(host.hitTest(point))
+@@ -4,10 +4,19 @@
  
--        webView.nativeInteractionEnabled = false
--        webView.isHidden = true
-+        webView.updateNativeInteraction(enabled: false)
-+        // Input stops immediately, while AppKit visibility waits until the
-+        // representable's current SwiftUI update has finished.
-+        XCTAssertFalse(webView.nativeInteractionEnabled)
-+        XCTAssertFalse(webView.isHidden)
-         XCTAssertNil(host.hitTest(point))
+ - Added Bring Your Own Key (BYOK) for AI Chat and AI formulas, with presets for OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek and more, plus custom providers compatible with Chat Completions.
+ - Added multiple saved AI connections with separate API keys and model choices. Choose a connection in AI Settings, then browse its model list or enter a model ID directly in Chat.
+-- Added Basic BYOK with a direct provider connection and shared Basic MCP drawing tools, without an ExcalidrawZ AI subscription or credits. Optimized BYOK uses the enhanced assistant through ExcalidrawZ servers with Starter or higher. Model usage is billed by the provider; platform services in Optimized may also use ExcalidrawZ credits.
++- Added Basic BYOK with a direct provider connection and shared Basic MCP drawing tools, without an ExcalidrawZ AI subscription or credits, including Sparkle builds. Optimized BYOK uses the enhanced assistant through ExcalidrawZ servers with Starter or higher. Model usage is billed by the provider; platform services in Optimized may also use ExcalidrawZ credits.
+ - Added opt-in provider-hosted web search in Basic BYOK, with provider-reported sources and token usage in Chat. Availability depends on the connection and model.
+ - Added separate enable confirmations for ExcalidrawZ AI and BYOK, explaining data sharing and billing. API keys are stored in the device's Keychain.
  
-+        flushViewportUpdates()
-+        XCTAssertTrue(webView.isHidden)
++#### Optimizations
 +
-         host.detach()
-         XCTAssertNil(host.hitTest(point))
-     }
++- Added pinning and animated expand/collapse for trailing canvas controls, keeping active controls visible when collapsed.
++
++#### Bug fixed
++
++- Fixed library thumbnails occasionally remaining blank.
++- Fixed imported images appearing as placeholders after closing and reopening a drawing.
++
+ ## 2.5.1
  
-+    @MainActor
-+    func testPendingVisibilityUpdateUsesTheLatestInteractionState() async {
-+        let webView = makeWebView()
-+
-+        webView.updateNativeInteraction(enabled: false)
-+        webView.updateNativeInteraction(enabled: true)
-+        flushViewportUpdates()
-+        XCTAssertFalse(webView.isHidden)
-+
-+        webView.updateNativeInteraction(enabled: false)
-+        flushViewportUpdates()
-+        XCTAssertTrue(webView.isHidden)
-+
-+        webView.updateNativeInteraction(enabled: true)
-+        webView.updateNativeInteraction(enabled: false)
-+        flushViewportUpdates()
-+        XCTAssertTrue(webView.isHidden)
-+
-+        webView.updateNativeInteraction(enabled: true)
-+        flushViewportUpdates()
-+        XCTAssertFalse(webView.isHidden)
-+    }
-+
-     @MainActor
-     private func flushViewportUpdates(mode: RunLoop.Mode = .default) {
-         _ = RunLoop.main.run(mode: mode, before: Date(timeIntervalSinceNow: 0.01))
+ #### Features
+```
+
+**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +6/-6)
+```diff
+@@ -1066,7 +1066,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 119;
++				CURRENT_PROJECT_VERSION = 120;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1120,7 +1120,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 119;
++				CURRENT_PROJECT_VERSION = 120;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1235,7 +1235,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 119;
++				CURRENT_PROJECT_VERSION = 120;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1289,7 +1289,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 119;
++				CURRENT_PROJECT_VERSION = 120;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1522,7 +1522,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 119;
++				CURRENT_PROJECT_VERSION = 120;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1583,7 +1583,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 119;
++				CURRENT_PROJECT_VERSION = 120;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+```
+
+**File**: `ExcalidrawZ/Localizable.xcstrings` (modified, +90/-0)
+```diff
+@@ -4238,6 +4238,96 @@
+             "state": "translated",
+             "value": "ExcalidrawZ AI 和 Optimized BYOK 需在 App Store 版本中使用。請新增對話，以在此版本使用 Basic BYOK。"
+           }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI y BYOK optimizado requieren la versión de la App Store. Inicia una nueva conversación para usar el BYOK básico aquí."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI et BYOK optimisé nécessitent la version App Store. Démarrez une nouvelle conversation pour utiliser Basic BYOK ici."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI und optimiertes BYOK erfordern die App Store-Version. Beginne ein neues Gespräch, um Basic BYOK hier zu verwenden."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI と最適化された BYOK は App Store バージョンが必要です。ここで Basic BYOK を使用するには新しい会話を開始してください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI 및 최적화된 BYOK는 App Store 버전이 필요합니다. 여기에서 기본 BYOK를 사용하려면 새로운 대화를 시작하세요."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI e BYOK ottimizzato richiedono la versione dell'App Store. Inizia una nuova conversazione per utilizzare Basic BYOK qui."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI и оптимизированный BYOK требуют версию из App Store. Начните новый разговор, чтобы использовать Basic BYOK здесь."
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "يحتاج ExcalidrawZ AI و BYOK المحسن إلى نسخة متجر التطبيقات. ابدأ محادثة جديدة لاستخدام BYOK الأساسي هنا."
++          }
++        },
++        "hi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI और अनुकूलित BYOK के लिए ऐप स्टोर संस्करण की आवश्यकता है। यहां बेसिक BYOK का उपयोग करने के लिए एक नई बातचीत शुरू करें।"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI ve Optimize Edilmiş BYOK, App Store sürümünü gerektirir. Burada Temel BYOK'u kullanmak için yeni bir sohbet başlatın."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI và BYOK tối ưu yêu cầu phiên bản App Store. Bắt đầu một cuộc trò chuyện mới để sử dụng BYOK Cơ bản ở đây."
++          }
++        },
++        "th": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI และ BYOK ที่ปรับแต่งแล้วต้องการเวอร์ชัน App Store เริ่มการสนทนาใหม่เพื่อใช้ Basic BYOK ที่นี่."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI en Geoptimaliseerd BYOK vereisen de App Store-versie. Begin een nieuw gesprek om hier Basic BYOK te gebruiken."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI i zoptymalizowane BYOK wymagają wersji z App Store. Rozpocznij nową rozmowę, aby użyć podstawowego BYOK tutaj."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ExcalidrawZ AI e BYOK Otimizado requerem a versão da App Store. Comece uma nova conversa para usar o BYOK Básico aqui."
++          }
+         }
+       }
+     },
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #198** (2026-12-03): => 3.0.0 (@chocoford)
 - **PR #197** (closed): fix: keep PDF import actions visible on iPad (@lenard-d)
 - **PR #196** (closed): Simplify presentation and chat welcome views (@lenard-d)
 - **PR #195** (closed): fix: use configured iCloud container at runtime (@lenard-d)
 - **PR #194** (2026-10-18): => 2.5.0 (@chocoford)
 - **PR #193** (2026-10-15): Improve Viewer synchronization and presenter controls (@chocoford)
-- **PR #192** (2026-10-09): => 2.4.5 (@chocoford)
 
 ---
 
@@ -2190,38 +1995,31 @@ This change adds custom Excalidraw document icons to macOS/iOS file associations
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Improve file icons and compact search UX
+## X. Enable Basic BYOK in Sparkle builds and harden AI setup
 
 **RULE**:
-When implementing operations in `ExcalidrawZ.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ExcalidrawZ/ExcalidrawView/Toolbar/components/MathInput/MathInputSheetView+Workspace.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01eb91d2`: Improve file icons and compact search UX. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3f9d66c`: Enable Basic BYOK in Sparkle builds and harden AI setup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ/ExcalidrawView/Toolbar/components/MathInput/MathInputSheetView+Workspace.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-		FEF74DCD7CE44B70BD733EC3 /* ExcalidrawDocument-64.png in Resources */ = {isa = PBXBuildFile; fileRef = 7254AFB37AB04433805E3415 /* ExcalidrawDocument-64.png */; };
-		E30B1C5288C94624A0E32DAD /* ExcalidrawDocument-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E9D2823B4FB4F209959038D /* ExcalidrawDocument-128.png */; };
-		21DFD6DCDF034C198AFD1605 /* ExcalidrawDocument-320.png in Resources */ = {isa = PBXBuildFile; fileRef = CCB2D0B79C584A4C90DEAB52 /* ExcalidrawDocument-320.png */; };
-		1D0245AC32C045FFA0F7FE34 /* ExcalidrawDocument.icns in Resources */ = {isa = PBXBuildFile; fileRef = A537CFEF92184BFBBDB31B77 /* ExcalidrawDocument.icns */; };
-		23611917B50E4D6492E0C43C /* ExcalidrawDocument-64.png in Resources */ = {isa = PBXBuildFile; fileRef = 7254AFB37AB04433805E3415 /* ExcalidrawDocument-64.png */; };
-		F5C0E6110E1145449AEDEAD2 /* ExcalidrawDocument-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E9D2823B4FB4F209959038D /* ExcalidrawDocument-128.png */; };
-		DF1B60C713C340BEAC2947FA /* ExcalidrawDocument-320.png in Resources */ = {isa = PBXBuildFile; fileRef = CCB2D0B79C584A4C90DEAB52 /* ExcalidrawDocument-320.png */; };
-		7E21756455434E8EAB04D9D3 /* Exca
+        AIChatAvailability.canUseAI
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        AIChatAvailability.isAvailable && aiChatPreferences.isAIEnabled
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01eb91d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3f9d66c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

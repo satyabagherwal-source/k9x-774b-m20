@@ -15731,3 +15731,7 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `7aae6cba` | Multi-dimensional audit evidence | 2026-12-03T14:50:54.518Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `5d5d3fe5` | Multi-dimensional audit evidence | 2026-12-03T15:00:42.444Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `bf6a4f40` | Multi-dimensional audit evidence | 2026-12-03T15:00:48.803Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `128a7345` | Multi-dimensional audit evidence | 2026-12-03T15:10:44.620Z |
+| `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `1272eac2` | Multi-dimensional audit evidence | 2026-12-03T15:10:46.295Z |
+| `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `ccb0ee62` | Multi-dimensional audit evidence | 2026-12-03T15:10:49.466Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `02cfdef9` | Multi-dimensional audit evidence | 2026-12-03T15:10:52.548Z |

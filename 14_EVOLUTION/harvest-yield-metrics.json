@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T15:00:48.809Z",
-  "total_cycles_completed": 14878,
-  "total_learnings_persisted": 14878,
-  "total_rules_promoted": 13039,
+  "last_updated": "2026-12-03T15:10:52.554Z",
+  "total_cycles_completed": 14882,
+  "total_learnings_persisted": 14882,
+  "total_rules_promoted": 13043,
   "history": [
-    {
-      "timestamp": "2026-12-03T00:08:59.920Z",
-      "repository": "genkit-ai/genkit",
-      "learningId": "learn-github-genkit-ai-genkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T00:17:45.775Z",
-      "repository": "scrapy/scrapy",
-      "learningId": "learn-github-scrapy-scrapy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T00:17:56.436Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T00:30:15.351Z",
-      "repository": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
-      "learningId": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T00:30:31.459Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-03T15:00:48.809Z",
       "repository": "jithin-sabu/purge-app",
       "learningId": "learn-github-jithin-sabu-purge-app",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T15:10:44.626Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T15:10:46.301Z",
+      "repository": "meta/docusaurus",
+      "learningId": "learn-github-meta-docusaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T15:10:49.472Z",
+      "repository": "chocoford/ExcalidrawZ",
+      "learningId": "learn-github-chocoford-excalidrawz",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T15:10:52.554Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

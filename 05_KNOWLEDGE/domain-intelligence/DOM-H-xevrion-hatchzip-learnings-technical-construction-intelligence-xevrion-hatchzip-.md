@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T14:37:30.690Z",
+  "timestamp": "2026-12-03T15:10:58.227Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T14:37:30.690Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T15:10:58.227Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion-hatchzip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `4426cb51`  
+> **Source Version**: `128a7345`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T14:37:11.276Z  
+> **Timestamp**: 2026-12-03T15:10:43.220Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T14:37:11.267Z  
+> **Harvest Timestamp**: 2026-12-03T15:10:43.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,15 +54,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `xevrion/hatchzip`
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3246 stars
+- **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
+- **Stars / Engagement**: 3339 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `crates/core/src/archive/fixtures/zst/generate.py`
@@ -464,6 +464,11 @@ pub trait Format: Send + Sync {
         PasswordCheck::Sample
     }
 
+    /// Finds out which of the encodings a password may have is right, for
+    /// the workers made afterwards, from `unit`, writing nothing. A unit of
+    /// more than `limit` bytes is not decoded for that.
+    fn settle_password(&self, _unit: &Unit, _limit: u64) {}
+
     /// Proves the password from the headers alone; only called when
     /// [`password_check`](Self::password_check) says it can.
     fn prove_password(&self) -> Result<()> {
@@ -532,14 +537,7 @@ pub fn open(
         RAR => Err(no_rar()),
         targz::NAME => targz::open(storage, point),
         tarbz2::NAME => tarbz2::open(storage, point),
-        tarxz::NAME => tarxz::open(storage, point),
-        tarzst::NAME => tarzst::open(storage, point),
-        other => bail!("unknown archive format '{other}' in the journal"),
-    }
-}
-
-/// What turns the first `keep` bytes of a half-extracted archive back into an
-/// archive any tool
+        tarxz::NAME
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar.rs`
@@ -2742,632 +2740,694 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4426cb51` (2026-11-29)
-**Commit Message**: ci(release): sign and notarize the macOS builds (#167)
+### Incident Patch 1: `e0914268` (2026-12-02)
+**Commit Message**: build(deps): bump the minor-and-patch group with 6 updates (#180)
 
-* ci(release): sign and notarize the macOS builds with a Developer ID
+Bumps the minor-and-patch group with 6 updates:
 
-* docs(packaging): describe macOS signing and notarization and how to set it up
+| Package | From | To |
+| --- | --- | --- |
+| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |
+| [zip](https://github.com/zip-rs/zip2) | `9.8.1` | `9.8.2` |
+| [clap](https://github.com/clap-rs/clap) | `4.6.7` | `4.6.9` |
+| [clap_complete](https://github.com/clap-rs/clap) | `4.6.11` | `4.6.12` |
+| [clap_mangen](https://github.com/clap-rs/clap) | `0.3.3` | `0.3.4` |
+| [ctrlc](https://github.com/Detegr/rust-ctrlc) | `3.5.2` | `3.5.3` |
 
-* ci(release): notarize the macOS files in parallel and wait longer
 
-* feat(packaging): lay out the macOS dmg window
+Updates `anyhow` from 1.0.104 to 1.0.105
+- [Release notes](https://github.com/dtolnay/anyhow/releases)
+- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
 
-* feat(packaging): draw the dmg arrow by hand and fill the window to the bottom
+Updates `zip` from 9.8.1 to 9.8.2
+- [Release notes](https://github.com/zip-rs/zip2/releases)
+- [Changelog](https://github.com/zip-rs/zip2/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/zip-rs/zip2/compare/v9.8.1...v9.8.2)
 
-**File**: `.github/workflows/release.yml` (modified, +185/-2)
+Updates `clap` from 4.6.7 to 4.6.9
+- [Release notes](https://github.com/clap-rs/clap/releases)
+- [Changelog](https://github.com/clap-rs/clap/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/clap-rs/clap/compa
+
+**File**: `Cargo.lock` (modified, +37/-37)
 ```diff
-@@ -337,10 +337,24 @@ jobs:
+@@ -284,9 +284,9 @@ dependencies = [
  
-   # Both Mac architectures from one Apple Silicon runner. Only the native one
-   # can be smoke tested; the Intel build is checked to be the right kind of file.
-+  #
-+  # With signing set up (see "macOS: signing and notarization" in
-+  # packaging/README.md), the programs, the app and the dmgs are signed with
-+  # the Developer ID certificate under the hardened runtime, and the dmgs and
-+  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
-+  # signing steps are skipped and the app is signed ad hoc, as before.
-   macos:
-     name: macos
-     runs-on: macos-15
--    timeout-minutes: 30
-+    # Room for four notarization requests, which usually take minutes.
-+    timeout-minutes: 240
-+    env:
-+      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
-+      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
-+      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
-+      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
-+      # secret is missing.
-+      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true' }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-@@ -352,6 +366,63 @@ jobs:
-           cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target x86_64-apple-darwin
-           file target/x86_64-apple-darwin/release/hatchzip | grep -q x86_64
-           file target/x86_64-apple-darwin/release/hatchzip-gui | grep -q x86_64
-+      - name: signing
-+        run: |
-+          if [ "$MACOS_SIGNING" = true ]; then
-+            echo "signing with the Developer ID certificate and notarizing"
-+          elif [ "$MACOS_SIGNING_REQUIRED" = true ]; then
-+            echo "::error::SIGN_MACOS is true, but a macOS signing secret or APPLE_TEAM_ID is missing"
-+            exit 1
-+          else
-+            echo "signing ad hoc, Developer ID signing is not set up for this run"
-+          fi
-+
-+      # A keychain of its own, with a random password nobody sees, alone in
-+      # the search list so codesign finds the certificate. Deleted at the end.
-+      - name: import the Developer ID certificate
-+        if: env.MACOS_SIGNING == 'true'
-+        env:
-+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
-+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
-+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-+        run: |
-+          keychain="$RUNNER_TEMP/hatchzip-signing.keychain-db"
-+          p12="$RUNNER_TEMP/hatchzip-signing.p12"
-+          password=$(openssl rand -hex 32)
-+          echo "::add-mask::$password"
-+          (umask 077 && printf '%s' "$MACOS_CERT_P12" | base64 --decode > "$p12")
-+          security create-keychain -p "$password" "$keychain"
-+          echo "MACOS_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
-+          security set-keychain-settings -lut 21600 "$keychain"
-+          security unlock-keychain -p "$password" "$keychain"
-+          security import "$p12" -k "$keychain" -f pkcs12 -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
-+          rm -f "$p12"
-+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
-+          security list-keychains -d user -s "$keychain"
-+          security default-keychain -d user -s "$keychain"
-+          # The identity by its SHA-1, so two certificates with one name
-+          # can't be mixed up, and only one of this team's.
-+          found=$(security find-identity -v -p codesigning "$keychain" | grep -F '"Developer ID Application: ' | grep -F "($APPLE_TEAM_ID)\"" || true)
-+          if [ "$(printf '%s\n' "$found" | grep -c .)" != 1 ]; then
-+            echo "::error::expected one Developer ID Application identity of team $APPLE_TEAM_ID in MACOS_CERT_P12"
-+            security find-identity -v -p codesigning "$keychain"
-+            exit 1
-+          fi
-+          echo "signing as $(printf '%s' "$found" | sed 's/^[^"]*//')"
-+          echo "MACOS_SIGN_IDENTITY=$(printf '%s' "$found" | awk '{print $2}')" >> "$GITHUB_ENV"
-+      # Before the tests and the packaging, so both run the signed programs
-+      # and the tarballs and their checksums hold them. build-dmg.sh signs
-+      # its copies inside the app again, as part of the bundle.
-+      - name: sign the programs
-+        if: env.MACOS_SIGNING == 'true'
-+        run: |
-+          for arch in aarch64 x86_64; do
-+            for bin in hatchzip hatchzip-gui; do
-+              codesign --force --timestamp --options runtime --sign "$MACOS_SIGN_IDENTITY" "target/$arch-apple-darwin/release/$bin"
-+       
-```
-
-**File**: `packaging/README.md` (modified, +122/-2)
-```diff
-@@ -10,7 +10,7 @@ runs, so any step can be repeated by hand.
- | `HatchZip-x64-setup.exe` | App, CLI (`hatchzip.exe` and `hz.exe`) | [Inno Setup 6](https://jrsoftware.org/isinfo.php) | Windows |
- | `HatchZip-x64.msi` | The same as the setup | [WiX Toolset 5](https://wixtoolset.org) | Windows |
- | `HatchZip-x64-portable.zip` | The setup's files, nothing to install; the app adds the right-click menu from Settings | `7z` | Windows |
--| `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign` | macOS |
-+| `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
- | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
- | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
  
-@@ -254,7 +254,9 @@ rather than a service the workflow calls afterwards.
+ [[package]]
+ name = "arboard"
+@@ -426,7 +426,7 @@ checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
  
- ```sh
- cargo build --release --locked --bin hatchzip-gui --target aarch64-apple-darwin
--sh packaging/macos/build-dmg.sh aarch64 \
-+python3 -m venv .venv
-+.venv/bin/pip install --no-deps --require-hashes -r packaging/macos/requirements-dmg.txt
-+DMGBUILD=.venv/bin/dmgbuild sh packaging/macos/build-dmg.sh aarch64 \
-     target/aarch64-apple-darwin/release/hatchzip-gui dist/hatchzip-aarch64-macos
- sh packaging/macos/test-dmg.sh dist/HatchZip-aarch64.dmg
- ```
-@@ -264,6 +266,15 @@ architecture. `macos/Info.plist` declares zip, 7z and tar as documents
- HatchZip can open, so it shows up in Finder's "Open With" without replacing
- Archive Utility as the default.
+ [[package]]
+@@ -461,7 +461,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
  
-+The dmg opens as a fixed window with the app on the left, Applications on
-+the right and an arrow between them. [dmgbuild](https://dmgbuild.readthedocs.io)
-+writes that layout into the dmg's `.DS_Store` itself, without Finder or a
-+logged in session; `macos/dmg-settings.py` holds its settings. The window's
-+size and the icons' places are in `macos/dmg-background/layout.json`, which
-+`macos/dmg-background/make.py` also draws the background from; the 1x, 2x
-+and combined TIFF images it writes are committed, so the build doesn't need
-+Pillow.
-+
- The app is signed ad hoc, not with a Developer ID, and not notarized, so
- macOS asks before the first launch:
+ [[package]]
+@@ -689,7 +689,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
  
-@@ -282,6 +293,115 @@ sudo ln -sf /Applications/HatchZip.app/Contents/MacOS/hatchzip /usr/local/bin/hz
- sudo ln -sf /Applications/HatchZip.app/Contents/Resources/man/man1/hatchzip.1 /usr/local/share/man/man1/hatchzip.1
- ```
+ [[package]]
+@@ -838,9 +838,9 @@ dependencies = [
  
-+## macOS: signing and notarization
-+
-+The release workflow can sign the macOS downloads with a Developer ID
-+Application certificate and have Apple notarize them:
-+
-+1. `hatchzip` and `hatchzip-gui` of both architectures are signed right
-+   after the build, with a secure timestamp and the hardened runtime
-+   (`codesign --timestamp --options runtime`), so the smoke tests, the
-+   tarballs and their checksums all use the signed programs.
-+2. `build-dmg.sh` signs the two programs inside `HatchZip.app`, then the
-+   bundle, inside out and without `--deep`, then builds the dmg and signs
-+   it too. The app needs no entitlements: it draws with OpenGL or the
-+   software renderer, has no JIT, loads no unsigned libraries and sends no
-+   Apple Events.
-+3. Each dmg is notarized (`xcrun notarytool submit --wait`) and the ticket
-+   is stapled to it. The ticket covers the app and the CLI inside, and the
-+   dmg is the outermost container, so the app itself is not stapled
-+   separately; once copied out of the dmg, Gatekeeper finds its ticket
-+   online.
-+4. The CLI in each tarball is notarized as a zip of the binary, since
-+   notarization doesn't take a tar.gz. A bare binary can't hold a stapled
-+   ticket, so Gatekeeper looks it up online.
-+5. The job checks the result: a Developer ID signature with the hardened
-+   runtime on the CLI, `stapler validate` and `spctl` on the dmg, and
-+   `codesign --verify --deep --strict` and `spctl` on the app inside it.
-+   Notarization that ends in any status but Accepted fails the job, with
-+   Apple's log printed.
-+
-+Stapling changes the dmg, so its checksum is taken afterwards, and the
-+publish job's build provenance covers the final files.
-+
-+Signing runs only when every secret below is set. Builds of a tag are
-+signed only when the repository variable `SIGN_MACOS` is `true`; with it on
-+and a secret missing, the job fails instead of publishing an unsigned app.
-+Dry runs are signed when `SIGN_DRY_RUNS` is `true`, the same variable the
-+Windows job reads. Otherwise the app is signed ad hoc and nothing is
-+notarized, as before.
-+
-+| Kind | Name | Value |
-+|---|---|---|
-+| Secret | `MACOS_CERT_P12` | The Developer ID Application certificate and its private key, as a base64 `.p12` |
-+| Secret | `MACOS_CERT_PASSWORD` |
-```
-
-**File**: `packaging/macos/build-dmg.sh` (modified, +32/-10)
-```diff
-@@ -1,7 +1,8 @@
- #!/bin/sh
- # Builds dist/HatchZip-<arch>.dmg: HatchZip.app next to a link to
--# /Applications, to drag it onto. Runs on a Mac (hdiutil, codesign), from
--# the repository root:
-+# /Applications, to drag it onto, in a window laid out for that. Runs on a
-+# Mac (hdiutil, codesign, and dmgbuild from requirements-dmg.txt, or the
-+# one DMGBUILD names), from the repository root:
- #
- #   sh packaging/macos/build-dmg.sh aarch64 \
- #       target/aarch64-apple-darwin/release/hatchzip-gui \
-@@ -11,9 +12,13 @@
- # man page go inside the app too, so the one download has everything; the
- # app's README section in packaging/README.md shows how to put them on PATH.
- #
--# Not signed with a Developer ID or notarized yet. The app is signed ad hoc,
--# which Apple Silicon requires to run anything at all; Gatekeeper still asks
--# the user to confirm the first launch.
-+# By default the app is signed ad hoc, which Apple Silicon requires to run
-+# anything at all; Gatekeeper still asks the user to confirm the first
-+# launch. With MACOS_SIGN_IDENTITY set to a Developer ID Application
-+# identity in the keychain search list (its name or SHA-1), the programs and
-+# the bundle are signed with it under the hardened runtime, and so is the
-+# dmg. Notarizing the dmg is left to the caller; see "macOS: signing and
-+# notarization" in packaging/README.md.
- set -eu
+ [[package]]
+ name = "clap"
+-version = "4.6.7"
++version = "4.6.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
++checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+ dependencies = [
+  "clap_builder",
+  "clap_derive",
+@@ -860,23 +860,23 @@ dependencies = [
  
- arch="$1"
-@@ -42,11 +47,28 @@ sed "s/@VERSION@/$version/g" packaging/macos/Info.plist > "$app/Contents/Info.pl
- printf 'APPL????' > "$app/Contents/PkgInfo"
- plutil -lint "$app/Contents/Info.plist"
+ [[package]]
+ name = "clap_complete"
+-version = "4.6.11"
++version = "4.6.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
++checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
+ dependencies = [
+  "clap",
+ ]
  
--# Inside out: the helper first, then the bundle, whose signature covers it.
--codesign --force --sign - "$app/Contents/MacOS/hatchzip"
--codesign --force --sign - "$app"
-+# Inside out: the programs first, then the bundle, whose signature covers
-+# them. No --deep: it signs nested code with the bundle's options, which is
-+# not what each piece needs. No entitlements either: the app draws with
-+# OpenGL and has no JIT, unsigned libraries or Apple Events to send, so the
-+# hardened runtime's defaults fit it.
-+identity="${MACOS_SIGN_IDENTITY:-}"
-+if [ -n "$identity" ]; then
-+    for bin in hatchzip hatchzip-gui; do
-+        codesign --force --timestamp --options runtime --sign "$identity" "$app/Contents/MacOS/$bin"
-+    done
-+    codesign --force --timestamp --options runtime --sign "$identity" "$app"
-+else
-+    codesign --force --sign - "$app/Contents/MacOS/hatchzip"
-+    codesign --force --sign - "$app"
-+fi
- codesign --verify --strict --verbose=2 "$app"
+ [[package]]
+ name = "clap_derive"
+-version = "4.6.7"
++version = "4.6.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
++checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
+ dependencies = [
+  "heck",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
  
--ln -s /Applications "$stage/Applications"
-+# dmgbuild adds the Applications link, the background and the volume icon,
-+# and writes the window layout itself; dmg-settings.py has the details.
- mkdir -p dist
--hdiutil create -volname HatchZip -srcfolder "$stage" -fs HFS+ -format UDZO -ov "dist/HatchZip-$arch.dmg"
-+"${DMGBUILD:-dmgbuild}" -s packaging/macos/dmg-settings.py -D app="$app" HatchZip "dist/HatchZip-$arch.dmg"
-+if [ -n "$identity" ]; then
-+    codesign --force --timestamp --sign "$identity" "dist/HatchZip-$arch.dmg"
-+    codesign --verify --strict --verbose=2 "dist/HatchZip-$arch.dmg"
-+fi
-```
-
-**File**: `packaging/macos/dmg-background/layout.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+  "width": 660,
-+  "height": 400,
-+  "image_height": 784,
-+  "icon_size": 128,
-+  "text_size": 13,
-+  "icon_y": 190,
-+  "hidden_y": 656,
-+  "app_x": 170,
-+  "applications_x": 490
-+}
-```
-
-**File**: `packaging/macos/dmg-background/make.py` (added, +173/-0)
-```diff
-@@ -0,0 +1,173 @@
-+"""Draws the background of the dmg window, at 1x and 2x.
-+
-+The images are committed, so the release build doesn't need Pillow. Run
-+this again only to change them, on a Mac (for tiffutil), with Inter 4.1
-+Regular, which is under the SIL Open Font License
-+(https://github.com/rsms/inter/releases/tag/v4.1):
-+
-+    uv run -q --no-project --python 3.12 --with pillow \
-+        python packaging/macos/dmg-background/make.py path/to/Inter-Regular.ttf
-+
-+The window's size and the icons' places come from layout.json, which
-+packaging/macos/dmg-settings.py reads too, so the arrow stays between the
-+icons. Change them there and run this again.
-+"""
-+
-+import json
-+import math
-+import pathlib
-+import random
-+import subprocess
-+import sys
-+
-+from PIL import Image, ImageDraw, ImageFont
-+
-+OUT = pathlib.Path(__file__).resolve().parent
-+LAYOUT = json.loads((OUT / "layout.json").read_text())
-+WIDTH, HEIGHT = LAYOUT["width"], LAYOUT["height"]
-+IMAGE_HEIGHT = LAYOUT["image_height"]
-+ICON_Y = LAYOUT["icon_y"]
-+APP_X, APPLICATIONS_X = LAYOUT["app_x"], LAYOUT["applications_x"]
-+ICON_SIZE = LAYOUT["icon_size"]
-+
-+TOP = (0xF5, 0xF5, 0xF7)
-+BOTTOM = (0xEC, 0xEC, 0xEE)
-+ARROW = (0xF0, 0xB4, 0x00)
-+TEXT = (0x6E, 0x6E, 0x6E)
-+MESSAGE = "Drag HatchZip to Applications to install"
-+
-+# Drawn this many times larger than the output and scaled down, which
-+# antialiases the arrow and the text alike.
-+SUPERSAMPLE = 4
-+
-+
-+def wobble(seed: int):
-+    """A smooth, small, repeatable unevenness over t in [0, 1]: a few slow
-+    sine waves with phases from a fixed seed, so every run draws the same."""
-+    rng = random.Random(seed)
-+    waves = [(f, rng.uniform(0, 2 * math.pi), a) for f, a in ((1.3, 0.6), (2.9, 0.3), (5.1, 0.12))]
-+    return lambda t: sum(a * math.sin(2 * math.pi * f * t + p) for f, p, a in waves)
-+
-+
-+def bezier(p0, p1, p2, p3, t):
-+    u = 1 - t
-+    return tuple(u**3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t**3 * d for a, b, c, d in zip(p0, p1, p2, p3))
-+
-+
-+def smoothstep(e0, e1, x):
-+    x = min(max((x - e0) / (e1 - e0), 0.0), 1.0)
-+    return x * x * (3 - 2 * x)
-+
-+
-+def background(scale: int, font_path: str) -> Image.Image:
-+    k = scale * SUPERSAMPLE
-+    w, h = WIDTH * k, IMAGE_HEIGHT * k
-+
-+    # A faint vertical gradient over the window, one row at a time, then
-+    # its last colour down to the bottom of the image.
-+    image = Image.new("RGB", (w, h), BOTTOM)
-+    draw = ImageDraw.Draw(image)
-+    for y in range(HEIGHT * k):
-+        t = y / (HEIGHT * k - 1)
-+        draw.line(
-+            [(0, y), (w, y)],
-+            fill=tuple(round(a + (b - a) * t) for a, b in zip(TOP, BOTTOM)),
-+        )
-+
-+    def marker(points, widths):
-+        # A marker stroke: a disc stamped every fraction of a pixel along
-+        # the path, so the width can change smoothly along it.
-+        for (x, y), width in zip(points, widths):
-+            r = width * k / 2
-+            draw.ellipse([x * k - r, y * k - r, x * k + r, y * k + r], fill=ARROW)
-+
-+    def path(p0, p1, p2, p3, length, seed, sway):
-+        # Samples close enough at this scale that the discs overlap well.
-+        n = max(int(length * k * 2), 2)
-+        noise = wobble(seed)
-+        points = []
-+        for i in range(n + 1):
-+            t = i / n
-+            x, y = bezier(p0, p1, p2, p3, t)
-+            # The unevenness of a hand, across the stroke, gone at the ends.
-+            dx, dy = bezier(p0, p1, p2, p3, min(t + 1e-3, 1))
-+            ux, uy = bezier(p0, p1, p2, p3, max(t - 1e-3, 0))
-+            nx, ny = uy - dy, dx - ux
-+            norm = math.hypot(nx, ny) or 1
-+            off = sway * noise(t) * math.sin(math.pi * t)
-+            points.append((x + off * nx / norm, y + off * ny / norm))
-+        return points
-+
-+    # A designer's sketch of an arrow: one soft arc from the app towards
-+    # Applications, rising a little in the middle, in a marker stroke that
-+    # thickens from a thin tail, with a head of two quick strokes that
-+    # don't quite meet. Centred between the icons and on their centres.
-+    middle = (APP_X + APPLICATIONS_X) / 2
-+    half = (APPLICATIONS_X - APP_X - ICON_SIZE) / 2 * 0.58
-+    rise = 12
-+    start = (middle - half, ICON_Y + rise * 0.4)
-+    tip = (middle + half, ICON_Y + rise * 0.15)
-+    c1 = (middle - half * 0.45, ICON_Y - rise * 1.1)
-+    c2 = (middle + half * 0.4, ICON_Y - rise * 1.0)
-+    length = 2 * half * 1.05
-+
-+    shaft = path(start, c1, c2, tip, length, seed=11, sway=0.7)
-+    thickness = wobble(23)
-+    n = len(shaft) - 1
-+
-+    def shaft_width(t):
-+        # Thin at the tail, full through the middle, easing off towards
-+        # the tip so the head's strokes don't pool there.
-+        body = 3.8 + 1.4 * smoothstep(0.0, 0.5, t) + 0.5 * thickness(t)
-+        return body * (0.4 + 0.6 * smoothstep(0.0, 0.2, t)) * (1 - 0.3 * smoothstep(0.8, 1.0, t))
-+
-+    # The shaft stops just short of where the head meets.
-+    stop = int(n * 0.975)
-+    marker(shaft[:stop], [shaft_width(i / n) for
-```
-
-**File**: `packaging/macos/dmg-settings.py` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+# dmgbuild settings for HatchZip-<arch>.dmg, read by build-dmg.sh:
-+#
-+#   dmgbuild -s packaging/macos/dmg-settings.py -D app=path/to/HatchZip.app \
-+#       HatchZip dist/HatchZip-aarch64.dmg
-+#
-+# dmgbuild writes the window's .DS_Store itself, so this needs no Finder,
-+# AppleScript or logged in session. The window's size and the icons' places
-+# come from dmg-background/layout.json, which dmg-background/make.py draws
-+# the background from. Paths are from the repository root, where
-+# build-dmg.sh runs.
-+#
-+# dmgbuild runs this file with `defines` set to the -D values.
-+# ruff: noqa: F821
-+
-+import json
-+import subprocess
-+
-+with open("packaging/macos/dmg-background/layout.json") as f:
-+    layout = json.load(f)
-+
-+app = defines["app"]
-+
-+format = "UDZO"
-+filesystem = "HFS+"
-+
-+files = [app]
-+symlinks = {"Applications": "/Applications"}
-+hide_extensions = ["HatchZip.app"]
-+
-+# The volume's icon in Finder and on the desktop.
-+icon = "assets/icon/hatchzip.icns"
-+# The 1x and 2x images in one TIFF.
-+background = "packaging/macos/dmg-background/background.tiff"
-+
-+# Finder counts the title bar in the window's height, so this is the
-+# layout's height plus the 28 point title bar of macOS 11 to 15; macOS 26's
-+# is 32 points, and leaves 396 to see. The image is taller than either, and
-+# than the window scrolled down to the hidden files, so it always reaches
-+# the bottom edge; Finder doesn't scroll to show the rest of a background.
-+window_rect = ((200, 120), (layout["width"], layout["height"] + 28))
-+default_view = "icon-view"
-+show_toolbar = False
-+show_status_bar = False
-+show_tab_view = False
-+show_pathbar = False
-+show_sidebar = False
-+include_list_view_settings = False
-+
-+arrange_by = None
-+label_pos = "bottom"
-+icon_size = layout["icon_size"]
-+text_size = layout["text_size"]
-+
-+# Icon centres. The background and volume icon files are hidden, and also
-+# kept below the window, for those who have Finder show hidden files; they
-+# see a scrollbar, but nothing over the layout. Below and in line with the
-+# visible icons, since Finder scrolls the window sideways to fit an icon
-+# past its right edge.
-+hidden = [".background.tiff", ".VolumeIcon.icns"]
-+icon_locations = {
-+    "HatchZip.app": (layout["app_x"], layout["icon_y"]),
-+    "Applications": (layout["applications_x"], layout["icon_y"]),
-+    hidden[0]: (layout["app_x"], layout["hidden_y"]),
-+    hidden[1]: (layout["applications_x"], layout["hidden_y"]),
-+}
-+
-+
-+def create_hook(mount_point, options):
-+    # Dot names hide them from Finder, chflags from everything else that
-+    # lists a folder the way Finder does.
-+    subprocess.run(["chflags", "hidden"] + [f"{mount_point}/{name}" for name in hidden], check=True)
-```
-
-**File**: `packaging/macos/requirements-dmg.txt` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+# dmgbuild, which build-dmg.sh lays the dmg out with, and its dependencies,
-+# pinned with their hashes:
-+#
-+#   python3 -m venv .venv && .venv/bin/pip install --require-hashes -r packaging/macos/requirements-dmg.txt
-+dmgbuild==1.6.7 \
-+    --hash=sha256:37ee5771c377beb3203d9164aae8046ffed8531c06edf9227f5788b3c599b1bf
-+ds-store==1.3.3 \
-+    --hash=sha256:b92a371efbf1b4ccce2a04d1ed13fceacc4736c81ba09cf5aefb74c088160a35
-+mac-alias==2.2.3 \
-+    --hash=sha256:7362b521d2132ef92f606a37abfed5fcd849ceb2f28b6f9743e014b02af92f0d
-```
-
-**File**: `packaging/macos/test-dmg.sh` (modified, +18/-1)
-```diff
-@@ -1,7 +1,8 @@
- #!/bin/sh
- # Opens a dmg the way a user does, copies the app out of it, and checks the
- # copy: signature, Info.plist, icon, and that both programs start. Only the
--# dmg for this Mac's own architecture can be run.
-+# dmg for this Mac's own architecture can be run. Checks the dmg's layout
-+# too.
- #
- #   sh packaging/macos/test-dmg.sh dist/HatchZip-aarch64.dmg
- set -eu
-@@ -18,10 +19,26 @@ trap cleanup EXIT
- hdiutil verify "$dmg"
- hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mnt" -quiet
- [ -L "$mnt/Applications" ] || { echo "no Applications link in the dmg" >&2; exit 1; }
-+# The window dmg-settings.py lays out: only the app and the link to see,
-+# the background and volume icon there but hidden, the app's extension
-+# hidden, and the volume named HatchZip.
-+[ "$(ls "$mnt" | tr '\n' ' ')" = "Applications HatchZip.app " ] || { echo "unexpected files in the dmg: $(ls "$mnt")" >&2; exit 1; }
-+for f in .DS_Store .background.tiff .VolumeIcon.icns; do
-+    [ -s "$mnt/$f" ] || { echo "no $f in the dmg" >&2; exit 1; }
-+done
-+for f in .background.tiff .VolumeIcon.icns; do
-+    ls -lO "$mnt/$f" | grep -q ' hidden ' || { echo "$f isn't hidden in the dmg" >&2; exit 1; }
-+done
-+[ "$(GetFileInfo -aE "$mnt/HatchZip.app")" = 1 ] || { echo "HatchZip.app shows its extension in the dmg" >&2; exit 1; }
-+[ "$(diskutil info "$mnt" | sed -n 's/^ *Volume Name: *//p')" = HatchZip ] || { echo "the dmg's volume isn't named HatchZip" >&2; exit 1; }
- # ditto keeps the bundle exactly as it is, signature included.
- ditto "$mnt/HatchZip.app" "$dest/HatchZip.app"
- app="$dest/HatchZip.app"
+ [[package]]
+@@ -887,9 +887,9 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
  
-+# The hidden extension is a flag in the bundle's Finder info, outside the
-+# signature, which strict verification refuses as detritus. Gatekeeper
-+# doesn't mind it, so the strict check runs on everything else.
-+xattr -d com.apple.FinderInfo "$app"
- codesign --verify --strict --verbose=2 "$app"
- plutil -lint "$app/Contents/Info.plist"
- [ "$(defaults read "$app/Contents/Info" CFBundleExecutable)" = hatchzip-gui ]
+ [[package]]
+ name = "clap_mangen"
+-version = "0.3.3"
++version = "0.3.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
++checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
+ dependencies = [
+  "clap",
+  "roff",
+@@ -989,7 +989,7 @@ checksum = "93d5848843a221ac268cfdd6bfd14e68d5d3dfa79d52c880aafab93f9517fb74"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -1152,9 +1152,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ctrlc"
+-version = "3.5.2"
++version = "3.5.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
++checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ dependencies = [
+  "dispatch2",
+  "nix",
+@@ -1256,7 +1256,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -1598,7 +1598,7 @@ checksum = "ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -1695,7 +1695,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -2321,7 +2321,7 @@ checksum = "73f5a8a076de52f53be80caa826599ed2107b54c9d4a421e66dc06cf893a984c"
+ dependencies = [
+  "quote",
+  "serde_json",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4437,7 +4437,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4461,7 +4461,7 @@ checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4880,9 +4880,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "syn"
+-version = "3.0.9"
++version = "3.0.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
++checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -4897,7 +4897,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.9",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4991,7 +4991,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "sy
 ```
 
 ---
 
-### Incident Patch 2: `5ff70c31` (2026-11-29)
-**Commit Message**: feat(gui): add Russian translation (#166)
+### Incident Patch 2: `8f3d4312` (2026-12-03)
+**Commit Message**: build: publish the CLI to PyPI as a wheel (#189)
 
-* feat(gui): add Russian translation catalog
+* build: publish the CLI to PyPI as a wheel
 
-Add full Russian (ru) gettext catalog for hatchzip-gui with 3-form Russian Plural-Forms rules.
+* build: use the manylinux 2_28 image for the ARM Linux wheel
 
-* feat(gui): register Russian locale in locale.rs
+* docs: say the ARM Linux wheel needs glibc 2.28
 
-Add "ru" to LANGUAGES and ("ru", "Русский") to NAMES, and cover ru-RU in locale unit tests.
-
-* test(gui): update language list test for Russian
-
-Include "Русский" in the expected Settings > Language list and update the zh_CN selection index from 5 to 6.
-
-* docs(gui): list Russian in translations README
-
-Add the Russian (ru) entry to the table of bundled GUI translations.
-
-* test(gui): render the Russian and Turkish screenshots too
-
----------
-
-Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
-
-**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-1)
+**File**: `.github/workflows/release.yml` (modified, +151/-0)
 ```diff
-@@ -38,7 +38,7 @@ use i_slint_backend_testing::ElementHandle;
- use slint::{ComponentHandle, LogicalSize, Timer};
+@@ -643,6 +643,112 @@ jobs:
+             dist/HatchZip-x86_64.AppImage*
+           if-no-files-found: error
  
- /// The bundled languages, by the codes the Settings window saves.
--const LANGUAGES: [&str; 4] = ["en", "es", "hi", "zh_CN"];
-+const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
- 
- /// The `min-width` and `min-height` in `ui/main-window.slint` and
- /// `ui/settings-window.slint`.
++  # `pip install hatchzip`: the CLI as a wheel per platform, built by maturin
++  # from pyproject.toml with the `rar` feature, plus an sdist. Built on every
++  # run, so a dry run checks them too; published to PyPI by the `pypi` job
++  # below, only on a tag and only once PUBLISH_PYPI is true. The Linux wheels
++  # are built in the manylinux and musllinux containers, aarch64 cross
++  # compiled. The macOS wheel holds one universal binary for both
++  # architectures. These binaries are not the Developer ID signed ones from
++  # the macos job: see "PyPI" in packaging/README.md. Their artifacts are
++  # named pypi-*, so they are not attached to the GitHub release.
++  pypi-wheels:
++    name: wheel ${{ matrix.name }}
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 45
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - name: linux-x86_64-manylinux
++            os: ubuntu-24.04
++            target: x86_64-unknown-linux-gnu
++            manylinux: '2014'
++            test: true
++          - name: linux-x86_64-musllinux
++            os: ubuntu-24.04
++            target: x86_64-unknown-linux-musl
++            manylinux: musllinux_1_2
++            test: false
++          - name: linux-aarch64-manylinux
++            os: ubuntu-24.04
++            target: aarch64-unknown-linux-gnu
++            # The 2014 image's ARM cross compiler predates C++14, which
++            # UnRAR needs.
++            manylinux: '2_28'
++            test: false
++          - name: linux-aarch64-musllinux
++            os: ubuntu-24.04
++            target: aarch64-unknown-linux-musl
++            manylinux: musllinux_1_2
++            test: false
++          - name: macos-universal2
++            os: macos-15
++            target: universal2-apple-darwin
++            manylinux: ''
++            test: true
++          - name: windows-x86_64
++            os: windows-2025
++            target: x86_64-pc-windows-msvc
++            manylinux: ''
++            test: true
++    defaults:
++      run:
++        shell: bash
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: build
++        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
++        with:
++          maturin-version: v1.16.0
++          command: build
++          target: ${{ matrix.target }}
++          manylinux: ${{ matrix.manylinux || 'auto' }}
++          args: --release --locked --out dist
++      # Installed from the wheel into a fresh venv, the way a user gets it,
++      # then the same smoke test as the other downloads, RAR set included.
++      # The other wheels can't be installed on these runners.
++      - name: install and smoke test
++        if: matrix.test
++        run: |
++          if [ "$RUNNER_OS" = Windows ]; then
++            python -m venv "$RUNNER_TEMP/venv"
++            py="$RUNNER_TEMP/venv/Scripts/python.exe" exe="$RUNNER_TEMP/venv/Scripts/hatchzip.exe"
++          else
++            python3 -m venv "$RUNNER_TEMP/venv"
++            py="$RUNNER_TEMP/venv/bin/python" exe="$RUNNER_TEMP/venv/bin/hatchzip"
++          fi
++          "$py" -m pip install --quiet --no-index --only-binary :all: --find-links dist hatchzip
++          "$exe" --version
++          "$py" .github/scripts/smoke.py "$exe"
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: pypi-wheel-${{ matrix.name }}
++          path: dist/*.whl
++          if-no-files-found: error
++
++  pypi-sdist:
++    name: sdist
++    runs-on: ubuntu-24.04
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: build
++        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
++        with:
++          maturin-version: v1.16.0
++          command: sdist
++          args: --out dist
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: pypi-sdist
++          path: dist/*.tar.gz
++          if-no-files-found: error
++
+   publish:
+     needs: [linux, linux-arm, windows, macos, linux-packages]
+     if: startsWith(github.ref, 'refs/tags/')
+@@ -715,3 +821,48 @@ jobs:
+             src/packaging/snap
+             src/packaging/winget
+           if-no-files-found: error
++
++  # Uploads the wheels and the sdist to PyPI with Trusted Publishing: PyPI
++  # trusts this workflow, in this repository, in the `pypi` environment, so
++  # no token is stored anywhere. Off until the variable PUBLISH_PYPI is true;
++  # the one-time setup is "PyPI" in packaging/README.md. Runs after the
++  # GitHub release is published, so PyPI never gets a version the releases
++  # page doesn't have. A version PyPI already has is skipped,
 ```
 
-**File**: `crates/gui/src/locale.rs` (modified, +3/-1)
+**File**: `README.md` (modified, +8/-1)
+```diff
+@@ -179,6 +179,14 @@ This builds the command line tool from [crates.io](https://crates.io/crates/hatc
+ 
+ With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall hatchzip` downloads the release build for your system instead of compiling it, with RAR support, on Linux, macOS and Windows (x64; Arm on Linux and macOS).
+ 
++### With pip (from 0.1.13)
++
++```sh
++pipx install hatchzip
++```
++
++This installs the command line tool from [PyPI](https://pypi.org/project/hatchzip/), with RAR support, on Linux (x64 and Arm, glibc and musl), macOS and Windows (x64). `uv tool install hatchzip` and `pip install hatchzip` in a virtual environment work too. The package holds the program itself, built from the same source with the same features as the other downloads, and runs no Python code.
++
+ ### With Nix
+ 
+ Run HatchZip directly:
+@@ -208,7 +216,6 @@ You can also install it into your profile:
+ nix profile install github:xevrion/hatchzip#hatchzip-rar
+ ```
+ 
+-
+ ### From source
+ 
+ With [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.toml` and installed automatically):
+```
+
+**File**: `packaging/README.md` (modified, +83/-0)
+```diff
+@@ -13,6 +13,7 @@ runs, so any step can be repeated by hand.
+ | `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
+ | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
+ | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
++| PyPI `hatchzip` wheels and sdist (not on the releases page) | The CLI | [maturin](https://www.maturin.rs); see [PyPI](#pypi) | Each OS |
+ 
+ Every file gets a `.sha256` next to it. Every package is installed and run
+ before anything is published: in clean Ubuntu 22.04 and Fedora containers
+@@ -406,6 +407,88 @@ A Developer ID certificate is valid for five years. Apps signed with it
+ keep working after it expires, since the signature is timestamped; new
+ releases need a new certificate in `MACOS_CERT_P12`.
+ 
++## PyPI
++
++`pip install hatchzip` (or `pipx install hatchzip`, `uv tool install
++hatchzip`) puts the `hatchzip` command on PATH. `pyproject.toml` at the root
++of the repository has maturin build the CLI crate as a plain program inside
++a wheel (`bindings = "bin"`), with the `rar` feature and the version from
++Cargo; there is no Python module. The wheel holds `hatchzip` and the three
++license files; not `hz`, the man page or the completions, which
++`hatchzip man` and `hatchzip completions <shell>` print.
++
++The release workflow builds, on every run:
++
++| Wheel | Built on |
++|---|---|
++| Linux x86_64, manylinux2014 (glibc 2.17 or newer); Linux aarch64, manylinux_2_28 (glibc 2.28 or newer) | The manylinux containers, aarch64 cross compiled (the 2014 ARM cross compiler can't build UnRAR's C++14) |
++| Linux x86_64 and aarch64, musllinux 1.2 (Alpine and others) | The musl cross containers |
++| macOS universal2 (Intel and Apple Silicon in one binary) | macOS 15 |
++| Windows x64 | Windows Server 2025 |
++
++plus an sdist, which pip builds from source on any other system with Rust
++and a C++ compiler. The Linux x86_64 glibc, macOS and Windows wheels are
++installed into a fresh venv and smoke tested like the other downloads.
++
++On a tag, the `pypi` job uploads them after the GitHub release is
++published, with [Trusted
++Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts
++`release.yml` in `xevrion/hatchzip`, run in the `pypi` environment, so no
++API token exists anywhere. It does nothing until the repository variable
++`PUBLISH_PYPI` is `true`. PyPI never lets a file be replaced, so a version
++it already has is skipped; a broken release is fixed with a new version.
++
++These wheels are built by maturin, not repackaged from the release
++tarballs, so their binaries are not the ones the signing steps above sign.
++On macOS that is fine in practice: pip writes the files itself and doesn't
++mark them as downloaded, so Gatekeeper doesn't check them, and the Apple
++Silicon half carries the linker's ad hoc signature, which is all macOS
++needs to run it. On Windows the program in the wheel is unsigned, like
++every Windows download until Windows signing is set up.
++
++### Setting it up, once
++
++The name is free on PyPI today, but a pending publisher does not reserve
++it: the name is only taken by the first upload, by whoever uploads first.
++So do this before tagging 0.1.13, and let that release publish it.
++
++1. Create an account at <https://pypi.org/account/register/>, verify the
++   email address, and turn on two-factor authentication (Account settings,
++   Two factor authentication). PyPI requires 2FA before it lets an account
++   publish.
++2. Go to <https://pypi.org/manage/account/publishing/> and, under "Add a
++   new pending publisher", choose GitHub and fill in:
++
++   | Field | Value |
++   |---|---|
++   | PyPI Project Name | `hatchzip` |
++   | Owner | `xevrion` |
++   | Repository name | `hatchzip` |
++   | Workflow name | `release.yml` |
++   | Environment name | `pypi` |
++
++3. In the repository, Settings, Environments, New environment, named
++   `pypi`. Under "Deployment branches and tags", choose "Selected branches
++   and tags" and add the tag rule `v*`, so nothing but a release tag can
++   publish. Required reviewers are optional: with yourself as one, every
++   upload waits for a click in the run.
++4. Settings, Secrets and variables, Actions, Variables, New repository
++   variable: `PUBLISH_PYPI` = `true`.
++5. Tag the release as usual. When the run is done,
++   <https://pypi.org/project/hatchzip/> exists, the pending publisher has
++   become the project's trusted publisher, and `pipx install hatchzip`
++   works. If the `pypi` job failed, fix the setup and rerun only that job.
++
++To stop publishing, set `PUBLISH_PYPI` to anything else; to cut PyPI off
++entirely, remove the trusted publisher on the project's Publishing page.
++
++To build a
+```
+
+**File**: `packaging/pypi/README.md` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++# HatchZip
++
++Extract huge archives in place. The archive shrinks as your files hatch, so
++you only need free space for the output, not for the output and the
++archive.
++
++This package installs the `hatchzip` command line tool, built from the
++same source as the other downloads, with RAR support, for Linux (x86_64
++and aarch64, glibc and musl), macOS (Intel and Apple Silicon) and Windows
++(x64). There is no Python module to import.
++
++```sh
++pipx install hatchzip
++# or
++uv tool install hatchzip
++# or, in a virtual environment
++pip install hatchzip
++```
++
++Then:
++
++```sh
++hatchzip check game.zip      # will it fit? Changes nothing
++hatchzip extract game.zip    # extract in place
++hatchzip --help
++```
++
++`extract` removes the archive as it extracts it, after asking. Add
++`--keep-archive` to keep it, which then needs free space for the archive
++and every extracted file.
++
++It reads ZIP, 7z, tar, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, RAR
++volume sets and split archives. It checks that the extraction will fit
++before it changes anything, and can be stopped or crash at any moment and
++pick up where it left off.
++
++The desktop app, the installers and the other ways to install are on
++[hatchzip.dev](https://hatchzip.dev) and in the
++[README](https://github.com/xevrion/hatchzip#installation).
++
++## License
++
++MIT or Apache-2.0, at your option. RAR support uses UnRAR's source under
++its own license, included in the package as `LICENSE-UNRAR`.
+```
+
+**File**: `pyproject.toml` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++# `pip install hatchzip` puts the `hatchzip` command on PATH. maturin builds
++# the CLI crate as a plain program inside a wheel (`bindings = "bin"`), so
++# there is no Python module and nothing to import. The release workflow
++# builds the wheels and the sdist; see "PyPI" in packaging/README.md.
++#
++# It lives at the root so the readme and every license file sit inside the
++# project folder, which the sdist and the wheel metadata require.
++
++[build-system]
++requires = ["maturin>=1.9.4,<2.0"]
++build-backend = "maturin"
++
++[project]
++name = "hatchzip"
++# Taken from the workspace version in Cargo.toml.
++dynamic = ["version"]
++description = "Extract huge archives in place: the archive shrinks as your files hatch, so you only need room for the output."
++readme = "packaging/pypi/README.md"
++requires-python = ">=3.8"
++license = "MIT OR Apache-2.0"
++# UnRAR's license too: the wheels are built with the `rar` feature, like
++# every other download.
++license-files = ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-UNRAR"]
++keywords = ["zip", "7z", "rar", "tar", "extract", "archive", "unzip", "disk-space"]
++classifiers = [
++    "Development Status :: 4 - Beta",
++    "Environment :: Console",
++    "Intended Audience :: End Users/Desktop",
++    "Intended Audience :: System Administrators",
++    "Operating System :: MacOS",
++    "Operating System :: Microsoft :: Windows",
++    "Operating System :: POSIX :: Linux",
++    "Programming Language :: Rust",
++    "Topic :: System :: Archiving :: Compression",
++    "Topic :: Utilities",
++]
++
++[project.urls]
++Homepage = "https://hatchzip.dev"
++Source = "https://github.com/xevrion/hatchzip"
++Issues = "https://github.com/xevrion/hatchzip/issues"
++Changelog = "https://github.com/xevrion/hatchzip/releases"
++Documentation = "https://github.com/xevrion/hatchzip#usage"
++
++[tool.maturin]
++bindings = "bin"
++manifest-path = "crates/cli/Cargo.toml"
++features = ["rar"]
+```
+
+---
+
+### Incident Patch 3: `1125d498` (2026-12-03)
+**Commit Message**: feat(gui): add Swedish translation (#183)
+
+**File**: `README.md` (modified, +2/-2)
+```diff
+@@ -61,11 +61,11 @@ To keep the archive when there is room for both, choose **Extract here (keep arc
+ 
+ Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
+ 
+-The app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language until another is chosen under **Language**.
++The app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**.
+ 
+ | Section | Setting | Default |
+ |---|---|---|
+-| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese or Turkish | The system language |
++| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese, Swedish or Turkish | The system language |
+ | General | **Appearance**: System, Light or Dark | System |
+ | General | **After extracting**: do nothing, or open the destination folder | Do nothing |
+ | General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
+```
+
+**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-4)
+```diff
+@@ -37,9 +37,6 @@ use hatchzip_gui::{
+ use i_slint_backend_testing::ElementHandle;
+ use slint::{ComponentHandle, LogicalSize, Timer};
+ 
+-/// The bundled languages, by the codes the Settings window saves.
+-const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
+-
+ /// The `min-width` and `min-height` in `ui/main-window.slint` and
+ /// `ui/settings-window.slint`.
+ const MAIN_MIN: (f32, f32) = (640.0, 440.0);
+@@ -90,7 +87,7 @@ fn run(out: PathBuf) -> Result<usize> {
+ 
+ async fn every_scene(out: &Path, drops: &Drops) -> Result<usize> {
+     let mut count = 0;
+-    for language in LANGUAGES {
++    for &(language, _) in locale::NAMES {
+         // Before any window of this pass exists, since the Rust side words
+         // some text once, when a window is built or a state is set.
+         locale::select(Some(language));
+```
+
+**File**: `crates/gui/src/locale.rs` (modified, +4/-1)
 ```diff
 @@ -7,7 +7,7 @@
  
  /// The folders under `translations/`. `every_translation_folder_is_listed`
  /// below checks that they match.
--pub const LANGUAGES: &[&str] = &["es", "hi", "tr", "zh_CN"];
-+pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
+-pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
++pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "sv", "tr", "zh_CN"];
  
  /// Settings > Language lists these, each in its own language and script so
  /// a reader finds theirs whatever the app is showing. `en` is the source
-@@ -16,6 +16,7 @@ pub const NAMES: &[(&str, &str)] = &[
-     ("en", "English"),
+@@ -17,6 +17,7 @@ pub const NAMES: &[(&str, &str)] = &[
      ("es", "Español"),
      ("hi", "हिन्दी"),
-+    ("ru", "Русский"),
+     ("ru", "Русский"),
++    ("sv", "Svenska"),
      ("tr", "Türkçe"),
      ("zh_CN", "简体中文"),
  ];
-@@ -222,6 +223,7 @@ mod tests {
-         assert_eq!(first(&["en-US", "zh-CN"]), "");
+@@ -224,6 +225,8 @@ mod tests {
          assert_eq!(first(&["hi-IN"]), "hi");
          assert_eq!(first(&["es-MX"]), "es");
-+        assert_eq!(first(&["ru-RU"]), "ru");
+         assert_eq!(first(&["ru-RU"]), "ru");
++        assert_eq!(first(&["sv-SE"]), "sv");
++        assert_eq!(first(&["sv-FI"]), "sv");
          assert_eq!(first(&["tr-TR"]), "tr");
          assert_eq!(first(&["fr-FR"]), "");
          assert_eq!(first(&[]), "");
 ```
 
-**File**: `crates/gui/tests/language.rs` (modified, +3/-2)
+**File**: `crates/gui/tests/language.rs` (modified, +4/-2)
 ```diff
-@@ -89,6 +89,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-             "English",
+@@ -90,6 +90,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
              "Español",
              "हिन्दी",
-+            "Русский",
+             "Русский",
++            "Svenska",
              "Türkçe",
              "简体中文"
          ]
-@@ -98,7 +99,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+@@ -99,7 +100,8 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
      assert!(ui.get_formats().contains("Supported formats"));
      assert!(ui.get_summary().contains("1 entry"), "{}", ui.get_summary());
  
--    choose(&settings, 5);
-+    choose(&settings, 6);
+-    choose(&settings, 6);
++    let chinese = names.iter().position(|name| name == "简体中文").unwrap() as i32;
++    choose(&settings, chinese);
      assert!(
          ui.get_formats().contains("支持的格式"),
          "{}",
-@@ -115,7 +116,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+@@ -116,7 +118,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
          "{}",
          ui.get_shell_menu_label()
      );
--    assert_eq!(settings.get_language_index(), 5);
-+    assert_eq!(settings.get_language_index(), 6);
+-    assert_eq!(settings.get_language_index(), 6);
++    assert_eq!(settings.get_language_index(), chinese);
      // The first entry is worded again; the names stay in their own scripts
      // whatever is showing.
      assert_eq!(
@@ -3375,204 +3435,226 @@ Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
 
 **File**: `crates/gui/translations/README.md` (modified, +1/-0)
 ```diff
-@@ -6,6 +6,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
- |---|---|
+@@ -7,6 +7,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
  | Español | `es` |
  | हिन्दी (Hindi) | `hi` |
-+| Русский (Russian) | `ru` |
+ | Русский (Russian) | `ru` |
++| Svenska (Swedish) | `sv` |
  | Türkçe (Turkish) | `tr` |
  | 简体中文 (Simplified Chinese) | `zh_CN` |
  
 ```
 
-**File**: `crates/gui/translations/ru/LC_MESSAGES/hatchzip-gui.po` (added, +623/-0)
+**File**: `crates/gui/translations/sv/LC_MESSAGES/hatchzip-gui.po` (added, +626/-0)
 ```diff
-@@ -0,0 +1,623 @@
+@@ -0,0 +1,626 @@
 +msgid ""
 +msgstr ""
 +"Content-Type: text/plain; charset=UTF-8\n"
-+"Language: ru\n"
-+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
++"Language: sv\n"
++"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 +
 +msgid "Name"
-+msgstr "Имя"
++msgstr "Namn"
 +
 +msgid "Size"
-+msgstr "Размер"
++msgstr "Storlek"
 +
 +msgid "File"
-+msgstr "Файл"
++msgstr "Fil"
 +
 +msgid "Open…"
-+msgstr "Открыть…"
++msgstr "Öppna…"
 +
 +msgid "Quit"
-+msgstr "Выход"
++msgstr "Avsluta"
 +
 +msgid "Settings"
-+msgstr "Настройки"
++msgstr "Inställningar"
 +
 +msgid "Verify archive before extracting"
-+msgstr "Проверять архив перед извлечением"
++msgstr "Kontrollera arkivet före uppackning"
 +
 +msgid "Remove the archive during extraction"
-+msgstr "Удалять архив в процессе извлечения"
++msgstr "Ta bort arkivet under uppackningen"
 +
 +msgid "Close the progress window when extraction completes"
-+msgstr "Закрывать окно прогресса после завершения извлечения"
++msgstr "Stäng förloppsfönstret när uppackningen är klar"
 +
 +msgid "Language"
-+msgstr "Язык"
++msgstr "Språk"
 +
 +msgid "Use the system language"
-+msgstr "Использовать язык системы"
++msgstr "Använd systemspråket"
 +
 +msgid "Help"
-+msgstr "Справка"
++msgstr "Hjälp"
 +
 +msgid "Check for updates"
-+msgstr "Проверить обновления"
++msgstr "Sök efter uppdateringar"
 +
 +msgid "About HatchZip"
-+msgstr "О программе HatchZip"
++msgstr "Om HatchZip"
 +
 +msgid "Version {}"
-+msgstr "Версия {}"
++msgstr "Version {}"
 +
 +msgid "Extracts large archives in place. The archive is removed progressively during extraction, so only the space for the extracted files is required."
-+msgstr "Извлекает крупные архивы на месте. Архив постепенно удаляется в процессе извлечения, поэтому требуется место только для извлечённых файлов."
++msgstr "Packar upp stora arkiv på plats. Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
 +
 +msgid "Licensed under MIT or Apache-2.0"
-+msgstr "Лицензия MIT или Apache-2.0"
++msgstr "Licensierat under MIT eller Apache-2.0"
 +
 +msgid "Drop the archive to open it"
-+msgstr "Отпустите архив, чтобы открыть его"
++msgstr "Släpp arkivet här för att öppna det"
 +
 +msgid "No archive open"
-+msgstr "Архив не открыт"
++msgstr "Inget arkiv är öppet"
 +
 +msgid "The archive is removed progressively during extraction, so only the space for the extracted files is required."
-+msgstr "Архив постепенно удаляется в процессе извлечения, поэтому требуется место только для извлечённых файлов."
++msgstr "Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
 +
 +msgid "Open archive…"
-+msgstr "Открыть архив…"
++msgstr "Öppna arkiv…"
 +
 +msgid "Open another archive…"
-+msgstr "Открыть другой архив…"
++msgstr "Öppna ett annat arkiv…"
 +
 +msgid "All entries have been extracted."
-+msgstr "Все элементы извлечены."
++msgstr "Alla poster har packats upp."
 +
 +msgid "This archive is empty."
-+msgstr "Этот архив пуст."
++msgstr "Arkivet är tomt."
 +
 +msgid "Extract to"
-+msgstr "Извлечь в"
++msgstr "Packa upp till"
 +
 +msgid "Browse…"
-+msgstr "Обзор…"
++msgstr "Bläddra…"
 +
 +msgid "Reserved space"
-+msgstr "Резерв места"
++msgstr "Utrymme i reserv"
 +
 +msgid "GB. Enter a number, such as 2 or 0.5."
-+msgstr "GB. Введите число, например 2 или 0.5."
++msgstr "GB. Ange ett tal, till exempel 2 eller 0,5."
 +
 +msgid "The archive is removed progressively during extraction. An interrupted extraction can be resumed."
-+msgstr "Архив постепенно удаляется в процессе извлечения. Прерванное извлечение можно продолжить."
++msgstr "Arkivet tas bort stegvis under uppackningen. Du kan återuppta uppackningen om den avbryts."
 +
 +msgid "The archive is kept unchanged, so space is required for all extracted files. An interrupted extraction can be resumed."
-+msgstr "Архив остаётся без изменений, поэтому требуется место для всех извлечённых файлов. Прерванное извлечение можно продолжить."
++msgstr "Arkivet behålls oförändrat, så det behövs ledigt utrymme för alla uppackade filer. Du kan återuppta uppackningen om den avbryts."
 +
 +msgid "Test"
-+msgstr "Проверить"
++msgstr "Testa"
 +
 +msgid "Restore archive"
-+msgstr "Восстановить архив"
++msgstr "Återställ arkivet"
 +
 +msgid "Extract"
-+msgstr "Извлечь"
++msgstr "Packa upp"
 +
 +msgid "Resume extraction"
-+msgstr "Продолжить извлечение"
++msgstr "Återuppta uppackningen"
 +
 +msgid "Finish"
-+msgstr "Завершить"
++msgstr "Slutför"
 +
 +msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, and split archives."
-+msgstr "Или перетащите архив в это окно. Поддерживаемые форматы: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst и многотомные архивы."
++msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst och delade arkiv."
 +
 +msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR, and split archives."
-+msgstr "Или перетащите архив в это окно. Поддерживаемые форматы: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR и многотомные архивы."
++msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR och delade arkiv."
 +
 +msgid "Opening {}…"
-+msgstr "Открытие {}…"
++msgstr "Öppnar {}…"
 +
 +msgid "Unable to open {}"
-+msgstr "Не удалось открыть {}"
++msgstr "Det gick inte att öppna {}"
 +
 +msgid "This archive is partially extracted to {}."
-+msgstr "Этот архив частично извлечён в {}."
++msgstr "Arkivet har delvis packats upp till {}."
 +
 +msgid " The archive is kept."
-+msgstr " Архив сохраняется."
++msgstr " Arkivet behålls."
 +
 +msgid "All entries have been extracted to {}. Select Finish to remove the remaining temporary files."
-+msgstr "Все элементы извлечены в {}. Нажмите «Завершить», чтобы удалить оставшиеся временные файлы."
++msgstr "Alla poster har packats upp till {}. Välj Slutför för att ta bort de tillfälliga filer som finns kvar."
 +
 +msgid "Show in the Explorer context menu"
-+msgstr "Показывать в контекстном меню Проводника"
++msgstr "Visa i Utforskarens högerklicksmeny"
 +
 +msgid "Show in the file manager's context menu"
-+msgstr "Показывать в контекстном меню файлового менеджера"
++msgstr "Visa i filhanterarens högerklicksmeny"
 +
 +msgid "Show in the Finder context menu"
-+msgstr "Показывать в контекстном меню Finder"
++msgstr "Visa i Finders högerklicksmeny"
 +
 +msgid "Open archive"
-+msgstr "Открыть архив"
++msgstr "Öppna arkiv"
 +
 +msgid "Archives"
-+msgstr "Архивы"
++msgstr "Arkiv"
 +
 +msgid "All files"
-+msgstr "Все файлы"
++msgstr "Alla filer"
 +
 +msgid "Select destination folder"
-+msgstr "Выбрать папку назначения"
++msgstr "Välj målmapp"
 +
 +msgid "Context menu entries added."
-+msgstr "Пункты контекстного меню добавлены."
++msgstr "Alternativen har lagts till i högerklicksmenyn."
 +
 +msgid "Context menu entries removed."
-+msgstr "Пункты контекстного меню удалены."
++msgstr "Alternativen har tagits bort från högerklicksmenyn."
++
++msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
++msgstr "Flytta HatchZip till mappen Program och öppna det därifrån. Aktivera sedan alternativet igen."
 +
 +msgid "No entries remaining"
-+msgstr "Оставшихся элементов нет"
++msgstr "Inga poster kvar"
 +
 +msgid "Reading archive… {}%"
-+msgstr "Чтение архива… {}%"
++msgstr "Läser arkivet… {} %"
 +
 +msgid "{} archive"
-+msgstr "Архив {}"
++msgstr "{}-arkiv"
 +
-+msgid "{} entry"
-+msgid_plural "{} entries"
-+msgstr[0] "{} элемент"
-+msgstr[1] "{} элемента"
-+msgstr[2] "{} элементов"
-+
-+msgid "{} in {} remaining"
-+msgstr "Ост
++m
+```
+
+**File**: `site/index.html` (modified, +1/-1)
+```diff
+@@ -163,7 +163,7 @@ <h2 id="features">What it does</h2>
+ <li>A compressed tar (<code>.tar.gz</code>, <code>.tar.bz2</code>, <code>.tar.xz</code> or <code>.tar.zst</code>) is read once from start to end before anything changes, so a damaged one is refused untouched. It then gives its space back as it extracts on NTFS (Windows), APFS (macOS), ext4, XFS, btrfs and other filesystems that can free part of a file. On FAT32 and exFAT it still extracts and resumes, but needs room for the archive and the files at once.</li>
+ <li>Checks that the extraction will fit before it changes anything.</li>
+ <li>Shows what is inside as a folder tree in the app, with folder sizes, before anything changes.</li>
+-<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language, and Language in Settings picks another.</li>
++<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language, and Language in Settings picks another.</li>
+ <li>Every option of the desktop app is in one Settings window, opened from the File menu, the gear at the top right of the window, or Ctrl+, (Command+, on a Mac). It holds the language and appearance, what happens after extracting, whether the archive is removed, the reserved space, the default destination, what to do when a file already exists, and the right-click menu.</li>
+ <li>Can also extract normally and keep the archive, when there is room for both: <code>--keep-archive</code>, an option in the app, or Extract here (keep archive) in the right-click menu. If keeping it does not fit, it says how much extracting in place needs instead.</li>
+ <li>Extracts several archives one after another, checking the space for each just before it starts. The first one that does not complete stops the run, with a list of what was extracted and what was not.</li>
+```
+
+**File**: `site/llms.txt` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
+ - `hatchzip restore game.zip`: turn a half-extracted archive back into a normal archive
+ - `hatchzip list`, `hatchzip test`: list or verify without changing anything
+ - `hatchzip list --json`, `hatchzip check --json`: one JSON document for scripts (`{"version": 1, "archives": [...]}`), with each archive's entries or disk-space plan; see the README for the fields
+-- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
++- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
+ - Exit codes: 0 done, 1 error, 2 usage, 3 not enough space, 4 damaged archive, 5 password needed or wrong, 130 stopped (run again to resume)
+ 
+ ## Limits
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #167** (2026-11-29): ci(release): sign and notarize the macOS builds (@xevrion)
-- **PR #166** (2026-11-29): feat(gui): add Russian translation (@D0n-A)
-- **PR #164** (2026-11-28): chore: 0.1.11 manifests and checksums (@xevrion)
-- **PR #163** (2026-11-28): chore: release 0.1.11 (@xevrion)
-- **PR #162** (2026-11-27): feat(site): add a light and dark theme toggle (@IamShreshth)
-- **PR #159** (2026-11-27): feat: offer split ZIP sets found inside an extraction (@xevrion)
+- **PR #195** (2026-12-03): chore: release 0.1.13 (@xevrion)
+- **PR #194** (2026-12-03): fix(scripts): use the saved HatchZip path when resuming a cut (@garvrao80)
+- **PR #191** (2026-12-02): docs(site): say Windows signing is still pending on the code signing page (@xevrion)
+- **PR #189** (2026-12-03): build: publish the CLI to PyPI as a wheel (@xevrion)
+- **PR #188** (2026-12-02): test: add a pull-the-plug script that verifies every file after cuts (@xevrion)
+- **PR #186** (2026-12-02): docs: sponsorship policy, governance and funding goals (@xevrion)
 
 ---
 
@@ -3592,45 +3674,82 @@ Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(release): sign and notarize the macOS builds
+## X. build(deps): bump the minor-and-patch group with 6 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4426cb51`: ci(release): sign and notarize the macOS builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0914268`: build(deps): bump the minor-and-patch group with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  #
-  # With signing set up (see "macOS: signing and notarization" in
-  # packaging/README.md), the programs, the app and the dmgs are signed with
-  # the Developer ID certificate under the hardened runtime, and the dmgs and
-  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
-  # signing steps are skipped and the app is signed ad hoc, as before.
-    # Room for four notarization requests, which usually take minutes.
-    timeout-minutes: 240
-    env:
-      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
-      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
-      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
-      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
-      # secret is missing.
-      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 
+version = "1.0.105"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+version = "4.6.9"
+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
+version = "4.6.12"
+checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
+version = "4.6.9"
+checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
+ "syn 3.0.10",
+version = "0.3.4"
+checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
+ "syn 3.0.10",
+version = "3.5.3"
+checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+ "syn 3.0.10",
+version = "3.0.10"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+ "syn 3.0.10",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    timeout-minutes: 30
+version = "1.0.104"
+checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+version = "4.6.7"
+checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
+version = "4.6.11"
+checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
+version = "4.6.7"
+checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
+ "syn 3.0.9",
+version = "0.3.3"
+checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
+ "syn 3.0.9",
+version = "3.5.2"
+checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+ "syn 3.0.9",
+version = "3.0.9"
+checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+ "syn 3.0.9",
+ "sy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4426cb51` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0914268` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

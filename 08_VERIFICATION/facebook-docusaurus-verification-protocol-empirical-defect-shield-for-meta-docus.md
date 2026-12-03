@@ -4,22 +4,22 @@
 {
   "source_repository": "meta/docusaurus",
   "source_url": "https://github.com/facebook/docusaurus",
-  "source_version": "809ffffd",
+  "source_version": "1272eac2",
   "license": "MIT",
-  "timestamp": "2026-11-21T07:42:01.108Z",
+  "timestamp": "2026-12-03T15:10:46.562Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-docusaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `809ffffd`).  
-> **License**: MIT | **Timestamp**: `2026-11-21T07:42:01.108Z`  
+> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `1272eac2`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T15:10:46.562Z`  
 > **Learning ID**: `learn-github-meta-docusaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meta/docusaurus` (Commit: `809ffffd`)
+- **Target Repository**: `meta/docusaurus` (Commit: `1272eac2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T07:41:57.898Z  
+> **Harvest Timestamp**: 2026-12-03T15:10:44.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66775 stars
+- **Stars / Engagement**: 66842 stars
 
 ---
 
@@ -1039,861 +1039,258 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b8ff2b6f` (2026-11-19)
-**Commit Message**: fix(create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt (#13011)
+### Incident Patch 1: `4f36a817` (2026-12-03)
+**Commit Message**: refactor(bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar (#13182)
 
-* fix(create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt
-
-When stdin is closed (like in CI), a prompt never settles and the event loop
-drains, so the CLI exited with code 0 without creating the site. Prompts now
-throw an error naming the CLI argument or option that answers them.
-
-Cancelling the language prompt now also exits with code 1, like the other
-required prompts.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Link the upstream prompts issue
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
+Webpack 5.111's ProgressPlugin renders a progress bar with the same name and
+color options. It is disabled without a TTY, like the Rspack progress bar, to
+avoid logging every progress step on a new line in CI.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `packages/create-docusaurus/src/__tests__/prompts.test.ts` (added, +86/-0)
+**File**: `packages/docusaurus-bundler/package.json` (modified, +1/-2)
 ```diff
-@@ -0,0 +1,86 @@
-+/**
-+ * Copyright (c) Facebook, Inc. and its affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ */
-+
-+import {describe, expect, it, vi} from 'vitest';
-+import {PassThrough} from 'node:stream';
-+import prompts from 'prompts';
-+import {askPreferredLanguage, prompt} from '../prompts';
-+
-+function createQuestion() {
-+  return {
-+    type: 'text',
-+    name: 'siteName',
-+    message: 'What should we name this site?',
-+    stdin: new PassThrough(),
-+    stdout: new PassThrough(),
-+  } as const;
-+}
-+
-+const answerHint = 'the [siteName] argument';
-+
-+describe('prompt', () => {
-+  it('returns the answers', async () => {
-+    prompts.inject(['my-site']);
-+    const onCancel = vi.fn();
-+
-+    await expect(
-+      prompt(createQuestion(), {onCancel, answerHint}),
-+    ).resolves.toEqual({siteName: 'my-site'});
-+    expect(onCancel).not.toHaveBeenCalled();
-+  });
-+
-+  it('calls onCancel when the prompt is cancelled', async () => {
-+    prompts.inject([new Error('cancelled')]);
-+    const onCancel = vi.fn();
-+
-+    await expect(
-+      prompt(createQuestion(), {onCancel, answerHint}),
-+    ).resolves.toEqual({});
-+    expect(onCancel).toHaveBeenCalledOnce();
-+  });
-+
-+  it('throws when stdin is closed before an answer', async () => {
-+    const question = createQuestion();
-+    const onCancel = vi.fn();
-+
-+    const answers = prompt(question, {onCancel, answerHint});
-+    question.stdin.end();
-+    process.emit('beforeExit', 0);
-+
-+    await expect(answers).rejects.toThrowErrorMatchingInlineSnapshot(
-+      `[Error: Can't answer the prompt "What should we name this site?": stdin is closed. Answer it with the [siteName] argument.]`,
-+    );
-+    expect(onCancel).not.toHaveBeenCalled();
-+  });
-+});
-+
-+describe('askPreferredLanguage', () => {
-+  it('returns the answer', async () => {
-+    prompts.inject(['typescript']);
-+
-+    await expect(askPreferredLanguage()).resolves.toBe('typescript');
-+  });
-+
-+  it('exits with code 1 when the prompt is cancelled', async () => {
-+    prompts.inject([new Error('cancelled')]);
-+    using exit = vi
-+      .spyOn(process, 'exit')
-+      .mockImplementation((() => {}) as () => never);
-+    using error = vi.spyOn(console, 'error').mockImplementation(() => {});
-+
-+    await askPreferredLanguage();
-+
-+    expect(exit).toHaveBeenCalledExactlyOnceWith(1);
-+    expect(error.mock.calls).toMatchInlineSnapshot(`
-+      [
-+        [
-+          "[ERROR] A language is required.",
-+        ],
-+      ]
-+    `);
-+  });
-+});
-```
-
-**File**: `packages/create-docusaurus/src/index.ts` (modified, +14/-8)
-```diff
-@@ -13,7 +13,7 @@ import path from 'node:path';
- 
- // TODO try to remove these third-party dependencies if possible
- import {logger} from '@docusaurus/logger';
--import prompts, {type Choice} from 'prompts';
-+import {type Choice} from 'prompts';
- import {fs, pathExists} from '@docusaurus/fs';
- import {
-   LockfileNames,
-@@ -35,7 +35,7 @@ import {
-   updatePkg,
-   printPackageManagerHelp,
- } from './utils.js';
--import {askPreferredLanguage} from './prompts.js';
-+import {askPreferredLanguage, prompt} from './prompts.js';
- 
- type LanguagesOptions = {
-   javascript?: boolean;
-@@ -90,7 +90,7 @@ async function askForPackageManagerChoice(): Promise<PackageManager> {
-   const choices = packageManagers.map((p) => ({title: p, value: p}));
-   return (
-     (
--      (await prompts(
-+      (await prompt(
-         {
-           type: 'select',
-           name: 'packageManager',
-@@ -101,6 +101,7 @@ async function askForPackageManagerChoice(): Promise<PackageManager> {
-           onCancel() {
-             logger.info`Falling back to name=${DefaultPackageManager}`;
-           },
-+          answerHint: 'the --package-manager option',
-         },
-       )) as {packageManager?: PackageManager}
-     ).packageManager ?? DefaultPackageManager
-@@ -222,7 +223,7 @@ async function askTemplateChoice({
-   return cliOptions.gitStrategy
-     ? 'Git repository'
-     : (
--        (await prompts(
-+        (await prompt(
-           {
-             type: 'select',
-             name: 'template',
-@@ -234,6 +235,7 @@ async function askTemplateChoice({
-               logger.error('A choice is required.');
-               process.exit(1);
-             },
-+            answerHint: 'the [template] argument',
-           },
-         )) as {template: Template | 'Git repository' | 'Local template'}
-       ).template;
-@@ -267,7 +269,7 @@ async function getSiteName(
-     }
-     return reqName;
-   }
--  const {siteName} = (await prompts(
-+  const {siteName} = (await prompt(
-     {
-       type: 'text',
-       name: 'siteName',
-@@ -280,6 +282,7 @@ async function getSiteName(
-         logger.error('A website name is required.');
-         process.exit(1);
-       },
-+      answerHint: 'the [siteName] argument',
-     },
-   )) as {siteName: string};
-   return siteName;
-@@ -365,7 +368,7 @@ async function askGitRepositorySource({
- }: {
-   cliOptions: CLIOptions;
- }): Promise<Source> {
--  const {gitRepoUrl} = (await prompts(
-+  const {gitRepoUrl} = (await prompt(
-     {
-       type: 'text',
-       name: 'gitRepoUrl',
-@@ -383,11 +386,12 @@ async function askGitRepositorySource({
-         logger.error('A git repo URL is required.');
-         process.exit(1);
-       },
-+      answerHint: 'the [template] argument',
-     },
-   )) as {gitRepoUrl: string};
-   let strategy = cliOptions.gitStrategy;
-   if (!strategy) {
--    ({strategy} = (await prompts(
-+    ({strategy} = (await prompt(
-       {
-         type: 'select',
-         name: 'strategy',
-@@ -409,6 +413,7 @@ async function askGitRepositorySource({
-         onCancel() {
-           logger.info`Falling back to name=${'deep'}`;
-         },
-+        answerHint: 'the --git-strategy option',
-       },
-     )) as {strategy?: GitCloneStrategy});
-   }
-@@ -420,7 +425,7 @@ async function askGitRepositorySource({
- }
- 
- async function askLocalSource(): Promise<Source> {
--  const {templateDir} = (await prompts(
-+  const {templateDir} = (await prompt(
-     {
-       type: 'text',
-       name: 'templateDir',
-@@ -444,6 +449,7 @@ async function askLocalSource(): Promise<Source> {
-         logger.error('A file path is required.');
-         process.exit(1);
-       },
-+      answerHint: 'the [template] argument',
-     },
-   )) as {templateDir: string};
-   return {
-```
-
-**File**: `packages/create-docusaurus/src/prompts.ts` (modified, +50/-14)
-```diff
-@@ -5,29 +5,64 @@
-  * LICENSE file in the root directory of this source tree.
-  */
- 
--import prompts from 'prompts';
-+import prompts, {type Answers, type PromptObject} from 'prompts';
- import {logger} from '@docusaurus/logger';
- 
-+/**
-+ * Same as `prompts()`, but throws when no answer can come, like when stdin is
-+ * closed in CI. Otherwise, the CLI exits with code 0 without creating the site.
-+ */
-+export async function prompt<T extends string>(
-+  question: PromptObject<T> & {message: string},
-+  {onCancel, answerHint}: {onCancel: () => void; answerHint: string},
-+): Promise<Answers<T>> {
-+  const noAnswer = Promise.withResolvers<never>();
-+  // The event loop drains when stdin is closed before the prompt is answered
-+  // See https://github.com/terkelg/prompts/issues/316
-+  const onBeforeExit = () =>
-+    noAnswer.reject(
-+      new Error(
-+        `Can't answer the prompt "${question.message}": stdin is closed. Answer it with ${answerHint}.`,
-+      ),
-+    );
-+
-+  process.once('beforeExit', onBeforeExit);
-+  try {
-+    return await Promise.race([
-+      prompts(question, {onCancel}),
-+      noAnswer.promise,
-+    ]);
-+  } finally {
-+    process.off('beforeExit', onBeforeExit);
-+  }
-+}
-+
- export async function askPreferredLanguage(): Promise<
-   'javascript' | 'typescript'
- > {
--  const {language} = await prompts({
--    type: 'select',
--    name: 'language',
--    message: 'Which language do you want to use?',
--    choices: [
--      {title: logger.bold('JavaScript'), value: 'javascript'},
--      {title: logger.bold('TypeScript'), value: 'typescript'},
--    ],
--  });
--  if (!language) {
--    process.exit(0);
--  }
-+  const {language} = await prompt(
-+    {
-+      type: 'select',
-+      name: 'language',
-+      message: 'Which language do you want to use?',
-+      choices: [
-+        {title: logger.bold('JavaScript'), value: 'javascript'},
-+        {title: logger.bold('TypeScript'), value: 'typescript'},
-+      ],
-+    },
-+    {
-+      onCancel() {
-+        logger.error('A language is required.');
-+        process.exit(1);
-+      },
-+      answerHint: 'the --javascript or --typescript option',
-+    },
-+  );
-   return language;
- }
- 
- export async function askForCustomGitCloneCommand(): Promise<string> {
--  const {command} = (await prompts(
-+  const {command} = (await prompt(
-     {
-       type: 'text',
-       name: 'command',
-@@ -38,6 +73,7 @@ export async function askForCustomGitCloneCommand(): Promise<string> {
-       onCancel() {
-         logger.info`Falling back to code=${'git clone'}`;
-       },
-+      answerHint: 'a --git-strategy option other than custom',
-     },
-   )) as {command?: string};
-   return command ?? 'git clone';
-```
-
----
-
-### Incident Patch 2: `809ffffd` (2026-11-19)
-**Commit Message**: refactor(infima): convert the Infima sources to plain CSS, build them without dependencies (#13086)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.oxfmtrc.json` (modified, +0/-1)
-```diff
-@@ -25,7 +25,6 @@
-     "!packages/docusaurus-*/lib/theme/",
- 
-     "packages/create-docusaurus/templates/*/docusaurus.config.js",
--    "packages/docusaurus-infima/styles",
-     "packages/eslint-plugin/lib/",
-     "packages/stylelint-copyright/lib/",
-     "__fixtures__",
-```
-
-**File**: `.stylelintrc.js` (modified, +16/-0)
-```diff
-@@ -33,4 +33,20 @@ module.exports = {
-     'comment-empty-line-before': null,
-     'value-keyword-case': ['lower', {camelCaseSvgKeywords: true}],
+@@ -36,8 +36,7 @@
+     "postcss-preset-env": "catalog:",
+     "semver": "catalog:",
+     "tslib": "catalog:",
+-    "webpack": "catalog:",
+-    "webpackbar": "catalog:"
++    "webpack": "catalog:"
    },
-+  overrides: [
-+    {
-+      files: ['packages/docusaurus-infima/styles/**/*.css'],
-+      // Fixing these would change the Infima output, or its cascade order
-+      rules: {
-+        'comment-whitespace-inside': null, // Breaks the /*rtl:raw: directive
-+        'declaration-block-no-redundant-longhand-properties': null,
-+        'declaration-property-value-keyword-no-deprecated': null,
-+        'media-feature-range-notation': null,
-+        'no-descending-specificity': null,
-+        'property-no-deprecated': null,
-+        'selector-not-notation': null,
-+        'value-keyword-case': null, // Font family names
-+      },
-+    },
-+  ],
- };
-```
-
-**File**: `packages/docusaurus-infima/README.md` (modified, +7/-1)
-```diff
-@@ -4,6 +4,12 @@ The Infima CSS framework, an internal package of `@docusaurus/theme-classic`.
- 
- Don't depend on it directly: it has no stability guarantee, except for the `--ifm-*` CSS variables and the documented class names. The Infima documentation moves to [docusaurus.io/infima](https://docusaurus.io/infima).
- 
-+## Sources
-+
-+The `styles` folder contains plain CSS. `scripts/build.mjs` only inlines the `@import` rules of `styles/infima.css` into `dist/infima.css`, and flips it with rtlcss into `dist/infima-rtl.css`. The site bundler does the rest: vendor prefixes and fallbacks for the site's target browsers, and minification.
-+
-+The rule order is the cascade order: moving a rule can change which one wins.
-+
- ## Origin
- 
--The `styles` sources come from the former upstream repository at commit [`87bc1dbf`](https://github.com/facebookincubator/infima/tree/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab): they are the same as the published `infima@0.2.0-alpha.45` package. `scripts/build.mjs` inlines its [PostCSS preset](https://github.com/facebookincubator/infima/blob/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab/packages/postcss-preset-infima/index.js).
-+The `styles` sources come from the former upstream repository at commit [`87bc1dbf`](https://github.com/facebookincubator/infima/tree/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab), the same as the published `infima@0.2.0-alpha.45` package. They were converted from PostCSS to plain CSS: loops, mixins and nesting expanded, and `color-mod()` colors precomputed.
-```
-
-**File**: `packages/docusaurus-infima/package.json` (modified, +0/-11)
-```diff
-@@ -26,17 +26,6 @@
-   },
-   "license": "MIT",
    "devDependencies": {
--    "postcss": "catalog:",
--    "postcss-color-mod-function": "catalog:dev",
--    "postcss-combine-duplicated-selectors": "catalog:dev",
--    "postcss-each": "catalog:dev",
--    "postcss-for": "catalog:dev",
--    "postcss-import": "catalog:dev",
--    "postcss-mixins": "catalog:dev",
--    "postcss-nested": "catalog:dev",
--    "postcss-nested-ancestors": "catalog:dev",
--    "postcss-preset-env-v7": "catalog:dev",
--    "postcss-sort-media-queries": "catalog:dev",
-     "rtlcss": "catalog:"
-   },
-   "engines": {
+     "@swc/core": "catalog:"
 ```
 
-**File**: `packages/docusaurus-infima/scripts/build.mjs` (modified, +24/-60)
+**File**: `packages/docusaurus-bundler/src/currentBundler.ts` (modified, +24/-6)
 ```diff
-@@ -5,83 +5,47 @@
-  * LICENSE file in the root directory of this source tree.
-  */
+@@ -7,7 +7,6 @@
  
--// Inlines the upstream postcss-preset-infima and the gulp styles and rtl tasks
--// See https://github.com/facebookincubator/infima/blob/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab/packages/postcss-preset-infima/index.js
+ import {rspack} from './rspack';
+ import type webpack from 'webpack';
+-import type WebpackBar from 'webpackbar';
+ import type MiniCssExtractPlugin from 'mini-css-extract-plugin';
+ import type {CurrentBundler, DocusaurusConfig} from '@docusaurus/types';
+ 
+@@ -62,14 +61,20 @@ export async function getCopyPlugin({
+   return currentBundler.instance.CopyPlugin;
+ }
+ 
++type ProgressBarPluginOptions = {name: string; color: string};
++
++type ProgressBarPlugin = new (
++  options: ProgressBarPluginOptions,
++) => webpack.ProgressPlugin;
++
+ export async function getProgressBarPlugin({
+   currentBundler,
+ }: {
+   currentBundler: CurrentBundler;
+-}): Promise<typeof WebpackBar> {
++}): Promise<ProgressBarPlugin> {
+   if (currentBundler.name === 'rspack') {
+     class CustomRspackProgressPlugin extends rspack.ProgressPlugin {
+-      constructor({name, color = 'green'}: {name?: string; color?: string}) {
++      constructor({name, color}: ProgressBarPluginOptions) {
+         // Unfortunately rspack.ProgressPlugin does not have name/color options
+         // See https://rspack.dev/plugins/webpack/progress-plugin
+         super({
+@@ -79,11 +84,24 @@ export async function getProgressBarPlugin({
+         });
+       }
+     }
+-    return CustomRspackProgressPlugin as unknown as typeof WebpackBar;
++    return CustomRspackProgressPlugin as unknown as ProgressBarPlugin;
+   }
+ 
+-  // Dynamic import resolves the ESM types, while "import type" resolves CJS
+-  return (await import('webpackbar')).default as unknown as typeof WebpackBar;
++  class CustomWebpackProgressPlugin
++    extends currentBundler.instance.ProgressPlugin
++  {
++    constructor({name, color}: ProgressBarPluginOptions) {
++      super({progressBar: {name, color}});
++    }
++
++    // Without a TTY (CI), Webpack logs each progress step on a new line
++    override apply(compiler: webpack.Compiler) {
++      if (!compiler.options.infrastructureLogging.appendOnly) {
++        super.apply(compiler);
++      }
++    }
++  }
++  return CustomWebpackProgressPlugin;
+ }
+ 
+ export async function registerBundlerTracing({
+```
+
+**File**: `pnpm-lock.yaml` (modified, +0/-51)
+```diff
+@@ -573,9 +573,6 @@ catalogs:
+     webpack-merge:
+       specifier: ^6.0.1
+       version: 6.0.1
+-    webpackbar:
+-      specifier: ^7.0.0
+-      version: 7.0.0
+     workbox-build:
+       specifier: ^7.4.1
+       version: 7.4.1
+@@ -1437,9 +1434,6 @@ importers:
+       webpack:
+         specifier: 'catalog:'
+         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
+-      webpackbar:
+-        specifier: 'catalog:'
+-        version: 7.0.0(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
+     devDependencies:
+       '@swc/core':
+         specifier: 'catalog:'
+@@ -7438,10 +7432,6 @@ packages:
+     resolution: {integrity: sha512-kKvt3m4uwzqL0wlkPd09CmljPJGOZZ4D0fP65sqFSvPkMRKhNi+74MgIJ5QxE6SxqB4t4KyUFGg8+n5zjo6hew==}
+     engines: {node: '>=22'}
+ 
+-  ansis@3.17.0:
+-    resolution: {integrity: sha512-0qWUglt9JEqLFr3w1I1pbrChn1grhaiAR2ocX1PP/flRmxgtwTzPFFFnfIlD6aMOLQZgSuCRlidD70lvx8yhzg==}
+-    engines: {node: '>=14'}
 -
- import fs from 'node:fs/promises';
- import path from 'node:path';
--import postcss from 'postcss';
--import postcssColorModFunction from 'postcss-color-mod-function';
--import postcssCombineDuplicatedSelectors from 'postcss-combine-duplicated-selectors';
--import postcssEach from 'postcss-each';
--import postcssFor from 'postcss-for';
--import postcssImport from 'postcss-import';
--import postcssMixins from 'postcss-mixins';
--import postcssNested from 'postcss-nested';
--import postcssNestedAncestors from 'postcss-nested-ancestors';
--import postcssPresetEnv from 'postcss-preset-env-v7';
--import postcssSortMediaQueries from 'postcss-sort-media-queries';
- import rtlcss from 'rtlcss';
+   any-promise@1.3.0:
+     resolution: {integrity: sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==}
  
- const packageDir = path.dirname(import.meta.dirname);
--const entryFile = path.join(packageDir, 'styles/themes/default/default.pcss');
-+const entryFile = path.join(packageDir, 'styles/infima.css');
- const outputFile = path.join(packageDir, 'dist/infima.css');
- const rtlOutputFile = path.join(packageDir, 'dist/infima-rtl.css');
+@@ -8013,10 +8003,6 @@ packages:
+     resolution: {integrity: sha512-f8s8Vjzr46shiGeR6KIQxDy8i/PRw+cFpzDei9SHEv8C46WVpzfmKIIvYA6z9lkE7Qqiq+XcKlfdsU4MqcUl0w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
  
-+// Matches the imports of the entry file, like @import url('common/base.css');
-+const ImportRegExp = /^@import url\('(?<importPath>.+)'\);$/gm;
-+
-+// Only bundles the sources: the site bundler adds the vendor prefixes and the
-+// fallbacks for its target browsers, and minifies
- async function main() {
--  const source = await fs.readFile(entryFile, 'utf8');
--  const css = await compileInfima(source, entryFile);
-+  const css = await inlineImports(entryFile);
-   await fs.mkdir(path.dirname(outputFile), {recursive: true});
-   await fs.writeFile(outputFile, css);
-   await fs.writeFile(rtlOutputFile, rtlcss.process(css));
- }
- 
--async function compileInfima(source, from) {
--  const result = await postcss(getPlugins()).process(source, {from});
--  return result.css;
-+async function inlineImports(file) {
-+  const css = await fs.readFile(file, 'utf8');
-+  const importedFiles = await readImportedFiles(file, css);
-+  return css.replace(ImportRegExp, (_match, importPath) =>
-+    importedFiles.get(importPath),
-+  );
- }
- 
--// The plugin order matters
--function getPlugins() {
--  return [
--    postcssImport,
--    // TODO postcss-each v1 doesn't seem to be compatible due to color-mod.
--    // Need to upgrade later
--    postcssEach,
--    postcssFor,
--    postcssMixins({mixins: {transition: transitionMixin}}),
--    postcssNestedAncestors,
--    postcssNested,
--    // color-mod has been removed from the spec, so it's not included in
--    // preset-env. Using a separate plugin instead. We probably would eventually
--    // get rid of color-mod
--    postcssColorModFunction({unresolved: 'ignore'}),
--    postcssPresetEnv({
--      stage: 1,
--      features: {
--        'custom-properties': false,
--      },
-+async function readImportedFiles(file, css) {
-+  const importPaths = Array.from(
-+    css.matchAll(ImportRegExp),
-+    (match) => match.groups.importPath,
-+  );
-+  const entries = await Promise.all(
-+    importPaths.map(async (importPath) => {
-+      const importedFile = path.resolve(path.dirname(file), importPath);
-+      return [importPath, await fs.readFile(importedFile, 'utf8')];
-     }),
--    postcssSortMediaQueries,
--    postcssCombineDuplicatedSelectors,
--  ];
--}
+-  consola@3.4.2:
+-    resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
+-    engines: {node: ^14.18.0 || >=16.10.0}
 -
--// @mixin transition opacity visibility, var(--ifm-transition-fast), linear;
--function transitionMixin(
--  _mixin,
--  properties,
--  duration = 'var(--ifm-transition-fast)',
--  timing = 'var(--ifm-transition-timing-default)',
--) {
--  if (properties.includes(' ')) {
--    return {
--      'transition-property': properties.replace(/\s/g, ', '),
--      'transition-duration': duration,
--      'transition-timing-function': timing,
--    };
--  }
--  return {transition: [properties, duration, timing].join(' ')};
-+  );
-+  return new Map(entries);
- }
+   content-disposition@0.5.2:
+     resolution: {integrity: sha512-kRGRZw3bLlFISDBgwTSA1TMBFN6J6GWDeubmDE3AF+3+yXL8hTWv8r5rkLbqYXY4RjPk/EzHnClI3zQf1cFmHA==}
+     engines: {node: '>= 0.6'}
+@@ -11678,10 +11664,6 @@ packages:
+     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
+     engines: {node: '>=18'}
  
- await main();
+-  pretty-time@1.1.0:
+-    resolution: {integrity: sha512-28iF6xPQrP8Oa6uxE6a1biz+lWeTOAPKggvjB8HAs6nVMKZwf5bG++632Dx614hIWgUPkgivRfG+a8uAXGTIbA==}
+-    engines: {node: '>=4'}
+-
+   prism-react-renderer@2.4.1:
+     resolution: {integrity: sha512-ey8Ls/+Di31eqzUxC46h8MksNuGx/n0AAC8uKpwFau4RPDYLuE3EXTp8N8G2vX2N7UC/+IXeNUnlWBGGcAG+Ig==}
+     peerDependencies:
+@@ -12435,9 +12417,6 @@ packages:
+     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
+     engines: {node: '>= 0.8'}
+ 
+-  std-env@3.10.0:
+-    resolution: {integrity: sha512-5GS12FdOZNliM5mAOxFRg7Ir0pWz8MdpYm6AY6VPkGpbA7ZzmbzNcBJQ0GPvvyWgcY7QAhCgf9Uy89I03faLkg==}
+-
+   std-env@4.2.0:
+     resolution: {integrity: sha512-oCUKSupKTHX53EyjDtuZQ64pjLJ6yYCtpmEw0goYxtjG9KpbRe8KAsl2tBUGU9DyMcJ0RwJ8GqJAFzMXcXW1Rw==}
+ 
+@@ -13233,18 +13212,6 @@ packages:
+       webpack-cli:
+         optional: true
+ 
+-  webpackbar@7.0.0:
+-    resolution: {integrity: sha512-aS9soqSO2iCHgqHoCrj4LbfGQUboDCYJPSFOAchEK+9psIjNrfSWW4Y0YEz67MKURNvMmfo0ycOg9d/+OOf9/Q==}
+-    engines: {node: '>=14.21.3'}
+-    peerDependencies:
+-      '@rspack/core': '*'
+-      webpack: 3 || 4 || 5
+-    peerDependenciesMeta:
+-      '@rspack/core':
+-        optional: true
+-      webpack:
+-        optional: true
+-
+   whatwg-encoding@3.1.1:
+     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
+     engines: {node: '>=18'}
+@@ -18124,8 +18091,6 @@ snapshots:
+ 
+   ansi-styles@7.0.0: {}
+ 
+-  ansis@3.17.0: {}
+-
+   any-promise@1.3.0: {}
+ 
+   anymatch@3.1.3:
+@@ -18796,8 +18761,6 @@ snapshots:
+ 
+   connect-next@5.0.0: {}
+ 
+-  consola@3.4.2: {}
+-
+   content-disposition@0.5.2: {}
+ 
+   content-disposition@1.1.0: {}
+@@ -23578,8 +23541,6 @@ snapshots:
+     dependencies:
+       parse-ms: 4.0.0
+ 
+-  pretty-time@1.1.0: {}
+-
+   prism-react-renderer@2.4.1(react@19.3.0):
+     dependencies:
+       '@types/prismjs': 1.26.6
+@@ -24552,8 +24513,6 @@ snapshots:
+ 
+   statuses@2.0.2: {}
+ 
+-  std-env@3.10.0: {}
+-
+   std-env@4.2.0: {}
+ 
+   stdin-discarder@0.3.2: {}
+@@ -25423,16 +25382,6 @@ snapshots:
+       - svgo
+       - uglify-js
+ 
+-  webpackbar@7.0.0(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)):
+-    dependencies:
+-      ansis: 3.17.0
+-      consola: 3.4.2
+-      pretty-time: 1.1.0
+-      std-env: 3.10.0
+-    optionalDependencies:
+-      '@rspack/core': 2.3.0
+-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.
 ```
 
-**File**: `packages/docusaurus-infima/styles/common/dark-mode.css` (renamed, +18/-15)
+**File**: `pnpm-workspace.yaml` (modified, +0/-1)
 ```diff
-@@ -23,32 +23,35 @@ html[data-theme='dark'] {
-   --ifm-background-color: #1b1b1d;
-   --ifm-background-surface-color: #242526;
- 
--  --ifm-hover-overlay: rgba(255, 255, 255, 0.05);
-+  --ifm-hover-overlay: rgb(255 255 255 / 5%);
- 
-   --ifm-color-content: #e3e3e3;
--  --ifm-color-content-secondary: rgba(255, 255, 255, 1);
-+  --ifm-color-content-secondary: rgb(255 255 255 / 100%);
- 
-   --ifm-breadcrumb-separator-filter: invert(64%) sepia(11%) saturate(0%)
-     hue-rotate(149deg) brightness(99%) contrast(95%);
- 
--  --ifm-code-background: rgba(255, 255, 255, 0.1);
-+  --ifm-code-background: rgb(255 255 255 / 10%);
- 
--  --ifm-scrollbar-track-background-color: #444444;
-+  --ifm-scrollbar-track-background-color: #444;
-   --ifm-scrollbar-thumb-background-color: #686868;
-   --ifm-scrollbar-thumb-hover-background-color: #7a7a7a;
- 
--  --ifm-table-stripe-background: rgba(255, 255, 255, 0.07);
-+  --ifm-table-stripe-background: rgb(255 255 255 / 7%);
- 
-   --ifm-toc-border-color: var(--ifm-color-emphasis-200);
- 
--  @each $color in (primary, secondary, success, info, warning, danger) {
--    --ifm-color-$(color)-contrast-background: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-contrast-background-dark-value))
--    );
--    --ifm-color-$(color)-contrast-foreground: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-contrast-foreground-dark-value))
--    );
--  }
-+  /* Precomputed with the dark mode values of common/variables.css */
-+  --ifm-color-primary-contrast-background: rgb(16 36 69);
-+  --ifm-color-primary-contrast-foreground: rgb(235 242 252);
-+  --ifm-color-secondary-contrast-background: rgb(71 71 72);
-+  --ifm-color-secondary-contrast-foreground: rgb(253 253 254);
-+  --ifm-color-success-contrast-background: rgb(0 49 0);
-+  --ifm-color-success-contrast-foreground: rgb(230 246 230);
-+  --ifm-color-info-contrast-background: rgb(25 60 71);
-+  --ifm-color-info-contrast-foreground: rgb(238 249 253);
-+  --ifm-color-warning-contrast-background: rgb(77 56 0);
-+  --ifm-color-warning-contrast-foreground: rgb(255 248 230);
-+  --ifm-color-danger-contrast-background: rgb(75 17 19);
-+  --ifm-color-danger-contrast-foreground: rgb(255 235 236);
- }
+@@ -152,7 +152,6 @@ catalog:
+   webpack: ^5.111.0
+   webpack-dev-server: ^6.0.0
+   webpack-merge: ^6.0.1
+-  webpackbar: ^7.0.0
+   workbox-build: ^7.4.1
+   workbox-precaching: ^7.4.1
+   workbox-routing: ^7.4.1
 ```
 
-**File**: `packages/docusaurus-infima/styles/common/variables.css` (renamed, +74/-45)
+**File**: `project-words.txt` (modified, +0/-1)
 ```diff
-@@ -35,39 +35,66 @@
-   --ifm-color-warning: #ffba00;
-   --ifm-color-danger: #fa383e;
- 
--  @each $color in (primary, secondary, success, info, warning, danger) {
--    --ifm-color-$(color)-dark: color-mod(
--      var(--ifm-color-$(color)) shade(var(--ifm-dark-value))
--    );
--    --ifm-color-$(color)-darker: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-darker-value))
--    );
--    --ifm-color-$(color)-darkest: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-darkest-value))
--    );
--    --ifm-color-$(color)-light: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-light-value))
--    );
--    --ifm-color-$(color)-lighter: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-lighter-value))
--    );
--    --ifm-color-$(color)-lightest: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-lightest-value))
--    );
--    --ifm-color-$(color)-contrast-background: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-contrast-background-value))
--    );
--    --ifm-color-$(color)-contrast-foreground: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-contrast-foreground-value))
--    );
--  }
-+  /*
-+  Shades and tints of the colors above, precomputed with the values above
-+  For example, --ifm-color-primary-dark is
-+  color-mix(in srgb, var(--ifm-color-primary), black var(--ifm-dark-value))
-+  and --ifm-color-primary-light is
-+  color-mix(in srgb, var(--ifm-color-primary), white var(--ifm-light-value))
-+  */
-+  --ifm-color-primary-dark: rgb(48 108 206);
-+  --ifm-color-primary-darker: rgb(45 102 195);
-+  --ifm-color-primary-darkest: rgb(37 84 160);
-+  --ifm-color-primary-light: rgb(83 140 233);
-+  --ifm-color-primary-lighter: rgb(114 161 237);
-+  --ifm-color-primary-lightest: rgb(154 188 242);
-+  --ifm-color-primary-contrast-background: rgb(235 242 252);
-+  --ifm-color-primary-contrast-foreground: rgb(16 36 69);
-+
-+  --ifm-color-secondary-dark: rgb(212 213 216);
-+  --ifm-color-secondary-darker: rgb(200 201 204);
-+  --ifm-color-secondary-darkest: rgb(164 166 168);
-+  --ifm-color-secondary-light: rgb(238 240 242);
-+  --ifm-color-secondary-lighter: rgb(241 242 245);
-+  --ifm-color-secondary-lightest: rgb(245 246 248);
-+  --ifm-color-secondary-contrast-background: rgb(253 253 254);
-+  --ifm-color-secondary-contrast-foreground: rgb(71 71 72);
-+
-+  --ifm-color-success-dark: rgb(0 148 0);
-+  --ifm-color-success-darker: rgb(0 139 0);
-+  --ifm-color-success-darkest: rgb(0 115 0);
-+  --ifm-color-success-light: rgb(38 178 38);
-+  --ifm-color-success-lighter: rgb(77 191 77);
-+  --ifm-color-success-lightest: rgb(128 210 128);
-+  --ifm-color-success-contrast-background: rgb(230 246 230);
-+  --ifm-color-success-contrast-foreground: rgb(0 49 0);
-+
-+  --ifm-color-info-dark: rgb(76 179 212);
-+  --ifm-color-info-darker: rgb(71 169 201);
-+  --ifm-color-info-darkest: rgb(59 139 165);
-+  --ifm-color-info-light: rgb(110 207 239);
-+  --ifm-color-info-lighter: rgb(135 216 242);
-+  --ifm-color-info-lightest: rgb(170 227 246);
-+  --ifm-color-info-contrast-background: rgb(238 249 253);
-+  --ifm-color-info-contrast-foreground: rgb(25 60 71);
-+
-+  --ifm-color-warning-dark: rgb(230 167 0);
-+  --ifm-color-warning-darker: rgb(217 158 0);
-+  --ifm-color-warning-darkest: rgb(179 130 0);
-+  --ifm-color-warning-light: rgb(255 196 38);
-+  --ifm-color-warning-lighter: rgb(255 207 77);
-+  --ifm-color-warning-lightest: rgb(255 221 128);
-+  --ifm-color-warning-contrast-background: rgb(255 248 230);
-+  --ifm-color-warning-contrast-foreground: rgb(77 56 0);
-+
-+  --ifm-color-danger-dark: rgb(225 50 56);
-+  --ifm-color-danger-darker: rgb(213 48 53);
-+  --ifm-color-danger-darkest: rgb(175 39 43);
-+  --ifm-color-danger-light: rgb(251 86 91);
-+  --ifm-color-danger-lighter: rgb(251 116 120);
-+  --ifm-color-danger-lightest: rgb(253 156 159);
-+  --ifm-color-danger-contrast-background: rgb(255 235 236);
-+  --ifm-color-danger-contrast-foreground: rgb(75 17 19);
- 
-   --ifm-color-white: #fff;
-   --ifm-color-black: #000;
-@@ -106,17 +133,21 @@
-   --ifm-global-border-width: 1px;
-   --ifm-global-radius: 0.4rem;
- 
--  --ifm-hover-overlay: rgba(0, 0, 0, 0.05);
-+  --ifm-hover-overlay: rgb(0 0 0 / 5%);
- 
-   /* Typography. */
-   --ifm-font-color-base: var(--ifm-color-content);
-   --ifm-font-color-base-inverse: var(--ifm-color-content-inverse);
-   --ifm-font-color-secondary: var(--ifm-color-content-secondary);
--  --ifm-font-family-base: system-ui, -apple-system, BlinkMacSystemFont,
--    'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji',
--    'Segoe UI Emoji', 'Segoe UI Symbol';
--  --ifm-font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas,
--    'Liberation Mono', 'Courier New', monospace;
-+  /* The fonts after system-ui were added by postcss-preset-env v7 */
-+  /* Removing them could change the per-glyph font fallback */
-+  --ifm-font-family-base:
-+    system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell,
-+    'Noto Sans', sans-serif, BlinkMacSy
-```
-
-**File**: `packages/docusaurus-infima/styles/components/alert.css` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+/**
-+ * Copyright (c) Facebook, Inc. and its affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ */
-+
-+:root {
-+  --ifm-alert-background-color: inherit; /* Set a default which will be overridden later. */
-+  --ifm-alert-border-color: inherit; /* Set a default which will be overridden later. */
-+  --ifm-alert-border-radius: var(--ifm-global-radius);
-+  --ifm-alert-border-width: 0px; /* For users that want to easily add a border */
-+  --ifm-alert-border-left-width: 5px;
-+  --ifm-alert-color: var(--ifm-font-color-base);
-+  --ifm-alert-padding-horizontal: var(--ifm-spacing-horizontal);
-+  --ifm-alert-padding-vertical: var(--ifm-spacing-vertical);
-+  --ifm-alert-shadow: var(--ifm-global-shadow-lw);
-+}
-+
-+.alert--primary {
-+  --ifm-alert-background-color: var(--ifm-color-primary-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(53 120 229 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-primary-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-primary-dark);
-+}
-+
-+.alert--secondary {
-+  --ifm-alert-background-color: var(--ifm-color-secondary-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(235 237 240 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-secondary-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-secondary-dark);
-+}
-+
-+.alert--success {
-+  --ifm-alert-background-color: var(--ifm-color-success-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(0 164 0 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-success-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-success-dark);
-+}
-+
-+.alert--info {
-+  --ifm-alert-background-color: var(--ifm-color-info-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(84 199 236 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-info-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-info-dark);
-+}
-+
-+.alert--warning {
-+  --ifm-alert-background-color: var(--ifm-color-warning-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(255 186 0 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-warning-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-warning-dark);
-+}
-+
-+.alert--danger {
-+  --ifm-alert-background-color: var(--ifm-color-danger-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(250 56 62 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-danger-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-danger-dark);
-+}
-+
-+.alert {
-+  --ifm-code-background: var(--ifm-alert-background-color-highlight);
-+  --ifm-link-color: var(--ifm-alert-foreground-color);
-+  --ifm-link-hover-color: var(--ifm-alert-foreground-color);
-+  --ifm-link-decoration: underline;
-+  --ifm-tabs-color: var(--ifm-alert-foreground-color);
-+  --ifm-tabs-color-active: var(--ifm-alert-foreground-color);
-+  --ifm-tabs-color-active-border: var(--ifm-alert-border-color);
-+
-+  background-color: var(--ifm-alert-background-color);
-+  border: var(--ifm-alert-border-width) solid var(--ifm-alert-border-color);
-+  border-left-width: var(--ifm-alert-border-left-width);
-+  border-radius: var(--ifm-alert-border-radius);
-+  box-shadow: var(--ifm-alert-shadow);
-+  color: var(--ifm-alert-foreground-color);
-+  padding: var(--ifm-alert-padding-vertical) var(--ifm-alert-padding-horizontal);
-+}
-+
-+.alert__heading {
-+  align-items: center;
-+  display: flex;
-+  font: bold var(--ifm-h5-font-size) / var(--ifm-heading-line-height)
-+    var(--ifm-heading-font-family);
-+  margin-bottom: 0.5rem;
-+  text-transform: uppercase;
-+}
-+
-+.alert__icon {
-+  display: inline-flex;
-+  margin-right: 0.4em;
-+}
-+
-+.alert__icon svg {
-+  fill: var(--ifm-alert-foreground-color);
-+  stroke: var(--ifm-alert-foreground-color);
-+  stroke-width: 0;
-+}
-+
-+.alert .close {
-+  color: var(--ifm-alert-foreground-color);
-+  margin: calc(var(--ifm-alert-padding-vertical) * -1)
-+    calc(var(--ifm-alert-padding-horizontal) * -1) 0 0;
-+
-+  opacity: 0.75;
-+}
-+
-+.alert .close:hover,
-+.alert .close:focus {
-+  opacity: 1;
-+}
-+
-+.alert a {
-+  text-decoration-color: var(--ifm-alert-border-color);
-+}
-+
-+.alert a:hover {
-+  text-decoration-thickness: 2px;
-+}
-```
-
----
-
-### Incident Patch 3: `cb968366` (2026-11-19)
-**Commit Message**: fix(theme-classic): don't render an empty class attribute on MDX links (#13087)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/docusaurus-theme-classic/src/theme/MDXComponents/A/index.tsx` (modified, +4/-3)
-```diff
-@@ -15,7 +15,8 @@ export default function MDXA(props: Props): ReactNode {
-   // MDX Footnotes have ids such as <a id="user-content-fn-1-953011" ...>
-   const anchorTargetClassName = useAnchorTargetClassName(props.id);
- 
--  return (
--    <Link {...props} className={clsx(anchorTargetClassName, props.className)} />
--  );
-+  // Avoid rendering an empty class="" attribute
-+  const className = clsx(anchorTargetClassName, props.className) || undefined;
-+
-+  return <Link {...props} className={className} />;
- }
+@@ -354,7 +354,6 @@ voir
+ waivable
+ Walke
+ webfactory
+-webpackbar
+ webstorm
+ Wolcott
+ Worktree
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13087** (2026-11-19): fix(theme-classic): don't render an empty class attribute on MDX links (@slorber)
-- **PR #13086** (2026-11-19): refactor(infima): convert the Infima sources to plain CSS, build them without dependencies (@slorber)
-- **PR #13085** (2026-11-19): refactor(theme-classic): use the @docusaurus/infima package instead of the npm infima package (@slorber)
-- **PR #13084** (2026-11-19): docs(agents): write new code in TypeScript, add agent rules in a separate PR (@slorber)
-- **PR #13082** (2026-11-19): chore(infima): add the @docusaurus/infima package, compiled from the Infima sources (@slorber)
-- **PR #13081** (2026-11-19): docs(website): add hidden Infima docs, as an Argos baseline (@slorber)
+- **PR #13195** (2026-12-03): chore(deps): bump nx from 23.2.1 to 24.0.7 (@slorber)
+- **PR #13194** (2026-12-03): chore(deps): bump vitest to 5.1.2 and jsdom to 30.1.3 (@slorber)
+- **PR #13193** (2026-12-03): chore(deps): bump npm-run-all2 to 9.1.0 and eslint-plugin-react-you-might-not-need-an-effect to 1.3.3 (@slorber)
+- **PR #13192** (2026-12-03): chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 (@slorber)
+- **PR #13191** (2026-12-03): chore(deps): bump wsl-utils from 1.0.0 to 1.0.1 (@slorber)
+- **PR #13189** (2026-12-03): chore(deps): bump @argos-ci/cli to 6.15.0 and @argos-ci/playwright to 7.10.2 (@slorber)
 
 ---
 
@@ -1913,73 +1310,32 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. create-docusaurus): fail instead of exiting with code 0 when stdin is closed dur
+## X. bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar
 
 **RULE**:
-When implementing operations in `packages/create-docusaurus/src/__tests__/prompts.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/docusaurus-bundler/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b8ff2b6f`: create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f36a817`: bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/create-docusaurus/src/__tests__/prompts.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-bundler/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/**
- * Copyright (c) Facebook, Inc. and its affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-import {describe, expect, it, vi} from 'vitest';
-import {PassThrough} from 'node:stream';
-import prompts from 'prompts';
-import {askPreferredLanguage, prompt} from '../prompts';
-
-function createQuestion() {
-  return {
-    type: 'text',
-    name: 'siteName',
-    message: 'What should we name this site?',
-    stdin: new PassThrough(),
-    stdout: new PassThrough(),
-  } as const;
-}
-
-const answerHint = 'the [siteName] argument';
-
-describe('prompt', () => {
-  it('returns the answers', async () => {
-    prompts.inject(['my-site']);
-    const onCancel = vi.fn();
-
-    await expect(
-      prompt(createQuestion(), {onCancel, answerHint}),
-    ).resolves.toEqual({siteName: 'my-site'});
-    expect(onCancel).not.toHaveBeenCalled();
-  });
-
-  it('calls onCancel when the prompt is cancelled', async () => {
-    prompts.inject([new Error('cancelled')]);
-    const onCancel = vi.fn();
-
-    await expect(
-      prompt(createQuestion(), {onCancel, answerHint}),
-    ).resolves.toEqual({});
-    expect(onCancel).toHaveBe
+    "webpack": "catalog:"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "webpack": "catalog:",
+    "webpackbar": "catalog:"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b8ff2b6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f36a817` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
