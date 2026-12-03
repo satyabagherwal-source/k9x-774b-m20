@@ -15495,3 +15495,5 @@
 | `CYCLE-20261203-IWQ3` | `2026-12-03T00:30:15.339Z` | `Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11864` | Yes (`279e52c2...`) |
 | `CYCLE-20261203-J95L` | `2026-12-03T00:30:31.449Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11865` | Yes (`db9440f2...`) |
 | `CYCLE-20261203-JBKJ` | `2026-12-03T00:30:34.579Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11866` | Yes (`78e85081...`) |
+| `CYCLE-20261203-VNTB` | `2026-12-03T00:40:10.319Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11867` | Yes (`08b169c0...`) |
+| `CYCLE-20261203-VYI8` | `2026-12-03T00:40:24.176Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11868` | Yes (`2c8e04e3...`) |

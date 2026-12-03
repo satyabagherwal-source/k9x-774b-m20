@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T00:30:42.419Z",
+  "last_updated": "2026-12-03T00:40:30.764Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-3QEW",
+      "id": "CD-W3L7",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3QEW-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-W3L7-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -97240,6 +97240,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-VO10",
+      "directive_title": "defer temporal column decode error formatting",
+      "source_repo": "transact-rs/sqlx",
+      "source_commit": "e7d74ad9",
+      "staged_file": "11_INBOX/candidate-directives/CD-VO10-defer-temporal-column-decode-error-formatting.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-W2QD",
+      "directive_title": "Keep row order and bounded memory in ordered COPY of a UNION ALL",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W2QD-keep-row-order-and-bounded-memory-in-ordered-copy-of-a-union-all.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-W1LX",
+      "directive_title": "mysql): defer temporal column decode error formatting",
+      "source_repo": "transact-rs-sqlx-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W1LX-mysql-defer-temporal-column-decode-error-formatting.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-5CDC53",
+      "directive_title": "Keep row order and bounded memory in ordered COPY of a UNION ALL",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5CDC53-keep-row-order-and-bounded-memory-in-ord.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-7A90BD",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A90BD-bump-version-number.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

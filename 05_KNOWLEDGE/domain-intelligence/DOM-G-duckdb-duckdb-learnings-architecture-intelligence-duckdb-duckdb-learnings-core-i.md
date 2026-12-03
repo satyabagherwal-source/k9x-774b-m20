@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T03:53:21.874Z",
+  "timestamp": "2026-12-03T00:40:29.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T03:53:21.874Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T00:40:29.505Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb-duckdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `d1621457`  
+> **Source Version**: `85526b5a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T03:53:10.021Z  
+> **Timestamp**: 2026-12-03T00:40:22.828Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:53:10.016Z  
+> **Harvest Timestamp**: 2026-12-03T00:40:22.822Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43597 stars
+- **Stars / Engagement**: 43641 stars
 
 ---
 
@@ -899,7 +899,9 @@ struct ApproxTopKOperation {
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approximate_quantile.cpp`
 ```
 #include "duckdb/common/operator/add.hpp"
+#include "duckdb/common/types/bignum_decimal.hpp"
 #include "duckdb/common/types/decimal.hpp"
+#include "duckdb/common/vector/string_vector.hpp"
 #include "duckdb/common/vector/flat_vector.hpp"
 #include "duckdb/common/vector/vector_iterator.hpp"
 #include "duckdb/common/vector/list_vector.hpp"
@@ -911,6 +913,7 @@ struct ApproxTopKOperation {
 #include "duckdb/common/serializer/serializer.hpp"
 #include "duckdb/common/serializer/deserializer.hpp"
 
+#include <cmath>
 #include <stdlib.h>
 
 namespace duckdb {
@@ -923,8 +926,9 @@ struct ApproxQuantileState {
 };
 
 struct ApproxQuantileCoding {
+	//! Encodes an input value for the sketch; type is the type of the input, which only the wide decimals read
 	template <typename INPUT_TYPE, typename SAVE_TYPE>
-	static SAVE_TYPE Encode(const INPUT_TYPE &input) {
+	static SAVE_TYPE Encode(const INPUT_TYPE &input, const LogicalType &type) {
 		return Cast::template Operation<INPUT_TYPE, SAVE_TYPE>(input);
 	}
 
@@ -941,9 +945,11 @@ struct ApproxQuantileCoding {
 		return false;
 	}
 
+	//! Decodes a quantile of the sketch into a value of the type of the result vector
 	template <typename SAVE_TYPE, typename TARGET_TYPE>
-	static void Decode(const SAVE_TYPE &source, TARGET_TYPE &target, const LogicalType &type) {
+	static void Decode(const SAVE_TYPE &source, TARGET_TYPE &target, Vector &result) {
 		Decode(source, target);
+		const auto &type = result.GetType();
 		if (type.id() != LogicalTypeId::DECIMAL) {
 			return;
 		}
@@ -958,9 +964,58 @@ struct ApproxQuantileCoding {
 	}
 };
 
+//! The bignum_t tier of decimals (above 38 digits) sketches the value of the decimal (the unscaled value divided by
+//! the power of ten of its scale) as a DOUBLE, so that the magnitude of a value decides whether the sketch holds it,
+//! not the number of digits of its width or scale: the unscaled value of 1 as a DECIMAL(310,309) has 310 digits
 template <>
-double ApproxQuantileCoding::Encode(const dtime_t &input) {
-	return Encode<int64_t, double>(input.value);
+double ApproxQuantileCoding::Encode(const bignum_t &input, const LogicalType &type) {
+	const auto val = DecimalHelper<bignum_t>::ToDouble(input, DecimalType::GetScale(type));
+	if (!Value::DoubleIsFinite(val)) {
+		// skipping the value like an infinite DOUBLE would change the result
+		throw OutOfRangeException("approx_quantile sketches its input as DOUBLE: a %s value with a magnitude "
+		                          "beyond the DOUBLE range (about 1.8e308) cannot be added to the sketch",
+		                          type.ToString());
+	}
+	return val;
+}
+
+//! A quantile of the sketch is converted to the nearest value of the DECIMAL type
+template <>
+void ApproxQuantileCoding::Decode(const double &source, bignum_t &target, Vector &result) {
+	const auto &type = result.GetType();
+	const auto width = DecimalType::GetWidth(type);
+	const auto scale = DecimalType::GetScale(type);
+	if (!Value::DoubleIsFinite(source)) {
+		// the arithmetic of the sketch overflowed (values close to the limits of the DOUBLE range)
+		throw OutOfRangeException("approx_quantile: the sketch of the %s values overflowed the DOUBLE range, the "
+		                          "approximate quantile is not a finite value",
+		                          type.ToString());
+	}
+	string unscaled;
+	if (DecimalHelper<bignum_t>::TryFromDouble(source, width, scale, unscaled)) {
+		target = bignum_t(StringVector::AddStringOrBlob(result, unscaled));
+		return;
+	}
+	// The DOUBLE nearest to a value at the top of the width can lie just beyond the largest value of the type
+	// (the DOUBLE of forty nines is 1e40): such a quantile is the largest value. Anything further out is not a
+	// quantile of values of this type (an imported state can carry any sketch)
+	string digits = source < 0 ? "-" : "";
+	digits.append(width, '9');
+	string limit;
+	if (!DecimalHelper<bignum_t>::TryParse(digits.c_str(), digits.size(), width, 0, limit)) {
+		throw InternalException("approx_quantile: could not construct the DECIMAL limit");
+	}
+	const auto limit_double = DecimalHelper<bignum_t>::ToDouble(bignum_t(string_t(limit)), scale);
+	if (std::fabs(source) > std::fabs(limit_double)) {
+		throw OutOfRangeException("approx_quantile: the approximate quantile %s is out of the range of %s",
+		                          Value::DOUBLE(source).ToString(), type.ToString());
+	}
+	target = bignum_t(StringVector::AddStringOrBlob(result, limit));
+}
+
+template <>
+double ApproxQuantileCoding::Encode(const dtime_t &input, const LogicalType &type) {
+	return Encode<int64_t, double>(input.value, type);
 }
 
 template <>
@@ -976,8 +1031,8 @@ bool ApproxQuantileCoding::Decode(const double &source, dtime_t &target) {
 }
 
 template <>
-double ApproxQuantileCoding::Encode(const dtime_tz_t &input) {
-	return Encode<uint64_t, double>(input.sort_key());
+double ApproxQuantileCoding::Encode(const dtime_tz_t &input, const LogicalType &type) {
+	return Encode<uint64_t, double>(input.sort_key(), type);
 }
 
 template <>
@@ -1000,8 +1055,8 @@ bool ApproxQuantileCoding::Decode(const double &source, dtime_tz_t &target) {
 }
 
 template <>
-double ApproxQuantileCoding::Encode(const timestamp_t &input) {
-	return Encode<int64_t, double>(input.value);
+double ApproxQuantileCoding::Encode(const timestamp_t &input, const LogicalType &type) {
+	return Encode<int64_t, double>(input.value, type);
 }
 
 template <>
@@ -1069,7 +1124,8 @@ struct ApproxQuantileOperation {
 
 	template <class INPUT_TYPE, class STATE, class OP>
 	static void Operation(STATE &state, const INPUT_TYPE &input, AggregateUnaryInput &unary_input) {
-		auto val = ApproxQuantileCoding::template Encode<INPUT_TYPE, SAVE_TYPE>(input);
+		const auto &type = unary_input.input.function.GetArguments()[0];
+		const auto val = ApproxQuantileCoding::template Encode<INPUT_TYPE, SAVE_TYPE>(input, type);
 		if (!Value::DoubleIsFinite(val)) {
 			return;
 		}
@@ -1093,84 +1149,7 @@ struct ApproxQuantileOperation {
 			target.h = allocator.Make<duckdb_tdigest::TDigest>(allocator, 100);
 		} else if (&target.h->getAllocator() != &allocator) {
 			// Copied states can share a sink arena across partitions being combined in parallel.
-			target.h = allocator.Make<duckdb_tdigest::TDigest>(allocator, *target.h);
-		}
-		if (!TryAddOperator::Operation(target.pos, source.pos, target.pos)) {
-			throw OutOfRangeException("Overflow in aggregate state combine");
-		}
-		target.h->merge(source.h);
-	}
-
-	static bool IgnoreNull() {
-		return true;
-	}
-};
-
-struct ApproxQuantileScalarOperation : public ApproxQuantileOperation {
-	template <class TARGET_TYPE, class STATE>
-	static void Finalize(STATE &state, TARGET_TYPE &target, AggregateFinalizeData &finalize_data) {
-		if (state.pos == 0) {
-			finalize_data.ReturnNull();
-			return;
-		}
-		D_ASSERT(state.h);
-		D_ASSERT(finalize_data.input.bind_data);
-		state.h->compress();
-		auto &bind_data = finalize_data.input.bind_data->template Cast<ApproximateQuantileBindData>();
-		D_ASSERT(bind_data.quantiles.size() == 1);
-		const auto source = state.h->quantile(bind_data.quantiles[0]);
-		ApproxQuantileCoding::Decode(source, target, finalize_data.result.GetType());
-	}
-};
-
-//===--------------------------------------------------------------------===//
-// State Export
-//===--------------------------------------------------------------------===//
-//! Exported state: STRUCT(count, min, max, centroids) - the value count, exact min/max and the t-digest centroids.
-LogicalType ApproxQuantileExportType() {
-	child_list_t<LogicalType> centroid_children;
-	centroid_children.emplace_back("mean", LogicalType::DOUBLE);
-	centroid_children.emplace_back("weight", LogicalType::DOUBLE);
-
-	child_list_t<LogicalType> children;
-	children.emplace_back("count", LogicalType::UBIGINT);
-	children.emplace_back("min", LogicalType::DOUBLE);
-	children.emplace_back("max", LogicalType::DOUBLE);
-	children.emplace_back("centroids", LogicalType::LIST(LogicalType::STRUCT(std::move(centroid_children))));
-	return LogicalType::STRUCT(std::move(children));
-}
-
-//! Rebuilds the quantile parameter (e.g. 0.5 or [0.25, 0.75]) from the bind data so re-binding can supply it.
-//! param_type is the declared type of the quantile argument.
-Value ApproxQuantileParameterValue(const ApproximateQuantileBindData &bind_data, const LogicalType &param_type) {
-	vector<Value> quantiles;
-	for (auto &q : bind_data.quantiles) {
-		quantiles.push_back(Value::FLOAT(q));
-	}
-	if (param_type.id() != LogicalTypeId::LIST && param_type.id() != LogicalTypeId::ARRAY) {
-		D_ASSERT(quantiles.size() == 1);
-		return quantiles[0];
-	}
-	return Value::LIST(LogicalType::FLOAT, std::move(quantiles));
-}
-
-AggregateStateLayout ApproxQuantileGetStateType(AggregateLayoutInput &input) {
-	auto &function = input.function;
-	AggregateStateLayout layout;
-	layout.type = ApproxQuantileExportType();
-	layout.total_state_size = AlignValue<idx_t>(sizeof(ApproxQuantileState));
-	if (input.bind_data && function.GetArguments().size() == 2) {
-		// the quantile parameter must be a constant at bind time (BindApproxQuantile folds it into the bind data) -
-		// record its value so that re-binding the exported state can supply it and reconstruct the bind data
-		auto &bind_data = input.bind_data->Cast<ApproximateQuantileBindData>();
-		layout.constant_parameters.emplace(1, ApproxQuantileParameterValue(bind_data, function.GetArguments()[1]));
-	}
-	return layout;
-}
-
-//! The shape of the exported state: STRUCT(count, min, max, centroids LIST(STRUCT(mean, weight)))
-using APPROX_QUANTILE_EXPORT_TYPE =
-   
+			target.h = allocator.Make<duckdb_tdigest::TDige
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/lttb.cpp`
@@ -1447,12 +1426,14 @@ auto LTTBFinalize(Vector &vec, AggregateFinalizeInputData &data, Vector &result,
 ```
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "core_functions/aggregate/quantile_state.hpp"
+#include "duckdb/common/bignum.hpp"
 #include "duckdb/common/helper.hpp"
 #include "duckdb/common/operator/abs.hpp"
 #include "duckdb/common/operator/cast_operators.hpp"
 #include "duckdb/common/operator/subtract.hpp"
 #include "duckdb/common/smaller_binary.hpp"
 #include "duckdb/common/typedefs.hpp"
+#include "duckdb/common/types/string_heap.hpp"
 #include "duckdb/planner/expression.hpp"
 
 namespace duckdb {
@@ -1485,6 +1466,27 @@ struct MadAccessor {
 			const RESULT_TYPE delta = input - UnsafeNumericCast<RESULT_TYPE>(median);
 			return TryAbsOperator::Operation<RESULT_TYPE, RESULT_TYPE>(delta);
 		}
+	}
+};
+
+// bignum_t - bignum_t => bignum_t
+template <>
+struct MadAccessor<bignum_t, bignum_t, bignum_t> {
+	using INPUT_TYPE = bignum_t;
+	using RESULT_TYPE = bignum_t;
+	using MEDIAN_TYPE = bignum_t;
+	const MEDIAN_TYPE &median;
+	//! the deviations are BIGNUM blobs, which live in the heap of the accessor
+	mutable StringHeap heap;
+	explicit MadAccessor(const MEDIAN_TYPE &median_p) : median(median_p) {
+	}
+	inline RESULT_TYPE operator()(const INPUT_TYPE &input) const {
+		// the blobs order like their values: the absolute deviation is the larger value minus the smaller one
+		const auto &larger = input < median ? median : input;
+		const auto &smaller = input < median ? input : median;
+		const BignumIntermediate lhs(larger);
+		const BignumIntermediate rhs(smaller);
+		return bignum_t(BignumIntermediate::Add(heap, lhs, rhs, true));
 	}
 };
 
@@ -1613,7 +1615,17 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 		const auto med = interp.template Operation<INPUT_TYPE, MEDIAN_TYPE>(flattened.Data(), finalize_data.result);
 
 		MadAccessor<INPUT_TYPE, T, MEDIAN_TYPE> accessor(med);
-		target = interp.template Operation<INPUT_TYPE, T>(flattened.Data(), finalize_data.result, accessor);
+		if constexpr (std::is_same<T, bignum_t>::value) {
+			// BIGNUM deviations are allocated blobs: compute each one once instead of inside every comparison of the
+			// selection, replacing the flattened values (scratch space) by their deviations
+			auto values = flattened.Data();
+			for (idx_t i = 0; i < state.linked_list.total_capacity; i++) {
+				values[i] = accessor(values[i]);
+			}
+			target = interp.template Operation<INPUT_TYPE, T>(values, finalize_data.result);
+		} else {
+			target = interp.template Operation<INPUT_TYPE, T>(flattened.Data(), finalize_data.result, accessor);
+		}
 	}
 
 	template <class STATE, class INPUT_TYPE, class RESULT_TYPE>
@@ -1671,42 +1683,7 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 				if (included.AllValid()) {
 					for (const auto &frame : frames) {
 						for (auto i = frame.start; i < frame.end; ++i) {
-							deviations.push_back(mad(data[i]));
-						}
-					}
-				} else {
-					for (const auto &frame : frames) {
-						for (auto i = frame.start; i < frame.end; ++i) {
-							if (included(i)) {
-								deviations.push_back(mad(data[i]));
-							}
-						}
-					}
-				}
-
-				D_ASSERT(deviations.size() == n);
-				rdata[ridx] = interp.template Operation<RESULT_TYPE, RESULT_TYPE>(deviations.data(), result);
-			} else {
-				// The median lies between the two halves of the values stored in the sorted skip list. Absolute
-				// deviations decrease as values in the lower half approach the median and increase as values in the
-				// upper half move away from the median. Reading the lower half in reverse therefore produces two
-				// non-decreasing deviation ranges without materializing or sorting those ranges.
-				const auto left_count = (n + 1) / 2;
-				const auto right_count = n - left_count;
-				auto left = [&](idx_t i) {
-					return mad(window_state.SkipNth(left_count - i - 1));
-				};
-				auto right = [&](idx_t i) {
-					return mad(window_state.SkipNth(left_count + i));
-				};
-
-				array<RESULT_TYPE, 2> dest;
-				dest[0] = SelectUnionNth<RESULT_TYPE>(left_count, right_count, interp.FRN, left, right);
-				if (interp.CRN != interp.FRN) {
-					dest[1] = SelectUnionNth<RESULT_TYPE>(left_count, right_count, interp.CRN, left, right);
-				}
-
-				rdata[ridx] = interp.template Extract<RESULT_TYPE, RESULT_TYPE>(dest.data
+							deviations.push_
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mode.cpp`
@@ -1999,11 +1976,14 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29657** (2026-12-01): **Download duckdb-data files from blobs.duckdb.org instead of GitHub releases**
-  *Symptoms*: Downloads from the `duckdb/duckdb-data` GitHub releases fail intermittently in CI (e.g. the IMDB plan-cost and Bench IMDB jobs). This PR points every benchmark and test that uses them at `https://blobs.duckdb.org/duckdb-data/<file>` instead.  <details><summary>Details</summary>  All 74 references in 22 files used the same prefix, `https://github.com/duckdb/duckdb-data/releases/download/v1.0/`. Each one now uses `https://blobs.duckdb.org/duckdb-data/` instead, and the file names are unchanged. None of the old references are left in the repo.  Affected: - Benchmarks: IMDB and IMDB plan-cost loaders, h2oai group/join, jsonbench and jsonbench-parquet, ALP/ALPRD micro-benchmarks, ldbc download script - Tests: db-benchmark groupby/join, `parquet_long_string_stats`, `test_limit_spinlock`, `read_json`, bitpacking size calculation, ALP/ALPRD reads, external file cache tests, and a URL-only string literal in `sql_format.test`  Verification: - All 33 referenced files are served from the new location, and each has the same Content-Length as its GitHub release original. - With an httpfs build, these pass against the new URLs: `parquet_long_string_stats` (still exactly 1 GET), `read_json`, `bitpacking_size_calculation`, `internal_issue_10700`, `test_limit_spinlock.test_slow` and `alp_read.test_slow`.  </details> 
+- **Issue #29714** (2026-12-02): **Print FLOAT and DOUBLE using unrounded scaling**
+  *Symptoms*: Casting `FLOAT`/`DOUBLE` to `VARCHAR` used `duckdb_fmt::format("{}")`, i.e. fmt 6.1.2's Grisu with its bignum fallback. This replaces it with a port of the "unrounded scaling" algorithm by Russ Cox ([blog post](https://research.swtch.com/fp), [proof](https://research.swtch.com/fp-proof)), which is also what Go 1.27 uses for `strconv`. It needs only 2-3 64x64-bit multiplications per value and a 696-entry table of 128-bit powers of ten. The code lives in `third_party/fpfmt/fpfmt.hpp` (a port of [rsc/fpfmt](https://github.com/rsc/fpfmt), BSD-3 licensed), and the layout of the output is kept identical to what fmt produced: fixed notation for decimal exponents in [-4, 16), `1e+20`-style exponents otherwise, and a trailing `.0` for integral values.  This makes the casts about 2x faster (median of 5 runs, 10M values):  | benchmark | threads | fmt | uscale | |---|---|---|---| | `cast_double_string` (`i*0.8`) | 1 | 0.765s | 0.383s | | | 32 | 0.0296s | 0.0149s | | `cast_double_string_full_precision` (17 digits) | 1 | 1.105s | 0.564s | | | 32 | 0.0475s | 0.0220s | | `cast_double_string_exponents` (1e-300..1e300) | 1 | 1.399s | 0.580s | | | 32 | 0.0523s | 0.0230s | | `cast_float_string` | 1 | 0.956s | 0.459s | | | 32 | 0.0366s | 0.0174s |  It also fixes a bug where fmt did not always print the shortest text that reads back as the same value. For `FLOAT` this happened when two candidates of the same length were exactly equally close, in which case fmt printed all digits of the exact value
 
-- **Issue #29650** (2026-12-01): **Read compressed files through a decompression pipeline with parallel frame decoding**
-  *Symptoms*: Compressed files (gzip, zstd) are now read through a decompression pipeline that runs I/O and decompression on background tasks, and decompresses independent frames in parallel.  ```sql -- zstd files written by DuckDB now consist of independent 8 MB frames COPY lineitem TO 'lineitem.csv.zst'; SELECT count(*) FROM 'lineitem.csv.zst';   -- frames are decoded in parallel ```  <details><summary>Details</summary>  ### Problem  `CompressedFile::ReadData` interleaved I/O and decompression on the reading thread: read 32 KB (gzip) / 128 KB (zstd) from the child handle, decompress it, read again. The CSV and JSON readers call it while holding their buffer manager lock, so I/O, decompression and parsing of a compressed file all ran one after another, and decompression never used more than one core.  ### Design  `DecompressionPipeline` (`src/common/decompression_pipeline.cpp`) sits behind `CompressedFile` for reads, so all readers (CSV, JSON, `read_text`, ...) benefit without changes:  - **Read work** reads compressed chunks (256 KB local, 8 MB remote) ahead of the decoder, up to 4 at a time when the child handle supports positional parallel reads. - **Decode work** decodes the input of a *job* into 1 MB blocks. The reader just copies out of ready blocks. - Work runs on the ASYNC task pool. The reader also claims work itself while it waits, so progress never depends on pool threads (and with `async_threads=0` the reader does everything inline). - **Parallel decompression.** The stream st
+- **Issue #29703** (2026-12-02): **Speed Up Grouping, DISTINCT And Joins On A List That Comes From UNNEST**
+  *Symptoms*: Hashing a list taken from the unnested structs of a table is very slow. Grouping by it takes 33 seconds in the example below, and grouping by the elements of that list takes half a second. The same applies to `DISTINCT` and to joins on the list.  A list vector can reference only a small part of its child vector. This happens to the list field of a struct after `UNNEST`. `ListLoopHash` hashes every entry of the child anyway, on every call. So the cost of hashing a row depends on the size of the child, not on the size of its own list.  With this change, `ListLoopHash` first counts the child entries that its rows reference. When the child has at least `STANDARD_VECTOR_SIZE` entries and the rows reference less than half of them, only those entries are hashed. Otherwise nothing changes. The hash of a list is the same as before.  **Example**  A table with 20 million elements, grouped by a list field of the unnested structs:  ```sql SET threads = 16; CREATE TABLE variants AS SELECT i AS id,        [{'sample': 's' || s, 'calls': [(hash(i * 1000 + s) % 2)::INTEGER, (hash(s * 20000 + i) % 2)::INTEGER]} FOR s IN range(1000)] AS genotypes FROM range(20000) r(i);  .timer on SELECT g.calls, count(*) AS n FROM (SELECT UNNEST(genotypes) AS g FROM variants) GROUP BY ALL ORDER BY n DESC, g.calls; ```  The result is the same before and after.  ``` ┌─────────┬─────────┐ │  calls  │    n    │ │ int32[] │  int64  │ ├─────────┼─────────┤ │ [0, 0]  │ 5005603 │ │ [0, 1]  │ 5000503 │ │ [1, 0]  │ 50005
+  **Post-Mortem & Fix Analysis**:
+  > Thanks!
+  > Would like to preemptively request backport to 2.0 if this is merged. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2020,849 +2000,579 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb5ebe5f` (2026-12-01)
-**Commit Message**: Extend V2 C API and C++ API scalar functions with bind-time call replacement, monotonicity, per-call stability and a null context (#29559)
+### Incident Patch 1: `d24f8c83` (2026-12-02)
+**Commit Message**: Keep row order and bounded memory in ordered COPY of a UNION ALL (#29129)
 
-Gives scalar functions in the V2 C API and the stable C++ API three
-things built-in functions can already do. A bind callback can replace
-its call with another function. A function can declare per-argument
-monotonicity, and change it or its stability for a single call.
-Init/exec callbacks now also run without a client context (index key
-maintenance) and get a null context handle when that happens.
+An order-preserving COPY of a `UNION ALL` sinks one pipeline per branch,
+one after another. The batch writer stopped repartitioning once the
+first branch's threads finished, so every later branch stayed in memory
+until the end and the COPY ran out of memory. With one thread, the
+sequential writer flushed the next branch's full row groups before the
+previous branch's leftover rows, which wrote them out of order. This
+tracks finishing per pipeline, ends a branch's partial batch at the
+branch boundary, and has the sequential writer continue the previous
+branch's leftover rows.
 
-```cpp
-// pick(selector, value): a constant selector 10 rebinds the call as times_ten(value)
-void PickBind(ScalarFunction::BindInput &input) {
-	auto selector = input.TryGetConstantArgument(0);
-	if (selector && !selector->IsNull() && selector->Get<int64_t>() == 10) {
-		input.ReplaceCall("times_ten", {1});
-	}
-}
-
-// monotone at registration, withdrawn per call from the bind callback
-fn.SetArgumentMonotonicity(0, FunctionMonotonicity::NON_DECREASING);
-input.SetArgumentMonotonicity(0, FunctionMonotonicity::UNKNOWN);
-```
-
-<details>
-<summary>Details</summary>
-
-## Motivation
-
-Porting real extensions (e.g. ICU) to the stable API needs the bind-time
-control bu
-
-**File**: `api_spec/v2/function/properties.yaml` (modified, +27/-0)
+**File**: `src/execution/operator/persistent/physical_batch_copy_to_file.cpp` (modified, +161/-315)
 ```diff
-@@ -112,3 +112,30 @@ enums:
-       FUNCTION_PROPERTY_AGG_DISTINCT_DEPENDENT_NO:
-         value: 0x030101
-         description: "The aggregate's result is not affected by a DISTINCT modifier."
-+  FUNCTION_MONOTONICITY:
-+    description: |
-+      How the result of a scalar function changes with one of its arguments while the other arguments stay the same.
-+      The optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip
-+      row groups by their statistics, or to keep an order through the function. Declared per argument with
-+      `[[scalar_function_set_argument_monotonicity]]`, and changed for one call with
-+      `[[scalar_function_bind_set_argument_monotonicity]]`. Declaring a monotonicity the function does not have
-+      produces wrong query results. A NULL argument or result is outside the claim.
-+    values:
-+      FUNCTION_MONOTONICITY_UNKNOWN:
-+        value: 0
-+        description: "Nothing is known about how the result changes with the argument (default)."
-+      FUNCTION_MONOTONICITY_CONSTANT:
-+        value: 1
-+        description: "The result does not change with the argument."
-+      FUNCTION_MONOTONICITY_NON_DECREASING:
-+        value: 2
-+        description: "A greater argument never gives a smaller result."
-+      FUNCTION_MONOTONICITY_STRICTLY_INCREASING:
-+        value: 3
-+        description: "A greater argument always gives a greater result."
-+      FUNCTION_MONOTONICITY_NON_INCREASING:
-+        value: 4
-+        description: "A greater argument never gives a greater result."
-+      FUNCTION_MONOTONICITY_STRICTLY_DECREASING:
-+        value: 5
-+        description: "A greater argument always gives a smaller result."
-```
-
-**File**: `api_spec/v2/function/scalar.yaml` (modified, +126/-2)
-```diff
-@@ -88,7 +88,9 @@ callbacks:
-         description: Borrowed opaque handle providing access to the information available to the callback.
-       context:
-         type: context
--        description: Borrowed handle to the context of the query currently executing the callback.
-+        description: |
-+          Borrowed handle to the context of the query currently executing the callback. Null when the function
-+          runs without a client context, for example to maintain the keys of an index.
-       err:
-         type: error_info
-         indirection: 1
-@@ -102,7 +104,9 @@ callbacks:
-         description: Borrowed opaque handle providing access to the information available to the callback.
-       context:
-         type: context
--        description: Borrowed handle to the context of the query currently executing the callback.
-+        description: |
-+          Borrowed handle to the context of the query currently executing the callback. Null when the function
-+          runs without a client context, for example to maintain the keys of an index.
-       err:
-         type: error_info
-         indirection: 1
-@@ -385,6 +389,33 @@ functions:
-         description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
-     return_type: ERROR
+@@ -6,12 +6,10 @@
+ #include "duckdb/common/types/batched_data_collection.hpp"
+ #include "duckdb/common/vector_operations/vector_operations.hpp"
+ #include "duckdb/execution/operator/persistent/batch_memory_manager.hpp"
+-#include "duckdb/execution/operator/persistent/batch_task_manager.hpp"
+ #include "duckdb/execution/operator/persistent/copy_batch_slicer.hpp"
+ #include "duckdb/execution/operator/persistent/copy_output_lifecycle.hpp"
+ #include "duckdb/execution/operator/persistent/physical_copy_to_file.hpp"
+-#include "duckdb/parallel/base_pipeline_event.hpp"
+-#include "duckdb/parallel/executor_task.hpp"
++#include "duckdb/parallel/task_executor.hpp"
+ #include "duckdb/storage/buffer_manager.hpp"
+ #include "duckdb/storage/storage_info.hpp"
+ #include "duckdb/logging/logger.hpp"
+@@ -57,14 +55,6 @@ OperatorPartitionInfo PhysicalBatchCopyToFile::RequiredPartitionInfo() const {
+ //===--------------------------------------------------------------------===//
+ // States
+ //===--------------------------------------------------------------------===//
+-class BatchCopyTask {
+-public:
+-	virtual ~BatchCopyTask() {
+-	}
+-
+-	virtual void Execute(const PhysicalBatchCopyToFile &op, ClientContext &context, GlobalSinkState &gstate_p) = 0;
+-};
+-
+ struct FixedRawBatchData {
+ 	FixedRawBatchData(idx_t memory_usage_p, unique_ptr<ColumnDataCollection> collection_p)
+ 	    : memory_usage(memory_usage_p), collection(std::move(collection_p)) {
+@@ -88,16 +78,17 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
+ public:
+ 	explicit FixedBatchCopyGlobalState(ClientContext &context_p, idx_t minimum_memory_per_thread)
+ 	    : output_lifecycle(context_p), memory_manager(context_p, minimum_memory_per_thread), rows_copied(0),
+-	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false), any_finished(false),
++	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false),
+ 	      minimum_memory_per_thread(minimum_memory_per_thread) {
+ 	}
  
-+  scalar_function_set_argument_monotonicity:
-+    lifecycle:
-+      - [ "unstable", "v2.0.0", "2026-11-27" ]
-+    description: |
-+      Declares how the function's result changes with one of its arguments, see `[[FUNCTION_MONOTONICITY]]`.
-+
-+      The optimizer relies on the declaration: a filter on the result of a non-decreasing function of a column, for
-+      example, can skip the row groups whose statistics rule the argument out. Declaring a monotonicity the function
-+      does not have produces wrong query results. A call can withdraw or change the declaration for itself from the
-+      bind callback with `[[scalar_function_bind_set_argument_monotonicity]]`. Defaults to
-+      `FUNCTION_MONOTONICITY_UNKNOWN` for every argument.
-+    parameters:
-+      function:
-+        type: scalar_function
-+        description: The function to declare the monotonicity of.
-+      index:
-+        type: idx
-+        description: The index of the argument, in the order the arguments are passed.
-+      monotonicity:
-+        type: FUNCTION_MONOTONICITY
-+        description: How the result changes with the argument.
-+      err:
-+        type: error_info
-+        indirection: 1
-+        description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
-+    return_type: ERROR
-+
-   scalar_function_set_resolve_types_callback:
-     lifecycle:
-       - [ "unstable", "v2.0.0", "2026-10-05" ]
-@@ -552,6 +583,99 @@ functions:
-         description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
-     return_type: ERROR
- 
-+  scalar_function_bind_set_property:
-+    lifecycle:
-+      - [ "unstable", "v2.0.0", "2026-11-27" ]
-+    description: |
-+      Sets a property of the call being bound, overriding the one the function was registered with
-+      (`[[scalar_function_set_property]]`) for this call only.
-+
-+      Only `FUNCTION_PROPERTY_STABILITY` can be set: a function whose result depends on a setting for some
-+      arguments only, e.g. on the time zone for some formats, declares `FUNCTION_PROPERTY_STABILITY_CONSISTENT` at
-+      registration and `FUNCTION_PROPERTY_STABILITY_CONSISTENT_WITHIN_QUERY` for the calls that read the setting, or
-+      the other way around. Any other key, or a value that does not belong to the key, results in an error.
-+    parameters:
-+      info:
-+        type: scalar_function_bind_info
-+        description: The bind info handle.
-+      key:
-+        type: FUNCTION_PROPERTY_KEY
-+        description: The property to set. Must be `FUNCTION_PROPERTY_STABILITY`.
-+      value:
-+        type: FUNCTION_PROPERTY_VALUE
-+        description: The value to set for the property. Must belong to `key`.
-+      err:
-+        type: error_info
-+        indirection: 1
-+        description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
-+    return_type: ERROR
-+
-+  scalar_function_bind_set_argument_monotonicity:
-+    lifecycle:
-+      - [ "unstable", "v2.0.0", "2026-11-27" ]
-+    description: |
-+      Changes the monotonicity of the call being bound in one of its arguments, overriding the declaration of
-+      `[[scalar_function_set_argument_monotonicity]]` for this call only.
-+
-+      A function that is monotone for most of its constant arguments declares the monotonicity at registration, and
-+      withdraws it with `FUNCTION_MONOTONICITY_UNKNOWN` for the calls whose constant arguments make it not monotone.
-+    parameters:
-+      info:
-+        type: scalar_function_bind_info
-+        description: The bind info handle.
-+      index:
-+        type: idx
-+        des
-```
-
-**File**: `src/include/duckdb/main/capi_v2/extension_api_v2.hpp` (modified, +17/-0)
-```diff
-@@ -1794,6 +1794,18 @@ typedef struct {
- 	DUCKDB_V2_ERROR(*duckdb_v2_data_source_exec_set_result)
- 	(duckdb_v2_data_source_exec_info_handle info, DUCKDB_V2_DATA_SOURCE_RESULT result,
- 	 duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_replace_call)
-+	(duckdb_v2_scalar_function_bind_info_handle info, const char *name, idx_t name_length, const idx_t *arg_indices,
-+	 idx_t arg_count, duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_argument_monotonicity)
-+	(duckdb_v2_scalar_function_bind_info_handle info, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
-+	 duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_property)
-+	(duckdb_v2_scalar_function_bind_info_handle info, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
-+	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_set_argument_monotonicity)
-+	(duckdb_v2_scalar_function_handle function, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
-+	 duckdb_v2_error_info_handle *err);
- 	DUCKDB_V2_ERROR(*duckdb_v2_table_function_set_property)
- 	(duckdb_v2_table_function_handle function, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
- 	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
-@@ -2595,6 +2607,11 @@ inline duckdb_ext_api_v2 CreateAPIv2(void) {
- 	result.duckdb_v2_copy_from_set_data_source = duckdb_v2_copy_from_set_data_source;
- 	result.duckdb_v2_data_source_exec_add_task = duckdb_v2_data_source_exec_add_task;
- 	result.duckdb_v2_data_source_exec_set_result = duckdb_v2_data_source_exec_set_result;
-+	result.duckdb_v2_scalar_function_bind_replace_call = duckdb_v2_scalar_function_bind_replace_call;
-+	result.duckdb_v2_scalar_function_bind_set_argument_monotonicity =
-+	    duckdb_v2_scalar_function_bind_set_argument_monotonicity;
-+	result.duckdb_v2_scalar_function_bind_set_property = duckdb_v2_scalar_function_bind_set_property;
-+	result.duckdb_v2_scalar_function_set_argument_monotonicity = duckdb_v2_scalar_function_set_argument_monotonicity;
- 	result.duckdb_v2_table_function_set_property = duckdb_v2_table_function_set_property;
- 	return result;
- }
-```
-
-**File**: `src/include/duckdb_extension_v2.h` (modified, +26/-0)
-```diff
-@@ -1868,6 +1868,18 @@ typedef struct {
- 	DUCKDB_V2_ERROR(*duckdb_v2_data_source_exec_set_result)
- 	(duckdb_v2_data_source_exec_info_handle info, DUCKDB_V2_DATA_SOURCE_RESULT result,
- 	 duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_replace_call)
-+	(duckdb_v2_scalar_function_bind_info_handle info, const char *name, idx_t name_length, const idx_t *arg_indices,
-+	 idx_t arg_count, duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_argument_monotonicity)
-+	(duckdb_v2_scalar_function_bind_info_handle info, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
-+	 duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_property)
-+	(duckdb_v2_scalar_function_bind_info_handle info, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
-+	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
-+	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_set_argument_monotonicity)
-+	(duckdb_v2_scalar_function_handle function, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
-+	 duckdb_v2_error_info_handle *err);
- 	DUCKDB_V2_ERROR(*duckdb_v2_table_function_set_property)
- 	(duckdb_v2_table_function_handle function, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
- 	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
-@@ -4248,6 +4260,20 @@ typedef struct {
- #define duckdb_v2_data_source_exec_set_result duckdb_ext_api.duckdb_v2_data_source_exec_set_result
- #endif
- #if DUCKDB_V2_API_ALLOW_UNSTABLE
-+#define duckdb_v2_scalar_function_bind_replace_call duckdb_ext_api.duckdb_v2_scalar_function_bind_replace_call
-+#endif
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
-+#define duckdb_v2_scalar_function_bind_set_argument_monotonicity                                                       \
-+	duckdb_ext_api.duckdb_v2_scalar_function_bind_set_argument_monotonicity
-+#endif
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
-+#define duckdb_v2_scalar_function_bind_set_property duckdb_ext_api.duckdb_v2_scalar_function_bind_set_property
-+#endif
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
-+#define duckdb_v2_scalar_function_set_argument_monotonicity                                                            \
-+	duckdb_ext_api.duckdb_v2_scalar_function_set_argument_monotonicity
-+#endif
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
- #define duckdb_v2_table_function_set_property duckdb_ext_api.duckdb_v2_table_function_set_property
- #endif
- // capigen:end appended
-```
-
-**File**: `src/include/duckdb_v2.h` (modified, +133/-0)
-```diff
-@@ -745,6 +745,35 @@ typedef enum DUCKDB_V2_FUNCTION_PROPERTY_VALUE {
- 	DUCKDB_V2_FUNCTION_PROPERTY_VALUE_MAX_ENUM = 0x7FFFFFFF,
- } DUCKDB_V2_FUNCTION_PROPERTY_VALUE;
- 
-+/*!
-+ * How the result of a scalar function changes with one of its arguments while the other arguments stay the same. The
-+ * optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip row groups
-+ * by their statistics, or to keep an order through the function. Declared per argument with
-+ * `duckdb_v2_scalar_function_set_argument_monotonicity()`, and changed for one call with
-+ * `duckdb_v2_scalar_function_bind_set_argument_monotonicity()`. Declaring a monotonicity the function does not have
-+ * produces wrong query results. A NULL argument or result is outside the claim.
-+ */
-+typedef enum DUCKDB_V2_FUNCTION_MONOTONICITY {
-+	//! Nothing is known about how the result changes with the argument (default).
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_UNKNOWN = 0,
-+
-+	//! The result does not change with the argument.
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_CONSTANT = 1,
-+
-+	//! A greater argument never gives a smaller result.
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_NON_DECREASING = 2,
-+
-+	//! A greater argument always gives a greater result.
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_STRICTLY_INCREASING = 3,
-+
-+	//! A greater argument never gives a greater result.
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_NON_INCREASING = 4,
-+
-+	//! A greater argument always gives a smaller result.
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_STRICTLY_DECREASING = 5,
-+	DUCKDB_V2_FUNCTION_MONOTONICITY_MAX_ENUM = 0x7FFFFFFF,
-+} DUCKDB_V2_FUNCTION_MONOTONICITY;
-+
- /* --- Struct forward declarations for function properties --- */
- 
- /* --- Types for function properties --- */
-@@ -12376,6 +12405,31 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_get_generic_property(duck
-                                                                             duckdb_v2_error_info_handle *err);
- #endif
- 
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
-+/*!
-+ * Declares how the function's result changes with one of its arguments, see `DUCKDB_V2_FUNCTION_MONOTONICITY`.
-+ *
-+ * The optimizer relies on the declaration: a filter on the result of a non-decreasing function of a column, for
-+ * example, can skip the row groups whose statistics rule the argument out. Declaring a monotonicity the function does
-+ * not have produces wrong query results. A call can withdraw or change the declaration for itself from the bind
-+ * callback with `duckdb_v2_scalar_function_bind_set_argument_monotonicity()`. Defaults to
-+ * `FUNCTION_MONOTONICITY_UNKNOWN` for every argument.
-+ *
-+ * history:
-+ * - unstable: v2.0.0
-+ *
-+ * @param function The function to declare the monotonicity of.
-+ * @param index The index of the argument, in the order the arguments are passed.
-+ * @param monotonicity How the result changes with the argument.
-+ * @param err Optional. On failure, receives an opaque info handle the caller must destroy via
-+ * `duckdb_v2_error_info_destroy()`.
-+ * @return DUCKDB_V2_ERROR
-+ */
-+DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_set_argument_monotonicity(
-+    duckdb_v2_scalar_function_handle function, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
-+    duckdb_v2_error_info_handle *err);
-+#endif
-+
- #if DUCKDB_V2_API_ALLOW_UNSTABLE
- /*!
-  * Sets the optional resolve types callback of the scalar function.
-@@ -12534,6 +12588,85 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_bind_set_bind_data(
-     duckdb_v2_scalar_function_bind_info_handle info, duckdb_v2_opaque *data, duckdb_v2_error_info_handle *err);
- #endif
- 
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
-+/*!
-+ * Sets a property of the call being bound, overriding the one the function was registered with
-+ * (`duckdb_v2_scalar_function_set_property()`) for this call only.
-+ *
-+ * Only `FUNCTION_PROPERTY_STABILITY` can be set: a function whose result depends on a setting for some arguments only,
-+ * e.g. on the time zone for some formats, declares `FUNCTION_PROPERTY_STABILITY_CONSISTENT` at registration and
-+ * `FUNCTION_PROPERTY_STABILITY_CONSISTENT_WITHIN_QUERY` for the calls that read the setting, or the other way around.
-+ * Any other key, or a value that does not belong to the key, results in an error.
-+ *
-+ * history:
-+ * - unstable: v2.0.0
-+ *
-+ * @param info The bind info handle.
-+ * @param key The property to set. Must be `FUNCTION_PROPERTY_STABILITY`.
-+ * @param value The value to set for the property. Must belong to `key`.
-+ * @param err Optional. On failure, receives an opaque info handle the caller must destroy via
-+ * `duckdb_v2_error_info_destroy()`.
-+ * @return DUCKDB_V2_ERROR
-+ */
-+DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_bind_set_property(
-+    duckdb_v2_scalar_function_bind_info_handle info, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
-+    DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
-+#endif
-+
-+#if DUCKDB_V2_API_ALLOW_UNSTABLE
-+/*!
-+ * Changes the monotonicity of th
-```
-
-**File**: `src/main/capi/v2/capi_v2_func_scalar.cpp` (modified, +263/-5)
-```diff
-@@ -1,7 +1,11 @@
- #include "duckdb/main/capi_v2/capi_v2_internal.hpp"
- #include "duckdb/main/capi_v2/capi_v2_function_internal.hpp"
- #include "duckdb/catalog/catalog.hpp"
-+#include "duckdb/catalog/catalog_entry/scalar_function_catalog_entry.hpp"
-+#include "duckdb/common/limits.hpp"
-+#include "duckdb/function/function_binder.hpp"
- #include "duckdb/parser/parsed_data/create_scalar_function_info.hpp"
-+#include "duckdb/planner/binder.hpp"
- #include "duckdb/planner/expression/bound_function_expression.hpp"
- 
- namespace duckdb::capiv2 {
-@@ -23,11 +27,51 @@ class CV2FunctionData final : public FunctionData {
+ 	//! Destroy after global_state so its handle closes before cleanup.
+ 	CopyOutputLifecycle output_lifecycle;
+ 	BatchMemoryManager memory_manager;
+-	BatchTaskManager<BatchCopyTask> task_manager;
+-	mutex lock;
+-	mutex flush_lock;
++	annotated_mutex lock;
++	//! Serializes batch assembly without holding the state lock while copying or preparing.
++	annotated_mutex repartition_lock;
++	annotated_mutex flush_lock;
+ 	atomic<bool> initialized {false};
+ 	//! The total number of rows copied to the file
+ 	atomic<idx_t> rows_copied;
+@@ -116,17 +107,15 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
+ 	//! Files a rotating copy has written, in order (for RETURN_FILES and RETURN_STATS)
+ 	vector<unique_ptr<CopyToFileInfo>> rotated_files;
+ 	//! Unpartitioned batches
+-	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches;
++	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches DUCKDB_GUARDED_BY(lock);
+ 	//! The prepared batch data by batch index - ready to flush
+-	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data;
++	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data DUCKDB_GUARDED_BY(lock);
+ 	//! The index of the latest batch index that has been scheduled
+ 	atomic<idx_t> scheduled_batch_index;
+ 	//! The index of the latest batch index that has been flushed
+ 	atomic<idx_t> flushed_batch_index;
+ 	//! Whether or not any thread is flushing
+ 	atomic<bool> any_flushing;
+-	//! Whether or not any threads are finished
+-	atomic<bool> any_finished;
+ 	//! Minimum memory per thread
+ 	idx_t minimum_memory_per_thread;
+ 	//! Written file info (for RETURN_STATS)
+@@ -136,7 +125,7 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
+ 		if (initialized.load(std::memory_order_acquire)) {
+ 			return;
+ 		}
+-		lock_guard<mutex> guard(lock);
++		annotated_lock_guard<annotated_mutex> guard(lock);
+ 		if (initialized.load(std::memory_order_relaxed)) {
+ 			return;
+ 		}
+@@ -181,7 +170,7 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
+ 	void AddBatchData(idx_t batch_index, unique_ptr<PreparedBatchData> new_batch, idx_t memory_usage,
+ 	                  const CopyFunctionBatchAnalyzer &batch_analyzer) {
+ 		// move the batch data to the set of prepared batch data
+-		lock_guard<mutex> l(lock);
++		annotated_lock_guard<annotated_mutex> l(lock);
+ 		auto prepared_data = unique_ptr<FixedPreparedBatchData>(
+ 		    new FixedPreparedBatchData {memory_usage, std::move(new_batch), batch_analyzer});
+ 		auto entry = batch_data.insert(make_pair(batch_index, std::move(prepared_data)));
+@@ -198,8 +187,6 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
  	}
  };
  
-+//! The bind data of a call replaced by another call: the bound replacement, which bind_expression emits instead
-+class CV2ReplacementData final : public FunctionData {
-+public:
-+	explicit CV2ReplacementData(unique_ptr<Expression> expression_p) : expression(std::move(expression_p)) {
-+	}
-+
-+	unique_ptr<Expression> expression;
-+
-+	auto Copy() const -> unique_ptr<FunctionData> override {
-+		return make_uniq<CV2ReplacementData>(expression->Copy());
-+	}
-+
-+	auto Equals(const FunctionData &other) const -> bool override {
-+		return expression->Equals(*other.Cast<CV2ReplacementData>().expression);
-+	}
-+};
-+
- class CV2FunctionLocalState final : public FunctionLocalState {
+-enum class FixedBatchCopyState : uint8_t { SINKING_DATA = 1, PROCESSING_TASKS = 2 };
+-
+ class FixedBatchCopyLocalState : public LocalSinkState {
  public:
- 	CV2UserData handle;
- };
- 
-+//! How deep replacement calls may nest, so that a function replacing its call with itself fails to bind
-+static constexpr idx_t MAX_REPLACEMENT_DEPTH = 32;
-+//! The replacement calls being bound on this thread
-+static thread_local idx_t replacement_depth = 0;
-+
-+class CV2ReplacementDepthGuard {
-+public:
-+	CV2ReplacementDepthGuard() {
-+		if (replacement_depth >= MAX_REPLACEMENT_DEPTH) {
-+			throw BinderException(
-+			    "Scalar function replacements nest more than %llu calls deep: a function replaces its "
-+			    "call with itself, directly or through other functions",
-+			    MAX_REPLACEMENT_DEPTH);
-+		}
-+		replacement_depth++;
-+	}
-+	~CV2ReplacementDepthGuard() {
-+		replacement_depth--;
-+	}
-+	CV2ReplacementDepthGuard(const CV2ReplacementDepthGuard &) = delete;
-+	CV2ReplacementDepthGuard &operator=(const CV2ReplacementDepthGuard &) = delete;
-+};
-+
- static constexpr const char *SCALAR_BIND_DATA_ERROR =
-     "Scalar functions set the bind data through duckdb_v2_scalar_function_bind_set_bind_data";
- 
-@@ -54,8 +98,20 @@ class CV2ResolveTypesBindInfo final : public CV2FunctionBindInfo {
- 
- class CV2BindInfo {
- public:
-+	explicit CV2BindInfo(idx_t arg_count) : arg_count(arg_count) {
-+	}
-+
-+	//! The number of arguments of the call
-+	idx_t arg_count;
- 	//! The bind data the callback set, or nullptr
- 	shared_ptr<CV2UserData> out_bind_data;
-+	//! The stability the callback set for this call, if any
-+	optional<FunctionStability> stability;
-+	//! The monotonicity the callback set for this call, per argument
-+	vector<pair<idx_t, Monotonicity>> monotonicity;
-+	//! The function the callback replaced the call with, if any
-+	optional<string> replacement_name;
-+	vector<idx_t> replacement_args;
- };
- 
- static auto Convert(duckdb_v2_scalar_function_bind_info_handle info) -> CV2BindInfo * {
-@@ -144,6 +200,8 @@ class CV2ScalarFunctionInfo : public ScalarFunctionInfo {
- 	duckdb_v2_scalar_function_exec_callback_fn exec_cb = nullptr;
- 	duckdb_v2_scalar_function_stats_callback_fn stats_cb = nullptr;
- 	shared_ptr<CV2UserData> user_data = nullptr;
-+	//! The schema the function is registered in, where a replacement call is looked up
-+	Identifier schema = Identifier::DefaultSchema();
- };
- 
- static auto CV2ScalarResolveTypes(ResolveScalarFunctionTypesInput &input) -> void {
-@@ -163,13 +221,94 @@ static auto CV2ScalarResolveTypes(ResolveScalarFunctionTypesInput &input) -> voi
- 	}
- }
- 
-+//! Emits the bound replacement of a replaced call
-+static auto CV2ScalarEmitReplacement(FunctionBindExpressionInput &input) -> unique_ptr<Expression> {
-+	return input.bind_data->Cast<CV2ReplacementData>().expression->Copy();
-+}
-+
-+//! How much a stability restricts reuse of the result: VOLATILE restricts most
-+static auto StabilityRank(FunctionStability stability) -> idx_t {
-+	switch (stability) {
-+	case FunctionStability::CONSISTENT:
-+		return 0;
-+	case FunctionStability::CONSISTENT_WITHIN_QUERY:
-+		return 1;
-+	case FunctionStability::VOLATILE:
-+		return 2;
-+	default:
-+		throw InternalException("Unknown function stability");
-+	}
-+}
-+
-+//! Makes bind_expression emit the bound replacement in place of the call being bound
-+static auto CV2ScalarUseReplacement(BindScalarFunctionInput &input, unique_ptr<Expression> expression,
-+                                    const optional<FunctionStability> &bind_stability) -> unique_ptr<FunctionData> {
-+	// the call is as stable as the expression it is replaced with, which binding it already accounted for
-+	auto stability = FunctionStability::CONSISTENT;
-+	if (expression->IsVolatile()) {
-+		stability = FunctionStability::VOLATILE;
-+	} else if (expression->RequiresRebind()) {
-+		stability = FunctionStability::CONSIS
+ 	explicit FixedBatchCopyLocalState(unique_ptr<LocalFunctionData> local_state_p)
+@@ -218,8 +205,6 @@ class FixedBatchCopyLocalState : public LocalSinkState {
+ 	idx_t local_memory_usage;
+ 	//! The current batch index
+ 	optional_idx batch_index;
+-	//! Current task
+-	Fixed
 ```
 
-**File**: `test/api/capi/v2/test_capi_v2_scalar_function.cpp` (modified, +171/-0)
+**File**: `src/execution/operator/persistent/physical_copy_to_file.cpp` (modified, +9/-1)
 ```diff
-@@ -1451,4 +1451,175 @@ TEST_CASE("V2 function docs: borrowed from the function, and argument validation
- 	duckdb_v2_scalar_function_destroy(&function);
- }
- 
-+namespace {
-+
-+// pick(selector, value): a constant selector 10 replaces the call with c_add(value, value)
-+void PickBind(duckdb_v2_function_bind_info_handle info, duckdb_v2_scalar_function_bind_info_handle result,
-+              duckdb_v2_context_handle, duckdb_v2_error_info_handle *err) {
-+	duckdb_v2_value_handle selector = nullptr;
-+	if (duckdb_v2_function_bind_get_arg_value(info, 0, &selector, nullptr) != DUCKDB_V2_ERROR_NONE) {
-+		return;
-+	}
-+	int32_t value = 0;
-+	bool is_null = true;
-+	duckdb_v2_value_is_null(selector, &is_null, nullptr);
-+	if (!is_null && duckdb_v2_value_get_int(selector, &value, nullptr) == DUCKDB_V2_ERROR_NONE && value == 10) {
-+		const idx_t args[] = {1, 1};
-+		duckdb_v2_scalar_function_bind_replace_call(result, "c_add", 5, args, 2, err);
-+	}
-+	duckdb_v2_value_destroy(&selector);
-+}
-+
-+// Declares the call consistent within a query and withdraws the monotonicity of its argument
-+DUCKDB_V2_ERROR bind_property_rc = DUCKDB_V2_ERROR_API;
-+DUCKDB_V2_ERROR bind_bad_property_rc = DUCKDB_V2_ERROR_NONE;
-+DUCKDB_V2_ERROR bind_monotonicity_rc = DUCKDB_V2_ERROR_API;
-+void PropertyBind(duckdb_v2_function_bind_info_handle, duckdb_v2_scalar_function_bind_info_handle result,
-+                  duckdb_v2_context_handle, duckdb_v2_error_info_handle *) {
-+	bind_property_rc = duckdb_v2_scalar_function_bind_set_property(
-+	    result, DUCKDB_V2_FUNCTION_PROPERTY_STABILITY, DUCKDB_V2_FUNCTION_PROPERTY_STABILITY_CONSISTENT_WITHIN_QUERY,
-+	    nullptr);
-+	bind_bad_property_rc = duckdb_v2_scalar_function_bind_set_property(
-+	    result, DUCKDB_V2_FUNCTION_PROPERTY_FALLIBILITY, DUCKDB_V2_FUNCTION_PROPERTY_FALLIBILITY_FALLIBLE, nullptr);
-+	bind_monotonicity_rc = duckdb_v2_scalar_function_bind_set_argument_monotonicity(
-+	    result, 0, DUCKDB_V2_FUNCTION_MONOTONICITY_UNKNOWN, nullptr);
-+}
-+
-+// out[i] = a[i] + a[i]
-+void DoubleExec(duckdb_v2_scalar_function_exec_info_handle info, duckdb_v2_context_handle,
-+                duckdb_v2_error_info_handle *err) {
-+	duckdb_v2_vector_handle in = nullptr;
-+	duckdb_v2_vector_handle out = nullptr;
-+	idx_t count = 0;
-+	if (duckdb_v2_scalar_function_exec_get_arg(info, 0, &in, err) != DUCKDB_V2_ERROR_NONE ||
-+	    duckdb_v2_scalar_function_exec_get_result(info, &out, err) != DUCKDB_V2_ERROR_NONE ||
-+	    duckdb_v2_scalar_function_exec_get_row_count(info, &count, err) != DUCKDB_V2_ERROR_NONE) {
-+		return;
-+	}
-+	duckdb_v2_vector_view view {};
-+	void *raw = nullptr;
-+	if (duckdb_v2_vector_get_view(in, &view, err) != DUCKDB_V2_ERROR_NONE ||
-+	    duckdb_v2_vector_get_data_mutable(out, &raw, err) != DUCKDB_V2_ERROR_NONE) {
-+		return;
-+	}
-+	for (idx_t i = 0; i < count; i++) {
-+		static_cast<int32_t *>(raw)[i] = 2 * static_cast<const int32_t *>(view.data)[SelAt(view.sel, i)];
-+	}
-+}
-+
-+// Runs a statement to completion, returning the code it failed with: execution is lazy
-+DUCKDB_V2_ERROR RunToCompletion(duckdb_v2_connection_handle conn, std::string_view sql) {
-+	duckdb_v2_result_handle result = nullptr;
-+	auto rc = Query(conn, sql, &result);
-+	auto status = DUCKDB_V2_RESULT_STEP_STATUS_WAITING;
-+	while (rc == DUCKDB_V2_ERROR_NONE) {
-+		duckdb_v2_data_chunk_handle chunk = nullptr;
-+		rc = duckdb_v2_result_step(result, &chunk, &status, nullptr);
-+		if (chunk) {
-+			duckdb_v2_data_chunk_destroy(&chunk);
-+		}
-+		if (rc != DUCKDB_V2_ERROR_NONE || status == DUCKDB_V2_RESULT_STEP_STATUS_FINISHED ||
-+		    status == DUCKDB_V2_RESULT_STEP_STATUS_CANCELLED) {
-+			break;
-+		}
-+		if (status == DUCKDB_V2_RESULT_STEP_STATUS_WAITING) {
-+			rc = duckdb_v2_result_wait(result, nullptr);
-+		}
-+	}
-+	duckdb_v2_result_destroy(&result);
-+	return rc;
-+}
-+
-+duckdb_v2_scalar_function_handle MakeIntFunction(EnvFixture &fx, std::string_view name, idx_t parameters,
-+                                                 duckdb_v2_scalar_function_exec_callback_fn exec,
-+                                                 duckdb_v2_scalar_function_bind_callback_fn bind = nullptr) {
-+	auto integer = MakeType(fx.factory, DUCKDB_V2_LOGICAL_TYPE_ID_INTEGER);
-+	auto function = MakeScalar(fx.conn, name);
-+	auto sig = SigOf(function);
-+	const char *names[] = {"a", "b"};
-+	for (idx_t i = 0; i < parameters; i++) {
-+		SigParam(sig, names[i], integer);
-+	}
-+	REQUIRE(duckdb_v2_function_signature_set_return_type(sig, integer, nullptr) == DUCKDB_V2_ERROR_NONE);
-+	REQUIRE(duckdb_v2_scalar_function_set_exec_callback(function, exec, nullptr) == DUCKDB_V2_ERROR_NONE);
-+	if (bind) {
-+		REQUIRE(duckdb_v2_scalar_function_set_bind_callback(function, bind, nullptr) == DUCKDB_V2_ERROR_NONE);
-+	}
-+	duckdb_v2_logical_type_destroy(&integer);
-+	return function;
-+}
-+
-+} // namespace
-+
-+TEST_CASE("V2 scalar: a bind replaces the call with another function", "[capi_v2][scalar_function]") {
-+	EnvFixture fx;
-+	auto add = MakeIntFunction(fx, "c_add", 2, AddExec);
-+	REQUIRE(duckdb_v2_connection
+@@ -5035,7 +5035,15 @@ SinkResultType PhysicalCopyToFile::Sink(ExecutionContext &context, DataChunk &ch
+ 	idx_t offset = 0;
+ 	while (offset < chunk.size()) {
+ 		if (!lstate.batch) {
+-			lstate.batch = make_uniq<ColumnDataCollection>(context.client, expected_types);
++			if (!parallel && !per_thread_output) {
++				// a sequential copy sinks its pipelines (e.g. the children of a UNION ALL) one after another:
++				// continue the leftover of the previous pipeline, so that its rows are written before this one's
++				annotated_lock_guard<annotated_mutex> guard(gstate.last_batch_lock);
++				lstate.batch = std::move(gstate.last_batch);
++			}
++			if (!lstate.batch) {
++				lstate.batch = make_uniq<ColumnDataCollection>(context.client, expected_types);
++			}
+ 			lstate.batch->InitializeAppend(lstate.batch_append_state);
+ 		}
+ 		auto &slice = lstate.batch_slicer->Slice(chunk, offset, *lstate.batch);
 ```
 
-**File**: `test/api/cpp/CMakeLists.txt` (modified, +1/-0)
+**File**: `src/include/duckdb/execution/operator/persistent/physical_batch_copy_to_file.hpp` (modified, +1/-4)
 ```diff
-@@ -21,6 +21,7 @@ add_library(
-   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_core.cpp
-   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_custom_option.cpp
-   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_file_system.cpp
-+  ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_function_binding.cpp
-   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_log_sink.cpp
-   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_query_metrics.cpp
-   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_pragma_function.cpp
+@@ -93,11 +93,8 @@ class PhysicalBatchCopyToFile : public PhysicalOperator {
+ 	void AddLocalBatch(ClientContext &context, GlobalSinkState &gstate, LocalSinkState &state) const;
+ 	void AddRawBatchData(ClientContext &context, GlobalSinkState &gstate_p, idx_t batch_index,
+ 	                     unique_ptr<FixedRawBatchData> collection) const;
+-	void RepartitionBatches(ClientContext &context, GlobalSinkState &gstate_p, idx_t min_index,
+-	                        bool final = false) const;
++	void RepartitionBatches(ClientContext &context, GlobalSinkState &gstate_p, bool final = false) const;
+ 	void FlushBatchData(ClientContext &context, GlobalSinkState &gstate_p) const;
+-	bool ExecuteTask(ClientContext &context, GlobalSinkState &gstate_p) const;
+-	void ExecuteTasks(ClientContext &context, GlobalSinkState &gstate_p) const;
+ 	SinkFinalizeType FinalFlush(ClientContext &context, GlobalSinkState &gstate_p) const;
+ 
+ private:
+```
+
+**File**: `test/sql/copy/csv/batched_write/batch_csv_write.test_slow` (modified, +25/-0)
+```diff
+@@ -2,6 +2,31 @@
+ # description: Batched copy to file
+ # group: [batched_write]
+ 
++# Without a size target, a batch still has to become ready before it can be prepared.
++statement ok
++CREATE TABLE ready_input AS FROM range(10) t(i)
++
++foreach threads 1 4
++
++statement ok
++SET threads={threads}
++
++foreach rows 0 10
++
++statement ok
++COPY (FROM ready_input WHERE i < {rows}) TO '{TEST_DIR}/ready_{threads}_{rows}.csv' (FORMAT CSV, HEADER, PRESERVE_ORDER)
++
++query II
++SELECT count(*) = {rows}, coalesce(bool_and(i = pos - 1), true)
++FROM (SELECT i, row_number() OVER () AS pos
++      FROM read_csv('{TEST_DIR}/ready_{threads}_{rows}.csv', header=true, columns={'i': 'BIGINT'}))
++----
++true	true
++
++endloop
++
++endloop
++
+ statement ok
+ CREATE TABLE integers AS SELECT i, i // 5 AS j FROM range(1000000) t(i) ;
+ 
+```
+
+**File**: `test/sql/copy/parquet/batched_write/batch_copy_union_flushes_each_branch.test_slow` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++# name: test/sql/copy/parquet/batched_write/batch_copy_union_flushes_each_branch.test_slow
++# description: An order-preserving COPY with FILE_SIZE_BYTES of a UNION ALL flushes the batches of a finished branch while the next one runs
++# group: [batched_write]
++
++require parquet
++
++statement ok
++COPY (SELECT i AS k, md5(i::VARCHAR) || md5((i + 1)::VARCHAR) || md5((i + 2)::VARCHAR) AS s FROM range(4000000) t(i))
++TO '{TEST_DIR}/union_branches_source.parquet' (FORMAT parquet);
++
++# the whole source does not fit in memory and cannot spill, one branch does
++statement ok
++SET memory_limit='420MB';
++
++statement ok
++SET temp_directory='';
++
++statement ok
++CREATE VIEW src AS FROM '{TEST_DIR}/union_branches_source.parquet';
++
++# More workers than matching row groups makes some workers finish before the branch has drained.
++foreach threads 4 16 32
++
++statement ok
++SET threads={threads};
++
++statement ok
++COPY (
++	(SELECT * FROM src WHERE k < 500000) UNION ALL
++	(SELECT * FROM src WHERE k >= 500000 AND k < 1000000) UNION ALL
++	(SELECT * FROM src WHERE k >= 1000000 AND k < 1500000) UNION ALL
++	(SELECT * FROM src WHERE k >= 1500000 AND k < 2000000) UNION ALL
++	(SELECT * FROM src WHERE k >= 2000000 AND k < 2500000) UNION ALL
++	(SELECT * FROM src WHERE k >= 2500000 AND k < 3000000) UNION ALL
++	(SELECT * FROM src WHERE k >= 3000000 AND k < 3500000) UNION ALL
++	(SELECT * FROM src WHERE k >= 3500000)
++) TO '{TEST_DIR}/union_branches_{threads}' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '10GB');
++
++query II
++SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_branches_{threads}/*.parquet', file_row_number = true);
++----
++4000000	true
++
++endloop
+```
+
+**File**: `test/sql/copy/parquet/batched_write/batch_copy_union_partial_row_groups.test` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++# name: test/sql/copy/parquet/batched_write/batch_copy_union_partial_row_groups.test
++# description: Order-preserving COPY packs partial batches across UNION branches and input files
++# group: [batched_write]
++
++require parquet
++
++statement ok
++SET threads=4;
++
++loop i 0 3
++
++statement ok
++COPY (SELECT {i} * 256000 + j AS k FROM range(256000) t(j)) TO '{TEST_DIR}/union_partial_{i}.parquet' (FORMAT parquet, ROW_GROUP_SIZE 102400);
++
++endloop
++
++# Partial row groups are filled using rows from the next branch.
++statement ok
++COPY (
++	FROM '{TEST_DIR}/union_partial_0.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_partial_1.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_partial_2.parquet'
++) TO '{TEST_DIR}/union_partial' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '1GB', ROW_GROUP_SIZE 102400);
++
++query I
++SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/union_partial/*.parquet');
++----
++[102400, 102400, 102400, 102400, 102400, 102400, 102400, 51200]
++
++query II
++SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_partial/*.parquet', file_row_number = true);
++----
++768000	true
++
++# without FILE_SIZE_BYTES the rows keep their order too
++statement ok
++COPY (
++	FROM '{TEST_DIR}/union_partial_0.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_partial_1.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_partial_2.parquet'
++) TO '{TEST_DIR}/union_partial_single.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 102400);
++
++query I
++SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/union_partial_single.parquet');
++----
++[102400, 102400, 102400, 102400, 102400, 102400, 102400, 51200]
++
++query II
++SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_partial_single.parquet', file_row_number = true);
++----
++768000	true
++
++# The same batch sizes in a single scan use the same packing policy.
++statement ok
++COPY (
++	FROM read_parquet(['{TEST_DIR}/union_partial_0.parquet', '{TEST_DIR}/union_partial_1.parquet', '{TEST_DIR}/union_partial_2.parquet'])
++) TO '{TEST_DIR}/scan_partial.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 102400);
++
++query I
++SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/scan_partial.parquet');
++----
++[102400, 102400, 102400, 102400, 102400, 102400, 102400, 51200]
++
++query II
++SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/scan_partial.parquet', file_row_number = true);
++----
++768000	true
++
++# A tiny remainder must also wait for the following branch.
++statement ok
++COPY (FROM range(4097) t(k)) TO '{TEST_DIR}/tiny_tail.parquet' (FORMAT parquet, ROW_GROUP_SIZE 4096);
++
++statement ok
++COPY (FROM range(4097, 8193) t(k)) TO '{TEST_DIR}/after_tiny_tail.parquet' (FORMAT parquet, ROW_GROUP_SIZE 4096);
++
++statement ok
++COPY (
++	FROM '{TEST_DIR}/tiny_tail.parquet' UNION ALL
++	FROM '{TEST_DIR}/after_tiny_tail.parquet'
++) TO '{TEST_DIR}/filled_tiny_tail.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 4096);
++
++query I
++SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/filled_tiny_tail.parquet');
++----
++[4096, 4097]
++
++query II
++SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/filled_tiny_tail.parquet', file_row_number = true);
++----
++8193	true
++
++# branches smaller than a row group are still merged
++loop i 0 4
++
++statement ok
++COPY (SELECT {i} AS k) TO '{TEST_DIR}/union_small_{i}.parquet' (FORMAT parquet);
++
++endloop
++
++statement ok
++COPY (
++	FROM '{TEST_DIR}/union_small_0.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_small_1.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_small_2.parquet' UNION ALL
++	FROM '{TEST_DIR}/union_small_3.parquet'
++) TO '{TEST_DIR}/union_small' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '1GB');
++
++query II
++SELECT count(*), list(row_group_num_rows) FROM parquet_metadata('{TEST_DIR}/union_small/*.parquet');
++----
++1	[4]
+```
+
+**File**: `test/sql/copy/parquet/copy_rotation_union_order.test` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++# name: test/sql/copy/parquet/copy_rotation_union_order.test
++# description: A sequential order-preserving COPY, with and without file rotation, writes the leftover rows of each UNION ALL child before the next child's rows
++# group: [parquet]
++
++require parquet
++
++# one thread: the copy sinks the children one after another instead of using batch indexes
++statement ok
++SET threads=1;
++
++# each child leaves rows that do not fill a row group: 4596 = 2 * 2048 + 500 and 5896 = 2 * 2048 + 1800
++statement ok
++COPY (
++	(SELECT i AS k FROM range(0, 4596) r(i) ORDER BY k) UNION ALL
++	(SELECT i AS k FROM range(4596, 10492) r(i) ORDER BY k) UNION ALL
++	(SELECT i AS k FROM range(10492, 15088) r(i) ORDER BY k)
++) TO '{TEST_DIR}/rotation_union_order' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '1GB', ROW_GROUP_SIZE 2048);
++
++query II
++SELECT count(*), count(DISTINCT k) FROM '{TEST_DIR}/rotation_union_order/*.parquet'
++----
++15088	15088
++
++query I
++SELECT count(*) FROM (
++	SELECT k, lag(k) OVER (PARTITION BY filename ORDER BY file_row_number) AS previous
++	FROM read_parquet('{TEST_DIR}/rotation_union_order/*.parquet', filename = true, file_row_number = true))
++WHERE k < previous
++----
++0
++
++# the same holds without rotation
++statement ok
++COPY (
++	(SELECT i AS k FROM range(0, 4596) r(i) ORDER BY k) UNION ALL
++	(SELECT i AS k FROM range(4596, 10492) r(i) ORDER BY k) UNION ALL
++	(SELECT i AS k FROM range(10492, 15088) r(i) ORDER BY k)
++) TO '{TEST_DIR}/union_order.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 2048);
++
++query II
++SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_order.parquet', file_row_number = true)
++----
++15088	true
 ```
 
 ---
 
-### Incident Patch 2: `b601358f` (2026-12-01)
-**Commit Message**: Merge remote-tracking branch 'origin/main' into fix-29621
+### Incident Patch 2: `aaeea864` (2026-12-02)
+**Commit Message**: Fix segment pruning for shredded geometry columns (#29587)
 
-**File**: `benchmark/h2oai/group/queries/load.sql` (modified, +1/-1)
+Fix #29554
+
+A pushed-down geometry predicate could skip an entire segment after
+checkpointing. On the reported multipolygon table, `WHERE
+ST_Dimension(g) >= 0` returned 27,120 rows while an aggregate `FILTER`
+counted all 150,000. [DuckDB issue
+#29554](https://github.com/duckdb/duckdb/issues/29554)
+
+`GeoColumnData::CheckZonemap` now delegates WKB checks to the backing
+column. For other encodings, it allows direct `IS NULL` and `IS NOT
+NULL` checks to use the outer validity bitmap. Computed predicates
+evaluate the logical geometries when the physical segment statistics
+cannot answer the filter.
+
+### Verification
+
+- Added a core-only, two-row regression that failed before the fix, and
+a profiling regression that checks direct NULL pruning still skips rows.
+- The original query returned all 150,000 rows after the fix. All 56
+row-ID comparisons matched their materialized references, including
+cases with uncommitted deletes and inserts.
+- The formatter and all 52 geometry and nested-pruning tests passed
+locally. The optional encryption configuration stopped at startup
+because the local build lacked a write-capable `httpfs` crypt
+
+**File**: `src/include/duckdb/storage/table/geo_column_data.hpp` (modified, +2/-0)
 ```diff
-@@ -1 +1 @@
--CREATE TABLE x_group AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz');
-+CREATE TABLE x_group AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/G1_1e7_1e2_5_0.csv.gz');
+@@ -34,6 +34,8 @@ class GeoColumnData final : public ColumnData {
+ 	                        idx_t end_row) override;
+ 	void InitializeScan(ColumnScanState &state) override;
+ 	void InitializeScanWithOffset(ColumnScanState &state, idx_t row_idx) override;
++	FilterPropagateResult CheckZonemap(ColumnScanState &state, const ScanFilter &filter,
++	                                   optional_idx &checked_end) override;
+ 
+ 	idx_t Scan(TransactionData transaction, idx_t vector_index, ColumnScanState &state, Vector &result,
+ 	           idx_t scan_count) override;
 ```
 
-**File**: `benchmark/h2oai/join/queries/load.sql` (modified, +4/-4)
+**File**: `src/storage/table/geo_column_data.cpp` (modified, +9/-0)
 ```diff
-@@ -1,4 +1,4 @@
--CREATE TABLE IF NOT EXISTS x AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz');
--CREATE TABLE IF NOT EXISTS small AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_1e1_0_0.csv.gz');
--CREATE TABLE IF NOT EXISTS medium AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_1e4_0_0.csv.gz');
--CREATE TABLE IF NOT EXISTS big AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_1e7_0_0.csv.gz');
-+CREATE TABLE IF NOT EXISTS x AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_NA_0_0.csv.gz');
-+CREATE TABLE IF NOT EXISTS small AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_1e1_0_0.csv.gz');
-+CREATE TABLE IF NOT EXISTS medium AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_1e4_0_0.csv.gz');
-+CREATE TABLE IF NOT EXISTS big AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_1e7_0_0.csv.gz');
+@@ -58,6 +58,15 @@ void GeoColumnData::InitializeScanWithOffset(ColumnScanState &state, idx_t row_i
+ 	return base_column->InitializeScanWithOffset(state, row_idx);
+ }
+ 
++FilterPropagateResult GeoColumnData::CheckZonemap(ColumnScanState &state, const ScanFilter &filter,
++                                                  optional_idx &checked_end) {
++	// Only the outer validity of an encoded geometry describes the logical rows.
++	if (storage_type != GeometryStorageType::WKB && !IsDirectNullCheckFilter(filter.filter)) {
++		return FilterPropagateResult::NO_PRUNING_POSSIBLE;
++	}
++	return base_column->CheckZonemap(state, filter, checked_end);
++}
++
+ idx_t GeoColumnData::Scan(TransactionData transaction, idx_t vector_index, ColumnScanState &state, Vector &result,
+                           idx_t target_count) {
+ 	// Not a shredded column, so just emit the binary format immediately
 ```
 
-**File**: `benchmark/imdb/init/load.sql` (modified, +21/-21)
-```diff
-@@ -1,21 +1,21 @@
--CREATE TABLE aka_name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_name.parquet');
--CREATE TABLE aka_title AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_title.parquet');
--CREATE TABLE cast_info AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_cast_info.parquet');
--CREATE TABLE char_name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_char_name.parquet');
--CREATE TABLE comp_cast_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_comp_cast_type.parquet');
--CREATE TABLE company_name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_name.parquet');
--CREATE TABLE company_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_type.parquet');
--CREATE TABLE complete_cast AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_complete_cast.parquet');
--CREATE TABLE info_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_info_type.parquet');
--CREATE TABLE keyword AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_keyword.parquet');
--CREATE TABLE kind_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_kind_type.parquet');
--CREATE TABLE link_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_link_type.parquet');
--CREATE TABLE movie_companies AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_companies.parquet');
--CREATE TABLE movie_info AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info.parquet');
--CREATE TABLE movie_info_idx AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info_idx.parquet');
--CREATE TABLE movie_keyword AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_keyword.parquet');
--CREATE TABLE movie_link AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_link.parquet');
--CREATE TABLE name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_name.parquet');
--CREATE TABLE person_info AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_person_info.parquet');
--CREATE TABLE role_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_role_type.parquet');
--CREATE TABLE title AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_title.parquet');
-\ No newline at end of file
-+CREATE TABLE aka_name AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_aka_name.parquet');
-+CREATE TABLE aka_title AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_aka_title.parquet');
-+CREATE TABLE cast_info AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_cast_info.parquet');
-+CREATE TABLE char_name AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_char_name.parquet');
-+CREATE TABLE comp_cast_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_comp_cast_type.parquet');
-+CREATE TABLE company_name AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_company_name.parquet');
-+CREATE TABLE company_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_company_type.parquet');
-+CREATE TABLE complete_cast AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_complete_cast.parquet');
-+CREATE TABLE info_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_info_type.parquet');
-+CREATE TABLE keyword AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_keyword.parquet');
-+CREATE TABLE kind_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_kind_type.parquet');
-+CREATE TABLE link_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_link_type.parquet');
-+CREATE TABLE movie_companies AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_companies.parquet');
-+CREATE TABLE movie_info AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_info.parquet');
-+CREATE TABLE movie_info_idx AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_info_idx.parquet');
-+CREATE TABLE movie_keyword AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_keyword.parquet');
-+CREATE TABLE movie_l
-```
-
-**File**: `benchmark/imdb_plan_cost/init/load.sql` (modified, +21/-21)
-```diff
-@@ -1,21 +1,21 @@
--INSERT INTO aka_name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_name.parquet';
--INSERT INTO aka_title SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_title.parquet';
--INSERT INTO cast_info SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_cast_info.parquet';
--INSERT INTO char_name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_char_name.parquet';
--INSERT INTO comp_cast_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_comp_cast_type.parquet';
--INSERT INTO company_name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_name.parquet';
--INSERT INTO company_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_type.parquet';
--INSERT INTO complete_cast SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_complete_cast.parquet';
--INSERT INTO info_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_info_type.parquet';
--INSERT INTO keyword SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_keyword.parquet';
--INSERT INTO kind_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_kind_type.parquet';
--INSERT INTO link_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_link_type.parquet';
--INSERT INTO movie_companies SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_companies.parquet';
--INSERT INTO movie_info SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info.parquet';
--INSERT INTO movie_info_idx SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info_idx.parquet';
--INSERT INTO movie_keyword SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_keyword.parquet';
--INSERT INTO movie_link SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_link.parquet';
--INSERT INTO name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_name.parquet';
--INSERT INTO person_info SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_person_info.parquet';
--INSERT INTO role_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_role_type.parquet';
--INSERT INTO title SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_title.parquet';
-+INSERT INTO aka_name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_aka_name.parquet';
-+INSERT INTO aka_title SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_aka_title.parquet';
-+INSERT INTO cast_info SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_cast_info.parquet';
-+INSERT INTO char_name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_char_name.parquet';
-+INSERT INTO comp_cast_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_comp_cast_type.parquet';
-+INSERT INTO company_name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_company_name.parquet';
-+INSERT INTO company_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_company_type.parquet';
-+INSERT INTO complete_cast SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_complete_cast.parquet';
-+INSERT INTO info_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_info_type.parquet';
-+INSERT INTO keyword SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_keyword.parquet';
-+INSERT INTO kind_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_kind_type.parquet';
-+INSERT INTO link_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_link_type.parquet';
-+INSERT INTO movie_companies SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_companies.parquet';
-+INSERT INTO movie_info SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_info.parquet';
-+INSERT INTO movie_info_idx SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_info_idx.parquet';
-+INSERT INTO movie_keyword SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_keyword.parquet';
-+INSERT INTO movie_link SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_link.parquet';
-+INSERT INTO name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_name.parquet';
-+INSERT INTO person_info SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_person_info.parquet';
-+INSERT INTO role_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_role_type.parquet';
-+INSERT INTO title SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_title.parquet';
-```
-
-**File**: `benchmark/jsonbench-parquet/queries/load.sql` (modified, +1/-1)
+**File**: `test/sql/optimizer/nested_null_segment_pruning.test` (modified, +39/-1)
 ```diff
 @@ -1,5 +1,5 @@
- create table bluesky_raw(j VARIANT);
--insert into bluesky_raw from read_json_objects('https://github.com/duckdb/duckdb-data/releases/download/v1.0/jsonbench_file_0001.json.gz');
-+insert into bluesky_raw from read_json_objects('https://blobs.duckdb.org/duckdb-data/jsonbench_file_0001.json.gz');
- copy bluesky_raw to 'duckdb_benchmark_data/jsonbench_shredded.parquet';
- drop table bluesky_raw;
- create view bluesky as select j from 'duckdb_benchmark_data/jsonbench_shredded.parquet';
+ # name: test/sql/optimizer/nested_null_segment_pruning.test
+-# description: Segment pruning for IS NULL on STRUCT/LIST/ARRAY columns
++# description: Segment pruning for direct NULL checks on nested and geometry columns
+ # group: [optimizer]
+ 
+ require json
+@@ -51,3 +51,41 @@ SELECT query.total_rows_scanned
+ FROM '{TEST_DIR}/nested_null_profile.json'
+ ----
+ 54944
++
++# Put all-NULL validity segments and a non-NULL tail in the same shredded geometry row group.
++statement ok
++ATTACH '{TEST_DIR}/geo_validity_segments.db' AS geo_db (ROW_GROUP_SIZE 262144, BLOCK_SIZE 16384, STORAGE_VERSION 'v1.5.0')
++
++statement ok
++SET geometry_minimum_shredding_size = 0
++
++statement ok
++SET force_compression = 'uncompressed'
++
++statement ok
++CREATE TABLE geo_db.geoms AS
++SELECT (CASE WHEN i >= 131072 THEN 'MULTIPOINT (1 2, 3 4)' END)::GEOMETRY('OGC:CRS84') AS g
++FROM range(135168) r(i)
++
++statement ok
++CHECKPOINT geo_db
++
++statement ok
++SET enable_profiling = 'json'
++
++statement ok
++SET profiling_output = '{TEST_DIR}/geo_validity_profile.json'
++
++query I
++SELECT count(*) FROM geo_db.geoms WHERE g IS NOT NULL
++----
++4096
++
++statement ok
++PRAGMA disable_profiling
++
++query I
++SELECT query.total_rows_scanned BETWEEN 1 AND 135167
++FROM '{TEST_DIR}/geo_validity_profile.json'
++----
++true
 ```
 
-**File**: `benchmark/jsonbench/queries/load.sql` (modified, +1/-1)
+**File**: `test/sql/types/geo/geometry_shred_filter.test` (added, +37/-0)
 ```diff
-@@ -1,2 +1,2 @@
- create table bluesky(j VARIANT);
--insert into bluesky from read_json_objects('https://github.com/duckdb/duckdb-data/releases/download/v1.0/jsonbench_file_0001.json.gz');
-+insert into bluesky from read_json_objects('https://blobs.duckdb.org/duckdb-data/jsonbench_file_0001.json.gz');
-```
-
-**File**: `benchmark/ldbc/download-benchmark-data.py` (modified, +1/-3)
-```diff
-@@ -6,7 +6,5 @@
- dirname = os.path.dirname(os.path.realpath(__file__))
- tf = tempfile.NamedTemporaryFile()
- 
--urllib.request.urlretrieve(
--    'https://github.com/duckdb/duckdb-data/releases/download/v1.0/ldbc-snb-sf0.1.tar.gz', tf.name
--)
-+urllib.request.urlretrieve('https://blobs.duckdb.org/duckdb-data/ldbc-snb-sf0.1.tar.gz', tf.name)
- tarfile.open(tf.name).extractall(dirname)
-```
-
-**File**: `benchmark/micro/compression/alp/alp_read.benchmark` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ PRAGMA force_compression='alp';
- CREATE TABLE temperatures (
- 	temperature DOUBLE
- );
--INSERT INTO temperatures SELECT temp FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/city_temperature.parquet' t(temp), range(28);
-+INSERT INTO temperatures SELECT temp FROM 'https://blobs.duckdb.org/duckdb-data/city_temperature.parquet' t(temp), range(28);
- checkpoint;
- 
- run
-```
-
----
-
-### Incident Patch 3: `2ba10971` (2026-12-01)
-**Commit Message**: Fix the warnings ICU's own code now reports: pessimizing and redundant moves, unused variables
-
-**File**: `extension/icu/icu-dateadd.cpp` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ static duckdb::unique_ptr<FunctionData> ICUBindIntervalMonths(BindScalarFunction
- 	if (!calendar.SupportsIntervals()) {
- 		throw NotImplementedException("INTERVALs do not work with 13 month calendars. Try using DATE_DIFF instead.");
- 	}
--	return std::move(result);
-+	return result;
- }
- 
- struct ICUCalendarAdd {
-```
-
-**File**: `extension/icu/icu-datepart.cpp` (modified, +0/-1)
-```diff
-@@ -521,7 +521,6 @@ struct ICUDatePart : public ICUDateFunc {
- 	static duckdb::unique_ptr<FunctionData> BindStruct(BindScalarFunctionInput &input) {
- 		auto &bound_function = input.GetBoundFunction();
- 		auto &context = input.GetClientContext();
--		auto &arguments = input.GetArguments();
- 
- 		// collect names and deconflict, construct return type
- 		auto parts_list = input.GetConstant(0);
-```
-
-**File**: `extension/icu/icu-strptime.cpp` (modified, +1/-2)
-```diff
-@@ -178,15 +178,14 @@ struct ICUStrptime : public ICUDateFunc {
- 	static void Parse(DataChunk &args, ExpressionState &state, Vector &result) {
- 		D_ASSERT(args.ColumnCount() == 2);
- 		const auto &str_arg = args.data[0];
--		const auto &fmt_arg = args.data[1];
- 
- 		auto &func_expr = state.expr.Cast<BoundFunctionExpression>();
- 		auto &info = func_expr.BindInfo()->Cast<ICUStrptimeBindData>();
- 		auto &cache = ExecuteFunctionState::GetFunctionState(state)->Cast<CalendarCacheState>();
- 		CalendarPtr calendar_ptr(info.calendar->Copy());
- 		auto calendar = calendar_ptr.get();
- 
--		D_ASSERT(fmt_arg.GetVectorType() == VectorType::CONSTANT_VECTOR);
-+		D_ASSERT(args.data[1].GetVectorType() == VectorType::CONSTANT_VECTOR);
- 		UnaryExecutor::Execute<string_t, T>(str_arg, result, [&](string_t input) {
- 			T parsed;
- 			ParseOne(calendar, cache, input, info.formats, parsed);
-```
-
-**File**: `extension/icu/icu-table-range.cpp` (modified, +1/-1)
-```diff
-@@ -172,7 +172,7 @@ struct ICUTableRange {
- 		} else {
- 			names.emplace_back("range");
- 		}
--		return std::move(result);
-+		return result;
- 	}
- 
- 	static unique_ptr<LocalTableFunctionState> RangeDateTimeLocalInit(ExecutionContext &context,
+@@ -0,0 +1,37 @@
++# name: test/sql/types/geo/geometry_shred_filter.test
++# description: Filter CRS-typed geometries stored in shredded list segments
++# group: [geo]
++
++load {TEST_DIR}/geometry_shred_filter.db readwrite v1.5.0
++
++statement ok
++SET geometry_minimum_shredding_size = 0;
++
++statement ok
++CREATE TABLE geoms (g GEOMETRY('OGC:CRS84'));
++
++statement ok
++INSERT INTO geoms VALUES (NULL), ('MULTIPOINT (1 2, 3 4)');
++
++statement ok
++CHECKPOINT;
++
++query T
++SELECT segment_type FROM pragma_storage_info('geoms') WHERE column_path = '[0]';
++----
++STRUCT(x DOUBLE, y DOUBLE)[]
++
++query I
++SELECT rowid FROM geoms WHERE g IS NULL;
++----
++0
++
++query I
++SELECT rowid FROM geoms WHERE g IS NOT NULL;
++----
++1
++
++query I
++SELECT rowid FROM geoms WHERE ST_AsText(g) <> '';
++----
++1
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29657** (2026-12-01): Download duckdb-data files from blobs.duckdb.org instead of GitHub releases (@Robinho-MR)
-- **PR #29650** (closed): Read compressed files through a decompression pipeline with parallel frame decoding (@Robinho-MR)
-- **PR #29643** (2026-12-01): Reject positional references in generated column, DEFAULT and CHECK expressions (@carlopi)
-- **PR #29631** (2026-12-01): Support zero-column table scans instead of special-casing read_duckdb (@carlopi)
-- **PR #29630** (2026-12-01): Truncate by explicit size on Windows so concurrent reads cannot move the cut point (@carlopi)
-- **PR #29629** (2026-12-01): Initialize parquet crypto metadata in ColumnReader::InitializeRead so nested readers decrypt AAD files (@carlopi)
+- **PR #29714** (closed): Print FLOAT and DOUBLE using unrounded scaling (@JelteF)
+- **PR #29703** (2026-12-02): Speed Up Grouping, DISTINCT And Joins On A List That Comes From UNNEST (@Richard-Durkee)
+- **PR #29701** (2026-12-02): Reduce PR runtime benchmarks to execution and parser jobs (@smvv)
+- **PR #29700** (2026-12-02): Add Operator and TableFunction::SetOperator to the C++ API (@Robinho-MR)
+- **PR #29699** (2026-12-02): Reduce repeated discovery in CTE filter pushdown (@lnkuiper)
+- **PR #29698** (2026-12-03): Run V2 C API cast functions in index keys (@h4nsmuller)
 
 ---
 
@@ -2882,51 +2592,64 @@ control bu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo
+## X. Keep row order and bounded memory in ordered COPY of a UNION ALL
 
 **RULE**:
-When implementing operations in `api_spec/v2/function/properties.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/execution/operator/persistent/physical_batch_copy_to_file.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb5ebe5f`: Extend V2 C API and C++ API scalar functions with bind-time call replacement, monotonicity, per-call stability and a null context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d24f8c83`: Keep row order and bounded memory in ordered COPY of a UNION ALL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api_spec/v2/function/properties.yaml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/persistent/physical_batch_copy_to_file.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  FUNCTION_MONOTONICITY:
-    description: |
-      How the result of a scalar function changes with one of its arguments while the other arguments stay the same.
-      The optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip
-      row groups by their statistics, or to keep an order through the function. Declared per argument with
-      `[[scalar_function_set_argument_monotonicity]]`, and changed for one call with
-      `[[scalar_function_bind_set_argument_monotonicity]]`. Declaring a monotonicity the function does not have
-      produces wrong query results. A NULL argument or result is outside the claim.
-    values:
-      FUNCTION_MONOTONICITY_UNKNOWN:
-        value: 0
-        description: "Nothing is known about how the result changes with the argument (default)."
-      FUNCTION_MONOTONICITY_CONSTANT:
-        value: 1
-        description: "The result does not change with the argument."
-      FUNCTION_MONOTONICITY_NON_DECREASING:
-        value: 2
-        description: "A greater argument never gives a smaller result."
-      FUNCTION_MONOTONICITY_STRICTLY_INCREASING:
-        value: 3
-        description: "A greater argument always
+#include "duckdb/parallel/task_executor.hpp"
+	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false),
+	annotated_mutex lock;
+	//! Serializes batch assembly without holding the state lock while copying or preparing.
+	annotated_mutex repartition_lock;
+	annotated_mutex flush_lock;
+	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches DUCKDB_GUARDED_BY(lock);
+	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data DUCKDB_GUARDED_BY(lock);
+		annotated_lock_guard<annotated_mutex> guard(lock);
+		annotated_lock_guard<annotated_mutex> l(lock);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#include "duckdb/execution/operator/persistent/batch_task_manager.hpp"
+#include "duckdb/parallel/base_pipeline_event.hpp"
+#include "duckdb/parallel/executor_task.hpp"
+class BatchCopyTask {
+public:
+	virtual ~BatchCopyTask() {
+	}
+
+	virtual void Execute(const PhysicalBatchCopyToFile &op, ClientContext &context, GlobalSinkState &gstate_p) = 0;
+};
+
+	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false), any_finished(false),
+	BatchTaskManager<BatchCopyTask> task_manager;
+	mutex lock;
+	mutex flush_lock;
+	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches;
+	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data;
+	//! Whether or not any threads are finished
+	atomic<bool> any_finished;
+		lock_guard<mutex> guard(lock);
+		lock_guard<mutex> l(lock);
+enum class FixedBatchCopyState : uint8_t { SINKING_DATA = 1, PROCESSING_TASKS = 2 };
+
+	//! Current task
+	Fixed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb5ebe5f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d24f8c83` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

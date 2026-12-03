@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T00:30:42.895Z",
+  "last_updated": "2026-12-03T00:40:31.234Z",
   "total_verified_learnings": 9194,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29331,
+  "total_items": 29336,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112449,10 +112449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "d1621457",
-      "content_hash": "0415fced515a2f100c221a57072f1d6c2216865b8992c21264146d1395fb30c1",
+      "source_version": "85526b5a",
+      "content_hash": "aced89a74eb1c303bff91623f14ac294eca96f2d2edf95270c5ea05db1c786c5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T03:53:11.736Z"
+      "persisted_at": "2026-12-03T00:40:24.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112461,10 +112461,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "d1621457",
-      "content_hash": "e2c4aff55a28de654c6831ce8f77b0fe876739788b9f0d5717d5ee1a37abbc98",
+      "source_version": "85526b5a",
+      "content_hash": "573b781ca7986fa656717ca5da70eeb4afdd1f4ed9b193eb55e09c3ece141ee5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:53:11.942Z"
+      "persisted_at": "2026-12-03T00:40:24.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -220422,9 +220422,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9ab64aabd2b0acb9843d1806ff3bda2e23d309cc4767494124a0cae0acca8cb",
+      "content_hash": "ff8ff13e3cbb5378d93de81a6a833cd56b4104971995cf25a52fafea7f3003ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:18:27.543Z"
+      "persisted_at": "2026-12-03T00:40:30.993Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220434,9 +220434,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fd676895abbcaecb0ffc1f0339275631253d943fc8a218080acbe1684c8054f",
+      "content_hash": "480a21092d5745ab900bcc727668e22f7066957f7e648a3259cc204dfba43d82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:18:27.773Z"
+      "persisted_at": "2026-12-03T00:40:31.234Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -244577,8 +244577,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "d1621457",
-      "content_hash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
+      "source_version": "85526b5a",
+      "content_hash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -244651,6 +244651,11 @@
           "number": 11693,
           "title": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11868,
+          "title": "Keep row order and bounded memory in ordered COPY of a UNION ALL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244658,7 +244663,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:53:11.008Z",
+      "verified_at": "2026-12-03T00:40:23.898Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244749,9 +244754,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8582d56fd661cf8d5596265d937234cf1185308e8be5a74ed80241e5ed7ce6f",
+      "content_hash": "8570d0534cfee874cf414dafe1d50009120e184a7b4daacd739ea0ec7afd7694",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T03:53:22.248Z"
+      "persisted_at": "2026-12-03T00:40:29.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -244761,9 +244766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d41d4fc226fa34e9ded47bb4dd057c2182a2ede3f11bf3a82c64c6a75c48eb3",
+      "content_hash": "c228372446f9da225dff41e25f074d88ef3929b81c102a8620c2e94b9c7daf4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:53:22.481Z"
+      "persisted_at": "2026-12-03T00:40:30.117Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -278967,8 +278972,8 @@
       "slug": "transact-rs-sqlx",
       "platform": "github",
       "source_url": "https://github.com/transact-rs/sqlx",
-      "source_version": "af2b683a",
-      "content_hash": "1d5a6fec4b3b6a13b569d74f4c1903eeb43284d48dc6602dc9a78769d9f014f8",
+      "source_version": "e7d74ad9",
+      "content_hash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
       "dossier_path": "07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md",
       "promoted_rules": [
@@ -278991,6 +278996,11 @@
           "number": 10552,
           "title": "Add link to GitHub Sponsors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11867,
+          "title": "defer temporal column decode error formatting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278998,7 +279008,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T16:05:56.957Z",
+      "verified_at": "2026-12-03T00:40:10.033Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279052,10 +279062,10 @@
       "relative_path": "08_VERIFICATION/transact-rs-sqlx-verification-protocol-empirical-defect-shield-for-transact-rs-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for transact-rs/sqlx",
       "repository": "transact-rs/sqlx",
-      "source_version": "af2b683a",
-      "content_hash": "6f5747e4472183e6d252bd73ea12a73873f635267482b186ac97d72e7f033860",
+      "source_version": "e7d74ad9",
+      "content_hash": "b774c138a43e0b411aa137ba6a8fd9a7b9d66b3a31fdf74ba3dee1b46f9a6c64",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T16:05:57.789Z"
+      "persisted_at": "2026-12-03T00:40:11.044Z"
     },
     "rule-8903": {
       "learning_id": "rule-8903",
@@ -279141,9 +279151,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for transact-rs-sqlx-learnings",
       "repository": "transact-rs-sqlx-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4a2e3df4b5f0582ee17c296d0c8256ec0cabacdb6f133bfe769f124211dfce3",
+      "content_hash": "fdf07a6b595d83cd173d1dd7cec2c88f72c558cdd1d78d5c82e17589ae4171b8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T16:06:15.047Z"
+      "persisted_at": "2026-12-03T00:40:28.693Z"
     },
     "learn-github-appwrite-appwrite": {
       "learning_id": "learn-github-appwrite-appwrite",
@@ -301731,10 +301741,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-product-intelligence-transact-rs-sqlx-core-invariants.md",
       "title": "Product Intelligence: transact-rs/sqlx Core Invariants",
       "repository": "transact-rs/sqlx",
-      "source_version": "af2b683a",
-      "content_hash": "b94b407ea9a7a09349aa66745b0743eecc1fb6eabb30fcd2c26461aca60955f6",
+      "source_version": "e7d74ad9",
+      "content_hash": "50fe34faa032a5b7c5f81d449bf30d7cc0acbe6ae66266702bd9f7713a05be3d",
       "domain_letter": "B",
-      "persisted_at": "2026-11-25T16:05:57.614Z"
+      "persisted_at": "2026-12-03T00:40:10.824Z"
     },
     "rule-9285": {
       "learning_id": "rule-9285",
@@ -301808,9 +301818,9 @@
       "title": "Product Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "repository": "transact-rs-sqlx-learnings",
       "source_version": "HEAD",
-      "content_hash": "7241c334c054d14805c852b4389e8430711d7294b70c941df844d25324ea5675",
+      "content_hash": "97246a2a0a51e26a396f42f08faec20d727a22696a1b3ef34e51ea54141aceef",
       "domain_letter": "B",
-      "persisted_at": "2026-11-25T16:06:14.881Z"
+      "persisted_at": "2026-12-03T00:40:28.460Z"
     },
     "candidate_directive-server-use-the-correct-flag-name-in-the-custom-headers-warning": {
       "item_id": "candidate_directive-server-use-the-correct-flag-name-in-the-custom-headers-warning",
@@ -354945,13 +354955,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3QEW-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W3L7-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bbbb6f1f34ed328e70fd7c11003ddba4a36ef9ecd7f4648abafd85b874fe330",
+      "content_hash": "0e703f4a3c10d0242e009847dcab43a183595d1a5c9b4cccbb0a5a447fdca8ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:18:27.321Z"
+      "persisted_at": "2026-12-03T00:40:30.764Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -405461,6 +405471,70 @@
       "content_hash": "5817be3a7edf3951fb04d08f5c48f733bb2c680f7a114f67b6ac60168089eec8",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T00:30:42.419Z"
+    },
+    "rule-11867": {
+      "learning_id": "rule-11867",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11867,
+      "title": "defer temporal column decode error formatting",
+      "source_url": "https://github.com/transact-rs/sqlx",
+      "source_version": "e7d74ad9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:40:10.033Z"
+    },
+    "candidate_directive-defer-temporal-column-decode-error-formatting": {
+      "item_id": "candidate_directive-defer-temporal-column-decode-error-formatting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VO10-defer-temporal-column-decode-error-formatting.md",
+      "title": "defer temporal column decode error formatting",
+      "repository": "transact-rs/sqlx",
+      "source_version": "e7d74ad9",
+      "content_hash": "535c4564147f7e8b6a1ec9c1826ed33f6c112ac90f5b1efc275e1e9348b651f6",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T00:40:10.597Z"
+    },
+    "rule-11868": {
+      "learning_id": "rule-11868",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11868,
+      "title": "Keep row order and bounded memory in ordered COPY of a UNION ALL",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "85526b5a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:40:23.898Z"
+    },
+    "candidate_directive-keep-row-order-and-bounded-memory-in-ordered-copy-of-a-union-all": {
+      "item_id": "candidate_directive-keep-row-order-and-bounded-memory-in-ordered-copy-of-a-union-all",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W2QD-keep-row-order-and-bounded-memory-in-ordered-copy-of-a-union-all.md",
+      "title": "Keep row order and bounded memory in ordered COPY of a UNION ALL",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae1e9afa33cd8b4e5413d44a59c8d6bc45b5d5dd7269c5c57a14ddddc309b983",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T00:40:29.656Z"
+    },
+    "candidate_directive-mysql-defer-temporal-column-decode-error-formatting": {
+      "item_id": "candidate_directive-mysql-defer-temporal-column-decode-error-formatting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W1LX-mysql-defer-temporal-column-decode-error-formatting.md",
+      "title": "mysql): defer temporal column decode error formatting",
+      "repository": "transact-rs-sqlx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d02d0354f9b43b20ca0cd04dd852fdf3b7d6e42fe5b2979013751fc678da5edd",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T00:40:28.198Z"
     }
   },
   "ai-builder-brain": {

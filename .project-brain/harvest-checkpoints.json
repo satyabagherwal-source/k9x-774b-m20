@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T00:30:34.593Z",
+  "last_updated": "2026-12-03T00:40:24.189Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "1d5a6fec4b3b6a13b569d74f4c1903eeb43284d48dc6602dc9a78769d9f014f8",
-      "verified_at": "2026-11-25T16:05:57.197Z",
+      "content_hash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
+      "verified_at": "2026-12-03T00:40:10.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T16:05:57.197Z"
+      "last_updated": "2026-12-03T00:40:10.333Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
-      "verified_at": "2026-12-02T03:53:11.275Z",
+      "content_hash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
+      "verified_at": "2026-12-03T00:40:24.188Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:53:11.275Z"
+      "last_updated": "2026-12-03T00:40:24.188Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",

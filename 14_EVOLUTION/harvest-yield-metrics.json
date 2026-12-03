@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T00:30:34.590Z",
-  "total_cycles_completed": 14684,
-  "total_learnings_persisted": 14684,
-  "total_rules_promoted": 12863,
+  "last_updated": "2026-12-03T00:40:24.186Z",
+  "total_cycles_completed": 14686,
+  "total_learnings_persisted": 14686,
+  "total_rules_promoted": 12865,
   "history": [
-    {
-      "timestamp": "2026-12-02T07:03:28.413Z",
-      "repository": "FrancisRing/Prism",
-      "learningId": "learn-huggingface-francisring-prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T07:03:31.510Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T07:03:39.333Z",
       "repository": "pingcap/tidb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T00:30:34.590Z",
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:40:10.330Z",
+      "repository": "transact-rs/sqlx",
+      "learningId": "learn-github-transact-rs-sqlx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:40:24.186Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

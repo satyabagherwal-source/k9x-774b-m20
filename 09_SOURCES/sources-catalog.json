@@ -5283,10 +5283,10 @@
     "repository": "transact-rs/sqlx",
     "platform": "github",
     "sourceUrl": "https://github.com/transact-rs/sqlx",
-    "sourceVersion": "af2b683a",
+    "sourceVersion": "e7d74ad9",
     "license": "Apache-2.0",
-    "contentHash": "1d5a6fec4b3b6a13b569d74f4c1903eeb43284d48dc6602dc9a78769d9f014f8",
-    "lastHarvestedAt": "2026-11-25T16:05:57.179Z",
+    "contentHash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
+    "lastHarvestedAt": "2026-12-03T00:40:10.325Z",
     "learningId": "learn-github-transact-rs-sqlx"
   },
   "bergside-typeui": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "d1621457",
+    "sourceVersion": "85526b5a",
     "license": "MIT",
-    "contentHash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
-    "lastHarvestedAt": "2026-12-02T03:53:11.267Z",
+    "contentHash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
+    "lastHarvestedAt": "2026-12-03T00:40:24.180Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {

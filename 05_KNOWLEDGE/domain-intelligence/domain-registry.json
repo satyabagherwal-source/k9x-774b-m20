@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T00:30:42.653Z",
+  "last_updated": "2026-12-03T00:40:30.993Z",
   "total_records": 3188,
   "domains": {
     "A": {
@@ -9084,8 +9084,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "0415fced515a2f100c221a57072f1d6c2216865b8992c21264146d1395fb30c1",
-      "created_at": "2026-12-02T03:53:11.736Z"
+      "content_hash": "aced89a74eb1c303bff91623f14ac294eca96f2d2edf95270c5ea05db1c786c5",
+      "created_at": "2026-12-03T00:40:24.695Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -12579,8 +12579,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b9ab64aabd2b0acb9843d1806ff3bda2e23d309cc4767494124a0cae0acca8cb",
-      "created_at": "2026-12-03T00:18:27.543Z"
+      "content_hash": "ff8ff13e3cbb5378d93de81a6a833cd56b4104971995cf25a52fafea7f3003ba",
+      "created_at": "2026-12-03T00:40:30.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -19361,8 +19361,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "f8582d56fd661cf8d5596265d937234cf1185308e8be5a74ed80241e5ed7ce6f",
-      "created_at": "2026-12-02T03:53:22.248Z"
+      "content_hash": "8570d0534cfee874cf414dafe1d50009120e184a7b4daacd739ea0ec7afd7694",
+      "created_at": "2026-12-03T00:40:29.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",
@@ -33262,8 +33262,8 @@
       "title": "Product Intelligence: transact-rs/sqlx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-product-intelligence-transact-rs-sqlx-core-invariants.md",
       "repository": "transact-rs/sqlx",
-      "content_hash": "b94b407ea9a7a09349aa66745b0743eecc1fb6eabb30fcd2c26461aca60955f6",
-      "created_at": "2026-11-25T16:05:57.614Z"
+      "content_hash": "50fe34faa032a5b7c5f81d449bf30d7cc0acbe6ae66266702bd9f7713a05be3d",
+      "created_at": "2026-12-03T00:40:10.824Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-learnings-core-invariants",
@@ -33271,8 +33271,8 @@
       "title": "Product Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-learnings-product-intelligence-transact-rs-sqlx-learnings-core-.md",
       "repository": "transact-rs-sqlx-learnings",
-      "content_hash": "7241c334c054d14805c852b4389e8430711d7294b70c941df844d25324ea5675",
-      "created_at": "2026-11-25T16:06:14.881Z"
+      "content_hash": "97246a2a0a51e26a396f42f08faec20d727a22696a1b3ef34e51ea54141aceef",
+      "created_at": "2026-12-03T00:40:28.460Z"
     },
     "domain_intelligence-architecture-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pulumi-pulumi-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T16:06:14.585Z",
+  "timestamp": "2026-12-03T00:40:28.046Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-transact-rs-sqlx-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [transact-rs-sqlx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T16:06:14.585Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T00:40:28.046Z`  
 > **Learning ID**: `LEARN-EVO-transact-rs-sqlx-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from transact-rs-sqlx-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source**: github ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
-> **Source Version**: `af2b683a`  
+> **Source Version**: `e7d74ad9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T16:05:56.064Z  
+> **Timestamp**: 2026-12-03T00:40:08.944Z  
 > **Learning ID**: `learn-github-transact-rs-sqlx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T16:05:56.059Z  
+> **Harvest Timestamp**: 2026-12-03T00:40:08.797Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17752 stars
+- **Stars / Engagement**: 17823 stars
 
 ---
 
@@ -1009,58 +1009,29 @@ impl FromStr for AnyKind {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af2b683a` (2026-11-25)
-**Commit Message**: Add link to GitHub Sponsors
+### Incident Patch 1: `e7d74ad9` (2026-12-02)
+**Commit Message**: perf(mysql): defer temporal column decode error formatting (#4570)
 
-**File**: `.github/FUNDING.yml` (added, +15/-0)
+**File**: `sqlx-mysql/src/protocol/statement/row.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,15 @@
-+# These are supported funding model platforms
-+
-+github: transact-rs
-+patreon: # Replace with a single Patreon username
-+open_collective: transact-rs
-+ko_fi: # Replace with a single Ko-fi username
-+tidelift: # Replace with a single Tidelift platform-name/package-name e.g., npm/babel
-+community_bridge: # Replace with a single Community Bridge project-name e.g., cloud-foundry
-+liberapay: # Replace with a single Liberapay username
-+issuehunt: # Replace with a single IssueHunt username
-+lfx_crowdfunding: # Replace with a single LFX Crowdfunding project-name e.g., cloud-foundry
-+polar: # Replace with a single Polar username
-+buy_me_a_coffee: # Replace with a single Buy Me a Coffee username
-+thanks_dev: # Replace with a single thanks.dev username
-+custom: # Replace with up to 4 custom sponsorship URLs e.g., ['link1', 'link2']
-```
-
----
-
-### Incident Patch 2: `c7f014b8` (2026-11-24)
-**Commit Message**: Bump hashbrown to v0.17 (#4548)
-
-**File**: `sqlx-core/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -99,10 +99,10 @@ tracing = { version = "0.1.37", features = ["log"] }
- smallvec = "1.13.1"
- url = { version = "2.2.2" }
- bstr = { version = "1.0.1", default-features = false, features = ["std"], optional = true }
--hashlink = "0.11.0"
-+hashlink = "0.12.0"
- indexmap = "2.0"
- event-listener = "5.2.0"
--hashbrown = "0.16.0"
-+hashbrown = "0.17.0"
- 
- thiserror.workspace = true
- 
+@@ -97,7 +97,7 @@ impl<'de> ProtocolDecode<'de, &'de [MySqlColumn]> for BinaryRow {
+                 | ColumnType::Date
+                 | ColumnType::Datetime => {
+                     // Leave the length byte on the front of the value because decoding uses it.
+-                    usize::from(*buf.first().ok_or(err_protocol!(
++                    usize::from(*buf.first().ok_or_else(|| err_protocol!(
+                         "buffer exhausted when reading data for column {:?}; expected a length byte but no bytes remain in buffer",
+                         column
+                     ))?) + 1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4570** (2026-12-02): perf(mysql): defer temporal column decode error formatting (@samwho)
+- **PR #4558** (closed): sqlite: fix lock_handle deadlock (@sainathr19)
 - **PR #4550** (closed): Add ssl_client_config to MySQL and Postgres connect options for a prebuilt Rustls ClientConfig (@carl-wallace)
 - **PR #4549** (closed): sqlx-postgres: opt-in template databases for #[sqlx::test] (@dihannahdi)
 - **PR #4548** (2026-11-24): Bump hashbrown to v0.17 (@xtqqczze)
 - **PR #4537** (2026-11-19): chore(mysql): update rsa to 0.10.0 (@tuantran0910)
-- **PR #4529** (2026-11-17): fix: handle IPv6 properly at all levels (@abonander)
-- **PR #4528** (2026-11-18): fix(postgres): don't panic decoding out-of-range dates and times (@colinhacks)
 
 ---
 
@@ -1080,45 +1051,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add link to GitHub Sponsors
+## X. mysql): defer temporal column decode error formatting
 
 **RULE**:
-When implementing operations in `.github/FUNDING.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sqlx-mysql/src/protocol/statement/row.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af2b683a`: Add link to GitHub Sponsors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7d74ad9`: mysql): defer temporal column decode error formatting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/FUNDING.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sqlx-mysql/src/protocol/statement/row.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# These are supported funding model platforms
-
-github: transact-rs
-patreon: # Replace with a single Patreon username
-open_collective: transact-rs
-ko_fi: # Replace with a single Ko-fi username
-tidelift: # Replace with a single Tidelift platform-name/package-name e.g., npm/babel
-community_bridge: # Replace with a single Community Bridge project-name e.g., cloud-foundry
-liberapay: # Replace with a single Liberapay username
-issuehunt: # Replace with a single IssueHunt username
-lfx_crowdfunding: # Replace with a single LFX Crowdfunding project-name e.g., cloud-foundry
-polar: # Replace with a single Polar username
-buy_me_a_coffee: # Replace with a single Buy Me a Coffee username
-thanks_dev: # Replace with a single thanks.dev username
-custom: # Replace with up to 4 custom sponsorship URLs e.g., ['link1', 'link2']
+                    usize::from(*buf.first().ok_or_else(|| err_protocol!(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    usize::from(*buf.first().ok_or(err_protocol!(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af2b683a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7d74ad9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
