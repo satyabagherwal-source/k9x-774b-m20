@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T12:43:59.935Z",
-  "total_records": 3229,
+  "last_updated": "2026-12-03T12:57:36.911Z",
+  "total_records": 3233,
   "domains": {
     "A": {
       "total": 31,
@@ -1273,7 +1273,7 @@
       ]
     },
     "F": {
-      "total": 138,
+      "total": 140,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1412,7 +1412,9 @@
         "DOM-F-D29DE4C2",
         "DOM-F-1C890DC6",
         "domain_intelligence-design-intelligence-vinceglb-filekit-core-invariants",
-        "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-vinceglb-filekit-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
+        "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants"
       ]
     },
     "G": {
@@ -1956,7 +1958,7 @@
       ]
     },
     "H": {
-      "total": 788,
+      "total": 790,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2745,7 +2747,9 @@
         "domain_intelligence-technical-construction-intelligence-budibase-budibase-core-invariants",
         "domain_intelligence-technical-construction-intelligence-budibase-budibase-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-goodnight000-api-anything-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-goodnight000-api-anything-learnings-core-inv"
+        "domain_intelligence-technical-construction-intelligence-goodnight000-api-anything-learnings-core-inv",
+        "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants"
       ]
     },
     "I": {
@@ -25487,8 +25491,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "6ada235d7aa1aa2175f312cb58f818297b41fb2796390fedbff3fbac8a70fb43",
-      "created_at": "2026-12-02T12:31:04.126Z"
+      "content_hash": "d327f917497565c674d4f5409492ca437010758905146278e7c5c61131ccc0c9",
+      "created_at": "2026-12-03T12:57:27.910Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25505,8 +25509,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "5bf3c116528788adf1a0683826ca0da78dc37f505b9bd7fff3252ce75a66ce72",
-      "created_at": "2026-12-02T12:32:05.369Z"
+      "content_hash": "94dabf47b9c6d71ef07108a0188dbabf4397f1008b96250115d765e4e4fb71af",
+      "created_at": "2026-12-03T12:57:36.911Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -55539,6 +55543,42 @@
       "repository": "dubzzz-fast-check-learnings",
       "content_hash": "b6a31974d5cbd3723f6d9bc90fab2d802e03e092e17443284a2dc20e60fafa94",
       "created_at": "2026-12-03T12:19:37.064Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: gee1k/uPic Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gee1k-upic-technical-construction-intelligence-gee1k-upic-core-invariants.md",
+      "repository": "gee1k/uPic",
+      "content_hash": "5a3c9c64e79bc630b61c53d1b90f05d5fa144f364a0ee4ef9caa9eebde6c49f4",
+      "created_at": "2026-12-03T12:57:16.755Z"
+    },
+    "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: ShiGuangSchedule/shiguangschedule Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-shiguangschedule-shiguangschedule-design-intelligence-shiguangschedule-shiguangs.md",
+      "repository": "ShiGuangSchedule/shiguangschedule",
+      "content_hash": "b6ecbd4c2783cfb8bbf63c45fbc868a430ee7624cce8906438f2602a6454225e",
+      "created_at": "2026-12-03T12:57:22.959Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: gee1k-upic-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gee1k-upic-learnings-technical-construction-intelligence-gee1k-upic-learnings-co.md",
+      "repository": "gee1k-upic-learnings",
+      "content_hash": "394e419342a02e29d8400f5d1627ff4c254398baf010e253ebf698249f44fd53",
+      "created_at": "2026-12-03T12:57:32.551Z"
+    },
+    "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: shiguangschedule-shiguangschedule-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-shiguangschedule-shiguangschedule-learnings-design-intelligence-shiguangschedule.md",
+      "repository": "shiguangschedule-shiguangschedule-learnings",
+      "content_hash": "4fed9716c6b460e0ec713725d5fe2ce6e40c89cdd17cd3da488ad1f9ace34b2c",
+      "created_at": "2026-12-03T12:57:33.913Z"
     }
   }
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-IHN0",
-    "timestamp": "2026-12-01T22:22:17.292Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "aef44ea06fff1c1e6bb1a7b704afec90cdb7ae6fd39ab10693a8b8c957ca6a22",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-TGIR",
-    "timestamp": "2026-12-01T22:30:49.059Z",
-    "repository": "stabilityai/stable-diffusion-3-medium",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-    "contentHash": "4ce5a5adb2a044a068ca6908acb62298621365dbf36360a7591e11bff58cab4c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-7P4J",
-    "timestamp": "2026-12-01T22:41:53.395Z",
-    "repository": "gary23w/f-ck_data_brokers",
-    "learningId": "learn-github-gary23w-f-ck_data_brokers",
-    "contentHash": "32225c7b97c606c4b92e0a9806026c04a76a749ebc42e96fbbf0280eecc77f1b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-7RYV",
     "timestamp": "2026-12-01T22:41:57.079Z",
     "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -7490,6 +7445,51 @@
     "repository": "pola-rs/polars",
     "learningId": "learn-github-pola-rs-polars",
     "contentHash": "792c0ba0e8961eca6440ccf00cc8328dfa791d1ee43baa43e78ef4c0898de23c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7KNP",
+    "timestamp": "2026-12-03T12:57:16.117Z",
+    "repository": "gee1k/uPic",
+    "learningId": "learn-github-gee1k-upic",
+    "contentHash": "cbd9637fd4067c18d61e77da29697be42958c20935b28a19a6c5a88fabb47fd9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7PDR",
+    "timestamp": "2026-12-03T12:57:22.239Z",
+    "repository": "ShiGuangSchedule/shiguangschedule",
+    "learningId": "learn-github-shiguangschedule-shiguangschedule",
+    "contentHash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-7T8W",
+    "timestamp": "2026-12-03T12:57:27.248Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "4836d04f931ebd8dcdd2ce3ef9302d473dba1daa4bde2330447f2cb3e5b28e62",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

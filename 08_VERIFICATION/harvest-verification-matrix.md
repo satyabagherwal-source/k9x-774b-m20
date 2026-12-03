@@ -15659,3 +15659,6 @@
 | `CYCLE-20261203-PHFM` | `2026-12-03T12:43:12.130Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11996` | Yes (`3d7a2b1e...`) |
 | `CYCLE-20261203-PLJ1` | `2026-12-03T12:43:17.437Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11997` | Yes (`24020578...`) |
 | `CYCLE-20261203-QBXX` | `2026-12-03T12:43:51.669Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11998` | Yes (`792c0ba0...`) |
+| `CYCLE-20261203-7KNP` | `2026-12-03T12:57:16.117Z` | `gee1k/uPic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11999` | Yes (`cbd9637f...`) |
+| `CYCLE-20261203-7PDR` | `2026-12-03T12:57:22.239Z` | `ShiGuangSchedule/shiguangschedule` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12000` | Yes (`2d195e35...`) |
+| `CYCLE-20261203-7T8W` | `2026-12-03T12:57:27.248Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12001` | Yes (`4836d04f...`) |

@@ -23041,5 +23041,20 @@
     "qualityScore": 2517,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-03T11:08:49.047Z"
+  },
+  {
+    "name": "uPic",
+    "fullName": "gee1k/uPic",
+    "url": "https://github.com/gee1k/uPic",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "📤 uPic — Native image & file uploader for macOS, iOS, and iPadOS. Upload directly to your own storage.",
+    "stars": 3758,
+    "forks": 266,
+    "openIssues": 0,
+    "language": "Swift",
+    "qualityScore": 2209,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-03T12:55:14.192Z"
   }
 ]

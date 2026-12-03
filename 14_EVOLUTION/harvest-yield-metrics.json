@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T12:43:51.680Z",
-  "total_cycles_completed": 14841,
-  "total_learnings_persisted": 14841,
-  "total_rules_promoted": 13005,
+  "last_updated": "2026-12-03T12:57:27.259Z",
+  "total_cycles_completed": 14844,
+  "total_learnings_persisted": 14844,
+  "total_rules_promoted": 13008,
   "history": [
-    {
-      "timestamp": "2026-12-02T20:48:17.221Z",
-      "repository": "ShiftHackZ/SDAI-KMP",
-      "learningId": "learn-github-shifthackz-sdai-kmp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T20:48:23.027Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T20:57:22.610Z",
-      "repository": "CrawlCove/robots-txt-tester",
-      "learningId": "learn-github-crawlcove-robots-txt-tester",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T20:57:26.034Z",
       "repository": "SimonSchubert/Kai",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T12:43:51.680Z",
       "repository": "pola-rs/polars",
       "learningId": "learn-github-pola-rs-polars",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:57:16.129Z",
+      "repository": "gee1k/uPic",
+      "learningId": "learn-github-gee1k-upic",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:57:22.252Z",
+      "repository": "ShiGuangSchedule/shiguangschedule",
+      "learningId": "learn-github-shiguangschedule-shiguangschedule",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T12:57:27.259Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

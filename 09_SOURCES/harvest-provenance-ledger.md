@@ -15692,3 +15692,6 @@ Every entry in this ledger must capture:
 | `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `825ced59` | Multi-dimensional audit evidence | 2026-12-03T12:43:12.135Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `9228626c` | Multi-dimensional audit evidence | 2026-12-03T12:43:17.442Z |
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `ce55dc88` | Multi-dimensional audit evidence | 2026-12-03T12:43:51.674Z |
+| `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `c9d8b18f` | Multi-dimensional audit evidence | 2026-12-03T12:57:16.122Z |
+| `learn-github-shiguangschedule-shiguangschedule` | `https://github.com/ShiGuangSchedule/shiguangschedule` | `46d89d65` | Multi-dimensional audit evidence | 2026-12-03T12:57:22.245Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `105b4f8f` | Multi-dimensional audit evidence | 2026-12-03T12:57:27.252Z |

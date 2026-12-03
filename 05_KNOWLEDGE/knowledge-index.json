@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T12:44:00.149Z",
-  "total_verified_learnings": 9199,
+  "last_updated": "2026-12-03T12:57:37.188Z",
+  "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29704,
+  "total_items": 29718,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -268183,8 +268183,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "f789a3f9",
-      "content_hash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
+      "source_version": "105b4f8f",
+      "content_hash": "4836d04f931ebd8dcdd2ce3ef9302d473dba1daa4bde2330447f2cb3e5b28e62",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -268267,6 +268267,11 @@
           "number": 11776,
           "title": "Rework docs for `Codec`/`Reader` types",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12001,
+          "title": "update rust crate asn1 to 0.25",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268274,7 +268279,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:31:03.368Z",
+      "verified_at": "2026-12-03T12:57:26.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268316,10 +268321,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "f789a3f9",
-      "content_hash": "6ada235d7aa1aa2175f312cb58f818297b41fb2796390fedbff3fbac8a70fb43",
+      "source_version": "105b4f8f",
+      "content_hash": "d327f917497565c674d4f5409492ca437010758905146278e7c5c61131ccc0c9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:31:04.126Z"
+      "persisted_at": "2026-12-03T12:57:27.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -268328,10 +268333,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "f789a3f9",
-      "content_hash": "219775416cb0e08084c1e9972602b1416870fd86102e86b9a173eb194daa9e41",
+      "source_version": "105b4f8f",
+      "content_hash": "49c359de88f9a98633f785dd8cf77a17b739c0eeddfd0d094b19f88a5fca5be3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:31:04.315Z"
+      "persisted_at": "2026-12-03T12:57:28.236Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -268391,9 +268396,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bf3c116528788adf1a0683826ca0da78dc37f505b9bd7fff3252ce75a66ce72",
+      "content_hash": "94dabf47b9c6d71ef07108a0188dbabf4397f1008b96250115d765e4e4fb71af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:32:05.369Z"
+      "persisted_at": "2026-12-03T12:57:36.911Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -268403,9 +268408,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "1abf44fe968e4b281d126559ccf2ba1afdd76e0a8b4c496ce7d550b1d8f6c81f",
+      "content_hash": "1a8c0b6aab2b7baf5c126550da5f4ab4f39fb72258839f5746360230d58f2968",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:32:05.600Z"
+      "persisted_at": "2026-12-03T12:57:37.188Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -321702,14 +321707,19 @@
       "slug": "shiguangschedule-shiguangschedule",
       "platform": "github",
       "source_url": "https://github.com/ShiGuangSchedule/shiguangschedule",
-      "source_version": "790f3072",
-      "content_hash": "1313f0ec6eb03146312fecb8e031b6454f88ca1ff9f7225fa35d905299f5576b",
+      "source_version": "46d89d65",
+      "content_hash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
       "dossier_path": "07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md",
       "promoted_rules": [
         {
           "number": 9717,
           "title": "修复周次选择器单双周标签误选中问题",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12000,
+          "title": "为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -321718,7 +321728,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T03:36:42.806Z",
+      "verified_at": "2026-12-03T12:57:21.915Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321761,9 +321771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shiguangschedule-shiguangschedule-learnings",
       "repository": "shiguangschedule-shiguangschedule-learnings",
       "source_version": "HEAD",
-      "content_hash": "12fd453a9aee87a16b250f02d6ac71da8e805e34c34a43f1f2113cf1d12c450e",
+      "content_hash": "680ebf712dc95b51bfbd5b4affc58b364b72efc5a8e1a28984300278b15bc799",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T03:36:54.843Z"
+      "persisted_at": "2026-12-03T12:57:34.171Z"
     },
     "rule-9718": {
       "learning_id": "rule-9718",
@@ -410933,6 +410943,201 @@
       "content_hash": "82271a2d16d9857c626caa1f5fadafb886ad607ef5398fca4ca46ef39febd900",
       "domain_letter": "D",
       "persisted_at": "2026-12-03T12:43:55.715Z"
+    },
+    "learn-github-gee1k-upic": {
+      "learning_id": "learn-github-gee1k-upic",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "gee1k/uPic",
+      "repository": "gee1k/uPic",
+      "slug": "gee1k-upic",
+      "platform": "github",
+      "source_url": "https://github.com/gee1k/uPic",
+      "source_version": "c9d8b18f",
+      "content_hash": "cbd9637fd4067c18d61e77da29697be42958c20935b28a19a6c5a88fabb47fd9",
+      "dossier_path": "07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11999,
+          "title": "ci,tests): resolve macOS 26 localization, loopback DNS hang, and test contention",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-03T12:57:15.801Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11999": {
+      "learning_id": "rule-11999",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11999,
+      "title": "ci,tests): resolve macOS 26 localization, loopback DNS hang, and test contention",
+      "source_url": "https://github.com/gee1k/uPic",
+      "source_version": "c9d8b18f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:57:15.801Z"
+    },
+    "candidate_directive-ci-tests-resolve-macos-26-localization-loopback-dns-hang-and-test-contention": {
+      "item_id": "candidate_directive-ci-tests-resolve-macos-26-localization-loopback-dns-hang-and-test-contention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7X4N-ci-tests-resolve-macos-26-localization-loopback-dns-hang-and-test-contention.md",
+      "title": "ci,tests): resolve macOS 26 localization, loopback DNS hang, and test contention",
+      "repository": "gee1k-upic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ecaa7e30249da8b58d9659028a56b54bd1259032c15a9b7882b1e7403238ffc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T12:57:32.286Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-gee1k-upic-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gee1k-upic-technical-construction-intelligence-gee1k-upic-core-invariants.md",
+      "title": "Technical Construction Intelligence: gee1k/uPic Core Invariants",
+      "repository": "gee1k/uPic",
+      "source_version": "c9d8b18f",
+      "content_hash": "5a3c9c64e79bc630b61c53d1b90f05d5fa144f364a0ee4ef9caa9eebde6c49f4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:57:16.755Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-gee1k-upic": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gee1k-upic",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/gee1k-upic-verification-protocol-empirical-defect-shield-for-gee1k-upic.md",
+      "title": "Verification Protocol: Empirical Defect Shield for gee1k/uPic",
+      "repository": "gee1k/uPic",
+      "source_version": "c9d8b18f",
+      "content_hash": "1dbc795f49723ae142e137f5b38e6a709f2acd697d2f3dac6a3f998ca8b17149",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T12:57:17.051Z"
+    },
+    "rule-12000": {
+      "learning_id": "rule-12000",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12000,
+      "title": "为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染",
+      "source_url": "https://github.com/ShiGuangSchedule/shiguangschedule",
+      "source_version": "46d89d65",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:57:21.915Z"
+    },
+    "candidate_directive-surface": {
+      "item_id": "candidate_directive-surface",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7Y4G-surface.md",
+      "title": "为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染",
+      "repository": "shiguangschedule-shiguangschedule-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6617cb6faa1abc64ea6c036411dc514929648c805c53e82b25b0636e83e1f2cb",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T12:57:33.574Z"
+    },
+    "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-shiguangschedule-shiguangschedule-design-intelligence-shiguangschedule-shiguangs.md",
+      "title": "Design Intelligence: ShiGuangSchedule/shiguangschedule Core Invariants",
+      "repository": "ShiGuangSchedule/shiguangschedule",
+      "source_version": "46d89d65",
+      "content_hash": "b6ecbd4c2783cfb8bbf63c45fbc868a430ee7624cce8906438f2602a6454225e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T12:57:22.959Z"
+    },
+    "rule-12001": {
+      "learning_id": "rule-12001",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12001,
+      "title": "update rust crate asn1 to 0.25",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "105b4f8f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T12:57:26.943Z"
+    },
+    "candidate_directive-update-rust-crate-asn1-to-0-25": {
+      "item_id": "candidate_directive-update-rust-crate-asn1-to-0-25",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7TI6-update-rust-crate-asn1-to-0-25.md",
+      "title": "update rust crate asn1 to 0.25",
+      "repository": "rustls/rustls",
+      "source_version": "105b4f8f",
+      "content_hash": "70b3f33b2e252371f1c8c856cde51e193cab486d15d1b7c93c32f08167087823",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:57:27.589Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-gee1k-upic-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gee1k-upic-learnings-technical-construction-intelligence-gee1k-upic-learnings-co.md",
+      "title": "Technical Construction Intelligence: gee1k-upic-learnings Core Invariants",
+      "repository": "gee1k-upic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "394e419342a02e29d8400f5d1627ff4c254398baf010e253ebf698249f44fd53",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:57:32.551Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-gee1k-upic-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gee1k-upic-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/gee1k-upic-learnings-verification-protocol-empirical-defect-shield-for-gee1k-upi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for gee1k-upic-learnings",
+      "repository": "gee1k-upic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b36b0a17a8172b706abdfda7176df405277b2b414ca24d6d4dd8c3d274a8a464",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T12:57:32.863Z"
+    },
+    "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-shiguangschedule-shiguangschedule-learnings-design-intelligence-shiguangschedule.md",
+      "title": "Design Intelligence: shiguangschedule-shiguangschedule-learnings Core Invariants",
+      "repository": "shiguangschedule-shiguangschedule-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4fed9716c6b460e0ec713725d5fe2ce6e40c89cdd17cd3da488ad1f9ace34b2c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T12:57:33.913Z"
+    },
+    "candidate_directive-deps-update-rust-crate-asn1-to-0-25": {
+      "item_id": "candidate_directive-deps-update-rust-crate-asn1-to-0-25",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-80GA-deps-update-rust-crate-asn1-to-0-25.md",
+      "title": "deps): update rust crate asn1 to 0.25",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8894cc2e6188055687dd7e9d0d59009cbcc8b1f701f9c43ecedbf39de6fe2f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T12:57:36.592Z"
     }
   },
   "ai-builder-brain": {

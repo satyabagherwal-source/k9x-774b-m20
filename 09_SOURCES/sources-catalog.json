@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "f789a3f9",
+    "sourceVersion": "105b4f8f",
     "license": "NOASSERTION",
-    "contentHash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
-    "lastHarvestedAt": "2026-12-02T12:31:03.613Z",
+    "contentHash": "4836d04f931ebd8dcdd2ce3ef9302d473dba1daa4bde2330447f2cb3e5b28e62",
+    "lastHarvestedAt": "2026-12-03T12:57:27.252Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -10643,10 +10643,10 @@
     "repository": "ShiGuangSchedule/shiguangschedule",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiGuangSchedule/shiguangschedule",
-    "sourceVersion": "790f3072",
+    "sourceVersion": "46d89d65",
     "license": "Apache-2.0",
-    "contentHash": "1313f0ec6eb03146312fecb8e031b6454f88ca1ff9f7225fa35d905299f5576b",
-    "lastHarvestedAt": "2026-11-21T03:36:43.002Z",
+    "contentHash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
+    "lastHarvestedAt": "2026-12-03T12:57:22.245Z",
     "learningId": "learn-github-shiguangschedule-shiguangschedule"
   },
   "glincker-thesvg": {
@@ -14018,5 +14018,15 @@
     "contentHash": "851e86a81dd2e619baab8545323d442aa381668d7daa35aa29c02cc84e002fd4",
     "lastHarvestedAt": "2026-12-03T11:12:10.921Z",
     "learningId": "learn-github-goodnight000-api-anything"
+  },
+  "gee1k-upic": {
+    "repository": "gee1k/uPic",
+    "platform": "github",
+    "sourceUrl": "https://github.com/gee1k/uPic",
+    "sourceVersion": "c9d8b18f",
+    "license": "Apache-2.0",
+    "contentHash": "cbd9637fd4067c18d61e77da29697be42958c20935b28a19a6c5a88fabb47fd9",
+    "lastHarvestedAt": "2026-12-03T12:57:16.122Z",
+    "learningId": "learn-github-gee1k-upic"
   }
 }

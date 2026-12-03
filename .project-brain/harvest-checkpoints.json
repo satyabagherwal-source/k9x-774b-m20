@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T12:43:51.683Z",
+  "last_updated": "2026-12-03T12:57:27.263Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "5dbd2a4db8ba69e7f96717de2bbf085f81e9fb15fd4d1387948a393edd2ceca6",
-      "verified_at": "2026-12-02T12:31:03.620Z",
+      "content_hash": "4836d04f931ebd8dcdd2ce3ef9302d473dba1daa4bde2330447f2cb3e5b28e62",
+      "verified_at": "2026-12-03T12:57:27.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:31:03.620Z"
+      "last_updated": "2026-12-03T12:57:27.262Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -15996,14 +15996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shiguangschedule-shiguangschedule",
-      "content_hash": "1313f0ec6eb03146312fecb8e031b6454f88ca1ff9f7225fa35d905299f5576b",
-      "verified_at": "2026-11-21T03:36:43.010Z",
+      "content_hash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
+      "verified_at": "2026-12-03T12:57:22.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T03:36:43.010Z"
+      "last_updated": "2026-12-03T12:57:22.256Z"
     },
     "glincker/thesvg": {
       "repository": "glincker/thesvg",
@@ -21194,6 +21194,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-03T11:12:10.930Z"
+    },
+    "gee1k/uPic": {
+      "repository": "gee1k/uPic",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-gee1k-upic",
+      "content_hash": "cbd9637fd4067c18d61e77da29697be42958c20935b28a19a6c5a88fabb47fd9",
+      "verified_at": "2026-12-03T12:57:16.132Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T12:57:16.132Z"
     }
   },
   "repos": {
