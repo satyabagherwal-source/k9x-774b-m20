@@ -15595,3 +15595,5 @@ Every entry in this ledger must capture:
 | `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `b5acd437` | Multi-dimensional audit evidence | 2026-12-03T05:25:06.903Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `2b2b787d` | Multi-dimensional audit evidence | 2026-12-03T05:25:11.085Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `1c7e32d7` | Multi-dimensional audit evidence | 2026-12-03T05:25:16.577Z |
+| `learn-github-permify-permify` | `https://github.com/Permify/permify` | `94b34b42` | Multi-dimensional audit evidence | 2026-12-03T05:34:05.084Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d142eb6f` | Multi-dimensional audit evidence | 2026-12-03T05:34:06.495Z |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T05:25:20.039Z",
-    "lastVerified": "2026-12-03T05:25:20.039Z",
+    "lastChecked": "2026-12-03T05:34:09.847Z",
+    "lastVerified": "2026-12-03T05:34:09.847Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,8 +292,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T04:54:13.668Z",
-    "lastVerified": "2026-12-03T04:54:13.668Z",
+    "lastChecked": "2026-12-03T05:34:06.512Z",
+    "lastVerified": "2026-12-03T05:34:06.512Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1242,9 +1242,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-02T08:57:16.782Z",
+    "lastChecked": "2026-12-03T05:34:03.461Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-02T08:57:16.782Z"
+    "lastVerified": "2026-12-03T05:34:03.461Z"
   },
   "hmbown-codewhale": {
     "name": "codewhale-hq/Codewhale",
@@ -2178,14 +2178,14 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T00:54:37.288Z",
-    "lastVerified": "2026-12-03T00:54:37.288Z",
+    "lastChecked": "2026-12-03T05:34:05.572Z",
+    "lastVerified": "2026-12-03T05:34:05.572Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "a255c3bfe19b8f3b9546932ee4b89832ec153dee25836e1729e836991427effe",
+    "contentHash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2465,11 +2465,21 @@
     "lastVerified": "2026-12-01T16:07:59.543Z"
   },
   "permify-permify": {
-    "name": "permify",
+    "name": "Permify/permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-02T10:39:37.327Z",
-    "revisionIdentifier": "18fcfdda",
-    "lastVerified": "2026-12-02T10:39:37.327Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T05:34:03.752Z",
+    "lastVerified": "2026-12-03T05:34:03.752Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-permify-permify",
+    "contentHash": "d929a92c2a19ac559147ff03dab5aa1d72bb69ec10b7838fc3d243dea32b0a18",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -6317,9 +6327,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-02T03:15:31.241Z",
+    "lastChecked": "2026-12-03T05:33:51.232Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-02T03:15:31.241Z"
+    "lastVerified": "2026-12-03T05:33:51.232Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -10495,5 +10505,19 @@
     "lastChecked": "2026-12-03T05:25:02.935Z",
     "revisionIdentifier": "f4f68049",
     "lastVerified": "2026-12-03T05:25:02.935Z"
+  },
+  "digitalbazaar-jsonld.js": {
+    "name": "jsonld.js",
+    "officialUrl": "https://github.com/digitalbazaar/jsonld.js",
+    "lastChecked": "2026-12-03T05:33:53.358Z",
+    "revisionIdentifier": "7a93609e",
+    "lastVerified": "2026-12-03T05:33:53.358Z"
+  },
+  "simibac-confettiswiftui": {
+    "name": "ConfettiSwiftUI",
+    "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
+    "lastChecked": "2026-12-03T05:33:55.803Z",
+    "revisionIdentifier": "9ae5bc2c",
+    "lastVerified": "2026-12-03T05:33:55.803Z"
   }
 }

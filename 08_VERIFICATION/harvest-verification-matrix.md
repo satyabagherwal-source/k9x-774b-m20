@@ -15562,3 +15562,5 @@
 | `CYCLE-20261203-23M9` | `2026-12-03T05:25:06.897Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11919` | Yes (`a9cfc1ce...`) |
 | `CYCLE-20261203-26UF` | `2026-12-03T05:25:11.079Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11920` | Yes (`aae97c9e...`) |
 | `CYCLE-20261203-2B30` | `2026-12-03T05:25:16.572Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11921` | Yes (`90a35f0a...`) |
+| `CYCLE-20261203-DMVT` | `2026-12-03T05:34:05.081Z` | `Permify/permify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11922` | Yes (`d929a92c...`) |
+| `CYCLE-20261203-DNYZ` | `2026-12-03T05:34:06.491Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`a8ab84d3...`) |

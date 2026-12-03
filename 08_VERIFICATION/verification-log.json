@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-SJA4",
-    "timestamp": "2026-12-01T15:58:11.356Z",
-    "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-    "contentHash": "985cd12551575907f5a34881f2e63bd26a01aa84bcc114785aefa9fd5ca242f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-SOU9",
-    "timestamp": "2026-12-01T15:58:18.561Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "290d9c902ea203821246aefe4ba397216ab8a69f3300c6fbc146cf09e3617ba3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-SST7",
     "timestamp": "2026-12-01T15:58:23.707Z",
     "repository": "goodrain/rainbond",
@@ -7490,6 +7460,36 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "90a35f0ae145b630464385b921bbff94418b5af7149f95c1d9b380c623971580",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DMVT",
+    "timestamp": "2026-12-03T05:34:05.081Z",
+    "repository": "Permify/permify",
+    "learningId": "learn-github-permify-permify",
+    "contentHash": "d929a92c2a19ac559147ff03dab5aa1d72bb69ec10b7838fc3d243dea32b0a18",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-DNYZ",
+    "timestamp": "2026-12-03T05:34:06.491Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

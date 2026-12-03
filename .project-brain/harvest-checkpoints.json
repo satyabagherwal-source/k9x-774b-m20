@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T05:25:16.585Z",
+  "last_updated": "2026-12-03T05:34:06.502Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
-      "verified_at": "2026-12-03T03:12:35.250Z",
+      "content_hash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
+      "verified_at": "2026-12-03T05:34:06.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:12:35.250Z"
+      "last_updated": "2026-12-03T05:34:06.501Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -4161,14 +4161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-permify-permify",
-      "content_hash": "da9437d6ecbadec69da9364a12578b41d42bcd40f686a21b0c7f84d27394e48f",
-      "verified_at": "2026-11-17T00:56:05.510Z",
+      "content_hash": "d929a92c2a19ac559147ff03dab5aa1d72bb69ec10b7838fc3d243dea32b0a18",
+      "verified_at": "2026-12-03T05:34:05.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-17T00:56:05.510Z"
+      "last_updated": "2026-12-03T05:34:05.091Z"
     },
     "rustls/rustls": {
       "repository": "rustls/rustls",
