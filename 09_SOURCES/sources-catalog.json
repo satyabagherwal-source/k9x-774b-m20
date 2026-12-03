@@ -6913,10 +6913,10 @@
     "repository": "medialab/xan",
     "platform": "github",
     "sourceUrl": "https://github.com/medialab/xan",
-    "sourceVersion": "b3b173ae",
+    "sourceVersion": "ff61d3d4",
     "license": "Unlicense",
-    "contentHash": "44d6e5857a393d428147e01f7f8bfb6b47a6c45b674bbb3bdd2bf28a76ec0b89",
-    "lastHarvestedAt": "2026-12-02T04:43:27.062Z",
+    "contentHash": "fc422632b238af3c1888eafc29e6215d31a38cee432cc0a2d6eb1ce9fe24ba71",
+    "lastHarvestedAt": "2026-12-03T07:06:19.821Z",
     "learningId": "learn-github-medialab-xan"
   },
   "onejs-one": {

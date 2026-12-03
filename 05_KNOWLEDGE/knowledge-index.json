@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T06:56:24.720Z",
+  "last_updated": "2026-12-03T07:06:28.205Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29519,
+  "total_items": 29521,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231986,9 +231986,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4acd5d2f1c5e7091e3c6b79990540a7fb0795335884fb63637f0b633026107c6",
+      "content_hash": "2775c6a7ee146717572e12cd00194d379956aed52a6146a9f0a153d9aa957540",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:56:24.353Z"
+      "persisted_at": "2026-12-03T07:06:27.956Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231998,9 +231998,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e39d1560ce2f9301cbac7642d301e4313ee99edff30f016e0acfc027935d8e0e",
+      "content_hash": "b36067d2d6d9621d0cc90b16ce3cf0a5907080a400bc08562d1104e3a62aa80e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T06:56:24.720Z"
+      "persisted_at": "2026-12-03T07:06:28.205Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -242431,9 +242431,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "f776ddeb8a2aac25e8eb18a31f010af64d8269f03164af39d6743c28c00b6bf5",
+      "content_hash": "df9bae16fa01a61c6780d352060eaf9192d42a03c1ba9d875a61b311278de1aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:34:20.776Z"
+      "persisted_at": "2026-12-03T07:06:26.749Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -261203,8 +261203,8 @@
       "slug": "medialab-xan",
       "platform": "github",
       "source_url": "https://github.com/medialab/xan",
-      "source_version": "b3b173ae",
-      "content_hash": "44d6e5857a393d428147e01f7f8bfb6b47a6c45b674bbb3bdd2bf28a76ec0b89",
+      "source_version": "ff61d3d4",
+      "content_hash": "fc422632b238af3c1888eafc29e6215d31a38cee432cc0a2d6eb1ce9fe24ba71",
       "dossier_path": "07_PROJECT_LEARNING/medialab-xan-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/medialab-xan-learnings.md",
       "promoted_rules": [
@@ -261267,6 +261267,11 @@
           "number": 11702,
           "title": "Upgrading Cargo.lock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11932,
+          "title": "Better use of temp resources in xan map --inplace/--replace",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261274,7 +261279,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:43:26.706Z",
+      "verified_at": "2026-12-03T07:06:19.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261328,10 +261333,10 @@
       "relative_path": "08_VERIFICATION/medialab-xan-verification-protocol-empirical-defect-shield-for-medialab-xan.md",
       "title": "Verification Protocol: Empirical Defect Shield for medialab/xan",
       "repository": "medialab/xan",
-      "source_version": "b3b173ae",
-      "content_hash": "8843715a60ecf3a77c08da05109d0e0e3f028948a1c1872e2cac1e91ba7ada84",
+      "source_version": "ff61d3d4",
+      "content_hash": "0cf7b5067ea5746c29ee209bccd08eca04ec38d9d1fbfcc45085b203a70ec4e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:43:28.000Z"
+      "persisted_at": "2026-12-03T07:06:20.813Z"
     },
     "learn-github-rickclephas-kmp-nativecoroutines": {
       "learning_id": "learn-github-rickclephas-kmp-nativecoroutines",
@@ -261462,9 +261467,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for medialab-xan-learnings",
       "repository": "medialab-xan-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe1fe9a3c124d2a5a1be916b484a0f33174d72efdd8d19fbd20ce944b0e912dd",
+      "content_hash": "9ae25265e385b3a4d348e3e3cfaa2dc5c8ddde0d83ad043caa5f2620ef586384",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:43:39.621Z"
+      "persisted_at": "2026-12-03T07:06:24.843Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants",
@@ -348506,10 +348511,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-medialab-xan-architecture-intelligence-medialab-xan-core-invariants.md",
       "title": "Architecture Intelligence: medialab/xan Core Invariants",
       "repository": "medialab/xan",
-      "source_version": "bc961b91",
-      "content_hash": "1c89ea5c548f69df80fc10a3f1ecf06d89683e8be48e0458fcf301da413ad9ff",
+      "source_version": "ff61d3d4",
+      "content_hash": "41d571da99ba56a7a809a0e9cf5174b08cc13675cc28fb871699ffdfe4dab850",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T05:24:45.654Z"
+      "persisted_at": "2026-12-03T07:06:20.513Z"
     },
     "rule-10371": {
       "learning_id": "rule-10371",
@@ -348557,9 +348562,9 @@
       "title": "Architecture Intelligence: medialab-xan-learnings Core Invariants",
       "repository": "medialab-xan-learnings",
       "source_version": "HEAD",
-      "content_hash": "a576f11ad1361ea11209c162f6be3e75524ca7ad4c14aff296396c203b4f65d3",
+      "content_hash": "53e522701536f1cdeea614a619d942aa5198600e7051454c118f7a1ca49dd812",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T05:25:02.185Z"
+      "persisted_at": "2026-12-03T07:06:24.594Z"
     },
     "domain_intelligence-architecture-intelligence-kotest-kotest-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kotest-kotest-learnings-core-invariants",
@@ -355250,13 +355255,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BHQE-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OFKS-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3225dfb341b09fb9142d563ab155d329d527eac6357cb176f9d9e02b45a11ccf",
+      "content_hash": "dc871476a839798b3945365cc7b16c55bb1db7ebc5f2577a69ee0bf2b1e0b7ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:56:23.943Z"
+      "persisted_at": "2026-12-03T07:06:27.676Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -408221,6 +408226,32 @@
       "content_hash": "afcfb0feda9c8161b9a06b5f262fd945199cafe48a6bfc736befb5f9d5de8b4d",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T06:56:22.779Z"
+    },
+    "rule-11932": {
+      "learning_id": "rule-11932",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11932,
+      "title": "Better use of temp resources in xan map --inplace/--replace",
+      "source_url": "https://github.com/medialab/xan",
+      "source_version": "ff61d3d4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:06:19.457Z"
+    },
+    "candidate_directive-better-use-of-temp-resources-in-xan-map-inplace-replace": {
+      "item_id": "candidate_directive-better-use-of-temp-resources-in-xan-map-inplace-replace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OCXY-better-use-of-temp-resources-in-xan-map-inplace-replace.md",
+      "title": "Better use of temp resources in xan map --inplace/--replace",
+      "repository": "medialab-xan-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eca2f4e6b6abeb542584dc2fcf3c83712e3d1f936a3e00d1d6b8baf06877d3f1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T07:06:24.263Z"
     }
   },
   "ai-builder-brain": {

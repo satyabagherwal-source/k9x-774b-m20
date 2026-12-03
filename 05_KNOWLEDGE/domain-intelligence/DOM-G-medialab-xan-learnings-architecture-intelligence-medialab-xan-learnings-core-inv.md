@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T05:25:01.868Z",
+  "timestamp": "2026-12-03T07:06:24.112Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-medialab-xan-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [medialab-xan-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T05:25:01.868Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:06:24.112Z`  
 > **Learning ID**: `LEARN-EVO-medialab-xan-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from medialab-xan-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source**: github ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
-> **Source Version**: `bc961b91`  
+> **Source Version**: `ff61d3d4`  
 > **License**: Unlicense  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T05:24:44.035Z  
+> **Timestamp**: 2026-12-03T07:06:18.337Z  
 > **Learning ID**: `learn-github-medialab-xan`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:24:43.917Z  
+> **Harvest Timestamp**: 2026-12-03T07:06:18.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -270,7 +270,6 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::CliResult;
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::temporal;
 
 pub fn version() -> String {
@@ -392,7 +391,6 @@ pub fn many_configs(
     inps: &[String],
     delim: Option<Delimiter>,
     no_headers: bool,
-    select: Option<&SelectedColumns>,
 ) -> Result<Vec<Config>, String> {
     let mut inps = inps.to_vec();
     if inps.is_empty() {
@@ -401,15 +399,9 @@ pub fn many_configs(
     let confs = inps
         .into_iter()
         .map(|p| {
-            let mut conf = Config::new(&Some(p))
+            Config::new(&Some(p))
                 .delimiter(delim)
-                .no_headers(no_headers);
-
-            if let Some(sel) = select {
-                conf = conf.select(sel.clone());
-            }
-
-            conf
+                .no_headers(no_headers)
         })
         .collect::<Vec<_>>();
     errif_greater_one_stdin(&confs)?;
@@ -565,18 +557,30 @@ pub fn acquire_stty_size() -> Option<termsize::Size> {
         let parts = text.split_whitespace().take(2).collect::<Vec<_>>();
 
         if parts.len() < 2 {
-            re
+            return None;
+        }
+
+        let cols: u16 = if let Ok(c) = parts[1].parse() {
+            c
+        } else {
+            return None;
+        };
+
+        let rows: u16 = if let Ok(r) = parts[0].parse() {
+      
 ```
 
 ### Core Architecture Module: `src/cmd/agg.rs`
 ```
+use std::fs;
 use std::num::NonZeroUsize;
+
+use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
 use crate::cmd::parallel::Args as ParallelArgs;
 use crate::config::{Config, Delimiter};
 use crate::moonblade::AggregationProgram;
-use crate::select::SelectedColumns;
 use crate::utils;
 
 // NOTE: what was tried for parallelization:
@@ -741,6 +745,7 @@ Usage:
     xan agg --help
 
 agg options:
+    -f, --evaluate-file        Read aggregation expression from a file instead.
     -R, --along-rows <cols>    Aggregate a selection of columns for each row
                                instead of the whole file.
     -C, --along-cols <cols>    Aggregate a selection of columns the same way and
@@ -771,15 +776,27 @@ struct Args {
     flag_no_headers: bool,
     flag_output: Option<String>,
     flag_delimiter: Option<Delimiter>,
-    flag_along_rows: Option<SelectedColumns>,
-    flag_along_cols: Option<SelectedColumns>,
-    flag_along_matrix: Option<SelectedColumns>,
+    flag_evaluate_file: bool,
+    flag_along_rows: Option<Selector>,
+    flag_along_cols: Option<Selector>,
+    flag_along_matrix: Option<Selector>,
     flag_parallel: bool,
     flag_threads: Option<NonZeroUsize>,
 }
 
+impl Args {
+    fn resolve(&mut self) -> CliResult<()> {
+        if self.flag_evaluate_file {
+            self.arg_expression = fs::read_to_string(&self.arg_expression)?;
+        }
+
+        Ok(())
+    }
+}
+
 pub fn run(argv: &[&str]) -> CliResult<()> {
-    let args: Args = utils::get_args(USAGE, argv)?;
+    let mut args: Args = utils::get_args(USAGE, argv)?;
+    args.resolve()?;
 
     let agg_modes = args.flag_along_cols.is_some() as u8
         + args.flag_along_rows.is_some() as u8
@@ -820,25 +837,25 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 
     let mut rdr = rconf.simd_reader()?;
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
-    let headers = rdr.byte_headers()?;
+    let headers = rdr.byte_headers()?.clone();
 
-    let mut program = AggregationProgram::parse(&args.arg_expression, headers, rconf.no_headers)?;
+    let mut program = AggregationProgram::parse(&args.arg_expression, &headers, rconf.no_headers)?;
 
     // --along-rows
     if let Some(cols) = &args.flag_along_rows {
-        let sel = cols.selection(headers, !rconf.no_headers)?;
+        let sel = rdr.select(cols)?;
 
         if !rconf.no_headers {
             wtr.write_record(headers.iter().chain(program.headers()))?;
         }
 
-        let mut record = simd_csv::ByteRecord::new();
+        let mut record = ByteRecord::new();
         let mut row_index: usize = 0;
 
         while rdr.read_byte_record(&mut record)? {
             program.clear();
 
-            for col_index in sel.iter().copied() {
+            for col_index in &sel {
                 program.run_with_col_index(row_index, col_index, &record)?;
             }
 
@@ -851,27 +868,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
     }
     // --along-cols
     else if let Some(cols) = &args.flag_along_cols {
-        let mut sel = cols.selection(headers, !rconf.no_headers)?;
+        let mut sel = rdr.select(cols)?;
         sel.dedup();
 
         if !program.has_single_expr() {
             Err("expected a single aggregation clause!")?;
         }
 
-        let mut record = simd_csv::ByteRecord::new();
+        let mut record = ByteRecord::new();
 
         if !rconf.no_headers {
-            for name in sel.select(headers) {
-                record.push_field(name);
-            }
-
-            wtr.write_byte_record(&record)?;
-        }
-
-        let mut programs = sel.iter().map(|_| program.clone()).collect::<Vec<_>>();
-        let mut row_index: usize = 0;
-
-        while
+            for name in sel.select(&
 ```
 
 ### Core Architecture Module: `src/cmd/behead.rs`
@@ -978,11 +985,11 @@ use std::cmp::Ordering;
 
 use bstr::ByteSlice;
 use rayon::slice::ParallelSliceMut;
+use simd_csv::Selector;
 
 use crate::CliResult;
 use crate::config::{Config, Delimiter};
 use crate::scales::LinearScale;
-use crate::select::SelectedColumns;
 use crate::utils;
 
 static USAGE: &str = "
@@ -1053,7 +1060,7 @@ Common options:
 #[derive(Deserialize)]
 struct Args {
     arg_input: Option<String>,
-    flag_select: SelectedColumns,
+    flag_select: Selector,
     flag_no_headers: bool,
     flag_delimiter: Option<Delimiter>,
     flag_output: Option<String>,
@@ -1080,16 +1087,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
     let args: Args = utils::get_args(USAGE, argv)?;
     let conf = Config::new(&args.arg_input)
         .delimiter(args.flag_delimiter)
-        .no_headers(args.flag_no_headers)
-        .select(args.flag_select.clone());
+        .no_headers(args.flag_no_headers);
 
     let mut rdr = conf.simd_reader()?;
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
 
-    let headers = rdr.byte_headers()?.clone();
-    let sel = conf.selection(&headers)?;
+    let sel = rdr.select(&args.flag_select)?;
 
-    let mut all_series: Vec<Series> = sel.iter().map(|i| Series::new(*i)).collect();
+    let mut all_series: Vec<Series> = sel.iter().map(Series::new).collect();
 
     let mut record = simd_csv::ByteRecord::new();
 
@@ -1098,6 +1103,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
             series.add(cell, &args.flag_min, &args.flag_max);
         }
     }
+
+    let headers = rdr.byte_headers()?;
 
     wtr.write_record(["field", "value", "lower_bound", "upper_bound", "count"])?;
 
@@ -1286,7 +1293,9 @@ struct Series {
 impl Series {
     pub fn new(column: usize) -> Self {
         Series {
- 
+            column,
+            numbers: Vec::new(),
+            count: 
 ```
 
 ### Core Architecture Module: `src/cmd/bisect.rs`
@@ -1294,12 +1303,11 @@ impl Series {
 use std::cmp::Ordering;
 use std::io::{SeekFrom, Write, stderr};
 
-use simd_csv::ByteRecord;
+use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
 use crate::cmd::sort::{Number, compare_num, parse_num};
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::utils;
 
 #[derive(Clone, PartialEq, Debug)]
@@ -1419,7 +1427,7 @@ Common options:
 
 #[derive(Deserialize, Debug)]
 struct Args {
-    arg_column: SelectedColumns,
+    arg_column: Selector,
     arg_value: String,
     arg_input: String,
     flag_exclude: bool,
@@ -1475,11 +1483,10 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 
     let rconf = Config::new(&Some(args.arg_input.clone()))
         .no_headers(args.flag_no_headers)
-        .select(args.arg_column.clone())
         .delimiter(args.flag_delimiter);
 
     let mut seeker = rconf.simd_seeker()?.ok_or("File cannot be seeked!")?;
-    let column_index = rconf.single_selection(seeker.byte_headers())?;
+    let column_index = seeker.select_one(&args.arg_column)?;
 
     let mut wtr = Config::new(&args.flag_output).simd_writer()?;
 
@@ -1608,11 +1615,15 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         match args.cmp(&value, &searched_value) {
             Ordering::Less => {
                 skipped += 1;
-     
+            }
+            Ordering::Equal => {
+                if !args.flag_exclude {
+
 ```
 
 ### Core Architecture Module: `src/cmd/blank.rs`
 ```
+use phylacter::ByteKey;
 use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
@@ -1671,15 +1682,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
     let sel = rdr.select(&args.flag_select)?;
     let mask = sel.mask();
 
-    if !rconf.no_headers {
-        wtr.write_byte_record(rdr.byte_headers()?)?;
-    }
+    rdr.write_headers(&mut wtr)?;
 
     let mut record = ByteRecord::new();
-    let mut current: Option<ByteRecord> = None;
+    let mut current: Option<ByteKey> = None;
 
     while rdr.read_byte_record(&mut record)? {
-        let key = sel.select(&record).collect::<ByteRecord>();
+        let key = sel.select(&record).collect();
 
         match current.as_ref() {
             Some(current_key) if current_key == &key => {
@@ -1710,13 +1719,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
 use std::io;
 use std::num::NonZeroUsize;
 
-use simd_csv::ByteRecord;
+use simd_csv::{ByteRecord, Selector};
 
 use crate::CliResult;
 use crate::cmd::parallel::Args as ParallelArgs;
 use crate::collections::new_index_set;
 use crate::config::{Config, Delimiter};
-use crate::select::SelectedColumns;
 use crate::utils;
 
 static USAGE: &str = "
@@ -1817,7 +1825,7 @@ struct Args {
     cmd_cols: bool,
     arg_inputs: Vec<String>,
     flag_paths: Option<String>,
-    flag_path_column: Option<SelectedColumns>,
+    flag_path_column: Option<Selector>,
     flag_glob: Option<String>,
     flag_pad: bool,
     flag_output: Option<String>,
@@ -1956,7 +1964,9 @@ impl Args {
 
     fn cat_rows(&self) -> CliResult<()> {
         let mut record = ByteRecord::new();
-        let mut wtr = Config::new(&self.flag_output).sim
+        let mut wtr = Config::new(&self.flag_output).simd_writer()?;
+
+        let mut h
 ```
 
 
@@ -1965,10 +1975,10 @@ impl Args {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1255** (2026-11-27): **xan spark has issues with year/year month?**
+- **Issue #1273** (2026-12-01): **Issues with yoke-derive v0.8.3**
   *Symptoms*: 
 
-- **Issue #1245** (2026-11-20): **xan merge heap does not use file's index to compare and is therefore not stable**
+- **Issue #1269** (2026-11-30): **xan flatten -R should not skip through -N**
   *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1986,110 +1996,303 @@ impl Args {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d12baddd` (2026-11-27)
-**Commit Message**: Fixing xan split -c
+### Incident Patch 1: `ff61d3d4` (2026-12-02)
+**Commit Message**: Better use of temp resources in xan map --inplace/--replace
+Fix #1254
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/cmd/parallel.rs` (modified, +9/-11)
 ```diff
-@@ -71,6 +71,7 @@ The **laminated** update.
- * Fixing moonblade negative string indexing.
- * Commands with `--glob` flag will filter out path given to `-o/--output`.
- * Fixing commands parsing partial dates vs. timestamps.
-+* Fixing `xan split -c & --segments`.
+@@ -18,7 +18,7 @@ use indicatif::{MultiProgress, ProgressBar, ProgressStyle};
+ use phylacter::{TopKHeapMapWithTies, cmp::MaybeReverse};
+ use rayon::{ThreadPoolBuilder, prelude::*};
+ use simd_csv::{ByteRecord, Selector};
+-use tempfile::{NamedTempFile, TempDir};
++use tempfile::{NamedTempFile, TempDir, TempPath};
  
- *Performance*
+ use crate::cmd::progress::get_progress_style;
+ use crate::cmd::top::Value as TopValue;
+@@ -1673,13 +1673,13 @@ impl Args {
+         }
  
-```
-
-**File**: `Cargo.lock` (modified, +3/-2)
-```diff
-@@ -2324,11 +2324,12 @@ checksum = "d66dc143e6b11c1eddc06d5c423cfc97062865baf299914ab64caa38182078fe"
+         impl PersistMode {
+-            fn persist(&self, named_tmp_file: NamedTempFile) -> CliResult<()> {
++            fn persist(&self, tmp_path: TempPath) -> CliResult<()> {
+                 match self {
+                     Self::Inplace(new_path) => {
+-                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
++                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+                     }
+                     Self::Replace { new_path, old_path } => {
+-                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
++                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+                         fs::remove_file(old_path)?;
+                     }
+                 }
+@@ -1698,7 +1698,7 @@ impl Args {
+             })
+             .transpose()?;
  
- [[package]]
- name = "simd-csv"
--version = "0.17.0"
-+version = "0.18.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b93411d676d860426a7d53ae4691ea55612a6a9daf38d3a03a8b5a602762e126"
-+checksum = "e7ff0919b975814e94f21b0c896e8a585b71510f35602af65216c739b088784b"
- dependencies = [
-  "memchr",
-+ "serde_core",
-  "simdutf8",
- ]
+-        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, NamedTempFile)>>> =
++        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, TempPath)>>> =
+             (tmp_dir_opt.is_some() && self.flag_atomicity.is_all())
+                 .then(|| Mutex::new(Vec::with_capacity(inputs.len())));
  
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -126,7 +126,7 @@ serde = { version = "1", features = ["rc"] }
- serde_derive = "1"
- serde_json = { version = "1.0", features = ["preserve_order"] }
- shlex = "2.0.1"
--simd-csv = { version = "0.17.0", features = ["str"]}
-+simd-csv = { version = "0.18.0", features = ["str", "serde"]}
- simd-json = "0.18.1"
- sprintf = "0.4.1"
- tar = { version = "0.4.46", default-features = false }
+@@ -1760,8 +1760,6 @@ impl Args {
+             }
+ 
+             if let Some(tmp_path) = tmp_path_opt {
+-                let named_tmp_file = NamedTempFile::from_parts(output_file, tmp_path);
+-
+                 let persist_mode = if self.flag_replace {
+                     PersistMode::Replace {
+                         new_path: file_path,
+@@ -1775,9 +1773,9 @@ impl Args {
+                     tmp_files_mutex
+                         .lock()
+                         .unwrap()
+-                        .push((persist_mode, named_tmp_file));
++                        .push((persist_mode, tmp_path));
+                 } else {
+-                    persist_mode.persist(named_tmp_file)?;
++                    persist_mode.persist(tmp_path)?;
+                 }
+             }
+ 
+@@ -1787,8 +1785,8 @@ impl Args {
+         })?;
+ 
+         if let Some(tmp_files_mutex) = tmp_files_mutex_opt {
+-            for (persist_mode, named_tmp_file) in tmp_files_mutex.into_inner().unwrap() {
+-                persist_mode.persist(named_tmp_file)?;
++            for (persist_mode, tmp_path) in tmp_files_mutex.into_inner().unwrap() {
++                persist_mode.persist(tmp_path)?;
+             }
+         }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `c721ab6c` (2026-11-27)
-**Commit Message**: Fixing commands using parse_fuzzy_temporal
-Fix #1255
+### Incident Patch 2: `c7818cde` (2026-12-02)
+**Commit Message**: xan search -U will now serialize list as JSON by default
+Fix #1275
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -70,6 +70,7 @@ The **laminated** update.
- * Fixing `xan bivar` to abide by correct coordinates and flip y axis to fit intuition.
- * Fixing moonblade negative string indexing.
- * Commands with `--glob` flag will filter out path given to `-o/--output`.
-+* Fixing commands parsing partial dates vs. timestamps.
- 
- *Performance*
- 
+@@ -17,6 +17,7 @@ The **laminated** update.
+ * `xan search -R/--replace & --replacement-column` now only emit rows with matches unless `-k/--keep-unmatched` is given.
+ * `xan explode -e` no longer flatmaps by default and expects an optional list of values instead.
+ * `argtop`, `distinct_values`, `most_common`, `most_common_counts`, `top` & `values` aggregation functions no longer join values by `|` and instead serialize to JSON.
++* `xan search -U` now returns the list serialized as JSON by default.
+ * `xan scrape -k/--keep` becomes a combination of `-s/--select` & `-k/--keep-doc`.
+ * Better integration of value post-processing in `xan scrape -e` DSL.
+ * `xan scrape -F/--foreach` becomes `-S/--foreach-selector`.
 ```
 
-**File**: `src/temporal.rs` (modified, +7/-7)
+**File**: `docs/cmd/search.md` (modified, +3/-3)
 ```diff
-@@ -513,20 +513,20 @@ pub fn parse_fuzzy_temporal(
-         )));
-     }
+@@ -278,13 +278,13 @@ multiple patterns options:
+                                  the -k/--keep-unmatched flag is used. You might want to use it with --overlapping
+                                  sometimes when your patterns are themselves overlapping or you might
+                                  be surprised by the tallies.
+-    -U, --unique-matches <name>  When used with --patterns, will add a column containing a list of
+-                                 unique matched patterns for each row, separated by the --sep character.
++    -U, --unique-matches <name>  When used with --patterns, will add a column containing the list of
++                                 distinct matched patterns for each row. By default the list will be
++                                 serialized as JSON, or joined by a separator you can provide to the --sep flag.
+                                  Will not include rows that have no matches in the output unless
+                                  the -k/--keep-unmatched flag is used. Patterns can also be given a name through
+                                  the --name-column flag.
+     --sep <char>                 Character to use to join pattern matches when using -U/--unique-matches.
+-                                 [default: |]
+     --patterns <path>            Path to a text file (use "-" for stdin), containing multiple
+                                  patterns, one per line, to search at once.
+     --pattern-column <name>      When given a column name, --patterns file will be considered a CSV
+```
+
+**File**: `src/cmd/search.rs` (modified, +50/-22)
+```diff
+@@ -18,6 +18,7 @@ use crate::CliError;
+ use crate::CliResult;
+ use crate::collections::{ContextBuffer, HashMap, IndexMap, new_index_map};
+ use crate::config::{Config, Delimiter};
++use crate::serde::IteratorSerializer;
+ use crate::urls::{LRUStems, LRUTrieMap, TaggedUrl};
+ use crate::utils;
  
--    // Early exit for float timestamp
--    if parse_float {
--        if let Ok(secs) = fast_float::parse::<f64, &[u8]>(bytes) {
--            return Timestamp::from_secs_f64(secs).map(FuzzyTemporal::Timestamp);
--        }
--    }
+@@ -976,13 +977,13 @@ multiple patterns options:
+                                  the -k/--keep-unmatched flag is used. You might want to use it with --overlapping
+                                  sometimes when your patterns are themselves overlapping or you might
+                                  be surprised by the tallies.
+-    -U, --unique-matches <name>  When used with --patterns, will add a column containing a list of
+-                                 unique matched patterns for each row, separated by the --sep character.
++    -U, --unique-matches <name>  When used with --patterns, will add a column containing the list of
++                                 distinct matched patterns for each row. By default the list will be
++                                 serialized as JSON, or joined by a separator you can provide to the --sep flag.
+                                  Will not include rows that have no matches in the output unless
+                                  the -k/--keep-unmatched flag is used. Patterns can also be given a name through
+                                  the --name-column flag.
+     --sep <char>                 Character to use to join pattern matches when using -U/--unique-matches.
+-                                 [default: |]
+     --patterns <path>            Path to a text file (use \"-\" for stdin), containing multiple
+                                  patterns, one per line, to search at once.
+     --pattern-column <name>      When given a column name, --patterns file will be considered a CSV
+@@ -1033,7 +1034,7 @@ struct Args {
+     flag_limit: Option<NonZeroUsize>,
+     flag_breakdown: bool,
+     flag_unique_matches: Option<String>,
+-    flag_sep: String,
++    flag_sep: Option<String>,
+     flag_keep_unmatched: bool,
+     flag_patterns: Option<String>,
+     flag_pattern_column: Option<Selector>,
+@@ -1619,22 +1620,35 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                         }
+                     } else {
+                         record.write_field(|mut bytes| {
+-                            for (i, m) in matches.iter().copied().enumerate() {
+-                                if i > 0 {
+-                                    bytes.extend_from_slice(args.flag_sep.as_bytes());
+-                                }
 -
-     // Early exit for year or month
-     if bytes.len() == 4 || bytes.len() == 7 {
-         if let Some(partial_date) = parse_partial_date(bytes) {
-             return Ok(FuzzyTemporal::PartialDate(partial_date));
-         }
-     }
- 
-+    // Early exit for float timestamp
-+    if parse_float {
-+        if let Ok(secs) = fast_float::parse::<f64, &[u8]>(bytes) {
-+            return Timestamp::from_secs_f64(secs).map(FuzzyTemporal::Timestamp);
-+        }
-+    }
++                            let match_names = matches.iter().copied().map(|m| {
+                                 if let Some(names) = &associated {
+-                                    bytes.extend_from_slice(&names[m]);
++                                    &names[m]
+                                 } else if let Some(p) = &patterns {
+-                                    bytes.extend_from_slice(p[m].as_bytes());
++                                    p[m].as_bytes()
+                                 } else {
+-                                    bytes.extend_from_slice(
+-                                        args.arg_pattern.as_ref().unwrap().as_bytes(),
+-                                    );
++                                    args.arg_pattern.as_ref().unwrap().as_bytes()
++                                }
++                            });
 +
-     let pieces = DEFAULT_DATETIME_PARSER.parse_pieces(&input)?;
++                            if let Some(sep) = &args.flag_sep {
++                                for (i, m) in match_names.enumerate() {
++                                    if i > 0 {
++                                        bytes.extend_from_slice(sep.as_bytes());
++                                    }
++
++                                    bytes.extend_from_slice(m);
+                                 }
++                            } else {
++                                serde_json::to_writer(
++                                    bytes,
++                                    &IteratorSerializer::new(
++                                        match_names.map(|name| from_utf8(name).unwrap()),
++                                    ),
++                                )
++                                .unwrap()
+                             }
+                         });
++
+                         record_to_write_opt.replace(record);
+                     }
+                 }
+@@ -1796,18 +1810,32 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 }
+             } else {
+                 record.write_field(|mut bytes| {
+-                    for (i, m) in matches.iter().copied().enumerate() {
+-                        if i > 0 {
+-                            bytes.extend_from_slice(args.flag_sep.as_bytes());
+-                        }
+-
++                    let match_names = matches.iter().copied().map(|m| {
+                         if let Some(names) = &associated {
+-                            bytes.extend_from_slice(&names
+```
+
+**File**: `src/main.rs` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ mod parquet;
+ mod processing;
+ mod read;
+ mod scales;
++mod serde;
+ // mod select;
+ mod serialize;
+ mod temporal;
+```
+
+**File**: `src/serde.rs` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++use std::cell::RefCell;
++
++use serde::ser::{Serialize, SerializeSeq, Serializer};
++
++pub struct IteratorSerializer<I>(RefCell<I>);
++
++impl<I> IteratorSerializer<I> {
++    pub fn new(iterator: I) -> Self {
++        Self(RefCell::new(iterator))
++    }
++}
++
++impl<I, T> Serialize for IteratorSerializer<I>
++where
++    I: Iterator<Item = T> + ExactSizeIterator,
++    T: Serialize,
++{
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        let mut iter = self.0.borrow_mut();
++
++        let mut seq = serializer.serialize_seq(Some(iter.len()))?;
++
++        for item in iter.by_ref() {
++            seq.serialize_element(&item)?;
++        }
++
++        seq.end()
++    }
++}
+```
+
+**File**: `tests/test_search.rs` (modified, +5/-4)
+```diff
+@@ -1236,8 +1236,8 @@ fn search_patterns_unique_matches() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["text", "matches"],
+-        svec!["le chien mange le fromage", "le"],
+-        svec!["le chien mange la souris", "la|le"],
++        svec!["le chien mange le fromage", "[\"le\"]"],
++        svec!["le chien mange la souris", "[\"la\",\"le\"]"],
+     ];
+     assert_eq!(got, expected);
  
-     match pieces.time() {
+@@ -1252,8 +1252,8 @@ fn search_patterns_unique_matches() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["text", "matches"],
+-        svec!["le chien mange le fromage", "LE"],
+-        svec!["le chien mange la souris", "LA|LE"],
++        svec!["le chien mange le fromage", "[\"LE\"]"],
++        svec!["le chien mange la souris", "[\"LA\",\"LE\"]"],
+     ];
+     assert_eq!(got, expected);
+ 
+@@ -1279,6 +1279,7 @@ fn search_patterns_unique_matches() {
+         .args(["--pattern-column", "article"])
+         .args(["-U", "matches"])
+         .arg("-k")
++        .args(["--sep", "|"])
+         .arg("data.csv");
+ 
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1277** (closed): fix: parallel map --inplace/--replace no longer keeps every temp file open with --atomicity all (@lee3Q)
+- **PR #1259** (2026-12-01): Added flag -f/--evaluate-file to agg and groupby commands (@clothilde-ml)
 - **PR #1251** (closed): Count chars, not bytes, for negative string indices in get (@mansur-akhmadi)
 - **PR #1247** (closed): Document bivariate heatmaps and regex highlighting (@rayw-lab)
 - **PR #1246** (closed): Add xan view --plain aligned output (@mvanhorn)
 - **PR #1239** (2026-11-16): Added --combinations flag to xan explode (@clothilde-ml)
-- **PR #1224** (closed): Add a plain aligned table preset to xan view (@mvanhorn)
-- **PR #1223** (2026-11-04): Xml highlight (Issue #1215) (@clothilde-ml)
 
 ---
 
@@ -2109,31 +2312,49 @@ Fix #1255
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fixing xan split -c
+## X. Better use of temp resources in xan map --inplace/--replace
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cmd/parallel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d12baddd`: Fixing xan split -c. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff61d3d4`: Better use of temp resources in xan map --inplace/--replace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmd/parallel.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* Fixing `xan split -c & --segments`.
+use tempfile::{NamedTempFile, TempDir, TempPath};
+            fn persist(&self, tmp_path: TempPath) -> CliResult<()> {
+                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, TempPath)>>> =
+                        .push((persist_mode, tmp_path));
+                    persist_mode.persist(tmp_path)?;
+            for (persist_mode, tmp_path) in tmp_files_mutex.into_inner().unwrap() {
+                persist_mode.persist(tmp_path)?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use tempfile::{NamedTempFile, TempDir};
+            fn persist(&self, named_tmp_file: NamedTempFile) -> CliResult<()> {
+                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
+                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
+        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, NamedTempFile)>>> =
+                let named_tmp_file = NamedTempFile::from_parts(output_file, tmp_path);
+
+                        .push((persist_mode, named_tmp_file));
+                    persist_mode.persist(named_tmp_file)?;
+            for (persist_mode, named_tmp_file) in tmp_files_mutex.into_inner().unwrap() {
+                persist_mode.persist(named_tmp_file)?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d12baddd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff61d3d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

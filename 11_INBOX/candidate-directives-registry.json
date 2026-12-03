@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:56:23.943Z",
+  "last_updated": "2026-12-03T07:06:27.676Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-BHQE",
+      "id": "CD-OFKS",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BHQE-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OFKS-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -99053,6 +99053,44 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EAC31C-bump-version-number.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-OCXY",
+      "directive_title": "Better use of temp resources in xan map --inplace/--replace",
+      "source_repo": "medialab-xan-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OCXY-better-use-of-temp-resources-in-xan-map-inplace-replace.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-13D16C",
+      "directive_title": "Better use of temp resources in xan map --inplace/--replace",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "medialab-xan",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-13D16C-better-use-of-temp-resources-in-xan-map-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-4CF2B0",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4CF2B0-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-FC06C5",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FC06C5-bump-version-number.md",
       "staged_date": "2026-12-03"
     }
   ]

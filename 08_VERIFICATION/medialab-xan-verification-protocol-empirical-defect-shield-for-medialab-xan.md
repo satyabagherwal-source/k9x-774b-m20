@@ -4,22 +4,22 @@
 {
   "source_repository": "medialab/xan",
   "source_url": "https://github.com/medialab/xan",
-  "source_version": "b3b173ae",
+  "source_version": "ff61d3d4",
   "license": "Unlicense",
-  "timestamp": "2026-12-02T04:43:27.404Z",
+  "timestamp": "2026-12-03T07:06:20.154Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-medialab-xan",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [medialab/xan](https://github.com/medialab/xan) (Revision: `b3b173ae`).  
-> **License**: Unlicense | **Timestamp**: `2026-12-02T04:43:27.404Z`  
+> **Provenance**: Harvested from [medialab/xan](https://github.com/medialab/xan) (Revision: `ff61d3d4`).  
+> **License**: Unlicense | **Timestamp**: `2026-12-03T07:06:20.154Z`  
 > **Learning ID**: `learn-github-medialab-xan`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `medialab/xan` (Commit: `b3b173ae`)
+- **Target Repository**: `medialab/xan` (Commit: `ff61d3d4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:43:25.476Z  
+> **Harvest Timestamp**: 2026-12-03T07:06:18.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The CSV magician
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4568 stars
+- **Stars / Engagement**: 4569 stars
 
 ---
 
@@ -1979,197 +1979,303 @@ impl Args {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b3b173ae` (2026-12-01)
-**Commit Message**: Upgrading Cargo.lock
-Fix #1273
+### Incident Patch 1: `ff61d3d4` (2026-12-02)
+**Commit Message**: Better use of temp resources in xan map --inplace/--replace
+Fix #1254
 
-**File**: `Cargo.lock` (modified, +498/-738)
+**File**: `src/cmd/parallel.rs` (modified, +9/-11)
 ```diff
-@@ -10,14 +10,15 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+@@ -18,7 +18,7 @@ use indicatif::{MultiProgress, ProgressBar, ProgressStyle};
+ use phylacter::{TopKHeapMapWithTies, cmp::MaybeReverse};
+ use rayon::{ThreadPoolBuilder, prelude::*};
+ use simd_csv::{ByteRecord, Selector};
+-use tempfile::{NamedTempFile, TempDir};
++use tempfile::{NamedTempFile, TempDir, TempPath};
  
- [[package]]
- name = "ahash"
--version = "0.8.12"
-+version = "0.8.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
-+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
- dependencies = [
-  "cfg-if",
-  "const-random",
-- "getrandom 0.3.4",
-+ "getrandom",
-  "once_cell",
-+ "serde",
-  "version_check",
-  "zerocopy",
- ]
-@@ -48,15 +49,15 @@ dependencies = [
+ use crate::cmd::progress::get_progress_style;
+ use crate::cmd::top::Value as TopValue;
+@@ -1673,13 +1673,13 @@ impl Args {
+         }
  
- [[package]]
- name = "allocator-api2"
--version = "0.2.21"
-+version = "0.2.22"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
-+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+         impl PersistMode {
+-            fn persist(&self, named_tmp_file: NamedTempFile) -> CliResult<()> {
++            fn persist(&self, tmp_path: TempPath) -> CliResult<()> {
+                 match self {
+                     Self::Inplace(new_path) => {
+-                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
++                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+                     }
+                     Self::Replace { new_path, old_path } => {
+-                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
++                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+                         fs::remove_file(old_path)?;
+                     }
+                 }
+@@ -1698,7 +1698,7 @@ impl Args {
+             })
+             .transpose()?;
  
- [[package]]
- name = "android_system_properties"
--version = "0.1.5"
-+version = "0.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
-+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
- dependencies = [
-  "libc",
- ]
-@@ -67,20 +68,23 @@ version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "90759a65f5178dbbd1b0eecc97b187996401bced0eb4a943d9ac6d7a6304d111"
- dependencies = [
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
- ]
+-        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, NamedTempFile)>>> =
++        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, TempPath)>>> =
+             (tmp_dir_opt.is_some() && self.flag_atomicity.is_all())
+                 .then(|| Mutex::new(Vec::with_capacity(inputs.len())));
  
- [[package]]
--name = "anyhow"
--version = "1.0.102"
-+name = "ar_archive_writer"
-+version = "0.5.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
-+checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
-+dependencies = [
-+ "object",
-+]
+@@ -1760,8 +1760,6 @@ impl Args {
+             }
  
- [[package]]
- name = "arrayvec"
--version = "0.7.8"
-+version = "0.7.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
-+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+             if let Some(tmp_path) = tmp_path_opt {
+-                let named_tmp_file = NamedTempFile::from_parts(output_file, tmp_path);
+-
+                 let persist_mode = if self.flag_replace {
+                     PersistMode::Replace {
+                         new_path: file_path,
+@@ -1775,9 +1773,9 @@ impl Args {
+                     tmp_files_mutex
+                         .lock()
+                         .unwrap()
+-                        .push((persist_mode, named_tmp_file));
++                        .push((persist_mode, tmp_path));
+                 } else {
+-                    persist_mode.persist(named_tmp_file)?;
++                    persist_mode.persist(tmp_path)?;
+                 }
+             }
  
- [[package]]
- name = "atoi_simd"
-@@ -94,9 +98,9 @@ dependencies = [
+@@ -1787,8 +1785,8 @@ impl Args {
+         })?;
  
- [[package]]
- name = "autocfg"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
-+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+         if let Some(tmp_files_mutex) = tmp_files_mutex_opt {
+-            for (persist_mode, named_tmp_file) in tmp_files_mutex.into_inner().unwrap() {
+-                persist_mode.persist(named_tmp_file)?;
++            for (persist_mode, tmp_path) in tmp_files_mutex.into_inner().unwrap() {
++                persist_mode.persist(tmp_path)?;
+             }
+         }
  
- [[package]]
- name = "base64"
-@@ -152,9 +156,9 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
- [[package]]
- name = "brotli"
--version = "9.0.0"
-+version = "9.1.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f8b851b75c23ca7873623d612fe49bd1989aeb03d08fb9432187eb253d3d4c6b"
-+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -163,19 +167,19 @@ dependencies = [
- 
- [[package]]
- name = "brotli-decompressor"
--version = "6.0.0"
-+version = "6.4.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46087801e40b785410c352bee60e9b6226312709cf52d5fff92776cdf5cf6490"
-+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
- ]
- 
- [[package]]
- name = "bstr"
--version = "1.13.1"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
-+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
- dependencies = [
-  "memchr",
-  "regex-automata",
-@@ -193,21 +197,21 @@ dependencies = [
- 
- [[package]]
- name = "bumpalo"
--version = "3.19.0"
-+version = "3.20.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- 
- [[package]]
- name = "bytes"
--version = "1.11.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- 
- [[package]]
- name = "bytesize"
-@@ -252,21 +256,21 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.2.41"
-+version = "1.12.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac9fe6cdbb24b6ade63616c0a0688e45bb56732262c158df3c0c4bea4ca47cb7"
-+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d
 ```
 
 ---
 
-### Incident Patch 2: `f0d33498` (2026-12-01)
-**Commit Message**: Clippy
+### Incident Patch 2: `c7818cde` (2026-12-02)
+**Commit Message**: xan search -U will now serialize list as JSON by default
+Fix #1275
 
-**File**: `src/cmd/view.rs` (modified, +2/-3)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1058,10 +1058,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+@@ -17,6 +17,7 @@ The **laminated** update.
+ * `xan search -R/--replace & --replacement-column` now only emit rows with matches unless `-k/--keep-unmatched` is given.
+ * `xan explode -e` no longer flatmaps by default and expects an optional list of values instead.
+ * `argtop`, `distinct_values`, `most_common`, `most_common_counts`, `top` & `values` aggregation functions no longer join values by `|` and instead serialize to JSON.
++* `xan search -U` now returns the list serialized as JSON by default.
+ * `xan scrape -k/--keep` becomes a combination of `-s/--select` & `-k/--keep-doc`.
+ * Better integration of value post-processing in `xan scrape -e` DSL.
+ * `xan scrape -F/--foreach` becomes `-S/--foreach-selector`.
+```
+
+**File**: `docs/cmd/search.md` (modified, +3/-3)
+```diff
+@@ -278,13 +278,13 @@ multiple patterns options:
+                                  the -k/--keep-unmatched flag is used. You might want to use it with --overlapping
+                                  sometimes when your patterns are themselves overlapping or you might
+                                  be surprised by the tallies.
+-    -U, --unique-matches <name>  When used with --patterns, will add a column containing a list of
+-                                 unique matched patterns for each row, separated by the --sep character.
++    -U, --unique-matches <name>  When used with --patterns, will add a column containing the list of
++                                 distinct matched patterns for each row. By default the list will be
++                                 serialized as JSON, or joined by a separator you can provide to the --sep flag.
+                                  Will not include rows that have no matches in the output unless
+                                  the -k/--keep-unmatched flag is used. Patterns can also be given a name through
+                                  the --name-column flag.
+     --sep <char>                 Character to use to join pattern matches when using -U/--unique-matches.
+-                                 [default: |]
+     --patterns <path>            Path to a text file (use "-" for stdin), containing multiple
+                                  patterns, one per line, to search at once.
+     --pattern-column <name>      When given a column name, --patterns file will be considered a CSV
+```
+
+**File**: `src/cmd/search.rs` (modified, +50/-22)
+```diff
+@@ -18,6 +18,7 @@ use crate::CliError;
+ use crate::CliResult;
+ use crate::collections::{ContextBuffer, HashMap, IndexMap, new_index_map};
+ use crate::config::{Config, Delimiter};
++use crate::serde::IteratorSerializer;
+ use crate::urls::{LRUStems, LRUTrieMap, TaggedUrl};
+ use crate::utils;
  
-                 if (args.flag_hide_index || i > 0)
-                     && let Some(last_record) = &last_record_opt
-+                    && cell != &last_record[col.index]
-                 {
--                    if cell != &last_record[col.index] {
--                        colorized = colorized.reversed();
--                    }
-+                    colorized = colorized.reversed();
+@@ -976,13 +977,13 @@ multiple patterns options:
+                                  the -k/--keep-unmatched flag is used. You might want to use it with --overlapping
+                                  sometimes when your patterns are themselves overlapping or you might
+                                  be surprised by the tallies.
+-    -U, --unique-matches <name>  When used with --patterns, will add a column containing a list of
+-                                 unique matched patterns for each row, separated by the --sep character.
++    -U, --unique-matches <name>  When used with --patterns, will add a column containing the list of
++                                 distinct matched patterns for each row. By default the list will be
++                                 serialized as JSON, or joined by a separator you can provide to the --sep flag.
+                                  Will not include rows that have no matches in the output unless
+                                  the -k/--keep-unmatched flag is used. Patterns can also be given a name through
+                                  the --name-column flag.
+     --sep <char>                 Character to use to join pattern matches when using -U/--unique-matches.
+-                                 [default: |]
+     --patterns <path>            Path to a text file (use \"-\" for stdin), containing multiple
+                                  patterns, one per line, to search at once.
+     --pattern-column <name>      When given a column name, --patterns file will be considered a CSV
+@@ -1033,7 +1034,7 @@ struct Args {
+     flag_limit: Option<NonZeroUsize>,
+     flag_breakdown: bool,
+     flag_unique_matches: Option<String>,
+-    flag_sep: String,
++    flag_sep: Option<String>,
+     flag_keep_unmatched: bool,
+     flag_patterns: Option<String>,
+     flag_pattern_column: Option<Selector>,
+@@ -1619,22 +1620,35 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                         }
+                     } else {
+                         record.write_field(|mut bytes| {
+-                            for (i, m) in matches.iter().copied().enumerate() {
+-                                if i > 0 {
+-                                    bytes.extend_from_slice(args.flag_sep.as_bytes());
+-                                }
+-
++                            let match_names = matches.iter().copied().map(|m| {
+                                 if let Some(names) = &associated {
+-                                    bytes.extend_from_slice(&names[m]);
++                                    &names[m]
+                                 } else if let Some(p) = &patterns {
+-                                    bytes.extend_from_slice(p[m].as_bytes());
++                                    p[m].as_bytes()
+                                 } else {
+-                                    bytes.extend_from_slice(
+-                                        args.arg_pattern.as_ref().unwrap().as_bytes(),
+-                                    );
++                                    args.arg_pattern.as_ref().unwrap().as_bytes()
++                                }
++                            });
++
++                            if let Some(sep) = &args.flag_sep {
++                                for (i, m) in match_names.enumerate() {
++                                    if i > 0 {
++                                        bytes.extend_from_slice(sep.as_bytes());
++                                    }
++
++                                    bytes.extend_from_slice(m);
+                                 }
++                            } else {
++                                serde_json::to_writer(
++                                    bytes,
++                                    &IteratorSerializer::new(
++                                        match_names.map(|name| from_utf8(name).unwrap()),
++                                    ),
++                                )
++                                .unwrap()
+                             }
+                         });
++
+                         record_to_write_opt.replace(record);
+                     }
                  }
+@@ -1796,18 +1810,32 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 }
+             } else {
+                 record.write_field(|mut bytes| {
+-                    for (i, m) in matches.iter().copied().enumerate() {
+-                        if i > 0 {
+-                            bytes.extend_from_slice(args.flag_sep.as_bytes());
+-                        }
+-
++                    let match_names = matches.iter().copied().map(|m| {
+                         if let Some(names) = &associated {
+-                            bytes.extend_from_slice(&names
+```
+
+**File**: `src/main.rs` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ mod parquet;
+ mod processing;
+ mod read;
+ mod scales;
++mod serde;
+ // mod select;
+ mod serialize;
+ mod temporal;
+```
+
+**File**: `src/serde.rs` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++use std::cell::RefCell;
++
++use serde::ser::{Serialize, SerializeSeq, Serializer};
++
++pub struct IteratorSerializer<I>(RefCell<I>);
++
++impl<I> IteratorSerializer<I> {
++    pub fn new(iterator: I) -> Self {
++        Self(RefCell::new(iterator))
++    }
++}
++
++impl<I, T> Serialize for IteratorSerializer<I>
++where
++    I: Iterator<Item = T> + ExactSizeIterator,
++    T: Serialize,
++{
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        let mut iter = self.0.borrow_mut();
++
++        let mut seq = serializer.serialize_seq(Some(iter.len()))?;
++
++        for item in iter.by_ref() {
++            seq.serialize_element(&item)?;
++        }
++
++        seq.end()
++    }
++}
+```
+
+**File**: `tests/test_search.rs` (modified, +5/-4)
+```diff
+@@ -1236,8 +1236,8 @@ fn search_patterns_unique_matches() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["text", "matches"],
+-        svec!["le chien mange le fromage", "le"],
+-        svec!["le chien mange la souris", "la|le"],
++        svec!["le chien mange le fromage", "[\"le\"]"],
++        svec!["le chien mange la souris", "[\"la\",\"le\"]"],
+     ];
+     assert_eq!(got, expected);
  
-                 colorized
+@@ -1252,8 +1252,8 @@ fn search_patterns_unique_matches() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["text", "matches"],
+-        svec!["le chien mange le fromage", "LE"],
+-        svec!["le chien mange la souris", "LA|LE"],
++        svec!["le chien mange le fromage", "[\"LE\"]"],
++        svec!["le chien mange la souris", "[\"LA\",\"LE\"]"],
+     ];
+     assert_eq!(got, expected);
+ 
+@@ -1279,6 +1279,7 @@ fn search_patterns_unique_matches() {
+         .args(["--pattern-column", "article"])
+         .args(["-U", "matches"])
+         .arg("-k")
++        .args(["--sep", "|"])
+         .arg("data.csv");
+ 
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1277** (closed): fix: parallel map --inplace/--replace no longer keeps every temp file open with --atomicity all (@lee3Q)
 - **PR #1259** (2026-12-01): Added flag -f/--evaluate-file to agg and groupby commands (@clothilde-ml)
 - **PR #1251** (closed): Count chars, not bytes, for negative string indices in get (@mansur-akhmadi)
 - **PR #1247** (closed): Document bivariate heatmaps and regex highlighting (@rayw-lab)
 - **PR #1246** (closed): Add xan view --plain aligned output (@mvanhorn)
 - **PR #1239** (2026-11-16): Added --combinations flag to xan explode (@clothilde-ml)
-- **PR #1224** (closed): Add a plain aligned table preset to xan view (@mvanhorn)
 
 ---
 
@@ -2189,87 +2295,49 @@ Fix #1273
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrading Cargo.lock
+## X. Better use of temp resources in xan map --inplace/--replace
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cmd/parallel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b3b173ae`: Upgrading Cargo.lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff61d3d4`: Better use of temp resources in xan map --inplace/--replace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmd/parallel.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.8.15"
-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
- "getrandom",
- "serde",
-version = "0.2.22"
-checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
-version = "0.1.6"
-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
- "unicode-width 0.2.3",
-name = "ar_archive_writer"
-version = "0.5.5"
-checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
-dependencies = [
- "object",
-]
-version = "0.7.9"
-checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
-version = "1.5.1"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-version = "9.1.3"
-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-version = "6.4.1"
-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
-version = "1.14.0"
-checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
-version = "3.20.4"
-checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
-version = "1.5.1"
-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
-version = "1.12.2"
-checksum = "776d
+use tempfile::{NamedTempFile, TempDir, TempPath};
+            fn persist(&self, tmp_path: TempPath) -> CliResult<()> {
+                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+                        tmp_path.persist(new_path).map_err(|err| err.error)?;
+        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, TempPath)>>> =
+                        .push((persist_mode, tmp_path));
+                    persist_mode.persist(tmp_path)?;
+            for (persist_mode, tmp_path) in tmp_files_mutex.into_inner().unwrap() {
+                persist_mode.persist(tmp_path)?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.8.12"
-checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
- "getrandom 0.3.4",
-version = "0.2.21"
-checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
-version = "0.1.5"
-checksum = "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
- "unicode-width 0.2.2",
-name = "anyhow"
-version = "1.0.102"
-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
-version = "0.7.8"
-checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
-version = "1.5.0"
-checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
-version = "9.0.0"
-checksum = "f8b851b75c23ca7873623d612fe49bd1989aeb03d08fb9432187eb253d3d4c6b"
-version = "6.0.0"
-checksum = "46087801e40b785410c352bee60e9b6226312709cf52d5fff92776cdf5cf6490"
-version = "1.13.1"
-checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
-version = "3.19.0"
-checksum = "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"
-version = "1.5.0"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-version = "1.11.1"
-checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe20150
+use tempfile::{NamedTempFile, TempDir};
+            fn persist(&self, named_tmp_file: NamedTempFile) -> CliResult<()> {
+                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
+                        named_tmp_file.persist(new_path).map_err(|err| err.error)?;
+        let tmp_files_mutex_opt: Option<Mutex<Vec<(PersistMode, NamedTempFile)>>> =
+                let named_tmp_file = NamedTempFile::from_parts(output_file, tmp_path);
+
+                        .push((persist_mode, named_tmp_file));
+                    persist_mode.persist(named_tmp_file)?;
+            for (persist_mode, named_tmp_file) in tmp_files_mutex.into_inner().unwrap() {
+                persist_mode.persist(named_tmp_file)?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b3b173ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff61d3d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

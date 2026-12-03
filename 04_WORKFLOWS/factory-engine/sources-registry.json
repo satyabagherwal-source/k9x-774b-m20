@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T06:24:31.745Z",
+    "lastChecked": "2026-12-03T07:06:23.223Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T06:24:31.745Z"
+    "lastVerified": "2026-12-03T07:06:23.223Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T06:55:41.124Z",
-    "lastVerified": "2026-12-03T06:55:41.124Z",
+    "lastChecked": "2026-12-03T07:06:23.613Z",
+    "lastVerified": "2026-12-03T07:06:23.613Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -782,9 +782,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-03T02:28:12.220Z",
+    "lastChecked": "2026-12-03T07:06:18.317Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-03T02:28:12.220Z"
+    "lastVerified": "2026-12-03T07:06:18.317Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -1966,9 +1966,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-02T10:51:53.672Z",
+    "lastChecked": "2026-12-03T07:06:21.094Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-02T10:51:53.672Z"
+    "lastVerified": "2026-12-03T07:06:21.094Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -2974,9 +2974,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-02T12:30:53.470Z",
+    "lastChecked": "2026-12-03T07:06:15.524Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-02T12:30:53.470Z"
+    "lastVerified": "2026-12-03T07:06:15.524Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -6919,12 +6919,12 @@
     "officialUrl": "https://github.com/medialab/xan",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T04:43:25.476Z",
-    "lastVerified": "2026-12-02T04:43:25.476Z",
+    "lastChecked": "2026-12-03T07:06:18.125Z",
+    "lastVerified": "2026-12-03T07:06:18.125Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-medialab-xan",
-    "contentHash": "44d6e5857a393d428147e01f7f8bfb6b47a6c45b674bbb3bdd2bf28a76ec0b89",
+    "contentHash": "fc422632b238af3c1888eafc29e6215d31a38cee432cc0a2d6eb1ce9fe24ba71",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -10694,5 +10694,19 @@
     "lastChecked": "2026-12-03T06:55:25.475Z",
     "revisionIdentifier": "576b4d3e",
     "lastVerified": "2026-12-03T06:55:25.475Z"
+  },
+  "mozilla-readability": {
+    "name": "readability",
+    "officialUrl": "https://github.com/mozilla/readability",
+    "lastChecked": "2026-12-03T07:06:10.858Z",
+    "revisionIdentifier": "ab4027a8",
+    "lastVerified": "2026-12-03T07:06:10.858Z"
+  },
+  "alexdrone-render": {
+    "name": "Render",
+    "officialUrl": "https://github.com/alexdrone/Render",
+    "lastChecked": "2026-12-03T07:06:13.207Z",
+    "revisionIdentifier": "0955baef",
+    "lastVerified": "2026-12-03T07:06:13.207Z"
   }
 }

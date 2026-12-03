@@ -15613,3 +15613,4 @@ Every entry in this ledger must capture:
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `c3e73744` | Multi-dimensional audit evidence | 2026-12-03T06:55:27.970Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `00ead8d0` | Multi-dimensional audit evidence | 2026-12-03T06:55:37.883Z |
 | `learn-dom-d-3eef0580` | `project://lancedb-lancedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md` | 2026-12-03T06:56:20.980Z |
+| `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `ff61d3d4` | Multi-dimensional audit evidence | 2026-12-03T07:06:19.821Z |
