@@ -15714,3 +15714,7 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `6801abe9` | Multi-dimensional audit evidence | 2026-12-03T13:48:17.493Z |
 | `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `5f7ffd32` | Multi-dimensional audit evidence | 2026-12-03T13:59:52.873Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `52f377c3` | Multi-dimensional audit evidence | 2026-12-03T13:59:59.268Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `ae0ebde7` | Multi-dimensional audit evidence | 2026-12-03T14:10:09.065Z |
+| `learn-github-fastify-fastify` | `https://github.com/fastify/fastify` | `a319fa2d` | Multi-dimensional audit evidence | 2026-12-03T14:10:11.394Z |
+| `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `9c3b32bc` | Multi-dimensional audit evidence | 2026-12-03T14:10:13.961Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `9fb6f7ab` | Multi-dimensional audit evidence | 2026-12-03T14:10:21.061Z |

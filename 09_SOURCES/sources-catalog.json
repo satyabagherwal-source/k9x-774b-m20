@@ -2003,10 +2003,10 @@
     "repository": "fastify/fastify",
     "platform": "github",
     "sourceUrl": "https://github.com/fastify/fastify",
-    "sourceVersion": "c38830f1",
+    "sourceVersion": "a319fa2d",
     "license": "MIT",
-    "contentHash": "a8842084266e4d34e166d1de7c943ce5627140301a77cfd264780cf4645f4687",
-    "lastHarvestedAt": "2026-11-28T17:09:55.102Z",
+    "contentHash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
+    "lastHarvestedAt": "2026-12-03T14:10:11.394Z",
     "learningId": "learn-github-fastify-fastify"
   },
   "expressjs-express": {
@@ -4023,10 +4023,10 @@
     "repository": "trailbaseio/trailbase",
     "platform": "github",
     "sourceUrl": "https://github.com/trailbaseio/trailbase",
-    "sourceVersion": "f5c3a834",
+    "sourceVersion": "9fb6f7ab",
     "license": "OSL-3.0",
-    "contentHash": "c0b1297b39700c4f6827cfffffa3075ce990375c4ad336ee0cd7d82db807e4cd",
-    "lastHarvestedAt": "2026-11-27T20:10:04.323Z",
+    "contentHash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
+    "lastHarvestedAt": "2026-12-03T14:10:21.061Z",
     "learningId": "learn-github-trailbaseio-trailbase"
   },
   "tremorlabs-tremor-npm": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "3f4e8f8b",
+    "sourceVersion": "ae0ebde7",
     "license": "Apache-2.0",
-    "contentHash": "3a68a8a43386ea7ef8cfb8a8be6b9b6b790141c2e07a6c2b92357b0ddbe9b286",
-    "lastHarvestedAt": "2026-12-02T11:19:05.386Z",
+    "contentHash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
+    "lastHarvestedAt": "2026-12-03T14:10:09.065Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {
@@ -12033,10 +12033,10 @@
     "repository": "a2ui-project/a2ui",
     "platform": "github",
     "sourceUrl": "https://github.com/a2ui-project/a2ui",
-    "sourceVersion": "36725eee",
+    "sourceVersion": "9c3b32bc",
     "license": "Apache-2.0",
-    "contentHash": "8fae3cfa3a6c9aea44f0608f2c1422845ab7d1c9d3e34ab3cd1cc39ca82a8da9",
-    "lastHarvestedAt": "2026-11-26T13:44:41.869Z",
+    "contentHash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
+    "lastHarvestedAt": "2026-12-03T14:10:13.961Z",
     "learningId": "learn-github-a2ui-project-a2ui"
   },
   "milind-soni-openmausbot": {

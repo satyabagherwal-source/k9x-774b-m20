@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-GJ0L",
-    "timestamp": "2026-12-01T23:44:44.613Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "813d940dd0af2192d5d204eede9659dfd0dae412e52dcc004e87b73bb1fd0f24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-TWSZ",
-    "timestamp": "2026-12-01T23:55:09.011Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-U4Y9",
-    "timestamp": "2026-12-01T23:55:19.569Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-U6D3",
-    "timestamp": "2026-12-01T23:55:21.399Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "e638e0c6b38af07629c5521197a19aada5164ff3e1d72bd3ee5dd186a2315417",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-U882",
     "timestamp": "2026-12-01T23:55:23.810Z",
     "repository": "rqlite/rqlite",
@@ -7490,6 +7430,66 @@
     "repository": "HelixDB/helix-db",
     "learningId": "learn-github-helixdb-helix-db",
     "contentHash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TAUC",
+    "timestamp": "2026-12-03T14:10:09.060Z",
+    "repository": "vercel-labs/agent-desktop",
+    "learningId": "learn-github-vercel-labs-agent-desktop",
+    "contentHash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TCN1",
+    "timestamp": "2026-12-03T14:10:11.389Z",
+    "repository": "fastify/fastify",
+    "learningId": "learn-github-fastify-fastify",
+    "contentHash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TEMC",
+    "timestamp": "2026-12-03T14:10:13.956Z",
+    "repository": "a2ui-project/a2ui",
+    "learningId": "learn-github-a2ui-project-a2ui",
+    "contentHash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-TK3K",
+    "timestamp": "2026-12-03T14:10:21.056Z",
+    "repository": "trailbaseio/trailbase",
+    "learningId": "learn-github-trailbaseio-trailbase",
+    "contentHash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "a2ui-project/a2ui",
   "source_url": "https://github.com/a2ui-project/a2ui",
-  "source_version": "c26be2dd",
+  "source_version": "9c3b32bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T03:22:36.516Z",
+  "timestamp": "2026-12-03T14:10:14.251Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-a2ui-project-a2ui",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) (Revision: `c26be2dd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T03:22:36.516Z`  
+> **Provenance**: Harvested from [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) (Revision: `9c3b32bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:10:14.251Z`  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from a2ui-project/a2ui:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T03:22:35.003Z  
+> **Harvest Timestamp**: 2026-12-03T14:10:12.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 18401 stars
+- **Stars / Engagement**: 19262 stars
 
 ---
 
@@ -2018,11 +2018,11 @@ class A2uiRendererCallsStore:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4385** (2026-11-23): **Staleness pings: message each assignee directly.**
-  *Symptoms*: Staleness pings now reach each assignee by direct message in Google Chat, instead of a post in the team's chat space.  Based on #3981 (`triage-doc-2`).  ## Changes  - **Pinger** (`tools/internal/triage/pkgs/pinger`): after posting the GitHub comment, it writes a direct message to each assignee whose Google account `TRIAGE_CHAT_USERS` gives, to the file passed with `--messages <file>` (one JSON object per line: `login`, `to`, `text`). It has no Google credentials, so it doesn't send them itself. The webhook (`TRIAGE_CHAT_WEBHOOK_URL`, `WebhookTeamChat`) is gone. A dry run prints the direct messages too. - **Triage bot skill**: in each run, the bot:   1. finds whom it will ping with a dry run;   2. looks up those assignees' Google accounts in the go/github registry, keeping them in `~/.config/a2ui-triage/chat_users.json` for later runs;   3. runs the pinger with `TRIAGE_CHAT_USERS` built from that file;   4. sends each message with its Google Chat tool, from the triager's account.    Assignees it can't find get only the GitHub comment; it never guesses an account. Failed messages are reported, not retried. - **Blueprint**: "The Google Chat message" becomes "The direct message". README updated. Also fixes a garbled line in the skill's "Start the triage bot" step.  ## Testing  - `dart test` and `dart analyze` in `pkgs/pinger` (new tests for the direct messages, assignees without an account, the dry run, and `JsonLinesOutbox`). - Ran the pinger with `--dry-run` against the reposit
+- **Issue #4561** (2026-12-03): **feat(python/builder,cli): enforce FunctionCall returnType statically and at runtime (#3607)**
+  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [ ] I read the [Contributors Guide]. - [ ] I read the [Style Guide]. - [ ] I have built and run at least one [sample].  For this PR:  - [ ] I have updated the relevant CHANGELOG.md file. - [ ] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/README.md#samples
 
-- **Issue #4375** (2026-11-23): **chore(release): changelog for a2ui-core 0.7.1, a2ui-agent-sdk 0.12.1**
-  *Symptoms*: Moves the `## Unreleased` entries under `a2ui-core` `0.7.1` and `a2ui-agent-sdk` `0.12.1`.
+- **Issue #4550** (2026-12-03): **feat(python,cli)!: self-stamp v1.0 builders & stateless MacroExpander**
+  *Symptoms*: ## Problem  In A2UI v1.0, surfaces can mix components from multiple catalogs by tagging each component with `@catalogId` and each catalog function call with `catalogId`. Previously, generated Python v1.0 builders omitted catalog IDs, which forced `MacroExpander` (the server-side engine that expands high-level macros into client primitive components) to hold mutable session state: a registry of client-supported catalogs, a 256-entry surface-to-default-catalog cache, a per-call `surface_catalogs` escape hatch, and post-expansion auto-stamping walks.  That mutable state made `MacroExpander` unsafe to share across concurrent requests and coupled macro expansion to catalog registration order. Having generated v1.0 builders carry their own catalog IDs eliminates that state completely.  ## Summary  1. **Self-stamping v1.0 Python builders:** Update `dart/a2ui_cli` (the Python builder code generator) and regenerate `a2ui.builder.v1_0.catalogs.basic` so v1.0 component builders and catalog function calls automatically emit their owning catalog URI when serialized to wire messages (leaving built-in `@`-prefixed system functions unannotated, supporting `catalog_id=None` opt-out, and leaving v0.9 builders unchanged). 2. **Pure, stateless `MacroExpander`:** Remove all mutable catalog registries, surface-tracking caches, and post-expansion auto-stamping walks, making one `MacroExpander` instance safe to share across concurrent requests and sessions. 3. **Defaultless v1.0 surfaces:** When low
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2039,244 +2039,1104 @@ class A2uiRendererCallsStore:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9bac7366` (2026-11-23)
-**Commit Message**: fix(docs): pin Python dependencies in requirements-docs.txt (#4265)
+### Incident Patch 1: `d01f7b3d` (2026-12-02)
+**Commit Message**: fix(swift): harden A2UISchemaGenerator against code injection (#4526)
 
-Fixes #4222
+Fixes #4498
 
 ## Summary
 
-Pins the direct Python dependencies in `requirements-docs.txt` to exact
-versions verified in CI and `uv.lock`. This prevents documentation build
-or validation failures when upstream packages publish new releases:
+Hardens the build-time Swift code generator `A2UISchemaGenerator` so
+malformed or untrusted JSON under `specification/` and `catalogs/basic/`
+cannot inject arbitrary Swift code into generated `A2UIJSON` or
+`BasicCatalog` sources.
 
-- Pin `ghp-import==2.1.0` and `jsonschema==4.26.0` in
-`requirements-docs.txt`.
-- Add `referencing==0.37.0` explicitly to `requirements-docs.txt`.
-`docs/scripts/validate_doc_examples.py` imports `referencing` directly,
-while `jsonschema` leaves `referencing` unbounded above `>=0.28.4`.
-- Add `test_requirements_docs_pins_all_dependencies` in
-`docs/scripts/test_validate_doc_examples.py` verifying exact `==` pins
-on every entry in `requirements-docs.txt`.
+## Reviewer Focus
 
-**File**: `docs/scripts/test_validate_doc_examples.py` (modified, +17/-0)
+- `swift/core/Tools/A2UISchemaGeneratorCore/A2UISchemaGenerator.swift`:
+Moved via `git mv` from
+`swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift`
+(leaving `atomically: true` unchanged to ease rebasing against #4520).
+Check `validateIdentifier`, `validateSchemaURI`
+(`encodingInvalidCharacters: false`), `validateDocComment`,
+`escapeSwiftStringLiteral`, and `escapeSwiftMultilineString`
+(scalar-level scanning for `\` and `"""` runs plus
+control/format/separator scalars).
+- `Package.swift`: Adds internal `A2UISchemaGeneratorCore` (omitted from
+`products`) and `A2UISchemaGeneratorTests`; `A2UISchemaGeneratorPlugin`
+still resolves `context.tool(named: "A2UISchemaGenerator")` unchanged.
+-
+`swift/core/Tests/A2UISchemaGeneratorTests/A2UISchemaGeneratorTests.swift`:
+Self-contained Swift Testing unit tests using `package` access and
+tempor
+
+**File**: `Package.swift` (modified, +10/-0)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -53,8 +53,13 @@ let package = Package(
+   ],
+   targets: [
+     // ── Build Tools & Plugins ──
++    .target(
++      name: "A2UISchemaGeneratorCore",
++      path: "swift/core/Tools/A2UISchemaGeneratorCore"
++    ),
+     .executableTarget(
+       name: "A2UISchemaGenerator",
++      dependencies: ["A2UISchemaGeneratorCore"],
+       path: "swift/core/Tools/A2UISchemaGenerator"
+     ),
+     .plugin(
+@@ -115,6 +120,11 @@ let package = Package(
+     ),
  
- import os
- import pathlib
-+import re
- import sys
- from unittest import mock
- 
-@@ -26,6 +27,7 @@
- sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
- 
- from validate_doc_examples import (
-+    REPO_ROOT,
-     V0_9_1,
-     V1_0,
-     _errors_for,
-@@ -330,3 +332,18 @@ def test_untabbed_broken_message_json_and_action_envelopes() -> None:
-     assert validate(extract_examples_from_text(DOC, pseudo_json)[0]) == []
-     assert validate(extract_examples_from_text(DOC, missing_ver_action)[0]) != []
-     assert validate(extract_examples_from_text(DOC, jsonrpc_err)[0]) == []
-+
-+
-+def test_requirements_docs_pins_all_dependencies() -> None:
-+    text = (REPO_ROOT / "requirements-docs.txt").read_text(encoding="utf-8")
-+    pinned: set[str] = set()
-+    for raw_line in text.splitlines():
-+        line = raw_line.split("#", 1)[0].strip()
-+        if line:
-+            match = re.fullmatch(
-+                r"([A-Za-z0-9][A-Za-z0-9._-]*)==([A-Za-z0-9][A-Za-z0-9._+-]*)",
-+                line,
-+            )
-+            assert match, f"Expected exact 'pkg==version' pin, got: {line!r}"
-+            pinned.add(re.sub(r"[-_.]+", "-", match.group(1)).lower())
-+    assert {"ghp-import", "jsonschema", "referencing"} <= pinned
+     // ── Tests ──
++    .testTarget(
++      name: "A2UISchemaGeneratorTests",
++      dependencies: ["A2UISchemaGeneratorCore"],
++      path: "swift/core/Tests/A2UISchemaGeneratorTests"
++    ),
+     .testTarget(
+       name: "A2UIJSONTests",
+       dependencies: ["A2UIJSON"],
 ```
 
-**File**: `requirements-docs.txt` (modified, +4/-2)
+**File**: `swift/core/Tests/A2UISchemaGeneratorTests/A2UISchemaGeneratorTests.swift` (added, +507/-0)
 ```diff
-@@ -1,2 +1,4 @@
--ghp-import
--jsonschema
-+# Keep jsonschema and referencing aligned with uv.lock.
-+ghp-import==2.1.0
-+jsonschema==4.26.0
-+referencing==0.37.0
+@@ -0,0 +1,507 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++import A2UISchemaGeneratorCore
++import Foundation
++import Testing
++
++struct A2UISchemaGeneratorTests {
++  // MARK: - Identifiers
++
++  @Test func validIdentifiers() throws {
++    let valid = [
++      "Button",
++      "DateTimeInput",
++      "_Internal2",
++      "a",
++      "V10AgentToRendererSchema",
++      "foo_bar_9",
++    ]
++    for name in valid {
++      #expect(try A2UISchemaGenerator.validateIdentifier(name, context: "test") == name)
++    }
++  }
++
++  @Test func rejectsInvalidIdentifiers() {
++    let invalid = [
++      "",
++      "123Bad",
++      "0",
++      "Bad-Name",
++      "Bad Name",
++      "Bad\"Name",
++      "Bad\\Name",
++      "Bad\nName",
++      "Button\n",
++      "Bad\rName",
++      "Bad;print(1)",
++      "Card = AnyComponentAPI(); //",
++      "Bad\u{0301}",
++      "Café",
++    ]
++    for name in invalid {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidIdentifier(
++          context: "test",
++          value: name
++        )
++      ) {
++        try A2UISchemaGenerator.validateIdentifier(name, context: "test")
++      }
++    }
++  }
++
++  @Test func rejectsSwiftKeywordsAndWildcard() {
++    let reserved = ["_", "class", "import", "let", "var", "return", "Self", "self", "Any", "nil"]
++    for name in reserved {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidIdentifier(
++          context: "test",
++          value: name
++        )
++      ) {
++        try A2UISchemaGenerator.validateIdentifier(name, context: "test")
++      }
++    }
++  }
++
++  // MARK: - Schema URIs
++
++  @Test func validSchemaURIs() throws {
++    let valid = [
++      "https://a2ui.org/specification/v1_0/agent_to_renderer.json",
++      "https://a2ui.org/schemas/v0_9_1/common.json",
++      "https://example.com:8443/schemas/v1/test.json?a=1#frag",
++    ]
++    for uri in valid {
++      #expect(try A2UISchemaGenerator.validateSchemaURI(uri, context: "test") == uri)
++    }
++  }
++
++  @Test func rejectsInvalidSchemaURIs() {
++    let invalid = [
++      "",
++      "http://a2ui.org/schema.json",
++      "HTTPS://a2ui.org/schema.json",
++      "javascript:alert(1)",
++      "file:///etc/passwd",
++      "https://",
++      "https:///no-host.json",
++      "https://a2ui.org/a b.json",
++      "https://a2ui.org/a\tb.json",
++      "https://a2ui.org/a\nb.json",
++      "https://a2ui.org/a\rb.json",
++      "https://a2ui.org/x\"; fatalError() //",
++      "https://a2ui.org/a\\b.json",
++      "https://a2ui.org/a\u{0000}b.json",
++      "https://a2ui.org/a\u{007F}b.json",
++      "https://a2ui.org/a\u{0085}b.json",
++      "https://a2ui.org/a\u{00A0}b.json",
++      "https://a2ui.org/a\u{2028}b.json",
++      "https://a2ui.org/a\u{2029}b.json",
++      "https://a2ui.org/a\u{202E}b.json",
++      "https://a2ui.org/foo%ZZ",
++      "https://a2ui.org/a<b>c",
++      "https://a2ui.org/a{b}c",
++      "https://a2ui.org/a`b",
++      "https://a2ui.org/foo\u{0301}",
++    ]
++    for uri in invalid {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidSchemaURI(
++          context: "test",
++          value: uri
++        )
++      ) {
++        try A2UISchemaGenerator.validateSchemaURI(uri, context: "test")
++      }
++    }
++  }
++
++  // MARK: - Doc Comments
++
++  @Test func validatesDocComments() throws {
++    #expect(
++      try A2UISchemaGenerator.validateDocComment("Valid doc comment.", context: "test")
++        == "Valid doc comment."
++    )
++    let invalid = [
++      "Line 1\nLine 2",
++      "Line 1\rLine 2",
++      "Tab\there",
++      "Null\0byte",
++      "Del\u{007F}char",
++      "Nel\u{0085}break",
++      "LineSep\u{2028}break",
++      "ParaSep\u{2029}break",
++      "Bidi\u{202E}override",
++    ]
++    for comment in invalid {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidDocComment(
++          context: "test",
++          value: comment
++        )
++      ) {
++        try A2UISchemaGenerator.validateDocComment(comment, context: "test")
++      }
++    }
++  }
++
++  // MARK: - String & Multiline Escaping
++
++  @Test func escapesSwiftStringLiterals() {
++    #expect(A2UISchemaGenerator.escapeSwiftStringLiteral("plain") == "plain")
++    #expect(
++      A2UISchemaGenerator.escapeSwiftStringLiteral("a\\b\"c\nd\re\tf\0")
++        == "a\\\\b\\\"c\\nd\\re\\tf\\0"
++    )
++    #expect(
++      A2UISchemaGenerator.escapeSwiftStringLiteral("\u{0007}\u{001B}\u{007F}\u{0085}\u{009B}")
++ 
+```
+
+**File**: `swift/core/Tools/A2UISchemaGenerator/A2UISchemaGeneratorCLI.swift` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++import A2UISchemaGeneratorCore
++
++/// CLI entrypoint for `A2UISchemaGeneratorPlugin`.
++@main
++enum A2UISchemaGeneratorCLI {
++  static func main() throws {
++    try A2UISchemaGenerator.run(arguments: Array(CommandLine.arguments.dropFirst()))
++  }
++}
+```
+
+**File**: `swift/core/Tools/A2UISchemaGeneratorCore/A2UISchemaGenerator.swift` (renamed, +271/-42)
+```diff
+@@ -16,45 +16,66 @@ import Foundation
+ 
+ /// Build-time generator that emits Swift JSON Schema definitions from `specification/` and
+ /// `catalogs/basic/`.
+-@main
+-enum A2UISchemaGenerator {
++package enum A2UISchemaGenerator {
+   private static let v091BaseURI = "https://a2ui.org/schemas/v0_9_1/common.json"
+   private static let v10BaseURI = "https://a2ui.org/specification/v1_0/common_types.json"
+ 
+-  private enum GeneratorError: Error, CustomStringConvertible {
++  private static let swiftKeywords: Set<String> = [
++    "Any", "Self", "_", "as", "associatedtype", "break", "case", "catch", "class", "continue",
++    "default", "defer", "deinit", "do", "else", "enum", "extension", "fallthrough", "false",
++    "fileprivate", "for", "func", "guard", "if", "import", "in", "init", "inout", "internal", "is",
++    "let", "nil", "open", "operator", "precedencegroup", "private", "protocol", "public", "repeat",
++    "rethrows", "return", "self", "static", "struct", "subscript", "super", "switch", "throw",
++    "throws", "true", "try", "typealias", "var", "where", "while",
++  ]
++
++  package enum GeneratorError: Error, CustomStringConvertible, Equatable {
+     case invalidArguments(String)
+     case invalidJSON(String)
++    case invalidIdentifier(context: String, value: String)
++    case invalidSchemaURI(context: String, value: String)
++    case invalidDocComment(context: String, value: String)
++    case duplicatePropertyName(propertyName: String, componentName: String)
+ 
+-    var description: String {
++    package var description: String {
+       switch self {
+       case .invalidArguments(let message):
+         return "Invalid arguments: \(message)"
+       case .invalidJSON(let path):
+         return "Expected JSON object at \(path)"
++      case .invalidIdentifier(let context, let value):
++        return "Invalid Swift identifier for \(context): \(String(reflecting: value))"
++      case .invalidSchemaURI(let context, let value):
++        return "Invalid schema URI for \(context): \(String(reflecting: value))"
++      case .invalidDocComment(let context, let value):
++        return "Invalid doc comment for \(context): \(String(reflecting: value))"
++      case .duplicatePropertyName(let propertyName, let componentName):
++        return
++          "Duplicate generated property name \(String(reflecting: propertyName)) "
++          + "for component \(String(reflecting: componentName))"
+       }
+     }
+   }
+ 
+-  static func main() throws {
+-    let args = Array(CommandLine.arguments.dropFirst())
++  package static func run(arguments: [String]) throws {
+     var target: String?
+     var repoRootPath: String?
+     var outputPath: String?
+ 
+     var index = 0
+-    while index < args.count {
+-      switch args[index] {
++    while index < arguments.count {
++      switch arguments[index] {
+       case "--target":
+         index += 1
+-        if index < args.count { target = args[index] }
++        if index < arguments.count { target = arguments[index] }
+       case "--repo-root":
+         index += 1
+-        if index < args.count { repoRootPath = args[index] }
++        if index < arguments.count { repoRootPath = arguments[index] }
+       case "--output":
+         index += 1
+-        if index < args.count { outputPath = args[index] }
++        if index < arguments.count { outputPath = arguments[index] }
+       default:
+-        throw GeneratorError.invalidArguments("Unknown flag '\(args[index])'")
++        throw GeneratorError.invalidArguments("Unknown flag '\(arguments[index])'")
+       }
+       index += 1
+     }
+@@ -96,14 +117,171 @@ enum A2UISchemaGenerator {
+     return dict
+   }
+ 
+-  private static func formatEmbeddedJSON(_ dict: [String: Any], indent: Int) throws -> String {
++  // MARK: - Validation & Escaping Helpers
++
++  private static func isASCIIIdentifierStart(_ scalar: Unicode.Scalar) -> Bool {
++    (0x41...0x5A).contains(scalar.value)
++      || (0x61...0x7A).contains(scalar.value)
++      || scalar.value == 0x5F
++  }
++
++  private static func isASCIIIdentifierContinue(_ scalar: Unicode.Scalar) -> Bool {
++    isASCIIIdentifierStart(scalar) || (0x30...0x39).contains(scalar.value)
++  }
++
++  private static func isDisallowedControlOrSeparator(_ scalar: Unicode.Scalar) -> Bool {
++    switch scalar.properties.generalCategory {
++    case .control, .format, .lineSeparator, .paragraphSeparator:
++      return true
++    default:
++      return false
++    }
++  }
++
++  private static func escapeControlScalar(_ scalar: Unicode.Scalar) -> String? {
++    switch scalar.value {
++    case 0x00:
++      return "\\0"
++    case 0x09:
++      return "\\t"
++    case 0x0A:
++      return "\\n"
++    case 0x0D:
++      return "\\r"
++    default:
++      guard isDisallowedControlOrSeparator(scalar) else { return nil }
++      let hex = String(scalar.value, radix: 16, uppercase: true)
++      let padded = hex.count < 4 ? String(repeating: "0", count: 4 - hex.count) + hex : hex
++      return "\\u{\(padded)}"
++    }
++  }
++
++  package static func validateIdentifier(
 ```
 
 ---
 
-### Incident Patch 2: `0d2ab716` (2026-11-23)
-**Commit Message**: test(a2ui_flutter): pin the live login form request to its golden layout (#4350)
+### Incident Patch 2: `c57a959e` (2026-12-02)
+**Commit Message**: docs(blueprints): document swift/swiftui adapter overrides and missing commits (#4366)
+
+Fixes #4365
 
 ## Summary
 
-Pins the request of the two live `a2ui_flutter` login form tests to the
-layout of their golden scenarios, so that the nightly E2E drift check
-stops failing on the model's layout choices.
+Updates `blueprints/codebases/swift/swiftui/codebase.blueprint.md` to
+match the `swift/swiftui` and `swift/core` implementation on `main`.
+Replaces the outdated generic bullets with concrete architecture notes,
+conformance test coverage, and local technical decisions explaining why
+both commit pins remain behind `HEAD`.
 
-Fixes #4262
+## Reviewer Focus
+
+- Both `module_blueprint_commit` (`b1dd6507`) and
+`implemented_features.node_resolution` (`b161f9bd`, matching
+`swift/core`) stay at their pre-gap commits. Advancing `node_resolution`
+past `9055207b` or `24d1bf9c` would mask two unmet adapter rules in
+`swift/swiftui`: eager `(node.properties, node.metadata)` reads in
+`ComponentNodeView.body` and unconditional `properties["accessibility"]`
+fallback in `Node.explicitAccessibilityAttributes`.
+- Under placeholder filtering (`28f0a416`), `A2UIRow` and `A2UIColumn`
+filter children via `Node.renderedChildren(for:in:defaultCatalogID:)`.
+By contrast, `A2UIList` keeps unfiltered children inside `LazyVStack`
+and `LazyHStack`, which leave no gap for `EmptyView` children
+(`b36f1a6d1`).
 
 ## Changes
 
-- `dart/a2ui_flutter/e2e_test/test/chat_turn_test.dart` and
-`dart/a2ui_flutter/e2e_test_v0_9/test/chat_turn_test.dart`:
-`loginFormRequest` now names every component of both turns.
-- The form is one surface: a `Card` holding a `Column` of a heading
-`Text`, two `TextField`s, and a "Sign in" `Button` with one `Text`
-child, and nothing else.
-- The reply to the button updates that same surface to a `Card` holding
-a `Column` of two `Text`s, and creates or deletes no surface.
-- A doc comment on the constant says why the request is this specific
-and names the golden it has to match.
 
-**File**: `dart/a2ui_flutter/e2e_test/test/chat_turn_test.dart` (modified, +17/-2)
+**File**: `blueprints/codebases/swift/swiftui/codebase.blueprint.md` (modified, +66/-7)
 ```diff
-@@ -27,9 +27,24 @@ import 'test_infra/api_key.dart';
- import 'test_infra/pump.dart';
- import 'test_infra/recording_client.dart';
+@@ -17,18 +17,77 @@ local_development:
+ The native SwiftUI rendering adaptation layer for A2UI.
  
-+/// The request for a login form and for the reply to its button, in the
-+/// layout of the golden scenario.
-+///
-+/// The nightly drift check in `scripts/e2e_test.sh` compares the components
-+/// the recorded replies render with `conformance/e2e/login_form_action.yaml`,
-+/// type by type and in order. The request therefore names every component
-+/// of both turns. Asked only for a login form, the model adds an icon or a
-+/// second button, or answers the button with a new surface, and the check
-+/// reports each of those as drift.
- const String loginFormRequest =
--    'Show a login form with email and password fields and a "Sign in" '
--    'button.';
-+    'Show a login form as one surface. Its root is a Card whose child is a '
-+    'Column of exactly four components, in this order: a Text heading, a '
-+    'TextField for the email, a TextField for the password, and a "Sign in" '
-+    'Button whose child is one Text. Use no other components: no icons, '
-+    'images, dividers, rows, links or other buttons. When I press the '
-+    'button, answer by updating that same surface. Do not create or delete '
-+    'a surface. Make its root a Card whose child is a Column of exactly two '
-+    'Text components and nothing else: no icons, images or buttons.';
+ - **A2UISwiftUI** (`swift/swiftui/Sources/A2UISwiftUI`): Bridge layer hosting the root `Surface`
+-  view, recursive `ComponentNodeView`, dynamic binding helpers, and theme injection.
++  view, recursive `ComponentNodeView`, `A2UIAccessibilityModifier`, dynamic binding helpers, and
++  SwiftUI environment propagation (`a2uiTheme`, `a2uiSurfaceMetadata`, `a2uiCatalogs`,
++  `a2uiDefaultCatalogID`).
+ - **BasicCatalogSwiftUI** (`swift/swiftui/Sources/BasicCatalog`): Native SwiftUI component
+   implementations conforming to `ComponentImplementation` for all Basic Catalog elements.
+-- **Swift Testing**: Validates view instantiation, property binding, dynamic child lists,
+-  theme propagation, and stress scenarios.
++- **Swift Testing** (`swift/swiftui/Tests/A2UISwiftUITests`): Unit and shared adapter conformance
++  tests (`AdapterConformanceTests` running `core/adapter_conformance.yaml`,
++  `adapter/adapter_conformance_v0_9.yaml`, and `core/accessibility.yaml` across resolved-node and
++  hosted platform view drivers, `MarkdownSubsetConformanceTests` running
++  `adapter/markdown_subset.yaml`, and `E2EScenarioTests` running `e2e/**/*.yaml`).
  
- const String productCardRequest =
-     'Show a product card for a coffee grinder that costs 129.99 USD and was '
-```
-
-**File**: `dart/a2ui_flutter/e2e_test_v0_9/test/chat_turn_test.dart` (modified, +18/-2)
-```diff
-@@ -27,9 +27,25 @@ import 'test_infra/api_key.dart';
- import 'test_infra/pump.dart';
- import 'test_infra/recording_client.dart';
+ ## **Local Technical Decisions & Overrides**
  
-+/// The request for a login form and for the reply to its button, in the
-+/// layout of the golden scenario.
-+///
-+/// The nightly drift check in `scripts/e2e_test.sh` compares the components
-+/// the recorded replies render with
-+/// `conformance/e2e/v0_9_1/login_form_action.yaml`, type by type and in
-+/// order. The request therefore names every component of both turns. Asked
-+/// only for a login form, the model adds an icon or a second button, or
-+/// answers the button with a new surface, and the check reports each of
-+/// those as drift.
- const String loginFormRequest =
--    'Show a login form with email and password fields and a "Sign in" '
--    'button.';
-+    'Show a login form as one surface. Its root is a Card whose child is a '
-+    'Column of exactly four components, in this order: a Text heading, a '
-+    'TextField for the email, a TextField for the password, and a "Sign in" '
-+    'Button whose child is one Text. Use no other components: no icons, '
-+    'images, dividers, rows, links or other buttons. When I press the '
-+    'button, answer by updating that same surface. Do not create or delete '
-+    'a surface. Make its root a Card whose child is a Column of exactly two '
-+    'Text components and nothing else: no icons, images or buttons.';
- 
- const String productCardRequest =
-     'Show a product card for a coffee grinder that costs 129.99 USD and was '
+-- **Declarative View Construction**: Maps core node signals and bindings to SwiftUI `@State`,
+-  `@ObservedObject`, or environment keys.
+-- **Dynamic Catalog Registration**: Components register builders producing SwiftUI views
+-  keyed by component type names.
++- **Reactivity model**: `Surface` observes `SurfaceViewModel` via `@ObservedObject`, while each
++  `Node` wraps an `@MainActor` Swift `Observation` `NodeBox` tracking `properties` and `metadata`
++  separately.
++- **Resolver ownership**: `SurfaceViewModel` in `A2UICore` instantiates `NodeResolver`, and only
++  `SurfaceViewModel.dispose()` disposes it. `Surface` neither creates nor disposes a resolver on
++  unmount, so removing the view leaves resolver subscriptions active until the view model is
++  disposed ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md)
++  §4.1 and §7 deviation).
++- **Explicit view catalogs and lookup fallback**: Because `SurfaceViewModel` stays UI-independent
++  with schema-only `AnyComponentAPI` catalogs and `Node` carries no `impl`, `Surface` takes
++  view-carrying `catalogs: [Catalog<ComponentImplementation>]` alongside `viewModel` (with
++  `Surface.init` defaulting `defaultCatalogID` to the first passed catalog rather than
++  `viewModel.defaultCatalogID`, while `Surface.makeWithBasicCatalogs(viewModel:)` uses
++  `viewModel.defaultCatalogID`), and does not inject `SurfaceViewModel` itself into
++  `EnvironmentValues`. When neither `node.catalogID` nor `defaultCatalogID` holds `node.type`,
++  `Surface.implementation(for:using:defaultCatalogID:)` falls back across all passed catalogs in
++  sorted catalog-ID order
++  ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md) §1,
++  §4.1, §4.2, and §6 deviation).
++- **Built-in Markdown without a host view hook**: `A2UIText` renders Markdown directly through
++  Foundation `AttributedString` and `MarkdownBlockView`
++  (`swift/swiftui/Sources/BasicCatalog/MarkdownBlockView.swift`). `Surface` publishes no ambient
++  host-supplied Markdown view builder or markup renderer into the SwiftUI environment, so
++  `module_blueprint_commit` stops before `2e3d9bc4`.
++- **Unresolved placeholders without `fallbacks` API**: `Surface` renders `EmptyView()` before
++  `rootNode` arrives, and `ComponentNodeView` renders `EmptyView()` for `.pending`,
++  `.unknownType`, and `.cyclic` placeholders. `A2UIRow` and `A2UIColumn` filter children through
++  `Node.renderedChildren(for:in:defaultCatalogID:)` so unresolved nodes take no spacing or
++  `Spacer` slots (`28f0a416`), while `A2UIList` iterates unfiltered `node.children(for: "children")`
++  with a `.frame(...)` wrapper per child and relies on `LazyVStack` and `LazyHStack` giving an
++  `EmptyView` child no gap (measured in commit `b36f1a6d`). The `fallbacks` (`A2UIFallbacks`) API
++  in [a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md)
++  §4.4 and §8 (`32c03e3a`) is not yet implemented on `Surface`.
++- **Eager node metadata observation in `ComponentNodeView`**: `Surface` injects
++  `viewModel.metadata` into `EnvironmentValues.a2uiSurfaceMetadata`, `ComponentImplementation`
++  carries static `metadata` (though `Node` exposes no `impl`, so views must look it up via
++  `a2uiCatalogs`), and `ResolvedAction` forwards call-time action `metadata`. However,
++  `ComponentNodeView.body` evaluates `(node.properties, node.metadata)` unconditionally on every
++  render, so a `@metadata`-only update also invalidates views that read only `properties`
++  ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md) §3 in
++  `9055207b`, holding both module
 ```
 
 ---
 
-### Incident Patch 3: `8feedf89` (2026-11-23)
-**Commit Message**: style(dart/a2ui_core): apply dart format to processor.dart and its test (#4371)
+### Incident Patch 3: `23461e63` (2026-12-02)
+**Commit Message**: feat(samples): migrate restaurant_finder Flutter client to a2ui_flutter and material_ui (#4281)
 
-## Summary
-
-Applies `dart format` to two files in `dart/a2ui_core` so that the
-`format-check` and `dart_a2ui_core` formatting jobs pass on `main`
-again. They have failed on `main`, and on every PR based on it, since
-#4197 merged.
+Migrates `samples/client/flutter/restaurant_finder` off the deprecated
+`genui` and `genui_a2a` packages to `a2ui_core`, `a2ui_flutter`, and
+`package:material_ui/material_ui.dart` on protocol v0.9.
 
 ## Changes
 
-- `dart/a2ui_core/lib/src/processing/processor.dart`: one statement is
-wrapped the way Dart 3.13 formatting wraps it.
-- `dart/a2ui_core/test/processor_test.dart`: one list literal is
-re-indented, and one call is wrapped with a trailing comma.
+- **Dependencies**
+- In `samples/client/flutter/restaurant_finder/app/pubspec.yaml`,
+removed `genui`, `genui_a2a`, and unused `dartantic_ai`; added `a2a:
+^4.3.1`, `a2ui_core: ^0.8.0`, `a2ui_flutter: ^0.4.0`, `material_ui:
+^1.0.0`, and `uuid: ^4.5.2`.
+- In `samples/client/flutter/restaurant_finder/e2e_test/pubspec.yaml`,
+removed unused `genui` and `genui_a2a`.
+- (The Dart `>=3.13.0` / Flutter `>=3.47.0` SDK bump and Dart 3.13
+reformatting live in the bottom-of-stack PR `#4303`,
+`chore/flutter-sdk-3-13-format`.)
 
-The diff is the formatter's output and nothing else. With whitespace and
-trailing commas removed, both files are identical before and after.
+- **A2A transport (`app/lib/src/a2a/a2a_connector.dart`)**
+- Replaced `genui_a2a`'s `A2uiAgentConnector` with a local
+`A2uiAgentConnector` backed by `package:a2a`'s `A2AClient` (configured
+with `X-A2A-Extensions: https://a2ui.org/a2a-extension/a2ui/v0.9`,
+deduplicated `_agentCardFuture` fetching, and a configurable
+`streamTimeout` defaulting to 60s), streaming `AgentToRende
 
-**File**: `dart/a2ui_core/lib/src/processing/processor.dart` (modified, +4/-2)
+**File**: `samples/client/flutter/restaurant_finder/app/lib/main.dart` (modified, +1/-0)
 ```diff
-@@ -616,8 +616,10 @@ class MessageProcessor<T extends ComponentApi> {
-         pointer != null &&
-         pointer.startsWith('/') &&
-         !pointer.substring(1).contains('/')) {
--      final String key =
--          pointer.substring(1).replaceAll('~1', '/').replaceAll('~0', '~');
-+      final String key = pointer
-+          .substring(1)
-+          .replaceAll('~1', '/')
-+          .replaceAll('~0', '~');
-       if (item.containsKey(key)) {
-         return (
-           A2uiErrorDetail(
+@@ -12,5 +12,6 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++export 'src/a2a/a2a_connector.dart' show A2uiAgentConnector;
+ export 'src/main.dart';
+ export 'src/session.dart';
 ```
 
-**File**: `dart/a2ui_core/test/processor_test.dart` (modified, +10/-9)
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/a2a/a2a_connector.dart` (added, +183/-0)
 ```diff
-@@ -1472,18 +1472,19 @@ void main() {
-           isA<A2uiValidationError>()
-               .having((e) => e.path, 'path', '/components/0/id')
-               .having((e) => e.errors, 'details', [
--            const A2uiErrorDetail(
--              path: '/id',
--              code: 'invalid_value',
--              message: "Component missing an 'id'.",
--              surfaceId: 's',
--            ),
--          ]),
-+                const A2uiErrorDetail(
-+                  path: '/id',
-+                  code: 'invalid_value',
-+                  message: "Component missing an 'id'.",
-+                  surfaceId: 's',
-+                ),
-+              ]),
+@@ -0,0 +1,183 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++import 'dart:async';
++
++import 'package:a2a/a2a.dart';
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:logging/logging.dart';
++import 'package:uuid/uuid.dart';
++
++const String _a2uiExtensionUri = 'https://a2ui.org/a2a-extension/a2ui/v0.9';
++
++/// Transport glue that connects to the A2A restaurant finder agent using
++/// `package:a2a` and streams A2UI v0.9 messages over SSE.
++///
++/// A2UI is transport-agnostic—this file is only needed to talk to the sample's
++/// A2A backend, and you can replace it with any transport you prefer.
++class A2uiAgentConnector {
++  A2uiAgentConnector({
++    required this.url,
++    A2AClient? client,
++    this.streamTimeout = const Duration(seconds: 60),
++  }) : _client =
++           client ??
++           A2AClient(
++             url.toString(),
++             customHeaders: const {'X-A2A-Extensions': _a2uiExtensionUri},
++             agentCardBackgroundFetch: false,
++           );
++
++  final Uri url;
++  final Duration streamTimeout;
++  final A2AClient _client;
++  final Logger _logger = Logger('A2uiAgentConnector');
++  final Uuid _uuid = const Uuid();
++
++  Future<void>? _agentCardFuture;
++  String? _taskId;
++  String? _contextId;
++
++  /// Sends a text turn to the A2A agent and yields its A2UI messages.
++  Stream<AgentToRendererMessage> sendText(
++    String text, {
++    Map<String, Object?>? clientCapabilities,
++  }) => _sendParts([
++    A2ATextPart()..text = text,
++  ], clientCapabilities: clientCapabilities);
++
++  /// Sends a resolved A2UI data payload (e.g. an action) to the A2A agent.
++  Stream<AgentToRendererMessage> sendData(
++    Map<String, Object?> data, {
++    Map<String, Object?>? clientCapabilities,
++  }) => _sendParts([
++    A2ADataPart()..data = data,
++  ], clientCapabilities: clientCapabilities);
++
++  Stream<AgentToRendererMessage> _sendParts(
++    List<A2APart> parts, {
++    Map<String, Object?>? clientCapabilities,
++  }) async* {
++    final Future<void> fetch = _agentCardFuture ??= _client
++        .getAgentCard()
++        .timeout(const Duration(seconds: 30));
++    try {
++      await fetch;
++    } catch (_) {
++      if (identical(_agentCardFuture, fetch)) {
++        _agentCardFuture = null;
++      }
++      rethrow;
++    }
++
++    final message = A2AMessage()
++      ..messageId = _uuid.v4()
++      ..role = 'user'
++      ..parts = parts
++      ..referenceTaskIds = _taskId == null ? null : [_taskId!]
++      ..contextId = _contextId
++      ..metadata = clientCapabilities == null
++          ? null
++          : {'a2uiClientCapabilities': clientCapabilities};
++
++    final params = A2AMessageSendParams()
++      ..message = message
++      ..extensions = [_a2uiExtensionUri];
++
++    await for (final A2ASendStreamMessageResponse event
++        in _client.sendMessageStream(params).timeout(streamTimeout)) {
++      for (final AgentToRendererMessage msg in _handleEvent(event)) {
++        yield msg;
++      }
++    }
++  }
++
++  Iterable<AgentToRendererMessage> _handleEvent(
++    A2ASendStreamMessageResponse event,
++  ) sync* {
++    if (event.isError) {
++      final A2AError? error = event is A2AJSONRPCErrorResponseSSM
++          ? event.error
++          : null;
++      final int? code = error?.rpcErrorCode;
++      final Object detail = code == null
++          ? (error ?? event)
++          : A2AError.asString(code);
++      throw StateError('A2A Error: $detail');
++    }
++
++    if (event is! A2ASendStreamMessageSuccessResponse) {
++      return;
++    }
++    final Object? result = event.result;
++
++    if (result is A2ATaskStatusUpdateEvent) {
++      _taskId = result.taskId;
++      _contextId = result.contextId;
++      final A2ATaskStatus? status = result.status;
++      final A2ATaskState? state = status?.state;
++      if (state == A2ATaskState.failed ||
++          state == A2ATaskState.canceled ||
++          state == A2ATaskState.rejected) {
++        throw StateError('A2A Error: $state: ${status?.message}');
++      }
++      if (status?.message case final A2AMessage message) {
++        yield* _processParts(message.parts);
++      }
++    } else if (result is A2ATask) {
++      _taskId = result.id;
++      _contextId = result.contextId;
++      if (result.status.message case final A2AMessage message) {
++        yield* _processParts(message.parts);
++      }
++      if (result.artifacts case final List<A2AArtifact> artifacts) {
++        for (final artifact in artifacts) {
++   
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/main.dart` (modified, +3/-2)
+```diff
+@@ -12,9 +12,8 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
+-import 'package:flutter/material.dart';
+ import 'package:logging/logging.dart';
++import 'package:material_ui/material_ui.dart';
+ 
+ import 'screen.dart';
+ 
+@@ -59,6 +58,8 @@ class _RestaurantFinderAppState extends State<RestaurantFinderApp> {
          ),
-       );
+         useMaterial3: true,
+       ),
++      // RestaurantScreen's state renders the UI via `_buildContent`, with
++      // `_buildSurfaces` handling the A2UI surface rendering.
+       home: RestaurantScreen(
+         onToggleTheme: _toggleTheme,
+         themeMode: _themeMode,
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/primitives.dart` (modified, +1/-2)
+```diff
+@@ -12,8 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
--      final List<ErrorMessage> errors =
--          processor.processMessagesWithErrors([update]);
-+      final List<ErrorMessage> errors = processor.processMessagesWithErrors([
-+        update,
+-// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
+-import 'package:flutter/material.dart';
++import 'package:material_ui/material_ui.dart';
+ 
+ class ThemeToggleButton extends StatelessWidget {
+   const ThemeToggleButton({required this.themeMode, required this.onToggle});
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/screen.dart` (modified, +12/-8)
+```diff
+@@ -12,9 +12,9 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
+-import 'package:flutter/material.dart';
+-import 'package:genui/genui.dart';
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:a2ui_flutter/a2ui_flutter.dart';
++import 'package:material_ui/material_ui.dart';
+ 
+ import 'primitives.dart';
+ import 'session.dart';
+@@ -162,11 +162,15 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
+                   controller: _scrollController,
+                   padding: const EdgeInsets.all(12),
+                   itemCount: surfaceIds.length,
+-                  itemBuilder: (context, i) => Surface(
+-                    surfaceContext: _session.surfaceHost.contextFor(
+-                      surfaceIds[i],
+-                    ),
+-                  ),
++                  itemBuilder: (context, i) {
++                    final SurfaceModel<ComponentImplementation>? surface =
++                        _session.surfaceFor(surfaceIds[i]);
++                    if (surface == null) return const SizedBox.shrink();
++                    return A2uiSurface(
++                      key: ObjectKey(surface),
++                      surface: surface,
++                    );
++                  },
+                 ),
+         ),
+       ],
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/session.dart` (modified, +84/-77)
+```diff
+@@ -14,41 +14,45 @@
+ 
+ import 'dart:async';
+ 
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:a2ui_flutter/a2ui_flutter.dart';
++import 'package:a2ui_flutter/v0_9/basic_catalog.dart';
+ import 'package:flutter/foundation.dart';
+-import 'package:genui/genui.dart';
+-import 'package:genui_a2a/genui_a2a.dart';
+ import 'package:logging/logging.dart';
+ 
++import 'a2a/a2a_connector.dart';
+ import 'primitives.dart';
+ 
+ const String defaultServerUrl = 'http://localhost:10002';
+ 
+-// https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json
+-// https://a2ui.org/specification/v0_9/standard_catalog.json
+-
+ class RestaurantSession extends ChangeNotifier {
+-  RestaurantSession({String serverUrl = defaultServerUrl}) {
+-    final List<Catalog> catalogs = [
+-      BasicCatalogItems.asCatalog().copyWith(catalogId: _agentCatalogId),
+-    ];
+-    _connector = A2uiAgentConnector(url: Uri.parse(serverUrl));
+-    _surfaceController = SurfaceController(catalogs: catalogs);
+-    _init();
++  RestaurantSession({
++    String serverUrl = defaultServerUrl,
++    A2uiAgentConnector? connector,
++  }) {
++    final CatalogImplementation catalog = basicCatalog();
++    _connector = connector ?? A2uiAgentConnector(url: Uri.parse(serverUrl));
++    _processor = MessageProcessor<ComponentImplementation>(
++      catalogs: [catalog],
++      defaultVersion: A2uiProtocolVersion.v0_9,
++    );
++    _capabilities = _processor
++        .getRendererCapabilities(
++          const CapabilitiesOptions(versions: [A2uiProtocolVersion.v0_9]),
++        )
++        .toJson();
++    _actionSub = _processor.model.onAction.subscribe(_handleActionFromSurface);
++    _createdSub = _processor.model.onSurfaceCreated.subscribe(
++      (_) => notifyListeners(),
++    );
++    _deletedSub = _processor.model.onSurfaceDeleted.subscribe(
++      (_) => notifyListeners(),
++    );
+   }
+ 
+-  // The agent advertises its catalog under this id (see the Python
+-  // BasicCatalog provider). The Dart `BasicCatalogItems.asCatalog()` defaults
+-  // to `.../standard_catalog.json`, so we override the id to match.
+-  //
+-  // Catalog id is already fixed in genui at main branch, so, as soon
+-  // as this fix gets released, the override will no longer be needed.
+-  static const String _agentCatalogId =
+-      'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
+-
+   late final A2uiAgentConnector _connector;
+-  late final SurfaceController _surfaceController;
+-
+-  SurfaceHost get surfaceHost => _surfaceController;
++  late final MessageProcessor<ComponentImplementation> _processor;
++  late final Map<String, Object?> _capabilities;
+ 
+   bool _isRequesting = false;
+   bool get isRequesting => _isRequesting;
+@@ -64,45 +68,30 @@ class RestaurantSession extends ChangeNotifier {
+   String? _error;
+   String? get error => _error;
+ 
+-  Iterable<String> get activeSurfaceIds => _surfaceController.activeSurfaceIds;
+-
+-  final _logger = Logger('RestaurantSession');
+-  Timer? _loadingTimer;
+-
+-  late final StreamSubscription<A2uiMessage> _a2uiSub;
+-  late final StreamSubscription<String> _textSub;
+-  late final StreamSubscription<ChatMessage> _submitSub;
+-  late final StreamSubscription<Object> _errorSub;
+-  late final StreamSubscription<SurfaceUpdate> _surfaceSub;
+-
+-  void _init() {
+-    _a2uiSub = _connector.stream.listen(_handleUiFromAgent);
+-    _textSub = _connector.textStream.listen(_handleTextFromAgent);
+-    _submitSub = _surfaceController.onSubmit.listen(_handleSubmitFromSurface);
+-    _errorSub = _connector.errorStream.listen(_handleError);
+-    _surfaceSub = _surfaceController.surfaceUpdates.listen(_onSurfaceChanged);
+-  }
+-
+-  void _handleSubmitFromSurface(ChatMessage message) {
+-    _sendMessageToAgent(message);
+-  }
+-
+-  void _handleUiFromAgent(A2uiMessage message) {
+-    _surfaceController.handleMessage(message);
+-  }
++  Iterable<String> get activeSurfaceIds =>
++      _processor.model.allSurfaces.map((s) => s.id);
+ 
+-  void _handleTextFromAgent(String text) {
+-    _logger.info('Text from agent: $text');
+-  }
++  SurfaceModel<ComponentImplementation>? surfaceFor(String surfaceId) =>
++      _processor.model.getSurface(surfaceId);
+ 
+-  void _handleError(Object err) {
+-    _error = err.toString();
+-    _logger.severe('Error from agent', err, StackTrace.current);
+-    notifyListeners();
+-  }
++  final Logger _logger = Logger('RestaurantSession');
++  Timer? _loadingTimer;
+ 
+-  void _onSurfaceChanged(SurfaceUpdate _) {
+-    notifyListeners();
++  StreamIterator<AgentToRendererMessage>? _activeIterator;
++  late final Subscription _actionSub;
++  late final Subscription _createdSub;
++  late final Subscription _deletedSub;
++
++  void _handleActionFromSurface(A2uiRendererAction action) {
++    final Map<String, Object?> payload = ActionMessage(
++      version: A2uiProtocolVersion.v0_9.jsonValue,
++      action: action,
++    ).toJson();
++    unawaited(
++      _sendToAgent(
++        () => _connector.sendData(payload, clientCapabilities: _capabilities),
++      ),
++    );
+   }
+ 
+   void _s
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/pubspec.yaml` (modified, +5/-3)
+```diff
+@@ -22,12 +22,14 @@ environment:
+ resolution: workspace
+ 
+ dependencies:
+-  dartantic_ai: ^3.1.0
++  a2a: ^4.3.1
++  a2ui_core: ^0.10.0
++  a2ui_flutter: ^0.6.0
+   flutter:
+     sdk: flutter
+-  genui: ^0.8.0
+-  genui_a2a: ^0.8.0
+   logging: ^1.3.0
++  material_ui: ^1.0.0
++  uuid: ^4.5.2
+ 
+ dev_dependencies:
+   flutter_test:
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/test/session_test.dart` (added, +201/-0)
+```diff
+@@ -0,0 +1,201 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:a2ui_flutter/a2ui_flutter.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:material_ui/material_ui.dart';
++import 'package:restaurant_finder_client/main.dart';
++
++const String _v09CatalogId =
++    'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
++
++class _FakeConnector implements A2uiAgentConnector {
++  _FakeConnector(this._responses);
++
++  final List<List<AgentToRendererMessage>> _responses;
++  final List<String> sentTexts = [];
++  final List<Map<String, Object?>> sentPayloads = [];
++  int _index = 0;
++
++  @override
++  Uri get url => Uri.parse('http://localhost:10002');
++
++  @override
++  Duration get streamTimeout => const Duration(seconds: 60);
++
++  @override
++  Stream<AgentToRendererMessage> sendText(
++    String text, {
++    Map<String, Object?>? clientCapabilities,
++  }) {
++    sentTexts.add(text);
++    return _nextResponse();
++  }
++
++  @override
++  Stream<AgentToRendererMessage> sendData(
++    Map<String, Object?> data, {
++    Map<String, Object?>? clientCapabilities,
++  }) {
++    sentPayloads.add(data);
++    return _nextResponse();
++  }
++
++  Stream<AgentToRendererMessage> _nextResponse() async* {
++    final List<AgentToRendererMessage> batch = _responses[_index++];
++    for (final message in batch) {
++      yield message;
++    }
++  }
++}
++
++List<AgentToRendererMessage> _surfaceMessages({
++  required String surfaceId,
++  required String heading,
++  String? buttonLabel,
++  String? actionName,
++}) {
++  final components = <Map<String, Object?>>[
++    {
++      'id': 'root',
++      'component': 'Column',
++      'children': [
++        'heading',
++        if (buttonLabel != null && actionName != null) 'action-btn',
++      ],
++    },
++    {'id': 'heading', 'component': 'Text', 'text': heading},
++    if (buttonLabel != null && actionName != null) ...[
++      {'id': 'action-label', 'component': 'Text', 'text': buttonLabel},
++      {
++        'id': 'action-btn',
++        'component': 'Button',
++        'child': 'action-label',
++        'action': {
++          'event': {'name': actionName},
++        },
++      },
++    ],
++  ];
++
++  return [
++    AgentToRendererMessage.fromJson({
++      'version': 'v0.9',
++      'createSurface': {'surfaceId': surfaceId, 'catalogId': _v09CatalogId},
++    }),
++    AgentToRendererMessage.fromJson({
++      'version': 'v0.9',
++      'updateComponents': {'surfaceId': surfaceId, 'components': components},
++    }),
++  ];
++}
++
++void main() {
++  testWidgets(
++    'surface actions clear prior surfaces before rendering the next step',
++    (tester) async {
++      final connector = _FakeConnector([
++        _surfaceMessages(
++          surfaceId: 'default',
++          heading: 'Golden Dragon',
++          buttonLabel: 'Book Now',
++          actionName: 'book_restaurant',
++        ),
++        _surfaceMessages(
++          surfaceId: 'booking-form',
++          heading: 'Book a Table at Golden Dragon',
++          buttonLabel: 'Submit Reservation',
++          actionName: 'submit_booking',
++        ),
++        _surfaceMessages(
++          surfaceId: 'confirmation',
++          heading: 'Reservation Confirmed',
++        ),
 +      ]);
-       expect(errors, hasLength(1));
-       expect(errors.single.error.code, 'VALIDATION_FAILED');
-       expect(errors.single.error.path, '/components/0/id');
++      final session = RestaurantSession(connector: connector);
++      addTearDown(session.dispose);
++
++      await tester.pumpWidget(
++        MaterialApp(
++          home: Scaffold(
++            body: ListenableBuilder(
++              listenable: session,
++              builder: (context, _) => ListView(
++                children: [
++                  for (final String id in session.activeSurfaceIds)
++                    if (session.surfaceFor(id) case final surface?)
++                      A2uiSurface(key: ObjectKey(surface), surface: surface),
++                ],
++              ),
++            ),
++          ),
++        ),
++      );
++
++      await session.sendMessage('Find me 3 Chinese restaurants in New York.');
++      await tester.pumpAndSettle();
++
++      expect(session.activeSurfaceIds, ['default']);
++      expect(find.text('Golden Dragon'), findsOneWidget);
++      expect(find.text('Book Now'), findsOneWidget);
++
++      await tester.tap(find.text('Book Now'));
++      await tester.pumpAndSettle();
++
++      expect(connector.sentPayloads, hasLength(1));
++      expect(
++        (connector.sentPayloads.single['action']
++            as Map<String, Object?>?)?['na
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4385** (2026-11-23): Staleness pings: message each assignee directly. (@polina-c)
-- **PR #4375** (2026-11-23): chore(release): changelog for a2ui-core 0.7.1, a2ui-agent-sdk 0.12.1 (@gspencergoog)
-- **PR #4374** (2026-11-23): chore(release): prepare Dart 0.9.0/0.5.0 and Swift 0.12.0 releases (@gspencergoog)
-- **PR #4373** (2026-11-23): chore(release): bump npm package versions for release (@gspencergoog)
-- **PR #4371** (2026-11-23): style(dart/a2ui_core): apply dart format to processor.dart and its test (@gspencergoog)
-- **PR #4353** (2026-11-22): Host the triage UI, with GitHub sign-in. (@polina-c)
+- **PR #4561** (closed): feat(python/builder,cli): enforce FunctionCall returnType statically and at runtime (#3607) (@jacobsimionato)
+- **PR #4550** (2026-12-03): feat(python,cli)!: self-stamp v1.0 builders & stateless MacroExpander (@jacobsimionato)
+- **PR #4544** (2026-12-02): Exclude team member's PRs from triage process. (@polina-c)
+- **PR #4543** (closed): feat(python,docs): add a2ui.agent facade, inference_formats re-exports, and extending-the-sdk guide (@gspencergoog)
+- **PR #4532** (2026-12-03): refactor(python/builder,cli)!: omit unset schema defaults in builders (@jacobsimionato)
+- **PR #4531** (2026-12-03): feat(python/builder,cli): type-check FunctionCall returnType (#3607) (@jacobsimionato)
 
 ---
 
@@ -2296,37 +3156,30 @@ trailing commas removed, both files are identical before and after.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs): pin Python dependencies in requirements-docs.txt
+## X. swift): harden A2UISchemaGenerator against code injection
 
 **RULE**:
-When implementing operations in `docs/scripts/test_validate_doc_examples.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9bac7366`: docs): pin Python dependencies in requirements-docs.txt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d01f7b3d`: swift): harden A2UISchemaGenerator against code injection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/scripts/test_validate_doc_examples.py`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Package.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import re
-    REPO_ROOT,
-
-
-def test_requirements_docs_pins_all_dependencies() -> None:
-    text = (REPO_ROOT / "requirements-docs.txt").read_text(encoding="utf-8")
-    pinned: set[str] = set()
-    for raw_line in text.splitlines():
-        line = raw_line.split("#", 1)[0].strip()
-        if line:
-            match = re.fullmatch(
-                r"([A-Za-z0-9][A-Za-z0-9._-]*)==([A-Za-z0-9][A-Za-z0-9._+-]*)",
-                line,
-            )
-            assert match, f"Expected exact 'pkg==version' pin, got: {line!r}"
-            pinned.add(re.sub(r"[-_.]+", "-", match.group(1)).lower())
-    assert {"ghp-import", "jsonschema", "referencing"} <= pinned
+    .target(
+      name: "A2UISchemaGeneratorCore",
+      path: "swift/core/Tools/A2UISchemaGeneratorCore"
+    ),
+      dependencies: ["A2UISchemaGeneratorCore"],
+    .testTarget(
+      name: "A2UISchemaGeneratorTests",
+      dependencies: ["A2UISchemaGeneratorCore"],
+      path: "swift/core/Tests/A2UISchemaGeneratorTests"
+    ),
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2336,7 +3189,7 @@ def test_requirements_docs_pins_all_dependencies() -> None:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9bac7366` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d01f7b3d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

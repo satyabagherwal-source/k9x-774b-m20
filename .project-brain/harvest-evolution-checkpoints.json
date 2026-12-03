@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T14:00:07.965Z",
+  "last_updated": "2026-12-03T14:10:32.083Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -1048,7 +1048,7 @@
       "staged_for_review": 1
     },
     "vercel-labs-agent-desktop-learnings.md": {
-      "processed_at": "2026-12-02T11:19:21.944Z",
+      "processed_at": "2026-12-03T14:10:24.725Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1958,7 +1958,7 @@
       "staged_for_review": 0
     },
     "a2ui-project-a2ui-learnings.md": {
-      "processed_at": "2026-11-26T13:44:56.594Z",
+      "processed_at": "2026-12-03T14:10:27.389Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3308,7 +3308,7 @@
       "staged_for_review": 1
     },
     "fastify-fastify-learnings.md": {
-      "processed_at": "2026-11-28T17:10:02.223Z",
+      "processed_at": "2026-12-03T14:10:25.817Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4313,7 +4313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7299,
+  "total_dossiers_evaluated": 7302,
   "total_canonical_promoted": 694,
-  "total_staged_for_review": 5530
+  "total_staged_for_review": 5533
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "vercel-labs/agent-desktop",
   "source_url": "https://github.com/vercel-labs/agent-desktop",
-  "source_version": "3f4e8f8b",
+  "source_version": "ae0ebde7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T11:19:05.662Z",
+  "timestamp": "2026-12-03T14:10:09.349Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vercel-labs-agent-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `3f4e8f8b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:19:05.662Z`  
+> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `ae0ebde7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:10:09.349Z`  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `3f4e8f8b`)
+- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `ae0ebde7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:19:04.056Z  
+> **Harvest Timestamp**: 2026-12-03T14:10:07.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 27757 stars
+- **Stars / Engagement**: 27891 stars
 
 ---
 
@@ -1189,8 +1189,8 @@ pub(super) fn occluded(
 - **Issue #759** (2026-12-01): **[Bug]: Sandbox guest VM not reachable on macOS**
   *Symptoms*: ### agent-desktop version  agent-desktop 1.3.1  ### Operating system  macOS  ### OS version  macOS 27.2.1 Golden Gate  ### Installation method  Homebrew  ### Command run and full JSON output  ```shell $ agent-desktop sandbox status base {"version":"2.6","ok":true,"command":"sandbox","data":{"message":"Remote Login is unreachable, agent-desktop is not installed, and Accessibility is not granted in the guest.","name":"base","next":"agent-desktop sandbox status base","provider":"macos","state":"needs_setup"}} ```  ### Steps to reproduce  1. Create guest VM via `agent-desktop sandbox create work --provider macos --set from=base` 2. Start guest VM via `agent-desktop sandbox start base --window` 3. Finish macOS setup 4. Enable automatic login and remote login on guest VM 5. Run `sh "/Volumes/My Shared Files/guest-setup.sh"` on guest VM 6. Grant accessibility access for `Terminal.app` and `sshd-keygen-wrapper` on guest VM  ### Expected behavior  `agent-desktop sandbox status base` should return a positive status after setting up the guest VM.  ### Actual behavior  Guest VM is unreachable through host after working through the setup guide.  ### macOS Accessibility permission (macOS only)  - [x] I have granted Accessibility permission in **System Settings > Privacy & Security > Accessibility**  ### Logs / additional context  When running `agent-desktop --permissions` through `.local/bin` the reported status inside the VM itself is successful, only the connection from the host machine 
 
-- **Issue #654** (2026-11-28): **[Bug]: macOS/Electron: surface search walks the whole app tree — small menus die on the 2048-node budget (`surface_search_limit`)**
-  *Symptoms*: ### agent-desktop version  agent-desktop 1.2.0  ### Operating system  macOS  ### OS version  macOS 27.2 (arm64, Apple Silicon)  ### Installation method  Homebrew (brew install agent-desktop)  ### Command run and full JSON output  ```shell $ agent-desktop select @snap:e777 "HTML" {"ok":false,"command":"select","error":{"code":"APP_UNRESPONSIVE","message":"Accessibility surface search exceeded its node budget","details":{"complete":false,"kind":"surface_search_limit","limit":2048},"disposition":{"delivery":"not_delivered","retry":"safe"}}}  $ agent-desktop snapshot --app Notion --surface menu -i --compact {"ok":false,"command":"snapshot","error":{"code":"APP_UNRESPONSIVE","message":"Accessibility surface search exceeded its node budget","details":{"complete":false,"kind":"surface_search_limit","limit":2048},"disposition":{"delivery":"not_delivered","retry":"safe"}}} ```  ### Steps to reproduce  1. Open Notion (dense Electron app, ~1000+ AX nodes) and open a native `<select>` dropdown (e.g. the export dialog's "Export format") 2. Run `agent-desktop select @snap:e777 "HTML"` against the select's ref (or `agent-desktop snapshot --app Notion --surface menu -i --compact` while any menu is open) 3. Observe `APP_UNRESPONSIVE` / `surface_search_limit` — the 2048-node budget is exhausted before the ~10-node menu surface is reached, apparently because the search walks the entire app tree (~100k nodes) 4. Same tree scoped with `--window-id` works fine, only surface-search is affected  ###
+- **Issue #707** (2026-12-03): **[Bug]: Windows: `select @container "Option"` returns ACTION_NOT_SUPPORTED on a WinForms ListBox and ComboBox, although the option exists and selecting it directly works**
+  *Symptoms*: ### agent-desktop version  agent-desktop 1.3.1  ### Operating system  Windows  ### OS version  Windows 11 Pro, build 26300  ### Installation method  GitHub release  ### Command run and full JSON output  ```shell $ agent-desktop select @<snap>:e3 "Beta"        # e3 = the ComboBox (DropDownList) {"command":"select","error":{"code":"ACTION_NOT_SUPPORTED","details":{"actionable":false,"checks":[{"check":"visible","status":"pass"},{"check":"enabled","status":"pass"},{"check":"supported_action","reason":"Select or Click is not available","status":"fail"},{"check":"policy","status":"pass"}],"observed_bounds_hash":17984193477429814286},"disposition":{"delivery":"not_delivered","retry":"safe"},"message":"Target is not actionable: supported_action (Select or Click is not available)","suggestion":"Waiting will not help: this element cannot satisfy the action as targeted. Target an element that advertises the action (check available_actions in a fresh snapshot). For a dropdown without select support, open it with click, inspect its choices, and use explicit keyboard input."},"ok":false,"version":"2.6"}  $ agent-desktop select @<snap>:e6 "Item 05"     # e6 = the ListBox {"command":"select","error":{"code":"ACTION_NOT_SUPPORTED","details":{"actionable":false,"checks":[{"check":"visible","status":"pass"},{"check":"enabled","status":"pass"},{"check":"supported_action","reason":"Select or Click is not available","status":"fail"},{"check":"policy","status":"pass"}],"observed_bounds_hash":16181
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1207,734 +1207,564 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1394df90` (2026-12-02)
-**Commit Message**: fix: report effects that landed as delivered, not as errors (#773)
+### Incident Patch 1: `660f3d2a` (2026-12-03)
+**Commit Message**: fix: harden snapshot status, refmap overflow, session gc, trace redaction and state-root checks (#780)
 
-An uninformative press with no witnessed change is delivered_unverified, a write whose target is replaced by the write is unverified instead of failed, a pointer select is not called ignored when the row never reads selected, a close that outlived its wait advises watching the exit, and Linux window operations honour the window manager's allowed actions.
+1. Deleted latest snapshots crashed `status`, oversized ref maps failed as `INTERNAL`, session `gc` raced with ending sessions, credential-shaped trace keys leaked, Windows state-root and lock-directory checks skipped or obscured ownership validation, and minimized-window snapshots omitted `offscreen` on descendants.
+2. `status` now treats pruned or deleted latest snapshots as absent, oversized ref maps return `TREE_TOO_LARGE` with size and depth details, `gc` re-reads manifests under `refstore.lock`, trace sanitization redacts whole-word credential pairs, Windows validates state-root and lock-directory ownership through `PrivateFileOps`, and minimized-window walks mark every descendant `offscreen`.
+3. Fixes #537, #463, #700, #486. Supersedes #498, #500, #585, #560, #466, #588, #750.
 
-Includes:
-- fix: report an uninformative press with no witnessed change as delivered and unverified
-- fix: treat a write whose target was replaced at the read-back as delivered and unverified
-- fix: ignore the selected state of a row the toolkit no longer shows
-- feat: refuse maximize and resize the window manager does not allow for a window
-- fix: tell a close that outlived its wait to watch the exit before forcing it
-- fix: keep the no-window force advice for a process that never had a window
-- fix: keep a pointer select unverified when the row never reads selected
+Co-authored by @rudycelekli, @Sunil56224972, @KunjShah95, @acantrell0523, @princejain756, and @argszero, based on #498, #500, #560, #585, #466, #588, and #750.
 
-**File**: `crates/core/src/actions/post_action.rs` (modified, +7/-1)
+Co-Authored-By: Rudy Mizrahi Celekli <[REDACTED_EMAIL]>
+Co-Authored-By: Sunil <[REDACTED_EMAIL]>
+Co-Authored-By: Kunj SHAH <[REDACTED_EMAIL
+
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -199,7 +199,10 @@ fn run_readback_action(
-             return Err(error);
-         }
-     };
--    let observed = observed.map_err(|error| verification_error(&result, None, error))?;
-+    let observed = match observed {
-+        Ok(observed) => observed,
-+        Err(error) => return replaced::target_replaced_or_error(result, error),
-+    };
-     let verified = matches_postcondition(
-         &action,
-         before.as_ref(),
-@@ -374,6 +377,9 @@ fn verification_error(
-         .with_details(details.into())
- }
+@@ -198,7 +198,7 @@ remain the transitive check.
+ - Codes: `PERM_DENIED`, `ELEMENT_NOT_FOUND`, `APP_NOT_FOUND`, `ACTION_FAILED`, `ACTION_NOT_SUPPORTED`, `STALE_REF`,
+   `AMBIGUOUS_TARGET`, `WINDOW_NOT_FOUND`, `PLATFORM_NOT_SUPPORTED`, `TIMEOUT`, `INVALID_ARGS`,
+   `NOTIFICATION_NOT_FOUND`, `SNAPSHOT_NOT_FOUND`, `SANDBOX_NOT_FOUND`, `POLICY_DENIED`, `APP_UNRESPONSIVE`,
+-  `INTERNAL`.
++  `TREE_TOO_LARGE`, `INTERNAL`.
+ - Exit codes: `0` success, `1` structured error, `2` argument or parse error.
  
-+#[path = "post_action_replaced.rs"]
-+mod replaced;
-+
- #[cfg(test)]
- #[path = "post_action_tests.rs"]
- mod tests;
+ ## Output contract
 ```
 
-**File**: `crates/core/src/actions/post_action_refusal_tests.rs` (modified, +26/-0)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -37,3 +37,29 @@ fn an_action_failed_with_an_uncertain_disposition_stays_uncertain() {
-     let error = execute(&adapter, Action::Click).unwrap_err();
-     assert_eq!(error.disposition, DeliverySemantics::uncertain());
- }
-+
-+#[test]
-+fn a_delivered_write_whose_target_is_replaced_is_unverified_not_failed() {
-+    let mut adapter = adapter(element(Some("old"), &[]), element(Some("new"), &[]));
-+    adapter.after = Err(crate::AdapterError::stale_ref_because(
-+        "Element became invalid",
-+    ));
-+    let result = execute(&adapter, Action::SetValue("new".into())).unwrap();
-+    assert_eq!(
-+        result.disposition(),
-+        DeliverySemantics::delivered_unverified()
-+    );
-+    let details = result.details.unwrap();
-+    assert_eq!(
-+        details["verification_reason"],
-+        "target_replaced_after_action"
-+    );
-+}
-+
-+#[test]
-+fn a_read_failure_that_is_not_a_replaced_target_stays_an_error() {
-+    let mut adapter = adapter(element(Some("old"), &[]), element(Some("new"), &[]));
-+    adapter.after = Err(crate::AdapterError::new(ErrorCode::Timeout, "slow"));
-+    let error = execute(&adapter, Action::SetValue("new".into())).unwrap_err();
-+    assert_eq!(error.code, ErrorCode::Timeout);
-+}
+@@ -880,9 +880,9 @@ checksum = "f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba"
+ 
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.16"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ 
+ [[package]]
+ name = "piper"
 ```
 
-**File**: `crates/core/src/actions/post_action_replaced.rs` (added, +26/-0)
+**File**: `apps/docs/content/docs/configuration.mdx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,26 @@
-+use super::verification_error;
-+use crate::{ActionResult, AdapterError, DeliverySemantics};
-+
-+/// A delivered write whose target is gone at the read-back is not a failed
-+/// write: the application committed it and replaced the element. Any other
-+/// read failure, and any result that delivered nothing, stays an error.
-+pub(super) fn target_replaced_or_error(
-+    mut result: ActionResult,
-+    error: AdapterError,
-+) -> Result<ActionResult, AdapterError> {
-+    let delivered = result.disposition() != DeliverySemantics::not_delivered();
-+    if error.code != crate::ErrorCode::StaleRef || !delivered {
-+        return Err(verification_error(&result, None, error));
-+    }
-+    result = result.with_unverified_delivery();
-+    let details = result.details.get_or_insert_with(|| serde_json::json!({}));
-+    if let Some(details) = details.as_object_mut() {
-+        details.insert("verification_scope".into(), "unavailable".into());
-+        details.insert(
-+            "verification_reason".into(),
-+            "target_replaced_after_action".into(),
-+        );
-+        details.insert("application_commit".into(), "not_verified".into());
-+    }
-+    Ok(result)
-+}
+@@ -68,7 +68,7 @@ agent-desktop snapshot --app gnome-calculator -w "button:7"
+   </tbody>
+ </table>
+ 
+-An invalid value returns `INVALID_ARGS` with `not_delivered`, and nothing runs. In PowerShell, set a variable with `$env:AGENT_DESKTOP_HOME = "$env:TEMP\ad-scratch"`. On Linux the adapter also reads the desktop session's `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, and `DBUS_SESSION_BUS_ADDRESS`; see [Linux](/desktop/platforms/linux).
++An invalid value returns `INVALID_ARGS` with `not_delivered`, and nothing runs. A directory that exists must belong to the current user, and on Windows the platform reads its owner; when it cannot read the owner the value is refused, never accepted. In PowerShell, set a variable with `$env:AGENT_DESKTOP_HOME = "$env:TEMP\ad-scratch"`. On Linux the adapter also reads the desktop session's `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, and `DBUS_SESSION_BUS_ADDRESS`; see [Linux](/desktop/platforms/linux).
+ 
+ ## State root
+ 
 ```
 
-**File**: `crates/linux/src/actions/select/select_pointer.rs` (modified, +5/-6)
+**File**: `apps/docs/content/docs/errors-and-recovery.mdx` (modified, +1/-0)
 ```diff
-@@ -1,11 +1,10 @@
- use agent_desktop_core::{
--    ActionResult, ActionStep, AdapterError, DeliveryObservation, DeliveryOutcome,
--    DeliverySemantics, InteractionLease, InteractionPolicy, KeyCombo, StepMechanism,
-+    ActionResult, ActionStep, AdapterError, DeliveryObservation, DeliverySemantics,
-+    InteractionLease, InteractionPolicy, KeyCombo, StepMechanism,
- };
- use serde_json::json;
- 
- use super::select_index::UNPROVEN_INDEX_KIND;
--use crate::actions::select::unchanged_is_ignored;
- use crate::input::physical::target_keyboard::press_key_global_steps;
- use crate::input::physical::target_pointer::{ClickSpec, click_steps};
- use crate::input::physical::target_world::LiveWorld;
-@@ -106,13 +105,13 @@ pub(in crate::actions) fn after_unproven_index(
- }
- 
- /// The answer for a select the pointer carried: delivered, and verified
--/// exactly when the selection reads back as the wanted one. A read-back that
--/// shows the old choice is the same failure a semantic write gets.
-+/// exactly when the selection reads back as the wanted one. A row that reads
-+/// unselected after a click proves nothing: a list that opens a page on click
-+/// never shows a row as selected, so the answer stays unverified.
- pub(in crate::actions) fn by_pointer_result(
-     mut steps: Vec<ActionStep>,
-     observed: DeliveryObservation,
- ) -> Result<ActionResult, AdapterError> {
--    unchanged_is_ignored(DeliveryOutcome::Delivered(observed))?;
-     let verified = observed.verified();
-     if let Some(last) = steps.last_mut() {
-         last.verified = verified;
+@@ -64,6 +64,7 @@ A failed command prints an envelope with `ok: false` and exits `1` (or `2` for a
+     <tr><td><code>SNAPSHOT_NOT_FOUND</code></td><td>The snapshot id is missing, pruned, or belongs to another <a href="/desktop/sessions">session</a> namespace.</td><td>Take a snapshot in the same session scope you act in, then use its refs.</td></tr>
+     <tr><td><code>SANDBOX_NOT_FOUND</code></td><td>No sandbox has that name.</td><td>Run <code>agent-desktop sandbox list</code> to see the sandboxes that exist.</td></tr>
+     <tr><td><code>POLICY_DENIED</code></td><td>Headless mode blocked a physical or headed path, or the platform blocks a destructive key combo.</td><td>Do not switch modes to recover. A blocked key combo needs <code>--force</code> and the user's authorization for its effect. See <a href="/desktop/guides/headed-mode">Headed mode</a>.</td></tr>
++    <tr><td><code>TREE_TOO_LARGE</code></td><td>The ref map of one snapshot serialized above its 1 MB cap. The observation finished; only the save was refused.</td><td>Read <code>details.serialized_bytes</code>, <code>details.limit_bytes</code>, <code>details.ref_count</code> and <code>details.observed_depth</code> (the deepest recorded ref path), then retry with <code>--skeleton</code> and then <code>--root</code> to drill into one subtree, or a lower <code>--max-depth</code> when the tree is deep rather than wide. <code>disposition.retry</code> is <code>safe</code>. It never carries <code>recovery</code>.</td></tr>
+     <tr><td><code>APP_UNRESPONSIVE</code></td><td>The application stopped responding.</td><td>Wait, take a fresh snapshot, then retry only if <code>disposition.retry</code> is <code>safe</code>.</td></tr>
+     <tr><td><code>INTERNAL</code></td><td>An unexpected error.</td><td>Read <code>message</code>. Retry once only if <code>disposition.retry</code> is <code>safe</code>.</td></tr>
+   </tbody>
 ```
 
-**File**: `crates/linux/src/actions/select/select_pointer_tests.rs` (modified, +6/-4)
+**File**: `apps/docs/content/docs/ffi/api.mdx` (modified, +1/-1)
 ```diff
-@@ -136,10 +136,12 @@ fn a_pointer_select_is_verified_only_by_the_read_back() {
-         DeliveryDisposition::DeliveredUnverified
-     );
-     assert_eq!(unread.steps[0].verified(), None);
--    let error = by_pointer_result(steps(), DeliveryObservation::Unverified).expect_err("unchanged");
--    assert_eq!(error.code, ErrorCode::ActionFailed);
--    assert_eq!(error.disposition, DeliverySemantics::delivered_unverified());
--    assert_eq!(error.details.expect("details")["cause"], "write_ignored");
-+    let unselected =
-+        by_pointer_result(steps(), DeliveryObservation::Unverified).expect("unselected");
-+    assert_eq!(
-+        unselected.disposition().delivery(),
-+        DeliveryDisposition::DeliveredUnverified
-+    );
- }
- 
- #[test]
+@@ -15,7 +15,7 @@ Enum fields inside structs are stored as `int32_t`. The library validates each o
+     <tr><th>Enum</th><th>Values</th></tr>
+   </thead>
+   <tbody>
+-    <tr><td><code>AdResult</code></td><td><code>AD_RESULT_OK</code> 0, <code>AD_RESULT_ERR_PERM_DENIED</code> -1, <code>AD_RESULT_ERR_ELEMENT_NOT_FOUND</code> -2, <code>AD_RESULT_ERR_APP_NOT_FOUND</code> -3, <code>AD_RESULT_ERR_ACTION_FAILED</code> -4, <code>AD_RESULT_ERR_ACTION_NOT_SUPPORTED</code> -5, <code>AD_RESULT_ERR_STALE_REF</code> -6, <code>AD_RESULT_ERR_WINDOW_NOT_FOUND</code> -7, <code>AD_RESULT_ERR_PLATFORM_NOT_SUPPORTED</code> -8, <code>AD_RESULT_ERR_TIMEOUT</code> -9, <code>AD_RESULT_ERR_INVALID_ARGS</code> -10, <code>AD_RESULT_ERR_NOTIFICATION_NOT_FOUND</code> -11, <code>AD_RESULT_ERR_INTERNAL</code> -12, <code>AD_RESULT_ERR_SNAPSHOT_NOT_FOUND</code> -13, <code>AD_RESULT_ERR_POLICY_DENIED</code> -14, <code>AD_RESULT_ERR_AMBIGUOUS_TARGET</code> -15, <code>AD_RESULT_ERR_APP_UNRESPONSIVE</code> -16, <code>AD_RESULT_ERR_SANDBOX_NOT_FOUND</code> -17</td></tr>
++    <tr><td><code>AdResult</code></td><td><code>AD_RESULT_OK</code> 0, <code>AD_RESULT_ERR_PERM_DENIED</code> -1, <code>AD_RESULT_ERR_ELEMENT_NOT_FOUND</code> -2, <code>AD_RESULT_ERR_APP_NOT_FOUND</code> -3, <code>AD_RESULT_ERR_ACTION_FAILED</code> -4, <code>AD_RESULT_ERR_ACTION_NOT_SUPPORTED</code> -5, <code>AD_RESULT_ERR_STALE_REF</code> -6, <code>AD_RESULT_ERR_WINDOW_NOT_FOUND</code> -7, <code>AD_RESULT_ERR_PLATFORM_NOT_SUPPORTED</code> -8, <code>AD_RESULT_ERR_TIMEOUT</code> -9, <code>AD_RESULT_ERR_INVALID_ARGS</code> -10, <code>AD_RESULT_ERR_NOTIFICATION_NOT_FOUND</code> -11, <code>AD_RESULT_ERR_INTERNAL</code> -12, <code>AD_RESULT_ERR_SNAPSHOT_NOT_FOUND</code> -13, <code>AD_RESULT_ERR_POLICY_DENIED</code> -14, <code>AD_RESULT_ERR_AMBIGUOUS_TARGET</code> -15, <code>AD_RESULT_ERR_APP_UNRESPONSIVE</code> -16, <code>AD_RESULT_ERR_SANDBOX_NOT_FOUND</code> -17, <code>AD_RESULT_ERR_TREE_TOO_LARGE</code> -18</td></tr>
+     <tr><td><code>AdImageFormat</code></td><td><code>AD_IMAGE_FORMAT_PNG</code> 0, <code>AD_IMAGE_FORMAT_JPG</code> 1</td></tr>
+     <tr><td><code>AdActionKind</code></td><td><code>AD_ACTION_KIND_CLICK</code> 0, <code>AD_ACTION_KIND_DOUBLE_CLICK</code> 1, <code>AD_ACTION_KIND_RIGHT_CLICK</code> 2, <code>AD_ACTION_KIND_TRIPLE_CLICK</code> 3, <code>AD_ACTION_KIND_SET_VALUE</code> 4, <code>AD_ACTION_KIND_SET_FOCUS</code> 5, <code>AD_ACTION_KIND_EXPAND</code> 6, <code>AD_ACTION_KIND_COLLAPSE</code> 7, <code>AD_ACTION_KIND_SELECT</code> 8, <code>AD_ACTION_KIND_TOGGLE</code> 9, <code>AD_ACTION_KIND_CHECK</code> 10, <code>AD_ACTION_KIND_UNCHECK</code> 11, <code>AD_ACTION_KIND_SCROLL</code> 12, <code>AD_ACTION_KIND_SCROLL_TO</code> 13, <code>AD_ACTION_KIND_PRESS_KEY</code> 14, <code>AD_ACTION_KIND_KEY_DOWN</code> 15, <code>AD_ACTION_KIND_KEY_UP</code> 16, <code>AD_ACTION_KIND_TYPE_TEXT</code> 17, <code>AD_ACTION_KIND_CLEAR</code> 18, <code>AD_ACTION_KIND_HOVER</code> 19, <code>AD_ACTION_KIND_DRAG</code> 20</td></tr>
+     <tr><td><code>AdDirection</code></td><td><code>AD_DIRECTION_UP</code> 0, <code>AD_DIRECTION_DOWN</code> 1, <code>AD_DIRECTION_LEFT</code> 2, <code>AD_DIRECTION_RIGHT</code> 3</td></tr>
 ```
 
-**File**: `crates/linux/src/actions/select/select_row_tests.rs` (modified, +7/-6)
+**File**: `apps/docs/content/docs/ffi/ownership-and-threading.mdx` (modified, +1/-1)
 ```diff
-@@ -89,15 +89,16 @@ fn a_clicked_row_that_reads_selected_is_delivered_and_verified() {
- }
+@@ -93,7 +93,7 @@ ad_release_exact_window_fields(&win);
  
- #[test]
--fn a_clicked_row_that_stays_unselected_is_a_write_ignored_failure() {
-+fn a_clicked_row_that_stays_unselected_is_delivered_unverified() {
-     let reads = Cell::new(0);
-     let clicks = Clicks::new(false);
--    let error = click_until_selected(&row(), &clicks, short(), answers(&reads, vec![Some(false)]))
--        .expect_err("not selected");
-+    let result = click_until_selected(&row(), &clicks, short(), answers(&reads, vec![Some(false)]))
-+        .expect("a click whose row never reads selected proves nothing either way");
-     assert_eq!(clicks.count.get(), 1);
--    assert_eq!(error.code, ErrorCode::ActionFailed);
--    assert_eq!(error.disposition, DeliverySemantics::delivered_unverified());
--    assert_eq!(error.details.expect("details")["cause"], "write_ignored");
-+    assert_eq!(
-+        result.disposition().delivery(),
-+        DeliveryDisposition::DeliveredUnverified
-+    );
- }
+ The strings stay valid across later successful calls on the same thread; only the next failing call replaces them, like POSIX `errno`. The slot is thread-local. Retry only when the retry disposition is `AD_RETRY_DISPOSITION_SAFE`, as described in [Errors and recovery](/desktop/errors-and-recovery#disposition).
  
- #[test]
+-`AdResult` codes mirror the CLI's [error codes](/desktop/errors-and-recovery#error-codes): `AD_RESULT_ERR_PERM_DENIED` is -1 through `AD_RESULT_ERR_SANDBOX_NOT_FOUND` at -17. The full list is on the [API page](/desktop/ffi/api#enums). Treat any negative value outside that list as an unknown error, because new codes can be appended.
++`AdResult` codes mirror the CLI's [error codes](/desktop/errors-and-recovery#error-codes): `AD_RESULT_ERR_PERM_DENIED` is -1 through `AD_RESULT_ERR_TREE_TOO_LARGE` at -18. The full list is on the [API page](/desktop/ffi/api#enums). Treat any negative value outside that list as an unknown error, because new codes can be appended.
+ 
+ ### Two failure modes for JSON entrypoints
+ 
 ```
 
-**File**: `crates/linux/src/actions/select/select_verify.rs` (modified, +20/-2)
+**File**: `apps/docs/content/docs/guides/traces.mdx` (modified, +1/-1)
 ```diff
-@@ -9,7 +9,7 @@ use crate::tree::capabilities::action_read::{NodeView, read_node_view};
- use crate::tree::live_read::live_offscreen::toolkit_of;
- use crate::tree::properties::toolkit_trust::{combo_name_is_value, combo_selection_is_live};
- use crate::tree::vocabulary::role_numbers::COMBO_BOX;
--use crate::tree::vocabulary::state_bits::SELECTED;
-+use crate::tree::vocabulary::state_bits::{SELECTED, SHOWING};
+@@ -102,7 +102,7 @@ agent-desktop --debug --screenshot /tmp/click-debug.html click @s8f3k2p9:e12
+   Snapshot trees, window titles, clipboard reads, notifications, screenshots, and command results contain what you asked agent-desktop to inspect. Treat these files as private.
+ </Callout>
  
- const OBJECT_REPLACEMENT: char = '\u{fffc}';
+-- Trace lines replace sensitive fields, such as `text`, `value`, `name`, `title`, `url`, `label`, `description`, and `password`, with `{ "redacted": true }`. Command names, app names, ref and snapshot ids, error codes, and durations stay readable.
++- Trace lines replace sensitive fields, such as `text`, `value`, `name`, `title`, `url`, `label`, `description`, and `password`, and credential names such as `authorization`, `cookie`, `api_key`, `access_token` and `private_key`, with `{ "redacted": true }`. Command names, app names, ref and snapshot ids, error codes, and durations stay readable.
+ - Session screenshots, the exported HTML that embeds them, and visual debug files are not redacted.
+ - Keep these files, and the transcripts of the calling agent, out of public repositories and issue reports.
  
-@@ -77,6 +77,20 @@ fn holder_selection_is_live(holder: &Target<'_>) -> bool {
-         && combo_selection_is_live(&toolkit_of(holder.bus, holder.element, holder.deadline))
- }
- 
-+/// A row the toolkit no longer shows, as when choosing it moved the window to
-+/// the page behind it, reports no selection either way, so an unselected
-+/// reading proves the choice failed only on a row that is on screen.
-+pub(in crate::actions) fn selection_of_shown_row(
-+    selected: Option<bool>,
-+    showing: Option<bool>,
-+) -> Option<bool> {
-+    match (selected, showing) {
-+        (Some(true), _) => Some(true),
-+        (Some(false), Some(true)) => Some(false),
-+        _ => None,
-+    }
-+}
-+
- pub(in crate::actions) fn read_verification(
-     bus: &SharedBus,
-     root: &Target<'_>,
-@@ -95,9 +109,13 @@ pub(in crate::actions) fn read_verification(
-         .and_then(|view| combo_value_matches(&view, wanted, name_is_value));
-     let selected = read_node_view(bus, &handle_of(item), root.deadline)
-         .ok()
--        .and_then(|view| view.state(SELECTED));
-+        .and_then(|view| selection_of_shown_row(view.state(SELECTED), view.state(SHOWING)));
-     let child = container
-         .filter(|holder| holder_selection_is_live(holder))
-         .and_then(selected_child);
-     verification(combo, selected, child.as_ref(), item)
- }
-+
-+#[cfg(test)]
-+#[path = "select_verify_tests.rs"]
-+mod tests;
 ```
 
-**File**: `crates/linux/src/actions/select/select_verify_tests.rs` (added, +18/-0)
+**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+use super::selection_of_shown_row;
-+
-+#[test]
-+fn an_unselected_reading_counts_only_on_a_row_that_is_shown() {
-+    let readings = [None, Some(false), Some(true)];
-+    for selected in readings {
-+        for showing in readings {
-+            let expected = match (selected, showing) {
-+                (Some(true), _) => Some(true),
-+                (Some(false), Some(true)) => Some(false),
-+                _ => None,
-+            };
-+            assert_eq!(selection_of_shown_row(selected, showing), expected);
-+        }
-+    }
-+    assert_eq!(selection_of_shown_row(Some(false), Some(false)), None);
-+    assert_eq!(selection_of_shown_row(Some(false), None), None);
-+}
+@@ -48,7 +48,7 @@ Headless ref actions never move the user's foreground. The client turns off `Aut
+ - `launch` takes an absolute path, or a bare name under System32 or the Windows directory, with or without `.exe` (`notepad` or `notepad.exe`). It does not resolve a display name such as "Google Chrome".
+ - For a running app, pass the name `list-apps` prints to `--app`, such as `notepad.exe`.
+ - Window ids are `w-` followed by the window handle. A hosted (UWP) app is reported through its `ApplicationFrameHost` frame.
+-- A window behind another window is drivable. A minimized one is not: every element reports `offscreen`. Headless `restore` of a minimized window fails with `POLICY_DENIED` and nothing is sent, because some applications activate themselves when restored, whatever show command is used; `restore --headed` un-minimizes it and may take the user's foreground. Restoring a maximized window stays headless.
++- A window behind another window is drivable. A minimized one is not: a snapshot marks every element `offscreen`. Headless `restore` of a minimized window fails with `POLICY_DENIED` and nothing is sent, because some applications activate themselves when restored, whatever show command is used; `restore --headed` un-minimizes it and may take the user's foreground. Restoring a maximized window stays headless.
+ 
+ ## Surfaces
+ 
 ```
 
 ---
 
-### Incident Patch 2: `08731779` (2026-12-02)
-**Commit Message**: fix: popover items, X11 title mismatches, shell reads and toggle states on Linux (#769)
+### Incident Patch 2: `17ac74a9` (2026-12-03)
+**Commit Message**: fix: make npm shims relocatable, link Windows CRT statically and trust Homebrew helper dirs (#782)
 
-A showing modal no longer blocks the items it contains; a window whose accessible title differs from its X11 name is found by process and place; the shell tree is read only where it is showing, so list-notifications answers and status no longer walks it; checked states are kept for checkable cells.
+* fix: make npm shims relocatable and forward signals through the launcher
 
-A toolkit that draws a toggle in a cell leaves the cell without a name, so every such cell of a table was the twin of the others and a ref to one was refused as ambiguous. The cell now reads its row and column and the text of the other cells in its row; the row text is its borrowed name and the position its identifier, so the ref names one cell and a moved row no longer matches.
+Windows shims held the absolute install path, so a Volta staging move or
+a non-ASCII profile path broke them, and the extensionless sh shim that
+Git Bash runs kept the Node launcher. One contract in windows-bin.js now
+writes .cmd (%~dp0), .ps1 ($PSScriptRoot) and the sh shim with a path
+relative to the shim, all plain ASCII, and keeps the launcher when a
+target cannot be carried safely.
 
-Includes:
-- fix: let a showing modal popover act on the items it contains
-- fix: find an x11 client by process and place when no client carries the accessible title
-- fix: read only the showing part of the shell tree and stop status from walking it
-- fix: report checked for any element that is checkable or checked
-- refactor: remove the structure-only shell read that no walk uses
-- test: close the message list by hiding it,
+The launcher left its native child running when it got SIGINT or SIGTERM.
+Its child lifecycle is now an explicit state machine (starting, running,
+stopping, done) with one transition function. It forwards every signal to
+the child, waits for the child to exit, then mirrors the exit code or
+re-raises the child's signal. An exhaustive test covers every event
+sequence to depth 6; real runs cover the signals.
 
-**File**: `crates/linux/src/notifications/world.rs` (modified, +2/-2)
+The launcher notice no longer suggests --allow-scripts, which npm 11
+rejects.
+
+Fixes #532
+Fixes #618
+Fixes #653
+Supersedes #536
+Supersedes #620
+Supersedes #655
+Supersedes #489
+
+* fix: build from the workspace root on every 
+
+**File**: `.cargo/config.toml` (added, +5/-0)
 ```diff
-@@ -8,7 +8,7 @@ use crate::system::shell::anchor::Anchor;
- use crate::system::shell::container::{Landmark, locate_anchor};
- use crate::system::shell::identity::find_root;
- use crate::system::shell::kinds::ShellKind;
--use crate::system::shell::light::{Detail, LiveNodes};
-+use crate::system::shell::light::LiveNodes;
- use crate::system::shell::open::{Opened, close, is_showing, open};
- use crate::system::shell::search::{Walk, walk};
- use crate::tree::AtspiElement;
-@@ -57,7 +57,7 @@ impl ShellWorld for LiveWorld<'_> {
- 
-     fn read(&self, root: &AtspiElement, deadline: Deadline) -> Result<Walk, AdapterError> {
-         let nodes = LiveNodes::new(self.bus.get(deadline)?.inner().clone(), deadline);
--        walk(&nodes, root, deadline, Detail::Full, &|_| false)
-+        walk(&nodes, root, deadline, &|_| false)
-     }
- 
-     fn open(
+@@ -0,0 +1,5 @@
++# Link the MSVC C runtime into the binary. A Windows build then starts without
++# the Visual C++ Redistributable. RUSTFLAGS in the environment replaces these
++# flags, so a workflow that sets RUSTFLAGS has to keep +crt-static itself.
++[target.'cfg(all(windows, target_env = "msvc"))']
++rustflags = ["-C", "target-feature=+crt-static"]
 ```
 
-**File**: `crates/linux/src/system/focus/focus_world.rs` (modified, +6/-0)
+**File**: `.github/workflows/release-dry-run.yml` (modified, +11/-1)
 ```diff
-@@ -12,8 +12,10 @@ use crate::system::menu::overview::overview_open;
- use crate::system::process::process_lookup::Lookup;
- use crate::system::process::{proc_stat, process_facts};
- use crate::system::registry::toolkit;
-+use crate::system::window::listed_frame::listed_frame;
- use crate::system::window::window_client::ClientWorld;
- use crate::system::window::window_filter::frame_state;
-+use crate::system::x11::FrameFacts;
- use crate::system::x11::control::activate::active_window_within;
- use crate::system::x11::control::activate_error::ActivateError;
- use crate::system::x11::control::control_error::ControlError;
-@@ -217,6 +219,10 @@ impl ClientWorld for LiveWorld<'_> {
-         .flatten()
-     }
+@@ -32,6 +32,8 @@ on:
+       - 'tests/linux-dist/**'
+       - 'tests/ffi-python/**'
+       - 'scripts/ci-ffi-helper-discovery-smoke.sh'
++      - '.cargo/config.toml'
++      - 'scripts/check-windows-crt-imports.ps1'
  
-+    fn frame_facts(&self, win: &WindowInfo) -> Option<FrameFacts> {
-+        listed_frame(self.bus, win, self.deadline)
-+    }
-+
-     fn global_position(&self) -> bool {
-         let Ok(shared) = self.bus.get(self.deadline) else {
-             return false;
+ permissions: {}
+ 
+@@ -150,7 +152,15 @@ jobs:
+       - name: Smoke-run the built binary (Windows)
+         if: runner.os == 'Windows'
+         shell: pwsh
+-        run: '& "target/${{ matrix.target }}/release/agent-desktop.exe" version'
++        run: |
++          $binary = "target/${{ matrix.target }}/release/agent-desktop.exe"
++          & scripts/check-windows-crt-imports.ps1 $binary
++          if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          & $binary version
++          if ($LASTEXITCODE -ne 0) {
++            Write-Host "FAIL: agent-desktop version exited $LASTEXITCODE on the freshly built binary"
++            exit $LASTEXITCODE
++          }
+ 
+       - name: Create tarball (macOS)
+         if: runner.os == 'macOS'
 ```
 
-**File**: `crates/linux/src/system/focus/focus_world_fake.rs` (modified, +7/-1)
+**File**: `.github/workflows/release.yml` (modified, +4/-1)
 ```diff
-@@ -12,7 +12,7 @@ use crate::system::x11::twin_tie::Twins;
- use crate::system::x11::window::desktop_placement::DesktopPlacement;
- use crate::system::x11::window::window_flags::WindowFlags;
- use crate::system::x11::window::window_kind::WindowKind;
--use crate::system::x11::{FrameExtents, X11Client};
-+use crate::system::x11::{FrameExtents, FrameFacts, X11Client};
- 
- pub(super) const CLIENT: u32 = 0x0040_0003;
- pub(super) const OTHER: u32 = 0x0060_0001;
-@@ -55,6 +55,7 @@ pub(super) struct World {
-     pub(super) menu_open: bool,
-     pub(super) app_frame_active: bool,
-     pub(super) twins: Option<Twins>,
-+    pub(super) frame_facts: Option<FrameFacts>,
- }
- 
- pub(super) fn facts() -> ProcessFacts {
-@@ -115,6 +116,7 @@ impl World {
-             menu_open: false,
-             app_frame_active: false,
-             twins: None,
-+            frame_facts: None,
-         }
-     }
- 
-@@ -139,6 +141,10 @@ impl ClientWorld for World {
-     fn twins(&self, _win: &WindowInfo) -> Option<Twins> {
-         self.twins.clone()
-     }
-+
-+    fn frame_facts(&self, _win: &WindowInfo) -> Option<FrameFacts> {
-+        self.frame_facts.clone()
-+    }
- }
- 
- impl FocusWorld for World {
+@@ -205,7 +205,10 @@ jobs:
+         if: runner.os == 'Windows'
+         shell: pwsh
+         run: |
+-          & "target/${{ matrix.target }}/release/agent-desktop.exe" version
++          $binary = "target/${{ matrix.target }}/release/agent-desktop.exe"
++          & scripts/check-windows-crt-imports.ps1 $binary
++          if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          & $binary version
+           if ($LASTEXITCODE -ne 0) {
+             Write-Host "FAIL: agent-desktop version exited $LASTEXITCODE on the freshly built binary"
+             exit $LASTEXITCODE
 ```
 
-**File**: `crates/linux/src/system/shell/container.rs` (modified, +4/-6)
+**File**: `AGENTS.md` (modified, +5/-3)
 ```diff
-@@ -5,9 +5,9 @@ use serde_json::json;
+@@ -18,9 +18,11 @@ in examples and verification scenarios, never in runtime special cases.
  
- use super::anchor::Anchor;
- use super::identity::ShellRoot;
--use super::light::{Detail, Light, LiveNodes, Nodes};
-+use super::light::{Light, LiveNodes, Nodes};
- use super::located::Located;
--use super::search::{Visit, walk};
-+use super::search::{Visit, walk, walk_showing};
- use crate::system::SharedBus;
- use crate::tree::AtspiElement;
- use crate::tree::vocabulary::role_numbers::{LABEL, PUSH_BUTTON, TOGGLE_BUTTON};
-@@ -59,17 +59,15 @@ fn locate_in<N: Nodes>(
-             });
-         }
-         Anchor::Landmark(Landmark::MessageList) => {
--            let walked = walk(nodes, &start, deadline, Detail::Structure, &|_| false)?;
-+            let walked = walk_showing(nodes, &start, deadline)?;
-             (
-                 read_in_full(nodes, lists(&walked.visits))?,
-                 walked.complete,
-                 "Several shell containers have the requested role chain",
-             )
-         }
-         Anchor::Landmark(Landmark::DateMenu) => {
--            let walked = walk(nodes, &start, deadline, Detail::Full, &|light| {
--                !light.showing
--            })?;
-+            let walked = walk(nodes, &start, deadline, &|light| !light.showing)?;
-             (
-                 date_menus(&walked.visits),
-                 walked.complete,
-```
-
-**File**: `crates/linux/src/system/shell/container_tests.rs` (modified, +35/-11)
-```diff
-@@ -189,7 +189,6 @@ fn an_unproven_native_tray_uses_only_the_logical_shell_root() {
+ ## Commands
  
- struct Counting<'a> {
-     tree: &'a FakeTree,
--    structure_reads: Cell<usize>,
-     full_reads: std::cell::RefCell<Vec<String>>,
- }
- 
-@@ -198,19 +197,28 @@ impl Nodes for Counting<'_> {
-         self.full_reads.borrow_mut().push(node.path().to_owned());
-         self.tree.read(node)
-     }
--
--    fn read_structure(&self, node: &AtspiElement) -> Result<Light, AdapterError> {
--        self.structure_reads.set(self.structure_reads.get() + 1);
--        self.tree.read(node)
--    }
- }
- 
- #[test]
--fn locating_the_message_list_reads_structure_and_reads_only_the_list_in_full() {
--    let tree = gnome_shell(true, false);
-+fn locating_the_message_list_reads_only_the_showing_part_of_a_large_shell_tree() {
-+    let mut tree = gnome_shell(true, false);
-+    tree.add(Some("/w"), "/hidden_root", PANEL, "", at(0, 0, 10, 10));
-+    tree.hide("/hidden_root");
-+    for group in 0..30 {
-+        let parent = format!("/hidden_{group}");
-+        tree.add(Some("/hidden_root"), &parent, PANEL, "", at(0, 0, 10, 10));
-+        for leaf in 0..100 {
-+            tree.add(
-+                Some(&parent),
-+                &format!("{parent}_{leaf}"),
-+                PANEL,
-+                "",
-+                at(0, 0, 10, 10),
-+            );
-+        }
-+    }
-     let nodes = Counting {
-         tree: &tree,
--        structure_reads: Cell::new(0),
-         full_reads: Default::default(),
-     };
-     let located = locate_in(
-@@ -221,6 +229,22 @@ fn locating_the_message_list_reads_structure_and_reads_only_the_list_in_full() {
-     )
-     .expect("the footer row proves the list");
-     assert_eq!(located.container.element.path(), "/list");
--    assert!(nodes.structure_reads.get() > 1);
--    assert_eq!(*nodes.full_reads.borrow(), vec!["/list".to_owned()]);
-+    let reads = nodes.full_reads.borrow();
-+    assert!(reads.len() < 200, "{} reads", reads.len());
-+    assert!(!reads.iter().any(|path| path.starts_with("/hidden_0")));
-+}
-+
-+#[test]
-+fn a_message_list_that_is_not_showing_is_not_found() {
-+    let mut tree = gnome_shell(true, false);
-+    tree.hide("/list");
-+    let error = locate(&tree, Landmark::MessageList).expect_err("a closed list is unseen");
-+    assert_eq!(error.code, ErrorCode::ActionNotSupported);
-+}
-+
-+#[test]
-+fn a_showing_list_with_its_clear_button_hidden_is_still_found() {
-+    let tree = gnome_shell(false, false);
-+    let located = locate(&tree, Landmark::MessageList).expect("an empty list is still the list");
-+    assert_eq!(located.container.element.path(), "/list");
- }
-```
-
-**File**: `crates/linux/src/system/shell/hit.rs` (modified, +2/-2)
-```diff
-@@ -3,7 +3,7 @@ use std::time::Duration;
- use agent_desktop_core::{AdapterError, Deadline, ErrorCode, HitTestResult, Point};
- 
- use super::identity::find_root;
--use super::light::{Detail, LiveNodes, Nodes};
-+use super::light::{LiveNodes, Nodes};
- use super::search::walk;
- use crate::system::{SharedBus, list_displays};
- use crate::tree::{AtspiElement, Extents};
-@@ -46,7 +46,7 @@ pub(super) fn verdict<N: Nodes>(
-         Err(error) => return Err(error),
-     };
-     pause(MOTION_GAP);
--    let tree = walk(nodes, root, deadline, Detail::Full, &|light| !light.showing)?;
-+    let tree = walk(nodes, root, deadline, &|light| !light.showing)?;
-     if !tree.complete {
-         return Ok(HitTestResult::Unknown);
-     }
-```
-
-**File**: `crates/linux/src/system/shell/kinds.rs` (modified, +1/-5)
-```diff
-@@ -29,11 +29,7 @@ pub(crate) fn title_of(kind: ShellKind) -> &'static str {
-     }
- }
- 
--const PRESENTED: [ShellKind; 3] = [
--    ShellKind::Tray,
--    ShellKind::MessageList,
--    ShellKind::SystemMenu,
--];
-+const PRESENTED: [ShellKind; 2] = [ShellKind::Tray, ShellKind::MessageList];
- 
- /// The kinds a session can snapshot: those whose container lives in the shell
- /// tree, which is the only fact they depend on.
-```
-
-**File**: `crates/linux/src/system/shell/kinds_tests.rs` (modified, +8/-0)
-```diff
-@@ -5,6 +5,14 @@ use agent_desktop_core::{
- use crate::system::SharedBus;
- use crate::system::shell::kinds::advertised;
- 
-+#[test]
-+fn a_present_shell_advertises_only_the_containers_it_can_locate() {
-+    assert_eq!(
-+        advertised(&super::super::detect::Fact::Present),
-+        [SnapshotSurface::SystemTray, SnapshotSurface::ActionCenter]
-+    );
-+}
-+
- #[test]
- fn an_absent_or_unreadable_tree_advertises_nothing() {
-     for tree in [
-```
-
----
-
-### Incident Patch 3: `ffc966aa` (2026-12-02)
-**Commit Message**: fix: give errors the code and advice that can fix them (#770)
-
-Destroyed or removed elements are STALE_REF with snapshot advice, held mouse input is refused without pointing at headed mode, timeout advice never contradicts an unsafe retry, a launch says a running instance was used only when one was, and twin, ended-session and not-found errors name a working route.
-
-Includes:
-- fix: say a running instance was used only when one was reused
-- fix: report a destroyed or removed element as stale ref with snapshot guidance
-- fix: refuse held mouse input without pointing at headed mode
-- fix: keep timeout and offscreen advice consistent with the disposition and cause
-- test: pin the disabled-target timeout advice
-- fix: give not-found, ended-session, twin and unproven-pointer errors advice that can fix them
-- docs: describe the mouse-down refusal and the ended-session suggestion as shipped
-- fix: tell a twin refusal how to read the twin's state without acting
-
-**File**: `apps/docs/content/docs/commands/mouse.mdx` (modified, +2/-2)
-```diff
-@@ -140,11 +140,11 @@ Reserved name for pressing and holding a button. It never sends input.
- agent-desktop --headed mouse-down --xy 500,300 [--button NAME] [--modifiers NAME]...
- ```
- 
--The first failing check decides the error: a bad argument is `INVALID_ARGS`; headless is `POLICY_DENIED` (`not_delivered`); Linux Wayland is `ACTION_NOT_SUPPORTED` with cause `wayland_session`; everywhere else, `--headed` ends in `ACTION_NOT_SUPPORTED`, `mouse-down is unavailable in stateless mode`, with a disposition of `not_delivered` and no event sent. Use [`mouse-click`](#mouse-click) or [`drag`](#drag).
-+`mouse-down` always ends in `ACTION_NOT_SUPPORTED`, `mouse-down is unavailable in stateless mode`, with a disposition of `not_delivered` and no event sent. The refusal comes before any headed or session check, so `--headed` does not change it and the suggestion does not point to it. A bad argument is still `INVALID_ARGS`. Use [`mouse-click`](#mouse-click) or [`drag`](#drag).
- 
- ## mouse-up
- 
--Reserved name for releasing a held button. It fails closed through the same checks as [`mouse-down`](#mouse-down).
-+Reserved name for releasing a held button. It fails closed the same way as [`mouse-down`](#mouse-down).
+-Each platform adapter compiles only on its own OS and the workspace names all three, so an unscoped `cargo build`,
+-`cargo test --workspace` or `cargo clippy --all-targets` fails on every host. Scope cargo to the host's package set,
+-the same set `.githooks/pre-commit` uses:
++Each platform adapter compiles only on its own OS. The workspace default members are the core crate and the CLI, so a
++bare `cargo build`, `cargo test` or `cargo clippy --all-targets`, with no `-p` and no `--workspace`, compiles the host
++adapter through the CLI's target-gated dependency and never reads the other two. Adding `--workspace` selects all
++three adapters, which fail to compile on every host. Scope the commands to the host's package set instead, the same
++set `.githooks/pre-commit` uses:
  
  ```bash
- agent-desktop --headed mouse-up --xy 500,300
+ HOST_PKGS=(-p agent-desktop-core -p agent-desktop-macos -p agent-desktop -p agent-desktop-ffi)
 ```
 
-**File**: `apps/docs/content/docs/sessions.mdx` (modified, +1/-1)
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
 ```diff
-@@ -53,7 +53,7 @@ Ending a session seals the manifest and stops its trace. After that, every other
-   "error": {
-     "code": "INVALID_ARGS",
-     "message": "Session 'run-1793352720537-17009-0' has ended",
--    "suggestion": "Unset AGENT_DESKTOP_SESSION and omit --session, then run the command or start a new session",
-+    "suggestion": "Start a new session with 'session start' and pass its id, then take a fresh snapshot in it. Refs from an ended session are not found outside that session",
-     "details": { "kind": "session_ended", "session_id": "run-1793352720537-17009-0" },
-     "disposition": { "delivery": "not_delivered", "retry": "safe" }
-   }
-```
-
-**File**: `crates/core/src/actionability/evaluate_suggestion_tests.rs` (modified, +5/-1)
-```diff
-@@ -100,7 +100,11 @@ fn an_offscreen_only_visibility_failure_suggests_scroll_to() {
-     );
-     let suggestion = error.suggestion.unwrap();
-     assert!(
--        suggestion.contains("Run 'scroll-to' on its ref first"),
-+        suggestion.contains("run 'scroll-to' on its ref"),
-+        "{suggestion}"
-+    );
-+    assert!(
-+        suggestion.contains("open that first, because scrolling cannot reveal it"),
-         "{suggestion}"
-     );
-     assert!(
-```
-
-**File**: `crates/core/src/actionability/suggestion.rs` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ pub(super) const WAITING_SUGGESTION: &str = "Waiting will not help: this element
- /// The generic recovery text for a report that ends `ACTION_FAILED`.
- pub(super) const ACTION_FAILED_SUGGESTION: &str = "Wait for the target to become actionable, refresh the snapshot, or use an explicit physical/focus command if intended.";
+@@ -38,7 +38,7 @@ cd agent-desktop
+ git config core.hooksPath .githooks
+ ```
  
--const OFFSCREEN_SUGGESTION: &str = "The target is off screen. Run 'scroll-to' on its ref first, take a fresh snapshot, then retry the action.";
-+const OFFSCREEN_SUGGESTION: &str = "The target is off screen. If it sits in a scrolled area, run 'scroll-to' on its ref. If it sits in a tab, menu, submenu or disclosure that is not shown, open that first, because scrolling cannot reveal it. Then take a fresh snapshot and retry the action.";
+-Every platform adapter compiles only on its own OS, and the workspace names all three. An unscoped `cargo build` or `cargo test --workspace` fails on every host, so scope cargo to the host's packages. The example uses macOS. On Windows, replace `agent-desktop-macos` with `agent-desktop-windows`. On Linux, use `agent-desktop-linux`.
++Every platform adapter compiles only on its own OS, and the workspace names all three. The workspace default members are the core crate and the CLI, so a bare `cargo build`, `cargo test` or `cargo clippy --all-targets` compiles the host adapter through the CLI's target-gated dependency and leaves the other two out. Adding `--workspace` selects all three adapters, which fail to compile on every host, so scope the commands to the host's packages. The example uses macOS. On Windows, replace `agent-desktop-macos` with `agent-desktop-windows`. On Linux, use `agent-desktop-linux`.
  
- const ITEM_CLICK_PREFIX: &str = "To choose one item, click the item itself: find it by name in a fresh snapshot and click its ref.";
+ ```bash
+ HOST_PKGS=(-p agent-desktop-core -p agent-desktop-macos -p agent-desktop -p agent-desktop-ffi)
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [workspace]
+ members         = ["crates/core", "crates/macos", "crates/windows", "crates/linux", "crates/ffi", "src"]
+-default-members = ["crates/core", "crates/macos", "crates/windows", "crates/linux", "src"]
++default-members = ["crates/core", "src"]
+ resolver = "2"
+ 
+ [workspace.package]
+```
+
+**File**: `apps/docs/content/docs/installation.mdx` (modified, +2/-2)
+```diff
+@@ -42,10 +42,10 @@ gh attestation verify <downloaded-archive> --repo vercel-labs/agent-desktop
+ 
+ ## Blocked install scripts
+ 
+-The package's `postinstall` script replaces the Node launcher with a link to the native binary. If your package manager blocks install scripts, the Node launcher runs instead. It works, but every call starts Node first, which adds more than 100 ms. The launcher prints a one-time notice to stderr with the fix. Allow the script and reinstall:
++The package's `postinstall` script replaces the Node launcher with a link to the native binary. If your package manager blocks install scripts, the Node launcher runs instead. It works, but every call starts Node first, which adds more than 100 ms. The launcher prints a one-time notice to stderr with the fix. Allow the install script for `agent-desktop` in your package manager, then rebuild the package:
+ 
+ ```bash
+-npm install -g agent-desktop --allow-scripts=agent-desktop
++npm rebuild -g agent-desktop
+ ```
+ 
+ ## Homebrew
+```
+
+**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +1/-0)
+```diff
+@@ -9,6 +9,7 @@ agent-desktop reads Windows apps through UI Automation (UIA). The loop, refs, JS
+ ## Requirements
+ 
+ - Windows 10 1809 or later, or Windows Server 2019 or later, on x64 or ARM64.
++- The executable links the Microsoft C runtime statically, so it does not need the Visual C++ Redistributable.
+ - The interactive desktop session of the signed-in user. Session 0 (services and SYSTEM tasks), Server Core, the secure desktop (UAC prompts and the sign-in screen), a locked desktop, and another user's session are not supported.
+ - The binary is unsigned. SmartScreen can warn on a browser download, antivirus can quarantine it, and Smart App Control on a clean Windows 11 install blocks it.
  
 ```
 
-**File**: `crates/core/src/commands/mouse_down.rs` (modified, +2/-9)
+---
+
+### Incident Patch 3: `ae0ebde7` (2026-12-03)
+**Commit Message**: fix(windows): raise tree walk depth to 128 and report modal, text, integrity and disclosure outcomes (#787)
+
+* fix: walk windows trees in one batched read, to 128 levels, with real list, disclosure and clipboard actions
+
+The Windows tree walk read every child with a first_child and next_sibling
+round trip, stopped at 50 raw levels, and the wait --text snapshot stopped at
+10. Four action gaps sat beside it.
+
+- Read the children of a non-collection container in one cached
+  TreeScope::Children call. Lists, grids, tables, trees and documents stay on
+  the one-by-one walk, which keeps the sibling cap and the deadline. On Chrome
+  the minimum snapshot time fell from 470 ms to 327 ms with a byte-identical
+  tree.
+- Raise the raw depth ceiling to one shared ObservationRequest::MAX_RAW_DEPTH
+  of 128 for the core validators, wait --text, saved-ref resolution and the
+  macOS, Linux and Windows walkers, and retry ReplaceFileW on
+  ERROR_UNABLE_TO_REMOVE_REPLACED.
+- Send Win+N on Windows 11 builds and keep Win+A before them, chosen by build.
+- Advertise Select on a selection container such as a list box.
+- Click a button that only offers ExpandCollapse by toggling it and reading the
+  state b
+
+**File**: `apps/docs/content/docs/commands/observation.mdx` (modified, +2/-2)
 ```diff
-@@ -1,9 +1,4 @@
--use crate::{
--    AppError, Modifier, MouseButton,
--    adapter::PlatformAdapter,
--    commands::point_resolve::{require_cursor_policy, require_pointer_capability},
--    context::CommandContext,
--};
-+use crate::{AppError, Modifier, MouseButton, adapter::PlatformAdapter, context::CommandContext};
- use serde_json::Value;
+@@ -30,7 +30,7 @@ agent-desktop snapshot [--app NAME] [--window-id ID] [-i] [--compact] [--skeleto
+     <tr><td><code>--include-bounds</code></td><td>off</td><td>Add <code>bounds</code> to each node.</td></tr>
+     <tr><td><code>--skeleton</code></td><td>off</td><td>Clamp depth to 3 and mark cut containers with <code>children_count</code>. See <a href="/desktop/skeleton-and-drill-down#take-a-skeleton">Take a skeleton</a>.</td></tr>
+     <tr><td><code>--root REF</code></td><td>none</td><td>Drill into one ref's subtree and replace that region's refs. Cannot combine with <code>--surface</code> or <code>--wait-for</code>. See <a href="/desktop/skeleton-and-drill-down#drill-into-a-region">Drill into a region</a>.</td></tr>
+-    <tr><td><code>--max-depth N</code></td><td><code>10</code></td><td>Maximum depth, up to 50. See <a href="/desktop/skeleton-and-drill-down#depth-with-max-depth">Depth with max-depth</a>.</td></tr>
++    <tr><td><code>--max-depth N</code></td><td><code>10</code></td><td>Maximum depth, up to 128. See <a href="/desktop/skeleton-and-drill-down#depth-with-max-depth">Depth with max-depth</a>.</td></tr>
+     <tr><td><code>--timeout-ms MS</code></td><td><code>3000</code></td><td>Observation deadline. A full snapshot that runs out succeeds with <code>complete: false</code>. See <a href="/desktop/skeleton-and-drill-down#partial-observations">Partial observations</a>.</td></tr>
+     <tr><td><code>--surface KIND</code></td><td><code>window</code></td><td>Read the selected UI surface. On macOS, <code>menu</code> and <code>menubar</code> are application-owned. See <a href="/desktop/surfaces#surface-kinds">Surface kinds</a>.</td></tr>
+     <tr><td><code>--force-electron-a11y</code></td><td>off</td><td>Assume Chromium renderer accessibility is already forced, which skips the activation guidance.</td></tr>
+@@ -39,7 +39,7 @@ agent-desktop snapshot [--app NAME] [--window-id ID] [-i] [--compact] [--skeleto
  
- pub struct MouseDownArgs {
-@@ -16,10 +11,8 @@ pub struct MouseDownArgs {
- pub fn execute(
-     _args: MouseDownArgs,
-     _adapter: &dyn PlatformAdapter,
--    context: &CommandContext,
-+    _context: &CommandContext,
- ) -> Result<Value, AppError> {
--    require_cursor_policy(context, "mouse-down")?;
--    require_pointer_capability(_adapter)?;
-     Err(crate::commands::input_hold_policy::reject(
-         "mouse-down",
-         "mouse-click or drag",
+ `data` carries `app`, `snapshot_id`, `ref_count`, `complete`, and `tree`. Window-owned snapshots also carry `window`; macOS application-owned `menu` and `menubar` snapshots, and process-owned snapshots of a background app with no window, omit it. [Snapshots and refs](/desktop/snapshots-and-refs) shows the window-owned shape. With a post-action `--wait-for` ([Configuration](/desktop/configuration#post-action-wait-flags)), a successful snapshot adds `elapsed_ms` and `matched_selector`.
+ 
+-Errors specific to `snapshot`: `INVALID_ARGS` for `--root` with `--surface` or `--wait-for`, a bare ref, `--max-depth` above 50, or an unsupported `--surface` when the platform supports other surfaces; `PLATFORM_NOT_SUPPORTED` when the adapter supports no surfaces; `WINDOW_NOT_FOUND` when a window-owned surface has no window; `APP_NOT_FOUND` when an application-owned surface has no matching app; `AMBIGUOUS_TARGET` when a window-owned lookup has several candidate windows; `ELEMENT_NOT_FOUND` when a macOS application-owned menu surface is absent; `STALE_REF`, `SNAPSHOT_NOT_FOUND`, or `TIMEOUT` for a `--root` drill. See [What a drill refuses](/desktop/skeleton-and-drill-down#what-a-drill-refuses).
++Errors specific to `snapshot`: `INVALID_ARGS` for `--root` with `--surface` or `--wait-for`, a bare ref, `--max-depth` above 128, or an unsupported `--surface` when the platform supports other surfaces; `PLATFORM_NOT_SUPPORTED` when the adapter supports no surfaces; `WINDOW_NOT_FOUND` when a window-owned surface has no window; `APP_NOT_FOUND` when an application-owned surface has no matching app; `AMBIGUOUS_TARGET` when a window-owned lookup has several candidate windows; `ELEMENT_NOT_FOUND` when a macOS application-owned menu surface is absent; `STALE_REF`, `SNAPSHOT_NOT_FOUND`, or `TIMEOUT` for a `--root` drill. See [What a drill refuses](/desktop/skeleton-and-drill-down#what-a-drill-refuses).
+ Platform limits: supported surfaces and Chromium settle time differ by OS. See [macOS](/desktop/platforms/macos), [Windows](/desktop/platforms/windows), and [Linux](/desktop/platforms/linux).
+ 
+ ## find
 ```
 
-**File**: `crates/core/src/commands/mouse_down_tests.rs` (modified, +20/-0)
+**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +10/-1)
 ```diff
-@@ -70,3 +70,23 @@ fn no_modifiers_still_requires_a_daemon_owned_transaction() {
-     assert_eq!(err.code(), "ACTION_NOT_SUPPORTED");
-     assert!(adapter.captured.lock().unwrap().is_none());
+@@ -54,7 +54,7 @@ Headless ref actions never move the user's foreground. The client turns off `Aut
+ 
+ ## Surfaces
+ 
+-`supported_surfaces` lists `window`, `focused`, `sheet` (a Chromium modal), `menu`, and the shell kinds `start-menu`, `taskbar`, `system-tray`, `system-tray-overflow`, and `action-center`. There is no `menubar` surface. `snapshot --surface KIND` reads a shell surface without `--app` and without `--headed`; a closed one returns `WINDOW_NOT_FOUND` with a suggestion that names `open-system-surface`. The `menu` detector covers classic Win32, WPF, and Chromium or Electron menus, but not WinUI 3 or MSIX hosts, so read "no menu" as "not detected" there. See [Surfaces](/desktop/surfaces).
++`supported_surfaces` lists `window`, `focused`, `sheet` (a Chromium modal), `menu`, and the shell kinds `start-menu`, `taskbar`, `system-tray`, `system-tray-overflow`, and `action-center`. There is no `menubar` surface. `open-system-surface --surface action-center` raises the notification center with Win+A before Windows 11 and with Win+N from Windows 11 (build 22000), where Win+A opens Quick Settings. `snapshot --surface KIND` reads a shell surface without `--app` and without `--headed`; a closed one returns `WINDOW_NOT_FOUND` with a suggestion that names `open-system-surface`. The `menu` detector covers classic Win32, WPF, and Chromium or Electron menus, but not WinUI 3 or MSIX hosts, so read "no menu" as "not detected" there. See [Surfaces](/desktop/surfaces).
+ 
+ ## Use PowerShell
+ 
+@@ -81,10 +81,19 @@ Use `$env:NAME = 'value'` instead of `export`, and `| ConvertFrom-Json` instead
+ Chromium 138 and later exposes a full UIA tree with no flag, but the first read starts the renderer's accessibility build and returns a small fraction of the tree. A cold launch takes 10 to 25 seconds to settle.
+ 
+ - Pass a longer `--timeout-ms` to `snapshot` instead of concluding the tree is empty.
++- A window that stays thin after the settle returns `ACTION_FAILED` and names `--force-electron-a11y` in its suggestion, instead of a bare `TIMEOUT`.
+ - A settled tree with boundary nodes carrying `children_count` and no controls is a depth effect: drill into a boundary with `snapshot --root`.
+ - For the web contents of an app you can launch fresh, `launch --cdp` opens a DevTools port for agent-browser; see [Chromium and Electron apps](/desktop/guides/chromium-and-electron).
+ - A WPF window read before its automation peer exists can bind an empty generic provider. Take a new snapshot after a few seconds.
+ 
++## Actions that open dialogs, expanders and editors
++
++- `click` on a button that offers Expand and Collapse but no Invoke toggles it through ExpandCollapse and reads the state back. It takes the foreground, so headless it returns `POLICY_DENIED`; pass `--headed`.
++- A press that opens a modal dialog returns `delivered_verified` as soon as the target process shows a new window. Read the dialog by its own window id from `list-windows`.
++- A text control that exposes `TextPattern` and no `ValuePattern` advertises `TypeText` and gets a ref. `get` returns its document text up to 2048 characters.
++- A selection container such as a list box advertises `Select`; pass the item name.
++- A snapshot walks up to 128 raw levels. A target at a higher integrity level than the caller returns `PERM_DENIED` when its tree is hidden by UIPI, never an empty complete tree.
++
+ ## Troubleshooting
+ 
+ <table>
+```
+
+**File**: `apps/docs/content/docs/skeleton-and-drill-down.mdx` (modified, +3/-3)
+```diff
+@@ -273,13 +273,13 @@ It does not change the snapshot of the root ref you searched. `find --count` sav
+ 
+ ## Depth with max-depth
+ 
+-`--max-depth` limits how many levels `snapshot` reads. The default is 10, and the largest accepted value is 50:
++`--max-depth` limits how many levels `snapshot` reads. The default is 10, and the largest accepted value is 128:
+ 
+ ```json
+ {
+   "code": "INVALID_ARGS",
+-  "message": "max depth 60 exceeds the supported maximum of 50",
+-  "suggestion": "Use a max depth of 50 or less, or drill into a subtree with snapshot --root <ref>"
++  "message": "max depth 129 exceeds the supported maximum of 128",
++  "suggestion": "Use a max depth of 128 or less, or drill into a subtree with snapshot --root <ref>"
  }
+ ```
+ 
+```
+
+**File**: `apps/docs/content/docs/snapshots-and-refs.mdx` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ A node always carries `role` and, when they exist, `ref_id`, `name`, `value`, `d
+ 
+ - `-i` (`--interactive-only`) drops leaves that have no ref. It keeps nodes that lead to refs and nodes marked with `children_count`. Static text has no ref, so a row's label is dropped: to see which row a repeated button belongs to, drill that row's container with `--root` and leave out `-i`.
+ - `--compact` collapses a single-child wrapper that has no name, value, description, id, state, or action.
+-- `--max-depth` limits depth. The default is 10 and the maximum is 50.
++- `--max-depth` limits depth. The default is 10 and the maximum is 128.
+ 
+ ## Choose the window
+ 
+```
+
+**File**: `crates/core/src/actionability/actionability_live_tests.rs` (modified, +3/-0)
+```diff
+@@ -392,3 +392,6 @@ mod semantic_geometry_tests;
+ 
+ #[path = "actionability_live_failure_tests.rs"]
+ mod failure_tests;
 +
++#[path = "actionability_live_value_free_tests.rs"]
++mod value_free_tests;
+```
+
+**File**: `crates/core/src/actionability/actionability_live_value_free_tests.rs` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++use super::*;
++
++struct UnreadableValueAdapter;
++
++impl ObservationOps for UnreadableValueAdapter {
++    fn get_live_element(
++        &self,
++        _handle: &NativeHandle,
++        _deadline: crate::Deadline,
++    ) -> Result<LiveElement, AdapterError> {
++        Err(crate::adapter::live_element::incomplete_live_evidence())
++    }
++
++    fn get_live_element_without_value(
++        &self,
++        _handle: &NativeHandle,
++        _deadline: crate::Deadline,
++    ) -> Result<LiveElement, AdapterError> {
++        Ok(LiveElement {
++            identity: crate::adapter::live_identity("OK"),
++            state: ElementState {
++                role: "button".into(),
++                states: vec![],
++                value: None,
++                enabled: Some(true),
++                hidden: Some(false),
++                offscreen: Some(false),
++            },
++            states_complete: true,
++            bounds: Some(Rect {
++                x: 1.0,
++                y: 1.0,
++                width: 20.0,
++                height: 20.0,
++            }),
++            available_actions: vec![capability::CLICK.into()],
++        })
++    }
++
++    fn hit_test(
++        &self,
++        _handle: &NativeHandle,
++        _point: crate::Point,
++        _deadline: crate::Deadline,
++    ) -> Result<crate::adapter::hit_test::HitTestResult, AdapterError> {
++        Ok(crate::adapter::hit_test::HitTestResult::ReachesTarget)
++    }
++}
++
++impl ActionOps for UnreadableValueAdapter {}
++
++impl InputOps for UnreadableValueAdapter {}
++
++impl SystemOps for UnreadableValueAdapter {}
++
++/// The preflight gates on the value-free element read, so a value the adapter
++/// could not settle - a document body whose text pattern failed - refuses
++/// nothing. The value-carrying read answers the retryable `AppUnresponsive`
++/// `get` reports for that same control; routing the preflight through it would
++/// refuse this click.
 +#[test]
-+fn headless_refusal_does_not_send_the_agent_to_headed_mode() {
-+    let adapter = ModifierCaptureAdapter::new();
++fn live_actionability_is_not_refused_by_an_unreadable_value() {
++    let target = entry();
 +
-+    let err = execute(
-+        MouseDownArgs {
-+            x: 10.0,
-+            y: 20.0,
-+            button: MouseButton::Left,
-+            modifiers: Vec::new(),
-+        },
-+        &adapter,
-+        &CommandContext::default(),
++    let report = check_live(
++        &target,
++        &NativeHandle::null(),
++        &UnreadableValueAdapter,
++        &ActionRequest::headless(Action::Click),
 +    )
-+    .unwrap_err();
++    .expect("an unread value is not the target's problem");
 +
-+    assert_eq!(err.code(), "ACTION_NOT_SUPPORTED");
-+    assert!(!err.suggestion().unwrap_or_default().contains("--headed"));
++    assert!(report.actionable);
 +}
 ```
 
-**File**: `crates/core/src/commands/mouse_up.rs` (modified, +2/-9)
+**File**: `crates/core/src/actionability/actionability_semantic_geometry_tests.rs` (modified, +16/-4)
 ```diff
-@@ -1,9 +1,4 @@
--use crate::{
--    AppError, Modifier, MouseButton,
--    adapter::PlatformAdapter,
--    commands::point_resolve::{require_cursor_policy, require_pointer_capability},
--    context::CommandContext,
--};
-+use crate::{AppError, Modifier, MouseButton, adapter::PlatformAdapter, context::CommandContext};
- use serde_json::Value;
+@@ -265,17 +265,29 @@ fn semantic_geometry_exception_preserves_live_state_gates() {
  
- pub struct MouseUpArgs {
-@@ -16,10 +11,8 @@ pub struct MouseUpArgs {
- pub fn execute(
-     _args: MouseUpArgs,
-     _adapter: &dyn PlatformAdapter,
--    context: &CommandContext,
-+    _context: &CommandContext,
- ) -> Result<Value, AppError> {
--    require_cursor_policy(context, "mouse-up")?;
--    require_pointer_capability(_adapter)?;
-     Err(crate::commands::input_hold_policy::reject(
-         "mouse-up",
-         "mouse-click or drag",
+ #[test]
+ fn semantic_geometry_exception_requires_live_support_and_editability() {
+-    let (target, mut adapter) = target("button", &[capability::TYPE_TEXT]);
++    let (button, adapter) = target("button", &[capability::TYPE_TEXT]);
+     let err = evaluate(
+-        &target,
++        &button,
+         &adapter,
+-        ActionRequest::headless(Action::TypeText("x".into())),
++        ActionRequest::headless(Action::SetValue("x".into())),
+     )
+     .unwrap_err();
+     assert!(err.message.contains("editable"));
++
++    let (group, adapter) = target("group", &[capability::TYPE_TEXT]);
++    let report = evaluate(
++        &group,
++        &adapter,
++        ActionRequest::headless(Action::TypeText("x".into())),
++    )
++    .expect("a control that advertises TypeText takes type without pointer geometry");
++    assert!(report.actionable);
++    assert_eq!(report.pointer_delivery, PointerDelivery::NotApplicable);
++
++    let (unadvertised, mut adapter) = target("button", &[capability::TYPE_TEXT]);
+     adapter.0.available_actions.clear();
+     for action in [Action::Click, Action::TypeText("x".into())] {
+-        let err = evaluate(&target, &adapter, ActionRequest::headless(action)).unwrap_err();
++        let err = evaluate(&unadvertised, &adapter, ActionRequest::headless(action)).unwrap_err();
+         assert!(err.message.contains("supported_action"));
+         assert_eq!(err.disposition, crate::DeliverySemantics::not_delivered());
+     }
 ```
 
-**File**: `crates/core/src/commands/mouse_up_tests.rs` (modified, +20/-0)
+**File**: `crates/core/src/actionability/gates.rs` (modified, +9/-0)
 ```diff
-@@ -70,3 +70,23 @@ fn no_modifiers_still_requires_a_daemon_owned_transaction() {
-     assert_eq!(err.code(), "ACTION_NOT_SUPPORTED");
-     assert!(adapter.captured.lock().unwrap().is_none());
+@@ -215,6 +215,10 @@ pub(super) fn policy(request: &ActionRequest) -> ActionabilityCheck {
+     pass("policy")
  }
-+
-+#[test]
-+fn headless_refusal_does_not_send_the_agent_to_headed_mode() {
-+    let adapter = ModifierCaptureAdapter::new();
-+
-+    let err = execute(
-+        MouseUpArgs {
-+            x: 10.0,
-+            y: 20.0,
-+            button: MouseButton::Left,
-+            modifiers: Vec::new(),
-+        },
-+        &adapter,
-+        &CommandContext::default(),
-+    )
-+    .unwrap_err();
-+
-+    assert_eq!(err.code(), "ACTION_NOT_SUPPORTED");
-+    assert!(!err.suggestion().unwrap_or_default().contains("--headed"));
-+}
+ 
++/// Whether the target takes a text write. A role that is not a text field is
++/// still editable when the adapter advertises the write itself: `SetValue` for
++/// the value writes, and `TypeText` for typing, which a `TextPattern` control
++/// with no `ValuePattern` advertises even though it exposes no `SetValue`.
+ pub(super) fn editable(evidence: &ActionabilityEvidence, action: &Action) -> ActionabilityCheck {
+     if !matches!(
+         action,
+@@ -228,6 +232,11 @@ pub(super) fn editable(evidence: &ActionabilityEvidence, action: &Action) -> Act
+     if capability::contains(&evidence.available_actions, capability::SET_VALUE) {
+         return pass("editable");
+     }
++    if matches!(action, Action::TypeText(_))
++        && capability::contains(&evidence.available_actions, capability::TYPE_TEXT)
++    {
++        return pass("editable");
++    }
+     fail_terminal(
+         "editable",
+         format!("role {} is not editable", evidence.state.role),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #778** (2026-12-02): perf: stop a bounded find once its matches are read (@lahfir)
-- **PR #777** (2026-12-02): refactor: fold the point display check into point resolution (@lahfir)
-- **PR #776** (2026-12-02): docs: document mcp, the headless focus policy, batch shapes and known toggle limits (@lahfir)
-- **PR #775** (2026-12-02): fix: prove Qt hit tests from the screen rect and nodes without a component (@lahfir)
-- **PR #774** (2026-12-02): fix: scroll-to, dead element tokens, segments, the window list and find on macOS (@lahfir)
-- **PR #773** (2026-12-02): fix: report effects that landed as delivered, not as errors (@lahfir)
+- **PR #790** (2026-12-03): fix(linux): honor lost-bus reconnect state in SharedBus::probe (@lahfir)
+- **PR #789** (2026-12-03): fix: verify cursor overlay renderer lifecycle and npm binary names on macOS and Windows (@lahfir)
+- **PR #788** (2026-12-03): fix(mcp): adopt sessions created via session start and clean up on replace or shutdown (@lahfir)
+- **PR #787** (2026-12-03): fix(windows): raise tree walk depth to 128 and report modal, text, integrity and disclosure outcomes (@lahfir)
+- **PR #786** (2026-12-03): fix(windows): read full process tables, launch packaged apps and report close-app dialogs (@lahfir)
+- **PR #785** (2026-12-03): fix(macos): unify scoped window resolution, report clamped moves and reach off-Space windows (@lahfir)
 
 ---
 
@@ -1954,37 +1784,31 @@ Includes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report effects that landed as delivered, not as errors
+## X. harden snapshot status, refmap overflow, session gc, trace redaction and state-r
 
 **RULE**:
-When implementing operations in `crates/core/src/actions/post_action.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1394df90`: report effects that landed as delivered, not as errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `660f3d2a`: harden snapshot status, refmap overflow, session gc, trace redaction and state-root checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/actions/post_action.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let observed = match observed {
-        Ok(observed) => observed,
-        Err(error) => return replaced::target_replaced_or_error(result, error),
-    };
-#[path = "post_action_replaced.rs"]
-mod replaced;
-
+  `TREE_TOO_LARGE`, `INTERNAL`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let observed = observed.map_err(|error| verification_error(&result, None, error))?;
+  `INTERNAL`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1394df90` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `660f3d2a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

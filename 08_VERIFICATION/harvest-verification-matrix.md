@@ -15681,3 +15681,7 @@
 | `CYCLE-20261203-16TS` | `2026-12-03T13:48:17.488Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12013` | Yes (`5399b22f...`) |
 | `CYCLE-20261203-G3DW` | `2026-12-03T13:59:52.868Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12014` | Yes (`401fff18...`) |
 | `CYCLE-20261203-G8BJ` | `2026-12-03T13:59:59.263Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12015` | Yes (`45192e64...`) |
+| `CYCLE-20261203-TAUC` | `2026-12-03T14:10:09.060Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12016` | Yes (`7a7b5c7d...`) |
+| `CYCLE-20261203-TCN1` | `2026-12-03T14:10:11.389Z` | `fastify/fastify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12017` | Yes (`c7cbcd5d...`) |
+| `CYCLE-20261203-TEMC` | `2026-12-03T14:10:13.956Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12018` | Yes (`71084ad3...`) |
+| `CYCLE-20261203-TK3K` | `2026-12-03T14:10:21.056Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10614` | Yes (`62bd538d...`) |

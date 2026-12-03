@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T13:59:59.280Z",
+  "last_updated": "2026-12-03T14:10:21.070Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3141,14 +3141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastify-fastify",
-      "content_hash": "a8842084266e4d34e166d1de7c943ce5627140301a77cfd264780cf4645f4687",
-      "verified_at": "2026-11-28T17:09:55.110Z",
+      "content_hash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
+      "verified_at": "2026-12-03T14:10:11.402Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T17:09:55.110Z"
+      "last_updated": "2026-12-03T14:10:11.402Z"
     },
     "expressjs/express": {
       "repository": "expressjs/express",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "c0b1297b39700c4f6827cfffffa3075ce990375c4ad336ee0cd7d82db807e4cd",
-      "verified_at": "2026-11-27T20:10:04.370Z",
+      "content_hash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
+      "verified_at": "2026-12-03T14:10:21.069Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T20:10:04.370Z"
+      "last_updated": "2026-12-03T14:10:21.069Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "3a68a8a43386ea7ef8cfb8a8be6b9b6b790141c2e07a6c2b92357b0ddbe9b286",
-      "verified_at": "2026-12-02T11:19:05.395Z",
+      "content_hash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
+      "verified_at": "2026-12-03T14:10:09.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:19:05.395Z"
+      "last_updated": "2026-12-03T14:10:09.074Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
@@ -18111,14 +18111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-a2ui-project-a2ui",
-      "content_hash": "8fae3cfa3a6c9aea44f0608f2c1422845ab7d1c9d3e34ab3cd1cc39ca82a8da9",
-      "verified_at": "2026-11-26T13:44:41.892Z",
+      "content_hash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
+      "verified_at": "2026-12-03T14:10:13.970Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T13:44:41.892Z"
+      "last_updated": "2026-12-03T14:10:13.970Z"
     },
     "milind-soni/OpenMausBot": {
       "repository": "milind-soni/OpenMausBot",

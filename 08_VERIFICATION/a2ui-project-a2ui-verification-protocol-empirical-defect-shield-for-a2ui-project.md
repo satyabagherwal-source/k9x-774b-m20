@@ -4,22 +4,22 @@
 {
   "source_repository": "a2ui-project/a2ui",
   "source_url": "https://github.com/a2ui-project/a2ui",
-  "source_version": "36725eee",
+  "source_version": "9c3b32bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T13:44:42.168Z",
+  "timestamp": "2026-12-03T14:10:14.254Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-a2ui-project-a2ui",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) (Revision: `36725eee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T13:44:42.168Z`  
+> **Provenance**: Harvested from [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) (Revision: `9c3b32bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:10:14.254Z`  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `a2ui-project/a2ui` (Commit: `36725eee`)
+- **Target Repository**: `a2ui-project/a2ui` (Commit: `9c3b32bc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T13:44:40.575Z  
+> **Harvest Timestamp**: 2026-12-03T14:10:12.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 18732 stars
+- **Stars / Engagement**: 19262 stars
 
 ---
 
@@ -2015,11 +2015,11 @@ class A2uiRendererCallsStore:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4418** (2026-11-26): **feat(python): allow a2a-sdk 1.x in a2ui-a2a and a2ui-adk (supersedes #3162)**
-  *Symptoms*: ## Problem  `a2ui-a2a` and `a2ui-adk` pin `a2a-sdk` to 0.3, so they can't be used with a2a-sdk 1.x. Fixes #3161.  ## Changes  Supersedes #3162 by @ferponse. This widens the `a2a-sdk` pin to `>=0.3.0,<2`, adds compat helpers for the 0.3 pydantic and 1.x protobuf A2A types, and adds a CI job that runs the a2ui-a2a and a2ui-adk tests, mypy, and the conformance manifest checks on a2a-sdk 1.x.  This branch keeps all of #3162's commits, merges current `main`, fixes the checks that failed on #3162, and addresses review.  **a2ui-a2a** - New `get_a2ui_data(part)` returns a part's A2UI message as a `dict`, or `None`. `get_a2ui_datapart`, `get_a2ui_messages`, `renderer_capabilities_from_message` and the extension helpers work on both generations. - On 1.x:   - `get_a2ui_datapart` returns a read-only copy of the part's `data` and `metadata`, typed as the new `A2uiDataPartView` Protocol (0.3's `DataPart` satisfies it). It takes `mimeType` from `Part.media_type` when the metadata has none.   - A2UI parts whose data isn't a JSON object are skipped.   - Whole numbers read back as `int`. A protobuf `Value` stores them as doubles.   - Part metadata must be JSON. Anything else raises `ValueError` instead of being sent as `str(value)`.   - `try_activate_a2ui_extension` returns the version without recording it, since 1.x has no `RequestContext.add_activated_extension`. This matches ADK. - Malformed message metadata still raises `A2uiCatalogError`. All 0.3/1.x branching lives in the private `_comp
+- **Issue #4561** (2026-12-03): **feat(python/builder,cli): enforce FunctionCall returnType statically and at runtime (#3607)**
+  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [ ] I read the [Contributors Guide]. - [ ] I read the [Style Guide]. - [ ] I have built and run at least one [sample].  For this PR:  - [ ] I have updated the relevant CHANGELOG.md file. - [ ] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/README.md#samples
 
-- **Issue #4416** (2026-11-26): **fix(python/a2a): add the version to a message that lacks one in create_a2ui_part**
-  *Symptoms*: ## Problem  `create_a2ui_part(a2ui_data, version)` in `a2ui-a2a` uses its `version` argument only to choose the MIME type of the part. It does not write the version into the message. From v0.9 on, every A2UI message requires a `version` field, so a caller who builds messages in Python has to give the version twice, once in the message and once as the argument:  ```python create_a2ui_part(     {"version": "v0.9", "deleteSurface": {"surfaceId": "main"}},     version="0.9", ) ```  A caller who passes only the argument sends a message that fails schema validation.  Fixes #2304  ## Changes  When a `version` for v0.9 or later is passed and the message has no `version` field, `create_a2ui_part` adds the one that protocol version requires:  | `version` argument                        | `version` written | | ----------------------------------------- | ----------------- | | `"0.9"`, `"v0.9"`, `ProtocolVersion.V0_9` | `"v0.9"`          | | `"0.9.1"`, `ProtocolVersion.V0_9_1`       | `"v0.9.1"`        | | `"1.0"`, `"v1.0"`, `ProtocolVersion.V1_0` | `"1.0"`           |  The message is unchanged in these cases:  - The message already has a `version` field. It is kept even when it differs from the argument. - The version is v0.8, whose messages have no `version` field. - The version is one this SDK doesn't define, because its wire form is unknown. - No `version` argument is passed.  The dictionary the caller passes in is not modified. The part holds a new dictionary.  `create_a2ui_parts`, `
+- **Issue #4550** (2026-12-03): **feat(python,cli)!: self-stamp v1.0 builders & stateless MacroExpander**
+  *Symptoms*: ## Problem  In A2UI v1.0, surfaces can mix components from multiple catalogs by tagging each component with `@catalogId` and each catalog function call with `catalogId`. Previously, generated Python v1.0 builders omitted catalog IDs, which forced `MacroExpander` (the server-side engine that expands high-level macros into client primitive components) to hold mutable session state: a registry of client-supported catalogs, a 256-entry surface-to-default-catalog cache, a per-call `surface_catalogs` escape hatch, and post-expansion auto-stamping walks.  That mutable state made `MacroExpander` unsafe to share across concurrent requests and coupled macro expansion to catalog registration order. Having generated v1.0 builders carry their own catalog IDs eliminates that state completely.  ## Summary  1. **Self-stamping v1.0 Python builders:** Update `dart/a2ui_cli` (the Python builder code generator) and regenerate `a2ui.builder.v1_0.catalogs.basic` so v1.0 component builders and catalog function calls automatically emit their owning catalog URI when serialized to wire messages (leaving built-in `@`-prefixed system functions unannotated, supporting `catalog_id=None` opt-out, and leaving v0.9 builders unchanged). 2. **Pure, stateless `MacroExpander`:** Remove all mutable catalog registries, surface-tracking caches, and post-expansion auto-stamping walks, making one `MacroExpander` instance safe to share across concurrent requests and sessions. 3. **Defaultless v1.0 surfaces:** When low
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2036,1434 +2036,1104 @@ class A2uiRendererCallsStore:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2033f98a` (2026-11-25)
-**Commit Message**: fix(spec,python): give the v0.9.1 schemas their own $ids (#3975)
+### Incident Patch 1: `d01f7b3d` (2026-12-02)
+**Commit Message**: fix(swift): harden A2UISchemaGenerator against code injection (#4526)
 
-# Description
+Fixes #4498
 
-The v0.9.1 schemas declare v0.9's `$id`s, although v0.9.1's
-`server_to_client.json`, `client_to_server.json` and
-`client_data_model.json` differ from v0.9's. `client_to_server.json`
-declares no `$id` in either version. So the v0.9.1 list schemas
-published on a2ui.org resolve to v0.9's schemas and reject v0.9.1
-messages. A tool that registers the schemas by `$id` cannot hold v0.9
-and v0.9.1 together, and cannot compile `client_to_server_list.json` in
-either version. The full mechanism and a reproduction are in the issue.
-Fixes #3974.
+## Summary
 
-## Fix
+Hardens the build-time Swift code generator `A2UISchemaGenerator` so
+malformed or untrusted JSON under `specification/` and `catalogs/basic/`
+cannot inject arbitrary Swift code into generated `A2UIJSON` or
+`BasicCatalog` sources.
 
-**Specification:**
+## Reviewer Focus
 
-- Each schema in `specification/v0_9_1/json/` declares
-`https://a2ui.org/specification/v0_9_1/<name>.json`, the address
-`docs.yml` publishes it at. The one exception is `common_types.json`.
-- `common_types.json` keeps v0.9's `$id`, and so does the basic catalog,
-which this PR does not touch. v0.9.1 publishes both unchanged from v0.9.
-The catalog's `$id` is also its `catalogId`, and the catalog refers to
-`common_types.json` by v0.9's absolute address.
-- `client_to_server.json` declares
-`https://a2ui.org/specification/v0_9/client_to_server.json` i
+- `swift/core/Tools/A2UISchemaGeneratorCore/A2UISchemaGenerator.swift`:
+Moved via `git mv` from
+`swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift`
+(leaving `atomically: true` unchanged to ease rebasing against #4520).
+Check `validateIdentifier`, `validateSchemaURI`
+(`encodingInvalidCharacters: false`), `validateDocComment`,
+`escapeSwiftStringLiteral`, and `escapeSwiftMultilineString`
+(scalar-level scanning for `\` and `"""` runs plus
+control/format/separator scalars).
+- `Package.swift`: Adds internal `A2UISchemaGeneratorCore` (omitted from
+`products`) and `A2UISchemaGeneratorTests`; `A2UISchemaGeneratorPlugin`
+still resolves `context.tool(named: "A2UISchemaGenerator")` unchanged.
+-
+`swift/core/Tests/A2UISchemaGeneratorTests/A2UISchemaGeneratorTests.swift`:
+Self-contained Swift Testing unit tests using `package` access and
+tempor
 
-**File**: `.gitignore` (modified, +1/-0)
+**File**: `Package.swift` (modified, +10/-0)
 ```diff
-@@ -156,6 +156,7 @@ express_live_demo_output.txt
- # Specification test temporary files
- specification/*/test/temp_data.json
- specification/*/test/catalog.json
-+specification/*/test/common_types_catalog.json
- 
- # Recordings the live e2e tests write (scripts/e2e_test.sh).
- e2e-recordings/
-```
-
-**File**: `conformance/scripts/lower_adapter_suite.py` (modified, +6/-0)
-```diff
-@@ -133,6 +133,12 @@ def _build_validator() -> jsonschema.Draft202012Validator:
-                 Resource.from_contents(resource_schema),
-             )
- 
-+    # server_to_client.json resolves "catalog.json" under its own v0.9.1 $id,
-+    # and common_types.json under the v0.9 $id it keeps.
-+    registry = registry.with_resource(
-+        "https://a2ui.org/specification/v0_9_1/catalog.json",
-+        Resource.from_contents(catalog_schema),
-+    )
-     registry = registry.with_resource(
-         "https://a2ui.org/specification/v0_9/catalog.json",
-         Resource.from_contents(catalog_schema),
-```
-
-**File**: `conformance/tests/test_e2e_scenarios.py` (modified, +11/-0)
-```diff
-@@ -69,6 +69,13 @@
-         "anyFunction": {"type": "object", "additionalProperties": True},
-     },
- }
-+# The v0.9.1 message schemas have $ids of their own, so their "catalog.json"
-+# resolves under v0.9.1. common_types.json keeps v0.9's $id, so its
-+# "catalog.json" resolves under v0.9.
-+V091_MESSAGE_CATALOG_STUB = {
-+    **V091_CATALOG_STUB,
-+    "$id": "https://a2ui.org/specification/v0_9_1/catalog.json",
-+}
- V091_SERVER_TO_CLIENT = {
-     "$schema": "https://json-schema.org/draft/2020-12/schema",
-     "$id": "https://a2ui.org/specification/v0_9/server_to_client.json",
-@@ -121,6 +128,10 @@
-         V091_CATALOG_STUB["$id"],
-         referencing.Resource.from_contents(V091_CATALOG_STUB),
-     ),
-+    (
-+        V091_MESSAGE_CATALOG_STUB["$id"],
-+        referencing.Resource.from_contents(V091_MESSAGE_CATALOG_STUB),
+@@ -53,8 +53,13 @@ let package = Package(
+   ],
+   targets: [
+     // ── Build Tools & Plugins ──
++    .target(
++      name: "A2UISchemaGeneratorCore",
++      path: "swift/core/Tools/A2UISchemaGeneratorCore"
 +    ),
- ])
+     .executableTarget(
+       name: "A2UISchemaGenerator",
++      dependencies: ["A2UISchemaGeneratorCore"],
+       path: "swift/core/Tools/A2UISchemaGenerator"
+     ),
+     .plugin(
+@@ -115,6 +120,11 @@ let package = Package(
+     ),
  
- V10_AGENT_TO_RENDERER_VALIDATOR = jsonschema.Draft202012Validator(
+     // ── Tests ──
++    .testTarget(
++      name: "A2UISchemaGeneratorTests",
++      dependencies: ["A2UISchemaGeneratorCore"],
++      path: "swift/core/Tests/A2UISchemaGeneratorTests"
++    ),
+     .testTarget(
+       name: "A2UIJSONTests",
+       dependencies: ["A2UIJSON"],
 ```
 
-**File**: `dart/a2ui_agent/CHANGELOG.md` (modified, +1/-0)
+**File**: `swift/core/Tests/A2UISchemaGeneratorTests/A2UISchemaGeneratorTests.swift` (added, +507/-0)
 ```diff
-@@ -11,6 +11,7 @@
-   post-description indented headings to `Map keys:` and `List of maps keys:`
-   ([#3400](https://github.com/a2ui-project/a2ui/issues/3400),
-   [#4184](https://github.com/a2ui-project/a2ui/pull/4184)).
-+- (v0_9_1) `DirectJsonPromptGenerator` gives the v0.9.1 agent-to-renderer schema the `$id` `https://a2ui.org/specification/v0_9_1/server_to_client.json`, which `specification/v0_9_1/json/server_to_client.json` declares. It gave it v0.9's `$id` ([#3974](https://github.com/a2ui-project/a2ui/issues/3974), [#3975](https://github.com/a2ui-project/a2ui/pull/3975)).
- 
- ## 0.5.0
- 
-```
-
-**File**: `dart/a2ui_agent/lib/src/inference_formats/direct_json/prompt_generator.dart` (modified, +2/-0)
-```diff
-@@ -146,6 +146,8 @@ Map<String, Object?> _loadAgentToRendererSchema(A2uiProtocolVersion version) {
-       return jsonDecode(serverToClientV0_9Json) as Map<String, Object?>;
-     case A2uiProtocolVersion.v0_9_1:
-       final schema = jsonDecode(serverToClientV0_9Json) as Map<String, Object?>;
-+      schema[r'$id'] =
-+          'https://a2ui.org/specification/v0_9_1/server_to_client.json';
-       final Object? defs = schema[r'$defs'];
-       if (defs is Map) {
-         for (final Object? defSchema in defs.values) {
-```
-
-**File**: `dart/a2ui_agent/test/direct_json_test.dart` (modified, +19/-0)
-```diff
-@@ -774,6 +774,25 @@ void main() {
-       );
-     });
- 
-+    test('gives a v0.9.1 catalog the v0.9.1 message schema', () {
-+      final String text = snippet(
-+        catalogs: [
-+          Catalog.fromJson({
-+            'catalogId': 'https://example.com/v0_9_1.json',
-+            'protocolVersion': '0.9.1',
-+            'components': <String, Object?>{},
-+          }),
-+        ],
-+      );
-+      expect(
-+        text,
-+        contains(
-+          '"\$id":"https://a2ui.org/specification/v0_9_1/server_to_client.json"',
-+        ),
-+      );
-+      expect(text, contains('"version":{"enum":["v0.9","v0.9.1"]}'));
-+    });
+@@ -0,0 +1,507 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-     test('embeds the common types and the catalog', () {
-       final String text = snippet();
-       expect(
++import A2UISchemaGeneratorCore
++import Foundation
++import Testing
++
++struct A2UISchemaGeneratorTests {
++  // MARK: - Identifiers
++
++  @Test func validIdentifiers() throws {
++    let valid = [
++      "Button",
++      "DateTimeInput",
++      "_Internal2",
++      "a",
++      "V10AgentToRendererSchema",
++      "foo_bar_9",
++    ]
++    for name in valid {
++      #expect(try A2UISchemaGenerator.validateIdentifier(name, context: "test") == name)
++    }
++  }
++
++  @Test func rejectsInvalidIdentifiers() {
++    let invalid = [
++      "",
++      "123Bad",
++      "0",
++      "Bad-Name",
++      "Bad Name",
++      "Bad\"Name",
++      "Bad\\Name",
++      "Bad\nName",
++      "Button\n",
++      "Bad\rName",
++      "Bad;print(1)",
++      "Card = AnyComponentAPI(); //",
++      "Bad\u{0301}",
++      "Café",
++    ]
++    for name in invalid {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidIdentifier(
++          context: "test",
++          value: name
++        )
++      ) {
++        try A2UISchemaGenerator.validateIdentifier(name, context: "test")
++      }
++    }
++  }
++
++  @Test func rejectsSwiftKeywordsAndWildcard() {
++    let reserved = ["_", "class", "import", "let", "var", "return", "Self", "self", "Any", "nil"]
++    for name in reserved {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidIdentifier(
++          context: "test",
++          value: name
++        )
++      ) {
++        try A2UISchemaGenerator.validateIdentifier(name, context: "test")
++      }
++    }
++  }
++
++  // MARK: - Schema URIs
++
++  @Test func validSchemaURIs() throws {
++    let valid = [
++      "https://a2ui.org/specification/v1_0/agent_to_renderer.json",
++      "https://a2ui.org/schemas/v0_9_1/common.json",
++      "https://example.com:8443/schemas/v1/test.json?a=1#frag",
++    ]
++    for uri in valid {
++      #expect(try A2UISchemaGenerator.validateSchemaURI(uri, context: "test") == uri)
++    }
++  }
++
++  @Test func rejectsInvalidSchemaURIs() {
++    let invalid = [
++      "",
++      "http://a2ui.org/schema.json",
++      "HTTPS://a2ui.org/schema.json",
++      "javascript:alert(1)",
++      "file:///etc/passwd",
++      "https://",
++      "https:///no-host.json",
++      "https://a2ui.org/a b.json",
++      "https://a2ui.org/a\tb.json",
++      "https://a2ui.org/a\nb.json",
++      "https://a2ui.org/a\rb.json",
++      "https://a2ui.org/x\"; fatalError() //",
++      "https://a2ui.org/a\\b.json",
++      "https://a2ui.org/a\u{0000}b.json",
++      "https://a2ui.org/a\u{007F}b.json",
++      "https://a2ui.org/a\u{0085}b.json",
++      "https://a2ui.org/a\u{00A0}b.json",
++      "https://a2ui.org/a\u{2028}b.json",
++      "https://a2ui.org/a\u{2029}b.json",
++      "https://a2ui.org/a\u{202E}b.json",
++      "https://a2ui.org/foo%ZZ",
++      "https://a2ui.org/a<b>c",
++      "https://a2ui.org/a{b}c",
++      "https://a2ui.org/a`b",
++      "https://a2ui.org/foo\u{0301}",
++    ]
++    for uri in invalid {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidSchemaURI(
++          context: "test",
++          value: uri
++        )
++      ) {
++        try A2UISchemaGenerator.validateSchemaURI(uri, context: "test")
++      }
++    }
++  }
++
++  // MARK: - Doc Comments
++
++  @Test func validatesDocComments() throws {
++    #expect(
++      try A2UISchemaGenerator.validateDocComment("Valid doc comment.", context: "test")
++        == "Valid doc comment."
++    )
++    let invalid = [
++      "Line 1\nLine 2",
++      "Line 1\rLine 2",
++      "Tab\there",
++      "Null\0byte",
++      "Del\u{007F}char",
++      "Nel\u{0085}break",
++      "LineSep\u{2028}break",
++      "ParaSep\u{2029}break",
++      "Bidi\u{202E}override",
++    ]
++    for comment in invalid {
++      #expect(
++        throws: A2UISchemaGenerator.GeneratorError.invalidDocComment(
++          context: "test",
++          value: comment
++        )
++      ) {
++        try A2UISchemaGenerator.validateDocComment(comment, context: "test")
++      }
++    }
++  }
++
++  // MARK: - String & Multiline Escaping
++
++  @Test func escapesSwiftStringLiterals() {
++    #expect(A2UISchemaGenerator.escapeSwiftStringLiteral("plain") == "plain")
++    #expect(
++      A2UISchemaGenerator.escapeSwiftStringLiteral("a\\b\"c\nd\re\tf\0")
++        == "a\\\\b\\\"c\\nd\\re\\tf\\0"
++    )
++    #expect(
++      A2UISchemaGenerator.escapeSwiftStringLiteral("\u{0007}\u{001B}\u{007F}\u{0085}\u{009B}")
++ 
 ```
 
-**File**: `docs/scripts/validate_doc_examples.py` (modified, +15/-10)
+**File**: `swift/core/Tools/A2UISchemaGenerator/A2UISchemaGeneratorCLI.swift` (added, +23/-0)
 ```diff
-@@ -75,12 +75,12 @@ class _VersionFiles:
-         to_renderer="agent_to_renderer.json",
-         from_renderer="renderer_to_agent.json",
-     ),
--    # The v0.9.1 schemas keep `v0_9` in their `$id`s, so the v0.9 schemas must
--    # never be loaded into the same registry.
-+    # common_types.json keeps v0.9's `$id`, since v0.9.1 publishes it
-+    # unchanged; the other v0.9.1 schemas declare their own.
-     V0_9_1: _VersionFiles(
-         json_dir=REPO_ROOT / "specification/v0_9_1/json",
-         catalog=REPO_ROOT / "catalogs/basic/v0_9_1/catalog.json",
--        base=f"{_SPEC_BASE}/v0_9",
-+        base=f"{_SPEC_BASE}/v0_9_1",
-         to_renderer="server_to_client.json",
-         from_renderer="client_to_server.json",
-     ),
-@@ -285,17 +285,22 @@ def __init__(self, version: str) -> None:
-             resources.append(
-                 (uri, referencing.jsonschema.DRAFT202012.create_resource(schema))
-             )
--        # The message schemas reference the catalog as "catalog.json" relative
--        # to their own `$id`, which differs from the catalog's `$id`. Register
--        # the catalog under the referenced URI, without its `$id`, so its own
--        # relative references (such as "common_types.json") resolve against it.
-+        # The schemas reference the catalog as "catalog.json" relative to their
-+        # own `$id`, which differs from the catalog's `$id`. Register the
-+        # catalog under each URI that resolves to, without its `$id`, so its
-+        # own relative references (such as "common_types.json") resolve
-+        # against it. In v0.9.1, common_types.json keeps v0.9's `$id`, so it
-+        # reaches the catalog under v0.9 while the message schemas reach it
-+        # under v0.9.1.
-         catalog = copy.deepcopy(_load(files.catalog))
-         catalog.pop("$id", None)
-         _allow_other_catalogs(catalog, call_key="@call" if version == V1_0 else "call")
-         catalog_uri = f"{base}/catalog.json"
--        resources.append(
--            (catalog_uri, referencing.jsonschema.DRAFT202012.create_resource(catalog))
--        )
-+        catalog_uris = {uri.rsplit("/", 1)[0] + "/catalog.json" for uri, _ in resources}
-+        for uri in sorted(catalog_uris | {catalog_uri}):
-+            resources.append(
-+                (uri, referencing.jsonschema.DRAFT202012.create_resource(catalog))
-+            )
-         self.registry: referencing.Registry[Any] = (
-             referencing.Registry().with_resources(resources)
-         )
-```
-
-**File**: `docs/site/SITE_OUTLINE.md` (modified, +2/-2)
-```diff
-@@ -11,7 +11,7 @@ Every agent authoring or editing pages under `docs/site/` must follow these glob
- 
- 1. **Mandatory Skills & Version Focus (`v1.0` Primary + `v0.9` / `v0.9.1` Parity)**:
-     - Load and follow [`.agents/skills/public-documentation/SKILL.md`](../../.agents/skills/public-documentation/SKILL.md) for `v1.0` (primary) + `v0.9.1` (`syncKey="protocol-version"`) tabbing, concrete `v0.9` / `v0.9.1` samples alongside `v1.0` samples, multi-SDK tab ordering (`TypeScript` | `Python` | `Dart` | `Swift` | `Kotlin` with `syncKey="sdk-lang"`), multi-renderer tab ordering (`Flutter` | `Web` | `SwiftUI` | `Jetpack Compose`), single-source `--8<--` spec includes, and the hybrid diagram pattern (themed Mermaid for sequence/lifecycle flows; Astro/Tailwind components for structural/taxonomy visuals).
--    - **Protocol Version Strings & Metadata Keys**: In `v1.0`, wire payloads use `"version": "1.0"` (no `"v"` prefix) and transport metadata keys `a2uiRendererCapabilities` / `a2uiRendererDataModel` nested under `"1.0"`. In `v0.9.1` (`specification/v0_9_1/`), wire payloads accept `"version": "v0.9"` or `"v0.9.1"` (standard examples, `$id` URIs, and basic `catalogId` paths use `v0.9` / `v0_9`) and transport metadata keys `a2uiClientCapabilities` / `a2uiClientDataModel` nested under `"v0.9"`.
-+    - **Protocol Version Strings & Metadata Keys**: In `v1.0`, wire payloads use `"version": "1.0"` (no `"v"` prefix) and transport metadata keys `a2uiRendererCapabilities` / `a2uiRendererDataModel` nested under `"1.0"`. In `v0.9.1` (`specification/v0_9_1/`), wire payloads accept `"version": "v0.9"` or `"v0.9.1"` (standard examples and basic `catalogId` paths use `v0.9` / `v0_9`; each v0.9.1 schema declares its own `$id` under `https://a2ui.org/specification/v0_9_1/`, except `common_types.json`, which v0.9.1 shares unchanged with v0.9 and which keeps its `v0_9` `$id`) and transport metadata keys `a2uiClientCapabilities` / `a2uiClientDataModel` nested under `"v0.9"`.
-     - Load and follow [`.agents/skills/natural-writing/SKILL.md`](../../.agents/skills/natural-writing/SKILL.md) for direct, neutral technical prose free of promotional buzzwords and AI-isms.
- 2. **Derive Code & Payloads from Live Sources of Truth**:
-     - Never invent API signatures, package names, CLI commands, or JSON properties from memory, and match each language's actual casing/exports (e.g., camelCase in TypeScript/Dart/Swift/Kotlin vs. snake_case in Python). Inspect live schemas under [`specification/`](../../specification/) and [`catalogs/`](../../catalogs/), [`Package.swift`](../../Package.swift), SDK manifests and public exports under [`python/`](../../python/), [`typescript/`](../../typescript/), [`dart/`](../../dart/), and [`swift/`](../../swift/), the AndroidX repository (`https://android.googlesource.com/platform/frameworks/support` branch `androidx-main`, paths `a2ui` and `compose/material3/material3-a2ui`) for Kotlin and Jetpack Compose, runnable apps under [`samples/`](../../samples/), conformance suites under [`conformance/`](../../conformance/), and evaluation harnesses under [`eval/`](../../eval/).
-@@ -463,7 +463,7 @@ Each version's **JSON Schemas Explorer** (`/specification/<ver>/schemas/`, imple
-         - _Batching & Wrappers_: `server_to_client_list.json`, `client_to_server_list.json`, `server_to_client_list_wrapper.json`, `client_to_server_list_wrapper.json`
-         - _Basic Catalog Schema_: Rendered at the end of the [`v0.9.1` Basic Catalog Guide](src/content/docs/specification/v0.9.1-basic-catalog-implementation-guide.mdx) (`/specification/v0.9.1-basic-catalog-implementation-guide/#basic_catalog.json`, sourced from [`catalogs/basic/v0_9_1/catalog.json`](../../catalogs/basic/v0_9_1/catalog.json)).
- 2. **Utility Bar per Schema**:
--    - Displays the canonical `$id` URI with a 1-click **Copy `$id`** button when `$id` is present (omitted on schemas without `$id`, such as v0.9.1 `client_to_server.json`), a **Raw JSON** link pointing to the exact versioned static file staged in `public/specification/<version_dir>/` by [`prepare-spec-assets.mjs`](scripts/prepare-spec-assets.mjs), and a **Jump to Definition / Copy Permalink** dropdown.
-+    - Displays the canonical `$id` URI with a 1-click **Copy `$id`** button when `$id` is present (omitted when a schema has no `$id`), a **Raw JSON** link pointing to the exact versioned static file staged in `public/specification/<version_dir>/` by [`prepare-spec-assets.mjs`](scripts/prepare-spec-assets.mjs), and a **Jump to Definition / Copy Permalink** dropdown.
- 3. **Permalink Contract Implementation**:
-     - **Build-Time Pointer-to-Line Index**: At Astro build time, `<SchemaExplorer />` reads each canonical JSON file directly from disk (zero duplication) and parses a JSON AST to emit a `{ "<json-pointer>": [startLine, endLine] }` map indexing top-level keys plus `$defs/*`, `components/*`, `functions/*`, and `properties/*` alongside the Expressive Code block.
-     - **Client-Side Fragment Resolution**: On 
-```
-
----
-
-### Incident Patch 2: `a23b19c4` (2026-11-25)
-**Commit Message**: fix(spec,python): key v0.9.1 capabilities under v0.9.1 (#3135)
-
-# Description
-
-In v0.9.1, the client and server capabilities schemas require a `v0.9`
-key, while the v0.9.1 A2A extension guide, web_core and the Python core
-renderer write `v0.9.1`. The Python agent SDK's `resolve_catalogs`
-follows the schemas, so it rejects the capabilities a v0.9.1 renderer
-sends with `A2uiValidationError: The renderer capabilities have no
-'v0.9' entry`. Full mechanism and reproduction in the issue. Fixes
-#3134.
-
-## Fix
-
-**Schemas.** The v0.9.1 `client_capabilities.json` and
-`server_capabilities.json` were byte-for-byte copies of the v0.9 files.
-Their root key is now `v0.9.1`:
-
-```json
-{"v0.9.1": {"supportedCatalogIds": ["…"]}}
-```
-
-- It is the key the v0.9.1 guide already writes, under the example agent
-card and in its `a2uiClientCapabilities` example, which now validates.
-The guide needs no change.
-- Each version's capabilities sit under its own version string, as
-`v0.8`, `v0.9` and `v1.0` do. A renderer that speaks both v0.9 and
-v0.9.1 sends both entries, and each schema checks its own.
-- web_core, Python core and Dart core already write `v0.9.1` for v0.9.1.
-- Swift core embeds the v0.9.1 `client
-
-**File**: `python/a2ui_agent/CHANGELOG.md` (modified, +9/-0)
-```diff
-@@ -1,5 +1,14 @@
- ## Unreleased
- 
-+- `resolve_catalogs` reads the capabilities of v0.9 and v0.9.1 catalogs from
-+  the `v0.9.1` entry, falling back to `v0.9` when `v0.9.1` is absent or
-+  activates no catalog. When a renderer sends both entries, both are validated,
-+  and each inline catalog targets the protocol version of its declaring entry.
-+  `read_renderer_capabilities` returns each of the two entries present.
-+  [#3135](https://github.com/a2ui-project/a2ui/pull/3135)
-+- `DirectJsonFormat`, `DirectJsonParser` and `schema_to_prompt` accept v0.9 and
-+  v0.9.1 catalogs together, as `RendererState` does.
-+  [#3135](https://github.com/a2ui-project/a2ui/pull/3135)
- - **BREAKING CHANGE**: (v1_0) `validate_payload`, `RendererState.apply`, and inference format parsers check function calls nested in `callRendererFunction.callFunction.args` under the agent's caller boundary instead of the renderer's, rejecting `rendererOnly` functions while accepting `agentOnly` and `rendererOrAgent` functions. Recommended migration: set `allowedCallers` to `"rendererOrAgent"` or `"agentOnly"` on functions nested inside `callRendererFunction` arguments ([#3774](https://github.com/a2ui-project/a2ui/issues/3774), [#4336](https://github.com/a2ui-project/a2ui/pull/4336)).
- - **BREAKING CHANGE**: `resolve_catalogs` and `read_renderer_capabilities`
-   reject inline catalogs whose local `#...` `$ref` pointers do not resolve
-```
-
-**File**: `python/a2ui_agent/src/a2ui/inference_formats/_shared/__init__.py` (modified, +2/-0)
-```diff
-@@ -30,6 +30,7 @@
-     catalogs_protocol_version,
-     check_catalogs,
-     check_mixed_catalogs,
-+    release_line,
-     surface_catalog_id,
- )
- from .coalesce import CoalescedMessage, coalesce_surface_messages
-@@ -48,6 +49,7 @@
-     "catalogs_protocol_version",
-     "check_catalogs",
-     "check_mixed_catalogs",
-+    "release_line",
-     "coalesce_surface_messages",
-     "combinator_subschemas",
-     "common_def_name",
-```
-
-**File**: `python/a2ui_agent/src/a2ui/inference_formats/_shared/catalogs.py` (modified, +30/-6)
-```diff
-@@ -35,6 +35,30 @@ def _check_unique_ids(catalogs: Sequence[CatalogApi]) -> None:
-         seen.add(cat_id)
- 
- 
-+# v0.9 and v0.9.1 catalogs are interchangeable, as in the core's catalog
-+# compatibility and in `RendererState`, so they share one release line.
-+_RELEASE_LINES: dict[ProtocolVersion, ProtocolVersion] = {
-+    ProtocolVersion.V0_9_1: ProtocolVersion.V0_9,
+@@ -0,0 +1,23 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++import A2UISchemaGeneratorCore
++
++/// CLI entrypoint for `A2UISchemaGeneratorPlugin`.
++@main
++enum A2UISchemaGeneratorCLI {
++  static func main() throws {
++    try A2UISchemaGenerator.run(arguments: Array(CommandLine.arguments.dropFirst()))
++  }
 +}
-+
-+
-+def release_line(version: str | ProtocolVersion) -> ProtocolVersion:
-+    """Returns the release line of a catalog's protocol version.
-+
-+    Catalogs on one release line work together. v0.9 and v0.9.1 catalogs
-+    accept each other's messages, so both are on the v0.9 line; every other
-+    version is a line of its own.
-+
-+    Args:
-+        version: A protocol version, such as `"v0.9.1"`.
-+
-+    Raises:
-+        ValueError: If `version` is not a protocol version this SDK defines.
-+    """
-+    protocol_version = to_protocol_version(version)
-+    return _RELEASE_LINES.get(protocol_version, protocol_version)
-+
-+
- def check_catalogs(catalogs: Sequence[CatalogApi]) -> list[CatalogApi]:
-     """Checks the catalogs that a format, parser or compiler works with.
- 
-@@ -47,7 +71,8 @@ def check_catalogs(catalogs: Sequence[CatalogApi]) -> list[CatalogApi]:
-     Raises:
-         TypeError: If `catalogs` is not a sequence of catalogs.
-         A2uiCatalogError: If no catalog is given, two catalogs share a catalog
--            ID, or the catalogs target different protocol versions.
-+            ID, or the catalogs target different release lines (v0.9 and
-+            v0.9.1 catalogs share one).
-     """
-     if not isinstance(catalogs, Sequence) or isinstance(catalogs, (str, bytes)):
-         raise TypeError(
-@@ -58,11 +83,10 @@ def check_catalogs(catalogs: Sequence[CatalogApi]) -> list[CatalogApi]:
-     if not items:
-         raise A2uiCatalogError("At least one catalog must be provided.")
-     _check_unique_ids(items)
--    versions = {to_protocol_version(c.protocol_version) for c in items}
--    if len(versions) > 1:
-+    if len({release_line(c.protocol_version) for c in items}) > 1:
-+        versions = {to_protocol_version(c.protocol_version).value for c in items}
-         raise A2uiCatalogError(
--            "The catalogs target incompatible protocol versions:"
--            f" {sorted(v.value for v in versions)}."
-+            f"The catalogs target incompatible protocol versions: {sorted(versions)}."
-         )
-     return items
- 
-@@ -143,7 +167,7 @@ def catalogs_protocol_version(catalogs: Sequence[CatalogApi]) -> str:
-     Raises:
-         TypeError: If `catalogs` is not a sequence of catalogs.
-         A2uiCatalogError: If no catalog is given, two catalogs share a catalog
--            ID, or the catalogs target different protocol versions.
-+            ID, or the catalogs target different release lines.
-     """
-     items = check_catalogs(catalogs)
-     return to_protocol_version(items[0].protocol_version).value
 ```
 
-**File**: `python/a2ui_agent/src/a2ui/inference_formats/direct_json/schema_prompt.py` (modified, +4/-3)
+**File**: `swift/core/Tools/A2UISchemaGeneratorCore/A2UISchemaGenerator.swift` (renamed, +271/-42)
 ```diff
-@@ -20,6 +20,7 @@
- from a2ui import constants
- from a2ui.core import A2uiCatalogError, CatalogApi
- from a2ui.core.common import to_protocol_version
-+from a2ui.inference_formats._shared import release_line
- from a2ui.utils import (
-     load_agent_to_renderer_schema,
-     load_common_types_schema,
-@@ -118,11 +119,11 @@ def _checked_catalogs(catalogs: Iterable[CatalogApi]) -> list[CatalogApi]:
-     catalogs = list(catalogs)
-     if not catalogs:
-         raise A2uiCatalogError("The schema prompt needs at least one catalog.")
--    versions = {to_protocol_version(c.protocol_version) for c in catalogs}
--    if len(versions) > 1:
-+    if len({release_line(c.protocol_version) for c in catalogs}) > 1:
-+        versions = {to_protocol_version(c.protocol_version).value for c in catalogs}
-         raise A2uiCatalogError(
-             "The schema prompt's catalogs target different protocol versions:"
--            f" {sorted(v.value for v in versions)}."
-+            f" {sorted(versions)}."
-         )
-     return catalogs
+@@ -16,45 +16,66 @@ import Foundation
  
-```
-
-**File**: `python/a2ui_agent/src/a2ui/utils/catalog_resolver.py` (modified, +96/-67)
-```diff
-@@ -39,15 +39,19 @@
- if TYPE_CHECKING:
-     from a2ui.processor import CatalogConfig
+ /// Build-time generator that emits Swift JSON Schema definitions from `specification/` and
+ /// `catalogs/basic/`.
+-@main
+-enum A2UISchemaGenerator {
++package enum A2UISchemaGenerator {
+   private static let v091BaseURI = "https://a2ui.org/schemas/v0_9_1/common.json"
+   private static let v10BaseURI = "https://a2ui.org/specification/v1_0/common_types.json"
  
--# The key that each protocol version's capabilities are sent under, and the
--# model of the capabilities object stored there. v0.9.1 reuses the v0.9 key.
--_CAPABILITIES_ENTRIES: dict[ProtocolVersion, tuple[str, type[BaseModel]]] = {
--    ProtocolVersion.V0_8: ("v0.8", v0_8.V08Capabilities),
--    ProtocolVersion.V0_9: ("v0.9", v0_9.V09Capabilities),
--    ProtocolVersion.V0_9_1: ("v0.9", v0_9.V09Capabilities),
--    ProtocolVersion.V1_0: ("1.0", v1_0.V10Capabilities),
-+# The keys that each protocol version's capabilities are read from, in order,
-+# and the model of the capabilities object stored there. A v0.9 catalog also
-+# serves v0.9.1, so v0.9 and v0.9.1 catalogs read the v0.9.1 entry, then the
-+# v0.9 entry.
-+_CAPABILITIES_ENTRIES: dict[
-+    ProtocolVersion, tuple[tuple[str, ...], type[BaseModel]]
-+] = {
-+    ProtocolVersion.V0_8: (("v0.8",), v0_8.V08Capabilities),
-+    ProtocolVersion.V0_9: (("v0.9.1", "v0.9"), v0_9.V09Capabilities),
-+    ProtocolVersion.V0_9_1: (("v0.9.1", "v0.9"), v0_9.V09Capabilities),
-+    ProtocolVersion.V1_0: (("1.0",), v1_0.V10Capabilities),
- }
--_V0_8_KEY = _CAPABILITIES_ENTRIES[ProtocolVersion.V0_8][0]
-+_V0_8_KEYS = _CAPABILITIES_ENTRIES[ProtocolVersion.V0_8][0]
- # The fields of a capabilities entry, as the specification names them.
- _ENTRY_FIELDS = frozenset({"supportedCatalogIds", "inlineCatalogs"})
- _logger = logging.getLogger(__name__)
-@@ -207,21 +211,25 @@ def resolve_catalogs(
-     becomes an active catalog of its own after the registered ones, unless an
-     active catalog already has its id. Otherwise inline catalogs are dropped,
-     but they are still checked, since a malformed one makes the capabilities
--    malformed whether or not the agent uses it.
-+    malformed whether or not the agent uses it. An inline catalog targets the
-+    protocol version of the entry that declares it.
+-  private enum GeneratorError: Error, CustomStringConvertible {
++  private static let swiftKeywords: Set<String> = [
++    "Any", "Self", "_", "as", "associatedtype", "break", "case", "catch", "class", "continue",
++    "default", "defer", "deinit", "do", "else", "enum", "extension", "fallthrough", "false",
++    "fileprivate", "for", "func", "guard", "if", "import", "in", "init", "inout", "internal", "is",
++    "let", "nil", "open", "operator", "precedencegroup", "private", "protocol", "public", "repeat",
++    "rethrows", "return", "self", "static", "struct", "subscript", "super", "switch", "throw",
++    "throws", "true", "try", "typealias", "var", "where", "while",
++  ]
++
++  package enum GeneratorError: Error, CustomStringConvertible, Equatable {
+     case invalidArguments(String)
+     case invalidJSON(String)
++    case invalidIdentifier(context: String, value: String)
++    case invalidSchemaURI(context: String, value: String)
++    case invalidDocComment(context: String, value: String)
++    case duplicatePropertyName(propertyName: String, componentName: String)
  
-     Args:
-       catalogs: The catalogs that the agent registered. The returned catalogs
-         are the transformed ones, so a pruning transformer shows both in the
-         prompt and in what validation accepts. Inline catalogs aren't
-         transformed.
-       renderer_capabilities: The capabilities that the renderer sent, keyed by
--        protocol version, for example `{"v1.0": {"supportedCatalogIds": [...]}}`.
-+        protocol version, for example `{"1.0": {"supportedCatalogIds": [...]}}`.
-         The v0.8 specification sends the entry itself, as
-         `{"supportedCatalogIds": [...]}`, so v0.8 catalogs read that shape too.
--        Either a mapping or a capabilities model from `a2ui.core`. `None`, for a
--        request that carries no capabilities, activates every registered
--        catalog in registration order, and returns an empty list if none is
--        registered.
-+        v0.9 and v0.9.1 catalogs read the `v0.9.1` entry, and the `v0.9` entry
-+        when there is no `v0.9.1` entry or it activates no catalog. Either a
-+        mapping or a capabilities model from `a2ui.core`. The `a2ui.core` v0.9
-+        model holds only a `v0.9` entry, so capabilities with a `v0.9.1` entry
-+        are passed as a mapping. `None`, for a request that carries no
-+        capabilities, activates every registered catalog in registration order,
-+        and returns an empty list if none is registered.
-       accepts_inline_catalogs: Whether inline catalogs become active.
+-    var description: String {
++    package var description: String {
+       switch self {
+       case .invalidArguments(let message):
+         return "Invalid arguments: \(message)"
+       case .invalidJSON(let path):
+         return "Expected JSON object at \(path)"
++      case .invalidIdentifier(let context, let value):
++        return "Invalid Swift identifier for \(context): \(String(reflecting: value))"
++      case .invalidSchemaURI(let context, let value):
++        return "Invalid schema URI for \(context): \(String(reflecting: value))"
++      case .invalidDocComment(let context, let value):
++        return "Invalid doc comment for \(context): \(String(reflecting: value))"
++      case .duplicatePropertyName(let propertyName, let componentName):
++        return
++          "Duplicate generated property name \(String(reflecting: propertyName)) "
++          + "for component \(String(reflecting: componentName))"
+       }
+     }
+   }
  
-     Returns:
-@@ -235,8 +243,9 @@ def resolve_catalogs(
-         because an inline catalog has no non-empty string `catalogId`; or if the
-         registered catalogs read different capabilities keys, since one
-         capabilities entry can't describe them all.
--      A2uiValidationError: If the capabilities have no valid entry for the
--        protocol version of the registered catalogs.
-+      A2uiValidationError: If the capabilities have no entry for the protocol
-+        version of the registered catalogs, or an entry that they read is
-+        malformed.
-     """
-     registered = [config.transformed_catalog for config in catalogs]
-     if renderer_capabilities is None:
-@@ -248,67 +257,75 @@ def resolve_catalogs(
-         )
+-  static func main() throws {
+-    let args = Array(CommandLine.arguments.dropFirst())
++  package static func run(arguments: [String]) throws {
+     var target: String?
+     var repoRootPath: String?
+     var outputPath: String?
  
-     protocol_version = to_protocol_version(registered[0].protocol_version)
--    key, entry_model = _CAPABILITIES_ENTRIES[protocol_version]
-+    keys, entry_model = _CAPABILITIES_ENTRIES[protocol_version]
-     for catalog in registered[1:]:
--        other_key, _ = _CAPABILITIES_ENTRIES[
-+        other_keys, _ = _CAPABILITIES_ENTRIES[
-             to_protocol_version(catalog.protocol_version)
-         ]
--        if other_key != key:
-+        if other_keys != keys:
-             raise A2uiCatalogError(
-                 "The registered catalogs read different capabilities entries:"
--                f" '{registered[0].catalog_id}' reads '{key}' and"
--                f" '{catalog.catalog_id}' reads '{other_key}'."
-+                f" '{registered[0].catalog_id}' reads {_quote_keys(keys)} and"
-+              
-```
-
-**File**: `python/a2ui_agent/src/a2ui/utils/renderer_capabilities.py` (modified, +32/-13)
-```diff
-@@ -19,7 +19,7 @@
- from collections.abc import Mapping
- from typing import Any
+     var index = 0
+-    while index < args.count {
+-      switch args[index] {
++    while index < arguments.count {
++      switch arguments[index] {
+       case "--target":
+         index += 1
+-        if index < args.count { target = args[index] }
++        if index < arguments.count { target = arguments[index] }
+       case "--repo-root":
+         index += 1
+-        if index < args.count { repoRootPath = args[index] }
++        if index < arguments.count { repoRootPath = arguments[index] }
+       case "--output":
+         index += 1
+-        if index < args.count { outputPath = args[index] }
++        if index < arguments.count { outputPath = arguments[index] }
+       default:
+-        throw GeneratorError.invalidArguments("Unknown flag '\(args[index])'")
++        throw GeneratorError.invalidArguments("Unknown flag '\(arguments[index])'")
+       }
+       index += 1
+     }
+@@ -96,14 +117,171 @@ enum A2UISchemaGenerator {
+     return dict
+   }
  
--from pydantic import ValidationError
-+from pydantic import BaseModel, ValidationError
- 
- from a2ui.constants import A2UI_CLIENT_CAPABILITIES_KEY, A2UI_RENDERER_CAPABILITIES_KEY
- from a2ui.core import A2uiCatalogError, A2uiError, Catalog
-@@ -28,7 +28,7 @@
- 
- from .catalog_resolver import (
-     _CAPABILITIES_ENTRIES,
--    _V0_8_KEY,
-+    _V0_8_KEYS,
-     _is_bare_entry,
-     validate_inline_catalog_local_refs,
- )
-@@ -42,9 +42,11 @@ def read_renderer_capabilities(
- 
-     Looks up ``a2uiRendererCapabilities`` for v1.0 and ``a2uiClientCapabilities``
-     for v0.8, v0.9, and v0.9.1 (supporting both the ``v0.8``-keyed and bare
--    v0.8 forms). Returns ``None`` when ``metadata`` is ``None`` or the version's
--    capabilities entry is absent, and raises :class:`A2uiCatalogError` when the
--    metadata key or version entry is malformed.
-+    v0.8 forms). v0.9 and v0.9.1 read the ``v0.9.1`` and ``v0.9`` entries, and
-+    each one present is validated and returned. Returns ``None`` when
-+    ``metadata`` is ``None`` or the version has no capabilities entry, and
-+    raises :class:`A2uiCatalogError` when the metadata key or a version entry
-+    is malformed.
- 
-     Args:
-       metadata: The transport message metadata mapping, or ``None``.
-@@ -82,12 +84,29 @@ def read_renderer_capabilities(
-             f"The {metadata_key!r} metadata value must be a JSON object."
-         )
- 
--    key, entry_model = _CAPABILITIES_ENTRIES[protocol_version]
--    entry = raw.get(key)
--    if entry is None and key == _V0_8_KEY and _is_bare_entry(raw):
--        entry = raw
--    if entry is None:
-+    keys, entry_model = _CAPABILITIES_ENTRIES[protocol_version]
-+    present = [(key, raw[key]) for key in keys if raw.get(key) is not None]
-+    if not present and keys == _V0_8_KEYS and _is_bare_entry(raw):
-+        present = [(keys[0], raw)]
-+    if not present:
-         return None
-+    return {
-+        key: _validated_entry(key, entry, entry_model, metadata_key)
-+        for key, entry in present
+-  private static func formatEmbeddedJSON(_ dict: [String: Any], indent: Int) throws -> String {
++  // MARK: - Validation & Escaping Helpers
++
++  private static func isASCIIIdentifierStart(_ scalar: Unicode.Scalar) -> Bool {
++    (0x41...0x5A).contains(scalar.value)
++      || (0x61...0x7A).contains(scalar.value)
++      || scalar.value == 0x5F
++  }
++
++  private static func isASCIIIdentifierContinue(_ scalar: Unicode.Scalar) -> Bool {
++    isASCIIIdentifierStart(scalar) || (0x30...0x39).contains(scalar.value)
++  }
++
++  private static func isDisallowedControlOrSeparator(_ scalar: Unicode.Scalar) -> Bool {
++    switch scalar.properties.generalCategory {
++    case .control, .format, .lineSeparator, .paragraphSeparator:
++      return true
++    default:
++      return false
 +    }
++  }
 +
-+
-+def _validated_entry(
-+    key: str,
-+    entry: Any,
-+    entry_model: type[BaseModel],
-+    metadata_key: str,
-+) -> dict[str, Any]:
-+    """Returns a copy of the capabilities entry under ``key``, once validated.
-+
-+    An inline catalog targets the protocol version of the entry that declares
-+    it, as in :func:`resolve_catalogs`.
-+    """
-     if not isinstance(entry, Mapping):
-         raise A2uiCatalogError(
-             f"The {key!r} capabilities entry under {metadata_key!r} must be a JSON"
-@@ -118,14 +137,14 @@ def read_renderer_capabilities(
-                         f" {raw_doc_version!r} in {key!r} renderer"
-                         f" capabilities under {metadata_key!r}."
-                     ) from exc
--                if _CAPABILITIES_ENTRIES[doc_version][0] != key:
-+                if key not in _CAPABILITIES_ENTRIES[doc_version][0]:
-                     raise A2uiCatalogError(
-                         f"Inline catalog protocolVersion {raw_doc_version!r}"
-                         f" is incompatible with {key!r} renderer capabilities"
-                         f" under {metadata_key!r}."
-                     )
-             parsed = Catalog.from_json(
--                document, protocol_version=protocol_version.value
-+                document, protocol_version=to_protocol_version(key).value
-             )
-             validate_inline_catalog_local_refs(
-                 document,
-@@ -139,4 +158,4 @@ def read_renderer_capabilities(
-             f"Invalid {key!r} renderer capabilities under {metadata_key!r}: {exc}"
-         ) from exc
- 
--    return {key: dict(entry)}
-+    return dict(entry)
-```
-
-**File**: `python/a2ui_agent/tests/processor/test_request_processor.py` (modified, +34/-0)
-```diff
-@@ -189,3 +189,37 @@ def test_generator_rejects_a_state_for_other_catalogs():
- 
-     with pytest.raises(A2uiCatalogError, match="active catalogs"):
-         generator.create_processor(capabilities, state=other)
-+
-+
-+def test_generator_accepts_a_v0_9_1_inline_catalog_beside_the_basic_catalog():
-+    basic = BasicCatalog("0.9.1")
-+    generator = A2uiGenerator(
-+        catalogs=[CatalogConfig(basic)],
-+        inference_format_factory=DirectJsonFormatFactory(),
-+        accepts_inline_catalogs=True,
-+    )
-+    capabilities = {
-+        "v0.9.1": {
-+            "supportedCatalogIds": [basic.catalog_id],
-+            "inlineCatalogs": [
-+                {"catalogId": "inline", "components": {"Badge": {"type": "object"}}}
-+            ],
-+        }
++  private static func escapeControlScalar(_ scalar: Unicode.Scalar) -> String? {
++    switch scalar.value {
++    case 0x00:
++      return "\\0"
++    case 0x09:
++      return "\\t"
++    case 0x0A:
++      return "\\n"
++    case 0x0D:
++      return "\\r"
++    default:
++      guard isDisallowedControlOrSeparator(scalar) else { return nil }
++      let hex = String(scalar.value, radix: 16, uppercase: true)
++      let padded = hex.count < 4 ? String(repeating: "0", count: 4 - hex.count) + hex : hex
++      return "\\u{\(padded)}"
 +    }
++  }
 +
-+    processor = generator.create_processor(capabilities)
-+
-+    assert [c.catalog_id for c in processor.active_catalogs] == [
-+        basic.catalog_id,
-+        "inline",
-+    ]
-+    assert [c.protocol_version for c in processor.active_catalogs] == ["v0.9", "v0.9.1"]
-+    assert "<a2ui-json>" in processor.prompt_snippet
-+    parts = processor.parse_response(
-+        '<a2ui-json>[{"version": "v0.9.1", "createSurface": {"surfaceId": "s1",'
-+        f' "catalogId": "{basic.catalog_id}"}}}},'
-+        ' {"version": "v0.9.1", "updateComponents": {"surfaceId": "s1", "components":'
-+        ' [{"id": "root", "component": "Text", "text": "Hi"}]}}]</a2ui-json>'
-+    )
-+    assert len(parts) == 1
-+    assert isinstance(parts[0], A2uiPart)
-```
-
-**File**: `python/a2ui_agent/tests/test_direct_json_format.py` (modified, +11/-1)
-```diff
-@@ -14,7 +14,7 @@
- 
- import pytest
- 
--from a2ui.core import A2uiCatalogError
-+from a2ui.core import A2uiCatalogError, Catalog
- from a2ui.core.basic_catalog import BasicCatalog
- from a2ui.core.schema import ProtocolVersion
- from a2ui.inference_formats.direct_json import DirectJsonFormat, DirectJsonParser
-@@ -33,6 +33,16 @@ def test_direct_json_format_without_catalogs_is_an_error():
-         DirectJsonFormat([])
- 
- 
-+def test_direct_json_format_accepts_v0_9_and_v0_9_1_catalogs_together():
-+    catalogs = [
-+        BasicCatalog(ProtocolVersion.V0_9),
-+        Catalog(
-+            catalog_id="https://example.com/inline.json", protocol_version="v0.9.1"
-+        ),
-+    ]
-+    assert DirectJsonFormat(catalogs).catalogs == catalogs
-+
-+
- def test_direct_json_format_with_mixed_versions_is_an_error():
-     with pytest.raises(A2uiCatalogError, match="incompatible protocol versions"):
-         DirectJsonFormat(
++  package static func validateIdentifier(
 ```
 
 ---
 
-### Incident Patch 3: `ba6a5822` (2026-11-24)
-**Commit Message**: fix(agent): reject unresolvable inline catalog local refs and warn on id drops (#4367)
+### Incident Patch 2: `c57a959e` (2026-12-02)
+**Commit Message**: docs(blueprints): document swift/swiftui adapter overrides and missing commits (#4366)
 
-## Problem
+Fixes #4365
 
-Inline catalogs arrive over the wire per session and cannot use peer
-documents on the agent to supply missing local definitions. Previously,
-`read_renderer_capabilities` / `readRendererCapabilities` and
-`resolve_catalogs` / `resolveCatalogs` accepted inline catalogs with
-unresolvable `#/$defs/...` pointers. Those broken catalogs failed only
-when the first model turn ran JSON Schema validation. When an inline
-catalog reused an active `catalogId`, Python and Dart dropped it
-silently while TypeScript kept both entries.
+## Summary
 
-Fixes #3165
+Updates `blueprints/codebases/swift/swiftui/codebase.blueprint.md` to
+match the `swift/swiftui` and `swift/core` implementation on `main`.
+Replaces the outdated generic bullets with concrete architecture notes,
+conformance test coverage, and local technical decisions explaining why
+both commit pins remain behind `HEAD`.
+
+## Reviewer Focus
+
+- Both `module_blueprint_commit` (`b1dd6507`) and
+`implemented_features.node_resolution` (`b161f9bd`, matching
+`swift/core`) stay at their pre-gap commits. Advancing `node_resolution`
+past `9055207b` or `24d1bf9c` would mask two unmet adapter rules in
+`swift/swiftui`: eager `(node.properties, node.metadata)` reads in
+`ComponentNodeView.body` and unconditional `properties["accessibility"]`
+fallback in `Node.explicitAccessibilityAttributes`.
+- Under placeholder filtering (`28f0a416`), `A2UIRow` and `A2UIColumn`
+filter children via `Node.renderedChildren(for:in:defaultCatalogID:)`.
+By contrast, `A2UIList` keeps unfiltered children inside `LazyVStack`
+and `LazyHStack`, which leave no gap for `EmptyView` children
+(`b36f1a6d1`).
 
 ## Changes
 
-### Shared conformance suites (`conformance/agent/`)
 
-- Updated `catalog_resolution.yaml` rules and added five cases for
-colliding `catalogId`s, unresolvable `#...` `$ref` rejection, and valid
-local `$defs` pointers.
-- Added an unresolvable inline catalog `$ref` case in
-`renderer_capabilities.yaml`.
-
-### Python (`python/a2ui_agent`)
-
-- Added iterative `validate_inline_catalog_local_refs` in
-`a2ui.utils.catalog_resolver` with RFC 6901 unescaping, array-index
-bounds, literal-keyword skipping, flat `theme` detection, and
-`load_common_types_schema` f
-
-**File**: `conformance/agent/catalog_resolution.yaml` (modified, +156/-6)
+**File**: `blueprints/codebases/swift/swiftui/codebase.blueprint.md` (modified, +66/-7)
 ```diff
-@@ -44,19 +44,18 @@
- #   render.
- # * Each inline catalog becomes an active catalog of its own rather than being
- #   merged into a registered one.
--# * An inline catalog whose id matches a registered one is left undefined. A
--#   renderer that names a catalog and then redefines it inline is sending
--#   contradictory capabilities, so the suite does not pin a behaviour rather
--#   than force every SDK to agree on how to handle a client bug.
-+# * An inline catalog whose id matches an already-active registered or earlier
-+#   inline catalog is dropped in favor of the active catalog.
- # * Inline catalogs carry no agent transformers, since transformers belong to a
- #   registered CatalogConfig rather than to a catalog document.
- # * An inline catalog an agent does not accept is dropped without an error, the
- #   same as an id the agent does not hold.
- # * A malformed inline catalog is an error whether or not the agent accepts
- #   inline catalogs. An `inlineCatalogs` that is not an array, an entry in
- #   `inlineCatalogs` that is not an object, or an inline catalog object that is
--#   not a valid catalog (for example one with no non-empty string `catalogId` or
--#   bad `components`) is a `CatalogError`.
-+#   not a valid catalog (for example one with no non-empty string `catalogId`,
-+#   bad `components`, or an unresolvable local `#...` `$ref`) is a
-+#   `CatalogError`.
- # * Resolved catalogs are the transformed ones, so a pruning transformer on a
- #   registration is visible in the result.
- #
-@@ -412,6 +411,157 @@
-   expect_error:
-     category: CatalogError
+@@ -17,18 +17,77 @@ local_development:
+ The native SwiftUI rendering adaptation layer for A2UI.
  
-+- name: test_inline_catalog_matching_active_registered_id_keeps_registered
-+  description: An inline catalog whose catalogId matches an already-active registered catalog is dropped in favor of the registered catalog.
-+  action: resolve_catalogs
-+  args:
-+    catalogs:
-+      - catalog: "test_data/catalogs/simplified_catalog_v1_0.json"
-+    accepts_inline_catalogs: true
-+    renderer_capabilities:
-+      "1.0":
-+        supportedCatalogIds: ["conformance/simplified"]
-+        inlineCatalogs:
-+          - catalogId: "conformance/simplified"
-+            protocolVersion: "1.0"
-+            components:
-+              Marquee:
-+                type: object
-+                properties:
-+                  component: {const: "Marquee"}
-+                  text: {type: string}
-+                required: ["component", "text"]
-+  expect:
-+    active_catalog_ids: ["conformance/simplified"]
-+    catalogs:
-+      - catalog_id: "conformance/simplified"
-+        components: ["Text", "Button", "Card", "Column"]
-+
-+- name: test_duplicate_inline_catalog_ids_keep_first
-+  description: When multiple inline catalogs share a catalogId, the first inline catalog stays active and later duplicates are dropped.
-+  action: resolve_catalogs
-+  args:
-+    catalogs:
-+      - catalog: "test_data/catalogs/simplified_catalog_v1_0.json"
-+    accepts_inline_catalogs: true
-+    renderer_capabilities:
-+      "1.0":
-+        supportedCatalogIds: []
-+        inlineCatalogs:
-+          - catalogId: "renderer/inline"
-+            protocolVersion: "1.0"
-+            components:
-+              Marquee:
-+                type: object
-+                properties:
-+                  component: {const: "Marquee"}
-+                  text: {type: string}
-+                required: ["component", "text"]
-+          - catalogId: "renderer/inline"
-+            protocolVersion: "1.0"
-+            components:
-+              Ticker:
-+                type: object
-+                properties:
-+                  component: {const: "Ticker"}
-+                  symbol: {type: string}
-+                required: ["component", "symbol"]
-+  expect:
-+    active_catalog_ids: ["renderer/inline"]
-+    catalogs:
-+      - catalog_id: "renderer/inline"
-+        components: ["Marquee"]
-+
-+- name: test_inline_catalog_with_unresolvable_local_ref_is_an_error
-+  description: An inline catalog containing an unresolvable local $ref fails with CatalogError naming the catalogId and $ref.
-+  action: resolve_catalogs
-+  args:
-+    catalogs:
-+      - catalog: "test_data/catalogs/simplified_catalog_v1_0.json"
-+    accepts_inline_catalogs: true
-+    renderer_capabilities:
-+      "1.0":
-+        supportedCatalogIds: ["conformance/simplified"]
-+        inlineCatalogs:
-+          - catalogId: "renderer/inline"
-+            protocolVersion: "1.0"
-+            components:
-+              Marquee:
-+                type: object
-+                allOf:
-+                  - $ref: "#/$defs/CatalogComponentCommon"
-+                properties:
-+                  component: {const: "Marquee"}
-+                  text: {type: string}
-+                required: ["component", "text"]
-+  expect_error:
-+    category: CatalogError
-+    message: 'renderer/inline.*#/\$defs/CatalogComponentCommon'
-+
-+- name: test_rejected_inline_catalog_with_unresolvable_local_ref_is_an_error
-+  description: An inline catalog containing an unresolvable local $ref fails with CatalogE
+ - **A2UISwiftUI** (`swift/swiftui/Sources/A2UISwiftUI`): Bridge layer hosting the root `Surface`
+-  view, recursive `ComponentNodeView`, dynamic binding helpers, and theme injection.
++  view, recursive `ComponentNodeView`, `A2UIAccessibilityModifier`, dynamic binding helpers, and
++  SwiftUI environment propagation (`a2uiTheme`, `a2uiSurfaceMetadata`, `a2uiCatalogs`,
++  `a2uiDefaultCatalogID`).
+ - **BasicCatalogSwiftUI** (`swift/swiftui/Sources/BasicCatalog`): Native SwiftUI component
+   implementations conforming to `ComponentImplementation` for all Basic Catalog elements.
+-- **Swift Testing**: Validates view instantiation, property binding, dynamic child lists,
+-  theme propagation, and stress scenarios.
++- **Swift Testing** (`swift/swiftui/Tests/A2UISwiftUITests`): Unit and shared adapter conformance
++  tests (`AdapterConformanceTests` running `core/adapter_conformance.yaml`,
++  `adapter/adapter_conformance_v0_9.yaml`, and `core/accessibility.yaml` across resolved-node and
++  hosted platform view drivers, `MarkdownSubsetConformanceTests` running
++  `adapter/markdown_subset.yaml`, and `E2EScenarioTests` running `e2e/**/*.yaml`).
+ 
+ ## **Local Technical Decisions & Overrides**
+ 
+-- **Declarative View Construction**: Maps core node signals and bindings to SwiftUI `@State`,
+-  `@ObservedObject`, or environment keys.
+-- **Dynamic Catalog Registration**: Components register builders producing SwiftUI views
+-  keyed by component type names.
++- **Reactivity model**: `Surface` observes `SurfaceViewModel` via `@ObservedObject`, while each
++  `Node` wraps an `@MainActor` Swift `Observation` `NodeBox` tracking `properties` and `metadata`
++  separately.
++- **Resolver ownership**: `SurfaceViewModel` in `A2UICore` instantiates `NodeResolver`, and only
++  `SurfaceViewModel.dispose()` disposes it. `Surface` neither creates nor disposes a resolver on
++  unmount, so removing the view leaves resolver subscriptions active until the view model is
++  disposed ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md)
++  §4.1 and §7 deviation).
++- **Explicit view catalogs and lookup fallback**: Because `SurfaceViewModel` stays UI-independent
++  with schema-only `AnyComponentAPI` catalogs and `Node` carries no `impl`, `Surface` takes
++  view-carrying `catalogs: [Catalog<ComponentImplementation>]` alongside `viewModel` (with
++  `Surface.init` defaulting `defaultCatalogID` to the first passed catalog rather than
++  `viewModel.defaultCatalogID`, while `Surface.makeWithBasicCatalogs(viewModel:)` uses
++  `viewModel.defaultCatalogID`), and does not inject `SurfaceViewModel` itself into
++  `EnvironmentValues`. When neither `node.catalogID` nor `defaultCatalogID` holds `node.type`,
++  `Surface.implementation(for:using:defaultCatalogID:)` falls back across all passed catalogs in
++  sorted catalog-ID order
++  ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md) §1,
++  §4.1, §4.2, and §6 deviation).
++- **Built-in Markdown without a host view hook**: `A2UIText` renders Markdown directly through
++  Foundation `AttributedString` and `MarkdownBlockView`
++  (`swift/swiftui/Sources/BasicCatalog/MarkdownBlockView.swift`). `Surface` publishes no ambient
++  host-supplied Markdown view builder or markup renderer into the SwiftUI environment, so
++  `module_blueprint_commit` stops before `2e3d9bc4`.
++- **Unresolved placeholders without `fallbacks` API**: `Surface` renders `EmptyView()` before
++  `rootNode` arrives, and `ComponentNodeView` renders `EmptyView()` for `.pending`,
++  `.unknownType`, and `.cyclic` placeholders. `A2UIRow` and `A2UIColumn` filter children through
++  `Node.renderedChildren(for:in:defaultCatalogID:)` so unresolved nodes take no spacing or
++  `Spacer` slots (`28f0a416`), while `A2UIList` iterates unfiltered `node.children(for: "children")`
++  with a `.frame(...)` wrapper per child and relies on `LazyVStack` and `LazyHStack` giving an
++  `EmptyView` child no gap (measured in commit `b36f1a6d`). The `fallbacks` (`A2UIFallbacks`) API
++  in [a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md)
++  §4.4 and §8 (`32c03e3a`) is not yet implemented on `Surface`.
++- **Eager node metadata observation in `ComponentNodeView`**: `Surface` injects
++  `viewModel.metadata` into `EnvironmentValues.a2uiSurfaceMetadata`, `ComponentImplementation`
++  carries static `metadata` (though `Node` exposes no `impl`, so views must look it up via
++  `a2uiCatalogs`), and `ResolvedAction` forwards call-time action `metadata`. However,
++  `ComponentNodeView.body` evaluates `(node.properties, node.metadata)` unconditionally on every
++  render, so a `@metadata`-only update also invalidates views that read only `properties`
++  ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md) §3 in
++  `9055207b`, holding both module
 ```
 
-**File**: `conformance/agent/renderer_capabilities.yaml` (modified, +25/-0)
-```diff
-@@ -280,6 +280,31 @@
-   expect_error:
-     category: CatalogError
- 
-+- name: entry with inline catalog containing unresolvable local ref raises CatalogError
-+  description: A version entry whose inline catalog contains an unresolvable local $ref raises CatalogError naming the catalogId and $ref.
-+  action: read_renderer_capabilities
-+  args:
-+    version: "1.0"
-+    metadata:
-+      a2uiRendererCapabilities:
-+        "1.0":
-+          supportedCatalogIds: []
-+          inlineCatalogs:
-+            - catalogId: "renderer/inline"
-+              protocolVersion: "1.0"
-+              components:
-+                Marquee:
-+                  type: object
-+                  allOf:
-+                    - $ref: "#/$defs/CatalogComponentCommon"
-+                  properties:
-+                    component: {const: "Marquee"}
-+                    text: {type: string}
-+                  required: ["component", "text"]
-+  expect_error:
-+    category: CatalogError
-+    message: 'renderer/inline.*#/\$defs/CatalogComponentCommon'
-+
- - name: v1.0 entry with v0.9 inline catalog raises CatalogError
-   description: A v1.0 capabilities entry whose inline catalog declares protocolVersion 0.9 raises CatalogError.
-   features: [F-AGT-18]
-```
+---
 
-**File**: `dart/a2ui_agent/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
- 
- ## Unreleased
- 
-+- **Breaking:** `resolveCatalogs` and `readRendererCapabilities` reject inline catalogs whose local `#...` `$ref` pointers do not resolve against the inline catalog document or the protocol version's `common_types.json`, throwing `A2uiCatalogError` naming the inline `catalogId` and `$ref` even when `acceptsInlineCatalogs` is `false`. `resolveCatalogs` also emits a `dart:developer` warning log when an accepted inline catalog is dropped because its `catalogId` is already active. Recommended migration: point each local `$ref` in an inline catalog to a definition declared in that inline catalog or in the target protocol version's `common_types.json` ([#3165](https://github.com/a2ui-project/a2ui/issues/3165), [#4367](https://github.com/a2ui-project/a2ui/pull/4367)).
- - `ExpressPromptGenerator` (`promptSnippet`) now traverses `oneOf`, `anyOf`,
-   `allOf`, and locally flattened `DataBinding`, `FunctionCall`, `ChildList`, and
-   `Action` wire envelopes when generating property map-key instructions and
-```
+### Incident Patch 3: `23461e63` (2026-12-02)
+**Commit Message**: feat(samples): migrate restaurant_finder Flutter client to a2ui_flutter and material_ui (#4281)
 
-**File**: `dart/a2ui_agent/lib/src/utils/catalog_resolver.dart` (modified, +30/-10)
+Migrates `samples/client/flutter/restaurant_finder` off the deprecated
+`genui` and `genui_a2a` packages to `a2ui_core`, `a2ui_flutter`, and
+`package:material_ui/material_ui.dart` on protocol v0.9.
+
+## Changes
+
+- **Dependencies**
+- In `samples/client/flutter/restaurant_finder/app/pubspec.yaml`,
+removed `genui`, `genui_a2a`, and unused `dartantic_ai`; added `a2a:
+^4.3.1`, `a2ui_core: ^0.8.0`, `a2ui_flutter: ^0.4.0`, `material_ui:
+^1.0.0`, and `uuid: ^4.5.2`.
+- In `samples/client/flutter/restaurant_finder/e2e_test/pubspec.yaml`,
+removed unused `genui` and `genui_a2a`.
+- (The Dart `>=3.13.0` / Flutter `>=3.47.0` SDK bump and Dart 3.13
+reformatting live in the bottom-of-stack PR `#4303`,
+`chore/flutter-sdk-3-13-format`.)
+
+- **A2A transport (`app/lib/src/a2a/a2a_connector.dart`)**
+- Replaced `genui_a2a`'s `A2uiAgentConnector` with a local
+`A2uiAgentConnector` backed by `package:a2a`'s `A2AClient` (configured
+with `X-A2A-Extensions: https://a2ui.org/a2a-extension/a2ui/v0.9`,
+deduplicated `_agentCardFuture` fetching, and a configurable
+`streamTimeout` defaulting to 60s), streaming `AgentToRende
+
+**File**: `samples/client/flutter/restaurant_finder/app/lib/main.dart` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,8 @@
+@@ -12,5 +12,6 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
-+import 'dart:developer' as developer;
-+
- import 'package:a2ui_core/a2ui_core.dart';
- 
- import '../processor/catalog_config.dart';
-@@ -44,19 +46,21 @@ import 'catalogs.dart';
- /// The catalogs returned are the transformed ones, so a pruning transformer is
- /// visible both in the prompt and in what the processor accepts.
- ///
--/// Inline catalogs the renderer declares are ignored unless
--/// [acceptsInlineCatalogs] is true. An accepted inline catalog is active as
--/// the renderer declared it, after the registered ones: no transformer
--/// applies to it, since transformers belong to a registration. One whose id
--/// is already active is dropped, so a renderer that names a catalog and also
-+/// Inline catalogs the renderer declares are checked for local `$ref`
-+/// integrity and then ignored unless [acceptsInlineCatalogs] is true. An
-+/// accepted inline catalog is active as the renderer declared it, after the
-+/// registered ones: no transformer applies to it, since transformers belong to
-+/// a registration. One whose id is already active is dropped with a
-+/// `dart:developer` warning log, so a renderer that names a catalog and also
- /// redefines it gets the agent's registration.
- ///
- /// Without capabilities, throws [A2uiCatalogError] if the registered
- /// catalogs target different versions. Given capabilities, throws
- /// [A2uiValidationError] if they declare nothing for any version of the
--/// registered catalogs, and [A2uiCatalogError] if no catalog is registered
--/// or none is active: in no version both declare does the renderer support a
--/// registered catalog or declare an inline catalog the agent accepts.
-+/// registered catalogs, and [A2uiCatalogError] if an inline catalog contains
-+/// an unresolvable local `$ref`, or if no catalog is registered or none is
-+/// active: in no version both declare does the renderer support a registered
-+/// catalog or declare an inline catalog the agent accepts.
- List<CatalogApi> resolveCatalogs(
-   List<CatalogConfig> catalogs,
-   A2uiRendererCapabilities? rendererCapabilities, {
-@@ -90,6 +94,7 @@ List<CatalogApi> resolveCatalogs(
-     final List<CatalogApi> active = _activate(
-       configs,
-       capabilities,
-+      version: version,
-       acceptsInlineCatalogs: acceptsInlineCatalogs,
-     );
-     if (active.isNotEmpty) return active;
-@@ -147,8 +152,16 @@ Map<A2uiProtocolVersion, List<CatalogConfig>> _byVersion(
- List<CatalogApi> _activate(
-   List<CatalogConfig> catalogs,
-   A2uiVersionCapabilities capabilities, {
-+  required A2uiProtocolVersion version,
-   required bool acceptsInlineCatalogs,
- }) {
-+  for (final CatalogApi inline in capabilities.inlineCatalogs) {
-+    validateInlineCatalogLocalRefs(
-+      inline.toJson(),
-+      inline.id,
-+      protocolVersion: inline.protocolVersion ?? version,
-+    );
-+  }
-   final Map<String, CatalogConfig> registered = {
-     for (final CatalogConfig config in catalogs) config.catalog.id: config,
-   };
-@@ -160,9 +173,16 @@ List<CatalogApi> _activate(
-   ];
-   if (acceptsInlineCatalogs) {
-     for (final CatalogApi inline in capabilities.inlineCatalogs) {
--      if (active.every((CatalogApi c) => c.id != inline.id)) {
--        active.add(inline);
-+      if (active.any((CatalogApi c) => c.id == inline.id)) {
-+        developer.log(
-+          "Dropping inline catalog '${inline.id}': a catalog with this ID is "
-+          'already active.',
-+          name: 'a2ui_agent',
-+          level: 900,
-+        );
-+        continue;
-       }
-+      active.add(inline);
-     }
-   }
-   return active;
++export 'src/a2a/a2a_connector.dart' show A2uiAgentConnector;
+ export 'src/main.dart';
+ export 'src/session.dart';
 ```
 
-**File**: `dart/a2ui_agent/lib/src/utils/catalogs.dart` (modified, +177/-0)
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/a2a/a2a_connector.dart` (added, +183/-0)
 ```diff
-@@ -107,3 +107,180 @@ List<String> agentCallableFunctions(List<CatalogApi> catalogs) {
-             function.name,
-   ];
- }
+@@ -0,0 +1,183 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+final RegExp _arrayIndexPattern = RegExp(r'^(?:0|[1-9][0-9]*)$');
-+final RegExp _invalidEscapePattern = RegExp(r'~(?![01])');
++import 'dart:async';
 +
-+const Set<String> _literalValueKeywords = {
-+  'const',
-+  'default',
-+  'enum',
-+  'examples',
-+};
++import 'package:a2a/a2a.dart';
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:logging/logging.dart';
++import 'package:uuid/uuid.dart';
 +
-+const List<String> _schemaCompositeKeywords = [
-+  'allOf',
-+  'anyOf',
-+  'oneOf',
-+  'not',
-+];
++const String _a2uiExtensionUri = 'https://a2ui.org/a2a-extension/a2ui/v0.9';
 +
-+const Set<String> _schemaMapKeywords = {
-+  r'$defs',
-+  'components',
-+  'definitions',
-+  'dependencies',
-+  'dependentSchemas',
-+  'functions',
-+  'patternProperties',
-+  'properties',
-+  'styles',
-+};
-+
-+const Set<String> _preV1CommonTypeDefs = {
-+  'AccessibilityAttributes',
-+  'Action',
-+  'CheckRule',
-+  'Checkable',
-+  'ChildList',
-+  'ComponentCommon',
-+  'ComponentId',
-+  'DataBinding',
-+  'DynamicBoolean',
-+  'DynamicNumber',
-+  'DynamicString',
-+  'DynamicStringList',
-+  'DynamicValue',
-+  'FunctionCall',
-+};
-+
-+const Set<String> _v1CommonTypeDefs = {
-+  ..._preV1CommonTypeDefs,
-+  'CallId',
-+  'Child',
-+  'Extensions',
-+  'FunctionCommon',
-+  'FunctionResponse',
-+  'IndexSystemFunction',
-+  'Surface',
-+};
-+
-+Object? _followPointer(Map<String, Object?> document, List<String> segments) {
-+  Object? current = document;
-+  for (final segment in segments) {
-+    if (current is Map && current.containsKey(segment)) {
-+      current = current[segment];
-+    } else if (current is List && _arrayIndexPattern.hasMatch(segment)) {
-+      final int? index = int.tryParse(segment);
-+      if (index == null || index < 0 || index >= current.length) return null;
-+      current = current[index];
-+    } else {
-+      return null;
-+    }
-+  }
-+  return current;
-+}
-+
-+bool _isResolvableLocalRef(
-+  Map<String, Object?> document,
-+  String ref,
-+  Set<String> commonDefs,
-+) {
-+  if (ref == '#') return true;
-+  if (!ref.startsWith('#/')) return false;
-+  final List<String> rawTokens = ref.substring(2).split('/');
-+  if (rawTokens.any(_invalidEscapePattern.hasMatch)) return false;
-+  final List<String> segments = [
-+    for (final String token in rawTokens)
-+      token.replaceAll('~1', '/').replaceAll('~0', '~'),
-+  ];
-+  if (_followPointer(document, segments) is Map) return true;
-+  return segments.length == 2 &&
-+      segments[0] == r'$defs' &&
-+      commonDefs.contains(segments[1]);
-+}
-+
-+bool _isFlatThemeMap(Map<Object?, Object?> value) {
-+  if (value[r'$ref'] is String) return false;
-+  final Object? rawType = value['type'];
-+  if (rawType is String || rawType is List) return false;
-+  if (value['properties'] is Map) return false;
-+  return !_schemaCompositeKeywords.any(value.containsKey);
-+}
-+
-+bool _isSchemaMapChild(
-+  Map<Object?, Object?> parent,
-+  Map<String, Object?> document,
-+  Object? key,
-+  Object? value,
-+) {
-+  if (value is! Map || key is! String) return false;
-+  if (_schemaMapKeywords.contains(key)) return true;
-+  return identical(parent, document) &&
-+      key == 'theme' &&
-+      _isFlatThemeMap(value);
-+}
-+
-+void _enqueueObjectChildren(
-+  Map<Object?, Object?> node,
-+  Map<String, Object?> document,
-+  bool inSchemaMap,
-+  List<(Object?, bool)> stack,
-+) {
-+  if (inSchemaMap) {
-+    for (final Object? value in node.values.toList().reversed) {
-+      stack.add((value, false));
-+    }
-+    return;
-+  }
-+  for (final MapEntry<Object?, Object?> entry
-+      in node.entries.toList().reversed) {
-+    final Object? key = entry.key;
-+    if (key is! String || !_literalValueKeywords.contains(key)) {
-+      stack.add((
-+        entry.value,
-+        _isSchemaMapChild(node, document, key, entry.value),
-+      ));
-+    }
-+  }
-+}
-+
-+/// Validates that every local `#...` `$ref` in [document] resolves.
++/// Transport glue that connects to the A2A restaurant finder agent using
++/// `package:a2a` and streams A2UI v0.9 messages over SSE.
 +///
-+/// Allows `#/$defs/<CommonType>` pointers defined in the protocol version's
-+/// `common_types.json` so pre-1.0 inline catalogs emitted without `$defs`
-+/// remain valid, while rejecting undefined catalog-local pointers.
-+void validateInlineCatalogLocalRefs(
-+  Map<String, Object?> document,
-+  String catalogId, {
-+  A2uiProtocolVersion? protocolVersion,
-+}) {
-+  final Set<String> commonDefs =
-+      (protocolVersion?.isAtLeast(A2uiProtocolVersion.v1_0) ?? false)
-+      ? _v1CommonTypeDefs
-+      : _preV1CommonTypeDefs;
-+  final stack = <(Object?, bool)>[(document, false)];
-+  while (stack.isNotEmpty) {
-+    final (Object? node, bool inSchemaMap) = stack.removeLast();
-+    if (node is List) {
-+      for (final Object? item in node.reversed) {
-+        stack.add((item, false));
++/// A2UI is transport-agnostic—this file is only needed to talk to the sample's
++/// A2A backend, and you can replace it with any transport you prefer.
++class A2uiAgentConnector {
++  A2uiAgentConnector({
++    required this.url,
++    A2AClient? client,
++    this.streamTimeout = const Duration(seconds: 60),
++  }) : _client =
++           client ??
++           A2AClient(
++             url.toString(),
++             customHeaders: const {'X-A2A-Extensions': _a2uiExtensionUri},
++             agentCardBackgroundFetch: false,
++           );
++
++  final Uri url;
++  final Duration streamTimeout;
++  final A2AClient _client;
++  final Logger _logger = Logger('A2uiAgentConnector');
++  final Uuid _uuid = const Uuid();
++
++  Future<void>? _agentCardFuture;
++  String? _taskId;
++  String? _contextId;
++
++  /// Sends a text turn to the A2A agent and yields its A2UI messages.
++  Stream<AgentToRendererMessage> sendText(
++    String text, {
++    Map<String, Object?>? clientCapabilities,
++  }) => _sendParts([
++    A2ATextPart()..text = text,
++  ], clientCapabilities: clientCapabilities);
++
++  /// Sends a resolved A2UI data payload (e.g. an action) to the A2A agent.
++  Stream<AgentToRendererMessage> sendData(
++    Map<String, Object?> data, {
++    Map<String, Object?>? clientCapabilities,
++  }) => _sendParts([
++    A2ADataPart()..data = data,
++  ], clientCapabilities: clientCapabilities);
++
++  Stream<AgentToRendererMessage> _sendParts(
++    List<A2APart> parts, {
++    Map<String, Object?>? clientCapabilities,
++  }) async* {
++    final Future<void> fetch = _agentCardFuture ??= _client
++        .getAgentCard()
++        .timeout(const Duration(seconds: 30));
++    try {
++      await fetch;
++    } catch (_) {
++      if (identical(_agentCardFuture, fetch)) {
++        _agentCardFuture = null;
 +      }
-+      continue;
++      rethrow;
 +    }
-+    if (node is! Map) continue;
-+    if (!inSchemaMap) {
-+      final Object? ref = node[r'$ref'];
-+      if (ref is String &&
-+          ref.startsWith('#') &&
-+          !_isResolvableLocalRef(document, ref, commonDefs)) {
-+        throw A2uiCatalogError(
-+          "Inline catalog '$catalogId' contains an unresolvable local "
-+          "\$ref '$ref'.",
-+          catalogId: catalogId,
-+        );
++
++    final message = A2AMessage()
++      ..messageId = _uuid.v4()
++      ..role = 'user'
++      ..parts = parts
++      ..referenceTaskIds = _taskId == null ? null : [_taskId!]
++      ..contextId = _contextId
++      ..metadata = clientCapabilities == null
++          ? null
++          : {'a2uiClientCapabilities': clientCapabilities};
++
++    final params = A2AMessageSendParams()
++      ..message = message
++      ..extensions = [_a2uiExtensionUri];
++
++    await for (final A2ASendStreamMessageResponse event
++        in _client.sendMessageStream(params).timeout(streamTimeout)) {
++      for (final AgentToRendererMessage msg in _handleEvent(event)) {
++        yield msg;
 +      }
 +    }
-+    _enqueueObjectChildre
++  }
++
++  Iterable<AgentToRendererMessage> _handleEvent(
++    A2ASendStreamMessageResponse event,
++  ) sync* {
++    if (event.isError) {
++      final A2AError? error = event is A2AJSONRPCErrorResponseSSM
++          ? event.error
++          : null;
++      final int? code = error?.rpcErrorCode;
++      final Object detail = code == null
++          ? (error ?? event)
++          : A2AError.asString(code);
++      throw StateError('A2A Error: $detail');
++    }
++
++    if (event is! A2ASendStreamMessageSuccessResponse) {
++      return;
++    }
++    final Object? result = event.result;
++
++    if (result is A2ATaskStatusUpdateEvent) {
++      _taskId = result.taskId;
++      _contextId = result.contextId;
++      final A2ATaskStatus? status = result.status;
++      final A2ATaskState? state = status?.state;
++      if (state == A2ATaskState.failed ||
++          state == A2ATaskState.canceled ||
++          state == A2ATaskState.rejected) {
++        throw StateError('A2A Error: $state: ${status?.message}');
++      }
++      if (status?.message case final A2AMessage message) {
++        yield* _processParts(message.parts);
++      }
++    } else if (result is A2ATask) {
++      _taskId = result.id;
++      _contextId = result.contextId;
++      if (result.status.message case final A2AMessage message) {
++        yield* _processParts(message.parts);
++      }
++      if (result.artifacts case final List<A2AArtifact> artifacts) {
++        for (final artifact in artifacts) {
++   
 ```
 
-**File**: `dart/a2ui_agent/lib/src/utils/renderer_capabilities.dart` (modified, +90/-14)
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/main.dart` (modified, +3/-2)
 ```diff
-@@ -14,6 +14,8 @@
+@@ -12,9 +12,8 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
- import 'package:a2ui_core/a2ui_core.dart';
+-// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
+-import 'package:flutter/material.dart';
+ import 'package:logging/logging.dart';
++import 'package:material_ui/material_ui.dart';
  
-+import 'catalogs.dart';
-+
- /// Transport metadata key for v0.9 and v0.9.1 client capabilities.
- const String a2uiClientCapabilitiesKey = 'a2uiClientCapabilities';
+ import 'screen.dart';
  
-@@ -81,25 +83,99 @@ A2uiRendererCapabilities? readRendererCapabilities(
-     );
-   }
- 
-+  final List<Object?>? rawInline = entry['inlineCatalogs'] is List<Object?>
-+      ? entry['inlineCatalogs']! as List<Object?>
-+      : null;
-+  final A2uiRendererCapabilities capabilities;
-   try {
--    final capabilities = A2uiRendererCapabilities.fromJson(<String, Object?>{
-+    capabilities = A2uiRendererCapabilities.fromJson(<String, Object?>{
-       entryKey: entry,
-     });
--    for (final CatalogApi catalog
--        in capabilities.forVersion(version)?.inlineCatalogs ?? const []) {
--      final A2uiProtocolVersion? declared = catalog.protocolVersion;
--      if (declared != null &&
--          !isCatalogVersionCompatible(declared.jsonValue, version.jsonValue)) {
--        throw A2uiCatalogError(
--          "Inline catalog '${catalog.id}' declares protocolVersion "
--          "'${declared.jsonValue}', which is incompatible with '$entryKey' "
--          "renderer capabilities under '$metadataKey'.",
--        );
--      }
-+  } on A2uiCatalogError catch (e) {
-+    if (e.catalogId == null && rawInline != null) {
-+      _rethrowWithInlineCatalogId(rawInline, version);
-     }
--    return capabilities;
-+    rethrow;
-   } on A2uiError catch (e) {
--    if (e is A2uiCatalogError) rethrow;
-     throw A2uiCatalogError(e.message);
-   }
-+
-+  _validateParsedInlineCatalogs(
-+    capabilities.forVersion(version)?.inlineCatalogs ?? const [],
-+    rawInline,
-+    version,
-+    entryKey,
-+    metadataKey,
-+  );
-+  return capabilities;
-+}
-+
-+void _validateParsedInlineCatalogs(
-+  List<CatalogApi> parsedInline,
-+  List<Object?>? rawInline,
-+  A2uiProtocolVersion version,
-+  String entryKey,
-+  String metadataKey,
-+) {
-+  for (var i = 0; i < parsedInline.length; i++) {
-+    final CatalogApi catalog = parsedInline[i];
-+    final A2uiProtocolVersion? declared = catalog.protocolVersion;
-+    if (declared != null &&
-+        !isCatalogVersionCompatible(declared.jsonValue, version.jsonValue)) {
-+      throw A2uiCatalogError(
-+        "Inline catalog '${catalog.id}' declares protocolVersion "
-+        "'${declared.jsonValue}', which is incompatible with '$entryKey' "
-+        "renderer capabilities under '$metadataKey'.",
-+      );
-+    }
-+    final Object? rawDoc = rawInline != null && i < rawInline.length
-+        ? rawInline[i]
-+        : null;
-+    validateInlineCatalogLocalRefs(
-+      rawDoc is Map ? rawDoc.cast<String, Object?>() : catalog.toJson(),
-+      catalog.id,
-+      protocolVersion: declared ?? version,
-+    );
-+  }
-+}
-+
-+(String, A2uiProtocolVersion)? _rawInlineTarget(
-+  Object? rawDoc,
-+  A2uiProtocolVersion fallbackVersion,
-+) {
-+  if (rawDoc is! Map) return null;
-+  final Object? rawId = rawDoc['catalogId'];
-+  final Object? rawVersion = rawDoc['protocolVersion'];
-+  if (rawId is! String || rawId.isEmpty) return null;
-+  if (rawVersion == null) return (rawId, fallbackVersion);
-+  if (rawVersion is! String) return null;
-+  final A2uiProtocolVersion? declared = A2uiProtocolVersion.tryParseSemVer(
-+    rawVersion,
-+  );
-+  if (declared == null ||
-+      !isCatalogVersionCompatible(
-+        declared.jsonValue,
-+        fallbackVersion.jsonValue,
-+      )) {
-+    return null;
-+  }
-+  return (rawId, declared);
-+}
-+
-+void _rethrowWithInlineCatalogId(
-+  List<Object?> rawInline,
-+  A2uiProtocolVersion version,
-+) {
-+  for (final rawDoc in rawInline) {
-+    final (String id, A2uiProtocolVersion target)? parsed = _rawInlineTarget(
-+      rawDoc,
-+      version,
-+    );
-+    if (parsed == null) break;
-+    validateInlineCatalogLocalRefs(
-+      (rawDoc! as Map).cast<String, Object?>(),
-+      parsed.$1,
-+      protocolVersion: parsed.$2,
-+    );
-+  }
- }
+@@ -59,6 +58,8 @@ class _RestaurantFinderAppState extends State<RestaurantFinderApp> {
+         ),
+         useMaterial3: true,
+       ),
++      // RestaurantScreen's state renders the UI via `_buildContent`, with
++      // `_buildSurfaces` handling the A2UI surface rendering.
+       home: RestaurantScreen(
+         onToggleTheme: _toggleTheme,
+         themeMode: _themeMode,
 ```
 
-**File**: `dart/a2ui_agent/test/generator_test.dart` (modified, +399/-0)
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/primitives.dart` (modified, +1/-2)
 ```diff
-@@ -385,6 +385,405 @@ void main() {
-         [inline],
-       );
-     });
-+
-+    test('rejects inline catalogs containing unresolvable local refs', () {
-+      final v1Registered = [
-+        CatalogConfig(
-+          Catalog.fromJson({
-+            'catalogId': 'https://example.com/v1.json',
-+            'protocolVersion': '1.0',
-+            'components': {
-+              'Text': {
-+                'type': 'object',
-+                'properties': {
-+                  'component': {'const': 'Text'},
-+                  'text': {'type': 'string'},
-+                },
-+                'required': ['component', 'text'],
-+              },
-+            },
-+          }),
-+        ),
-+      ];
-+      for (final badRef in const [
-+        r'#/$defs/CatalogComponentCommon',
-+        '#CatalogComponentCommon',
-+        r'#/$defs/Bad~2Escape',
-+      ]) {
-+        final Map<String, Object?> badInline = {
-+          'catalogId': 'renderer/bad-ref',
-+          'protocolVersion': '1.0',
-+          'components': {
-+            'Marquee': {
-+              'type': 'object',
-+              'properties': {
-+                'component': {'const': 'Marquee'},
-+                'tone': {r'$ref': badRef},
-+              },
-+              'required': ['component', 'tone'],
-+            },
-+          },
-+        };
-+        final capabilities = A2uiRendererCapabilities.fromJson({
-+          '1.0': {
-+            'supportedCatalogIds': ['https://example.com/v1.json'],
-+            'inlineCatalogs': [badInline],
-+          },
-+        });
-+        for (final accepts in const [true, false]) {
-+          expect(
-+            () => resolveCatalogs(
-+              v1Registered,
-+              capabilities,
-+              acceptsInlineCatalogs: accepts,
-+            ),
-+            throwsA(
-+              isA<A2uiCatalogError>()
-+                  .having((e) => e.message, 'message', contains('bad-ref'))
-+                  .having((e) => e.message, 'message', contains(badRef)),
-+            ),
-+          );
-+        }
-+        expect(
-+          () => readRendererCapabilities({
-+            a2uiRendererCapabilitiesKey: {
-+              '1.0': {
-+                'supportedCatalogIds': ['https://example.com/v1.json'],
-+                'inlineCatalogs': [badInline],
-+              },
-+            },
-+          }),
-+          throwsA(
-+            isA<A2uiCatalogError>()
-+                .having((e) => e.message, 'message', contains('bad-ref'))
-+                .having((e) => e.message, 'message', contains(badRef)),
-+          ),
-+        );
-+      }
-+
-+      expect(
-+        () => readRendererCapabilities({
-+          a2uiRendererCapabilitiesKey: {
-+            '1.0': {
-+              'supportedCatalogIds': <String>[],
-+              'inlineCatalogs': [
-+                {
-+                  'catalogId': 'renderer/scalar-ref',
-+                  'protocolVersion': '1.0',
-+                  'components': {
-+                    'Marquee': {
-+                      'type': 'object',
-+                      'properties': {
-+                        'component': {'const': 'Marquee'},
-+                        'tone': {r'$ref': '#/catalogId'},
-+                      },
-+                    },
+@@ -12,8 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
+-import 'package:flutter/material.dart';
++import 'package:material_ui/material_ui.dart';
+ 
+ class ThemeToggleButton extends StatelessWidget {
+   const ThemeToggleButton({required this.themeMode, required this.onToggle});
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/screen.dart` (modified, +12/-8)
+```diff
+@@ -12,9 +12,9 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
+-import 'package:flutter/material.dart';
+-import 'package:genui/genui.dart';
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:a2ui_flutter/a2ui_flutter.dart';
++import 'package:material_ui/material_ui.dart';
+ 
+ import 'primitives.dart';
+ import 'session.dart';
+@@ -162,11 +162,15 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
+                   controller: _scrollController,
+                   padding: const EdgeInsets.all(12),
+                   itemCount: surfaceIds.length,
+-                  itemBuilder: (context, i) => Surface(
+-                    surfaceContext: _session.surfaceHost.contextFor(
+-                      surfaceIds[i],
+-                    ),
+-                  ),
++                  itemBuilder: (context, i) {
++                    final SurfaceModel<ComponentImplementation>? surface =
++                        _session.surfaceFor(surfaceIds[i]);
++                    if (surface == null) return const SizedBox.shrink();
++                    return A2uiSurface(
++                      key: ObjectKey(surface),
++                      surface: surface,
++                    );
 +                  },
-+                },
-+              ],
-+            },
-+          },
-+        }),
-+        throwsA(
-+          isA<A2uiCatalogError>()
-+              .having(
-+                (e) => e.message,
-+                'message',
-+                contains('renderer/scalar-ref'),
-+              )
-+              .having((e) => e.message, 'message', contains('#/catalogId')),
-+        ),
-+      );
-+    });
-+
-+    test(
-+      'accepts v0.9 MessageProcessor inline catalogs and valid escaped refs',
-+      () {
-+        final CatalogApi parsedV09 = Catalog.fromJson({
-+          'catalogId': 'renderer/v09',
-+          'components': {
-+            'Label': {
-+              'type': 'object',
-+              'properties': {
-+                'component': {'const': 'Label'},
-+                'text': {r'$ref': r'common_types.json#/$defs/DynamicString'},
-+              },
-+              'required': ['component', 'text'],
-+            },
-+          },
-+        }, protocolVersion: A2uiProtocolVersion.v0_9);
-+        final v09Catalog = Catalog<ComponentApi, FunctionImplementation>(
-+          id: parsedV09.id,
-+          protocolVersion: A2uiProtocolVersion.v0_9,
-+          components: parsedV09.components.values.toList(),
-+        );
-+        final processor = MessageProcessor<ComponentApi>(
-+          catalogs: [v09Catalog],
-+        );
-+        final A2uiRendererCapabilities generated = processor
-+            .getRendererCapabilities(
-+              const CapabilitiesOptions(
-+                versions: [A2uiProtocolVersion.v0_9],
-+                includeInlineCatalogs: true,
-+              ),
-+            );
-+        final A2uiRendererCapabilities? extracted = readRendererCapabilities({
-+          a2uiClientCapabilitiesKey: generated.toJson(),
-+        }, A2uiProtocol
+                 ),
+         ),
+       ],
 ```
 
-**File**: `python/a2ui_agent/CHANGELOG.md` (modified, +11/-0)
+**File**: `samples/client/flutter/restaurant_finder/app/lib/src/session.dart` (modified, +84/-77)
 ```diff
-@@ -1,5 +1,16 @@
- ## Unreleased
+@@ -14,41 +14,45 @@
  
-+- **BREAKING CHANGE**: `resolve_catalogs` and `read_renderer_capabilities`
-+  reject inline catalogs whose local `#...` `$ref` pointers do not resolve
-+  against the inline catalog document or the protocol version's
-+  `common_types.json`, raising `A2uiCatalogError` naming the inline `catalogId`
-+  and `$ref` even when `accepts_inline_catalogs` is `False`. `resolve_catalogs`
-+  also logs a warning when an accepted inline catalog is dropped because its
-+  `catalogId` is already active. Recommended migration: point each local `$ref`
-+  in an inline catalog to a definition declared in that inline catalog or in the
-+  target protocol version's `common_types.json`
-+  ([#3165](https://github.com/a2ui-project/a2ui/issues/3165),
-+  [#4367](https://github.com/a2ui-project/a2ui/pull/4367)).
- - `ExpressPromptGenerator` now traverses `oneOf`, `anyOf`, `allOf`, and locally
-   flattened wire envelopes when extracting structured map-key instructions and
-   enum constraints, and `ExpressCompiler` now coerces literal string arrays into
+ import 'dart:async';
+ 
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:a2ui_flutter/a2ui_flutter.dart';
++import 'package:a2ui_flutter/v0_9/basic_catalog.dart';
+ import 'package:flutter/foundation.dart';
+-import 'package:genui/genui.dart';
+-import 'package:genui_a2a/genui_a2a.dart';
+ import 'package:logging/logging.dart';
+ 
++import 'a2a/a2a_connector.dart';
+ import 'primitives.dart';
+ 
+ const String defaultServerUrl = 'http://localhost:10002';
+ 
+-// https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json
+-// https://a2ui.org/specification/v0_9/standard_catalog.json
+-
+ class RestaurantSession extends ChangeNotifier {
+-  RestaurantSession({String serverUrl = defaultServerUrl}) {
+-    final List<Catalog> catalogs = [
+-      BasicCatalogItems.asCatalog().copyWith(catalogId: _agentCatalogId),
+-    ];
+-    _connector = A2uiAgentConnector(url: Uri.parse(serverUrl));
+-    _surfaceController = SurfaceController(catalogs: catalogs);
+-    _init();
++  RestaurantSession({
++    String serverUrl = defaultServerUrl,
++    A2uiAgentConnector? connector,
++  }) {
++    final CatalogImplementation catalog = basicCatalog();
++    _connector = connector ?? A2uiAgentConnector(url: Uri.parse(serverUrl));
++    _processor = MessageProcessor<ComponentImplementation>(
++      catalogs: [catalog],
++      defaultVersion: A2uiProtocolVersion.v0_9,
++    );
++    _capabilities = _processor
++        .getRendererCapabilities(
++          const CapabilitiesOptions(versions: [A2uiProtocolVersion.v0_9]),
++        )
++        .toJson();
++    _actionSub = _processor.model.onAction.subscribe(_handleActionFromSurface);
++    _createdSub = _processor.model.onSurfaceCreated.subscribe(
++      (_) => notifyListeners(),
++    );
++    _deletedSub = _processor.model.onSurfaceDeleted.subscribe(
++      (_) => notifyListeners(),
++    );
+   }
+ 
+-  // The agent advertises its catalog under this id (see the Python
+-  // BasicCatalog provider). The Dart `BasicCatalogItems.asCatalog()` defaults
+-  // to `.../standard_catalog.json`, so we override the id to match.
+-  //
+-  // Catalog id is already fixed in genui at main branch, so, as soon
+-  // as this fix gets released, the override will no longer be needed.
+-  static const String _agentCatalogId =
+-      'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
+-
+   late final A2uiAgentConnector _connector;
+-  late final SurfaceController _surfaceController;
+-
+-  SurfaceHost get surfaceHost => _surfaceController;
++  late final MessageProcessor<ComponentImplementation> _processor;
++  late final Map<String, Object?> _capabilities;
+ 
+   bool _isRequesting = false;
+   bool get isRequesting => _isRequesting;
+@@ -64,45 +68,30 @@ class RestaurantSession extends ChangeNotifier {
+   String? _error;
+   String? get error => _error;
+ 
+-  Iterable<String> get activeSurfaceIds => _surfaceController.activeSurfaceIds;
+-
+-  final _logger = Logger('RestaurantSession');
+-  Timer? _loadingTimer;
+-
+-  late final StreamSubscription<A2uiMessage> _a2uiSub;
+-  late final StreamSubscription<String> _textSub;
+-  late final StreamSubscription<ChatMessage> _submitSub;
+-  late final StreamSubscription<Object> _errorSub;
+-  late final StreamSubscription<SurfaceUpdate> _surfaceSub;
+-
+-  void _init() {
+-    _a2uiSub = _connector.stream.listen(_handleUiFromAgent);
+-    _textSub = _connector.textStream.listen(_handleTextFromAgent);
+-    _submitSub = _surfaceController.onSubmit.listen(_handleSubmitFromSurface);
+-    _errorSub = _connector.errorStream.listen(_handleError);
+-    _surfaceSub = _surfaceController.surfaceUpdates.listen(_onSurfaceChanged);
+-  }
+-
+-  void _handleSubmitFromSurface(ChatMessage message) {
+-    _sendMessageToAgent(message);
+-  }
+-
+-  void _handleUiFromAgent(A2uiMessage message) {
+-    _surfaceController.handleMessage(message);
+-  }
++  Iterable<String> get activeSurfaceIds =>
++      _processor.model.allSurfaces.map((s) => s.id);
+ 
+-  void _handleTextFromAgent(String text) {
+-    _logger.info('Text from agent: $text');
+-  }
++  SurfaceModel<ComponentImplementation>? surfaceFor(String surfaceId) =>
++      _processor.model.getSurface(surfaceId);
+ 
+-  void _handleError(Object err) {
+-    _error = err.toString();
+-    _logger.severe('Error from agent', err, StackTrace.current);
+-    notifyListeners();
+-  }
++  final Logger _logger = Logger('RestaurantSession');
++  Timer? _loadingTimer;
+ 
+-  void _onSurfaceChanged(SurfaceUpdate _) {
+-    notifyListeners();
++  StreamIterator<AgentToRendererMessage>? _activeIterator;
++  late final Subscription _actionSub;
++  late final Subscription _createdSub;
++  late final Subscription _deletedSub;
++
++  void _handleActionFromSurface(A2uiRendererAction action) {
++    final Map<String, Object?> payload = ActionMessage(
++      version: A2uiProtocolVersion.v0_9.jsonValue,
++      action: action,
++    ).toJson();
++    unawaited(
++      _sendToAgent(
++        () => _connector.sendData(payload, clientCapabilities: _capabilities),
++      ),
++    );
+   }
+ 
+   void _s
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/pubspec.yaml` (modified, +5/-3)
+```diff
+@@ -22,12 +22,14 @@ environment:
+ resolution: workspace
+ 
+ dependencies:
+-  dartantic_ai: ^3.1.0
++  a2a: ^4.3.1
++  a2ui_core: ^0.10.0
++  a2ui_flutter: ^0.6.0
+   flutter:
+     sdk: flutter
+-  genui: ^0.8.0
+-  genui_a2a: ^0.8.0
+   logging: ^1.3.0
++  material_ui: ^1.0.0
++  uuid: ^4.5.2
+ 
+ dev_dependencies:
+   flutter_test:
+```
+
+**File**: `samples/client/flutter/restaurant_finder/app/test/session_test.dart` (added, +201/-0)
+```diff
+@@ -0,0 +1,201 @@
++// Copyright 2024 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++import 'package:a2ui_core/a2ui_core.dart';
++import 'package:a2ui_flutter/a2ui_flutter.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:material_ui/material_ui.dart';
++import 'package:restaurant_finder_client/main.dart';
++
++const String _v09CatalogId =
++    'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
++
++class _FakeConnector implements A2uiAgentConnector {
++  _FakeConnector(this._responses);
++
++  final List<List<AgentToRendererMessage>> _responses;
++  final List<String> sentTexts = [];
++  final List<Map<String, Object?>> sentPayloads = [];
++  int _index = 0;
++
++  @override
++  Uri get url => Uri.parse('http://localhost:10002');
++
++  @override
++  Duration get streamTimeout => const Duration(seconds: 60);
++
++  @override
++  Stream<AgentToRendererMessage> sendText(
++    String text, {
++    Map<String, Object?>? clientCapabilities,
++  }) {
++    sentTexts.add(text);
++    return _nextResponse();
++  }
++
++  @override
++  Stream<AgentToRendererMessage> sendData(
++    Map<String, Object?> data, {
++    Map<String, Object?>? clientCapabilities,
++  }) {
++    sentPayloads.add(data);
++    return _nextResponse();
++  }
++
++  Stream<AgentToRendererMessage> _nextResponse() async* {
++    final List<AgentToRendererMessage> batch = _responses[_index++];
++    for (final message in batch) {
++      yield message;
++    }
++  }
++}
++
++List<AgentToRendererMessage> _surfaceMessages({
++  required String surfaceId,
++  required String heading,
++  String? buttonLabel,
++  String? actionName,
++}) {
++  final components = <Map<String, Object?>>[
++    {
++      'id': 'root',
++      'component': 'Column',
++      'children': [
++        'heading',
++        if (buttonLabel != null && actionName != null) 'action-btn',
++      ],
++    },
++    {'id': 'heading', 'component': 'Text', 'text': heading},
++    if (buttonLabel != null && actionName != null) ...[
++      {'id': 'action-label', 'component': 'Text', 'text': buttonLabel},
++      {
++        'id': 'action-btn',
++        'component': 'Button',
++        'child': 'action-label',
++        'action': {
++          'event': {'name': actionName},
++        },
++      },
++    ],
++  ];
++
++  return [
++    AgentToRendererMessage.fromJson({
++      'version': 'v0.9',
++      'createSurface': {'surfaceId': surfaceId, 'catalogId': _v09CatalogId},
++    }),
++    AgentToRendererMessage.fromJson({
++      'version': 'v0.9',
++      'updateComponents': {'surfaceId': surfaceId, 'components': components},
++    }),
++  ];
++}
++
++void main() {
++  testWidgets(
++    'surface actions clear prior surfaces before rendering the next step',
++    (tester) async {
++      final connector = _FakeConnector([
++        _surfaceMessages(
++          surfaceId: 'default',
++          heading: 'Golden Dragon',
++          buttonLabel: 'Book Now',
++          actionName: 'book_restaurant',
++        ),
++        _surfaceMessages(
++          surfaceId: 'booking-form',
++          heading: 'Book a Table at Golden Dragon',
++          buttonLabel: 'Submit Reservation',
++          actionName: 'submit_booking',
++        ),
++        _surfaceMessages(
++          surfaceId: 'confirmation',
++          heading: 'Reservation Confirmed',
++        ),
++      ]);
++      final session = RestaurantSession(connector: connector);
++      addTearDown(session.dispose);
++
++      await tester.pumpWidget(
++        MaterialApp(
++          home: Scaffold(
++            body: ListenableBuilder(
++              listenable: session,
++              builder: (context, _) => ListView(
++                children: [
++                  for (final String id in session.activeSurfaceIds)
++                    if (session.surfaceFor(id) case final surface?)
++                      A2uiSurface(key: ObjectKey(surface), surface: surface),
++                ],
++              ),
++            ),
++          ),
++        ),
++      );
++
++      await session.sendMessage('Find me 3 Chinese restaurants in New York.');
++      await tester.pumpAndSettle();
++
++      expect(session.activeSurfaceIds, ['default']);
++      expect(find.text('Golden Dragon'), findsOneWidget);
++      expect(find.text('Book Now'), findsOneWidget);
++
++      await tester.tap(find.text('Book Now'));
++      await tester.pumpAndSettle();
++
++      expect(connector.sentPayloads, hasLength(1));
++      expect(
++        (connector.sentPayloads.single['action']
++            as Map<String, Object?>?)?['na
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4418** (2026-11-26): feat(python): allow a2a-sdk 1.x in a2ui-a2a and a2ui-adk (supersedes #3162) (@polina-c)
-- **PR #4416** (2026-11-26): fix(python/a2a): add the version to a message that lacks one in create_a2ui_part (@hualu00)
-- **PR #4411** (closed): test: align v1.0 Core fixtures with protocol rules (@chainyo)
-- **PR #4402** (closed): docs: add acip/a2ui-livewire to community renderers (@acip)
-- **PR #4396** (2026-11-25): fix(angular): preserve component host elements and native outlet mounting in universal mode (@josemontespg)
-- **PR #4394** (2026-11-25): docs: update root README.md site links and five-stage roadmap (@gspencergoog)
+- **PR #4561** (closed): feat(python/builder,cli): enforce FunctionCall returnType statically and at runtime (#3607) (@jacobsimionato)
+- **PR #4550** (2026-12-03): feat(python,cli)!: self-stamp v1.0 builders & stateless MacroExpander (@jacobsimionato)
+- **PR #4544** (2026-12-02): Exclude team member's PRs from triage process. (@polina-c)
+- **PR #4543** (closed): feat(python,docs): add a2ui.agent facade, inference_formats re-exports, and extending-the-sdk guide (@gspencergoog)
+- **PR #4532** (2026-12-03): refactor(python/builder,cli)!: omit unset schema defaults in builders (@jacobsimionato)
+- **PR #4531** (2026-12-03): feat(python/builder,cli): type-check FunctionCall returnType (#3607) (@jacobsimionato)
 
 ---
 
@@ -3483,21 +3153,30 @@ bounds, literal-keyword skipping, flat `theme` detection, and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. spec,python): give the v0.9.1 schemas their own $ids
+## X. swift): harden A2UISchemaGenerator against code injection
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2033f98a`: spec,python): give the v0.9.1 schemas their own $ids. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d01f7b3d`: swift): harden A2UISchemaGenerator against code injection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Package.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-specification/*/test/common_types_catalog.json
+    .target(
+      name: "A2UISchemaGeneratorCore",
+      path: "swift/core/Tools/A2UISchemaGeneratorCore"
+    ),
+      dependencies: ["A2UISchemaGeneratorCore"],
+    .testTarget(
+      name: "A2UISchemaGeneratorTests",
+      dependencies: ["A2UISchemaGeneratorCore"],
+      path: "swift/core/Tests/A2UISchemaGeneratorTests"
+    ),
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3507,7 +3186,7 @@ specification/*/test/common_types_catalog.json
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2033f98a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d01f7b3d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

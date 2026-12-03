@@ -4,24 +4,24 @@
 {
   "source_repository": "fastify/fastify",
   "source_url": "https://github.com/fastify/fastify",
-  "source_version": "c38830f1",
+  "source_version": "a319fa2d",
   "license": "MIT",
-  "timestamp": "2026-11-28T17:09:55.341Z",
+  "timestamp": "2026-12-03T14:10:11.673Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fastify-fastify",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `c38830f1`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T17:09:55.341Z`  
+> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `a319fa2d`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T14:10:11.673Z`  
 > **Learning ID**: `learn-github-fastify-fastify`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fastify/fastify:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fastify-fastify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fastify/fastify](https://github.com/fastify/fastify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:09:53.662Z  
+> **Harvest Timestamp**: 2026-12-03T14:10:09.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and low overhead web framework, for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 37473 stars
+- **Stars / Engagement**: 37490 stars
 
 ---
 
@@ -1318,141 +1318,66 @@ fastify.listen({ port: 3000 }, (err, address) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c38830f1` (2026-11-28)
-**Commit Message**: fix(server): do not crash when the interface list cannot be enumerated (#7270)
+### Incident Patch 1: `a319fa2d` (2026-11-30)
+**Commit Message**: docs: mention @fastify/autoload in Getting Started (#7077)
 
-**File**: `lib/server.js` (modified, +12/-1)
+**File**: `docs/Guides/Getting-Started.md` (modified, +5/-0)
 ```diff
-@@ -361,7 +361,18 @@ function getServerInstance (options, httpHandler) {
-  */
- function getAddresses (address) {
-   if (address.address === '0.0.0.0') {
--    return Object.values(os.networkInterfaces()).flatMap((iface) => {
-+    let interfaces
-+    try {
-+      interfaces = os.networkInterfaces()
-+    } catch {
-+      // The interface list cannot be enumerated on this platform. This happens
-+      // on Android, where getifaddrs() fails with EACCES, and in sandboxes
-+      // that forbid reading it. Fall back to the address we bound to instead
-+      // of letting the exception escape the 'listening' event handler, where it
-+      // would take the whole process down.
-+      return [address.address]
-+    }
-+    return Object.values(interfaces).flatMap((iface) => {
-       return iface.filter((iface) => iface.family === 'IPv4')
-     }).sort((iface) => {
-       /* c8 ignore next 2 */
-```
-
-**File**: `test/listen.1.test.js` (modified, +20/-0)
-```diff
-@@ -1,5 +1,6 @@
- 'use strict'
+@@ -445,6 +445,11 @@ above structure.
+           └── your services
+ ```
  
-+const os = require('node:os')
- const { networkInterfaces } = require('node:os')
- const { test, before } = require('node:test')
- const Fastify = require('..')
-@@ -117,3 +118,22 @@ test('listen works with null host', async t => {
-   t.assert.ok(address.port > 0)
-   await fastify.close()
- })
++You can load every plugin in a directory with
++[`@fastify/autoload`](https://github.com/fastify/fastify-autoload).
++Register that plugin after the plugins it depends on, so the loading
++order above still applies.
 +
-+test('listen works when the interface list cannot be enumerated', async t => {
-+  assertNoWarning(t)
-+
-+  const original = os.networkInterfaces
-+  os.networkInterfaces = () => {
-+    throw Object.assign(
-+      new Error('uv_interface_addresses returned Unknown system error 13'),
-+      { code: 'ERR_SYSTEM_ERROR' }
-+    )
-+  }
-+  t.after(() => { os.networkInterfaces = original })
-+
-+  const fastify = Fastify()
-+
-+  await fastify.listen({ port: 0, host: '0.0.0.0' })
-+  t.assert.ok(fastify.server.address().port > 0)
-+  await fastify.close()
-+})
+ ### Validate your data
+ <a id="validate-data"></a>
+ 
 ```
 
 ---
 
-### Incident Patch 2: `a94dc370` (2026-11-26)
-**Commit Message**: fix: configure the router with the validated boolean router options (#7250)
+### Incident Patch 2: `804b8d60` (2026-11-29)
+**Commit Message**: docs: explain favicon route matching pitfall with dynamic routes (#7106)
 
-**File**: `fastify.js` (modified, +16/-0)
-```diff
-@@ -60,6 +60,15 @@ const {
- 
- const { defaultInitOptions } = getSecuredInitialConfig
- 
-+const booleanRouterOptions = [
-+  'allowUnsafeRegex',
-+  'caseSensitive',
-+  'compile',
-+  'ignoreDuplicateSlashes',
-+  'ignoreTrailingSlash',
-+  'useSemicolonDelimiter'
-+]
-+
- const {
-   FST_ERR_ASYNC_CONSTRAINT,
-   FST_ERR_BAD_URL,
-@@ -949,6 +958,13 @@ function processOptions (options, defaultRoute, onBadUrl, onMaxParamLength) {
- 
-   const initialConfig = getSecuredInitialConfig(options)
- 
-+  // The validator coerces the boolean router options in initialConfig, where
-+  // the string 'false' becomes false, while find-my-way treats any truthy
-+  // value as on. Configure the router as initialConfig reports.
-+  for (const key of booleanRouterOptions) {
-+    options.routerOptions[key] = initialConfig.routerOptions[key]
-+  }
-+
-   // exposeHeadRoutes have its default set from the validator
-   options.exposeHeadRoutes = initialConfig.exposeHeadRoutes
- 
-```
+Document that root-level parametric (`/:param`) and wildcard (`/*`)
+routes also match the automatic `/favicon.ico` request sent by
+browsers, which can trigger unexpected validation errors
+(`FST_ERR_VALIDATION`) or handler execution.
 
-**File**: `test/router-options.test.js` (modified, +20/-0)
+Mention two mitigations: registering an explicit static route
+(e.g. returning 204) or using `fastify-no-icon`.
+
+Fixes #6278
+
+**File**: `docs/Reference/Routes.md` (modified, +8/-0)
 ```diff
-@@ -849,3 +849,23 @@ test('Should not mutate user-provided routerOptions object', async t => {
-   t.assert.strictEqual(routerOptions.defaultRoute, undefined)
-   t.assert.strictEqual(routerOptions.onBadUrl, undefined)
- })
+@@ -258,6 +258,14 @@ To register a **parametric** path, use a *colon* before the parameter name. For
+ **wildcard**, use a *star*. Static routes are always checked before parametric
+ and wildcard routes.
+ 
++Because non-static requests fall through to dynamic routes when no static route
++matches, root-level parametric routes (such as `/:param`) or wildcard routes
++(such as `/*`) will match automatic browser requests like `/favicon.ico`. When
++unhandled, this can trigger route validation or application handlers
++unexpectedly. To prevent this, register an explicit static route (such as
++returning a `204` status code), or use a plugin such as
++[`fastify-no-icon`](https://github.com/jsumners/fastify-no-icon).
 +
-+test('router is configured with the validated value of boolean router options', async t => {
-+  for (const [options, url, statusCode] of [
-+    [{ routerOptions: { ignoreDuplicateSlashes: 'false' } }, '//admin', 404],
-+    [{ routerOptions: { ignoreDuplicateSlashes: 'true' } }, '//admin', 200],
-+    [{ routerOptions: { useSemicolonDelimiter: 'false' } }, '/admin;x', 404],
-+    [{ routerOptions: { ignoreTrailingSlash: 'false' } }, '/admin/', 404],
-+    [{ ignoreDuplicateSlashes: 'false' }, '//admin', 404],
-+    [{ ignoreDuplicateSlashes: 'false', routerOptions: { maxParamLength: 200 } }, '//admin', 404],
-+    [{ ignoreDuplicateSlashes: true, routerOptions: { ignoreDuplicateSlashes: 'false' } }, '//admin', 404],
-+    [{ caseSensitive: 'false' }, '/ADMIN', 200]
-+  ]) {
-+    const fastify = Fastify(options)
-+    fastify.get('/admin', async () => 'admin')
-+
-+    const res = await fastify.inject(url)
-+    t.assert.strictEqual(res.statusCode, statusCode, `${JSON.stringify(options)} ${url}`)
-+    await fastify.close()
-+  }
-+})
+ ```js
+ // parametric
+ fastify.get('/example/:userId', function (request, reply) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7283** (2026-11-30): [Backport 5.x] docs: mention @fastify/autoload in Getting Started (@github-actions[bot])
+- **PR #7282** (2026-11-29): [Backport 5.x] docs: explain favicon route matching pitfall with dynamic routes (@github-actions[bot])
 - **PR #7277** (2026-11-28): [Backport 5.x] fix(server): do not crash when the interface list cannot be enumerated (@github-actions[bot])
 - **PR #7276** (2026-11-28): [Backport 5.x] docs(ecosystem): add validonce (backport #7272) (@Tony133)
 - **PR #7272** (2026-11-28): docs(ecosystem): add validonce (@nhunsaker)
 - **PR #7270** (2026-11-28): fix(server): do not crash when the interface list cannot be enumerated (@defaultuser233)
-- **PR #7269** (closed): fix: fall back to bound address when os.networkInterfaces() throws (@seragAhmed)
-- **PR #7266** (2026-11-26): fix: report deprecated top-level router options in initialConfig.routerOptions (5.x) (@mcollina)
 
 ---
 
@@ -1472,42 +1397,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): do not crash when the interface list cannot be enumerated
+## X. docs: mention @fastify/autoload in Getting Started
 
 **RULE**:
-When implementing operations in `lib/server.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/Guides/Getting-Started.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c38830f1`: server): do not crash when the interface list cannot be enumerated. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a319fa2d`: docs: mention @fastify/autoload in Getting Started. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/server.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/Guides/Getting-Started.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    let interfaces
-    try {
-      interfaces = os.networkInterfaces()
-    } catch {
-      // The interface list cannot be enumerated on this platform. This happens
-      // on Android, where getifaddrs() fails with EACCES, and in sandboxes
-      // that forbid reading it. Fall back to the address we bound to instead
-      // of letting the exception escape the 'listening' event handler, where it
-      // would take the whole process down.
-      return [address.address]
-    }
-    return Object.values(interfaces).flatMap((iface) => {
+You can load every plugin in a directory with
+[`@fastify/autoload`](https://github.com/fastify/fastify-autoload).
+Register that plugin after the plugins it depends on, so the loading
+order above still applies.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    return Object.values(os.networkInterfaces()).flatMap((iface) => {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c38830f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a319fa2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

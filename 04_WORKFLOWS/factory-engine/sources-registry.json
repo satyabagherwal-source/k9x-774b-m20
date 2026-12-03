@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T13:28:20.290Z",
+    "lastChecked": "2026-12-03T14:10:17.990Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T13:28:20.290Z"
+    "lastVerified": "2026-12-03T14:10:17.990Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T14:00:03.119Z",
-    "lastVerified": "2026-12-03T14:00:03.119Z",
+    "lastChecked": "2026-12-03T14:10:24.542Z",
+    "lastVerified": "2026-12-03T14:10:24.542Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1463,9 +1463,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-03T08:54:45.987Z",
+    "lastChecked": "2026-12-03T14:10:13.144Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-03T08:54:45.987Z"
+    "lastVerified": "2026-12-03T14:10:13.144Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4178,11 +4178,21 @@
     "revisionIdentifier": "c1c707c6"
   },
   "trailbaseio-trailbase": {
-    "name": "trailbase",
+    "name": "trailbaseio/trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
-    "lastChecked": "2026-12-02T17:25:34.719Z",
-    "revisionIdentifier": "f5c3a834",
-    "lastVerified": "2026-12-02T17:25:34.719Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T14:10:20.077Z",
+    "lastVerified": "2026-12-03T14:10:20.077Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trailbaseio-trailbase",
+    "contentHash": "62bd538d4f3c8be36d2ef83fbc0650a08c6725511390c465a48999c1354bc2c6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -5137,9 +5147,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-02T18:52:18.902Z",
+    "lastChecked": "2026-12-03T14:10:10.641Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-02T18:52:18.902Z"
+    "lastVerified": "2026-12-03T14:10:10.641Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -8427,14 +8437,14 @@
     "officialUrl": "https://github.com/vercel-labs/agent-desktop",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T11:19:04.056Z",
-    "lastVerified": "2026-12-02T11:19:04.056Z",
+    "lastChecked": "2026-12-03T14:10:07.549Z",
+    "lastVerified": "2026-12-03T14:10:07.549Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "3a68a8a43386ea7ef8cfb8a8be6b9b6b790141c2e07a6c2b92357b0ddbe9b286",
+    "contentHash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11683,6 +11693,40 @@
     "contentHash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fastify-fastify": {
+    "name": "fastify/fastify",
+    "officialUrl": "https://github.com/fastify/fastify",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T14:10:09.986Z",
+    "lastVerified": "2026-12-03T14:10:09.986Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fastify-fastify",
+    "contentHash": "c7cbcd5d11485242b40764b76cae28e3585e823a5b201541fbc00b397b463497",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "a2ui-project-a2ui": {
+    "name": "a2ui-project/a2ui",
+    "officialUrl": "https://github.com/a2ui-project/a2ui",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T14:10:12.546Z",
+    "lastVerified": "2026-12-03T14:10:12.546Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-a2ui-project-a2ui",
+    "contentHash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 23,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

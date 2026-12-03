@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T14:00:07.391Z",
+  "last_updated": "2026-12-03T14:10:31.646Z",
   "total_records": 3235,
   "domains": {
     "A": {
@@ -9533,8 +9533,8 @@
       "title": "Architecture Intelligence: a2ui-project/a2ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-architecture-intelligence-a2ui-project-a2ui-core-invariants.md",
       "repository": "a2ui-project/a2ui",
-      "content_hash": "b52cac66c1f89555effc5086fbf273eba9d54c21d30ce51617cf469de300f3f8",
-      "created_at": "2026-11-24T03:22:36.685Z"
+      "content_hash": "87b1fa23ee2db93d51d08f6d91ccf66ac9941c11debb23526e18ee2a7444daaf",
+      "created_at": "2026-12-03T14:10:14.493Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants",
@@ -9602,8 +9602,8 @@
       "title": "Architecture Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-learnings-architecture-intelligence-a2ui-project-a2ui-learning.md",
       "repository": "a2ui-project-a2ui-learnings",
-      "content_hash": "d29b22219fd5696586b691ddd5f6672706c1c800ee84de2b49daf97e5fe1f57b",
-      "created_at": "2026-11-24T03:22:46.863Z"
+      "content_hash": "5a86996c5ec9b23802c32256fbe2e816549ff2ea29872f70904794793760ae81",
+      "created_at": "2026-12-03T14:10:31.646Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria",
@@ -23459,8 +23459,8 @@
       "title": "Technical Construction Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vercel-labs-agent-desktop-technical-construction-intelligence-vercel-labs-agent-.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "bbe7aaeff6e148c3a5b47c3e99117ebbe86f7cf0b4d8bffc6d9e2dfe901d5626",
-      "created_at": "2026-11-28T14:46:40.104Z"
+      "content_hash": "ddef4e28f18f14be5df788a8e6c5c8cbb49674159be2bb3a80be28df2eaac024",
+      "created_at": "2026-12-03T14:10:09.591Z"
     },
     "DOM-H-0A98A103": {
       "record_id": "DOM-H-0A98A103",
@@ -23510,8 +23510,8 @@
       "title": "Technical Construction Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vercel-labs-agent-desktop-learnings-technical-construction-intelligence-vercel-l.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "b2fca412be3a22b4362f8f99251da1e4881e9a6e83f33098487933fcb5f4d0f0",
-      "created_at": "2026-11-28T14:46:56.507Z"
+      "content_hash": "928f85745dd9d25a53405eafc2209fa98210718a4f19f769aec86b7b78bbf274",
+      "created_at": "2026-12-03T14:10:25.338Z"
     },
     "DOM-D-E9AE08D3": {
       "record_id": "DOM-D-E9AE08D3",
@@ -28636,8 +28636,8 @@
       "title": "Technical Construction Intelligence: fastify/fastify Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fastify-fastify-technical-construction-intelligence-fastify-fastify-core-invaria.md",
       "repository": "fastify/fastify",
-      "content_hash": "97330bf3f3b8a672d740839353b294a92bfe2785bf325c9f453a92f38157c60e",
-      "created_at": "2026-11-28T17:09:55.553Z"
+      "content_hash": "e2bb35f0d1125df09762c47d45131b7c97aa910baa87c84584ab08af4b9f5876",
+      "created_at": "2026-12-03T14:10:11.916Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastify-fastify-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastify-fastify-learnings-core-invariants",
@@ -28645,8 +28645,8 @@
       "title": "Technical Construction Intelligence: fastify-fastify-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fastify-fastify-learnings-technical-construction-intelligence-fastify-fastify-le.md",
       "repository": "fastify-fastify-learnings",
-      "content_hash": "76dcb527b5a73262d33171079961e2f90e121fc37d86ad5e1442d2692aefb706",
-      "created_at": "2026-11-28T17:10:02.936Z"
+      "content_hash": "60bae2d2f3ad31ce133db4af1a496fdb1ee91271b1abdb7d4457fc746f3879c4",
+      "created_at": "2026-12-03T14:10:26.890Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-core-invariants",
@@ -33093,8 +33093,8 @@
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "0fe5b2fbf082ef2bc3d97a3ac723f801d81e90cc5a2a81e3022dca4131af3a91",
-      "created_at": "2026-11-27T20:10:04.826Z"
+      "content_hash": "49f228e3fb438bb6f466e7a042fdf252e8021d47951ccd75d109cea90c566cc3",
+      "created_at": "2026-12-03T14:10:21.574Z"
     },
     "DOM-H-26FD692A": {
       "record_id": "DOM-H-26FD692A",
